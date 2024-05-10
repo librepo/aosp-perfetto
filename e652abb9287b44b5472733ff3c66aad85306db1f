@@ -1,0 +1,172 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71288ec5_f0a3a5ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-10T06:43:28Z",
+      "side": 1,
+      "message": "LGTM % nits 😊",
+      "revId": "e652abb9287b44b5472733ff3c66aad85306db1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9549ee36_7d15b2bc",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 24
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-10T06:43:28Z",
+      "side": 1,
+      "message": "What is this value?",
+      "range": {
+        "startLine": 302,
+        "startChar": 6,
+        "endLine": 302,
+        "endChar": 20
+      },
+      "revId": "e652abb9287b44b5472733ff3c66aad85306db1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddc4865d_c9c6a1df",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 24
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-10T06:43:28Z",
+      "side": 1,
+      "message": "I don\u0027t understand how it\u0027s supposed to work with `TRUE_OR_FALSE`",
+      "range": {
+        "startLine": 310,
+        "startChar": 18,
+        "endLine": 310,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "da167aa7_0591044e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/metrics/android/startup_metric.proto",
+              "range": {
+                "startLine": 310,
+                "startChar": 0,
+                "endLine": 311,
+                "endChar": 0
+              },
+              "replacement": "    optional bool higher_expected \u003d 3 [default \u003d true];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e652abb9287b44b5472733ff3c66aad85306db1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "632a60f1_0c58189d",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 24
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-10T06:43:28Z",
+      "side": 1,
+      "message": "dur (actual_dur is redundant)",
+      "range": {
+        "startLine": 320,
+        "startChar": 19,
+        "endLine": 320,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "940f77f6_c23ea1bb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/metrics/android/startup_metric.proto",
+              "range": {
+                "startLine": 320,
+                "startChar": 0,
+                "endLine": 321,
+                "endChar": 0
+              },
+              "replacement": "    optional int64 dur \u003d 2;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e652abb9287b44b5472733ff3c66aad85306db1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adae26b0_2546e3a6",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 24
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-10T06:43:28Z",
+      "side": 1,
+      "message": "uint32",
+      "range": {
+        "startLine": 329,
+        "startChar": 13,
+        "endLine": 329,
+        "endChar": 18
+      },
+      "revId": "e652abb9287b44b5472733ff3c66aad85306db1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cd1b66e_54bc7464",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 24
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-10T06:43:28Z",
+      "side": 1,
+      "message": "uint32",
+      "range": {
+        "startLine": 338,
+        "startChar": 14,
+        "endLine": 338,
+        "endChar": 19
+      },
+      "revId": "e652abb9287b44b5472733ff3c66aad85306db1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
