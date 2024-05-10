@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af170b83_3ddb66cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-05-10T12:00:07Z",
+      "side": 1,
+      "message": "+1 to what Steve — I don\u0027t think that it is a (strict) improvement overall, given that it significantly complicates the mental model for something that is a pretty fundamental low-level feature which is going to be used in multiple circumstances.\n\nI think that adding a new proto field (e.g. `leaf_flow_id`) and supporting it during parse time is the right solution here, given the disadvantages of this solution and that a new proto field is still easy to add (low ~10s of LoC).",
+      "parentUuid": "fbea21a0_93bb8c66",
+      "revId": "cc2cb105761b8e2f8241de0e786c40888a1a2409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4993ee78_8d2f84c9",
         "filename": "ui/src/frontend/flow_events_renderer.ts",
         "patchSetId": 3
