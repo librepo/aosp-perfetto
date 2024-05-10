@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd7bbb30_2344d132",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-05-10T09:53:53Z",
+      "side": 1,
+      "message": "Note: the original usage text is copied from traced, but I think this version clearer by incorporating the recommendation from our LLM. I didn\u0027t update the text of traced as I don\u0027t want to surprise existing users, but it\u0027s worth consideration.",
+      "revId": "a466cb571766e013d2406fe2d63f85031ff1c9be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
