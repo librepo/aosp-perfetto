@@ -16,6 +16,24 @@
       "message": "Can we avoid adding a new boolean param to `Track::Serialize()`?\n\nTo me that\u0027s something we shouldn\u0027t change as it\u0027s part of the public interface.\n\nIn my code I could have defined a custom track type like:\n\n```\nclass MyTrack: public Track {\n  void Serialize(protos::pbzero::TrackDescriptor* td) {\n    //...\n  }\n}\n```\n\nand this change would break it.\n\n(I didn\u0027t find anything like this in android and chromium, so maybe my concerns are overblown).\n\nCan we instead define a new `StaticStringCounterTrack` type automatically selected by the TRACE_COUNTER macro if the string is static that emits a different field type that can be filtered later at the proto level?",
       "revId": "b4d39f24b07e54729010309aa5b512a0f820f483",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36d17a83_577c5ede",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-05-10T21:20:11Z",
+      "side": 1,
+      "message": "I see the problem; I don\u0027t think defining a new `StaticStringCounterTrack` is necessary though; it\u0027s somewhat equivalent to having distinct constructors + static/dynamic members.\n\nWe can add a new proto field for static strings that\u0027s allowlisted. We end up with a TrackDescriptor looking like:\n\n```\noptional string name \u003d 2;\noptional string static_name \u003d ..;\n```\n\nThat feels little strange, given we\u0027re trying to workaround a plumbing issue.\nAn alternative is to add a name field to CounterDescriptor, but a similar problem arises.\nI could also do some template magic to conditionally inject filter_dynamic_event_names, so that MyTrack above would still work as-is (latest patch).",
+      "parentUuid": "9139497f_53f31775",
+      "revId": "b4d39f24b07e54729010309aa5b512a0f820f483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
