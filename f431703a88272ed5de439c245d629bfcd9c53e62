@@ -71,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e83b90ad_91f84699",
+        "filename": "ui/src/frontend/query_history.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-10T17:29:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ac0d4a2_46905a8d",
+      "range": {
+        "startLine": 76,
+        "startChar": 6,
+        "endLine": 83,
+        "endChar": 8
+      },
+      "revId": "f431703a88272ed5de439c245d629bfcd9c53e62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f37d373_01ebc2ae",
@@ -102,6 +126,24 @@
       "side": 1,
       "message": "I changed to make only the pre clickable, so doesn\u0027t overlap with the buttons. good catch though.\n\nMoved to dblclick",
       "parentUuid": "7f37d373_01ebc2ae",
+      "revId": "f431703a88272ed5de439c245d629bfcd9c53e62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc0ca15e_fedd373e",
+        "filename": "ui/src/frontend/query_history.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-10T17:29:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "234939cb_0110dde0",
       "revId": "f431703a88272ed5de439c245d629bfcd9c53e62",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
