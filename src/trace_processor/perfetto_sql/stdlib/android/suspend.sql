@@ -19,13 +19,11 @@
 -- Selects either the minimal or full ftrace source depending on what's
 -- available, marks suspended periods, and complements them to give awake
 -- periods.
-CREATE PERFETTO TABLE android_suspend_state(
-  -- Timestamp
-  ts INT,
-  -- Duration
-  dur INT,
-  -- 'awake' or 'suspended'
-  power_state STRING) AS
+--
+-- @column ts Timestamp
+-- @column dur Duration
+-- @column power_state 'awake' or 'suspended'
+CREATE TABLE android_suspend_state AS
 WITH suspend_slice_from_minimal AS (
   SELECT ts, dur
   FROM track t JOIN slice s ON s.track_id = t.id
@@ -74,6 +72,7 @@ FROM awake_slice
 UNION ALL
 SELECT ts, dur, 'suspended' AS power_state
 FROM suspend_slice;
+CREATE INDEX android_suspend_state_idx ON android_suspend_state(power_state, ts);
 
 -- Extracts the duration without counting CPU suspended time from an event.
 -- This is the same as converting an event duration from wall clock to monotonic clock.
