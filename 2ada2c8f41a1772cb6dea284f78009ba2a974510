@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3b5f6e1_194dbc1d",
+        "filename": "src/trace_processor/importers/perf/reader.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-10T07:10:45Z",
+      "side": 1,
+      "message": "I think we can do it later, with ZIP files.",
+      "parentUuid": "995f830e_118c3b98",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 72
+      },
+      "revId": "2ada2c8f41a1772cb6dea284f78009ba2a974510",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e929e42a_6da1510e",
         "filename": "src/trace_processor/importers/perf/reader.h",
         "patchSetId": 11
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Well that would move that check to the calling code and make it a bit harder to read. But there are instances where we know that there is enough data (places where I PERFETTO_CHECK the result of these calls). Those could potentially be avoided but we are dealing here with \"untrusted\" input data, so I\u0027d rather err on the side of too many checks.\n\nI could have two versions of these methods MaybeRead* that do the check and just Read* that do not. But not sure the extra complexity is worth and that just adds the potential to use the wrong one.\n\nDon\u0027t think performance is an issue here, but we could add a PERFETTO_UNLIKELY to all of these.",
       "parentUuid": "e929e42a_6da1510e",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 5
+      },
+      "revId": "2ada2c8f41a1772cb6dea284f78009ba2a974510",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31b77d41_1accaa60",
+        "filename": "src/trace_processor/importers/perf/reader.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-10T07:10:45Z",
+      "side": 1,
+      "message": "Ok, it\u0027s fine.",
+      "parentUuid": "a21c7726_d3fe616f",
       "range": {
         "startLine": 55,
         "startChar": 0,
@@ -159,6 +207,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07d2156b_ae9323de",
+        "filename": "src/trace_processor/util/file_buffer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-10T07:10:45Z",
+      "side": 1,
+      "message": "As per offline discussion this class is fine.",
+      "parentUuid": "7d187d65_1283f127",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 16
+      },
+      "revId": "2ada2c8f41a1772cb6dea284f78009ba2a974510",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98934404_b5e6ec10",
@@ -196,6 +268,30 @@
       "side": 1,
       "message": "We store TraceBlobView instances because that is what we get as input into the ChunkedTraceReader so why do an extra copy into a TraceBlob if there is no need. Also we keep appending and removing from (mainly the front) so that would mean we need to copy data for each of those operations.\n\nI could get the pointer to the underlying buffer and store it here along with an extra size field, but that makes it just more complicated. Moreover TraceBlobViews can have an offset as well so I would need to at least CHECK that the ones inserted do not have it. And on top of that I would still need to keep the current offset for the front chunk. That is a lot of complexity that is currently nicely hidden away in the TraceBlobView, so unless there is a very compelling reason I would not want to go that route.",
       "parentUuid": "98934404_b5e6ec10",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 4
+      },
+      "revId": "2ada2c8f41a1772cb6dea284f78009ba2a974510",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79b4b7df_c301c898",
+        "filename": "src/trace_processor/util/file_buffer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-10T07:10:45Z",
+      "side": 1,
+      "message": "I\u0027m closing this after offline discussion.",
+      "parentUuid": "9186f621_7cffbe33",
       "range": {
         "startLine": 66,
         "startChar": 0,
