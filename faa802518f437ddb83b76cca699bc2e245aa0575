@@ -16,6 +16,46 @@
       "message": "Leaving this to Anna to look at.",
       "revId": "faa802518f437ddb83b76cca699bc2e245aa0575",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c11d67_563dc5a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-10T06:54:06Z",
+      "side": 1,
+      "message": "Can you please also add a diff test that would load a trace with obfuscated process track names?",
+      "revId": "faa802518f437ddb83b76cca699bc2e245aa0575",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18b4a4e4_2733110a",
+        "filename": "src/trace_processor/importers/common/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-10T06:54:06Z",
+      "side": 1,
+      "message": "I don\u0027t see this test being added",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 50
+      },
+      "revId": "faa802518f437ddb83b76cca699bc2e245aa0575",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
