@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import {defer, Deferred} from '../base/deferred';
-import {Disposable} from '../base/disposable';
 import {assertExists, assertTrue} from '../base/logging';
 import {duration, Span, Time, time, TimeSpan} from '../base/time';
 import {
@@ -66,6 +65,18 @@ export interface TraceProcessorConfig {
   ftraceDropUntilAllCpusValid: boolean;
 }
 
+export interface Engine {
+  execute(sqlQuery: string, tag?: string): Promise<QueryResult> & QueryResult;
+  query(sqlQuery: string, tag?: string): Promise<QueryResult>;
+  getCpus(): Promise<number[]>;
+  getNumberOfGpus(): Promise<number>;
+  getTracingMetadataTimeBounds(): Promise<Span<time, duration>>;
+  computeMetric(
+    metrics: string[],
+    format: 'json' | 'prototext' | 'proto',
+  ): Promise<string | Uint8Array>;
+}
+
 // Abstract interface of a trace proccessor.
 // This is the TypeScript equivalent of src/trace_processor/rpc.h.
 // There are two concrete implementations:
@@ -77,7 +88,7 @@ export interface TraceProcessorConfig {
 // 1. Implement the abstract rpcSendRequestBytes() function, sending the
 //    proto-encoded TraceProcessorRpc requests to the TraceProcessor instance.
 // 2. Call onRpcResponseBytes() when response data is received.
-export abstract class Engine {
+export abstract class EngineBase {
   abstract readonly id: string;
   private _cpus?: number[];
   private _numGpus?: number;
@@ -502,34 +513,21 @@ export abstract class Engine {
   }
 }
 
-// Lightweight wrapper over Engine exposing only `query` method and annotating
-// all queries going through it with a tag.
-export class EngineProxy implements Disposable {
-  private engine: Engine;
+// Lightweight engine proxy which annotates all queries with a tag
+export class EngineProxy implements Engine {
+  private engine: EngineBase;
   private tag: string;
-  private _isAlive: boolean;
 
-  get isAlive(): boolean {
-    return this._isAlive;
-  }
-
-  constructor(engine: Engine, tag: string) {
+  constructor(engine: EngineBase, tag: string) {
     this.engine = engine;
     this.tag = tag;
-    this._isAlive = true;
   }
 
   execute(query: string, tag?: string): Promise<QueryResult> & QueryResult {
-    if (!this.isAlive) {
-      throw new Error(`EngineProxy ${this.tag} was disposed.`);
-    }
     return this.engine.execute(query, tag || this.tag);
   }
 
   async query(query: string, tag?: string): Promise<QueryResult> {
-    if (!this.isAlive) {
-      throw new Error(`EngineProxy ${this.tag} was disposed.`);
-    }
     return await this.engine.query(query, tag);
   }
 
@@ -537,32 +535,23 @@ export class EngineProxy implements Disposable {
     metrics: string[],
     format: 'json' | 'prototext' | 'proto',
   ): Promise<string | Uint8Array> {
-    if (!this.isAlive) {
-      return Promise.reject(new Error(`EngineProxy ${this.tag} was disposed.`));
-    }
     return this.engine.computeMetric(metrics, format);
   }
 
   async getCpus(): Promise<number[]> {
-    if (!this.isAlive) {
-      return Promise.reject(new Error(`EngineProxy ${this.tag} was disposed.`));
-    }
     return this.engine.getCpus();
   }
 
   async getNumberOfGpus(): Promise<number> {
-    if (!this.isAlive) {
-      return Promise.reject(new Error(`EngineProxy ${this.tag} was disposed.`));
-    }
     return this.engine.getNumberOfGpus();
+  }
+
+  async getTracingMetadataTimeBounds(): Promise<Span<time, bigint>> {
+    return this.engine.getTracingMetadataTimeBounds();
   }
 
   get engineId(): string {
     return this.engine.id;
-  }
-
-  dispose() {
-    this._isAlive = false;
   }
 }
 
