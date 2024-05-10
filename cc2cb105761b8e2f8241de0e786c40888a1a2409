@@ -162,6 +162,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e991bccc_4a164795",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-05-10T20:42:54Z",
+      "side": 1,
+      "message": "So, the fundamental problem here is that we have:\n- One task source (job)\n- Multiple tasks associated with the job.\n\nCurrently all of the tasks associated with the job have the same flow id, which results in a very weird arrangement in flow arrows, as a) these tasks can run in parallel and b) the UI tries to render them as \"sequential\" tasks.\n\nThe optimal way to render this, I think, is to connect the \"task source\" event with all tasks. Currently this is difficult, because each task requires its own id, which is not practical (e.g. when we are starting the job, we don\u0027t know how many tasks we would split it into).\n\nIn the proto, we already have `flows` (when encountered, creates a flow from the previous slice with the same flow id to current slice and updates the slice associated with the given flow id to current) and `terminating_flows` (same, but updates the associated slide to null) ([link](https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/protos/perfetto/trace/perfetto_trace.proto;l\u003d12513;drc\u003d1071596d251d18dd4e3f3578073362244dc83f70)).\n\nI propose adding `leaf_flow_ids`, which would work as follows: create a flow from the last slice associated with the flow id to current, and do not update the slice associated with the flow id.",
+      "parentUuid": "cbc56756_6a2dab00",
+      "revId": "cc2cb105761b8e2f8241de0e786c40888a1a2409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4993ee78_8d2f84c9",
         "filename": "ui/src/frontend/flow_events_renderer.ts",
         "patchSetId": 3
