@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5491db0_fae65a25",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-10T08:52:25Z",
+      "side": 1,
+      "message": "Typo? `query page`?",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "f431703a88272ed5de439c245d629bfcd9c53e62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "148af115_dff5c4f1",
+        "filename": "ui/src/frontend/query_history.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-10T08:52:25Z",
+      "side": 1,
+      "message": "Why does this need to be an \u003ca\u003e? can\u0027t we just attach the `onclick` handler to the div?",
+      "range": {
+        "startLine": 76,
+        "startChar": 6,
+        "endLine": 83,
+        "endChar": 8
+      },
+      "revId": "f431703a88272ed5de439c245d629bfcd9c53e62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f37d373_01ebc2ae",
+        "filename": "ui/src/frontend/query_history.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-10T08:52:25Z",
+      "side": 1,
+      "message": "I think we need `e.stopPropagation()` on these buttons, the query is run every time we click one of these buttons when the event bubbles up to the parent.\n\n\nTBH I\u0027m not sold on the idea that clicking anywhere should run the query. I think maybe moving the \"play\" button to the left and making it big a shiny might be a better UX?",
+      "revId": "f431703a88272ed5de439c245d629bfcd9c53e62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
