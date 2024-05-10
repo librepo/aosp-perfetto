@@ -16,6 +16,24 @@
       "message": "Thank you so much for this! I cherrypicked this on my Windows machine, but still see some MSVC errors. Is this something you can also make sense of?\n\n```\nERROR: C:/users/tomrenn/github/perfetto/BUILD:5849:20: Compiling src/trace_processor/perfetto_sql/engine/table_pointer_module.cc failed: (Exit 2): cl.exe failed: error executing CppCompile command (from target //:trace_processor) C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\BuildTools\\VC\\Tools\\MSVC\\14.26.28801\\bin\\HostX64\\x64\\cl.exe ... (remaining 1 argument skipped)\nC:\\users\\tomrenn\\_bazel_tomrenn\\qb4g6q55\\execroot\\_main\\src/trace_processor/sqlite/bindings/sqlite_module.h(214): error C3861: \u0027__builtin_trap\u0027: identifier not found\nC:\\users\\tomrenn\\_bazel_tomrenn\\qb4g6q55\\execroot\\_main\\src/trace_processor/sqlite/bindings/sqlite_module.h(196): note: while compiling class template member function \u0027sqlite3_module perfetto::trace_processor::sqlite::Module\u003cperfetto::trace_processor::TablePointerModule\u003e::CreateModule(void)\u0027\nC:\\users\\tomrenn\\_bazel_tomrenn\\qb4g6q55\\execroot\\_main\\src/trace_processor/perfetto_sql/engine/table_pointer_module.h(58): note: see reference to class template instantiation \u0027perfetto::trace_processor::sqlite::Module\u003cperfetto::trace_processor::TablePointerModule\u003e\u0027 being compiled\nC:\\users\\tomrenn\\_bazel_tomrenn\\qb4g6q55\\execroot\\_main\\src/trace_processor/sqlite/bindings/sqlite_module.h(215): error C3861: \u0027__builtin_unreachable\u0027: identifier not found\n```",
       "revId": "f1c5e21563b1edfa001ce98527555c042b67f7f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d087786_ed24e8e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-10T19:01:42Z",
+      "side": 1,
+      "message": "Can you please check the latest patchset? Should fix the issue.",
+      "parentUuid": "b905f4d5_6345f1ad",
+      "revId": "f1c5e21563b1edfa001ce98527555c042b67f7f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
