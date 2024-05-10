@@ -514,6 +514,21 @@ class TraceStorage {
     return &android_dumpstate_table_;
   }
 
+  const tables::AndroidInputEventTable& android_input_event_table() const {
+    return android_input_event_table_;
+  }
+  tables::AndroidInputEventTable* mutable_android_input_event_table() {
+    return &android_input_event_table_;
+  }
+  const tables::AndroidInputEventDispatchTable&
+  android_input_event_dispatch_table() const {
+    return android_input_event_dispatch_table_;
+  }
+  tables::AndroidInputEventDispatchTable*
+  mutable_android_input_event_dispatch_table() {
+    return &android_input_event_dispatch_table_;
+  }
+
   const StatsMap& stats() const { return stats_; }
 
   const tables::MetadataTable& metadata_table() const {
@@ -1082,6 +1097,10 @@ class TraceStorage {
   tables::AndroidLogTable android_log_table_{&string_pool_};
 
   tables::AndroidDumpstateTable android_dumpstate_table_{&string_pool_};
+
+  tables::AndroidInputEventTable android_input_event_table_{&string_pool_};
+  tables::AndroidInputEventDispatchTable
+      android_input_event_dispatch_table_{&string_pool_};
 
   tables::StackProfileMappingTable stack_profile_mapping_table_{&string_pool_};
   tables::StackProfileFrameTable stack_profile_frame_table_{&string_pool_};
