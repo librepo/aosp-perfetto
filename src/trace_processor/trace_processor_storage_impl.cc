@@ -46,6 +46,7 @@
 #include "src/trace_processor/importers/proto/proto_trace_reader.h"
 #include "src/trace_processor/importers/proto/track_event.descriptor.h"
 #include "src/trace_processor/sorter/trace_sorter.h"
+#include "src/trace_processor/trace_reader_registry.h"
 #include "src/trace_processor/util/descriptors.h"
 
 namespace perfetto {
@@ -103,6 +104,7 @@ void TraceProcessorStorageImpl::NotifyEndOfFile() {
     return;
   Flush();
   context_.chunk_reader->NotifyEndOfFile();
+  Flush();
   for (std::unique_ptr<ProtoImporterModule>& module : context_.modules) {
     module->NotifyEndOfFile();
   }

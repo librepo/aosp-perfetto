@@ -26,6 +26,7 @@
 #include "perfetto/ext/base/version.h"
 #include "src/traceconv/deobfuscate_profile.h"
 #include "src/traceconv/symbolize_profile.h"
+#include "src/traceconv/trace_to_firefox.h"
 #include "src/traceconv/trace_to_hprof.h"
 #include "src/traceconv/trace_to_json.h"
 #include "src/traceconv/trace_to_profile.h"
@@ -220,6 +221,9 @@ int Main(int argc, char** argv) {
 
   if (format == "deobfuscate")
     return DeobfuscateProfile(input_stream, output_stream);
+
+  if (format == "firefox")
+    return TraceToFirefoxProfile(input_stream, output_stream);
 
   if (format == "decompress_packets")
     return UnpackCompressedPackets(input_stream, output_stream);

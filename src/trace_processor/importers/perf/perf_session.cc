@@ -31,6 +31,7 @@
 #include "src/trace_processor/importers/perf/perf_event.h"
 #include "src/trace_processor/importers/perf/perf_event_attr.h"
 #include "src/trace_processor/importers/perf/reader.h"
+#include "src/trace_processor/util/build_id.h"
 
 namespace perfetto::trace_processor::perf_importer {
 namespace {
@@ -151,6 +152,20 @@ void PerfSession::SetEventName(uint32_t type,
       it.value()->set_event_name(name);
     }
   }
+}
+
+void PerfSession::AddBuildId(int32_t, std::string filename, BuildId build_id) {
+  path_to_build_ids_.Insert(std::move(filename), std::move(build_id));
+}
+
+std::optional<BuildId> PerfSession::LookupBuildId(
+    uint32_t,
+    const std::string& filename) const {
+  auto it = path_to_build_ids_.Find(filename);
+  if (!it) {
+    return std::nullopt;
+  }
+  return *it;
 }
 
 }  // namespace perfetto::trace_processor::perf_importer
