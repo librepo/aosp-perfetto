@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8be2f3b_88c9b2f5",
+        "filename": "ui/src/common/add_bottom_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-05-10T21:05:42Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "faafd450_fe682763",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "d890a99895a3ed49498e20732678ee8e903fa6b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ec7b1f7_bb21791d",
@@ -102,6 +126,30 @@
       "writtenOn": "2024-05-01T18:40:02Z",
       "side": 1,
       "message": "Nit: I think the `Duration.fromRaw()` could be omitted, just `rowVal.toString()` would suffice?",
+      "range": {
+        "startLine": 70,
+        "startChar": 14,
+        "endLine": 70,
+        "endChar": 49
+      },
+      "revId": "d890a99895a3ed49498e20732678ee8e903fa6b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4304995d_5e4d69f4",
+        "filename": "ui/src/frontend/charts/histogram/histogram_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-05-10T21:05:42Z",
+      "side": 1,
+      "message": "Just learned that there\u0027s a `stringifyJsonWithBigints()` helper so was able to simplify this even more!",
+      "parentUuid": "8ec7b1f7_bb21791d",
       "range": {
         "startLine": 70,
         "startChar": 14,
@@ -166,6 +214,24 @@
       "side": 1,
       "message": "Big +1 here. We also should do the necessary aggregations (group by / aggregation) in SQL.",
       "parentUuid": "9b03fd79_1f893bf2",
+      "revId": "d890a99895a3ed49498e20732678ee8e903fa6b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a46c1983_8626ea52",
+        "filename": "ui/src/frontend/sql_table/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-05-10T21:05:42Z",
+      "side": 1,
+      "message": "Modified to have a separate HistogramState that will get the data instead.",
+      "parentUuid": "52be238f_670a53f2",
       "revId": "d890a99895a3ed49498e20732678ee8e903fa6b9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
