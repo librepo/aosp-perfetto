@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7889afec_11e2f15d",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/dominator_tree.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-10T16:54:26Z",
+      "side": 1,
+      "message": "nit: please remove, unlikely I will ever do this...",
+      "range": {
+        "startLine": 52,
+        "startChar": 51,
+        "endLine": 53,
+        "endChar": 66
+      },
+      "revId": "74d3320e9c707edf169b97a8969ef1dcc7733a1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
