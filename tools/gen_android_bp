@@ -114,6 +114,7 @@ target_host_supported = [
 
 target_vendor_available = [
     '//:libperfetto_client_experimental',
+    '//protos/perfetto/trace:perfetto_trace_protos',
 ]
 
 target_product_available = [
