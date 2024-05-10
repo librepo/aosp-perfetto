@@ -160,6 +160,16 @@ class ArgsTracker {
         id);
   }
 
+  BoundInserter AddArgsTo(tables::AndroidInputEventTable::Id id) {
+    return AddArgsTo(context_->storage->mutable_android_input_event_table(),
+                     id);
+  }
+
+  BoundInserter AddArgsTo(tables::AndroidInputEventDispatchTable::Id id) {
+    return AddArgsTo(
+        context_->storage->mutable_android_input_event_dispatch_table(), id);
+  }
+
   BoundInserter AddArgsTo(MetadataId id) {
     auto* table = context_->storage->mutable_metadata_table();
     uint32_t row = *table->id().IndexOf(id);
