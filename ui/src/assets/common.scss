@@ -555,6 +555,14 @@ button.query-ctrl {
   }
 }
 
+.query-history a {
+  color: inherit;
+  text-decoration: none;
+  &:hover .history-item {
+    background-color: hsl(213, 22%, 94%);
+  }
+}
+
 .history-item {
   border-bottom: 1px solid hsl(213, 22%, 75%);
   padding: 0.25em 0.5em;
