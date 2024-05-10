@@ -114,7 +114,16 @@ export class HistoryItemComponent
           m(Icon, {icon: 'delete'}),
         ),
       ),
-      m('pre', query),
+      m(
+        'pre',
+        {
+          title: 'Doouble-click to run the query',
+          ondblclick: () => {
+            vnode.attrs.runQuery(query);
+          },
+        },
+        query,
+      ),
     );
   }
 }
