@@ -73,48 +73,58 @@ export class HistoryItemComponent
   view(vnode: m.Vnode<HistoryItemComponentAttrs>): m.Child {
     const query = vnode.attrs.entry.query;
     return m(
-      '.history-item',
+      'a',
+      {
+        href: '#',
+        onclick: (e: Event) => {
+          e.preventDefault();
+          vnode.attrs.runQuery(query);
+        },
+      },
       m(
-        '.history-item-buttons',
+        '.history-item',
         m(
-          'button',
-          {
-            onclick: () => {
-              queryHistoryStorage.setStarred(
-                vnode.attrs.index,
-                !vnode.attrs.entry.starred,
-              );
-              raf.scheduleFullRedraw();
+          '.history-item-buttons',
+          m(
+            'button',
+            {
+              onclick: () => {
+                queryHistoryStorage.setStarred(
+                  vnode.attrs.index,
+                  !vnode.attrs.entry.starred,
+                );
+                raf.scheduleFullRedraw();
+              },
             },
-          },
-          m(Icon, {icon: Icons.Star, filled: vnode.attrs.entry.starred}),
-        ),
-        m(
-          'button',
-          {
-            onclick: () => vnode.attrs.setQuery(query),
-          },
-          m(Icon, {icon: 'edit'}),
-        ),
-        m(
-          'button',
-          {
-            onclick: () => vnode.attrs.runQuery(query),
-          },
-          m(Icon, {icon: 'play_arrow'}),
-        ),
-        m(
-          'button',
-          {
-            onclick: () => {
-              queryHistoryStorage.remove(vnode.attrs.index);
-              raf.scheduleFullRedraw();
+            m(Icon, {icon: Icons.Star, filled: vnode.attrs.entry.starred}),
+          ),
+          m(
+            'button',
+            {
+              onclick: () => vnode.attrs.setQuery(query),
             },
-          },
-          m(Icon, {icon: 'delete'}),
+            m(Icon, {icon: 'edit'}),
+          ),
+          m(
+            'button',
+            {
+              onclick: () => vnode.attrs.runQuery(query),
+            },
+            m(Icon, {icon: 'play_arrow'}),
+          ),
+          m(
+            'button',
+            {
+              onclick: () => {
+                queryHistoryStorage.remove(vnode.attrs.index);
+                raf.scheduleFullRedraw();
+              },
+            },
+            m(Icon, {icon: 'delete'}),
+          ),
         ),
+        m('pre', query),
       ),
-      m('pre', query),
     );
   }
 }
