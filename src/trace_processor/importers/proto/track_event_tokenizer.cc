@@ -148,6 +148,8 @@ ModuleResult TrackEventTokenizer::TokenizeTrackDescriptorPacket(
             context_->storage->InternString(base::StringView(categories));
       }
     }
+    if (counter.has_static_name())
+      name_id = context_->storage->InternString(counter.static_name());
 
     // TODO(eseckler): Intern counter tracks for specific counter types like
     // thread time, so that the same counter can be referred to from tracks with

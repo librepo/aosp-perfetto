@@ -31,7 +31,7 @@ package perfetto.protos;
 // Values for counters that are only emitted on a single packet sequence can
 // optionally be delta-encoded, see |is_incremental|.
 //
-// Next id: 7.
+// Next id: 8.
 message CounterDescriptor {
   // Built-in counters, usually with special meaning in the client library,
   // trace processor, legacy JSON format, or UI. Trace processor will infer a
@@ -89,6 +89,10 @@ message CounterDescriptor {
   // counter value is considered to be reset to 0. Thus, the first value after
   // incremental state is cleared is effectively an absolute value.
   optional bool is_incremental = 5;
+
+  // Name of the track. Optional - if unspecified, it may be derived from the
+  // counter type.
+  optional string static_name = 7;
 
   // TODO(eseckler): Support arguments describing the counter (?).
   // repeated DebugAnnotation debug_annotations;
