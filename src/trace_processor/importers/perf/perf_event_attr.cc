@@ -21,6 +21,7 @@
 #include <cstring>
 #include <optional>
 
+#include "perfetto/ext/base/string_view.h"
 #include "src/trace_processor/importers/perf/perf_counter.h"
 #include "src/trace_processor/importers/perf/perf_event.h"
 #include "src/trace_processor/storage/trace_storage.h"
@@ -115,14 +116,16 @@ PerfCounter& PerfEventAttr::GetOrCreateCounter(uint32_t cpu) const {
 }
 
 PerfCounter PerfEventAttr::CreateCounter(uint32_t cpu) const {
-  return PerfCounter(context_->storage->mutable_counter_table(),
-                     context_->storage->mutable_perf_counter_track_table()
-                         ->Insert({context_->storage->InternString(""),
-                                   std::nullopt, std::nullopt, std::nullopt,
-                                   context_->storage->InternString(""),
-                                   context_->storage->InternString(""),
-                                   perf_session_id_, cpu, is_timebase()})
-                         .row_reference);
+  return PerfCounter(
+      context_->storage->mutable_counter_table(),
+      context_->storage->mutable_perf_counter_track_table()
+          ->Insert(
+              {context_->storage->InternString(base::StringView(event_name_)),
+               std::nullopt, std::nullopt, std::nullopt,
+               context_->storage->InternString(base::StringView("")),
+               context_->storage->InternString(base::StringView("")),
+               perf_session_id_, cpu, is_timebase()})
+          .row_reference);
 }
 
 }  // namespace perfetto::trace_processor::perf_importer
