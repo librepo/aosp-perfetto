@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8012c2a6_2d23d44f",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-05-13T20:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca586637_a1c1f90b",
+      "revId": "c1384e5e512408c94821babad35661c936d632b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee194333_ca5ec16e",
@@ -49,6 +67,24 @@
           ]
         }
       ],
+      "revId": "c1384e5e512408c94821babad35661c936d632b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bb8bf87_8bb601be",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-05-13T20:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee194333_ca5ec16e",
       "revId": "c1384e5e512408c94821babad35661c936d632b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
