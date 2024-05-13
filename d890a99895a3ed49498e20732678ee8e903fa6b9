@@ -183,6 +183,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ed9dc3_b55b1324",
+        "filename": "ui/src/frontend/charts/histogram/histogram_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-05-13T15:39:07Z",
+      "side": 1,
+      "message": "Realized I didn\u0027t respond to this the first time around -- this is updated too!",
+      "parentUuid": "46b6de68_3f5ca2dd",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 16
+      },
+      "revId": "d890a99895a3ed49498e20732678ee8e903fa6b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b03fd79_1f893bf2",
