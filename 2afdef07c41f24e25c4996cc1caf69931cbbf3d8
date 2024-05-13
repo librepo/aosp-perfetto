@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c13d8d_e88f955d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-13T10:43:41Z",
+      "side": 1,
+      "message": "We expose a merged proto in the perfetto repo that other can copy-paste and reuse. \nCan\u0027t vendor depend on it?\nThe problem with this dependency is that every single field in the proto becomes an API. so if somebody renames a field  (Which is an ABI compatible change) or updates a field from bool-\u003eint/enum (which is also ABI compatible) ends up breaking vendor.\nThe whole set of perfetto protos is too much of a surface. I don\u0027t want vendors starting depending on random internal details of the trace proto, because that blocks our project whenever we want ot update things.\n\nThe dependency here should be at the binary level (which is what protobuf is for) not at the source level.",
+      "revId": "2afdef07c41f24e25c4996cc1caf69931cbbf3d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
