@@ -34,6 +34,24 @@
       "parentUuid": "9139497f_53f31775",
       "revId": "b4d39f24b07e54729010309aa5b512a0f820f483",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21f083ab_6720d278",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-05-13T18:36:20Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right, there\u0027s no need to create another CounterTrack, if we just store the info at runtime. Great, thanks!\n\nI have a couple of concerns about this approach:\n\n1. Keeping the unserialized proto message in the gen format is going to be more expensive in terms of memory and in terms of serialization speed. It\u0027s hard to quantify the overhead because serialization happens only the first time you emit a track from each thread, but I\u0027m still not sure we should pay the cost.\n\n2. I\u0027m not a fan of plumbing `filter_dynamic_event_names` everywhere in the SDK. I feel it adds complexity and probably runtime overhead for users that do not need that switch. Since we already filter at the proto level, I think reusing that makes more sense.\n\nAre there other options?\n\n@eseckler@google.com",
+      "parentUuid": "36d17a83_577c5ede",
+      "revId": "b4d39f24b07e54729010309aa5b512a0f820f483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
