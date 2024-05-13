@@ -408,7 +408,8 @@ void ProfileModule::ParseProfilePacket(
         src_allocation.heap_name =
             context_->storage->InternString(entry.heap_name());
       } else {
-        src_allocation.heap_name = context_->storage->InternString("malloc");
+        src_allocation.heap_name =
+            context_->storage->InternString("libc.malloc");
       }
       src_allocation.timestamp = timestamp;
       src_allocation.callstack_id = sample.callstack_id();
