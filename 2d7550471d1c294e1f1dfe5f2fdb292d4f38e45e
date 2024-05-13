@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22d96ce0_e2d8d89b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407716
+      },
+      "writtenOn": "2024-05-13T20:43:54Z",
+      "side": 1,
+      "message": "Hey Lalit,\n\nI found some places where we can reduce some code duplication before I add TP support for input events. PTAL, thanks!",
+      "revId": "2d7550471d1c294e1f1dfe5f2fdb292d4f38e45e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
