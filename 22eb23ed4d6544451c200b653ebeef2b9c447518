@@ -117,6 +117,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c383e112_04e1396d",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-13T21:51:08Z",
+      "side": 1,
+      "message": "As below: these need to be std::unique_ptr",
+      "range": {
+        "startLine": 56,
+        "startChar": 17,
+        "endLine": 58,
+        "endChar": 26
+      },
+      "revId": "22eb23ed4d6544451c200b653ebeef2b9c447518",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c8b669b_6a1ee6de",
         "filename": "src/trace_processor/containers/interval_tree.h",
         "patchSetId": 4
@@ -133,6 +156,29 @@
         "startChar": 5,
         "endLine": 127,
         "endChar": 5
+      },
+      "revId": "22eb23ed4d6544451c200b653ebeef2b9c447518",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00e01546_b46c9f72",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-13T21:51:08Z",
+      "side": 1,
+      "message": "This needs to be std::unique_ptr, right now you are leaking memory like crazy.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 29
       },
       "revId": "22eb23ed4d6544451c200b653ebeef2b9c447518",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
