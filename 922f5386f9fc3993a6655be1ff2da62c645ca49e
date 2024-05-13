@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0deee46a_9f84269f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1943171
+      },
+      "writtenOn": "2024-05-13T16:41:51Z",
+      "side": 1,
+      "message": "We had a fix/hack that made it build on Chromium bots: aosp/3084149. I presume it\u0027s no longer needed.",
+      "revId": "922f5386f9fc3993a6655be1ff2da62c645ca49e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
