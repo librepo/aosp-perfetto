@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f0e5e57_7e4fa38f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-13T21:50:10Z",
+      "side": 1,
+      "message": "Nice stuff. Overall looks good but a few comments.",
+      "revId": "22eb23ed4d6544451c200b653ebeef2b9c447518",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a892c086_a914619c",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-13T21:50:10Z",
+      "side": 1,
+      "message": "This needs a comment similar to my forest index.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 20
+      },
+      "revId": "22eb23ed4d6544451c200b653ebeef2b9c447518",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82845a61_8cc59fe0",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-13T21:50:10Z",
+      "side": 1,
+      "message": "Do we actually need to do this? Why not just return the interval directly and then we can do this operation in SQL?",
+      "range": {
+        "startLine": 30,
+        "startChar": 16,
+        "endLine": 38,
+        "endChar": 5
+      },
+      "revId": "22eb23ed4d6544451c200b653ebeef2b9c447518",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a518ef8c_be77e286",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-13T21:50:10Z",
+      "side": 1,
+      "message": "It would be more efficient to pass in a vector\u003cInterval\u003e that you can reuse which would save some cycles on malloc/free when this is called many many times in a loop.",
+      "range": {
+        "startLine": 46,
+        "startChar": 70,
+        "endLine": 51,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ba302ac4_af5ff717",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/containers/interval_tree.h",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "  void FindOverlaps(Interval interval, std::vector\u003cInterval\u003e\u0026 overlaps) const {\n"
+            },
+            {
+              "path": "src/trace_processor/containers/interval_tree.h",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "22eb23ed4d6544451c200b653ebeef2b9c447518",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c8b669b_6a1ee6de",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-13T21:50:10Z",
+      "side": 1,
+      "message": "These are all exclusive conditions no?",
+      "range": {
+        "startLine": 112,
+        "startChar": 5,
+        "endLine": 127,
+        "endChar": 5
+      },
+      "revId": "22eb23ed4d6544451c200b653ebeef2b9c447518",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e53a51b_b5e944d4",
+        "filename": "src/trace_processor/containers/interval_tree_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-13T21:50:10Z",
+      "side": 1,
+      "message": "I\u0027d like a few more tests here. Can we take some examples from blogs/literature and code those up?",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 99,
+        "endChar": 0
+      },
+      "revId": "22eb23ed4d6544451c200b653ebeef2b9c447518",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
