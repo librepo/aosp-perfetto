@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca586637_a1c1f90b",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-05-13T20:37:03Z",
+      "side": 1,
+      "message": "We need more of a comment here 😊 e.g. that this field is/should only set by the SDK when perfetto::StaticString is provided, while |name| in TrackDescriptor is set otherwise, or similar.\n\nCould even consider putting this into a one_of with the other name field in the TrackDescriptor, I guess? (Yes, we currently only support it on the counter track, but .. is that the only place where a static name would make sense conceptually?)",
+      "revId": "c1384e5e512408c94821babad35661c936d632b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee194333_ca5ec16e",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-05-13T20:37:03Z",
+      "side": 1,
+      "message": "should we check name_id.is_null() first, too?",
+      "fixSuggestions": [
+        {
+          "fixId": "dd3e64a7_194b7b10",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+              "range": {
+                "startLine": 151,
+                "startChar": 0,
+                "endLine": 152,
+                "endChar": 0
+              },
+              "replacement": "    if (name_id.is_null() \u0026\u0026 counter.has_static_name())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c1384e5e512408c94821babad35661c936d632b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
