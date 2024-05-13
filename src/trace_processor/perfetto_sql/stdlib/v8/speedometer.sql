@@ -1,0 +1,122 @@
+
+-- Augmented slices for Speedometer measurements.
+-- These are the intervals of time Speedometer uses to compute the final score.
+-- There are two intervals that are measured for every test: sync and async
+-- sync is the time between the start and sync-end marks, async is the time
+-- between the sync-end and async-end marks.
+-- Same as chrome_speedometer_measure but for Speedometer 3
+-- TODO(carlscab): Merge the two.
+CREATE PERFETTO TABLE v8_speedometer_3_measure(
+  -- Slice id
+  slice_id INT,
+  -- Start timestamp of the measure slice
+  ts INT,
+  -- Duration of the measure slice
+  dur INT,
+  -- Suite name
+  suite_name STRING,
+  -- Test name
+  test_name STRING,
+  -- Type of the measure (sync or async)
+  measure_type STRING,
+  -- Speedometer iteration the slice belongs to.
+  iteration INT)
+AS
+WITH
+  test(suite_name, test_name) AS (
+    VALUES('TodoMVC-JavaScript-ES5', 'Adding100Items'),
+    ('TodoMVC-JavaScript-ES5', 'CompletingAllItems'),
+    ('TodoMVC-JavaScript-ES5', 'DeletingAllItems'),
+    ('TodoMVC-JavaScript-ES6-Webpack-Complex-DOM', 'Adding100Items'),
+    ('TodoMVC-JavaScript-ES6-Webpack-Complex-DOM', 'CompletingAllItems'),
+    ('TodoMVC-JavaScript-ES6-Webpack-Complex-DOM', 'DeletingAllItems'),
+    ('TodoMVC-WebComponents', 'Adding100Items'),
+    ('TodoMVC-WebComponents', 'CompletingAllItems'),
+    ('TodoMVC-WebComponents', 'DeletingAllItems'),
+    ('TodoMVC-React-Complex-DOM', 'Adding100Items'),
+    ('TodoMVC-React-Complex-DOM', 'CompletingAllItems'),
+    ('TodoMVC-React-Complex-DOM', 'DeletingAllItems'),
+    ('TodoMVC-React-Redux', 'Adding100Items'),
+    ('TodoMVC-React-Redux', 'CompletingAllItems'),
+    ('TodoMVC-React-Redux', 'DeletingAllItems'),
+    ('TodoMVC-Backbone', 'Adding100Items'),
+    ('TodoMVC-Backbone', 'CompletingAllItems'),
+    ('TodoMVC-Backbone', 'DeletingAllItems'),
+    ('TodoMVC-Angular-Complex-DOM', 'Adding100Items'),
+    ('TodoMVC-Angular-Complex-DOM', 'CompletingAllItems'),
+    ('TodoMVC-Angular-Complex-DOM', 'DeletingAllItems'),
+    ('TodoMVC-Vue', 'Adding100Items'),
+    ('TodoMVC-Vue', 'CompletingAllItems'),
+    ('TodoMVC-Vue', 'DeletingAllItems'),
+    ('TodoMVC-jQuery', 'Adding100Items'),
+    ('TodoMVC-jQuery', 'CompletingAllItems'),
+    ('TodoMVC-jQuery', 'DeletingAllItems'),
+    ('TodoMVC-Preact-Complex-DOM', 'Adding100Items'),
+    ('TodoMVC-Preact-Complex-DOM', 'CompletingAllItems'),
+    ('TodoMVC-Preact-Complex-DOM', 'DeletingAllItems'),
+    ('TodoMVC-Svelte-Complex-DOM', 'Adding100Items'),
+    ('TodoMVC-Svelte-Complex-DOM', 'CompletingAllItems'),
+    ('TodoMVC-Svelte-Complex-DOM', 'DeletingAllItems'),
+    ('TodoMVC-Lit-Complex-DOM', 'Adding100Items'),
+    ('TodoMVC-Lit-Complex-DOM', 'CompletingAllItems'),
+    ('TodoMVC-Lit-Complex-DOM', 'DeletingAllItems'),
+    ('NewsSite-Next', 'NavigateToUS'),
+    ('NewsSite-Next', 'NavigateToWorld'),
+    ('NewsSite-Next', 'NavigateToPolitics'),
+    ('NewsSite-Nuxt', 'NavigateToUS'),
+    ('NewsSite-Nuxt', 'NavigateToWorld'),
+    ('NewsSite-Nuxt', 'NavigateToPolitics'),
+    ('Editor-CodeMirror', 'Long'),
+    ('Editor-CodeMirror', 'Highlight'),
+    ('Editor-TipTap', 'Long'),
+    ('Editor-TipTap', 'Highlight'),
+    ('Charts-observable-plot', 'Stacked by 6'),
+    ('Charts-observable-plot', 'Stacked by 20'),
+    ('Charts-observable-plot', 'Dotted'),
+    ('Charts-chartjs', 'Draw scatter'),
+    ('Charts-chartjs', 'Show tooltip'),
+    ('Charts-chartjs', 'Draw opaque scatter'),
+    ('React-Stockcharts-SVG', 'Render'),
+    ('React-Stockcharts-SVG', 'PanTheChart'),
+    ('React-Stockcharts-SVG', 'ZoomTheChart'),
+    ('Perf-Dashboard', 'Render'),
+    ('Perf-Dashboard', 'SelectingPoints'),
+    ('Perf-Dashboard', 'SelectingRange')
+  ),
+  measure_type(measure_type) AS (
+    VALUES('sync'),
+    ('async')
+  ),
+  iteration AS (
+    SELECT
+      id AS slice_id,
+      ts,
+      dur,
+      substr(name, 1 + length('iteration-')) AS iteration
+    FROM
+      slice AS s
+    WHERE
+      s.category = 'blink.user_timing'
+      AND name GLOB 'iteration-*'
+      AND iteration = CAST(iteration AS INTEGER)
+  ),
+  measure AS (
+    SELECT
+      s.id AS slice_id,
+      s.ts,
+      s.dur,
+      suite_name,
+      test_name,
+      measure_type
+    FROM
+      slice s,
+      test,
+      measure_type
+    WHERE
+      s.category = 'blink.user_timing'
+      AND s.name = suite_name || '.' || test_name || '-' || measure_type
+  )
+SELECT m.*, iteration
+FROM measure AS m, iteration AS i
+ON (m.ts >= i.ts AND m.ts < i.ts + i.dur)
+ORDER BY ts ASC;
