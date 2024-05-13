@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae1c9edd_1ba1d437",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 24
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-13T10:21:07Z",
+      "side": 1,
+      "message": "If that\u0027s the case it should be changed.",
+      "parentUuid": "6c5cde98_8ca0eefe",
+      "range": {
+        "startLine": 302,
+        "startChar": 6,
+        "endLine": 302,
+        "endChar": 20
+      },
+      "revId": "e652abb9287b44b5472733ff3c66aad85306db1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ddc4865d_c9c6a1df",
         "filename": "protos/perfetto/metrics/android/startup_metric.proto",
         "patchSetId": 24
@@ -137,6 +161,30 @@
       "side": 1,
       "message": "My interpretation: When `higher_expected` is true, an app startup is considered performant (good) if `actual_value` is higher than `expected_value`.\n\nDo you have any suggestions on the field\u0027s naming or the comment\u0027s wording?",
       "parentUuid": "ddc4865d_c9c6a1df",
+      "range": {
+        "startLine": 310,
+        "startChar": 18,
+        "endLine": 310,
+        "endChar": 33
+      },
+      "revId": "e652abb9287b44b5472733ff3c66aad85306db1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e616abb_b500fd2d",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 24
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-13T10:21:07Z",
+      "side": 1,
+      "message": "If that\u0027s true I think it\u0027s a good name, I would maybe explicitly state how it works for non (usually) numeric values (like bool)",
+      "parentUuid": "a71fb7ce_457db02e",
       "range": {
         "startLine": 310,
         "startChar": 18,
