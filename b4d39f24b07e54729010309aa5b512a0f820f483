@@ -52,6 +52,24 @@
       "parentUuid": "36d17a83_577c5ede",
       "revId": "b4d39f24b07e54729010309aa5b512a0f820f483",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ee78bdf_5b21d38e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-05-13T19:34:20Z",
+      "side": 1,
+      "message": "I implemented the solution with a new proto field in CounterDescriptor at the latest patch.",
+      "parentUuid": "21f083ab_6720d278",
+      "revId": "b4d39f24b07e54729010309aa5b512a0f820f483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
