@@ -16,6 +16,24 @@
       "message": "We expose a merged proto in the perfetto repo that other can copy-paste and reuse. \nCan\u0027t vendor depend on it?\nThe problem with this dependency is that every single field in the proto becomes an API. so if somebody renames a field  (Which is an ABI compatible change) or updates a field from bool-\u003eint/enum (which is also ABI compatible) ends up breaking vendor.\nThe whole set of perfetto protos is too much of a surface. I don\u0027t want vendors starting depending on random internal details of the trace proto, because that blocks our project whenever we want ot update things.\n\nThe dependency here should be at the binary level (which is what protobuf is for) not at the source level.",
       "revId": "2afdef07c41f24e25c4996cc1caf69931cbbf3d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd0ebe8d_504aaf8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1812161
+      },
+      "writtenOn": "2024-05-13T10:48:49Z",
+      "side": 1,
+      "message": "Thanks Primiano, that makes sense.\n\nI assume you are referring to https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/protos/perfetto/trace/perfetto_trace.proto?\n\nI will try to use that instead, thanks!",
+      "parentUuid": "09c13d8d_e88f955d",
+      "revId": "2afdef07c41f24e25c4996cc1caf69931cbbf3d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
