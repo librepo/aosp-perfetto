@@ -194,6 +194,8 @@ bool CppObjGenerator::Generate(const google::protobuf::FileDescriptor* file,
     imports_to_visit.pop_back();
     imports_visited.insert(cur);
     std::string base_name = StripSuffix(cur->name(), ".proto");
+    if (base_name == "google/protobuf/descriptor")
+      continue;
     cc_printer.Print("#include \"$f$.gen.h\"\n", "f", base_name);
     for (int i = 0; i < cur->dependency_count(); i++) {
       const FileDescriptor* dep = cur->dependency(i);
