@@ -39,7 +39,7 @@ void FileBuffer::PushBack(TraceBlobView data) {
   end_offset_ += size;
 }
 
-bool FileBuffer::PopFrontBytesUntil(const size_t target_offset) {
+bool FileBuffer::PopFrontUntil(const size_t target_offset) {
   while (!data_.empty()) {
     Entry& entry = data_.front();
     if (target_offset <= entry.file_offset) {
