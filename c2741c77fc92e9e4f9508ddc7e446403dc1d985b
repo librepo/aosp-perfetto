@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a35d82_ec6a682a",
+        "filename": "src/trace_processor/importers/ftrace/thermal_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-13T10:37:36Z",
+      "side": 1,
+      "message": "Trace processor is a library so you should not be ELOG-ing. Please add an error stat and increment that here instead.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 61
+      },
+      "revId": "c2741c77fc92e9e4f9508ddc7e446403dc1d985b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8b296a4_920f02dc",
+        "filename": "src/trace_processor/importers/ftrace/thermal_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-13T10:37:36Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 61
+      },
+      "revId": "c2741c77fc92e9e4f9508ddc7e446403dc1d985b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
