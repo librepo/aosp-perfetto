@@ -16,6 +16,24 @@
       "message": "We had a fix/hack that made it build on Chromium bots: aosp/3084149. I presume it\u0027s no longer needed.",
       "revId": "922f5386f9fc3993a6655be1ff2da62c645ca49e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfad4a05_f841902f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-05-13T18:06:17Z",
+      "side": 1,
+      "message": "Yes, this should be enough to fix the chromium build.\n\nEven without the chromium breakage, this makes on its own. If the chromium build is still broken, we should submit both.\n\nThanks!",
+      "parentUuid": "0deee46a_9f84269f",
+      "revId": "922f5386f9fc3993a6655be1ff2da62c645ca49e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
