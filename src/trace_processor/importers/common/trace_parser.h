@@ -22,6 +22,9 @@
 
 namespace perfetto {
 namespace trace_processor {
+namespace perf_importer {
+struct Record;
+}
 
 class PacketSequenceStateGeneration;
 class TraceBlobView;
@@ -59,7 +62,7 @@ class FuchsiaRecordParser {
 class PerfRecordParser {
  public:
   virtual ~PerfRecordParser();
-  virtual void ParsePerfRecord(int64_t, TraceBlobView) = 0;
+  virtual void ParsePerfRecord(int64_t, perf_importer::Record) = 0;
 };
 
 }  // namespace trace_processor
