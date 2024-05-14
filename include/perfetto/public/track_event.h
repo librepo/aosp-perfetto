@@ -236,6 +236,37 @@ static inline void PerfettoTeRegisteredTrackUnregister(
   track->impl.descriptor_size = 0;
 }
 
+// A registered persistent counter.
+struct PerfettoTePersistentCounter {
+  struct PerfettoTePersistentCounterImpl* impl;
+};
+
+static inline void PerfettoTePersistentCounterRegister(
+    struct PerfettoTePersistentCounter* counter,
+    struct PerfettoTeCategory* cat,
+    struct PerfettoTeRegisteredTrack* track) {
+  counter->impl =
+      PerfettoTePersistentCounterImplCreate(cat->impl, &track->impl);
+}
+
+static inline void PerfettoTePersistentCounterSetInt(
+    struct PerfettoTePersistentCounter* counter,
+    int64_t value) {
+  PerfettoTePersistentCounterImplSetInt(counter->impl, value);
+}
+
+static inline void PerfettoTePersistentCounterSetDouble(
+    struct PerfettoTePersistentCounter* counter,
+    double value) {
+  PerfettoTePersistentCounterImplSetDouble(counter->impl, value);
+}
+
+static inline void PerfettoTePersistentCounterUnregister(
+    struct PerfettoTePersistentCounter* counter) {
+  PerfettoTePersistentCounterImplDestroy(counter->impl);
+  counter->impl = PERFETTO_NULL;
+}
+
 // Identifies a flow: a link between two events.
 struct PerfettoTeFlow {
   uint64_t id;

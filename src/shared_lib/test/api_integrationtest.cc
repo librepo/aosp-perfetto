@@ -1521,4 +1521,147 @@ TEST_F(SharedLibTrackEventTest, TrackEventHlRegisteredCounter) {
                           ElementsAre(VarIntField(kExpectedUuid))))))))));
 }
 
+// Parses all the COUNTER values found in the trace `data` into `*values`.
+void ParseCounters(const std::vector<uint8_t>& data,
+                   std::vector<std::variant<uint64_t, double>>* values) {
+  values->clear();
+  for (struct PerfettoPbDecoderField trace_field : FieldView(data)) {
+    ASSERT_THAT(trace_field, PbField(perfetto_protos_Trace_packet_field_number,
+                                     MsgField(_)));
+    IdFieldView track_event(
+        trace_field, perfetto_protos_TracePacket_track_event_field_number);
+    if (track_event.size() == 0) {
+      continue;
+    }
+    ASSERT_EQ(track_event.size(), 1u);
+    ASSERT_THAT(track_event.front(), MsgField(_));
+
+    IdFieldView type(track_event.front(),
+                     perfetto_protos_TrackEvent_type_field_number);
+    if (type.size() == 0) {
+      continue;
+    }
+    ASSERT_EQ(type.size(), 1u);
+    if (type.front().value.integer64 != PERFETTO_TE_TYPE_COUNTER) {
+      continue;
+    }
+
+    IdFieldView int_value(
+        track_event.front(),
+        perfetto_protos_TrackEvent_counter_value_field_number);
+    IdFieldView double_value(
+        track_event.front(),
+        perfetto_protos_TrackEvent_double_counter_value_field_number);
+    if (int_value.size() == 0 && double_value.size() == 1) {
+      values->push_back(double_value.front().value.double_val);
+    } else if (int_value.size() == 1 && double_value.size() == 0) {
+      values->push_back(int_value.front().value.integer64);
+    } else {
+      FAIL();
+    }
+  }
+}
+
+TEST_F(SharedLibTrackEventTest, TrackEventPersistentCounterRegisterUnregister) {
+  PerfettoTeRegisteredTrack my_counter_track1;
+  PerfettoTeCounterTrackRegister(&my_counter_track1, "MyCounter1",
+                                 PerfettoTeProcessTrackUuid());
+  PerfettoTePersistentCounter my_persistent_counter1;
+  PerfettoTePersistentCounterRegister(&my_persistent_counter1, &cat1,
+                                      &my_counter_track1);
+  PerfettoTeRegisteredTrackUnregister(&my_counter_track1);
+  PerfettoTePersistentCounterSetInt(&my_persistent_counter1, 42);
+
+  PerfettoTeRegisteredTrack my_counter_track2;
+  PerfettoTeCounterTrackRegister(&my_counter_track2, "MyCounter2",
+                                 PerfettoTeProcessTrackUuid());
+  PerfettoTePersistentCounter my_persistent_counter2;
+  PerfettoTePersistentCounterRegister(&my_persistent_counter2, &cat1,
+                                      &my_counter_track2);
+  PerfettoTeRegisteredTrackUnregister(&my_counter_track2);
+  PerfettoTePersistentCounterSetInt(&my_persistent_counter2, 43);
+
+  PerfettoTePersistentCounterUnregister(&my_persistent_counter1);
+
+  TracingSession tracing_session = TracingSession::Builder()
+                                       .set_data_source_name("track_event")
+                                       .add_enabled_category("*")
+                                       .Build();
+
+  tracing_session.StopBlocking();
+  {
+    std::vector<uint8_t> data = tracing_session.ReadBlocking();
+    std::vector<std::variant<uint64_t, double>> values;
+
+    ParseCounters(data, &values);
+
+    std::vector<std::variant<uint64_t, double>> expected;
+    expected.push_back(UINT64_C(43));
+    EXPECT_THAT(values,
+                testing::ElementsAreArray(expected.data(), expected.size()));
+  }
+
+  PerfettoTePersistentCounterUnregister(&my_persistent_counter2);
+}
+
+TEST_F(SharedLibTrackEventTest, TrackEventPersistentCounter) {
+  PerfettoTeRegisteredTrack my_counter_track;
+  PerfettoTeCounterTrackRegister(&my_counter_track, "MyCounter",
+                                 PerfettoTeProcessTrackUuid());
+
+  PerfettoTePersistentCounter my_persistent_counter;
+
+  PerfettoTePersistentCounterRegister(&my_persistent_counter, &cat1,
+                                      &my_counter_track);
+
+  PerfettoTeRegisteredTrackUnregister(&my_counter_track);
+
+  PerfettoTePersistentCounterSetInt(&my_persistent_counter, 42);
+
+  TracingSession tracing_session = TracingSession::Builder()
+                                       .set_data_source_name("track_event")
+                                       .add_enabled_category("*")
+                                       .Build();
+
+  PerfettoTePersistentCounterSetDouble(&my_persistent_counter, 3.14);
+
+  TracingSession tracing_session2 = TracingSession::Builder()
+                                        .set_data_source_name("track_event")
+                                        .add_enabled_category("*")
+                                        .Build();
+
+  PerfettoTePersistentCounterSetInt(&my_persistent_counter, 43);
+
+  PerfettoTePersistentCounterUnregister(&my_persistent_counter);
+
+  tracing_session.StopBlocking();
+  {
+    std::vector<uint8_t> data = tracing_session.ReadBlocking();
+    std::vector<std::variant<uint64_t, double>> values;
+
+    ParseCounters(data, &values);
+
+    std::vector<std::variant<uint64_t, double>> expected;
+    expected.push_back(UINT64_C(42));
+    expected.push_back(3.14);
+    expected.push_back(UINT64_C(43));
+    EXPECT_THAT(values,
+                testing::ElementsAreArray(expected.data(), expected.size()));
+  }
+
+  tracing_session2.StopBlocking();
+  {
+    std::vector<uint8_t> data = tracing_session2.ReadBlocking();
+    std::vector<std::variant<uint64_t, double>> values;
+
+    ParseCounters(data, &values);
+
+    std::vector<std::variant<uint64_t, double>> expected;
+    expected.push_back(3.14);
+    expected.push_back(UINT64_C(43));
+    EXPECT_THAT(values,
+                testing::ElementsAreArray(expected.data(), expected.size()));
+  }
+}
+
 }  // namespace

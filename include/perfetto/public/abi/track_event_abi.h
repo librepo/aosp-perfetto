@@ -103,6 +103,27 @@ PerfettoTeCategoryImplGetIid(struct PerfettoTeCategoryImpl* cat);
 PERFETTO_SDK_EXPORT void PerfettoTeCategoryImplDestroy(
     struct PerfettoTeCategoryImpl*);
 
+// Opaque pointer to a persistent counter.
+struct PerfettoTePersistentCounterImpl;
+
+// Forward declaration.
+struct PerfettoTeRegisteredTrackImpl;
+
+PERFETTO_SDK_EXPORT struct PerfettoTePersistentCounterImpl*
+PerfettoTePersistentCounterImplCreate(struct PerfettoTeCategoryImpl*,
+                                      struct PerfettoTeRegisteredTrackImpl*);
+
+PERFETTO_SDK_EXPORT void PerfettoTePersistentCounterImplSetInt(
+    struct PerfettoTePersistentCounterImpl*,
+    int64_t value);
+
+PERFETTO_SDK_EXPORT void PerfettoTePersistentCounterImplSetDouble(
+    struct PerfettoTePersistentCounterImpl*,
+    double value);
+
+PERFETTO_SDK_EXPORT void PerfettoTePersistentCounterImplDestroy(
+    struct PerfettoTePersistentCounterImpl*);
+
 enum PerfettoTeTimestampType {
   PERFETTO_TE_TIMESTAMP_TYPE_MONOTONIC = 3,
   PERFETTO_TE_TIMESTAMP_TYPE_BOOT = 6,

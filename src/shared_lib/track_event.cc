@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "perfetto/public/abi/data_source_abi.h"
 #include "perfetto/public/abi/track_event_abi.h"
 #include "perfetto/public/abi/track_event_hl_abi.h"
 #include "perfetto/public/abi/track_event_ll_abi.h"
@@ -21,6 +22,7 @@
 #include <algorithm>
 #include <atomic>
 #include <limits>
+#include <list>
 #include <mutex>
 #include <optional>
 
@@ -53,6 +55,11 @@
 #include "src/shared_lib/intern_map.h"
 #include "src/shared_lib/reset_for_testing.h"
 
+namespace {
+void EmitPersistentCountersOnInstance(PerfettoTeCategoryImpl* cat,
+                                      uint32_t instance_index);
+}  // namespace
+
 struct PerfettoTeCategoryImpl* perfetto_te_any_categories;
 
 PERFETTO_ATOMIC(bool) * perfetto_te_any_categories_enabled;
@@ -64,8 +71,26 @@ struct PerfettoTeCategoryImpl {
   std::atomic<uint8_t> instances{0};
   PerfettoTeCategoryDescriptor* desc = nullptr;
   uint64_t cat_iid = 0;
+  std::list<PerfettoTePersistentCounterImpl> persistent_counters;
   PerfettoTeCategoryImplCallback cb = nullptr;
   void* cb_user_arg = nullptr;
+};
+
+struct PerfettoTePersistentCounterImpl {
+  struct PerfettoTeRegisteredTrackImpl track;
+
+  enum class Type {
+    kInt = 0,
+    kDouble,
+  };
+  Type type;
+  union {
+    int64_t int_value;
+    double double_value;
+  };
+
+  struct PerfettoTeCategoryImpl* cat;
+  std::list<PerfettoTePersistentCounterImpl>::iterator it;
 };
 
 enum class MatchType { kExact, kPattern };
@@ -161,6 +186,7 @@ static void EnableRegisteredCategory(PerfettoTeCategoryImpl* cat,
   if (global_state_changed) {
     cat->flag.store(true, std::memory_order_relaxed);
   }
+
   if (cat->cb) {
     cat->cb(cat, instance_index, /*created=*/true, global_state_changed,
             cat->cb_user_arg);
@@ -302,6 +328,17 @@ class TrackEvent
     GlobalState::Instance().CategorySetCallback(cat, cb, user_arg);
   }
 
+  static PerfettoTePersistentCounterImpl* CreatePersistentCounter(
+      PerfettoTeCategoryImpl* cat,
+      const PerfettoTeRegisteredTrackImpl& track) {
+    return GlobalState::Instance().CreatePersistentCounter(cat, track);
+  }
+
+  static void DeletePersistentCounter(
+      struct PerfettoTePersistentCounterImpl* counter) {
+    return GlobalState::Instance().DeletePersistentCounter(counter);
+  }
+
   static internal::DataSourceType* GetType();
 
   static internal::DataSourceThreadLocalState** GetTlsState();
@@ -320,6 +357,7 @@ class TrackEvent
       for (PerfettoTeCategoryImpl* cat : categories_) {
         if (IsRegisteredCategoryEnabled(*cat, config)) {
           EnableRegisteredCategory(cat, instance_id);
+          EmitPersistentCountersOnInstance(cat, instance_id);
         }
       }
     }
@@ -387,6 +425,36 @@ class TrackEvent
       }
       dsd.set_track_event_descriptor_raw(ted.SerializeAsString());
       return dsd;
+    }
+
+    PerfettoTePersistentCounterImpl* CreatePersistentCounter(
+        PerfettoTeCategoryImpl* cat,
+        const PerfettoTeRegisteredTrackImpl& track) {
+      std::lock_guard<std::mutex> lock(mu_);
+      cat->persistent_counters.push_front(PerfettoTePersistentCounterImpl());
+      PerfettoTePersistentCounterImpl* counter =
+          &cat->persistent_counters.front();
+      counter->cat = cat;
+      counter->it = cat->persistent_counters.begin();
+      counter->type = PerfettoTePersistentCounterImpl::Type::kInt;
+      counter->int_value = 0;
+
+      counter->track.uuid = track.uuid;
+      counter->track.descriptor_size = track.descriptor_size;
+      counter->track.descriptor =
+          static_cast<char*>(malloc(counter->track.descriptor_size));
+      memcpy(counter->track.descriptor, track.descriptor,
+             track.descriptor_size);
+      return counter;
+    }
+
+    void DeletePersistentCounter(
+        struct PerfettoTePersistentCounterImpl* counter) {
+      std::lock_guard<std::mutex> lock(mu_);
+      auto it = counter->it;
+      auto* cat = counter->cat;
+      free(counter->track.descriptor);
+      cat->persistent_counters.erase(it);
     }
 
    private:
@@ -780,6 +848,150 @@ void WriteTrackEvent(perfetto::shlib::TrackEventIncrementalState* incr,
   }
 }
 
+void EmitPersistentCounterPackets(
+    const PerfettoTePersistentCounterImpl& c,
+    const perfetto::internal::DataSourceType::InstancesIterator& ii,
+    perfetto::TraceTimestamp ts,
+    const perfetto::shlib::TrackEventTlsState& track_event_tls,
+    perfetto::shlib::TrackEventIncrementalState* incr_state) {
+  perfetto::TraceWriterBase* trace_writer = ii.instance->trace_writer.get();
+  uint64_t track_uuid = c.track.uuid;
+
+  if (incr_state->seen_track_uuids.insert(track_uuid).second) {
+    auto packet = trace_writer->NewTracePacket();
+    auto* track_descriptor = packet->set_track_descriptor();
+    track_descriptor->AppendRawProtoBytes(c.track.descriptor,
+                                          c.track.descriptor_size);
+  }
+
+  {
+    auto packet = NewTracePacketInternal(
+        trace_writer, incr_state, track_event_tls, ts,
+        perfetto::protos::pbzero::TracePacket::SEQ_NEEDS_INCREMENTAL_STATE);
+    auto* track_event = packet->set_track_event();
+
+    track_event->set_type(perfetto::protos::pbzero::TrackEvent::TYPE_COUNTER);
+
+    track_event->set_track_uuid(track_uuid);
+
+    switch (c.type) {
+      case PerfettoTePersistentCounterImpl::Type::kInt:
+        track_event->set_counter_value(c.int_value);
+        break;
+      case PerfettoTePersistentCounterImpl::Type::kDouble:
+        track_event->set_double_counter_value(c.double_value);
+        break;
+    }
+    track_event->Finalize();
+
+    if (!incr_state->serialized_interned_data.empty()) {
+      auto ranges = incr_state->serialized_interned_data.GetRanges();
+      packet->AppendScatteredBytes(
+          perfetto::protos::pbzero::TracePacket::kInternedDataFieldNumber,
+          ranges.data(), ranges.size());
+      incr_state->serialized_interned_data.Reset();
+    }
+  }
+}
+
+// Emits all the persistent counters registered with `cat` on the track event
+// data source instance `instance_index`.
+void EmitPersistentCountersOnInstance(PerfettoTeCategoryImpl* cat,
+                                      uint32_t instance_index) {
+  uint32_t cached_instances =
+      perfetto::shlib::TracePointTraits::GetActiveInstances({cat})->load(
+          std::memory_order_relaxed);
+  if (!cached_instances) {
+    return;
+  }
+
+  perfetto::internal::DataSourceType* ds =
+      perfetto::shlib::TrackEvent::GetType();
+
+  perfetto::internal::DataSourceThreadLocalState*& tls_state =
+      *perfetto::shlib::TrackEvent::GetTlsState();
+
+  if (!ds->TracePrologue<perfetto::shlib::TrackEventDataSourceTraits,
+                         perfetto::shlib::TracePointTraits>(
+          &tls_state, &cached_instances, {cat})) {
+    return;
+  }
+
+  for (perfetto::internal::DataSourceType::InstancesIterator ii =
+           ds->BeginIteration<perfetto::shlib::TracePointTraits>(
+               cached_instances, tls_state, {cat});
+       ii.instance;
+       ds->NextIteration</*Traits=*/perfetto::shlib::TracePointTraits>(
+           &ii, tls_state, {cat})) {
+    // Only emit on instance `instance_index`
+    if (ii.i != instance_index) {
+      continue;
+    }
+
+    perfetto::TraceTimestamp ts = TrackEventInternal::GetTraceTime();
+
+    const auto& track_event_tls =
+        *static_cast<perfetto::shlib::TrackEventTlsState*>(
+            ii.instance->data_source_custom_tls.get());
+
+    auto* incr_state =
+        static_cast<perfetto::shlib::TrackEventIncrementalState*>(
+            ds->GetIncrementalState(ii.instance, ii.i));
+    ResetIncrementalStateIfRequired(ii.instance->trace_writer.get(), incr_state,
+                                    track_event_tls, ts);
+
+    for (const PerfettoTePersistentCounterImpl& c : cat->persistent_counters) {
+      EmitPersistentCounterPackets(c, ii, ts, track_event_tls, incr_state);
+    }
+  }
+  ds->TraceEpilogue(tls_state);
+}
+
+// Emits the persistent counter `c` on all track_event data source instances
+// (with the associated category enabled).
+void EmitPersistentCounter(const PerfettoTePersistentCounterImpl& c) {
+  uint32_t cached_instances =
+      perfetto::shlib::TracePointTraits::GetActiveInstances({c.cat})->load(
+          std::memory_order_relaxed);
+  if (!cached_instances) {
+    return;
+  }
+
+  perfetto::internal::DataSourceType* ds =
+      perfetto::shlib::TrackEvent::GetType();
+
+  perfetto::internal::DataSourceThreadLocalState*& tls_state =
+      *perfetto::shlib::TrackEvent::GetTlsState();
+
+  if (!ds->TracePrologue<perfetto::shlib::TrackEventDataSourceTraits,
+                         perfetto::shlib::TracePointTraits>(
+          &tls_state, &cached_instances, {c.cat})) {
+    return;
+  }
+
+  for (perfetto::internal::DataSourceType::InstancesIterator ii =
+           ds->BeginIteration<perfetto::shlib::TracePointTraits>(
+               cached_instances, tls_state, {c.cat});
+       ii.instance;
+       ds->NextIteration</*Traits=*/perfetto::shlib::TracePointTraits>(
+           &ii, tls_state, {c.cat})) {
+    perfetto::TraceTimestamp ts = TrackEventInternal::GetTraceTime();
+
+    const auto& track_event_tls =
+        *static_cast<perfetto::shlib::TrackEventTlsState*>(
+            ii.instance->data_source_custom_tls.get());
+
+    auto* incr_state =
+        static_cast<perfetto::shlib::TrackEventIncrementalState*>(
+            ds->GetIncrementalState(ii.instance, ii.i));
+    ResetIncrementalStateIfRequired(ii.instance->trace_writer.get(), incr_state,
+                                    track_event_tls, ts);
+
+    EmitPersistentCounterPackets(c, ii, ts, track_event_tls, incr_state);
+  }
+  ds->TraceEpilogue(tls_state);
+}
+
 }  // namespace
 
 struct PerfettoTeCategoryImpl* PerfettoTeCategoryImplCreate(
@@ -812,6 +1024,33 @@ uint64_t PerfettoTeCategoryImplGetIid(struct PerfettoTeCategoryImpl* cat) {
 void PerfettoTeCategoryImplDestroy(struct PerfettoTeCategoryImpl* cat) {
   perfetto::shlib::TrackEvent::UnregisterCategory(cat);
   delete cat;
+}
+
+struct PerfettoTePersistentCounterImpl* PerfettoTePersistentCounterImplCreate(
+    struct PerfettoTeCategoryImpl* cat,
+    struct PerfettoTeRegisteredTrackImpl* track) {
+  return perfetto::shlib::TrackEvent::CreatePersistentCounter(cat, *track);
+}
+
+void PerfettoTePersistentCounterImplSetInt(
+    struct PerfettoTePersistentCounterImpl* counter,
+    int64_t value) {
+  counter->int_value = value;
+  counter->type = PerfettoTePersistentCounterImpl::Type::kInt;
+  EmitPersistentCounter(*counter);
+}
+
+PERFETTO_SDK_EXPORT void PerfettoTePersistentCounterImplSetDouble(
+    struct PerfettoTePersistentCounterImpl* counter,
+    double value) {
+  counter->double_value = value;
+  counter->type = PerfettoTePersistentCounterImpl::Type::kDouble;
+  EmitPersistentCounter(*counter);
+}
+
+PERFETTO_SDK_EXPORT void PerfettoTePersistentCounterImplDestroy(
+    struct PerfettoTePersistentCounterImpl* counter) {
+  perfetto::shlib::TrackEvent::DeletePersistentCounter(counter);
 }
 
 void PerfettoTeInit(void) {
