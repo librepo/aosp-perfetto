@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e61b4c7_6bb13d42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1056608
+      },
+      "writtenOn": "2024-05-14T07:09:08Z",
+      "side": 1,
+      "message": "ptal - is the BUILD.extras also needed here? no idea..",
+      "revId": "47835186e1a3eb68dfd2a971bccdab68f7355070",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
