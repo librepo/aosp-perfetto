@@ -16,6 +16,23 @@
       "message": "ptal - is the BUILD.extras also needed here? no idea..",
       "revId": "47835186e1a3eb68dfd2a971bccdab68f7355070",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "357ffd7d_caf8170c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-14T10:22:36Z",
+      "side": 1,
+      "message": "I reverted aosp/3079270 so this should no longer be necessary.",
+      "revId": "47835186e1a3eb68dfd2a971bccdab68f7355070",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
