@@ -198,11 +198,13 @@ void TracingMuxerImpl::ProducerImpl::Initialize(
     }
     task_runner->PostTask([e] { delete e; });
   };
-  std::shared_ptr<ProducerEndpoint> service(endpoint.release(), deleter);
-  // This atomic store is needed because another thread might be concurrently
-  // creating a trace writer using the previous (disconnected) |service_|. See
-  // CreateTraceWriter().
-  std::atomic_store(&service_, std::move(service));
+  {
+    // This mutex is needed because another thread might be concurrently
+    // creating a trace writer using the previous (disconnected) |service_|. See
+    // CreateTraceWriter().
+    std::unique_lock lock(service_ptr_mutex_);
+    service_ = std::shared_ptr<ProducerEndpoint>(endpoint.release(), deleter);
+  }
   // Don't try to use the service here since it may not have connected yet. See
   // OnConnect().
 }
@@ -2253,21 +2255,21 @@ std::unique_ptr<TraceWriterBase> TracingMuxerImpl::CreateTraceWriter(
   }
   ProducerImpl* producer =
       FindProducerBackendById(data_source->backend_id)->producer.get();
-  // Atomically load the current service endpoint. We keep the pointer as a
-  // shared pointer on the stack to guard against it from being concurrently
-  // modified on the thread by ProducerImpl::Initialize() swapping in a
-  // reconnected service on the muxer task runner thread.
+  // Load the current service endpoint. We keep the pointer as a shared pointer
+  // on the stack to guard against it from being concurrently modified on the
+  // thread by ProducerImpl::Initialize() swapping in a reconnected service on
+  // the muxer task runner thread.
   //
   // The endpoint may also be concurrently modified by SweepDeadServices()
   // clearing out old disconnected services. We guard against that by
   // SharedMemoryArbiter keeping track of any outstanding trace writers. After
   // shutdown has started, the trace writer created below will be a null one
   // which will drop any written data. See SharedMemoryArbiter::TryShutdown().
-  //
-  // We use an atomic pointer instead of holding a lock because
-  // CreateTraceWriter posts tasks under the hood.
-  std::shared_ptr<ProducerEndpoint> service =
-      std::atomic_load(&producer->service_);
+  std::shared_ptr<ProducerEndpoint> service;
+  {
+    std::shared_lock lock(producer->service_ptr_mutex_);
+    service = producer->service_;
+  }
 
   // The service may have been disconnected and reconnected concurrently after
   // the data source was enabled, in which case we may not have an arbiter, or
