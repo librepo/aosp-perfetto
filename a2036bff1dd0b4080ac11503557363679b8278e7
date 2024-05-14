@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adb97276_5fc98224",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-05-14T17:45:47Z",
+      "side": 1,
+      "message": "The mutex is contended if two threads call CreateTraceWriter at the same time.",
+      "range": {
+        "startLine": 12,
+        "startChar": 45,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "a2036bff1dd0b4080ac11503557363679b8278e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed6283bf_8904ae5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-05-14T17:45:47Z",
+      "side": 1,
+      "message": "I don\u0027t have a better solution yet, so something like this might be acceptable, but let me think about this for a minute.",
+      "revId": "a2036bff1dd0b4080ac11503557363679b8278e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
