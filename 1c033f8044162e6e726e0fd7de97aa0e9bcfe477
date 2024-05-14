@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e020e11_d15d4264",
+        "filename": "src/trace_processor/tables/android_tables.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-05-14T08:41:23Z",
+      "side": 1,
+      "message": "afraid these tables must have an `__instrinsic_` prefix. You should then add a new module (under stdlib/android/winscope ?) to access them through views.\n\nSee aosp/3064042 as reference\n\n@mayzner@google.com for confirmation",
+      "range": {
+        "startLine": 162,
+        "startChar": 14,
+        "endLine": 162,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2a3ceca0_5450726c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/tables/android_tables.py",
+              "range": {
+                "startLine": 162,
+                "startChar": 0,
+                "endLine": 163,
+                "endChar": 0
+              },
+              "replacement": "    sql_name\u003d\u0027__intrinsic_android_input_event\u0027,\n"
+            },
+            {
+              "path": "src/trace_processor/tables/android_tables.py",
+              "range": {
+                "startLine": 185,
+                "startChar": 0,
+                "endLine": 186,
+                "endChar": 0
+              },
+              "replacement": "    sql_name\u003d\u0027__intrinsic_android_input_event_dispatch\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1c033f8044162e6e726e0fd7de97aa0e9bcfe477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
