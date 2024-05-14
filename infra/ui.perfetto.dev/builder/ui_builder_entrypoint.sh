@@ -38,7 +38,8 @@ git clone $UPSTREAM upstream
 cd upstream/
 
 # infra/ui.perfetto.dev/cloudbuild_release.yaml sets $1 to the branch
-# name.
+# name when triggering from a release branch. Otherwise $1 is "" when triggering
+# from main.
 EXTRA_ARGS=""
 if [[ ! -z $1 ]]; then
   git checkout $1

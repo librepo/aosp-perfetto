@@ -32,7 +32,6 @@ and is taken from the HEAD if the checked out repo.
 To update the container:
 
 ```bash
-cd infra/ui.perfetto.dev/builder
-docker build -t gcr.io/perfetto-ui/perfetto-ui-builder .
-docker push gcr.io/perfetto-ui/perfetto-ui-builder .
+docker build -t gcr.io/perfetto-ui/perfetto-ui-builder infra/ui.perfetto.dev/builder
+docker push gcr.io/perfetto-ui/perfetto-ui-builder
 ```
