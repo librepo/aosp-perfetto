@@ -16,6 +16,23 @@
       "message": "Hello 😊, could you help me take a look at this change?",
       "revId": "59c273b765bc1b55b36cd5eca53134e34ceefb73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aa36e38_8664c486",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-14T23:02:41Z",
+      "side": 1,
+      "message": "Adding Primiano/Daniele to double check my work and to give secondary +2 but from my perspective, LGTM",
+      "revId": "59c273b765bc1b55b36cd5eca53134e34ceefb73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
