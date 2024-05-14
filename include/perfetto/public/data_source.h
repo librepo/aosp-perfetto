@@ -75,6 +75,9 @@ struct PerfettoDsParams {
 
   // How to behave when running out of shared memory buffer space.
   enum PerfettoDsBufferExhaustedPolicy buffer_exhausted_policy;
+
+  // If true, indicates that the data source does nothing upon Flush.
+  bool no_flush;
 };
 
 static inline struct PerfettoDsParams PerfettoDsParamsDefault(void) {
@@ -88,7 +91,8 @@ static inline struct PerfettoDsParams PerfettoDsParamsDefault(void) {
                                  PERFETTO_NULL,
                                  PERFETTO_NULL,
                                  PERFETTO_NULL,
-                                 PERFETTO_DS_BUFFER_EXHAUSTED_POLICY_DROP};
+                                 PERFETTO_DS_BUFFER_EXHAUSTED_POLICY_DROP,
+                                 false};
   return ret;
 }
 
@@ -112,6 +116,7 @@ static inline bool PerfettoDsRegister(struct PerfettoDs* ds,
     PerfettoPbMsgInit(&desc.msg, &writer);
 
     perfetto_protos_DataSourceDescriptor_set_cstr_name(&desc, data_source_name);
+    perfetto_protos_DataSourceDescriptor_set_no_flush(&desc, params.no_flush);
 
     desc_size = PerfettoStreamWriterGetWrittenSize(&writer.writer);
     desc_buf = malloc(desc_size);
