@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b23ab7d4_8d5111d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-14T23:07:57Z",
+      "side": 1,
+      "message": "Can we just do what Nico suggested on the bug instead and just ifdef based on c++ version? Seems simpler and avoids any nasty surprises on contention in the future.",
+      "parentUuid": "eed44500_3b4b79e2",
+      "range": {
+        "startLine": 12,
+        "startChar": 45,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "a2036bff1dd0b4080ac11503557363679b8278e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ed6283bf_8904ae5c",
