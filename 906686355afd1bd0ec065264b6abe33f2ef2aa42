@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "795a42ea_0ec33dff",
+        "filename": "src/trace_processor/importers/common/trace_parser.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-14T12:30:22Z",
+      "side": 1,
+      "message": "Please combine",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5fe0a38e_95d672ac",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/trace_parser.h",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "namespace perfetto::trace_processor {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/trace_parser.h",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "}  // namespace perfetto::trace_processor\n"
+            }
+          ]
+        }
+      ],
+      "revId": "906686355afd1bd0ec065264b6abe33f2ef2aa42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "148eca22_8dc05c92",
+        "filename": "src/trace_processor/importers/perf/attrs_section_reader.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-14T12:30:22Z",
+      "side": 1,
+      "message": "Maybe dcheck?",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 16
+      },
+      "revId": "906686355afd1bd0ec065264b6abe33f2ef2aa42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57962ded_0f6f8bdc",
+        "filename": "src/trace_processor/importers/perf/attrs_section_reader.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-14T12:30:22Z",
+      "side": 1,
+      "message": "CanReadNext?",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "906686355afd1bd0ec065264b6abe33f2ef2aa42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17b70f48_659d48b2",
+        "filename": "src/trace_processor/importers/perf/perf_data_parser.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-14T12:30:22Z",
+      "side": 1,
+      "message": "Not needed",
+      "range": {
+        "startLine": 39,
+        "startChar": 46,
+        "endLine": 39,
+        "endChar": 52
+      },
+      "revId": "906686355afd1bd0ec065264b6abe33f2ef2aa42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
