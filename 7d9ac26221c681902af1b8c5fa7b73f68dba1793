@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d05b83f_4700577d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-05-14T17:36:56Z",
+      "side": 1,
+      "message": "I noticed there is a log message that looks applicable for this purpose. I will use that instead:\n\n```\n processor_shell.cc:1630 Trace loaded: 57.20 MB in 1.27s (45.1 MB/s)\n```",
+      "parentUuid": "34f583bc_76b68323",
+      "revId": "7d9ac26221c681902af1b8c5fa7b73f68dba1793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8a58ee9_e858a151",
