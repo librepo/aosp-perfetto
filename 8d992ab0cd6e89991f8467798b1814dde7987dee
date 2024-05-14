@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94f4d564_3ce117e5",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-14T18:37:20Z",
+      "side": 1,
+      "message": "Good catch!",
+      "parentUuid": "5da67c89_9ad26c95",
+      "range": {
+        "startLine": 154,
+        "startChar": 29,
+        "endLine": 154,
+        "endChar": 31
+      },
+      "revId": "8d992ab0cd6e89991f8467798b1814dde7987dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc9b646f_0c2b1188",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-05-14T14:56:00Z",
       "side": 1,
       "message": "imho this could be called just traceTime. Details adds very little and makes all the call sites harder to read",
+      "range": {
+        "startLine": 299,
+        "startChar": 2,
+        "endLine": 299,
+        "endChar": 18
+      },
+      "revId": "8d992ab0cd6e89991f8467798b1814dde7987dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "873049a2_ae5c010e",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-14T18:37:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc9b646f_0c2b1188",
       "range": {
         "startLine": 299,
         "startChar": 2,
