@@ -50,6 +50,30 @@
       ],
       "revId": "1c033f8044162e6e726e0fd7de97aa0e9bcfe477",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76f7f9fd_006f0d96",
+        "filename": "src/trace_processor/tables/android_tables.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-14T13:14:39Z",
+      "side": 1,
+      "message": "Kean is right. Specifically https://android-review.git.corp.google.com/c/platform/external/perfetto/+/3064042/11..18/src/trace_processor/tables/winscope_tables.py#b70",
+      "parentUuid": "9e020e11_d15d4264",
+      "range": {
+        "startLine": 162,
+        "startChar": 14,
+        "endLine": 162,
+        "endChar": 33
+      },
+      "revId": "1c033f8044162e6e726e0fd7de97aa0e9bcfe477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
