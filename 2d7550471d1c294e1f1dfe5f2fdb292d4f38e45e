@@ -152,6 +152,30 @@
       },
       "revId": "2d7550471d1c294e1f1dfe5f2fdb292d4f38e45e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f392f248_94ad51ac",
+        "filename": "src/trace_processor/importers/proto/interning_args_writer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-14T14:38:50Z",
+      "side": 1,
+      "message": "I believe word `Interning` is not adding much, so I would call it `ArgsParser`",
+      "parentUuid": "b256f13d_5369a506",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "2d7550471d1c294e1f1dfe5f2fdb292d4f38e45e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
