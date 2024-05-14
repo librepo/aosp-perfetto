@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e20022ba_e577976a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-05-14T15:29:09Z",
+      "side": 1,
+      "message": "Acknowledged\n\nIs is any recommended process for measuring this?",
+      "parentUuid": "8ff58367_4b047e13",
+      "revId": "7d9ac26221c681902af1b8c5fa7b73f68dba1793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8a58ee9_e858a151",
@@ -65,6 +83,30 @@
           ]
         }
       ],
+      "revId": "7d9ac26221c681902af1b8c5fa7b73f68dba1793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67fd0df8_e5343204",
+        "filename": "src/trace_processor/importers/common/process_track_translation_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-05-14T15:29:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b8a58ee9_e858a151",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 27
+      },
       "revId": "7d9ac26221c681902af1b8c5fa7b73f68dba1793",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -120,6 +162,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22204715_341654db",
+        "filename": "src/trace_processor/importers/common/process_track_translation_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-05-14T15:29:09Z",
+      "side": 1,
+      "message": "Acknowledged\n\nI\u0027m fine doing this, but note that the convention i\u0027m currently using matches most other files in the same folder including the analogous SliceTranslationTable: https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/importers/common/slice_translation_table.h;l\u003d26-27\n\nIn light of this let me know if you want me to keep this the same.",
+      "parentUuid": "fd93f7ad_c71c42f1",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "7d9ac26221c681902af1b8c5fa7b73f68dba1793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2cdda1b_e80c55e4",
@@ -133,6 +199,30 @@
       "writtenOn": "2024-05-14T12:37:06Z",
       "side": 1,
       "message": "please combine",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "7d9ac26221c681902af1b8c5fa7b73f68dba1793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de8ae6f_488e4ea3",
+        "filename": "src/trace_processor/importers/common/process_track_translation_table_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-05-14T15:29:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c2cdda1b_e80c55e4",
       "range": {
         "startLine": 20,
         "startChar": 0,
