@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63bb664f_1c983673",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2024-05-14T09:51:16Z",
+      "side": 1,
+      "message": "LGTM modulo Lalit\u0027s comment.",
+      "revId": "fb5312c76de5ac02a2e48367a3a38578d5dc9cb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff76e33b_6066bab6",
