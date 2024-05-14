@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ff58367_4b047e13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-14T12:37:06Z",
+      "side": 1,
+      "message": "Please measure the impact on loading time of this change and add results to the CL description. Otherwise LGTM % nits.",
+      "revId": "7d9ac26221c681902af1b8c5fa7b73f68dba1793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a58ee9_e858a151",
+        "filename": "src/trace_processor/importers/common/process_track_translation_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-14T12:37:06Z",
+      "side": 1,
+      "message": "please combine",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0f59df36_05373fec",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/process_track_translation_table.cc",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "namespace perfetto::trace_processor {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/process_track_translation_table.cc",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "}  // namespace perfetto::trace_processor\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7d9ac26221c681902af1b8c5fa7b73f68dba1793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd93f7ad_c71c42f1",
+        "filename": "src/trace_processor/importers/common/process_track_translation_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-14T12:37:06Z",
+      "side": 1,
+      "message": "please combine",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7d7e779e_9c640503",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/process_track_translation_table.h",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "namespace perfetto::trace_processor {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/process_track_translation_table.h",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "}  // namespace perfetto::trace_processor\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7d9ac26221c681902af1b8c5fa7b73f68dba1793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2cdda1b_e80c55e4",
+        "filename": "src/trace_processor/importers/common/process_track_translation_table_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-14T12:37:06Z",
+      "side": 1,
+      "message": "please combine",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "7d9ac26221c681902af1b8c5fa7b73f68dba1793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
