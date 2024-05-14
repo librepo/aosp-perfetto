@@ -16,6 +16,118 @@
       "message": "Hey Lalit,\n\nI found some places where we can reduce some code duplication before I add TP support for input events. PTAL, thanks!",
       "revId": "2d7550471d1c294e1f1dfe5f2fdb292d4f38e45e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad314578_494d7173",
+        "filename": "src/trace_processor/importers/proto/interning_args_writer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-14T12:42:43Z",
+      "side": 1,
+      "message": "Please combine. Here and in other files.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "af62ebe2_a987b84f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/interning_args_writer.h",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "namespace perfetto::trace_processor {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/interning_args_writer.h",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "}  // namespace perfetto::trace_processor\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2d7550471d1c294e1f1dfe5f2fdb292d4f38e45e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d50faa2_235fa12a",
+        "filename": "src/trace_processor/importers/proto/interning_args_writer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-14T12:42:43Z",
+      "side": 1,
+      "message": "Maybe ArgsParser? Any string handling in this stage is related to interning + this is a parsing stage for args.",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0fd811b7_620c59ef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/interning_args_writer.h",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "class InterningArgsParser : public util::ProtoToArgsParser::Delegate {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/interning_args_writer.h",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "  InterningArgsParser(int64_t packet_timestamp,\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/interning_args_writer.h",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "  ~InterningArgsParser() override;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2d7550471d1c294e1f1dfe5f2fdb292d4f38e45e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
