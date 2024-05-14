@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee0f7723_be92aff7",
+        "filename": "src/trace_processor/tables/metadata_tables.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-14T10:24:05Z",
+      "side": 1,
+      "message": "In the prelude you\u0027ll need to re-export both raw and ftrace_event separately. Should just be a matter of creating views for both.",
+      "parentUuid": "81b484d0_128ac367",
+      "range": {
+        "startLine": 204,
+        "startChar": 39,
+        "endLine": 205,
+        "endChar": 64
+      },
+      "revId": "f4ceb09418655a63ef289e311137fb5ba7e69074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad3cf484_b264dc4f",
         "filename": "src/trace_processor/tables/metadata_tables.py",
         "patchSetId": 2
