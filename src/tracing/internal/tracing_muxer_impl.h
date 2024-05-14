@@ -20,13 +20,13 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include <array>
 #include <atomic>
 #include <bitset>
 #include <functional>
 #include <list>
 #include <map>
 #include <memory>
+#include <mutex>
 #include <set>
 #include <utility>
 #include <vector>
@@ -280,9 +280,11 @@ class TracingMuxerImpl : public TracingMuxer {
     // thread). The endpoint is never shared outside ProducerImpl itself.
     //
     // WARNING: Any *write* access to this variable or any *read* access from a
-    // non-muxer thread must be done through std::atomic_{load,store} to avoid
-    // data races.
-    std::shared_ptr<ProducerEndpoint> service_;  // Keep last.
+    // non-muxer thread must be done through `service_ptr_mutex_`.
+    // ProducerEndpoint itself is thread-safe, but the shared_ptr<> lvalue is
+    // not. See also https://github.com/google/perfetto/issues/785.
+    std::shared_ptr<ProducerEndpoint> service_;  // Keep this and mutex last.
+    std::mutex service_ptr_mutex_;
   };
 
   // For each TracingSession created by the API client (Tracing::NewTrace() we
