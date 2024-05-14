@@ -188,11 +188,7 @@ export class FtraceExplorer implements m.ClassComponent<FtraceExplorerAttrs> {
         cells: [
           id,
           timestamp,
-          m(
-            '.pf-ftrace-namebox',
-            m('.pf-ftrace-colorbox', {style: {background: color}}),
-            name,
-          ),
+          m('', m('span.colour', {style: {background: color}}), name),
           cpu,
           process,
           args,
