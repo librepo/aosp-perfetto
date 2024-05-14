@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "eed44500_3b4b79e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-14T18:46:25Z",
+      "side": 1,
+      "message": "oh sure. for the duration of the pointer swap. but you are right my comment is misleading there.\n\nI thibk we can use std::shared_mutex then, which is a moral-equiv of rw-mutex?",
+      "parentUuid": "adb97276_5fc98224",
+      "range": {
+        "startLine": 12,
+        "startChar": 45,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "a2036bff1dd0b4080ac11503557363679b8278e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ed6283bf_8904ae5c",
