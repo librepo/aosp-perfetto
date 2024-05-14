@@ -16,6 +16,24 @@
       "message": "I am quite curious about this. I tested it and pressing the \"Start Recording\" button just switches to the \"Recording command\" view, but no recording starts.\n\nI would be interested in testing the Windows ETW integration support in any case. Thanks for your work!",
       "revId": "c2e6c0c914d0cc65b784580c301f21feea2d0bb7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db21064f_c523aeb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-05-14T15:45:31Z",
+      "side": 1,
+      "message": "There\u0027s still some work to do it to work as intended. I\u0027m still working on this CL, once it is done (ready to be reviewed) I will update the description of this CL on how to properly start ETW tracing from perfetto.",
+      "parentUuid": "84f8eed3_560c51e4",
+      "revId": "c2e6c0c914d0cc65b784580c301f21feea2d0bb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
