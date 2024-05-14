@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d34e995_d91e9c27",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-14T08:41:04Z",
+      "side": 1,
+      "message": "Lalit, the ProtoTraceParser is created in the TraceProcessorStorageImpl constructor. I wonder if all these parser, reader initialisations should all be in the same place? LMKWYT",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "18fdea7c_d992e26b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/trace_processor_impl.cc",
+              "range": {
+                "startLine": 345,
+                "startChar": 0,
+                "endLine": 345,
+                "endChar": 0
+              },
+              "replacement": "  // TODO(lalitm): move all the trace reader initializations to the\n  // TraceProcessorStorageImpl constructor.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "33aa13eb5204997dfb06f3e117c8ff1a113a2c9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
