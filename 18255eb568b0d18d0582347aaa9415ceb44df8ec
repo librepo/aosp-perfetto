@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b2b74ee_f5db8c35",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-14T13:28:19Z",
+      "side": 1,
+      "message": "I don\u0027t think those comments are really increasing readability. At least in the form they are right now. Can you remove/elaborate?",
+      "range": {
+        "startLine": 190,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b6bdcf45_ce81b2bd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+              "range": {
+                "startLine": 157,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+              "range": {
+                "startLine": 190,
+                "startChar": 0,
+                "endLine": 191,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+              "range": {
+                "startLine": 215,
+                "startChar": 0,
+                "endLine": 216,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+              "range": {
+                "startLine": 241,
+                "startChar": 0,
+                "endLine": 242,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+              "range": {
+                "startLine": 376,
+                "startChar": 0,
+                "endLine": 377,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "18255eb568b0d18d0582347aaa9415ceb44df8ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25362fef_972dca8a",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-14T13:28:19Z",
+      "side": 1,
+      "message": "ASSIGN_OR_RETURN. Here and in other places where you return `.status()`",
+      "range": {
+        "startLine": 199,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1ccb54a5_7d420027",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+              "range": {
+                "startLine": 199,
+                "startChar": 0,
+                "endLine": 204,
+                "endChar": 0
+              },
+              "replacement": "  ASSIGN_OR_RETURN(AttrsSectionReader attr_reader,\n                   AttrsSectionReader::Create(header_, std::move(*tbv)));\n"
+            },
+            {
+              "path": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+              "range": {
+                "startLine": 206,
+                "startChar": 0,
+                "endLine": 207,
+                "endChar": 0
+              },
+              "replacement": "  while (attr_reader.CanReadNext()) {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+              "range": {
+                "startLine": 208,
+                "startChar": 0,
+                "endLine": 209,
+                "endChar": 0
+              },
+              "replacement": "    RETURN_IF_ERROR(attr_reader.ReadNext(entry));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "18255eb568b0d18d0582347aaa9415ceb44df8ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
