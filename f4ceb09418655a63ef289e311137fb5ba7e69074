@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81b484d0_128ac367",
+        "filename": "src/trace_processor/tables/metadata_tables.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-05-14T10:13:33Z",
+      "side": 1,
+      "message": "So we should also remove \u0027cpu\u0027 from the \u0027raw\u0027 table and add \u0027ucpu\u0027? How should we handle the \u0027type\u0027 column using preludes as this table is inherited by \u0027ftrace_event\u0027? (ref: PS #3)",
+      "parentUuid": "58677639_c8b9c89e",
+      "range": {
+        "startLine": 204,
+        "startChar": 39,
+        "endLine": 205,
+        "endChar": 64
+      },
+      "revId": "f4ceb09418655a63ef289e311137fb5ba7e69074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad3cf484_b264dc4f",
         "filename": "src/trace_processor/tables/metadata_tables.py",
         "patchSetId": 2
