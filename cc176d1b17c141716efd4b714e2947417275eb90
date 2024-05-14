@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f4f5038_d640319c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-14T08:23:47Z",
+      "side": 1,
+      "message": "See the folloup cl for a prototype how this will be used once we have multiple trace types.",
+      "revId": "cc176d1b17c141716efd4b714e2947417275eb90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
