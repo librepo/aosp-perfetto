@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4708d616_1e5726bb",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-14T15:47:31Z",
+      "side": 1,
+      "message": "nit: please add a comment saying the intervals must be sorted.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 59
+      },
+      "revId": "da39aa4a1e46aa3e307698d119b019726f317f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8970edbd_6d5c29b8",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-14T15:47:31Z",
+      "side": 1,
+      "message": "\u003d nullptr is not necessary.",
+      "range": {
+        "startLine": 56,
+        "startChar": 17,
+        "endLine": 58,
+        "endChar": 42
+      },
+      "revId": "da39aa4a1e46aa3e307698d119b019726f317f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba7690fd_8e435716",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-14T15:47:31Z",
+      "side": 1,
+      "message": "Why would this ever happen in practice? please add a comment.",
+      "range": {
+        "startLine": 84,
+        "startChar": 21,
+        "endLine": 87,
+        "endChar": 5
+      },
+      "revId": "da39aa4a1e46aa3e307698d119b019726f317f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc22a283_f57bdaa3",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-14T15:47:31Z",
+      "side": 1,
+      "message": "Why is this necessary? It\u0027s null by default no?",
+      "range": {
+        "startLine": 92,
+        "startChar": 19,
+        "endLine": 93,
+        "endChar": 27
+      },
+      "revId": "da39aa4a1e46aa3e307698d119b019726f317f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50d438cb_779711bc",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-14T15:47:31Z",
+      "side": 1,
+      "message": "It would be good if this was split up and had more comments.",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 80
+      },
+      "revId": "da39aa4a1e46aa3e307698d119b019726f317f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4802896b_094b289f",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-14T15:47:31Z",
+      "side": 1,
+      "message": "nit: `const Node\u0026`",
+      "range": {
+        "startLine": 108,
+        "startChar": 27,
+        "endLine": 108,
+        "endChar": 38
+      },
+      "revId": "da39aa4a1e46aa3e307698d119b019726f317f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "266bcee3_aa00408b",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-14T15:47:31Z",
+      "side": 1,
+      "message": "This comment is not very meaningful, please rephrase.",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 21
+      },
+      "revId": "da39aa4a1e46aa3e307698d119b019726f317f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
