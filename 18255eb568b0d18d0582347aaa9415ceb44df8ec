@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ecbfcb55_9750e4ec",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-14T14:41:44Z",
+      "side": 1,
+      "message": "Actually I wonder if this should be a CHECK_ inside FileBuffer. It curently returns false for this case, but I do no see a scenario where that would not be a programmers error.",
+      "parentUuid": "7b2b74ee_f5db8c35",
+      "range": {
+        "startLine": 190,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 30
+      },
+      "revId": "18255eb568b0d18d0582347aaa9415ceb44df8ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25362fef_972dca8a",
         "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
         "patchSetId": 14
@@ -139,6 +163,30 @@
           ]
         }
       ],
+      "revId": "18255eb568b0d18d0582347aaa9415ceb44df8ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19e72375_96ca22e6",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-14T14:41:44Z",
+      "side": 1,
+      "message": "😮 When did you add this macro!? I have been missing it a lot!",
+      "parentUuid": "25362fef_972dca8a",
+      "range": {
+        "startLine": 199,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 3
+      },
       "revId": "18255eb568b0d18d0582347aaa9415ceb44df8ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
