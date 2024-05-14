@@ -32,6 +32,7 @@ import {
   SliceDetails,
   ThreadDesc,
   ThreadStateDetails,
+  TraceTime,
 } from './globals';
 import {findCurrentSelection} from './keyboard_event_handler';
 
@@ -212,5 +213,10 @@ export function publishConnectedFlows(connectedFlows: Flow[]) {
 
 export function publishShowPanningHint() {
   globals.showPanningHint = true;
+  globals.publishRedraw();
+}
+
+export function publishTraceTime(traceTime: TraceTime): void {
+  globals.traceTime = traceTime;
   globals.publishRedraw();
 }

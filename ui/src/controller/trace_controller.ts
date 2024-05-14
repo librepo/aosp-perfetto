@@ -26,14 +26,14 @@ import {
   isMetatracingEnabled,
 } from '../common/metatracing';
 import {pluginManager} from '../common/plugins';
+import {EngineMode, PendingDeeplinkState, ProfileType} from '../common/state';
+import {featureFlags, Flag, PERF_SAMPLE_FLAG} from '../core/feature_flags';
 import {
   defaultTraceTime,
-  EngineMode,
-  PendingDeeplinkState,
-  ProfileType,
-} from '../common/state';
-import {featureFlags, Flag, PERF_SAMPLE_FLAG} from '../core/feature_flags';
-import {globals, QuantizedLoad, ThreadDesc} from '../frontend/globals';
+  globals,
+  QuantizedLoad,
+  ThreadDesc,
+} from '../frontend/globals';
 import {
   clearOverviewData,
   publishHasFtrace,
@@ -41,6 +41,7 @@ import {
   publishOverviewData,
   publishRealtimeOffset,
   publishThreads,
+  publishTraceTime,
 } from '../frontend/publish';
 import {addQueryResultsTab} from '../frontend/query_result_tab';
 import {Router} from '../frontend/router';
@@ -458,6 +459,8 @@ export class TraceController extends Controller<States> {
       end,
     };
 
+    publishTraceTime(traceTimeState);
+
     const shownJsonWarning =
       window.localStorage.getItem(SHOWN_JSON_WARNING_KEY) !== null;
 
@@ -485,7 +488,6 @@ export class TraceController extends Controller<States> {
     const actions: DeferredAction[] = [
       Actions.setOmnibox(emptyOmniboxState),
       Actions.setTraceUuid({traceUuid}),
-      Actions.setTraceTime(traceTimeState),
     ];
 
     const visibleTimeSpan = await computeVisibleTime(
@@ -601,13 +603,10 @@ export class TraceController extends Controller<States> {
       const realtimeOffset = Time.sub(snapshot.ts, snapshot.clockValue);
 
       // Find the previous closest midnight from the trace start time.
-      const utcOffset = Time.getLatestMidnight(
-        globals.state.traceTime.start,
-        realtimeOffset,
-      );
+      const utcOffset = Time.getLatestMidnight(traceTime.start, realtimeOffset);
 
       const traceTzOffset = Time.getLatestMidnight(
-        globals.state.traceTime.start,
+        traceTime.start,
         Time.sub(realtimeOffset, Time.fromSeconds(tzOffMin * 60)),
       );
 
@@ -619,7 +618,7 @@ export class TraceController extends Controller<States> {
 
     await this.selectFirstHeapProfile();
     if (PERF_SAMPLE_FLAG.get()) {
-      await this.selectPerfSample();
+      await this.selectPerfSample(traceTime);
     }
 
     const pendingDeeplink = globals.state.pendingDeeplink;
@@ -663,7 +662,7 @@ export class TraceController extends Controller<States> {
     return engineMode;
   }
 
-  private async selectPerfSample() {
+  private async selectPerfSample(traceTime: {start: time; end: time}) {
     const query = `select upid
         from perf_sample
         join thread using (utid)
@@ -673,8 +672,8 @@ export class TraceController extends Controller<States> {
     if (profile.numRows() !== 1) return;
     const row = profile.firstRow({upid: NUM});
     const upid = row.upid;
-    const leftTs = globals.state.traceTime.start;
-    const rightTs = globals.state.traceTime.end;
+    const leftTs = traceTime.start;
+    const rightTs = traceTime.end;
     globals.dispatch(
       Actions.selectPerfSamples({
         id: 0,
