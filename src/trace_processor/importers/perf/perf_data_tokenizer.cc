@@ -202,7 +202,7 @@ PerfDataTokenizer::ParseAttrs() {
     return attr_reader.status();
   }
   PerfSession::Builder builder(
-      context_->perf_sample_tracker->CreatePerfSession());
+      context_, context_->perf_sample_tracker->CreatePerfSession());
   while (attr_reader->CanReadNext()) {
     PerfFile::AttrsEntry entry;
     RETURN_IF_ERROR(attr_reader->ReadNext(entry));
