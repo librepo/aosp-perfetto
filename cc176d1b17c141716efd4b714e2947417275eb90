@@ -16,6 +16,116 @@
       "message": "See the folloup cl for a prototype how this will be used once we have multiple trace types.",
       "revId": "cc176d1b17c141716efd4b714e2947417275eb90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a2ede6d_8a34c9a8",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-14T08:28:34Z",
+      "side": 1,
+      "message": "keep make unique",
+      "range": {
+        "startLine": 348,
+        "startChar": 2,
+        "endLine": 348,
+        "endChar": 73
+      },
+      "revId": "cc176d1b17c141716efd4b714e2947417275eb90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b8560ce_b91349ec",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-14T08:28:34Z",
+      "side": 1,
+      "message": "keep make unique",
+      "range": {
+        "startLine": 352,
+        "startChar": 2,
+        "endLine": 352,
+        "endChar": 74
+      },
+      "revId": "cc176d1b17c141716efd4b714e2947417275eb90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf8e265a_1b10b445",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-14T08:28:34Z",
+      "side": 1,
+      "message": "Keep make_unique",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 52
+      },
+      "revId": "cc176d1b17c141716efd4b714e2947417275eb90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f074dd36_4b993733",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-14T08:28:34Z",
+      "side": 1,
+      "message": "keep make_unique",
+      "range": {
+        "startLine": 377,
+        "startChar": 4,
+        "endLine": 377,
+        "endChar": 73
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fe509d20_7587b6a9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/trace_processor_impl.cc",
+              "range": {
+                "startLine": 377,
+                "startChar": 0,
+                "endLine": 378,
+                "endChar": 0
+              },
+              "replacement": "    context_.json_trace_parser.reset(new JsonTraceParserImpl(\u0026context_));  // NOLINT\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cc176d1b17c141716efd4b714e2947417275eb90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
