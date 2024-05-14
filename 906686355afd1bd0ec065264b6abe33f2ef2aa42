@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cdeb602_e96c4250",
+        "filename": "src/trace_processor/importers/common/trace_parser.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-14T12:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "795a42ea_0ec33dff",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "906686355afd1bd0ec065264b6abe33f2ef2aa42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "148eca22_8dc05c92",
@@ -65,6 +89,30 @@
       "writtenOn": "2024-05-14T12:30:22Z",
       "side": 1,
       "message": "Maybe dcheck?",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 16
+      },
+      "revId": "906686355afd1bd0ec065264b6abe33f2ef2aa42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa4889d3_162ebbc8",
+        "filename": "src/trace_processor/importers/perf/attrs_section_reader.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-14T12:45:08Z",
+      "side": 1,
+      "message": "DCHECK Will not run the code right? I actually want it to run.\n\nActually this is redundant with the HasMore check, so removed that one.",
+      "parentUuid": "148eca22_8dc05c92",
       "range": {
         "startLine": 72,
         "startChar": 2,
@@ -98,6 +146,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36b44483_3a19bcc9",
+        "filename": "src/trace_processor/importers/perf/attrs_section_reader.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-14T12:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57962ded_0f6f8bdc",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "906686355afd1bd0ec065264b6abe33f2ef2aa42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17b70f48_659d48b2",
@@ -111,6 +183,30 @@
       "writtenOn": "2024-05-14T12:30:22Z",
       "side": 1,
       "message": "Not needed",
+      "range": {
+        "startLine": 39,
+        "startChar": 46,
+        "endLine": 39,
+        "endChar": 52
+      },
+      "revId": "906686355afd1bd0ec065264b6abe33f2ef2aa42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5fa8395_e547fe6b",
+        "filename": "src/trace_processor/importers/perf/perf_data_parser.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-14T12:45:08Z",
+      "side": 1,
+      "message": "It is needed. Note ParsePerfRecord does not return a status and this one does. \n\nParsePerfRecord just calls ParseRecord and updates stats on errors.",
+      "parentUuid": "17b70f48_659d48b2",
       "range": {
         "startLine": 39,
         "startChar": 46,
