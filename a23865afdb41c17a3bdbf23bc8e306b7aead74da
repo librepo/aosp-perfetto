@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0f50116_164606f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-14T10:12:56Z",
+      "side": 1,
+      "message": "OK, I removed any opinionated changes about how to deal with errors when querying a disposed EngineProxy, and just left rename.",
+      "revId": "a23865afdb41c17a3bdbf23bc8e306b7aead74da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
