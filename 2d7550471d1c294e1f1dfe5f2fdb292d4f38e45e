@@ -128,6 +128,30 @@
       ],
       "revId": "2d7550471d1c294e1f1dfe5f2fdb292d4f38e45e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b256f13d_5369a506",
+        "filename": "src/trace_processor/importers/proto/interning_args_writer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1407716
+      },
+      "writtenOn": "2024-05-14T14:37:32Z",
+      "side": 1,
+      "message": "Hi Anna! Could you clarify if you think we should call it `ArgsParser` or `InterningArgsParser`?",
+      "parentUuid": "0d50faa2_235fa12a",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "2d7550471d1c294e1f1dfe5f2fdb292d4f38e45e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
