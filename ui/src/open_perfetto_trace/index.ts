@@ -73,7 +73,8 @@ function openTraceBlob(blob: Blob, opts?: OpenTraceOptions) {
   form.style.visibility = 'hidden';
   form.enctype = 'multipart/form-data';
   const uiUrl = opts?.uiUrl ?? PERFETTO_UI_URL;
-  form.action = `${uiUrl}/_open_trace/${Date.now()}`;
+  const token = Math.floor(((Date.now() % 3600000) + Math.random()) * 1000);
+  form.action = `${uiUrl}/_open_trace?token=${token}`;
   if (opts?.newTab === true) {
     form.target = '_blank';
   }
