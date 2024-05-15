@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8034529b_24aafed1",
+        "filename": "src/trace_processor/importers/common/cpu_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-05-15T10:22:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e74279d6_6720821b",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 69
+      },
+      "revId": "f4ceb09418655a63ef289e311137fb5ba7e69074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58677639_c8b9c89e",
@@ -118,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7484624_92c7fc1a",
+        "filename": "src/trace_processor/tables/metadata_tables.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-05-15T10:22:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad3cf484_b264dc4f",
+      "range": {
+        "startLine": 363,
+        "startChar": 14,
+        "endLine": 363,
+        "endChar": 17
+      },
+      "revId": "f4ceb09418655a63ef289e311137fb5ba7e69074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "256d793f_7c2dd201",
@@ -131,6 +179,30 @@
       "writtenOn": "2024-05-07T09:48:04Z",
       "side": 1,
       "message": "What does CPU index mean in this context? This is quite confusing comment as it\u0027s not clear to me if this is the number on device or in trace processor.\n\nIf the former, I would not use the term \"id\" as in most cases in tp that corresponds to the trace processor id. I\u0027d just call this \"cpu\" in that case.",
+      "range": {
+        "startLine": 377,
+        "startChar": 19,
+        "endLine": 377,
+        "endChar": 33
+      },
+      "revId": "f4ceb09418655a63ef289e311137fb5ba7e69074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "182f2a5d_628b5a7e",
+        "filename": "src/trace_processor/tables/metadata_tables.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-05-15T10:22:29Z",
+      "side": 1,
+      "message": "I leave it as \u0027id\u0027 as the original \u0027cpu\u0027 table is ordered by CPU core numbers, but this isn\u0027t true any more when we use it as the side table of sched, raw, ...",
+      "parentUuid": "256d793f_7c2dd201",
       "range": {
         "startLine": 377,
         "startChar": 19,
@@ -164,6 +236,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b89199c_2988a22f",
+        "filename": "src/trace_processor/tables/sched_tables.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-05-15T10:22:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5d7c7f1_19a8b0c5",
+      "range": {
+        "startLine": 35,
+        "startChar": 14,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "f4ceb09418655a63ef289e311137fb5ba7e69074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40c68831_807b90f8",
@@ -177,6 +273,30 @@
       "writtenOn": "2024-05-07T09:48:04Z",
       "side": 1,
       "message": "Please call this ucpu and remove the cpu column.",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 43,
+        "endChar": 17
+      },
+      "revId": "f4ceb09418655a63ef289e311137fb5ba7e69074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de87ee5c_78ab4e3e",
+        "filename": "src/trace_processor/tables/sched_tables.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-05-15T10:22:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40c68831_807b90f8",
       "range": {
         "startLine": 43,
         "startChar": 11,
