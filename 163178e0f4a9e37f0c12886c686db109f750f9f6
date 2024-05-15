@@ -33,6 +33,78 @@
       "message": "I\u0027m fine with this, please wait for Daniele for approval 😊",
       "revId": "163178e0f4a9e37f0c12886c686db109f750f9f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f08cbded_adc62434",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-05-15T10:26:39Z",
+      "side": 1,
+      "message": "It looks like we also need to update our integrationtests.\n\nI think something like this should work:\n\n```\ndiff --git a/src/tracing/test/api_integrationtest.cc b/src/tracing/test/api_integrationtest.cc\nindex 5e1e27758d..6161ad119e 100644\n--- a/src/tracing/test/api_integrationtest.cc\n+++ b/src/tracing/test/api_integrationtest.cc\n@@ -2485,7 +2485,7 @@ TEST_P(PerfettoApiTest, TrackEventThreadTime) {\n         EXPECT_FALSE(found_counter_track_descriptor);\n         found_counter_track_descriptor \u003d true;\n         thread_time_counter_uuid \u003d packet.track_descriptor().uuid();\n-        EXPECT_EQ(\"thread_time\", packet.track_descriptor().name());\n+        EXPECT_EQ(\"thread_time\", packet.track_descriptor().static_name());\n         auto counter \u003d packet.track_descriptor().counter();\n         EXPECT_EQ(\n             perfetto::protos::gen::\n@@ -5795,8 +5795,8 @@ TEST_P(PerfettoApiTest, CountersDeltaEncoding) {\n       auto\u0026 desc \u003d packet.track_descriptor();\n       if (!desc.has_counter())\n         continue;\n-      counter_names[desc.uuid()] \u003d desc.name();\n-      EXPECT_EQ((desc.name() !\u003d \"Framerate3\"), desc.counter().is_incremental());\n+      counter_names[desc.uuid()] \u003d desc.has_name() ? desc.name() : desc.static_name();\n+      EXPECT_EQ((desc.static_name() !\u003d \"Framerate3\"), desc.counter().is_incremental());\n     }\n     if (packet.has_track_event()) {\n       auto event \u003d packet.track_event();\n@@ -5869,7 +5869,7 @@ TEST_P(PerfettoApiTest, Counters) {\n       continue;\n     }\n     auto desc \u003d packet.track_descriptor();\n-    counter_names[desc.uuid()] \u003d desc.name();\n+    counter_names[desc.uuid()] \u003d desc.has_name() ? desc.name() : desc.static_name();\n     if (desc.name() \u003d\u003d \"Framerate\") {\n       EXPECT_EQ(\"fps\", desc.counter().unit_name());\n     } else if (desc.name() \u003d\u003d \"Goats teleported\") {\n```",
+      "revId": "163178e0f4a9e37f0c12886c686db109f750f9f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eae8f8c4_20266cb8",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-05-15T10:26:39Z",
+      "side": 1,
+      "message": "There are other two places where we should also consider `static_name` now:\n\n* https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/tracing/track_event_state_tracker.cc;l\u003d249;drc\u003d41658e0e867c8cf330febf37084164441f02e06e\n* https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/importers/proto/track_event_tokenizer.cc;l\u003d94;drc\u003d41658e0e867c8cf330febf37084164441f02e06e\n\nI found these by looking at the references of this:\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:out/soong/.intermediates/external/perfetto/perfetto_protos_perfetto_trace_track_event_zero_gen_headers/gen/external/perfetto/protos/perfetto/trace/track_event/track_descriptor.pbzero.h;l\u003d41;drc\u003d41658e0e867c8cf330febf37084164441f02e06e;bpv\u003d1;bpt\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "a3dcffbc_7cdfe0d8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "  if (track.has_name()) {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "  } else if (track.has_static_name()) {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": "  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "163178e0f4a9e37f0c12886c686db109f750f9f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
