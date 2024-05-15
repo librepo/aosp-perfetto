@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee783910_0001bad5",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-15T11:49:52Z",
+      "side": 1,
+      "message": "* Added \"time to initial display\" and \"time to full display\" metrics to the Android startup metric.",
+      "range": {
+        "startLine": 4,
+        "startChar": 18,
+        "endLine": 5,
+        "endChar": 79
+      },
+      "revId": "02f48ff87f4e3848f19d1aded7f0523263715a90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
