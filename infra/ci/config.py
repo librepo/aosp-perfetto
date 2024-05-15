@@ -66,8 +66,9 @@ GCE_SCOPES = [
 # Only variables starting with PERFETTO_ are propagated into the sandbox.
 JOB_CONFIGS = {
     'linux-clang-x86_64-debug': {
-        'PERFETTO_TEST_GN_ARGS': 'is_debug=true is_hermetic_clang=false '
-                                 'non_hermetic_clang_stdlib="libc++"',
+        'PERFETTO_TEST_GN_ARGS': 'is_debug=true is_hermetic_clang=false'
+                                 'non_hermetic_clang_stdlib="libc++"'
+                                 'enable_perfetto_merged_trace_lite_check=true',
         'PERFETTO_TEST_SCRIPT': 'test/ci/linux_tests.sh',
     },
     'linux-clang-x86_64-tsan': {
