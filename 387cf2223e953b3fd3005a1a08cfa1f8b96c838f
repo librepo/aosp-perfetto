@@ -16,6 +16,23 @@
       "message": "PTAnL?",
       "revId": "387cf2223e953b3fd3005a1a08cfa1f8b96c838f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4034703c_fa4dcda9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-05-15T16:33:37Z",
+      "side": 1,
+      "message": "Thanks, LGTM! Let\u0027s make sure that Perfetto CI gives +1",
+      "revId": "387cf2223e953b3fd3005a1a08cfa1f8b96c838f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
