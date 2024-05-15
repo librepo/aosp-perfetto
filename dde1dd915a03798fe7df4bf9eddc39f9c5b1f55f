@@ -16,6 +16,24 @@
       "message": "On reflection, let\u0027s just live with the refcounted custom state: I think it\u0027s better than introducing copy constructors, especially to flathashmap which can easily go wrong.",
       "revId": "dde1dd915a03798fe7df4bf9eddc39f9c5b1f55f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8097e892_d33448d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-15T12:23:44Z",
+      "side": 1,
+      "message": "The alternative to remove this dangling pointer would be to have CustomState classes depend on some refcounted object (similar to the IncrementalState class I had before). I\u0027ll give that a try see what you think.",
+      "parentUuid": "fa52b79e_2e3f417f",
+      "revId": "dde1dd915a03798fe7df4bf9eddc39f9c5b1f55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
