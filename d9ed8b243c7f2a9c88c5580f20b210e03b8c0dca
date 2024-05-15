@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a53aeba_fe2d5010",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-15T11:30:49Z",
+      "side": 1,
+      "message": "You should probably make a new top level proto for your metrics: time to first frame !\u003d time to initial display so putting it nested in this message is not a good idea.",
+      "range": {
+        "startLine": 51,
+        "startChar": 10,
+        "endLine": 51,
+        "endChar": 22
+      },
+      "revId": "d9ed8b243c7f2a9c88c5580f20b210e03b8c0dca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
