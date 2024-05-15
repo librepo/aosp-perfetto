@@ -259,8 +259,8 @@ export class SqlTableState {
     };
   }
 
-  private async loadData(): Promise<Data> {
-    const queryRes = await this.engine.query(this.getPaginatedSQLQuery());
+  private async loadData(query: string): Promise<Data> {
+    const queryRes = await this.engine.query(query);
     const rows: Row[] = [];
     for (const it = queryRes.iter({}); it.valid(); it.next()) {
       const row: Row = {};
@@ -295,7 +295,7 @@ export class SqlTableState {
     if (!filtersMatch) {
       this.rowCount = await this.loadRowCount();
     }
-    this.data = await this.loadData();
+    this.data = await this.loadData(this.getPaginatedSQLQuery());
 
     raf.scheduleFullRedraw();
   }

@@ -30,6 +30,7 @@ import {renderCell} from './render_cell';
 import {SqlTableState} from './state';
 import {isArgSetIdColumn, SqlTableDescription} from './table_description';
 import {Intent} from '../../widgets/common';
+import {addHistogramTab} from '../charts/histogram/tab';
 
 export interface SqlTableConfig {
   readonly state: SqlTableState;
@@ -161,6 +162,20 @@ export class SqlTable implements m.ClassComponent<SqlTableConfig> {
           this.state.addColumn(column, index);
         }),
       ),
+      m(MenuItem, {
+        label: 'Create histogram',
+        icon: Icons.Chart,
+        onclick: () => {
+          addHistogramTab(
+            {
+              column,
+              displayName: 'histogram',
+              query: this.state.getNonPaginatedSQLQuery(),
+            },
+            this.engine,
+          );
+        },
+      }),
     );
   }
 
