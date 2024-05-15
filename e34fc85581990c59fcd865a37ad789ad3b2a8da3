@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71eddfd9_4191092c",
+        "filename": "infra/ci/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-15T17:12:06Z",
+      "side": 1,
+      "message": "imho enable_perfetto_merged_protos_check is a bit easier to understand",
+      "range": {
+        "startLine": 71,
+        "startChar": 34,
+        "endLine": 71,
+        "endChar": 73
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "83d26050_c696b1a7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "infra/ci/config.py",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "                                 \u0027enable_perfetto_merged_protos_check\u003dtrue\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e34fc85581990c59fcd865a37ad789ad3b2a8da3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
