@@ -2020,9 +2020,7 @@ cc_defaults {
     },
     target: {
         android: {
-            lto: {
-                thin: true,
-            },
+            lto_opt: "2",
         },
     },
 }

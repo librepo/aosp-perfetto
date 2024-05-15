@@ -625,10 +625,8 @@ class Module(object):
     if self.lto is not None:
       output.append('    target: {')
       output.append('        android: {')
-      output.append('            lto: {')
-      output.append('                thin: %s,' %
-                    'true' if self.lto else 'false')
-      output.append('            },')
+      output.append('            lto_opt: \"%s\",' %
+                    '2' if self.lto else 'off')
       output.append('        },')
       output.append('    },')
     output.append('}')
