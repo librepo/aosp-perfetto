@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "298a8ac5_fa13ef7c",
+        "filename": "src/trace_processor/tables/metadata_tables.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-15T10:39:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ee0f7723_be92aff7",
+      "range": {
+        "startLine": 204,
+        "startChar": 39,
+        "endLine": 205,
+        "endChar": 64
+      },
+      "revId": "f4ceb09418655a63ef289e311137fb5ba7e69074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad3cf484_b264dc4f",
@@ -203,6 +227,30 @@
       "side": 1,
       "message": "I leave it as \u0027id\u0027 as the original \u0027cpu\u0027 table is ordered by CPU core numbers, but this isn\u0027t true any more when we use it as the side table of sched, raw, ...",
       "parentUuid": "256d793f_7c2dd201",
+      "range": {
+        "startLine": 377,
+        "startChar": 19,
+        "endLine": 377,
+        "endChar": 33
+      },
+      "revId": "f4ceb09418655a63ef289e311137fb5ba7e69074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32c56a13_100b58f3",
+        "filename": "src/trace_processor/tables/metadata_tables.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-15T10:39:20Z",
+      "side": 1,
+      "message": "That\u0027s OK, no one should be depending on the order.",
+      "parentUuid": "182f2a5d_628b5a7e",
       "range": {
         "startLine": 377,
         "startChar": 19,

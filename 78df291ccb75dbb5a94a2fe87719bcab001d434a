@@ -55,6 +55,65 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b8bc4769_e7cc301e",
+        "filename": "src/trace_processor/db/query_executor_benchmark.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-15T10:39:20Z",
+      "side": 1,
+      "message": "That\u0027s fine this is OK for benchmarking.",
+      "parentUuid": "9e213568_edf96951",
+      "revId": "78df291ccb75dbb5a94a2fe87719bcab001d434a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4081a7c0_546f6e31",
+        "filename": "src/trace_processor/importers/common/cpu_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-15T10:39:20Z",
+      "side": 1,
+      "message": "nit: whitespace above this.",
+      "range": {
+        "startLine": 22,
+        "startChar": 62,
+        "endLine": 23,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ea6673e4_5ea477b7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/cpu_tracker.h",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "78df291ccb75dbb5a94a2fe87719bcab001d434a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "316173de_43333aad",
         "filename": "src/trace_processor/importers/common/cpu_tracker.h",
         "patchSetId": 4
@@ -96,6 +155,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b377237e_c2e64a17",
+        "filename": "src/trace_processor/importers/common/cpu_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-15T10:39:20Z",
+      "side": 1,
+      "message": "Can we use std::optional instead?",
+      "parentUuid": "316173de_43333aad",
+      "range": {
+        "startLine": 47,
+        "startChar": 24,
+        "endLine": 47,
+        "endChar": 28
+      },
+      "revId": "78df291ccb75dbb5a94a2fe87719bcab001d434a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d867c0a2_bccd75ae",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser_impl_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-15T10:39:20Z",
+      "side": 1,
+      "message": "nit: needs to be moved below.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 61
+      },
+      "revId": "78df291ccb75dbb5a94a2fe87719bcab001d434a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acb3a534_00dca628",
         "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
         "patchSetId": 4
@@ -107,6 +213,47 @@
       "writtenOn": "2024-05-15T10:20:05Z",
       "side": 1,
       "message": "TODO: need to add comments for the columns. Will update in next revision.",
+      "revId": "78df291ccb75dbb5a94a2fe87719bcab001d434a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83665128_ee2dec35",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-15T10:39:20Z",
+      "side": 1,
+      "message": "I don\u0027t remember if I reviewed this but I don\u0027t like this name here. Can we change this to cpu_frequencies?",
+      "range": {
+        "startLine": 34,
+        "startChar": 21,
+        "endLine": 34,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e6f9789d_88e91fae",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO VIEW cpu_freq_event (\n"
+            }
+          ]
+        }
+      ],
       "revId": "78df291ccb75dbb5a94a2fe87719bcab001d434a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -148,6 +295,30 @@
           ]
         }
       ],
+      "revId": "78df291ccb75dbb5a94a2fe87719bcab001d434a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b1d762_bdd018fa",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-15T10:39:20Z",
+      "side": 1,
+      "message": "Please don\u0027t do this: no one should be depending on the type column anyway so we can just pass this through.",
+      "parentUuid": "c8712ef3_19c5f276",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 60
+      },
       "revId": "78df291ccb75dbb5a94a2fe87719bcab001d434a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
