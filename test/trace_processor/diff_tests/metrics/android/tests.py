@@ -326,6 +326,17 @@ class AndroidMetrics(TestSuite):
                 total_memory_usage_kb: 2048
             }
          }
+          user_switch {
+             user_id: 11
+             start_event: "UserController.startUser-11-fg-start-mode-1"
+             end_event: "finishUserStopped-10-[stopUser]"
+             duration_ms: 2100
+             previous_user_info {
+                 user_id: 10
+                 total_cpu_time_ms: 19
+                 total_memory_usage_kb: 3072
+             }
+          }
        }
        """))
 
