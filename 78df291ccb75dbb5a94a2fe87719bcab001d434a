@@ -1,0 +1,213 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bcc1b0b_0d08b554",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-05-15T10:20:05Z",
+      "side": 1,
+      "message": "Lalit, can I have your feedback of this CL? Sorry that the CL is larger than I originally expected and there are several corner cases in tests that I need to fix. Thanks.",
+      "revId": "78df291ccb75dbb5a94a2fe87719bcab001d434a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e213568_edf96951",
+        "filename": "src/trace_processor/db/query_executor_benchmark.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-05-15T10:20:05Z",
+      "side": 1,
+      "message": "The semantics is different: ucpu isn\u0027t equivalent to cpu, but this may be OK for benchmarking.",
+      "fixSuggestions": [
+        {
+          "fixId": "02991b90_a78ec67f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/db/query_executor_benchmark.cc",
+              "range": {
+                "startLine": 201,
+                "startChar": 0,
+                "endLine": 202,
+                "endChar": 0
+              },
+              "replacement": "        r.cpu \u003d tables::CpuTable::Id(*base::StringToUInt32(raw_row[1]));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "78df291ccb75dbb5a94a2fe87719bcab001d434a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "316173de_43333aad",
+        "filename": "src/trace_processor/importers/common/cpu_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-05-15T10:20:05Z",
+      "side": 1,
+      "message": "Replaced FlatHashMap with a vector. Note that the vector can have holes. We need an extra bool for whether index i has value.",
+      "range": {
+        "startLine": 47,
+        "startChar": 24,
+        "endLine": 47,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ad8d0e4b_148478d7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/cpu_tracker.h",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "  // Replaced FlatHashMap with a vector. Note that the vector can be sparse\n  // because sched slices\n"
+            }
+          ]
+        }
+      ],
+      "revId": "78df291ccb75dbb5a94a2fe87719bcab001d434a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acb3a534_00dca628",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-05-15T10:20:05Z",
+      "side": 1,
+      "message": "TODO: need to add comments for the columns. Will update in next revision.",
+      "revId": "78df291ccb75dbb5a94a2fe87719bcab001d434a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8712ef3_19c5f276",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-05-15T10:20:05Z",
+      "side": 1,
+      "message": "This is a workaround for the polymorphic raw table: type can have multiple values: \u0027ftrace_event\u0027 or \u0027raw\u0027 at least. Stripping the \u0027__intrinsic_\u0027 prefix to make this column work as currently is.\n\nMaybe we should do this in codegen for intrinsic tables?",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ccbbfbdc_9f145d1b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "  -- This is a workaround for the polymorphic raw table: type can have multiple\n  -- values: \u0027ftrace_event\u0027 or \u0027raw\u0027 at least. Stripping the \u0027__intrinsic_\u0027\n  -- prefix to correctly\n"
+            }
+          ]
+        }
+      ],
+      "revId": "78df291ccb75dbb5a94a2fe87719bcab001d434a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "392be596_d6b2535b",
+        "filename": "test/trace_processor/diff_tests/parser/parsing/systrace_html.out",
+        "patchSetId": 4
+      },
+      "lineNbr": 3026,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-05-15T10:20:05Z",
+      "side": 1,
+      "message": "This is updated because multiple events have the same timestamp.",
+      "revId": "78df291ccb75dbb5a94a2fe87719bcab001d434a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "627cc4cb_c07f96d3",
+        "filename": "test/trace_processor/diff_tests/parser/parsing/tests.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-05-15T10:20:05Z",
+      "side": 1,
+      "message": "This forces stable order of the query result in the future.",
+      "range": {
+        "startLine": 341,
+        "startChar": 21,
+        "endLine": 341,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1306f19c_906c6d1e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/parser/parsing/tests.py",
+              "range": {
+                "startLine": 341,
+                "startChar": 0,
+                "endLine": 342,
+                "endChar": 0
+              },
+              "replacement": "        ORDER BY ts, sched.id, utid;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "78df291ccb75dbb5a94a2fe87719bcab001d434a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
