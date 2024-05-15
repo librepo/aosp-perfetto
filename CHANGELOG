@@ -2,7 +2,7 @@ Unreleased:
   Tracing service and probes:
     *
   Trace Processor:
-    *
+    * Android startup metric has time to full/initial display fields populated.
   UI:
     *
   SDK:
