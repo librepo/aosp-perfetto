@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c508bc5d_98a45ff1",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-15T12:55:30Z",
+      "side": 1,
+      "message": "Moved the check.\n\nAbout unittest. I see most of the tests for data ingestion in Perfetto are diff tests. A later patch introduces a couple of those (can\u0027t submit them just yet because they fail with the current code)\n\nI could come up with some unittests for the tokenizer for the areas that are not covered by diff tests. It would be mostly around invalid data. But it would involve either a lot of extra code to generate perf data or hard coded manually crafted data. Is this something you do for other trace readers too?",
+      "parentUuid": "a30f21ba_058be844",
+      "range": {
+        "startLine": 190,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 30
+      },
+      "revId": "18255eb568b0d18d0582347aaa9415ceb44df8ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25362fef_972dca8a",
         "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
         "patchSetId": 14
