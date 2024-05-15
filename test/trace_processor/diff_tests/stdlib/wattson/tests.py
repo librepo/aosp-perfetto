@@ -236,7 +236,7 @@ class WattsonStdlib(TestSuite):
     return DiffTestBlueprint(
         trace=DataPath('android_cpu_eos.pb'),
         query=("""
-            INCLUDE PERFETTO MODULE wattson.cpu_to_policy;
+            INCLUDE PERFETTO MODULE wattson.device_infos;
                select _convert_cpu_to_policy(1) as policy
             """),
         out=Csv("""
@@ -249,7 +249,7 @@ class WattsonStdlib(TestSuite):
     return DiffTestBlueprint(
         trace=DataPath('android_cpu_eos.pb'),
         query=("""
-            INCLUDE PERFETTO MODULE wattson.cpu_to_policy;
+            INCLUDE PERFETTO MODULE wattson.device_infos;
                select _convert_cpu_to_policy(4) as policy
             """),
         out=Csv("""
@@ -262,11 +262,13 @@ class WattsonStdlib(TestSuite):
     return DiffTestBlueprint(
         trace=DataPath('android_cpu_eos.pb'),
         query=("""
+            INCLUDE PERFETTO MODULE wattson.device_infos;
             INCLUDE PERFETTO MODULE wattson.curves_utils;
+
             select
-              _get_curve_1d(0, 614400,-1) as active,
-              _get_curve_1d(1, 864000, 0) as shallow,
-              _get_curve_1d(2, 1363200, 1) as deep
+              _get_curve_1d(_convert_cpu_to_policy(0), 614400,-1) as active,
+              _get_curve_1d(_convert_cpu_to_policy(1), 864000, 0) as shallow,
+              _get_curve_1d(_convert_cpu_to_policy(2), 1363200, 1) as deep
             """),
         out=Csv("""
             "active","shallow","deep"
@@ -278,11 +280,13 @@ class WattsonStdlib(TestSuite):
     return DiffTestBlueprint(
         trace=DataPath('wattson_dsu_pmu.pb'),
         query=("""
+            INCLUDE PERFETTO MODULE wattson.device_infos;
             INCLUDE PERFETTO MODULE wattson.curves_utils;
+
             select
-               _get_curve_2d(1803000, 6, 2704000, -1) as active,
-               _get_curve_2d(300000, 5, 400000, 0) as shallow,
-               _get_curve_2d(300000, 5, 400000, 1) as deep
+               _get_curve_2d(1803000, _convert_cpu_to_policy(6), 2704000, -1) as active,
+               _get_curve_2d(300000, _convert_cpu_to_policy(5), 400000, 0) as shallow,
+               _get_curve_2d(300000, _convert_cpu_to_policy(4), 400000, 1) as deep
             """),
         out=Csv("""
             "active","shallow","deep"
@@ -294,10 +298,12 @@ class WattsonStdlib(TestSuite):
     return DiffTestBlueprint(
         trace=DataPath('wattson_dsu_pmu.pb'),
         query=("""
+            INCLUDE PERFETTO MODULE wattson.device_infos;
             INCLUDE PERFETTO MODULE wattson.curves_utils;
+
             select
-               _get_curve_l3(1803000, 6, 2704000, TRUE) as l3_hit,
-               _get_curve_l3(300000, 5, 400000, FALSE) as l3_miss
+               _get_curve_l3(1803000, _convert_cpu_to_policy(7), 2704000, TRUE) as l3_hit,
+               _get_curve_l3(300000, _convert_cpu_to_policy(5), 400000, FALSE) as l3_miss
             """),
         out=Csv("""
             "l3_hit","l3_miss"
@@ -327,19 +333,46 @@ class WattsonStdlib(TestSuite):
         trace=DataPath('wattson_dsu_pmu.pb'),
         query=("""
             INCLUDE PERFETTO MODULE wattson.curves_system_state;
-              select * from _system_state_curves
+              select * from wattson_per_policy
+              WHERE dur > 1000000
               LIMIT 10
             """),
         out=Csv("""
-            "ts","dur","cpu0_curve","cpu1_curve","cpu2_curve","cpu3_curve","cpu4_curve","cpu5_curve","cpu6_curve","cpu7_curve","l3_hit","l3_miss","static_curve"
-            359085636893,23030,0.000000,"[NULL]",0.000000,0.000000,0.000000,28.510000,"[NULL]","[NULL]",0.398900,0.062900,3.730000
-            359085659923,6664673,0.000000,"[NULL]",0.000000,0.000000,0.000000,0.000000,"[NULL]","[NULL]",0.398900,0.062900,0.000000
-            359092324596,1399699,0.000000,"[NULL]",0.000000,21.840000,0.000000,0.000000,"[NULL]","[NULL]",0.398900,0.062900,3.730000
-            359093724295,6959391,0.000000,"[NULL]",0.000000,0.000000,0.000000,0.000000,"[NULL]","[NULL]",0.398900,0.062900,0.000000
-            359100683686,375122,0.000000,"[NULL]",0.000000,0.000000,28.510000,0.000000,"[NULL]","[NULL]",0.398900,0.062900,3.730000
-            359101058808,103150,0.000000,"[NULL]",0.000000,0.000000,28.510000,28.510000,"[NULL]","[NULL]",0.398900,0.062900,3.730000
-            359101161958,2360,0.000000,"[NULL]",0.000000,0.000000,28.510000,28.510000,"[NULL]","[NULL]",0.781200,0.172700,9.640000
-            359101164318,1790,0.000000,"[NULL]",0.000000,0.000000,28.510000,28.510000,"[NULL]","[NULL]",0.781200,0.172700,9.640000
-            359101166108,1791,0.000000,"[NULL]",0.000000,0.000000,28.510000,28.510000,"[NULL]","[NULL]",0.781200,0.172700,9.640000
-            359101167899,24047,0.000000,"[NULL]",0.000000,0.000000,28.510000,28.510000,"[NULL]","[NULL]",0.781200,0.172700,9.640000
+            "ts","dur","l3","policy0","policy4","policy6"
+            359085659923,6664673,0.000000,0.000000,0.000000,0.000000
+            359092324596,1399699,0.000000,35790303.430000,0.000000,0.000000
+            359093724295,6959391,0.000000,0.000000,0.000000,0.000000
+            359101317882,21070354,0.000000,0.000000,0.000000,0.000000
+            359125043021,2575154,0.000000,107074903.320000,0.000000,0.000000
+            359132479503,3124146,0.000000,0.000000,0.000000,0.000000
+            359136931408,3361653,0.000000,0.000000,0.000000,0.000000
+            359140647554,2242431,0.000000,0.000000,0.000000,0.000000
+            359144233206,3772176,0.000000,60505703.040000,0.000000,0.000000
+            359148678763,2638061,0.000000,37988078.400000,0.000000,0.000000
+            """))
+
+  # Tests that total calculations are correct
+  def test_wattson_total_raven_calc(self):
+    return DiffTestBlueprint(
+        trace=DataPath('wattson_dsu_pmu.pb'),
+        query=("""
+            INCLUDE PERFETTO MODULE wattson.curves_system_state;
+               select * from _wattson_entire_trace
+            """),
+        out=Csv("""
+            "total_l3","total_policy0","total_policy4","total_policy6","total"
+            500.160000,661.980000,370.730000,1490.970000,3023.840000
+            """))
+
+  # Tests that total calculations are correct
+  def test_wattson_total_eos_calc(self):
+    return DiffTestBlueprint(
+        trace=DataPath('wattson_eos_suspend.pb'),
+        query=("""
+            INCLUDE PERFETTO MODULE wattson.curves_system_state;
+               select * from _wattson_entire_trace
+            """),
+        out=Csv("""
+            "total_l3","total_policy0","total_policy4","total_policy6","total"
+            0.000000,2603.100000,0.000000,0.000000,2603.100000
             """))
