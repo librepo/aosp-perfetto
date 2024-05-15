@@ -198,11 +198,12 @@ void TracingMuxerImpl::ProducerImpl::Initialize(
     }
     task_runner->PostTask([e] { delete e; });
   };
-  std::shared_ptr<ProducerEndpoint> service(endpoint.release(), deleter);
+
   // This atomic store is needed because another thread might be concurrently
   // creating a trace writer using the previous (disconnected) |service_|. See
   // CreateTraceWriter().
-  std::atomic_store(&service_, std::move(service));
+  service_.atomic_store(
+      std::shared_ptr<ProducerEndpoint>(endpoint.release(), deleter));
   // Don't try to use the service here since it may not have connected yet. See
   // OnConnect().
 }
@@ -211,7 +212,8 @@ void TracingMuxerImpl::ProducerImpl::OnConnect() {
   PERFETTO_DLOG("Producer connected");
   PERFETTO_DCHECK_THREAD(thread_checker_);
   PERFETTO_DCHECK(!connected_);
-  if (is_producer_provided_smb_ && !service_->IsShmemProvidedByProducer()) {
+  std::shared_ptr<ProducerEndpoint> service = service_.atomic_load();
+  if (is_producer_provided_smb_ && !service->IsShmemProvidedByProducer()) {
     PERFETTO_ELOG(
         "The service likely doesn't support producer-provided SMBs. Preventing "
         "future attempts to use producer-provided SMB again with this "
@@ -219,7 +221,7 @@ void TracingMuxerImpl::ProducerImpl::OnConnect() {
     producer_provided_smb_failed_ = true;
     // Will call OnDisconnect() and cause a reconnect without producer-provided
     // SMB.
-    service_->Disconnect();
+    service->Disconnect();
     return;
   }
   connected_ = true;
@@ -251,7 +253,7 @@ void TracingMuxerImpl::ProducerImpl::DisposeConnection() {
   // trace writers. Any reconnection attempt will atomically swap the new
   // service in place of the old one.
   if (did_setup_tracing_ || did_setup_startup_tracing_) {
-    dead_services_.push_back(service_);
+    dead_services_.push_back(service_.atomic_load());
   } else {
     service_.reset();
   }
@@ -260,10 +262,11 @@ void TracingMuxerImpl::ProducerImpl::DisposeConnection() {
 void TracingMuxerImpl::ProducerImpl::OnTracingSetup() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   did_setup_tracing_ = true;
-  service_->MaybeSharedMemoryArbiter()->SetBatchCommitsDuration(
+  std::shared_ptr<ProducerEndpoint> service = service_.atomic_load();
+  service->MaybeSharedMemoryArbiter()->SetBatchCommitsDuration(
       shmem_batch_commits_duration_ms_);
   if (shmem_direct_patching_enabled_) {
-    service_->MaybeSharedMemoryArbiter()->EnableDirectSMBPatching();
+    service->MaybeSharedMemoryArbiter()->EnableDirectSMBPatching();
   }
 }
 
@@ -288,7 +291,8 @@ void TracingMuxerImpl::ProducerImpl::StartDataSource(DataSourceInstanceID id,
   if (!muxer_)
     return;
   muxer_->StartDataSource(backend_id_, id);
-  service_->NotifyDataSourceStarted(id);
+  std::shared_ptr<ProducerEndpoint> service = service_.atomic_load();
+  service->NotifyDataSourceStarted(id);
 }
 
 void TracingMuxerImpl::ProducerImpl::StopDataSource(DataSourceInstanceID id) {
@@ -318,7 +322,8 @@ void TracingMuxerImpl::ProducerImpl::Flush(
   }
 
   if (all_handled) {
-    service_->NotifyFlushComplete(flush_id);
+    std::shared_ptr<ProducerEndpoint> service = service_.atomic_load();
+    service->NotifyFlushComplete(flush_id);
   }
 }
 
@@ -354,6 +359,7 @@ void TracingMuxerImpl::ProducerImpl::SendOnConnectTriggers() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   base::TimeMillis now = base::GetWallTimeMs();
   std::vector<std::string> triggers;
+  std::shared_ptr<ProducerEndpoint> service;
   while (!on_connect_triggers_.empty()) {
     // Skip if we passed TTL.
     if (on_connect_triggers_.front().second > now) {
@@ -362,7 +368,8 @@ void TracingMuxerImpl::ProducerImpl::SendOnConnectTriggers() {
     on_connect_triggers_.pop_front();
   }
   if (!triggers.empty()) {
-    service_->ActivateTriggers(triggers);
+    service = service ? service : service_.atomic_load();
+    service->ActivateTriggers(triggers);
   }
 }
 
@@ -393,7 +400,8 @@ void TracingMuxerImpl::ProducerImpl::NotifyFlushForDataSourceDone(
   }
 
   if (biggest_flush_id) {
-    service_->NotifyFlushComplete(*biggest_flush_id);
+    std::shared_ptr<ProducerEndpoint> service = service_.atomic_load();
+    service->NotifyFlushComplete(*biggest_flush_id);
   }
 }
 
@@ -1163,7 +1171,7 @@ void TracingMuxerImpl::ActivateTriggers(
   task_runner_->PostTask([this, triggers, expire_time] {
     for (RegisteredProducerBackend& backend : producer_backends_) {
       if (backend.producer->connected_) {
-        backend.producer->service_->ActivateTriggers(triggers);
+        backend.producer->service_.atomic_load()->ActivateTriggers(triggers);
       } else {
         for (const std::string& trigger : triggers) {
           backend.producer->on_connect_triggers_.emplace_back(trigger,
@@ -1415,7 +1423,8 @@ void TracingMuxerImpl::StartDataSource(TracingBackendId backend_id,
         " was already started for startup tracing, binding its target buffer",
         instance_id);
 
-    backend.producer->service_->MaybeSharedMemoryArbiter()
+    backend.producer->service_.atomic_load()
+        ->MaybeSharedMemoryArbiter()
         ->BindStartupTargetBuffer(startup_reservation,
                                   ds.internal_state->buffer_id);
 
@@ -1576,15 +1585,16 @@ void TracingMuxerImpl::StopDataSource_AsyncEnd(TracingBackendId backend_id,
   if (!producer)
     return;
 
+  std::shared_ptr<ProducerEndpoint> service = producer->service_.atomic_load();
+
   // If the data source instance still has a startup buffer reservation, it was
   // only active for startup tracing and never started by the service. Discard
   // the startup buffer reservation.
   if (startup_buffer_reservation) {
     PERFETTO_DCHECK(startup_session_id);
-
-    if (producer->service_ && producer->service_->MaybeSharedMemoryArbiter()) {
-      producer->service_->MaybeSharedMemoryArbiter()
-          ->AbortStartupTracingForReservation(startup_buffer_reservation);
+    if (service && service->MaybeSharedMemoryArbiter()) {
+      service->MaybeSharedMemoryArbiter()->AbortStartupTracingForReservation(
+          startup_buffer_reservation);
     }
 
     auto session_it = std::find_if(
@@ -1610,10 +1620,9 @@ void TracingMuxerImpl::StopDataSource_AsyncEnd(TracingBackendId backend_id,
       backend.producer->connection_id_.load(std::memory_order_relaxed) ==
           backend_connection_id) {
     // Flush any commits that might have been batched by SharedMemoryArbiter.
-    producer->service_->MaybeSharedMemoryArbiter()
-        ->FlushPendingCommitDataRequests();
+    service->MaybeSharedMemoryArbiter()->FlushPendingCommitDataRequests();
     if (instance_id)
-      producer->service_->NotifyDataSourceStopped(instance_id);
+      service->NotifyDataSourceStopped(instance_id);
   }
   producer->SweepDeadServices();
 }
@@ -1751,7 +1760,7 @@ void TracingMuxerImpl::SyncProducersForTesting() {
       }
       for (auto& backend : producer_backends_) {
         auto* producer = backend.producer.get();
-        producer->service_->Sync([&mutex, &cv, &countdown] {
+        producer->service_.atomic_load()->Sync([&mutex, &cv, &countdown] {
           std::unique_lock<std::mutex> countdown_lock(mutex);
           countdown--;
           cv.notify_one();
@@ -1858,10 +1867,12 @@ void TracingMuxerImpl::UpdateDataSourceOnAllBackends(RegisteredDataSource& rds,
     rds.descriptor.set_will_notify_on_stop(true);
     rds.descriptor.set_handles_incremental_state_clear(true);
     rds.descriptor.set_id(rds.static_state->id);
+    std::shared_ptr<ProducerEndpoint> service =
+        backend.producer->service_.atomic_load();
     if (is_registered) {
-      backend.producer->service_->UpdateDataSource(rds.descriptor);
+      service->UpdateDataSource(rds.descriptor);
     } else {
-      backend.producer->service_->RegisterDataSource(rds.descriptor);
+      service->RegisterDataSource(rds.descriptor);
     }
     backend.producer->registered_data_sources_.set(rds.static_state->index);
   }
@@ -2087,7 +2098,8 @@ void TracingMuxerImpl::SetBatchCommitsDurationForTesting(
   for (RegisteredProducerBackend& backend : producer_backends_) {
     if (backend.producer && backend.producer->connected_ &&
         backend.type == backend_type) {
-      backend.producer->service_->MaybeSharedMemoryArbiter()
+      backend.producer->service_.atomic_load()
+          ->MaybeSharedMemoryArbiter()
           ->SetBatchCommitsDuration(batch_commits_duration_ms);
     }
   }
@@ -2098,7 +2110,8 @@ bool TracingMuxerImpl::EnableDirectSMBPatchingForTesting(
   for (RegisteredProducerBackend& backend : producer_backends_) {
     if (backend.producer && backend.producer->connected_ &&
         backend.type == backend_type &&
-        !backend.producer->service_->MaybeSharedMemoryArbiter()
+        !backend.producer->service_.atomic_load()
+             ->MaybeSharedMemoryArbiter()
              ->EnableDirectSMBPatching()) {
       return false;
     }
@@ -2266,8 +2279,7 @@ std::unique_ptr<TraceWriterBase> TracingMuxerImpl::CreateTraceWriter(
   //
   // We use an atomic pointer instead of holding a lock because
   // CreateTraceWriter posts tasks under the hood.
-  std::shared_ptr<ProducerEndpoint> service =
-      std::atomic_load(&producer->service_);
+  std::shared_ptr<ProducerEndpoint> service = producer->service_.atomic_load();
 
   // The service may have been disconnected and reconnected concurrently after
   // the data source was enabled, in which case we may not have an arbiter, or
@@ -2407,8 +2419,9 @@ TracingMuxerImpl::CreateStartupTracingSession(
         return;
       }
 
-      if (!backend.producer->service_ ||
-          !backend.producer->service_->shared_memory()) {
+      std::shared_ptr<ProducerEndpoint> service =
+          backend.producer->service_.atomic_load();
+      if (!service || !service->shared_memory()) {
         // If we unsuccessfully attempted to use a producer-provided SMB in the
         // past, don't try again.
         if (backend.producer->producer_provided_smb_failed_) {
@@ -2425,9 +2438,9 @@ TracingMuxerImpl::CreateStartupTracingSession(
         PERFETTO_DLOG("Reconnecting backend %zu for startup tracing",
                       backend_id);
         backend.producer_conn_args.use_producer_provided_smb = true;
-        backend.producer->service_->Disconnect();  // Causes a reconnect.
-        PERFETTO_DCHECK(backend.producer->service_ &&
-                        backend.producer->service_->MaybeSharedMemoryArbiter());
+        service->Disconnect();  // Causes a reconnect.
+        service = backend.producer->service_.atomic_load();
+        PERFETTO_DCHECK(service && service->MaybeSharedMemoryArbiter());
       }
 
       RegisteredStartupSession session;
@@ -2634,9 +2647,11 @@ void TracingMuxerImpl::ResetForTesting() {
     // tracing sessions.
     for (RegisteredDataSource& rds : muxer->data_sources_) {
       for (RegisteredProducerBackend& backend : muxer->producer_backends_) {
-        if (!backend.producer->service_ || !backend.producer->connected_)
+        std::shared_ptr<ProducerEndpoint> service =
+            backend.producer->service_.atomic_load();
+        if (!service || !backend.producer->connected_)
           continue;
-        backend.producer->service_->UnregisterDataSource(rds.descriptor.name());
+        service->UnregisterDataSource(rds.descriptor.name());
       }
     }
     for (auto& backend : muxer->consumer_backends_) {

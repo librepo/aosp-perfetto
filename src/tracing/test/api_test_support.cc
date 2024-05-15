@@ -192,7 +192,7 @@ bool TracingMuxerImplInternalsForTest::DoesSystemBackendHaveSMB() {
                    });
   if (backend == backends.end())
     return false;
-  const auto& service = backend->producer->service_;
+  const auto& service = backend->producer->service_.atomic_load();
   return service && service->shared_memory();
 }
 

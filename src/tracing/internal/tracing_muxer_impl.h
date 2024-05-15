@@ -20,7 +20,6 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include <array>
 #include <atomic>
 #include <bitset>
 #include <functional>
@@ -32,6 +31,7 @@
 #include <vector>
 
 #include "perfetto/base/time.h"
+#include "perfetto/ext/base/atomic_shared_ptr.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/thread_checker.h"
 #include "perfetto/ext/tracing/core/basic_types.h"
@@ -278,11 +278,7 @@ class TracingMuxerImpl : public TracingMuxer {
     // kept alive) by the |service_| pointer, an entry in |dead_services_| and
     // as a pointer on the stack in CreateTraceWriter() (on an arbitrary
     // thread). The endpoint is never shared outside ProducerImpl itself.
-    //
-    // WARNING: Any *write* access to this variable or any *read* access from a
-    // non-muxer thread must be done through std::atomic_{load,store} to avoid
-    // data races.
-    std::shared_ptr<ProducerEndpoint> service_;  // Keep last.
+    base::AtomicSharedPtr<ProducerEndpoint> service_;  // Keep last.
   };
 
   // For each TracingSession created by the API client (Tracing::NewTrace() we
