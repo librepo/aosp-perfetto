@@ -157,6 +157,30 @@
       },
       "revId": "28f1fdd4c5733576e27642d6b2717b6dc900e4cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "455ccc68_8d164afc",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-15T10:00:01Z",
+      "side": 1,
+      "message": "a) that seems generally bad, feels like we should *not* allow that to happen,.\nb) if that is infact necessary, then the comment should reference that explicitly, to me normal \"overflow\" is very different to what you describe.",
+      "parentUuid": "53158977_c6452dbe",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 0
+      },
+      "revId": "28f1fdd4c5733576e27642d6b2717b6dc900e4cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
