@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e80319_9cd15e1b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-15T06:58:02Z",
+      "side": 1,
+      "message": "Please explain what `dump id` and `event id` is. Here and below. Your comments in python table descriptions were very good.",
+      "range": {
+        "startLine": 136,
+        "startChar": 5,
+        "endLine": 136,
+        "endChar": 12
+      },
+      "revId": "491d33d3ad150f575fb7eae1af3716837c86d879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
