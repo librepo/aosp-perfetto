@@ -2,7 +2,7 @@
   "channels": [
     {
       "name": "stable",
-      "rev": "c7da51a07f6bee116c7e1c3b91fa7abfc2a084bb"
+      "rev": "e2200335655c2e6b061c7763ae5216626892b286"
     },
     {
       "name": "canary",
