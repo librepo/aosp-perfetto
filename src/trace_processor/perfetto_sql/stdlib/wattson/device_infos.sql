@@ -35,7 +35,7 @@ WITH data(device, cpu, policy) AS (
 )
 select * from data;
 
--- Prefilter table based on device
+-- Prefilter vote_tbl based on device
 CREATE TABLE _device_specific_map
 AS
 SELECT
@@ -53,3 +53,28 @@ SELECT
 FROM _device_specific_map as device_map
 WHERE device_map.cpu = $cpu;
 
+-- Policy and freq that will give minimum volt vote
+CREATE PERFETTO TABLE _device_min_volt_vote
+AS
+WITH data(device, policy, freq) AS (
+  VALUES
+  ("eos", 0, 614400),
+  ("raven", 4, 400000)
+)
+select * from data;
+
+-- Get policy corresponding to minimum volt vote
+CREATE PERFETTO FUNCTION _get_min_policy_vote()
+RETURNS INT AS
+SELECT
+  vote_tbl.policy
+FROM _device_min_volt_vote as vote_tbl, android_device_name as device
+WHERE vote_tbl.device = device.name;
+
+-- Get frequency corresponding to minimum volt vote
+CREATE PERFETTO FUNCTION _get_min_freq_vote()
+RETURNS INT AS
+SELECT
+ vote_tbl.freq
+FROM _device_min_volt_vote as vote_tbl, android_device_name as device
+WHERE vote_tbl.device = device.name;

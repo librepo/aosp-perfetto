@@ -97,6 +97,22 @@ CREATE PERFETTO TABLE wattson_system_states(
   freq_7 INT,
   -- Idle state of CPU7.
   idle_7 INT,
+  -- Policy corresponding to CPU0
+  policy_0 INT,
+  -- Policy corresponding to CPU1
+  policy_1 INT,
+  -- Policy corresponding to CPU2
+  policy_2 INT,
+  -- Policy corresponding to CPU3
+  policy_3 INT,
+  -- Policy corresponding to CPU4
+  policy_4 INT,
+  -- Policy corresponding to CPU5
+  policy_5 INT,
+  -- Policy corresponding to CPU6
+  policy_6 INT,
+  -- Policy corresponding to CPU7
+  policy_7 INT,
   -- Flag indicating if current system state is suspended.
   suspended BOOL
 )
@@ -122,6 +138,14 @@ SELECT
   idle_6,
   freq_7,
   idle_7,
+  policy_0,
+  policy_1,
+  policy_2,
+  policy_3,
+  policy_4,
+  policy_5,
+  policy_6,
+  policy_7,
   IFNULL(suspended, FALSE) as suspended
 FROM _idle_freq_l3_hit_l3_miss_slice
 -- Needs to be at least 1us to reduce inconsequential rows.
