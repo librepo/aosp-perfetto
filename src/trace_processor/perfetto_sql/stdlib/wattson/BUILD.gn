@@ -20,10 +20,10 @@ perfetto_sql_source_set("wattson") {
     "cpu_freq.sql",
     "cpu_idle.sql",
     "cpu_idle_offsets.sql",
-    "cpu_to_policy.sql",
     "curves_system_state.sql",
     "curves_utils.sql",
     "device_curves.sql",
+    "device_infos.sql",
     "system_state.sql",
   ]
 }
