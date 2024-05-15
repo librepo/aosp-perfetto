@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a30f21ba_058be844",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-15T07:05:28Z",
+      "side": 1,
+      "message": "Yes. And unittests should be written in a way that they prevent us from submitting wrong code.",
+      "parentUuid": "ecbfcb55_9750e4ec",
+      "range": {
+        "startLine": 190,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 30
+      },
+      "revId": "18255eb568b0d18d0582347aaa9415ceb44df8ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25362fef_972dca8a",
         "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
         "patchSetId": 14
