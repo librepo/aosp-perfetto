@@ -23,17 +23,16 @@ namespace perfetto::trace_processor {
 
 using BoundInserter = ArgsTracker::BoundInserter;
 
-ArgsParser::ArgsParser(
-    int64_t packet_timestamp,
-    BoundInserter& inserter,
-    TraceStorage& storage,
-    PacketSequenceStateGeneration* sequence_state,
-    bool support_json)
-    : support_json_(support_json),
+ArgsParser::ArgsParser(int64_t packet_timestamp,
+                       BoundInserter& inserter,
+                       TraceStorage& storage,
+                       PacketSequenceStateGeneration* sequence_state,
+                       bool support_json)
+    : storage_(storage),
+      support_json_(support_json),
       packet_timestamp_(packet_timestamp),
       sequence_state_(sequence_state),
-      inserter_(inserter),
-      storage_(storage) {}
+      inserter_(inserter) {}
 
 ArgsParser::~ArgsParser() = default;
 

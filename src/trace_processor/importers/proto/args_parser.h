@@ -54,13 +54,13 @@ class ArgsParser : public util::ProtoToArgsParser::Delegate {
  protected:
   InternedMessageView* GetInternedMessageView(uint32_t field_id,
                                               uint64_t iid) override;
+  TraceStorage& storage_;
 
  private:
   const bool support_json_;
   const int64_t packet_timestamp_;
   PacketSequenceStateGeneration* const sequence_state_;
   ArgsTracker::BoundInserter& inserter_;
-  TraceStorage& storage_;
 };
 
 }  // namespace perfetto::trace_processor
