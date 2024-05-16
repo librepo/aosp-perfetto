@@ -69,6 +69,24 @@
       "parentUuid": "76b9bc6b_028c3318",
       "revId": "457c2b7a808c52db882c8f82813d6a7e6c60b549",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4778f4b_35257a32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-05-16T17:52:25Z",
+      "side": 1,
+      "message": "Fair. After all we had to make a similar change to the TRACE_EVENT type param recently.\n\nOk, how about this?\n\n1. We land a CL in aosp that accepts DynamicString in aosp/\n2. We roll that to google3\n3. We change all the sites that we know are going to break\n4. We reland this, and add an entry in CHANGELOG that explains that `const char*` is no longer supported for `CounterTrack`",
+      "parentUuid": "95328c24_c40c7f5f",
+      "revId": "457c2b7a808c52db882c8f82813d6a7e6c60b549",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
