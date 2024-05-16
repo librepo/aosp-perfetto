@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "148932cb_2a152276",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-05-16T18:53:55Z",
+      "side": 1,
+      "message": "rebased on latest commit from the main branch.",
+      "revId": "3ceda481f54ed80a79fb2df3ec93f3ca7f6cc489",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
