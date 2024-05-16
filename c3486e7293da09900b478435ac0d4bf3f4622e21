@@ -3,6 +3,130 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "668caa4c_39a2cad4",
+        "filename": "ui/src/frontend/charts/histogram/tab.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-05-16T15:35:02Z",
+      "side": 1,
+      "message": "Do we actually need to pass the `Column` here? It seems unnecessary to force the dependency and to force all histogram users to create a Column object here.\n\nWe just need the column name here, right?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d1687c74_734c6cd9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/charts/histogram/tab.ts",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/frontend/charts/histogram/tab.ts",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "  columnTitle: string;\n"
+            },
+            {
+              "path": "ui/src/frontend/charts/histogram/tab.ts",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "      this.config.columnTitle,\n"
+            },
+            {
+              "path": "ui/src/frontend/charts/histogram/tab.ts",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "        description: `Shows the count distribution for ${this.config.columnTitle.toLowerCase()}`,\n"
+            },
+            {
+              "path": "ui/src/frontend/charts/histogram/tab.ts",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "                  \"field\": \"${this.config.columnTitle}\",\n"
+            },
+            {
+              "path": "ui/src/frontend/charts/histogram/tab.ts",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "                  \"title\": \"${this.config.columnTitle}\",\n"
+            },
+            {
+              "path": "ui/src/frontend/charts/histogram/tab.ts",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "    return `${this.config.columnTitle} Histogram`;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c3486e7293da09900b478435ac0d4bf3f4622e21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64fc4524_b5673196",
+        "filename": "ui/src/frontend/charts/histogram/tab.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-05-16T15:35:02Z",
+      "side": 1,
+      "message": "Re: args-related crash: I think that we need the name here, not expression.",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 35
+      },
+      "revId": "c3486e7293da09900b478435ac0d4bf3f4622e21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5030c12a_dba6c1fa",
         "filename": "ui/src/frontend/charts/histogram/tab.ts",
         "patchSetId": 5
@@ -20,6 +144,57 @@
         "endLine": 77,
         "endChar": 21
       },
+      "revId": "c3486e7293da09900b478435ac0d4bf3f4622e21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a728b957_db7677f1",
+        "filename": "ui/src/frontend/sql_table/state.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-05-16T15:35:02Z",
+      "side": 1,
+      "message": "Hm, why do we pass query here now — do we actually need it?",
+      "range": {
+        "startLine": 262,
+        "startChar": 25,
+        "endLine": 262,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f58a6f82_1d342c77",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/sql_table/state.ts",
+              "range": {
+                "startLine": 262,
+                "startChar": 0,
+                "endLine": 264,
+                "endChar": 0
+              },
+              "replacement": "  private async loadData(): Promise\u003cData\u003e {\n    const queryRes \u003d await this.engine.query(this.getPaginatedSQLQuery());\n"
+            },
+            {
+              "path": "ui/src/frontend/sql_table/state.ts",
+              "range": {
+                "startLine": 298,
+                "startChar": 0,
+                "endLine": 299,
+                "endChar": 0
+              },
+              "replacement": "    this.data \u003d await this.loadData();\n"
+            }
+          ]
+        }
+      ],
       "revId": "c3486e7293da09900b478435ac0d4bf3f4622e21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
