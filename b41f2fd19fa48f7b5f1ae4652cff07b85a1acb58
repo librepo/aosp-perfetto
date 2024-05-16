@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12bd360e_b56be8c1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/cpu/utilization/system.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-16T15:39:18Z",
+      "side": 1,
+      "message": "nit: here and below, if you\u0027re exposing millicycles, I\u0027d also call this megacycles.",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 9
+      },
+      "revId": "b41f2fd19fa48f7b5f1ae4652cff07b85a1acb58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
