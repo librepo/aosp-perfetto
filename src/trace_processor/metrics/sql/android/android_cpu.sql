@@ -16,10 +16,14 @@
 
 -- Create all the views used to generate the Android Cpu metrics proto.
 SELECT RUN_METRIC('android/android_cpu_agg.sql');
-SELECT RUN_METRIC('android/android_cpu_raw_metrics_per_core.sql',
-  'input_table', 'cpu_freq_sched_per_thread',
-  'output_table', 'raw_metrics_per_core');
 SELECT RUN_METRIC('android/process_metadata.sql');
+
+INCLUDE PERFETTO MODULE cpu.utilization.*;
+
+DROP VIEW IF EXISTS cpu_cycles_with_core_type;
+CREATE PERFETTO VIEW cpu_cycles_with_core_type AS
+SELECT *, cpu_guess_core_type(cpu) AS core_type
+FROM _cpu_cycles_raw;
 
 DROP VIEW IF EXISTS metrics_per_core_type;
 CREATE PERFETTO VIEW metrics_per_core_type AS
@@ -27,17 +31,17 @@ SELECT
   utid,
   core_type,
   AndroidCpuMetric_Metrics(
-    'mcycles', SUM(mcycles),
-    'runtime_ns', SUM(runtime_ns),
-    'min_freq_khz', MIN(min_freq_khz),
-    'max_freq_khz', MAX(max_freq_khz),
+    'mcycles', SUM(megacycles),
+    'runtime_ns', SUM(runtime),
+    'min_freq_khz', MIN(min_freq),
+    'max_freq_khz', MAX(max_freq),
     -- In total here, we need to divide the denominator by 1e9 (to convert
     -- ns to s) and divide the numerator by 1e6 (to convert millicycles to
     -- kcycles). In total, this means we need to multiply the expression as
     -- a whole by 1e3.
-    'avg_freq_khz', CAST((SUM(millicycles) / SUM(runtime_ns)) * 1000 AS INT)
+    'avg_freq_khz', CAST((SUM(millicycles) / SUM(runtime)) * 1000 AS INT)
   ) AS proto
-FROM raw_metrics_per_core
+FROM cpu_cycles_with_core_type
 GROUP BY utid, core_type;
 
 -- Aggregate everything per thread.
@@ -49,15 +53,15 @@ SELECT
     AndroidCpuMetric_CoreData(
       'id', cpu,
       'metrics', AndroidCpuMetric_Metrics(
-        'mcycles', mcycles,
-        'runtime_ns', runtime_ns,
-        'min_freq_khz', min_freq_khz,
-        'max_freq_khz', max_freq_khz,
-        'avg_freq_khz', avg_freq_khz
+        'mcycles', megacycles,
+        'runtime_ns', runtime,
+        'min_freq_khz', min_freq,
+        'max_freq_khz', max_freq,
+        'avg_freq_khz', avg_freq
       )
     )
   ) AS proto
-FROM raw_metrics_per_core
+FROM _cpu_cycles_raw
 GROUP BY utid;
 
 DROP VIEW IF EXISTS core_type_proto_per_thread;
@@ -78,16 +82,15 @@ CREATE PERFETTO VIEW metrics_proto_per_thread AS
 SELECT
   utid,
   AndroidCpuMetric_Metrics(
-    'mcycles', SUM(mcycles),
-    'runtime_ns', SUM(runtime_ns),
-    'min_freq_khz', MIN(min_freq_khz),
-    'max_freq_khz', MAX(max_freq_khz),
+    'mcycles', megacycles,
+    'runtime_ns', runtime,
+    'min_freq_khz', min_freq,
+    'max_freq_khz', max_freq,
     -- See above for a breakdown of the maths used to compute the
     -- multiplicative factor.
-    'avg_freq_khz', CAST((SUM(millicycles) / SUM(runtime_ns)) * 1000 AS INT)
+    'avg_freq_khz', avg_freq
   ) AS proto
-FROM raw_metrics_per_core
-GROUP BY utid;
+FROM cpu_cycles_per_thread;
 
 -- Aggregate everything per perocess
 DROP VIEW IF EXISTS thread_proto_per_process;
@@ -114,17 +117,17 @@ SELECT
   upid,
   cpu,
   AndroidCpuMetric_Metrics(
-    'mcycles', SUM(mcycles),
-    'runtime_ns', SUM(runtime_ns),
-    'min_freq_khz', MIN(min_freq_khz),
-    'max_freq_khz', MAX(max_freq_khz),
+    'mcycles', SUM(megacycles),
+    'runtime_ns', SUM(runtime),
+    'min_freq_khz', MIN(min_freq),
+    'max_freq_khz', MAX(max_freq),
     -- In total here, we need to divide the denominator by 1e9 (to convert
     -- ns to s) and divide the numerator by 1e6 (to convert millicycles to
     -- kcycles). In total, this means we need to multiply the expression as
     -- a whole by 1e3.
-    'avg_freq_khz', CAST((SUM(millicycles) / SUM(runtime_ns)) * 1000 AS INT)
+    'avg_freq_khz', cast_int!((SUM(millicycles) / SUM(runtime)) * 1000)
   ) AS proto
-FROM raw_metrics_per_core
+FROM _cpu_cycles_raw
 JOIN thread USING (utid)
 GROUP BY upid, cpu;
 
@@ -147,17 +150,17 @@ SELECT
   upid,
   core_type,
   AndroidCpuMetric_Metrics(
-    'mcycles', SUM(mcycles),
-    'runtime_ns', SUM(runtime_ns),
-    'min_freq_khz', MIN(min_freq_khz),
-    'max_freq_khz', MAX(max_freq_khz),
+    'mcycles', SUM(megacycles),
+    'runtime_ns', SUM(runtime),
+    'min_freq_khz', MIN(min_freq),
+    'max_freq_khz', MAX(max_freq),
     -- In total here, we need to divide the denominator by 1e9 (to convert
     -- ns to s) and divide the numerator by 1e6 (to convert millicycles to
     -- kcycles). In total, this means we need to multiply the expression as
     -- a whole by 1e3.
-    'avg_freq_khz', CAST((SUM(millicycles) / SUM(runtime_ns)) * 1000 AS INT)
+    'avg_freq_khz', CAST((SUM(millicycles) / SUM(runtime)) * 1000 AS INT)
   ) AS proto
-FROM raw_metrics_per_core
+FROM cpu_cycles_with_core_type
 JOIN thread USING (utid)
 GROUP BY upid, core_type;
 
@@ -179,17 +182,15 @@ CREATE PERFETTO VIEW metrics_proto_per_process AS
 SELECT
   upid,
   AndroidCpuMetric_Metrics(
-    'mcycles', SUM(mcycles),
-    'runtime_ns', SUM(runtime_ns),
-    'min_freq_khz', MIN(min_freq_khz),
-    'max_freq_khz', MAX(max_freq_khz),
+    'mcycles', megacycles,
+    'runtime_ns', runtime,
+    'min_freq_khz', min_freq,
+    'max_freq_khz', max_freq,
     -- See above for a breakdown of the maths used to compute the
     -- multiplicative factor.
-    'avg_freq_khz', CAST((SUM(millicycles) / SUM(runtime_ns)) * 1000 AS INT)
+    'avg_freq_khz', avg_freq
   ) AS proto
-FROM raw_metrics_per_core
-JOIN thread USING (utid)
-GROUP BY upid;
+FROM cpu_cycles_per_process;
 
 DROP VIEW IF EXISTS android_cpu_output;
 CREATE PERFETTO VIEW android_cpu_output AS
@@ -206,7 +207,7 @@ SELECT AndroidCpuMetric(
       )
     )
     FROM process
-    JOIN metrics_proto_per_process USING(upid)
+    JOIN metrics_proto_per_process USING (upid)
     JOIN thread_proto_per_process USING (upid)
     JOIN core_proto_per_process USING (upid)
     JOIN core_type_proto_per_process USING (upid)
