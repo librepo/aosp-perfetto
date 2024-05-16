@@ -28,9 +28,25 @@ namespace {
 // number of iterations.
 constexpr size_t kMaxSearchDepth = 10;
 
-bool OrderByPid(const ProcessThreadTimeline::Event& left,
+bool OrderEvent(const ProcessThreadTimeline::Event& left,
                 const ProcessThreadTimeline::Event& right) {
   return left.pid < right.pid;
+}
+
+bool OrderOccupancy(const ProcessThreadTimeline::Occupancy& left,
+                    const ProcessThreadTimeline::Occupancy& right) {
+  return (left.pid == right.pid) ? (left.ts < right.ts)
+                                 : (left.pid < right.pid);
+}
+
+bool SearchOccupancyByPid(const ProcessThreadTimeline::Occupancy& left,
+                          const ProcessThreadTimeline::Occupancy& right) {
+  return left.pid < right.pid;
+}
+
+bool SearchOccupancyByTs(const ProcessThreadTimeline::Occupancy& left,
+                         const ProcessThreadTimeline::Occupancy& right) {
+  return left.ts < right.ts;
 }
 
 }  // namespace
@@ -40,8 +56,15 @@ void ProcessThreadTimeline::Append(const Event& event) {
   mode_ = Mode::kWrite;
 }
 
+void ProcessThreadTimeline::Annotate(const Occupancy& occupancy) {
+  occupancy_.push_back(occupancy);
+  mode_ = Mode::kWrite;
+}
+
 void ProcessThreadTimeline::Sort() {
-  std::sort(events_.begin(), events_.end(), OrderByPid);
+  std::sort(events_.begin(), events_.end(), OrderEvent);
+  std::sort(occupancy_.begin(), occupancy_.end(), OrderOccupancy);
+
   mode_ = Mode::kRead;
 }
 
@@ -84,7 +107,7 @@ ProcessThreadTimeline::Event ProcessThreadTimeline::FindPreviousEvent(
   // Events are sorted by pid, creating islands of data. This search is to put
   // the cursor at the start of pid's island. Each island will be small (a
   // couple of items), so searching within the islands should be cheap.
-  auto at = std::lower_bound(events_.begin(), events_.end(), fake, OrderByPid);
+  auto at = std::lower_bound(events_.begin(), events_.end(), fake, OrderEvent);
 
   // `pid` was not found in `events_`.
   if (at == events_.end()) {
@@ -138,6 +161,83 @@ ProcessThreadTimeline::Event ProcessThreadTimeline::FindPreviousEvent(
   }
 
   return best;
+}
+
+ProcessThreadTimeline::Occupancy ProcessThreadTimeline::FindOccupancy(
+    uint64_t ts,
+    int32_t pid) const {
+  PERFETTO_DCHECK(mode_ == Mode::kRead);
+
+  Occupancy fake = {ts, pid, Occupancy::kUnknownCpu};
+
+  // If the process/thread is not active, then any annotations should be
+  // ignored.
+  if (FindPreviousEvent(ts, pid).type != Event::Type::kOpen) {
+    return {ts, Occupancy::kUnknownPid, Occupancy::kUnknownCpu};
+  }
+
+  // bool(*iter < value) is false
+  auto left = std::lower_bound(occupancy_.begin(), occupancy_.end(), fake,
+                               SearchOccupancyByPid);
+
+  // lower_boud() will return the first entry for pid P. If pid P has no
+  // entries, lower_bound() will return end().
+  if (left == occupancy_.end()) {
+    return {ts, Occupancy::kUnknownPid, Occupancy::kUnknownCpu};
+  }
+
+  // upper_bound() will go past the last entry for pid P (it < upper_bound()).
+  // If left was not end(), then right will always be valid.
+  auto right = std::upper_bound(occupancy_.begin(), occupancy_.end(), fake,
+                                SearchOccupancyByPid);
+
+  // Now that we have left and bound, we can iterate through the range.
+  // However, since all values for pid P are ordered by time, a time-based
+  // search is possible.
+  //
+  // P       4    8    12    Q
+  // | <-----|----|----|-----|---->
+  //           |
+  //           6?
+  //
+  //  1. Assume pid P has 3 entries: t=4, t=8, t=12.
+  //  2. Assume that an incoming query is for t=6.
+  //
+  //  3. Assume that Ep(t)  = the entry for pid P at time T.
+  //  4. Assume that Ep'(t) = the entry for pid P at or just before time T.
+  //
+  // Because T=8 has an actual value, the return values at time 8 should be:
+  //
+  //  Ep(8)  = Ep(8)
+  //  Ep'(8) = Ep(8)
+  //
+  // But, because T=6 has no actual value, the return values at time 6 should
+  // be:
+  //
+  //  Ep(6)  = undefined
+  //  Ep'(6) = Ep(4)
+
+  // To get the documented behaviour, it is easier to use upper_bound().
+  // upper_bound() will always return one pass the target value. In the above
+  // example:
+  //
+  //  1. upper_bound(left, right, 8) = 12
+  //  2. upper_bound(left, right, 6) = 8
+  //
+  // This means the intended return value is one step back from the
+  // upper_bound() returned value. The only edge case here is if left is for the
+  // first pid and the series.
+  auto at = std::upper_bound(left, right, fake, SearchOccupancyByTs);
+
+  // Stepping back would cause 'at' to fall out of the left/right range.
+  if (at == left) {
+    return {ts, pid, Occupancy::kUnknownCpu};
+  }
+
+  auto found = *std::prev(at);
+  found.ts = ts;
+
+  return found;
 }
 
 }  // namespace perfetto::trace_redaction

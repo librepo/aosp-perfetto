@@ -109,15 +109,11 @@ void AppendEvents(const FtraceEventBundle::Decoder& ftrace_events,
 }  // namespace
 
 base::Status CollectTimelineEvents::Begin(Context* context) const {
-  // This primitive is artifically limited to owning the timeline. In practice
-  // there is no reason why multiple primitives could contribute to the
-  // timeline.
-  if (context->timeline) {
-    return base::ErrStatus(
-        "CollectTimelineEvents: timeline was already initialized");
+  // There can be more than one data source for timeline information.
+  if (!context->timeline) {
+    context->timeline = std::make_unique<ProcessThreadTimeline>();
   }
 
-  context->timeline = std::make_unique<ProcessThreadTimeline>();
   return base::OkStatus();
 }
 

@@ -28,6 +28,8 @@ executable("trace_redactor") {
 
 source_set("trace_redaction") {
   sources = [
+    "annotate_cpu_occupancy.cc",
+    "annotate_cpu_occupancy.h",
     "collect_frame_cookies.cc",
     "collect_frame_cookies.h",
     "collect_system_info.cc",
@@ -130,6 +132,7 @@ source_set("integrationtests") {
 perfetto_unittest_source_set("unittests") {
   testonly = true
   sources = [
+    "annotate_cpu_occupancy_unittest.cc",
     "collect_frame_cookies_unittest.cc",
     "collect_system_info_unittest.cc",
     "collect_timeline_events_unittest.cc",

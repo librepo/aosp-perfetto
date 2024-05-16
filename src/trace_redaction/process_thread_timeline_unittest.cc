@@ -38,14 +38,18 @@ class SliceTestParams {
   uint64_t uid_;
 };
 
-constexpr uint64_t kTimeA = 0;
-constexpr uint64_t kTimeB = 10;
-constexpr uint64_t kTimeC = 20;
-constexpr uint64_t kTimeD = 30;
-constexpr uint64_t kTimeE = 40;
-constexpr uint64_t kTimeF = 50;
-constexpr uint64_t kTimeG = 60;
-constexpr uint64_t kTimeH = 70;
+// Atomic values used to step between different time values.
+constexpr uint64_t kHalfStep = 5;
+constexpr uint64_t kFullStep = kHalfStep * 2;
+
+constexpr uint64_t kTimeA = 0 * kFullStep;
+constexpr uint64_t kTimeB = 1 * kFullStep;
+constexpr uint64_t kTimeC = 2 * kFullStep;
+constexpr uint64_t kTimeD = 3 * kFullStep;
+constexpr uint64_t kTimeE = 4 * kFullStep;
+constexpr uint64_t kTimeF = 5 * kFullStep;
+constexpr uint64_t kTimeG = 6 * kFullStep;
+constexpr uint64_t kTimeH = 7 * kFullStep;
 
 constexpr int32_t kPidA = 1;
 constexpr int32_t kPidB = 2;
@@ -54,6 +58,10 @@ constexpr int32_t kPidD = 4;
 
 constexpr uint64_t kUidA = 97;
 constexpr uint64_t kUidC = 99;
+
+// Use values far away from the other values to avoid accidental conflicts.
+constexpr int32_t kCpuA = 700;
+constexpr int32_t kCpuB = 701;
 
 }  // namespace
 
@@ -216,6 +224,179 @@ TEST_F(ProcessThreadTimelineIsConnectedTest, MissingPid) {
 // soon (events are at TIME B, but the query is at TIME A).
 TEST_F(ProcessThreadTimelineIsConnectedTest, PrematureDirectPidAndUid) {
   ASSERT_FALSE(timeline_.PidConnectsToUid(kTimeA, kPidA, kUidA));
+}
+
+// Timeline:
+//
+//  Ta           Tb           Tc           Td           Te
+//  |---- Pa ----.------------.------------.------------.------------.-->
+//  |---- Pb -----------------|           ...           |---- Pb ----.-->
+//
+// A general note, 'key frame' will be used to denote a stand time value (e.g.
+// kTimeA).
+class ProcessThreadTimelineCpuAnnotationsTest : public testing::Test {
+ protected:
+  void SetUp() {
+    // PID A
+    timeline_.Append(ProcessThreadTimeline::Event::Open(
+        kTimeA, kPidA, ProcessThreadTimeline::Event::kUnknownPid, kUidA));
+
+    // PID B
+    timeline_.Append(ProcessThreadTimeline::Event::Open(
+        kTimeA, kPidB, ProcessThreadTimeline::Event::kUnknownPid, kUidA));
+    timeline_.Append(ProcessThreadTimeline::Event::Close(kTimeC, kPidB));
+    timeline_.Append(ProcessThreadTimeline::Event::Open(
+        kTimeE, kPidB, ProcessThreadTimeline::Event::kUnknownPid, kUidA));
+
+    timeline_.Sort();
+  }
+
+  ProcessThreadTimeline timeline_;
+};
+
+TEST_F(ProcessThreadTimelineCpuAnnotationsTest, FindsKeyFrame) {
+  ProcessThreadTimeline::Occupancy annotation = {kTimeB, kPidA, kCpuA};
+  timeline_.Annotate(annotation);
+
+  timeline_.Sort();
+
+  auto occupancy = timeline_.FindOccupancy(annotation.ts, annotation.pid);
+
+  ASSERT_EQ(occupancy, annotation);
+}
+
+TEST_F(ProcessThreadTimelineCpuAnnotationsTest, UnknowCpuBeforeFirstKeyFrame) {
+  ProcessThreadTimeline::Occupancy annotation = {kTimeB, kPidA, kCpuA};
+  timeline_.Annotate(annotation);
+
+  timeline_.Sort();
+
+  // Query the timeline before the first annotation.
+  auto occupancy =
+      timeline_.FindOccupancy(annotation.ts - kHalfStep, annotation.pid);
+
+  // Returns the ts of the query because there is no request.
+  ASSERT_EQ(occupancy.ts, annotation.ts - kHalfStep);
+  ASSERT_EQ(occupancy.pid, annotation.pid);
+  ASSERT_EQ(occupancy.cpu, ProcessThreadTimeline::Occupancy::kUnknownCpu);
+}
+
+TEST_F(ProcessThreadTimelineCpuAnnotationsTest, PreviousCpuBetweenKeyFrames) {
+  // Before query time.
+  timeline_.Annotate({kTimeA, kPidA, kCpuA});
+
+  // After query time.
+  timeline_.Annotate({kTimeC, kPidA, kCpuB});
+
+  timeline_.Sort();
+
+  // Query the timeline before the first annotation.
+  auto occupancy = timeline_.FindOccupancy(kTimeB, kPidA);
+
+  // Returns the ts of the query because there is no request.
+  ASSERT_EQ(occupancy.ts, kTimeB);
+  ASSERT_EQ(occupancy.pid, kPidA);
+  ASSERT_EQ(occupancy.cpu, kCpuA);
+}
+
+TEST_F(ProcessThreadTimelineCpuAnnotationsTest, CloseEventOverridesAnnotation) {
+  // Look at the timeline diagrame on ProcessThreadTimelineCpuAnnotationsTest.
+  // Pid B is inactive at time D. Event if there is an annotation there, no CPU
+  // information should be returned.
+  timeline_.Annotate({kTimeD, kPidB, kCpuA});
+  timeline_.Sort();
+
+  auto occupancy = timeline_.FindOccupancy(kTimeD, kPidB);
+
+  // Since there is effectively no pid at time D, the response should have an
+  // unknown pid value.
+  ASSERT_EQ(occupancy.ts, kTimeD);
+  ASSERT_EQ(occupancy.pid, ProcessThreadTimeline::Occupancy::kUnknownPid);
+  ASSERT_EQ(occupancy.cpu, ProcessThreadTimeline::Occupancy::kUnknownCpu);
+}
+
+class ProcessThreadTimelineCpuAnnotationsImplementationSpecific
+    : public testing::Test {
+ protected:
+  ProcessThreadTimeline timeline_;
+};
+
+// The (current) implementation uses nested binary searches. That's the most
+// complex component of annotations. There is no room for error as it can allow
+// sensitive information to be exposed.
+TEST_F(ProcessThreadTimelineCpuAnnotationsImplementationSpecific,
+       AccurateBinarySearch) {
+  // Assume all pids were active.
+  for (int32_t pid = kPidA; pid <= kPidD; ++pid) {
+    timeline_.Append(ProcessThreadTimeline::Event::Open(
+        kTimeA, pid, ProcessThreadTimeline::Event::kUnknownPid, kUidA));
+  }
+
+  // Flood multiple pid with annonations, jumping between cpus every half time
+  // unit.
+  //
+  // Sort() should group annotations together by pid. To test this, time is the
+  // outer loop and pid is the inner loop.
+  for (uint64_t ts = 0; ts < 1024; ++ts) {
+    for (int32_t pid = kPidA; pid <= kPidD; ++pid) {
+      timeline_.Annotate({ts * kFullStep, pid, kCpuA});
+      timeline_.Annotate({ts * kFullStep + kHalfStep, pid, kCpuB});
+    }
+  }
+
+  timeline_.Sort();
+
+  // Because lower_bound() and upper_bound() are the foundation of
+  // FindOccupancy(), and they are implemented as a binary search, using the
+  // left most point, right most point, one to the left of the original pivot,
+  // and one to the right of the original pivot ensures that the longest search
+  // paths are covered:
+  //
+  //  https://web.archive.org/web/20240509111844/https://en.cppreference.com/w/cpp/algorithm/lower_bound
+  //  https://web.archive.org/web/20240324080143/https://en.cppreference.com/w/cpp/algorithm/
+
+  auto left = 0u;
+
+  // It is too much work to accurately determine which value in the middle of
+  // the span will yield the longest span, so use the three closest values.
+  auto pivot_left = 512 * kFullStep - kHalfStep;
+  auto pivot = 512 * kFullStep;
+  auto pivot_right = 512 * kFullStep + kHalfStep;
+
+  // Is a half step because because the 'for ts' loop terminate on after 1023
+  // full steps. All half steps uses CPU B.
+  auto right = 1023 * kFullStep + kHalfStep;
+
+  for (int32_t pid = kPidA; pid <= kPidD; ++pid) {
+    ProcessThreadTimeline::Occupancy occupancy;
+
+    // Left is a full step time.
+    occupancy = timeline_.FindOccupancy(left, pid);
+    ASSERT_EQ(occupancy.ts, left);
+    ASSERT_EQ(occupancy.pid, pid);
+    ASSERT_EQ(occupancy.cpu, kCpuA);
+
+    // Left is 0, which is a whole value, so it should land on CPU A.
+    occupancy = timeline_.FindOccupancy(pivot_left, pid);
+    ASSERT_EQ(occupancy.ts, pivot_left);
+    ASSERT_EQ(occupancy.pid, pid);
+    ASSERT_EQ(occupancy.cpu, kCpuB);
+
+    occupancy = timeline_.FindOccupancy(pivot, pid);
+    ASSERT_EQ(occupancy.ts, pivot);
+    ASSERT_EQ(occupancy.pid, pid);
+    ASSERT_EQ(occupancy.cpu, kCpuA);
+
+    occupancy = timeline_.FindOccupancy(pivot_right, pid);
+    ASSERT_EQ(occupancy.ts, pivot_right);
+    ASSERT_EQ(occupancy.pid, pid);
+    ASSERT_EQ(occupancy.cpu, kCpuB);
+
+    occupancy = timeline_.FindOccupancy(right, pid);
+    ASSERT_EQ(occupancy.ts, right);
+    ASSERT_EQ(occupancy.pid, pid);
+    ASSERT_EQ(occupancy.cpu, kCpuB);
+  }
 }
 
 }  // namespace perfetto::trace_redaction

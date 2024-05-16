@@ -82,6 +82,24 @@ class ProcessThreadTimeline {
     uint64_t uid = kUnknownUid;
   };
 
+  struct Occupancy {
+    static constexpr auto kUnknownTime = std::numeric_limits<uint64_t>::max();
+    static constexpr auto kUnknownCpu = std::numeric_limits<int32_t>::max();
+    static constexpr auto kUnknownPid = std::numeric_limits<int32_t>::max();
+
+    uint64_t ts = kUnknownTime;
+    int32_t pid = kUnknownPid;
+    int32_t cpu = kUnknownCpu;
+
+    // Equality should not be relied up in production. This simple
+    // implementation is primarily for testing.
+    bool operator==(const Occupancy& o) const {
+      return ts == o.ts && pid == o.pid && cpu == o.cpu;
+    }
+
+    bool operator!=(const Occupancy& o) const { return !(*this == o); }
+  };
+
   ProcessThreadTimeline() = default;
 
   ProcessThreadTimeline(const ProcessThreadTimeline&) = delete;
@@ -90,6 +108,9 @@ class ProcessThreadTimeline {
   ProcessThreadTimeline& operator=(ProcessThreadTimeline&&) = delete;
 
   void Append(const Event& event);
+
+  // Add information about which CPU the thread/process is running on.
+  void Annotate(const Occupancy& occupancy);
 
   // REQUIRED: Sorts all events by pid, making it possible to locate the subset
   // of events connected to a pid. Events are not sorted by time because the
@@ -101,6 +122,9 @@ class ProcessThreadTimeline {
 
   // Finds the pid's last event before ts.
   Event FindPreviousEvent(uint64_t ts, int32_t pid) const;
+
+  // Finds which CPU pid was most recently running on.
+  Occupancy FindOccupancy(uint64_t ts, int32_t pid) const;
 
  private:
   enum class Mode {
@@ -114,7 +138,13 @@ class ProcessThreadTimeline {
     kWrite
   };
 
+  // events_ and occupancy_ are only sorted by pid, but not time. This makes it
+  // easier to get the event/annotation before N.
   std::vector<Event> events_;
+
+  // Occupancy is implemented independent of events_ because it avoids issues
+  // with a occupancy event racing against a close event.
+  std::vector<Occupancy> occupancy_;
 
   Mode mode_ = Mode::kRead;
 };
