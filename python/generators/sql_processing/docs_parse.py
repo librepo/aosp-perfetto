@@ -440,7 +440,7 @@ def parse_file(path: str, sql: str) -> Optional[ParsedFile]:
   # Get module name
   module_name = path.split('/stdlib/')[-1].split('/')[0]
 
-  # Disable support for `deprecated` module
+  # Disable support for `deprecated` module and `sched.utilization`
   if module_name == "deprecated":
     return
 
