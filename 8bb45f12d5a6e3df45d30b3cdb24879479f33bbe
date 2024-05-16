@@ -77,6 +77,30 @@
       ],
       "revId": "8bb45f12d5a6e3df45d30b3cdb24879479f33bbe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b763ece7_069fd522",
+        "filename": "ui/src/plugins/dev.perfetto.TimelineSync/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-05-16T15:39:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba92924f_5dde25b7",
+      "range": {
+        "startLine": 183,
+        "startChar": 71,
+        "endLine": 183,
+        "endChar": 78
+      },
+      "revId": "8bb45f12d5a6e3df45d30b3cdb24879479f33bbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
