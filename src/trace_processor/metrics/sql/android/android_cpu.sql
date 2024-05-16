@@ -38,7 +38,8 @@ SELECT
     'avg_freq_khz', CAST((SUM(millicycles) / SUM(runtime_ns)) * 1000 AS INT)
   ) AS proto
 FROM raw_metrics_per_core
-GROUP BY utid, core_type;
+GROUP BY utid, core_type
+ORDER BY utid, core_type;
 
 -- Aggregate everything per thread.
 DROP VIEW IF EXISTS core_proto_per_thread;
@@ -58,7 +59,8 @@ SELECT
     )
   ) AS proto
 FROM raw_metrics_per_core
-GROUP BY utid;
+GROUP BY utid
+ORDER BY utid;
 
 DROP VIEW IF EXISTS core_type_proto_per_thread;
 CREATE PERFETTO VIEW core_type_proto_per_thread AS
@@ -71,7 +73,8 @@ SELECT
     )
   ) AS proto
 FROM metrics_per_core_type
-GROUP BY utid;
+GROUP BY utid
+ORDER BY utid;
 
 DROP VIEW IF EXISTS metrics_proto_per_thread;
 CREATE PERFETTO VIEW metrics_proto_per_thread AS
@@ -87,7 +90,8 @@ SELECT
     'avg_freq_khz', CAST((SUM(millicycles) / SUM(runtime_ns)) * 1000 AS INT)
   ) AS proto
 FROM raw_metrics_per_core
-GROUP BY utid;
+GROUP BY utid
+ORDER BY utid;
 
 -- Aggregate everything per perocess
 DROP VIEW IF EXISTS thread_proto_per_process;
@@ -106,7 +110,8 @@ FROM thread
 LEFT JOIN core_proto_per_thread USING (utid)
 LEFT JOIN core_type_proto_per_thread USING (utid)
 LEFT JOIN metrics_proto_per_thread USING(utid)
-GROUP BY upid;
+GROUP BY upid
+ORDER BY upid;
 
 DROP VIEW IF EXISTS core_metrics_per_process;
 CREATE PERFETTO VIEW core_metrics_per_process AS
@@ -126,7 +131,8 @@ SELECT
   ) AS proto
 FROM raw_metrics_per_core
 JOIN thread USING (utid)
-GROUP BY upid, cpu;
+GROUP BY upid, cpu
+ORDER BY upid, cpu;
 
 DROP VIEW IF EXISTS core_proto_per_process;
 CREATE PERFETTO VIEW core_proto_per_process AS
@@ -139,7 +145,8 @@ SELECT
     )
   ) AS proto
 FROM core_metrics_per_process
-GROUP BY upid;
+GROUP BY upid
+ORDER BY upid;
 
 DROP VIEW IF EXISTS core_type_metrics_per_process;
 CREATE PERFETTO VIEW core_type_metrics_per_process AS
@@ -172,7 +179,8 @@ SELECT
     )
   ) AS proto
 FROM core_type_metrics_per_process
-GROUP BY upid;
+GROUP BY upid
+ORDER BY upid;
 
 DROP VIEW IF EXISTS metrics_proto_per_process;
 CREATE PERFETTO VIEW metrics_proto_per_process AS
@@ -189,7 +197,8 @@ SELECT
   ) AS proto
 FROM raw_metrics_per_core
 JOIN thread USING (utid)
-GROUP BY upid;
+GROUP BY upid
+ORDER BY upid;
 
 DROP VIEW IF EXISTS android_cpu_output;
 CREATE PERFETTO VIEW android_cpu_output AS
@@ -211,5 +220,6 @@ SELECT AndroidCpuMetric(
     JOIN core_proto_per_process USING (upid)
     JOIN core_type_proto_per_process USING (upid)
     JOIN process_metadata USING (upid)
+    ORDER BY name
   )
 );
