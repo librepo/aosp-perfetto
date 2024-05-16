@@ -87,6 +87,24 @@
       "parentUuid": "95328c24_c40c7f5f",
       "revId": "457c2b7a808c52db882c8f82813d6a7e6c60b549",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07770ab6_91c40ee6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-05-16T17:54:24Z",
+      "side": 1,
+      "message": "Plan sounds good.",
+      "parentUuid": "f4778f4b_35257a32",
+      "revId": "457c2b7a808c52db882c8f82813d6a7e6c60b549",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
