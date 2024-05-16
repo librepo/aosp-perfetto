@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8534daf7_04ff8beb",
+        "filename": "src/trace_processor/metrics/sql/android/android_cpu.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-16T13:46:55Z",
+      "side": 1,
+      "message": "-1 to all of these changes: these are all views, there is no need to introduce unnecessary order bys there.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 0
+      },
+      "revId": "476134e4208284a43b5d523bc0fbc0309f2bedfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b65b0eb1_4cc72b2d",
+        "filename": "src/trace_processor/metrics/sql/android/android_cpu.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-16T13:46:55Z",
+      "side": 1,
+      "message": "This should surely break some tests, are you sure that there are none failing?",
+      "range": {
+        "startLine": 222,
+        "startChar": 38,
+        "endLine": 223,
+        "endChar": 17
+      },
+      "revId": "476134e4208284a43b5d523bc0fbc0309f2bedfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
