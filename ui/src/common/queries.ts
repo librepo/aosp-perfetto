@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {Engine} from '../trace_processor/engine';
-import {Row} from '../trace_processor/query_result';
+import {QueryError, Row} from '../trace_processor/query_result';
 
 const MAX_DISPLAY_ROWS = 10000;
 
@@ -40,7 +40,6 @@ export async function runQuery(
   params?: QueryRunParams,
 ): Promise<QueryResponse> {
   const startMs = performance.now();
-  const queryRes = engine.execute(sqlQuery);
 
   // TODO(primiano): once the controller thread is gone we should pass down
   // the result objects directly to the frontend, iterate over the result
@@ -48,40 +47,54 @@ export async function runQuery(
   // truncate to 10k rows.
 
   try {
-    await queryRes.waitAllRows();
-  } catch {
-    // In the case of a query error we don't want the exception to bubble up
-    // as a crash. The |queryRes| object will be populated anyways.
-    // queryRes.error() is used to tell if the query errored or not. If it
-    // errored, the frontend will show a graceful message instead.
-  }
+    const queryRes = await engine.query(sqlQuery);
+    const convertNullsToString = params?.convertNullsToString ?? true;
 
-  const convertNullsToString = params?.convertNullsToString ?? true;
-
-  const durationMs = performance.now() - startMs;
-  const rows: Row[] = [];
-  const columns = queryRes.columns();
-  let numRows = 0;
-  for (const iter = queryRes.iter({}); iter.valid(); iter.next()) {
-    const row: Row = {};
-    for (const colName of columns) {
-      const value = iter.get(colName);
-      row[colName] = value === null && convertNullsToString ? 'NULL' : value;
+    const durationMs = performance.now() - startMs;
+    const rows: Row[] = [];
+    const columns = queryRes.columns();
+    let numRows = 0;
+    for (const iter = queryRes.iter({}); iter.valid(); iter.next()) {
+      const row: Row = {};
+      for (const colName of columns) {
+        const value = iter.get(colName);
+        row[colName] = value === null && convertNullsToString ? 'NULL' : value;
+      }
+      rows.push(row);
+      if (++numRows >= MAX_DISPLAY_ROWS) break;
     }
-    rows.push(row);
-    if (++numRows >= MAX_DISPLAY_ROWS) break;
-  }
 
-  const result: QueryResponse = {
-    query: sqlQuery,
-    durationMs,
-    error: queryRes.error(),
-    totalRowCount: queryRes.numRows(),
-    columns,
-    rows,
-    statementCount: queryRes.statementCount(),
-    statementWithOutputCount: queryRes.statementWithOutputCount(),
-    lastStatementSql: queryRes.lastStatementSql(),
-  };
-  return result;
+    const result: QueryResponse = {
+      query: sqlQuery,
+      durationMs,
+      error: queryRes.error(),
+      totalRowCount: queryRes.numRows(),
+      columns,
+      rows,
+      statementCount: queryRes.statementCount(),
+      statementWithOutputCount: queryRes.statementWithOutputCount(),
+      lastStatementSql: queryRes.lastStatementSql(),
+    };
+    return result;
+  } catch (e: unknown) {
+    if (e instanceof QueryError) {
+      // In the case of a query error we don't want the exception to bubble up
+      // as a crash. The |queryRes| object will be populated anyways.
+      // queryRes.error() is used to tell if the query errored or not. If it
+      // errored, the frontend will show a graceful message instead.
+      return {
+        query: sqlQuery,
+        durationMs: performance.now() - startMs,
+        error: e.message,
+        totalRowCount: 0,
+        columns: [],
+        rows: [],
+        statementCount: 0,
+        statementWithOutputCount: 0,
+        lastStatementSql: '',
+      };
+    } else {
+      throw e;
+    }
+  }
 }
