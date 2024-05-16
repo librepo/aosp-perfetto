@@ -16,6 +16,29 @@
       "message": "@mayzner@google.com ptal at the diff_tests",
       "revId": "5cece198f147e257e2731d807cadd041efae6596",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "483a0603_7d56a10a",
+        "filename": "test/trace_processor/diff_tests/metrics/android/android_auto_multiuser.textproto",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2024-05-16T23:00:26Z",
+      "side": 1,
+      "message": "Change the uid to `1300010`, so it belongs to a different user.",
+      "range": {
+        "startLine": 16,
+        "startChar": 11,
+        "endLine": 16,
+        "endChar": 18
+      },
+      "revId": "5cece198f147e257e2731d807cadd041efae6596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
