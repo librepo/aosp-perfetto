@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21a5afe2_a158bb37",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/cpu/metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-16T12:09:00Z",
+      "side": 1,
+      "message": "Instead of calling this metrics, I\u0027d prefer to put this in the utlization module and call all of these utilization: these are just utilization metrics in a slightly different way.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0635ce51_b2b06857",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/cpu/metrics.sql",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": "-- Copyright 2023 The Android Open Source Project\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/cpu/metrics.sql",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO TABLE cpu_stats(\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/cpu/metrics.sql",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO TABLE cpu_stats_per_cpu(\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/cpu/metrics.sql",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO TABLE cpu_stats_per_thread(\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/cpu/metrics.sql",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO TABLE cpu_stats_per_process(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "400f5fb6ecff8b45bc0f153aeec77eb1c5d56955",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77263213_d779972a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/cpu/metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-16T12:09:00Z",
+      "side": 1,
+      "message": "All of this makes more sense to go in sched module IMO than the cpu module. THis is not specific to a CPU (you can see CPU does not even appear in the output tables).",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5b89754c_ccb8912d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/cpu/metrics.sql",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/cpu/metrics.sql",
+              "range": {
+                "startLine": 111,
+                "startChar": 0,
+                "endLine": 171,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "400f5fb6ecff8b45bc0f153aeec77eb1c5d56955",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
