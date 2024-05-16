@@ -156,6 +156,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ff2f93a_290f4951",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-16T07:35:56Z",
+      "side": 1,
+      "message": "If we don\u0027t that\u0027s because we didn\u0027t add a lot of tests back in the day. Unittests in perfetto or based on hard coded manually crafted data in the test. I don\u0027t think we need to have very big coverage with unittests with good diff tests, but edge cases like that should be checked with a unittest.",
+      "parentUuid": "c508bc5d_98a45ff1",
+      "range": {
+        "startLine": 190,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 30
+      },
+      "revId": "18255eb568b0d18d0582347aaa9415ceb44df8ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25362fef_972dca8a",
         "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
         "patchSetId": 14
