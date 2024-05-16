@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5030c12a_dba6c1fa",
+        "filename": "ui/src/frontend/charts/histogram/tab.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-05-16T13:17:08Z",
+      "side": 1,
+      "message": "Also it would probably be nice to abstract this into a mithril component, so it can be reused e.g. as a part of other tabs and plugins.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 21
+      },
+      "revId": "c3486e7293da09900b478435ac0d4bf3f4622e21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
