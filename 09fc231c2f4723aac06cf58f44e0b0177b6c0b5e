@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "956acdfa_4e7e5967",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/cpu/utilization/system.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-16T15:43:18Z",
+      "side": 1,
+      "message": "Please don\u0027t call this metrics...",
+      "range": {
+        "startLine": 72,
+        "startChar": 22,
+        "endLine": 72,
+        "endChar": 33
+      },
+      "revId": "09fc231c2f4723aac06cf58f44e0b0177b6c0b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
