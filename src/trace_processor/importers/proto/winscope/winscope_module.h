@@ -49,14 +49,17 @@ class WinscopeModule : public ProtoImporterModule {
                                           protozero::ConstBytes blob);
   void ParseInputMethodServiceData(int64_t timestamp,
                                    protozero::ConstBytes blob);
+  void ParseViewCaptureData(int64_t timestamp,
+                            protozero::ConstBytes blob,
+                            PacketSequenceStateGeneration* sequence_state);
 
   static constexpr auto* kInputMethodClientsProtoName =
       ".perfetto.protos.InputMethodClientsTraceProto";
   static constexpr auto* kInputMethodManagerServiceProtoName =
       ".perfetto.protos.InputMethodManagerServiceTraceProto";
-
   static constexpr auto* kInputMethodServiceProtoName =
       ".perfetto.protos.InputMethodServiceTraceProto";
+  static constexpr auto* kViewCaptureProtoName = ".perfetto.protos.ViewCapture";
 
   TraceProcessorContext* const context_;
   DescriptorPool pool_;
