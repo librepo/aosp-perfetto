@@ -131,6 +131,30 @@
       ],
       "revId": "400f5fb6ecff8b45bc0f153aeec77eb1c5d56955",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4693c3d_3282fc4a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/cpu/metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-16T12:12:55Z",
+      "side": 1,
+      "message": "Aren\u0027t freqency and cycles CPU concepts? As all of the results (apart from runtime) are CPU related results it seem fair to keep it in CPU module.",
+      "parentUuid": "77263213_d779972a",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 14
+      },
+      "revId": "400f5fb6ecff8b45bc0f153aeec77eb1c5d56955",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
