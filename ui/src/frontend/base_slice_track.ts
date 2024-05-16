@@ -667,7 +667,7 @@ export abstract class BaseSliceTrack<
       this.initState = undefined;
     }
     if (this.engine.isAlive) {
-      await this.engine.execute(`drop table ${this.getTableName()}`);
+      await this.engine.query(`drop table ${this.getTableName()}`);
     }
   }
 
