@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+# Copyright (C) 2024 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import argparse
+import sys
+
+from subprocess import check_output
+
+COMMIT_ABBR_LEN = 9  # UI truncates commitish to 9 chars, e.g. v45.0-38b7c2b12.
+
+
+def main():
+  parser = argparse.ArgumentParser()
+  parser.add_argument(
+      '--good',
+      default=None,
+      help='Last good release (e.g. v44.0-257a02990). Defaults to the latest stable version'
+  )
+  parser.add_argument(
+      '--bad',
+      default=None,
+      help='First bad release. Defaults to the latest version available')
+  args = parser.parse_args()
+
+  print('Fetching list of UI releases from GCS...')
+  # ui_vers = check_output(['gsutil', 'ls', 'gs://ui.perfetto.dev/']).decode()
+  ui_list = open('/tmp/list').read()
+  ui_revs = {}  # maps '38b7c2b12' -> 'v45.0-38b7c2b12'
+  for line in ui_list.split():
+    version = line.split('/')[3]
+    if '-' not in version:
+      continue
+    ver_hash = version.split('-')[1]
+    ui_revs[ver_hash] = version
+  print('Found %d UI versions' % len(ui_revs))
+
+  # Get the linear history of all commits.
+  print('Fetching revision history from git...')
+  ui_versions = []
+  git_out = check_output(['git', 'rev-list', '--left-only',
+                          'origin/main']).decode()
+  for line in git_out.split():
+    line = line.strip()
+    rev = line[0:COMMIT_ABBR_LEN]
+    if rev not in ui_revs:
+      continue
+    ui_versions.append(ui_revs[rev])
+
+  # git rev-list emits entries in recent -> older versions. reverse it.
+  ui_versions.reverse()
+
+  start = ui_versions.index(args.good) if args.good else 0
+  end = ui_versions.index(args.bad) if args.bad else len(ui_versions) - 1
+  while end - start > 1:
+    print('\033c', end='')  # cls
+    print(
+        'Bisecting from %s (last good) to %s (first bad), %d revisions to go' %
+        (ui_versions[start], ui_versions[end], end - start + 1))
+    mid = (end + start) // 2
+    for i in reversed(range(start, end + 1)):
+      sfx = ''
+      if i == start:
+        sfx = ' GOOD --------------'
+      elif i == end:
+        sfx = ' BAD ---------------'
+      elif i == mid:
+        sfx = ' <- version to test'
+      print(ui_versions[i] + sfx)
+
+    user_feedback = input(
+        'https://ui.perfetto.dev/%s/. Type g for good and b for bad: ' %
+        ui_versions[mid])
+    if user_feedback == 'b':
+      end = mid
+    elif user_feedback == 'g':
+      start = mid
+    else:
+      print('Unrecognised key "%d", try again' % user_feedback)
+
+  print('First bad commit %s' % ui_versions[end])
+
+
+if __name__ == '__main__':
+  sys.exit(main())
