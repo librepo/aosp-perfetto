@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a8a9348_d2407adb",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/utilization/process.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-16T15:14:01Z",
+      "side": 1,
+      "message": "Given how little time this has been visible, can we just remove these?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 62
+      },
+      "revId": "2f3b724a848059e1a25180b38544bc70206c7279",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
