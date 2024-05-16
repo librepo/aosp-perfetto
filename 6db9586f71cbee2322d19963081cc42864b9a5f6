@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "863d8bd6_0b87ef88",
+        "filename": "src/trace_processor/importers/perf/mmap_record.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-16T12:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b53f15d0_b7258f32",
+      "range": {
+        "startLine": 46,
+        "startChar": 47,
+        "endLine": 46,
+        "endChar": 49
+      },
+      "revId": "6db9586f71cbee2322d19963081cc42864b9a5f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a706faf_b3475f6d",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4990d1d_e32500ab",
+        "filename": "src/trace_processor/importers/perf/perf_counter.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-16T12:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a706faf_b3475f6d",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "6db9586f71cbee2322d19963081cc42864b9a5f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b6c62a1_a3d50ba1",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-05-16T07:33:05Z",
       "side": 1,
       "message": "maybe builder should take care of it and run it itself? Of course only if builder only ever takes `CreatePerfSesssion()`",
+      "range": {
+        "startLine": 205,
+        "startChar": 14,
+        "endLine": 205,
+        "endChar": 66
+      },
+      "revId": "6db9586f71cbee2322d19963081cc42864b9a5f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e91da57_df04da49",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-16T12:17:46Z",
+      "side": 1,
+      "message": "I believe the issue here was that if I did that PerfSession would need to depend on PerfSampleTracker, and given that Sorter depends on this PerfSession that would mean that the minimal lib would need to depend on the tracker. That is not the case today, and honestly I don\u0027t quite understand just yet what should and should not go into the minimal lib. So if it is fine to add that to the lib then yes, doing this in the constructor makes total sense.",
+      "parentUuid": "3b6c62a1_a3d50ba1",
       "range": {
         "startLine": 205,
         "startChar": 14,
@@ -121,6 +193,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb8d4cd3_b097d7f2",
+        "filename": "src/trace_processor/importers/perf/record_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-16T12:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "725e8ca8_a80a9967",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 27
+      },
+      "revId": "6db9586f71cbee2322d19963081cc42864b9a5f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3445123_667b203f",
@@ -162,6 +258,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "652a4cfb_8940be73",
+        "filename": "src/trace_processor/importers/perf/record_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-16T12:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3445123_667b203f",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 24
+      },
+      "revId": "6db9586f71cbee2322d19963081cc42864b9a5f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d573a5f8_2830e98d",
@@ -175,6 +295,30 @@
       "writtenOn": "2024-05-16T07:33:05Z",
       "side": 1,
       "message": "Is this check worth it? It will run for each sample",
+      "range": {
+        "startLine": 163,
+        "startChar": 2,
+        "endLine": 163,
+        "endChar": 16
+      },
+      "revId": "6db9586f71cbee2322d19963081cc42864b9a5f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b8c6643_d512057c",
+        "filename": "src/trace_processor/importers/perf/record_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-16T12:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d573a5f8_2830e98d",
       "range": {
         "startLine": 163,
         "startChar": 2,
@@ -226,6 +370,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dc46b27_c713480c",
+        "filename": "src/trace_processor/importers/perf/record_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-16T12:17:46Z",
+      "side": 1,
+      "message": "Sadly, simpleperf does not emit mappings for jitted code (for any private executable mapping), so we can not drop this. Added a comment.",
+      "parentUuid": "bcb7a696_96f801db",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 50
+      },
+      "revId": "6db9586f71cbee2322d19963081cc42864b9a5f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "940c17c7_639d97b5",
@@ -239,6 +407,30 @@
       "writtenOn": "2024-05-16T07:33:05Z",
       "side": 1,
       "message": "I\u0027m sorry, I don\u0027t understand why you add this macro. Wouldn\u0027t function (returning error) and RETURN_IF_ERROR suffice?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 17
+      },
+      "revId": "6db9586f71cbee2322d19963081cc42864b9a5f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31565a67_a26c3a89",
+        "filename": "src/trace_processor/importers/perf/sample.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-16T12:17:46Z",
+      "side": 1,
+      "message": "I could use a function but it would need 5 parameters\n  * const char* name\n  * uint64_t flag\n  * const char* flag_name\n  * Reader\u0026 reader\n  * uint64_t sample_type\n\nNot sure that would be that readable. WDYT?\n  \nWhat I have noticed is that I might be able to use this macro for some of the ReadGroup reads.\n\nI could also add a SKIP_FIELD macro for the rest of the reads in ParseSampleReadGroup which would make this a bit more readable TBH.\n\nAlternatively if we say we do not care what field actually failed parsing I could add a ParseImpl method that just returns a bool which Parse calls.\n\nLet me know your thoughts.",
+      "parentUuid": "940c17c7_639d97b5",
       "range": {
         "startLine": 26,
         "startChar": 0,
