@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4efa28ae_b3404fd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-05-16T22:49:47Z",
+      "side": 1,
+      "message": "updated the CL to fix ExportJsonTest, which was segfaulting in the CI.",
+      "revId": "98e226ad07ba5932aa0b46f90b881967425cea98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
