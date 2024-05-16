@@ -180,6 +180,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c094613_6cd1532e",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-16T16:00:52Z",
+      "side": 1,
+      "message": "The too much data dropped is impossible (TM) to reach, hence the CHECK (just in case it wasn\u0027t that impossible). I can add UT for invalid data though but maybe this would be better covered via fuzzing? I see you have some sort of fuzzing infrastructure already. But I was unable to find where you store the seed files, I could add some examples of valid and invalid perf traces to that. WDYT?",
+      "parentUuid": "4ff2f93a_290f4951",
+      "range": {
+        "startLine": 190,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 30
+      },
+      "revId": "18255eb568b0d18d0582347aaa9415ceb44df8ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25362fef_972dca8a",
         "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
         "patchSetId": 14
