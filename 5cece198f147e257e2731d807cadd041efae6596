@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c22bdd4f_c1a0b2b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1933755
+      },
+      "writtenOn": "2024-05-16T22:48:40Z",
+      "side": 1,
+      "message": "@mayzner@google.com ptal at the diff_tests",
+      "revId": "5cece198f147e257e2731d807cadd041efae6596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
