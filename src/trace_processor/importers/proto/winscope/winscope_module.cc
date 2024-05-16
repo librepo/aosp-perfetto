@@ -18,6 +18,7 @@
 #include "protos/perfetto/trace/android/winscope_extensions.pbzero.h"
 #include "protos/perfetto/trace/android/winscope_extensions_impl.pbzero.h"
 #include "src/trace_processor/importers/proto/args_parser.h"
+#include "src/trace_processor/importers/proto/winscope/deinterning_args_parser.h"
 #include "src/trace_processor/importers/proto/winscope/winscope.descriptor.h"
 
 namespace perfetto {
@@ -41,6 +42,7 @@ WinscopeModule::WinscopeModule(TraceProcessorContext* context)
   RegisterForField(TracePacket::kShellHandlerMappingsFieldNumber, context);
   RegisterForField(TracePacket::kProtologMessageFieldNumber, context);
   RegisterForField(TracePacket::kProtologViewerConfigFieldNumber, context);
+  RegisterForField(TracePacket::kViewcaptureFieldNumber, context);
   RegisterForField(TracePacket::kWinscopeExtensionsFieldNumber, context);
 
   pool_.AddFromFileDescriptorSet(kWinscopeDescriptor.data(),
@@ -74,6 +76,10 @@ void WinscopeModule::ParseTracePacketData(const TracePacket::Decoder& decoder,
     case TracePacket::kProtologViewerConfigFieldNumber:
       protolog_parser_.ParseProtoLogViewerConfig(
           decoder.protolog_viewer_config());
+      return;
+    case TracePacket::kViewcaptureFieldNumber:
+      ParseViewCaptureData(timestamp, decoder.viewcapture(),
+                           data.sequence_state.get());
       return;
     case TracePacket::kWinscopeExtensionsFieldNumber:
       ParseWinscopeExtensionsData(decoder.winscope_extensions(), timestamp);
@@ -156,6 +162,25 @@ void WinscopeModule::ParseInputMethodServiceData(int64_t timestamp,
   if (!status.ok()) {
     context_->storage->IncrementStats(
         stats::winscope_inputmethod_service_parse_errors);
+  }
+}
+
+void WinscopeModule::ParseViewCaptureData(
+    int64_t timestamp,
+    protozero::ConstBytes blob,
+    PacketSequenceStateGeneration* sequence_state) {
+  tables::ViewCaptureTable::Row row;
+  row.ts = timestamp;
+  auto rowId = context_->storage->mutable_viewcapture_table()->Insert(row).id;
+
+  ArgsTracker tracker(context_);
+  auto inserter = tracker.AddArgsTo(rowId);
+  DeinterningArgsParser writer(timestamp, inserter, *context_->storage.get(),
+                               sequence_state);
+  base::Status status = args_parser_.ParseMessage(
+      blob, kViewCaptureProtoName, nullptr /* parse all fields */, writer);
+  if (!status.ok()) {
+    context_->storage->IncrementStats(stats::winscope_viewcapture_parse_errors);
   }
 }
 
