@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c5f93c_40d8ddf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-16T12:11:00Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "7403bc44543b6aa8dd437086ea841a38974ccf13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66f81ff3_6858a8e4",
+        "filename": "src/trace_processor/types/trace_type.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-16T12:11:00Z",
+      "side": 1,
+      "message": "I\u0027d prefer if this was in the util module: this is not really a type more an algorithm to figure out a type.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 53
+      },
+      "revId": "7403bc44543b6aa8dd437086ea841a38974ccf13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
