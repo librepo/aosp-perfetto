@@ -18,7 +18,7 @@ from python.generators.diff_tests.testing import DiffTestBlueprint
 from python.generators.diff_tests.testing import TestSuite
 
 
-class CpuStdlib(TestSuite):
+class Cpu(TestSuite):
   # Test CPU frequency counter grouping.
   def test_cpu_eos_counters_freq(self):
     return DiffTestBlueprint(
@@ -81,4 +81,86 @@ class CpuStdlib(TestSuite):
              37,1,1,4386917600
              32,1,2,5532102915
              1,1,3,5462026920
+            """))
+
+  def test_cpu_metrics(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_cpu_eos.pb'),
+        query=("""
+             INCLUDE PERFETTO MODULE cpu.metrics;
+
+             SELECT
+               AVG(millicycles) AS millicycles,
+               AVG(mcycles) AS mcycles,
+               AVG(runtime) AS runtime,
+               AVG(min_freq) AS min_freq,
+               AVG(max_freq) AS max_freq,
+               AVG(avg_freq) AS avg_freq
+             FROM cpu_metrics;
+             """),
+        out=Csv("""
+            "millicycles","mcycles","runtime","min_freq","max_freq","avg_freq"
+            10200190226.664148,9.763224,6550682.663034,1447157.682620,1675816.624685,1612305.162888
+            """))
+
+  def test_cpu_metrics_per_cpu(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_postboot_unlock.pftrace'),
+        query=("""
+             INCLUDE PERFETTO MODULE cpu.metrics;
+
+             SELECT
+               *
+             FROM cpu_metrics_per_cpu;
+             """),
+        out=Csv("""
+          "cpu","cpu_type","millicycles","mcycles","runtime","min_freq","max_freq","avg_freq"
+          0,"little",4007488375822,4007,2260291804,930000,1803000,1775516
+          1,"little",3985923237512,3985,2247149674,930000,1803000,1776869
+          2,"little",4047926756581,4047,2276274170,930000,1803000,1781496
+          3,"little",3992276081242,3992,2248956757,930000,1803000,1778975
+          4,"mid",5134318459625,5134,2203887266,553000,2348000,2335531
+          5,"mid",5615703220380,5615,2438499077,553000,2348000,2308698
+          6,"big",4715590442538,4715,1737264802,500000,2850000,2725191
+          7,"big",4594701918170,4594,1719270548,500000,2850000,2685290
+            """))
+
+  def test_cpu_metrics_per_thread(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_cpu_eos.pb'),
+        query=("""
+             INCLUDE PERFETTO MODULE cpu.metrics;
+
+             SELECT
+               AVG(millicycles) AS millicycles,
+               AVG(mcycles) AS mcycles,
+               AVG(runtime) AS runtime,
+               AVG(min_freq) AS min_freq,
+               AVG(max_freq) AS max_freq,
+               AVG(avg_freq) AS avg_freq
+             FROM cpu_metrics_per_thread;
+             """),
+        out=Csv("""
+            "millicycles","mcycles","runtime","min_freq","max_freq","avg_freq"
+            25048302186.035053,24.624742,16080173.697531,1402708.453608,1648468.453608,1582627.707216
+            """))
+
+  def test_cpu_metrics_per_process(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_cpu_eos.pb'),
+        query=("""
+             INCLUDE PERFETTO MODULE cpu.metrics;
+
+             SELECT
+               AVG(millicycles) AS millicycles,
+               AVG(mcycles) AS mcycles,
+               AVG(runtime) AS runtime,
+               AVG(min_freq) AS min_freq,
+               AVG(max_freq) AS max_freq,
+               AVG(avg_freq) AS avg_freq
+             FROM cpu_metrics_per_process;
+             """),
+        out=Csv("""
+            "millicycles","mcycles","runtime","min_freq","max_freq","avg_freq"
+            83208401098.424652,82.753425,53163023.244898,1189742.465753,1683945.205479,1534667.547945
             """))
