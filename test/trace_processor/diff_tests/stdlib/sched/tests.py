@@ -60,13 +60,13 @@ class StdlibSched(TestSuite):
       390,2
       """))
 
-  def test_sched_utilization_per_second(self):
+  def test_cpu_utilization_per_second(self):
     return DiffTestBlueprint(
         trace=DataPath('example_android_trace_30s.pb'),
         query="""
-        INCLUDE PERFETTO MODULE sched.utilization.system;
+        INCLUDE PERFETTO MODULE cpu.utilization.system;
 
-        SELECT * FROM sched_utilization_per_second;
+        SELECT * FROM cpu_utilization_per_second;
         """,
         out=Csv("""
         "ts","utilization","unnormalized_utilization"
@@ -103,14 +103,14 @@ class StdlibSched(TestSuite):
         100000000000,0.001964,0.015711
         """))
 
-  def test_sched_process_utilization_per_second(self):
+  def test_cpu_process_utilization_per_second(self):
     return DiffTestBlueprint(
         trace=DataPath('example_android_trace_30s.pb'),
         query="""
-        INCLUDE PERFETTO MODULE sched.utilization.process;
+        INCLUDE PERFETTO MODULE cpu.utilization.process;
 
         SELECT *
-        FROM sched_process_utilization_per_second(10);
+        FROM cpu_process_utilization_per_second(10);
         """,
         out=Csv("""
         "ts","utilization","unnormalized_utilization"
@@ -127,14 +127,14 @@ class StdlibSched(TestSuite):
         97000000000,0.000353,0.002823
         """))
 
-  def test_sched_thread_utilization_per_second(self):
+  def test_cpu_thread_utilization_per_second(self):
     return DiffTestBlueprint(
         trace=DataPath('example_android_trace_30s.pb'),
         query="""
-        INCLUDE PERFETTO MODULE sched.utilization.thread;
+        INCLUDE PERFETTO MODULE cpu.utilization.thread;
 
         SELECT *
-        FROM sched_thread_utilization_per_second(10);
+        FROM cpu_thread_utilization_per_second(10);
         """,
         out=Csv("""
         "ts","utilization","unnormalized_utilization"
