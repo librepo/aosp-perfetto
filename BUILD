@@ -2550,6 +2550,7 @@ perfetto_filegroup(
         "src/trace_processor/perfetto_sql/stdlib/cpu/cpus.sql",
         "src/trace_processor/perfetto_sql/stdlib/cpu/freq.sql",
         "src/trace_processor/perfetto_sql/stdlib/cpu/idle.sql",
+        "src/trace_processor/perfetto_sql/stdlib/cpu/metrics.sql",
         "src/trace_processor/perfetto_sql/stdlib/cpu/size.sql",
     ],
 )
