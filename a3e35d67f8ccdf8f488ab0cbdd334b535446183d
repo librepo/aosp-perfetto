@@ -1,0 +1,148 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab481993_cd009ede",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-05-16T12:14:55Z",
+      "side": 1,
+      "message": "Thanks a lot!\n\nA few thoughts about the overall UX, in rough priority order. I do not want to block this patch on most of them, but we should find a good way to track them and probably do them in on a reasonable timeline given that I think that they make this considerably useful.\n\n- Making the histogram interactive and showing a popup. Specifically, the following features are most useful, I think:\n   - Showing the exact count\n   - Allowing user to copy (both the name and the value)\n   - Show a percentage value of a bucket (sum in the bucket vs the total).\n   - Going back to a table view (more on that below).\n   \n- More configuration option for the histogram, specifically:\n  - Changing the number of buckets (for quantitative data)\n  - Changing the bucket scale (linear / exponential) for quantitive data\n  - Changing the counter scale (regular / log), for nominal data\n\n- Going back to a table: for me, histogram view is just a single stop in the overall data exploration journey, so for this it would be really helpful to be able to go from the histogram back to to a table (with a newly-added filter).\n\n- We probably need more control on nominal vs quantative data: e.g. pids are numbers, but they probably should be treated as nominal data. \n\n- For timestamps, the current naive view of the buckets (in nanoseconds) isn\u0027t most useful, would be good to somehow switch to a more meaningful representation.",
+      "revId": "a3e35d67f8ccdf8f488ab0cbdd334b535446183d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bf9f40a_b5820fa9",
+        "filename": "ui/src/frontend/charts/histogram/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-05-16T12:14:55Z",
+      "side": 1,
+      "message": "We probably should schedule redraw once we have fetched the data?",
+      "revId": "a3e35d67f8ccdf8f488ab0cbdd334b535446183d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90cf73d6_dee23f56",
+        "filename": "ui/src/frontend/charts/histogram/tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-05-16T12:14:55Z",
+      "side": 1,
+      "message": "We should schedule a redraw once we have the data rather than on a fixed timeout.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 49
+      },
+      "revId": "a3e35d67f8ccdf8f488ab0cbdd334b535446183d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d1654b0_f0c33e37",
+        "filename": "ui/src/frontend/charts/histogram/tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-05-16T12:14:55Z",
+      "side": 1,
+      "message": "This description doesn\u0027t seem to be adding much beyond obvious.\n\nWhat would be good to surface here is:\n- The name of the table this histogram is based on.\n- The set of filters which were applied to the table.",
+      "range": {
+        "startLine": 73,
+        "startChar": 22,
+        "endLine": 73,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "139577a5_a80c6b72",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/charts/histogram/tab.ts",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "        description: `Shows the count distribution for ${this.config.column.title.toLowerCase()}.`,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a3e35d67f8ccdf8f488ab0cbdd334b535446183d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50104151_812118c9",
+        "filename": "ui/src/frontend/sql_table/tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-05-16T12:14:55Z",
+      "side": 1,
+      "message": "It feels a bit odd to require the callers to include the separator here: maybe it would be easier to add the separator inside the function itself?",
+      "range": {
+        "startLine": 48,
+        "startChar": 44,
+        "endLine": 48,
+        "endChar": 45
+      },
+      "revId": "a3e35d67f8ccdf8f488ab0cbdd334b535446183d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1acc5f9f_0c3d63e6",
+        "filename": "ui/src/frontend/sql_table/table.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-05-16T12:14:55Z",
+      "side": 1,
+      "message": "Could we move the new item above this divider? The operations above this divider affect the given column, while the operations below affect the entire table (e.g. adding a new column).\n\nProbably I should add a comment about this here...",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 21
+      },
+      "revId": "a3e35d67f8ccdf8f488ab0cbdd334b535446183d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
