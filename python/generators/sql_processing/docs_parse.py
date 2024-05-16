@@ -437,11 +437,16 @@ def parse_file(path: str, sql: str) -> Optional[ParsedFile]:
   if sys.platform.startswith('win'):
     path = path.replace('\\', '/')
 
+  # Get package as string list
+  package_name_list = path.split('/stdlib/')[-1].split('/')[:-1]
+
   # Get module name
   module_name = path.split('/stdlib/')[-1].split('/')[0]
 
-  # Disable support for `deprecated` module
-  if module_name == "deprecated":
+  # Disable support for `deprecated` module and `sched.utilization`
+  if module_name == "deprecated" or (len(package_name_list) > 1 and
+                                     package_name_list[0] == 'sched' and
+                                     package_name_list[1] == 'utilization'):
     return
 
   # Extract all the docs from the SQL.
