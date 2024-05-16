@@ -155,6 +155,30 @@
       },
       "revId": "400f5fb6ecff8b45bc0f153aeec77eb1c5d56955",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd6b5fa5_5e49e455",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/cpu/metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-16T12:14:38Z",
+      "side": 1,
+      "message": "cycles is definitely *not* a CPU concept: it\u0027s a thread/process concept. And as for frequency debatable but remember we are only getting the frequency values *for that thread*.\n\nIt\u0027s all about perspctive, the same data can \"belong\" to multiple things but they way you are doing it here, it really belongs more to the thread than the CPU.",
+      "parentUuid": "a4693c3d_3282fc4a",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 14
+      },
+      "revId": "400f5fb6ecff8b45bc0f153aeec77eb1c5d56955",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
