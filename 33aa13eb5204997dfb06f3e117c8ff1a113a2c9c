@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e5b3df1_95e3e79d",
+        "filename": "src/trace_processor/forwarding_trace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-16T10:03:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2993a0a8_ceab834c",
+      "range": {
+        "startLine": 17,
+        "startChar": 56,
+        "endLine": 18,
+        "endChar": 17
+      },
+      "revId": "33aa13eb5204997dfb06f3e117c8ff1a113a2c9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d34e995_d91e9c27",
@@ -103,6 +127,30 @@
       "side": 1,
       "message": "Moving first two statements to minimal is very much necessary yes",
       "parentUuid": "0b9e66ed_ea86ec1f",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 23
+      },
+      "revId": "33aa13eb5204997dfb06f3e117c8ff1a113a2c9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec77e0b_cdae5cf7",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-16T10:03:59Z",
+      "side": 1,
+      "message": "Done.\n\nLet me know if there are other readers I should move to TraceProcessorStorageImpl",
+      "parentUuid": "b3bcd19b_abcb90b6",
       "range": {
         "startLine": 345,
         "startChar": 0,
