@@ -1,0 +1,252 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b53f15d0_b7258f32",
+        "filename": "src/trace_processor/importers/perf/mmap_record.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-16T07:33:05Z",
+      "side": 1,
+      "message": "Please explain this number",
+      "range": {
+        "startLine": 46,
+        "startChar": 47,
+        "endLine": 46,
+        "endChar": 49
+      },
+      "revId": "6db9586f71cbee2322d19963081cc42864b9a5f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a706faf_b3475f6d",
+        "filename": "src/trace_processor/importers/perf/perf_counter.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-16T07:33:05Z",
+      "side": 1,
+      "message": "Please add a class description. In general we expect all non trivial public classes and functions to have a comment.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "6db9586f71cbee2322d19963081cc42864b9a5f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b6c62a1_a3d50ba1",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-16T07:33:05Z",
+      "side": 1,
+      "message": "maybe builder should take care of it and run it itself? Of course only if builder only ever takes `CreatePerfSesssion()`",
+      "range": {
+        "startLine": 205,
+        "startChar": 14,
+        "endLine": 205,
+        "endChar": 66
+      },
+      "revId": "6db9586f71cbee2322d19963081cc42864b9a5f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "725e8ca8_a80a9967",
+        "filename": "src/trace_processor/importers/perf/record_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-16T07:33:05Z",
+      "side": 1,
+      "message": "PERFETTO_FATAL. Also move it at the end of the switch. Here and in other places you used it.",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "081d4579_a4c8bf0a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/perf/record_parser.cc",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "      PERFETTO_FATAL(\"Unknown CPU mode\");\n"
+            },
+            {
+              "path": "src/trace_processor/importers/perf/record_parser.cc",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "  PERFETTO_FATAL(\"Unknown CPU mode\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6db9586f71cbee2322d19963081cc42864b9a5f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3445123_667b203f",
+        "filename": "src/trace_processor/importers/perf/record_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-16T07:33:05Z",
+      "side": 1,
+      "message": "PERFETTO_FATAL(\"For GCC.\")",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "757f1750_df94581f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/perf/record_parser.cc",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "  PERFETTO_FATAL(\"Unknown cpu mode\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6db9586f71cbee2322d19963081cc42864b9a5f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d573a5f8_2830e98d",
+        "filename": "src/trace_processor/importers/perf/record_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-16T07:33:05Z",
+      "side": 1,
+      "message": "Is this check worth it? It will run for each sample",
+      "range": {
+        "startLine": 163,
+        "startChar": 2,
+        "endLine": 163,
+        "endChar": 16
+      },
+      "revId": "6db9586f71cbee2322d19963081cc42864b9a5f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcb7a696_96f801db",
+        "filename": "src/trace_processor/importers/perf/record_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-16T07:33:05Z",
+      "side": 1,
+      "message": "Shouldn\u0027t you somehow log that mapping is not available? Also I don\u0027t really like creating mock values, is there a way to avoid it? Maybe dropping samples without mapping (if they can\u0027t be used for other things) and logging that you dropped it?",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cbb03324_7604c37b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/perf/record_parser.cc",
+              "range": {
+                "startLine": 201,
+                "startChar": 0,
+                "endLine": 201,
+                "endChar": 0
+              },
+              "replacement": "      // TODO(lalitm): we should not be creating dummy mappings here.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6db9586f71cbee2322d19963081cc42864b9a5f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "940c17c7_639d97b5",
+        "filename": "src/trace_processor/importers/perf/sample.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-16T07:33:05Z",
+      "side": 1,
+      "message": "I\u0027m sorry, I don\u0027t understand why you add this macro. Wouldn\u0027t function (returning error) and RETURN_IF_ERROR suffice?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 17
+      },
+      "revId": "6db9586f71cbee2322d19963081cc42864b9a5f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
