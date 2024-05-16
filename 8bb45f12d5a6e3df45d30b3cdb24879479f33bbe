@@ -1,0 +1,82 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26cf49e0_aef1e554",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-16T15:35:58Z",
+      "side": 1,
+      "message": "Looks great!",
+      "revId": "8bb45f12d5a6e3df45d30b3cdb24879479f33bbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba92924f_5dde25b7",
+        "filename": "ui/src/plugins/dev.perfetto.TimelineSync/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-16T15:35:58Z",
+      "side": 1,
+      "message": "Perhaps this could be renamed to some arbitrary multiplier value like `BIGINT_PRECISION_MULTIPLIER` or perhaps some thing a bit more catchy? It doesn\u0027t have to have anything to do with seconds, right?",
+      "range": {
+        "startLine": 183,
+        "startChar": 71,
+        "endLine": 183,
+        "endChar": 78
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "34630e65_bf8b867b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.TimelineSync/index.ts",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "const BIGINT_PRECISION_MULTIPLIER \u003d 1_000_000_000n;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.TimelineSync/index.ts",
+              "range": {
+                "startLine": 183,
+                "startChar": 0,
+                "endLine": 185,
+                "endChar": 0
+              },
+              "replacement": "      Time.fromRaw(\n        thisInitial.start +\n          (thisWindowInitialLength * l) / BIGINT_PRECISION_MULTIPLIER,\n      ),\n      Time.fromRaw(\n        thisInitial.start +\n          (thisWindowInitialLength * r) / BIGINT_PRECISION_MULTIPLIER,\n      ),\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.TimelineSync/index.ts",
+              "range": {
+                "startLine": 212,
+                "startChar": 0,
+                "endLine": 213,
+                "endChar": 0
+              },
+              "replacement": "    return (a * BIGINT_PRECISION_MULTIPLIER) / b;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8bb45f12d5a6e3df45d30b3cdb24879479f33bbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
