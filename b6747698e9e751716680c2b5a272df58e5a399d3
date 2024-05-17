@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "819927ee_a1a1cc38",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-17T11:42:58Z",
+      "side": 0,
+      "message": "This seems to be the issue. this deps is gated by some variables. This should have gone in the deps above. Will prepare a reland.",
+      "range": {
+        "startLine": 269,
+        "startChar": 6,
+        "endLine": 269,
+        "endChar": 24
+      },
+      "revId": "b6747698e9e751716680c2b5a272df58e5a399d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
