@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e2c1269_b8680971",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-17T11:17:53Z",
+      "side": 1,
+      "message": "LGTM % one point",
+      "revId": "0249e474d48e18308c402923851109c2d8d07af2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bec923ec_6a141e32",
+        "filename": "ui/src/core_plugins/process_summary/process_scheduling_track.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-17T11:17:53Z",
+      "side": 1,
+      "message": "I would not change this for now, I don\u0027t think this query is actually correct.",
+      "range": {
+        "startLine": 88,
+        "startChar": 24,
+        "endLine": 89,
+        "endChar": 65
+      },
+      "revId": "0249e474d48e18308c402923851109c2d8d07af2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
