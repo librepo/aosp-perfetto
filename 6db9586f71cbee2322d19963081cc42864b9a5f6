@@ -487,6 +487,30 @@
       },
       "revId": "6db9586f71cbee2322d19963081cc42864b9a5f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da065400_0b315e90",
+        "filename": "src/trace_processor/importers/perf/sample.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-17T09:55:10Z",
+      "side": 1,
+      "message": "flag_name is needed for the error message, don\u0027t understand what you mean by enum value.\n\nDon\u0027t think this belongs into reader. it is very much sample specific.\n\nRemoved the macro.",
+      "parentUuid": "81db64d7_d9c00f9d",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 17
+      },
+      "revId": "6db9586f71cbee2322d19963081cc42864b9a5f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
