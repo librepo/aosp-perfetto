@@ -202,6 +202,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a284265_c6d77772",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-17T06:48:45Z",
+      "side": 1,
+      "message": "As long as there is a check that would fail (either on diff test or unittest) after a developer mistake, it should be enough. We don\u0027t do a lot of fuzzing and this change doesn\u0027t warrant trying to work with that code. LGTM.",
+      "parentUuid": "4c094613_6cd1532e",
+      "range": {
+        "startLine": 190,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 30
+      },
+      "revId": "18255eb568b0d18d0582347aaa9415ceb44df8ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25362fef_972dca8a",
