@@ -793,6 +793,10 @@ TEST_F(TraceProcessorIntegrationTest, FunctionRegistrationError) {
   ASSERT_TRUE(it.Status().ok());
 }
 
+TEST_F(TraceProcessorIntegrationTest, NotifyEndOfFileWithoutParse) {
+  Processor()->NotifyEndOfFile();
+}
+
 }  // namespace
 }  // namespace trace_processor
 }  // namespace perfetto
