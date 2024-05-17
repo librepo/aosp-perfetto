@@ -164,6 +164,9 @@ base::Status ForwardingTraceParser::Parse(TraceBlobView blob) {
 }
 
 void ForwardingTraceParser::NotifyEndOfFile() {
+  if (!reader_) {
+    return;
+  }
   reader_->NotifyEndOfFile();
 }
 
