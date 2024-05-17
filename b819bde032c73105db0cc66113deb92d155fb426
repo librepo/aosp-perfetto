@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "496e5d2e_9b2cef5c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/process_metadata.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-05-17T16:43:45Z",
+      "side": 1,
+      "message": "This will break matching with gms, agsa etc. What is the specific instance that is failing?",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 45
+      },
+      "revId": "b819bde032c73105db0cc66113deb92d155fb426",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
