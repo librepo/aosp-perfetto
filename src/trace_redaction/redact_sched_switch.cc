@@ -16,6 +16,8 @@
 
 #include "src/trace_redaction/redact_sched_switch.h"
 
+#include "perfetto/protozero/scattered_heap_buffer.h"
+#include "src/trace_processor/util/status_macros.h"
 #include "src/trace_redaction/proto_util.h"
 
 #include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
@@ -23,22 +25,6 @@
 #include "protos/perfetto/trace/ftrace/sched.pbzero.h"
 
 namespace perfetto::trace_redaction {
-
-namespace {
-
-// TODO(vaage): Merge with RedactComm in redact_task_newtask.cc.
-protozero::ConstChars RedactComm(const Context& context,
-                                 uint64_t ts,
-                                 int32_t pid,
-                                 protozero::ConstChars comm) {
-  if (context.timeline->PidConnectsToUid(ts, pid, *context.package_uid)) {
-    return comm;
-  }
-
-  return {};
-}
-
-}  // namespace
 
 // Redact sched switch trace events in an ftrace event bundle:
 //
@@ -63,72 +49,183 @@ protozero::ConstChars RedactComm(const Context& context,
 // collection of ftrace event messages) because data in a sched_switch message
 // is needed in order to know if the event should be added to the bundle.
 
-base::Status RedactSchedSwitch::Redact(
+SchedSwitchTransform::~SchedSwitchTransform() = default;
+
+base::Status RedactSchedSwitchHarness::Transform(const Context& context,
+                                                 std::string* packet) const {
+  protozero::HeapBuffered<protos::pbzero::TracePacket> message;
+  protozero::ProtoDecoder decoder(*packet);
+
+  for (auto field = decoder.ReadField(); field.valid();
+       field = decoder.ReadField()) {
+    if (field.id() == protos::pbzero::TracePacket::kFtraceEventsFieldNumber) {
+      RETURN_IF_ERROR(
+          TransformFtraceEvents(context, field, message->set_ftrace_events()));
+    } else {
+      proto_util::AppendField(field, message.get());
+    }
+  }
+
+  packet->assign(message.SerializeAsString());
+
+  return base::OkStatus();
+}
+
+base::Status RedactSchedSwitchHarness::TransformFtraceEvents(
     const Context& context,
-    const protos::pbzero::FtraceEventBundle::Decoder&,
-    protozero::ProtoDecoder& event,
-    protos::pbzero::FtraceEvent* event_message) const {
-  if (!context.package_uid.has_value()) {
-    return base::ErrStatus("RedactSchedSwitch: missing package uid");
-  }
+    protozero::Field ftrace_events,
+    protos::pbzero::FtraceEventBundle* message) const {
+  PERFETTO_DCHECK(ftrace_events.id() ==
+                  protos::pbzero::TracePacket::kFtraceEventsFieldNumber);
 
-  if (!context.timeline) {
-    return base::ErrStatus("RedactSchedSwitch: missing timeline");
-  }
+  protozero::ProtoDecoder decoder(ftrace_events.as_bytes());
 
-  // The timestamp is needed to do the timeline look-up. If the packet has no
-  // timestamp, don't add the sched switch event. This is the safest option.
-  auto timestamp =
-      event.FindField(protos::pbzero::FtraceEvent::kTimestampFieldNumber);
-  if (!timestamp.valid()) {
-    return base::OkStatus();
-  }
-
-  auto sched_switch =
-      event.FindField(protos::pbzero::FtraceEvent::kSchedSwitchFieldNumber);
-  if (!sched_switch.valid()) {
+  auto cpu =
+      decoder.FindField(protos::pbzero::FtraceEventBundle::kCpuFieldNumber);
+  if (!cpu.valid()) {
     return base::ErrStatus(
-        "RedactSchedSwitch: was used for unsupported field type");
+        "RedactSchedSwitchHarness: missing cpu in ftrace event bundle.");
   }
 
-  protozero::ProtoDecoder sched_switch_decoder(sched_switch.as_bytes());
+  Cookie cookie;
+  cookie.cpu = cpu.as_int32();
 
-  auto prev_pid = sched_switch_decoder.FindField(
+  for (auto field = decoder.ReadField(); field.valid();
+       field = decoder.ReadField()) {
+    if (field.id() == protos::pbzero::FtraceEventBundle::kEventFieldNumber) {
+      RETURN_IF_ERROR(
+          TransformFtraceEvent(context, cookie, field, message->add_event()));
+      continue;
+    }
+
+    if (field.id() ==
+        protos::pbzero::FtraceEventBundle::kCompactSchedFieldNumber) {
+      // TODO(vaage): Replace this with logic specific to the comp sched data
+      // type.
+      proto_util::AppendField(field, message);
+      continue;
+    }
+
+    proto_util::AppendField(field, message);
+  }
+
+  return base::OkStatus();
+}
+
+base::Status RedactSchedSwitchHarness::TransformFtraceEvent(
+    const Context& context,
+    Cookie& cookie,
+    protozero::Field ftrace_event,
+    protos::pbzero::FtraceEvent* message) const {
+  PERFETTO_DCHECK(ftrace_event.id() ==
+                  protos::pbzero::FtraceEventBundle::kEventFieldNumber);
+
+  protozero::ProtoDecoder decoder(ftrace_event.as_bytes());
+
+  auto ts =
+      decoder.FindField(protos::pbzero::FtraceEvent::kTimestampFieldNumber);
+  if (!ts.valid()) {
+    return base::ErrStatus(
+        "RedactSchedSwitchHarness: missing timestamp in ftrace event.");
+  }
+
+  cookie.ts = ts.as_uint64();
+
+  for (auto field = decoder.ReadField(); field.valid();
+       field = decoder.ReadField()) {
+    if (field.id() == protos::pbzero::FtraceEvent::kSchedSwitchFieldNumber) {
+      RETURN_IF_ERROR(TransformFtraceEventSchedSwitch(
+          context, cookie, field, message->set_sched_switch()));
+    } else {
+      proto_util::AppendField(field, message);
+    }
+  }
+
+  return base::OkStatus();
+}
+
+base::Status RedactSchedSwitchHarness::TransformFtraceEventSchedSwitch(
+    const Context& context,
+    Cookie& cookie,
+    protozero::Field sched_switch,
+    protos::pbzero::SchedSwitchFtraceEvent* message) const {
+  PERFETTO_DCHECK(sched_switch.id() ==
+                  protos::pbzero::FtraceEvent::kSchedSwitchFieldNumber);
+
+  protozero::ProtoDecoder decoder(sched_switch.as_bytes());
+
+  auto prev_pid_field = decoder.FindField(
       protos::pbzero::SchedSwitchFtraceEvent::kPrevPidFieldNumber);
-  auto next_pid = sched_switch_decoder.FindField(
-      protos::pbzero::SchedSwitchFtraceEvent::kNextPidFieldNumber);
+  auto prev_comm_field = decoder.FindField(
+      protos::pbzero::SchedSwitchFtraceEvent::kPrevCommFieldNumber);
 
-  // There must be a prev pid and a next pid. Otherwise, the event is invalid.
-  // Dropping the event is the safest option.
-  if (!prev_pid.valid() || !next_pid.valid()) {
-    return base::OkStatus();
+  auto next_pid_field = decoder.FindField(
+      protos::pbzero::SchedSwitchFtraceEvent::kNextPidFieldNumber);
+  auto next_comm_field = decoder.FindField(
+      protos::pbzero::SchedSwitchFtraceEvent::kNextCommFieldNumber);
+
+  if (!prev_pid_field.valid() || !prev_comm_field.valid() ||
+      !next_pid_field.valid() || !next_comm_field.valid()) {
+    return base::ErrStatus(
+        "RedactSchedSwitchHarness: missing prev/next pid and comm data in "
+        "switch event.");
   }
 
-  // Avoid making the message until we know that we have prev and next pids.
-  auto sched_switch_message = event_message->set_sched_switch();
+  int32_t prev_pid = prev_pid_field.as_int32();
+  cookie.prev_comm.assign(prev_comm_field.as_string().data,
+                          prev_comm_field.as_string().size);
 
-  for (auto field = sched_switch_decoder.ReadField(); field.valid();
-       field = sched_switch_decoder.ReadField()) {
+  int32_t next_pid = next_pid_field.as_int32();
+  cookie.next_comm.assign(next_comm_field.as_string().data,
+                          next_comm_field.as_string().size);
+
+  for (const auto& transform : transforms_) {
+    RETURN_IF_ERROR(transform->Transform(context, cookie.ts, cookie.cpu,
+                                         &prev_pid, &cookie.prev_comm));
+    RETURN_IF_ERROR(transform->Transform(context, cookie.ts, cookie.cpu,
+                                         &next_pid, &cookie.next_comm));
+  }
+
+  // Use the new values when possible.
+  for (auto field = decoder.ReadField(); field.valid();
+       field = decoder.ReadField()) {
     switch (field.id()) {
-      case protos::pbzero::SchedSwitchFtraceEvent::kNextCommFieldNumber:
-        sched_switch_message->set_next_comm(
-            RedactComm(context, timestamp.as_uint64(), next_pid.as_int32(),
-                       field.as_string()));
+      case protos::pbzero::SchedSwitchFtraceEvent::kPrevPidFieldNumber:
+        message->set_prev_pid(prev_pid);
         break;
-
       case protos::pbzero::SchedSwitchFtraceEvent::kPrevCommFieldNumber:
-        sched_switch_message->set_prev_comm(
-            RedactComm(context, timestamp.as_uint64(), prev_pid.as_int32(),
-                       field.as_string()));
+        message->set_prev_comm(cookie.prev_comm);
         break;
-
+      case protos::pbzero::SchedSwitchFtraceEvent::kNextPidFieldNumber:
+        message->set_next_pid(next_pid);
+        break;
+      case protos::pbzero::SchedSwitchFtraceEvent::kNextCommFieldNumber:
+        message->set_next_comm(cookie.next_comm);
+        break;
       default:
-        proto_util::AppendField(field, sched_switch_message);
+        proto_util::AppendField(field, message);
         break;
     }
   }
 
   return base::OkStatus();
 }
+
+// Switch event transformation: Clear the comm value if the thread/process is
+// not part of the target packet.
+base::Status ClearComms::Transform(const Context& context,
+                                   uint64_t ts,
+                                   int32_t,
+                                   int32_t* pid,
+                                   std::string* comm) const {
+  PERFETTO_DCHECK(pid);
+  PERFETTO_DCHECK(comm);
+
+  if (!context.timeline->PidConnectsToUid(ts, *pid, *context.package_uid)) {
+    comm->clear();
+  }
+
+  return base::OkStatus();
+};
 
 }  // namespace perfetto::trace_redaction
