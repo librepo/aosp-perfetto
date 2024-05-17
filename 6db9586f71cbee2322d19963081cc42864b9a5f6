@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b74c4c74_b6cd6912",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-17T06:54:02Z",
+      "side": 1,
+      "message": "Sounds good, lets keep it as it is.",
+      "parentUuid": "6e91da57_df04da49",
+      "range": {
+        "startLine": 205,
+        "startChar": 14,
+        "endLine": 205,
+        "endChar": 66
+      },
+      "revId": "6db9586f71cbee2322d19963081cc42864b9a5f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "725e8ca8_a80a9967",
@@ -431,6 +455,30 @@
       "side": 1,
       "message": "I could use a function but it would need 5 parameters\n  * const char* name\n  * uint64_t flag\n  * const char* flag_name\n  * Reader\u0026 reader\n  * uint64_t sample_type\n\nNot sure that would be that readable. WDYT?\n  \nWhat I have noticed is that I might be able to use this macro for some of the ReadGroup reads.\n\nI could also add a SKIP_FIELD macro for the rest of the reads in ParseSampleReadGroup which would make this a bit more readable TBH.\n\nAlternatively if we say we do not care what field actually failed parsing I could add a ParseImpl method that just returns a bool which Parse calls.\n\nLet me know your thoughts.",
       "parentUuid": "940c17c7_639d97b5",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 17
+      },
+      "revId": "6db9586f71cbee2322d19963081cc42864b9a5f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81db64d7_d9c00f9d",
+        "filename": "src/trace_processor/importers/perf/sample.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-17T06:54:02Z",
+      "side": 1,
+      "message": "`flag_name` don\u0027t have to be there, as we are fine with returning enum values in general. `sample_type`, `name`, `flag` and `reader` seem fine. Let\u0027s go into macros when we have to go there, as currently we don\u0027t usually do that in our codebase. Maybe we should also just make it a method on reader?",
+      "parentUuid": "31565a67_a26c3a89",
       "range": {
         "startLine": 26,
         "startChar": 0,
