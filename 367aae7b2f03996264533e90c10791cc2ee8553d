@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "083c2bee_ea725880",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/auto/multiuser.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-17T06:40:48Z",
+      "side": 1,
+      "message": "Could you please add a diff test testing this table directly? We try to go in this direction because\n- tables return CSV which is easier to test\n- the results can be somewhat aggregates which makes the output easy to reason about\n- it\u0027s closer to the source of data, metrics are the next layer",
+      "range": {
+        "startLine": 22,
+        "startChar": 21,
+        "endLine": 22,
+        "endChar": 51
+      },
+      "revId": "367aae7b2f03996264533e90c10791cc2ee8553d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
