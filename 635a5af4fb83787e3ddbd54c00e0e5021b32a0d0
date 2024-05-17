@@ -16,6 +16,24 @@
       "message": "Let\u0027s only commit the docs changes once the dominator tree views are generally available.",
       "revId": "635a5af4fb83787e3ddbd54c00e0e5021b32a0d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06142c93_2742cedd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1905288
+      },
+      "writtenOn": "2024-05-17T10:22:26Z",
+      "side": 1,
+      "message": "Available in public channel now.",
+      "parentUuid": "75432f57_2927b890",
+      "revId": "635a5af4fb83787e3ddbd54c00e0e5021b32a0d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
