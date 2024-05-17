@@ -65,8 +65,8 @@ LEFT JOIN package_list plist
       AND (
         -- unique match
         _uid_package_count.cnt = 1
-        -- or process name starts with the package name
-        OR process.name GLOB plist.package_name || '*')
+        -- or process name equals the package name
+        OR process.name = plist.package_name)
     )
     OR
     (
