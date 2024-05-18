@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d4efcb0_c9b018ec",
+        "filename": "src/trace_redaction/redact_sched_switch.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-18T02:17:36Z",
+      "side": 1,
+      "message": "Given how many fields you are looking at, I\u0027d consider just using protos::SchedSwitchFtraceEvent::Decoder here.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 59
+      },
+      "revId": "fc91c8ad5ecbeae4cb40c8fb4c8debf78fb72efc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f8160fa_2d7cb963",
+        "filename": "src/trace_redaction/redact_sched_switch.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-18T02:17:36Z",
+      "side": 1,
+      "message": "You won\u0027t need to do this if you use string_view.",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 0
+      },
+      "revId": "fc91c8ad5ecbeae4cb40c8fb4c8debf78fb72efc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72924720_93a605d9",
+        "filename": "src/trace_redaction/redact_sched_switch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-18T02:17:36Z",
+      "side": 1,
+      "message": "We can just use std::string_view for that though, I don\u0027t think this struct is really necessary if you take advantage of that.",
+      "range": {
+        "startLine": 48,
+        "startChar": 49,
+        "endLine": 49,
+        "endChar": 64
+      },
+      "revId": "fc91c8ad5ecbeae4cb40c8fb4c8debf78fb72efc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
