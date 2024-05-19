@@ -14,12 +14,16 @@
 
 import m from 'mithril';
 
-import {QueryResponse, runQuery} from '../common/queries';
 import {raf} from '../core/raf_scheduler';
 import {Engine} from '../trace_processor/engine';
 
 import {globals} from './globals';
 import {createPage} from './pages';
+import {
+  ColumnType,
+  QueryResult,
+  UNKNOWN,
+} from '../trace_processor/query_result';
 
 interface StatsSectionAttrs {
   title: string;
@@ -36,51 +40,83 @@ function getEngine(name: string): Engine | undefined {
   return globals.engines.get(engineId)?.getProxy(name);
 }
 
+interface StatsSectionRow {
+  name: ColumnType;
+  value: ColumnType;
+  description: ColumnType;
+  idx: ColumnType;
+  severity: ColumnType;
+  source: ColumnType;
+}
+
 // Generic class that generate a <section> + <table> from the stats table.
 // The caller defines the query constraint, title and styling.
 // Used for errors, data losses and debugging sections.
 class StatsSection implements m.ClassComponent<StatsSectionAttrs> {
-  private queryResponse?: QueryResponse;
+  private data?: StatsSectionRow[];
 
   constructor({attrs}: m.CVnode<StatsSectionAttrs>) {
     const engine = getEngine('StatsSection');
     if (engine === undefined) {
       return;
     }
-    const query = `select name, value, cast(ifnull(idx, '') as text) as idx,
-              description, severity, source from stats
-              where ${attrs.sqlConstraints || '1=1'}
-              order by name, idx`;
-    runQuery(query, engine).then((resp: QueryResponse) => {
-      this.queryResponse = resp;
+    const query = `
+      select
+        name,
+        value,
+        cast(ifnull(idx, '') as text) as idx,
+        description,
+        severity,
+        source from stats
+      where ${attrs.sqlConstraints || '1=1'}
+      order by name, idx
+    `;
+
+    engine.query(query).then((resp) => {
+      const data: StatsSectionRow[] = [];
+      const it = resp.iter({
+        name: UNKNOWN,
+        value: UNKNOWN,
+        description: UNKNOWN,
+        idx: UNKNOWN,
+        severity: UNKNOWN,
+        source: UNKNOWN,
+      });
+      for (; it.valid(); it.next()) {
+        data.push({
+          name: it.name,
+          value: it.value,
+          description: it.description,
+          idx: it.idx,
+          severity: it.severity,
+          source: it.source,
+        });
+      }
+
       raf.scheduleFullRedraw();
     });
   }
 
   view({attrs}: m.CVnode<StatsSectionAttrs>) {
-    const resp = this.queryResponse;
-    if (resp === undefined || resp.totalRowCount === 0) {
+    const data = this.data;
+    if (data === undefined || data.length === 0) {
       return m('');
     }
-    if (resp.error) throw new Error(resp.error);
 
-    const tableRows = [];
-    for (const row of resp.rows) {
+    const tableRows = data.map((row) => {
       const help = [];
       // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
-      if (row.description) {
+      if (row.description !== null) {
         help.push(m('i.material-icons.contextual-help', 'help_outline'));
       }
       const idx = row.idx !== '' ? `[${row.idx}]` : '';
-      tableRows.push(
-        m(
-          'tr',
-          m('td.name', {title: row.description}, `${row.name}${idx}`, help),
-          m('td', `${row.value}`),
-          m('td', `${row.severity} (${row.source})`),
-        ),
+      return m(
+        'tr',
+        m('td.name', {title: row.description}, `${row.name}${idx}`, help),
+        m('td', `${row.value}`),
+        m('td', `${row.severity} (${row.source})`),
       );
-    }
+    });
 
     return m(
       `section${attrs.cssClass}`,
@@ -107,49 +143,64 @@ class MetricErrors implements m.ClassComponent {
   }
 }
 
+interface TraceMetadataRow {
+  name: ColumnType;
+  value: ColumnType;
+}
+
 class TraceMetadata implements m.ClassComponent {
-  private queryResponse?: QueryResponse;
+  private data?: TraceMetadataRow[];
 
   constructor() {
     const engine = getEngine('StatsSection');
     if (engine === undefined) {
       return;
     }
-    const query = `with 
-          metadata_with_priorities as (select
-            name, ifnull(str_value, cast(int_value as text)) as value,
-            name in (
-               "trace_size_bytes", 
-               "cr-os-arch",
-               "cr-os-name",
-               "cr-os-version",
-               "cr-physical-memory",
-               "cr-product-version",
-               "cr-hardware-class"
-            ) as priority 
-            from metadata
-          )
-          select name, value
-          from metadata_with_priorities 
-          order by priority desc, name`;
-    runQuery(query, engine).then((resp: QueryResponse) => {
-      this.queryResponse = resp;
+    const query = `
+      with metadata_with_priorities as (
+        select
+          name,
+          ifnull(str_value, cast(int_value as text)) as value,
+          name in (
+            "trace_size_bytes", 
+            "cr-os-arch",
+            "cr-os-name",
+            "cr-os-version",
+            "cr-physical-memory",
+            "cr-product-version",
+            "cr-hardware-class"
+          ) as priority 
+        from metadata
+      )
+      select
+        name,
+        value
+      from metadata_with_priorities 
+      order by
+        priority desc,
+        name
+    `;
+
+    engine.query(query).then((resp: QueryResult) => {
+      const tableRows: TraceMetadataRow[] = [];
+      const it = resp.iter({name: UNKNOWN, value: UNKNOWN});
+      for (; it.valid(); it.next()) {
+        tableRows.push({name: it.name, value: it.value});
+      }
+      this.data = tableRows;
       raf.scheduleFullRedraw();
     });
   }
 
   view() {
-    const resp = this.queryResponse;
-    if (resp === undefined || resp.totalRowCount === 0) {
+    const data = this.data;
+    if (data === undefined || data.length === 0) {
       return m('');
     }
 
-    const tableRows = [];
-    for (const row of resp.rows) {
-      tableRows.push(
-        m('tr', m('td.name', `${row.name}`), m('td', `${row.value}`)),
-      );
-    }
+    const tableRows = data.map((row) => {
+      return m('tr', m('td.name', `${row.name}`), m('td', `${row.value}`));
+    });
 
     return m(
       'section',
@@ -163,40 +214,98 @@ class TraceMetadata implements m.ClassComponent {
   }
 }
 
+interface AndroidGameInterventionRow {
+  package_name: ColumnType;
+  uid: ColumnType;
+  current_mode: ColumnType;
+  standard_mode_supported: ColumnType;
+  standard_mode_downscale: ColumnType;
+  standard_mode_use_angle: ColumnType;
+  standard_mode_fps: ColumnType;
+  perf_mode_supported: ColumnType;
+  perf_mode_downscale: ColumnType;
+  perf_mode_use_angle: ColumnType;
+  perf_mode_fps: ColumnType;
+  battery_mode_supported: ColumnType;
+  battery_mode_downscale: ColumnType;
+  battery_mode_use_angle: ColumnType;
+  battery_mode_fps: ColumnType;
+}
+
 class AndroidGameInterventionList implements m.ClassComponent {
-  private queryResponse?: QueryResponse;
+  private data?: AndroidGameInterventionRow[];
 
   constructor() {
     const engine = getEngine('StatsSection');
     if (engine === undefined) {
       return;
     }
-    const query = `select
-                package_name,
-                uid,
-                current_mode,
-                standard_mode_supported,
-                standard_mode_downscale,
-                standard_mode_use_angle,
-                standard_mode_fps,
-                perf_mode_supported,
-                perf_mode_downscale,
-                perf_mode_use_angle,
-                perf_mode_fps,
-                battery_mode_supported,
-                battery_mode_downscale,
-                battery_mode_use_angle,
-                battery_mode_fps
-                from android_game_intervention_list`;
-    runQuery(query, engine).then((resp: QueryResponse) => {
-      this.queryResponse = resp;
+    const query = `
+      select
+        package_name,
+        uid,
+        current_mode,
+        standard_mode_supported,
+        standard_mode_downscale,
+        standard_mode_use_angle,
+        standard_mode_fps,
+        perf_mode_supported,
+        perf_mode_downscale,
+        perf_mode_use_angle,
+        perf_mode_fps,
+        battery_mode_supported,
+        battery_mode_downscale,
+        battery_mode_use_angle,
+        battery_mode_fps
+      from android_game_intervention_list
+    `;
+
+    engine.query(query).then((resp) => {
+      const data: AndroidGameInterventionRow[] = [];
+      const it = resp.iter({
+        package_name: UNKNOWN,
+        uid: UNKNOWN,
+        current_mode: UNKNOWN,
+        standard_mode_supported: UNKNOWN,
+        standard_mode_downscale: UNKNOWN,
+        standard_mode_use_angle: UNKNOWN,
+        standard_mode_fps: UNKNOWN,
+        perf_mode_supported: UNKNOWN,
+        perf_mode_downscale: UNKNOWN,
+        perf_mode_use_angle: UNKNOWN,
+        perf_mode_fps: UNKNOWN,
+        battery_mode_supported: UNKNOWN,
+        battery_mode_downscale: UNKNOWN,
+        battery_mode_use_angle: UNKNOWN,
+        battery_mode_fps: UNKNOWN,
+      });
+      for (; it.valid(); it.next()) {
+        data.push({
+          package_name: it.package_name,
+          uid: it.uid,
+          current_mode: it.current_mode,
+          standard_mode_supported: it.standard_mode_supported,
+          standard_mode_downscale: it.standard_mode_downscale,
+          standard_mode_use_angle: it.standard_mode_use_angle,
+          standard_mode_fps: it.standard_mode_fps,
+          perf_mode_supported: it.perf_mode_supported,
+          perf_mode_downscale: it.perf_mode_downscale,
+          perf_mode_use_angle: it.perf_mode_use_angle,
+          perf_mode_fps: it.perf_mode_fps,
+          battery_mode_supported: it.battery_mode_supported,
+          battery_mode_downscale: it.battery_mode_downscale,
+          battery_mode_use_angle: it.battery_mode_use_angle,
+          battery_mode_fps: it.battery_mode_fps,
+        });
+      }
+      this.data = data;
       raf.scheduleFullRedraw();
     });
   }
 
   view() {
-    const resp = this.queryResponse;
-    if (resp === undefined || resp.totalRowCount === 0) {
+    const data = this.data;
+    if (data === undefined || data.length === 0) {
       return m('');
     }
 
@@ -204,7 +313,8 @@ class AndroidGameInterventionList implements m.ClassComponent {
     let standardInterventions = '';
     let perfInterventions = '';
     let batteryInterventions = '';
-    for (const row of resp.rows) {
+
+    for (const row of data) {
       // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
       if (row.standard_mode_supported) {
         standardInterventions = `angle=${row.standard_mode_use_angle},downscale=${row.standard_mode_downscale},fps=${row.standard_mode_fps}`;
@@ -268,46 +378,76 @@ class AndroidGameInterventionList implements m.ClassComponent {
   }
 }
 
-class PackageList implements m.ClassComponent {
-  private queryResponse?: QueryResponse;
+interface PackageData {
+  packageName: ColumnType;
+  versionCode: ColumnType;
+  debuggable: ColumnType;
+  profileableFromShell: ColumnType;
+}
+
+class PackageListSection implements m.ClassComponent {
+  private packageList?: PackageData[];
 
   constructor() {
     const engine = getEngine('StatsSection');
     if (engine === undefined) {
       return;
     }
-    const query = `select package_name, version_code, debuggable,
-                profileable_from_shell from package_list`;
-    runQuery(query, engine).then((resp: QueryResponse) => {
-      this.queryResponse = resp;
-      raf.scheduleFullRedraw();
+    this.loadData(engine);
+  }
+
+  private async loadData(engine: Engine): Promise<void> {
+    const query = `
+      select
+        package_name as packageName,
+        version_code as versionCode,
+        debuggable,
+        profileable_from_shell as profileableFromShell
+      from package_list
+    `;
+
+    const packageList: PackageData[] = [];
+    const result = await engine.query(query);
+    const it = result.iter({
+      packageName: UNKNOWN,
+      versionCode: UNKNOWN,
+      debuggable: UNKNOWN,
+      profileableFromShell: UNKNOWN,
     });
+    for (; it.valid(); it.next()) {
+      packageList.push({
+        packageName: it.packageName,
+        versionCode: it.versionCode,
+        debuggable: it.debuggable,
+        profileableFromShell: it.profileableFromShell,
+      });
+    }
+
+    this.packageList = packageList;
+    raf.scheduleFullRedraw();
   }
 
   view() {
-    const resp = this.queryResponse;
-    if (resp === undefined || resp.totalRowCount === 0) {
-      return m('');
+    const packageList = this.packageList;
+    if (packageList === undefined || packageList.length === 0) {
+      return undefined;
     }
 
-    const tableRows = [];
-    for (const row of resp.rows) {
-      tableRows.push(
+    const tableRows = packageList.map((it) => {
+      return m(
+        'tr',
+        m('td.name', `${it.packageName}`),
+        m('td', `${it.versionCode}`),
+        /* eslint-disable @typescript-eslint/strict-boolean-expressions */
         m(
-          'tr',
-          m('td.name', `${row.package_name}`),
-          m('td', `${row.version_code}`),
-          /* eslint-disable @typescript-eslint/strict-boolean-expressions */
-          m(
-            'td',
-            `${row.debuggable ? 'debuggable' : ''} ${
-              row.profileable_from_shell ? 'profileable' : ''
-            }`,
-          ),
-          /* eslint-enable */
+          'td',
+          `${it.debuggable ? 'debuggable' : ''} ${
+            it.profileableFromShell ? 'profileable' : ''
+          }`,
         ),
+        /* eslint-enable */
       );
-    }
+    });
 
     return m(
       'section',
@@ -348,7 +488,7 @@ export const TraceInfoPage = createPage({
         sqlConstraints: `severity = 'data_loss' and value > 0`,
       }),
       m(TraceMetadata),
-      m(PackageList),
+      m(PackageListSection),
       m(AndroidGameInterventionList),
       m(StatsSection, {
         queryId: 'info_all',
