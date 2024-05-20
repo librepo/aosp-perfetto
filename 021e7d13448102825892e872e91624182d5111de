@@ -1,0 +1,327 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcdcc339_c9579e58",
+        "filename": "src/trace_processor/importers/common/cpu_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-20T09:09:57Z",
+      "side": 1,
+      "message": "nit: PERFETTO_LIKELY. Also I\u0027d put at least this part in the header file to promote inlining.",
+      "range": {
+        "startLine": 28,
+        "startChar": 63,
+        "endLine": 29,
+        "endChar": 45
+      },
+      "revId": "021e7d13448102825892e872e91624182d5111de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e02ef8a3_93c7835c",
+        "filename": "src/trace_processor/importers/common/cpu_tracker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-20T09:09:57Z",
+      "side": 1,
+      "message": "I\u0027d move this to a new function CreateCpu to allow inlining of above..",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e0397895_5629db83",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/cpu_tracker.cc",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "tables::CpuTable::Id CpuTracker::CreateCpu(uint32_t cpu) {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/cpu_tracker.cc",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "\ntables::CpuTable::Id CpuTracker::GetOrCreateCpu(uint32_t cpu) {\n  if (cpu \u003c cpu_ids_.size() \u0026\u0026 cpu_ids_[cpu])\n    return *cpu_ids_[cpu];\n\n  if (cpu \u003e\u003d cpu_ids_.size())\n    cpu_ids_.resize(cpu + 1);\n\n  cpu_ids_[cpu].emplace(CreateCpu(cpu));\n  return *cpu_ids_[cpu];\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "021e7d13448102825892e872e91624182d5111de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f97a270_ec051475",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_parser_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-20T09:09:57Z",
+      "side": 1,
+      "message": "nit: this should be separated above and the other lines should me merged below.",
+      "range": {
+        "startLine": 18,
+        "startChar": 62,
+        "endLine": 19,
+        "endChar": 71
+      },
+      "revId": "021e7d13448102825892e872e91624182d5111de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fb5c0f0_0cd5aebf",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/tables.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-20T09:09:57Z",
+      "side": 1,
+      "message": "nit: if you have __intrinsic you don\u0027t need experimental.",
+      "range": {
+        "startLine": 126,
+        "startChar": 14,
+        "endLine": 126,
+        "endChar": 49
+      },
+      "revId": "021e7d13448102825892e872e91624182d5111de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a77de24e_559cdb31",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-20T09:09:57Z",
+      "side": 1,
+      "message": "Don\u0027t you mean \u003d |id|?",
+      "range": {
+        "startLine": 19,
+        "startChar": 20,
+        "endLine": 19,
+        "endChar": 29
+      },
+      "revId": "021e7d13448102825892e872e91624182d5111de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26c19fa1_423eec57",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-20T09:09:57Z",
+      "side": 1,
+      "message": "Can we not do this? This is a very slow join to do. I\u0027d prefer if we do ucpu as cpu and make a note that cpu is not accurate for multi-machine traces.",
+      "range": {
+        "startLine": 113,
+        "startChar": 10,
+        "endLine": 115,
+        "endChar": 65
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d6120bab_96f0c07b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "  cpu\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "  __intrinsic_sched_slice ORDER BY ts;\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 156,
+                "endChar": 0
+              },
+              "replacement": "  cpu\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+              "range": {
+                "startLine": 157,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": "  __intrinsic_raw ORDER BY ts;\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+              "range": {
+                "startLine": 197,
+                "startChar": 0,
+                "endLine": 198,
+                "endChar": 0
+              },
+              "replacement": "  cpu\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+              "range": {
+                "startLine": 199,
+                "startChar": 0,
+                "endLine": 200,
+                "endChar": 0
+              },
+              "replacement": "  __intrinsic_ftrace_event ORDER BY ts;\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+              "range": {
+                "startLine": 244,
+                "startChar": 0,
+                "endLine": 245,
+                "endChar": 0
+              },
+              "replacement": "  cpu,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+              "range": {
+                "startLine": 247,
+                "startChar": 0,
+                "endLine": 248,
+                "endChar": 0
+              },
+              "replacement": "  __intrinsic_experimental_sched_upid ORDER BY ts;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "021e7d13448102825892e872e91624182d5111de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3c594de_4e26357f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-20T09:09:57Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 154,
+        "startChar": 13,
+        "endLine": 158,
+        "endChar": 0
+      },
+      "revId": "021e7d13448102825892e872e91624182d5111de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88ccaa95_30426a63",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-20T09:09:57Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 197,
+        "startChar": 10,
+        "endLine": 200,
+        "endChar": 0
+      },
+      "revId": "021e7d13448102825892e872e91624182d5111de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bd118e0_9385232d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-20T09:09:57Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 245,
+        "startChar": 6,
+        "endLine": 248,
+        "endChar": 0
+      },
+      "revId": "021e7d13448102825892e872e91624182d5111de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
