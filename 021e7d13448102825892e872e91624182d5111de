@@ -329,6 +329,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d09c70e_e7a9dc7e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-05-20T13:17:59Z",
+      "side": 1,
+      "message": "That\u0027ll work. I\u0027ll have a revision based on this idea.",
+      "parentUuid": "bfc94bf1_2361197f",
+      "range": {
+        "startLine": 113,
+        "startChar": 10,
+        "endLine": 115,
+        "endChar": 65
+      },
+      "revId": "021e7d13448102825892e872e91624182d5111de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3c594de_4e26357f",
         "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
         "patchSetId": 8
