@@ -64,7 +64,7 @@ def build_git_revision(channel, git_ref, tmp_dir):
     print('===================================================================')
     version = check_output(['tools/write_version_header.py', '--stdout'])
     check_call_and_log(['tools/install-build-deps', '--ui'])
-    check_call_and_log(['ui/build'])
+    check_call_and_log(['ui/build.sh'])
     return version, pjoin(workdir, 'ui/out/dist')
   finally:
     os.chdir(old_cwd)
