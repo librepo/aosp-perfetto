@@ -59,8 +59,6 @@ source_set("trace_redaction") {
     "prune_package_list.h",
     "redact_ftrace_event.cc",
     "redact_ftrace_event.h",
-    "redact_process_free.cc",
-    "redact_process_free.h",
     "redact_sched_switch.cc",
     "redact_sched_switch.h",
     "remap_scheduling_events.cc",

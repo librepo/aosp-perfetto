@@ -154,6 +154,15 @@ base::Status RedactSchedSwitchHarness::TransformFtraceEvent(
         break;
       }
 
+      case protos::pbzero::FtraceEvent::kSchedProcessFreeFieldNumber: {
+        protos::pbzero::SchedProcessFreeFtraceEvent::Decoder process_free(
+            field.as_bytes());
+        RETURN_IF_ERROR(TransformSchedProcessFreeFtraceEvent(
+            context, ts.as_uint64(), cpu, process_free, &scratch_str,
+            message->set_sched_process_free()));
+        break;
+      }
+
       case protos::pbzero::FtraceEvent::kSchedSwitchFieldNumber: {
         protos::pbzero::SchedSwitchFtraceEvent::Decoder sched_switch(
             field.as_bytes());
@@ -205,6 +214,41 @@ base::Status RedactSchedSwitchHarness::TransformTaskNewtaskFtraceEvent(
   message->set_comm(*scratch_str);                       // FieldNumber = 2
   message->set_clone_flags(new_task.clone_flags());      // FieldNumber = 3
   message->set_oom_score_adj(new_task.oom_score_adj());  // FieldNumber = 4
+
+  return base::OkStatus();
+}
+
+base::Status RedactSchedSwitchHarness::TransformSchedProcessFreeFtraceEvent(
+    const Context& context,
+    uint64_t ts,
+    int32_t cpu,
+    protos::pbzero::SchedProcessFreeFtraceEvent::Decoder& process_free,
+    std::string* scratch_str,
+    protos::pbzero::SchedProcessFreeFtraceEvent* message) const {
+  auto has_all_fields = {process_free.has_comm(), process_free.has_pid(),
+                         process_free.has_prio()};
+
+  if (!AndAll(has_all_fields)) {
+    return base::ErrStatus(
+        "RedactSchedSwitchHarness: missing required "
+        "SchedProcessFreeFtraceEvent field.");
+  }
+
+  auto pid = process_free.pid();
+  auto comm = process_free.comm();
+
+  scratch_str->assign(comm.data, comm.size);
+
+  for (const auto& transform : transforms_) {
+    RETURN_IF_ERROR(transform->Transform(context, ts, cpu, &pid, scratch_str));
+  }
+
+  // There are 3 values in a new task message. And since 2 of the 3 can be
+  // replaced, it is easier/cleaner to go value-by-value. Go in proto-defined
+  // order.
+  message->set_comm(*scratch_str);         // FieldNumber = 1
+  message->set_pid(pid);                   // FieldNumber = 2
+  message->set_prio(process_free.prio());  // FieldNumber = 3
 
   return base::OkStatus();
 }

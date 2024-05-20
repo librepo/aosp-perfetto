@@ -64,6 +64,14 @@ class RedactSchedSwitchHarness : public TransformPrimitive {
       std::string* scratch_str,
       protos::pbzero::TaskNewtaskFtraceEvent* message) const;
 
+  base::Status TransformSchedProcessFreeFtraceEvent(
+      const Context& context,
+      uint64_t ts,
+      int32_t cpu,
+      protos::pbzero::SchedProcessFreeFtraceEvent::Decoder& process_free,
+      std::string* scratch_str,
+      protos::pbzero::SchedProcessFreeFtraceEvent* message) const;
+
   // scratch_str is a reusable string, allowing comm modifications to be done in
   // a shared buffer, avoiding allocations when processing ftrace events.
   base::Status TransformSchedSwitchFtraceEvent(

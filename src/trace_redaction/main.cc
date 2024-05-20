@@ -28,7 +28,6 @@
 #include "src/trace_redaction/populate_allow_lists.h"
 #include "src/trace_redaction/prune_package_list.h"
 #include "src/trace_redaction/redact_ftrace_event.h"
-#include "src/trace_redaction/redact_process_free.h"
 #include "src/trace_redaction/redact_sched_switch.h"
 #include "src/trace_redaction/remap_scheduling_events.h"
 #include "src/trace_redaction/scrub_ftrace_events.h"
@@ -80,10 +79,6 @@ static base::Status Main(std::string_view input,
 
   auto* comms_harness = redactor.emplace_transform<RedactSchedSwitchHarness>();
   comms_harness->emplace_transform<ClearComms>();
-
-  auto* redact_ftrace_events = redactor.emplace_transform<RedactFtraceEvent>();
-  redact_ftrace_events
-      ->emplace_back<RedactProcessFree::kFieldId, RedactProcessFree>();
 
   // This set of transformations will change pids. This will break the
   // connections between pids and the timeline (the synth threads are not in the
