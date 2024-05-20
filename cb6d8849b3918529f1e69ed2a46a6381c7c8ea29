@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2cf8f12_7d5d2341",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-20T09:55:01Z",
+      "side": 1,
+      "message": "Can\u0027t comment too much on the SQL, but LGTM from the UI side % a few nits",
+      "revId": "cb6d8849b3918529f1e69ed2a46a6381c7c8ea29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d17573e_23e9533d",
@@ -78,6 +95,52 @@
           ]
         }
       ],
+      "revId": "cb6d8849b3918529f1e69ed2a46a6381c7c8ea29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b282dd6_f71766b1",
+        "filename": "ui/src/plugins/dev.perfetto.Memory/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-20T09:55:01Z",
+      "side": 1,
+      "message": "Nit: I was a little surprised by this - I think just splitting this into two statements makes sense vs a comma.",
+      "range": {
+        "startLine": 140,
+        "startChar": 8,
+        "endLine": 141,
+        "endChar": 37
+      },
+      "revId": "cb6d8849b3918529f1e69ed2a46a6381c7c8ea29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "492783ad_911ab022",
+        "filename": "ui/src/plugins/dev.perfetto.Memory/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-20T09:55:01Z",
+      "side": 1,
+      "message": "Seems like quite a generic name for this plugin. Maybe it should be more specific?",
+      "range": {
+        "startLine": 160,
+        "startChar": 26,
+        "endLine": 160,
+        "endChar": 32
+      },
       "revId": "cb6d8849b3918529f1e69ed2a46a6381c7c8ea29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
