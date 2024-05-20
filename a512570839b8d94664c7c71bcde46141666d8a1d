@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4ad8390_5672154b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-20T09:55:44Z",
+      "side": 1,
+      "message": "See discussion in https://buganizer.corp.google.com/issues/341360168, looks like we found a more likely candidate for the build failure.",
+      "revId": "a512570839b8d94664c7c71bcde46141666d8a1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
