@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d1e2152_1925e847",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-20T09:11:05Z",
+      "side": 1,
+      "message": "+ilkos to note whether the queries here are a good thing.\n+Steve for UI part",
+      "revId": "cb6d8849b3918529f1e69ed2a46a6381c7c8ea29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
