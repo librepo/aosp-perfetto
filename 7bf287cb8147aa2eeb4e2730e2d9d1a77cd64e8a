@@ -16,6 +16,24 @@
       "message": "As Primiano said in the bug, the easier and better solution might be to use .bazelignore and add the UI as an ignored directory.",
       "revId": "7bf287cb8147aa2eeb4e2730e2d9d1a77cd64e8a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada21d0c_8af8f15b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356264
+      },
+      "writtenOn": "2024-05-20T16:14:20Z",
+      "side": 1,
+      "message": ".bazelignore does seem a lot better, that\u0027d be great!",
+      "parentUuid": "5f806382_984e9aa7",
+      "revId": "7bf287cb8147aa2eeb4e2730e2d9d1a77cd64e8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
