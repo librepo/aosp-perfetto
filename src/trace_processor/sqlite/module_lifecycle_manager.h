@@ -66,12 +66,7 @@ template <typename Module>
 class ModuleStateManager {
  public:
   // Per-vtab state. The pointer to this class should be stored in the Vtab.
-  struct PerVtabState {
-    ModuleStateManager* manager;
-    bool disconnected = false;
-    std::string table_name;
-    std::unique_ptr<typename Module::State> state;
-  };
+  struct PerVtabState {};
 
   // Lifecycle method to be called from Module::Create.
   [[nodiscard]] PerVtabState* OnCreate(
@@ -82,7 +77,7 @@ class ModuleStateManager {
         it_and_inserted.second ||
         (it_and_inserted.first && it_and_inserted.first->get()->disconnected));
 
-    auto s = std::make_unique<PerVtabState>();
+    auto s = std::make_unique<PerVtabStateInner>();
     auto* s_ptr = s.get();
     *it_and_inserted.first = std::move(s);
 
@@ -102,20 +97,22 @@ class ModuleStateManager {
 
   // Lifecycle method to be called from Module::Disconnect.
   static void OnDisconnect(PerVtabState* state) {
-    auto* ptr = state->manager->state_by_name_.Find(state->table_name);
+    auto* inner = static_cast<PerVtabStateInner*>(state);
+    auto* ptr = inner->manager->state_by_name_.Find(inner->table_name);
     PERFETTO_CHECK(ptr);
     ptr->get()->disconnected = true;
   }
 
   // Lifecycle method to be called from Module::Destroy.
   static void OnDestroy(PerVtabState* state) {
-    PERFETTO_CHECK(state->manager->state_by_name_.Erase(state->table_name));
+    auto* inner = static_cast<PerVtabStateInner*>(state);
+    PERFETTO_CHECK(inner->manager->state_by_name_.Erase(inner->table_name));
   }
 
   // Method to be called from module callbacks to extract the module state
   // from the manager state.
   static typename Module::State* GetState(PerVtabState* s) {
-    return s->state.get();
+    return static_cast<PerVtabStateInner*>(s)->state.get();
   }
 
   // Looks up the state of a module by name. This function should only be called
@@ -129,7 +126,16 @@ class ModuleStateManager {
   }
 
  private:
-  base::FlatHashMap<std::string, std::unique_ptr<PerVtabState>> state_by_name_;
+  // Per-vtab state. The pointer to this class should be stored in the Vtab.
+  struct PerVtabStateInner : PerVtabState {
+    ModuleStateManager* manager;
+    bool disconnected = false;
+    std::string table_name;
+    std::unique_ptr<typename Module::State> state;
+  };
+
+  base::FlatHashMap<std::string, std::unique_ptr<PerVtabStateInner>>
+      state_by_name_;
 };
 
 }  // namespace perfetto::trace_processor::sqlite
