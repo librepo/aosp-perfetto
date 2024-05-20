@@ -257,6 +257,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40949f97_48399dee",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-05-20T09:38:41Z",
+      "side": 1,
+      "message": "ucpu is !\u003d cpu even for the case of single machine because sched slice of cpu2 can be seen in the trace before cpu0. If we don\u0027t join here, we\u0027ll need to join in the UI when the `cpu` column is accessed.\n\nShould we try not to normalize the schema to such extreme and allow for some redundancy for better performance? That is, we don\u0027t remove the `cpu` column in the `raw` and `sched_slice` tables so we don\u0027t need to left join just to get the `cpu` column from the `cpu` table. WDTY?",
+      "parentUuid": "26c19fa1_423eec57",
+      "range": {
+        "startLine": 113,
+        "startChar": 10,
+        "endLine": 115,
+        "endChar": 65
+      },
+      "revId": "021e7d13448102825892e872e91624182d5111de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3c594de_4e26357f",
         "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
         "patchSetId": 8
