@@ -63,6 +63,30 @@
       },
       "revId": "0249e474d48e18308c402923851109c2d8d07af2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "557eb069_8f432382",
+        "filename": "ui/src/core_plugins/process_summary/process_scheduling_track.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-05-20T08:11:43Z",
+      "side": 1,
+      "message": "Patchset #8: create view experimental_sched_upid to accommodate the `cpu` column in the parent `sched_slice` table so we don\u0027t need to change the query in UI.",
+      "parentUuid": "8e942ff4_e91b8885",
+      "range": {
+        "startLine": 88,
+        "startChar": 24,
+        "endLine": 89,
+        "endChar": 65
+      },
+      "revId": "0249e474d48e18308c402923851109c2d8d07af2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
