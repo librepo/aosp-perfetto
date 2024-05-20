@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import m from 'mithril';
+
 import {
   Plugin,
   PluginContext,
@@ -19,12 +21,15 @@ import {
   PluginDescriptor,
 } from '../../public';
 import {duration, Span, Time, time, TimeSpan} from '../../base/time';
+import {showModal} from '../../widgets/modal';
+import {raf} from '../../core/raf_scheduler';
 
 const PLUGIN_ID = 'dev.perfetto.TimelineSync';
 const DEFAULT_BROADCAST_CHANNEL = `${PLUGIN_ID}#broadcastChannel`;
 const VIEWPORT_UPDATE_THROTTLE_TIME_FOR_SENDING_AFTER_RECEIVING_MS = 1_000;
 const BIGINT_PRECISION_MULTIPLIER = 1_000_000_000n;
 type ClientId = number;
+type SessionId = number;
 
 /**
  * Synchronizes the timeline of 2 or more perfetto traces.
@@ -39,10 +44,12 @@ class TimelineSync implements Plugin {
   private _chan?: BroadcastChannel;
   private _ctx?: PluginContextTrace;
   // Attached to broadcast messages to allow other windows to remap viewports.
-  private _clientId: ClientId = 0;
+  private readonly _clientId: ClientId = Math.floor(Math.random() * 1_000_000);
   // Used to throttle sending updates after one has been received.
   private _lastReceivedUpdateMillis: number = 0;
   private _lastViewportBounds?: ViewportBounds;
+  private _advertisedClients = new Map<ClientId, ClientInfo>();
+  private _sessionId: SessionId = 0;
 
   // Contains the Viewport bounds of this window when it received the first sync
   // message from another one. This is used to re-scale timestamps, so that we
@@ -53,42 +60,143 @@ class TimelineSync implements Plugin {
     ViewportBoundsSnapshot
   >();
 
-  private _active: boolean = false;
-
   onActivate(ctx: PluginContext): void {
     ctx.registerCommand({
       id: `dev.perfetto.SplitScreen#enableTimelineSync`,
       name: 'Enable timeline sync with open windows',
-      callback: this.enableTimelineSync.bind(this),
+      callback: () => this.startTimelineSyncSession(),
     });
     ctx.registerCommand({
       id: `dev.perfetto.SplitScreen#disableTimelineSync`,
       name: 'Disable timeline sync',
-      callback: this.disableTimelineSync.bind(this),
+      callback: () => this.disableTimelineSync(this._sessionId),
     });
   }
 
   onDeactivate(_: PluginContext) {
-    this.disableTimelineSync();
+    this.disableTimelineSync(this._sessionId);
   }
 
   async onTraceLoad(ctx: PluginContextTrace) {
     this._ctx = ctx;
+    if (this._chan === undefined) {
+      // Start advertising this tab. This allows the command run in other
+      // instances to discover us.
+      // We do this only once, not once per trace. The listeners below are not
+      // trace-specific, there is no point registering them and removing them
+      // when the trace changes.
+      this._chan = new BroadcastChannel(DEFAULT_BROADCAST_CHANNEL);
+      this._chan.onmessage = this.onmessage.bind(this);
+      document.addEventListener('visibilitychange', () => this.advertise());
+      setInterval(() => this.advertise(), 10_000);
+    }
+    this.advertise();
   }
 
-  private enableTimelineSync() {
-    this._active = true;
+  async onTraceUnload(_: PluginContextTrace) {
+    this._ctx = undefined;
+  }
+
+  private advertise() {
+    this._chan?.postMessage({
+      perfettoSync: {
+        cmd: 'MSG_ADVERTISE',
+        title: document.title,
+      },
+      clientId: this._clientId,
+    } as SyncMessage);
+  }
+
+  private startTimelineSyncSession() {
+    const selectedClients = new Array<ClientId>();
+
+    // This nested function is invoked when the modal dialog buton is pressed.
+    const doStartSession = () => {
+      const clients = selectedClients.concat(this._clientId);
+      this._sessionId = Math.floor(Math.random() * 1_000_000);
+      this._chan?.postMessage({
+        perfettoSync: {
+          cmd: 'MSG_SESSION_START',
+          sessionId: this._sessionId,
+          clients: clients,
+        },
+        clientId: this._clientId,
+      } as SyncMessage);
+      this._initialBoundsForSibling.clear();
+      this.scheduleViewportUpdateMessage();
+    };
+
+    // The function below is called on every mithril render pass. It's important
+    // that this function re-computes the list of other clients on every pass.
+    // The user will go to other tabs (which causes an advertise due to the
+    // visibilitychange listener) and come back on here while the modal dialog
+    // is still being displayed.
+    const renderModalContents = (): m.Children => {
+      const children: m.Children = [];
+      this.purgeInactiveClients();
+      const clients = Array.from(this._advertisedClients.entries());
+      clients.sort((a, b) => a[1].lastHeartbeat - b[1].lastHeartbeat);
+      for (const [clientId, info] of clients) {
+        children.push(m('option', {value: clientId}, info.title));
+      }
+      return m(
+        'div',
+        {style: 'display: flex;  flex-direction: column;'},
+        m('div', 'Select the perfetto UI tab(s) you want to keep in sync.'),
+        m(
+          'div',
+          "If you don't see the tab listed here, temporarily focus it in the" +
+            'browser and come back here.',
+        ),
+        m(
+          'select[multiple=multiple]',
+          {
+            onchange: (e: Event) => {
+              selectedClients.splice(0);
+              const sel = (e.target as HTMLSelectElement).selectedOptions;
+              for (let i = 0; i < sel.length; i++) {
+                const clientId = parseInt(sel[i].value);
+                if (!isNaN(clientId)) selectedClients.push(clientId);
+              }
+            },
+          },
+          children,
+        ),
+      );
+    };
+
+    showModal({
+      title: 'Start sync session',
+      content: renderModalContents,
+      buttons: [
+        {
+          primary: true,
+          text: `Start session`,
+          action: doStartSession,
+        },
+      ],
+    });
+  }
+
+  private enableTimelineSync(sessionId: SessionId, clients: ClientId[]) {
+    if (sessionId === this._sessionId) return; // Already in this session id.
+    if (!clients.includes(this._clientId)) return; // Not for us.
+    this._sessionId = sessionId;
     this._initialBoundsForSibling.clear();
-    this._clientId = this.generateClientId();
-    this._chan = new BroadcastChannel(DEFAULT_BROADCAST_CHANNEL);
-    this._chan.onmessage = this.onmessage.bind(this);
     this.scheduleViewportUpdateMessage();
   }
 
-  private disableTimelineSync() {
-    this._active = false;
+  private disableTimelineSync(sessionId: SessionId) {
+    if (sessionId !== this._sessionId || this._sessionId === 0) return;
+    this._chan?.postMessage({
+      perfettoSync: {
+        cmd: 'MSG_SESSION_STOP',
+        sessionId: this._sessionId,
+      },
+      clientId: this._clientId,
+    } as SyncMessage);
+    this._sessionId = 0;
     this._initialBoundsForSibling.clear();
-    this._chan?.close();
   }
 
   private shouldThrottleViewportUpdates() {
@@ -123,12 +231,30 @@ class TimelineSync implements Plugin {
   }
 
   private onmessage(msg: MessageEvent) {
+    if (this._ctx === undefined) return; // Trace unloaded
     if (!('perfettoSync' in msg.data)) return;
     const msgData = msg.data as SyncMessage;
     const sync = msgData.perfettoSync;
     switch (sync.cmd) {
+      case 'MSG_ADVERTISE':
+        if (msgData.clientId !== this._clientId) {
+          this._advertisedClients.set(msgData.clientId, {
+            title: sync.title,
+            lastHeartbeat: Date.now(),
+          });
+          this.purgeInactiveClients();
+          raf.scheduleFullRedraw(); // TODO do only if changed.
+        }
+        break;
+      case 'MSG_SESSION_START':
+        this.enableTimelineSync(sync.sessionId, sync.clients);
+        break;
+      case 'MSG_SESSION_STOP':
+        this.disableTimelineSync(sync.sessionId);
+        break;
       case 'MSG_SET_VIEWPORT':
         this.onViewportSyncReceived(sync.viewportBounds, msgData.clientId);
+        break;
     }
   }
 
@@ -136,6 +262,7 @@ class TimelineSync implements Plugin {
     requestViewBounds: ViewportBounds,
     source: ClientId,
   ) {
+    if (!this._active) return;
     this.cacheSiblingInitialBoundIfNeeded(requestViewBounds, source);
     const remappedViewport = this.remapViewportBounds(
       requestViewBounds,
@@ -222,8 +349,17 @@ class TimelineSync implements Plugin {
     return this._ctx!.timeline.viewport;
   }
 
-  private generateClientId(): ClientId {
-    return Math.floor(Math.random() * 1_000_000);
+  private purgeInactiveClients() {
+    const now = Date.now();
+    const TIMEOUT_MS = 30_000;
+    for (const [clientId, info] of this._advertisedClients.entries()) {
+      if (now - info.lastHeartbeat < TIMEOUT_MS) continue;
+      this._advertisedClients.delete(clientId);
+    }
+  }
+
+  private get _active() {
+    return this._sessionId != 0;
   }
 }
 
@@ -239,12 +375,37 @@ interface MsgSetViewport {
   viewportBounds: ViewportBounds;
 }
 
+interface MsgAdvertise {
+  cmd: 'MSG_ADVERTISE';
+  title: string;
+}
+
+interface MsgSessionStart {
+  cmd: 'MSG_SESSION_START';
+  sessionId: SessionId;
+  clients: ClientId[];
+}
+
+interface MsgSessionStop {
+  cmd: 'MSG_SESSION_STOP';
+  sessionId: SessionId;
+}
+
 // In case of new messages, they should be "or-ed" here.
-type SyncMessages = MsgSetViewport;
+type SyncMessages =
+  | MsgSetViewport
+  | MsgAdvertise
+  | MsgSessionStart
+  | MsgSessionStop;
 
 interface SyncMessage {
   perfettoSync: SyncMessages;
   clientId: ClientId;
+}
+
+interface ClientInfo {
+  title: string;
+  lastHeartbeat: number; // Datetime.now() of the last MSG_ADVERTISE.
 }
 
 export const plugin: PluginDescriptor = {
