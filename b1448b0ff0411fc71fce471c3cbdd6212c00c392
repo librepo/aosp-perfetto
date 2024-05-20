@@ -16,6 +16,47 @@
       "message": "Thanks a lot! (and sorry)",
       "revId": "b1448b0ff0411fc71fce471c3cbdd6212c00c392",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c60f60_0398bba9",
+        "filename": "ui/src/common/metatracing.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-20T10:18:48Z",
+      "side": 1,
+      "message": "Maybe we should have a comment here to explain why we\u0027re not using the compiled proto?",
+      "range": {
+        "startLine": 96,
+        "startChar": 10,
+        "endLine": 96,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7df5b51d_65b39aa2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/common/metatracing.ts",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "    // We\u0027re not using the compiled proto here because it\u0027s a lot faster to\n    // just use the raw protobufjs library.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b1448b0ff0411fc71fce471c3cbdd6212c00c392",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
