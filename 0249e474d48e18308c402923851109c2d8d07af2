@@ -39,6 +39,30 @@
       },
       "revId": "0249e474d48e18308c402923851109c2d8d07af2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e942ff4_e91b8885",
+        "filename": "ui/src/core_plugins/process_summary/process_scheduling_track.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-05-20T01:42:03Z",
+      "side": 1,
+      "message": "This fixes the CI breakage for UI: https://ci.perfetto.dev/#!/logs/20240517091312--cls-3074151-6--ui-clang-x86_64-release\n\nThis is necessary because the experimental_sched_upid table inherits the sched_slice_table: https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/perfetto_sql/intrinsics/table_functions/tables.py;l\u003d130;drc\u003d830b181b4f8f946cd6866a6c1175ea4ebe0f8f71\n\nand this CL removes the `cpu` column from the `sched_slice` table. Or maybe we should also make experimental_sched_upid `__intrinsic_experimental_sched_upid`",
+      "parentUuid": "bec923ec_6a141e32",
+      "range": {
+        "startLine": 88,
+        "startChar": 24,
+        "endLine": 89,
+        "endChar": 65
+      },
+      "revId": "0249e474d48e18308c402923851109c2d8d07af2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
