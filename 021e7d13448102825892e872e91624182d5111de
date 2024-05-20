@@ -305,6 +305,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bfc94bf1_2361197f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-20T10:27:05Z",
+      "side": 1,
+      "message": "Unfortunately not: raw/thread_state/sched_switch are *already* the most memory expensive tables in trace processor, adding an extra column will only make that worse.\n\nI\u0027m going to be brutally pragmatic here: can we just reserve 4096 CPUs in the constructor of CPU tracker and assume that no trace can have more than that number of CPUs per machine?",
+      "parentUuid": "40949f97_48399dee",
+      "range": {
+        "startLine": 113,
+        "startChar": 10,
+        "endLine": 115,
+        "endChar": 65
+      },
+      "revId": "021e7d13448102825892e872e91624182d5111de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3c594de_4e26357f",
         "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
         "patchSetId": 8
