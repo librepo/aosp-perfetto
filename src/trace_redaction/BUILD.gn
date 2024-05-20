@@ -63,8 +63,6 @@ source_set("trace_redaction") {
     "redact_process_free.h",
     "redact_sched_switch.cc",
     "redact_sched_switch.h",
-    "redact_task_newtask.cc",
-    "redact_task_newtask.h",
     "remap_scheduling_events.cc",
     "remap_scheduling_events.h",
     "scrub_ftrace_events.cc",

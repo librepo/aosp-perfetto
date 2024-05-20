@@ -17,6 +17,7 @@
 #include "src/trace_redaction/redact_sched_switch.h"
 
 #include "perfetto/protozero/scattered_heap_buffer.h"
+#include "protos/perfetto/trace/ftrace/task.pbzero.h"
 #include "src/trace_processor/util/status_macros.h"
 #include "src/trace_redaction/proto_util.h"
 
@@ -143,21 +144,72 @@ base::Status RedactSchedSwitchHarness::TransformFtraceEvent(
 
   for (auto field = decoder.ReadField(); field.valid();
        field = decoder.ReadField()) {
-    if (field.id() == protos::pbzero::FtraceEvent::kSchedSwitchFieldNumber) {
-      protos::pbzero::SchedSwitchFtraceEvent::Decoder sched_switch(
-          field.as_bytes());
-      RETURN_IF_ERROR(TransformFtraceEventSchedSwitch(
-          context, ts.as_uint64(), cpu, sched_switch, &scratch_str,
-          message->set_sched_switch()));
-    } else {
-      proto_util::AppendField(field, message);
+    switch (field.id()) {
+      case protos::pbzero::FtraceEvent::kTaskNewtaskFieldNumber: {
+        protos::pbzero::TaskNewtaskFtraceEvent::Decoder new_task(
+            field.as_bytes());
+        RETURN_IF_ERROR(TransformTaskNewtaskFtraceEvent(
+            context, ts.as_uint64(), cpu, new_task, &scratch_str,
+            message->set_task_newtask()));
+        break;
+      }
+
+      case protos::pbzero::FtraceEvent::kSchedSwitchFieldNumber: {
+        protos::pbzero::SchedSwitchFtraceEvent::Decoder sched_switch(
+            field.as_bytes());
+        RETURN_IF_ERROR(TransformSchedSwitchFtraceEvent(
+            context, ts.as_uint64(), cpu, sched_switch, &scratch_str,
+            message->set_sched_switch()));
+        break;
+      }
+
+      default:
+        proto_util::AppendField(field, message);
+        break;
     }
   }
 
   return base::OkStatus();
 }
 
-base::Status RedactSchedSwitchHarness::TransformFtraceEventSchedSwitch(
+base::Status RedactSchedSwitchHarness::TransformTaskNewtaskFtraceEvent(
+    const Context& context,
+    uint64_t ts,
+    int32_t cpu,
+    protos::pbzero::TaskNewtaskFtraceEvent::Decoder& new_task,
+    std::string* scratch_str,
+    protos::pbzero::TaskNewtaskFtraceEvent* message) const {
+  auto has_all_fields = {new_task.has_pid(), new_task.has_comm(),
+                         new_task.has_clone_flags(),
+                         new_task.has_oom_score_adj()};
+
+  if (!AndAll(has_all_fields)) {
+    return base::ErrStatus(
+        "RedactSchedSwitchHarness: missing required TaskNewtaskFtraceEvent "
+        "field.");
+  }
+
+  auto pid = new_task.pid();
+  auto comm = new_task.comm();
+
+  scratch_str->assign(comm.data, comm.size);
+
+  for (const auto& transform : transforms_) {
+    RETURN_IF_ERROR(transform->Transform(context, ts, cpu, &pid, scratch_str));
+  }
+
+  // There are 4 values in a new task message. And since 2 of the 4 can be
+  // replaced, it is easier/cleaner to go value-by-value. Go in proto-defined
+  // order.
+  message->set_pid(pid);                                 // FieldNumber = 1
+  message->set_comm(*scratch_str);                       // FieldNumber = 2
+  message->set_clone_flags(new_task.clone_flags());      // FieldNumber = 3
+  message->set_oom_score_adj(new_task.oom_score_adj());  // FieldNumber = 4
+
+  return base::OkStatus();
+}
+
+base::Status RedactSchedSwitchHarness::TransformSchedSwitchFtraceEvent(
     const Context& context,
     uint64_t ts,
     int32_t cpu,

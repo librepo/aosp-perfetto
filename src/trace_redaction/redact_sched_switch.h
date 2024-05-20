@@ -19,6 +19,7 @@
 
 #include "protos/perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
 #include "protos/perfetto/trace/ftrace/sched.pbzero.h"
+#include "protos/perfetto/trace/ftrace/task.pbzero.h"
 #include "src/trace_redaction/trace_redaction_framework.h"
 
 namespace perfetto::trace_redaction {
@@ -55,9 +56,17 @@ class RedactSchedSwitchHarness : public TransformPrimitive {
                                     protozero::Field ftrace_event,
                                     protos::pbzero::FtraceEvent* message) const;
 
+  base::Status TransformTaskNewtaskFtraceEvent(
+      const Context& context,
+      uint64_t ts,
+      int32_t cpu,
+      protos::pbzero::TaskNewtaskFtraceEvent::Decoder& new_task,
+      std::string* scratch_str,
+      protos::pbzero::TaskNewtaskFtraceEvent* message) const;
+
   // scratch_str is a reusable string, allowing comm modifications to be done in
   // a shared buffer, avoiding allocations when processing ftrace events.
-  base::Status TransformFtraceEventSchedSwitch(
+  base::Status TransformSchedSwitchFtraceEvent(
       const Context& context,
       uint64_t ts,
       int32_t cpu,

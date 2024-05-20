@@ -14,15 +14,13 @@
  * limitations under the License.
  */
 
-#include "src/trace_redaction/redact_task_newtask.h"
-#include "perfetto/protozero/scattered_heap_buffer.h"
-#include "protos/perfetto/trace/ftrace/task.gen.h"
+#include "src/base/test/status_matchers.h"
+#include "src/trace_redaction/redact_sched_switch.h"
 #include "test/gtest_and_gmock.h"
 
 #include "protos/perfetto/trace/ftrace/ftrace_event.gen.h"
-#include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event_bundle.gen.h"
-#include "protos/perfetto/trace/ftrace/sched.gen.h"
+#include "protos/perfetto/trace/ftrace/task.gen.h"
 #include "protos/perfetto/trace/trace.gen.h"
 #include "protos/perfetto/trace/trace_packet.gen.h"
 
@@ -32,136 +30,99 @@ namespace {
 constexpr uint64_t kUidA = 1;
 constexpr uint64_t kUidB = 2;
 
-constexpr int32_t kNoParent = 10;
+constexpr int32_t kPidParent = 10;
 constexpr int32_t kPidA = 11;
-constexpr int32_t kPidB = 12;
 
-constexpr std::string_view kCommA = "comm-a";
+constexpr int32_t kCpuA = 0;
 
+constexpr uint64_t kTimeA = 0;
+
+constexpr auto kCommA = "comm-a";
 }  // namespace
 
 // Tests which nested messages and fields are removed.
 class RedactTaskNewTaskTest : public testing::Test {
  protected:
   void SetUp() override {
-    auto* event = bundle_.add_event();
+    // Create a packet where two pids are swapping back-and-forth.
+    auto* bundle = packet_.mutable_ftrace_events();
+    bundle->set_cpu(kCpuA);
 
-    event->set_timestamp(123456789);
-    event->set_pid(kPidA);
+    auto* event = bundle->add_event();
+
+    event->set_timestamp(kTimeA);
+    event->set_pid(kPidParent);
 
     auto* new_task = event->mutable_task_newtask();
-    new_task->set_comm(std::string(kCommA));
+    new_task->set_clone_flags(0);
+    new_task->set_comm(kCommA);
+    new_task->set_oom_score_adj(0);
     new_task->set_pid(kPidA);
+
+    // PID A and PID B need to be attached to different packages (UID) so that
+    // its possible to include one but not the other.
+    context_.timeline = std::make_unique<ProcessThreadTimeline>();
+    context_.timeline->Append(
+        ProcessThreadTimeline::Event::Open(kTimeA, kPidA, kPidParent, kUidA));
+    context_.timeline->Sort();
   }
 
-  base::Status Redact(const Context& context,
-                      protos::pbzero::FtraceEvent* event_message) {
-    RedactTaskNewTask redact;
-
-    auto bundle_str = bundle_.SerializeAsString();
-    protos::pbzero::FtraceEventBundle::Decoder bundle_decoder(bundle_str);
-
-    auto event_str = bundle_.event().back().SerializeAsString();
-    protos::pbzero::FtraceEvent::Decoder event_decoder(event_str);
-
-    return redact.Redact(context, bundle_decoder, event_decoder, event_message);
-  }
-
-  const std::string& event_string() const { return event_string_; }
-
-  // This test breaks the rules for task_newtask and the timeline. The
-  // timeline will report the task existing before the new task event. This
-  // should not happen in the field, but it makes the test more robust.
-  std::unique_ptr<ProcessThreadTimeline> CreatePopulatedTimeline() {
-    auto timeline = std::make_unique<ProcessThreadTimeline>();
-
-    timeline->Append(
-        ProcessThreadTimeline::Event::Open(0, kPidA, kNoParent, kUidA));
-    timeline->Append(
-        ProcessThreadTimeline::Event::Open(0, kPidB, kNoParent, kUidB));
-    timeline->Sort();
-
-    return timeline;
-  }
-
- private:
-  std::string event_string_;
-
-  std::unique_ptr<ProcessThreadTimeline> timeline_;
-
-  protos::gen::FtraceEventBundle bundle_;
+  protos::gen::TracePacket packet_;
+  Context context_;
 };
 
-TEST_F(RedactTaskNewTaskTest, RejectMissingPackageUid) {
-  RedactTaskNewTask redact;
+// Because the event belongs to the target package (uid A), the comm should not
+// change (becaused ClearComms is used).
+TEST_F(RedactTaskNewTaskTest, KeepsComm) {
+  RedactSchedSwitchHarness harness;
+  harness.emplace_transform<ClearComms>();
 
-  Context context;
-  context.timeline = std::make_unique<ProcessThreadTimeline>();
+  context_.package_uid = kUidA;
 
-  protos::pbzero::FtraceEvent::Decoder event_decoder(event_string());
-  protozero::HeapBuffered<protos::pbzero::FtraceEvent> event_message;
+  auto buffer = packet_.SerializeAsString();
+  ASSERT_OK(harness.Transform(context_, &buffer));
 
-  auto result = Redact(context, event_message.get());
-  ASSERT_FALSE(result.ok());
+  protos::gen::TracePacket redacted_packet;
+  redacted_packet.ParseFromString(buffer);
+
+  ASSERT_TRUE(redacted_packet.has_ftrace_events());
+  ASSERT_EQ(redacted_packet.ftrace_events().event_size(), 1);
+
+  const auto& event = redacted_packet.ftrace_events().event().at(0);
+
+  ASSERT_TRUE(event.has_task_newtask());
+
+  const auto& new_task = event.task_newtask();
+
+  ASSERT_TRUE(new_task.has_comm());
+  ASSERT_EQ(new_task.comm(), kCommA);
 }
 
-TEST_F(RedactTaskNewTaskTest, RejectMissingTimeline) {
-  RedactTaskNewTask redact;
+// Because the event does not belong to the target package (uid B), the comm
+// should be cleared (becaused ClearComms is used).
+TEST_F(RedactTaskNewTaskTest, RemovesComm) {
+  RedactSchedSwitchHarness harness;
+  harness.emplace_transform<ClearComms>();
 
-  Context context;
-  context.package_uid = kUidA;
+  context_.package_uid = kUidB;
 
-  protos::pbzero::FtraceEvent::Decoder event_decoder(event_string());
-  protozero::HeapBuffered<protos::pbzero::FtraceEvent> event_message;
+  auto buffer = packet_.SerializeAsString();
+  ASSERT_OK(harness.Transform(context_, &buffer));
 
-  auto result = Redact(context, event_message.get());
-  ASSERT_FALSE(result.ok());
-}
+  protos::gen::TracePacket redacted_packet;
+  redacted_packet.ParseFromString(buffer);
 
-TEST_F(RedactTaskNewTaskTest, PidInPackageKeepsComm) {
-  RedactTaskNewTask redact;
+  ASSERT_TRUE(redacted_packet.has_ftrace_events());
+  ASSERT_EQ(redacted_packet.ftrace_events().event_size(), 1);
 
-  // Because Uid A is the target, when Pid A starts (new task event), it should
-  // keep its comm value.
-  Context context;
-  context.package_uid = kUidA;
-  context.timeline = CreatePopulatedTimeline();
+  const auto& event = redacted_packet.ftrace_events().event().at(0);
 
-  protos::pbzero::FtraceEvent::Decoder event_decoder(event_string());
-  protozero::HeapBuffered<protos::pbzero::FtraceEvent> event_message;
+  ASSERT_TRUE(event.has_task_newtask());
 
-  auto result = Redact(context, event_message.get());
-  ASSERT_TRUE(result.ok());
+  const auto& new_task = event.task_newtask();
 
-  protos::gen::FtraceEvent redacted_event;
-  redacted_event.ParseFromString(event_message.SerializeAsString());
-
-  ASSERT_TRUE(redacted_event.has_task_newtask());
-  ASSERT_TRUE(redacted_event.task_newtask().has_comm());
-  ASSERT_EQ(redacted_event.task_newtask().comm(), kCommA);
-}
-
-TEST_F(RedactTaskNewTaskTest, PidOutsidePackageLosesComm) {
-  RedactTaskNewTask redact;
-
-  // Because Uid B is the target, when Pid A starts (new task event), it should
-  // lose its comm value.
-  Context context;
-  context.package_uid = kUidB;
-  context.timeline = CreatePopulatedTimeline();
-
-  protos::pbzero::FtraceEvent::Decoder event_decoder(event_string());
-  protozero::HeapBuffered<protos::pbzero::FtraceEvent> event_message;
-
-  auto result = Redact(context, event_message.get());
-  ASSERT_TRUE(result.ok());
-
-  protos::gen::FtraceEvent redacted_event;
-  redacted_event.ParseFromString(event_message.SerializeAsString());
-
-  ASSERT_TRUE(redacted_event.has_task_newtask());
-  ASSERT_TRUE(redacted_event.task_newtask().has_comm());
-  ASSERT_TRUE(redacted_event.task_newtask().comm().empty());
+  ASSERT_TRUE(new_task.has_comm());
+  ASSERT_TRUE(new_task.comm().empty());
 }
 
 }  // namespace perfetto::trace_redaction
