@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from python.generators.diff_tests.testing import Path, DataPath
+from python.generators.diff_tests.testing import Csv, Path, DataPath
 from python.generators.diff_tests.testing import DiffTestBlueprint
 from python.generators.diff_tests.testing import TestSuite
 
@@ -52,3 +52,21 @@ class Simpleperf(TestSuite):
         trace=DataPath('simpleperf/perf_with_add_counter.data'),
         query=Path('perf_with_add_counter_test.sql'),
         out=Path('perf_with_add_counter.out'))
+
+  def test_build_id_feature(self):
+    return DiffTestBlueprint(
+        trace=DataPath('simpleperf/perf.data'),
+        query='''
+        SELECT build_id, name
+        FROM stack_profile_mapping
+        WHERE build_id <> ""
+        ORDER BY name
+        ''',
+        out=Csv('''
+        "build_id","name"
+        "0b12a384a9f4a3f3659b7171ca615dbec3a81f71","/elf"
+        "0b12a384a9f4a3f3659b7171ca615dbec3a81f71","/elf"
+        "47111a47babdcd27ca2f9ff450dc1897ded761ed","/lib/modules/3.13.0-76-generic/kernel/drivers/ata/pata_acpi.ko"
+        "0b12a384a9f4a3f3659b7171ca615dbec3a81f71","/t1"
+        "0b12a384a9f4a3f3659b7171ca615dbec3a81f71","/t2"
+        '''))
