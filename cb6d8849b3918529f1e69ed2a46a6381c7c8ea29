@@ -16,6 +16,70 @@
       "message": "+ilkos to note whether the queries here are a good thing.\n+Steve for UI part",
       "revId": "cb6d8849b3918529f1e69ed2a46a6381c7c8ea29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d17573e_23e9533d",
+        "filename": "ui/src/plugins/dev.perfetto.Memory/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-20T09:12:57Z",
+      "side": 1,
+      "message": "A lot of these queries already exist in https://source.corp.google.com/piper///depot/google3/third_party/perfetto/src/trace_processor/metrics/sql/android/process_mem.sql and are much more accurate AFAIK. Can we port those instead?",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "cb6d8849b3918529f1e69ed2a46a6381c7c8ea29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf3aa794_d28f9f24",
+        "filename": "ui/src/plugins/dev.perfetto.Memory/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-20T09:12:57Z",
+      "side": 1,
+      "message": "Given we are doing this, can we move this to the standard library instead? This seems like a generally useful thing to have even when querying traces.",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 138,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "21321f90_c3226459",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.Memory/index.ts",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "        // TODO(b/280035111): Move this to the standard library.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cb6d8849b3918529f1e69ed2a46a6381c7c8ea29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
