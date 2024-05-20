@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fbace15_4bf82ce3",
+        "filename": "src/trace_processor/importers/perf/features.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-20T07:02:36Z",
+      "side": 1,
+      "message": "Do we really want to ELOG? Shouldn\u0027t we fatal if thats the case? Or increment a value. ELOGging is not really good, for sure not on this level, as one not null terminated string means there can be more and we might spam this error. Or if it\u0027s breaking stuff later we can as well fatal here",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "41dd283b_481ff230",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/perf/features.cc",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "    PERFETTO_FATAL(\"String was not null terminated.\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b7ca41a34049375a9c729da999924231b3df66b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "723c4856_bd70acdb",
+        "filename": "src/trace_processor/importers/perf/features.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-20T07:02:36Z",
+      "side": 1,
+      "message": "Please use the umbrella bug",
+      "range": {
+        "startLine": 74,
+        "startChar": 12,
+        "endLine": 74,
+        "endChar": 20
+      },
+      "revId": "b7ca41a34049375a9c729da999924231b3df66b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
