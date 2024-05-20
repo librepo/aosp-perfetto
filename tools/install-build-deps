@@ -662,7 +662,7 @@ def Main():
   parser.add_argument(
       '--ui',
       action='store_true',
-      help='Node and NPM packages to Build the Web-based UI via ./ui/build')
+      help='Node and NPM packages to Build the Web-based UI via ./ui/build.sh')
   parser.add_argument(
       '--grpc', action='store_true', help='Packages to build gRPC')
   parser.add_argument('--check-only')
