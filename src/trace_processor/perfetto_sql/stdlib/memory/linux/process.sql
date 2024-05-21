@@ -1,0 +1,127 @@
+--
+-- Copyright 2024 The Android Open Source Project
+--
+-- Licensed under the Apache License, Version 2.0 (the 'License');
+-- you may not use this file except in compliance with the License.
+-- You may obtain a copy of the License at
+--
+--     https://www.apache.org/licenses/LICENSE-2.0
+--
+-- Unless required by applicable law or agreed to in writing, software
+-- distributed under the License is distributed on an 'AS IS' BASIS,
+-- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-- See the License for the specific language governing permissions and
+-- limitations under the License.
+
+CREATE PERFETTO VIEW _all_counters_for_with_upid AS
+SELECT
+  ts,
+  LEAD(
+    ts, 1,
+    (SELECT COALESCE(end_ts, trace_end())
+    FROM process p WHERE p.upid = t.upid) + 1)
+    OVER (PARTITION BY track_id ORDER BY ts) - ts AS dur,
+  upid,
+  value,
+  name
+FROM counter c JOIN process_counter_track t
+ON t.id = c.track_id
+WHERE upid IS NOT NULL;
+
+-- All memory counters tables.
+
+CREATE PERFETTO VIEW _anon_rss AS
+SELECT
+  ts,
+  dur,
+  upid,
+  value AS anon_rss_val
+FROM _all_counters_for_with_upid
+WHERE name = 'mem.rss.anon';
+
+CREATE PERFETTO VIEW _file_rss AS
+SELECT
+  ts,
+  dur,
+  upid,
+  value AS file_rss_val
+FROM _all_counters_for_with_upid
+WHERE name = 'mem.rss.file';
+
+CREATE PERFETTO VIEW _shmem_rss AS
+SELECT
+  ts,
+  dur,
+  upid,
+  value AS shmem_rss_val
+FROM _all_counters_for_with_upid
+WHERE name = 'mem.rss.shmem';
+
+CREATE PERFETTO VIEW _swap AS
+SELECT
+  ts,
+  dur,
+  upid,
+  value AS swap_val
+FROM _all_counters_for_with_upid
+WHERE name = 'mem.swap';
+
+-- Span joins
+
+CREATE VIRTUAL TABLE _anon_swap_sj
+USING SPAN_OUTER_JOIN(
+  _anon_rss PARTITIONED upid,
+  _swap PARTITIONED upid);
+
+CREATE VIRTUAL TABLE _anon_swap_file_sj
+USING SPAN_OUTER_JOIN(
+  _anon_swap_sj PARTITIONED upid,
+  _file_rss PARTITIONED upid
+);
+
+CREATE VIRTUAL TABLE _rss_swap_sj
+USING SPAN_OUTER_JOIN(
+  _anon_swap_file_sj PARTITIONED upid,
+  _shmem_rss PARTITIONED upid
+);
+
+
+-- Memory metrics timeline for each process.
+CREATE PERFETTO VIEW memory_rss_and_swap_per_process(
+  -- Timestamp
+  ts INT,
+  -- Duration
+  dur INT,
+  -- Upid of the process
+  upid INT,
+  -- Anon RSS counter value
+  anon_rss INT,
+  -- File RSS counter value
+  file_rss INT,
+  -- Shared memory RSS counter value
+  shmem_rss INT,
+  -- Total RSS value. Sum of `anon_rss`, `file_rss` and `shmem_rss`
+  rss INT,
+  -- Swap counter value
+  swap INT,
+  -- Sum or `rss` and `swap`
+  rss_and_swap INT
+) AS
+WITH casts AS (
+  SELECT
+    ts, dur, upid,
+    cast_int!(COALESCE(anon_rss_val, 0)) AS anon_rss,
+    cast_int!(COALESCE(file_rss_val, 0)) AS file_rss,
+    cast_int!(COALESCE(shmem_rss_val, 0)) AS shmem_rss,
+    cast_int!(COALESCE(swap_val, 0)) AS swap
+  FROM _rss_swap_sj
+)
+SELECT
+  ts, dur, upid,
+  anon_rss,
+  file_rss,
+  shmem_rss,
+  file_rss + anon_rss + shmem_rss AS rss,
+  swap,
+  file_rss + anon_rss + shmem_rss + swap AS rss_and_swap
+FROM casts;
