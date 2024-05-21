@@ -24,6 +24,7 @@
 #include <optional>
 #include <vector>
 
+#include "/usr/local/google/home/lalitm/perfetto/include/perfetto/base/logging.h"
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/hash.h"
 #include "perfetto/ext/base/paged_memory.h"
@@ -40,9 +41,11 @@ class StringPool {
   struct Id {
     Id() = default;
 
-    bool operator==(const Id& other) const { return other.id == id; }
-    bool operator!=(const Id& other) const { return !(other == *this); }
-    bool operator<(const Id& other) const { return id < other.id; }
+    constexpr bool operator==(const Id& other) const { return other.id == id; }
+    constexpr bool operator!=(const Id& other) const {
+      return !(other == *this);
+    }
+    constexpr bool operator<(const Id& other) const { return id < other.id; }
 
     bool is_null() const { return id == 0u; }
 
