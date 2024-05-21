@@ -1,0 +1,114 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "460dc82f_0806d921",
+        "filename": "src/trace_processor/importers/perf/dso_tracker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-21T07:18:06Z",
+      "side": 1,
+      "message": "We don\u0027t want to error when this function didn\u0027t add a simpleperffile? seems wrong.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b2fc54c4_46abef3a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/perf/dso_tracker.cc",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "      PERFETTO_LOG(\"Unknown DSO type: %d\", file.type());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f06dd5ce3141c44ae5031b80afe10e3c41908c17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62a05a7f_86076120",
+        "filename": "src/trace_processor/importers/perf/dso_tracker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-21T07:18:06Z",
+      "side": 1,
+      "message": "I don\u0027t understand how a function SymbolizeFrame returns a bool. Maybe TrySymbolizeFrame?",
+      "range": {
+        "startLine": 111,
+        "startChar": 17,
+        "endLine": 111,
+        "endChar": 31
+      },
+      "revId": "f06dd5ce3141c44ae5031b80afe10e3c41908c17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de6deb9e_78bf6136",
+        "filename": "src/trace_processor/importers/perf/dso_tracker.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-21T07:18:06Z",
+      "side": 1,
+      "message": "This type of comments should use umbrella bug. Can you please make sure, that for any comments that will not be resolved soon (next couple of CLs) you are using the umbrella bug?",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 16
+      },
+      "revId": "f06dd5ce3141c44ae5031b80afe10e3c41908c17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dd5cc6b_428f2da8",
+        "filename": "src/trace_processor/importers/perf/dso_tracker.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-21T07:18:06Z",
+      "side": 1,
+      "message": "Please add comments to public functions.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 25
+      },
+      "revId": "f06dd5ce3141c44ae5031b80afe10e3c41908c17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
