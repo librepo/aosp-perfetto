@@ -39,6 +39,30 @@
       },
       "revId": "fb5312c76de5ac02a2e48367a3a38578d5dc9cb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef87341a_1b3378d2",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidLongBatteryTracing/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2024-05-21T17:45:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff76e33b_6066bab6",
+      "range": {
+        "startLine": 490,
+        "startChar": 18,
+        "endLine": 504,
+        "endChar": 13
+      },
+      "revId": "fb5312c76de5ac02a2e48367a3a38578d5dc9cb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
