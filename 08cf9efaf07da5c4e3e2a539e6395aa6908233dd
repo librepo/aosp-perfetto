@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46d956cf_70621e01",
+        "filename": "src/trace_redaction/redact_sched_switch.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-21T10:40:56Z",
+      "side": 1,
+      "message": "This is just std::all_of: https://en.cppreference.com/w/cpp/algorithm/all_any_none_of",
+      "range": {
+        "startLine": 29,
+        "startChar": 11,
+        "endLine": 39,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "54171347_835b0800",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_redaction/redact_sched_switch.cc",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "namespace {  // anonymous namespace\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08cf9efaf07da5c4e3e2a539e6395aa6908233dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
