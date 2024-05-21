@@ -611,6 +611,7 @@ cc_library_shared {
         "include",
         "include/perfetto/base/build_configs/android_tree",
     ],
+    recovery_available:true,
     generated_headers: [
         "perfetto_protos_perfetto_common_cpp_gen_headers",
         "perfetto_protos_perfetto_common_zero_gen_headers",
@@ -732,6 +733,8 @@ cc_library_shared {
 // GN: //src/shared_lib:libperfetto_c
 cc_library_shared {
     name: "libperfetto_c",
+    recovery_available: true,
+    vendor_available: true,
     srcs: [
         ":perfetto_base_default_platform",
         ":perfetto_include_perfetto_base_base",
