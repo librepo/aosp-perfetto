@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b00df149_c04ea00d",
+        "filename": "ui/src/base/utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-21T10:16:24Z",
+      "side": 1,
+      "message": "Upon further searching it seems `Maybe` is usually used to define a `Something|Nothing` in most languages that have it e.g. Haskell, whereas this is a `Something|Error`, so we should change the name.\n\nI\u0027m not convinced `StatusOr` makes sense here: In google3 it looks like `StatusOr` is used to define a `Status|Something`, where \"Status\" is an error type, but we don\u0027t have anything called `Status` in our codebase.\n\nI think the most idiomatic name would be `Result`. I was trying to avoid confusion with `QueryResult` (e.g. `Result\u003cQueryResult, Error\u003e` might look a bit odd) but in hindsight I think it\u0027s OK.",
+      "parentUuid": "f00c5b06_460f2809",
+      "range": {
+        "startLine": 24,
+        "startChar": 12,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "8dfb80bf3a5588e19e85b7c8d6a51f445a0bc4a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c3566b88_63f45e18",
         "filename": "ui/src/core_plugins/cpu_freq/index.ts",
         "patchSetId": 3
@@ -122,6 +146,30 @@
       "writtenOn": "2024-05-20T13:53:55Z",
       "side": 1,
       "message": "out of curiosity why this and not just Math..max(...cpus, 0) ?",
+      "range": {
+        "startLine": 37,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 57
+      },
+      "revId": "8dfb80bf3a5588e19e85b7c8d6a51f445a0bc4a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdc4f2a8_b6fb3bb0",
+        "filename": "ui/src/core_plugins/process_summary/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-21T10:16:24Z",
+      "side": 1,
+      "message": "I copied this from elsewhere, but seeing as we\u0027re trying to find the number of CPUs from the list of CPU numbers we need 1+ the max CPU number, or 0 if empty.\n\n```\nMath.max(...[], -1) + 1 \u003d 0 // OK\nMath.max(...[], 0)      \u003d 0 // OK\n\nMath.max(...[3], -1) + 1 \u003d 4 // OK\nMath.max(...[3], 0)      \u003d 3 // Bad\n```",
+      "parentUuid": "a0422a7b_95575545",
       "range": {
         "startLine": 37,
         "startChar": 20,
@@ -213,6 +261,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33f503b5_e948b814",
+        "filename": "ui/src/frontend/trace_info_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-21T10:16:24Z",
+      "side": 1,
+      "message": "I was pretty cognisant of this duplication here too, but the codebase is absolutely littered with this type of duplication so I was reluctant to make this a special case.\n\nI think it would be difficult (impossible?) to go from interface -\u003e spec as the spec\u0027s values have meaning at runtime - and AFAIK you cannot introspect typescript interfaces at runtime, you must do the reverse and create an JS object first and then you can deduce the TS type from that.\n\nI was toying with the idea of going the other way and generating the interface from the spec, which is pretty simple using typeof. \n\nThen we could just either store the row verbatim in the data array (bad because it stores a ref to the underlying data too), or create a function which could pick the fields out of the iterator using the spec as a reference.",
+      "parentUuid": "cd1bbb71_c44a8819",
+      "range": {
+        "startLine": 265,
+        "startChar": 27,
+        "endLine": 281,
+        "endChar": 7
+      },
+      "revId": "8dfb80bf3a5588e19e85b7c8d6a51f445a0bc4a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e0faa8d_c06db23d",
@@ -270,6 +342,30 @@
           ]
         }
       ],
+      "revId": "8dfb80bf3a5588e19e85b7c8d6a51f445a0bc4a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b465748d_4dc33a2b",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-21T10:16:24Z",
+      "side": 1,
+      "message": "I would agree with you and say it wasn\u0027t intentional",
+      "parentUuid": "3e0faa8d_c06db23d",
+      "range": {
+        "startLine": 172,
+        "startChar": 19,
+        "endLine": 172,
+        "endChar": 24
+      },
       "revId": "8dfb80bf3a5588e19e85b7c8d6a51f445a0bc4a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -371,6 +467,30 @@
           ]
         }
       ],
+      "revId": "8dfb80bf3a5588e19e85b7c8d6a51f445a0bc4a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02b28e49_de41b7d3",
+        "filename": "ui/src/trace_processor/query_result.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-21T10:16:24Z",
+      "side": 1,
+      "message": "Yeah I spent some time thinking about this.\n\n- ANY sounds like typescript\u0027s `any` which is a magic type which breaks all the rules, which isn\u0027t how this type behaves.\n- UNKNOWN sounds like typescript\u0027s `unknown` which isn\u0027t quite the same but the intention is similar. I.e. `unknown` is the union of all types, and `UKNOWN` is the union of all possible column types.\n- Not opposed to `VARIANT`, but it\u0027s not clear which variant we\u0027re talking about. Also variant as a term isn\u0027t really used in typescript - `UNION` might be more idiomatic, but there\u0027s still arises the issues of which union we are talking about.\n\nIn the end I decided to go with `UNKNOWN` as it neatly conveys the intent of the user IMO. I.e I didn\u0027t know what types these SQL statements would produce, thus their type is \"unknown\" as far as I\u0027m concerned.",
+      "parentUuid": "c49f58d6_43997603",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 6
+      },
       "revId": "8dfb80bf3a5588e19e85b7c8d6a51f445a0bc4a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
