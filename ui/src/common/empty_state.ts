@@ -15,6 +15,7 @@
 import {Time} from '../base/time';
 import {createEmptyRecordConfig} from '../controller/record_config_types';
 import {featureFlags} from '../core/feature_flags';
+import {defaultTraceTime} from '../frontend/globals';
 import {Aggregation} from '../frontend/pivot_table_types';
 import {
   autosaveConfigStore,
@@ -105,8 +106,8 @@ export function createEmptyState(): State {
 
     frontendLocalState: {
       visibleState: {
-        start: Time.ZERO,
-        end: Time.ZERO,
+        start: defaultTraceTime.start,
+        end: defaultTraceTime.end,
         lastUpdate: 0,
         resolution: 0n,
       },
