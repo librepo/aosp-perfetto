@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "652a3428fff1dac71fc7436c02955f3081542afd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35bc9497_4f046b96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-05-21T10:52:29Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "652a3428fff1dac71fc7436c02955f3081542afd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57ad90fd_2c2f8af9",
+        "filename": "CHANGELOG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-05-21T10:52:29Z",
+      "side": 1,
+      "message": "Do you mind putting this under the SDK section below instead, please?",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "652a3428fff1dac71fc7436c02955f3081542afd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
