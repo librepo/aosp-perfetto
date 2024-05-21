@@ -84,7 +84,8 @@ static base::Status Main(std::string_view input,
 
   auto* redact_ftrace_events = redactor.emplace_transform<RedactFtraceEvent>();
   redact_ftrace_events
-      ->emplace_back<RedactTaskNewTask::kFieldId, RedactTaskNewTask>();
+      ->emplace_back<RedactTaskNewTask::kFieldId, RedactTaskNewTask>()
+      ->emplace_back<ClearComms>();
   redact_ftrace_events
       ->emplace_back<RedactProcessFree::kFieldId, RedactProcessFree>();
 

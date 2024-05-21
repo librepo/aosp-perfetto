@@ -16,8 +16,6 @@
 
 #include "src/trace_redaction/redact_task_newtask.h"
 
-#include "src/trace_redaction/proto_util.h"
-
 #include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
 #include "protos/perfetto/trace/ftrace/task.pbzero.h"
@@ -25,18 +23,6 @@
 namespace perfetto::trace_redaction {
 
 namespace {
-
-// TODO(vaage): Merge with RedactComm in redact_sched_switch.cc.
-protozero::ConstChars RedactComm(const Context& context,
-                                 uint64_t ts,
-                                 int32_t pid,
-                                 protozero::ConstChars comm) {
-  if (context.timeline->PidConnectsToUid(ts, pid, *context.package_uid)) {
-    return comm;
-  }
-
-  return {};
-}
 
 }  // namespace
 // Redact sched switch trace events in an ftrace event bundle:
@@ -56,9 +42,11 @@ protozero::ConstChars RedactComm(const Context& context,
 // equal to "event.task_newtask.pid" (a thread cannot start itself).
 base::Status RedactTaskNewTask::Redact(
     const Context& context,
-    const protos::pbzero::FtraceEventBundle::Decoder&,
+    const protos::pbzero::FtraceEventBundle::Decoder& bundle,
     protozero::ProtoDecoder& event,
     protos::pbzero::FtraceEvent* event_message) const {
+  PERFETTO_DCHECK(!transforms_.empty());
+
   if (!context.package_uid.has_value()) {
     return base::ErrStatus("RedactTaskNewTask: missing package uid");
   }
@@ -68,45 +56,50 @@ base::Status RedactTaskNewTask::Redact(
   }
 
   // The timestamp is needed to do the timeline look-up. If the packet has no
-  // timestamp, don't add the sched switch event. This is the safest option.
+  // timestamp, don't add the sched switch event.
   auto timestamp =
       event.FindField(protos::pbzero::FtraceEvent::kTimestampFieldNumber);
-  if (!timestamp.valid()) {
-    return base::OkStatus();
-  }
-
   auto new_task =
       event.FindField(protos::pbzero::FtraceEvent::kTaskNewtaskFieldNumber);
-  if (!new_task.valid()) {
-    return base::ErrStatus(
-        "RedactTaskNewTask: was used for unsupported field type");
+
+  if (!new_task.valid() || !timestamp.valid()) {
+    return base::ErrStatus("RedactTaskNewTask: failed to parse FtraceEvent.");
   }
 
   protozero::ProtoDecoder new_task_decoder(new_task.as_bytes());
 
-  auto pid = new_task_decoder.FindField(
+  // There are only four fields in a new task event. Since two of them can
+  // change, it is easier to work with them directly.
+  auto pid_field = new_task_decoder.FindField(
       protos::pbzero::TaskNewtaskFtraceEvent::kPidFieldNumber);
+  auto comm_field = new_task_decoder.FindField(
+      protos::pbzero::TaskNewtaskFtraceEvent::kCommFieldNumber);
+  auto clone_flags_field = new_task_decoder.FindField(
+      protos::pbzero::TaskNewtaskFtraceEvent::kCloneFlagsFieldNumber);
+  auto oom_score_adj_field = new_task_decoder.FindField(
+      protos::pbzero::TaskNewtaskFtraceEvent::kOomScoreAdjFieldNumber);
 
-  if (!pid.valid()) {
-    return base::OkStatus();
+  if (!pid_field.valid() || !comm_field.valid() || !clone_flags_field.valid() ||
+      !oom_score_adj_field.valid()) {
+    return base::ErrStatus(
+        "RedactTaskNewTask: failed to parse TaskNewtaskFtraceEvent.");
   }
 
-  // Avoid making the message until we know that we have prev and next pids.
+  auto pid = pid_field.as_int32();
+  auto comm = comm_field.as_std_string();
+
+  auto cpu = static_cast<int32_t>(bundle.cpu());
+
+  for (const auto& transform : transforms_) {
+    transform->Transform(context, timestamp.as_uint64(), cpu, &pid, &comm);
+  }
+
   auto* new_task_message = event_message->set_task_newtask();
 
-  for (auto field = new_task_decoder.ReadField(); field.valid();
-       field = new_task_decoder.ReadField()) {
-    // Perfetto view (ui.perfetto.dev) crashes if the comm value is missing.
-    // To work around this, the comm value is replaced with an empty string.
-    // This appears to work.
-    if (field.id() ==
-        protos::pbzero::TaskNewtaskFtraceEvent::kCommFieldNumber) {
-      new_task_message->set_comm(RedactComm(context, timestamp.as_uint64(),
-                                            pid.as_int32(), field.as_string()));
-    } else {
-      proto_util::AppendField(field, new_task_message);
-    }
-  }
+  new_task_message->set_pid(pid);
+  new_task_message->set_comm(comm);
+  new_task_message->set_clone_flags(clone_flags_field.as_uint64());
+  new_task_message->set_oom_score_adj(oom_score_adj_field.as_int32());
 
   return base::OkStatus();
 }
