@@ -45,6 +45,30 @@
       },
       "revId": "862169a8b0b188a8af545caac6197dce645b7dbb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "105fbb5a_e624677f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-05-21T10:31:08Z",
+      "side": 1,
+      "message": "Otherwise the build fails. I got my own answer to this one :-)",
+      "parentUuid": "61f77d79_7b934211",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 49
+      },
+      "revId": "862169a8b0b188a8af545caac6197dce645b7dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
