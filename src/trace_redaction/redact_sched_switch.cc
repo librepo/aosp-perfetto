@@ -16,6 +16,9 @@
 
 #include "src/trace_redaction/redact_sched_switch.h"
 
+#include <list>
+
+#include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "src/trace_processor/util/status_macros.h"
 #include "src/trace_redaction/proto_util.h"
@@ -27,13 +30,47 @@
 namespace perfetto::trace_redaction {
 
 namespace {
-// TODO(vaage): While simple, this function saves us from declaring the sample
-// lambda each time we use the has_fields pattern. Once its usage increases, and
-// its value is obvious, remove this comment.
 bool IsTrue(bool value) {
   return value;
 }
+
+// Copy a field from 'decoder' to 'message' if the field can be found. Returns
+// false if the field cannot be found.
+bool Passthrough(protozero::ProtoDecoder& decoder,
+                 uint32_t field_id,
+                 protozero::Message* message) {
+  auto field = decoder.FindField(field_id);
+
+  if (field.valid()) {
+    proto_util::AppendField(field, message);
+    return true;
+  }
+
+  return false;
+}
 }  // namespace
+
+const size_t* InternTable::Push(const char* data, size_t size) {
+  // The string view needs to be added to the intern table now to ensure it will
+  // be outputted in the right order.
+  table_.emplace_back(data, size);
+  return look_up_.Insert({data, size}, look_up_.size()).first;
+}
+
+const size_t* InternTable::PushNew(const char* data, size_t size) {
+  const auto& new_comm = bag_.emplace_back(data, size);
+
+  // Use the string in the bag so that the string always exist.
+  return Push(new_comm.data(), new_comm.size());
+}
+
+std::string_view InternTable::Find(size_t index) const {
+  return table_[index];
+}
+
+const size_t* InternTable::IndexFor(std::string_view value) const {
+  return look_up_.Find(value);
+}
 
 // Redact sched switch trace events in an ftrace event bundle:
 //
@@ -106,9 +143,10 @@ base::Status RedactSchedSwitchHarness::TransformFtraceEvents(
 
     if (field.id() ==
         protos::pbzero::FtraceEventBundle::kCompactSchedFieldNumber) {
-      // TODO(vaage): Replace this with logic specific to the comp sched data
-      // type.
-      proto_util::AppendField(field, message);
+      protos::pbzero::FtraceEventBundle::CompactSched::Decoder comp_sched(
+          field.as_bytes());
+      RETURN_IF_ERROR(TransformCompSched(context, cpu.as_int32(), comp_sched,
+                                         message->set_compact_sched()));
       continue;
     }
 
@@ -204,6 +242,249 @@ base::Status RedactSchedSwitchHarness::TransformFtraceEventSchedSwitch(
   message->set_next_comm(*scratch_str);              // FieldNumber = 5
   message->set_next_pid(next_pid);                   // FieldNumber = 6
   message->set_next_prio(sched_switch.next_prio());  // FieldNumber = 7
+
+  return base::OkStatus();
+}
+
+base::Status RedactSchedSwitchHarness::TransformCompSched(
+    const Context& context,
+    int32_t cpu,
+    protos::pbzero::FtraceEventBundle::CompactSched::Decoder& comp_sched,
+    protos::pbzero::FtraceEventBundle::CompactSched* message) const {
+  auto has_switch_fields = {
+      comp_sched.has_switch_timestamp(),
+      comp_sched.has_switch_prev_state(),
+      comp_sched.has_switch_next_pid(),
+      comp_sched.has_switch_next_prio(),
+      comp_sched.has_switch_next_comm_index(),
+  };
+
+  auto has_waking_fields = {
+      comp_sched.has_waking_timestamp(),  comp_sched.has_waking_pid(),
+      comp_sched.has_waking_target_cpu(), comp_sched.has_waking_prio(),
+      comp_sched.has_waking_comm_index(), comp_sched.has_waking_common_flags(),
+  };
+
+  if (std::any_of(has_switch_fields.begin(), has_switch_fields.end(), IsTrue) &&
+      !comp_sched.has_intern_table()) {
+    return base::ErrStatus(
+        "RedactSchedSwitchHarness: found switch fields but missing intern "
+        "table.");
+  }
+
+  if (std::any_of(has_waking_fields.begin(), has_waking_fields.end(), IsTrue) &&
+      !comp_sched.has_intern_table()) {
+    return base::ErrStatus(
+        "RedactSchedSwitchHarness: found waking fields but missing intern "
+        "table.");
+  }
+
+  // Populate the intern table once; it will be used by both sched and waking.
+  InternTable intern_table;
+
+  for (auto it = comp_sched.intern_table(); it; ++it) {
+    auto chars = it->as_string();
+    intern_table.Push(chars.data, chars.size);
+  }
+
+  if (std::any_of(has_switch_fields.begin(), has_switch_fields.end(), IsTrue)) {
+    RETURN_IF_ERROR(TransformCompSchedSwitch(context, cpu, comp_sched,
+                                             &intern_table, message));
+  }
+
+  if (std::any_of(has_waking_fields.begin(), has_waking_fields.end(), IsTrue)) {
+    RETURN_IF_ERROR(TransformCompSchedWaking(context, cpu, comp_sched,
+                                             &intern_table, message));
+  }
+
+  // IMPORTANT: The intern table can only be added after switch and waking
+  // because switch and/or waking can/will modify the intern table.
+  for (auto view : intern_table.values()) {
+    message->add_intern_table(view.data(), view.size());
+  }
+
+  return base::OkStatus();
+}
+
+base::Status RedactSchedSwitchHarness::TransformCompSchedSwitch(
+    const Context& context,
+    int32_t cpu,
+    protos::pbzero::FtraceEventBundle::CompactSched::Decoder& comp_sched,
+    InternTable* intern_table,
+    protos::pbzero::FtraceEventBundle::CompactSched* message) const {
+  auto has_fields = {
+      comp_sched.has_intern_table(),
+      comp_sched.has_switch_timestamp(),
+      comp_sched.has_switch_prev_state(),
+      comp_sched.has_switch_next_pid(),
+      comp_sched.has_switch_next_prio(),
+      comp_sched.has_switch_next_comm_index(),
+  };
+
+  if (!std::all_of(has_fields.begin(), has_fields.end(), IsTrue)) {
+    return base::ErrStatus(
+        "RedactSchedSwitchHarness: missing required "
+        "FtraceEventBundle::CompactSched switch field.");
+  }
+
+  bool parse_error;
+
+  auto it_ts = comp_sched.switch_timestamp(&parse_error);
+  if (parse_error) {
+    return base::ErrStatus(
+        "RedactSchedSwitchHarness: failed to parse switch_timestamp.");
+  }
+
+  auto it_pid = comp_sched.switch_next_pid(&parse_error);
+  if (parse_error) {
+    return base::ErrStatus(
+        "RedactSchedSwitchHarness: failed to parse switch_next_pid.");
+  }
+
+  auto it_comm = comp_sched.switch_next_comm_index(&parse_error);
+  if (parse_error) {
+    return base::ErrStatus(
+        "RedactSchedSwitchHarness: failed to parse switch_next_comm_index.");
+  }
+
+  std::string scratch_str;
+
+  protozero::PackedVarInt packed_comm;
+  protozero::PackedVarInt packed_pid;
+
+  // The first it_ts value is an absolute value, all other values are delta
+  // values.
+  uint64_t ts = 0;
+
+  while (it_ts && it_pid && it_comm) {
+    ts += *it_ts;
+
+    auto pid = *it_pid;
+
+    auto comm_index = *it_comm;
+    auto comm = intern_table->Find(comm_index);
+
+    scratch_str.assign(comm);
+
+    for (const auto& transform : transforms_) {
+      transform->Transform(context, ts, cpu, &pid, &scratch_str);
+    }
+
+    auto found = intern_table->IndexFor(scratch_str);
+
+    if (!found) {
+      found = intern_table->PushNew(scratch_str.data(), scratch_str.size());
+    }
+
+    packed_comm.Append(*found);
+    packed_pid.Append(pid);
+
+    ++it_ts;
+    ++it_pid;
+    ++it_comm;
+  }
+
+  if (it_ts || it_pid || it_comm) {
+    return base::ErrStatus(
+        "RedactSchedSwitchHarness: uneven associative arrays in "
+        "FtraceEventBundle::CompactSched (switch).");
+  }
+
+  message->set_switch_next_pid(packed_pid);
+  message->set_switch_next_comm_index(packed_comm);
+
+  // There's a lot of data in a compact sched message. Most of it is packed data
+  // and most of the data is not going to change. To avoid unpacking, doing
+  // nothing, and then packing... cheat. Find the fields and pass them as opaque
+  // blobs.
+  //
+  // kInternTableFieldNumber:         The intern table will be modified by both
+  //                                  switch events and waking events. It will
+  //                                  be written elsewhere.
+  //
+  // kSwitchNextPidFieldNumber:       The switch pid will change during thread
+  //                                  merging.
+  //
+  // kSwitchNextCommIndexFieldNumber: The switch comm value will change when
+  //                                  clearing thread names and replaced
+  //                                  during thread merging.
+
+  if (!Passthrough(comp_sched,
+                   protos::pbzero::FtraceEventBundle::CompactSched::
+                       kSwitchTimestampFieldNumber,
+                   message)) {
+    return base::ErrStatus(
+        "RedactSchedSwitchHarness: missing required "
+        "FtraceEventBundle::CompactSched switch field.");
+  }
+
+  if (!Passthrough(comp_sched,
+                   protos::pbzero::FtraceEventBundle::CompactSched::
+                       kSwitchPrevStateFieldNumber,
+                   message)) {
+    return base::ErrStatus(
+        "RedactSchedSwitchHarness: missing required "
+        "FtraceEventBundle::CompactSched switch field.");
+  }
+
+  if (!Passthrough(comp_sched,
+                   protos::pbzero::FtraceEventBundle::CompactSched::
+                       kSwitchNextPrioFieldNumber,
+                   message)) {
+    return base::ErrStatus(
+        "RedactSchedSwitchHarness: missing required "
+        "FtraceEventBundle::CompactSched switch field.");
+  }
+
+  return base::OkStatus();
+}
+
+base::Status RedactSchedSwitchHarness::TransformCompSchedWaking(
+    const Context&,
+    int32_t,
+    protos::pbzero::FtraceEventBundle::CompactSched::Decoder& comp_sched,
+    InternTable*,
+    protos::pbzero::FtraceEventBundle::CompactSched* message) const {
+  auto has_fields = {
+      comp_sched.has_intern_table(),        comp_sched.has_waking_timestamp(),
+      comp_sched.has_waking_pid(),          comp_sched.has_waking_target_cpu(),
+      comp_sched.has_waking_prio(),         comp_sched.has_waking_comm_index(),
+      comp_sched.has_waking_common_flags(),
+  };
+
+  if (!std::all_of(has_fields.begin(), has_fields.end(), IsTrue)) {
+    return base::ErrStatus(
+        "RedactSchedSwitchHarness: missing required "
+        "FtraceEventBundle::CompactSched waking field.");
+  }
+
+  auto time =
+      comp_sched.FindField(protos::pbzero::FtraceEventBundle::CompactSched::
+                               kWakingTimestampFieldNumber);
+  proto_util::AppendField(time, message);
+
+  auto pid = comp_sched.FindField(
+      protos::pbzero::FtraceEventBundle::CompactSched::kWakingPidFieldNumber);
+  proto_util::AppendField(pid, message);
+
+  auto target_cpu =
+      comp_sched.FindField(protos::pbzero::FtraceEventBundle::CompactSched::
+                               kWakingTargetCpuFieldNumber);
+  proto_util::AppendField(target_cpu, message);
+
+  auto prio = comp_sched.FindField(
+      protos::pbzero::FtraceEventBundle::CompactSched::kWakingPrioFieldNumber);
+  proto_util::AppendField(prio, message);
+
+  auto comm =
+      comp_sched.FindField(protos::pbzero::FtraceEventBundle::CompactSched::
+                               kWakingCommIndexFieldNumber);
+  proto_util::AppendField(comm, message);
+
+  auto common_flag =
+      comp_sched.FindField(protos::pbzero::FtraceEventBundle::CompactSched::
+                               kWakingCommonFlagsFieldNumber);
+  proto_util::AppendField(common_flag, message);
 
   return base::OkStatus();
 }

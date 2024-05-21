@@ -17,11 +17,37 @@
 #ifndef SRC_TRACE_REDACTION_REDACT_SCHED_SWITCH_H_
 #define SRC_TRACE_REDACTION_REDACT_SCHED_SWITCH_H_
 
-#include "protos/perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
-#include "protos/perfetto/trace/ftrace/sched.pbzero.h"
+#include <list>
+
+#include "perfetto/ext/base/flat_hash_map.h"
 #include "src/trace_redaction/trace_redaction_framework.h"
 
+#include "protos/perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
+#include "protos/perfetto/trace/ftrace/sched.pbzero.h"
+
 namespace perfetto::trace_redaction {
+
+class InternTable {
+ public:
+  const size_t* Push(const char* data, size_t size);
+
+  const size_t* PushNew(const char* data, size_t size);
+
+  std::string_view Find(size_t index) const;
+
+  const size_t* IndexFor(std::string_view value) const;
+
+  const std::vector<std::string_view>& values() const { return table_; }
+
+ private:
+  // When a new interned string is created, a string view is created but because
+  // a string view is effectively a pointer, the backing data needs to exist
+  // somewhere. Whatever collection gets used, it must be able to retain valid
+  // string references.
+  std::list<std::string> bag_;
+  std::vector<std::string_view> table_;
+  base::FlatHashMap<std::string_view, size_t> look_up_;
+};
 
 class SchedSwitchTransform {
  public:
@@ -64,6 +90,26 @@ class RedactSchedSwitchHarness : public TransformPrimitive {
       protos::pbzero::SchedSwitchFtraceEvent::Decoder& sched_switch,
       std::string* scratch_str,
       protos::pbzero::SchedSwitchFtraceEvent* message) const;
+
+  base::Status TransformCompSched(
+      const Context& context,
+      int32_t cpu,
+      protos::pbzero::FtraceEventBundle::CompactSched::Decoder& comp_sched,
+      protos::pbzero::FtraceEventBundle::CompactSched* message) const;
+
+  base::Status TransformCompSchedSwitch(
+      const Context& context,
+      int32_t cpu,
+      protos::pbzero::FtraceEventBundle::CompactSched::Decoder& comp_sched,
+      InternTable* intern_table,
+      protos::pbzero::FtraceEventBundle::CompactSched* message) const;
+
+  base::Status TransformCompSchedWaking(
+      const Context& context,
+      int32_t cpu,
+      protos::pbzero::FtraceEventBundle::CompactSched::Decoder& comp_sched,
+      InternTable* intern_table,
+      protos::pbzero::FtraceEventBundle::CompactSched* message) const;
 
   std::vector<std::unique_ptr<SchedSwitchTransform>> transforms_;
 };
