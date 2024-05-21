@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ea01c08_ac3b4194",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1949865
+      },
+      "writtenOn": "2024-05-21T13:39:31Z",
+      "side": 1,
+      "message": "dependencies need to have a equal or narrower sdk version - profiling service is a dependency of system server so it needs a dependency targeting that version, traceur as an app targets regular sdk version so it can\u0027t have a dependency targeting system server sdk.",
+      "parentUuid": "d4b6544a_9d03ef63",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 47
+      },
+      "revId": "862169a8b0b188a8af545caac6197dce645b7dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61f77d79_7b934211",
