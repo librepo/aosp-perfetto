@@ -46,6 +46,30 @@
       },
       "revId": "7b98b7e0186ab6906255c020ffc3b3fca9b607e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a904c089_7883a0c6",
+        "filename": "src/trace_processor/importers/perf/perf_event_attr.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-21T14:35:16Z",
+      "side": 1,
+      "message": "I thing if we want to add something like that we usually just create a row, edit it and then insert. This is the recent way of doing this. In general we started to work on increasing clarity of the codebase.",
+      "parentUuid": "1064eccc_4f8467c0",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 53
+      },
+      "revId": "7b98b7e0186ab6906255c020ffc3b3fca9b607e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
