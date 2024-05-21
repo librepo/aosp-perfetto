@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d7c2648_c95df123",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-21T17:12:23Z",
+      "side": 1,
+      "message": "LGTM % nits (but also see my message offline).",
+      "revId": "fb7f8a36025988a01dc0a05852d8b5ad8a0d9f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32a6d788_fb4fa8d8",
+        "filename": "src/traceconv/trace_to_firefox.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-21T17:12:23Z",
+      "side": 1,
+      "message": "Here and below: table name should be uncapitalized.",
+      "range": {
+        "startLine": 324,
+        "startChar": 8,
+        "endLine": 324,
+        "endChar": 30
+      },
+      "revId": "fb7f8a36025988a01dc0a05852d8b5ad8a0d9f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c53240b8_d1bcfabe",
+        "filename": "src/traceconv/trace_to_firefox.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-21T17:12:23Z",
+      "side": 1,
+      "message": "nit ws",
+      "range": {
+        "startLine": 324,
+        "startChar": 36,
+        "endLine": 326,
+        "endChar": 31
+      },
+      "revId": "fb7f8a36025988a01dc0a05852d8b5ad8a0d9f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "360f15cb_11c68190",
+        "filename": "src/traceconv/trace_to_firefox.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-21T17:12:23Z",
+      "side": 1,
+      "message": "This is just ReadTrace",
+      "range": {
+        "startLine": 663,
+        "startChar": 0,
+        "endLine": 667,
+        "endChar": 24
+      },
+      "revId": "fb7f8a36025988a01dc0a05852d8b5ad8a0d9f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
