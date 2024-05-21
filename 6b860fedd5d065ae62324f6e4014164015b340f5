@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fe1500d_fc147028",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/memory/linux/process.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-21T14:56:00Z",
+      "side": 1,
+      "message": "Single quotes here and below.",
+      "range": {
+        "startLine": 40,
+        "startChar": 25,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "6b860fedd5d065ae62324f6e4014164015b340f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97f33653_7434cbbe",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/memory/linux/process.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-21T14:56:00Z",
+      "side": 1,
+      "message": "Remove new lines here and below.",
+      "fixSuggestions": [
+        {
+          "fixId": "e5a4b379_c50354f4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/memory/linux/process.sql",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "6b860fedd5d065ae62324f6e4014164015b340f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
