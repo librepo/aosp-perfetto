@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d498834b_d33746c4",
+        "filename": "src/trace_processor/importers/perf/dso_tracker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-21T13:29:27Z",
+      "side": 1,
+      "message": "There are a bunch of files types we just ignore and that is ok.",
+      "parentUuid": "460dc82f_0806d921",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 30
+      },
+      "revId": "f06dd5ce3141c44ae5031b80afe10e3c41908c17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62a05a7f_86076120",
@@ -55,6 +79,30 @@
       "writtenOn": "2024-05-21T07:18:06Z",
       "side": 1,
       "message": "I don\u0027t understand how a function SymbolizeFrame returns a bool. Maybe TrySymbolizeFrame?",
+      "range": {
+        "startLine": 111,
+        "startChar": 17,
+        "endLine": 111,
+        "endChar": 31
+      },
+      "revId": "f06dd5ce3141c44ae5031b80afe10e3c41908c17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0df0e6d7_169ed57f",
+        "filename": "src/trace_processor/importers/perf/dso_tracker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-21T13:29:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62a05a7f_86076120",
       "range": {
         "startLine": 111,
         "startChar": 17,
@@ -88,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d506838_0a73c1b8",
+        "filename": "src/trace_processor/importers/perf/dso_tracker.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-21T13:29:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de6deb9e_78bf6136",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 16
+      },
+      "revId": "f06dd5ce3141c44ae5031b80afe10e3c41908c17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dd5cc6b_428f2da8",
@@ -101,6 +173,30 @@
       "writtenOn": "2024-05-21T07:18:06Z",
       "side": 1,
       "message": "Please add comments to public functions.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 25
+      },
+      "revId": "f06dd5ce3141c44ae5031b80afe10e3c41908c17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b30d50bb_3f37db36",
+        "filename": "src/trace_processor/importers/perf/dso_tracker.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-21T13:29:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dd5cc6b_428f2da8",
       "range": {
         "startLine": 48,
         "startChar": 0,
