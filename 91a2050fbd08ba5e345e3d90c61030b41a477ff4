@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1d08851_08e0eada",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/memory/linux/process.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-05-21T16:02:32Z",
+      "side": 1,
+      "message": "Hmm I did that on the original tables, but this is also kind of a lie. The fact that we might not have a value implies that we are not using the proc puller but instead the ftrace event - and these events might arrive out of order. So possibly we should let the null propagate at this point",
+      "range": {
+        "startLine": 91,
+        "startChar": 12,
+        "endLine": 91,
+        "endChar": 37
+      },
+      "revId": "91a2050fbd08ba5e345e3d90c61030b41a477ff4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
