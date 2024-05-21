@@ -69,6 +69,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65d6e57c_7e719af7",
+        "filename": "ui/src/core_plugins/utils/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-21T17:36:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a8d8cbd_7838b8ce",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 17
+      },
+      "revId": "20e1a535d228d7b4802b67a3e2da12cd50ff6f98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d54b2fc_3fecb588",
@@ -110,6 +134,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dae1e8c_74b572fb",
+        "filename": "ui/src/core_plugins/utils/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-21T17:36:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d54b2fc_3fecb588",
+      "range": {
+        "startLine": 35,
+        "startChar": 24,
+        "endLine": 35,
+        "endChar": 38
+      },
+      "revId": "20e1a535d228d7b4802b67a3e2da12cd50ff6f98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63382e92_87824f20",
@@ -123,6 +171,30 @@
       "writtenOn": "2024-05-21T11:30:53Z",
       "side": 1,
       "message": "nit: missing copyright header",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 6
+      },
+      "revId": "20e1a535d228d7b4802b67a3e2da12cd50ff6f98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "178957fc_42527d9a",
+        "filename": "ui/src/frontend/omnibox_manager.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-21T17:36:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63382e92_87824f20",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -213,6 +285,30 @@
           ]
         }
       ],
+      "revId": "20e1a535d228d7b4802b67a3e2da12cd50ff6f98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7241687e_f07fec76",
+        "filename": "ui/src/frontend/omnibox_manager.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-21T17:36:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2c53968_0f5d5b7e",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 18
+      },
       "revId": "20e1a535d228d7b4802b67a3e2da12cd50ff6f98",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
