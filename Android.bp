@@ -744,6 +744,8 @@ cc_library_shared {
 // GN: //src/shared_lib:libperfetto_c
 cc_library_shared {
     name: "libperfetto_c",
+    recovery_available: true,
+    vendor_available: true,
     srcs: [
         ":perfetto_base_default_platform",
         ":perfetto_include_perfetto_base_base",
