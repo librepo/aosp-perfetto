@@ -67,7 +67,7 @@ RangeOrBitVector ArrangementOverlay::ChainImpl::SearchValidated(
                     "ArrangementOverlay::ChainImpl::Search");
 
   if (does_arrangement_order_storage_ && op != FilterOp::kGlob &&
-      op != FilterOp::kRegex) {
+      op != FilterOp::kRegex && op != FilterOp::kNe) {
     Range inner_res = inner_->OrderedIndexSearchValidated(
         op, sql_val,
         OrderedIndices{arrangement_->data() + in.start, in.size(),
@@ -194,6 +194,11 @@ std::optional<Token> ArrangementOverlay::ChainImpl::MinElement(
                       ? arrangement_state_
                       : Indices::State::kNonmonotonic;
   return inner_->MinElement(indices);
+}
+
+SqlValue ArrangementOverlay::ChainImpl::GetAvoidUsingBecauseSlow(
+    uint32_t index) const {
+  return inner_->GetAvoidUsingBecauseSlow((*arrangement_)[index]);
 }
 
 void ArrangementOverlay::ChainImpl::Serialize(StorageProto* storage) const {
