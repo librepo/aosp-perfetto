@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81320718_43a4191c",
+        "filename": "ui/src/frontend/permalink.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-21T12:46:56Z",
+      "side": 1,
+      "message": "Doh, good catch.",
+      "parentUuid": "e8588b1f_4fa94c13",
+      "range": {
+        "startLine": 49,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 40
+      },
+      "revId": "629da893d6235e224a84aa1d075f65d998c738d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50999cfd_6a3570df",
@@ -96,6 +120,30 @@
           ]
         }
       ],
+      "revId": "629da893d6235e224a84aa1d075f65d998c738d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1631da55_5d4e4b6e",
+        "filename": "ui/src/frontend/permalink.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-21T12:46:56Z",
+      "side": 1,
+      "message": "Good catch!",
+      "parentUuid": "50999cfd_6a3570df",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 55
+      },
       "revId": "629da893d6235e224a84aa1d075f65d998c738d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
