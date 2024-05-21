@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8caf2f7_c8df00e5",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2024-05-21T20:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fe7e808_14f83b60",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 2
+      },
+      "revId": "671ca39f0206b67535a96ddd9cc7bc650c404136",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4556aaf3_3250441c",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-04-16T00:28:43Z",
       "side": 1,
       "message": "isn\u0027t it more readable to keep win_srcs here and compute the non-win as a list-intersection at rendering time below?",
+      "range": {
+        "startLine": 362,
+        "startChar": 9,
+        "endLine": 362,
+        "endChar": 21
+      },
+      "revId": "671ca39f0206b67535a96ddd9cc7bc650c404136",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0bf5e69_558df073",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 8
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2024-05-21T20:38:11Z",
+      "side": 1,
+      "message": "Hmm, main issue is that if we don\u0027t know ahead of time that there\u0027s any !windows sources, we\u0027d have to always include this empty condition for every target:\n\n+    ] + select({\n+        \"@platforms//os:windows\": [],\n+        \"//conditions:default\": [\n+        ],\n+    }),",
+      "parentUuid": "4556aaf3_3250441c",
       "range": {
         "startLine": 362,
         "startChar": 9,
