@@ -1,0 +1,220 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db754386_6cc12dbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-21T11:30:53Z",
+      "side": 1,
+      "message": "LG % a slight change proposal to the API, to have setMode(enum) rather than enterXXXMode functions",
+      "revId": "20e1a535d228d7b4802b67a3e2da12cd50ff6f98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a8d8cbd_7838b8ce",
+        "filename": "ui/src/core_plugins/utils/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-21T11:30:53Z",
+      "side": 1,
+      "message": "maybe TrackUtils (same for plugin id).\nOtherwise if you call this just Utils it will become a dumping ground of everything that anybody will come up in future (which defeats the purpose of having a source file name that is searchable)",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4280db05_9f1fb5ee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/utils/index.ts",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "class TrackUtilsPlugin implements Plugin {\n"
+            },
+            {
+              "path": "ui/src/core_plugins/utils/index.ts",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "  pluginId: \u0027perfetto.TrackUtils\u0027,\n  plugin: TrackUtilsPlugin,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "20e1a535d228d7b4802b67a3e2da12cd50ff6f98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d54b2fc_3fecb588",
+        "filename": "ui/src/core_plugins/utils/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-21T11:30:53Z",
+      "side": 1,
+      "message": "should this be an enum and become an argument to setText().\n\nSOmething like\nomnibox.setMode(Query|Command...)\nomnibox.setText(\u0027...\u0027, optional mode)",
+      "range": {
+        "startLine": 35,
+        "startChar": 24,
+        "endLine": 35,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3ba0adbf_994de4ef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/utils/index.ts",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "20e1a535d228d7b4802b67a3e2da12cd50ff6f98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63382e92_87824f20",
+        "filename": "ui/src/frontend/omnibox_manager.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-21T11:30:53Z",
+      "side": 1,
+      "message": "nit: missing copyright header",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 6
+      },
+      "revId": "20e1a535d228d7b4802b67a3e2da12cd50ff6f98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f69a0be_27a10f32",
+        "filename": "ui/src/frontend/omnibox_manager.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-21T11:30:53Z",
+      "side": 1,
+      "message": "perfect!",
+      "range": {
+        "startLine": 3,
+        "startChar": 12,
+        "endLine": 3,
+        "endChar": 23
+      },
+      "revId": "20e1a535d228d7b4802b67a3e2da12cd50ff6f98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2c53968_0f5d5b7e",
+        "filename": "ui/src/frontend/omnibox_manager.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-21T11:30:53Z",
+      "side": 1,
+      "message": "rather than these, should we have just a setMode which takes a OmniboxMode? Seems more composable and also easier to read/maintian code, as everything becomes a switch on the mode (i.e. if you add a new mode, it becoems obvious what you have to touch)",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6e74b885_68c73b22",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/omnibox_manager.ts",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "  setOmniboxMode(mode: OmniboxMode, focusOmnibox: boolean): void {\n    this._omniboxMode \u003d mode;\n"
+            },
+            {
+              "path": "ui/src/frontend/omnibox_manager.ts",
+              "range": {
+                "startLine": 131,
+                "startChar": 0,
+                "endLine": 132,
+                "endChar": 0
+              },
+              "replacement": "    this.setOmniboxMode(OmniboxMode.Search, false);\n"
+            },
+            {
+              "path": "ui/src/frontend/omnibox_manager.ts",
+              "range": {
+                "startLine": 142,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "    this.setOmniboxMode(OmniboxMode.Search, false);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "20e1a535d228d7b4802b67a3e2da12cd50ff6f98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
