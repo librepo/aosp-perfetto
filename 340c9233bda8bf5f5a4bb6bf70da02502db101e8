@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0668ac43_3475207e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-21T17:47:13Z",
+      "side": 1,
+      "message": "Any change of a re-stamp, I lost my +2 in the review edits",
+      "revId": "340c9233bda8bf5f5a4bb6bf70da02502db101e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
