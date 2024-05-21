@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5d4f508_b8922ad2",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-21T10:34:20Z",
+      "side": 1,
+      "message": "This can be simplified:\n```\n  if (sequence_id \u0026\u0026 decoder.previous_packet_dropped()) {\n    auto it_and_inserted \u003d packet_sequence_data_loss_.Insert(sequence_id, 0);\n    it_and_inserted.first++;\n  }\n```",
+      "range": {
+        "startLine": 124,
+        "startChar": 20,
+        "endLine": 133,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a6f6047b_8d0fd165",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 134,
+                "endChar": 0
+              },
+              "replacement": "  if (sequence_id \u0026\u0026 decoder.previous_packet_dropped()) {\n    auto it_and_inserted \u003d packet_sequence_data_loss_.Insert(sequence_id, 0);\n    it_and_inserted.first++;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a82251bb9b24bf5a768eb49f4e72a6c2dbf230e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cd6d777_9cb8bd5c",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-21T10:34:20Z",
+      "side": 1,
+      "message": "I\u0027d set this stat regardless of whether the buffer has data loss tbh just for consistency.",
+      "range": {
+        "startLine": 602,
+        "startChar": 34,
+        "endLine": 604,
+        "endChar": 43
+      },
+      "revId": "a82251bb9b24bf5a768eb49f4e72a6c2dbf230e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
