@@ -68,6 +68,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94029bee_d3fd647a",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-21T10:51:55Z",
+      "side": 1,
+      "message": "How about:\n\n```\n  if (sequence_id) {\n    auto it_and_inserted \u003d packet_sequence_data_loss_.Insert(sequence_id, 0);\n    if (decoder.previous_packet_dropped()) {\n      it_and_inserted.first++;\n    }\n  }\n```\n\nthen?",
+      "parentUuid": "e0b95710_6deac3b7",
+      "range": {
+        "startLine": 124,
+        "startChar": 20,
+        "endLine": 133,
+        "endChar": 5
+      },
+      "revId": "a82251bb9b24bf5a768eb49f4e72a6c2dbf230e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5cd6d777_9cb8bd5c",
         "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
         "patchSetId": 1
