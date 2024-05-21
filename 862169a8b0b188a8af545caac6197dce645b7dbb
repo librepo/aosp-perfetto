@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4b6544a_9d03ef63",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-05-21T10:05:26Z",
+      "side": 1,
+      "message": "Is this required? Do you know why? Can we put this in the other target as well (the other target seems to be used only by Traceur).",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 47
+      },
+      "revId": "862169a8b0b188a8af545caac6197dce645b7dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f77d79_7b934211",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-05-21T10:05:26Z",
+      "side": 1,
+      "message": "Is this required? Do you know why? Can we put this in the other target as well (the other target seems to be used only by Traceur).",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 49
+      },
+      "revId": "862169a8b0b188a8af545caac6197dce645b7dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
