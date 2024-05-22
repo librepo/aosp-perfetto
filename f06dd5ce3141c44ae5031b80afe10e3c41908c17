@@ -68,6 +68,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "faf54503_ad218202",
+        "filename": "src/trace_processor/importers/perf/dso_tracker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-22T07:15:54Z",
+      "side": 1,
+      "message": "If we know those files we should specify them here to show that we explicitly ignore them",
+      "parentUuid": "d498834b_d33746c4",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 30
+      },
+      "revId": "f06dd5ce3141c44ae5031b80afe10e3c41908c17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62a05a7f_86076120",
         "filename": "src/trace_processor/importers/perf/dso_tracker.cc",
         "patchSetId": 13
