@@ -72,6 +72,7 @@ const fs = require('fs');
 const http = require('http');
 const path = require('path');
 const fswatch = require('node-watch');  // Like fs.watch(), but works on Linux.
+const UglifyJS = require("uglify-js");
 const pjoin = path.join;
 
 const ROOT_DIR = path.dirname(__dirname);  // The repo root.
@@ -79,6 +80,7 @@ const VERSION_SCRIPT = pjoin(ROOT_DIR, 'tools/write_version_header.py');
 const GEN_IMPORTS_SCRIPT = pjoin(ROOT_DIR, 'tools/gen_ui_imports');
 
 const cfg = {
+  minifyJs: '',
   watch: false,
   verbose: false,
   debug: false,
@@ -140,6 +142,9 @@ const subprocesses = [];
 async function main() {
   const parser = new argparse.ArgumentParser();
   parser.add_argument('--out', {help: 'Output directory'});
+  parser.add_argument('--minify-js', {
+    help: 'Minify js files: activate with \'preserve_comments\' or \'all\'',
+  });
   parser.add_argument('--watch', '-w', {action: 'store_true'});
   parser.add_argument('--serve', '-s', {action: 'store_true'});
   parser.add_argument('--serve-host', {help: '--serve bind host'});
@@ -181,6 +186,9 @@ async function main() {
   cfg.openPerfettoTrace = !!args.open_perfetto_trace;
   cfg.startHttpServer = args.serve;
   cfg.noOverrideGnArgs = !!args.no_override_gn_args;
+  if (args.minify_js) {
+    cfg.minifyJs = args.minify_js;
+  }
   if (args.bigtrace) {
     cfg.outBigtraceDistDir = ensureDir(pjoin(cfg.outDistDir, 'bigtrace'));
   }
@@ -278,6 +286,11 @@ async function main() {
     }
 
     bundleJs('rollup.config.js');
+    if (cfg.minifyJs === 'preserve_comments' || cfg.minifyJs === 'all') {
+      // Minifying the files needs to be done before generating the service
+      // worker manifest.json to ensure the right sha256 are computed.
+      minifyJavascript();
+    }
     genServiceWorkerManifestJson();
 
     // Watches the /dist. When changed:
@@ -552,6 +565,27 @@ function bundleJs(cfgName) {
   }
 }
 
+function minifyJavascript() {
+  function minifyJs() {
+    if (cfg.minifyJs !== 'preserve_comments' && cfg.minifyJs !== 'all') return;
+
+    const matchRegex = /(\.js)$/;
+    walk(cfg.outDistDir, (absPath) => {
+      let contents = fs.readFileSync(absPath);
+      const minified = UglifyJS.minify(
+        contents.toString(),
+        cfg.minifyJs === 'preserve_comments' ?
+          // E.g. to ensure license information is preserved.
+          {output: {comments: "all"}} :
+          undefined
+      );
+      contents = minified.code;
+      fs.writeFileSync(absPath, contents);
+    }, undefined, matchRegex);
+  }
+  addTask(minifyJs, []);
+}
+
 function genServiceWorkerManifestJson() {
   function makeManifest() {
     const manifest = {resources: {}};
@@ -814,14 +848,15 @@ class Task {
   }
 }
 
-function walk(dir, callback, skipRegex) {
+function walk(dir, callback, skipRegex, matchRegex) {
   for (const child of fs.readdirSync(dir)) {
     const childPath = pjoin(dir, child);
     const stat = fs.lstatSync(childPath);
     if (skipRegex !== undefined && skipRegex.test(child)) continue;
     if (stat.isDirectory()) {
-      walk(childPath, callback, skipRegex);
+      walk(childPath, callback, skipRegex, matchRegex);
     } else if (!stat.isSymbolicLink()) {
+      if (matchRegex !== undefined && !matchRegex.test(childPath)) continue;
       callback(childPath);
     }
   }
