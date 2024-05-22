@@ -69,6 +69,30 @@
       },
       "revId": "1720b4e953b18ccd74df3da73b98f24da5a7bd85",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "453410ca_f1b955ec",
+        "filename": "ui/src/plugins/dev.perfetto.TimelineSync/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-22T13:19:34Z",
+      "side": 1,
+      "message": "the real issue is that chrome at some point suspends all timers and event handlers in a tab (to save reosources) so the only way to see the advertisement is to focus the tab.",
+      "parentUuid": "77060e0c_32485e3c",
+      "range": {
+        "startLine": 165,
+        "startChar": 11,
+        "endLine": 166,
+        "endChar": 63
+      },
+      "revId": "1720b4e953b18ccd74df3da73b98f24da5a7bd85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
