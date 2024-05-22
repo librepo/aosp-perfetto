@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bb07247_a78c49f2",
+        "filename": "src/trace_processor/importers/perf/perf_event_attr.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-22T07:36:24Z",
+      "side": 1,
+      "message": "Not needed. If the type is optional it will be nullopt by default. Here and below",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e16ecef4_0e13888e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/perf/perf_event_attr.cc",
+              "range": {
+                "startLine": 122,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "76e668d7cf35c4bf605fed947222e3c4152a1e3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
