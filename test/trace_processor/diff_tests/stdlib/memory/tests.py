@@ -42,3 +42,28 @@ class Memory(TestSuite):
         37606156837,6510,1,1982,"com.android.systemui",126042112,"[NULL]",2990080,129032192,"[NULL]",126042112,129032192
             """))
 
+  def test_memory_high_watermark_per_process(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_postboot_unlock.pftrace'),
+        query="""
+        INCLUDE PERFETTO MODULE memory.linux.high_watermark;
+
+        SELECT *
+        FROM memory_high_watermark_per_process
+        WHERE upid = 1
+        LIMIT 10;
+        """,
+        out=Csv("""
+        "ts","dur","upid","pid","process_name","rss","high_watermark"
+        37592474220,12993896,1,1982,"com.android.systemui",125865984,125865984
+        37605468116,1628,1,1982,"com.android.systemui",126050304,126050304
+        37605469744,1302,1,1982,"com.android.systemui",129040384,129040384
+        37605471046,685791,1,1982,"com.android.systemui",129036288,129040384
+        37606156837,6510,1,1982,"com.android.systemui",129032192,129040384
+        37606163347,4029,1,1982,"com.android.systemui",129028096,129040384
+        37606167376,3540,1,1982,"com.android.systemui",129024000,129040384
+        37606170916,3906,1,1982,"com.android.systemui",129019904,129040384
+        37606174822,4273,1,1982,"com.android.systemui",129015808,129040384
+        37606179095,6266,1,1982,"com.android.systemui",129011712,129040384
+              """))
+
