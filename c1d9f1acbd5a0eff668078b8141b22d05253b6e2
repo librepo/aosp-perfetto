@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e34f82ca_79c1a203",
+        "filename": "test/trace_processor/diff_tests/parser/simpleperf/perf_test.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-22T23:55:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3deef9d_23fffe4b",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 16
+      },
+      "revId": "c1d9f1acbd5a0eff668078b8141b22d05253b6e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "052a1d82_193797ab",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-22T07:35:13Z",
       "side": 1,
       "message": "cast_int!. Here and in other places.",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 12
+      },
+      "revId": "c1d9f1acbd5a0eff668078b8141b22d05253b6e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "966fa64d_e58eb1d9",
+        "filename": "test/trace_processor/diff_tests/parser/simpleperf/perf_with_add_counter_test.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-22T23:55:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "052a1d82_193797ab",
       "range": {
         "startLine": 29,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfbafc1a_c49c5df4",
+        "filename": "test/trace_processor/diff_tests/parser/simpleperf/perf_with_add_counter_test.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-22T23:55:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66d6cbe4_c5a8f35a",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "c1d9f1acbd5a0eff668078b8141b22d05253b6e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c7a32c8_adf9b078",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-05-22T07:35:13Z",
       "side": 1,
       "message": "As above",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 16
+      },
+      "revId": "c1d9f1acbd5a0eff668078b8141b22d05253b6e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6f6bb69_ab03f202",
+        "filename": "test/trace_processor/diff_tests/parser/simpleperf/perf_with_add_counter_test.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-22T23:55:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c7a32c8_adf9b078",
       "range": {
         "startLine": 64,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4498100_94baa6dd",
+        "filename": "test/trace_processor/diff_tests/parser/simpleperf/tests.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-22T23:55:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25439465_1341afd8",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "c1d9f1acbd5a0eff668078b8141b22d05253b6e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f0dc29a_b61de497",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-05-22T07:35:13Z",
       "side": 1,
       "message": "Please change the test to one that doesn\u0027t always return nulls on some columns. We recently had a regression because of writing tests this way and I\u0027d really like us to avoid it.",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 41
+      },
+      "revId": "c1d9f1acbd5a0eff668078b8141b22d05253b6e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dbd0c72_6185268b",
+        "filename": "test/trace_processor/diff_tests/parser/simpleperf/tests.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-22T23:55:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f0dc29a_b61de497",
       "range": {
         "startLine": 78,
         "startChar": 8,
