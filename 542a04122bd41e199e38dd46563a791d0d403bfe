@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed0ad2f5_cfcab72e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-05-22T15:04:32Z",
+      "side": 1,
+      "message": "updated the CL to fix compatibility with the refractor performed in aosp/3092519. I believe this should fix the CI failure.",
+      "revId": "542a04122bd41e199e38dd46563a791d0d403bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
