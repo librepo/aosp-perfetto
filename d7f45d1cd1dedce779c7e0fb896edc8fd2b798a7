@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a4965ac_8296a120",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/memory/linux/high_watermark.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-22T23:12:22Z",
+      "side": 1,
+      "message": "nit: memory_rss_high_watermark_per_process",
+      "range": {
+        "startLine": 44,
+        "startChar": 21,
+        "endLine": 44,
+        "endChar": 54
+      },
+      "revId": "d7f45d1cd1dedce779c7e0fb896edc8fd2b798a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
