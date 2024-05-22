@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b429f6f_6d4995e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2024-05-22T17:50:40Z",
+      "side": 1,
+      "message": "I no longer work on Perfetto.",
+      "revId": "8ca37b9477347b2c6dccd7ff509b50e4a8bbdfd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
