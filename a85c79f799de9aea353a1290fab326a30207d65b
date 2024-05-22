@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41eea60e_26d694de",
+        "filename": "src/trace_redaction/redact_sched_switch.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-22T11:39:45Z",
+      "side": 1,
+      "message": "In general, we prefer to use memcpy without the std:: prefix. Also this line is failing on GCC builds on the CI",
+      "range": {
+        "startLine": 69,
+        "startChar": 3,
+        "endLine": 69,
+        "endChar": 13
+      },
+      "revId": "a85c79f799de9aea353a1290fab326a30207d65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
