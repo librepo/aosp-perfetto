@@ -86,6 +86,7 @@ const cfg = {
   startHttpServer: false,
   httpServerListenHost: '127.0.0.1',
   httpServerListenPort: 10000,
+  serveFromPath: '',
   wasmModules: ['trace_processor', 'traceconv'],
   crossOriginIsolation: false,
   testFilter: '',
@@ -144,6 +145,9 @@ async function main() {
   parser.add_argument('--serve', '-s', {action: 'store_true'});
   parser.add_argument('--serve-host', {help: '--serve bind host'});
   parser.add_argument('--serve-port', {help: '--serve bind port', type: 'int'});
+  parser.add_argument('--serve-from-path', {
+    help: 'The path under which to serve files, if not root',
+  });
   parser.add_argument('--verbose', '-v', {action: 'store_true'});
   parser.add_argument('--no-build', '-n', {action: 'store_true'});
   parser.add_argument('--no-wasm', '-W', {action: 'store_true'});
@@ -193,6 +197,9 @@ async function main() {
   }
   if (args.serve_port) {
     cfg.httpServerListenPort = args.serve_port;
+  }
+  if (args.serve_from_path) {
+    cfg.serveFromPath = args.serve_from_path + '/';
   }
   if (args.interactive) {
     process.env.PERFETTO_UI_TESTS_INTERACTIVE = '1';
@@ -351,8 +358,14 @@ function cpHtml(src, filename) {
   // TODO(primiano): in next CLs, this script should take a
   // --release_map=xxx.json argument, to populate this with multiple channels.
   const versionMap = JSON.stringify({'stable': cfg.version});
-  const bodyRegex = /data-perfetto_version='[^']*'/;
-  html = html.replace(bodyRegex, `data-perfetto_version='${versionMap}'`);
+  const perfettoVersionDataRegex = /data-perfetto_version='[^']*'/;
+  html = html.replace(
+    perfettoVersionDataRegex, `data-perfetto_version='${versionMap}'`);
+  // Also specify from which path the file is served.
+  const serveFromPathDataRegex = /data-serve_from_path='[^']*'/;
+  html = html.replace(
+    serveFromPathDataRegex, `data-serve_from_path='${cfg.serveFromPath}'`);
+
   fs.writeFileSync(pjoin(cfg.outDistRootDir, filename), html);
 }
 

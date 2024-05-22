@@ -6,7 +6,9 @@
   <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport" />
   <link rel="shortcut icon" id="favicon" type="image/png" href="data:image/png;base64,iVBORw0KGgo=">
 </head>
-<body data-perfetto_version='{"filled_by_build_js":"."}'>
+<body
+  data-serve_from_path ='filled_by_build_js'
+  data-perfetto_version='{"filled_by_build_js":"."}'>
   <!--
     Don't add any content here. The whole <body> is replaced by
     bigtrace/index.ts when bootstrapping. This is only used for very early
@@ -102,6 +104,8 @@ Technical Information:
       window.onerror = errHandler;
       window.onunhandledrejection = errHandler;
 
+      const serveFromPath = document.body.dataset['serve_from_path'] || '';
+
       const versionStr = document.body.dataset['perfetto_version'] || '{}';
       const versionMap = JSON.parse(versionStr);
       const channel = localStorage.getItem('perfettoUiChannel') || 'stable';
@@ -114,7 +118,7 @@ Technical Information:
 
       const script = document.createElement('script');
       script.async = true;
-      script.src = version + '/bigtrace/bigtrace_bundle.js';
+      script.src = serveFromPath + version + '/bigtrace/bigtrace_bundle.js';
       script.onerror = () => errHandler(`Failed to load ${script.src}`);
 
       document.head.append(script);
