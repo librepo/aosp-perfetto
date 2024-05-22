@@ -1,0 +1,128 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ae418a6_82e2e05e",
+        "filename": "src/trace_redaction/redact_sched_switch.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-22T00:30:24Z",
+      "side": 1,
+      "message": "See above, I think we can make this a lot simpler.",
+      "range": {
+        "startLine": 339,
+        "startChar": 0,
+        "endLine": 356,
+        "endChar": 27
+      },
+      "revId": "01c3df2faff9884dea627f5fc524d0b8654b4b41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11045b7d_590d98e6",
+        "filename": "src/trace_redaction/redact_sched_switch.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-22T00:30:24Z",
+      "side": 1,
+      "message": "To me this seems quite a bit more complex than it needs to be. The interning logic on device is https://source.corp.google.com/piper///depot/google3/third_party/perfetto/src/traced/probes/ftrace/compact_sched.h;l\u003d209?q\u003df:perfetto%20f:ftrace%20intern%20f:probes\nand just uses a static char[] and an std::array. Can we do something similar and just verify that the constraints indicated there hold so we we can make this much simpler?",
+      "range": {
+        "startLine": 42,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "47a7f7ed_e39deb64",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_redaction/redact_sched_switch.h",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_redaction/redact_sched_switch.h",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "  const size_t* Push(const char* data, size_t size) {\n    return \u0026table_.emplace_back(data, size);\n  }\n"
+            },
+            {
+              "path": "src/trace_redaction/redact_sched_switch.h",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "  const size_t* PushNew(const char* data, size_t size) {\n    return \u0026table_.emplace_back(data, size);\n  }\n"
+            },
+            {
+              "path": "src/trace_redaction/redact_sched_switch.h",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "  std::string_view Find(size_t index) const { return table_[index]; }\n"
+            },
+            {
+              "path": "src/trace_redaction/redact_sched_switch.h",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "  const size_t* IndexFor(std::string_view value) const {\n    auto it \u003d look_up_.find(value);\n    if (it \u003d\u003d look_up_.end()) {\n      return nullptr;\n    }\n    return \u0026it-\u003esecond;\n  }\n"
+            },
+            {
+              "path": "src/trace_redaction/redact_sched_switch.h",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_redaction/redact_sched_switch.h",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "  std::unordered_map\u003cstd::string_view, size_t\u003e look_up_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "01c3df2faff9884dea627f5fc524d0b8654b4b41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
