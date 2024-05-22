@@ -57,6 +57,30 @@
       },
       "revId": "8ca37b9477347b2c6dccd7ff509b50e4a8bbdfd0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0869f0ee_70fba122",
+        "filename": "bazel/proto_gen.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2024-05-22T20:08:44Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "1639a11d_13af1398",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 13
+      },
+      "revId": "8ca37b9477347b2c6dccd7ff509b50e4a8bbdfd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
