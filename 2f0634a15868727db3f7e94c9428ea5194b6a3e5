@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d133bde_b4694fbc",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/memory/linux/process.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-05-22T12:47:32Z",
+      "side": 1,
+      "message": "TL;DR; let\u0027s do the COALESCE for swap and shmem_rss, but not for anon or file\n\nI\u0027m not sure we should be coalescing in the standard library for the most part.\n\nI did some more digging to understand why the original metric had ended up using IFNULLs / COALESCE (b/127993427#comment16 onwards I guess).\n\nIIRC the problem was about *process starts*. For longer-lived / preexisting processes the proc puller will have collected data for all parts of RSS in one shot, but when a process starts there will be a window of time (up to the proc puller period) where we will not have read proc_pid_status and we only have ftrace events to back up our understanding of it.\n\nI would expect all process starts to emit anon rss and file rss events (you\u0027ll need to at least read code and have some memory to work with) - if you have them it\u0027s fair to use NULL. But it is possible that you will never swap or never use shmem (in which case there will be no events emitted).",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 108
+      },
+      "revId": "2f0634a15868727db3f7e94c9428ea5194b6a3e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
