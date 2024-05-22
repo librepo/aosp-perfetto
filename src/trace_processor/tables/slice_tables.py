@@ -135,6 +135,7 @@ GPU_SLICE_TABLE = Table(
         C('frame_id', CppOptional(CppUint32())),
         C('submission_id', CppOptional(CppUint32())),
         C('hw_queue_id', CppOptional(CppInt64())),
+        C('upid', CppOptional(CppUint32())),
         C('render_subpasses', CppString()),
     ],
     parent=SLICE_TABLE,
@@ -152,6 +153,7 @@ GPU_SLICE_TABLE = Table(
             'frame_id': '''''',
             'submission_id': '''''',
             'hw_queue_id': '''''',
+            'upid': '''''',
             'render_subpasses': ''''''
         }))
 

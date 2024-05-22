@@ -330,6 +330,7 @@ void GpuEventParser::ParseGpuRenderStageEvent(
     ConstBytes blob) {
   protos::pbzero::GpuRenderStageEvent::Decoder event(blob.data, blob.size);
 
+  int32_t pid = 0;
   if (event.has_specifications()) {
     protos::pbzero::GpuRenderStageEvent_Specifications::Decoder spec(
         event.specifications().data, event.specifications().size);
@@ -347,6 +348,13 @@ void GpuEventParser::ParseGpuRenderStageEvent(
         gpu_render_stage_ids_.emplace_back(std::make_pair(
             context_->storage->InternString(stage.name()),
             context_->storage->InternString(stage.description())));
+      }
+    }
+    if (spec.has_context_spec()) {
+      protos::pbzero::GpuRenderStageEvent_Specifications_ContextSpec::Decoder
+          context_spec(spec.context_spec());
+      if (context_spec.has_pid()) {
+        pid = context_spec.pid();
       }
     }
   }
@@ -455,6 +463,8 @@ void GpuEventParser::ParseGpuRenderStageEvent(
     row.ts = ts;
     row.track_id = track_id;
     row.name = GetFullStageName(sequence_state, event);
+    row.upid = context_->process_tracker->GetOrCreateProcess(
+        static_cast<uint32_t>(pid));
     row.dur = static_cast<int64_t>(event.duration());
     // TODO: Create table for graphics context and lookup
     // InternedGraphicsContext.
