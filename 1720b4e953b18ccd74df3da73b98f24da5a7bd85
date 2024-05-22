@@ -22,6 +22,29 @@
       },
       "revId": "1720b4e953b18ccd74df3da73b98f24da5a7bd85",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "756aeca7_f0180ca8",
+        "filename": "ui/src/plugins/dev.perfetto.TimelineSync/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-05-22T08:51:27Z",
+      "side": 1,
+      "message": "nit: why not just setting a lower advertisement period?",
+      "range": {
+        "startLine": 165,
+        "startChar": 11,
+        "endLine": 166,
+        "endChar": 63
+      },
+      "revId": "1720b4e953b18ccd74df3da73b98f24da5a7bd85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
