@@ -16,6 +16,24 @@
       "message": "I no longer work on Perfetto.",
       "revId": "8ca37b9477347b2c6dccd7ff509b50e4a8bbdfd0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f082bd12_bfc708ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2024-05-22T18:09:07Z",
+      "side": 1,
+      "message": "Oh, gerrit is completely ignoring the comments in OWNERs file. Sorry for the spam",
+      "parentUuid": "4b429f6f_6d4995e0",
+      "revId": "8ca37b9477347b2c6dccd7ff509b50e4a8bbdfd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
