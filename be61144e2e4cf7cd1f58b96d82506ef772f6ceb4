@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c94faa8_a699033b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/memory/linux/high_watermark.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-22T12:39:41Z",
+      "side": 1,
+      "message": "You need to recompute the durations here as they will not align with the underlying table\u0027s durations (you\u0027ll have a lot of stuff at the same value in different intervals with this). I\u0027d use the counter_leading_intervals macro for this.",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "86ffa582_e775a88b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/memory/linux/high_watermark.sql",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "    MIN(ts) AS ts,\n    MAX(ts + dur) - MIN(ts) AS dur,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "be61144e2e4cf7cd1f58b96d82506ef772f6ceb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd085660_499ef1de",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/memory/linux/high_watermark.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-22T12:39:41Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary on this table.",
+      "range": {
+        "startLine": 48,
+        "startChar": 24,
+        "endLine": 51,
+        "endChar": 12
+      },
+      "revId": "be61144e2e4cf7cd1f58b96d82506ef772f6ceb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2433fe4_64f53e56",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/memory/linux/high_watermark.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-22T12:39:41Z",
+      "side": 1,
+      "message": "nit: rss_high_watermark",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 18
+      },
+      "revId": "be61144e2e4cf7cd1f58b96d82506ef772f6ceb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
