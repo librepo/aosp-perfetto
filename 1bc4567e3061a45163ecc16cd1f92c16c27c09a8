@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9133951_f0f73841",
+        "filename": "src/trace_processor/tables/slice_tables.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-22T15:56:45Z",
+      "side": 1,
+      "message": "please add a comment here explaining this column (we add these comments as we modify tables).",
+      "range": {
+        "startLine": 155,
+        "startChar": 34,
+        "endLine": 156,
+        "endChar": 27
+      },
+      "revId": "1bc4567e3061a45163ecc16cd1f92c16c27c09a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
