@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5793b914_b9f6809a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407716
+      },
+      "writtenOn": "2024-05-22T19:11:23Z",
+      "side": 1,
+      "message": "Hey @mayzner@google.com,\n\nI ended up splitting the android_input_event table (which contained both key and motion events) into two separate tables. Please take another look, thanks!",
+      "revId": "48d912c417f7522b08661fbfa86092071d8cdc38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
