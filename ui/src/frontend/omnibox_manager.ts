@@ -90,6 +90,7 @@ export class OmniboxManager {
     this._omniboxMode = mode;
     this.resetOmniboxText();
     this.rejectPendingPrompt();
+    this.focusOmnibox();
     raf.scheduleFullRedraw();
   }
 
