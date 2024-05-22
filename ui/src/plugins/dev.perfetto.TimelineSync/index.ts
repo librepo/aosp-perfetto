@@ -24,6 +24,10 @@ const PLUGIN_ID = 'dev.perfetto.TimelineSync';
 const DEFAULT_BROADCAST_CHANNEL = `${PLUGIN_ID}#broadcastChannel`;
 const VIEWPORT_UPDATE_THROTTLE_TIME_FOR_SENDING_AFTER_RECEIVING_MS = 1_000;
 const BIGINT_PRECISION_MULTIPLIER = 1_000_000_000n;
+// When added to the URL, it enables timeline sync automatically.
+// Example: ui.perfetto.dev/#!/enable-timeline-sync
+const ENABLE_TIMELINE_SYNC_URL_PARAM = 'enable-timeline-sync';
+
 type ClientId = number;
 
 /**
@@ -74,6 +78,9 @@ class TimelineSync implements Plugin {
 
   async onTraceLoad(ctx: PluginContextTrace) {
     this._ctx = ctx;
+    if (location.href.match(ENABLE_TIMELINE_SYNC_URL_PARAM)) {
+      this.enableTimelineSync();
+    }
   }
 
   private enableTimelineSync() {
