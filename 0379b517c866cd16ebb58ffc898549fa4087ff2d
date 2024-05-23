@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2b7a4ea_16991453",
+        "filename": "src/trace_processor/importers/android_bugreport/android_bugreport_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-23T10:06:28Z",
+      "side": 1,
+      "message": "Given you are creating an instance anyway here, I\u0027d just expose this to the caller and create an instance and call Parse",
+      "range": {
+        "startLine": 73,
+        "startChar": 50,
+        "endLine": 75,
+        "endChar": 19
+      },
+      "revId": "0379b517c866cd16ebb58ffc898549fa4087ff2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
