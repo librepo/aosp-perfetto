@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3ace7e6_4129bb5f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/counters/intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-23T14:13:08Z",
+      "side": 0,
+      "message": "Just realised that this does not match the documentation...",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 31
+      },
+      "revId": "f7275fd0a57a5e55324946665713541957b535c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
