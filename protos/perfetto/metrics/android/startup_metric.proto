@@ -342,7 +342,7 @@ message AndroidStartupMetric {
     optional uint32 thread_utid = 3;
   }
 
-  // Next id: 24
+  // Next id: 25
   message Startup {
     // Random id uniquely identifying an app startup in this trace.
     optional uint32 startup_id = 1;
@@ -426,6 +426,10 @@ message AndroidStartupMetric {
 
     // Same as slow_start_reason, but with more detailed information.
     repeated SlowStartReasonDetailed slow_start_reason_detailed = 21;
+
+    // Same as slow_start_reason_detailed, but in the format of SlowStartReason messgage.
+    // slow_start_reason_retailed is obsolete once slow_start_reason_with_details is implemented.
+    repeated SlowStartReason slow_start_reason_with_details = 24;
 
     reserved 10;
   }

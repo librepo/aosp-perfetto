@@ -33,5 +33,10 @@ android_startup {
     slow_start_reason_detailed {
       reason: "Unlock running during launch"
     }
+    slow_start_reason_with_details {
+      reason_id: UNLOCK_RUNNING
+      reason: "Unlock running during launch"
+      launch_dur: 100
+    }
   }
 }

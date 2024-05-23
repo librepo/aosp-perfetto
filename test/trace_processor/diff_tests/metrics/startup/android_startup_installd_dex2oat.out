@@ -65,6 +65,11 @@ android_startup {
     slow_start_reason_detailed {
       reason: "dex2oat running during launch"
     }
+    slow_start_reason_with_details {
+      reason_id: DEX2OAT_RUNNING
+      reason: "dex2oat running during launch"
+      launch_dur: 100
+    }
   }
   startup {
     startup_id: 3
@@ -100,6 +105,11 @@ android_startup {
     slow_start_reason: "installd running during launch"
     slow_start_reason_detailed {
       reason: "installd running during launch"
+    }
+    slow_start_reason_with_details {
+      reason_id: INSTALLD_RUNNING
+      reason: "installd running during launch"
+      launch_dur: 100
     }
   }
   startup {
@@ -141,6 +151,16 @@ android_startup {
     }
     slow_start_reason_detailed {
       reason: "installd running during launch"
+    }
+    slow_start_reason_with_details {
+      reason_id: DEX2OAT_RUNNING
+      reason: "dex2oat running during launch"
+      launch_dur: 100
+    }
+    slow_start_reason_with_details {
+      reason_id: INSTALLD_RUNNING
+      reason: "installd running during launch"
+      launch_dur: 100
     }
   }
 }

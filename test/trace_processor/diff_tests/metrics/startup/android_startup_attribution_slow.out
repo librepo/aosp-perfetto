@@ -108,5 +108,20 @@ android_startup {
     slow_start_reason_detailed {
       reason: "JIT compiled methods"
     }
+    slow_start_reason_with_details {
+      reason_id: GC_ACTIVITY
+      reason: "GC Activity"
+      launch_dur: 999999900000000000
+    }
+    slow_start_reason_with_details {
+      reason_id: JIT_ACTIVITY
+      reason: "JIT Activity"
+      launch_dur: 999999900000000000
+    }
+    slow_start_reason_with_details {
+      reason_id: JIT_COMPILED_METHODS
+      reason: "JIT compiled methods"
+      launch_dur: 999999900000000000
+    }
   }
 }
