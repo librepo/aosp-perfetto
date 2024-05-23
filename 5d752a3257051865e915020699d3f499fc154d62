@@ -1,0 +1,114 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd7883ed_99b53be8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/oom_adjuster.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-23T12:08:36Z",
+      "side": 1,
+      "message": "Please change this to android_oom_adj_score_to_bucket_name",
+      "range": {
+        "startLine": 23,
+        "startChar": 25,
+        "endLine": 23,
+        "endChar": 61
+      },
+      "revId": "5d752a3257051865e915020699d3f499fc154d62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af2d7b9_8a11ec60",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/oom_adjuster.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-23T12:08:36Z",
+      "side": 1,
+      "message": "android_oom_adj_score_to_detailed_bucket_name",
+      "range": {
+        "startLine": 43,
+        "startChar": 25,
+        "endLine": 43,
+        "endChar": 61
+      },
+      "revId": "5d752a3257051865e915020699d3f499fc154d62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45b57f1b_27b2adad",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/oom_adjuster.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-23T12:08:36Z",
+      "side": 1,
+      "message": "Please remove this, this is not necessary. We don\u0027t need to expose the android_oom_adj_score_to_detailed_bucket_name as a view, we don\u0027t expect peope to really use it.",
+      "range": {
+        "startLine": 126,
+        "startChar": 68,
+        "endLine": 169,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e07cd82a_f700b94a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/oom_adjuster.sql",
+              "range": {
+                "startLine": 126,
+                "startChar": 0,
+                "endLine": 172,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "5d752a3257051865e915020699d3f499fc154d62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fc73595_97d98460",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/memory/android/oom_score.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-23T12:08:36Z",
+      "side": 1,
+      "message": "Please just put this in the process file, we don\u0027t need a separate file for this.",
+      "range": {
+        "startLine": 24,
+        "startChar": 74,
+        "endLine": 26,
+        "endChar": 69
+      },
+      "revId": "5d752a3257051865e915020699d3f499fc154d62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
