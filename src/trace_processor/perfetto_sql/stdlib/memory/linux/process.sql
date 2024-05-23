@@ -13,20 +13,7 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
-CREATE PERFETTO VIEW _all_counters_for_with_upid AS
-SELECT
-  ts,
-  LEAD(
-    ts, 1,
-    (SELECT COALESCE(end_ts, trace_end())
-    FROM process p WHERE p.upid = t.upid) + 1)
-    OVER (PARTITION BY track_id ORDER BY ts) - ts AS dur,
-  upid,
-  value,
-  name
-FROM counter c JOIN process_counter_track t
-ON t.id = c.track_id
-WHERE upid IS NOT NULL;
+INCLUDE PERFETTO MODULE memory.linux.general;
 
 -- All memory counters tables.
 

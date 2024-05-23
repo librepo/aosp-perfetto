@@ -2506,6 +2506,7 @@ perfetto_filegroup(
         "src/trace_processor/perfetto_sql/stdlib/android/dvfs.sql",
         "src/trace_processor/perfetto_sql/stdlib/android/freezer.sql",
         "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "src/trace_processor/perfetto_sql/stdlib/android/gpu.sql",
         "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
         "src/trace_processor/perfetto_sql/stdlib/android/io.sql",
         "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler.sql",
@@ -2620,6 +2621,7 @@ perfetto_filegroup(
 perfetto_filegroup(
     name = "src_trace_processor_perfetto_sql_stdlib_memory_android_android",
     srcs = [
+        "src/trace_processor/perfetto_sql/stdlib/memory/android/gpu.sql",
         "src/trace_processor/perfetto_sql/stdlib/memory/android/oom_score.sql",
     ],
 )
@@ -2628,6 +2630,7 @@ perfetto_filegroup(
 perfetto_filegroup(
     name = "src_trace_processor_perfetto_sql_stdlib_memory_linux_linux",
     srcs = [
+        "src/trace_processor/perfetto_sql/stdlib/memory/linux/general.sql",
         "src/trace_processor/perfetto_sql/stdlib/memory/linux/high_watermark.sql",
         "src/trace_processor/perfetto_sql/stdlib/memory/linux/process.sql",
     ],
