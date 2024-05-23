@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "182558f5_7e3e9c56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-23T15:14:50Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of this\n\n1. What you wrote in the commit message doesn\u0027t match my reading of the code and my experience. index.html loads resources always relative to its position, so if you have\n/foo/index.html it tries to load /foo/v123/xxx_bundle.js, NOT /v123/xxx:bundle.js\n\nA concrete example is the way the CI works, see: https://storage.googleapis.com/perfetto-ci-artifacts/20240523110307--cls-3098498-4--ui-clang-x86_64-release/ui/index.html\n\nWhat am I missing?\n\n2. Adds more complexity to index.html that is very load bearing, as it needs to work cross version. I want to touch it as little as possible. If you really want this do in some other way (in build.js, or elsewhere patch index.html in your scritps)",
+      "revId": "ee426dfcbc6c6dc9fdc3679db0a5e6345948aa97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
