@@ -194,6 +194,8 @@ if (is_android && (perfetto_build_standalone || perfetto_build_with_android)) {
   all_targets += [ "test/vts:perfetto_vts_deps" ]
 }
 
+all_targets += [ "src/callstack_gen" ]
+
 group("all") {
   testonly = true  # allow to build also test targets
   deps = all_targets
