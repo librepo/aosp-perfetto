@@ -22,6 +22,30 @@
       },
       "revId": "f7275fd0a57a5e55324946665713541957b535c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f66ca1e5_108b4f84",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/counters/intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-23T14:31:53Z",
+      "side": 0,
+      "message": "Fixed in the next CL.",
+      "parentUuid": "c3ace7e6_4129bb5f",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 31
+      },
+      "revId": "f7275fd0a57a5e55324946665713541957b535c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
