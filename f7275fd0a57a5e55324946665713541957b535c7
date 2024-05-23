@@ -39,6 +39,30 @@
       },
       "revId": "f7275fd0a57a5e55324946665713541957b535c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c4749b7_d82906e2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/oom_adjuster.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-23T14:12:03Z",
+      "side": 1,
+      "message": "Yes because all of the metrics are using this table. They can also use `android_oom_adj_intervals`, join with process for android_appid and replace the bucket with new bucket, but it seems messy. This table can be cleaned up if needed, too. I believe there should be an intermediate table with only unnecessary ids.",
+      "parentUuid": "03a50dcd_28ac62a2",
+      "range": {
+        "startLine": 77,
+        "startChar": 48,
+        "endLine": 126,
+        "endChar": 0
+      },
+      "revId": "f7275fd0a57a5e55324946665713541957b535c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
