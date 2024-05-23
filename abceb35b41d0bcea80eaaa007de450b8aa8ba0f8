@@ -40,6 +40,30 @@
       ],
       "revId": "abceb35b41d0bcea80eaaa007de450b8aa8ba0f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80e3d183_2fcc86bc",
+        "filename": "src/trace_processor/importers/proto/args_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-23T09:40:16Z",
+      "side": 1,
+      "message": "You don\u0027t need this: just capture the storage in the DeinterningArgsPArser instead of trying to use the one here. Having an extra copy is totally fine.",
+      "parentUuid": "4cee32df_ce94d397",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 25
+      },
+      "revId": "abceb35b41d0bcea80eaaa007de450b8aa8ba0f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
