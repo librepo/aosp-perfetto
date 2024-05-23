@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c525231d_fa4e9b84",
+        "filename": "src/trace_processor/db/column/arrangement_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-23T12:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d84820c9_55d604aa",
+      "range": {
+        "startLine": 74,
+        "startChar": 13,
+        "endLine": 74,
+        "endChar": 37
+      },
+      "revId": "fb3cd0e29462cbc1c17f098bab74a0b2a7538476",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d700c3ad_7f46e8b5",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-22T07:26:49Z",
       "side": 1,
       "message": "Can you please add handling this case somewhere? We can just have caller of `OrderedIndexSearchValidated` use Eq and then Not the result.",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 23
+      },
+      "revId": "fb3cd0e29462cbc1c17f098bab74a0b2a7538476",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e707c613_dbd4e163",
+        "filename": "src/trace_processor/db/column/data_layer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-23T12:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d700c3ad_7f46e8b5",
       "range": {
         "startLine": 159,
         "startChar": 4,
