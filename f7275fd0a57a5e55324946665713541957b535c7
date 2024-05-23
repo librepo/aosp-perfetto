@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a01852d_0a43861a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-23T14:00:37Z",
+      "side": 1,
+      "message": "LGTM thanks!",
+      "revId": "f7275fd0a57a5e55324946665713541957b535c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a50dcd_28ac62a2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/oom_adjuster.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-23T14:00:37Z",
+      "side": 1,
+      "message": "Do we need this indirection anymore?",
+      "range": {
+        "startLine": 77,
+        "startChar": 48,
+        "endLine": 126,
+        "endChar": 0
+      },
+      "revId": "f7275fd0a57a5e55324946665713541957b535c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
