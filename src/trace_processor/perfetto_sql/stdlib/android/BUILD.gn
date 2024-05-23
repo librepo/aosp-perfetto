@@ -33,6 +33,7 @@ perfetto_sql_source_set("android") {
     "dvfs.sql",
     "freezer.sql",
     "garbage_collection.sql",
+    "gpu.sql",
     "input.sql",
     "io.sql",
     "job_scheduler.sql",

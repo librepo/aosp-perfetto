@@ -1277,3 +1277,20 @@ class AndroidStdlib(TestSuite):
         "android.content.pm.action.SESSION_COMMITTED","com.android.launcher3",3219,0,91360380556725,15221753
         "android.intent.action.PACKAGE_ADDED","system",2519,0,91360396877398,107502
         """))
+
+  def test_gpu_frequency(self):
+    return DiffTestBlueprint(
+        trace=Path('../../metrics/graphics/gpu_frequency_metric.textproto'),
+        query="""
+        INCLUDE PERFETTO MODULE android.gpu;
+        SELECT *
+        FROM android_gpu_frequency;
+      """,
+        out=Csv("""
+        "ts","dur","gpu_id","gpu_freq"
+        200001000000,2000000,0,585000
+        200003000000,1000000,0,0
+        200004000000,2000000,0,603000
+        200002000000,3000000,1,400000
+        200005000000,1000000,1,758000
+      """))
