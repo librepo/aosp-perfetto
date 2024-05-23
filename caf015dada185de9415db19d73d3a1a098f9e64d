@@ -22,6 +22,30 @@
       },
       "revId": "caf015dada185de9415db19d73d3a1a098f9e64d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73fc2044_b1cac4bc",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/gpu.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-23T14:11:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17ecac29_a69d7d31",
+      "range": {
+        "startLine": 17,
+        "startChar": 43,
+        "endLine": 42,
+        "endChar": 44
+      },
+      "revId": "caf015dada185de9415db19d73d3a1a098f9e64d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
