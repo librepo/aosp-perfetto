@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12e6686e_2f61674c",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-23T09:49:51Z",
+      "side": 1,
+      "message": "I really don\u0027t like that there are two protos, one \"detailed\" and one \"with_details\". As a reader, my immediate question is what is the difference between the two? Can we rename or at least add a comment?",
+      "range": {
+        "startLine": 430,
+        "startChar": 0,
+        "endLine": 430,
+        "endChar": 65
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b3b30067_09466707",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/metrics/android/startup_metric.proto",
+              "range": {
+                "startLine": 430,
+                "startChar": 0,
+                "endLine": 430,
+                "endChar": 0
+              },
+              "replacement": "    // A list of identified potential causes for slow startup with detailed\n    // information.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "64f704d4f828c1591186998e30d45ea221ee5872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
