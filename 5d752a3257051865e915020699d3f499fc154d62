@@ -133,6 +133,30 @@
       },
       "revId": "5d752a3257051865e915020699d3f499fc154d62",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "164b2259_d7d9cfce",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/memory/android/oom_score.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-23T12:19:22Z",
+      "side": 1,
+      "message": "It\u0027s the table that most people want most of the time. I don\u0027t think it\u0027s worth the overhead of a different file.",
+      "parentUuid": "1ab5a21d_2aebb73b",
+      "range": {
+        "startLine": 24,
+        "startChar": 74,
+        "endLine": 26,
+        "endChar": 69
+      },
+      "revId": "5d752a3257051865e915020699d3f499fc154d62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
