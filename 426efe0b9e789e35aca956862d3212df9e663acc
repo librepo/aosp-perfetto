@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fab1fbf_1c1aa94c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-23T15:51:34Z",
+      "side": 1,
+      "message": "Hmm I don\u0027t quite like this approach because it breaks the build pipelining, conceptually and practically.\nConceptually: you are editing inline a file with itself, which makes dependency tracking harder to follow.\nPractically: this doesn\u0027t work in watch mode, and can\u0027t possibly work, because if you try to add a dependency to this in the RULES you\u0027ll end up looping forever. \nThe proper way to do this (but I have a more pragmatic alternative below) would be:\n\n1. Change rollup.config.js to generate xxx_bundle.full.js rather than xxx_bundle.js\n2. Create a watch rule for xxx_bundle.full.js that either:\n   1. Passes the file in input to uglify-js and writes xxx_bundle.js (and deletes the non-minified one)\n   2. Renames xxx_bundle.full.js to xxx_bundle.js when not using --minify-js\n\nThis would keep the whole system working without creating races or loops.\n\nHOWEVER...\n\nI think a simpler approach could be:\n- add a cmdline flag to ui/build as you are doing\n- do NOT use UglifyJs in the build script\n- Pass instead an env var to rollup, similar to what we do in ENABLE_OPEN_PERFETTO_TRACE:true\n- Do the minification in rollup, by editing rollup.config.js. I think you can use rollup-plugin-uglify or just move the code you have here there.",
+      "revId": "426efe0b9e789e35aca956862d3212df9e663acc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbdbc607_d5e7082b",
+        "filename": "ui/build.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-23T15:51:34Z",
+      "side": 1,
+      "message": "can we put this",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9f30a03a_0acdeb58",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/build.js",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "const UglifyJS \u003d require(\u0027uglify-js\u0027);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "426efe0b9e789e35aca956862d3212df9e663acc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
