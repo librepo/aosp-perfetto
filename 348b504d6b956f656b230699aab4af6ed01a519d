@@ -33,6 +33,24 @@
       "message": "Would mind mind adding per-file ONWERship instead? just for surfaceflinger* and the directories you need?",
       "revId": "348b504d6b956f656b230699aab4af6ed01a519d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18cc4ed1_971c0ff9",
+        "filename": "protos/perfetto/trace/android/OWNERS",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170688
+      },
+      "writtenOn": "2024-05-23T21:34:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17abd710_5457c1bb",
+      "revId": "348b504d6b956f656b230699aab4af6ed01a519d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
