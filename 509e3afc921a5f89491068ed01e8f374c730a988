@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5d270d2_37a7973e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/export/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-23T09:44:02Z",
+      "side": 1,
+      "message": "I don\u0027t think we need a new module for this, given this is very specific to stack sampling, can we not put this in the already existing stack_frame module?",
+      "range": {
+        "startLine": 17,
+        "startChar": 25,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "509e3afc921a5f89491068ed01e8f374c730a988",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86e5b4b9_73a62796",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/export/firefox.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-23T09:44:02Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 409,
+        "startChar": 2,
+        "endLine": 422,
+        "endChar": 49
+      },
+      "revId": "509e3afc921a5f89491068ed01e8f374c730a988",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
