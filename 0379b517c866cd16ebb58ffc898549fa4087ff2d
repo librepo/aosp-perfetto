@@ -22,6 +22,30 @@
       },
       "revId": "0379b517c866cd16ebb58ffc898549fa4087ff2d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41a55e27_472d7854",
+        "filename": "src/trace_processor/importers/android_bugreport/android_bugreport_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-23T10:33:49Z",
+      "side": 1,
+      "message": "It makes it just convenient for the caller to not have to care about instances or how exactly this works. There is no scenario where a user would want to keep an instance of this object around so why even let them.",
+      "parentUuid": "f2b7a4ea_16991453",
+      "range": {
+        "startLine": 73,
+        "startChar": 50,
+        "endLine": 75,
+        "endChar": 19
+      },
+      "revId": "0379b517c866cd16ebb58ffc898549fa4087ff2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
