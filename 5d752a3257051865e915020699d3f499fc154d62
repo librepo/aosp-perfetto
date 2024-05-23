@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3bee6ab_e5bcdc5e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/oom_adjuster.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-23T12:20:41Z",
+      "side": 1,
+      "message": "I understand but we should push this down to the callers of this (e.g. the memory metric).",
+      "parentUuid": "cae739d3_8a08df67",
+      "range": {
+        "startLine": 126,
+        "startChar": 68,
+        "endLine": 169,
+        "endChar": 29
+      },
+      "revId": "5d752a3257051865e915020699d3f499fc154d62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4fc73595_97d98460",
         "filename": "src/trace_processor/perfetto_sql/stdlib/memory/android/oom_score.sql",
         "patchSetId": 1
