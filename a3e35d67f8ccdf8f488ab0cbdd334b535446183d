@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e532a56_1e9e4cd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-05-23T18:56:21Z",
+      "side": 1,
+      "message": "Thanks for all the feedback! I\u0027ve captured these in a doc (to be shared separately).",
+      "parentUuid": "ab481993_cd009ede",
+      "revId": "a3e35d67f8ccdf8f488ab0cbdd334b535446183d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bf9f40a_b5820fa9",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c20c80_b1ec6f96",
+        "filename": "ui/src/frontend/charts/histogram/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-05-23T18:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bf9f40a_b5820fa9",
+      "revId": "a3e35d67f8ccdf8f488ab0cbdd334b535446183d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90cf73d6_dee23f56",
@@ -48,6 +84,30 @@
       "writtenOn": "2024-05-16T12:14:55Z",
       "side": 1,
       "message": "We should schedule a redraw once we have the data rather than on a fixed timeout.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 49
+      },
+      "revId": "a3e35d67f8ccdf8f488ab0cbdd334b535446183d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09819011_60f7d5d4",
+        "filename": "ui/src/frontend/charts/histogram/tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-05-23T18:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90cf73d6_dee23f56",
       "range": {
         "startLine": 44,
         "startChar": 0,
@@ -99,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1187d61_ca0e47e9",
+        "filename": "ui/src/frontend/charts/histogram/tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-05-23T18:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d1654b0_f0c33e37",
+      "range": {
+        "startLine": 73,
+        "startChar": 22,
+        "endLine": 73,
+        "endChar": 55
+      },
+      "revId": "a3e35d67f8ccdf8f488ab0cbdd334b535446183d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50104151_812118c9",
@@ -122,6 +206,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5828c2da_76b750a1",
+        "filename": "ui/src/frontend/sql_table/tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-05-23T18:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50104151_812118c9",
+      "range": {
+        "startLine": 48,
+        "startChar": 44,
+        "endLine": 48,
+        "endChar": 45
+      },
+      "revId": "a3e35d67f8ccdf8f488ab0cbdd334b535446183d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1acc5f9f_0c3d63e6",
@@ -135,6 +243,30 @@
       "writtenOn": "2024-05-16T12:14:55Z",
       "side": 1,
       "message": "Could we move the new item above this divider? The operations above this divider affect the given column, while the operations below affect the entire table (e.g. adding a new column).\n\nProbably I should add a comment about this here...",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 21
+      },
+      "revId": "a3e35d67f8ccdf8f488ab0cbdd334b535446183d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a58711a_cd235eb6",
+        "filename": "ui/src/frontend/sql_table/table.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-05-23T18:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1acc5f9f_0c3d63e6",
       "range": {
         "startLine": 157,
         "startChar": 0,

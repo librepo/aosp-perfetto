@@ -102,6 +102,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5df4335e_1aaf4756",
+        "filename": "ui/src/frontend/charts/histogram/tab.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-05-23T18:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "668caa4c_39a2cad4",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 17
+      },
+      "revId": "c3486e7293da09900b478435ac0d4bf3f4622e21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64fc4524_b5673196",
@@ -125,6 +149,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d66f9e5_6f4b8242",
+        "filename": "ui/src/frontend/charts/histogram/tab.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-05-23T18:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64fc4524_b5673196",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 35
+      },
+      "revId": "c3486e7293da09900b478435ac0d4bf3f4622e21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5030c12a_dba6c1fa",
@@ -138,6 +186,30 @@
       "writtenOn": "2024-05-16T13:17:08Z",
       "side": 1,
       "message": "Also it would probably be nice to abstract this into a mithril component, so it can be reused e.g. as a part of other tabs and plugins.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 21
+      },
+      "revId": "c3486e7293da09900b478435ac0d4bf3f4622e21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb675193_cb1432a1",
+        "filename": "ui/src/frontend/charts/histogram/tab.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-05-23T18:56:21Z",
+      "side": 1,
+      "message": "Acknowledged -- captured in the doc!",
+      "parentUuid": "5030c12a_dba6c1fa",
       "range": {
         "startLine": 77,
         "startChar": 0,
@@ -195,6 +267,30 @@
           ]
         }
       ],
+      "revId": "c3486e7293da09900b478435ac0d4bf3f4622e21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab33d64e_f297cdcb",
+        "filename": "ui/src/frontend/sql_table/state.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-05-23T18:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a728b957_db7677f1",
+      "range": {
+        "startLine": 262,
+        "startChar": 25,
+        "endLine": 262,
+        "endChar": 38
+      },
       "revId": "c3486e7293da09900b478435ac0d4bf3f4622e21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
