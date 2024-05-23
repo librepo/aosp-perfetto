@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3acd8759_e996dc75",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/export/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-23T10:01:31Z",
+      "side": 1,
+      "message": "Firefox profiles could in theory export slices too. so it is not just samples.\n\nI am not familiar with your plans for the stdlib. It seems there are a lot of modules already with few files in them. So I can see why adding one more is not really helping here. I guess I miss some sort of catch all utils module. \n\nAnyway happy to put it where you think makes the most sense. I know Anna has been looking into this too. Maybe she has a good idea?",
+      "parentUuid": "c5d270d2_37a7973e",
+      "range": {
+        "startLine": 17,
+        "startChar": 25,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "509e3afc921a5f89491068ed01e8f374c730a988",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86e5b4b9_73a62796",
         "filename": "src/trace_processor/perfetto_sql/stdlib/export/firefox.sql",
         "patchSetId": 1
