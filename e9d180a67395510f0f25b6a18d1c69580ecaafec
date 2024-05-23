@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab176ff2_49c04458",
+        "filename": "Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-05-23T13:44:12Z",
+      "side": 1,
+      "message": "@smoreland@google.com\n\nDo you see any problems with making this recovery available? What does that entail?",
+      "parentUuid": "da1e467d_50139054",
+      "range": {
+        "startLine": 747,
+        "startChar": 4,
+        "endLine": 747,
+        "endChar": 29
+      },
+      "revId": "e9d180a67395510f0f25b6a18d1c69580ecaafec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b40ce89_0530de60",
         "filename": "Android.bp",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-22T16:28:52Z",
       "side": 1,
       "message": "I\u0027m not sure what the effect of this are going to be. Does it mean that, since this is exposed to vendors, we\u0027re not going to be allowed to change the source API, because we might break code not under our control?\n\nIn that case I\u0027d rather we avoid this.\n\nIf we\u0027re building ServiceManager.cpp for vendor, we could just define PERFETTO_TE as an empty macro in ServiceManager.cpp and avoid calling the initialization to avoid linking the library.",
+      "range": {
+        "startLine": 748,
+        "startChar": 4,
+        "endLine": 748,
+        "endChar": 27
+      },
+      "revId": "e9d180a67395510f0f25b6a18d1c69580ecaafec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5ac51f0_a2e6d93a",
+        "filename": "Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-05-23T13:44:12Z",
+      "side": 1,
+      "message": "@smoreland@google.com\n\nDo you know what are the semantics of `vendor_available: true`? Does it mean that we will not be allowed to make any change to the source API of this library because it might be used by vendor code?",
+      "parentUuid": "7b40ce89_0530de60",
       "range": {
         "startLine": 748,
         "startChar": 4,
