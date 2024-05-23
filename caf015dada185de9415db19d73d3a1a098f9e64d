@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17ecac29_a69d7d31",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/gpu.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-23T13:36:30Z",
+      "side": 1,
+      "message": "Can you create a new GPU module for this? gpufreq is not special for Android afaik, it\u0027s a generic GPU concept.",
+      "range": {
+        "startLine": 17,
+        "startChar": 43,
+        "endLine": 42,
+        "endChar": 44
+      },
+      "revId": "caf015dada185de9415db19d73d3a1a098f9e64d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
