@@ -151,6 +151,30 @@
       },
       "revId": "671ca39f0206b67535a96ddd9cc7bc650c404136",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "192334d1_c610684c",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 8
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-23T15:59:33Z",
+      "side": 1,
+      "message": "no I meant can you keep only the win_srcs here and emit (doing set intersection in python) (src-win_srcs) and then (win_srcs)? Essentially what I\u0027m proposing has no effect on the resulting BUILD file (where I like the current result) just makes the python code here a bit nicer to follow",
+      "parentUuid": "92d22ea9_7fbe7311",
+      "range": {
+        "startLine": 362,
+        "startChar": 9,
+        "endLine": 362,
+        "endChar": 21
+      },
+      "revId": "671ca39f0206b67535a96ddd9cc7bc650c404136",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
