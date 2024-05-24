@@ -34,6 +34,24 @@
       "parentUuid": "182558f5_7e3e9c56",
       "revId": "ee426dfcbc6c6dc9fdc3679db0a5e6345948aa97",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "787311e9_6a9aba41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-24T08:56:50Z",
+      "side": 1,
+      "message": "\u003e Serving from a non-root path does work, but not if you serve index.html from /path instead of from /path/index.html. In that case, the relative path to frontend_bundle.js doesn\u0027t resolve as desired.\n\n\nI\u0027m still not sure I understand if you serve from /path/(index.html) it will load /path/frontend_bundle.js.\n\nCan you make a specific example of your intended directory structure. I\u0027m a bit lost\n\n\u003e Would you prefer that build.js modifies the html more directly, rather than reading a data attribute that build.js sets?\n\nLet\u0027s figure out first what you want to do and then I can suggest something. In general I\u0027d like to try to minimize complexity of index.html as much as possible.\nBut I need to understand your use case to understand what the real problem is",
+      "parentUuid": "67fadb57_23d65705",
+      "revId": "ee426dfcbc6c6dc9fdc3679db0a5e6345948aa97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
