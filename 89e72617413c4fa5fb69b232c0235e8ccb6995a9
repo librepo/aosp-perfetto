@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b774c481_03125049",
+        "filename": "include/perfetto/public/producer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-05-24T16:40:15Z",
+      "side": 1,
+      "message": "\u003e out of curiosity, why do you have the INIT() macro below rather than assigning to \u003d 0 here?\n\nYou got that right, it\u0027s because this is a C header.\n\n\u003e I think so, but then why there are no cplusplus/externC guards?\n\nThe extern \"C\" guards only tell the compiler to use a different mangling, they don\u0027t prevent C++ code from being included. That\u0027s why we never put them.",
+      "parentUuid": "f49aa0ef_d6731031",
+      "range": {
+        "startLine": 38,
+        "startChar": 29,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "89e72617413c4fa5fb69b232c0235e8ccb6995a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5978298b_6f5941dd",
@@ -96,6 +120,30 @@
           ]
         }
       ],
+      "revId": "89e72617413c4fa5fb69b232c0235e8ccb6995a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1297c3a8_6b6256f8",
+        "filename": "src/shared_lib/producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-05-24T16:40:15Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "5978298b_6f5941dd",
+      "range": {
+        "startLine": 46,
+        "startChar": 44,
+        "endLine": 46,
+        "endChar": 45
+      },
       "revId": "89e72617413c4fa5fb69b232c0235e8ccb6995a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
