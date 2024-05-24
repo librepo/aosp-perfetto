@@ -57,6 +57,7 @@
     "eslint": "^8.43.0",
     "eslint-config-google": "^0.14.0",
     "jest": "^26.6.3",
+    "uglify-js": "^3.17.4",
     "node-watch": "^0.7.3",
     "pixelmatch": "^5.3.0",
     "pngjs": "^6.0.0",

@@ -181,6 +181,9 @@ devDependencies:
   typescript:
     specifier: 5.0.4
     version: 5.0.4
+  uglify-js:
+    specifier: ^3.17.4
+    version: 3.17.4
 
 packages:
 
@@ -5769,7 +5772,6 @@ packages:
     resolution: {integrity: sha512-T9q82TJI9e/C1TAxYvfb16xO120tMVFZrGA3f9/P4424DNu6ypK103y0GPFVa17yotwSyZW5iYXgjYHkGrJW/g==}
     engines: {node: '>=0.8.0'}
     hasBin: true
-    dev: false
 
   /unbzip2-stream@1.4.3:
     resolution: {integrity: sha512-mlExGW4w71ebDJviH16lQLtZS32VKqsSfk80GCfUlwT/4/hNRFsoscrF/c++9xinkMzECL1uL9DDwXqFWkruPg==}
@@ -6475,4 +6477,5 @@ packages:
   file:src/base/utils:
     resolution: {directory: src/base/utils, type: directory}
     name: custom_utils
+    version: 0.0.1
     dev: false

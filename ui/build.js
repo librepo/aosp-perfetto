@@ -72,6 +72,7 @@ const fs = require('fs');
 const http = require('http');
 const path = require('path');
 const fswatch = require('node-watch');  // Like fs.watch(), but works on Linux.
+const UglifyJS = require("uglify-js");
 const pjoin = path.join;
 
 const ROOT_DIR = path.dirname(__dirname);  // The repo root.
@@ -79,6 +80,7 @@ const VERSION_SCRIPT = pjoin(ROOT_DIR, 'tools/write_version_header.py');
 const GEN_IMPORTS_SCRIPT = pjoin(ROOT_DIR, 'tools/gen_ui_imports');
 
 const cfg = {
+  minifyJs: '',
   watch: false,
   verbose: false,
   debug: false,
@@ -126,7 +128,8 @@ const RULES = [
     r: /ui\/src\/test\/diff_viewer\/(.+[.](?:html|js))/,
     f: copyUiTestArtifactsAssets,
   },
-  {r: /.*\/dist\/.+\/(?!manifest\.json).*/, f: genServiceWorkerManifestJson},
+  {r: /.*\/dist\/.+\/([^\/]*bundle\.full\.js)$/, f: maybeMinifyJs},
+  {r: /.*\/dist\/.+\/(?!(manifest\.json|\.full\.js)).*/, f: genServiceWorkerManifestJson},
   {r: /.*\/dist\/.*[.](js|html|css|wasm)$/, f: notifyLiveServer},
 ];
 
@@ -140,6 +143,9 @@ const subprocesses = [];
 async function main() {
   const parser = new argparse.ArgumentParser();
   parser.add_argument('--out', {help: 'Output directory'});
+  parser.add_argument('--minify-js', {
+    help: 'Minify js files: activate with \'preserve_comments\' or \'all\'',
+  });
   parser.add_argument('--watch', '-w', {action: 'store_true'});
   parser.add_argument('--serve', '-s', {action: 'store_true'});
   parser.add_argument('--serve-host', {help: '--serve bind host'});
@@ -181,6 +187,9 @@ async function main() {
   cfg.openPerfettoTrace = !!args.open_perfetto_trace;
   cfg.startHttpServer = args.serve;
   cfg.noOverrideGnArgs = !!args.no_override_gn_args;
+  if (args.minify_js) {
+    cfg.minifyJs = args.minify_js;
+  }
   if (args.bigtrace) {
     cfg.outBigtraceDistDir = ensureDir(pjoin(cfg.outDistDir, 'bigtrace'));
   }
@@ -278,6 +287,9 @@ async function main() {
     }
 
     bundleJs('rollup.config.js');
+    maybeMinifyJs(pjoin(cfg.outDistDir,'frontend_bundle.full.js'));
+    maybeMinifyJs(pjoin(cfg.outDistDir,'engine_bundle.full.js'));
+    maybeMinifyJs(pjoin(cfg.outDistDir,'traceconv_bundle.full.js'));
     genServiceWorkerManifestJson();
 
     // Watches the /dist. When changed:
@@ -550,6 +562,28 @@ function bundleJs(cfgName) {
   } else {
     addTask(execModule, ['rollup', args]);
   }
+}
+
+function maybeMinifyJs(absPath) {
+  function maybeMinifyAlwaysRenameJs(absPath) {
+    if (!fs.existsSync(absPath)) {
+      return;
+    }
+    if (cfg.minifyJs === 'preserve_comments' || cfg.minifyJs === 'all') {
+      let contents = fs.readFileSync(absPath);
+      const minified = UglifyJS.minify(
+      contents.toString(),
+      cfg.minifyJs === 'preserve_comments' ?
+        // E.g. to ensure license information is preserved.
+        {output: {comments: "all"}} :
+        undefined
+    );
+      fs.writeFileSync(absPath, minified.code);
+    }
+    const newAbsPath = absPath.replace(/[.]full[.]js$/, '.js');
+    fs.renameSync(absPath, newAbsPath);
+  }
+  addTask(maybeMinifyAlwaysRenameJs, [absPath]);
 }
 
 function genServiceWorkerManifestJson() {
