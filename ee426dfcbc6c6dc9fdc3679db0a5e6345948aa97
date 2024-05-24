@@ -16,6 +16,24 @@
       "message": "I\u0027m not a fan of this\n\n1. What you wrote in the commit message doesn\u0027t match my reading of the code and my experience. index.html loads resources always relative to its position, so if you have\n/foo/index.html it tries to load /foo/v123/xxx_bundle.js, NOT /v123/xxx:bundle.js\n\nA concrete example is the way the CI works, see: https://storage.googleapis.com/perfetto-ci-artifacts/20240523110307--cls-3098498-4--ui-clang-x86_64-release/ui/index.html\n\nWhat am I missing?\n\n2. Adds more complexity to index.html that is very load bearing, as it needs to work cross version. I want to touch it as little as possible. If you really want this do in some other way (in build.js, or elsewhere patch index.html in your scritps)",
       "revId": "ee426dfcbc6c6dc9fdc3679db0a5e6345948aa97",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67fadb57_23d65705",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3446554
+      },
+      "writtenOn": "2024-05-24T08:40:43Z",
+      "side": 1,
+      "message": "Sorry, my initial description didn\u0027t quite capture the problem.\n\nServing from a non-root path does work, but not if you serve index.html from /path instead of from /path/index.html. In that case, the relative path to frontend_bundle.js doesn\u0027t resolve as desired.\n\nAs to the implementation itself and your suggestion to move it over to build.js:\n\nI tried to use the same pattern as is done for the versioning, which is a combination of build.js to inject the param, to then be evaluated via html. Would you prefer that build.js modifies the html more directly, rather than reading a data attribute that build.js sets?\nI thought about this initially, but I figured that might be a more significant / more error-prone change, which is why I went with the current approach. However, I\u0027m happy to adjust the code so you can take another look at if that is a direction you think is more promising.",
+      "parentUuid": "182558f5_7e3e9c56",
+      "revId": "ee426dfcbc6c6dc9fdc3679db0a5e6345948aa97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
