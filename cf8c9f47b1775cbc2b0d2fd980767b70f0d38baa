@@ -104,6 +104,30 @@
       },
       "revId": "cf8c9f47b1775cbc2b0d2fd980767b70f0d38baa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2dc1611_05321e70",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-24T16:37:11Z",
+      "side": 1,
+      "message": "+1 on this, please split them out if you expect to get these from field traces. We cannot approve things where we cannot guarantee the source of the strings.",
+      "parentUuid": "8a641c2a_1e698720",
+      "range": {
+        "startLine": 141,
+        "startChar": 35,
+        "endLine": 142,
+        "endChar": 40
+      },
+      "revId": "cf8c9f47b1775cbc2b0d2fd980767b70f0d38baa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
