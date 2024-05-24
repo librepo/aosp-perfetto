@@ -169,6 +169,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99be7552_4cf37b2a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/export/firefox.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-24T14:54:01Z",
+      "side": 1,
+      "message": "Quoting https://perfetto.dev/docs/analysis/perfetto-sql-syntax#defining-macros\n\n\u003e Macros are powerful but also dangerous if used incorrectly, making debugging extremely difficult. For this reason, it\u0027s recommended that they are used sparingly when they are needed and only for the recommended uses described above. If only passing around scalar SQL values, use functions as discussed above.\n\nSo yes.",
+      "parentUuid": "294ebf3a_95b7b3a2",
+      "range": {
+        "startLine": 115,
+        "startChar": 16,
+        "endLine": 115,
+        "endChar": 21
+      },
+      "revId": "509e3afc921a5f89491068ed01e8f374c730a988",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0c97b71_b58f6664",
         "filename": "src/trace_processor/perfetto_sql/stdlib/export/firefox.sql",
         "patchSetId": 1
