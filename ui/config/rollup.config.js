@@ -28,7 +28,7 @@ function defBundle(tsRoot, bundle, distDir) {
       name: bundle,
       format: 'iife',
       esModule: false,
-      file: `${OUT_SYMLINK}/${distDir}/${bundle}_bundle.js`,
+      file: `${OUT_SYMLINK}/${distDir}/${bundle}_bundle.full.js`,
       sourcemap: true,
     },
     plugins: [
