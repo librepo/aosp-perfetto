@@ -52,6 +52,24 @@
       "parentUuid": "67fadb57_23d65705",
       "revId": "ee426dfcbc6c6dc9fdc3679db0a5e6345948aa97",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2909fce_ae17eb29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3446554
+      },
+      "writtenOn": "2024-05-24T09:07:50Z",
+      "side": 1,
+      "message": "I am serving index.html from https://example.com/perfetto (note: not from https://example.com/perfetto/index.html or https://example.com/perfetto/).\nThis then tries to load the resources from https://example.com/vx.y/, rather than https://example.com/perfetto/vx.y.",
+      "parentUuid": "787311e9_6a9aba41",
+      "revId": "ee426dfcbc6c6dc9fdc3679db0a5e6345948aa97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
