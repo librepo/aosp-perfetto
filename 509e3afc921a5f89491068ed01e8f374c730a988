@@ -120,6 +120,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d9eac09_c1d05a82",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/export/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-24T15:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "541f062a_a6a7dd91",
+      "range": {
+        "startLine": 17,
+        "startChar": 25,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "509e3afc921a5f89491068ed01e8f374c730a988",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e4b4539_9afe0f47",
@@ -191,6 +215,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "733d34d6_75022959",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/export/firefox.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-24T15:29:36Z",
+      "side": 1,
+      "message": "Note to self: RTFM\n\nBut now I also remembered that I had it as a function before. The \"problem\" is that if I use a function I need to wrap the result into a json() call (function returns string, so the SQLITE query compiler does not \"see\" that this is indeed valid json already).\n\nI already need to do this with _export_firefox_thread_markers() (see below)\n\nAnyway don\u0027t think this additional json() is a good enough reason to have a MACRO.\n\nchanged!",
+      "parentUuid": "99be7552_4cf37b2a",
+      "range": {
+        "startLine": 115,
+        "startChar": 16,
+        "endLine": 115,
+        "endChar": 21
+      },
+      "revId": "509e3afc921a5f89491068ed01e8f374c730a988",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0c97b71_b58f6664",
@@ -204,6 +252,30 @@
       "writtenOn": "2024-05-24T13:56:01Z",
       "side": 1,
       "message": "This can be a function",
+      "range": {
+        "startLine": 128,
+        "startChar": 16,
+        "endLine": 128,
+        "endChar": 21
+      },
+      "revId": "509e3afc921a5f89491068ed01e8f374c730a988",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe05afd_e725426c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/export/firefox.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-24T15:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0c97b71_b58f6664",
       "range": {
         "startLine": 128,
         "startChar": 16,
@@ -237,6 +309,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55c76fb9_1d336021",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/export/firefox.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-24T15:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7798c8fe_d7af83a5",
+      "range": {
+        "startLine": 230,
+        "startChar": 19,
+        "endLine": 230,
+        "endChar": 20
+      },
+      "revId": "509e3afc921a5f89491068ed01e8f374c730a988",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd557a8b_25a65998",
@@ -250,6 +346,30 @@
       "writtenOn": "2024-05-24T13:56:01Z",
       "side": 1,
       "message": "This can be a table function.",
+      "range": {
+        "startLine": 332,
+        "startChar": 16,
+        "endLine": 332,
+        "endChar": 21
+      },
+      "revId": "509e3afc921a5f89491068ed01e8f374c730a988",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa9e6186_e83d0e4a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/export/firefox.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-24T15:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd557a8b_25a65998",
       "range": {
         "startLine": 332,
         "startChar": 16,
@@ -283,6 +403,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d4048f8_82ef7949",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/export/firefox.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-24T15:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56a3dca2_819d448b",
+      "range": {
+        "startLine": 341,
+        "startChar": 11,
+        "endLine": 341,
+        "endChar": 16
+      },
+      "revId": "509e3afc921a5f89491068ed01e8f374c730a988",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86e5b4b9_73a62796",
@@ -296,6 +440,30 @@
       "writtenOn": "2024-05-23T09:44:02Z",
       "side": 1,
       "message": "nit: ws",
+      "range": {
+        "startLine": 409,
+        "startChar": 2,
+        "endLine": 422,
+        "endChar": 49
+      },
+      "revId": "509e3afc921a5f89491068ed01e8f374c730a988",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0287ac46_16d097b7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/export/firefox.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-24T15:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86e5b4b9_73a62796",
       "range": {
         "startLine": 409,
         "startChar": 2,
