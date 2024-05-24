@@ -1,0 +1,435 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5de3887d_18461b66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-05-24T14:48:14Z",
+      "side": 1,
+      "message": "Sorry for the extreme delay. \n\nSending comments centered around the pprof_builder code (mostly nits at this point).\n\nWill take a closer look at pprof_reader during the next pass.",
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "465fa4fb_8aa144f5",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-05-24T14:48:14Z",
+      "side": 1,
+      "message": "nit: I think this can be just `InternString(name)`?",
+      "range": {
+        "startLine": 939,
+        "startChar": 51,
+        "endLine": 939,
+        "endChar": 67
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "652bfa43_90a3314f",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-05-24T14:48:14Z",
+      "side": 1,
+      "message": "nit: inconsistent use of argument comments. This one looks redundant, while the third arg could use one.",
+      "range": {
+        "startLine": 943,
+        "startChar": 28,
+        "endLine": 943,
+        "endChar": 37
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a419e9_672e8df9",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-05-24T14:48:14Z",
+      "side": 1,
+      "message": "nit: this var could be inlined",
+      "range": {
+        "startLine": 950,
+        "startChar": 6,
+        "endLine": 950,
+        "endChar": 47
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece4b4c5_168ca35e",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-05-24T14:48:14Z",
+      "side": 1,
+      "message": "I think this check is unnecessary, given that the loop condition (`it.Next()`) will return false in an error state?",
+      "range": {
+        "startLine": 956,
+        "startChar": 1,
+        "endLine": 960,
+        "endChar": 5
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcb97533_9f8af52a",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-05-24T14:48:14Z",
+      "side": 1,
+      "message": "nit: it\u0027s customary to use `it` or `..._it` for iterator names. You might also want to shorten all names around this function, since they\u0027re quite local in scope and make the code wrap a lot (very-long-java-names are not as popular in c++, though it\u0027s more of a question of when).",
+      "range": {
+        "startLine": 977,
+        "startChar": 11,
+        "endLine": 977,
+        "endChar": 34
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c265cf57_a57bf55b",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-05-24T14:48:14Z",
+      "side": 1,
+      "message": "This should never happen, right? I\u0027d `PERFETTO_CHECK(it !\u003d ...end())` directly.",
+      "range": {
+        "startLine": 979,
+        "startChar": 10,
+        "endLine": 979,
+        "endChar": 64
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e21110f4_3dc9912f",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-05-24T14:48:14Z",
+      "side": 1,
+      "message": "This should never happen, right? I\u0027d `PERFETTO_CHECK(it !\u003d ...end())` directly.",
+      "range": {
+        "startLine": 987,
+        "startChar": 0,
+        "endLine": 988,
+        "endChar": 31
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7e52d23_80412f7b",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-05-24T14:48:14Z",
+      "side": 1,
+      "message": "nit: instead of declaring a `parent_id`, it\u0027d be simpler to inline it as `parent.first` here, as that\u0027s the only use of the variable.",
+      "range": {
+        "startLine": 998,
+        "startChar": 38,
+        "endLine": 998,
+        "endChar": 47
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67189c4f_b44b9b16",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-05-24T14:48:14Z",
+      "side": 1,
+      "message": "The iterator has already been checked on line 963, right? So this can be removed.",
+      "range": {
+        "startLine": 1002,
+        "startChar": 7,
+        "endLine": 1002,
+        "endChar": 9
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75d6a8c3_f0791e43",
+        "filename": "src/traceconv/pprof_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-05-24T14:48:14Z",
+      "side": 1,
+      "message": "You may find it easier to use the \"pprof:cpp\" build target instead of \"pprof:zero\" for this parser (the import will become \".../profile.gen.h\"). It\u0027ll give you a class that returns rich C++ types from accessors. It\u0027s preferred over the protozero decoders due to better ergonomics. The latter is primarily for performance-sensitive codepaths.\n\n(You\u0027ll also need to add \"cpp\" to the list of proto generators in protos/third_party/pprof/BUILD.gn).",
+      "range": {
+        "startLine": 17,
+        "startChar": 43,
+        "endLine": 17,
+        "endChar": 49
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ae7166_a4b1295b",
+        "filename": "src/traceconv/pprof_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-05-24T14:48:14Z",
+      "side": 1,
+      "message": "See `base::ReadFile`: https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/base/file_utils.cc;l\u003d163;drc\u003da78d762ccdbcb1f8f40f2c860caca75ade5d486b\n\n(\"base\" is a set of common utils, think of it as an extension to the standard library)",
+      "range": {
+        "startLine": 30,
+        "startChar": 12,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5290c9d_a4a65d28",
+        "filename": "src/traceconv/pprof_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-05-24T14:48:14Z",
+      "side": 1,
+      "message": "Any direct use of \"new\" for heap allocation in modern C++ is wrong.\n* `std::vector` or `std::string` can hold array-style data of dynamic size.\n* `std::unique_ptr` can hold a heap-allocated object, deallocating it when the unique_ptr is destroyed.\n* `std::optional` can hold a type that can be absent if you need to construct it later.\n\nIt looks like you\u0027re reinventing vector for the data part, and optional for the decoder?",
+      "range": {
+        "startLine": 43,
+        "startChar": 13,
+        "endLine": 43,
+        "endChar": 16
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56dce43b_4a25d1cf",
+        "filename": "src/traceconv/pprof_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-05-24T14:48:14Z",
+      "side": 1,
+      "message": "You should use a `using` declaration to provide shorter aliases for these types (in this .cc file, the header should still use the fully qualified path).\n\nSee for example https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/traceconv/pprof_builder.cc;l\u003d64;drc\u003d3bf1f9d8648adc15d77fbdbb8588094969cdf53f.\n\nAlso for the protozero types like the decoder, prefer \"...::Location::Decoder\" instead of \"Location_Decoder\" (the former is an alias of the latter, but easier to read).",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 62
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f94a9771_4a1fc2f6",
+        "filename": "src/traceconv/pprof_reader.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-05-24T14:48:14Z",
+      "side": 1,
+      "message": "I\u0027d suggest removing all of these annotations (in other files too). They\u0027re legal since we target C++17 nowadays, but the codebase only uses them in specific places (as `PERFETTO_WARN_UNUSED_RESULT` macro). Putting the nodiscard on everything (including getters) is lowering the readability of the code for no tangible benefit.",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 13
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70ef39bc_3c9530d6",
+        "filename": "src/traceconv/pprof_reader.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-05-24T14:48:14Z",
+      "side": 1,
+      "message": "nit: given that \"std::string\" is a common type, \"string\" as a variable name stands out (and is one import away from a collision), so I\u0027d suggest just \"str\".",
+      "range": {
+        "startLine": 41,
+        "startChar": 60,
+        "endLine": 41,
+        "endChar": 66
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80fe5f79_6eb21cf5",
+        "filename": "src/traceconv/pprof_reader.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-05-24T14:48:14Z",
+      "side": 1,
+      "message": "nit: javadoc looks out of place in c++. I suggest replacing this with a \"//\" comment block.",
+      "range": {
+        "startLine": 53,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 41
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf4a8871_1d3ea838",
+        "filename": "src/traceconv/trace_to_pprof_unittest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-05-24T14:48:14Z",
+      "side": 1,
+      "message": "nit here and elsewhere: our LOG/FATAL macros already append the newline, so these are extraneous.",
+      "range": {
+        "startLine": 43,
+        "startChar": 49,
+        "endLine": 43,
+        "endChar": 51
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1849d132_2a9304be",
+        "filename": "test/data/heap_graph/heap_graph_branching.pb.sha256",
+        "patchSetId": 21
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-05-24T14:48:14Z",
+      "side": 1,
+      "message": "The point of these sha files is to avoid checking in the binary blobs into git. You\u0027ll need to:\n1) use `tools/test_data` to upload the blobs to GCS\n2) update this gitignore file to keep only the sha files: https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/test/.gitignore",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 64
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
