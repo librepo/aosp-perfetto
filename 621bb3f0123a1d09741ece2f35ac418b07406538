@@ -16,6 +16,47 @@
       "message": "Using stdlib to get total memory.",
       "revId": "621bb3f0123a1d09741ece2f35ac418b07406538",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb2d1295_07b75660",
+        "filename": "ui/src/core/default_plugins.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-24T10:04:18Z",
+      "side": 1,
+      "message": "Please rename this com.google.pixel to indicate this is a Pixel specific thing.",
+      "range": {
+        "startLine": 34,
+        "startChar": 34,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ca89f80e_1b789de0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/default_plugins.ts",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "  \u0027com.google.perfetto.LargeScreensPerf\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "621bb3f0123a1d09741ece2f35ac418b07406538",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
