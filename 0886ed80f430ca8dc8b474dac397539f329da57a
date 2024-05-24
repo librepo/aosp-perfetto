@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8628a099_fefdbfe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3446554
+      },
+      "writtenOn": "2024-05-24T14:16:44Z",
+      "side": 1,
+      "message": "Thanks for the review, clarifying what a better approach would be. I decided to try and implement your first suggestion. I hope I understood your proposal correctly.",
+      "revId": "0886ed80f430ca8dc8b474dac397539f329da57a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

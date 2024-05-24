@@ -57,6 +57,30 @@
       ],
       "revId": "426efe0b9e789e35aca956862d3212df9e663acc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27697181_de88e90d",
+        "filename": "ui/build.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 3446554
+      },
+      "writtenOn": "2024-05-24T14:16:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbdbc607_d5e7082b",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 38
+      },
+      "revId": "426efe0b9e789e35aca956862d3212df9e663acc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
