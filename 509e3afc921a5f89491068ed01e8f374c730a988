@@ -98,6 +98,145 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "541f062a_a6a7dd91",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/export/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-24T13:56:01Z",
+      "side": 1,
+      "message": "Can we do `export.to_firefox_profiler`, that seems more accurate",
+      "parentUuid": "2e752cce_19a491f1",
+      "range": {
+        "startLine": 17,
+        "startChar": 25,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "509e3afc921a5f89491068ed01e8f374c730a988",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e4b4539_9afe0f47",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/export/firefox.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-24T13:56:01Z",
+      "side": 1,
+      "message": "THis can be a function",
+      "range": {
+        "startLine": 115,
+        "startChar": 16,
+        "endLine": 115,
+        "endChar": 21
+      },
+      "revId": "509e3afc921a5f89491068ed01e8f374c730a988",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0c97b71_b58f6664",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/export/firefox.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-24T13:56:01Z",
+      "side": 1,
+      "message": "This can be a function",
+      "range": {
+        "startLine": 128,
+        "startChar": 16,
+        "endLine": 128,
+        "endChar": 21
+      },
+      "revId": "509e3afc921a5f89491068ed01e8f374c730a988",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7798c8fe_d7af83a5",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/export/firefox.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-24T13:56:01Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 230,
+        "startChar": 19,
+        "endLine": 230,
+        "endChar": 20
+      },
+      "revId": "509e3afc921a5f89491068ed01e8f374c730a988",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd557a8b_25a65998",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/export/firefox.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-24T13:56:01Z",
+      "side": 1,
+      "message": "This can be a table function.",
+      "range": {
+        "startLine": 332,
+        "startChar": 16,
+        "endLine": 332,
+        "endChar": 21
+      },
+      "revId": "509e3afc921a5f89491068ed01e8f374c730a988",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56a3dca2_819d448b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/export/firefox.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-24T13:56:01Z",
+      "side": 1,
+      "message": "This can be a function",
+      "range": {
+        "startLine": 341,
+        "startChar": 11,
+        "endLine": 341,
+        "endChar": 16
+      },
+      "revId": "509e3afc921a5f89491068ed01e8f374c730a988",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86e5b4b9_73a62796",
         "filename": "src/trace_processor/perfetto_sql/stdlib/export/firefox.sql",
         "patchSetId": 1
