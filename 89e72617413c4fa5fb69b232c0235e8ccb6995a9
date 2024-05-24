@@ -1,0 +1,103 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89268bc6_8a03cd9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-24T16:18:13Z",
+      "side": 1,
+      "message": "Thanks a lot!",
+      "revId": "89e72617413c4fa5fb69b232c0235e8ccb6995a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f49aa0ef_d6731031",
+        "filename": "include/perfetto/public/producer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-24T16:18:13Z",
+      "side": 1,
+      "message": "out of curiosity, why do you have the INIT() macto below rather than assigning to \u003d 0 here? I can\u0027t tell if this is uspposed to be a C header as well (I think so, but then why there are no cplusplus/externC guards?)",
+      "range": {
+        "startLine": 38,
+        "startChar": 29,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bc4e736f_27317e5f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/public/producer.h",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "  uint32_t shmem_size_hint_kb \u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "89e72617413c4fa5fb69b232c0235e8ccb6995a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5978298b_6f5941dd",
+        "filename": "src/shared_lib/producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-24T16:18:13Z",
+      "side": 1,
+      "message": "nit: add () (i.e `new XxxArgs()`).\nThe () force zero-initializion of uninitialized members.\nIn this case you are fine because you explicitly pass \u003d0 to hint_kb, so there is no diff. But if somebody adds a new thing and they forget \u003d0, the new XXX() is more robust as it will force zero initilization (rather than relying on scudo always zero-initializing malloc)\n\nIn general whenever I see a new XX without () I consider that accidental. There are little reasons to do new XXX without () these days\n\nhttps://godbolt.org/z/E4Tcj8s1W",
+      "range": {
+        "startLine": 46,
+        "startChar": 44,
+        "endLine": 46,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "67e459ec_18699ea5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/shared_lib/producer.cc",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "  return new PerfettoProducerBackendInitArgs();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "89e72617413c4fa5fb69b232c0235e8ccb6995a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
