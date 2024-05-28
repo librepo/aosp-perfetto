@@ -126,7 +126,7 @@ function selectCurrentSearchResult() {
       // When we include annotations we need to pass the correct table.
       globals.setLegacySelection(
         {
-          kind: 'CHROME_SLICE',
+          kind: 'THREAD_SLICE',
           id: currentId,
           trackKey,
           table: 'slice',
