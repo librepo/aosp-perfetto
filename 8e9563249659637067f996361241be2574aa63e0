@@ -22,6 +22,30 @@
       },
       "revId": "8e9563249659637067f996361241be2574aa63e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b18df980_d66a3c9d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-28T13:48:41Z",
+      "side": 1,
+      "message": "Discussed offline: tracks are pulled from `thread_track` table so the name is suitable: See https://source.corp.google.com/piper///depot/google3/third_party/perfetto/ui/src/core_plugins/chrome_slices/index.ts;l\u003d46",
+      "parentUuid": "0921efda_269fa91a",
+      "range": {
+        "startLine": 7,
+        "startChar": 27,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "8e9563249659637067f996361241be2574aa63e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
