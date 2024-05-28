@@ -109,6 +109,24 @@
       "parentUuid": "a8aed044_b7140a15",
       "revId": "ce883e01e41e3b54d791b9ebc39237ed92057a79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e7a1302_78a20e47",
+        "filename": "ui/src/common/empty_state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-05-28T23:14:48Z",
+      "side": 1,
+      "message": "i extracted a few events from my original trace to create a synthetic example and attached it to https://github.com/google/perfetto/issues/804",
+      "parentUuid": "4777c4fb_7976aee4",
+      "revId": "ce883e01e41e3b54d791b9ebc39237ed92057a79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
