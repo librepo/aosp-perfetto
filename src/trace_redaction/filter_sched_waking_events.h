@@ -17,43 +17,60 @@
 #ifndef SRC_TRACE_REDACTION_FILTER_SCHED_WAKING_EVENTS_H_
 #define SRC_TRACE_REDACTION_FILTER_SCHED_WAKING_EVENTS_H_
 
-#include "perfetto/protozero/field.h"
-#include "src/trace_redaction/scrub_ftrace_events.h"
+#include "perfetto/ext/base/status_or.h"
 #include "src/trace_redaction/trace_redaction_framework.h"
+
+#include "protos/perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
 
 namespace perfetto::trace_redaction {
 
-// Redact sched waking trace events in a ftrace event bundle:
-//
-//  event {
-//    timestamp: 6702093787823849
-//    pid: 814                      <-- waker
-//    sched_waking {
-//      comm: "surfaceflinger"
-//      pid: 756                    <-- target
-//      prio: 97
-//      success: 1
-//      target_cpu: 2
-//    }
-//  }
-//
-// The three values needed are:
-//
-//  1. event.pid
-//  2. event.timestamp
-//  3. event.sched_waking.pid
-//
-// The two checks that are executed are:
-//
-//  1. package(event.pid).at(event.timestamp).is(target)
-//  2. package(event.sched_waking.pid).at(event.timestamp).is(target)
-//
-// Both must be true in order to keep an event.
-class FilterSchedWakingEvents : public FtraceEventFilter {
+class FilterSchedWakingEvents : public TransformPrimitive {
  public:
-  base::Status VerifyContext(const Context& context) const override;
-  bool KeepEvent(const Context& context,
-                 protozero::ConstBytes bytes) const override;
+  class Filter {
+   public:
+    virtual ~Filter();
+
+    // The filter only exposes the wakee, and not the waker, because most
+    // filtering logic only needs the wakee and while handling the waker logic
+    // for ftrace events is trival, handling it for compact sched is non-trival
+    // and easily implemented wrong.
+    virtual bool Includes(const Context& context,
+                          uint64_t ts,
+                          int32_t wakee) const = 0;
+  };
+
+  base::Status Transform(const Context& context,
+                         std::string* packet) const override;
+
+  template <typename Filter>
+  void emplace() {
+    filter_ = std::make_unique<Filter>();
+  }
+
+ private:
+  base::Status TransformFtraceEvents(
+      const Context& context,
+      protozero::ConstBytes events,
+      protos::pbzero::FtraceEventBundle* events_message) const;
+
+  base::StatusOr<bool> KeepFtraceEvent(const Context& context,
+                                       protozero::ConstBytes event) const;
+
+  base::Status TransformCompactSched(
+      const Context& context,
+      protozero::ConstBytes compact_sched,
+      protos::pbzero::FtraceEventBundle::CompactSched* compact_sched_message)
+      const;
+
+  std::unique_ptr<Filter> filter_;
+};
+
+// Tests if the waking target (wakee) is part of the target package. If it is,
+// the waking event should remain.
+class KeepWakingTarget : public FilterSchedWakingEvents::Filter {
+  bool Includes(const Context& context,
+                uint64_t ts,
+                int32_t wakee) const override;
 };
 
 }  // namespace perfetto::trace_redaction

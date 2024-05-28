@@ -24,7 +24,6 @@
 #include "src/trace_redaction/collect_timeline_events.h"
 #include "src/trace_redaction/filter_sched_waking_events.h"
 #include "src/trace_redaction/find_package_uid.h"
-#include "src/trace_redaction/scrub_ftrace_events.h"
 #include "src/trace_redaction/trace_redaction_framework.h"
 #include "src/trace_redaction/trace_redaction_integration_fixture.h"
 #include "src/trace_redaction/trace_redactor.h"
@@ -50,9 +49,9 @@ class RedactSchedWakingIntegrationTest
     trace_redactor()->emplace_collect<FindPackageUid>();
     trace_redactor()->emplace_collect<CollectTimelineEvents>();
 
-    auto* ftrace_filter =
-        trace_redactor()->emplace_transform<ScrubFtraceEvents>();
-    ftrace_filter->emplace_back<FilterSchedWakingEvents>();
+    auto* filter_waking =
+        trace_redactor()->emplace_transform<FilterSchedWakingEvents>();
+    filter_waking->emplace<KeepWakingTarget>();
 
     context()->package_name = kPackageName;
   }

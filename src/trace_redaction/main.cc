@@ -68,9 +68,12 @@ static base::Status Main(std::string_view input,
   auto* scrub_ftrace_events = redactor.emplace_transform<ScrubFtraceEvents>();
   scrub_ftrace_events->emplace_back<FilterFtraceUsingAllowlist>();
   scrub_ftrace_events->emplace_back<FilterPrintEvents>();
-  scrub_ftrace_events->emplace_back<FilterSchedWakingEvents>();
   scrub_ftrace_events->emplace_back<FilterTaskRename>();
   scrub_ftrace_events->emplace_back<FilterSuspendResume>();
+
+  auto* filter_waking_events =
+      redactor.emplace_transform<FilterSchedWakingEvents>();
+  filter_waking_events->emplace<KeepWakingTarget>();
 
   // Scrub packets and ftrace events first as they will remove the largest
   // chucks of data from the trace. This will reduce the amount of data that the
