@@ -70,6 +70,24 @@
       "parentUuid": "787311e9_6a9aba41",
       "revId": "ee426dfcbc6c6dc9fdc3679db0a5e6345948aa97",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25f73492_90763990",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3446554
+      },
+      "writtenOn": "2024-05-28T14:37:14Z",
+      "side": 1,
+      "message": "It looks to me that this may be rated as too much of an edge case to upstream the proposed change, or a different implementation of the same behavior. In particular, it seems this may require too \"invasive\" modifications on load bearing files that are better to keep as simple as possible. I understand the tradeoffs that need to be made to keep software maintainable and robust.\n\nDo let me know if that\u0027s the case.\nIf so, we can either decide to serve in a way that is supported, or patch on our side.",
+      "parentUuid": "e2909fce_ae17eb29",
+      "revId": "ee426dfcbc6c6dc9fdc3679db0a5e6345948aa97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
