@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "ed7646d38d86a7f4838e00d88fd285cf277093f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b896b79_0e7a9da6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/export/to_firefox_profile.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-28T10:58:21Z",
+      "side": 1,
+      "message": "I\u0027m sorry, I don\u0027t understand it. Does it mean we don\u0027t fill threadId? Or that it is automatically filled?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "ed7646d38d86a7f4838e00d88fd285cf277093f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
