@@ -37,7 +37,7 @@ import {
   STR_NULL,
   timeFromSql,
 } from '../trace_processor/query_result';
-import {SLICE_TRACK_KIND} from '../core_plugins/chrome_slices/chrome_slice_track';
+import {THREAD_SLICE_TRACK_KIND} from '../core_plugins/thread_slice/thread_slice_track';
 
 import {Controller} from './controller';
 
@@ -74,7 +74,7 @@ export class SelectionController extends Controller<'main'> {
     const selectWithId = [
       'SLICE',
       'COUNTER',
-      'CHROME_SLICE',
+      'THREAD_SLICE',
       'HEAP_PROFILE',
       'THREAD_STATE',
     ];
@@ -111,7 +111,7 @@ export class SelectionController extends Controller<'main'> {
       this.sliceDetails(selectedId as number);
     } else if (selection.kind === 'THREAD_STATE') {
       this.threadStateDetails(selection.id);
-    } else if (selection.kind === 'CHROME_SLICE') {
+    } else if (selection.kind === 'THREAD_SLICE') {
       this.chromeSliceDetails(selection);
     }
   }
@@ -328,7 +328,7 @@ export class SelectionController extends Controller<'main'> {
     let trackKey = '';
     for (const track of Object.values(globals.state.tracks)) {
       const trackInfo = globals.trackManager.resolveTrackInfo(track.uri);
-      if (trackInfo?.kind === SLICE_TRACK_KIND) {
+      if (trackInfo?.kind === THREAD_SLICE_TRACK_KIND) {
         const trackIds = trackInfo?.trackIds;
         if (trackIds && trackIds.length > 0 && trackIds[0] === trackId) {
           trackKey = track.key;

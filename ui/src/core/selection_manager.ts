@@ -81,7 +81,7 @@ export interface CpuProfileSampleSelection {
 }
 
 export interface ChromeSliceSelection {
-  kind: 'CHROME_SLICE';
+  kind: 'THREAD_SLICE';
   id: number;
   table?: string;
 }
