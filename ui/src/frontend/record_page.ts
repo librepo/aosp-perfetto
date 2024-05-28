@@ -576,7 +576,10 @@ function recordingButtons() {
     ) {
       buttons.push(start);
     }
-  } else if (isChromeTarget(target) && state.extensionInstalled) {
+  } else if (
+    (isWindowsTarget(target) || isChromeTarget(target)) &&
+    state.extensionInstalled
+  ) {
     buttons.push(start);
   }
   return m('.button', buttons);
