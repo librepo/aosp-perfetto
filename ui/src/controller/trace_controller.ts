@@ -1025,6 +1025,9 @@ export class TraceController extends Controller<States> {
     this.updateStatus('Creating slice summaries');
     await engine.query(`include perfetto module viz.summary.slices;`);
 
+    this.updateStatus('Creating counter summaries');
+    await engine.query(`include perfetto module viz.summary.counters;`);
+
     this.updateStatus('Creating thread summaries');
     await engine.query(`include perfetto module viz.summary.threads;`);
 
@@ -1250,6 +1253,7 @@ async function getNumberOfGpus(engine: Engine): Promise<number> {
   const result = await engine.query(`
     select count(distinct(gpu_id)) as gpuCount
     from gpu_counter_track
+    join _counter_track_summary using (id)
     where name = 'gpufreq';
   `);
   return result.firstRow({gpuCount: NUM}).gpuCount;
