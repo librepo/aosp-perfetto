@@ -54,6 +54,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93422170_9d43b63e",
+        "filename": "ui/src/common/empty_state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-05-28T17:22:12Z",
+      "side": 1,
+      "message": "I updated the CL to avoid a dependency on frontend/globals.",
+      "parentUuid": "0b36eb18_e295762b",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "ce883e01e41e3b54d791b9ebc39237ed92057a79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8aed044_b7140a15",
         "filename": "ui/src/common/empty_state.ts",
         "patchSetId": 4
@@ -65,6 +89,24 @@
       "writtenOn": "2024-05-28T08:06:27Z",
       "side": 1,
       "message": "These values really shouldn\u0027t be load bearing. @cphlipot@meta.com do you have an example trace you can share?",
+      "revId": "ce883e01e41e3b54d791b9ebc39237ed92057a79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4777c4fb_7976aee4",
+        "filename": "ui/src/common/empty_state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-05-28T17:22:12Z",
+      "side": 1,
+      "message": "Understandable, and it didn\u0027t look like they should be from my perspective. There is probably a deeper issue here.\n\nMy goal was simply to reset the behavior to that before aosp/3084212 as the safest and quickest way to resolve the issue. From my perspective it looked like aosp/3084212 was mainly meant as a refractor and thus any behavior change would have been undesired, so this CL helps resolve that potential side of the issue as well. It is possible i\u0027m misunderstanding the intent of aosp/3084212 though.\n\nUnfortunately i can\u0027t share the traces that reproduce this issue due to confidentiality reasons. I can try to debug further and craft a synthetic trace that reproduces the problem but this will likely take longer",
+      "parentUuid": "a8aed044_b7140a15",
       "revId": "ce883e01e41e3b54d791b9ebc39237ed92057a79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
