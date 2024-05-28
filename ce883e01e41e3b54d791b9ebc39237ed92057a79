@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b36eb18_e295762b",
+        "filename": "ui/src/common/empty_state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-28T08:06:27Z",
+      "side": 1,
+      "message": "Nit: This introduces a circular dependency between globals.ts\u003c-\u003eempty_state.ts.\n\n(Check the `(!) Circular dependencies` warning when running the dev build, we have a few but I\u0027m currently on a mission to drive this number down to 0!)",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2534d62a_f1edfa6c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/common/empty_state.ts",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/common/empty_state.ts",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "        start: 0,\n        end: 0,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ce883e01e41e3b54d791b9ebc39237ed92057a79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8aed044_b7140a15",
+        "filename": "ui/src/common/empty_state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-28T08:06:27Z",
+      "side": 1,
+      "message": "These values really shouldn\u0027t be load bearing. @cphlipot@meta.com do you have an example trace you can share?",
+      "revId": "ce883e01e41e3b54d791b9ebc39237ed92057a79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
