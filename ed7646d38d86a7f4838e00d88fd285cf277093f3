@@ -39,6 +39,30 @@
       },
       "revId": "ed7646d38d86a7f4838e00d88fd285cf277093f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73cfb992_ba7e7a35",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/export/to_firefox_profile.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-28T11:00:50Z",
+      "side": 1,
+      "message": "We do not fill it in. The comment is just a pointer to the json schema so that you see that we are not filling in that field because it is optional.",
+      "parentUuid": "5b896b79_0e7a9da6",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "ed7646d38d86a7f4838e00d88fd285cf277093f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
