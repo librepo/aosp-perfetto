@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0921efda_269fa91a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-05-28T12:45:25Z",
+      "side": 1,
+      "message": "Not sure if \"thread slice\" is the most accurate name here, given that there are non-thread-associated slices as well.\n\nThe most accurate meaning here is \"member of `slice` table\" — not sure what is a good name for it apart from just \u0027slice\u0027.",
+      "range": {
+        "startLine": 7,
+        "startChar": 27,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "8e9563249659637067f996361241be2574aa63e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
