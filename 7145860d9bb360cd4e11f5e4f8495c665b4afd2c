@@ -1,0 +1,114 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "274642db_5f715f84",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-29T22:26:05Z",
+      "side": 1,
+      "message": "Why are we multiplying here? We generally prefer to keep things as in the trace unless there is a good reason: if there is, please add a comment.",
+      "range": {
+        "startLine": 1556,
+        "startChar": 51,
+        "endLine": 1557,
+        "endChar": 60
+      },
+      "revId": "7145860d9bb360cd4e11f5e4f8495c665b4afd2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "539b4311_e8f592c1",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-29T22:26:05Z",
+      "side": 1,
+      "message": "Please keep these as CPU scoped tracks and work with Steve on making the necessary changes in the UI to make these show up",
+      "range": {
+        "startLine": 1565,
+        "startChar": 3,
+        "endLine": 1567,
+        "endChar": 56
+      },
+      "revId": "7145860d9bb360cd4e11f5e4f8495c665b4afd2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb8f199e_4fe72a81",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-29T22:26:05Z",
+      "side": 1,
+      "message": "Please separate all src/trace_processor changes from everything else.",
+      "range": {
+        "startLine": 52,
+        "startChar": 45,
+        "endLine": 53,
+        "endChar": 43
+      },
+      "revId": "7145860d9bb360cd4e11f5e4f8495c665b4afd2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8afd60b1_31684c52",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-29T22:26:05Z",
+      "side": 1,
+      "message": "This feels quite unnecessary to me, there\u0027s no reason you could not just always intern the name in the event itself given this is not a high frequency event.",
+      "range": {
+        "startLine": 425,
+        "startChar": 66,
+        "endLine": 428,
+        "endChar": 65
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9e325165_47ef714d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+              "range": {
+                "startLine": 423,
+                "startChar": 0,
+                "endLine": 426,
+                "endChar": 0
+              },
+              "replacement": "  std::array\u003cStringId, 4\u003e fast_rpc_delta_names_;\n  std::array\u003cStringId, 4\u003e fast_rpc_total_names_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7145860d9bb360cd4e11f5e4f8495c665b4afd2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
