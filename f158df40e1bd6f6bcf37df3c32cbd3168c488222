@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48665722_2c42f5d8",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-05-29T08:58:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94b841a7_c84dcd50",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "f158df40e1bd6f6bcf37df3c32cbd3168c488222",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89d9360b_e2f42b52",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-29T07:26:31Z",
       "side": 1,
       "message": "nit: remove whitespace",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "f158df40e1bd6f6bcf37df3c32cbd3168c488222",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6ccf438_eb0fdf8b",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-05-29T08:58:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89d9360b_e2f42b52",
       "range": {
         "startLine": 27,
         "startChar": 16,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04d2a97d_d1af0ae2",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-05-29T08:58:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4198ed4_2c3bf668",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 65
+      },
+      "revId": "f158df40e1bd6f6bcf37df3c32cbd3168c488222",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e5e62ac_184aa47e",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52cb12a0_1a96d97e",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-05-29T08:58:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e5e62ac_184aa47e",
+      "range": {
+        "startLine": 56,
+        "startChar": 7,
+        "endLine": 56,
+        "endChar": 53
+      },
+      "revId": "f158df40e1bd6f6bcf37df3c32cbd3168c488222",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fae48a3_008d6734",
@@ -106,6 +202,30 @@
       "writtenOn": "2024-05-29T07:26:31Z",
       "side": 1,
       "message": "probably better to return the [Nullish coalescing operator (??)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing) here?\n```suggestion\n          return groupRef.displayName?.startsWith(SYSTEM_UI_PROCESS) ?? false;\n```",
+      "range": {
+        "startLine": 65,
+        "startChar": 9,
+        "endLine": 65,
+        "endChar": 71
+      },
+      "revId": "f158df40e1bd6f6bcf37df3c32cbd3168c488222",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95fed22d_f3226ac8",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-05-29T08:58:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fae48a3_008d6734",
       "range": {
         "startLine": 65,
         "startChar": 9,
