@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43684208_dbf1b067",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-29T20:34:45Z",
+      "side": 1,
+      "message": "Sorry for the delay was out on holiday until yesterday.\n\nIMHO the other approach of passing things to rollup is a bit more maintainable as it doesn\u0027t involve too much extra boilerplate. I just pushed a patchset.\nIt also makes sourcemaps work, which I think are extra-tricky when minifying. \nWould this make sense for you? I tested and seems to work in both modes. Plz check as well",
+      "revId": "a80b5270f125f8f9b3312ed3386519a221f820d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
