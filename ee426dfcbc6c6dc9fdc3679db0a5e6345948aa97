@@ -88,6 +88,24 @@
       "parentUuid": "e2909fce_ae17eb29",
       "revId": "ee426dfcbc6c6dc9fdc3679db0a5e6345948aa97",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bc8d89e_f7e8a483",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-29T09:55:01Z",
+      "side": 1,
+      "message": "Ah i see now. the problem is that in that case /perfetto looks like a file (as if you renamed index.html to perfetto) and all the relative-path logic adapts accordingly in the browser.\n\nHonestly this seems a very odd edge case. Can you not move everything into perfetto/ (with a leading slash) and have a 301 redirect from /perfetto to /perfetto/ ?\n\nI really don\u0027t like adding extra complexity to index.html for such a niche use case. If you really want /perfetto without a trailing slash, maybe you can have your own downstream copy/patch on top of our index.html. We touch that file very rarely",
+      "parentUuid": "25f73492_90763990",
+      "revId": "ee426dfcbc6c6dc9fdc3679db0a5e6345948aa97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
