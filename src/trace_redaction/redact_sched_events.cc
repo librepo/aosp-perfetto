@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "src/trace_redaction/redact_sched_switch.h"
+#include "src/trace_redaction/redact_sched_events.h"
 
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "src/trace_processor/util/status_macros.h"
@@ -83,33 +83,34 @@ std::string_view InternTable::Find(size_t index) const {
   return {};
 }
 
-// Redact sched switch trace events in an ftrace event bundle:
-//
-//  event {
-//    timestamp: 6702093744772646
-//    pid: 0
-//    sched_switch {
-//      prev_comm: "swapper/0"
-//      prev_pid: 0
-//      prev_prio: 120
-//      prev_state: 0
-//      next_comm: "writer"
-//      next_pid: 23020
-//      next_prio: 96
-//    }
-//  }
-//
-// In the above message, it should be noted that "event.pid" will always be
-// equal to "event.sched_switch.prev_pid".
-//
-// "ftrace_event_bundle_message" is the ftrace event bundle (contains a
-// collection of ftrace event messages) because data in a sched_switch message
-// is needed in order to know if the event should be added to the bundle.
+SchedEventModifier::~SchedEventModifier() = default;
 
-RedactSchedSwitchHarness::Modifier::~Modifier() = default;
+SchedEventFilter::~SchedEventFilter() = default;
 
-base::Status RedactSchedSwitchHarness::Transform(const Context& context,
+base::Status RedactSchedEvents::Transform(const Context& context,
                                                  std::string* packet) const {
+  if (!modifier_) {
+    return base::ErrStatus("RedactSchedSwitchHarness: missing modifier.");
+  }
+
+  if (!filter_) {
+    return base::ErrStatus("RedactSchedSwitchHarness: missing filter.");
+  }
+
+  // This class doesn't need the timeline, but most modifiers and/or filters
+  // will need it. Enforcing it at a high-level avoids enforcing it at a
+  // lower-level (performance sensitive) callsite.
+  if (!context.timeline) {
+    return base::ErrStatus("RedactSchedSwitchHarness: missing timeline.");
+  }
+
+  // This class doesn't need the package uid, but most modifiers and/or filters
+  // will need it. Enforcing it at a high-level avoids enforcing it at a
+  // lower-level (performance sensitive) callsite.
+  if (!context.package_uid.has_value()) {
+    return base::ErrStatus("RedactSchedSwitchHarness: missing package uid.");
+  }
+
   protozero::HeapBuffered<protos::pbzero::TracePacket> message;
   protozero::ProtoDecoder decoder(*packet);
 
@@ -128,7 +129,7 @@ base::Status RedactSchedSwitchHarness::Transform(const Context& context,
   return base::OkStatus();
 }
 
-base::Status RedactSchedSwitchHarness::TransformFtraceEvents(
+base::Status RedactSchedEvents::TransformFtraceEvents(
     const Context& context,
     protozero::Field ftrace_events,
     protos::pbzero::FtraceEventBundle* message) const {
@@ -147,7 +148,7 @@ base::Status RedactSchedSwitchHarness::TransformFtraceEvents(
   for (auto field = decoder.ReadField(); field.valid();
        field = decoder.ReadField()) {
     if (field.id() == protos::pbzero::FtraceEventBundle::kEventFieldNumber) {
-      RETURN_IF_ERROR(TransformFtraceEvent(context, cpu.as_int32(), field,
+      RETURN_IF_ERROR(OnFtraceEvent(context, cpu.as_int32(), field,
                                            message->add_event()));
       continue;
     }
@@ -156,8 +157,8 @@ base::Status RedactSchedSwitchHarness::TransformFtraceEvents(
         protos::pbzero::FtraceEventBundle::kCompactSchedFieldNumber) {
       protos::pbzero::FtraceEventBundle::CompactSched::Decoder comp_sched(
           field.as_bytes());
-      RETURN_IF_ERROR(TransformCompSched(context, cpu.as_int32(), comp_sched,
-                                         message->set_compact_sched()));
+      RETURN_IF_ERROR(OnCompactSched(context, cpu.as_int32(), comp_sched,
+                                            message->set_compact_sched()));
       continue;
     }
 
@@ -167,7 +168,7 @@ base::Status RedactSchedSwitchHarness::TransformFtraceEvents(
   return base::OkStatus();
 }
 
-base::Status RedactSchedSwitchHarness::TransformFtraceEvent(
+base::Status RedactSchedEvents::OnFtraceEvent(
     const Context& context,
     int32_t cpu,
     protozero::Field ftrace_event,
@@ -192,7 +193,7 @@ base::Status RedactSchedSwitchHarness::TransformFtraceEvent(
       case protos::pbzero::FtraceEvent::kSchedSwitchFieldNumber: {
         protos::pbzero::SchedSwitchFtraceEvent::Decoder sched_switch(
             field.as_bytes());
-        RETURN_IF_ERROR(TransformFtraceEventSchedSwitch(
+        RETURN_IF_ERROR(OnFtraceSchedSwitch(
             context, ts.as_uint64(), cpu, sched_switch, &scratch_str,
             message->set_sched_switch()));
         break;
@@ -201,7 +202,7 @@ base::Status RedactSchedSwitchHarness::TransformFtraceEvent(
       case protos::pbzero::FtraceEvent::kSchedWakingFieldNumber: {
         protos::pbzero::SchedWakingFtraceEvent::Decoder sched_waking(
             field.as_bytes());
-        RETURN_IF_ERROR(TransformFtraceEventSchedWaking(
+        RETURN_IF_ERROR(OnFtraceSchedWaking(
             context, ts.as_uint64(), cpu, sched_waking, &scratch_str,
             message->set_sched_waking()));
         break;
@@ -217,7 +218,7 @@ base::Status RedactSchedSwitchHarness::TransformFtraceEvent(
   return base::OkStatus();
 }
 
-base::Status RedactSchedSwitchHarness::TransformFtraceEventSchedSwitch(
+base::Status RedactSchedEvents::OnFtraceSchedSwitch(
     const Context& context,
     uint64_t ts,
     int32_t cpu,
@@ -270,7 +271,7 @@ base::Status RedactSchedSwitchHarness::TransformFtraceEventSchedSwitch(
   return base::OkStatus();
 }
 
-base::Status RedactSchedSwitchHarness::TransformFtraceEventSchedWaking(
+base::Status RedactSchedEvents::OnFtraceSchedWaking(
     const Context& context,
     uint64_t ts,
     int32_t cpu,
@@ -311,25 +312,11 @@ base::Status RedactSchedSwitchHarness::TransformFtraceEventSchedWaking(
   return base::OkStatus();
 }
 
-base::Status RedactSchedSwitchHarness::TransformCompSched(
+base::Status RedactSchedEvents::OnCompactSched(
     const Context& context,
     int32_t cpu,
     protos::pbzero::FtraceEventBundle::CompactSched::Decoder& comp_sched,
     protos::pbzero::FtraceEventBundle::CompactSched* message) const {
-  auto has_switch_fields = {
-      comp_sched.has_switch_timestamp(),
-      comp_sched.has_switch_prev_state(),
-      comp_sched.has_switch_next_pid(),
-      comp_sched.has_switch_next_prio(),
-      comp_sched.has_switch_next_comm_index(),
-  };
-
-  auto has_waking_fields = {
-      comp_sched.has_waking_timestamp(),  comp_sched.has_waking_pid(),
-      comp_sched.has_waking_target_cpu(), comp_sched.has_waking_prio(),
-      comp_sched.has_waking_comm_index(), comp_sched.has_waking_common_flags(),
-  };
-
   // Populate the intern table once; it will be used by both sched and waking.
   InternTable intern_table;
 
@@ -344,13 +331,30 @@ base::Status RedactSchedSwitchHarness::TransformCompSched(
     }
   }
 
+  std::array<bool, 5> has_switch_fields = {
+      comp_sched.has_switch_timestamp(),
+      comp_sched.has_switch_prev_state(),
+      comp_sched.has_switch_next_pid(),
+      comp_sched.has_switch_next_prio(),
+      comp_sched.has_switch_next_comm_index(),
+  };
+
+  // TransformCompSchedSwitch() is only responsible for copying switch data.
   if (std::any_of(has_switch_fields.begin(), has_switch_fields.end(), IsTrue)) {
-    RETURN_IF_ERROR(TransformCompSchedSwitch(context, cpu, comp_sched,
-                                             &intern_table, message));
+    RETURN_IF_ERROR(OnCompactSchedSwitch(context, cpu, comp_sched,
+                                                &intern_table, message));
   }
 
+  std::array<bool, 6>  has_waking_fields = {
+      comp_sched.has_waking_timestamp(),  comp_sched.has_waking_pid(),
+      comp_sched.has_waking_target_cpu(), comp_sched.has_waking_prio(),
+      comp_sched.has_waking_comm_index(), comp_sched.has_waking_common_flags(),
+  };
+
+  // FilterCompactSchedWaking() is only responsible for copying switch data.
   if (std::any_of(has_waking_fields.begin(), has_waking_fields.end(), IsTrue)) {
-    // TODO(vaage): Create and call TransformCompSchedWaking().
+    RETURN_IF_ERROR(
+        OnCompactSchedWaking(context, comp_sched, &intern_table, message));
   }
 
   // IMPORTANT: The intern table can only be added after switch and waking
@@ -362,7 +366,7 @@ base::Status RedactSchedSwitchHarness::TransformCompSched(
   return base::OkStatus();
 }
 
-base::Status RedactSchedSwitchHarness::TransformCompSchedSwitch(
+base::Status RedactSchedEvents::OnCompactSchedSwitch(
     const Context& context,
     int32_t cpu,
     protos::pbzero::FtraceEventBundle::CompactSched::Decoder& comp_sched,
@@ -371,8 +375,7 @@ base::Status RedactSchedSwitchHarness::TransformCompSchedSwitch(
   PERFETTO_DCHECK(modifier_);
   PERFETTO_DCHECK(message);
 
-  auto has_fields = {
-      comp_sched.has_intern_table(),
+  std::array<bool, 5> has_fields = {
       comp_sched.has_switch_timestamp(),
       comp_sched.has_switch_prev_state(),
       comp_sched.has_switch_next_pid(),
@@ -482,6 +485,92 @@ base::Status RedactSchedSwitchHarness::TransformCompSchedSwitch(
   return base::OkStatus();
 }
 
+base::Status RedactSchedEvents::OnCompactSchedWaking(
+    const Context& context,
+    protos::pbzero::FtraceEventBundle::CompactSched::Decoder& compact_sched,
+    InternTable* intern_table,
+    protos::pbzero::FtraceEventBundle::CompactSched* compact_sched_message)
+    const {
+  std::array<bool, 6> parse_errors = {false, false, false, false, false, false};
+
+  // Because both arrays (switch and waking) are ordered by time but move along
+  // the x axis (time) at different variable rates, a two cursor approach can be
+  // used to create a linear look up (similar to the merge in merge sort).
+  //
+  // A note on readability, because the waking iterators are the primary focus,
+  // they won't have a "waking" prefix.
+  auto it_comm_index = compact_sched.waking_comm_index(&parse_errors.at(0));
+  auto it_common_flags = compact_sched.waking_common_flags(&parse_errors.at(1));
+  auto it_pid = compact_sched.waking_pid(&parse_errors.at(2));
+  auto it_prio = compact_sched.waking_prio(&parse_errors.at(3));
+  auto it_target_cpu = compact_sched.waking_target_cpu(&parse_errors.at(4));
+  auto it_timestamp = compact_sched.waking_timestamp(&parse_errors.at(5));
+
+  if (std::any_of(parse_errors.begin(), parse_errors.end(), IsTrue)) {
+    return base::ErrStatus(
+        "FilterSchedWakingEvents: failed to parse CompactSched.");
+  }
+
+  protozero::PackedVarInt var_comm_index;
+  protozero::PackedVarInt var_common_flags;
+  protozero::PackedVarInt var_pid;
+  protozero::PackedVarInt var_prio;
+  protozero::PackedVarInt var_target_cpu;
+  protozero::PackedVarInt var_timestamp;
+
+  uint64_t ts_error = 0;
+  uint64_t ts = 0;
+
+  std::string comm;
+
+  while (it_comm_index && it_common_flags && it_pid && it_prio &&
+         it_target_cpu && it_timestamp) {
+    ts_error += *it_timestamp;
+    ts += *it_timestamp;
+
+    if (filter_->Includes(context, ts, *it_pid)) {
+      // Now that the waking event will be kept, it can be modified using the
+      // same rules as switch events.
+      auto pid = *it_pid;
+      comm.assign(intern_table->Find(*it_comm_index));
+      modifier_->Modify(context, ts, *it_target_cpu, &pid, &comm);
+
+      auto comm_it = intern_table->Push(comm.data(), comm.size());
+
+      var_comm_index.Append(comm_it);
+      var_common_flags.Append(*it_common_flags);
+      var_pid.Append(pid);
+      var_prio.Append(*it_prio);
+      var_target_cpu.Append(*it_target_cpu);
+      var_timestamp.Append(ts_error);
+
+      ts_error = 0;
+    }
+
+    ++it_comm_index;
+    ++it_common_flags;
+    ++it_pid;
+    ++it_prio;
+    ++it_target_cpu;
+    ++it_timestamp;
+  }
+
+  if (it_comm_index || it_common_flags || it_pid || it_prio || it_target_cpu ||
+      it_timestamp) {
+    return base::ErrStatus(
+        "FilterSchedWakingEvents: uneven associative arrays.");
+  }
+
+  compact_sched_message->set_waking_comm_index(var_comm_index);
+  compact_sched_message->set_waking_common_flags(var_common_flags);
+  compact_sched_message->set_waking_pid(var_pid);
+  compact_sched_message->set_waking_prio(var_prio);
+  compact_sched_message->set_waking_target_cpu(var_target_cpu);
+  compact_sched_message->set_waking_timestamp(var_timestamp);
+
+  return base::OkStatus();
+}
+
 // Switch event transformation: Clear the comm value if the thread/process is
 // not part of the target packet.
 base::Status ClearComms::Modify(const Context& context,
@@ -497,6 +586,15 @@ base::Status ClearComms::Modify(const Context& context,
   }
 
   return base::OkStatus();
+}
+
+bool KeepWakingTarget::Includes(const Context& context,
+                                uint64_t ts,
+                                int32_t wakee) const {
+  PERFETTO_DCHECK(context.timeline);
+  PERFETTO_DCHECK(context.package_uid.has_value());
+
+  return context.timeline->PidConnectsToUid(ts, wakee, *context.package_uid);
 }
 
 }  // namespace perfetto::trace_redaction

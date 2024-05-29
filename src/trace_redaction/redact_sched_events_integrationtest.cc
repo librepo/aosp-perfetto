@@ -22,15 +22,13 @@
 #include "src/base/test/status_matchers.h"
 #include "src/trace_redaction/collect_timeline_events.h"
 #include "src/trace_redaction/find_package_uid.h"
-#include "src/trace_redaction/redact_sched_switch.h"
+#include "src/trace_redaction/redact_sched_events.h"
 #include "src/trace_redaction/trace_redaction_framework.h"
 #include "src/trace_redaction/trace_redaction_integration_fixture.h"
 #include "src/trace_redaction/trace_redactor.h"
 #include "test/gtest_and_gmock.h"
 
 #include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
-#include "protos/perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
-#include "protos/perfetto/trace/ftrace/sched.pbzero.h"
 #include "protos/perfetto/trace/trace.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
@@ -86,17 +84,16 @@ namespace perfetto::trace_redaction {
 //     | 7950 | UnityGfxDeviceW |
 //     | 7969 | UnityGfxDeviceW |
 //     +------+-----------------+
-class RedactSchedSwitchIntegrationTest
-    : public testing::Test,
-      protected TraceRedactionIntegrationFixure {
+class RedactSchedIntegrationTest : public testing::Test,
+                                   protected TraceRedactionIntegrationFixure {
  protected:
   void SetUp() override {
     trace_redactor()->emplace_collect<FindPackageUid>();
     trace_redactor()->emplace_collect<CollectTimelineEvents>();
 
-    auto* harness =
-        trace_redactor()->emplace_transform<RedactSchedSwitchHarness>();
-    harness->emplace_transform<ClearComms>();
+    auto* harness = trace_redactor()->emplace_transform<RedactSchedEvents>();
+    harness->emplace_filter<KeepWakingTarget>();
+    harness->emplace_modifier<ClearComms>();
 
     context()->package_name = "com.Unity.com.unity.multiplayer.samples.coop";
   }
@@ -116,7 +113,7 @@ class RedactSchedSwitchIntegrationTest
   };
 };
 
-TEST_F(RedactSchedSwitchIntegrationTest, ClearsNonTargetSwitchComms) {
+TEST_F(RedactSchedIntegrationTest, RedactsFtraceSwitchEvents) {
   auto result = Redact();
   ASSERT_OK(result) << result.c_message();
 
@@ -131,50 +128,89 @@ TEST_F(RedactSchedSwitchIntegrationTest, ClearsNonTargetSwitchComms) {
 
   protos::pbzero::Trace::Decoder decoder(redacted_trace_data.value());
 
-  for (auto packet = decoder.packet(); packet; ++packet) {
-    protos::pbzero::TracePacket::Decoder packet_decoder(*packet);
+  for (auto packet_bytes = decoder.packet(); packet_bytes; ++packet_bytes) {
+    protos::pbzero::TracePacket::Decoder packet(*packet_bytes);
 
-    if (!packet_decoder.has_ftrace_events()) {
+    if (!packet.has_ftrace_events()) {
       continue;
     }
 
-    protos::pbzero::FtraceEventBundle::Decoder ftrace_events_decoder(
-        packet_decoder.ftrace_events());
+    protos::pbzero::FtraceEventBundle::Decoder ftrace_events(
+        packet.ftrace_events());
 
-    for (auto event = ftrace_events_decoder.event(); event; ++event) {
-      protos::pbzero::FtraceEvent::Decoder event_decoder(*event);
+    for (auto event_bytes = ftrace_events.event(); event_bytes; ++event_bytes) {
+      protos::pbzero::FtraceEvent::Decoder event(*event_bytes);
 
-      if (!event_decoder.has_sched_switch()) {
-        continue;
+      if (event.has_sched_switch()) {
+        protos::pbzero::SchedSwitchFtraceEvent::Decoder sched_switch(
+            event.sched_switch());
+
+        ASSERT_TRUE(sched_switch.has_prev_pid());
+        ASSERT_TRUE(sched_switch.has_prev_comm());
+
+        if (!expected_names_.count(sched_switch.prev_pid())) {
+          ASSERT_EQ(sched_switch.prev_comm().ToStdString(), "");
+        }
+
+        ASSERT_TRUE(sched_switch.has_next_pid());
+        ASSERT_TRUE(sched_switch.has_next_comm());
+
+        if (!expected_names_.count(sched_switch.next_pid())) {
+          ASSERT_EQ(sched_switch.next_comm().ToStdString(), "");
+        }
       }
+    }
+  }
+}
 
-      protos::pbzero::SchedSwitchFtraceEvent::Decoder sched_decoder(
-          event_decoder.sched_switch());
+TEST_F(RedactSchedIntegrationTest, RedactsFtraceWakingEvents) {
+  auto result = Redact();
+  ASSERT_OK(result) << result.c_message();
 
-      ASSERT_TRUE(sched_decoder.has_next_pid());
-      ASSERT_TRUE(sched_decoder.has_next_comm());
+  auto original = LoadOriginal();
+  ASSERT_OK(original) << original.status().c_message();
 
-      // If the pid is expected, make sure it has the right now. If it is not
-      // expected, it should be missing.
-      auto next_pid = sched_decoder.next_pid();
-      auto next_comm = expected_names_.find(next_pid);
+  auto redacted = LoadRedacted();
+  ASSERT_OK(redacted) << redacted.status().c_message();
 
-      if (next_comm == expected_names_.end()) {
-        ASSERT_EQ(sched_decoder.next_comm().size, 0u);
-      } else {
-        ASSERT_EQ(sched_decoder.next_comm().ToStdString(), next_comm->second);
-      }
+  auto redacted_trace_data = LoadRedacted();
+  ASSERT_OK(redacted_trace_data) << redacted.status().c_message();
 
-      ASSERT_TRUE(sched_decoder.has_prev_pid());
-      ASSERT_TRUE(sched_decoder.has_prev_comm());
+  protos::pbzero::Trace::Decoder decoder(redacted_trace_data.value());
 
-      auto prev_pid = sched_decoder.prev_pid();
-      auto prev_comm = expected_names_.find(prev_pid);
+  for (auto packet_bytes = decoder.packet(); packet_bytes; ++packet_bytes) {
+    protos::pbzero::TracePacket::Decoder packet(*packet_bytes);
 
-      if (prev_comm == expected_names_.end()) {
-        ASSERT_EQ(sched_decoder.prev_comm().size, 0u);
-      } else {
-        ASSERT_EQ(sched_decoder.prev_comm().ToStdString(), prev_comm->second);
+    if (!packet.has_ftrace_events()) {
+      continue;
+    }
+
+    protos::pbzero::FtraceEventBundle::Decoder ftrace_events(
+        packet.ftrace_events());
+
+    for (auto event_bytes = ftrace_events.event(); event_bytes; ++event_bytes) {
+      protos::pbzero::FtraceEvent::Decoder event(*event_bytes);
+
+      if (event.has_sched_waking()) {
+        protos::pbzero::SchedWakingFtraceEvent::Decoder sched_waking(
+            event.sched_waking());
+
+        // Redacted or not, there should always be a pid or comm. The comm value
+        // should not be removed because it prevents the Perfetto UI from
+        // loading the trace.
+        ASSERT_TRUE(sched_waking.has_pid());
+        ASSERT_TRUE(sched_waking.has_comm());
+
+        auto pid = sched_waking.pid();
+        auto comm = sched_waking.comm().ToStdString();
+
+        // If the pid is expected (there is an entry for it in the table), then
+        // the event's comm value should match the table value.
+        if (expected_names_.count(pid)) {
+          ASSERT_EQ(comm, expected_names_.at(pid));
+        } else {
+          ASSERT_EQ(comm, "");
+        }
       }
     }
   }

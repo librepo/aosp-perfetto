@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-#ifndef SRC_TRACE_REDACTION_REDACT_SCHED_SWITCH_H_
-#define SRC_TRACE_REDACTION_REDACT_SCHED_SWITCH_H_
+#ifndef SRC_TRACE_REDACTION_REDACT_SCHED_EVENTS_H_
+#define SRC_TRACE_REDACTION_REDACT_SCHED_EVENTS_H_
 
 #include "src/trace_redaction/trace_redaction_framework.h"
 
@@ -44,28 +44,44 @@ class InternTable {
   std::vector<std::string_view> interned_comms_;
 };
 
-// TODO(vaage): Rename this class. When it was first created, it only handled
-// switch events, so having "switch" in the name sense. Now that it is
-// expanding to include waking events, a more general name is needed (e.g.
-// scheduling covers both switch and waking events).
-class RedactSchedSwitchHarness : public TransformPrimitive {
- public:
-  class Modifier {
-   public:
-    virtual ~Modifier();
-    virtual base::Status Modify(const Context& context,
-                                uint64_t ts,
-                                int32_t cpu,
-                                int32_t* pid,
-                                std::string* comm) const = 0;
-  };
+class SchedEventModifier {
+  public:
+  virtual ~SchedEventModifier();
+  virtual base::Status Modify(const Context& context,
+                              uint64_t ts,
+                              int32_t cpu,
+                              int32_t* pid,
+                              std::string* comm) const = 0;
+};
 
+class SchedEventFilter {
+  public:
+  virtual ~SchedEventFilter();
+
+  // The filter only exposes the wakee, and not the waker, because most
+  // filtering logic only needs the wakee and while handling the waker logic
+  // for ftrace events is trival, handling it for compact sched is non-trival
+  // and easily implemented wrong.
+  virtual bool Includes(const Context& context,
+                        uint64_t ts,
+                        int32_t wakee) const = 0;
+};
+
+// TODO(vaage): This needs documentationl it's one of the most complex
+// components in redaction. 
+class RedactSchedEvents : public TransformPrimitive {
+ public:
   base::Status Transform(const Context& context,
                          std::string* packet) const override;
 
-  template <class Transform>
-  void emplace_transform() {
-    modifier_ = std::make_unique<Transform>();
+  template <class Modifier>
+  void emplace_modifier() {
+    modifier_ = std::make_unique<Modifier>();
+  }
+
+  template <class Filter>
+  void emplace_filter() {
+    filter_ = std::make_unique<Filter>();
   }
 
  private:
@@ -74,14 +90,14 @@ class RedactSchedSwitchHarness : public TransformPrimitive {
       protozero::Field ftrace_events,
       protos::pbzero::FtraceEventBundle* message) const;
 
-  base::Status TransformFtraceEvent(const Context& context,
+  base::Status OnFtraceEvent(const Context& context,
                                     int32_t cpu,
                                     protozero::Field ftrace_event,
                                     protos::pbzero::FtraceEvent* message) const;
 
   // scratch_str is a reusable string, allowing comm modifications to be done in
   // a shared buffer, avoiding allocations when processing ftrace events.
-  base::Status TransformFtraceEventSchedSwitch(
+  base::Status OnFtraceSchedSwitch(
       const Context& context,
       uint64_t ts,
       int32_t cpu,
@@ -89,7 +105,9 @@ class RedactSchedSwitchHarness : public TransformPrimitive {
       std::string* scratch_str,
       protos::pbzero::SchedSwitchFtraceEvent* message) const;
 
-  base::Status TransformFtraceEventSchedWaking(
+  // scratch_str is a reusable string, allowing comm modifications to be done in
+  // a shared buffer, avoiding allocations when processing ftrace events.
+  base::Status OnFtraceSchedWaking(
       const Context& context,
       uint64_t ts,
       int32_t cpu,
@@ -97,23 +115,31 @@ class RedactSchedSwitchHarness : public TransformPrimitive {
       std::string* scratch_str,
       protos::pbzero::SchedWakingFtraceEvent* message) const;
 
-  base::Status TransformCompSched(
+  base::Status OnCompactSched(
       const Context& context,
       int32_t cpu,
       protos::pbzero::FtraceEventBundle::CompactSched::Decoder& comp_sched,
       protos::pbzero::FtraceEventBundle::CompactSched* message) const;
 
-  base::Status TransformCompSchedSwitch(
+  base::Status OnCompactSchedSwitch(
       const Context& context,
       int32_t cpu,
       protos::pbzero::FtraceEventBundle::CompactSched::Decoder& comp_sched,
       InternTable* intern_table,
       protos::pbzero::FtraceEventBundle::CompactSched* message) const;
 
-  std::unique_ptr<Modifier> modifier_;
+  base::Status OnCompactSchedWaking(
+      const Context& context,
+      protos::pbzero::FtraceEventBundle::CompactSched::Decoder& comp_sched,
+      InternTable* intern_table,
+      protos::pbzero::FtraceEventBundle::CompactSched* compact_sched_message)
+      const;
+
+  std::unique_ptr<SchedEventModifier> modifier_;
+  std::unique_ptr<SchedEventFilter> filter_;
 };
 
-class ClearComms : public RedactSchedSwitchHarness::Modifier {
+class ClearComms : public SchedEventModifier {
   base::Status Modify(const Context& context,
                       uint64_t ts,
                       int32_t cpu,
@@ -121,6 +147,14 @@ class ClearComms : public RedactSchedSwitchHarness::Modifier {
                       std::string* comm) const override;
 };
 
+// Tests if the waking target (wakee) is part of the target package. If it is,
+// the waking event should remain.
+class KeepWakingTarget : public SchedEventFilter {
+  bool Includes(const Context& context,
+                uint64_t ts,
+                int32_t wakee) const override;
+};
+
 }  // namespace perfetto::trace_redaction
 
-#endif  // SRC_TRACE_REDACTION_REDACT_SCHED_SWITCH_H_
+#endif  // SRC_TRACE_REDACTION_REDACT_SCHED_EVENTS_H_
