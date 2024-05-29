@@ -1,0 +1,237 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "320c0887_190f6037",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1896938
+      },
+      "writtenOn": "2024-05-29T06:34:08Z",
+      "side": 1,
+      "message": "Super nits : \n\nthe title/subject line is written in imperative mode \n\nThis is a good read https://cbea.ms/git-commit/#imperative\n\n\u003c\u003e\n\nIn the \"Bug: \" you can mention(which links) to the bug id as 319242203\n\n\u003c\u003e \n\nAlso mention the \"Test: \" line , \n\n\u003c\u003e",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "6a1b1f62989d57dc8fa57864bbbfe451d79915a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da4f3b76_45e78943",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896938
+      },
+      "writtenOn": "2024-05-29T06:34:08Z",
+      "side": 1,
+      "message": "Great work!! And super fast, given you only started with yesterday. \nMost of the comments are just minute nits, and sharing the guidelines/practices since its your first cl. \n\nThanks!",
+      "revId": "6a1b1f62989d57dc8fa57864bbbfe451d79915a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baff68e9_14ff0a33",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1896938
+      },
+      "writtenOn": "2024-05-29T06:34:08Z",
+      "side": 1,
+      "message": "Can you also add - nicomazz, nishantpanwar, bvineeth",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 25
+      },
+      "revId": "6a1b1f62989d57dc8fa57864bbbfe451d79915a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18318472_f690c430",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1896938
+      },
+      "writtenOn": "2024-05-29T06:34:08Z",
+      "side": 1,
+      "message": "nit : Add the class description - a comment briefly explaining what the plugin does",
+      "range": {
+        "startLine": 20,
+        "startChar": 21,
+        "endLine": 22,
+        "endChar": 1
+      },
+      "revId": "6a1b1f62989d57dc8fa57864bbbfe451d79915a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13eff477_4989c586",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1896938
+      },
+      "writtenOn": "2024-05-29T06:34:08Z",
+      "side": 1,
+      "message": "Nit : Is this also the name/description which shows up in the perfetto search dropdown? \n\nWe can also keep the desc as PinSysUITracks",
+      "range": {
+        "startLine": 25,
+        "startChar": 39,
+        "endLine": 25,
+        "endChar": 50
+      },
+      "revId": "6a1b1f62989d57dc8fa57864bbbfe451d79915a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53831e12_cfbda756",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1896938
+      },
+      "writtenOn": "2024-05-29T06:34:08Z",
+      "side": 1,
+      "message": "typo? android",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 32,
+        "endChar": 17
+      },
+      "revId": "6a1b1f62989d57dc8fa57864bbbfe451d79915a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36f1a30f_e9a19bf5",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1896938
+      },
+      "writtenOn": "2024-05-29T06:34:08Z",
+      "side": 1,
+      "message": "const SYSTEM_UI_PROCESS , since its used for both pinning and expanding. can aslo update the comment above.",
+      "fixSuggestions": [
+        {
+          "fixId": "df81c1a9_7e82ba5c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "        const SYSTEM_UI_PROCESS: string \u003d \u0027com.android.systemui\u0027;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "              track.groupName?.startsWith(SYSTEM_UI_PROCESS)\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "          return !!groupRef.displayName?.startsWith(SYSTEM_UI_PROCESS);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6a1b1f62989d57dc8fa57864bbbfe451d79915a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd38b956_80de3ab6",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1896938
+      },
+      "writtenOn": "2024-05-29T06:34:08Z",
+      "side": 1,
+      "message": "Is it possible to optimise this iteration? \n\nCurrently for each element in the TRACKS_TO_PIN list we are iterating on all the tracks, instead we can make a set of the TRACKS_TO_PIN and iterate on the tracks only once\n\nconst tracksToPinSet \u003d new Set(TRACKS_TO_PIN); // Create a Set for faster lookups\n```\ntracks.forEach((track) \u003d\u003e {\n  if (\n    track.key \u0026\u0026\n    tracksToPinSet.has(track.displayName) \u0026\u0026 // Check for displayName match\n    track.groupName?.startsWith(PROCESS_TO_EXPAND)\n  ) {\n    ctx.timeline.pinTrack(track.key);\n  }\n});\n```\nthis (set) will also make the code slightly more readable.\n\nThough since the list is only 6 elements, so even the current approach should be fine.",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 53,
+        "endChar": 11
+      },
+      "revId": "6a1b1f62989d57dc8fa57864bbbfe451d79915a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f3fe966_2cb3cbd7",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1896938
+      },
+      "writtenOn": "2024-05-29T06:34:08Z",
+      "side": 1,
+      "message": "nit : We can mention this in the plugin description and also in the commit description.",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 48
+      },
+      "revId": "6a1b1f62989d57dc8fa57864bbbfe451d79915a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
