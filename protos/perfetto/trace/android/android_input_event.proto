@@ -25,7 +25,7 @@ message AndroidMotionEvent {
   // Each Pointer contains the values present in its corresponding
   // MotionEvent.PointerCoords and MotionEvent.PointerProperties.
   message Pointer {
-     message AxisValue {
+    message AxisValue {
       optional int32 axis = 1;
       optional float value = 2;
     }
@@ -41,7 +41,8 @@ message AndroidMotionEvent {
   optional uint32 source = 3;
   optional int32 action = 4;
   optional int32 device_id = 5;
-  // Use a signed int for display_id, because -1 (DISPLAY_IS_NONE) is a common value.
+  // Use a signed int for display_id, because -1 (DISPLAY_IS_NONE) is a common
+  // value.
   optional sint32 display_id = 6;
   optional int32 classification = 7;
   optional uint32 flags = 8;
@@ -50,10 +51,10 @@ message AndroidMotionEvent {
   // Field numbers 10-15 are reserved for commonly used fields.
 
   // If this event was synthesized as a result of one or more different
-  // event, original_event_ids are the event_ids associated with the original events.
-  // For example, if this is an ACTION_HOVER_ENTER event that is synthesized
-  // due to an ACTION_HOVER_MOVE event entering the bounds of a window, the
-  // id of the original hover move event will be listed here.
+  // event, original_event_ids are the event_ids associated with the original
+  // events. For example, if this is an ACTION_HOVER_ENTER event that is
+  // synthesized due to an ACTION_HOVER_MOVE event entering the bounds of a
+  // window, the id of the original hover move event will be listed here.
   repeated fixed32 original_event_id = 16 [packed = true];
   // The timestamp of the ACTION_DOWN event associated with this gesture.
   optional int64 down_time_nanos = 17;
@@ -79,7 +80,8 @@ message AndroidKeyEvent {
   optional uint32 source = 4;
   optional int32 action = 5;
   optional int32 device_id = 6;
-  // Use a signed int for display_id, because -1 (DISPLAY_IS_NONE) is a common value.
+  // Use a signed int for display_id, because -1 (DISPLAY_IS_NONE) is a common
+  // value.
   optional sint32 display_id = 7;
   optional int32 key_code = 8;
   optional uint32 scan_code = 9;
@@ -89,33 +91,38 @@ message AndroidKeyEvent {
   optional uint32 policy_flags = 13;
 }
 
-// An event that traces an input event being dispatched by the system to one window.
+// An event that traces an input event being dispatched by the system to one
+// window.
 message AndroidWindowInputDispatchEvent {
   // Stores x/y values for each pointer sent to the window for events
-  // that are dispatched to a certain location on the screen. This is not relevant
-  // for KeyEvents and MotionEvents that are dispatched to focused windows.
+  // that are dispatched to a certain location on the screen. This is not
+  // relevant for KeyEvents and MotionEvents that are dispatched to focused
+  // windows.
   message DispatchedPointer {
     optional int32 pointer_id = 1;
-    // The coordinates of the pointer in the logical display space, AKA "raw coordinates".
+    // The coordinates of the pointer in the logical display space, AKA "raw
+    // coordinates".
     optional float x_in_display = 2;
     optional float y_in_display = 3;
-    // The axis values for this pointer that were modified by the window transform.
+    // The axis values for this pointer that were modified by the window
+    // transform.
     repeated AndroidMotionEvent.Pointer.AxisValue axis_value_in_window = 4;
   }
 
   // The event_id of the event that was dispatched to the window.
   optional fixed32 event_id = 1;
-  // The vsync_id of the frame in which the decision was made to dispatch the event to
-  // the window.
+  // The vsync_id of the frame in which the decision was made to dispatch the
+  // event to the window.
   optional int64 vsync_id = 2;
   // The id of the window to which the event was dispatched.
   optional int32 window_id = 3;
   // Only relevant for MotionEvents that are dispatched to a screen location.
-  // Each DispatchedPointer has a 1:1 correspondence with the Pointers in the AndroidMotionEvent.
+  // Each DispatchedPointer has a 1:1 correspondence with the Pointers in the
+  // AndroidMotionEvent.
   repeated DispatchedPointer dispatched_pointer = 4;
   // The event flags that were used when dispatching the event to this window.
-  // If the same event is dispatched to more than one window, it is possible that they
-  // were dispatched using different flag values for each window.
+  // If the same event is dispatched to more than one window, it is possible
+  // that they were dispatched using different flag values for each window.
   optional uint32 resolved_flags = 5;
 }
 
@@ -129,6 +136,7 @@ message AndroidInputEvent {
 
     // Traces an event being dispatched to a window.
     AndroidWindowInputDispatchEvent dispatcher_window_dispatch_event = 5;
-    AndroidWindowInputDispatchEvent dispatcher_window_dispatch_event_redacted = 6;
+    AndroidWindowInputDispatchEvent dispatcher_window_dispatch_event_redacted =
+        6;
   }
 }
