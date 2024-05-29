@@ -179,6 +179,7 @@ inline base::Status ValidateFunctionArguments(
       continue;
     }
     if (!IsOpEq(in.op)) {
+      PERFETTO_ELOG("Not eq");
       return base::ErrStatus(
           "Unexpected non equality constraints for column %zu", cs_col);
     }
@@ -186,6 +187,7 @@ inline base::Status ValidateFunctionArguments(
       present.resize(cs_col + 1);
     }
     if (present[cs_col]) {
+      PERFETTO_ELOG("foo");
       return base::ErrStatus("Unexpected multiple constraints for column %zu",
                              cs_col);
     }
@@ -197,6 +199,7 @@ inline base::Status ValidateFunctionArguments(
     out.omit = true;
   }
   if (present_count != arg_count) {
+    PERFETTO_ELOG("foo1");
     return base::ErrStatus(
         "Unexpected missing argument: expected %zu, actual %zu", arg_count,
         present_count);
