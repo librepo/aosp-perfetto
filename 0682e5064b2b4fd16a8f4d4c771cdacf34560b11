@@ -39,6 +39,30 @@
       },
       "revId": "0682e5064b2b4fd16a8f4d4c771cdacf34560b11",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e79db0a_1b260c8c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-29T13:37:10Z",
+      "side": 1,
+      "message": "Yes it makes joins much nicer with minimal cost for us at this point.",
+      "parentUuid": "31560d68_25b73bba",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 12
+      },
+      "revId": "0682e5064b2b4fd16a8f4d4c771cdacf34560b11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
