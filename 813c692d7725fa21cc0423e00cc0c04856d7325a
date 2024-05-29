@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05f31f38_b4ec5b66",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-05-29T11:54:41Z",
+      "side": 1,
+      "message": "apologies for the wrong previous suggestion; we don\u0027t need the `?` here, as we\u0027re using `Partial` a few lines below",
+      "range": {
+        "startLine": 521,
+        "startChar": 11,
+        "endLine": 521,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "66858edd_7a26975d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/index.ts",
+              "range": {
+                "startLine": 521,
+                "startChar": 0,
+                "endLine": 522,
+                "endChar": 0
+              },
+              "replacement": "  groupName: string;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "813c692d7725fa21cc0423e00cc0c04856d7325a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
