@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebc0c1f6_0ef4410c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-29T10:01:58Z",
+      "side": 1,
+      "message": "FINALLY! LGTM with 1 minor comment (in flow_events_ctrl) and one more general quesiton:\n\nQ: should this be ThreadSlice or TrackSlice (I think ThreadSlice is fine but double checking)? \nn other words, if one in the SDK creates a track that is NOT based on a thread... just a track with slices in it, which Plugin ends up handling it? I see that thread_slice_track.ts has a utid in it, so probably your naming is correct. But does it mean that we have another similar core_plugin for the case of slice tracks that look identical but are not thread bound (I guess that is what the base class NamedSliceTrack is for?)",
+      "revId": "32243c5f2cfb72ffaf5a865e0558338c3af03b99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccbf559c_04fb8976",
@@ -36,6 +53,29 @@
         "startChar": 29,
         "endLine": 44,
         "endChar": 41
+      },
+      "revId": "32243c5f2cfb72ffaf5a865e0558338c3af03b99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "909f57ee_d1460ac7",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-29T10:01:58Z",
+      "side": 1,
+      "message": "is this intentional? It wasn\u0027t CHROME_ on the left side",
+      "range": {
+        "startLine": 389,
+        "startChar": 19,
+        "endLine": 389,
+        "endChar": 26
       },
       "revId": "32243c5f2cfb72ffaf5a865e0558338c3af03b99",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
