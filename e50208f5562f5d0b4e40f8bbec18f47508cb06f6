@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b882be3a_fa15f574",
+        "filename": "protos/perfetto/trace/ftrace/scm.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-29T23:50:30Z",
+      "side": 1,
+      "message": "Please run git cl format (this should work if you have depot tools setup as described at https://perfetto.dev/docs/contributing/getting-started#contributing), this file is only changed if git cl format was not correctly run.",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8305bf61_6a3e5335",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace/ftrace/scm.proto",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": "message ScmCallEndFtraceEvent {}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e50208f5562f5d0b4e40f8bbec18f47508cb06f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
