@@ -385,7 +385,8 @@ base::Status RedactSchedEvents::OnCompSched(
   };
 
   if (std::any_of(has_waking_fields.begin(), has_waking_fields.end(), IsTrue)) {
-    // TODO(vaage): Create and call TransformCompSchedWaking().
+    RETURN_IF_ERROR(
+        OnCompactSchedWaking(context, comp_sched, &intern_table, message));
   }
 
   // IMPORTANT: The intern table can only be added after switch and waking
@@ -515,6 +516,92 @@ base::Status RedactSchedEvents::OnCompSchedSwitch(
   return base::OkStatus();
 }
 
+base::Status RedactSchedEvents::OnCompactSchedWaking(
+    const Context& context,
+    protos::pbzero::FtraceEventBundle::CompactSched::Decoder& compact_sched,
+    InternTable* intern_table,
+    protos::pbzero::FtraceEventBundle::CompactSched* compact_sched_message)
+    const {
+  std::array<bool, 6> parse_errors = {false, false, false, false, false, false};
+
+  // Because both arrays (switch and waking) are ordered by time but move along
+  // the x axis (time) at different variable rates, a two cursor approach can be
+  // used to create a linear look up (similar to the merge in merge sort).
+  //
+  // A note on readability, because the waking iterators are the primary focus,
+  // they won't have a "waking" prefix.
+  auto it_comm_index = compact_sched.waking_comm_index(&parse_errors.at(0));
+  auto it_common_flags = compact_sched.waking_common_flags(&parse_errors.at(1));
+  auto it_pid = compact_sched.waking_pid(&parse_errors.at(2));
+  auto it_prio = compact_sched.waking_prio(&parse_errors.at(3));
+  auto it_target_cpu = compact_sched.waking_target_cpu(&parse_errors.at(4));
+  auto it_timestamp = compact_sched.waking_timestamp(&parse_errors.at(5));
+
+  if (std::any_of(parse_errors.begin(), parse_errors.end(), IsTrue)) {
+    return base::ErrStatus(
+        "FilterSchedWakingEvents: failed to parse CompactSched.");
+  }
+
+  protozero::PackedVarInt var_comm_index;
+  protozero::PackedVarInt var_common_flags;
+  protozero::PackedVarInt var_pid;
+  protozero::PackedVarInt var_prio;
+  protozero::PackedVarInt var_target_cpu;
+  protozero::PackedVarInt var_timestamp;
+
+  uint64_t ts_error = 0;
+  uint64_t ts = 0;
+
+  std::string comm;
+
+  while (it_comm_index && it_common_flags && it_pid && it_prio &&
+         it_target_cpu && it_timestamp) {
+    ts_error += *it_timestamp;
+    ts += *it_timestamp;
+
+    if (filter_->Includes(context, ts, *it_pid)) {
+      // Now that the waking event will be kept, it can be modified using the
+      // same rules as switch events.
+      auto pid = *it_pid;
+      comm.assign(intern_table->Find(*it_comm_index));
+      modifier_->Modify(context, ts, *it_target_cpu, &pid, &comm);
+
+      auto comm_it = intern_table->Push(comm.data(), comm.size());
+
+      var_comm_index.Append(comm_it);
+      var_common_flags.Append(*it_common_flags);
+      var_pid.Append(pid);
+      var_prio.Append(*it_prio);
+      var_target_cpu.Append(*it_target_cpu);
+      var_timestamp.Append(ts_error);
+
+      ts_error = 0;
+    }
+
+    ++it_comm_index;
+    ++it_common_flags;
+    ++it_pid;
+    ++it_prio;
+    ++it_target_cpu;
+    ++it_timestamp;
+  }
+
+  if (it_comm_index || it_common_flags || it_pid || it_prio || it_target_cpu ||
+      it_timestamp) {
+    return base::ErrStatus(
+        "FilterSchedWakingEvents: uneven associative arrays.");
+  }
+
+  compact_sched_message->set_waking_comm_index(var_comm_index);
+  compact_sched_message->set_waking_common_flags(var_common_flags);
+  compact_sched_message->set_waking_pid(var_pid);
+  compact_sched_message->set_waking_prio(var_prio);
+  compact_sched_message->set_waking_target_cpu(var_target_cpu);
+  compact_sched_message->set_waking_timestamp(var_timestamp);
+
+  return base::OkStatus();
+}
+
 // Switch event transformation: Clear the comm value if the thread/process is
 // not part of the target packet.
 base::Status ClearComms::Modify(const Context& context,
@@ -529,6 +616,14 @@ base::Status ClearComms::Modify(const Context& context,
     comm->clear();
   }
 
+  return base::OkStatus();
+}
+
+base::Status DoNothing::Modify(const Context&,
+                               uint64_t,
+                               int32_t,
+                               int32_t*,
+                               std::string*) const {
   return base::OkStatus();
 }
 

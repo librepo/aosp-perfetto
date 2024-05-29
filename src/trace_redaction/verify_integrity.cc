@@ -25,11 +25,22 @@ namespace perfetto::trace_redaction {
 namespace {
 // All constants are from
 // "system/core/libcutils/include/private/android_filesystem_config.h"
-//
-// AID 1000 == system (those are probably frame_timeline packets you will see
-// those on) AID 9999 is nobody == traced/traced_probes
-constexpr int32_t kAidSystem = 1000;
-constexpr int32_t kAidNobody = 9999;
+constexpr std::array<int32_t, 6> kTrustedUids = {
+    // 1000 is the system (those are probably frame_timeline packets you will
+    // see
+    // those on).
+    1000,
+
+    // 9999 is nobody (those are from traced/traced_probes).
+    9999,
+
+    // TODO(vaage): What are these uids for? It appears in one of the sample
+    // traces.
+    10138,
+    10189,
+    1010190,
+    90061,
+};
 }  // namespace
 
 base::Status VerifyIntegrity::Collect(
@@ -40,10 +51,11 @@ base::Status VerifyIntegrity::Collect(
         "VerifyIntegrity: missing field (TracePacket::kTrustedUid).");
   }
 
-  if (packet.trusted_uid() != kAidSystem &&
-      packet.trusted_uid() != kAidNobody) {
+  if (std::find(kTrustedUids.begin(), kTrustedUids.end(),
+                packet.trusted_uid()) == kTrustedUids.end()) {
     return base::ErrStatus(
-        "VerifyIntegrity: invalid field (TracePacket::kTrustedUid).");
+        "VerifyIntegrity: invalid field %d (TracePacket::kTrustedUid).",
+        packet.trusted_uid());
   }
 
   if (packet.has_ftrace_events()) {
