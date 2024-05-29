@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc85893_2db41502",
+        "filename": "src/tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-29T22:23:05Z",
+      "side": 1,
+      "message": "I would make this specific to name \u003d\u003d gpu_frequency.",
+      "range": {
+        "startLine": 62,
+        "startChar": 43,
+        "endLine": 62,
+        "endChar": 62
+      },
+      "revId": "992b36acaaad91e1ed9a1ae08cd67afad9c1c108",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3293e031_33ae24f3",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-29T22:23:05Z",
+      "side": 1,
+      "message": "Why are we multiplying by 1000 here? Usually we prefer to leave things as they are in the trace unless there is a good reason. If this is necessary please add a comment.",
+      "range": {
+        "startLine": 1587,
+        "startChar": 28,
+        "endLine": 1589,
+        "endChar": 66
+      },
+      "revId": "992b36acaaad91e1ed9a1ae08cd67afad9c1c108",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adfdc113_7a129f21",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-29T22:23:05Z",
+      "side": 1,
+      "message": "Please separate the changes to src/trace_processor from the other changes to allow easier backporting.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 9
+      },
+      "revId": "992b36acaaad91e1ed9a1ae08cd67afad9c1c108",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
