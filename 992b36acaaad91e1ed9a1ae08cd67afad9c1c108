@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc93cc04_8a48e500",
+        "filename": "src/tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2024-05-29T23:46:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cc85893_2db41502",
+      "range": {
+        "startLine": 62,
+        "startChar": 43,
+        "endLine": 62,
+        "endChar": 62
+      },
+      "revId": "992b36acaaad91e1ed9a1ae08cd67afad9c1c108",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3293e031_33ae24f3",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "This is because the source data is freq/1000. If we don\u0027t do this the UI will show the wrong values.",
       "parentUuid": "3293e031_33ae24f3",
+      "range": {
+        "startLine": 1587,
+        "startChar": 28,
+        "endLine": 1589,
+        "endChar": 66
+      },
+      "revId": "992b36acaaad91e1ed9a1ae08cd67afad9c1c108",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "598676fc_ab060799",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2024-05-29T23:46:38Z",
+      "side": 1,
+      "message": "Added a comment.",
+      "parentUuid": "addf6631_171f3f9e",
       "range": {
         "startLine": 1587,
         "startChar": 28,
@@ -180,6 +228,30 @@
       "side": 1,
       "message": "Maybe I\u0027m misunderstanding",
       "parentUuid": "a10e58a1_05cd7ecb",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 9
+      },
+      "revId": "992b36acaaad91e1ed9a1ae08cd67afad9c1c108",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4891c82_561fd130",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2024-05-29T23:46:38Z",
+      "side": 1,
+      "message": "Ignore that last comment - mistakenly sent. CLs have been split.",
+      "parentUuid": "9585211a_3f233aa1",
       "range": {
         "startLine": 61,
         "startChar": 0,
