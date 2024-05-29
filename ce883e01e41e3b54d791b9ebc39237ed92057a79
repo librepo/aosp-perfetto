@@ -76,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93136baf_ce5ea685",
+        "filename": "ui/src/common/empty_state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-29T10:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93422170_9d43b63e",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "ce883e01e41e3b54d791b9ebc39237ed92057a79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8aed044_b7140a15",
@@ -125,6 +149,24 @@
       "side": 1,
       "message": "i extracted a few events from my original trace to create a synthetic example and attached it to https://github.com/google/perfetto/issues/804",
       "parentUuid": "4777c4fb_7976aee4",
+      "revId": "ce883e01e41e3b54d791b9ebc39237ed92057a79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dae008db_652a31c9",
+        "filename": "ui/src/common/empty_state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-29T10:29:03Z",
+      "side": 1,
+      "message": "Thanks for the trace - I can repro the problem. Let\u0027s get this landed, then focus on fixing the deeper issue. Thanks!",
+      "parentUuid": "2e7a1302_78a20e47",
       "revId": "ce883e01e41e3b54d791b9ebc39237ed92057a79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
