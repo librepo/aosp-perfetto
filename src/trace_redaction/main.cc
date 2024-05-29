@@ -22,16 +22,11 @@
 #include "src/trace_redaction/filter_ftrace_using_allowlist.h"
 #include "src/trace_redaction/filter_packet_using_allowlist.h"
 #include "src/trace_redaction/filter_print_events.h"
-#include "src/trace_redaction/filter_sched_waking_events.h"
 #include "src/trace_redaction/filter_task_rename.h"
 #include "src/trace_redaction/find_package_uid.h"
 #include "src/trace_redaction/populate_allow_lists.h"
 #include "src/trace_redaction/prune_package_list.h"
-#include "src/trace_redaction/redact_ftrace_event.h"
-#include "src/trace_redaction/redact_sched_switch.h"
-#include "src/trace_redaction/redact_task_newtask.h"
-#include "src/trace_redaction/remap_scheduling_events.h"
-#include "src/trace_redaction/remove_process_free_comm.h"
+#include "src/trace_redaction/redact_sched_events.h"
 #include "src/trace_redaction/scrub_ftrace_events.h"
 #include "src/trace_redaction/scrub_process_stats.h"
 #include "src/trace_redaction/scrub_process_trees.h"
@@ -75,7 +70,6 @@ static base::Status Main(std::string_view input,
   auto* scrub_ftrace_events = redactor.emplace_transform<ScrubFtraceEvents>();
   scrub_ftrace_events->emplace_back<FilterFtraceUsingAllowlist>();
   scrub_ftrace_events->emplace_back<FilterPrintEvents>();
-  scrub_ftrace_events->emplace_back<FilterSchedWakingEvents>();
   scrub_ftrace_events->emplace_back<FilterTaskRename>();
   scrub_ftrace_events->emplace_back<FilterSuspendResume>();
 
@@ -86,39 +80,35 @@ static base::Status Main(std::string_view input,
   redactor.emplace_transform<PrunePackageList>();
   redactor.emplace_transform<ScrubProcessStats>();
 
-  auto* comms_harness = redactor.emplace_transform<RedactSchedSwitchHarness>();
-  comms_harness->emplace_transform<ClearComms>();
+  auto* comms_harness = redactor.emplace_transform<RedactSchedEvents>();
+  comms_harness->emplace_modifier<ClearComms>();
+  comms_harness->emplace_filter<KeepWakingTarget>();
 
-  auto* redact_ftrace_events = redactor.emplace_transform<RedactFtraceEvent>();
-  redact_ftrace_events
-      ->emplace_back<RemoveProcessFreeComm::kFieldId, RemoveProcessFreeComm>();
-
-  // By default, the comm value is cleared. However, when thread merging is
-  // enabled (kTaskNewtaskFieldNumber + ThreadMergeDropField), the event is
-  // dropped, meaning that this primitive was effectivly a no-op. This primitive
-  // remains so that removing thread merging won't leak thread names via new
-  // task events.
-  auto* redact_new_task =
-      redact_ftrace_events
-          ->emplace_back<RedactTaskNewTask::kFieldId, RedactTaskNewTask>();
-  redact_new_task->emplace_back<ClearComms>();
-
-  // This set of transformations will change pids. This will break the
-  // connections between pids and the timeline (the synth threads are not in the
-  // timeline). If a transformation uses the timeline, it must be before this
-  // transformation.
-  auto* redact_sched_events = redactor.emplace_transform<RedactFtraceEvent>();
-  redact_sched_events->emplace_back<ThreadMergeRemapFtraceEventPid::kFieldId,
-                                    ThreadMergeRemapFtraceEventPid>();
-  redact_sched_events->emplace_back<ThreadMergeRemapSchedSwitchPid::kFieldId,
-                                    ThreadMergeRemapSchedSwitchPid>();
-  redact_sched_events->emplace_back<ThreadMergeRemapSchedWakingPid::kFieldId,
-                                    ThreadMergeRemapSchedWakingPid>();
-  redact_sched_events->emplace_back<
-      ThreadMergeDropField::kTaskNewtaskFieldNumber, ThreadMergeDropField>();
-  redact_sched_events
-      ->emplace_back<ThreadMergeDropField::kSchedProcessFreeFieldNumber,
-                     ThreadMergeDropField>();
+  // TODO(vaage): These transform break when used along side redact sched
+  // events. Disable them for now and re-enable them after investigating
+  // the conflicts.
+  //
+  // RemoveProcessFreeComm
+  //
+  // RedactTaskNewTask
+  //
+  //    By default, the comm value is cleared. However, when thread merging is
+  //    enabled (kTaskNewtaskFieldNumber + ThreadMergeDropField), the event is
+  //    dropped, meaning that this primitive was effectivly a no-op. This
+  //    primitive remains so that removing thread merging won't leak thread
+  //    names via new task events.
+  //
+  // ThreadMergeRemapFtraceEventPid
+  // ThreadMergeRemapSchedSwitchPid
+  // ThreadMergeRemapSchedWakingPid
+  //
+  //    This set of transformations will change pids. This will break the
+  //    connections between pids and the timeline (the synth threads are not in
+  //    the timeline). If a transformation uses the timeline, it must be before
+  //    this transformation.
+  //
+  // ThreadMergeDropField(kTaskNewtaskFieldNumber)
+  // ThreadMergeDropField(kSchedProcessFreeFieldNumber)
 
   Context context;
   context.package_name = package_name;
