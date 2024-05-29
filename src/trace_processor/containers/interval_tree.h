@@ -35,8 +35,8 @@ namespace perfetto::trace_processor {
 class IntervalTree {
  public:
   struct Interval {
-    uint32_t start;
-    uint32_t end;
+    uint64_t start;
+    uint64_t end;
     uint32_t id;
   };
 
@@ -48,16 +48,18 @@ class IntervalTree {
 
   // Modifies |overlaps| to contain ids of all intervals in the interval tree
   // that overlap with |interval|.
-  void FindOverlaps(Interval interval, std::vector<uint32_t>& overlaps) const {
+  void FindOverlaps(uint64_t start,
+                    uint64_t end,
+                    std::vector<uint32_t>& overlaps) const {
     if (tree_root_) {
-      FindOverlaps(*tree_root_, interval, overlaps);
+      FindOverlaps(*tree_root_, Interval{start, end, 0}, overlaps);
     }
   }
 
  private:
   struct Node {
     Interval interval;
-    uint32_t max;
+    uint64_t max;
     std::unique_ptr<Node> left;
     std::unique_ptr<Node> right;
 
@@ -93,14 +95,14 @@ class IntervalTree {
     }
 
     int32_t mid = start + (end - start) / 2;
-    auto node = std::make_unique<Node>(is[static_cast<uint32_t>(mid)]);
+    auto node = std::make_unique<Node>(is[static_cast<uint64_t>(mid)]);
 
     node->left = BuildFromSortedIntervals(is, start, mid - 1);
     node->right = BuildFromSortedIntervals(is, mid + 1, end);
 
-    uint32_t max_from_children = std::max(
-        node->left ? node->left->max : std::numeric_limits<uint32_t>::min(),
-        node->right ? node->right->max : std::numeric_limits<uint32_t>::min());
+    uint64_t max_from_children = std::max(
+        node->left ? node->left->max : std::numeric_limits<uint64_t>::min(),
+        node->right ? node->right->max : std::numeric_limits<uint64_t>::min());
 
     node->max = std::max(node->interval.end, max_from_children);
 
