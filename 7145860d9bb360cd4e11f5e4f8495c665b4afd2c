@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0947dd4_53ef4c52",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2024-05-29T23:45:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "274642db_5f715f84",
+      "range": {
+        "startLine": 1556,
+        "startChar": 51,
+        "endLine": 1557,
+        "endChar": 60
+      },
+      "revId": "7145860d9bb360cd4e11f5e4f8495c665b4afd2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "539b4311_e8f592c1",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e00c1d87_b5fe8a40",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2024-05-29T23:45:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "539b4311_e8f592c1",
+      "range": {
+        "startLine": 1565,
+        "startChar": 3,
+        "endLine": 1567,
+        "endChar": 56
+      },
+      "revId": "7145860d9bb360cd4e11f5e4f8495c665b4afd2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb8f199e_4fe72a81",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-05-29T22:26:05Z",
       "side": 1,
       "message": "Please separate all src/trace_processor changes from everything else.",
+      "range": {
+        "startLine": 52,
+        "startChar": 45,
+        "endLine": 53,
+        "endChar": 43
+      },
+      "revId": "7145860d9bb360cd4e11f5e4f8495c665b4afd2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2c18e90_bc1d4908",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2024-05-29T23:45:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb8f199e_4fe72a81",
       "range": {
         "startLine": 52,
         "startChar": 45,
