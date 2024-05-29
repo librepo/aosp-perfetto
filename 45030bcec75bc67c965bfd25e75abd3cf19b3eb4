@@ -1,0 +1,155 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d53ecb0_d4fea487",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-05-29T10:31:52Z",
+      "side": 1,
+      "message": "nit: we usually just include the bug id after the `Test:` tag. like:\n\nBug: 319242203",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 118
+      },
+      "revId": "45030bcec75bc67c965bfd25e75abd3cf19b3eb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b88db2c4_608998e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-05-29T10:31:52Z",
+      "side": 1,
+      "message": "very nit: remove whitespace",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 5
+      },
+      "revId": "45030bcec75bc67c965bfd25e75abd3cf19b3eb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c7c7487_0426e32e",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-05-29T10:31:52Z",
+      "side": 1,
+      "message": "nit: no need for this comment :)",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 110
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8a0b96df_be354785",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "45030bcec75bc67c965bfd25e75abd3cf19b3eb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10af571b_b24c5553",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-05-29T10:31:52Z",
+      "side": 1,
+      "message": "I think you should be able to remove the return and just write the boolean expression (likely without `!!`)",
+      "range": {
+        "startLine": 37,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 11
+      },
+      "revId": "45030bcec75bc67c965bfd25e75abd3cf19b3eb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2293bb6_c5c57bec",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-05-29T10:31:52Z",
+      "side": 1,
+      "message": "you could also just use a question mark before `:`",
+      "range": {
+        "startLine": 521,
+        "startChar": 2,
+        "endLine": 521,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c5ffe592_f3304664",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/index.ts",
+              "range": {
+                "startLine": 521,
+                "startChar": 0,
+                "endLine": 522,
+                "endChar": 0
+              },
+              "replacement": "  groupName?: string;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "45030bcec75bc67c965bfd25e75abd3cf19b3eb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
