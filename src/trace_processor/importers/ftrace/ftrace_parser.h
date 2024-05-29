@@ -74,6 +74,7 @@ class FtraceParser {
   void ParseSchedWaking(int64_t timestamp, uint32_t pid, protozero::ConstBytes);
   void ParseSchedProcessFree(int64_t timestamp, protozero::ConstBytes);
   void ParseCpuFreq(int64_t timestamp, protozero::ConstBytes);
+  void ParseCpuFreqThrottle(int64_t timestamp, protozero::ConstBytes);
   void ParseGpuFreq(int64_t timestamp, protozero::ConstBytes);
   void ParseCpuIdle(int64_t timestamp, protozero::ConstBytes);
   void ParsePrint(int64_t timestamp, uint32_t pid, protozero::ConstBytes);
@@ -422,6 +423,9 @@ class FtraceParser {
   static constexpr size_t kFastRpcCounterSize = 4;
   std::array<StringId, kFastRpcCounterSize> fast_rpc_delta_names_;
   std::array<StringId, kFastRpcCounterSize> fast_rpc_total_names_;
+
+  static constexpr size_t kInternCpuCount = 32;
+  std::array<StringId, kInternCpuCount> cpu_freq_throttle_names_;
 
   // Keep kMmEventCounterSize equal to mm_event_type::MM_TYPE_NUM in the kernel.
   static constexpr size_t kMmEventCounterSize = 7;
