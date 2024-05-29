@@ -20,11 +20,12 @@
 
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/flat_hash_map.h"
+#include "protos/perfetto/trace/ftrace/ftrace_event.gen.h"
+#include "protos/perfetto/trace/ftrace/sched.gen.h"
 #include "src/base/test/status_matchers.h"
 #include "src/trace_redaction/collect_timeline_events.h"
-#include "src/trace_redaction/filter_sched_waking_events.h"
 #include "src/trace_redaction/find_package_uid.h"
-#include "src/trace_redaction/scrub_ftrace_events.h"
+#include "src/trace_redaction/redact_sched_events.h"
 #include "src/trace_redaction/trace_redaction_framework.h"
 #include "src/trace_redaction/trace_redaction_integration_fixture.h"
 #include "src/trace_redaction/trace_redactor.h"
@@ -50,9 +51,10 @@ class RedactSchedWakingIntegrationTest
     trace_redactor()->emplace_collect<FindPackageUid>();
     trace_redactor()->emplace_collect<CollectTimelineEvents>();
 
-    auto* ftrace_filter =
-        trace_redactor()->emplace_transform<ScrubFtraceEvents>();
-    ftrace_filter->emplace_back<FilterSchedWakingEvents>();
+    auto* redact_sched_events =
+        trace_redactor()->emplace_transform<RedactSchedEvents>();
+    redact_sched_events->emplace_modifier<ClearComms>();
+    redact_sched_events->emplace_filter<ConnectedToPackage>();
 
     context()->package_name = kPackageName;
   }
@@ -158,22 +160,16 @@ TEST_F(RedactSchedWakingIntegrationTest, OnlyKeepsPackageEvents) {
     protos::pbzero::FtraceEventBundle::Decoder ftrace_events_decoder(
         packet_decoder.ftrace_events());
 
-    for (auto event = ftrace_events_decoder.event(); event; ++event) {
-      protos::pbzero::FtraceEvent::Decoder event_decoder(*event);
+    for (auto field = ftrace_events_decoder.event(); field; ++field) {
+      protos::pbzero::FtraceEvent::Decoder event(field->as_bytes());
 
-      if (!event_decoder.has_sched_waking()) {
-        continue;
+      if (event.has_sched_waking()) {
+        protos::pbzero::SchedWakingFtraceEvent::Decoder waking(
+            event.sched_waking());
+
+        ASSERT_TRUE(waking.has_pid());
+        ASSERT_TRUE(expected_names.Find(waking.pid()));
       }
-
-      ASSERT_TRUE(event_decoder.has_pid());
-      ASSERT_TRUE(
-          expected_names.Find(static_cast<int32_t>(event_decoder.pid())));
-
-      protos::pbzero::SchedWakingFtraceEvent::Decoder waking_decoder(
-          event_decoder.sched_waking());
-
-      ASSERT_TRUE(waking_decoder.has_pid());
-      ASSERT_TRUE(expected_names.Find(waking_decoder.pid()));
     }
   }
 }
