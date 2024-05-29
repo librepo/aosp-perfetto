@@ -83,6 +83,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a517c52_cd679476",
+        "filename": "include/perfetto/public/producer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-29T18:20:19Z",
+      "side": 1,
+      "message": "Ah OK. I thought we agreed (i likely remember wrong) to always put them (the ifdef cplusplus+extern C) on C headers because, purely from a documentation viewpoint, I can say \"this is a C header\" when looking at a header.",
+      "parentUuid": "b774c481_03125049",
+      "range": {
+        "startLine": 38,
+        "startChar": 29,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "89e72617413c4fa5fb69b232c0235e8ccb6995a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5978298b_6f5941dd",
