@@ -75,6 +75,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0eaae24_cdc460c7",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-29T14:00:02Z",
+      "side": 1,
+      "message": "That\u0027s fair. Renamed to \u0027SLICE\u0027, and renamed sched slice selection kind (previously \u0027SLICE\u0027) to \u0027SCHED_SLICE\u0027.",
+      "parentUuid": "ccbf559c_04fb8976",
+      "range": {
+        "startLine": 44,
+        "startChar": 29,
+        "endLine": 44,
+        "endChar": 41
+      },
+      "revId": "32243c5f2cfb72ffaf5a865e0558338c3af03b99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "909f57ee_d1460ac7",
@@ -88,6 +112,30 @@
       "writtenOn": "2024-05-29T10:01:58Z",
       "side": 1,
       "message": "is this intentional? It wasn\u0027t CHROME_ on the left side",
+      "range": {
+        "startLine": 389,
+        "startChar": 19,
+        "endLine": 389,
+        "endChar": 26
+      },
+      "revId": "32243c5f2cfb72ffaf5a865e0558338c3af03b99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f1c160d_f3ee0df7",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-29T14:00:02Z",
+      "side": 1,
+      "message": "Yes, this kind is associated exclusively with `ThreadSliceTrack`s (previously `ChromeSliceTrack`s) so it makes sense to rename it for consistency, despite the fact that it didn\u0027t contain the word \u0027chrome\u0027.",
+      "parentUuid": "909f57ee_d1460ac7",
       "range": {
         "startLine": 389,
         "startChar": 19,
