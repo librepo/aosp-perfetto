@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94b841a7_c84dcd50",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-05-29T07:26:31Z",
+      "side": 1,
+      "message": "nit: 2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "f158df40e1bd6f6bcf37df3c32cbd3168c488222",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89d9360b_e2f42b52",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-05-29T07:26:31Z",
+      "side": 1,
+      "message": "nit: remove whitespace",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "f158df40e1bd6f6bcf37df3c32cbd3168c488222",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4198ed4_2c3bf668",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-05-29T07:26:31Z",
+      "side": 1,
+      "message": "nit: could you define constants at the top of the file? [example](https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:external/perfetto/ui/src/plugins/dev.perfetto.TimelineSync/index.ts;l\u003d26-33;drc\u003d99e0849c8fd55012f1ba734b20071a1526fc3f09)",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 65
+      },
+      "revId": "f158df40e1bd6f6bcf37df3c32cbd3168c488222",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e5e62ac_184aa47e",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-05-29T07:26:31Z",
+      "side": 1,
+      "message": "Can we use pinTracksByPredicate also for the ones above? \nit seems you\u0027re only missing the group name, right? you could probably add it [here](https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:external/perfetto/ui/src/public/index.ts;l\u003d512;drc\u003d340c9233bda8bf5f5a4bb6bf70da02502db101e8) and provide the group name [here](https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:external/perfetto/ui/src/common/plugins.ts;l\u003d227;drc\u003d340c9233bda8bf5f5a4bb6bf70da02502db101e8), in a similar way it\u0027s happening [here](https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:external/perfetto/ui/src/common/plugins.ts;l\u003d309-317;drc\u003d340c9233bda8bf5f5a4bb6bf70da02502db101e8)",
+      "range": {
+        "startLine": 56,
+        "startChar": 7,
+        "endLine": 56,
+        "endChar": 53
+      },
+      "revId": "f158df40e1bd6f6bcf37df3c32cbd3168c488222",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fae48a3_008d6734",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-05-29T07:26:31Z",
+      "side": 1,
+      "message": "probably better to return the [Nullish coalescing operator (??)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing) here?\n```suggestion\n          return groupRef.displayName?.startsWith(SYSTEM_UI_PROCESS) ?? false;\n```",
+      "range": {
+        "startLine": 65,
+        "startChar": 9,
+        "endLine": 65,
+        "endChar": 71
+      },
+      "revId": "f158df40e1bd6f6bcf37df3c32cbd3168c488222",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
