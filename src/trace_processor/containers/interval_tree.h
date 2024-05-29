@@ -48,9 +48,11 @@ class IntervalTree {
 
   // Modifies |overlaps| to contain ids of all intervals in the interval tree
   // that overlap with |interval|.
-  void FindOverlaps(Interval interval, std::vector<uint32_t>& overlaps) const {
+  void FindOverlaps(uint32_t start,
+                    uint32_t end,
+                    std::vector<uint32_t>& overlaps) const {
     if (tree_root_) {
-      FindOverlaps(*tree_root_, interval, overlaps);
+      FindOverlaps(*tree_root_, Interval{start, end, 0}, overlaps);
     }
   }
 

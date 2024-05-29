@@ -36,6 +36,34 @@ class Tables(TestSuite):
         0,9223372036854775807,0
         """))
 
+  def test_interval_intersect(self):
+    return DiffTestBlueprint(
+        trace=DataPath('example_android_trace_30s.pb'),
+        query="""
+        CREATE PERFETTO TABLE foo AS
+        SELECT ts, 
+        ts + dur as ts_end, 
+        id 
+        FROM slice;
+
+        CREATE PERFETTO TABLE foo1 AS
+        SELECT 
+        ts + 1000 AS ts, 
+        ts + dur + 1000 AS ts_end, 
+        id FROM slice
+        LIMIT 1000
+        OFFSET 500;
+
+        SELECT a.id, b.id FROM __intrinsic_interval_intersect2('foo') a
+        JOIN __intrinsic_interval_intersect2('foo1') b
+        WHERE a.ts < b.ts_end AND a.ts_end > b.ts
+        LIMIT 10;
+        """,
+        out=Csv("""
+        "ts","dur","quantum_ts"
+        0,9223372036854775807,0
+        """))  
+
   # Null printing
   def test_nulls(self):
     return DiffTestBlueprint(
@@ -469,3 +497,5 @@ class Tables(TestSuite):
         "cpu_track",0,1
         "cpu_track",1,1
         """))
+
+    
