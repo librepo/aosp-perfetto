@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36da1b9c_9b81877d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-05-29T11:15:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d53ecb0_d4fea487",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 118
+      },
+      "revId": "45030bcec75bc67c965bfd25e75abd3cf19b3eb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b88db2c4_608998e7",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-29T10:31:52Z",
       "side": 1,
       "message": "very nit: remove whitespace",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 5
+      },
+      "revId": "45030bcec75bc67c965bfd25e75abd3cf19b3eb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86e7c2da_8c8be778",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-05-29T11:15:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b88db2c4_608998e7",
       "range": {
         "startLine": 21,
         "startChar": 4,
@@ -88,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0347efef_a1a6b426",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-05-29T11:15:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c7c7487_0426e32e",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 110
+      },
+      "revId": "45030bcec75bc67c965bfd25e75abd3cf19b3eb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10af571b_b24c5553",
@@ -101,6 +173,30 @@
       "writtenOn": "2024-05-29T10:31:52Z",
       "side": 1,
       "message": "I think you should be able to remove the return and just write the boolean expression (likely without `!!`)",
+      "range": {
+        "startLine": 37,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 11
+      },
+      "revId": "45030bcec75bc67c965bfd25e75abd3cf19b3eb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17211fcc_04340127",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-05-29T11:15:11Z",
+      "side": 1,
+      "message": "Its throwing the same error so probably has to do with some strict type checking setting. I\u0027ll look into it again",
+      "parentUuid": "10af571b_b24c5553",
       "range": {
         "startLine": 37,
         "startChar": 7,
@@ -148,6 +244,30 @@
           ]
         }
       ],
+      "revId": "45030bcec75bc67c965bfd25e75abd3cf19b3eb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77bff236_bdd9cd7d",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-05-29T11:15:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2293bb6_c5c57bec",
+      "range": {
+        "startLine": 521,
+        "startChar": 2,
+        "endLine": 521,
+        "endChar": 27
+      },
       "revId": "45030bcec75bc67c965bfd25e75abd3cf19b3eb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
