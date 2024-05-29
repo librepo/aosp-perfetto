@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96fca4ec_0d7bfa03",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-05-29T09:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "738ee1d4_b545b356",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 38
+      },
+      "revId": "d15a3f86d8bf83b6e4934ccd37caffc2d6821595",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "198dbb51_d83ea675",
@@ -65,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92eca5db_72e8c4dd",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-05-29T09:16:51Z",
+      "side": 1,
+      "message": "Typescript is showing some type assigning error from void to boolean",
+      "parentUuid": "198dbb51_d83ea675",
+      "range": {
+        "startLine": 40,
+        "startChar": 17,
+        "endLine": 40,
+        "endChar": 19
+      },
+      "revId": "d15a3f86d8bf83b6e4934ccd37caffc2d6821595",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54ab3695_32730bf7",
@@ -78,6 +126,30 @@
       "writtenOn": "2024-05-29T09:06:05Z",
       "side": 1,
       "message": "It seems this should be nullable?",
+      "range": {
+        "startLine": 521,
+        "startChar": 2,
+        "endLine": 521,
+        "endChar": 11
+      },
+      "revId": "d15a3f86d8bf83b6e4934ccd37caffc2d6821595",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2503c250_20b6401d",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-05-29T09:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54ab3695_32730bf7",
       "range": {
         "startLine": 521,
         "startChar": 2,
