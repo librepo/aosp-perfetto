@@ -59,4 +59,5 @@ export const defaultPlugins = [
   'org.kernel.LinuxKernelDevices',
   'perfetto.TrackUtils',
   'com.google.PixelMemory',
+  'dev.perfetto.PinSysUITracks',
 ];
