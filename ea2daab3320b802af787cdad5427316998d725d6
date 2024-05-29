@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2b708c2_37bf7187",
+        "filename": "src/trace_processor/importers/proto/perf_sample_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-29T07:13:24Z",
+      "side": 1,
+      "message": "Not sure about that. I think we can ignore trivial constructor for structs as they are not making anything cleaner.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 50
+      },
+      "revId": "ea2daab3320b802af787cdad5427316998d725d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "077fc592_d7814c02",
+        "filename": "src/trace_processor/perfetto_sql/prelude/views.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-29T07:13:24Z",
+      "side": 1,
+      "message": "Is this needed? Do we want to still push the idea that `perf_session_id` is a separate concept?",
+      "range": {
+        "startLine": 59,
+        "startChar": 16,
+        "endLine": 59,
+        "endChar": 31
+      },
+      "revId": "ea2daab3320b802af787cdad5427316998d725d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
