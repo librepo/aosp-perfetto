@@ -92,6 +92,30 @@
       },
       "revId": "992b36acaaad91e1ed9a1ae08cd67afad9c1c108",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8363261_4a27898c",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-29T22:38:48Z",
+      "side": 1,
+      "message": "It\u0027s not incorrect because usually having these two in a single CL fine because people don\u0027t look to backport to different branches too often. But in your case since we already know this is going to happen, it\u0027s a good idea to avoid merge conflicts where necessary (since you don\u0027t need to backport the src/trace_processor part at all and that\u0027s the most likely place to have merge conflicts).",
+      "parentUuid": "a10e58a1_05cd7ecb",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 9
+      },
+      "revId": "992b36acaaad91e1ed9a1ae08cd67afad9c1c108",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
