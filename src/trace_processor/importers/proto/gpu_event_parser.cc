@@ -412,9 +412,17 @@ void GpuEventParser::ParseGpuRenderStageEvent(
         // Skip
         return;
       }
+
+      // Append PID to GPU Queue name to separate GPU tracks by process.
+      char buf[128];
+      base::StringWriter writer(buf, sizeof(buf));
+      writer.AppendString(decoder->name());
+      writer.AppendLiteral(" ");
+      writer.AppendInt(pid);
+
       // TODO: Add RenderStageCategory to gpu_track table.
       tables::GpuTrackTable::Row track(
-          context_->storage->InternString(decoder->name()));
+          context_->storage->InternString(writer.GetStringView()));
       track.scope = gpu_render_stage_scope_id_;
       track.description =
           context_->storage->InternString(decoder->description());
