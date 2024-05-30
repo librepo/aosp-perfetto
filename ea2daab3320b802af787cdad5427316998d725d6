@@ -93,6 +93,30 @@
       },
       "revId": "ea2daab3320b802af787cdad5427316998d725d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9527445_26c639a3",
+        "filename": "src/trace_processor/perfetto_sql/prelude/views.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-30T09:58:01Z",
+      "side": 1,
+      "message": "You are right, we should keep this. And we will go in this direction with most tables I think.",
+      "parentUuid": "03ec10d2_57b04f76",
+      "range": {
+        "startLine": 59,
+        "startChar": 16,
+        "endLine": 59,
+        "endChar": 31
+      },
+      "revId": "ea2daab3320b802af787cdad5427316998d725d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
