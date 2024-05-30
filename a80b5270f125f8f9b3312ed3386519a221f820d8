@@ -16,6 +16,40 @@
       "message": "Sorry for the delay was out on holiday until yesterday.\n\nIMHO the other approach of passing things to rollup is a bit more maintainable as it doesn\u0027t involve too much extra boilerplate. I just pushed a patchset.\nIt also makes sourcemaps work, which I think are extra-tricky when minifying. \nWould this make sense for you? I tested and seems to work in both modes. Plz check as well",
       "revId": "a80b5270f125f8f9b3312ed3386519a221f820d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b0e9d11_8dee007a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3446554
+      },
+      "writtenOn": "2024-05-30T06:54:35Z",
+      "side": 1,
+      "message": "Thanks for taking another look.\nI also just saw that one of my comments after I had made changes was unpublished (never used gerrit before, the experience is a bit different). I had indeed tried both your approaches and what you have looks very similar to what I had. I\u0027d then tried the other approach you suggested, because it sounded like it was the preferred route, if it worked. Perhaps I misread that. Either way, yes, your change overall looks good to me.",
+      "revId": "a80b5270f125f8f9b3312ed3386519a221f820d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d3659f0_6bf0accd",
+        "filename": "ui/package.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 3446554
+      },
+      "writtenOn": "2024-05-30T06:54:35Z",
+      "side": 1,
+      "message": "I believe this can be removed again now.",
+      "revId": "a80b5270f125f8f9b3312ed3386519a221f820d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
