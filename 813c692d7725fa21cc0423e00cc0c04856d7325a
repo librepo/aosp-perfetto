@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b22f7b0_f68cc7f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-30T09:24:01Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "813c692d7725fa21cc0423e00cc0c04856d7325a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26e73427_35436904",
@@ -202,6 +219,71 @@
         "endLine": 521,
         "endChar": 12
       },
+      "revId": "813c692d7725fa21cc0423e00cc0c04856d7325a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b0b3db6_cbeed149",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-30T09:24:01Z",
+      "side": 1,
+      "message": "Nit: Did you miss this one? The `?` is still here.",
+      "parentUuid": "ca8a245c_316a253a",
+      "range": {
+        "startLine": 521,
+        "startChar": 11,
+        "endLine": 521,
+        "endChar": 12
+      },
+      "revId": "813c692d7725fa21cc0423e00cc0c04856d7325a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c17749f_5261f28d",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-30T09:24:01Z",
+      "side": 1,
+      "message": "I\u0027m not going to hold up this review for this, but this isn\u0027t really the correct place for this group name IMO. Just a heads up that this might change.",
+      "range": {
+        "startLine": 521,
+        "startChar": 2,
+        "endLine": 521,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "83de85e2_a7069c3d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/index.ts",
+              "range": {
+                "startLine": 519,
+                "startChar": 0,
+                "endLine": 522,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
       "revId": "813c692d7725fa21cc0423e00cc0c04856d7325a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
