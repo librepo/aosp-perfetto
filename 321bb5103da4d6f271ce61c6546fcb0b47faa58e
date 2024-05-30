@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "727631cd_8cd6398d",
+        "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-30T04:02:32Z",
+      "side": 1,
+      "message": "Sorry but while this change appears very simple on the surface and seems an \"easy\" fix, it causes a tremendous fallout for the following reasons:\n1) Right now, InternGpuTrack treats the union of {name, scope} as a pair for which to build new tracks. This change *splits* each hw_queue track which exists today into N tracks, one for each hw_queue_id. This to me seems really very strange: you are not have a track which is grouped by hw_queue_id OR by pid but *both* which is very abnormal in the UI: usually you would only \"group\" tracks by one property or another not both.\n2) Although you are changing the name of the track so visually things might look \"ok\" in the UI, you don\u0027t expose the PID anywhere at the track level making it impossible to get the PID corresponding to a track at the SQL level without having to parse the string. Parsing strings breaks the entire purpose of SQL in the first place so we need some way where pid is exposed at the gpu_track level.\n3) The PID is an optional field and it\u0027s very possible it is not set on some GPUs. in that case, you are appending \"pid: 0\" to track names which is super misleading for these optional cases.\n4) There is a whole different branch below where |hw_queue_id| is not set where you are not handling the pid at all creating inconsistencies between iid case and non-iid case which is a big no-no.\n\nWhen I looked at these protos to review Robin\u0027s CL, my interpretation was that hw_queue_iid was the \"unique partitioning key\" for events (i.e. a hw_queue_id was a unique \"timeline\" of events where there was a bunch of slices in a non-overlapping way because only one item could be active on a queue at any one time). And pid was *not* a partitioning key in any way i.e. was not a \"track level property\" but instead an event level one. If my interpretation is correct, something like this CL cannot ever be the right option because many different queues can be processing data for the same PID and as I say partitioning by *both* queue_id and pid would be super super unusual.\n\nIn summary, I don\u0027t think this is the right fix and I also don\u0027t think anything else except what is implemented today could possibly be correct given the current shape of the protos and the fact that you want different OEM implementations to be consistently exposed.",
+      "range": {
+        "startLine": 414,
+        "startChar": 7,
+        "endLine": 421,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9ca1f529_a9f97755",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/gpu_event_parser.cc",
+              "range": {
+                "startLine": 432,
+                "startChar": 0,
+                "endLine": 434,
+                "endChar": 0
+              },
+              "replacement": "      if (id \u003c gpu_hw_queue_ids_.size() \u0026\u0026 gpu_hw_queue_ids_[id].has_value() \u0026\u0026\n          gpu_hw_queue_ids_[id].value() !\u003d kInvalidTrackId) {\n        track_id \u003d gpu_hw_queue_ids_[id].value().value();\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/gpu_event_parser.cc",
+              "range": {
+                "startLine": 456,
+                "startChar": 0,
+                "endLine": 457,
+                "endChar": 0
+              },
+              "replacement": "        gpu_hw_queue_ids_[id] \u003d TrackIdOrInvalid(track_id);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "321bb5103da4d6f271ce61c6546fcb0b47faa58e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
