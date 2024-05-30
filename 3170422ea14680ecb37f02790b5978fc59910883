@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40a18911_a92652ec",
+        "filename": "src/trace_redaction/verify_integrity.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-05-30T23:07:49Z",
+      "side": 1,
+      "message": "@lalitm@google.com when I see pids like this, what do they mean. I don\u0027t want to submit this CL with them included, but my test trace had them.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 10
+      },
+      "revId": "3170422ea14680ecb37f02790b5978fc59910883",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
