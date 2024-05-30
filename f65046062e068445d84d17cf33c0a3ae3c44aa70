@@ -1,0 +1,212 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65c2787b_816992d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-05-30T16:24:46Z",
+      "side": 1,
+      "message": "Thanks! LTGM with a few nits — very excited, let\u0027s ship it!",
+      "revId": "f65046062e068445d84d17cf33c0a3ae3c44aa70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d50adcb_e6b038b3",
+        "filename": "ui/src/common/addEphemeralTab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-05-30T16:24:46Z",
+      "side": 1,
+      "message": "nit, optional: `${uriPrefix}#${uuidv4()}`.",
+      "range": {
+        "startLine": 8,
+        "startChar": 14,
+        "endLine": 8,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6047caad_69568c4e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/common/addEphemeralTab.ts",
+              "range": {
+                "startLine": 8,
+                "startChar": 0,
+                "endLine": 9,
+                "endChar": 0
+              },
+              "replacement": "  const uri \u003d `${uriPrefix}#${uuidv4()}`;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f65046062e068445d84d17cf33c0a3ae3c44aa70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d566b3d6_d4597b2a",
+        "filename": "ui/src/frontend/charts/histogram/state.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-05-30T16:24:46Z",
+      "side": 1,
+      "message": "I wonder if we actually should just query the necessary column? I can speed up things quite a bit if there are many columns:\n\n```\nawait this.engine.query(`\n  SELECT\n    this.columnExpr as data \n  FROM (\n    ${this.query}\n  )\n```",
+      "range": {
+        "startLine": 41,
+        "startChar": 40,
+        "endLine": 41,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "29ecde06_84d3c867",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/charts/histogram/state.ts",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "    const res \u003d await this.engine.query(`\n      SELECT\n        # [*]\n      FROM (\n        ${this.query}\n      )\n    `);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f65046062e068445d84d17cf33c0a3ae3c44aa70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78cc0645_791cd2be",
+        "filename": "ui/src/frontend/charts/histogram/state.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-05-30T16:24:46Z",
+      "side": 1,
+      "message": "What should happen for empty tables? Currently it seems to just show an error.\n\nhttps://screenshot.googleplex.com/4XiHWE2okwwWi8Y",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 55
+      },
+      "revId": "f65046062e068445d84d17cf33c0a3ae3c44aa70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3608e78_16f916da",
+        "filename": "ui/src/frontend/charts/histogram/tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-05-30T16:24:46Z",
+      "side": 1,
+      "message": "The fields here would benefit from a comment, in particularly explaining what `tableDisplay` means and that `columnAlias` needs to refer to a resulting column for a query?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "f65046062e068445d84d17cf33c0a3ae3c44aa70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2479000d_04d55ef1",
+        "filename": "ui/src/frontend/charts/histogram/tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-05-30T16:24:46Z",
+      "side": 1,
+      "message": "Maybe `sqlColumn` or `columnSqlName` would be clearer here?",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "f65046062e068445d84d17cf33c0a3ae3c44aa70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa53bdd4_49d4c58b",
+        "filename": "ui/src/frontend/charts/histogram/tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-05-30T16:24:46Z",
+      "side": 1,
+      "message": "Should we use title rather than the alias here?",
+      "range": {
+        "startLine": 94,
+        "startChar": 42,
+        "endLine": 94,
+        "endChar": 53
+      },
+      "revId": "f65046062e068445d84d17cf33c0a3ae3c44aa70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4448dd5_f2a63843",
+        "filename": "ui/src/frontend/charts/histogram/tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-05-30T16:24:46Z",
+      "side": 1,
+      "message": "Could we move this into a dedicated constant?",
+      "revId": "f65046062e068445d84d17cf33c0a3ae3c44aa70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
