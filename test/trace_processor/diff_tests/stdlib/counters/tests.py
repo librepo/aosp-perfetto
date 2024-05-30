@@ -19,9 +19,9 @@ from python.generators.diff_tests.testing import DiffTestBlueprint
 from python.generators.diff_tests.testing import TestSuite
 
 
-class StdlibCounterIntervals(TestSuite):
+class StdlibCounters(TestSuite):
 
-  def test_intervals_counter_leading(self):
+  def test_counter_leading_intervals(self):
     return DiffTestBlueprint(
         trace=DataPath('counters.json'),
         query="""
@@ -47,4 +47,39 @@ class StdlibCounterIntervals(TestSuite):
         4,20,1,19980,30
         1,0,2,10,10
         3,10,2,19990,20
+        """))
+
+  def test_delta(self):
+    return DiffTestBlueprint(
+        trace=DataPath('simpleperf/perf_with_add_counter.data'),
+        query="""
+        INCLUDE PERFETTO MODULE counters.delta;
+        SELECT track_id, ts, dur, cast_int!(delta) AS delta
+        FROM counter_delta
+        ORDER BY track_id, ts;
+        """,
+        out=Csv("""
+        "track_id","ts","dur","delta"
+        0,163881994146395,871130,1011567
+        0,163881995017525,26038,7551
+        0,163881995043563,16886,7080
+        0,163881995060449,22834,14742
+        0,163881995083283,64218,40272
+        0,163881995147501,83322,89368
+        0,163881995230823,115778,122439
+        0,163881995346601,143104,152310
+        0,163881995489705,117859,175099
+        0,163881995607564,125987,191017
+        0,163881995733551,1000249063,219490
+        1,163881994146395,871130,1188389
+        1,163881995017525,26038,1953
+        1,163881995043563,16886,2940
+        1,163881995060449,22834,7858
+        1,163881995083283,64218,30457
+        1,163881995147501,83322,68332
+        1,163881995230823,115778,87058
+        1,163881995346601,143104,130151
+        1,163881995489705,117859,140443
+        1,163881995607564,125987,157031
+        1,163881995733551,1000249063,233619
         """))
