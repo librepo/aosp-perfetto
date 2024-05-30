@@ -50,6 +50,30 @@
       ],
       "revId": "321bb5103da4d6f271ce61c6546fcb0b47faa58e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c9682a_e1f050e7",
+        "filename": "src/trace_processor/importers/proto/gpu_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2024-05-30T16:43:12Z",
+      "side": 1,
+      "message": "Discussed offline and will look into Perfetto UI plugins for this instead.",
+      "parentUuid": "727631cd_8cd6398d",
+      "range": {
+        "startLine": 414,
+        "startChar": 7,
+        "endLine": 421,
+        "endChar": 28
+      },
+      "revId": "321bb5103da4d6f271ce61c6546fcb0b47faa58e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
