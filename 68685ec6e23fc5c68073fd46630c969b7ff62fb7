@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78126511_ce73dd8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-05-30T16:08:35Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "68685ec6e23fc5c68073fd46630c969b7ff62fb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89902a7d_76f5bb5f",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-05-30T16:08:35Z",
+      "side": 1,
+      "message": "Please update 😊",
+      "range": {
+        "startLine": 58,
+        "startChar": 12,
+        "endLine": 58,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "58779167_9ccdf195",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace/interned_data/interned_data.proto",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "// Next id: 43.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "68685ec6e23fc5c68073fd46630c969b7ff62fb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
