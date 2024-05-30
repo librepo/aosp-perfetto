@@ -185,12 +185,12 @@ class WattsonStdlib(TestSuite):
   # Test that the device name can be extracted from the trace's metadata.
   def test_wattson_device_name(self):
     return DiffTestBlueprint(
-        trace=DataPath('android_cpu_eos.pb'),
+        trace=DataPath('wattson_dsu_pmu.pb'),
         query=("""
-            INCLUDE PERFETTO MODULE android.device;
-            select name from android_device_name
+            INCLUDE PERFETTO MODULE wattson.device_infos;
+            select name from _wattson_device
             """),
         out=Csv("""
             "name"
-            "eos"
+            "Tensor"
             """))
