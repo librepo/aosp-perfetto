@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6bf4521_5ad7ae38",
+        "filename": "src/tools/ftrace_proto_gen/ftrace_proto_gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2024-05-30T00:31:55Z",
+      "side": 1,
+      "message": "Whoops, done now.",
+      "parentUuid": "17378b73_f4d0b48e",
+      "range": {
+        "startLine": 62,
+        "startChar": 43,
+        "endLine": 62,
+        "endChar": 62
+      },
+      "revId": "992b36acaaad91e1ed9a1ae08cd67afad9c1c108",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3293e031_33ae24f3",
