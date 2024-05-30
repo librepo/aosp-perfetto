@@ -3,6 +3,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26e73427_35436904",
+        "filename": "ui/src/core/default_plugins.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1896938
+      },
+      "writtenOn": "2024-05-30T05:50:37Z",
+      "side": 1,
+      "message": "nit : list looks partially sorted, so can maintain the current sort state by putting after \u0027dev.perfetto.LargeScreensPerf\u0027,",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9d435948_4f561293",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/default_plugins.ts",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "  \u0027dev.perfetto.PinSysUITracks\u0027,\n"
+            },
+            {
+              "path": "ui/src/core/default_plugins.ts",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "813c692d7725fa21cc0423e00cc0c04856d7325a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c584e8_7a7ee8e4",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1896938
+      },
+      "writtenOn": "2024-05-30T05:50:37Z",
+      "side": 1,
+      "message": "nit : comment not required",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dad52443_31ced3a2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "813c692d7725fa21cc0423e00cc0c04856d7325a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05f31f38_b4ec5b66",
         "filename": "ui/src/public/index.ts",
         "patchSetId": 9
