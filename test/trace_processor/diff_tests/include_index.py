@@ -104,7 +104,7 @@ from diff_tests.stdlib.android.tests import AndroidStdlib
 from diff_tests.stdlib.chrome.chrome_stdlib_testsuites import CHROME_STDLIB_TESTSUITES
 from diff_tests.stdlib.common.tests import StdlibCommon
 from diff_tests.stdlib.common.tests import StdlibCommon
-from diff_tests.stdlib.counters.tests import StdlibCounterIntervals
+from diff_tests.stdlib.counters.tests import StdlibCounters
 from diff_tests.stdlib.cpu.tests import Cpu
 from diff_tests.stdlib.dynamic_tables.tests import DynamicTables
 from diff_tests.stdlib.export.tests import ExportTests
@@ -277,8 +277,7 @@ def fetch_all_diff_tests(index_path: str) -> List['testing.TestCase']:
                         'GraphSearchTests').fetch(),
       *GraphPartitionTests(index_path, 'stdlib/graphs',
                            'GraphPartitionTests').fetch(),
-      *StdlibCounterIntervals(index_path, 'stdlib/counters',
-                              'StdlibCounterIntervals').fetch(),
+      *StdlibCounters(index_path, 'stdlib/counters', 'StdlibCounters').fetch(),
       *DynamicTables(index_path, 'stdlib/dynamic_tables',
                      'DynamicTables').fetch(),
       *LinuxStdlib(index_path, 'stdlib/linux', 'LinuxStdlib').fetch(),
