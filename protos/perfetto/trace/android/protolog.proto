@@ -35,6 +35,8 @@ message ProtoLogMessage {
   // id of the interned stacktrace string
   // (only dumped if explicitly confuigured to do so)
   optional uint32 stacktrace_iid = 6;
+  // id of the interned log message string
+  optional uint32 message_iid = 7;
 }
 
 /* contains all the data required to fully decode the protolog messages */
