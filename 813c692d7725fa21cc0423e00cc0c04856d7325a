@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e2bd98d_ce25e0d1",
+        "filename": "ui/src/core/default_plugins.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-05-30T06:02:32Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "26e73427_35436904",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 32
+      },
+      "revId": "813c692d7725fa21cc0423e00cc0c04856d7325a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6c584e8_7a7ee8e4",
@@ -89,6 +113,30 @@
           ]
         }
       ],
+      "revId": "813c692d7725fa21cc0423e00cc0c04856d7325a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8aad57_cdf5d96a",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-05-30T06:02:32Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "e6c584e8_7a7ee8e4",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 40
+      },
       "revId": "813c692d7725fa21cc0423e00cc0c04856d7325a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
