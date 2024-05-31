@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81bbd23e_abdb99cd",
+        "filename": "src/trace_redaction/redact_sched_events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-31T15:32:03Z",
+      "side": 1,
+      "message": "Just realised, we should do what we do below.",
+      "range": {
+        "startLine": 430,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 3
+      },
+      "revId": "96a6adf7be4ba19a055c13ea3f650d27d3de46a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59d18014_21389010",
+        "filename": "src/trace_redaction/redact_sched_events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-31T15:32:03Z",
+      "side": 1,
+      "message": "This needs to be checked at the end of the the loop: you can have a failure while in the middle of the loop (if this is the case, the iterator will return false).",
+      "range": {
+        "startLine": 545,
+        "startChar": 0,
+        "endLine": 550,
+        "endChar": 0
+      },
+      "revId": "96a6adf7be4ba19a055c13ea3f650d27d3de46a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09563e81_979f0751",
+        "filename": "src/trace_redaction/redact_sched_events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-31T15:32:03Z",
+      "side": 1,
+      "message": "Sorry I\u0027m not understanding the reason for what is going on here. Why do we need this? please leave a comment.",
+      "range": {
+        "startLine": 557,
+        "startChar": 0,
+        "endLine": 558,
+        "endChar": 24
+      },
+      "revId": "96a6adf7be4ba19a055c13ea3f650d27d3de46a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
