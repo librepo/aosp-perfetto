@@ -38,6 +38,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eff92d64_eba0442d",
+        "filename": "ui/src/common/addEphemeralTab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-31T12:53:12Z",
+      "side": 1,
+      "message": "Missing copyright header",
+      "revId": "a3e35d67f8ccdf8f488ab0cbdd334b535446183d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "698c33c6_1f36ac21",
+        "filename": "ui/src/frontend/charts/histogram/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-31T12:53:12Z",
+      "side": 1,
+      "message": "Missing copyright header",
+      "revId": "a3e35d67f8ccdf8f488ab0cbdd334b535446183d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1bf9f40a_b5820fa9",
         "filename": "ui/src/frontend/charts/histogram/state.ts",
         "patchSetId": 3
@@ -67,6 +101,29 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "1bf9f40a_b5820fa9",
+      "revId": "a3e35d67f8ccdf8f488ab0cbdd334b535446183d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abe1ac33_c7ea522a",
+        "filename": "ui/src/frontend/charts/histogram/tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-31T12:53:12Z",
+      "side": 1,
+      "message": "Nit: 2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
       "revId": "a3e35d67f8ccdf8f488ab0cbdd334b535446183d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
