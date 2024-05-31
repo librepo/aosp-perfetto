@@ -36,6 +36,141 @@ class Tables(TestSuite):
         0,9223372036854775807,0
         """))
 
+  def test_simple_interval_intersect_rev(self):
+    return DiffTestBlueprint(
+        trace=TextProto(""),
+        query="""
+
+        CREATE PERFETTO TABLE A AS
+          WITH data(id, ts, ts_end) AS (
+            VALUES
+            (0, 1, 7)
+          )
+          SELECT * FROM data;
+
+        CREATE PERFETTO TABLE B AS
+          WITH data(id, ts, ts_end) AS (
+            VALUES
+            (0, 0, 2),
+            (1, 3, 5),
+            (2, 6, 8)
+          )
+          SELECT * FROM data;
+
+        SELECT a.id AS a_id, b.id AS b_id
+        FROM __intrinsic_interval_intersect2('A') a
+        JOIN __intrinsic_interval_intersect2('B') b
+        WHERE a.ts < b.ts_end AND a.ts_end > b.ts
+        """,
+        out=Csv("""
+        "a_id","b_id"
+        0,1
+        0,0
+        0,2
+        """))
+
+  def test_compare_with_ii_macro(self):
+    return DiffTestBlueprint(
+        trace=DataPath('example_android_trace_30s.pb'),
+        query="""
+        INCLUDE PERFETTO MODULE intervals.intersect;
+
+        CREATE PERFETTO TABLE big_foo AS
+        SELECT 
+          ts, 
+          ts + dur as ts_end, 
+          id * 10 AS id
+        FROM sched
+        WHERE utid == 1;
+
+        CREATE PERFETTO TABLE small_foo AS
+        SELECT 
+        ts + 1000 AS ts, 
+        ts + dur + 1000 AS ts_end, 
+        id 
+        FROM sched
+        WHERE utid == 1;
+
+        CREATE PERFETTO TABLE small_foo_for_ii AS
+        SELECT id, ts, ts_end - ts AS dur
+        FROM small_foo;
+
+        CREATE PERFETTO TABLE big_foo_for_ii AS
+        SELECT id, ts, ts_end - ts AS dur
+        FROM big_foo;
+
+        CREATE PERFETTO TABLE both AS
+        SELECT 
+          left_id, 
+          right_id, 
+          cat, 
+          count() AS c,
+          MAX(ts) AS max_ts, MAX(dur) AS max_dur
+        FROM (
+          SELECT a.id AS left_id, b.id AS right_id, 0 AS ts, 0 AS dur, "it" AS cat
+          FROM __intrinsic_interval_intersect2('big_foo') a
+          JOIN __intrinsic_interval_intersect2('small_foo') b
+          WHERE a.ts < b.ts_end AND a.ts_end > b.ts
+          UNION
+          SELECT left_id, right_id, ts, dur, "ii" AS cat
+          FROM _interval_intersect!(big_foo_for_ii, small_foo_for_ii)
+          WHERE dur != 0
+        )
+          GROUP BY left_id, right_id;
+
+        SELECT 
+          SUM(c) FILTER (WHERE c == 2) AS good,
+          SUM(c) FILTER (WHERE c != 2) AS bad
+        FROM both;
+        """,
+        out=Csv("""
+          "good","bad"
+          314,"[NULL]"
+        """))
+
+  def test_ii_operator_big(self):
+    return DiffTestBlueprint(
+        trace=DataPath('example_android_trace_30s.pb'),
+        query="""
+        CREATE PERFETTO TABLE big_foo AS
+        SELECT 
+          ts, 
+          ts + dur as ts_end, 
+          id * 10 AS id
+        FROM sched
+        WHERE dur != -1;
+
+        CREATE PERFETTO TABLE small_foo AS
+        SELECT 
+        ts + 1000 AS ts, 
+        ts + dur + 1000 AS ts_end, 
+        id 
+        FROM sched
+        WHERE dur != -1
+        LIMIT 10;
+
+
+        SELECT a.id AS a_id, b.id AS b_id
+        FROM __intrinsic_interval_intersect2('big_foo') a
+        JOIN __intrinsic_interval_intersect2('small_foo') b
+        WHERE a.ts < b.ts_end AND a.ts_end > b.ts
+        ORDER BY a_id, b_id
+        LIMIT 10;
+        """,
+        out=Csv("""
+        "a_id","b_id"
+        0,0
+        10,0
+        10,1
+        10,2
+        10,3
+        20,1
+        20,2
+        30,1
+        30,2
+        30,3
+        """))
+
   # Null printing
   def test_nulls(self):
     return DiffTestBlueprint(

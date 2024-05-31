@@ -22,8 +22,10 @@ import("../../../gn/test.gni")
 perfetto_component("containers") {
   public = [
     "bit_vector.h",
+    "centered_interval_tree.h",
     "implicit_segment_forest.h",
     "interval_tree.h",
+    "interval_tree_as_vector.h",
     "null_term_string_view.h",
     "row_map.h",
     "row_map_algorithms.h",
