@@ -22,6 +22,30 @@
       },
       "revId": "3170422ea14680ecb37f02790b5978fc59910883",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "137e479b_3d831e15",
+        "filename": "src/trace_redaction/verify_integrity.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-05-31T15:08:54Z",
+      "side": 1,
+      "message": "Done - For the record, these uids are from trace events. They will not be present in collected traces. We\u0027ve added the ability to override the allowed uids to make testing easier.",
+      "parentUuid": "40a18911_a92652ec",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 10
+      },
+      "revId": "3170422ea14680ecb37f02790b5978fc59910883",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
