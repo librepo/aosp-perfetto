@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02e23e09_b7f203a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-31T15:32:20Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "05102d62_1ae3d059",
+      "revId": "f743c94e12f515d353cd1c2256a017c18f9c2733",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12a2777d_85aaa888",
@@ -63,6 +81,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3aeaad9_599da6c4",
+        "filename": "ui/src/frontend/aggregation_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-31T15:32:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12a2777d_85aaa888",
+      "revId": "f743c94e12f515d353cd1c2256a017c18f9c2733",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be5e641b_feb36e90",
@@ -76,6 +112,24 @@
       "writtenOn": "2024-05-31T13:26:17Z",
       "side": 1,
       "message": "We might want to rate limit queries if they are potentially slower than the rate at which this state can change. Check out `async_limiter.ts`.",
+      "revId": "f743c94e12f515d353cd1c2256a017c18f9c2733",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b59337_6c2307bb",
+        "filename": "ui/src/frontend/flamegraph_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-31T15:32:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be5e641b_feb36e90",
       "revId": "f743c94e12f515d353cd1c2256a017c18f9c2733",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -103,6 +157,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5337e44_f5dfd655",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-31T15:32:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05e1d246_1ed0cd27",
+      "range": {
+        "startLine": 280,
+        "startChar": 10,
+        "endLine": 280,
+        "endChar": 30
+      },
+      "revId": "f743c94e12f515d353cd1c2256a017c18f9c2733",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b365cc71_86ba4650",
@@ -116,6 +194,30 @@
       "writtenOn": "2024-05-31T13:26:17Z",
       "side": 1,
       "message": "TBH we could probably avoid this getter and just make the underlying `_areaFlamegraphCache` readonly, and remove the `_` prefix.\n\nA lot of the getters/setters in this file are unnecessary 😞",
+      "range": {
+        "startLine": 526,
+        "startChar": 0,
+        "endLine": 528,
+        "endChar": 3
+      },
+      "revId": "f743c94e12f515d353cd1c2256a017c18f9c2733",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1c5aed5_17009256",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-31T15:32:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b365cc71_86ba4650",
       "range": {
         "startLine": 526,
         "startChar": 0,
