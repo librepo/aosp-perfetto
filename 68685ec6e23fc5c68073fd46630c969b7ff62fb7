@@ -57,6 +57,30 @@
       ],
       "revId": "68685ec6e23fc5c68073fd46630c969b7ff62fb7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e900798_dbc44efa",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2024-05-31T10:04:05Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "89902a7d_76f5bb5f",
+      "range": {
+        "startLine": 58,
+        "startChar": 12,
+        "endLine": 58,
+        "endChar": 14
+      },
+      "revId": "68685ec6e23fc5c68073fd46630c969b7ff62fb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
