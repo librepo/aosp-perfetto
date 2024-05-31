@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05102d62_1ae3d059",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-31T13:26:17Z",
+      "side": 1,
+      "message": "Looks great! Thanks for this.\n\nI\u0027ve noticed a small bug when showing a the details panel for the first time:\nLoad `test/data/perf_sample.pb` and select one of the stack samples.\nThe canvas is only 30px high until a redraw is triggered (by dragging or hovering over some element that provokes a redraw).\nI think you might have missed a `raf.scheduleFullRedraw()` somewhere.",
+      "revId": "f743c94e12f515d353cd1c2256a017c18f9c2733",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12a2777d_85aaa888",
+        "filename": "ui/src/frontend/aggregation_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-31T13:26:17Z",
+      "side": 1,
+      "message": "This ends up showing an empty flamegraph selection for all area selections which might not be desirable.",
+      "fixSuggestions": [
+        {
+          "fixId": "039f9ca8_63420104",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/aggregation_tab.ts",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "    const legacySelection \u003d getLegacySelection(globals.state);\n    if (legacySelection?.kind \u003d\u003d\u003d \u0027AREA\u0027) {\n"
+            },
+            {
+              "path": "ui/src/frontend/aggregation_tab.ts",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "          cache: globals.areaFlamegraphCache.get(legacySelection.id),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f743c94e12f515d353cd1c2256a017c18f9c2733",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be5e641b_feb36e90",
+        "filename": "ui/src/frontend/flamegraph_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-31T13:26:17Z",
+      "side": 1,
+      "message": "We might want to rate limit queries if they are potentially slower than the rate at which this state can change. Check out `async_limiter.ts`.",
+      "revId": "f743c94e12f515d353cd1c2256a017c18f9c2733",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05e1d246_1ed0cd27",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-31T13:26:17Z",
+      "side": 1,
+      "message": "AFAICT, we don\u0027t dispose this when switching traces. Could we run into issues with the cache getting out of sync with the underlying database?\n\nI didn\u0027t, however, manage to provoke any visible issues during testing, so maybe it\u0027s fine.",
+      "range": {
+        "startLine": 280,
+        "startChar": 10,
+        "endLine": 280,
+        "endChar": 30
+      },
+      "revId": "f743c94e12f515d353cd1c2256a017c18f9c2733",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b365cc71_86ba4650",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-31T13:26:17Z",
+      "side": 1,
+      "message": "TBH we could probably avoid this getter and just make the underlying `_areaFlamegraphCache` readonly, and remove the `_` prefix.\n\nA lot of the getters/setters in this file are unnecessary 😞",
+      "range": {
+        "startLine": 526,
+        "startChar": 0,
+        "endLine": 528,
+        "endChar": 3
+      },
+      "revId": "f743c94e12f515d353cd1c2256a017c18f9c2733",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
