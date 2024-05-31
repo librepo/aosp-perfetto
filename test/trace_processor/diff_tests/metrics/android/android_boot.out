@@ -912,4 +912,84 @@ avg_oom_adj_dur: 272766.0
 oom_adj_event_count: 2
 oom_adj_reason: "unbindService"
 }
+post_boot_broadcast_process_count_by_intent {
+name: "android.intent.action.BATTERY_CHANGED"
+count: 2
+}
+post_boot_broadcast_process_count_by_intent {
+name: "android.intent.action.SIM_STATE_CHANGED"
+count: 37
+}
+post_boot_broadcast_process_count_by_intent {
+name: "android.intent.action.USER_PRESENT"
+count: 10
+}
+post_boot_broadcast_process_count_by_intent {
+name: "android.intent.action.USER_UNLOCKED"
+count: 95
+}
+post_boot_broadcast_process_count_by_intent {
+name: "android.net.conn.CONNECTIVITY_CHANGE"
+count: 1
+}
+post_boot_broadcast_process_count_by_intent {
+name: "android.net.wifi.WIFI_STATE_CHANGED"
+count: 2
+}
+post_boot_broadcast_process_count_by_queue_id {
+name: "0"
+count: 38
+}
+post_boot_broadcast_process_count_by_queue_id {
+name: "1"
+count: 67
+}
+post_boot_broadcast_process_count_by_queue_id {
+name: "2"
+count: 33
+}
+post_boot_broadcast_process_count_by_queue_id {
+name: "3"
+count: 9
+}
+post_boot_broadcast_avg_brodcast_duration_by_intent {
+name: "android.intent.action.BATTERY_CHANGED"
+duration: 165913.5
+}
+post_boot_broadcast_avg_brodcast_duration_by_intent {
+name: "android.intent.action.SIM_STATE_CHANGED"
+duration: 10252539.18918919
+}
+post_boot_broadcast_avg_brodcast_duration_by_intent {
+name: "android.intent.action.USER_PRESENT"
+duration: 14583.3
+}
+post_boot_broadcast_avg_brodcast_duration_by_intent {
+name: "android.intent.action.USER_UNLOCKED"
+duration: 60322.43157894737
+}
+post_boot_broadcast_avg_brodcast_duration_by_intent {
+name: "android.net.conn.CONNECTIVITY_CHANGE"
+duration: 50415.0
+}
+post_boot_broadcast_avg_brodcast_duration_by_intent {
+name: "android.net.wifi.WIFI_STATE_CHANGED"
+duration: 290506.5
+}
+post_boot_broadcast_avg_brodcast_duration_by_queue_id {
+name: "0"
+duration: 26036.342105263157
+}
+post_boot_broadcast_avg_brodcast_duration_by_queue_id {
+name: "1"
+duration: 72941.53731343284
+}
+post_boot_broadcast_avg_brodcast_duration_by_queue_id {
+name: "2"
+duration: 4597974.2727272725
+}
+post_boot_broadcast_avg_brodcast_duration_by_queue_id {
+name: "3"
+duration: 25397117.111111112
+}
 }
