@@ -24,6 +24,7 @@ perfetto_component("containers") {
     "bit_vector.h",
     "implicit_segment_forest.h",
     "interval_tree.h",
+    "interval_tree_as_vector.h",
     "null_term_string_view.h",
     "row_map.h",
     "row_map_algorithms.h",
