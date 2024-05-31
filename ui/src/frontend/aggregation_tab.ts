@@ -24,6 +24,7 @@ import {EmptyState} from '../widgets/empty_state';
 import {FlowEventsAreaSelectedPanel} from './flow_events_panel';
 import {PivotTable} from './pivot_table';
 import {FlamegraphDetailsPanel} from './flamegraph_panel';
+import {getLegacySelection} from '../common/state';
 
 interface View {
   key: string;
@@ -55,11 +56,13 @@ class AreaDetailsPanel implements m.ClassComponent {
   private getViews(): View[] {
     const views = [];
 
-    if (globals.flamegraphDetails.isInAreaSelection) {
+    if (getLegacySelection(globals.state)?.kind === 'AREA') {
       views.push({
         key: 'flamegraph_selection',
         name: 'Flamegraph Selection',
-        content: m(FlamegraphDetailsPanel, {key: 'flamegraph'}),
+        content: m(FlamegraphDetailsPanel, {
+          cache: globals.areaFlamegraphCache,
+        }),
       });
     }
 
