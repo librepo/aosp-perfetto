@@ -94,10 +94,9 @@ class RedactSchedSwitchIntegrationTest
     trace_redactor()->emplace_collect<FindPackageUid>();
     trace_redactor()->emplace_collect<CollectTimelineEvents>();
 
-    auto* redact_sched_events =
+    auto* harness =
         trace_redactor()->emplace_transform<RedactSchedEvents>();
-    redact_sched_events->emplace_modifier<ClearComms>();
-    redact_sched_events->emplace_filter<AllowAll>();
+    harness->emplace_transform<ClearComms>();
 
     context()->package_name = "com.Unity.com.unity.multiplayer.samples.coop";
   }
