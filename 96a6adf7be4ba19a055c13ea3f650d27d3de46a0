@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70ce9ee0_ae997e63",
+        "filename": "src/trace_redaction/redact_sched_events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-05-31T15:49:23Z",
+      "side": 1,
+      "message": "I\u0027m missing something, I followed the same pattern here and below. What\u0027s different between the two?",
+      "parentUuid": "81bbd23e_abdb99cd",
+      "range": {
+        "startLine": 430,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 3
+      },
+      "revId": "96a6adf7be4ba19a055c13ea3f650d27d3de46a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59d18014_21389010",
         "filename": "src/trace_redaction/redact_sched_events.cc",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-31T15:32:03Z",
       "side": 1,
       "message": "This needs to be checked at the end of the the loop: you can have a failure while in the middle of the loop (if this is the case, the iterator will return false).",
+      "range": {
+        "startLine": 545,
+        "startChar": 0,
+        "endLine": 550,
+        "endChar": 0
+      },
+      "revId": "96a6adf7be4ba19a055c13ea3f650d27d3de46a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ec092a3_43137b84",
+        "filename": "src/trace_redaction/redact_sched_events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-05-31T15:49:23Z",
+      "side": 1,
+      "message": "I\u0027m probably missing something. Does the iterator hold onto the pointer and updates it while iterating?\n\n```\nbool error \u003d false;\nauto it \u003d compact_sched.waking_comm_index(\u0026error);\n\nfor (; it; ++it) {\n  // Do something with `it`\n}\n\nif (error) {\n  // return error\n}\n```",
+      "parentUuid": "59d18014_21389010",
       "range": {
         "startLine": 545,
         "startChar": 0,
