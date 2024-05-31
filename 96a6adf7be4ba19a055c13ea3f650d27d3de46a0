@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a4375d_3afa4baf",
+        "filename": "src/trace_redaction/redact_sched_events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-05-31T16:58:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1382eebe_771f8e37",
+      "range": {
+        "startLine": 430,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 3
+      },
+      "revId": "96a6adf7be4ba19a055c13ea3f650d27d3de46a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59d18014_21389010",
@@ -143,6 +167,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bf879bf_4705b650",
+        "filename": "src/trace_redaction/redact_sched_events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-05-31T16:58:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5285c3de_c644e39b",
+      "range": {
+        "startLine": 545,
+        "startChar": 0,
+        "endLine": 550,
+        "endChar": 0
+      },
+      "revId": "96a6adf7be4ba19a055c13ea3f650d27d3de46a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09563e81_979f0751",
@@ -156,6 +204,30 @@
       "writtenOn": "2024-05-31T15:32:03Z",
       "side": 1,
       "message": "Sorry I\u0027m not understanding the reason for what is going on here. Why do we need this? please leave a comment.",
+      "range": {
+        "startLine": 557,
+        "startChar": 0,
+        "endLine": 558,
+        "endChar": 24
+      },
+      "revId": "96a6adf7be4ba19a055c13ea3f650d27d3de46a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc939e27_a3873454",
+        "filename": "src/trace_redaction/redact_sched_events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-05-31T16:58:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09563e81_979f0751",
       "range": {
         "startLine": 557,
         "startChar": 0,
