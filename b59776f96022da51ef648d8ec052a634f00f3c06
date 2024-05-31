@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed72707_8ca61320",
+        "filename": "src/trace_redaction/redact_sched_events.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-31T17:18:54Z",
+      "side": 1,
+      "message": "Thanks this really helps!",
+      "range": {
+        "startLine": 533,
+        "startChar": 50,
+        "endLine": 553,
+        "endChar": 21
+      },
+      "revId": "b59776f96022da51ef648d8ec052a634f00f3c06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
