@@ -119,6 +119,19 @@ static base::Status Main(std::string_view input,
       ->emplace_back<ThreadMergeDropField::kSchedProcessFreeFieldNumber,
                      ThreadMergeDropField>();
 
+  // TODO(vaage): The primitives used to implement thread merging do not work
+  // correctly with other primitives.
+  //
+  //    - RemoveProcessFreeComm
+  //    - RedactTaskNewTask
+  //    - ThreadMergeRemapFtraceEventPid
+  //    - ThreadMergeRemapSchedSwitchPid
+  //    - ThreadMergeRemapSchedWakingPid
+  //    - ThreadMergeDropField(kTaskNewtaskFieldNumber)
+  //    - ThreadMergeDropField(kSchedProcessFreeFieldNumber)
+  //
+  // Add these primitives back one-by-one to find the issue.
+
   Context context;
   context.package_name = package_name;
 
