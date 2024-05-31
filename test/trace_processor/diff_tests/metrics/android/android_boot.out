@@ -912,4 +912,116 @@ avg_oom_adj_dur: 272766.0
 oom_adj_event_count: 2
 oom_adj_reason: "unbindService"
 }
+post_boot_broadcast_process_count_by_intent {
+name: "android.appwidget.action.APPWIDGET_ENABLED"
+count: 2
+}
+post_boot_broadcast_process_count_by_intent {
+name: "android.appwidget.action.APPWIDGET_UPDATE"
+count: 2
+}
+post_boot_broadcast_process_count_by_intent {
+name: "android.appwidget.action.APPWIDGET_UPDATE_OPTIONS"
+count: 1
+}
+post_boot_broadcast_process_count_by_intent {
+name: "android.intent.action.BATTERY_CHANGED"
+count: 2
+}
+post_boot_broadcast_process_count_by_intent {
+name: "android.intent.action.SIM_STATE_CHANGED"
+count: 38
+}
+post_boot_broadcast_process_count_by_intent {
+name: "android.intent.action.USER_PRESENT"
+count: 10
+}
+post_boot_broadcast_process_count_by_intent {
+name: "android.intent.action.USER_UNLOCKED"
+count: 104
+}
+post_boot_broadcast_process_count_by_intent {
+name: "android.net.conn.CONNECTIVITY_CHANGE"
+count: 1
+}
+post_boot_broadcast_process_count_by_intent {
+name: "android.net.wifi.WIFI_STATE_CHANGED"
+count: 2
+}
+post_boot_broadcast_process_count_by_intent {
+name: "com.google.android.calendar.APPWIDGET_REFRESH_MODEL"
+count: 1
+}
+post_boot_broadcast_process_count_by_queue_id {
+name: "0"
+count: 42
+}
+post_boot_broadcast_process_count_by_queue_id {
+name: "1"
+count: 78
+}
+post_boot_broadcast_process_count_by_queue_id {
+name: "2"
+count: 34
+}
+post_boot_broadcast_process_count_by_queue_id {
+name: "3"
+count: 9
+}
+post_boot_broadcast_avg_brodcast_duration_by_intent {
+name: "android.appwidget.action.APPWIDGET_ENABLED"
+duration: 832137248.0
+}
+post_boot_broadcast_avg_brodcast_duration_by_intent {
+name: "android.appwidget.action.APPWIDGET_UPDATE"
+duration: 91613911.5
+}
+post_boot_broadcast_avg_brodcast_duration_by_intent {
+name: "android.appwidget.action.APPWIDGET_UPDATE_OPTIONS"
+duration: 105377889.0
+}
+post_boot_broadcast_avg_brodcast_duration_by_intent {
+name: "android.intent.action.BATTERY_CHANGED"
+duration: 165913.5
+}
+post_boot_broadcast_avg_brodcast_duration_by_intent {
+name: "android.intent.action.SIM_STATE_CHANGED"
+duration: 9982735.5
+}
+post_boot_broadcast_avg_brodcast_duration_by_intent {
+name: "android.intent.action.USER_PRESENT"
+duration: 14583.3
+}
+post_boot_broadcast_avg_brodcast_duration_by_intent {
+name: "android.intent.action.USER_UNLOCKED"
+duration: 66555.72115384616
+}
+post_boot_broadcast_avg_brodcast_duration_by_intent {
+name: "android.net.conn.CONNECTIVITY_CHANGE"
+duration: 50415.0
+}
+post_boot_broadcast_avg_brodcast_duration_by_intent {
+name: "android.net.wifi.WIFI_STATE_CHANGED"
+duration: 290506.5
+}
+post_boot_broadcast_avg_brodcast_duration_by_intent {
+name: "com.google.android.calendar.APPWIDGET_REFRESH_MODEL"
+duration: -1.0
+}
+post_boot_broadcast_avg_brodcast_duration_by_queue_id {
+name: "0"
+duration: 8317377.0
+}
+post_boot_broadcast_avg_brodcast_duration_by_queue_id {
+name: "1"
+duration: 20648948.730769232
+}
+post_boot_broadcast_avg_brodcast_duration_by_queue_id {
+name: "2"
+duration: 4462739.705882353
+}
+post_boot_broadcast_avg_brodcast_duration_by_queue_id {
+name: "3"
+duration: 25397117.111111112
+}
 }
