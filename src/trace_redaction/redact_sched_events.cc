@@ -532,6 +532,14 @@ base::Status ClearComms::Modify(const Context& context,
   return base::OkStatus();
 }
 
+base::Status DoNothing::Modify(const Context&,
+                               uint64_t,
+                               int32_t,
+                               int32_t*,
+                               std::string*) const {
+  return base::OkStatus();
+}
+
 bool ConnectedToPackage::Includes(const Context& context,
                                   uint64_t ts,
                                   int32_t wakee) const {
