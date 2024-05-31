@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1382eebe_771f8e37",
+        "filename": "src/trace_redaction/redact_sched_events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-31T15:53:48Z",
+      "side": 1,
+      "message": "Nothing, I realised we should have done the same below as I pointed out in my comment below.",
+      "parentUuid": "70ce9ee0_ae997e63",
+      "range": {
+        "startLine": 430,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 3
+      },
+      "revId": "96a6adf7be4ba19a055c13ea3f650d27d3de46a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59d18014_21389010",
         "filename": "src/trace_redaction/redact_sched_events.cc",
         "patchSetId": 3
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I\u0027m probably missing something. Does the iterator hold onto the pointer and updates it while iterating?\n\n```\nbool error \u003d false;\nauto it \u003d compact_sched.waking_comm_index(\u0026error);\n\nfor (; it; ++it) {\n  // Do something with `it`\n}\n\nif (error) {\n  // return error\n}\n```",
       "parentUuid": "59d18014_21389010",
+      "range": {
+        "startLine": 545,
+        "startChar": 0,
+        "endLine": 550,
+        "endChar": 0
+      },
+      "revId": "96a6adf7be4ba19a055c13ea3f650d27d3de46a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5285c3de_c644e39b",
+        "filename": "src/trace_redaction/redact_sched_events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-31T15:53:48Z",
+      "side": 1,
+      "message": "Yes you\u0027re exactly right, it holds onto the pointer.",
+      "parentUuid": "9ec092a3_43137b84",
       "range": {
         "startLine": 545,
         "startChar": 0,
