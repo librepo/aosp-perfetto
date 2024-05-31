@@ -1,0 +1,82 @@
+android_broadcasts {
+process_count_by_intent {
+name: "android.intent.action.BATTERY_CHANGED"
+count: 2
+}
+process_count_by_intent {
+name: "android.intent.action.SIM_STATE_CHANGED"
+count: 37
+}
+process_count_by_intent {
+name: "android.intent.action.USER_PRESENT"
+count: 10
+}
+process_count_by_intent {
+name: "android.intent.action.USER_UNLOCKED"
+count: 96
+}
+process_count_by_intent {
+name: "android.net.conn.CONNECTIVITY_CHANGE"
+count: 1
+}
+process_count_by_intent {
+name: "android.net.wifi.WIFI_STATE_CHANGED"
+count: 2
+}
+process_count_by_queue_id {
+name: "0"
+count: 39
+}
+process_count_by_queue_id {
+name: "1"
+count: 67
+}
+process_count_by_queue_id {
+name: "2"
+count: 33
+}
+process_count_by_queue_id {
+name: "3"
+count: 9
+}
+avg_brodcast_duration_by_intent {
+name: "android.intent.action.BATTERY_CHANGED"
+duration: 165913.5
+}
+avg_brodcast_duration_by_intent {
+name: "android.intent.action.SIM_STATE_CHANGED"
+duration: 10252539.18918919
+}
+avg_brodcast_duration_by_intent {
+name: "android.intent.action.USER_PRESENT"
+duration: 14583.3
+}
+avg_brodcast_duration_by_intent {
+name: "android.intent.action.USER_UNLOCKED"
+duration: 59909.8125
+}
+avg_brodcast_duration_by_intent {
+name: "android.net.conn.CONNECTIVITY_CHANGE"
+duration: 50415.0
+}
+avg_brodcast_duration_by_intent {
+name: "android.net.wifi.WIFI_STATE_CHANGED"
+duration: 290506.5
+}
+avg_brodcast_duration_by_queue_id {
+name: "0"
+duration: 25899.79487179487
+}
+avg_brodcast_duration_by_queue_id {
+name: "1"
+duration: 72941.53731343284
+}
+avg_brodcast_duration_by_queue_id {
+name: "2"
+duration: 4597974.2727272725
+}
+avg_brodcast_duration_by_queue_id {
+name: "3"
+duration: 25397117.111111112
+}
+}
