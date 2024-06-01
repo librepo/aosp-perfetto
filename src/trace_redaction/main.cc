@@ -25,10 +25,9 @@
 #include "src/trace_redaction/find_package_uid.h"
 #include "src/trace_redaction/populate_allow_lists.h"
 #include "src/trace_redaction/prune_package_list.h"
-#include "src/trace_redaction/redact_ftrace_event.h"
 #include "src/trace_redaction/redact_process_events.h"
 #include "src/trace_redaction/redact_sched_events.h"
-#include "src/trace_redaction/remap_scheduling_events.h"
+#include "src/trace_redaction/remap_to_synth_threads.h"
 #include "src/trace_redaction/scrub_ftrace_events.h"
 #include "src/trace_redaction/scrub_process_stats.h"
 #include "src/trace_redaction/scrub_process_trees.h"
@@ -39,6 +38,38 @@
 #include "src/trace_redaction/verify_integrity.h"
 
 namespace perfetto::trace_redaction {
+
+namespace {
+
+// TODO(vaage): Switch and waking events will be mapped to synth threads, but
+// this will not fully work with switch events because one CPU can have a
+// thread as runnable and another thread as running.
+void ConfigureThreadMerging(TraceRedactor* r) {
+  // Synthetic threads are fake threads that replace other threads. This is done
+  // using two primitives, one to collect trace-wide information and another to
+  // reserve the necessary pids.
+  r->emplace_collect<CollectSystemInfo>();
+  r->emplace_build<BuildSyntheticThreads>();
+
+  // Because the per-cpu synth threads cannot start, rename, or exit, we want
+  // them to be dropped. For these events, ConnectedToPackage will reject them.
+  //
+  // Since we are dropping all non-target threads, there is no reason to modify
+  // them.
+  auto* process_events = r->emplace_transform<RedactProcessEvents>();
+  process_events->emplace_modifier<DoNothing>();
+  process_events->emplace_filter<ConnectedToPackage>();
+
+  // TODO(vaage): The filter only applies to the waking events. The filter does
+  // not apply to the switch events because a pid's exit status affects its next
+  // event. If this is not handled correctly, a sleeping pid can break other
+  // merged pids.
+  //
+  // auto* sched_events = r->emplace_transform<RedactSchedEvents>();
+  // sched_events->emplace_modifier<RemapToSynthThreads>();
+  // sched_events->emplace_filter<AllowAll>();
+}
+}  // namespace
 
 // Builds and runs a trace redactor.
 static base::Status Main(std::string_view input,
@@ -56,13 +87,11 @@ static base::Status Main(std::string_view input,
   redactor.emplace_collect<FindPackageUid>();
   redactor.emplace_collect<CollectTimelineEvents>();
   redactor.emplace_collect<CollectFrameCookies>();
-  redactor.emplace_collect<CollectSystemInfo>();
 
   // Add all builders.
   redactor.emplace_build<PopulateAllowlists>();
   redactor.emplace_build<AllowSuspendResume>();
   redactor.emplace_build<ReduceFrameCookies>();
-  redactor.emplace_build<BuildSyntheticThreads>();
 
   // Add all transforms.
   auto* scrub_packet = redactor.emplace_transform<ScrubTracePacket>();
@@ -94,16 +123,7 @@ static base::Status Main(std::string_view input,
   redact_process_events->emplace_modifier<ClearComms>();
   redact_process_events->emplace_filter<ConnectedToPackage>();
 
-  // TODO(vaage): The primitives used to implement thread merging do not work
-  // correctly with other primitives.
-  //
-  //    - ThreadMergeRemapFtraceEventPid
-  //    - ThreadMergeRemapSchedSwitchPid
-  //    - ThreadMergeRemapSchedWakingPid
-  //    - ThreadMergeDropField(kTaskNewtaskFieldNumber)
-  //    - ThreadMergeDropField(kSchedProcessFreeFieldNumber)
-  //
-  // Add these primitives back one-by-one to find the issue.
+  ConfigureThreadMerging(&redactor);
 
   Context context;
   context.package_name = package_name;
