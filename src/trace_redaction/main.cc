@@ -26,10 +26,10 @@
 #include "src/trace_redaction/populate_allow_lists.h"
 #include "src/trace_redaction/prune_package_list.h"
 #include "src/trace_redaction/redact_process_events.h"
+#include "src/trace_redaction/redact_process_trees.h"
 #include "src/trace_redaction/redact_sched_events.h"
 #include "src/trace_redaction/scrub_ftrace_events.h"
 #include "src/trace_redaction/scrub_process_stats.h"
-#include "src/trace_redaction/scrub_process_trees.h"
 #include "src/trace_redaction/scrub_trace_packet.h"
 #include "src/trace_redaction/suspend_resume.h"
 #include "src/trace_redaction/trace_redaction_framework.h"
@@ -58,6 +58,14 @@ void ConfigureThreadMerging(TraceRedactor* r) {
   auto* process_events = r->emplace_transform<RedactProcessEvents>();
   process_events->emplace_modifier<DoNothing>();
   process_events->emplace_filter<ConnectedToPackage>();
+
+  // Add, ontop of the other process tree redactor, another redactor which will
+  // append synth threads. Because another instance of this primitive handles
+  // filtering, this can just append the data.
+  auto* process_tree = r->emplace_transform<RedactProcessTrees>();
+  process_tree->emplace_builder<ProcessTreeCreateSynthThreads>();
+  process_tree->emplace_process_filter<ProcessTreeFilterAllowAll>();
+  process_tree->emplace_thread_filter<ProcessTreeFilterAllowAll>();
 
   // TODO(vaage): The filter only applies to the waking events. The filter does
   // not apply to the switch events because a pid's exit status affects its next
@@ -105,9 +113,17 @@ static base::Status Main(std::string_view input,
   // Scrub packets and ftrace events first as they will remove the largest
   // chucks of data from the trace. This will reduce the amount of data that the
   // other primitives need to operate on.
-  redactor.emplace_transform<ScrubProcessTrees>();
   redactor.emplace_transform<PrunePackageList>();
   redactor.emplace_transform<ScrubProcessStats>();
+
+  // By default, remove processes and threads outside of the package. No threads
+  // are added here. That will optionally be added via thread merging.
+  auto* redact_process_tree = redactor.emplace_transform<RedactProcessTrees>();
+  redact_process_tree->emplace_builder<ProcessTreeDoNothing>();
+  redact_process_tree
+      ->emplace_process_filter<ProcessTreeFilterConnectedToPackage>();
+  redact_process_tree
+      ->emplace_thread_filter<ProcessTreeFilterConnectedToPackage>();
 
   // Redacts all switch and waking events. This should use the same modifier and
   // filter as the process events (see below).
