@@ -29,6 +29,7 @@
 #include "src/trace_redaction/scrub_process_stats.h"
 #include "src/trace_redaction/scrub_process_trees.h"
 #include "src/trace_redaction/scrub_trace_packet.h"
+#include "src/trace_redaction/thread_merging.h"
 #include "src/trace_redaction/trace_redaction_framework.h"
 #include "src/trace_redaction/trace_redactor.h"
 #include "src/trace_redaction/verify_integrity.h"
@@ -93,19 +94,44 @@ static base::Status Main(std::string_view input,
   redact_process_events->emplace_modifier<ClearComms>();
   redact_process_events->emplace_filter<ConnectedToPackage>();
 
-  // TODO(vaage): The primitives used to implement thread merging do not work
-  // correctly with other primitives.
-  //
-  //    - ThreadMergeRemapFtraceEventPid
-  //    - ThreadMergeRemapSchedSwitchPid
-  //    - ThreadMergeRemapSchedWakingPid
-  //    - ThreadMergeDropField(kTaskNewtaskFieldNumber)
-  //    - ThreadMergeDropField(kSchedProcessFreeFieldNumber)
-  //
-  // Add these primitives back one-by-one to find the issue.
+  // Thread Merging...
+
+  {
+    // Updates the scheduling information by:
+    //
+    //    Modifier:         a 
+    //    Switch Modifier:  a
+    //    Waking Filter:    a
+    // auto* primitive = redactor.emplace_transform<RedactSchedEvents>();
+    // primitive->emplace_modifier<MergeThreads>();
+    // primitive->emplace_switch_state_modifier<MergeThreads>();
+    // primitive->emplace_waking_filter<MergeThreads>();
+  }
+
+  {
+    // Updates the process events by:
+    //
+    //    Modifier: Replace event (inner) pids with synth thread pids.
+    //    Filter:   Replace comm values with placeholder names.
+    auto* primitive = redactor.emplace_transform<RedactProcessEvents>();
+    primitive->emplace_modifier<MergeThreads>();
+    primitive->emplace_filter<MergeThreads>();
+  }
+
+  {
+    // Updates ftrace events (whole events) by:
+    //
+    //    Filter: Allows all events.
+    //    Writer: Replace ftrace event (outer) pids to synth thread pids.
+    auto* primitive = redactor.emplace_transform<RedactFtraceEvents>();
+    primitive->emplace_filter<MergeThreads>();
+    primitive->emplace_writer<MergeThreads>();
+  }
 
   Context context;
   context.package_name = package_name;
+
+  context.trusted_uids.clear();
 
   return redactor.Redact(input, output, &context);
 }

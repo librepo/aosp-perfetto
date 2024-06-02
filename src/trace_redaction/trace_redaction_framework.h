@@ -89,8 +89,25 @@ class SystemInfo {
 
 class SyntheticThreadGroup {
  public:
+  struct SyntheticThread {
+    int32_t tid;
+
+    int32_t asInt32() const { return tid; }
+    uint32_t asUint32() const { return static_cast<uint32_t>(tid); }
+  };
+
   int32_t tgid;
   std::vector<int32_t> tids;
+
+  SyntheticThread RunningOn(int32_t cpu) const {
+    auto index = static_cast<size_t>(cpu);
+
+    SyntheticThread t = {
+      tids.at(index)
+    };
+
+    return t;
+  }
 };
 
 // Primitives should be stateless. All state should be stored in the context.

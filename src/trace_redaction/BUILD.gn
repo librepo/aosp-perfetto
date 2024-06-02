@@ -61,6 +61,8 @@ source_set("trace_redaction") {
     "scrub_process_trees.h",
     "scrub_trace_packet.cc",
     "scrub_trace_packet.h",
+    "thread_merging.cc",
+    "thread_merging.h",
     "trace_redaction_framework.cc",
     "trace_redaction_framework.h",
     "trace_redactor.cc",
