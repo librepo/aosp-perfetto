@@ -270,6 +270,7 @@ TEST_F(FilterSchedWakingEventsTest, KeepsIncludedWakeEvents) {
   auto packet_str = packet_builder.SerializeAsString();
 
   Context context;
+  redact_.emplace_modifier<DoNothing>();
 
   // Keep the packet (wake target is Uid B).
   context.package_uid = kUidB;
