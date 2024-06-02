@@ -36,6 +36,7 @@ class FtraceEventWriter {
   virtual ~FtraceEventWriter();
   virtual base::Status WriteTo(
       const Context& context,
+      int32_t cpu,
       protozero::Field event,
       protos::pbzero::FtraceEventBundle* message) const = 0;
 };
@@ -53,6 +54,7 @@ class FilterFtraceUsingSuspendResume : public FtraceEventFilter {
 class WriteFtracesPassthrough : public FtraceEventWriter {
   base::Status WriteTo(
       const Context& context,
+      int32_t cpu,
       protozero::Field event,
       protos::pbzero::FtraceEventBundle* message) const override;
 };
