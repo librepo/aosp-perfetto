@@ -30,21 +30,6 @@ namespace {
 bool IsTrue(bool value) {
   return value;
 }
-
-// Copy a field from 'decoder' to 'message' if the field can be found. Returns
-// false if the field cannot be found.
-bool Passthrough(protozero::ProtoDecoder& decoder,
-                 uint32_t field_id,
-                 protozero::Message* message) {
-  auto field = decoder.FindField(field_id);
-
-  if (field.valid()) {
-    proto_util::AppendField(field, message);
-    return true;
-  }
-
-  return false;
-}
 }  // namespace
 
 int64_t InternTable::Push(const char* data, size_t size) {
@@ -108,12 +93,14 @@ std::string_view InternTable::Find(size_t index) const {
 
 SchedEventModifier::~SchedEventModifier() = default;
 
-SchedEventFilter::~SchedEventFilter() = default;
+SchedEventModifySwitchState::~SchedEventModifySwitchState() = default;
+
+SchedEventWakingFilter::~SchedEventWakingFilter() = default;
 
 base::Status RedactSchedEvents::Transform(const Context& context,
                                           std::string* packet) const {
   PERFETTO_DCHECK(modifier_);
-  PERFETTO_DCHECK(filter_);
+  PERFETTO_DCHECK(waking_filter_);
 
   if (!context.timeline) {
     return base::ErrStatus("RedactSchedEvents: missing timeline.");
@@ -241,6 +228,7 @@ base::Status RedactSchedEvents::OnFtraceEventSwitch(
     std::string* scratch_str,
     protos::pbzero::SchedSwitchFtraceEvent* message) const {
   PERFETTO_DCHECK(modifier_);
+  PERFETTO_DCHECK(switch_state_modifier_);
   PERFETTO_DCHECK(scratch_str);
   PERFETTO_DCHECK(message);
 
@@ -258,6 +246,7 @@ base::Status RedactSchedEvents::OnFtraceEventSwitch(
 
   auto prev_pid = sched_switch.prev_pid();
   auto prev_comm = sched_switch.prev_comm();
+  auto prev_state = sched_switch.prev_state();
 
   auto next_pid = sched_switch.next_pid();
   auto next_comm = sched_switch.next_comm();
@@ -268,12 +257,17 @@ base::Status RedactSchedEvents::OnFtraceEventSwitch(
 
   scratch_str->assign(prev_comm.data, prev_comm.size);
 
+  // Modify the prev state before the pid/comm because it needs the original
+  // prev pid.
+  RETURN_IF_ERROR(
+      switch_state_modifier_->Modify(context, ts, cpu, prev_pid, &prev_state));
+
   RETURN_IF_ERROR(modifier_->Modify(context, ts, cpu, &prev_pid, scratch_str));
 
   message->set_prev_comm(*scratch_str);                // FieldNumber = 1
   message->set_prev_pid(prev_pid);                     // FieldNumber = 2
   message->set_prev_prio(sched_switch.prev_prio());    // FieldNumber = 3
-  message->set_prev_state(sched_switch.prev_state());  // FieldNumber = 4
+  message->set_prev_state(prev_state);                 // FieldNumber = 4
 
   scratch_str->assign(next_comm.data, next_comm.size);
 
@@ -322,7 +316,7 @@ base::Status RedactSchedEvents::OnFtraceEventWaking(
 
   auto pid = sched_waking.pid();
 
-  if (!filter_->Includes(context, ts, pid)) {
+  if (!waking_filter_->Includes(context, ts, pid)) {
     return base::OkStatus();
   }
 
@@ -404,6 +398,7 @@ base::Status RedactSchedEvents::OnCompSchedSwitch(
     protos::pbzero::FtraceEventBundle::CompactSched::Decoder& comp_sched,
     InternTable* intern_table,
     protos::pbzero::FtraceEventBundle::CompactSched* message) const {
+  PERFETTO_DCHECK(switch_state_modifier_);
   PERFETTO_DCHECK(modifier_);
   PERFETTO_DCHECK(message);
 
@@ -424,22 +419,28 @@ base::Status RedactSchedEvents::OnCompSchedSwitch(
 
   std::string scratch_str;
 
-  protozero::PackedVarInt packed_comm;
+  protozero::PackedVarInt packed_prev_state;
   protozero::PackedVarInt packed_pid;
+  protozero::PackedVarInt packed_comm;
 
   // The first it_ts value is an absolute value, all other values are delta
   // values.
   uint64_t ts = 0;
 
-  std::array<bool, 3> parse_errors = {false, false, false};
+  std::array<bool, 4> parse_errors = {false, false, false, false};
 
   auto it_ts = comp_sched.switch_timestamp(&parse_errors.at(0));
-  auto it_pid = comp_sched.switch_next_pid(&parse_errors.at(1));
-  auto it_comm = comp_sched.switch_next_comm_index(&parse_errors.at(2));
+  auto it_prev_state = comp_sched.switch_prev_state(&parse_errors.at(1));
+  auto it_pid = comp_sched.switch_next_pid(&parse_errors.at(2));
+  auto it_comm = comp_sched.switch_next_comm_index(&parse_errors.at(3));
 
-  while (it_ts && it_pid && it_comm) {
+  // TODO(vaage): What is the first prev pid? It's in another packet.
+  int32_t prev_pid = 0;
+
+  while (it_ts && it_prev_state && it_pid && it_comm) {
     ts += *it_ts;
 
+    auto prev_state = *it_prev_state;
     auto pid = *it_pid;
 
     auto comm_index = *it_comm;
@@ -447,6 +448,8 @@ base::Status RedactSchedEvents::OnCompSchedSwitch(
 
     scratch_str.assign(comm);
 
+    RETURN_IF_ERROR(switch_state_modifier_->Modify(context, ts, cpu, prev_pid,
+                                                   &prev_state));
     RETURN_IF_ERROR(modifier_->Modify(context, ts, cpu, &pid, &scratch_str));
 
     auto found = intern_table->Push(scratch_str.data(), scratch_str.size());
@@ -456,10 +459,16 @@ base::Status RedactSchedEvents::OnCompSchedSwitch(
           "RedactSchedEvents: failed to insert string into intern table.");
     }
 
-    packed_comm.Append(found);
+    packed_prev_state.Append(prev_state);
     packed_pid.Append(pid);
+    packed_comm.Append(found);
+
+    // The original pid must be saved, not the modified one. We do this because
+    // 'modifier_->Modify' is a destructive transformation.
+    prev_pid = *it_pid;
 
     ++it_ts;
+    ++it_prev_state;
     ++it_pid;
     ++it_comm;
   }
@@ -469,12 +478,13 @@ base::Status RedactSchedEvents::OnCompSchedSwitch(
         "RedactSchedEvents: error reading FtraceEventBundle::CompactSched.");
   }
 
-  if (it_ts || it_pid || it_comm) {
+  if (it_ts || it_prev_state || it_pid || it_comm) {
     return base::ErrStatus(
         "RedactSchedEvents: uneven associative arrays in "
         "FtraceEventBundle::CompactSched (switch).");
   }
 
+  message->set_switch_prev_state(packed_prev_state);
   message->set_switch_next_pid(packed_pid);
   message->set_switch_next_comm_index(packed_comm);
 
@@ -494,25 +504,25 @@ base::Status RedactSchedEvents::OnCompSchedSwitch(
   //                                  clearing thread names and replaced
   //                                  during thread merging.
 
-  auto passed_through = {
-      Passthrough(comp_sched,
-                  protos::pbzero::FtraceEventBundle::CompactSched::
-                      kSwitchTimestampFieldNumber,
-                  message),
-      Passthrough(comp_sched,
-                  protos::pbzero::FtraceEventBundle::CompactSched::
-                      kSwitchPrevStateFieldNumber,
-                  message),
-      Passthrough(comp_sched,
-                  protos::pbzero::FtraceEventBundle::CompactSched::
-                      kSwitchNextPrioFieldNumber,
-                  message)};
-
-  if (!std::all_of(passed_through.begin(), passed_through.end(), IsTrue)) {
+  auto field_ts =
+      comp_sched.FindField(protos::pbzero::FtraceEventBundle::CompactSched::
+                               kSwitchTimestampFieldNumber);
+  if (!field_ts.valid()) {
     return base::ErrStatus(
         "RedactSchedEvents: missing required "
-        "FtraceEventBundle::CompactSched switch field.");
+        "FtraceEventBundle::CompactSched::kSwitchTimestamp.");
   }
+  proto_util::AppendField(field_ts, message);
+
+  auto field_next_prio =
+      comp_sched.FindField(protos::pbzero::FtraceEventBundle::CompactSched::
+                               kSwitchNextPrioFieldNumber);
+  if (!field_next_prio.valid()) {
+    return base::ErrStatus(
+        "RedactSchedEvents: missing required "
+        "FtraceEventBundle::CompactSched::kSwitchNextPrio.");
+  }
+  proto_util::AppendField(field_next_prio, message);
 
   return base::OkStatus();
 }
@@ -578,7 +588,7 @@ base::Status RedactSchedEvents::OnCompactSchedWaking(
     ts_bucket += *it_timestamp;  // add time to the bucket
     ts_absolute += *it_timestamp;
 
-    if (filter_->Includes(context, ts_absolute, *it_pid)) {
+    if (waking_filter_->Includes(context, ts_absolute, *it_pid)) {
       // Now that the waking event will be kept, it can be modified using the
       // same rules as switch events.
       auto pid = *it_pid;
@@ -649,6 +659,14 @@ base::Status DoNothing::Modify(const Context&,
                                int32_t,
                                int32_t*,
                                std::string*) const {
+  return base::OkStatus();
+}
+
+base::Status DoNothing::Modify(const Context&,
+                               uint64_t,
+                               int32_t,
+                               int32_t,
+                               int64_t*) const {
   return base::OkStatus();
 }
 

@@ -32,7 +32,8 @@ class FilterSchedWakingEventsTest : public testing::Test {
  protected:
   void SetUp() override {
     redact_.emplace_modifier<ClearComms>();
-    redact_.emplace_filter<ConnectedToPackage>();
+    redact_.emplace_waking_filter<ConnectedToPackage>();
+    redact_.emplace_switch_state_modifier<DoNothing>();
   }
 
   void BeginBundle() { ftrace_bundle_ = trace_packet_.mutable_ftrace_events(); }

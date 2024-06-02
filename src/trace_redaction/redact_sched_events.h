@@ -47,6 +47,7 @@ class InternTable {
 class SchedEventModifier {
  public:
   virtual ~SchedEventModifier();
+
   virtual base::Status Modify(const Context& context,
                               uint64_t ts,
                               int32_t cpu,
@@ -54,9 +55,20 @@ class SchedEventModifier {
                               std::string* comm) const = 0;
 };
 
-class SchedEventFilter {
+class SchedEventModifySwitchState {
  public:
-  virtual ~SchedEventFilter();
+  virtual ~SchedEventModifySwitchState();
+
+  virtual base::Status Modify(const Context& context,
+                              uint64_t ts,
+                              int32_t cpu,
+                              int32_t prev_pid,
+                              int64_t* prev_state) const = 0;
+};
+
+class SchedEventWakingFilter {
+ public:
+  virtual ~SchedEventWakingFilter();
 
   // The filter only exposes the wakee, and not the waker, because most
   // filtering logic only needs the wakee and while handling the waker logic
@@ -77,9 +89,14 @@ class RedactSchedEvents : public TransformPrimitive {
     modifier_ = std::make_unique<Modifier>();
   }
 
+  template <class Modifier>
+  void emplace_switch_state_modifier() {
+    switch_state_modifier_ = std::make_unique<Modifier>();
+  }
+
   template <class Filter>
-  void emplace_filter() {
-    filter_ = std::make_unique<Filter>();
+  void emplace_waking_filter() {
+    waking_filter_ = std::make_unique<Filter>();
   }
 
  private:
@@ -134,7 +151,8 @@ class RedactSchedEvents : public TransformPrimitive {
       const;
 
   std::unique_ptr<SchedEventModifier> modifier_;
-  std::unique_ptr<SchedEventFilter> filter_;
+  std::unique_ptr<SchedEventModifySwitchState> switch_state_modifier_;
+  std::unique_ptr<SchedEventWakingFilter> waking_filter_;
 };
 
 class ClearComms : public SchedEventModifier {
@@ -146,23 +164,30 @@ class ClearComms : public SchedEventModifier {
                       std::string* comm) const override;
 };
 
-class DoNothing : public SchedEventModifier {
+class DoNothing : public SchedEventModifier,
+                  public SchedEventModifySwitchState {
  public:
   base::Status Modify(const Context& context,
                       uint64_t ts,
                       int32_t cpu,
                       int32_t* pid,
                       std::string* comm) const override;
+
+  base::Status Modify(const Context& context,
+                      uint64_t ts,
+                      int32_t cpu,
+                      int32_t prev_pid,
+                      int64_t* prev_state) const override;
 };
 
-class ConnectedToPackage : public SchedEventFilter {
+class ConnectedToPackage : public SchedEventWakingFilter {
  public:
   bool Includes(const Context& context,
                 uint64_t ts,
                 int32_t wakee) const override;
 };
 
-class AllowAll : public SchedEventFilter {
+class AllowAll : public SchedEventWakingFilter {
  public:
   bool Includes(const Context&, uint64_t, int32_t) const override;
 };

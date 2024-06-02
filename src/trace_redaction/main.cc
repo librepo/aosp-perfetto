@@ -83,7 +83,8 @@ static base::Status Main(std::string_view input,
   // filter as the process events (see below).
   auto* redact_sched_events = redactor.emplace_transform<RedactSchedEvents>();
   redact_sched_events->emplace_modifier<ClearComms>();
-  redact_sched_events->emplace_filter<ConnectedToPackage>();
+  redact_sched_events->emplace_waking_filter<ConnectedToPackage>();
+  redact_sched_events->emplace_switch_state_modifier<DoNothing>();
 
   // Redacts all new task, rename task, process free events. This should use the
   // same modifier and filter as the schedule events (see above).
