@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70332114_b2b050fd",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-06-03T14:37:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "465fa4fb_8aa144f5",
+      "range": {
+        "startLine": 939,
+        "startChar": 51,
+        "endLine": 939,
+        "endChar": 67
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "652bfa43_90a3314f",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-05-24T14:48:14Z",
       "side": 1,
       "message": "nit: inconsistent use of argument comments. This one looks redundant, while the third arg could use one.",
+      "range": {
+        "startLine": 943,
+        "startChar": 28,
+        "endLine": 943,
+        "endChar": 37
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9618e145_61a73872",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-06-03T14:37:42Z",
+      "side": 1,
+      "message": "Added to all arguments for consistency",
+      "parentUuid": "652bfa43_90a3314f",
       "range": {
         "startLine": 943,
         "startChar": 28,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5d73300_0eef0dcf",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-06-03T14:37:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52a419e9_672e8df9",
+      "range": {
+        "startLine": 950,
+        "startChar": 6,
+        "endLine": 950,
+        "endChar": 47
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ece4b4c5_168ca35e",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-05-24T14:48:14Z",
       "side": 1,
       "message": "I think this check is unnecessary, given that the loop condition (`it.Next()`) will return false in an error state?",
+      "range": {
+        "startLine": 956,
+        "startChar": 1,
+        "endLine": 960,
+        "endChar": 5
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6190079_fbc337c2",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-06-03T14:37:42Z",
+      "side": 1,
+      "message": "yeah, you are right, removed this",
+      "parentUuid": "ece4b4c5_168ca35e",
       "range": {
         "startLine": 956,
         "startChar": 1,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82f7249d_920e9341",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-06-03T14:37:42Z",
+      "side": 1,
+      "message": "I see, I have shortened the names and removed wraps where possible, thanks!",
+      "parentUuid": "bcb97533_9f8af52a",
+      "range": {
+        "startLine": 977,
+        "startChar": 11,
+        "endLine": 977,
+        "endChar": 34
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c265cf57_a57bf55b",
@@ -146,6 +266,30 @@
       "writtenOn": "2024-05-24T14:48:14Z",
       "side": 1,
       "message": "This should never happen, right? I\u0027d `PERFETTO_CHECK(it !\u003d ...end())` directly.",
+      "range": {
+        "startLine": 979,
+        "startChar": 10,
+        "endLine": 979,
+        "endChar": 64
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5157a97_0158eb56",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-06-03T14:37:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c265cf57_a57bf55b",
       "range": {
         "startLine": 979,
         "startChar": 10,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b0c6f68_06743495",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-06-03T14:37:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e21110f4_3dc9912f",
+      "range": {
+        "startLine": 987,
+        "startChar": 0,
+        "endLine": 988,
+        "endChar": 31
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7e52d23_80412f7b",
@@ -192,6 +360,30 @@
       "writtenOn": "2024-05-24T14:48:14Z",
       "side": 1,
       "message": "nit: instead of declaring a `parent_id`, it\u0027d be simpler to inline it as `parent.first` here, as that\u0027s the only use of the variable.",
+      "range": {
+        "startLine": 998,
+        "startChar": 38,
+        "endLine": 998,
+        "endChar": 47
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e274dfc2_e2a4eb40",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-06-03T14:37:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7e52d23_80412f7b",
       "range": {
         "startLine": 998,
         "startChar": 38,
@@ -225,6 +417,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9243d149_654aebc9",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-06-03T14:37:42Z",
+      "side": 1,
+      "message": "yes, you are right, removed it, thanks!",
+      "parentUuid": "67189c4f_b44b9b16",
+      "range": {
+        "startLine": 1002,
+        "startChar": 7,
+        "endLine": 1002,
+        "endChar": 9
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75d6a8c3_f0791e43",
@@ -238,6 +454,30 @@
       "writtenOn": "2024-05-24T14:48:14Z",
       "side": 1,
       "message": "You may find it easier to use the \"pprof:cpp\" build target instead of \"pprof:zero\" for this parser (the import will become \".../profile.gen.h\"). It\u0027ll give you a class that returns rich C++ types from accessors. It\u0027s preferred over the protozero decoders due to better ergonomics. The latter is primarily for performance-sensitive codepaths.\n\n(You\u0027ll also need to add \"cpp\" to the list of proto generators in protos/third_party/pprof/BUILD.gn).",
+      "range": {
+        "startLine": 17,
+        "startChar": 43,
+        "endLine": 17,
+        "endChar": 49
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cca9328_59cc4958",
+        "filename": "src/traceconv/pprof_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-06-03T14:37:42Z",
+      "side": 1,
+      "message": "Ah, I was looking for this, didn\u0027t know how to have the same proto classes. Thank you for the pointers, updated to use the \u0027cpp\u0027 generated classes here, it makes the implementation much simpler 😊",
+      "parentUuid": "75d6a8c3_f0791e43",
       "range": {
         "startLine": 17,
         "startChar": 43,
@@ -271,6 +511,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3ce3f74_e906f5e7",
+        "filename": "src/traceconv/pprof_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-06-03T14:37:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7ae7166_a4b1295b",
+      "range": {
+        "startLine": 30,
+        "startChar": 12,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5290c9d_a4a65d28",
@@ -284,6 +548,30 @@
       "writtenOn": "2024-05-24T14:48:14Z",
       "side": 1,
       "message": "Any direct use of \"new\" for heap allocation in modern C++ is wrong.\n* `std::vector` or `std::string` can hold array-style data of dynamic size.\n* `std::unique_ptr` can hold a heap-allocated object, deallocating it when the unique_ptr is destroyed.\n* `std::optional` can hold a type that can be absent if you need to construct it later.\n\nIt looks like you\u0027re reinventing vector for the data part, and optional for the decoder?",
+      "range": {
+        "startLine": 43,
+        "startChar": 13,
+        "endLine": 43,
+        "endChar": 16
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ddf3a80_37ecaa83",
+        "filename": "src/traceconv/pprof_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-06-03T14:37:42Z",
+      "side": 1,
+      "message": "That makes sense, thank you for clarifying!\nUpdated to use C++ proto generator with just `Profile` field which will be copied and removed the decoder/data fields",
+      "parentUuid": "b5290c9d_a4a65d28",
       "range": {
         "startLine": 43,
         "startChar": 13,
@@ -317,6 +605,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10ee2059_4d681ecf",
+        "filename": "src/traceconv/pprof_reader.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-06-03T14:37:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56dce43b_4a25d1cf",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 62
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f94a9771_4a1fc2f6",
@@ -330,6 +642,30 @@
       "writtenOn": "2024-05-24T14:48:14Z",
       "side": 1,
       "message": "I\u0027d suggest removing all of these annotations (in other files too). They\u0027re legal since we target C++17 nowadays, but the codebase only uses them in specific places (as `PERFETTO_WARN_UNUSED_RESULT` macro). Putting the nodiscard on everything (including getters) is lowering the readability of the code for no tangible benefit.",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 13
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2ab9558_209ae793",
+        "filename": "src/traceconv/pprof_reader.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-06-03T14:37:42Z",
+      "side": 1,
+      "message": "got it, thanks! I have removed them. I think I had a warning that I don\u0027t have this annoation from one of the linters so I thought it\u0027s mandatory here",
+      "parentUuid": "f94a9771_4a1fc2f6",
       "range": {
         "startLine": 37,
         "startChar": 4,
@@ -363,6 +699,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9282ecec_558e73d6",
+        "filename": "src/traceconv/pprof_reader.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-06-03T14:37:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70ef39bc_3c9530d6",
+      "range": {
+        "startLine": 41,
+        "startChar": 60,
+        "endLine": 41,
+        "endChar": 66
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80fe5f79_6eb21cf5",
@@ -376,6 +736,30 @@
       "writtenOn": "2024-05-24T14:48:14Z",
       "side": 1,
       "message": "nit: javadoc looks out of place in c++. I suggest replacing this with a \"//\" comment block.",
+      "range": {
+        "startLine": 53,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 41
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b232c973_5bdc9530",
+        "filename": "src/traceconv/pprof_reader.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-06-03T14:37:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80fe5f79_6eb21cf5",
       "range": {
         "startLine": 53,
         "startChar": 5,
@@ -409,6 +793,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d2e6156_79ed150e",
+        "filename": "src/traceconv/trace_to_pprof_unittest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-06-03T14:37:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf4a8871_1d3ea838",
+      "range": {
+        "startLine": 43,
+        "startChar": 49,
+        "endLine": 43,
+        "endChar": 51
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1849d132_2a9304be",
@@ -422,6 +830,30 @@
       "writtenOn": "2024-05-24T14:48:14Z",
       "side": 1,
       "message": "The point of these sha files is to avoid checking in the binary blobs into git. You\u0027ll need to:\n1) use `tools/test_data` to upload the blobs to GCS\n2) update this gitignore file to keep only the sha files: https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/test/.gitignore",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 64
+      },
+      "revId": "da349c806d0a4cc64691d7bf2c147bf2087cab0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "524d11cd_7924e40d",
+        "filename": "test/data/heap_graph/heap_graph_branching.pb.sha256",
+        "patchSetId": 21
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-06-03T14:37:42Z",
+      "side": 1,
+      "message": "ah, I see, I have uploaded the files to GCS but didn\u0027t know that we are not supposed to upload the files to git",
+      "parentUuid": "1849d132_2a9304be",
       "range": {
         "startLine": 1,
         "startChar": 0,
