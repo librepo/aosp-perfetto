@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0c2f98a_700f99ff",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2024-06-03T14:12:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c991cecd_1404685e",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 50,
+        "endChar": 38
+      },
+      "revId": "6d4213ba4b931735ac8a385b969a9f7e054e67f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6840ff1d_b5554a50",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-03T13:50:00Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 51,
+        "startChar": 32,
+        "endLine": 51,
+        "endChar": 38
+      },
+      "revId": "6d4213ba4b931735ac8a385b969a9f7e054e67f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "814559ba_b32b58f7",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2024-06-03T14:12:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6840ff1d_b5554a50",
       "range": {
         "startLine": 51,
         "startChar": 32,
