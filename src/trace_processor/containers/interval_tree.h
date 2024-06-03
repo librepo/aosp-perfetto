@@ -17,117 +17,115 @@
 #ifndef SRC_TRACE_PROCESSOR_CONTAINERS_INTERVAL_TREE_H_
 #define SRC_TRACE_PROCESSOR_CONTAINERS_INTERVAL_TREE_H_
 
+#include <algorithm>
 #include <cstdint>
 #include <limits>
+#include <map>
 #include <memory>
+#include <optional>
+#include <set>
 #include <vector>
+#include "perfetto/base/logging.h"
 
 namespace perfetto::trace_processor {
 
-// An implementation of an interval tree data structure, designed to efficiently
-// perform overlap queries on a set of intervals. Used by `interval_intersect`,
-// where one set of intervals (generally the bigger one) has interval tree
-// created based on it, as another queries `FindOverlaps` function for each
-// interval.
-// As interval tree is build on sorted (by `start`) set of N intervals, the
-// complexity of creating a tree goes down from O(N*logN) to O(N) and the
-// created tree is optimally balanced. Each call to `FindOverlaps` is O(logN).
+using Ts = uint64_t;
+using Id = uint32_t;
+
 class IntervalTree {
  public:
   struct Interval {
-    uint32_t start;
-    uint32_t end;
-    uint32_t id;
+    Ts start;
+    Ts end;
+    Id id;
+
+    inline bool intersects(uint64_t s, uint64_t e) const {
+      return e > start && s < end;
+    }
   };
 
   // Takes vector of sorted intervals.
   explicit IntervalTree(std::vector<Interval>& sorted_intervals) {
-    tree_root_ = BuildFromSortedIntervals(
-        sorted_intervals, 0, static_cast<int32_t>(sorted_intervals.size() - 1));
+    root_.reset(new Node(sorted_intervals));
   }
 
-  // Modifies |overlaps| to contain ids of all intervals in the interval tree
-  // that overlap with |interval|.
-  void FindOverlaps(Interval interval, std::vector<uint32_t>& overlaps) const {
-    if (tree_root_) {
-      FindOverlaps(*tree_root_, interval, overlaps);
+  void FindOverlaps(uint64_t s, uint64_t e, std::vector<Id>& res) const {
+    std::vector<Node*> cur{root_.get()};
+    while (!cur.empty()) {
+      Node* n = cur.back();
+      cur.pop_back();
+
+      for (const Interval& i : n->intervals_) {
+        if (i.intersects(s, e)) {
+          res.push_back(i.id);
+
+          // As we know that each interval overlaps the center, if the interval
+          // starts after the |end| we know [start,end] can't intersect the
+          // center.
+        } else if (i.start > e) {
+          break;
+        }
+      }
+
+      if (e > n->center_ && n->right_node_) {
+        cur.push_back(n->right_node_.get());
+      }
+      if (s < n->center_ && n->left_node_) {
+        cur.push_back(n->left_node_.get());
+      }
     }
   }
 
  private:
   struct Node {
-    Interval interval;
-    uint32_t max;
-    std::unique_ptr<Node> left;
-    std::unique_ptr<Node> right;
+    std::vector<Interval> intervals_;
+    uint64_t center_ = 0;
+    std::unique_ptr<Node> left_node_;
+    std::unique_ptr<Node> right_node_;
 
-    explicit Node(Interval i) : interval(i), max(i.end) {}
+    explicit Node(std::vector<Interval> new_intervals) {
+      Ts min = std::numeric_limits<uint64_t>::max();
+      Ts max = std::numeric_limits<uint64_t>::min();
+
+      for (const auto i : new_intervals) {
+        min = std::min(min, i.start);
+        max = std::max(max, i.end);
+      }
+
+      center_ = (min + max) / 2;
+
+      std::vector<Interval> left;
+
+      uint32_t i = 0;
+      for (auto& interval : new_intervals) {
+        // Starts after the center. As intervals are sorted on timestamp we
+        // know the rest of intervals will go to the right node.
+        if (interval.start > center_) {
+          break;
+        }
+        // Finishes before the center.
+        if (interval.end < center_) {
+          left.push_back(interval);
+        }
+
+        // Overlaps the center.
+        else {
+          intervals_.push_back(interval);
+        }
+        i++;
+      }
+
+      if (!left.empty()) {
+        left_node_.reset(new Node(left));
+      }
+      if (i != new_intervals.size()) {
+        right_node_.reset(
+            new Node({new_intervals.begin() + i, new_intervals.end()}));
+      }
+    }
   };
 
-  static std::unique_ptr<Node> Insert(std::unique_ptr<Node> root, Interval i) {
-    if (root == nullptr) {
-      return std::make_unique<Node>(i);
-    }
-
-    if (i.start < root->interval.start) {
-      root->left = Insert(std::move(root->left), i);
-    } else {
-      root->right = Insert(std::move(root->right), i);
-    }
-
-    if (root->max < i.end) {
-      root->max = i.end;
-    }
-
-    return root;
-  }
-
-  static std::unique_ptr<Node> BuildFromSortedIntervals(
-      const std::vector<Interval>& is,
-      int32_t start,
-      int32_t end) {
-    // |start == end| happens if there is one element so we need to check for
-    // |start > end| that happens in the next recursive call.
-    if (start > end) {
-      return nullptr;
-    }
-
-    int32_t mid = start + (end - start) / 2;
-    auto node = std::make_unique<Node>(is[static_cast<uint32_t>(mid)]);
-
-    node->left = BuildFromSortedIntervals(is, start, mid - 1);
-    node->right = BuildFromSortedIntervals(is, mid + 1, end);
-
-    uint32_t max_from_children = std::max(
-        node->left ? node->left->max : std::numeric_limits<uint32_t>::min(),
-        node->right ? node->right->max : std::numeric_limits<uint32_t>::min());
-
-    node->max = std::max(node->interval.end, max_from_children);
-
-    return node;
-  }
-
-  static void FindOverlaps(const Node& node,
-                           const Interval& i,
-                           std::vector<uint32_t>& overlaps) {
-    // Intervals overlap if one starts before the other ends and ends after it
-    // starts.
-    if (node.interval.start < i.end && node.interval.end > i.start) {
-      overlaps.push_back(node.interval.id);
-    }
-
-    // Try to find overlaps with left.
-    if (i.start <= node.interval.start && node.left) {
-      FindOverlaps(*node.left, i, overlaps);
-    }
-
-    // Try to find overlaps with right.
-    if (i.start < node.max && node.right) {
-      FindOverlaps(*node.right, i, overlaps);
-    }
-  }
-
-  std::unique_ptr<Node> tree_root_;
+  std::unique_ptr<Node> root_;
 };
 
 }  // namespace perfetto::trace_processor
