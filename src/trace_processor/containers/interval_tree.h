@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-#ifndef SRC_TRACE_PROCESSOR_CONTAINERS_CENTERED_INTERVAL_TREE_H_
-#define SRC_TRACE_PROCESSOR_CONTAINERS_CENTERED_INTERVAL_TREE_H_
+#ifndef SRC_TRACE_PROCESSOR_CONTAINERS_INTERVAL_TREE_H_
+#define SRC_TRACE_PROCESSOR_CONTAINERS_INTERVAL_TREE_H_
 
 #include <algorithm>
 #include <cstdint>
@@ -142,4 +142,4 @@ class IntervalTree {
 
 }  // namespace perfetto::trace_processor
 
-#endif  // SRC_TRACE_PROCESSOR_CONTAINERS_CENTERED_INTERVAL_TREE_H_
+#endif  // SRC_TRACE_PROCESSOR_CONTAINERS_INTERVAL_TREE_H_
