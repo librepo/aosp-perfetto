@@ -24,6 +24,11 @@
 
 namespace perfetto::trace_processor {
 
+static uint32_t all_calls_ = 0;
+static uint32_t top_calls_ = 0;
+static uint32_t left_calls_ = 0;
+static uint32_t right_calls_ = 0;
+
 // An implementation of an interval tree data structure, designed to efficiently
 // perform overlap queries on a set of intervals. Used by `interval_intersect`,
 // where one set of intervals (generally the bigger one) has interval tree
@@ -110,6 +115,8 @@ class IntervalTree {
   static void FindOverlaps(const Node& node,
                            const Interval& i,
                            std::vector<uint32_t>& overlaps) {
+    all_calls_++;
+
     // Intervals overlap if one starts before the other ends and ends after it
     // starts.
     if (node.interval.start < i.end && node.interval.end > i.start) {
@@ -118,11 +125,13 @@ class IntervalTree {
 
     // Try to find overlaps with left.
     if (i.start <= node.interval.start && node.left) {
+      left_calls_++;
       FindOverlaps(*node.left, i, overlaps);
     }
 
     // Try to find overlaps with right.
     if (i.start < node.max && node.right) {
+      right_calls_++;
       FindOverlaps(*node.right, i, overlaps);
     }
   }
