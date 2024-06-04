@@ -55,10 +55,6 @@ class MessageFilter;
 
 namespace perfetto {
 
-namespace base {
-class TaskRunner;
-}  // namespace base
-
 namespace protos {
 namespace gen {
 enum TraceStats_FinalFlushOutcome : int;

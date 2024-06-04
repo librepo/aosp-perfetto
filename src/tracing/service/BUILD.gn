@@ -42,6 +42,8 @@ source_set("service") {
     "metatrace_writer.h",
     "packet_stream_validator.cc",
     "packet_stream_validator.h",
+    "task_runner_wrapper.cc",
+    "task_runner_wrapper.h",
     "trace_buffer.cc",
     "trace_buffer.h",
     "tracing_service_impl.cc",
