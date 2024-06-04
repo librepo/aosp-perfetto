@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5659141c_cf2b3bf7",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-06-04T11:54:59Z",
+      "side": 1,
+      "message": "I used __LINE__ for two reasons:\n\n* __LINE__ is standard, COUNTER is non standard\n* We use __LINE__ in the C++ macros",
+      "parentUuid": "2523c979_cc0777fd",
+      "range": {
+        "startLine": 84,
+        "startChar": 63,
+        "endLine": 84,
+        "endChar": 71
+      },
+      "revId": "c70e043a9d1857db0ad862e7b42966457acb5cf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c98bd390_a5e606a8",
@@ -71,6 +95,30 @@
           ]
         }
       ],
+      "revId": "c70e043a9d1857db0ad862e7b42966457acb5cf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38ec38b7_00a45160",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-06-04T11:54:59Z",
+      "side": 1,
+      "message": "\u003e why this class is not declared in a header rather than a macro (feels like asking for troubles because you need to make sure you can emit nested struct in every context this can be used)\n\nI don\u0027t think this is a problem. You can emit nested struct everywhere this can be used.\n\nThis is the same we do in the C++ macros.\n\nDefining functions inside a function is a GNU extension, but defining structures inside functions has always been ok in C++.\n\n\u003e Could this be a templated class where you pass the parameter pack to the constructor and use to invoke PerfettoTeHlCall?\n\nI think that implementation is much more complicated: we would need to implement a lot of the logic of the PERFETTO_TE macro.\n\nWrapping the PERFETTO_TE macro is simpler. Unless there are benefits, I\u0027d stick to this implementation.",
+      "parentUuid": "c98bd390_a5e606a8",
+      "range": {
+        "startLine": 367,
+        "startChar": 2,
+        "endLine": 376,
+        "endChar": 40
+      },
       "revId": "c70e043a9d1857db0ad862e7b42966457acb5cf8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
