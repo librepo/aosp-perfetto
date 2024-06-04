@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c40dc98f_f798685b",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-04T16:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a59134e4_3d80097e",
+      "range": {
+        "startLine": 49,
+        "startChar": 66,
+        "endLine": 50,
+        "endChar": 44
+      },
+      "revId": "fd8b372bc3c13feea55db8f144e0172d76b15c0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f2fdb76_afa3a815",
@@ -55,6 +79,30 @@
       "writtenOn": "2024-06-04T10:31:05Z",
       "side": 1,
       "message": "base::SmallVector",
+      "range": {
+        "startLine": 85,
+        "startChar": 15,
+        "endLine": 86,
+        "endChar": 37
+      },
+      "revId": "fd8b372bc3c13feea55db8f144e0172d76b15c0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f470d68_e52b3827",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-04T16:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f2fdb76_afa3a815",
       "range": {
         "startLine": 85,
         "startChar": 15,
@@ -88,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8bccd00_9d42bef8",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-04T16:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "371dfddd_34db5330",
+      "range": {
+        "startLine": 106,
+        "startChar": 7,
+        "endLine": 106,
+        "endChar": 33
+      },
+      "revId": "fd8b372bc3c13feea55db8f144e0172d76b15c0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95ce80d1_809b1be9",
@@ -101,6 +173,30 @@
       "writtenOn": "2024-06-04T10:31:05Z",
       "side": 1,
       "message": "You can just do a index for loop.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 40
+      },
+      "revId": "fd8b372bc3c13feea55db8f144e0172d76b15c0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "513f2d92_c22b72c0",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-04T16:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95ce80d1_809b1be9",
       "range": {
         "startLine": 107,
         "startChar": 0,
@@ -134,6 +230,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b951826_c8ee2a1e",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-04T16:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "787910de_c69bda14",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 31
+      },
+      "revId": "fd8b372bc3c13feea55db8f144e0172d76b15c0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ddddbf5_1f717712",
@@ -157,6 +277,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d3d6d23_c856b233",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-04T16:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ddddbf5_1f717712",
+      "range": {
+        "startLine": 126,
+        "startChar": 26,
+        "endLine": 127,
+        "endChar": 41
+      },
+      "revId": "fd8b372bc3c13feea55db8f144e0172d76b15c0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e7f1d16_b41a49d2",
@@ -170,6 +314,30 @@
       "writtenOn": "2024-06-04T10:31:05Z",
       "side": 1,
       "message": "As above. I\u0027d also move this to the break above.",
+      "range": {
+        "startLine": 131,
+        "startChar": 34,
+        "endLine": 132,
+        "endChar": 78
+      },
+      "revId": "fd8b372bc3c13feea55db8f144e0172d76b15c0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27e2ee96_14124ba1",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-04T16:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e7f1d16_b41a49d2",
       "range": {
         "startLine": 131,
         "startChar": 34,
