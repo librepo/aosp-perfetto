@@ -179,6 +179,7 @@ inline base::Status ValidateFunctionArguments(
       continue;
     }
     if (!IsOpEq(in.op)) {
+      PERFETTO_ELOG("Not eq");
       return base::ErrStatus(
           "Unexpected non equality constraints for column %zu", cs_col);
     }

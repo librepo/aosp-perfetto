@@ -89,7 +89,8 @@ class IntervalTree {
 
  private:
   struct Node {
-    base::SmallVector<Interval, 2> intervals_;
+    using IntervalVector = base::SmallVector<Interval, 4>;
+    IntervalVector intervals_;
     uint64_t center_ = 0;
     size_t left_node_ = std::numeric_limits<size_t>::max();
     size_t right_node_ = std::numeric_limits<size_t>::max();
@@ -118,7 +119,7 @@ class IntervalTree {
 
         // Finishes before the center.
         if (inter.end < center_) {
-          left.push_back(intervals[i]);
+          left.emplace_back(intervals[i]);
         } else {
           // Overlaps the center.
           intervals_.emplace_back(intervals[i]);
