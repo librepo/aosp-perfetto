@@ -1,0 +1,183 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a59134e4_3d80097e",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-04T10:31:05Z",
+      "side": 1,
+      "message": "Prefer std::make_unique (so root_ \u003d std::make_unique)",
+      "range": {
+        "startLine": 49,
+        "startChar": 66,
+        "endLine": 50,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7c9bb000_ca9355d0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/containers/interval_tree.h",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "    root_ \u003d std::make_unique\u003cNode\u003e(sorted_intervals);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fd8b372bc3c13feea55db8f144e0172d76b15c0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f2fdb76_afa3a815",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-04T10:31:05Z",
+      "side": 1,
+      "message": "base::SmallVector",
+      "range": {
+        "startLine": 85,
+        "startChar": 15,
+        "endLine": 86,
+        "endChar": 37
+      },
+      "revId": "fd8b372bc3c13feea55db8f144e0172d76b15c0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "371dfddd_34db5330",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-04T10:31:05Z",
+      "side": 1,
+      "message": "base::SmallVector",
+      "range": {
+        "startLine": 106,
+        "startChar": 7,
+        "endLine": 106,
+        "endChar": 33
+      },
+      "revId": "fd8b372bc3c13feea55db8f144e0172d76b15c0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ce80d1_809b1be9",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-04T10:31:05Z",
+      "side": 1,
+      "message": "You can just do a index for loop.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 40
+      },
+      "revId": "fd8b372bc3c13feea55db8f144e0172d76b15c0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "787910de_c69bda14",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-04T10:31:05Z",
+      "side": 1,
+      "message": "nit: move this into else.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 31
+      },
+      "revId": "fd8b372bc3c13feea55db8f144e0172d76b15c0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ddddbf5_1f717712",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-04T10:31:05Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 126,
+        "startChar": 26,
+        "endLine": 127,
+        "endChar": 41
+      },
+      "revId": "fd8b372bc3c13feea55db8f144e0172d76b15c0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e7f1d16_b41a49d2",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-04T10:31:05Z",
+      "side": 1,
+      "message": "As above. I\u0027d also move this to the break above.",
+      "range": {
+        "startLine": 131,
+        "startChar": 34,
+        "endLine": 132,
+        "endChar": 78
+      },
+      "revId": "fd8b372bc3c13feea55db8f144e0172d76b15c0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
