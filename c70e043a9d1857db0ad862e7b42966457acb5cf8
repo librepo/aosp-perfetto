@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2523c979_cc0777fd",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-04T11:22:25Z",
+      "side": 1,
+      "message": "__COUNTER__ might be a bit more reliable. In chrome at some point we had to switch from __LINE__ to __COUNTER__ because somebody was using the macros in some other macros :D",
+      "range": {
+        "startLine": 84,
+        "startChar": 63,
+        "endLine": 84,
+        "endChar": 71
+      },
+      "revId": "c70e043a9d1857db0ad862e7b42966457acb5cf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c98bd390_a5e606a8",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-04T11:22:25Z",
+      "side": 1,
+      "message": "why this class is not declared in a header rather than a macro (feels like asking for troubles because you need to make sure you can emit nested struct in every context this can be used)\n\nCould this be a templated class where you pass the parameter pack to the constructor and use to invoke PerfettoTeHlCall?\n\nSomething like \n\ntemplate\u003ctypename... Ts\u003e\nstruct PerfettoTeScoped {\n  PerfettoTeScoped(cat\u0026, Ts... args) {\n    bool enabled \u003d cat.enabled;  // Cache this to avoid imbalancing, not 100% if needed.\n    if (unlikely(enabled)) {\n      PerfettoTeHlCall(cat.impl, PERFETTO_TE_SLICE_BEGIN, std::forward(args)...);\n    }\n  }\n  \n  ~PerfettoTeScoped() {\n    if (enabled)\n      PerfettoTeHlCall(cat.impl, PERFETTO_TE_SLICE_END, cat);\n    \n  }\n  \n  cat;\n  bool enabled;\n};",
+      "range": {
+        "startLine": 367,
+        "startChar": 2,
+        "endLine": 376,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fbae102b_754bc0df",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/public/te_macros.h",
+              "range": {
+                "startLine": 367,
+                "startChar": 0,
+                "endLine": 368,
+                "endChar": 0
+              },
+              "replacement": "  class PERFETTO_I_TE_UID(PerfettoTeScopedEvent) { \\\n"
+            },
+            {
+              "path": "include/perfetto/public/te_macros.h",
+              "range": {
+                "startLine": 376,
+                "startChar": 0,
+                "endLine": 377,
+                "endChar": 0
+              },
+              "replacement": "  } PERFETTO_I_TE_UID(perfetto_te_scoped_event)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c70e043a9d1857db0ad862e7b42966457acb5cf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
