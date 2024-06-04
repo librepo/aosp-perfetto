@@ -78,12 +78,12 @@
 #include "perfetto/tracing/core/data_source_descriptor.h"
 #include "perfetto/tracing/core/tracing_service_capabilities.h"
 #include "perfetto/tracing/core/tracing_service_state.h"
-#include "src/android_stats/statsd_logging_helper.h"
 #include "src/protozero/filtering/message_filter.h"
 #include "src/protozero/filtering/string_filter.h"
 #include "src/tracing/core/shared_memory_arbiter_impl.h"
 #include "src/tracing/service/packet_stream_validator.h"
 #include "src/tracing/service/trace_buffer.h"
+#include "src/tracing/service/utils.h"
 
 #include "protos/perfetto/common/builtin_clock.gen.h"
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
@@ -101,10 +101,6 @@
 // try to crash / exploit this class. We can trust pointers because they come
 // from the IPC layer, but we should never assume that that the producer calls
 // come in the right order or their arguments are sane / within bounds.
-
-// This is a macro because we want the call-site line number for the ELOG.
-#define PERFETTO_SVC_ERR(...) \
-  (PERFETTO_ELOG(__VA_ARGS__), ::perfetto::base::ErrStatus(__VA_ARGS__))
 
 namespace perfetto {
 
@@ -267,19 +263,6 @@ base::ScopedFile CreateTraceFile(const std::string& path, bool overwrite) {
     PERFETTO_PLOG("Failed to create %s", path.c_str());
   }
   return fd;
-}
-
-bool ShouldLogEvent(const TraceConfig& cfg) {
-  switch (cfg.statsd_logging()) {
-    case TraceConfig::STATSD_LOGGING_ENABLED:
-      return true;
-    case TraceConfig::STATSD_LOGGING_DISABLED:
-      return false;
-    case TraceConfig::STATSD_LOGGING_UNSPECIFIED:
-      break;
-  }
-  // For backward compatibility with older versions of perfetto_cmd.
-  return cfg.enable_extra_guardrails();
 }
 
 // Appends `data` (which has `size` bytes), to `*packet`. Splits the data in
@@ -3683,26 +3666,6 @@ void TracingServiceImpl::MaybeEmitReceivedTriggers(
     SerializeAndAppendPacket(packets, packet.SerializeAsArray());
     ++tracing_session->num_triggers_emitted_into_trace;
   }
-}
-
-void TracingServiceImpl::MaybeLogUploadEvent(const TraceConfig& cfg,
-                                             const base::Uuid& uuid,
-                                             PerfettoStatsdAtom atom,
-                                             const std::string& trigger_name) {
-  if (!ShouldLogEvent(cfg))
-    return;
-
-  PERFETTO_DCHECK(uuid);  // The UUID must be set at this point.
-  android_stats::MaybeLogUploadEvent(atom, uuid.lsb(), uuid.msb(),
-                                     trigger_name);
-}
-
-void TracingServiceImpl::MaybeLogTriggerEvent(const TraceConfig& cfg,
-                                              PerfettoTriggerAtom atom,
-                                              const std::string& trigger_name) {
-  if (!ShouldLogEvent(cfg))
-    return;
-  android_stats::MaybeLogTriggerEvent(atom, trigger_name);
 }
 
 size_t TracingServiceImpl::PurgeExpiredAndCountTriggerInWindow(

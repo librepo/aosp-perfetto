@@ -48,6 +48,8 @@ source_set("service") {
     "trace_buffer.h",
     "tracing_service_impl.cc",
     "tracing_service_impl.h",
+    "utils.cc",
+    "utils.h",
   ]
   if (is_android && perfetto_build_with_android) {
     deps += [

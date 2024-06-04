@@ -857,13 +857,6 @@ class TracingServiceImpl : public TracingService {
   bool WriteIntoFile(TracingSession* tracing_session,
                      std::vector<TracePacket> packets);
   void OnStartTriggersTimeout(TracingSessionID tsid);
-  void MaybeLogUploadEvent(const TraceConfig&,
-                           const base::Uuid&,
-                           PerfettoStatsdAtom atom,
-                           const std::string& trigger_name = "");
-  void MaybeLogTriggerEvent(const TraceConfig&,
-                            PerfettoTriggerAtom atom,
-                            const std::string& trigger_name);
   size_t PurgeExpiredAndCountTriggerInWindow(int64_t now_ns,
                                              uint64_t trigger_name_hash);
   void StopOnDurationMsExpiry(TracingSessionID);
