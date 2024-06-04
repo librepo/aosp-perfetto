@@ -233,6 +233,14 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
         return util::OkStatus();
       }
       timestamp = trace_ts.value();
+      // TODO(lalitm): Ideally this guard is done in TraceSorter
+      // to allow for guarding of other trace formats
+      // but is implemented here currently to be pragmatic
+      if (timestamp < 0) {
+        return base::ErrStatus("Failed due to negative timestamp, %" PRId64
+                               "is negative.",
+                               timestamp);
+      }
     }
   } else {
     timestamp = std::max(latest_timestamp_, context_->sorter->max_timestamp());
