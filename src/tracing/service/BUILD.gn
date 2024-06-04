@@ -37,6 +37,8 @@ source_set("service") {
     "../core",
   ]
   sources = [
+    "consumer_worker.cc",
+    "consumer_worker.h",
     "histogram.h",
     "metatrace_writer.cc",
     "metatrace_writer.h",

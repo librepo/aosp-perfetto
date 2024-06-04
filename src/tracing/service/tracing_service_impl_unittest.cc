@@ -207,7 +207,7 @@ class TracingServiceImplTest : public testing::Test {
         TracingService::CreateInstance(std::move(shm_factory), &task_runner,
                                        init_opts)
             .release()));
-    svc->min_write_period_ms_ = 1;
+    svc->SetMinWritePeriodMsForTesting(1);
   }
 
   std::unique_ptr<MockProducer> CreateMockProducer() {
@@ -237,7 +237,12 @@ class TracingServiceImplTest : public testing::Test {
   }
 
   TracingSessionID GetTracingSessionID() {
-    return svc->last_tracing_session_id_;
+    // Make sure that this is an ordered std::map
+    static_assert(std::is_same_v<
+                  decltype(svc->tracing_sessions_),
+                  std::map<TracingSessionID,
+                           decltype(svc->tracing_sessions_)::mapped_type>>);
+    return svc->tracing_sessions_.rbegin()->first;
   }
 
   const std::set<BufferID>& GetAllowedTargetBuffers(ProducerID producer_id) {
@@ -3241,6 +3246,7 @@ TEST_F(TracingServiceImplTest, AllowedBuffers) {
   consumer->WaitForTracingDisabled();
 
   consumer->FreeBuffers();
+  task_runner.RunUntilIdle();
   EXPECT_EQ(std::set<BufferID>(), GetAllowedTargetBuffers(producer1_id));
   EXPECT_EQ(std::set<BufferID>(), GetAllowedTargetBuffers(producer2_id));
 }

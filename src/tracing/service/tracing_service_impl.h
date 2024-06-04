@@ -32,7 +32,6 @@
 #include "perfetto/base/time.h"
 #include "perfetto/ext/base/circular_queue.h"
 #include "perfetto/ext/base/periodic_task.h"
-#include "perfetto/ext/base/string_view.h"
 #include "perfetto/ext/base/uuid.h"
 #include "perfetto/ext/base/weak_ptr.h"
 #include "perfetto/ext/tracing/core/basic_types.h"
@@ -68,6 +67,8 @@ class SharedMemory;
 class SharedMemoryArbiterImpl;
 class TraceBuffer;
 class TracePacket;
+
+class ConsumerWorker;
 
 // The tracing service business logic.
 class TracingServiceImpl : public TracingService {
@@ -198,72 +199,6 @@ class TracingServiceImpl : public TracingService {
     TaskRunnerWrapper task_runnerw_;
   };
 
-  // The implementation behind the service endpoint exposed to each consumer.
-  class ConsumerEndpointImpl : public TracingService::ConsumerEndpoint {
-   public:
-    ConsumerEndpointImpl(TracingServiceImpl*,
-                         base::TaskRunner*,
-                         Consumer*,
-                         uid_t uid);
-    ~ConsumerEndpointImpl() override;
-
-    void NotifyOnTracingDisabled(const std::string& error);
-    void NotifyCloneSnapshotTrigger(const std::string& trigger_name);
-
-    // TracingService::ConsumerEndpoint implementation.
-    void EnableTracing(const TraceConfig&, base::ScopedFile) override;
-    void ChangeTraceConfig(const TraceConfig& cfg) override;
-    void StartTracing() override;
-    void DisableTracing() override;
-    void ReadBuffers() override;
-    void FreeBuffers() override;
-    void Flush(uint32_t timeout_ms, FlushCallback, FlushFlags) override;
-    void Detach(const std::string& key) override;
-    void Attach(const std::string& key) override;
-    void GetTraceStats() override;
-    void ObserveEvents(uint32_t enabled_event_types) override;
-    void QueryServiceState(QueryServiceStateArgs,
-                           QueryServiceStateCallback) override;
-    void QueryCapabilities(QueryCapabilitiesCallback) override;
-    void SaveTraceForBugreport(SaveTraceForBugreportCallback) override;
-    void CloneSession(TracingSessionID, CloneSessionArgs) override;
-
-    // Will queue a task to notify the consumer about the state change.
-    void OnDataSourceInstanceStateChange(const ProducerEndpointImpl&,
-                                         const DataSourceInstance&);
-    void OnAllDataSourcesStarted();
-
-    base::WeakPtr<ConsumerEndpointImpl> GetWeakPtr() {
-      return weak_ptr_factory_.GetWeakPtr();
-    }
-
-   private:
-    friend class TracingServiceImpl;
-    ConsumerEndpointImpl(const ConsumerEndpointImpl&) = delete;
-    ConsumerEndpointImpl& operator=(const ConsumerEndpointImpl&) = delete;
-
-    // Returns a pointer to an ObservableEvents object that the caller can fill
-    // and schedules a task to send the ObservableEvents to the consumer.
-    ObservableEvents* AddObservableEvents();
-
-    base::TaskRunner* const task_runner_;
-    TracingServiceImpl* const service_;
-    Consumer* const consumer_;
-    uid_t const uid_;
-    TracingSessionID tracing_session_id_ = 0;
-
-    // Whether the consumer is interested in DataSourceInstance state change
-    // events.
-    uint32_t observable_events_mask_ = 0;
-
-    // ObservableEvents that will be sent to the consumer. If set, a task to
-    // flush the events to the consumer has been queued.
-    std::unique_ptr<ObservableEvents> observable_events_;
-
-    PERFETTO_THREAD_CHECKER(thread_checker_)
-    base::WeakPtrFactory<ConsumerEndpointImpl> weak_ptr_factory_;  // Keep last.
-  };
-
   class RelayEndpointImpl : public TracingService::RelayEndpoint {
    public:
     using SyncMode = RelayEndpoint::SyncMode;
@@ -332,51 +267,46 @@ class TracingServiceImpl : public TracingService {
   void NotifyDataSourceStopped(ProducerID, DataSourceInstanceID);
   void ActivateTriggers(ProducerID, const std::vector<std::string>& triggers);
 
-  // Called by ConsumerEndpointImpl.
-  bool DetachConsumer(ConsumerEndpointImpl*, const std::string& key);
-  bool AttachConsumer(ConsumerEndpointImpl*, const std::string& key);
-  void DisconnectConsumer(ConsumerEndpointImpl*);
-  base::Status EnableTracing(ConsumerEndpointImpl*,
-                             const TraceConfig&,
-                             base::ScopedFile);
-  void ChangeTraceConfig(ConsumerEndpointImpl*, const TraceConfig&);
+  // Called by ConsumerWorker.
+  void DisconnectConsumer(TracingSessionID);
+  void EnableTracing(const TraceConfig&,
+                     base::Uuid,
+                     TracingSessionID,
+                     uid_t uid,
+                     uint32_t observable_events_mask);
+  void ChangeTraceConfig(TracingSessionID, const TraceConfig&);
 
-  base::Status StartTracing(TracingSessionID);
-  void DisableTracing(TracingSessionID, bool disable_immediately = false);
+  void StartTracing(TracingSessionID);
+  void DisableTracing(TracingSessionID);
   void Flush(TracingSessionID tsid,
              uint32_t timeout_ms,
              ConsumerEndpoint::FlushCallback,
              FlushFlags);
-  void FlushAndDisableTracing(TracingSessionID);
-  base::Status FlushAndCloneSession(ConsumerEndpointImpl*,
-                                    TracingSessionID,
-                                    bool skip_filter,
-                                    bool for_bugreport);
+  void FlushAndCloneSession(uid_t uid,
+                            TracingSessionID src_tsid,
+                            TracingSessionID dst_tsid,
+                            bool skip_filter,
+                            bool for_bugreport);
+  void GetStats(TracingSessionID);
 
-  // Starts reading the internal tracing buffers from the tracing session `tsid`
-  // and sends them to `*consumer` (which must be != nullptr).
-  //
-  // Only reads a limited amount of data in one call. If there's more data,
-  // immediately schedules itself on a PostTask.
-  //
-  // Returns false in case of error.
-  bool ReadBuffersIntoConsumer(TracingSessionID tsid,
-                               ConsumerEndpointImpl* consumer);
+  void StartReadBuffers(TracingSessionID src_tsid, size_t threshold);
+  void FileFull(TracingSessionID tsid);
 
-  // Reads all the tracing buffers from the tracing session `tsid` and writes
-  // them into the associated file.
+  void FinalWriteDone(TracingSessionID);
+
+  // Reads the internal tracing buffers from the tracing session `tsid`
   //
-  // Reads all the data in the buffers (or until the file is full) before
-  // returning.
-  //
-  // If the tracing session write_period_ms is 0, the file is full or there has
-  // been an error, flushes the file and closes it. Otherwise, schedules itself
-  // to be executed after write_period_ms.
-  //
-  // Returns false in case of error.
-  bool ReadBuffersIntoFile(TracingSessionID);
+  // Only reads a limited amount of data in one call.
+  void ReadBuffersIntoConsumer(TracingSessionID tsid);
 
   void FreeBuffers(TracingSessionID);
+
+  void AttachTracingSession(TracingSessionID);
+  void SetObservableEventsMask(TracingSessionID, uint32_t);
+  void ObserveEvents(TracingSessionID);
+
+  void QueryServiceState(ConsumerEndpoint::QueryServiceStateArgs args,
+                         ConsumerEndpoint::QueryServiceStateCallback callback);
 
   // Service implementation.
   std::unique_ptr<TracingService::ProducerEndpoint> ConnectProducer(
@@ -405,6 +335,8 @@ class TracingServiceImpl : public TracingService {
   void SetSMBScrapingEnabled(bool enabled) override {
     smb_scraping_enabled_ = enabled;
   }
+
+  void SetMinWritePeriodMsForTesting(uint32_t value);
 
   // Exposed mainly for testing.
   size_t num_producers() const { return producers_.size(); }
@@ -481,9 +413,10 @@ class TracingServiceImpl : public TracingService {
     // This vector might not be populated all at once. Some buffers might be
     // nullptr while flushing is not done.
     std::vector<std::unique_ptr<TraceBuffer>> buffers;
+    uid_t uid;
     bool flush_failed = false;
-    base::WeakPtr<ConsumerEndpointImpl> weak_consumer;
     bool skip_trace_filter = false;
+    TracingSessionID dst_tsid = 0;
   };
 
   // Holds the state of a tracing session. A tracing session is uniquely bound
@@ -498,20 +431,13 @@ class TracingServiceImpl : public TracingService {
     };
 
     TracingSession(TracingSessionID,
-                   ConsumerEndpointImpl*,
+                   uid_t,
                    const TraceConfig&,
                    base::TaskRunner*);
     TracingSession(TracingSession&&) = delete;
     TracingSession& operator=(TracingSession&&) = delete;
 
     size_t num_buffers() const { return buffers_index.size(); }
-
-    uint32_t delay_to_next_write_period_ms() const {
-      PERFETTO_DCHECK(write_period_ms > 0);
-      return write_period_ms -
-             static_cast<uint32_t>(base::GetWallTimeMs().count() %
-                                   write_period_ms);
-    }
 
     uint32_t flush_timeout_ms() {
       uint32_t timeout_ms = config.flush_timeout_ms();
@@ -575,10 +501,6 @@ class TracingServiceImpl : public TracingService {
     bool IsCloneAllowed(uid_t clone_uid) const;
 
     const TracingSessionID id;
-
-    // The consumer that started the session.
-    // Can be nullptr if the consumer detached from the session.
-    ConsumerEndpointImpl* consumer_maybe_null;
 
     // Unix uid of the consumer. This is valid even after the consumer detaches
     // and does not change for the entire duration of the session. It is used to
@@ -659,6 +581,16 @@ class TracingServiceImpl : public TracingService {
     // Set to true on the first call to MaybeNotifyAllDataSourcesStarted().
     bool did_notify_all_data_source_started = false;
 
+    // XXX set the correct value on clone.
+    // Whether the consumer is interested in DataSourceInstance state change
+    // events.
+    uint32_t observable_events_mask = 0;
+
+    // XXX reset on clone.
+    // ObservableEvents that will be sent to the consumer. If set, a task to
+    // flush the events to the consumer has been queued.
+    std::unique_ptr<ObservableEvents> observable_events;
+
     // Stores all lifecycle events of a particular type (i.e. associated with a
     // single field id in the TracingServiceEvent proto).
     struct LifecycleEvent {
@@ -695,19 +627,6 @@ class TracingServiceImpl : public TracingService {
 
     State state = DISABLED;
 
-    // If the consumer detached the session, this variable defines the key used
-    // for identifying the session later when reattaching.
-    std::string detach_key;
-
-    // This is set when the Consumer calls sets |write_into_file| == true in the
-    // TraceConfig. In this case this represents the file we should stream the
-    // trace packets into, rather than returning it to the consumer via
-    // OnTraceData().
-    base::ScopedFile write_into_file;
-    uint32_t write_period_ms = 0;
-    uint64_t max_file_size_bytes = 0;
-    uint64_t bytes_written_into_file = 0;
-
     // Periodic task for snapshotting service events (e.g. clocks, sync markers
     // etc)
     base::PeriodicTask snapshot_periodic_task;
@@ -731,6 +650,10 @@ class TracingServiceImpl : public TracingService {
     // until a gap-less snapshot is requested. Each snapshot re-generates the
     // uuid to avoid emitting two different traces with the same uuid.
     base::Uuid trace_uuid;
+
+    // XXX ugly
+    bool should_free_when_write_finished = false;
+    bool notified_tracing_disabled = false;
 
     // NOTE: when adding new fields here consider whether that state should be
     // copied over in DoCloneSession() or not. Ask yourself: is this a
@@ -759,13 +682,29 @@ class TracingServiceImpl : public TracingService {
   // TraceConfig.bugreport_score, if any, or nullptr.
   TracingSession* FindTracingSessionWithMaxBugreportScore();
 
-  // Returns a pointer to the |tracing_sessions_| entry, matching the given
-  // uid and detach key, or nullptr if no such session exists.
-  TracingSession* GetDetachedSession(uid_t, const std::string& key);
-
   // Update the memory guard rail by using the latest information from the
   // shared memory and trace buffers.
   void UpdateMemoryGuardrail();
+
+  base::Status EnableTracingInternal(const TraceConfig&,
+                                     base::Uuid,
+                                     TracingSessionID,
+                                     uid_t uid,
+                                     uint32_t observable_events_mask);
+
+  base::Status StartTracingInternal(TracingSessionID);
+
+  void DisableTracingInternal(TracingSessionID,
+                              bool disable_immediately = false);
+
+  void FlushInternal(TracingSessionID tsid,
+                     uint32_t timeout_ms,
+                     ConsumerEndpoint::FlushCallback,
+                     FlushFlags);
+
+  void FreeBuffersInternal(TracingSessionID);
+
+  void FlushAndDisableTracing(TracingSessionID);
 
   void StartDataSourceInstance(ProducerEndpointImpl*,
                                TracingSession*,
@@ -815,8 +754,9 @@ class TracingServiceImpl : public TracingService {
   bool DoCloneBuffers(TracingSession*,
                       const std::set<BufferID>&,
                       std::vector<std::unique_ptr<TraceBuffer>>*);
-  base::Status FinishCloneSession(ConsumerEndpointImpl*,
-                                  TracingSessionID,
+  base::Status FinishCloneSession(uid_t uid,
+                                  TracingSessionID src_tsid,
+                                  TracingSessionID dst_tsid,
                                   std::vector<std::unique_ptr<TraceBuffer>>,
                                   bool skip_filter,
                                   bool final_flush_outcome,
@@ -825,6 +765,22 @@ class TracingServiceImpl : public TracingService {
                            PendingCloneID clone_id,
                            const std::set<BufferID>& buf_ids,
                            bool final_flush_outcome);
+
+  void FreeBuffersFinalWriteHasFinished(TracingSession*);
+
+  // Will queue a task to notify the consumer about the state change.
+  void OnDataSourceInstanceStateChange(TracingSession*,
+                                       const ProducerEndpointImpl&,
+                                       const DataSourceInstance&);
+
+  void OnAllDataSourcesStarted(TracingSession*);
+
+  void NotifyCloneSnapshotTrigger(TracingSession*,
+                                  const std::string& trigger_name);
+
+  // Returns a pointer to an ObservableEvents object that the caller can fill
+  // and schedules a task to send the ObservableEvents to the consumer.
+  ObservableEvents* AddObservableEvents(TracingSession*);
 
   // Returns true if `*tracing_session` is waiting for a trigger that hasn't
   // happened.
@@ -865,7 +821,6 @@ class TracingServiceImpl : public TracingService {
   std::unique_ptr<SharedMemory::Factory> shm_factory_;
   ProducerID last_producer_id_ = 0;
   DataSourceInstanceID last_data_source_instance_id_ = 0;
-  TracingSessionID last_tracing_session_id_ = 0;
   FlushRequestID last_flush_request_id_ = 0;
   uid_t uid_ = 0;
 
@@ -878,7 +833,6 @@ class TracingServiceImpl : public TracingService {
   std::map<RelayClientID, RelayEndpointImpl*> relay_clients_;
   std::map<TracingSessionID, TracingSession> tracing_sessions_;
   std::map<BufferID, std::unique_ptr<TraceBuffer>> buffers_;
-  std::map<std::string, int64_t> session_to_last_trace_s_;
 
   // Contains timestamps of triggers.
   // The queue is sorted by timestamp and invocations older than
@@ -887,7 +841,6 @@ class TracingServiceImpl : public TracingService {
 
   bool smb_scraping_enabled_ = false;
   bool lockdown_mode_ = false;
-  uint32_t min_write_period_ms_ = 100;       // Overridable for testing.
   int64_t trigger_window_ns_ = kOneDayInNs;  // Overridable for testing.
 
   std::minstd_rand trigger_probability_rand_;
@@ -900,6 +853,8 @@ class TracingServiceImpl : public TracingService {
   // Stats.
   uint64_t chunks_discarded_ = 0;
   uint64_t patches_discarded_ = 0;
+
+  std::unique_ptr<ConsumerWorker> consumer_worker_;
 
   PERFETTO_THREAD_CHECKER(thread_checker_)
 

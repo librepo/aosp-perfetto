@@ -32,7 +32,6 @@
 
 #if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) && \
     !PERFETTO_BUILDFLAG(PERFETTO_OS_NACL)
-#include <sys/uio.h>
 #include <sys/utsname.h>
 #include <unistd.h>
 #endif
@@ -41,13 +40,6 @@
     PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
 #include "src/android_internal/lazy_library_loader.h"    // nogncheck
 #include "src/android_internal/tracing_service_proxy.h"  // nogncheck
-#endif
-
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
-    PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
-    PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
-#define PERFETTO_HAS_CHMOD
-#include <sys/stat.h>
 #endif
 
 #include <algorithm>
@@ -76,11 +68,10 @@
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "perfetto/protozero/static_buffer.h"
 #include "perfetto/tracing/core/data_source_descriptor.h"
-#include "perfetto/tracing/core/tracing_service_capabilities.h"
 #include "perfetto/tracing/core/tracing_service_state.h"
 #include "src/protozero/filtering/message_filter.h"
-#include "src/protozero/filtering/string_filter.h"
 #include "src/tracing/core/shared_memory_arbiter_impl.h"
+#include "src/tracing/service/consumer_worker.h"
 #include "src/tracing/service/packet_stream_validator.h"
 #include "src/tracing/service/trace_buffer.h"
 #include "src/tracing/service/utils.h"
@@ -105,46 +96,15 @@
 namespace perfetto {
 
 namespace {
-constexpr int kMaxBuffersPerConsumer = 128;
 constexpr uint32_t kDefaultSnapshotsIntervalMs = 10 * 1000;
-constexpr int kDefaultWriteIntoFilePeriodMs = 5000;
 constexpr int kMaxConcurrentTracingSessions = 15;
 constexpr int kMaxConcurrentTracingSessionsPerUid = 5;
 constexpr int kMaxConcurrentTracingSessionsForStatsdUid = 10;
-constexpr int64_t kMinSecondsBetweenTracesGuardrail = 5 * 60;
 
 constexpr uint32_t kMillisPerHour = 3600000;
 constexpr uint32_t kMillisPerDay = kMillisPerHour * 24;
-constexpr uint32_t kMaxTracingDurationMillis = 7 * 24 * kMillisPerHour;
 
-// These apply only if enable_extra_guardrails is true.
-constexpr uint32_t kGuardrailsMaxTracingBufferSizeKb = 128 * 1024;
-constexpr uint32_t kGuardrailsMaxTracingDurationMillis = 24 * kMillisPerHour;
-
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) || PERFETTO_BUILDFLAG(PERFETTO_OS_NACL)
-struct iovec {
-  void* iov_base;  // Address
-  size_t iov_len;  // Block size
-};
-
-// Simple implementation of writev. Note that this does not give the atomicity
-// guarantees of a real writev, but we don't depend on these (we aren't writing
-// to the same file from another thread).
-ssize_t writev(int fd, const struct iovec* iov, int iovcnt) {
-  ssize_t total_size = 0;
-  for (int i = 0; i < iovcnt; ++i) {
-    ssize_t current_size = base::WriteAll(fd, iov[i].iov_base, iov[i].iov_len);
-    if (current_size != static_cast<ssize_t>(iov[i].iov_len))
-      return -1;
-    total_size += current_size;
-  }
-  return total_size;
-}
-
-#define IOV_MAX 1024  // Linux compatible limit.
-
-#endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) ||
-        // PERFETTO_BUILDFLAG(PERFETTO_OS_NACL)
+using TraceFilter = protos::gen::TraceConfig::TraceFilter;
 
 // Partially encodes a CommitDataRequest in an int32 for the purposes of
 // metatracing. Note that it encodes only the bottom 10 bits of the producer id
@@ -234,37 +194,6 @@ bool NameMatchesFilter(const std::string& name,
   return filter_matches || filter_regex_matches;
 }
 
-// Used when TraceConfig.write_into_file == true and output_path is not empty.
-base::ScopedFile CreateTraceFile(const std::string& path, bool overwrite) {
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) && \
-    PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
-  // This is NOT trying to preserve any security property, SELinux does that.
-  // It just improves the actionability of the error when people try to save the
-  // trace in a location that is not SELinux-allowed (a generic "permission
-  // denied" vs "don't put it here, put it there").
-  // These are the only SELinux approved dir for trace files that are created
-  // directly by traced.
-  static const char* kTraceDirBasePath = "/data/misc/perfetto-traces/";
-  if (!base::StartsWith(path, kTraceDirBasePath)) {
-    PERFETTO_ELOG("Invalid output_path %s. On Android it must be within %s.",
-                  path.c_str(), kTraceDirBasePath);
-    return base::ScopedFile();
-  }
-#endif
-  // O_CREAT | O_EXCL will fail if the file exists already.
-  const int flags = O_RDWR | O_CREAT | (overwrite ? O_TRUNC : O_EXCL);
-  auto fd = base::OpenFile(path, flags, 0600);
-  if (fd) {
-#if defined(PERFETTO_HAS_CHMOD)
-    // Passing 0644 directly above won't work because of umask.
-    PERFETTO_CHECK(fchmod(*fd, 0644) == 0);
-#endif
-  } else {
-    PERFETTO_PLOG("Failed to create %s", path.c_str());
-  }
-  return fd;
-}
-
 // Appends `data` (which has `size` bytes), to `*packet`. Splits the data in
 // slices no larger than `max_slice_size`.
 void AppendOwnedSlicesToPacket(std::unique_ptr<uint8_t[]> data,
@@ -288,7 +217,6 @@ void AppendOwnedSlicesToPacket(std::unique_ptr<uint8_t[]> data,
   }
 }
 
-using TraceFilter = protos::gen::TraceConfig::TraceFilter;
 std::optional<protozero::StringFilter::Policy> ConvertPolicy(
     TraceFilter::StringFilterPolicy policy) {
   switch (policy) {
@@ -329,6 +257,7 @@ TracingServiceImpl::TracingServiceImpl(
       buffer_ids_(kMaxTraceBufferID),
       trigger_probability_rand_(
           static_cast<uint32_t>(base::GetWallTimeNs().count())),
+      consumer_worker_(std::make_unique<ConsumerWorker>(task_runner, this)),
       task_runnerw_(task_runner) {
   PERFETTO_DCHECK(task_runner);
 }
@@ -453,57 +382,16 @@ TracingServiceImpl::ProducerEndpointImpl* TracingServiceImpl::GetProducer(
 
 std::unique_ptr<TracingService::ConsumerEndpoint>
 TracingServiceImpl::ConnectConsumer(Consumer* consumer, uid_t uid) {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
   PERFETTO_DLOG("Consumer %p connected from UID %" PRIu64,
                 reinterpret_cast<void*>(consumer), static_cast<uint64_t>(uid));
-  std::unique_ptr<ConsumerEndpointImpl> endpoint(new ConsumerEndpointImpl(
-      this, task_runnerw_.task_runner(), consumer, uid));
-  // Consumer might go away before we're able to send the connect notification,
-  // if that is the case just bail out.
-  auto weak_ptr = endpoint->weak_ptr_factory_.GetWeakPtr();
-  task_runnerw_.task_runner()->PostTask([weak_ptr] {
-    if (weak_ptr)
-      weak_ptr->consumer_->OnConnect();
-  });
-  return std::unique_ptr<ConsumerEndpoint>(std::move(endpoint));
+  return consumer_worker_->ConnectConsumer(consumer, uid);
 }
 
-void TracingServiceImpl::DisconnectConsumer(ConsumerEndpointImpl* consumer) {
+void TracingServiceImpl::DisconnectConsumer(TracingSessionID tsid) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
-  PERFETTO_DLOG("Consumer %p disconnected", reinterpret_cast<void*>(consumer));
 
-  if (consumer->tracing_session_id_)
-    FreeBuffers(consumer->tracing_session_id_);  // Will also DisableTracing().
-
-  // At this point no more pointers to |consumer| should be around.
-  PERFETTO_DCHECK(!std::any_of(
-      tracing_sessions_.begin(), tracing_sessions_.end(),
-      [consumer](const std::pair<const TracingSessionID, TracingSession>& kv) {
-        return kv.second.consumer_maybe_null == consumer;
-      }));
-}
-
-bool TracingServiceImpl::DetachConsumer(ConsumerEndpointImpl* consumer,
-                                        const std::string& key) {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  PERFETTO_DLOG("Consumer %p detached", reinterpret_cast<void*>(consumer));
-
-  TracingSessionID tsid = consumer->tracing_session_id_;
-  TracingSession* tracing_session;
-  if (!tsid || !(tracing_session = GetTracingSession(tsid)))
-    return false;
-
-  if (GetDetachedSession(consumer->uid_, key)) {
-    PERFETTO_ELOG("Another session has been detached with the same key \"%s\"",
-                  key.c_str());
-    return false;
-  }
-
-  PERFETTO_DCHECK(tracing_session->consumer_maybe_null == consumer);
-  tracing_session->consumer_maybe_null = nullptr;
-  tracing_session->detach_key = key;
-  consumer->tracing_session_id_ = 0;
-  return true;
+  if (tsid)
+    FreeBuffers(tsid);  // Will also DisableTracing().
 }
 
 std::unique_ptr<TracingService::RelayEndpoint>
@@ -524,213 +412,30 @@ void TracingServiceImpl::DisconnectRelayClient(RelayClientID relay_client_id) {
   relay_clients_.erase(relay_client_id);
 }
 
-bool TracingServiceImpl::AttachConsumer(ConsumerEndpointImpl* consumer,
-                                        const std::string& key) {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  PERFETTO_DLOG("Consumer %p attaching to session %s",
-                reinterpret_cast<void*>(consumer), key.c_str());
-
-  if (consumer->tracing_session_id_) {
-    PERFETTO_ELOG(
-        "Cannot reattach consumer to session %s"
-        " while it already attached tracing session ID %" PRIu64,
-        key.c_str(), consumer->tracing_session_id_);
-    return false;
+void TracingServiceImpl::EnableTracing(const TraceConfig& cfg,
+                                       base::Uuid uuid,
+                                       TracingSessionID tsid,
+                                       uid_t uid,
+                                       uint32_t observable_events_mask) {
+  auto res =
+      EnableTracingInternal(cfg, uuid, tsid, uid, observable_events_mask);
+  if (!res.ok()) {
+    consumer_worker_->ErrorEnablingTracing(tsid, res.message());
   }
-
-  auto* tracing_session = GetDetachedSession(consumer->uid_, key);
-  if (!tracing_session) {
-    PERFETTO_ELOG(
-        "Failed to attach consumer, session '%s' not found for uid %d",
-        key.c_str(), static_cast<int>(consumer->uid_));
-    return false;
-  }
-
-  consumer->tracing_session_id_ = tracing_session->id;
-  tracing_session->consumer_maybe_null = consumer;
-  tracing_session->detach_key.clear();
-  return true;
 }
 
-base::Status TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
-                                               const TraceConfig& cfg,
-                                               base::ScopedFile fd) {
+base::Status TracingServiceImpl::EnableTracingInternal(
+    const TraceConfig& cfg,
+    base::Uuid uuid,
+    TracingSessionID tsid,
+    uid_t uid,
+    uint32_t observable_events_mask) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
 
-  // If the producer is specifying a UUID, respect that (at least for the first
-  // snapshot). Otherwise generate a new UUID.
-  base::Uuid uuid(cfg.trace_uuid_lsb(), cfg.trace_uuid_msb());
-  if (!uuid)
-    uuid = base::Uuidv4();
-
-  PERFETTO_DLOG("Enabling tracing for consumer %p, UUID: %s",
-                reinterpret_cast<void*>(consumer),
-                uuid.ToPrettyString().c_str());
-  MaybeLogUploadEvent(cfg, uuid, PerfettoStatsdAtom::kTracedEnableTracing);
   if (cfg.lockdown_mode() == TraceConfig::LOCKDOWN_SET)
     lockdown_mode_ = true;
   if (cfg.lockdown_mode() == TraceConfig::LOCKDOWN_CLEAR)
     lockdown_mode_ = false;
-
-  // Scope |tracing_session| to this block to prevent accidental use of a null
-  // pointer later in this function.
-  {
-    TracingSession* tracing_session =
-        GetTracingSession(consumer->tracing_session_id_);
-    if (tracing_session) {
-      MaybeLogUploadEvent(
-          cfg, uuid,
-          PerfettoStatsdAtom::kTracedEnableTracingExistingTraceSession);
-      return PERFETTO_SVC_ERR(
-          "A Consumer is trying to EnableTracing() but another tracing "
-          "session is already active (forgot a call to FreeBuffers() ?)");
-    }
-  }
-
-  const uint32_t max_duration_ms = cfg.enable_extra_guardrails()
-                                       ? kGuardrailsMaxTracingDurationMillis
-                                       : kMaxTracingDurationMillis;
-  if (cfg.duration_ms() > max_duration_ms) {
-    MaybeLogUploadEvent(cfg, uuid,
-                        PerfettoStatsdAtom::kTracedEnableTracingTooLongTrace);
-    return PERFETTO_SVC_ERR("Requested too long trace (%" PRIu32
-                            "ms  > %" PRIu32 " ms)",
-                            cfg.duration_ms(), max_duration_ms);
-  }
-
-  const bool has_trigger_config =
-      GetTriggerMode(cfg) != TraceConfig::TriggerConfig::UNSPECIFIED;
-  if (has_trigger_config &&
-      (cfg.trigger_config().trigger_timeout_ms() == 0 ||
-       cfg.trigger_config().trigger_timeout_ms() > max_duration_ms)) {
-    MaybeLogUploadEvent(
-        cfg, uuid,
-        PerfettoStatsdAtom::kTracedEnableTracingInvalidTriggerTimeout);
-    return PERFETTO_SVC_ERR(
-        "Traces with START_TRACING triggers must provide a positive "
-        "trigger_timeout_ms < 7 days (received %" PRIu32 "ms)",
-        cfg.trigger_config().trigger_timeout_ms());
-  }
-
-  // This check has been introduced in May 2023 after finding b/274931668.
-  if (static_cast<int>(cfg.trigger_config().trigger_mode()) >
-      TraceConfig::TriggerConfig::TriggerMode_MAX) {
-    MaybeLogUploadEvent(
-        cfg, uuid, PerfettoStatsdAtom::kTracedEnableTracingInvalidTriggerMode);
-    return PERFETTO_SVC_ERR(
-        "The trace config specified an invalid trigger_mode");
-  }
-
-  if (cfg.trigger_config().use_clone_snapshot_if_available() &&
-      cfg.trigger_config().trigger_mode() !=
-          TraceConfig::TriggerConfig::STOP_TRACING) {
-    MaybeLogUploadEvent(
-        cfg, uuid, PerfettoStatsdAtom::kTracedEnableTracingInvalidTriggerMode);
-    return PERFETTO_SVC_ERR(
-        "trigger_mode must be STOP_TRACING when "
-        "use_clone_snapshot_if_available=true");
-  }
-
-  if (has_trigger_config && cfg.duration_ms() != 0) {
-    MaybeLogUploadEvent(
-        cfg, uuid, PerfettoStatsdAtom::kTracedEnableTracingDurationWithTrigger);
-    return PERFETTO_SVC_ERR(
-        "duration_ms was set, this must not be set for traces with triggers.");
-  }
-
-  for (char c : cfg.bugreport_filename()) {
-    if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
-          (c >= '0' && c <= '9') || c == '-' || c == '_' || c == '.')) {
-      MaybeLogUploadEvent(
-          cfg, uuid, PerfettoStatsdAtom::kTracedEnableTracingInvalidBrFilename);
-      return PERFETTO_SVC_ERR(
-          "bugreport_filename contains invalid chars. Use [a-zA-Z0-9-_.]+");
-    }
-  }
-
-  if ((GetTriggerMode(cfg) == TraceConfig::TriggerConfig::STOP_TRACING ||
-       GetTriggerMode(cfg) == TraceConfig::TriggerConfig::CLONE_SNAPSHOT) &&
-      cfg.write_into_file()) {
-    // We don't support this usecase because there are subtle assumptions which
-    // break around TracingServiceEvents and windowed sorting (i.e. if we don't
-    // drain the events in ReadBuffersIntoFile because we are waiting for
-    // STOP_TRACING, we can end up queueing up a lot of TracingServiceEvents and
-    // emitting them wildy out of order breaking windowed sorting in trace
-    // processor).
-    MaybeLogUploadEvent(
-        cfg, uuid,
-        PerfettoStatsdAtom::kTracedEnableTracingStopTracingWriteIntoFile);
-    return PERFETTO_SVC_ERR(
-        "Specifying trigger mode STOP_TRACING/CLONE_SNAPSHOT and "
-        "write_into_file together is unsupported");
-  }
-
-  std::unordered_set<std::string> triggers;
-  for (const auto& trigger : cfg.trigger_config().triggers()) {
-    if (!triggers.insert(trigger.name()).second) {
-      MaybeLogUploadEvent(
-          cfg, uuid,
-          PerfettoStatsdAtom::kTracedEnableTracingDuplicateTriggerName);
-      return PERFETTO_SVC_ERR("Duplicate trigger name: %s",
-                              trigger.name().c_str());
-    }
-  }
-
-  if (cfg.enable_extra_guardrails()) {
-    if (cfg.deferred_start()) {
-      MaybeLogUploadEvent(
-          cfg, uuid,
-          PerfettoStatsdAtom::kTracedEnableTracingInvalidDeferredStart);
-      return PERFETTO_SVC_ERR(
-          "deferred_start=true is not supported in unsupervised traces");
-    }
-    uint64_t buf_size_sum = 0;
-    for (const auto& buf : cfg.buffers()) {
-      if (buf.size_kb() % 4 != 0) {
-        MaybeLogUploadEvent(
-            cfg, uuid,
-            PerfettoStatsdAtom::kTracedEnableTracingInvalidBufferSize);
-        return PERFETTO_SVC_ERR(
-            "buffers.size_kb must be a multiple of 4, got %" PRIu32,
-            buf.size_kb());
-      }
-      buf_size_sum += buf.size_kb();
-    }
-
-    uint32_t max_tracing_buffer_size_kb =
-        std::max(kGuardrailsMaxTracingBufferSizeKb,
-                 cfg.guardrail_overrides().max_tracing_buffer_size_kb());
-    if (buf_size_sum > max_tracing_buffer_size_kb) {
-      MaybeLogUploadEvent(
-          cfg, uuid,
-          PerfettoStatsdAtom::kTracedEnableTracingBufferSizeTooLarge);
-      return PERFETTO_SVC_ERR("Requested too large trace buffer (%" PRIu64
-                              "kB  > %" PRIu32 " kB)",
-                              buf_size_sum, max_tracing_buffer_size_kb);
-    }
-  }
-
-  if (cfg.buffers_size() > kMaxBuffersPerConsumer) {
-    MaybeLogUploadEvent(cfg, uuid,
-                        PerfettoStatsdAtom::kTracedEnableTracingTooManyBuffers);
-    return PERFETTO_SVC_ERR("Too many buffers configured (%d)",
-                            cfg.buffers_size());
-  }
-  // Check that the config specifies all buffers for its data sources. This
-  // is also checked in SetupDataSource, but it is simpler to return a proper
-  // error to the consumer from here (and there will be less state to undo).
-  for (const TraceConfig::DataSource& cfg_data_source : cfg.data_sources()) {
-    size_t num_buffers = static_cast<size_t>(cfg.buffers_size());
-    size_t target_buffer = cfg_data_source.config().target_buffer();
-    if (target_buffer >= num_buffers) {
-      MaybeLogUploadEvent(
-          cfg, uuid, PerfettoStatsdAtom::kTracedEnableTracingOobTargetBuffer);
-      return PERFETTO_SVC_ERR(
-          "Data source \"%s\" specified an out of bounds target_buffer (%zu >= "
-          "%zu)",
-          cfg_data_source.config().name().c_str(), target_buffer, num_buffers);
-    }
-  }
 
   if (!cfg.unique_session_name().empty()) {
     const std::string& name = cfg.unique_session_name();
@@ -801,44 +506,14 @@ base::Status TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
     }
   }
 
-  if (cfg.enable_extra_guardrails()) {
-    // unique_session_name can be empty
-    const std::string& name = cfg.unique_session_name();
-    int64_t now_s = base::GetBootTimeS().count();
-
-    // Remove any entries where the time limit has passed so this map doesn't
-    // grow indefinitely:
-    std::map<std::string, int64_t>& sessions = session_to_last_trace_s_;
-    for (auto it = sessions.cbegin(); it != sessions.cend();) {
-      if (now_s - it->second > kMinSecondsBetweenTracesGuardrail) {
-        it = sessions.erase(it);
-      } else {
-        ++it;
-      }
-    }
-
-    int64_t& previous_s = session_to_last_trace_s_[name];
-    if (previous_s == 0) {
-      previous_s = now_s;
-    } else {
-      MaybeLogUploadEvent(
-          cfg, uuid,
-          PerfettoStatsdAtom::kTracedEnableTracingSessionNameTooRecent);
-      return PERFETTO_SVC_ERR(
-          "A trace with unique session name \"%s\" began less than %" PRId64
-          "s ago (%" PRId64 "s)",
-          name.c_str(), kMinSecondsBetweenTracesGuardrail, now_s - previous_s);
-    }
-  }
-
-  const int sessions_for_uid = static_cast<int>(std::count_if(
-      tracing_sessions_.begin(), tracing_sessions_.end(),
-      [consumer](const decltype(tracing_sessions_)::value_type& s) {
-        return s.second.consumer_uid == consumer->uid_;
-      }));
+  const int sessions_for_uid = static_cast<int>(
+      std::count_if(tracing_sessions_.begin(), tracing_sessions_.end(),
+                    [uid](const decltype(tracing_sessions_)::value_type& s) {
+                      return s.second.consumer_uid == uid;
+                    }));
 
   int per_uid_limit = kMaxConcurrentTracingSessionsPerUid;
-  if (consumer->uid_ == 1066 /* AID_STATSD*/) {
+  if (uid == 1066 /* AID_STATSD*/) {
     per_uid_limit = kMaxConcurrentTracingSessionsForStatsdUid;
   }
   if (sessions_for_uid >= per_uid_limit) {
@@ -847,19 +522,7 @@ base::Status TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
         PerfettoStatsdAtom::kTracedEnableTracingTooManySessionsForUid);
     return PERFETTO_SVC_ERR(
         "Too many concurrent tracing sesions (%d) for uid %d limit is %d",
-        sessions_for_uid, static_cast<int>(consumer->uid_), per_uid_limit);
-  }
-
-  // TODO(primiano): This is a workaround to prevent that a producer gets stuck
-  // in a state where it stalls by design by having more TraceWriterImpl
-  // instances than free pages in the buffer. This is really a bug in
-  // trace_probes and the way it handles stalls in the shmem buffer.
-  if (tracing_sessions_.size() >= kMaxConcurrentTracingSessions) {
-    MaybeLogUploadEvent(
-        cfg, uuid,
-        PerfettoStatsdAtom::kTracedEnableTracingTooManyConcurrentSessions);
-    return PERFETTO_SVC_ERR("Too many concurrent tracing sesions (%zu)",
-                            tracing_sessions_.size());
+        sessions_for_uid, static_cast<int>(uid), per_uid_limit);
   }
 
   // If the trace config provides a filter bytecode, setup the filter now.
@@ -908,50 +571,28 @@ base::Status TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
     }
   }
 
-  const TracingSessionID tsid = ++last_tracing_session_id_;
+  // TODO(primiano): This is a workaround to prevent that a producer gets stuck
+  // in a state where it stalls by design by having more TraceWriterImpl
+  // instances than free pages in the buffer. This is really a bug in
+  // trace_probes and the way it handles stalls in the shmem buffer.
+  if (tracing_sessions_.size() >= kMaxConcurrentTracingSessions) {
+    MaybeLogUploadEvent(
+        cfg, uuid,
+        PerfettoStatsdAtom::kTracedEnableTracingTooManyConcurrentSessions);
+    return PERFETTO_SVC_ERR("Too many concurrent tracing sesions (%zu)",
+                            tracing_sessions_.size());
+  }
+
   TracingSession* tracing_session =
       &tracing_sessions_
            .emplace(std::piecewise_construct, std::forward_as_tuple(tsid),
-                    std::forward_as_tuple(tsid, consumer, cfg,
+                    std::forward_as_tuple(tsid, uid, cfg,
                                           task_runnerw_.task_runner()))
            .first->second;
 
   tracing_session->trace_uuid = uuid;
-
-  if (trace_filter)
-    tracing_session->trace_filter = std::move(trace_filter);
-
-  if (cfg.write_into_file()) {
-    if (!fd ^ !cfg.output_path().empty()) {
-      MaybeLogUploadEvent(
-          tracing_session->config, uuid,
-          PerfettoStatsdAtom::kTracedEnableTracingInvalidFdOutputFile);
-      tracing_sessions_.erase(tsid);
-      return PERFETTO_SVC_ERR(
-          "When write_into_file==true either a FD needs to be passed or "
-          "output_path must be populated (but not both)");
-    }
-    if (!cfg.output_path().empty()) {
-      fd = CreateTraceFile(cfg.output_path(), /*overwrite=*/false);
-      if (!fd) {
-        MaybeLogUploadEvent(
-            tracing_session->config, uuid,
-            PerfettoStatsdAtom::kTracedEnableTracingFailedToCreateFile);
-        tracing_sessions_.erase(tsid);
-        return PERFETTO_SVC_ERR("Failed to create the trace file %s",
-                                cfg.output_path().c_str());
-      }
-    }
-    tracing_session->write_into_file = std::move(fd);
-    uint32_t write_period_ms = cfg.file_write_period_ms();
-    if (write_period_ms == 0)
-      write_period_ms = kDefaultWriteIntoFilePeriodMs;
-    if (write_period_ms < min_write_period_ms_)
-      write_period_ms = min_write_period_ms_;
-    tracing_session->write_period_ms = write_period_ms;
-    tracing_session->max_file_size_bytes = cfg.max_file_size_bytes();
-    tracing_session->bytes_written_into_file = 0;
-  }
+  tracing_session->observable_events_mask = observable_events_mask;
+  tracing_session->trace_filter = std::move(trace_filter);
 
   if (cfg.compression_type() == TraceConfig::COMPRESSION_TYPE_DEFLATE) {
     if (init_opts_.compressor_fn) {
@@ -1031,8 +672,6 @@ base::Status TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
 
   UpdateMemoryGuardrail();
 
-  consumer->tracing_session_id_ = tsid;
-
   // Setup the data sources on the producers without starting them.
   for (const TraceConfig::DataSource& cfg_data_source : cfg.data_sources()) {
     // Scan all the registered data sources with a matching name.
@@ -1052,6 +691,8 @@ base::Status TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
   }
 
   bool has_start_trigger = false;
+  const bool has_trigger_config =
+      GetTriggerMode(cfg) != TraceConfig::TriggerConfig::UNSPECIFIED;
   switch (GetTriggerMode(cfg)) {
     case TraceConfig::TriggerConfig::UNSPECIFIED:
       // no triggers are specified so this isn't a trace that is using triggers.
@@ -1083,32 +724,36 @@ base::Status TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
 
   tracing_session->state = TracingSession::CONFIGURED;
   PERFETTO_LOG(
-      "Configured tracing session %" PRIu64
-      ", #sources:%zu, duration:%d ms%s, #buffers:%d, total "
-      "buffer size:%zu KB, total sessions:%zu, uid:%d session name: \"%s\"",
+      "Configured tracing session %" PRIu64 ", #sources:%zu, duration:%" PRIu32
+      " ms%s, #buffers:%d, total "
+      "buffer size:%zu KB, total sessions:%zu, uid:%u session name: \"%s\"",
       tsid, cfg.data_sources().size(), tracing_session->config.duration_ms(),
       tracing_session->config.prefer_suspend_clock_for_duration()
           ? " (suspend_clock)"
           : "",
       cfg.buffers_size(), total_buf_size_kb, tracing_sessions_.size(),
-      static_cast<unsigned int>(consumer->uid_),
-      cfg.unique_session_name().c_str());
+      static_cast<unsigned int>(uid), cfg.unique_session_name().c_str());
 
   // Start the data sources, unless this is a case of early setup + fast
   // triggering, either through TraceConfig.deferred_start or
   // TraceConfig.trigger_config(). If both are specified which ever one occurs
   // first will initiate the trace.
-  if (!cfg.deferred_start() && !has_start_trigger)
-    return StartTracing(tsid);
-
+  if (!cfg.deferred_start() && !has_start_trigger) {
+    base::Status res = StartTracingInternal(tsid);
+    if (!res.ok()) {
+      // XXX returning an error here causes ConsumerWorker to delete the tracing
+      // session, while here we're not deleting the session. This is unlikely to
+      // fail, but still...
+      return res;
+    }
+  }
   return base::OkStatus();
 }
 
-void TracingServiceImpl::ChangeTraceConfig(ConsumerEndpointImpl* consumer,
+void TracingServiceImpl::ChangeTraceConfig(TracingSessionID tsid,
                                            const TraceConfig& updated_cfg) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
-  TracingSession* tracing_session =
-      GetTracingSession(consumer->tracing_session_id_);
+  TracingSession* tracing_session = GetTracingSession(tsid);
   PERFETTO_DCHECK(tracing_session);
 
   if ((tracing_session->state != TracingSession::STARTED) &&
@@ -1220,7 +865,11 @@ void TracingServiceImpl::ChangeTraceConfig(ConsumerEndpointImpl* consumer,
   }
 }
 
-base::Status TracingServiceImpl::StartTracing(TracingSessionID tsid) {
+void TracingServiceImpl::StartTracing(TracingSessionID tsid) {
+  StartTracingInternal(tsid);
+}
+
+base::Status TracingServiceImpl::StartTracingInternal(TracingSessionID tsid) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
 
   TracingSession* tracing_session = GetTracingSession(tsid);
@@ -1299,9 +948,7 @@ base::Status TracingServiceImpl::StartTracing(TracingSessionID tsid) {
 
   // Start the periodic drain tasks if we should to save the trace into a file.
   if (tracing_session->config.write_into_file()) {
-    task_runnerw_.PostDelayedTask(
-        [this, tsid] { ReadBuffersIntoFile(tsid); },
-        tracing_session->delay_to_next_write_period_ms());
+    consumer_worker_->StartReadBufferIntoFile(tsid);
   }
 
   // Start the periodic flush tasks if the config specified a flush period.
@@ -1353,10 +1000,7 @@ void TracingServiceImpl::StartDataSourceInstance(
   } else {
     instance->state = DataSourceInstance::STARTED;
   }
-  if (tracing_session->consumer_maybe_null) {
-    tracing_session->consumer_maybe_null->OnDataSourceInstanceStateChange(
-        *producer, *instance);
-  }
+  OnDataSourceInstanceStateChange(tracing_session, *producer, *instance);
   producer->StartDataSource(instance->instance_id, instance->config);
 
   // If all data sources are started, notify the consumer.
@@ -1364,12 +1008,16 @@ void TracingServiceImpl::StartDataSourceInstance(
     MaybeNotifyAllDataSourcesStarted(tracing_session);
 }
 
+void TracingServiceImpl::DisableTracing(TracingSessionID tsid) {
+  DisableTracingInternal(tsid);
+}
+
 // DisableTracing just stops the data sources but doesn't free up any buffer.
 // This is to allow the consumer to freeze the buffers (by stopping the trace)
 // and then drain the buffers. The actual teardown of the TracingSession happens
 // in FreeBuffers().
-void TracingServiceImpl::DisableTracing(TracingSessionID tsid,
-                                        bool disable_immediately) {
+void TracingServiceImpl::DisableTracingInternal(TracingSessionID tsid,
+                                                bool disable_immediately) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   TracingSession* tracing_session = GetTracingSession(tsid);
   if (!tracing_session) {
@@ -1475,10 +1123,7 @@ void TracingServiceImpl::NotifyDataSourceStarted(
 
     ProducerEndpointImpl* producer = GetProducer(producer_id);
     PERFETTO_DCHECK(producer);
-    if (tracing_session.consumer_maybe_null) {
-      tracing_session.consumer_maybe_null->OnDataSourceInstanceStateChange(
-          *producer, *instance);
-    }
+    OnDataSourceInstanceStateChange(&tracing_session, *producer, *instance);
 
     // If all data sources are started, notify the consumer.
     MaybeNotifyAllDataSourcesStarted(&tracing_session);
@@ -1487,9 +1132,6 @@ void TracingServiceImpl::NotifyDataSourceStarted(
 
 void TracingServiceImpl::MaybeNotifyAllDataSourcesStarted(
     TracingSession* tracing_session) {
-  if (!tracing_session->consumer_maybe_null)
-    return;
-
   if (!tracing_session->AllDataSourceInstancesStarted())
     return;
 
@@ -1512,7 +1154,7 @@ void TracingServiceImpl::MaybeNotifyAllDataSourcesStarted(
       true /* snapshot_clocks */);
 
   tracing_session->did_notify_all_data_source_started = true;
-  tracing_session->consumer_maybe_null->OnAllDataSourcesStarted();
+  OnAllDataSourcesStarted(tracing_session);
 }
 
 void TracingServiceImpl::NotifyDataSourceStopped(
@@ -1537,10 +1179,7 @@ void TracingServiceImpl::NotifyDataSourceStopped(
 
     ProducerEndpointImpl* producer = GetProducer(producer_id);
     PERFETTO_DCHECK(producer);
-    if (tracing_session.consumer_maybe_null) {
-      tracing_session.consumer_maybe_null->OnDataSourceInstanceStateChange(
-          *producer, *instance);
-    }
+    OnDataSourceInstanceStateChange(&tracing_session, *producer, *instance);
 
     if (!tracing_session.AllDataSourceInstancesStopped())
       continue;
@@ -1653,7 +1292,7 @@ void TracingServiceImpl::ActivateTriggers(
           // value, this ensures that the trace will end after this amount
           // of time has passed.
           tracing_session.config.set_duration_ms(iter->stop_delay_ms());
-          StartTracing(tsid);
+          StartTracingInternal(tsid);
           break;
         case TraceConfig::TriggerConfig::STOP_TRACING:
           // Only stop the trace once to avoid confusing log messages. I.E.
@@ -1691,10 +1330,9 @@ void TracingServiceImpl::ActivateTriggers(
           task_runnerw_.PostDelayedTask(
               [this, tsid, trigger_name = iter->name()] {
                 auto* tsess = GetTracingSession(tsid);
-                if (!tsess || !tsess->consumer_maybe_null)
+                if (!tsess)
                   return;
-                tsess->consumer_maybe_null->NotifyCloneSnapshotTrigger(
-                    trigger_name);
+                NotifyCloneSnapshotTrigger(tsess, trigger_name);
               },
               iter->stop_delay_ms());
           break;
@@ -1748,10 +1386,7 @@ void TracingServiceImpl::DisableTracingNotifyConsumerAndFlushFile(
     inst_kv.second.state = DataSourceInstance::STOPPED;
     ProducerEndpointImpl* producer = GetProducer(inst_kv.first);
     PERFETTO_DCHECK(producer);
-    if (tracing_session->consumer_maybe_null) {
-      tracing_session->consumer_maybe_null->OnDataSourceInstanceStateChange(
-          *producer, inst_kv.second);
-    }
+    OnDataSourceInstanceStateChange(tracing_session, *producer, inst_kv.second);
   }
   tracing_session->state = TracingSession::DISABLED;
 
@@ -1764,22 +1399,38 @@ void TracingServiceImpl::DisableTracingNotifyConsumerAndFlushFile(
       protos::pbzero::TracingServiceEvent::kTracingDisabledFieldNumber,
       true /* snapshot_clocks */);
 
-  if (tracing_session->write_into_file) {
-    tracing_session->write_period_ms = 0;
-    ReadBuffersIntoFile(tracing_session->id);
-  }
-
   MaybeLogUploadEvent(tracing_session->config, tracing_session->trace_uuid,
                       PerfettoStatsdAtom::kTracedNotifyTracingDisabled);
 
-  if (tracing_session->consumer_maybe_null)
-    tracing_session->consumer_maybe_null->NotifyOnTracingDisabled("");
+  consumer_worker_->FinalWrite(tracing_session->id);
+}
+
+void TracingServiceImpl::FinalWriteDone(TracingSessionID tsid) {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  TracingSession* tracing_session = GetTracingSession(tsid);
+  if (!tracing_session) {
+    return;
+  }
+  if (!tracing_session->notified_tracing_disabled) {
+    consumer_worker_->NotifyOnTracingDisabled(tracing_session->id, "");
+    tracing_session->notified_tracing_disabled = true;
+  }
+  if (tracing_session->should_free_when_write_finished) {
+    FreeBuffersFinalWriteHasFinished(tracing_session);
+  }
 }
 
 void TracingServiceImpl::Flush(TracingSessionID tsid,
                                uint32_t timeout_ms,
                                ConsumerEndpoint::FlushCallback callback,
                                FlushFlags flush_flags) {
+  FlushInternal(tsid, timeout_ms, callback, flush_flags);
+}
+
+void TracingServiceImpl::FlushInternal(TracingSessionID tsid,
+                                       uint32_t timeout_ms,
+                                       ConsumerEndpoint::FlushCallback callback,
+                                       FlushFlags flush_flags) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   TracingSession* tracing_session = GetTracingSession(tsid);
   if (!tracing_session) {
@@ -2037,7 +1688,7 @@ void TracingServiceImpl::ScrapeSharedMemoryBuffers(
 void TracingServiceImpl::FlushAndDisableTracing(TracingSessionID tsid) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   PERFETTO_DLOG("Triggering final flush for %" PRIu64, tsid);
-  Flush(
+  FlushInternal(
       tsid, 0,
       [this, tsid](bool success) {
         // This was a DLOG up to Jun 2021 (v16, Android S).
@@ -2050,17 +1701,7 @@ void TracingServiceImpl::FlushAndDisableTracing(TracingSessionID tsid) {
         session->final_flush_outcome = success
                                            ? TraceStats::FINAL_FLUSH_SUCCEEDED
                                            : TraceStats::FINAL_FLUSH_FAILED;
-        if (session->consumer_maybe_null) {
-          // If the consumer is still attached, just disable the session but
-          // give it a chance to read the contents.
-          DisableTracing(tsid);
-        } else {
-          // If the consumer detached, destroy the session. If the consumer did
-          // start the session in long-tracing mode, the service will have saved
-          // the contents to the passed file. If not, the contents will be
-          // destroyed.
-          FreeBuffers(tsid);
-        }
+        DisableTracingInternal(tsid);
       },
       FlushFlags(FlushFlags::Initiator::kTraced,
                  FlushFlags::Reason::kTraceStop));
@@ -2083,7 +1724,7 @@ void TracingServiceImpl::PeriodicFlushTask(TracingSessionID tsid,
     return;
 
   PERFETTO_DLOG("Triggering periodic flush for trace session %" PRIu64, tsid);
-  Flush(
+  FlushInternal(
       tsid, 0,
       [](bool success) {
         if (!success)
@@ -2139,28 +1780,20 @@ void TracingServiceImpl::PeriodicClearIncrementalStateTask(
   }
 }
 
-bool TracingServiceImpl::ReadBuffersIntoConsumer(
-    TracingSessionID tsid,
-    ConsumerEndpointImpl* consumer) {
-  PERFETTO_DCHECK(consumer);
+void TracingServiceImpl::ReadBuffersIntoConsumer(TracingSessionID tsid) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   TracingSession* tracing_session = GetTracingSession(tsid);
   if (!tracing_session) {
     PERFETTO_DLOG(
         "Cannot ReadBuffersIntoConsumer(): no tracing session is active");
-    return false;
+    consumer_worker_->OnReadBuffersIntoConsumer(tsid, false, {}, false);
+    return;
   }
 
-  if (tracing_session->write_into_file) {
-    // If the consumer enabled tracing and asked to save the contents into the
-    // passed file makes little sense to also try to read the buffers over IPC,
-    // as that would just steal data from the periodic draining task.
-    PERFETTO_ELOG("Consumer trying to read from write_into_file session.");
-    return false;
+  if (IsWaitingForTrigger(tracing_session)) {
+    consumer_worker_->OnReadBuffersIntoConsumer(tsid, false, {}, false);
+    return;
   }
-
-  if (IsWaitingForTrigger(tracing_session))
-    return false;
 
   // This is a rough threshold to determine how much to read from the buffer in
   // each task. This is to avoid executing a single huge sending task for too
@@ -2178,68 +1811,8 @@ bool TracingServiceImpl::ReadBuffersIntoConsumer(
   std::vector<TracePacket> packets =
       ReadBuffers(tracing_session, kApproxBytesPerTask, &has_more);
 
-  if (has_more) {
-    auto weak_consumer = consumer->weak_ptr_factory_.GetWeakPtr();
-    task_runnerw_.PostTask([this, weak_consumer, tsid] {
-      if (!weak_consumer)
-        return;
-      ReadBuffersIntoConsumer(tsid, weak_consumer.get());
-    });
-  }
-
-  // Keep this as tail call, just in case the consumer re-enters.
-  consumer->consumer_->OnTraceData(std::move(packets), has_more);
-  return true;
-}
-
-bool TracingServiceImpl::ReadBuffersIntoFile(TracingSessionID tsid) {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  TracingSession* tracing_session = GetTracingSession(tsid);
-  if (!tracing_session) {
-    // This will be hit systematically from the PostDelayedTask. Avoid logging,
-    // it would be just spam.
-    return false;
-  }
-
-  // This can happen if the file is closed by a previous task because it reaches
-  // |max_file_size_bytes|.
-  if (!tracing_session->write_into_file)
-    return false;
-
-  if (IsWaitingForTrigger(tracing_session))
-    return false;
-
-  // ReadBuffers() can allocate memory internally, for filtering. By limiting
-  // the data that ReadBuffers() reads to kWriteIntoChunksSize per iteration,
-  // we limit the amount of memory used on each iteration.
-  //
-  // It would be tempting to split this into multiple tasks like in
-  // ReadBuffersIntoConsumer, but that's not currently possible.
-  // ReadBuffersIntoFile has to read the whole available data before returning,
-  // to support the disable_immediately=true code paths.
-  bool has_more = true;
-  bool stop_writing_into_file = false;
-  do {
-    std::vector<TracePacket> packets =
-        ReadBuffers(tracing_session, kWriteIntoFileChunkSize, &has_more);
-
-    stop_writing_into_file = WriteIntoFile(tracing_session, std::move(packets));
-  } while (has_more && !stop_writing_into_file);
-
-  if (stop_writing_into_file || tracing_session->write_period_ms == 0) {
-    // Ensure all data was written to the file before we close it.
-    base::FlushFile(tracing_session->write_into_file.get());
-    tracing_session->write_into_file.reset();
-    tracing_session->write_period_ms = 0;
-    if (tracing_session->state == TracingSession::STARTED)
-      DisableTracing(tsid);
-    return true;
-  }
-
-  task_runnerw_.PostDelayedTask(
-      [this, tsid] { ReadBuffersIntoFile(tsid); },
-      tracing_session->delay_to_next_write_period_ms());
-  return true;
+  consumer_worker_->OnReadBuffersIntoConsumer(tsid, true, std::move(packets),
+                                              has_more);
 }
 
 bool TracingServiceImpl::IsWaitingForTrigger(TracingSession* tracing_session) {
@@ -2275,6 +1848,24 @@ bool TracingServiceImpl::IsWaitingForTrigger(TracingSession* tracing_session) {
   }
 
   return false;
+}
+
+void TracingServiceImpl::StartReadBuffers(TracingSessionID tsid,
+                                          size_t threshold) {
+  TracingSession* tracing_session = GetTracingSession(tsid);
+  if (!tracing_session) {
+    // This will be hit systematically from the PostDelayedTask. Avoid logging,
+    // it would be just spam.
+    consumer_worker_->DoneReadBuffer(tsid, false, {}, false);
+    return;
+  }
+
+  bool has_more = true;
+
+  std::vector<TracePacket> packets =
+      ReadBuffers(tracing_session, threshold, &has_more);
+
+  consumer_worker_->DoneReadBuffer(tsid, true, std::move(packets), has_more);
 }
 
 std::vector<TracePacket> TracingServiceImpl::ReadBuffers(
@@ -2450,6 +2041,16 @@ std::vector<TracePacket> TracingServiceImpl::ReadBuffers(
   return packets;
 }
 
+void TracingServiceImpl::FileFull(TracingSessionID tsid) {
+  TracingSession* tracing_session = GetTracingSession(tsid);
+  if (!tracing_session) {
+    return;
+  }
+  if (tracing_session->state == TracingSession::STARTED) {
+    DisableTracingInternal(tsid);
+  }
+}
+
 void TracingServiceImpl::MaybeFilterPackets(TracingSession* tracing_session,
                                             std::vector<TracePacket>* packets) {
   // If the tracing session specified a filter, run all packets through the
@@ -2521,78 +2122,11 @@ void TracingServiceImpl::MaybeCompressPackets(
   init_opts_.compressor_fn(packets);
 }
 
-bool TracingServiceImpl::WriteIntoFile(TracingSession* tracing_session,
-                                       std::vector<TracePacket> packets) {
-  if (!tracing_session->write_into_file) {
-    return false;
-  }
-  const uint64_t max_size = tracing_session->max_file_size_bytes
-                                ? tracing_session->max_file_size_bytes
-                                : std::numeric_limits<size_t>::max();
-
-  size_t total_slices = 0;
-  for (const TracePacket& packet : packets) {
-    total_slices += packet.slices().size();
-  }
-  // When writing into a file, the file should look like a root trace.proto
-  // message. Each packet should be prepended with a proto preamble stating
-  // its field id (within trace.proto) and size. Hence the addition below.
-  const size_t max_iovecs = total_slices + packets.size();
-
-  size_t num_iovecs = 0;
-  bool stop_writing_into_file = false;
-  std::unique_ptr<struct iovec[]> iovecs(new struct iovec[max_iovecs]);
-  size_t num_iovecs_at_last_packet = 0;
-  uint64_t bytes_about_to_be_written = 0;
-  for (TracePacket& packet : packets) {
-    std::tie(iovecs[num_iovecs].iov_base, iovecs[num_iovecs].iov_len) =
-        packet.GetProtoPreamble();
-    bytes_about_to_be_written += iovecs[num_iovecs].iov_len;
-    num_iovecs++;
-    for (const Slice& slice : packet.slices()) {
-      // writev() doesn't change the passed pointer. However, struct iovec
-      // take a non-const ptr because it's the same struct used by readv().
-      // Hence the const_cast here.
-      char* start = static_cast<char*>(const_cast<void*>(slice.start));
-      bytes_about_to_be_written += slice.size;
-      iovecs[num_iovecs++] = {start, slice.size};
-    }
-
-    if (tracing_session->bytes_written_into_file + bytes_about_to_be_written >=
-        max_size) {
-      stop_writing_into_file = true;
-      num_iovecs = num_iovecs_at_last_packet;
-      break;
-    }
-
-    num_iovecs_at_last_packet = num_iovecs;
-  }
-  PERFETTO_DCHECK(num_iovecs <= max_iovecs);
-  int fd = *tracing_session->write_into_file;
-
-  uint64_t total_wr_size = 0;
-
-  // writev() can take at most IOV_MAX entries per call. Batch them.
-  constexpr size_t kIOVMax = IOV_MAX;
-  for (size_t i = 0; i < num_iovecs; i += kIOVMax) {
-    int iov_batch_size = static_cast<int>(std::min(num_iovecs - i, kIOVMax));
-    ssize_t wr_size = PERFETTO_EINTR(writev(fd, &iovecs[i], iov_batch_size));
-    if (wr_size <= 0) {
-      PERFETTO_PLOG("writev() failed");
-      stop_writing_into_file = true;
-      break;
-    }
-    total_wr_size += static_cast<size_t>(wr_size);
-  }
-
-  tracing_session->bytes_written_into_file += total_wr_size;
-
-  PERFETTO_DLOG("Draining into file, written: %" PRIu64 " KB, stop: %d",
-                (total_wr_size + 1023) / 1024, stop_writing_into_file);
-  return stop_writing_into_file;
+void TracingServiceImpl::FreeBuffers(TracingSessionID tsid) {
+  FreeBuffersInternal(tsid);
 }
 
-void TracingServiceImpl::FreeBuffers(TracingSessionID tsid) {
+void TracingServiceImpl::FreeBuffersInternal(TracingSessionID tsid) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   PERFETTO_DLOG("Freeing buffers for session %" PRIu64, tsid);
   TracingSession* tracing_session = GetTracingSession(tsid);
@@ -2600,8 +2134,13 @@ void TracingServiceImpl::FreeBuffers(TracingSessionID tsid) {
     PERFETTO_DLOG("FreeBuffers() failed, invalid session ID %" PRIu64, tsid);
     return;  // TODO(primiano): signal failure?
   }
-  DisableTracing(tsid, /*disable_immediately=*/true);
+  DisableTracingInternal(tsid, /*disable_immediately=*/true);
+  tracing_session->should_free_when_write_finished = true;
+  consumer_worker_->TellMeFreeBuffers(tracing_session->id);
+}
 
+void TracingServiceImpl::FreeBuffersFinalWriteHasFinished(
+    TracingSession* tracing_session) {
   PERFETTO_DCHECK(tracing_session->AllDataSourceInstancesStopped());
   tracing_session->data_source_instances.clear();
 
@@ -2622,20 +2161,15 @@ void TracingServiceImpl::FreeBuffers(TracingSessionID tsid) {
       (tracing_session->config.write_into_file() &&
        tracing_session->config.file_write_period_ms() < kMillisPerDay);
   auto pending_clones = std::move(tracing_session->pending_clones);
+  auto tsid = tracing_session->id;
   tracing_sessions_.erase(tsid);
   tracing_session = nullptr;
   UpdateMemoryGuardrail();
 
   for (const auto& id_to_clone_op : pending_clones) {
     const PendingClone& clone_op = id_to_clone_op.second;
-    if (clone_op.weak_consumer) {
-      task_runner_->PostTask([weak_consumer = clone_op.weak_consumer] {
-        if (weak_consumer) {
-          weak_consumer->consumer_->OnSessionCloned(
-              {false, "Original session ended", {}});
-        }
-      });
-    }
+    consumer_worker_->CloneDone(clone_op.dst_tsid,
+                                {false, "Original session ended", {}});
   }
 
   PERFETTO_LOG("Tracing session %" PRIu64 " ended, total sessions:%zu", tsid,
@@ -2651,6 +2185,47 @@ void TracingServiceImpl::FreeBuffers(TracingSessionID tsid) {
   base::ignore_result(notify_traceur);
   base::ignore_result(is_long_trace);
 #endif
+}
+
+void TracingServiceImpl::AttachTracingSession(TracingSessionID tsid) {
+  TracingSession* session = GetTracingSession(tsid);
+  if (!session) {
+    consumer_worker_->OnAttach(tsid, false, {});
+  } else {
+    consumer_worker_->OnAttach(tsid, true, session->config);
+  }
+}
+
+void TracingServiceImpl::SetObservableEventsMask(TracingSessionID tsid,
+                                                 uint32_t events_mask) {
+  TracingSession* session = GetTracingSession(tsid);
+  if (session) {
+    session->observable_events_mask = events_mask;
+  }
+}
+
+void TracingServiceImpl::ObserveEvents(TracingSessionID tsid) {
+  TracingSession* session = GetTracingSession(tsid);
+  if (!session) {
+    return;
+  }
+
+  if (session->observable_events_mask &
+      ObservableEvents::TYPE_DATA_SOURCES_INSTANCES) {
+    // Issue initial states.
+    for (const auto& kv : session->data_source_instances) {
+      ProducerEndpointImpl* producer = GetProducer(kv.first);
+      PERFETTO_DCHECK(producer);
+      OnDataSourceInstanceStateChange(session, *producer, kv.second);
+    }
+  }
+
+  // If the ObserveEvents() call happens after data sources have acked already
+  // notify immediately.
+  if (session->observable_events_mask &
+      ObservableEvents::TYPE_ALL_DATA_SOURCES_STARTED) {
+    MaybeNotifyAllDataSourcesStarted(session);
+  }
 }
 
 void TracingServiceImpl::RegisterDataSource(ProducerID producer_id,
@@ -2757,10 +2332,7 @@ void TracingServiceImpl::StopDataSourceInstance(ProducerEndpointImpl* producer,
   } else {
     instance->state = DataSourceInstance::STOPPED;
   }
-  if (tracing_session->consumer_maybe_null) {
-    tracing_session->consumer_maybe_null->OnDataSourceInstanceStateChange(
-        *producer, *instance);
-  }
+  OnDataSourceInstanceStateChange(tracing_session, *producer, *instance);
   producer->StopDataSource(ds_inst_id);
 }
 
@@ -2903,10 +2475,7 @@ TracingServiceImpl::DataSourceInstance* TracingServiceImpl::SetupDataSource(
   DataSourceInstance* ds_instance = &insert_iter->second;
 
   // New data source instance starts out in CONFIGURED state.
-  if (tracing_session->consumer_maybe_null) {
-    tracing_session->consumer_maybe_null->OnDataSourceInstanceStateChange(
-        *producer, *ds_instance);
-  }
+  OnDataSourceInstanceStateChange(tracing_session, *producer, *ds_instance);
 
   DataSourceConfig& ds_config = ds_instance->config;
   ds_config.set_trace_duration_ms(tracing_session->config.duration_ms());
@@ -3108,20 +2677,6 @@ void TracingServiceImpl::ApplyChunkPatches(
   }
 }
 
-TracingServiceImpl::TracingSession* TracingServiceImpl::GetDetachedSession(
-    uid_t uid,
-    const std::string& key) {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  for (auto& kv : tracing_sessions_) {
-    TracingSession* session = &kv.second;
-    if (session->consumer_uid == uid && session->detach_key == key) {
-      PERFETTO_DCHECK(session->consumer_maybe_null == nullptr);
-      return session;
-    }
-  }
-  return nullptr;
-}
-
 TracingServiceImpl::TracingSession* TracingServiceImpl::GetTracingSession(
     TracingSessionID tsid) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
@@ -3185,7 +2740,7 @@ void TracingServiceImpl::OnStartTriggersTimeout(TracingSessionID tsid) {
     // their normal path and check the buffers through ReadBuffers() and
     // the code won't hang because the tracing session will still be
     // alive just disabled.
-    DisableTracing(tsid);
+    DisableTracingInternal(tsid);
   }
 }
 
@@ -3404,6 +2959,17 @@ void TracingServiceImpl::EmitStats(TracingSession* tracing_session,
   packet->set_trusted_packet_sequence_id(kServicePacketSequenceID);
   GetTraceStats(tracing_session).Serialize(packet->set_trace_stats());
   SerializeAndAppendPacket(packets, packet.SerializeAsArray());
+}
+
+void TracingServiceImpl::GetStats(TracingSessionID tsid) {
+  task_runnerw_.PostTask([this, tsid] {
+    TracingSession* session = GetTracingSession(tsid);
+    if (session) {
+      consumer_worker_->OnTraceStats(tsid, true, GetTraceStats(session));
+    } else {
+      consumer_worker_->OnTraceStats(tsid, false, {});
+    }
+  });
 }
 
 TraceStats TracingServiceImpl::GetTraceStats(TracingSession* tracing_session) {
@@ -3686,15 +3252,15 @@ size_t TracingServiceImpl::PurgeExpiredAndCountTriggerInWindow(
   return trigger_count;
 }
 
-base::Status TracingServiceImpl::FlushAndCloneSession(
-    ConsumerEndpointImpl* consumer,
-    TracingSessionID tsid,
-    bool skip_trace_filter,
-    bool for_bugreport) {
+void TracingServiceImpl::FlushAndCloneSession(uid_t uid,
+                                              TracingSessionID src_tsid,
+                                              TracingSessionID dst_tsid,
+                                              bool skip_trace_filter,
+                                              bool for_bugreport) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   auto clone_target = FlushFlags::CloneTarget::kUnknown;
 
-  if (tsid == kBugreportSessionId) {
+  if (src_tsid == kBugreportSessionId) {
     // This branch is only here to support the legacy protocol where we could
     // clone only a single session using the magic ID kBugreportSessionId.
     // The newer perfetto --clone-all-for-bugreport first queries the existing
@@ -3703,10 +3269,12 @@ base::Status TracingServiceImpl::FlushAndCloneSession(
     PERFETTO_LOG("Looking for sessions for bugreport");
     TracingSession* session = FindTracingSessionWithMaxBugreportScore();
     if (!session) {
-      return base::ErrStatus(
-          "No tracing sessions eligible for bugreport found");
+      consumer_worker_->CloneDone(
+          dst_tsid,
+          {false, "No tracing sessions eligible for bugreport found", {}});
+      return;
     }
-    tsid = session->id;
+    src_tsid = session->id;
     clone_target = FlushFlags::CloneTarget::kBugreport;
     skip_trace_filter = true;
     for_bugreport = true;
@@ -3714,16 +3282,21 @@ base::Status TracingServiceImpl::FlushAndCloneSession(
     clone_target = FlushFlags::CloneTarget::kBugreport;
   }
 
-  TracingSession* session = GetTracingSession(tsid);
+  TracingSession* session = GetTracingSession(src_tsid);
   if (!session) {
-    return base::ErrStatus("Tracing session not found");
+    consumer_worker_->CloneDone(dst_tsid,
+                                {false, "Tracing session not found", {}});
+    return;
   }
 
   // Skip the UID check for sessions marked with a bugreport_score > 0.
   // Those sessions, by design, can be stolen by any other consumer for the
   // sake of creating snapshots for bugreports.
-  if (!session->IsCloneAllowed(consumer->uid_)) {
-    return PERFETTO_SVC_ERR("Not allowed to clone a session from another UID");
+  if (!session->IsCloneAllowed(uid)) {
+    auto status =
+        PERFETTO_SVC_ERR("Not allowed to clone a session from another UID");
+    consumer_worker_->CloneDone(dst_tsid, {false, status.message(), {}});
+    return;
   }
 
   // If any of the buffers are marked as clear_before_clone, reset them before
@@ -3755,12 +3328,12 @@ base::Status TracingServiceImpl::FlushAndCloneSession(
       // We cannot leave the original tracing session buffer-less as it would
       // cause crashes when data sources commit new data.
       buf = std::move(old_buf);
-      return base::ErrStatus(
-          "Buffer allocation failed while attempting to clone");
+      consumer_worker_->CloneDone(
+          dst_tsid,
+          {false, "Buffer allocation failed while attempting to clone", {}});
+      return;
     }
   }
-
-  auto weak_consumer = consumer->GetWeakPtr();
 
   const PendingCloneID clone_id = session->last_pending_clone_id_++;
 
@@ -3768,8 +3341,9 @@ base::Status TracingServiceImpl::FlushAndCloneSession(
   clone_op.pending_flush_cnt = 0;
   clone_op.buffers =
       std::vector<std::unique_ptr<TraceBuffer>>(session->buffers_index.size());
-  clone_op.weak_consumer = weak_consumer;
+  clone_op.uid = uid;
   clone_op.skip_trace_filter = skip_trace_filter;
+  clone_op.dst_tsid = dst_tsid;
 
   // Issue separate flush requests for separate buffer groups. The buffer marked
   // as transfer_on_clone will be flushed and cloned separately: even if they're
@@ -3792,14 +3366,12 @@ base::Status TracingServiceImpl::FlushAndCloneSession(
     FlushDataSourceInstances(
         session, 0,
         GetFlushableDataSourceInstancesForBuffers(session, buf_group),
-        [tsid, clone_id, buf_group, this](bool final_flush) {
-          OnFlushDoneForClone(tsid, clone_id, buf_group, final_flush);
+        [src_tsid, clone_id, buf_group, this](bool final_flush) {
+          OnFlushDoneForClone(src_tsid, clone_id, buf_group, final_flush);
         },
         FlushFlags(FlushFlags::Initiator::kTraced,
                    FlushFlags::Reason::kTraceClone, clone_target));
   }
-
-  return base::OkStatus();
 }
 
 std::map<ProducerID, std::vector<DataSourceInstanceID>>
@@ -3823,11 +3395,11 @@ TracingServiceImpl::GetFlushableDataSourceInstancesForBuffers(
   return data_source_instances;
 }
 
-void TracingServiceImpl::OnFlushDoneForClone(TracingSessionID tsid,
+void TracingServiceImpl::OnFlushDoneForClone(TracingSessionID src_tsid,
                                              PendingCloneID clone_id,
                                              const std::set<BufferID>& buf_ids,
                                              bool final_flush_outcome) {
-  TracingSession* src = GetTracingSession(tsid);
+  TracingSession* src = GetTracingSession(src_tsid);
   // The session might be gone by the time we try to clone it.
   if (!src) {
     return;
@@ -3860,20 +3432,16 @@ void TracingServiceImpl::OnFlushDoneForClone(TracingSessionID tsid,
       return;
     }
 
-    PERFETTO_LOG("FlushAndCloneSession(%" PRIu64 ") started, success=%d", tsid,
-                 final_flush_outcome);
+    PERFETTO_LOG("FlushAndCloneSession(%" PRIu64 ") started, success=%d",
+                 src_tsid, final_flush_outcome);
 
-    if (clone_op.weak_consumer) {
-      result = FinishCloneSession(
-          &*clone_op.weak_consumer, tsid, std::move(clone_op.buffers),
-          clone_op.skip_trace_filter, !clone_op.flush_failed, &uuid);
-    }
+    result = FinishCloneSession(
+        clone_op.uid, src_tsid, clone_op.dst_tsid, std::move(clone_op.buffers),
+        clone_op.skip_trace_filter, !clone_op.flush_failed, &uuid);
   }  // if (result.ok())
 
-  if (clone_op.weak_consumer) {
-    clone_op.weak_consumer->consumer_->OnSessionCloned(
-        {result.ok(), result.message(), uuid});
-  }
+  consumer_worker_->CloneDone(clone_op.dst_tsid,
+                              {result.ok(), result.message(), uuid});
 
   src->pending_clones.erase(it);
   UpdateMemoryGuardrail();
@@ -3916,26 +3484,22 @@ bool TracingServiceImpl::DoCloneBuffers(
 }
 
 base::Status TracingServiceImpl::FinishCloneSession(
-    ConsumerEndpointImpl* consumer,
+    uid_t uid,
     TracingSessionID src_tsid,
+    TracingSessionID dst_tsid,
     std::vector<std::unique_ptr<TraceBuffer>> buf_snaps,
     bool skip_trace_filter,
     bool final_flush_outcome,
     base::Uuid* new_uuid) {
   PERFETTO_DLOG("CloneSession(%" PRIu64
                 ", skip_trace_filter=%d) started, consumer uid: %d",
-                src_tsid, skip_trace_filter, static_cast<int>(consumer->uid_));
+                src_tsid, skip_trace_filter, static_cast<int>(uid));
 
   TracingSession* src = GetTracingSession(src_tsid);
 
   // The session might be gone by the time we try to clone it.
   if (!src)
     return PERFETTO_SVC_ERR("session not found");
-
-  if (consumer->tracing_session_id_) {
-    return PERFETTO_SVC_ERR(
-        "The consumer is already attached to another tracing session");
-  }
 
   std::vector<BufferID> buf_ids =
       buffer_ids_.AllocateMultiple(buf_snaps.size());
@@ -3947,11 +3511,10 @@ base::Status TracingServiceImpl::FinishCloneSession(
       buf_snaps.begin(), buf_snaps.end(),
       [](const std::unique_ptr<TraceBuffer>& buf) { return buf == nullptr; }));
 
-  const TracingSessionID tsid = ++last_tracing_session_id_;
   TracingSession* cloned_session =
       &tracing_sessions_
-           .emplace(std::piecewise_construct, std::forward_as_tuple(tsid),
-                    std::forward_as_tuple(tsid, consumer, src->config,
+           .emplace(std::piecewise_construct, std::forward_as_tuple(dst_tsid),
+                    std::forward_as_tuple(dst_tsid, uid, src->config,
                                           task_runnerw_.task_runner()))
            .first->second;
 
@@ -4012,9 +3575,8 @@ base::Status TracingServiceImpl::FinishCloneSession(
 
   PERFETTO_DLOG("Consumer (uid:%d) cloned tracing session %" PRIu64
                 " -> %" PRIu64,
-                static_cast<int>(consumer->uid_), src_tsid, tsid);
+                static_cast<int>(uid), src_tsid, dst_tsid);
 
-  consumer->tracing_session_id_ = tsid;
   cloned_session->final_flush_outcome = final_flush_outcome
                                             ? TraceStats::FINAL_FLUSH_SUCCEEDED
                                             : TraceStats::FINAL_FLUSH_FAILED;
@@ -4035,180 +3597,15 @@ bool TracingServiceImpl::TracingSession::IsCloneAllowed(uid_t clone_uid) const {
   return false;
 }
 
-////////////////////////////////////////////////////////////////////////////////
-// TracingServiceImpl::ConsumerEndpointImpl implementation
-////////////////////////////////////////////////////////////////////////////////
-
-TracingServiceImpl::ConsumerEndpointImpl::ConsumerEndpointImpl(
-    TracingServiceImpl* service,
-    base::TaskRunner* task_runner,
-    Consumer* consumer,
-    uid_t uid)
-    : task_runner_(task_runner),
-      service_(service),
-      consumer_(consumer),
-      uid_(uid),
-      weak_ptr_factory_(this) {}
-
-TracingServiceImpl::ConsumerEndpointImpl::~ConsumerEndpointImpl() {
-  service_->DisconnectConsumer(this);
-  consumer_->OnDisconnect();
+void TracingServiceImpl::SetMinWritePeriodMsForTesting(uint32_t value) {
+  consumer_worker_->SetMinWritePeriodMsForTesting(value);
 }
 
-void TracingServiceImpl::ConsumerEndpointImpl::NotifyOnTracingDisabled(
-    const std::string& error) {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  auto weak_this = weak_ptr_factory_.GetWeakPtr();
-  task_runner_->PostTask([weak_this, error /* deliberate copy */] {
-    if (weak_this)
-      weak_this->consumer_->OnTracingDisabled(error);
-  });
-}
-
-void TracingServiceImpl::ConsumerEndpointImpl::EnableTracing(
-    const TraceConfig& cfg,
-    base::ScopedFile fd) {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  auto status = service_->EnableTracing(this, cfg, std::move(fd));
-  if (!status.ok())
-    NotifyOnTracingDisabled(status.message());
-}
-
-void TracingServiceImpl::ConsumerEndpointImpl::ChangeTraceConfig(
-    const TraceConfig& cfg) {
-  if (!tracing_session_id_) {
-    PERFETTO_LOG(
-        "Consumer called ChangeTraceConfig() but tracing was "
-        "not active");
-    return;
-  }
-  service_->ChangeTraceConfig(this, cfg);
-}
-
-void TracingServiceImpl::ConsumerEndpointImpl::StartTracing() {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  if (!tracing_session_id_) {
-    PERFETTO_LOG("Consumer called StartTracing() but tracing was not active");
-    return;
-  }
-  service_->StartTracing(tracing_session_id_);
-}
-
-void TracingServiceImpl::ConsumerEndpointImpl::DisableTracing() {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  if (!tracing_session_id_) {
-    PERFETTO_LOG("Consumer called DisableTracing() but tracing was not active");
-    return;
-  }
-  service_->DisableTracing(tracing_session_id_);
-}
-
-void TracingServiceImpl::ConsumerEndpointImpl::ReadBuffers() {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  if (!tracing_session_id_) {
-    PERFETTO_LOG("Consumer called ReadBuffers() but tracing was not active");
-    consumer_->OnTraceData({}, /* has_more = */ false);
-    return;
-  }
-  if (!service_->ReadBuffersIntoConsumer(tracing_session_id_, this)) {
-    consumer_->OnTraceData({}, /* has_more = */ false);
-  }
-}
-
-void TracingServiceImpl::ConsumerEndpointImpl::FreeBuffers() {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  if (!tracing_session_id_) {
-    PERFETTO_LOG("Consumer called FreeBuffers() but tracing was not active");
-    return;
-  }
-  service_->FreeBuffers(tracing_session_id_);
-  tracing_session_id_ = 0;
-}
-
-void TracingServiceImpl::ConsumerEndpointImpl::Flush(uint32_t timeout_ms,
-                                                     FlushCallback callback,
-                                                     FlushFlags flush_flags) {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  if (!tracing_session_id_) {
-    PERFETTO_LOG("Consumer called Flush() but tracing was not active");
-    return;
-  }
-  service_->Flush(tracing_session_id_, timeout_ms, callback, flush_flags);
-}
-
-void TracingServiceImpl::ConsumerEndpointImpl::Detach(const std::string& key) {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  bool success = service_->DetachConsumer(this, key);
-  auto weak_this = weak_ptr_factory_.GetWeakPtr();
-  task_runner_->PostTask([weak_this, success] {
-    if (weak_this)
-      weak_this->consumer_->OnDetach(success);
-  });
-}
-
-void TracingServiceImpl::ConsumerEndpointImpl::Attach(const std::string& key) {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  bool success = service_->AttachConsumer(this, key);
-  auto weak_this = weak_ptr_factory_.GetWeakPtr();
-  task_runner_->PostTask([weak_this, success] {
-    if (!weak_this)
-      return;
-    Consumer* consumer = weak_this->consumer_;
-    TracingSession* session =
-        weak_this->service_->GetTracingSession(weak_this->tracing_session_id_);
-    if (!session) {
-      consumer->OnAttach(false, TraceConfig());
-      return;
-    }
-    consumer->OnAttach(success, session->config);
-  });
-}
-
-void TracingServiceImpl::ConsumerEndpointImpl::GetTraceStats() {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  bool success = false;
-  TraceStats stats;
-  TracingSession* session = service_->GetTracingSession(tracing_session_id_);
-  if (session) {
-    success = true;
-    stats = service_->GetTraceStats(session);
-  }
-  auto weak_this = weak_ptr_factory_.GetWeakPtr();
-  task_runner_->PostTask([weak_this, success, stats] {
-    if (weak_this)
-      weak_this->consumer_->OnTraceStats(success, stats);
-  });
-}
-
-void TracingServiceImpl::ConsumerEndpointImpl::ObserveEvents(
-    uint32_t events_mask) {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  observable_events_mask_ = events_mask;
-  TracingSession* session = service_->GetTracingSession(tracing_session_id_);
-  if (!session)
-    return;
-
-  if (observable_events_mask_ & ObservableEvents::TYPE_DATA_SOURCES_INSTANCES) {
-    // Issue initial states.
-    for (const auto& kv : session->data_source_instances) {
-      ProducerEndpointImpl* producer = service_->GetProducer(kv.first);
-      PERFETTO_DCHECK(producer);
-      OnDataSourceInstanceStateChange(*producer, kv.second);
-    }
-  }
-
-  // If the ObserveEvents() call happens after data sources have acked already
-  // notify immediately.
-  if (observable_events_mask_ &
-      ObservableEvents::TYPE_ALL_DATA_SOURCES_STARTED) {
-    service_->MaybeNotifyAllDataSourcesStarted(session);
-  }
-}
-
-void TracingServiceImpl::ConsumerEndpointImpl::OnDataSourceInstanceStateChange(
+void TracingServiceImpl::OnDataSourceInstanceStateChange(
+    TracingSession* tracing_session,
     const ProducerEndpointImpl& producer,
     const DataSourceInstance& instance) {
-  if (!(observable_events_mask_ &
+  if (!(tracing_session->observable_events_mask &
         ObservableEvents::TYPE_DATA_SOURCES_INSTANCES)) {
     return;
   }
@@ -4219,7 +3616,7 @@ void TracingServiceImpl::ConsumerEndpointImpl::OnDataSourceInstanceStateChange(
     return;
   }
 
-  auto* observable_events = AddObservableEvents();
+  auto* observable_events = AddObservableEvents(tracing_session);
   auto* change = observable_events->add_instance_state_changes();
   change->set_producer_name(producer.name_);
   change->set_data_source_name(instance.data_source_name);
@@ -4230,51 +3627,54 @@ void TracingServiceImpl::ConsumerEndpointImpl::OnDataSourceInstanceStateChange(
   }
 }
 
-void TracingServiceImpl::ConsumerEndpointImpl::OnAllDataSourcesStarted() {
-  if (!(observable_events_mask_ &
+void TracingServiceImpl::OnAllDataSourcesStarted(
+    TracingSession* tracing_session) {
+  if (!(tracing_session->observable_events_mask &
         ObservableEvents::TYPE_ALL_DATA_SOURCES_STARTED)) {
     return;
   }
-  auto* observable_events = AddObservableEvents();
+  auto* observable_events = AddObservableEvents(tracing_session);
   observable_events->set_all_data_sources_started(true);
 }
 
-void TracingServiceImpl::ConsumerEndpointImpl::NotifyCloneSnapshotTrigger(
+void TracingServiceImpl::NotifyCloneSnapshotTrigger(
+    TracingSession* tracing_session,
     const std::string& trigger_name) {
-  if (!(observable_events_mask_ & ObservableEvents::TYPE_CLONE_TRIGGER_HIT)) {
+  if (!(tracing_session->observable_events_mask &
+        ObservableEvents::TYPE_CLONE_TRIGGER_HIT)) {
     return;
   }
-  auto* observable_events = AddObservableEvents();
+  auto* observable_events = AddObservableEvents(tracing_session);
   auto* clone_trig = observable_events->mutable_clone_trigger_hit();
-  clone_trig->set_tracing_session_id(static_cast<int64_t>(tracing_session_id_));
+  clone_trig->set_tracing_session_id(static_cast<int64_t>(tracing_session->id));
   clone_trig->set_trigger_name(trigger_name);
 }
 
-ObservableEvents*
-TracingServiceImpl::ConsumerEndpointImpl::AddObservableEvents() {
+ObservableEvents* TracingServiceImpl::AddObservableEvents(
+    TracingSession* tracing_session) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
-  if (!observable_events_) {
-    observable_events_.reset(new ObservableEvents());
-    auto weak_this = weak_ptr_factory_.GetWeakPtr();
-    task_runner_->PostTask([weak_this] {
-      if (!weak_this)
+  if (!tracing_session->observable_events) {
+    tracing_session->observable_events = std::make_unique<ObservableEvents>();
+    task_runnerw_.PostTask([this, tsid = tracing_session->id] {
+      TracingSession* tracing_session = GetTracingSession(tsid);
+      if (!tracing_session) {
         return;
-
+      }
       // Move into a temporary to allow reentrancy in OnObservableEvents.
-      auto observable_events = std::move(weak_this->observable_events_);
-      weak_this->consumer_->OnObservableEvents(*observable_events);
+      auto observable_events = std::move(tracing_session->observable_events);
+      consumer_worker_->OnObservableEvents(tsid, *observable_events);
     });
   }
-  return observable_events_.get();
+  return tracing_session->observable_events.get();
 }
 
-void TracingServiceImpl::ConsumerEndpointImpl::QueryServiceState(
-    QueryServiceStateArgs args,
-    QueryServiceStateCallback callback) {
+void TracingServiceImpl::QueryServiceState(
+    ConsumerEndpoint::QueryServiceStateArgs args,
+    ConsumerEndpoint::QueryServiceStateCallback callback) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   TracingServiceState svc_state;
 
-  const auto& sessions = service_->tracing_sessions_;
+  const auto& sessions = tracing_sessions_;
   svc_state.set_tracing_service_version(base::GetVersionString());
   svc_state.set_num_sessions(static_cast<int>(sessions.size()));
 
@@ -4283,7 +3683,7 @@ void TracingServiceImpl::ConsumerEndpointImpl::QueryServiceState(
     num_started += kv.second.state == TracingSession::State::STARTED ? 1 : 0;
   svc_state.set_num_sessions_started(num_started);
 
-  for (const auto& kv : service_->producers_) {
+  for (const auto& kv : producers_) {
     if (args.sessions_only)
       break;
     auto* producer = svc_state.add_producers();
@@ -4294,7 +3694,7 @@ void TracingServiceImpl::ConsumerEndpointImpl::QueryServiceState(
     producer->set_pid(static_cast<int32_t>(kv.second->pid()));
   }
 
-  for (const auto& kv : service_->data_sources_) {
+  for (const auto& kv : data_sources_) {
     if (args.sessions_only)
       break;
     const auto& registered_data_source = kv.second;
@@ -4305,7 +3705,7 @@ void TracingServiceImpl::ConsumerEndpointImpl::QueryServiceState(
   }
 
   svc_state.set_supports_tracing_sessions(true);
-  for (const auto& kv : service_->tracing_sessions_) {
+  for (const auto& kv : tracing_sessions_) {
     const TracingSession& s = kv.second;
     if (!s.IsCloneAllowed(uid_))
       continue;
@@ -4346,48 +3746,9 @@ void TracingServiceImpl::ConsumerEndpointImpl::QueryServiceState(
         break;
     }
   }
-  callback(/*success=*/true, svc_state);
+  consumer_worker_->DoneQueryServiceState(std::move(svc_state),
+                                          std::move(callback));
 }
-
-void TracingServiceImpl::ConsumerEndpointImpl::QueryCapabilities(
-    QueryCapabilitiesCallback callback) {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  TracingServiceCapabilities caps;
-  caps.set_has_query_capabilities(true);
-  caps.set_has_trace_config_output_path(true);
-  caps.set_has_clone_session(true);
-  caps.add_observable_events(ObservableEvents::TYPE_DATA_SOURCES_INSTANCES);
-  caps.add_observable_events(ObservableEvents::TYPE_ALL_DATA_SOURCES_STARTED);
-  caps.add_observable_events(ObservableEvents::TYPE_CLONE_TRIGGER_HIT);
-  static_assert(
-      ObservableEvents::Type_MAX == ObservableEvents::TYPE_CLONE_TRIGGER_HIT,
-      "");
-  callback(caps);
-}
-
-void TracingServiceImpl::ConsumerEndpointImpl::SaveTraceForBugreport(
-    SaveTraceForBugreportCallback consumer_callback) {
-  consumer_callback(false,
-                    "SaveTraceForBugreport is deprecated. Use "
-                    "CloneSession(kBugreportSessionId) instead.");
-}
-
-void TracingServiceImpl::ConsumerEndpointImpl::CloneSession(
-    TracingSessionID tsid,
-    CloneSessionArgs args) {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  // FlushAndCloneSession will call OnSessionCloned after the async flush.
-  base::Status result = service_->FlushAndCloneSession(
-      this, tsid, args.skip_trace_filter, args.for_bugreport);
-
-  if (!result.ok()) {
-    consumer_->OnSessionCloned({false, result.message(), {}});
-  }
-}
-
-////////////////////////////////////////////////////////////////////////////////
-// TracingServiceImpl::ProducerEndpointImpl implementation
-////////////////////////////////////////////////////////////////////////////////
 
 TracingServiceImpl::ProducerEndpointImpl::ProducerEndpointImpl(
     ProducerID id,
@@ -4695,12 +4056,11 @@ void TracingServiceImpl::ProducerEndpointImpl::Sync(
 
 TracingServiceImpl::TracingSession::TracingSession(
     TracingSessionID session_id,
-    ConsumerEndpointImpl* consumer,
+    uid_t uid,
     const TraceConfig& new_config,
     base::TaskRunner* task_runner)
     : id(session_id),
-      consumer_maybe_null(consumer),
-      consumer_uid(consumer->uid_),
+      consumer_uid(uid),
       config(new_config),
       snapshot_periodic_task(task_runner),
       timed_stop_task(task_runner) {
