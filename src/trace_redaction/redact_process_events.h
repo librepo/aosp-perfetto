@@ -98,6 +98,12 @@ class RedactProcessEvents : public TransformPrimitive {
                        protozero::ConstBytes event_bytes,
                        protos::pbzero::FtraceEvent* parent_message) const;
 
+  base::Status OnSuspendResume(
+      const Context& context,
+      uint64_t ts,
+      protozero::ConstBytes event_bytes,
+      protos::pbzero::FtraceEvent* parent_message) const;
+
   std::unique_ptr<SchedEventModifier> modifier_;
 
   std::unique_ptr<SchedEventFilter> filter_;
