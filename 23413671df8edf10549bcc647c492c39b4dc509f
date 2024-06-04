@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "047d9ef1_7d567b74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-04T13:41:05Z",
+      "side": 1,
+      "message": "How do we know that this is not regressing traced\u0027s latency and increasing data losses? Can I see an A/B comparison that compares RUNNING, RUNNABLE, INTERRUPTIBLE-SLEEP before and after this change?\n\nSee comments in b/339225593#comment4",
+      "revId": "23413671df8edf10549bcc647c492c39b4dc509f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
