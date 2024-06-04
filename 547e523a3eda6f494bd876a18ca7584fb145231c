@@ -1,0 +1,321 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b733d52a_e5deeb44",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-04T16:25:11Z",
+      "side": 1,
+      "message": "Please add a TODO to delete this.",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 0
+      },
+      "revId": "547e523a3eda6f494bd876a18ca7584fb145231c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7efcfdb_09f26e1a",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-04T16:25:11Z",
+      "side": 1,
+      "message": "Why not return an error here?",
+      "range": {
+        "startLine": 93,
+        "startChar": 15,
+        "endLine": 100,
+        "endChar": 3
+      },
+      "revId": "547e523a3eda6f494bd876a18ca7584fb145231c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e70395d1_601ddde0",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-04T16:25:11Z",
+      "side": 1,
+      "message": "I actually ran into the same problem with flamegraph, I would really like a function on engine which returns a table regardless of whether it\u0027s static or runtime.",
+      "range": {
+        "startLine": 107,
+        "startChar": 53,
+        "endLine": 115,
+        "endChar": 3
+      },
+      "revId": "547e523a3eda6f494bd876a18ca7584fb145231c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "831565a0_e2e82949",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-04T16:25:11Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 121,
+        "startChar": 29,
+        "endLine": 129,
+        "endChar": 3
+      },
+      "revId": "547e523a3eda6f494bd876a18ca7584fb145231c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4191ed2_a6a8e391",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-04T16:25:11Z",
+      "side": 1,
+      "message": "Can you add a base::Status overload instead?",
+      "range": {
+        "startLine": 145,
+        "startChar": 22,
+        "endLine": 146,
+        "endChar": 68
+      },
+      "revId": "547e523a3eda6f494bd876a18ca7584fb145231c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "040c1c86_137e8dbc",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-04T16:25:11Z",
+      "side": 1,
+      "message": "Why not return base::Status so you can do RETURN_IF_ERROR and then do the SetError operation outside?",
+      "range": {
+        "startLine": 155,
+        "startChar": 65,
+        "endLine": 183,
+        "endChar": 19
+      },
+      "revId": "547e523a3eda6f494bd876a18ca7584fb145231c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c8a10b5_4f132df2",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-04T16:25:11Z",
+      "side": 1,
+      "message": "Please add a comment.",
+      "range": {
+        "startLine": 263,
+        "startChar": 24,
+        "endLine": 265,
+        "endChar": 0
+      },
+      "revId": "547e523a3eda6f494bd876a18ca7584fb145231c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1908ea0_9c1a9444",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-04T16:25:11Z",
+      "side": 1,
+      "message": "This is misleading comment, this is only true if there are correct constraints on timestamp and duration, not otherwise.",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 38
+      },
+      "revId": "547e523a3eda6f494bd876a18ca7584fb145231c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3fdcfdf_72d16f6f",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-04T16:25:11Z",
+      "side": 1,
+      "message": "Please don\u0027t split this logic between here and CreateCursorForInnerOperator.",
+      "range": {
+        "startLine": 389,
+        "startChar": 0,
+        "endLine": 391,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8e31a2a7_bfb072dd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.cc",
+              "range": {
+                "startLine": 390,
+                "startChar": 0,
+                "endLine": 393,
+                "endChar": 0
+              },
+              "replacement": "  c-\u003einner.tree-\u003eFindOverlaps(start, end, c-\u003einner.result_ids,\n                              c-\u003einner.index);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "547e523a3eda6f494bd876a18ca7584fb145231c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc32d23c_e11fea6f",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-04T16:25:11Z",
+      "side": 1,
+      "message": "Please just inline this.",
+      "range": {
+        "startLine": 42,
+        "startChar": 79,
+        "endLine": 47,
+        "endChar": 5
+      },
+      "revId": "547e523a3eda6f494bd876a18ca7584fb145231c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38278188_868a1b2a",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-04T16:25:11Z",
+      "side": 1,
+      "message": "Why not use std::variant to enforce this?",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 20
+      },
+      "revId": "547e523a3eda6f494bd876a18ca7584fb145231c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7934991_908bb241",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-04T16:25:11Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 181,
+        "startChar": 25,
+        "endLine": 182,
+        "endChar": 30
+      },
+      "revId": "547e523a3eda6f494bd876a18ca7584fb145231c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c00ce486_6012fd78",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-04T16:25:11Z",
+      "side": 1,
+      "message": "please change this to something more meaningful.",
+      "range": {
+        "startLine": 772,
+        "startChar": 11,
+        "endLine": 772,
+        "endChar": 42
+      },
+      "revId": "547e523a3eda6f494bd876a18ca7584fb145231c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
