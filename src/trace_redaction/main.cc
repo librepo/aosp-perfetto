@@ -99,11 +99,13 @@ static base::Status Main(std::string_view input,
   {
     auto* primitive = redactor.emplace_transform<RedactProcessTrees>();
     primitive->emplace_modifier<ProcessTreeCreateSynthThreads>();
-    primitive->emplace_filter<ProcessTreeFilterConnectedToPackage>();
+    primitive->emplace_filter<ConnectedToPackage>();
   }
 
   Context context;
   context.package_name = package_name;
+
+  context.trusted_uids.clear();
 
   return redactor.Redact(input, output, &context);
 }
