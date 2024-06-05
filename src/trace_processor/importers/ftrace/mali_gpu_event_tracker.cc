@@ -17,7 +17,6 @@
 #include "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.h"
 
 #include "perfetto/ext/base/string_utils.h"
-#include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
 #include "protos/perfetto/trace/ftrace/mali.pbzero.h"
 #include "src/trace_processor/importers/common/async_track_set_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
@@ -40,7 +39,59 @@ MaliGpuEventTracker::MaliGpuEventTracker(TraceProcessorContext* context)
       mali_CSF_INTERRUPT_id_(
           context->storage->InternString("mali_CSF_INTERRUPT")),
       mali_CSF_INTERRUPT_info_val_id_(
-          context->storage->InternString("info_val")) {}
+          context->storage->InternString("info_val")),
+      current_mcu_state_name_(kNullStringId),
+      mcu_state_track_name_(context->storage->InternString("Mali MCU state")) {
+  using protos::pbzero::FtraceEvent;
+
+#define MCU_STATE(id, name)                                         \
+  do {                                                              \
+    static_assert(id >= kFirstMcuStateId && id <= kLastMcuStateId); \
+    mcu_state_names_[id - kFirstMcuStateId] =                       \
+        context->storage->InternString(name);                       \
+  } while (0);
+
+  mcu_state_names_.fill(kNullStringId);
+  MCU_STATE(FtraceEvent::kMaliMaliPMMCUHCTLCORESDOWNSCALENOTIFYPENDFieldNumber,
+            "HCTL_CORES_DOWN_SCALE_NOTIFY_PEND");
+  MCU_STATE(FtraceEvent::kMaliMaliPMMCUHCTLCORESNOTIFYPENDFieldNumber,
+            "HCTL_CORES_NOTIFY_PEND");
+  MCU_STATE(FtraceEvent::kMaliMaliPMMCUHCTLCOREINACTIVEPENDFieldNumber,
+            "HCTL_CORE_INACTIVE_PEND");
+  MCU_STATE(FtraceEvent::kMaliMaliPMMCUHCTLMCUONRECHECKFieldNumber,
+            "HCTL_MCU_ON_RECHECK");
+  MCU_STATE(FtraceEvent::kMaliMaliPMMCUHCTLSHADERSCOREOFFPENDFieldNumber,
+            "HCTL_SHADERS_CORE_OFF_PEND");
+  MCU_STATE(FtraceEvent::kMaliMaliPMMCUHCTLSHADERSPENDOFFFieldNumber,
+            "HCTL_SHADERS_PEND_OFF");
+  MCU_STATE(FtraceEvent::kMaliMaliPMMCUHCTLSHADERSPENDONFieldNumber,
+            "HCTL_SHADERS_PEND_ON");
+  MCU_STATE(FtraceEvent::kMaliMaliPMMCUHCTLSHADERSREADYOFFFieldNumber,
+            "HCTL_SHADERS_READY_OFF");
+  MCU_STATE(FtraceEvent::kMaliMaliPMMCUINSLEEPFieldNumber, "IN_SLEEP");
+  MCU_STATE(FtraceEvent::kMaliMaliPMMCUOFFFieldNumber, "OFF");
+  MCU_STATE(FtraceEvent::kMaliMaliPMMCUONFieldNumber, "ON");
+  MCU_STATE(FtraceEvent::kMaliMaliPMMCUONCOREATTRUPDATEPENDFieldNumber,
+            "ON_CORE_ATTR_UPDATE_PEND");
+  MCU_STATE(FtraceEvent::kMaliMaliPMMCUONGLBREINITPENDFieldNumber,
+            "ON_GLB_REINIT_PEND");
+  MCU_STATE(FtraceEvent::kMaliMaliPMMCUONHALTFieldNumber, "ON_HALT");
+  MCU_STATE(FtraceEvent::kMaliMaliPMMCUONHWCNTDISABLEFieldNumber,
+            "ON_HWCNT_DISABLE");
+  MCU_STATE(FtraceEvent::kMaliMaliPMMCUONHWCNTENABLEFieldNumber,
+            "ON_HWCNT_ENABLE");
+  MCU_STATE(FtraceEvent::kMaliMaliPMMCUONPENDHALTFieldNumber, "ON_PEND_HALT");
+  MCU_STATE(FtraceEvent::kMaliMaliPMMCUONPENDSLEEPFieldNumber, "ON_PEND_SLEEP");
+  MCU_STATE(FtraceEvent::kMaliMaliPMMCUONSLEEPINITIATEFieldNumber,
+            "ON_SLEEP_INITIATE");
+  MCU_STATE(FtraceEvent::kMaliMaliPMMCUPENDOFFFieldNumber, "PEND_OFF");
+  MCU_STATE(FtraceEvent::kMaliMaliPMMCUPENDONRELOADFieldNumber,
+            "PEND_ON_RELOAD");
+  MCU_STATE(FtraceEvent::kMaliMaliPMMCUPOWERDOWNFieldNumber, "POWER_DOWN");
+  MCU_STATE(FtraceEvent::kMaliMaliPMMCURESETWAITFieldNumber, "RESET_WAIT");
+
+#undef MCU_STATE
+}
 
 void MaliGpuEventTracker::ParseMaliGpuEvent(int64_t ts,
                                             uint32_t field_id,
@@ -118,6 +169,32 @@ void MaliGpuEventTracker::ParseMaliGpuIrqEvent(int64_t ts,
       PERFETTO_DFATAL("Unexpected field id");
       break;
   }
+}
+
+void MaliGpuEventTracker::ParseMaliGpuMcuStateEvent(int64_t timestamp,
+                                                    uint32_t field_id) {
+  tables::GpuTrackTable::Row track_info(mcu_state_track_name_);
+  TrackId track_id = context_->track_tracker->InternGpuTrack(track_info);
+
+  if (field_id < kFirstMcuStateId || field_id > kLastMcuStateId) {
+    context_->storage->IncrementStats(stats::mali_unknown_mcu_state_id);
+    return;
+  }
+
+  StringId state_name = mcu_state_names_[field_id - kFirstMcuStateId];
+  if (state_name == kNullStringId) {
+    context_->storage->IncrementStats(stats::mali_unknown_mcu_state_id);
+    return;
+  }
+
+  if (current_mcu_state_name_ != kNullStringId) {
+    context_->slice_tracker->End(timestamp, track_id, kNullStringId,
+                                 current_mcu_state_name_);
+  }
+
+  context_->slice_tracker->Begin(timestamp, track_id, kNullStringId,
+                                 state_name);
+  current_mcu_state_name_ = state_name;
 }
 
 void MaliGpuEventTracker::ParseMaliKcpuCqsSet(int64_t timestamp,
