@@ -331,9 +331,34 @@ EXPERIMENTAL_FLAT_SLICE_TABLE = Table(
                 'The id of the slice which this row originated from.',
         }))
 
+ANDROID_NETWORK_PACKETS_TABLE = Table(
+    python_module=__file__,
+    class_name='AndroidNetworkPacketsTable',
+    sql_name='android_network_packets_internal',
+    columns=[
+        C('packet_length', CppInt64()),
+        C('packet_count', CppInt64()),
+        C('socket_tag', CppUint32()),
+        C('socket_uid', CppUint32()),
+        C('local_port', CppOptional(CppUint32())),
+        C('remote_port', CppOptional(CppUint32())),
+        C('packet_icmp_type', CppOptional(CppUint32())),
+        C('packet_icmp_code', CppOptional(CppUint32())),
+        C('packet_tcp_flags', CppOptional(CppUint32())),
+    ],
+    parent=SLICE_TABLE,
+    tabledoc=TableDoc(
+        doc='''
+        This table contains details on Android Network activity.
+        ''',
+        group='Slice',
+        columns={
+        }))
+
 # Keep this list sorted.
 ALL_TABLES = [
     ACTUAL_FRAME_TIMELINE_SLICE_TABLE,
+    ANDROID_NETWORK_PACKETS_TABLE,
     EXPECTED_FRAME_TIMELINE_SLICE_TABLE,
     EXPERIMENTAL_FLAT_SLICE_TABLE,
     GPU_SLICE_TABLE,
