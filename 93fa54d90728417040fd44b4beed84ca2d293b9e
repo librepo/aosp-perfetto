@@ -81,6 +81,30 @@
       },
       "revId": "93fa54d90728417040fd44b4beed84ca2d293b9e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e791586d_da56bccd",
+        "filename": "ui/src/chrome_extension/manifest.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-05T15:30:56Z",
+      "side": 1,
+      "message": "ah well I just read the comment above in reply to Eric. If this works I guess it works 😊",
+      "parentUuid": "2f73c6ae_275aca94",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "93fa54d90728417040fd44b4beed84ca2d293b9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
