@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "810ec057_c28244fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407716
+      },
+      "writtenOn": "2024-06-05T20:03:42Z",
+      "side": 1,
+      "message": "Hey, PTAL at the PS1 -\u003e PS2 diff for changes since previous attempt. Thanks!",
+      "revId": "4f32de88dc6009b478d5376b1448892472cb1f18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
