@@ -19,12 +19,12 @@
 #include <string>
 
 #include "perfetto/protozero/scattered_heap_buffer.h"
-#include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
-#include "protos/perfetto/trace/ftrace/power.pbzero.h"
 #include "src/trace_processor/util/status_macros.h"
 #include "src/trace_redaction/proto_util.h"
 
+#include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
+#include "protos/perfetto/trace/ftrace/power.pbzero.h"
 #include "protos/perfetto/trace/trace.pbzero.h"
 
 namespace perfetto::trace_redaction {
@@ -86,6 +86,7 @@ bool FilterFtraceUsingSuspendResume::Includes(const Context&,
 
 base::Status WriteFtracesPassthrough::WriteTo(
     const Context&,
+    int32_t,
     protozero::Field event,
     protos::pbzero::FtraceEventBundle* message) const {
   proto_util::AppendField(event, message);
@@ -148,10 +149,18 @@ base::Status RedactFtraceEvents::OnFtraceEvents(
     protos::pbzero::FtraceEventBundle* message) const {
   protozero::ProtoDecoder bundle(bytes);
 
+  auto cpu =
+      bundle.FindField(protos::pbzero::FtraceEventBundle::kCpuFieldNumber);
+
+  if (!cpu.valid()) {
+    return base::ErrStatus(
+        "RedactFtraceEvents: missing field FtraceEventBundle::kCpu.");
+  }
+
   for (auto it = bundle.ReadField(); it.valid(); it = bundle.ReadField()) {
     if (it.id() == protos::pbzero::FtraceEventBundle::kEventFieldNumber) {
       if (filter_->Includes(context, it)) {
-        RETURN_IF_ERROR(writer_->WriteTo(context, it, message));
+        RETURN_IF_ERROR(writer_->WriteTo(context, cpu.as_int32(), it, message));
       }
     } else {
       proto_util::AppendField(it, message);

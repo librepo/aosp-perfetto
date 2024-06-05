@@ -56,16 +56,21 @@ base::Status ProcessTreeCreateSynthThreads::Modify(
 
   // uid 0 and ppid 2 means it is a system process.
   auto* process = message->add_processes();
-  process->set_uid(0);
-  process->set_ppid(2);
+  process->set_uid(context.synthetic_threads->uid);
+  process->set_ppid(context.synthetic_threads->ppid);
   process->set_pid(context.synthetic_threads->tgid);
   process->add_cmdline("MergedThreads");
 
-  for (auto tid : context.synthetic_threads->tids) {
+  for (size_t cpu = 0; cpu < context.synthetic_threads->tids.size(); ++cpu) {
+    auto tid = context.synthetic_threads->RunningOn(cpu).asInt32();
+
+    auto name = std::to_string(cpu);
+    name.insert(0, "cpu-");
+
     auto* thread = message->add_threads();
     thread->set_tgid(context.synthetic_threads->tgid);
     thread->set_tid(tid);
-    thread->set_name("CPU");
+    thread->set_name(name);
   }
 
   return base::OkStatus();
