@@ -33,7 +33,12 @@ namespace perfetto::trace_redaction {
 class FilterFtraceUsingAllowlistTest : public testing::Test {
  protected:
   void SetUp() override {
-    transform_.emplace_filter<FilterFtracesUsingAllowlist>();
+    transform_.emplace_ftrace_filter<FilterFtracesUsingAllowlist>();
+    transform_.emplace_post_filter_modifier<DoNothing>();
+
+    // RedactFtraceEvents expects ftrace events bundles to have a cpu value.
+    // These tests don't rely on one, so set it here and forget about it.
+    packet_.mutable_ftrace_events()->set_cpu(7);
   }
 
   // task_rename should be in the allow-list.
@@ -58,31 +63,24 @@ class FilterFtraceUsingAllowlistTest : public testing::Test {
   }
 
   RedactFtraceEvents transform_;
+
+  protos::gen::TracePacket packet_;
 };
 
 TEST_F(FilterFtraceUsingAllowlistTest, ReturnErrorForNullPacket) {
-  // Have something in the allow-list to avoid that error.
   Context context;
-  context.ftrace_packet_allow_list = {
-      protos::pbzero::FtraceEvent::kTaskRenameFieldNumber};
-
   ASSERT_FALSE(transform_.Transform(context, nullptr).ok());
 }
 
 TEST_F(FilterFtraceUsingAllowlistTest, ReturnErrorForEmptyPacket) {
-  // Have something in the allow-list to avoid that error.
-  Context context;
-  context.ftrace_packet_allow_list = {
-      protos::pbzero::FtraceEvent::kTaskRenameFieldNumber};
-
   std::string packet_str = "";
 
+  Context context;
   ASSERT_FALSE(transform_.Transform(context, &packet_str).ok());
 }
 
 TEST_F(FilterFtraceUsingAllowlistTest, IgnorePacketWithNoFtraceEvents) {
-  protos::gen::TracePacket trace_packet;
-  auto* tree = trace_packet.mutable_process_tree();
+  auto* tree = packet_.mutable_process_tree();
 
   auto& process = tree->mutable_processes()->emplace_back();
   process.set_pid(1);
@@ -94,7 +92,7 @@ TEST_F(FilterFtraceUsingAllowlistTest, IgnorePacketWithNoFtraceEvents) {
   thread.set_tgid(1);
   thread.set_tid(135);
 
-  auto original_packet = trace_packet.SerializeAsString();
+  auto original_packet = packet_.SerializeAsString();
   auto packet = original_packet;
 
   Context context;
@@ -112,14 +110,13 @@ TEST_F(FilterFtraceUsingAllowlistTest, IgnorePacketWithNoFtraceEvents) {
 // There are some values in a ftrace event that sits behind the ftrace bundle.
 // These values should be retained.
 TEST_F(FilterFtraceUsingAllowlistTest, KeepsFtraceBundleSiblingValues) {
-  protos::gen::TracePacket trace_packet;
-  auto* ftrace_events = trace_packet.mutable_ftrace_events();
+  auto* ftrace_events = packet_.mutable_ftrace_events();
 
   ftrace_events->set_cpu(7);
   AddTaskRename(ftrace_events, 7, "old_comm", "new_comm_7");
   AddClockSetRate(ftrace_events, 7, "cool cpu name", 1);
 
-  auto original_packet = trace_packet.SerializeAsString();
+  auto original_packet = packet_.SerializeAsString();
   auto packet = original_packet;
 
   Context context;
@@ -151,12 +148,11 @@ TEST_F(FilterFtraceUsingAllowlistTest, KeepsAllowedEvents) {
       protos::pbzero::FtraceEvent::kTaskRenameFieldNumber,
   };
 
-  protos::gen::TracePacket before;
-  AddTaskRename(before.mutable_ftrace_events(), 7, "old_comm", "new_comm_7");
-  AddTaskRename(before.mutable_ftrace_events(), 8, "old_comm", "new_comm_8");
-  AddTaskRename(before.mutable_ftrace_events(), 9, "old_comm", "new_comm_9");
+  AddTaskRename(packet_.mutable_ftrace_events(), 7, "old_comm", "new_comm_7");
+  AddTaskRename(packet_.mutable_ftrace_events(), 8, "old_comm", "new_comm_8");
+  AddTaskRename(packet_.mutable_ftrace_events(), 9, "old_comm", "new_comm_9");
 
-  auto before_str = before.SerializeAsString();
+  auto before_str = packet_.SerializeAsString();
   auto after_str = before_str;
 
   ASSERT_OK(transform_.Transform(context, &after_str));
@@ -193,16 +189,11 @@ TEST_F(FilterFtraceUsingAllowlistTest, KeepsAllowedEvents) {
 TEST_F(FilterFtraceUsingAllowlistTest, OnlyDropsNotAllowedEvents) {
   // AddTaskRename >> Keep
   // AddClockSetRate >> Drop
-  protos::gen::TracePacket original_packet;
-  AddTaskRename(original_packet.mutable_ftrace_events(), 7, "old_comm",
-                "new_comm_7");
-  AddClockSetRate(original_packet.mutable_ftrace_events(), 0, "cool cpu name",
-                  1);
-  AddTaskRename(original_packet.mutable_ftrace_events(), 8, "old_comm",
-                "new_comm_8");
-  AddTaskRename(original_packet.mutable_ftrace_events(), 9, "old_comm",
-                "new_comm_9");
-  auto packet = original_packet.SerializeAsString();
+  AddTaskRename(packet_.mutable_ftrace_events(), 7, "old_comm", "new_comm_7");
+  AddClockSetRate(packet_.mutable_ftrace_events(), 0, "cool cpu name", 1);
+  AddTaskRename(packet_.mutable_ftrace_events(), 8, "old_comm", "new_comm_8");
+  AddTaskRename(packet_.mutable_ftrace_events(), 9, "old_comm", "new_comm_9");
+  auto packet = packet_.SerializeAsString();
 
   Context context;
   context.ftrace_packet_allow_list = {

@@ -44,7 +44,7 @@ class ScrubFtraceEventsIntegrationTest
 
     auto* redact_with_allowlist =
         trace_redactor()->emplace_transform<RedactFtraceEvents>();
-    redact_with_allowlist->emplace_filter<FilterFtracesUsingAllowlist>();
+    redact_with_allowlist->emplace_ftrace_filter<FilterFtracesUsingAllowlist>();
   }
 
   // Gets spans for `event` messages that contain `sched_switch` messages.
