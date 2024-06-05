@@ -161,6 +161,14 @@ void NetworkTraceModule::ParseGenericEvent(
                              evt.interface().data, track_suffix);
   StringId track_name = context_->storage->InternString(name.string_view());
 
+  if (!loaded_package_names_) {
+    loaded_package_names_ = true;
+    const auto& package_list = context_->storage->package_list_table();
+    for (auto row = package_list.IterateRows(); row; ++row) {
+      package_names_.emplace(row.uid(), row.package_name());
+    }
+  }
+
   // Android stores the app id in the lower part of the uid. The actual uid will
   // be `user_id * kPerUserRange + app_id`. For package lookup, we want app id.
   uint32_t app_id = evt.uid() % kPerUserRange;
@@ -168,10 +176,9 @@ void NetworkTraceModule::ParseGenericEvent(
   // Event titles are the package name, if available.
   StringId slice_name = kNullStringId;
   if (evt.uid() > 0) {
-    const auto& package_list = context_->storage->package_list_table();
-    std::optional<uint32_t> pkg_row = package_list.uid().IndexOf(app_id);
-    if (pkg_row) {
-      slice_name = package_list.package_name()[*pkg_row];
+    auto iter = package_names_.find(app_id);
+    if (iter != package_names_.end()) {
+      slice_name = iter->second;
     }
   }
 
