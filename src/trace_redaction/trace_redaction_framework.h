@@ -42,9 +42,9 @@ constexpr uint64_t NormalizeUid(uint64_t uid) {
 
 class SystemInfo {
  public:
-  int32_t AllocateSynthThread() {
-    return (1 << kSynthShift) | (++next_synth_thread_);
-  }
+  int32_t AllocateSynthThread() { return ++next_synth_thread_; }
+
+  void ReserveUid(int32_t uid) { active_uids_.push_back(uid); }
 
   uint32_t ReserveCpu(uint32_t cpu) {
     last_cpu_ = std::max(last_cpu_, cpu);
@@ -52,6 +52,14 @@ class SystemInfo {
   }
 
   uint32_t last_cpu() const { return last_cpu_; }
+
+  std::optional<int32_t> FirstAvailableUid() const {
+    if (active_uids_.empty()) {
+      return std::nullopt;
+    }
+
+    return *std::max_element(active_uids_.begin(), active_uids_.end()) + 1;
+  }
 
  private:
   // This is the last allocated tid. Using a tid equal to or less than this tid
@@ -79,18 +87,44 @@ class SystemInfo {
   //      2^22 (PID_MAX_LIMIT, approximately 4 million).
   //
   // SOURCE: https://man7.org/linux/man-pages/man5/proc.5.html
-  static constexpr auto kSynthShift = 22;
-  int32_t next_synth_thread_ = 0;
+  int32_t next_synth_thread_ = 1 << 22;
 
   // The last CPU index seen. If this value is 7, it means there are at least
   // 8 CPUs.
   uint32_t last_cpu_ = 0;
+
+  std::vector<int32_t> active_uids_;
 };
 
 class SyntheticThreadGroup {
  public:
+  struct SyntheticThread {
+    int32_t tid;
+
+    int32_t asInt32() const { return tid; }
+    uint32_t asUint32() const { return static_cast<uint32_t>(tid); }
+  };
+
+  // Even through this is a uint64_t elsewhere, to set the value in the process
+  // tree, it must be a uid.
+  int32_t uid;
+
+  // The parent process here has not real meaning. For our synthetic thread
+  // group to render as its own trace, it needs a parent that has no special
+  // meaning. Specially, it can't be a direct child process to 0, 1, or 2. This
+  // ppid provides a detached (fake) process, allowing this thread group to
+  // appear as its own track.
+  int32_t ppid;
+
   int32_t tgid;
+
   std::vector<int32_t> tids;
+
+  SyntheticThread RunningOn(size_t cpu) const { return {tids.at(cpu)}; }
+
+  SyntheticThread RunningOn(int32_t cpu) const {
+    return RunningOn(static_cast<size_t>(cpu));
+  }
 };
 
 // Primitives should be stateless. All state should be stored in the context.

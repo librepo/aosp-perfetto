@@ -21,6 +21,7 @@
 #include "src/trace_redaction/collect_timeline_events.h"
 #include "src/trace_redaction/filter_packet_using_allowlist.h"
 #include "src/trace_redaction/find_package_uid.h"
+#include "src/trace_redaction/merge_threads.h"
 #include "src/trace_redaction/populate_allow_lists.h"
 #include "src/trace_redaction/prune_package_list.h"
 #include "src/trace_redaction/redact_ftrace_events.h"
@@ -90,7 +91,42 @@ static base::Status Main(std::string_view input,
   redact_process_events->emplace_modifier<ClearComms>();
   redact_process_events->emplace_filter<ConnectedToPackage>();
 
-  // TODO(vaage): Implement and add thread merging primitives.
+  // Thread Merging...
+
+  {
+    // Updates the scheduling information by:
+    //
+    //    Modifier: Replaces pids within switch and waking events.
+    //
+    //    Filter:   When threads are merged, they lose their individual events.
+    //              If waking events we retained, it would mean a running thread
+    //              could be woken, that't doesn't make sense.
+    auto* primitive = redactor.emplace_transform<RedactSchedEvents>();
+    primitive->emplace_modifier<MergeThreads>();
+    primitive->emplace_filter<MergeThreads>();
+  }
+
+  {
+    // Updates the process events by:
+    //
+    //    Modifier: Replace event (inner) pids with synth thread pids.
+    //
+    //    Filter:   Replace comm values with placeholder names.
+    auto* primitive = redactor.emplace_transform<RedactProcessEvents>();
+    primitive->emplace_modifier<MergeThreads>();
+    primitive->emplace_filter<MergeThreads>();
+  }
+
+  {
+    // Updates ftrace events (whole events) by:
+    //
+    //    Filter: Allows all events.
+    //
+    //    Writer: Replace ftrace event (outer) pids to synth thread pids.
+    auto* primitive = redactor.emplace_transform<RedactFtraceEvents>();
+    primitive->emplace_filter<MergeThreads>();
+    primitive->emplace_writer<MergeThreads>();
+  }
 
   // Configure the primitive to remove processes and threads that don't belong
   // to the target package and adds a process and threads for the synth thread
@@ -103,6 +139,8 @@ static base::Status Main(std::string_view input,
 
   Context context;
   context.package_name = package_name;
+
+  context.trusted_uids.clear();
 
   return redactor.Redact(input, output, &context);
 }
