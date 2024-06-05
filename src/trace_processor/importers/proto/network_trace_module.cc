@@ -148,8 +148,9 @@ void NetworkTraceModule::ParseTracePacketData(
 void NetworkTraceModule::ParseGenericEvent(
     int64_t ts,
     int64_t dur,
-    protos::pbzero::NetworkPacketEvent::Decoder& evt,
-    std::function<void(ArgsTracker::BoundInserter*)> extra_args) {
+    int64_t length,
+    int64_t count,
+    protos::pbzero::NetworkPacketEvent::Decoder& evt) {
   // Tracks are per interface and per direction.
   const char* track_suffix =
       evt.direction() == TrafficDirection::DIR_INGRESS  ? " Received"
@@ -158,34 +159,60 @@ void NetworkTraceModule::ParseGenericEvent(
 
   base::StackString<64> name("%.*s%s", static_cast<int>(evt.interface().size),
                              evt.interface().data, track_suffix);
-  StringId name_id = context_->storage->InternString(name.string_view());
+  StringId track_name = context_->storage->InternString(name.string_view());
 
   // Android stores the app id in the lower part of the uid. The actual uid will
   // be `user_id * kPerUserRange + app_id`. For package lookup, we want app id.
-  int app_id = evt.uid() % kPerUserRange;
+  uint32_t app_id = evt.uid() % kPerUserRange;
 
   // Event titles are the package name, if available.
-  StringId title_id = kNullStringId;
+  StringId slice_name = kNullStringId;
   if (evt.uid() > 0) {
     const auto& package_list = context_->storage->package_list_table();
     std::optional<uint32_t> pkg_row = package_list.uid().IndexOf(app_id);
     if (pkg_row) {
-      title_id = package_list.package_name()[*pkg_row];
+      slice_name = package_list.package_name()[*pkg_row];
     }
   }
 
   // If the above fails, fall back to the uid.
-  if (title_id == kNullStringId) {
+  if (slice_name == kNullStringId) {
     base::StackString<32> title_str("uid=%" PRIu32, evt.uid());
-    title_id = context_->storage->InternString(title_str.string_view());
+    slice_name = context_->storage->InternString(title_str.string_view());
   }
 
   TrackId track_id = context_->async_track_set_tracker->Scoped(
-      context_->async_track_set_tracker->InternGlobalTrackSet(name_id), ts,
+      context_->async_track_set_tracker->InternGlobalTrackSet(track_name), ts,
       dur);
 
-  context_->slice_tracker->Scoped(
-      ts, track_id, name_id, title_id, dur, [&](ArgsTracker::BoundInserter* i) {
+  tables::AndroidNetworkPacketsTable::Row actual_row;
+  actual_row.ts = ts;
+  actual_row.dur = dur;
+  actual_row.name = slice_name;
+  actual_row.track_id = track_id;
+  actual_row.category = track_name;
+  actual_row.packet_length = length;
+  actual_row.packet_count = count;
+  actual_row.socket_tag = evt.tag();
+  actual_row.socket_uid = evt.uid();
+  if (evt.has_local_port()) {
+    actual_row.local_port = evt.local_port();
+  }
+  if (evt.has_remote_port()) {
+    actual_row.remote_port = evt.remote_port();
+  }
+  if (evt.has_icmp_type()) {
+    actual_row.packet_icmp_type = evt.icmp_type();
+  }
+  if (evt.has_icmp_code()) {
+    actual_row.packet_icmp_code = evt.icmp_code();
+  }
+  if (evt.has_tcp_flags()) {
+    actual_row.packet_tcp_flags = evt.tcp_flags();
+  }
+  context_->slice_tracker->ScopedTyped(
+      context_->storage->mutable_android_network_packets_table(), actual_row,
+      [&](ArgsTracker::BoundInserter* i) {
         StringId ip_proto;
         switch (evt.ip_proto()) {
           case kIpprotoTcp:
@@ -233,28 +260,25 @@ void NetworkTraceModule::ParseGenericEvent(
         if (evt.has_icmp_code()) {
           i->AddArg(net_arg_icmp_code_, Variadic::Integer(evt.icmp_code()));
         }
-        extra_args(i);
+        i->AddArg(net_arg_length_, Variadic::Integer(length));
+        i->AddArg(packet_count_, Variadic::Integer(count));
       });
 }
 
 void NetworkTraceModule::ParseNetworkPacketEvent(int64_t ts, ConstBytes blob) {
   NetworkPacketEvent::Decoder event(blob);
-  ParseGenericEvent(ts, /*dur=*/0, event, [&](ArgsTracker::BoundInserter* i) {
-    i->AddArg(net_arg_length_, Variadic::Integer(event.length()));
-  });
+  ParseGenericEvent(ts, /*dur=*/0, event.length(), /*count=*/1, event);
 }
 
 void NetworkTraceModule::ParseNetworkPacketBundle(int64_t ts, ConstBytes blob) {
   NetworkPacketBundle::Decoder event(blob);
   NetworkPacketEvent::Decoder ctx(event.ctx());
   int64_t dur = static_cast<int64_t>(event.total_duration());
+  int64_t length = static_cast<int64_t>(event.total_length());
 
   // Any bundle that makes it through tokenization must be aggregated bundles
   // with total packets/total length.
-  ParseGenericEvent(ts, dur, ctx, [&](ArgsTracker::BoundInserter* i) {
-    i->AddArg(net_arg_length_, Variadic::UnsignedInteger(event.total_length()));
-    i->AddArg(packet_count_, Variadic::UnsignedInteger(event.total_packets()));
-  });
+  ParseGenericEvent(ts, dur, length, event.total_packets(), ctx);
 }
 
 void NetworkTraceModule::PushPacketBufferForSort(
