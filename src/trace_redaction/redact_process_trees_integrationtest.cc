@@ -187,7 +187,6 @@ TEST_F(RedactProcessTreesIntegrationTest, AddSynthProcess) {
       trace_redactor()->emplace_transform<RedactProcessTrees>();
   process_tree->emplace_modifier<ProcessTreeCreateSynthThreads>();
   process_tree->emplace_filter<AllowAll>();
-
   ASSERT_OK(Redact());
 
   auto redacted_trace_str = LoadRedacted();
@@ -195,11 +194,11 @@ TEST_F(RedactProcessTreesIntegrationTest, AddSynthProcess) {
 
   auto redacted_pids = GetPids(*redacted_trace_str);
 
-  const auto& synth_threads = context()->synthetic_threads;
-  ASSERT_TRUE(synth_threads.has_value());
+  const auto& synth_threads = context()->synthetic_process;
+  ASSERT_TRUE(synth_threads);
 
   ASSERT_NE(std::find(redacted_pids.begin(), redacted_pids.end(),
-                      synth_threads->tgid),
+                      synth_threads->tgid()),
             redacted_pids.end());
 }
 
@@ -213,9 +212,9 @@ TEST_F(RedactProcessTreesIntegrationTest, AddSynthThreads) {
 
   ASSERT_OK(Redact());
 
-  const auto& synth_threads = context()->synthetic_threads;
-  ASSERT_TRUE(synth_threads.has_value());
-  ASSERT_FALSE(synth_threads->tids.empty());
+  const auto& synth_threads = context()->synthetic_process;
+  ASSERT_TRUE(synth_threads);
+  ASSERT_FALSE(synth_threads->tids().empty());
 
   auto original_trace_str = LoadOriginal();
   ASSERT_OK(original_trace_str);
@@ -223,7 +222,7 @@ TEST_F(RedactProcessTreesIntegrationTest, AddSynthThreads) {
   auto original_tids = GetTids(*original_trace_str);
 
   // The synth threads should not be found in the original trace.
-  for (auto tid : synth_threads->tids) {
+  for (auto tid : synth_threads->tids()) {
     ASSERT_FALSE(original_tids.count(tid));
   }
 
@@ -233,7 +232,7 @@ TEST_F(RedactProcessTreesIntegrationTest, AddSynthThreads) {
   auto redacted_tids = GetTids(*redacted_trace_str);
 
   // The synth threads should be found in the redacted trace.
-  for (auto tid : synth_threads->tids) {
+  for (auto tid : synth_threads->tids()) {
     ASSERT_TRUE(redacted_tids.count(tid));
   }
 }

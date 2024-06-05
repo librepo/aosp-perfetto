@@ -18,7 +18,9 @@
 
 #include "perfetto/protozero/field.h"
 
+#include "protos/perfetto/trace/android/packages_list.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
+#include "src/trace_processor/util/status_macros.h"
 
 namespace perfetto::trace_redaction {
 
@@ -37,17 +39,46 @@ base::Status CollectSystemInfo::Collect(
     Context* context) const {
   auto* system_info = &context->system_info.value();
 
-  if (!packet.has_ftrace_events()) {
-    return base::OkStatus();
+  PERFETTO_DCHECK(system_info);  // See Begin()
+
+  if (packet.has_packages_list()) {
+    RETURN_IF_ERROR(OnPackageList(packet.packages_list(), context));
   }
 
-  protozero::ProtoDecoder decoder(packet.ftrace_events());
+  if (packet.has_ftrace_events()) {
+    RETURN_IF_ERROR(OnFtraceEvents(packet.ftrace_events(), context));
+  }
 
-  auto field =
+  return base::OkStatus();
+}
+
+base::Status CollectSystemInfo::OnPackageList(protozero::ConstBytes bytes,
+                                              Context* context) const {
+  protos::pbzero::PackagesList::Decoder decoder(bytes);
+
+  for (auto it = decoder.packages(); it; ++it) {
+    protos::pbzero::PackagesList::PackageInfo::Decoder package(*it);
+    auto uid = static_cast<int32_t>(package.uid());
+    context->system_info->ReserveUid(uid);
+  }
+
+  return base::OkStatus();
+}
+
+base::Status CollectSystemInfo::OnFtraceEvents(protozero::ConstBytes bytes,
+                                               Context* context) const {
+  protozero::ProtoDecoder decoder(bytes);
+
+  auto cpu =
       decoder.FindField(protos::pbzero::FtraceEventBundle::kCpuFieldNumber);
 
-  if (field.valid()) {
-    system_info->ReserveCpu(field.as_uint32());
+  if (!cpu.valid()) {
+    return base::ErrStatus(
+        "BuildSyntheticThreads: missing FtraceEventBundle::kCpu.");
+  }
+
+  if (cpu.valid()) {
+    context->system_info->ReserveCpu(cpu.as_uint32());
   }
 
   return base::OkStatus();
@@ -55,25 +86,35 @@ base::Status CollectSystemInfo::Collect(
 
 base::Status BuildSyntheticThreads::Build(Context* context) const {
   if (!context->system_info.has_value()) {
-    return base::ErrStatus("BuildThreadMap: missing system info.");
+    return base::ErrStatus("BuildSyntheticThreads: missing system info.");
   }
 
-  if (context->synthetic_threads.has_value()) {
+  if (context->synthetic_process) {
     return base::ErrStatus(
-        "BuildThreadMap: synthetic threads were already initialized.");
+        "BuildSyntheticThreads: synthetic threads were already initialized.");
   }
 
   auto& system_info = context->system_info.value();
-  auto& synthetic_threads = context->synthetic_threads.emplace();
 
-  auto cpu_count = system_info.last_cpu() + 1;
+  auto uid = system_info.FirstAvailableUid();
 
-  synthetic_threads.tgid = system_info.AllocateSynthThread();
-  synthetic_threads.tids.resize(cpu_count);
-
-  for (uint32_t cpu = 0; cpu < cpu_count; ++cpu) {
-    synthetic_threads.tids[cpu] = system_info.AllocateSynthThread();
+  if (!uid.has_value()) {
+    return base::ErrStatus("BuildSyntheticThreads: No packages available.");
   }
+
+  // Since a process is just a main thread, allocating a thread is a safe way to
+  // get a free pid.
+  auto ppid = system_info.AllocateSynthThread();
+
+  // Add an extra tid for the main thread.
+  std::vector<int32_t> tids(system_info.cpu_count() + 1);
+
+  for (uint32_t i = 0; i < tids.size(); ++i) {
+    tids[i] = system_info.AllocateSynthThread();
+  }
+
+  context->synthetic_process =
+      std::make_unique<SyntheticProcess>(*uid, ppid, tids);
 
   return base::OkStatus();
 }
