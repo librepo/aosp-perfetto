@@ -50,9 +50,10 @@ WITH quantized AS (
 with_last AS (
   SELECT
     *,
-    LAG(ts+dur) OVER (
+    MAX(ts+dur) OVER (
       PARTITION BY {{group_by}}
       ORDER BY ts
+      ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING
     ) AS last_ts
   FROM quantized
 ),
