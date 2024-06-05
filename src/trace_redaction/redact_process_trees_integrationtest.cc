@@ -189,7 +189,6 @@ TEST_F(RedactProcessTreesIntegrationTest, AddSynthProcess) {
       trace_redactor()->emplace_transform<RedactProcessTrees>();
   process_tree->emplace_modifier<ProcessTreeCreateSynthThreads>();
   process_tree->emplace_filter<AllowAll>();
-
   ASSERT_OK(Redact());
 
   auto redacted_trace_str = LoadRedacted();
