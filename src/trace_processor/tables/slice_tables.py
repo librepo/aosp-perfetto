@@ -331,9 +331,46 @@ EXPERIMENTAL_FLAT_SLICE_TABLE = Table(
                 'The id of the slice which this row originated from.',
         }))
 
+ANDROID_NETWORK_PACKETS_TABLE = Table(
+    python_module=__file__,
+    class_name='AndroidNetworkPacketsTable',
+    sql_name='android_network_packets_internal',
+    columns=[
+        C('packet_length', CppInt64()),
+        C('packet_count', CppInt64()),
+        C('socket_tag', CppUint32()),
+        C('socket_uid', CppUint32()),
+        C('local_port', CppOptional(CppUint32())),
+        C('remote_port', CppOptional(CppUint32())),
+        C('packet_icmp_type', CppOptional(CppUint32())),
+        C('packet_icmp_code', CppOptional(CppUint32())),
+        C('packet_tcp_flags', CppOptional(CppUint32())),
+    ],
+    parent=SLICE_TABLE,
+    tabledoc=TableDoc(
+        doc="""
+        This table contains details on Android Network activity.
+        """,
+        group='Slice',
+        columns={
+            'packet_length': 'The length (in bytes) of packets in this event',
+            'packet_count': 'The number of packets contained in this event',
+            'socket_tag': 'The Android network tag of the socket',
+            'socket_uid': 'The Linux user id of the socket',
+            'local_port': 'The local udp/tcp port',
+            'remote_port': 'The remote udp/tcp port',
+            'packet_icmp_type': 'The 1-byte ICMP type identifier',
+            'packet_icmp_code': 'The 1-byte ICMP code identifier',
+            'packet_tcp_flags':
+                'The TCP flags as a bitmask (FIN=0x1, SYN=0x2, etc)',
+        },
+    ),
+)
+
 # Keep this list sorted.
 ALL_TABLES = [
     ACTUAL_FRAME_TIMELINE_SLICE_TABLE,
+    ANDROID_NETWORK_PACKETS_TABLE,
     EXPECTED_FRAME_TIMELINE_SLICE_TABLE,
     EXPERIMENTAL_FLAT_SLICE_TABLE,
     GPU_SLICE_TABLE,
