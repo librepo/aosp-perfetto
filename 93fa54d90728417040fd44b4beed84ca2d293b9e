@@ -34,6 +34,29 @@
       "parentUuid": "ed2db69b_6bef4529",
       "revId": "93fa54d90728417040fd44b4beed84ca2d293b9e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f73c6ae_275aca94",
+        "filename": "ui/src/chrome_extension/manifest.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-05T15:27:50Z",
+      "side": 1,
+      "message": "wait is this enough? Doesn\u0027t this imply that the js needs to behave like an actual service worker? doens\u0027t this require a rewrite of the extension code?",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "93fa54d90728417040fd44b4beed84ca2d293b9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
