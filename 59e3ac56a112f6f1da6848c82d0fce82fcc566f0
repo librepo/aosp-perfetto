@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf7556b3_0bfb838e",
+        "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-05T23:11:20Z",
+      "side": 1,
+      "message": "You don\u0027t need to specify a scope.",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 41
+      },
+      "revId": "59e3ac56a112f6f1da6848c82d0fce82fcc566f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a0ce2c33_ae34b596",
         "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.cc",
         "patchSetId": 1
@@ -14,6 +37,111 @@
       "writtenOn": "2024-06-05T17:35:28Z",
       "side": 1,
       "message": "not sure if this is what InternGpuTrack is intended for, but I didn\u0027t see any more appropriate variant in track_tracker.",
+      "revId": "59e3ac56a112f6f1da6848c82d0fce82fcc566f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e9da260_339973d1",
+        "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-05T23:11:20Z",
+      "side": 1,
+      "message": "I would make these global tracks.",
+      "parentUuid": "a0ce2c33_ae34b596",
+      "revId": "59e3ac56a112f6f1da6848c82d0fce82fcc566f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe39c368_5987d9f3",
+        "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-05T23:11:20Z",
+      "side": 1,
+      "message": "Please do not DFATAL, this will be silently ignored. Please add a stat if tracking this is important to you.",
+      "range": {
+        "startLine": 193,
+        "startChar": 37,
+        "endLine": 194,
+        "endChar": 63
+      },
+      "revId": "59e3ac56a112f6f1da6848c82d0fce82fcc566f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c64f4331_0238092e",
+        "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-05T23:11:20Z",
+      "side": 1,
+      "message": "Given the key here is a field number, it seems to me that we can make this an std::array instead (with the maximum field id acting as the size). Will be more efficient and generate less binary size overhead.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d5f510df_15dab895",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.h",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "  std::array\u003cStringId, 16\u003e mcu_state_names_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "59e3ac56a112f6f1da6848c82d0fce82fcc566f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f28fe1ef_44b869ec",
+        "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-05T23:11:20Z",
+      "side": 1,
+      "message": "Since you\u0027re here, can you move these fields below all the methods below, according to codestyle methods come before fields but this seems to have missed in a previous review",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 50,
+        "endChar": 31
+      },
       "revId": "59e3ac56a112f6f1da6848c82d0fce82fcc566f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
