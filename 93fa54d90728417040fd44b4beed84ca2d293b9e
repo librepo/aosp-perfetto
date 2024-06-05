@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed2db69b_6bef4529",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-06-05T14:59:24Z",
+      "side": 1,
+      "message": "Thanks Patrick! Did you verify that trace recording still works after this?\n\nI think we\u0027ll want to rebuild the extension and publish to the web store after submitting this. Steve, is this something you\u0027re familiar with or should we find someone in my team to do this? ;)",
+      "revId": "93fa54d90728417040fd44b4beed84ca2d293b9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
