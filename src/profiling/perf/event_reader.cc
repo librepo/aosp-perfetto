@@ -208,10 +208,12 @@ void PerfRingBuffer::Consume(size_t bytes) {
 EventReader::EventReader(uint32_t cpu,
                          perf_event_attr event_attr,
                          base::ScopedFile perf_fd,
+                         std::vector<base::ScopedFile> associates_fd,
                          PerfRingBuffer ring_buffer)
     : cpu_(cpu),
       event_attr_(event_attr),
       perf_fd_(std::move(perf_fd)),
+      associates_fd_(std::move(associates_fd)),
       ring_buffer_(std::move(ring_buffer)) {}
 
 EventReader& EventReader::operator=(EventReader&& other) noexcept {
@@ -231,8 +233,36 @@ std::optional<EventReader> EventReader::ConfigureEvents(
     PERFETTO_PLOG("Failed perf_event_open");
     return std::nullopt;
   }
+
+  // Open associates.
+  std::vector<base::ScopedFile> associate_fds;
+  // NOTE: capturing the attribute by value to have a mutable attr and satisfy
+  // syscall requirements (the value is not written).
+  for (auto associate_attr : event_cfg.perf_attr_associates()) {
+    auto associate_fd = PerfEventOpen(cpu, &associate_attr, leader_fd.get());
+    if (!associate_fd) {
+      PERFETTO_PLOG("Failed perf_event_open (associate)");
+      return std::nullopt;
+    }
+    associate_fds.push_back(std::move(associate_fd));
+  }
+
+  // Apply the tracepoint to the leader.
   if (!MaybeApplyTracepointFilter(leader_fd.get(), event_cfg.timebase_event()))
     return std::nullopt;
+
+  // Apply the tracepoint to the associates.
+  if (associate_fds.size() !=
+      event_cfg.timebase_event().associate_events.size()) {
+    return std::nullopt;
+  }
+
+  for (size_t i = 0; i < associate_fds.size(); ++i) {
+    if (!MaybeApplyTracepointFilter(
+            associate_fds[i].get(),
+            event_cfg.timebase_event().associate_events[i]))
+      return std::nullopt;
+  }
 
   auto ring_buffer =
       PerfRingBuffer::Allocate(leader_fd.get(), event_cfg.ring_buffer_pages());
@@ -240,7 +270,7 @@ std::optional<EventReader> EventReader::ConfigureEvents(
     return std::nullopt;
   }
   return EventReader(cpu, *event_cfg.perf_attr(), std::move(leader_fd),
-                     std::move(ring_buffer.value()));
+                     std::move(associate_fds), std::move(ring_buffer.value()));
 }
 
 std::optional<ParsedSample> EventReader::ReadUntilSample(
@@ -325,7 +355,29 @@ ParsedSample EventReader::ParseSampleRecord(uint32_t cpu,
   }
 
   if (event_attr_.sample_type & PERF_SAMPLE_READ) {
-    parse_pos = ReadValue(&sample.common.timebase_count, parse_pos);
+    if (event_attr_.read_format & PERF_FORMAT_GROUP) {
+      // When PERF_FORMAT_GROUP is specified, the record starts with the number
+      // of events it contains followed by the events. The event list always
+      // starts with the value of the leader.
+      // In a ParsedSample, the value of the leader goes into timebase_count
+      // and the value of the associated events goes into associates_count.
+      uint64_t nr = 0;
+      parse_pos = ReadValue(&nr, parse_pos);
+      if (nr > 0) {
+        parse_pos = ReadValue(&sample.common.timebase_count, parse_pos);
+        sample.common.associates_size = nr - 1;
+#if PERFETTO_BUILDFLAG(PERFETTO_ARCH_CPU_ARM64)
+        PERFETTO_CHECK((nr - 1) < PERF_ARM64_MAX_ASSOCIATES_SZ);
+#else
+        sample.common.associates_count.reserve(sample.common.associates_size);
+#endif
+        for (size_t i = 0; i < sample.common.associates_size; ++i) {
+          parse_pos = ReadValue(&sample.common.associates_count[i], parse_pos);
+        }
+      }
+    } else {
+      parse_pos = ReadValue(&sample.common.timebase_count, parse_pos);
+    }
   }
 
   if (event_attr_.sample_type & PERF_SAMPLE_CALLCHAIN) {

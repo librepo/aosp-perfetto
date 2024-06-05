@@ -31,6 +31,9 @@
 namespace perfetto {
 namespace profiling {
 
+// Maximum numbers of counters associated with the leader.
+#define PERF_ARM64_MAX_ASSOCIATES_SZ 31
+
 // Data present in all types of samples.
 struct CommonSampleData {
   uint16_t cpu_mode = PERF_RECORD_MISC_CPUMODE_UNKNOWN;
@@ -39,6 +42,19 @@ struct CommonSampleData {
   pid_t tid = 0;
   uint64_t timestamp = 0;
   uint64_t timebase_count = 0;
+
+  // Associates are stored inline in the data structure to prevent unnecessary
+  // memory allocations. While a vector overhead is small, it becomes
+  // significant if the operation is repeated hundreds of thousands of times per
+  // second.
+  size_t associates_size = 0;
+#if PERFETTO_BUILDFLAG(PERFETTO_ARCH_CPU_ARM64)
+  uint64_t associates_count[PERF_ARM64_MAX_ASSOCIATES_SZ] = {0};
+#else
+  std::vector<uint64_t> associates_count;
+#endif
+  // FIXME: Abstract associates access using a span when C++20 support is
+  // available in the project.
 };
 
 // A parsed perf sample record (PERF_RECORD_SAMPLE from the kernel buffer).

@@ -314,35 +314,61 @@ std::optional<EventConfig> EventConfig::Create(
   PERFETTO_DCHECK(sampling_period && !sampling_frequency ||
                   !sampling_period && sampling_frequency);
 
-  // Timebase event. Default: CPU timer.
-  PerfCounter timebase_event;
-  std::string timebase_name = pb_config.timebase().name();
-  if (pb_config.timebase().has_counter()) {
-    auto maybe_counter =
-        ToPerfCounter(timebase_name, pb_config.timebase().counter());
-    if (!maybe_counter)
-      return std::nullopt;
-    timebase_event = *maybe_counter;
+  // Build a singular event from an event description provided by either
+  // a PerfEvent::Timebase or a PerfEvent::Associate materialized by the
+  // polymorphic parameter event_desc. Name handling and group event creation is
+  // handled below.
+  auto make_perf_counter =
+      [&tracepoint_id_lookup](
+          const std::string& name,
+          const auto& event_desc) -> std::optional<PerfCounter> {
+    if (event_desc.has_counter()) {
+      auto maybe_counter = ToPerfCounter(name, event_desc.counter());
+      if (!maybe_counter)
+        return std::nullopt;
+      return *maybe_counter;
+    } else if (event_desc.has_tracepoint()) {
+      const auto& tracepoint_pb = event_desc.tracepoint();
+      std::optional<uint32_t> maybe_id =
+          ParseTracepointAndResolveId(tracepoint_pb, tracepoint_id_lookup);
+      if (!maybe_id)
+        return std::nullopt;
+      return PerfCounter::Tracepoint(name, tracepoint_pb.name(),
+                                     tracepoint_pb.filter(), *maybe_id);
+    } else if (event_desc.has_raw_event()) {
+      const auto& raw = event_desc.raw_event();
+      return PerfCounter::RawEvent(name, raw.type(), raw.config(),
+                                   raw.config1(), raw.config2());
+    } else {
+      return PerfCounter::BuiltinCounter(
+          name, protos::gen::PerfEvents::PerfEvents::SW_CPU_CLOCK,
+          PERF_TYPE_SOFTWARE, PERF_COUNT_SW_CPU_CLOCK);
+    }
+  };
 
-  } else if (pb_config.timebase().has_tracepoint()) {
-    const auto& tracepoint_pb = pb_config.timebase().tracepoint();
-    std::optional<uint32_t> maybe_id =
-        ParseTracepointAndResolveId(tracepoint_pb, tracepoint_id_lookup);
-    if (!maybe_id)
-      return std::nullopt;
-    timebase_event = PerfCounter::Tracepoint(
-        timebase_name, tracepoint_pb.name(), tracepoint_pb.filter(), *maybe_id);
+  // Leader event. Default: CPU timer.
+  PerfCounter leader_event;
+  std::string leader_name = pb_config.timebase().name();
 
-  } else if (pb_config.timebase().has_raw_event()) {
-    const auto& raw = pb_config.timebase().raw_event();
-    timebase_event = PerfCounter::RawEvent(
-        timebase_name, raw.type(), raw.config(), raw.config1(), raw.config2());
-
-  } else {
-    timebase_event = PerfCounter::BuiltinCounter(
-        timebase_name, protos::gen::PerfEvents::PerfEvents::SW_CPU_CLOCK,
-        PERF_TYPE_SOFTWARE, PERF_COUNT_SW_CPU_CLOCK);
+  // Build timebase.
+  auto maybe_perf_counter =
+      make_perf_counter(leader_name, pb_config.timebase());
+  if (!maybe_perf_counter) {
+    return std::nullopt;
   }
+  leader_event = std::move(*maybe_perf_counter);
+
+  // Build the associates.
+  std::vector<PerfCounter> associates;
+  for (const auto& event : pb_config.associate()) {
+    const auto& name = event.name();
+    auto maybe_associate_counter = make_perf_counter(name, event);
+    if (!maybe_associate_counter) {
+      return std::nullopt;
+    }
+    associates.push_back(std::move(*maybe_associate_counter));
+  }
+  leader_event.set_associates(std::move(associates));
 
   // Callstack sampling.
   bool user_frames = false;
@@ -439,10 +465,10 @@ std::optional<EventConfig> EventConfig::Create(
   pe.disabled = 1;  // will be activated via ioctl
 
   // Sampling timebase.
-  pe.type = timebase_event.attr_type;
-  pe.config = timebase_event.attr_config;
-  pe.config1 = timebase_event.attr_config1;
-  pe.config2 = timebase_event.attr_config2;
+  pe.type = leader_event.attr_type;
+  pe.config = leader_event.attr_config;
+  pe.config1 = leader_event.attr_config1;
+  pe.config2 = leader_event.attr_config2;
   if (sampling_frequency) {
     pe.freq = true;
     pe.sample_freq = sampling_frequency;
@@ -473,17 +499,48 @@ std::optional<EventConfig> EventConfig::Create(
     pe.exclude_callchain_user = true;
   }
 
+  // Build the events associated with the event leader (pe).
+  // The leader drives the capture with its frequency or period parameter.
+  // When linux captures the leader event it also reads and report the values of
+  // associated events.
+  std::vector<perf_event_attr> pe_associates;
+  if (!leader_event.associate_events.empty()) {
+    pe.read_format = PERF_FORMAT_GROUP;
+    pe_associates.reserve(leader_event.associate_events.size());
+  }
+
+  for (const auto& e : leader_event.associate_events) {
+    perf_event_attr pe_associate = {};
+    pe_associate.size = sizeof(perf_event_attr);
+    pe_associate.disabled = 0;  // activated when the leader is activated
+    pe_associate.type = e.attr_type;
+    pe_associate.config = e.attr_config;
+    pe_associate.config1 = e.attr_config1;
+    pe_associate.config2 = e.attr_config2;
+
+    // extra config ...
+    pe_associate.sample_type =
+        PERF_SAMPLE_TID | PERF_SAMPLE_TIME | PERF_SAMPLE_READ;
+    pe_associate.freq = true;
+    pe_associate.sample_freq = 0;
+    pe_associate.clockid = ToClockId(pb_config.timebase().timestamp_clock());
+    pe_associate.use_clockid = true;
+
+    pe_associates.push_back(pe_associate);
+  }
+
   return EventConfig(
-      raw_ds_config, pe, timebase_event, user_frames, kernel_frames,
-      std::move(target_filter), ring_buffer_pages.value(), read_tick_period_ms,
-      samples_per_tick_limit, remote_descriptor_timeout_ms,
+      raw_ds_config, pe, std::move(pe_associates), leader_event, user_frames,
+      kernel_frames, std::move(target_filter), ring_buffer_pages.value(),
+      read_tick_period_ms, samples_per_tick_limit, remote_descriptor_timeout_ms,
       pb_config.unwind_state_clear_period_ms(), max_enqueued_footprint_bytes,
       pb_config.target_installed_by());
 }
 
 EventConfig::EventConfig(const DataSourceConfig& raw_ds_config,
-                         const perf_event_attr& pe,
-                         const PerfCounter& timebase_event,
+                         const perf_event_attr& pe_leader,
+                         std::vector<perf_event_attr> pe_associates,
+                         const PerfCounter& leader_event,
                          bool user_frames,
                          bool kernel_frames,
                          TargetFilter target_filter,
@@ -494,8 +551,9 @@ EventConfig::EventConfig(const DataSourceConfig& raw_ds_config,
                          uint32_t unwind_state_clear_period_ms,
                          uint64_t max_enqueued_footprint_bytes,
                          std::vector<std::string> target_installed_by)
-    : perf_event_attr_(pe),
-      timebase_event_(timebase_event),
+    : perf_event_attr_(pe_leader),
+      perf_event_associates_(std::move(pe_associates)),
+      leader_event_(leader_event),
       user_frames_(user_frames),
       kernel_frames_(kernel_frames),
       target_filter_(std::move(target_filter)),

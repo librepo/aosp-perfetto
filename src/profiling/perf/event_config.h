@@ -91,6 +91,13 @@ struct PerfCounter {
   uint64_t attr_config1 = 0;  // optional extension
   uint64_t attr_config2 = 0;  // optional extension
 
+  // Events associated with this counter.
+  std::vector<PerfCounter> associate_events;
+
+  void set_associates(std::vector<PerfCounter> associates) {
+    associate_events = std::move(associates);
+  }
+
   Type event_type() const { return type; }
 
   static PerfCounter BuiltinCounter(std::string name,
@@ -143,7 +150,10 @@ class EventConfig {
   perf_event_attr* perf_attr() const {
     return const_cast<perf_event_attr*>(&perf_event_attr_);
   }
-  const PerfCounter& timebase_event() const { return timebase_event_; }
+  const std::vector<perf_event_attr>& perf_attr_associates() const {
+    return perf_event_associates_;
+  }
+  const PerfCounter& timebase_event() const { return leader_event_; }
   const std::vector<std::string>& target_installed_by() const {
     return target_installed_by_;
   }
@@ -151,8 +161,9 @@ class EventConfig {
 
  private:
   EventConfig(const DataSourceConfig& raw_ds_config,
-              const perf_event_attr& pe,
-              const PerfCounter& timebase_event,
+              const perf_event_attr& pe_leader,
+              std::vector<perf_event_attr> pe_associates,
+              const PerfCounter& leader_event,
               bool user_frames,
               bool kernel_frames,
               TargetFilter target_filter,
@@ -167,10 +178,12 @@ class EventConfig {
   // Parameter struct for the leader (timebase) perf_event_open syscall.
   perf_event_attr perf_event_attr_ = {};
 
+  std::vector<perf_event_attr> perf_event_associates_ = {};
+
   // Leader event, which is already described by |perf_event_attr_|. But this
   // additionally carries a tracepoint filter if that needs to be set via an
   // ioctl after creating the event.
-  const PerfCounter timebase_event_;
+  const PerfCounter leader_event_;
 
   // If true, include userspace frames in sampled callstacks.
   const bool user_frames_;
