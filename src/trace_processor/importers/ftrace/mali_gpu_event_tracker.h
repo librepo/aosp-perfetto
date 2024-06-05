@@ -33,6 +33,7 @@ class MaliGpuEventTracker {
                             uint32_t field_id,
                             uint32_t cpu,
                             protozero::ConstBytes blob);
+  void ParseMaliGpuMcuStateEvent(int64_t timestamp, uint32_t field_id);
 
  private:
   TraceProcessorContext* context_;
@@ -42,6 +43,12 @@ class MaliGpuEventTracker {
   StringId mali_KCPU_FENCE_WAIT_id_;
   StringId mali_CSF_INTERRUPT_id_;
   StringId mali_CSF_INTERRUPT_info_val_id_;
+
+  std::unordered_map<uint32_t, StringId> mcu_state_names_;
+  StringId current_mcu_state_name_;
+  StringId mcu_state_track_name_;
+  StringId mcu_state_scope_id_;
+
   void ParseMaliKcpuFenceSignal(int64_t timestamp, TrackId track_id);
   void ParseMaliKcpuFenceWaitStart(int64_t timestamp, TrackId track_id);
   void ParseMaliKcpuFenceWaitEnd(int64_t timestamp, TrackId track_id);
