@@ -42,16 +42,24 @@ constexpr uint64_t NormalizeUid(uint64_t uid) {
 
 class SystemInfo {
  public:
-  int32_t AllocateSynthThread() {
-    return (1 << kSynthShift) | (++next_synth_thread_);
-  }
+  int32_t AllocateSynthThread() { return ++next_synth_thread_; }
+
+  void ReserveUid(int32_t uid) { active_uids_.push_back(uid); }
 
   uint32_t ReserveCpu(uint32_t cpu) {
     last_cpu_ = std::max(last_cpu_, cpu);
     return last_cpu_;
   }
 
-  uint32_t last_cpu() const { return last_cpu_; }
+  uint32_t cpu_count() const { return last_cpu_ + 1; }
+
+  std::optional<int32_t> FirstAvailableUid() const {
+    if (active_uids_.empty()) {
+      return std::nullopt;
+    }
+
+    return *std::max_element(active_uids_.begin(), active_uids_.end()) + 1;
+  }
 
  private:
   // This is the last allocated tid. Using a tid equal to or less than this tid
@@ -79,18 +87,47 @@ class SystemInfo {
   //      2^22 (PID_MAX_LIMIT, approximately 4 million).
   //
   // SOURCE: https://man7.org/linux/man-pages/man5/proc.5.html
-  static constexpr auto kSynthShift = 22;
-  int32_t next_synth_thread_ = 0;
+  int32_t next_synth_thread_ = 1 << 22;
 
   // The last CPU index seen. If this value is 7, it means there are at least
   // 8 CPUs.
   uint32_t last_cpu_ = 0;
+
+  std::vector<int32_t> active_uids_;
 };
 
-class SyntheticThreadGroup {
+class SyntheticProcess {
  public:
-  int32_t tgid;
-  std::vector<int32_t> tids;
+  SyntheticProcess(int32_t uid, int32_t ppid, const std::vector<int32_t>& tids)
+      : uid_(uid), ppid_(ppid), tids_(tids) {}
+
+  int32_t uid() const { return uid_; }
+
+  int32_t ppid() const { return ppid_; }
+
+  int32_t tgid() const { return tids_.front(); }
+
+  const std::vector<int32_t>& tids() const { return tids_; }
+
+  int32_t RunningOn(uint32_t cpu) const { return tids_.at(1 + cpu); }
+
+  int32_t RunningOn(int32_t cpu) const {
+    return tids_.at(1 + static_cast<size_t>(cpu));
+  }
+
+ private:
+  // Even through this is a uint64_t elsewhere, to set the value in the process
+  // tree, it must be a uid.
+  int32_t uid_;
+
+  // The parent process here has not real meaning. For our synthetic thread
+  // group to render as its own trace, it needs a parent that has no special
+  // meaning. Specially, it can't be a direct child process to 0, 1, or 2. This
+  // ppid provides a detached (fake) process, allowing this thread group to
+  // appear as its own track.
+  int32_t ppid_;
+
+  std::vector<int32_t> tids_;
 };
 
 // Primitives should be stateless. All state should be stored in the context.
@@ -286,7 +323,7 @@ class Context {
 
   std::optional<SystemInfo> system_info;
 
-  std::optional<SyntheticThreadGroup> synthetic_threads;
+  std::unique_ptr<SyntheticProcess> synthetic_process;
 };
 
 // Extracts low-level data from the trace and writes it into the context. The
