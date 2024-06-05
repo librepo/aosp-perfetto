@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e91687b_7d799715",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2655,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-05T16:48:22Z",
+      "side": 1,
+      "message": "shoudl these be PostTask? My policy has always been : I only call listener callback methods if that\u0027s a tail call, but not in the middle.\nMy biggest fear is always the following: when using the in-process mode, there is no IPC, so these things will resolve into actual immediate method calls. If that happens, and the consumer calls other method, you end up having unexpected re-entrancy in TracingServiceImpl, where some other method gets called in the middle of another method, which can be hard to reason about.\nFor this reason I always PostTask-ed in these occasions.\nUp to you, i\u0027ll +2 anyways and you decide. I\u0027m not too strong about this, mainly explaining my rationale used in the past",
+      "range": {
+        "startLine": 2655,
+        "startChar": 6,
+        "endLine": 2655,
+        "endChar": 56
+      },
+      "revId": "bfa4735e8ab334a3c09415e4829d428510b77663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
