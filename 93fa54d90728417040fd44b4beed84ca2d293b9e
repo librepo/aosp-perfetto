@@ -57,6 +57,30 @@
       },
       "revId": "93fa54d90728417040fd44b4beed84ca2d293b9e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3e8bbfb_994cd395",
+        "filename": "ui/src/chrome_extension/manifest.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 2030580
+      },
+      "writtenOn": "2024-06-05T15:30:02Z",
+      "side": 1,
+      "message": "yes it is enough. I am not sure what you mean by \"behaves\" like a service worker, this just makes it so the context it is running in is an extension service worker. Which is just a DOM free environment (hence the couple of changes to `window`). It seems to be working for me, but please do let me know if it breaks in some way and I will happily fix it",
+      "parentUuid": "2f73c6ae_275aca94",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "93fa54d90728417040fd44b4beed84ca2d293b9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
