@@ -21,6 +21,7 @@
 #include "src/trace_redaction/collect_timeline_events.h"
 #include "src/trace_redaction/filter_packet_using_allowlist.h"
 #include "src/trace_redaction/find_package_uid.h"
+#include "src/trace_redaction/merge_threads.h"
 #include "src/trace_redaction/populate_allow_lists.h"
 #include "src/trace_redaction/prune_package_list.h"
 #include "src/trace_redaction/redact_ftrace_events.h"
@@ -67,10 +68,6 @@ static base::Status Main(std::string_view input,
   ftrace_allowlist->emplace_filter<FilterFtracesUsingAllowlist>();
   ftrace_allowlist->emplace_writer<WriteFtracesPassthrough>();
 
-  auto* ftrace_suspend_resume =
-      redactor.emplace_transform<RedactFtraceEvents>();
-  ftrace_suspend_resume->emplace_writer<WriteFtracesPassthrough>();
-
   // Scrub packets and ftrace events first as they will remove the largest
   // chucks of data from the trace. This will reduce the amount of data that the
   // other primitives need to operate on.
@@ -90,7 +87,35 @@ static base::Status Main(std::string_view input,
   redact_process_events->emplace_modifier<ClearComms>();
   redact_process_events->emplace_filter<ConnectedToPackage>();
 
-  // TODO(vaage): Implement and add thread merging primitives.
+  // Thread Merging...
+
+  {
+    // Important note, the filter is only applied to waking events, not switch
+    // events. The modifier is applied to both switch and waking events.
+    auto* primitive = redactor.emplace_transform<RedactSchedEvents>();
+    primitive->emplace_modifier<MergeThreads>();
+    primitive->emplace_filter<ConnectedToPackage>();
+  }
+
+  {
+    // Drops all events not connected to the target package. The only remaining
+    // events belong to the target package, so there is no reason to modify
+    // them.
+    auto* primitive = redactor.emplace_transform<RedactProcessEvents>();
+    primitive->emplace_modifier<DoNothing>();
+    primitive->emplace_filter<ConnectedToPackage>();
+  }
+
+  {
+    // Updates ftrace events (whole events) by:
+    //
+    //    Filter: Allows all events.
+    //
+    //    Writer: Replace ftrace event (outer) pids to synth thread pids.
+    auto* primitive = redactor.emplace_transform<RedactFtraceEvents>();
+    primitive->emplace_filter<MergeThreads>();
+    primitive->emplace_writer<MergeThreads>();
+  }
 
   // Configure the primitive to remove processes and threads that don't belong
   // to the target package and adds a process and threads for the synth thread
@@ -103,6 +128,8 @@ static base::Status Main(std::string_view input,
 
   Context context;
   context.package_name = package_name;
+
+  context.trusted_uids.clear();
 
   return redactor.Redact(input, output, &context);
 }
