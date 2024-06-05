@@ -102,8 +102,6 @@ perfetto_unittest_source_set("unittests") {
     "../../../../gn:gtest_and_gmock",
     "../../../../protos/perfetto/trace/profiling:zero",
     "../../../base",
-    "../../storage",
-    "../../types",
-    "../common",
+    "../../importers/common",
   ]
 }
