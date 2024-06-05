@@ -18,6 +18,7 @@
 #define SRC_TRACE_PROCESSOR_IMPORTERS_PROTO_NETWORK_TRACE_MODULE_H_
 
 #include <cstdint>
+#include <unordered_map>
 
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
@@ -72,6 +73,9 @@ class NetworkTraceModule : public ProtoImporterModule {
 
   TraceProcessorContext* context_;
   protozero::HeapBuffered<protos::pbzero::TracePacket> packet_buffer_;
+
+  bool loaded_package_names_ = false;
+  std::unordered_map<uint32_t, StringId> package_names_;
 
   const StringId net_arg_length_;
   const StringId net_arg_ip_proto_;
