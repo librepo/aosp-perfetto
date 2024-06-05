@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d9efaa2_912a6c62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-06-05T17:16:10Z",
+      "side": 1,
+      "message": "Woohoo! :D",
+      "parentUuid": "65c2787b_816992d2",
+      "revId": "f65046062e068445d84d17cf33c0a3ae3c44aa70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d50adcb_e6b038b3",
@@ -72,6 +90,30 @@
           ]
         }
       ],
+      "revId": "f65046062e068445d84d17cf33c0a3ae3c44aa70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2ead226_77114df1",
+        "filename": "ui/src/common/addEphemeralTab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-06-05T17:16:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d50adcb_e6b038b3",
+      "range": {
+        "startLine": 8,
+        "startChar": 14,
+        "endLine": 8,
+        "endChar": 41
+      },
       "revId": "f65046062e068445d84d17cf33c0a3ae3c44aa70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -117,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e714c63_da7ef1fc",
+        "filename": "ui/src/frontend/charts/histogram/state.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-06-05T17:16:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d566b3d6_d4597b2a",
+      "range": {
+        "startLine": 41,
+        "startChar": 40,
+        "endLine": 41,
+        "endChar": 50
+      },
+      "revId": "f65046062e068445d84d17cf33c0a3ae3c44aa70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78cc0645_791cd2be",
@@ -130,6 +196,30 @@
       "writtenOn": "2024-05-30T16:24:46Z",
       "side": 1,
       "message": "What should happen for empty tables? Currently it seems to just show an error.\n\nhttps://screenshot.googleplex.com/4XiHWE2okwwWi8Y",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 55
+      },
+      "revId": "f65046062e068445d84d17cf33c0a3ae3c44aa70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cd33d5b_a48ca28f",
+        "filename": "ui/src/frontend/charts/histogram/state.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-06-05T17:16:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78cc0645_791cd2be",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -163,6 +253,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3849edad_cf02603f",
+        "filename": "ui/src/frontend/charts/histogram/tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-06-05T17:16:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3608e78_16f916da",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "f65046062e068445d84d17cf33c0a3ae3c44aa70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2479000d_04d55ef1",
@@ -176,6 +290,30 @@
       "writtenOn": "2024-05-30T16:24:46Z",
       "side": 1,
       "message": "Maybe `sqlColumn` or `columnSqlName` would be clearer here?",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "f65046062e068445d84d17cf33c0a3ae3c44aa70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "285eab3f_14e3c1a4",
+        "filename": "ui/src/frontend/charts/histogram/tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-06-05T17:16:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2479000d_04d55ef1",
       "range": {
         "startLine": 30,
         "startChar": 2,
@@ -209,6 +347,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f54bc94d_f258e33b",
+        "filename": "ui/src/frontend/charts/histogram/tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-06-05T17:16:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa53bdd4_49d4c58b",
+      "range": {
+        "startLine": 94,
+        "startChar": 42,
+        "endLine": 94,
+        "endChar": 53
+      },
+      "revId": "f65046062e068445d84d17cf33c0a3ae3c44aa70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4448dd5_f2a63843",
@@ -222,6 +384,24 @@
       "writtenOn": "2024-05-30T16:24:46Z",
       "side": 1,
       "message": "Could we move this into a dedicated constant?",
+      "revId": "f65046062e068445d84d17cf33c0a3ae3c44aa70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b45e38c8_935e617e",
+        "filename": "ui/src/frontend/charts/histogram/tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-06-05T17:16:10Z",
+      "side": 1,
+      "message": "Done! Updated to be a chartConfig property.",
+      "parentUuid": "b4448dd5_f2a63843",
       "revId": "f65046062e068445d84d17cf33c0a3ae3c44aa70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

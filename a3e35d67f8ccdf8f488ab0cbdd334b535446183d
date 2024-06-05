@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be9ce482_4a8cb3c4",
+        "filename": "ui/src/common/addEphemeralTab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-06-05T17:16:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eff92d64_eba0442d",
+      "revId": "a3e35d67f8ccdf8f488ab0cbdd334b535446183d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "698c33c6_1f36ac21",
@@ -66,6 +84,24 @@
       "writtenOn": "2024-05-31T12:53:12Z",
       "side": 1,
       "message": "Missing copyright header",
+      "revId": "a3e35d67f8ccdf8f488ab0cbdd334b535446183d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98398592_63aa9958",
+        "filename": "ui/src/frontend/charts/histogram/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-06-05T17:16:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "698c33c6_1f36ac21",
       "revId": "a3e35d67f8ccdf8f488ab0cbdd334b535446183d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -118,6 +154,30 @@
       "writtenOn": "2024-05-31T12:53:12Z",
       "side": 1,
       "message": "Nit: 2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "a3e35d67f8ccdf8f488ab0cbdd334b535446183d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ef18bd8_066a6ff5",
+        "filename": "ui/src/frontend/charts/histogram/tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-06-05T17:16:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abe1ac33_c7ea522a",
       "range": {
         "startLine": 1,
         "startChar": 17,
