@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fd2246e_367b0db1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/network_packets.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-06T13:36:04Z",
+      "side": 1,
+      "message": "While you\u0027re here, why not make this a table?",
+      "range": {
+        "startLine": 17,
+        "startChar": 16,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "bd954d6bb0d039e027dd69c3e2a227145738067e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55deb950_cc324d80",
+        "filename": "src/trace_processor/tables/slice_tables.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-06T13:36:04Z",
+      "side": 1,
+      "message": "__intrinsic_android_network_packets",
+      "range": {
+        "startLine": 337,
+        "startChar": 14,
+        "endLine": 337,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5698bc86_6baa63c7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/tables/slice_tables.py",
+              "range": {
+                "startLine": 337,
+                "startChar": 0,
+                "endLine": 338,
+                "endChar": 0
+              },
+              "replacement": "    sql_name\u003d\u0027__intrinsic_android_network_packets\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bd954d6bb0d039e027dd69c3e2a227145738067e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
