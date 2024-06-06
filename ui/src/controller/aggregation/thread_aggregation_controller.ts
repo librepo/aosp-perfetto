@@ -14,7 +14,7 @@
 
 import {exists} from '../../base/utils';
 import {ColumnDef, ThreadStateExtra} from '../../common/aggregation_data';
-import {Area, Sorting} from '../../common/state';
+import {AreaSelection, Sorting} from '../../common/state';
 import {translateState} from '../../common/thread_state';
 import {globals} from '../../frontend/globals';
 import {Engine} from '../../trace_processor/engine';
@@ -40,7 +40,7 @@ export class ThreadAggregationController extends AggregationController {
     }
   }
 
-  async createAggregateView(engine: Engine, area: Area) {
+  async createAggregateView(engine: Engine, area: AreaSelection) {
     await engine.query(`drop view if exists ${this.kind};`);
     this.setThreadStateUtids(area.tracks);
     if (this.utids === undefined || this.utids.length === 0) return false;
@@ -69,7 +69,10 @@ export class ThreadAggregationController extends AggregationController {
     return true;
   }
 
-  async getExtra(engine: Engine, area: Area): Promise<ThreadStateExtra | void> {
+  async getExtra(
+    engine: Engine,
+    area: AreaSelection,
+  ): Promise<ThreadStateExtra | void> {
     this.setThreadStateUtids(area.tracks);
     if (this.utids === undefined || this.utids.length === 0) return;
 

@@ -21,7 +21,6 @@ import {Actions} from '../common/actions';
 import {DropDirection} from '../common/dragndrop_logic';
 import {COUNT_AGGREGATION} from '../common/empty_state';
 import {
-  Area,
   PivotTableAreaState,
   PivotTableResult,
   SortDirection,
@@ -127,7 +126,7 @@ export class PivotTable implements m.ClassComponent<PivotTableAttrs> {
     return globals.state.nonSerializableState.pivotTable.constrainToArea;
   }
 
-  renderDrillDownCell(area: Area, filters: DrillFilter[]) {
+  renderDrillDownCell(area: PivotTableAreaState, filters: DrillFilter[]) {
     return m(
       'td',
       m(
@@ -151,7 +150,7 @@ export class PivotTable implements m.ClassComponent<PivotTableAttrs> {
   }
 
   renderSectionRow(
-    area: Area,
+    area: PivotTableAreaState,
     path: PathItem[],
     tree: PivotTree,
     result: PivotTableResult,
@@ -211,7 +210,7 @@ export class PivotTable implements m.ClassComponent<PivotTableAttrs> {
   }
 
   renderTree(
-    area: Area,
+    area: PivotTableAreaState,
     path: PathItem[],
     tree: PivotTree,
     result: PivotTableResult,
@@ -553,7 +552,7 @@ export class PivotTable implements m.ClassComponent<PivotTableAttrs> {
     }
 
     this.renderTree(
-      globals.state.areas[attrs.selectionArea.areaId],
+      attrs.selectionArea,
       [],
       tree,
       state.queryResult,

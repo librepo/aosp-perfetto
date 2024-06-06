@@ -13,15 +13,20 @@
 // limitations under the License.
 
 import {ColumnDef} from '../../common/aggregation_data';
-import {Area, Sorting} from '../../common/state';
+import {AreaSelection, Sorting} from '../../common/state';
 import {globals} from '../../frontend/globals';
 import {Engine} from '../../trace_processor/engine';
 import {ASYNC_SLICE_TRACK_KIND} from '../../core_plugins/async_slices';
 import {THREAD_SLICE_TRACK_KIND} from '../../core_plugins/thread_slice/thread_slice_track';
 
 import {AggregationController} from './aggregation_controller';
+import {time} from '../../base/time';
 
-export function getSelectedTrackKeys(area: Area): number[] {
+export function getSelectedTrackKeys(area: {
+  start: time;
+  end: time;
+  tracks: string[];
+}): number[] {
   const selectedTrackKeys: number[] = [];
   for (const trackKey of area.tracks) {
     const track = globals.state.tracks[trackKey];
@@ -40,7 +45,7 @@ export function getSelectedTrackKeys(area: Area): number[] {
 }
 
 export class SliceAggregationController extends AggregationController {
-  async createAggregateView(engine: Engine, area: Area) {
+  async createAggregateView(engine: Engine, area: AreaSelection) {
     await engine.query(`drop view if exists ${this.kind};`);
 
     const selectedTrackKeys = getSelectedTrackKeys(area);

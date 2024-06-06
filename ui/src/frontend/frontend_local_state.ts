@@ -20,7 +20,6 @@ import {
   HighPrecisionTimeSpan,
 } from '../common/high_precision_time';
 import {
-  Area,
   FrontendLocalState as FrontendState,
   Timestamped,
   VisibleState,
@@ -138,6 +137,12 @@ export class TimeWindow {
   get latest(): time {
     return this.timeSpan.end;
   }
+}
+
+export interface Area {
+  start: time;
+  end: time;
+  tracks: string[];
 }
 
 /**

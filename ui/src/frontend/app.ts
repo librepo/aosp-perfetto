@@ -51,7 +51,6 @@ import {SqlTables} from './sql_table/well_known_tables';
 import {
   findCurrentSelection,
   focusOtherFlow,
-  lockSliceSpan,
   moveByFocusedFlow,
 } from './keyboard_event_handler';
 import {publishPermalinkHash} from './publish';
@@ -136,8 +135,7 @@ export class App implements m.ClassComponent {
   private getFirstUtidOfSelectionOrVisibleWindow(): number {
     const selection = getLegacySelection(globals.state);
     if (selection && selection.kind === 'AREA') {
-      const selectedArea = globals.state.areas[selection.areaId];
-      const firstThreadStateTrack = selectedArea.tracks.find((trackId) => {
+      const firstThreadStateTrack = selection.tracks.find((trackId) => {
         return globals.state.tracks[trackId];
       });
 
@@ -397,11 +395,16 @@ export class App implements m.ClassComponent {
       id: 'perfetto.MarkArea',
       name: 'Mark area',
       callback: () => {
-        const selection = getLegacySelection(globals.state);
-        if (selection && selection.kind === 'AREA') {
-          globals.dispatch(Actions.toggleMarkCurrentArea({persistent: false}));
-        } else if (selection) {
-          lockSliceSpan(false);
+        // Set the temporary note based on the current selected area
+        const range = globals.findTimeRangeOfSelection();
+        if (range) {
+          globals.dispatch(
+            Actions.addSpanNote({
+              start: range.start,
+              end: range.end,
+              id: '__temp__',
+            }),
+          );
         }
       },
       defaultHotkey: 'M',
@@ -410,14 +413,33 @@ export class App implements m.ClassComponent {
       id: 'perfetto.MarkAreaPersistent',
       name: 'Mark area (persistent)',
       callback: () => {
-        const selection = getLegacySelection(globals.state);
-        if (selection && selection.kind === 'AREA') {
-          globals.dispatch(Actions.toggleMarkCurrentArea({persistent: true}));
-        } else if (selection) {
-          lockSliceSpan(true);
+        // Create a new area note based on the current selection
+        const range = globals.findTimeRangeOfSelection();
+        if (range) {
+          globals.dispatch(
+            Actions.addSpanNote({start: range.start, end: range.end}),
+          );
         }
       },
       defaultHotkey: 'Shift+M',
+    },
+    {
+      id: 'perfetto.RemoveSelectedNote',
+      name: 'Remove selected note',
+      callback: () => {
+        const selection = globals.state.selection;
+        if (
+          selection.kind === 'legacy' &&
+          selection.legacySelection.kind === 'NOTE'
+        ) {
+          globals.dispatch(
+            Actions.removeNote({
+              id: selection.legacySelection.id,
+            }),
+          );
+        }
+      },
+      defaultHotkey: 'Delete',
     },
     {
       id: 'perfetto.NextFlow',
@@ -447,19 +469,28 @@ export class App implements m.ClassComponent {
       id: 'perfetto.SelectAll',
       name: 'Select all',
       callback: () => {
+        // This is a dual state command:
+        // - If one ore more tracks are already selected, select the entire span
+        //   of these tracks (using an area selection).
+        // - If nothing is selected, or all selected tracks are entirely
+        //   selected, then select the entire trace.
+        //
+        // This allows double tapping Ctrl+A to select the entire track, then
+        // select the entire trace.
         let tracksToSelect: string[] = [];
-
         const selection = getLegacySelection(globals.state);
         if (selection !== null && selection.kind === 'AREA') {
-          const area = globals.state.areas[selection.areaId];
+          // Something is already selected, let's see if it covers the entire
+          // span of the trace or not
           const coversEntireTimeRange =
-            globals.traceContext.start === area.start &&
-            globals.traceContext.end === area.end;
+            globals.traceContext.start === selection.start &&
+            globals.traceContext.end === selection.end;
+
           if (!coversEntireTimeRange) {
             // If the current selection is an area which does not cover the
             // entire time range, preserve the list of selected tracks and
             // expand the time range.
-            tracksToSelect = area.tracks;
+            tracksToSelect = selection.tracks;
           } else {
             // If the entire time range is already covered, update the selection
             // to cover all tracks.
@@ -469,14 +500,13 @@ export class App implements m.ClassComponent {
           // If the current selection is not an area, select all.
           tracksToSelect = Object.keys(globals.state.tracks);
         }
+
         const {start, end} = globals.traceContext;
         globals.dispatch(
           Actions.selectArea({
-            area: {
-              start,
-              end,
-              tracks: tracksToSelect,
-            },
+            start,
+            end,
+            tracks: tracksToSelect,
           }),
         );
       },

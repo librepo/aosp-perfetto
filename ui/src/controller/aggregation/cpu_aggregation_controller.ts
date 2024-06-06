@@ -14,7 +14,7 @@
 
 import {exists} from '../../base/utils';
 import {ColumnDef} from '../../common/aggregation_data';
-import {Area, Sorting} from '../../common/state';
+import {AreaSelection, Sorting} from '../../common/state';
 import {globals} from '../../frontend/globals';
 import {Engine} from '../../trace_processor/engine';
 import {CPU_SLICE_TRACK_KIND} from '../../core_plugins/cpu_slices';
@@ -22,7 +22,7 @@ import {CPU_SLICE_TRACK_KIND} from '../../core_plugins/cpu_slices';
 import {AggregationController} from './aggregation_controller';
 
 export class CpuAggregationController extends AggregationController {
-  async createAggregateView(engine: Engine, area: Area) {
+  async createAggregateView(engine: Engine, area: AreaSelection) {
     await engine.query(`drop view if exists ${this.kind};`);
 
     const selectedCpus: number[] = [];

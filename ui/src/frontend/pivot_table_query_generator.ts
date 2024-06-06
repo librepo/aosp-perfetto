@@ -15,10 +15,13 @@
  */
 
 import {sqliteString} from '../base/string_utils';
-import {Area, PivotTableQuery, PivotTableState} from '../common/state';
+import {
+  PivotTableAreaState,
+  PivotTableQuery,
+  PivotTableState,
+} from '../common/state';
 import {getSelectedTrackKeys} from '../controller/aggregation/slice_aggregation_controller';
 
-import {globals} from './globals';
 import {Aggregation, TableColumn} from './pivot_table_types';
 import {SqlTables} from './sql_table/well_known_tables';
 
@@ -86,7 +89,7 @@ function aggregationAlias(aggregationIndex: number): string {
   return `agg_${aggregationIndex}`;
 }
 
-export function areaFilters(area: Area): string[] {
+export function areaFilters(area: PivotTableAreaState): string[] {
   return [
     `ts + dur > ${area.start}`,
     `ts < ${area.end}`,
@@ -153,9 +156,7 @@ export function generateQueryFromState(
   }
 
   const whereClause = state.constrainToArea
-    ? `where ${areaFilters(
-        globals.state.areas[state.selectionArea.areaId],
-      ).join(' and\n')}`
+    ? `where ${areaFilters(state.selectionArea).join(' and\n')}`
     : '';
   const text = `
     INCLUDE PERFETTO MODULE slices.slices;
