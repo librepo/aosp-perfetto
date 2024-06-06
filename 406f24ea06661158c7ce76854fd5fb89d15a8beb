@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2baf006b_48aeeab1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_idle.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-06T16:14:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79134223_c2b7112e",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 76
+      },
+      "revId": "406f24ea06661158c7ce76854fd5fb89d15a8beb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e8154d4_80715fd4",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "406f24ea06661158c7ce76854fd5fb89d15a8beb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80dc0d30_231dfc5a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_idle.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-06T16:14:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e8154d4_80715fd4",
+      "range": {
+        "startLine": 52,
+        "startChar": 62,
+        "endLine": 52,
+        "endChar": 66
+      },
       "revId": "406f24ea06661158c7ce76854fd5fb89d15a8beb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
