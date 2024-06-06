@@ -42,9 +42,9 @@ class StdlibCounterIntervals(TestSuite):
         SELECT * FROM counter_leading_intervals !(foo);
         """,
         out=Csv("""
-        "id","ts","track_id","dur","value"
-        0,0,1,20,10
-        4,20,1,19980,30
-        1,0,2,10,10
-        3,10,2,19990,20
+        "id","ts","track_id","dur","value","delta_value"
+        0,0,1,20,10,"[NULL]"
+        4,20,1,19980,30,20
+        1,0,2,10,10,"[NULL]"
+        3,10,2,19990,20,10
         """))
