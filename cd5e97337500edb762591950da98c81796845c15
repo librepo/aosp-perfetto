@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f73e23a4_c52b4c65",
+        "filename": "src/trace_redaction/collect_system_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-06T11:19:33Z",
+      "side": 1,
+      "message": "These are both inside a oneof so you can have early returns here.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 3
+      },
+      "revId": "cd5e97337500edb762591950da98c81796845c15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d46ed30c_e1b4e044",
+        "filename": "src/trace_redaction/collect_system_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-06T11:19:33Z",
+      "side": 1,
+      "message": "Can we just not parent it to pid \u003d\u003d 1 (which is considered to be init generally on Linux)?",
+      "range": {
+        "startLine": 117,
+        "startChar": 47,
+        "endLine": 117,
+        "endChar": 51
+      },
+      "revId": "cd5e97337500edb762591950da98c81796845c15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d783fb7b_6b708139",
+        "filename": "src/trace_redaction/trace_redaction_framework.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-06T11:19:33Z",
+      "side": 1,
+      "message": "The problem with this approach is that there are certain UID values which are treated specially in Android and almost certainly doing this would cause the UID to be in the isolated UID space. Can we maybe just make this SYSTEM_UID instead (i.e. 1000) as I think that is most representative of the \"type\" of process this is.",
+      "range": {
+        "startLine": 59,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a94acfb2_f2725832",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_redaction/trace_redaction_framework.h",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "  std::optional\u003cint32_t\u003e FirstAvailableUid(\n      const std::vector\u003cint32_t\u003e\u0026 trusted_uids) const {\n"
+            },
+            {
+              "path": "src/trace_redaction/trace_redaction_framework.h",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "    int32_t first_available_uid \u003d\n        *std::max_element(active_uids_.begin(), active_uids_.end()) + 1;\n\n    // If the first available uid is in the trusted uid list, then it is\n    // already in use.\n    if (std::find(trusted_uids.begin(), trusted_uids.end(),\n                  first_available_uid) !\u003d trusted_uids.end()) {\n      return std::nullopt;\n    }\n\n    return first_available_uid;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cd5e97337500edb762591950da98c81796845c15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
