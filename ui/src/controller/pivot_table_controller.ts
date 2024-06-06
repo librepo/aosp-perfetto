@@ -17,6 +17,8 @@
 import {Actions} from '../common/actions';
 import {
   AreaSelection,
+  LegacySelection,
+  PivotTableAreaState,
   PivotTableQuery,
   PivotTableQueryMetadata,
   PivotTableResult,
@@ -187,7 +189,7 @@ function createEmptyQueryResult(
 export class PivotTableController extends Controller<{}> {
   static detailsCount = 0;
   engine: Engine;
-  lastQueryAreaId = '';
+  lastQueryArea?: PivotTableAreaState;
   lastQueryAreaTracks = new Set<string>();
 
   constructor(args: {engine: Engine}) {
@@ -215,12 +217,12 @@ export class PivotTableController extends Controller<{}> {
       return false;
     }
 
-    const newTracks = new Set(globals.state.areas[selection.areaId].tracks);
+    const newTracks = new Set(selection.tracks);
     if (
-      this.lastQueryAreaId !== state.selectionArea.areaId ||
+      this.lastQueryArea !== state.selectionArea ||
       !this.sameTracks(newTracks)
     ) {
-      this.lastQueryAreaId = state.selectionArea.areaId;
+      this.lastQueryArea = state.selectionArea;
       this.lastQueryAreaTracks = newTracks;
       return true;
     }
@@ -271,6 +273,8 @@ export class PivotTableController extends Controller<{}> {
     );
   }
 
+  private previousSelection: LegacySelection | null = null;
+
   run() {
     if (!PIVOT_TABLE_REDUX_FLAG.get()) {
       return;
@@ -297,9 +301,11 @@ export class PivotTableController extends Controller<{}> {
       selection !== null &&
       selection.kind === 'AREA' &&
       (pivotTableState.selectionArea === undefined ||
-        pivotTableState.selectionArea.areaId !== selection.areaId)
+        this.previousSelection !== selection)
     ) {
-      globals.dispatch(Actions.togglePivotTable({areaId: selection.areaId}));
+      globals.dispatch(Actions.togglePivotTable({area: selection}));
     }
+
+    this.previousSelection = selection;
   }
 }

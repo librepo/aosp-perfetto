@@ -17,10 +17,7 @@ import {assertExists} from '../base/logging';
 import {runValidator} from '../base/validators';
 import {Actions} from '../common/actions';
 import {ConversionJobStatus} from '../common/conversion_jobs';
-import {
-  createEmptyNonSerializableState,
-  createEmptyState,
-} from '../common/empty_state';
+import {createEmptyState} from '../common/empty_state';
 import {EngineConfig, ObjectById, STATE_VERSION, State} from '../common/state';
 import {
   BUCKET_NAME,
@@ -226,11 +223,6 @@ function upgradeState(state: State): State {
     console.warn(message);
     updateStatus(message);
     return newState;
-  } else {
-    // Loaded state is presumed to be compatible with the State type
-    // definition in the app. However, a non-serializable part has to be
-    // recreated.
-    state.nonSerializableState = createEmptyNonSerializableState();
   }
   return state;
 }

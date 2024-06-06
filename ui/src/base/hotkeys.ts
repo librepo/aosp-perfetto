@@ -86,6 +86,7 @@ type Special =
   | 'ArrowDown'
   | 'ArrowLeft'
   | 'ArrowRight'
+  | 'Delete'
   | '['
   | ']';
 export type Key = Alphabet | Number | Special;

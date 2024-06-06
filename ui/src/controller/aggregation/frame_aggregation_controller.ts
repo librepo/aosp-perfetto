@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {ColumnDef} from '../../common/aggregation_data';
-import {Area, Sorting} from '../../common/state';
+import {AreaSelection, Sorting} from '../../common/state';
 import {globals} from '../../frontend/globals';
 import {Engine} from '../../trace_processor/engine';
 import {ACTUAL_FRAMES_SLICE_TRACK_KIND} from '../../core_plugins/frames';
@@ -21,7 +21,7 @@ import {ACTUAL_FRAMES_SLICE_TRACK_KIND} from '../../core_plugins/frames';
 import {AggregationController} from './aggregation_controller';
 
 export class FrameAggregationController extends AggregationController {
-  async createAggregateView(engine: Engine, area: Area) {
+  async createAggregateView(engine: Engine, area: AreaSelection) {
     await engine.query(`drop view if exists ${this.kind};`);
 
     const selectedSqlTrackIds: number[] = [];
