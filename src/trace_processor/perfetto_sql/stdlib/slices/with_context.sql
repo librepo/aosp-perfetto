@@ -79,8 +79,8 @@ SELECT
   slice.thread_ts,
   slice.thread_dur
 FROM slice
-JOIN thread_track ON slice.track_id = thread_track.id
-JOIN thread USING (utid)
+CROSS JOIN thread_track ON slice.track_id = thread_track.id
+CROSS JOIN thread USING (utid)
 LEFT JOIN process USING (upid);
 
 -- All process slices with data about process track and process.
@@ -137,5 +137,5 @@ SELECT
   slice.thread_ts,
   slice.thread_dur
 FROM slice
-JOIN process_track ON slice.track_id = process_track.id
-JOIN process USING (upid);
+CROSS JOIN process_track ON slice.track_id = process_track.id
+CROSS JOIN process USING (upid);
