@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b661d29f_fdd20944",
+        "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-06T14:42:08Z",
+      "side": 1,
+      "message": "Why is this not just a templated function? We really avoid using macros where not necessary...",
+      "range": {
+        "startLine": 48,
+        "startChar": 69,
+        "endLine": 51,
+        "endChar": 69
+      },
+      "revId": "e25082ff792efe5ae116a67db24dd556414da7c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70794d52_fce05009",
+        "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-06T14:42:08Z",
+      "side": 1,
+      "message": "I\u0027d PERFETTO_FATAL this actually. This seems like this should be impossible no matter the trace contents, and PERFETTO_FATAL is the right approach for that.",
+      "range": {
+        "startLine": 179,
+        "startChar": 6,
+        "endLine": 179,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4e332d8d_26f68f29",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.cc",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 182,
+                "endChar": 0
+              },
+              "replacement": "    PERFETTO_FATAL(\"Unknown MCU state id\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e25082ff792efe5ae116a67db24dd556414da7c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
