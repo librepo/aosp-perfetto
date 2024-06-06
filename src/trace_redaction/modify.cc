@@ -29,11 +29,12 @@ void ClearComms::Modify(const Context& context,
                         int32_t* pid,
                         std::string* comm) const {
   PERFETTO_DCHECK(context.timeline);
-  PERFETTO_DCHECK(context.package_uid.has_value());
+  PERFETTO_DCHECK(context.package_info);
   PERFETTO_DCHECK(pid);
   PERFETTO_DCHECK(comm);
 
-  if (!context.timeline->PidConnectsToUid(ts, *pid, *context.package_uid)) {
+  if (!context.timeline->PidConnectsToUid(ts, *pid,
+                                          context.package_info->info().uid())) {
     comm->clear();
   }
 }

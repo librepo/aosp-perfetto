@@ -16,6 +16,7 @@
 
 #include "src/trace_redaction/redact_sched_events.h"
 #include "src/base/test/status_matchers.h"
+#include "src/trace_redaction/trace_redaction_test_util.h"
 #include "test/gtest_and_gmock.h"
 
 #include "protos/perfetto/trace/ftrace/ftrace_event.gen.h"
@@ -62,9 +63,10 @@ class ChangePidTo : public PidCommModifier {
               int32_t* pid,
               std::string*) const override {
     PERFETTO_DCHECK(context.timeline);
-    PERFETTO_DCHECK(context.package_uid.has_value());
+    PERFETTO_DCHECK(context.package_info);
     PERFETTO_DCHECK(pid);
-    if (!context.timeline->PidConnectsToUid(ts, *pid, *context.package_uid)) {
+    if (!context.timeline->PidConnectsToUid(
+            ts, *pid, context.package_info->info().uid())) {
       *pid = new_pid;
     }
   }
@@ -131,7 +133,8 @@ class RedactSchedSwitchFtraceEventTest : public testing::Test {
 // In this case, the target uid will be UID A. That means the comm values for
 // PID B should be removed, and the comm values for PID A should remain.
 TEST_F(RedactSchedSwitchFtraceEventTest, KeepsTargetCommValues) {
-  context_.package_uid = kUidA;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidA);
 
   auto packet_buffer = packet_.SerializeAsString();
 
@@ -162,7 +165,8 @@ TEST_F(RedactSchedSwitchFtraceEventTest, KeepsTargetCommValues) {
 // verifies all comm values will be removed when testing against an unused
 // uid.
 TEST_F(RedactSchedSwitchFtraceEventTest, RemovesAllCommsIfPackageDoesntExist) {
-  context_.package_uid = kUidC;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidC);
 
   auto packet_buffer = packet_.SerializeAsString();
 
@@ -237,7 +241,8 @@ TEST_F(RedactCompactSchedSwitchTest, KeepsTargetCommValues) {
   AddSwitchEvent(kTimeA, kPidA, 0, 0, kCommIndexA);
   AddSwitchEvent(kTimeB, kPidB, 0, 0, kCommIndexB);
 
-  context_.package_uid = kUidA;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidA);
 
   auto packet_buffer = packet_.SerializeAsString();
 
@@ -268,7 +273,8 @@ TEST_F(RedactCompactSchedSwitchTest, ChangingSharedCommonRetainsComm) {
   AddSwitchEvent(kTimeA, kPidA, 0, 0, kCommIndexA);
   AddSwitchEvent(kTimeB, kPidB, 0, 0, kCommIndexA);
 
-  context_.package_uid = kUidA;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidA);
 
   auto packet_buffer = packet_.SerializeAsString();
 
@@ -300,7 +306,8 @@ TEST_F(RedactCompactSchedSwitchTest, RemovesAllCommsIfPackageDoesntExist) {
   AddSwitchEvent(kTimeA, kPidA, 0, 0, kCommIndexA);
   AddSwitchEvent(kTimeB, kPidB, 0, 0, kCommIndexB);
 
-  context_.package_uid = kUidC;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidC);
 
   auto packet_buffer = packet_.SerializeAsString();
 
@@ -331,7 +338,8 @@ TEST_F(RedactCompactSchedSwitchTest, CanChangePid) {
   AddSwitchEvent(kTimeB, kPidB, 0, 0, kCommIndexB);
 
   // Because the target is package A, PidA should be remain. PidB should change.
-  context_.package_uid = kUidA;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidA);
 
   auto packet_buffer = packet_.SerializeAsString();
 
@@ -416,7 +424,8 @@ class RedactSchedWakingFtraceEventTest : public testing::Test {
 };
 
 TEST_F(RedactSchedWakingFtraceEventTest, WakeeKeepsCommWhenConnectedToPackage) {
-  context_.package_uid = kUidB;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidB);
 
   auto packet_buffer = packet_.SerializeAsString();
 
@@ -436,7 +445,8 @@ TEST_F(RedactSchedWakingFtraceEventTest, WakeeKeepsCommWhenConnectedToPackage) {
 
 TEST_F(RedactSchedWakingFtraceEventTest,
        WakeeLosesCommWhenNotConnectedToPackage) {
-  context_.package_uid = kUidA;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidA);
 
   auto packet_buffer = packet_.SerializeAsString();
 
@@ -457,7 +467,8 @@ TEST_F(RedactSchedWakingFtraceEventTest,
 TEST_F(RedactSchedWakingFtraceEventTest, WakeeKeepsPidWhenConnectedToPackage) {
   redact.emplace_modifier<ChangePidTo<kPidD>>();
 
-  context_.package_uid = kUidB;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidB);
 
   auto packet_buffer = packet_.SerializeAsString();
 
@@ -481,7 +492,8 @@ TEST_F(RedactSchedWakingFtraceEventTest,
        WakeeLosesPidWhenNotConnectedToPackage) {
   redact.emplace_modifier<ChangePidTo<kPidD>>();
 
-  context_.package_uid = kUidA;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidA);
 
   auto packet_buffer = packet_.SerializeAsString();
 
@@ -503,7 +515,8 @@ TEST_F(RedactSchedWakingFtraceEventTest,
 TEST_F(RedactSchedWakingFtraceEventTest, WakerPidIsLeftUnaffected) {
   redact.emplace_modifier<ChangePidTo<kPidD>>();
 
-  context_.package_uid = kUidB;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidB);
 
   auto packet_buffer = packet_.SerializeAsString();
 
@@ -529,7 +542,8 @@ class FilterCompactSchedWakingEventsTest : public testing::Test {
   void SetUp() {
     // Uid B is used instead of Uid A because Pid A, belonging to Uid A, is the
     // waker. Pid B and Pid C are the wakees.
-    context_.package_uid = kUidB;
+    context_.package_info =
+        TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidB);
 
     // FilterSchedWakingEvents expects a timeline because most
     // FilterSchedWakingEvents::Filter filters will need one. However, the

@@ -20,6 +20,7 @@
 
 #include "src/base/test/status_matchers.h"
 #include "src/trace_redaction/find_package_uid.h"
+#include "src/trace_redaction/trace_redaction_test_util.h"
 #include "test/gtest_and_gmock.h"
 
 #include "protos/perfetto/trace/android/packages_list.gen.h"
@@ -195,8 +196,8 @@ TEST(FindPackageUidTest, FindsUidInPackageList) {
   status = find.End(&context);
   ASSERT_OK(status) << status.message();
 
-  ASSERT_TRUE(context.package_uid.has_value());
-  ASSERT_EQ(NormalizeUid(context.package_uid.value()), NormalizeUid(10205));
+  ASSERT_TRUE(context.package_info);
+  ASSERT_TRUE(context.package_info->SameAs(10205));
 }
 
 TEST(FindPackageUidTest, ContinuesOverNonPackageList) {
@@ -219,7 +220,7 @@ TEST(FindPackageUidTest, ContinuesOverNonPackageList) {
   status = find.End(&context);
   ASSERT_FALSE(status.ok()) << status.message();
 
-  ASSERT_FALSE(context.package_uid.has_value());
+  ASSERT_FALSE(context.package_info);
 }
 
 TEST(FindPackageUidTest, ContinuesOverPackageListWithOutPackageName) {
@@ -242,7 +243,7 @@ TEST(FindPackageUidTest, ContinuesOverPackageListWithOutPackageName) {
   status = find.End(&context);
   ASSERT_FALSE(status.ok()) << status.message();
 
-  ASSERT_FALSE(context.package_uid.has_value());
+  ASSERT_FALSE(context.package_info);
 }
 
 TEST(FindPackageUidTest, MissingPackageNameReturnsError) {
@@ -263,7 +264,8 @@ TEST(FindPackageUidTest, FailsIfUidStartsInitialized) {
 
   Context context;
   context.package_name = "com.google.android.uvexposurereporter";
-  context.package_uid = 1000;
+  context.package_info =
+      TraceRedactionTestUtil::CreateFakePackage(context.package_name, 1000);
 
   const FindPackageUid find;
 

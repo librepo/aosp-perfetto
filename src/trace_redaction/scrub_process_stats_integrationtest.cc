@@ -21,8 +21,8 @@
 #include "src/base/test/status_matchers.h"
 #include "src/trace_redaction/collect_timeline_events.h"
 #include "src/trace_redaction/scrub_process_stats.h"
-#include "src/trace_redaction/trace_redaction_framework.h"
 #include "src/trace_redaction/trace_redaction_integration_fixture.h"
+#include "src/trace_redaction/trace_redaction_test_util.h"
 #include "src/trace_redaction/trace_redactor.h"
 #include "test/gtest_and_gmock.h"
 
@@ -41,8 +41,8 @@ class ScrubProcessStatsTest : public testing::Test,
     auto* scrub = trace_redactor()->emplace_transform<ScrubProcessStats>();
     scrub->emplace_filter<ConnectedToPackage>();
 
-    // Package "com.Unity.com.unity.multiplayer.samples.coop";
-    context()->package_uid = 10252;
+    context()->package_info = TraceRedactionTestUtil::CreateFakePackage(
+        "com.Unity.com.unity.multiplayer.samples.coop", 10252);
   }
 
   // Gets pids from all process_stats messages in the trace (bytes).

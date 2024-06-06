@@ -28,23 +28,24 @@
 namespace perfetto::trace_redaction {
 namespace {
 
-bool ShouldKeepPackageInfo(protozero::Field package_info, uint64_t uid) {
+bool ShouldKeepPackageInfo(const PackageInfo& package,
+                           protozero::Field package_info) {
   PERFETTO_DCHECK(package_info.id() ==
                   protos::pbzero::PackagesList::kPackagesFieldNumber);
 
   protozero::ProtoDecoder decoder(package_info.as_bytes());
   auto uid_field = decoder.FindField(
       protos::pbzero::PackagesList::PackageInfo::kUidFieldNumber);
+  auto uid = uid_field.as_uint64();
 
-  return uid_field.valid() &&
-         NormalizeUid(uid_field.as_uint64()) == NormalizeUid(uid);
+  return uid_field.valid() && package.SameAs(uid);
 }
 
 }  // namespace
 
 base::Status PrunePackageList::Transform(const Context& context,
                                          std::string* packet) const {
-  if (!context.package_uid.has_value()) {
+  if (!context.package_info) {
     return base::ErrStatus("PrunePackageList: missing package uid.");
   }
 
@@ -58,8 +59,6 @@ base::Status PrunePackageList::Transform(const Context& context,
   if (!package_list.valid()) {
     return base::OkStatus();
   }
-
-  auto uid = context.package_uid.value();
 
   protozero::HeapBuffered<protos::pbzero::TracePacket> packet_message;
 
@@ -82,7 +81,7 @@ base::Status PrunePackageList::Transform(const Context& context,
       // If packages and uid matches, keep.
       if (package_field.id() !=
               protos::pbzero::PackagesList::kPackagesFieldNumber ||
-          ShouldKeepPackageInfo(package_field, uid)) {
+          ShouldKeepPackageInfo(*context.package_info, package_field)) {
         proto_util::AppendField(package_field, package_list_message);
       }
     }

@@ -115,7 +115,7 @@ base::Status RedactSchedEvents::Transform(const Context& context,
     return base::ErrStatus("RedactSchedEvents: missing timeline.");
   }
 
-  if (!context.package_uid.has_value()) {
+  if (!context.package_info) {
     return base::ErrStatus("RedactSchedEvents: missing package uid.");
   }
 

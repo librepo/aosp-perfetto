@@ -31,7 +31,7 @@ namespace perfetto::trace_redaction {
 
 base::Status ScrubProcessStats::Transform(const Context& context,
                                           std::string* packet) const {
-  if (!context.package_uid.has_value()) {
+  if (!context.package_info) {
     return base::ErrStatus("FilterProcessStats: missing package uid.");
   }
 

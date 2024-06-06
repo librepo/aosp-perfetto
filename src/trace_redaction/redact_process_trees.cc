@@ -83,7 +83,7 @@ base::Status RedactProcessTrees::Transform(const Context& context,
                                            std::string* packet) const {
   PERFETTO_DCHECK(packet);
 
-  if (!context.package_uid.has_value()) {
+  if (!context.package_info) {
     return base::ErrStatus("RedactProcessTrees: missing package uid.");
   }
 

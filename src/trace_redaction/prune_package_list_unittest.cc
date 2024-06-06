@@ -20,6 +20,7 @@
 #include <string>
 
 #include "src/trace_redaction/prune_package_list.h"
+#include "src/trace_redaction/trace_redaction_test_util.h"
 #include "test/gtest_and_gmock.h"
 
 #include "protos/perfetto/trace/android/packages_list.gen.h"
@@ -137,7 +138,8 @@ TEST(PrunePackageListTest, ReturnsErrorWhenPackageUidIsMissing) {
 
 TEST(PrunePackageListTest, NoopWhenThereIsNoPackageList) {
   Context context;
-  context.package_uid.emplace(1037);
+  context.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", 1037);
 
   const auto before = CreateNoPackageListPacket();
   auto after = CreateNoPackageListPacket();
@@ -155,7 +157,8 @@ TEST(PrunePackageListTest, NoopWhenThereIsNoPackageList) {
 // PackageInfo entries.
 TEST(PrunePackageListTest, RemovesPackagesInfoFromPackageList) {
   Context context;
-  context.package_uid.emplace(1037);
+  context.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", 1037);
 
   const auto before = CreateTestPacket();
   auto after = CreateTestPacket();

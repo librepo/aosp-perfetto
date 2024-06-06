@@ -28,7 +28,7 @@ base::Status FindPackageUid::Begin(Context* context) const {
     return base::ErrStatus("FindPackageUid: missing package name.");
   }
 
-  if (context->package_uid.has_value()) {
+  if (context->package_info) {
     return base::ErrStatus("FindPackageUid: package uid already found.");
   }
 
@@ -39,7 +39,7 @@ base::Status FindPackageUid::Collect(
     const protos::pbzero::TracePacket::Decoder& packet,
     Context* context) const {
   // If a package has been found in a pervious iteration, stop.
-  if (context->package_uid.has_value()) {
+  if (context->package_info) {
     return base::OkStatus();
   }
 
@@ -64,7 +64,8 @@ base::Status FindPackageUid::Collect(
       // forgiving.
       if (base::StringView(context->package_name)
               .CaseInsensitiveEq(name.as_string())) {
-        context->package_uid = NormalizeUid(uid.as_uint64());
+        context->package_info =
+            std::make_unique<PackageInfo>(package->data(), package->size());
         return base::OkStatus();
       }
     }
@@ -74,7 +75,7 @@ base::Status FindPackageUid::Collect(
 }
 
 base::Status FindPackageUid::End(Context* context) const {
-  if (!context->package_uid.has_value()) {
+  if (!context->package_info) {
     return base::ErrStatus("FindPackageUid: did not find package uid.");
   }
 

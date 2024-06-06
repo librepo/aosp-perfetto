@@ -29,16 +29,44 @@
 #include "src/trace_redaction/frame_cookie.h"
 #include "src/trace_redaction/process_thread_timeline.h"
 
+#include "protos/perfetto/trace/android/packages_list.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
 namespace perfetto::trace_redaction {
 
-// Multiple packages can share the same name. This is common when a device has
-// multiple users. When this happens, each instance shares the 5 least
-// significant digits.
-constexpr uint64_t NormalizeUid(uint64_t uid) {
-  return uid % 1000000;
-}
+class PackageInfo {
+ public:
+  using Decoder = protos::pbzero::PackagesList::PackageInfo::Decoder;
+
+  PackageInfo(const uint8_t* data, size_t size) : data_(data, data + size) {
+    info_ = std::make_unique<Decoder>(data_.data(), data_.size());
+  }
+
+  bool SameAs(uint64_t uid) const {
+    PERFETTO_DCHECK(info_);
+    return NormalizeUid(info_->uid()) == NormalizeUid(uid);
+  }
+
+  const Decoder& info() const {
+    PERFETTO_DCHECK(info_);
+    return *info_;
+  }
+
+  static constexpr uint64_t NormalizeUid(uint64_t uid) {
+    // Multiple packages can share the same name. This is common when a device
+    // has multiple users. When this happens, each instance shares the 5 least
+    // significant digits.
+    return uid % 1000000;
+  }
+
+ private:
+  // Because a decoder is just a wrapper around a buffer, the data must be
+  // copied and the decoder be built around it.
+  std::vector<uint8_t> data_;
+
+  // The copy constructor is disabled, that's why it's a unique ptr.
+  std::unique_ptr<protos::pbzero::PackagesList::PackageInfo::Decoder> info_;
+};
 
 class SystemInfo {
  public:
@@ -177,7 +205,7 @@ class Context {
   //      cmdline: "com.google.android.gms.persistent"
   //      uid: 1010113
   //    }
-  std::optional<uint64_t> package_uid;
+  std::unique_ptr<PackageInfo> package_info;
 
   // Trace packets contain a "one of" entry called "data". This field can be
   // thought of as the message. A track packet with have other fields along

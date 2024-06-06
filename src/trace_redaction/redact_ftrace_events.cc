@@ -88,8 +88,8 @@ bool FilterRss::Includes(const Context& context, protozero::Field event) const {
   if (event_decoder.has_rss_stat_throttled() || event_decoder.has_rss_stat()) {
     // The event's pid is unsigned, but tids are always signed.
     auto pid = static_cast<int32_t>(event_decoder.pid());
-    return context.timeline->PidConnectsToUid(event_decoder.timestamp(), pid,
-                                              *context.package_uid);
+    return context.timeline->PidConnectsToUid(
+        event_decoder.timestamp(), pid, context.package_info->info().uid());
   }
 
   return true;

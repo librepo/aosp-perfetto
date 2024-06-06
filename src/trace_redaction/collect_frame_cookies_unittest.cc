@@ -18,6 +18,7 @@
 #include "src/trace_redaction/collect_frame_cookies.h"
 #include "src/base/test/status_matchers.h"
 #include "src/trace_redaction/collect_timeline_events.h"
+#include "src/trace_redaction/trace_redaction_test_util.h"
 #include "test/gtest_and_gmock.h"
 
 #include "protos/perfetto/trace/android/frame_timeline_event.gen.h"
@@ -209,7 +210,8 @@ class ReduceFrameCookiesTest : public testing::Test,
                                public testing::WithParamInterface<int32_t> {
  protected:
   void SetUp() {
-    context_.package_uid = kUidA;
+    context_.package_info =
+        TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidA);
 
     // Time A   +- Time B       +- Time C    +- Time D   +- Time E
     //          |                            |

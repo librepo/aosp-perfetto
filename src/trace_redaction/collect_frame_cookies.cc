@@ -133,7 +133,7 @@ base::Status CollectFrameCookies::Collect(
 }
 
 base::Status ReduceFrameCookies::Build(Context* context) const {
-  if (!context->package_uid.has_value()) {
+  if (!context->package_info) {
     return base::ErrStatus("ReduceFrameCookies: missing package uid.");
   }
 
@@ -151,8 +151,8 @@ base::Status ReduceFrameCookies::Build(Context* context) const {
   // Filter the global cookies down to cookies that belong to the target package
   // (uid).
   for (const auto& cookie : context->global_frame_cookies) {
-    if (context->timeline->PidConnectsToUid(cookie.ts, cookie.pid,
-                                            *context->package_uid)) {
+    if (context->timeline->PidConnectsToUid(
+            cookie.ts, cookie.pid, context->package_info->info().uid())) {
       context->package_frame_cookies.insert(cookie.cookie);
     }
   }

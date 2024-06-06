@@ -34,7 +34,8 @@ void MergeThreadsPids::Modify(const Context& context,
     return;
   }
 
-  if (context.timeline->PidConnectsToUid(ts, *pid, *context.package_uid)) {
+  if (context.timeline->PidConnectsToUid(ts, *pid,
+                                         context.package_info->info().uid())) {
     return;
   }
 

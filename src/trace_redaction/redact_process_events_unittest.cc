@@ -15,16 +15,15 @@
  */
 
 #include "src/trace_redaction/redact_process_events.h"
-#include "perfetto/protozero/scattered_heap_buffer.h"
-#include "protos/perfetto/trace/ftrace/ftrace.gen.h"
-#include "protos/perfetto/trace/ftrace/power.gen.h"
-#include "protos/perfetto/trace/ftrace/sched.gen.h"
 #include "src/base/test/status_matchers.h"
+#include "src/trace_redaction/trace_redaction_test_util.h"
 #include "test/gtest_and_gmock.h"
 
+#include "protos/perfetto/trace/ftrace/ftrace.gen.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event.gen.h"
-#include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event_bundle.gen.h"
+#include "protos/perfetto/trace/ftrace/power.gen.h"
+#include "protos/perfetto/trace/ftrace/sched.gen.h"
 #include "protos/perfetto/trace/ftrace/task.gen.h"
 #include "protos/perfetto/trace/trace.gen.h"
 #include "protos/perfetto/trace/trace_packet.gen.h"
@@ -70,7 +69,8 @@ TEST_F(RedactProcessEventsTest, RejectMissingPackageUid) {
 
 TEST_F(RedactProcessEventsTest, RejectMissingTimeline) {
   Context context;
-  context.package_uid = kUidA;
+  context.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidA);
 
   protos::gen::TracePacket packet;
   auto packet_str = packet.SerializeAsString();
@@ -80,7 +80,8 @@ TEST_F(RedactProcessEventsTest, RejectMissingTimeline) {
 
 TEST_F(RedactProcessEventsTest, RejectMissingPacket) {
   Context context;
-  context.package_uid = kUidA;
+  context.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidA);
   context.timeline = std::make_unique<ProcessThreadTimeline>();
 
   ASSERT_FALSE(redact_.Transform(context, nullptr).ok());
@@ -88,7 +89,8 @@ TEST_F(RedactProcessEventsTest, RejectMissingPacket) {
 
 TEST_F(RedactProcessEventsTest, EmptyMissingPacket) {
   Context context;
-  context.package_uid = kUidA;
+  context.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidA);
   context.timeline = std::make_unique<ProcessThreadTimeline>();
 
   std::string packet_str;
@@ -139,7 +141,8 @@ TEST_F(RedactNewTaskTest, KeepCommInPackage) {
 
   // The new task is for Pid A. Pid A is part of Uid A. Keep Uid A; keep new
   // task.
-  context_.package_uid = kUidA;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidA);
 
   auto packet_str = packet_.SerializeAsString();
   ASSERT_OK(redact_.Transform(context_, &packet_str));
@@ -167,7 +170,8 @@ TEST_F(RedactNewTaskTest, ClearCommOutsidePackage) {
 
   // The new task is for Pid A. Pid A is part of Uid A. Keep Uid B; clear the
   // comm.
-  context_.package_uid = kUidB;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidB);
 
   auto packet_str = packet_.SerializeAsString();
   ASSERT_OK(redact_.Transform(context_, &packet_str));
@@ -195,7 +199,8 @@ TEST_F(RedactNewTaskTest, KeepTaskInPackage) {
 
   // The new task is for Pid A. Pid A is part of Uid A. Keep Uid A; keep new
   // task.
-  context_.package_uid = kUidA;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidA);
 
   auto packet_str = packet_.SerializeAsString();
   ASSERT_OK(redact_.Transform(context_, &packet_str));
@@ -220,7 +225,8 @@ TEST_F(RedactNewTaskTest, DropTaskOutsidePackage) {
 
   // The new task is for Pid A. Pid A is part of Uid A. Keep Uid B; drop new
   // task event.
-  context_.package_uid = kUidB;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidB);
 
   auto packet_str = packet_.SerializeAsString();
   ASSERT_OK(redact_.Transform(context_, &packet_str));
@@ -282,7 +288,8 @@ TEST_F(RedactProcessFree, KeepsCommInPackage) {
   redact_.emplace_modifier<ClearComms>();
 
   // The new task is for Pid A. Pid A is part of Uid A. Keep Uid A; keep comm.
-  context_.package_uid = kUidA;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidA);
 
   auto packet_str = packet_.SerializeAsString();
   ASSERT_OK(redact_.Transform(context_, &packet_str));
@@ -309,7 +316,8 @@ TEST_F(RedactProcessFree, DropsCommOutsidePackage) {
   redact_.emplace_modifier<ClearComms>();
 
   // The new task is for Pid A. Pid A is part of Uid A. Keep Uid B; drop comm.
-  context_.package_uid = kUidB;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidB);
 
   auto packet_str = packet_.SerializeAsString();
   ASSERT_OK(redact_.Transform(context_, &packet_str));
@@ -338,7 +346,8 @@ TEST_F(RedactProcessFree, KeepsCommAtProcessFree) {
   // The new task is for Pid A. Pid A is part of Uid A. Keep Uid A; Process free
   // marks the end of Pid A, but process free is inclusive and Pid A is only
   // free after the event.
-  context_.package_uid = kUidA;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidA);
 
   context_.timeline->Append(ProcessThreadTimeline::Event::Close(kTimeB, kPidA));
   context_.timeline->Sort();
@@ -369,7 +378,8 @@ TEST_F(RedactProcessFree, KeepTaskInPackage) {
 
   // The new task is for Pid A. Pid A is part of Uid A. Keep Uid A; keep new
   // task.
-  context_.package_uid = kUidA;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidA);
 
   auto packet_str = packet_.SerializeAsString();
   ASSERT_OK(redact_.Transform(context_, &packet_str));
@@ -394,7 +404,8 @@ TEST_F(RedactProcessFree, DropTaskOutsidePackage) {
 
   // The new task is for Pid A. Pid A is part of Uid A. Keep Uid B; drop new
   // task event.
-  context_.package_uid = kUidB;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidB);
 
   auto packet_str = packet_.SerializeAsString();
   ASSERT_OK(redact_.Transform(context_, &packet_str));
@@ -448,7 +459,8 @@ TEST_F(RedactRenameTest, KeepCommInsidePackage) {
 
   // The rename task is for Pid A. Pid A is part of Uid A. Keep Uid A; keep
   // comm.
-  context_.package_uid = kUidA;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidA);
 
   auto packet_str = packet_.SerializeAsString();
   ASSERT_OK(redact_.Transform(context_, &packet_str));
@@ -479,7 +491,8 @@ TEST_F(RedactRenameTest, ClearCommOutsidePackage) {
 
   // The rename task is for Pid A. Pid A is part of Uid A. Keep Uid B; drop
   // comm.
-  context_.package_uid = kUidB;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidB);
 
   auto packet_str = packet_.SerializeAsString();
   ASSERT_OK(redact_.Transform(context_, &packet_str));
@@ -510,7 +523,8 @@ TEST_F(RedactRenameTest, KeepTaskInsidePackage) {
 
   // The rename task is for Pid A. Pid A is part of Uid A. Keep Uid A; keep
   // comm.
-  context_.package_uid = kUidA;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidA);
 
   auto packet_str = packet_.SerializeAsString();
   ASSERT_OK(redact_.Transform(context_, &packet_str));
@@ -530,7 +544,8 @@ TEST_F(RedactRenameTest, DropTaskOutsidePackage) {
 
   // The rename task is for Pid A. Pid A is part of Uid A. Keep Uid B; drop
   // task.
-  context_.package_uid = kUidB;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidB);
 
   auto packet_str = packet_.SerializeAsString();
   ASSERT_OK(redact_.Transform(context_, &packet_str));
@@ -583,7 +598,8 @@ TEST_F(RedactPrintTest, KeepTaskInsidePackage) {
 
   // The rename task is for Pid A. Pid A is part of Uid A. Keep Uid A; keep
   // comm.
-  context_.package_uid = kUidA;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidA);
 
   auto packet_str = packet_.SerializeAsString();
   ASSERT_OK(redact_.Transform(context_, &packet_str));
@@ -603,7 +619,8 @@ TEST_F(RedactPrintTest, DropTaskOutsidePackage) {
 
   // The rename task is for Pid A. Pid A is part of Uid A. Keep Uid B; drop
   // task.
-  context_.package_uid = kUidB;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidB);
 
   auto packet_str = packet_.SerializeAsString();
   ASSERT_OK(redact_.Transform(context_, &packet_str));
@@ -657,7 +674,8 @@ class RedactSuspendResumeTest : public testing::Test {
 TEST_F(RedactSuspendResumeTest, KeepTaskInsidePackage) {
   redact_.emplace_filter<ConnectedToPackage>();
 
-  context_.package_uid = kUidA;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidA);
 
   auto packet_str = packet_.SerializeAsString();
   ASSERT_OK(redact_.Transform(context_, &packet_str));
@@ -676,7 +694,8 @@ TEST_F(RedactSuspendResumeTest, KeepTaskInsidePackage) {
 TEST_F(RedactSuspendResumeTest, FiltersByAllowlist) {
   redact_.emplace_filter<ConnectedToPackage>();
 
-  context_.package_uid = kUidA;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidA);
 
   auto packet_str = packet_.SerializeAsString();
   ASSERT_OK(redact_.Transform(context_, &packet_str));
@@ -713,7 +732,8 @@ TEST_F(RedactSuspendResumeTest, FiltersByAllowlist) {
 TEST_F(RedactSuspendResumeTest, DropTaskOutsidePackage) {
   redact_.emplace_filter<ConnectedToPackage>();
 
-  context_.package_uid = kUidB;
+  context_.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidB);
 
   auto packet_str = packet_.SerializeAsString();
   ASSERT_OK(redact_.Transform(context_, &packet_str));

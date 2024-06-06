@@ -39,7 +39,7 @@ base::Status RedactProcessEvents::Transform(const Context& context,
     return base::ErrStatus("RedactProcessEvents: missing timeline.");
   }
 
-  if (!context.package_uid.has_value()) {
+  if (!context.package_info) {
     return base::ErrStatus("RedactProcessEvents: missing package uid.");
   }
 

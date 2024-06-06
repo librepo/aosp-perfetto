@@ -39,9 +39,25 @@ using TaskNewtaskFtraceEvent = protos::pbzero::TaskNewtaskFtraceEvent;
 void MarkOpen(uint64_t ts,
               const ProcessTree::Process::Decoder& process,
               ProcessThreadTimeline* timeline) {
+  PERFETTO_DCHECK(timeline);
+
   // The uid in the process tree is a int32_t, but in the package list, the uid
   // is a uint64_t.
   auto uid = static_cast<uint64_t>(process.uid());
+
+  // There can be multiple instances of the same package. This happens when
+  // there are multiple profiles. The uids need to be normalized. There are two
+  // options:
+  //
+  //    1. Normalize the uid in the timeline.
+  //    2. Normalize the uid before adding them to the timeline.
+  //
+  // We've chosen option 2. The timeline shouldn't need to know anything about
+  // packages beyond a number (uid). If the uid is equivalent to - but not
+  // necessarily equal to package uid - it can be replaces with the package uid,
+  /// allowing queries to test against the package info.
+  uid = PackageInfo::NormalizeUid(uid);
+
   auto e = ProcessThreadTimeline::Event::Open(ts, process.pid(), process.ppid(),
                                               uid);
   timeline->Append(e);

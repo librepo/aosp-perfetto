@@ -24,8 +24,9 @@ bool ConnectedToPackage::Includes(const Context& context,
                                   uint64_t ts,
                                   int32_t pid) const {
   PERFETTO_DCHECK(context.timeline);
-  PERFETTO_DCHECK(context.package_uid.has_value());
-  return context.timeline->PidConnectsToUid(ts, pid, *context.package_uid);
+  PERFETTO_DCHECK(context.package_info);
+  return context.timeline->PidConnectsToUid(ts, pid,
+                                            context.package_info->info().uid());
 }
 
 bool AllowAll::Includes(const Context&, uint64_t, int32_t) const {

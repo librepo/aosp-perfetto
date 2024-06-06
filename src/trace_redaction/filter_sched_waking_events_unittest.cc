@@ -15,6 +15,7 @@
  */
 
 #include "src/trace_redaction/redact_sched_events.h"
+#include "src/trace_redaction/trace_redaction_test_util.h"
 #include "test/gtest_and_gmock.h"
 
 #include "protos/perfetto/trace/ftrace/ftrace_event.gen.h"
@@ -114,7 +115,8 @@ class FilterSchedWakingEventsTest : public testing::Test {
 TEST_F(FilterSchedWakingEventsTest, ReturnsErrorForNullPacket) {
   // Don't use context_. These tests will use invalid contexts.
   Context context;
-  context.package_uid = kPackageUid;
+  context.package_info = TraceRedactionTestUtil::CreateFakePackage(
+      "com.example.package", kPackageUid);
   context.timeline = std::make_unique<ProcessThreadTimeline>();
 
   ASSERT_FALSE(redact_.Transform(context, nullptr).ok());
@@ -123,7 +125,8 @@ TEST_F(FilterSchedWakingEventsTest, ReturnsErrorForNullPacket) {
 TEST_F(FilterSchedWakingEventsTest, ReturnsErrorForEmptyPacket) {
   // Don't use context_. These tests will use invalid contexts.
   Context context;
-  context.package_uid = kPackageUid;
+  context.package_info = TraceRedactionTestUtil::CreateFakePackage(
+      "com.example.package", kPackageUid);
   context.timeline = std::make_unique<ProcessThreadTimeline>();
 
   std::string packet_str = "";
@@ -134,7 +137,8 @@ TEST_F(FilterSchedWakingEventsTest, ReturnsErrorForEmptyPacket) {
 TEST_F(FilterSchedWakingEventsTest, ReturnsErrorForNoTimeline) {
   // Don't use context_. These tests will use invalid contexts.
   Context context;
-  context.package_uid = kPackageUid;
+  context.package_info = TraceRedactionTestUtil::CreateFakePackage(
+      "com.example.package", kPackageUid);
 
   protos::gen::TracePacket packet;
   std::string packet_str = packet.SerializeAsString();
@@ -203,7 +207,8 @@ TEST_F(FilterSchedWakingEventsTest, RetainsNonWakingEvents) {
   // target package.
   Context context;
   context.timeline = std::make_unique<ProcessThreadTimeline>();
-  context.package_uid = kPackageUid;
+  context.package_info = TraceRedactionTestUtil::CreateFakePackage(
+      "com.example.package", kPackageUid);
   context.timeline->Append(ProcessThreadTimeline::Event::Open(
       6702093757720043, 7147, 0, kPackageUid));
   context.timeline->Append(ProcessThreadTimeline::Event::Open(
@@ -272,7 +277,8 @@ TEST_F(FilterSchedWakingEventsTest, KeepsIncludedWakeEvents) {
   Context context;
 
   // Keep the packet (wake target is Uid B).
-  context.package_uid = kUidB;
+  context.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidB);
 
   context.timeline = std::make_unique<ProcessThreadTimeline>();
   context.timeline->Append(
@@ -326,7 +332,8 @@ TEST_F(FilterSchedWakingEventsTest, DropsExcludedWakeEvents) {
 
   // Do not keep the packet (wake target is Pid B, but Pid B is connected to Uid
   // B).
-  context.package_uid = kUidA;
+  context.package_info =
+      TraceRedactionTestUtil::CreateFakePackage("com.example.package", kUidA);
 
   context.timeline = std::make_unique<ProcessThreadTimeline>();
   context.timeline->Append(

@@ -63,8 +63,8 @@ TEST_F(ProcessThreadTimelineIntegrationTest, PackageThreadsAreConnected) {
 
   for (auto pid : threads) {
     // Use EXPECT instead of ASSERT to test all values.
-    EXPECT_TRUE(context()->timeline->PidConnectsToUid(kTime, pid,
-                                                      *context()->package_uid));
+    EXPECT_TRUE(context()->timeline->PidConnectsToUid(
+        kTime, pid, context()->package_info->info().uid()));
   }
 }
 
@@ -73,8 +73,8 @@ TEST_F(ProcessThreadTimelineIntegrationTest, MainThreadIsConnected) {
   //   select uid from package_list where
   //   package_name='com.Unity.com.unity.multiplayer.samples.coop')
 
-  ASSERT_TRUE(context()->timeline->PidConnectsToUid(kTime, 7105,
-                                                    *context()->package_uid));
+  ASSERT_TRUE(context()->timeline->PidConnectsToUid(
+      kTime, 7105, context()->package_info->info().uid()));
 }
 
 TEST_F(ProcessThreadTimelineIntegrationTest,
@@ -97,7 +97,7 @@ TEST_F(ProcessThreadTimelineIntegrationTest,
   for (auto pid : threads) {
     // Use EXPECT instead of ASSERT to test all values.
     EXPECT_FALSE(context()->timeline->PidConnectsToUid(
-        kTime, pid, *context()->package_uid));
+        kTime, pid, context()->package_info->info().uid()));
   }
 }
 
