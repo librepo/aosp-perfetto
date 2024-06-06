@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ff741a2_76ed074e",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-06T12:33:20Z",
+      "side": 1,
+      "message": "nit: add comment or delete",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 4
+      },
+      "revId": "5afe906f6eb739a3619415c06772f5c60f2b9d00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -491,6 +491,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7a6f99e_1c622d38",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-06T12:33:20Z",
+      "side": 1,
+      "message": "Honestly IMO, not a huge deal. If you want to solve this problem more generally, I\u0027d ask you do it at the sqlite::Module level instead.",
+      "parentUuid": "4b49dd08_44a5c064",
+      "range": {
+        "startLine": 42,
+        "startChar": 79,
+        "endLine": 47,
+        "endChar": 5
+      },
+      "revId": "547e523a3eda6f494bd876a18ca7584fb145231c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38278188_868a1b2a",
         "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.h",
         "patchSetId": 8
@@ -526,6 +550,30 @@
       "side": 1,
       "message": "std::variant is complicated and I feel like it doesn\u0027t help much here. Are you sure this would increase readability? Current impl is something we use generally in tp.\n\nPlus it\u0027s easy to go to variant if needed but it\u0027s more complicated to untangle it if it will seem too complicated later.",
       "parentUuid": "38278188_868a1b2a",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 20
+      },
+      "revId": "547e523a3eda6f494bd876a18ca7584fb145231c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0024d3f1_73256fbf",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-06T12:33:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b3bb07fb_aec719fb",
       "range": {
         "startLine": 71,
         "startChar": 0,
