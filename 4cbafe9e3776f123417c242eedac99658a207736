@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0787b1f_77484642",
+        "filename": "src/trace_processor/metrics/sql/android/network_activity_template.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-06T10:00:32Z",
+      "side": 1,
+      "message": "This name is confusing. This is the last end of a slice, not last_ts",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f579ec56_d5fe5e27",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/network_activity_template.sql",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "    ) AS last_ts_in_group\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/network_activity_template.sql",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "    COUNT(IIF(ts-last_ts_in_group\u003e{{idle_ns}}, 1, null)) OVER (\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4cbafe9e3776f123417c242eedac99658a207736",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
