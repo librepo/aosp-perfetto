@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10089add_433954f1",
+        "filename": "src/trace_redaction/collect_system_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-06-06T15:54:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f73e23a4_c52b4c65",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 3
+      },
+      "revId": "cd5e97337500edb762591950da98c81796845c15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d46ed30c_e1b4e044",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-06T11:19:33Z",
       "side": 1,
       "message": "Can we just not parent it to pid \u003d\u003d 1 (which is considered to be init generally on Linux)?",
+      "range": {
+        "startLine": 117,
+        "startChar": 47,
+        "endLine": 117,
+        "endChar": 51
+      },
+      "revId": "cd5e97337500edb762591950da98c81796845c15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32c01e66_761c0f25",
+        "filename": "src/trace_redaction/collect_system_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-06-06T15:54:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d46ed30c_e1b4e044",
       "range": {
         "startLine": 117,
         "startChar": 47,
@@ -94,6 +142,30 @@
           ]
         }
       ],
+      "revId": "cd5e97337500edb762591950da98c81796845c15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b3e87d9_5f0500eb",
+        "filename": "src/trace_redaction/trace_redaction_framework.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-06-06T15:54:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d783fb7b_6b708139",
+      "range": {
+        "startLine": 59,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 75
+      },
       "revId": "cd5e97337500edb762591950da98c81796845c15",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
