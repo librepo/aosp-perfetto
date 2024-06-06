@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "efaf476a_100198fc",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/network_packets.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-06T14:07:39Z",
+      "side": 1,
+      "message": "TBH would not be opposed to that (at that point I\u0027d really consider removing your dep on args completely, would help a lot with performance).",
+      "parentUuid": "32f1d718_13841a06",
+      "range": {
+        "startLine": 17,
+        "startChar": 16,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "bd954d6bb0d039e027dd69c3e2a227145738067e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55deb950_cc324d80",
         "filename": "src/trace_processor/tables/slice_tables.py",
         "patchSetId": 6
