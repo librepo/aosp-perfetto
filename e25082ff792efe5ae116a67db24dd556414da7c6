@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaccda1c_55b8f54e",
+        "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 2000010
+      },
+      "writtenOn": "2024-06-06T15:00:18Z",
+      "side": 1,
+      "message": "Made it a templated function instead",
+      "parentUuid": "b661d29f_fdd20944",
+      "range": {
+        "startLine": 48,
+        "startChar": 69,
+        "endLine": 51,
+        "endChar": 69
+      },
+      "revId": "e25082ff792efe5ae116a67db24dd556414da7c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70794d52_fce05009",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "e25082ff792efe5ae116a67db24dd556414da7c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df420399_f77a84a4",
+        "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 2000010
+      },
+      "writtenOn": "2024-06-06T15:00:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70794d52_fce05009",
+      "range": {
+        "startLine": 179,
+        "startChar": 6,
+        "endLine": 179,
+        "endChar": 63
+      },
       "revId": "e25082ff792efe5ae116a67db24dd556414da7c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
