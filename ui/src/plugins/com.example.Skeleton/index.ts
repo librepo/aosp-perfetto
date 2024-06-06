@@ -42,6 +42,9 @@ class Skeleton implements Plugin {
     this.store.edit((state) => {
       state.foo = 'baz';
     });
+    for (const [k, v] of Object.entries(ctx.openerPluginArgs)) {
+      console.log(`Postmessage args for ${ctx.pluginId}, ${k}:`, v);
+    }
   }
 
   async onTraceUnload(_: PluginContextTrace): Promise<void> {
