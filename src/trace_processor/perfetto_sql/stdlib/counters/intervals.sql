@@ -62,7 +62,8 @@ RETURNS TableOrSubquery AS
     ts,
     track_id,
     LEAD(ts, 1, trace_end()) OVER(PARTITION BY track_id ORDER BY ts) - ts AS dur,
-    value
+    value,
+    lag_value - value AS delta_value
   FROM base
   WHERE value != lag_value OR lag_value IS NULL
 );
