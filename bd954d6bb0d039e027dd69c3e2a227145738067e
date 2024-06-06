@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cbcb7b9_41c38c75",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/network_packets.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2024-06-06T19:45:59Z",
+      "side": 1,
+      "message": "I\u0027ve moved all relevant fields into the base table, so the view is really just column renaming for backwards compatibility.\n\nI would love to remove args entirely - is there an easy way to do that so that we can get the same UX (slice details panel and pivot tables)?",
+      "parentUuid": "efaf476a_100198fc",
+      "range": {
+        "startLine": 17,
+        "startChar": 16,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "bd954d6bb0d039e027dd69c3e2a227145738067e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55deb950_cc324d80",
         "filename": "src/trace_processor/tables/slice_tables.py",
         "patchSetId": 6
@@ -109,6 +133,30 @@
           ]
         }
       ],
+      "revId": "bd954d6bb0d039e027dd69c3e2a227145738067e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9604ef71_144311ba",
+        "filename": "src/trace_processor/tables/slice_tables.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2024-06-06T19:45:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55deb950_cc324d80",
+      "range": {
+        "startLine": 337,
+        "startChar": 14,
+        "endLine": 337,
+        "endChar": 46
+      },
       "revId": "bd954d6bb0d039e027dd69c3e2a227145738067e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
