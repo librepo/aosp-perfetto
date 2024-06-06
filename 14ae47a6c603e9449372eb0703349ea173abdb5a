@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53cdceab_736ebf38",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-06T20:15:50Z",
+      "side": 1,
+      "message": "Yeah that\u0027s fair. Happy to go with whatever you think best on this one.",
+      "parentUuid": "ed8ca8e3_0551d26e",
+      "range": {
+        "startLine": 358,
+        "startChar": 48,
+        "endLine": 358,
+        "endChar": 50
+      },
+      "revId": "14ae47a6c603e9449372eb0703349ea173abdb5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cd63e28_f8df598e",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Imho plugin payload and commands over postmessage are different use-cases and i see arguments for both.\n\n1) This CL: I know that a plugin exist (unless is disabled) and I want to pass it data to it, because I want it to do some very specific thing. THis is really what simon wants to do. He owns a plugin, he owns Pitot, he wants to pass some data from Pitot (that pitot forges) to his plugin when opening a trace. \n\n2) Your proposal: I don\u0027t own any plugin, I just want to run a bunch of commands after the trace has been loaded. \n\nIMHO we need both. Just this is very easy to implement and gets simon\u0027s case solved.",
       "parentUuid": "2cd63e28_f8df598e",
+      "range": {
+        "startLine": 214,
+        "startChar": 28,
+        "endLine": 214,
+        "endChar": 43
+      },
+      "revId": "14ae47a6c603e9449372eb0703349ea173abdb5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6524d183_79ba220c",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-06T20:15:50Z",
+      "side": 1,
+      "message": "I wasn\u0027t suggesting that we should use commands for this. I see the advantage of this approach and absolutely prefer it over commands for this use-case.\n\nWhat I\u0027m bringing into question is whether we want to tie this mechanism to the plugin name. It seems like it violates the single responsibility principle to me. E.g. for the same reason topic names are decoupled from node name in pub-sub systems.\n\nPerhaps we should use a separate URI based mechanism for postMessage args that plugins may subscribe to.\n\nExample - let\u0027s say simon wants to do something very generic like pass in an extra query to create some debug tracks over postmessage, it\u0027s now tied explicitly to his plugin so everyone who wants to take advantage of this interface would have to enable his plugin just to get this feature working, or he has to change pitot and keep the UI and pitot in sync, which is absolutely not trivial.\n\nWhereas, if he just pushes the queries to some generic URI such as \u0027debug.tracks\u0027 or similar we can swap and change which plugin implements this in the backend as we please without changing anything in pitot",
+      "parentUuid": "4dc16e3d_ae4811c7",
       "range": {
         "startLine": 214,
         "startChar": 28,
@@ -172,6 +220,30 @@
       "side": 1,
       "message": "yeah this is mainly a showcase to explain people how to use this.\nI put this here simply because I expect people to codesearch for pluginArgs to learn how to use this.\n\nMaybe I should just add a comment?",
       "parentUuid": "69117c41_c39d7e6f",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 5
+      },
+      "revId": "14ae47a6c603e9449372eb0703349ea173abdb5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e437f42_055f6abb",
+        "filename": "ui/src/plugins/com.example.Skeleton/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-06T20:15:50Z",
+      "side": 1,
+      "message": "No that\u0027s fair and I can see how it would be quite useful. Just checking it was intentional.",
+      "parentUuid": "5265e7df_7613e340",
       "range": {
         "startLine": 45,
         "startChar": 4,
