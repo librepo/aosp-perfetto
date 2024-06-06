@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "706d0c4a_861854e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-06T19:35:07Z",
+      "side": 1,
+      "message": "Looks good in general % a few nits 😊",
+      "revId": "14ae47a6c603e9449372eb0703349ea173abdb5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef4ba21c_e7427dcc",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-06T19:35:07Z",
+      "side": 1,
+      "message": "Just curious, what\u0027s the advantage of returning the empty object when no details have been passed? Why not just `undefined`?",
+      "range": {
+        "startLine": 358,
+        "startChar": 48,
+        "endLine": 358,
+        "endChar": 50
+      },
+      "revId": "14ae47a6c603e9449372eb0703349ea173abdb5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd63e28_f8df598e",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-06T19:35:07Z",
+      "side": 1,
+      "message": "I\u0027m not convinced about this one. It\u0027s nice that we have separated args out into namespaces, but it implicitly makes the plugin name load bearing, and could break quite easily if we happen to change the plugin name.\n\nOnce nice thing of the command based approach was that the command was decoupled from the plugin that implements it (I\u0027m aware the plugin name is usually prefixed on the command but I\u0027m starting to thing this is the wrong decision).\n\nAnyway, bit of a rambling comment, happy to discuss further tomorrow.",
+      "range": {
+        "startLine": 214,
+        "startChar": 28,
+        "endLine": 214,
+        "endChar": 43
+      },
+      "revId": "14ae47a6c603e9449372eb0703349ea173abdb5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c542446d_f8c987e4",
+        "filename": "ui/src/frontend/post_message_handler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-06T19:35:07Z",
+      "side": 1,
+      "message": "Thanks for fixing this!",
+      "range": {
+        "startLine": 151,
+        "startChar": 17,
+        "endLine": 151,
+        "endChar": 28
+      },
+      "revId": "14ae47a6c603e9449372eb0703349ea173abdb5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69117c41_c39d7e6f",
+        "filename": "ui/src/plugins/com.example.Skeleton/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-06T19:35:07Z",
+      "side": 1,
+      "message": "Did you mean to keep this in? Looks like printf debugging :P",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 5
+      },
+      "revId": "14ae47a6c603e9449372eb0703349ea173abdb5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
