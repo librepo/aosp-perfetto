@@ -46,6 +46,7 @@
 
 #include "protos/perfetto/common/gpu_counter_descriptor.pbzero.h"
 #include "protos/perfetto/trace/ftrace/android_fs.pbzero.h"
+#include "protos/perfetto/trace/ftrace/bcl_exynos.pbzero.h"
 #include "protos/perfetto/trace/ftrace/binder.pbzero.h"
 #include "protos/perfetto/trace/ftrace/cma.pbzero.h"
 #include "protos/perfetto/trace/ftrace/cpuhp.pbzero.h"
@@ -1284,6 +1285,10 @@ base::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
         ParseDevicePmCallbackEnd(ts, fld_bytes);
         break;
       }
+      case FtraceEvent::kBclIrqTriggerFieldNumber: {
+        ParseBclIrq(ts, fld_bytes);
+        break;
+      }
       default:
         break;
     }
@@ -1873,6 +1878,68 @@ void FtraceParser::ParseIonStat(int64_t timestamp,
         context_->async_track_set_tracker->End(async_track, ion.buffer_id());
     context_->slice_tracker->End(timestamp, end_id);
   }
+}
+
+void FtraceParser::ParseBclIrq(int64_t ts, protozero::ConstBytes data) {
+  protos::pbzero::BclIrqTriggerFtraceEvent::Decoder bcl(data.data, data.size);
+  int throttle = bcl.throttle();
+  // id
+  StringId name = context_->storage->InternString("bcl_irq_id");
+  TrackId track = context_->track_tracker->InternGlobalCounterTrack(
+      TrackTracker::Group::kPower, name);
+  context_->event_tracker->PushCounter(ts,
+                                       throttle ? bcl.id() : -1,
+                                       track);
+  // throttle
+  name = context_->storage->InternString("bcl_irq_throttle");
+  track = context_->track_tracker->InternGlobalCounterTrack(
+      TrackTracker::Group::kPower, name);
+  context_->event_tracker->PushCounter(ts, throttle, track);
+  // cpu0_limit
+  name = context_->storage->InternString("bcl_irq_cpu0");
+  track = context_->track_tracker->InternGlobalCounterTrack(
+      TrackTracker::Group::kPower, name);
+  context_->event_tracker->PushCounter(ts,
+                                       throttle ? bcl.cpu0_limit() : 0,
+                                       track);
+  // cpu1_limit
+  name = context_->storage->InternString("bcl_irq_cpu1");
+  track = context_->track_tracker->InternGlobalCounterTrack(
+      TrackTracker::Group::kPower, name);
+  context_->event_tracker->PushCounter(ts,
+                                       throttle ? bcl.cpu1_limit() : 0,
+                                       track);
+  // cpu2_limit
+  name = context_->storage->InternString("bcl_irq_cpu2");
+  track = context_->track_tracker->InternGlobalCounterTrack(
+      TrackTracker::Group::kPower, name);
+  context_->event_tracker->PushCounter(ts,
+                                       throttle ? bcl.cpu2_limit() : 0,
+                                       track);
+  // tpu_limit
+  name = context_->storage->InternString("bcl_irq_tpu");
+  track = context_->track_tracker->InternGlobalCounterTrack(
+      TrackTracker::Group::kPower, name);
+  context_->event_tracker->PushCounter(ts,
+                                       throttle ? bcl.tpu_limit(): 0,
+                                       track);
+  // gpu_limit
+  name = context_->storage->InternString("bcl_irq_gpu");
+  track = context_->track_tracker->InternGlobalCounterTrack(
+      TrackTracker::Group::kPower, name);
+  context_->event_tracker->PushCounter(ts,
+                                       throttle ? bcl.gpu_limit() : 0,
+                                       track);
+  // voltage
+  name = context_->storage->InternString("bcl_irq_voltage");
+  track = context_->track_tracker->InternGlobalCounterTrack(
+      TrackTracker::Group::kPower, name);
+  context_->event_tracker->PushCounter(ts, bcl.voltage(), track);
+  // capacity
+  name = context_->storage->InternString("bcl_irq_capacity");
+  track = context_->track_tracker->InternGlobalCounterTrack(
+      TrackTracker::Group::kPower, name);
+  context_->event_tracker->PushCounter(ts, bcl.capacity(), track);
 }
 
 void FtraceParser::ParseDmaHeapStat(int64_t timestamp,
