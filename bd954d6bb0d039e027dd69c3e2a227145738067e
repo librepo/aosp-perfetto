@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32f1d718_13841a06",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/network_packets.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2024-06-06T13:44:14Z",
+      "side": 1,
+      "message": "Materializing the whole table can take 2-4 seconds, and it only speeds up queries that use the derived columns (extract args, str split, etc). That should be less common now that most things are part of the intrinsic table.\n\nAlternatively, I could just add the missing columns (iface, direction, and formatted transport, flags, tag) to the intrinsic table?",
+      "parentUuid": "7fd2246e_367b0db1",
+      "range": {
+        "startLine": 17,
+        "startChar": 16,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "bd954d6bb0d039e027dd69c3e2a227145738067e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55deb950_cc324d80",
         "filename": "src/trace_processor/tables/slice_tables.py",
         "patchSetId": 6
