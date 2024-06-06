@@ -16,6 +16,24 @@
       "message": "Makes sense to me (why did I put there  in the first place?).\nJust wondering if this is a drive-by cleanup or you found it in some oscure way",
       "revId": "23a328805273e0d34c2a9cad90af2d90d9751b41",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52624554_2ccf7683",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-06-06T10:19:06Z",
+      "side": 1,
+      "message": "I noticed while moving around some code and I thought this change made sense on its own. Thanks for double checking",
+      "parentUuid": "5a78f57b_299a67ee",
+      "revId": "23a328805273e0d34c2a9cad90af2d90d9751b41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
