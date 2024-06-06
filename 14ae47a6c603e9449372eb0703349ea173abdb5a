@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed8ca8e3_0551d26e",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-06T19:57:33Z",
+      "side": 1,
+      "message": "Purely to avoid the plugin to avoid having to deal with an extra undefined so they can just do pluginArgs[\u0027mykey\u0027] rather than ?.\nI\u0027m lukewarm on this, can see arguments for both ways.",
+      "parentUuid": "ef4ba21c_e7427dcc",
+      "range": {
+        "startLine": 358,
+        "startChar": 48,
+        "endLine": 358,
+        "endChar": 50
+      },
+      "revId": "14ae47a6c603e9449372eb0703349ea173abdb5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2cd63e28_f8df598e",
         "filename": "ui/src/common/state.ts",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2024-06-06T19:35:07Z",
       "side": 1,
       "message": "I\u0027m not convinced about this one. It\u0027s nice that we have separated args out into namespaces, but it implicitly makes the plugin name load bearing, and could break quite easily if we happen to change the plugin name.\n\nOnce nice thing of the command based approach was that the command was decoupled from the plugin that implements it (I\u0027m aware the plugin name is usually prefixed on the command but I\u0027m starting to thing this is the wrong decision).\n\nAnyway, bit of a rambling comment, happy to discuss further tomorrow.",
+      "range": {
+        "startLine": 214,
+        "startChar": 28,
+        "endLine": 214,
+        "endChar": 43
+      },
+      "revId": "14ae47a6c603e9449372eb0703349ea173abdb5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dc16e3d_ae4811c7",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-06T19:57:33Z",
+      "side": 1,
+      "message": "Imho plugin payload and commands over postmessage are different use-cases and i see arguments for both.\n\n1) This CL: I know that a plugin exist (unless is disabled) and I want to pass it data to it, because I want it to do some very specific thing. THis is really what simon wants to do. He owns a plugin, he owns Pitot, he wants to pass some data from Pitot (that pitot forges) to his plugin when opening a trace. \n\n2) Your proposal: I don\u0027t own any plugin, I just want to run a bunch of commands after the trace has been loaded. \n\nIMHO we need both. Just this is very easy to implement and gets simon\u0027s case solved.",
+      "parentUuid": "2cd63e28_f8df598e",
       "range": {
         "startLine": 214,
         "startChar": 28,
@@ -100,6 +148,30 @@
       "writtenOn": "2024-06-06T19:35:07Z",
       "side": 1,
       "message": "Did you mean to keep this in? Looks like printf debugging :P",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 5
+      },
+      "revId": "14ae47a6c603e9449372eb0703349ea173abdb5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5265e7df_7613e340",
+        "filename": "ui/src/plugins/com.example.Skeleton/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-06T19:57:33Z",
+      "side": 1,
+      "message": "yeah this is mainly a showcase to explain people how to use this.\nI put this here simply because I expect people to codesearch for pluginArgs to learn how to use this.\n\nMaybe I should just add a comment?",
+      "parentUuid": "69117c41_c39d7e6f",
       "range": {
         "startLine": 45,
         "startChar": 4,
