@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f99a56ea_31348656",
+        "filename": "src/trace_processor/importers/proto/network_trace_module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-06T13:40:55Z",
+      "side": 1,
+      "message": "base::FlatHashMap",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 20
+      },
+      "revId": "7b0817f74ed5f7ed1c38df0eb40bce607d91ee9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
