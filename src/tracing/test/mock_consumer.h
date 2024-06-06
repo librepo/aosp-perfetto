@@ -55,7 +55,19 @@ class MockConsumer : public Consumer {
   void ChangeTraceConfig(const TraceConfig&);
   void DisableTracing();
   void FreeBuffers();
-  void WaitForTracingDisabled(uint32_t timeout_ms = 3000);
+  void WaitForTracingDisabled() {
+    return WaitForTracingDisabled(3000, testing::_);
+  }
+  void WaitForTracingDisabled(uint32_t timeout_ms) {
+    return WaitForTracingDisabled(timeout_ms, testing::_);
+  }
+  void WaitForTracingDisabled(
+      const testing::Matcher<const std::string&>& error_matcher) {
+    return WaitForTracingDisabled(3000, error_matcher);
+  }
+  void WaitForTracingDisabled(
+      uint32_t timeout_ms,
+      const testing::Matcher<const std::string&>& error_matcher);
   FlushRequest Flush(
       uint32_t timeout_ms = 10000,
       FlushFlags = FlushFlags(FlushFlags::Initiator::kConsumerSdk,
