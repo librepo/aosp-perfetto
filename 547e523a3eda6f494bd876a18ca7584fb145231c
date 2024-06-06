@@ -513,6 +513,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9c9f8a8_62df5c60",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-06T14:46:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7a6f99e_1c622d38",
+      "range": {
+        "startLine": 42,
+        "startChar": 79,
+        "endLine": 47,
+        "endChar": 5
+      },
+      "revId": "547e523a3eda6f494bd876a18ca7584fb145231c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38278188_868a1b2a",
