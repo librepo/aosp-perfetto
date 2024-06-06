@@ -427,13 +427,10 @@ export class App implements m.ClassComponent {
       name: 'Remove selected note',
       callback: () => {
         const selection = globals.state.selection;
-        if (
-          selection.kind === 'legacy' &&
-          selection.legacySelection.kind === 'NOTE'
-        ) {
+        if (selection.kind === 'note') {
           globals.dispatch(
             Actions.removeNote({
-              id: selection.legacySelection.id,
+              id: selection.id,
             }),
           );
         }
