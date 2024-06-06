@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eb153c1_f6b4aaa0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/network_packets.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-06T20:38:04Z",
+      "side": 1,
+      "message": "Can you reach out to stevegolton@ to discuss this? I don\u0027t know what exactly his ideas are on how far we away form that.\n\nI\u0027ve resolving this because this should not be a blocker.",
+      "parentUuid": "8cbcb7b9_41c38c75",
+      "range": {
+        "startLine": 17,
+        "startChar": 16,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "bd954d6bb0d039e027dd69c3e2a227145738067e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55deb950_cc324d80",
