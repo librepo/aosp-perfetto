@@ -333,6 +333,26 @@ static inline void PerfettoTeHlCall(struct PerfettoTeCategoryImpl* cat,
 #define PERFETTO_TE_SLICE(NAME) \
   { NAME, PERFETTO_TE_TYPE_SLICE_BEGIN }
 
+namespace perfetto::internal {
+template <typename F>
+class TeCleanup {
+ public:
+  explicit TeCleanup(F&& f) : f_(std::forward<F>(f)) {}
+
+  ~TeCleanup() { f_(); }
+
+ private:
+  TeCleanup(const TeCleanup&) = delete;
+  F f_;
+};
+
+template <typename F>
+TeCleanup<F> MakeTeCleanup(F&& f) {
+  return TeCleanup<F>(std::forward<F>(f));
+}
+
+}  // namespace perfetto::internal
+
 // ------------------------
 // PERFETTO_TE_SCOPED macro
 // ------------------------
@@ -363,17 +383,11 @@ static inline void PerfettoTeHlCall(struct PerfettoTeCategoryImpl* cat,
 // PERFETTO_TE_SCOPED(category, PERFETTO_TE_SLICE("name"),
 //                    PERFETTO_TE_ARG_UINT64("count", 42));
 //
-#define PERFETTO_TE_SCOPED(CAT, ...)               \
-  class PERFETTO_I_TE_UID(PerfettoTeEvent) {       \
-    struct Internal {                              \
-      Internal() {                                 \
-        PERFETTO_TE(CAT, __VA_ARGS__);             \
-      }                                            \
-      ~Internal() {                                \
-        PERFETTO_TE(CAT, PERFETTO_TE_SLICE_END()); \
-      }                                            \
-    } field;                                       \
-  } PERFETTO_I_TE_UID(perfetto_te_event)
+#define PERFETTO_TE_SCOPED(CAT, ...)              \
+  auto PERFETTO_I_TE_UID(perfetto_i_te_cleanup) = \
+      ([&] { PERFETTO_TE(CAT, __VA_ARGS__); }(),  \
+       perfetto::internal::MakeTeCleanup(         \
+           [&] { PERFETTO_TE(CAT, PERFETTO_TE_SLICE_END()); }))
 
 #endif  // __cplusplus
 
