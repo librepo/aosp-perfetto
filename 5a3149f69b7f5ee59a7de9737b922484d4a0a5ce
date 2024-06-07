@@ -69,6 +69,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80632ef1_ec8d5f46",
+        "filename": "src/trace_processor/metrics/sql/android/android_broadcasts.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2024-06-07T10:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31a8a387_10d3b2af",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 28
+      },
+      "revId": "5a3149f69b7f5ee59a7de9737b922484d4a0a5ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "156283c7_2900d951",
@@ -82,6 +106,30 @@
       "writtenOn": "2024-05-31T16:24:32Z",
       "side": 1,
       "message": "I\u0027d add max as well, and also add avg and max for duration_by_process",
+      "range": {
+        "startLine": 51,
+        "startChar": 3,
+        "endLine": 51,
+        "endChar": 34
+      },
+      "revId": "5a3149f69b7f5ee59a7de9737b922484d4a0a5ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eb70bde_16ddf0d6",
+        "filename": "src/trace_processor/metrics/sql/android/android_broadcasts.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2024-06-07T10:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "156283c7_2900d951",
       "range": {
         "startLine": 51,
         "startChar": 3,
