@@ -50,6 +50,24 @@
       "message": "I believe this can be removed again now.",
       "revId": "a80b5270f125f8f9b3312ed3386519a221f820d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5114c38_4b7b3579",
+        "filename": "ui/package.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-07T10:06:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d3659f0_6bf0accd",
+      "revId": "a80b5270f125f8f9b3312ed3386519a221f820d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
