@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55b1efb4_177404a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-07T08:55:27Z",
+      "side": 1,
+      "message": "Ok I will do that. and by next week I will raise the cl in google3 /critique to change the expected run metric number after confirming if i need more or not",
+      "parentUuid": "96cd6750_1e73ddb5",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 13
+      },
+      "revId": "2b265987127c99b94730a9ecf41618e2297403e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eac5abf5_80f90194",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-07T07:45:09Z",
       "side": 1,
       "message": "let\u0027s do this specific change in another cl, without also the rest?",
+      "range": {
+        "startLine": 20,
+        "startChar": 25,
+        "endLine": 20,
+        "endChar": 48
+      },
+      "revId": "2b265987127c99b94730a9ecf41618e2297403e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21f8e271_ba4c37ae",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-07T08:55:27Z",
+      "side": 1,
+      "message": "Yeah, this one will probably be used only in the scoped cuj metric for differentiating between app and sf missed frames so i\u0027ll move this to a seperate one",
+      "parentUuid": "eac5abf5_80f90194",
       "range": {
         "startLine": 20,
         "startChar": 25,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "245caca9_6d1e9990",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-07T08:55:27Z",
+      "side": 1,
+      "message": "ooh I didn\u0027t think about that yet. Ok i will take that into account. Should i raise something like an HTMLSelectelement like you did in the timelinesync plugin to allow the user to choose which metrics to add the tracks for or just add however many there are?",
+      "parentUuid": "9254419a_e09ba928",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 26
+      },
+      "revId": "2b265987127c99b94730a9ecf41618e2297403e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd65add0_68971571",
         "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
         "patchSetId": 2
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "802f5cc7_5e5bf649",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-07T08:55:27Z",
+      "side": 1,
+      "message": "Actually i was confused between the cuj slice time and the boundaries table time so i thought of pinning them both just in case. Will remove this if unneccessary",
+      "parentUuid": "fd65add0_68971571",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 176,
+        "endChar": 7
+      },
+      "revId": "2b265987127c99b94730a9ecf41618e2297403e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f056b89d_fe8d00e0",
         "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
         "patchSetId": 2
@@ -106,6 +202,30 @@
       "writtenOn": "2024-06-07T07:45:09Z",
       "side": 1,
       "message": "Neat!\n\nNote that perfetto has a shortcut to focus on a specific slice (`f`). I wonder if reusing that code could make this nicer and avoid the big query above",
+      "range": {
+        "startLine": 178,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 7
+      },
+      "revId": "2b265987127c99b94730a9ecf41618e2297403e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2fb4483_62d94138",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-07T08:55:27Z",
+      "side": 1,
+      "message": "Yes, on opening a query result for some track table there is the option to \"Go to Slice\" for that in the query result tab table on hovering over the row. I was trying to trace where that function call was going but couldn\u0027t find it. Ill look for it again. That function is directly adding the slice in the current selection tab also so i\u0027ll look into it.",
+      "parentUuid": "f056b89d_fe8d00e0",
       "range": {
         "startLine": 178,
         "startChar": 4,
