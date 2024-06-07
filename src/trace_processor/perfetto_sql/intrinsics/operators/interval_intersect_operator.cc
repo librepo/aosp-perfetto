@@ -47,14 +47,24 @@ using Manager = sqlite::ModuleStateManager<IntervalIntersectOperator>;
 constexpr char kSliceSchema[] = R"(
   CREATE TABLE x(
     tab TEXT HIDDEN,
+    exposed_cols_str TEXT HIDDEN,
     ts BIGINT,
     ts_end BIGINT,
     id BIGINT,
+    c0 ANY,
     PRIMARY KEY(id)
   ) WITHOUT ROWID
 )";
 
-enum SchemaColumns { kTableName = 0, kTs = 1, kTsEnd = 2, kId = 3 };
+enum SchemaColumns {
+  kTableName = 0,
+  kExposedCols = 1,
+  kTs = 2,
+  kTsEnd = 3,
+  kId = 4
+};
+
+constexpr uint32_t kArgsCount = 2;
 
 base::StatusOr<uint32_t> ColIdForName(const Table::Iterator& it,
                                       std::string col_name,
@@ -96,7 +106,8 @@ base::Status RowsCount(PerfettoSqlEngine* engine,
 
   int ret = -1;
   for (int i = 0; i < info->nConstraint; ++i) {
-    if (sqlite::utils::IsOpEq(info->aConstraint[i].op))
+    auto c = info->aConstraint[i];
+    if (sqlite::utils::IsOpEq(c.op) && c.iColumn == kTableName)
       ret = sqlite3_vtab_rhs_value(info, i, &val);
   }
   if (ret != SQLITE_OK) {
@@ -188,15 +199,20 @@ int IntervalIntersectOperator::BestIndex(sqlite3_vtab* t,
   // query the interval tree.
   int n = info->nConstraint;
 
-  if (n != 3) {
+  if (n != 4) {
     return SQLITE_CONSTRAINT;
   }
 
   // Validate `table_name` constraint. We expect it to be a constraint on
   // equality and on the kTableName column.
-  base::Status table_name_status = sqlite::utils::ValidateFunctionArguments(
-      info, 1, [](int c) { return c == SchemaColumns::kTableName; });
-  if (!table_name_status.ok()) {
+  base::Status args_status =
+      sqlite::utils::ValidateFunctionArguments(info, kArgsCount, [](int c) {
+        return c == SchemaColumns::kTableName ||
+               c == SchemaColumns::kExposedCols;
+      });
+
+  PERFETTO_CHECK(args_status.ok());
+  if (!args_status.ok()) {
     return SQLITE_CONSTRAINT;
   }
 
@@ -218,14 +234,15 @@ int IntervalIntersectOperator::BestIndex(sqlite3_vtab* t,
 
   // There is nothing more to do for one constraint, which happens for the
   // kOuter operator.
-  if (count_usable == 1) {
+  if (count_usable == kArgsCount) {
     info->idxNum = kOuter;
     info->estimatedCost = rows_num;
+    PERFETTO_ELOG("Two usable");
     return SQLITE_OK;
   }
 
   // For inner we expect all constraints to be usable.
-  if (count_usable != 3) {
+  if (count_usable != 4) {
     return SQLITE_CONSTRAINT;
   }
 
@@ -243,7 +260,7 @@ int IntervalIntersectOperator::BestIndex(sqlite3_vtab* t,
     const auto& c = info->aConstraint[i];
 
     // Ignore table_name constraints as we validated it before.
-    if (c.iColumn == kTableName) {
+    if (c.iColumn == kTableName || c.iColumn == kExposedCols) {
       continue;
     }
 
@@ -264,7 +281,7 @@ int IntervalIntersectOperator::BestIndex(sqlite3_vtab* t,
             t, "interval_intersect operator: `ts` columns has wrong operation");
       }
       // The index is moved by one.
-      usage.argvIndex = kTs + 1;
+      usage.argvIndex = kTs + static_cast<int>(kArgsCount);
       continue;
     }
 
@@ -277,13 +294,15 @@ int IntervalIntersectOperator::BestIndex(sqlite3_vtab* t,
                                        "columns has wrong operation");
       }
       // The index is moved by one.
-      usage.argvIndex = kTsEnd + 1;
+      usage.argvIndex = kTsEnd + static_cast<int>(kArgsCount);
       continue;
     }
 
     return sqlite::utils::SetError(
         t, "interval_intersect operator: wrong constraint");
   }
+
+  PERFETTO_ELOG("OK");
 
   return SQLITE_OK;
 }
@@ -305,6 +324,7 @@ int IntervalIntersectOperator::Filter(sqlite3_vtab_cursor* cursor,
                                       const char*,
                                       int argc,
                                       sqlite3_value** argv) {
+  PERFETTO_ELOG("::Filter started");
   auto* c = GetCursor(cursor);
   c->type = static_cast<OperatorType>(idxNum);
   PERFETTO_DCHECK(argc == 1 || argc == 3);
@@ -421,6 +441,8 @@ int IntervalIntersectOperator::Column(sqlite3_vtab_cursor* cursor,
     case kId:
       sqlite::result::Long(ctx, c->outer.GetId());
       break;
+    case kExposedCols:
+      PERFETTO_FATAL("CALLED EXPOSED COL");
     default:
       return sqlite::utils::SetError(
           GetVtab(cursor->pVtab),
