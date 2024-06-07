@@ -22,12 +22,16 @@
 
 namespace perfetto::trace_redaction {
 
-class VerifyIntegrityIntegrationTest : public testing::Test,
-                                       public TraceRedactionIntegrationFixure {
-};
+// TODO: With the current sample trace, this test no longer works because there
+// is a "buffer stats patch fails". Once there is a sample that is know to be
+// valid (no verify errors), this test should be re-enabled and updated to use
+// that new trace.
+class DISABLED_VerifyIntegrityIntegrationTest
+    : public testing::Test,
+      public TraceRedactionIntegrationFixure {};
 
 // The trace used in the integration tests should pass the verify primitive.
-TEST_F(VerifyIntegrityIntegrationTest, VerifiesValidTrace) {
+TEST_F(DISABLED_VerifyIntegrityIntegrationTest, VerifiesValidTrace) {
   trace_redactor()->emplace_collect<VerifyIntegrity>();
   ASSERT_OK(Redact());
 }
