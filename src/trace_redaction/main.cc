@@ -159,6 +159,8 @@ static base::Status Main(std::string_view input,
   Context context;
   context.package_name = package_name;
 
+  context.trusted_uids.clear();
+
   return redactor.Redact(input, output, &context);
 }
 
