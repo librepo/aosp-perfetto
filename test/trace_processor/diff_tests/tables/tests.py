@@ -58,8 +58,8 @@ class Tables(TestSuite):
           SELECT * FROM data;
 
         SELECT a.id AS a_id, b.id AS b_id
-        FROM __intrinsic_ii_with_interval_tree('A') a
-        JOIN __intrinsic_ii_with_interval_tree('B') b
+        FROM __intrinsic_ii_with_interval_tree('A', 'x') a
+        JOIN __intrinsic_ii_with_interval_tree('B', 'x') b
         WHERE a.ts < b.ts_end AND a.ts_end > b.ts
         """,
         out=Csv("""
@@ -108,8 +108,8 @@ class Tables(TestSuite):
           MAX(ts) AS max_ts, MAX(dur) AS max_dur
         FROM (
           SELECT a.id AS left_id, b.id AS right_id, 0 AS ts, 0 AS dur, "it" AS cat
-          FROM __intrinsic_ii_with_interval_tree('big_foo') a
-          JOIN __intrinsic_ii_with_interval_tree('small_foo') b
+          FROM __intrinsic_ii_with_interval_tree('big_foo', '') a
+          JOIN __intrinsic_ii_with_interval_tree('small_foo', '') b
           WHERE a.ts < b.ts_end AND a.ts_end > b.ts
           UNION
           SELECT left_id, right_id, ts, dur, "ii" AS cat
@@ -152,8 +152,8 @@ class Tables(TestSuite):
 
         CREATE PERFETTO TABLE res AS
         SELECT a.id AS a_id, b.id AS b_id
-        FROM __intrinsic_ii_with_interval_tree('small_foo') a
-        JOIN __intrinsic_ii_with_interval_tree('big_foo') b
+        FROM __intrinsic_ii_with_interval_tree('small_foo', '') a
+        JOIN __intrinsic_ii_with_interval_tree('big_foo', '') b
         WHERE a.ts < b.ts_end AND a.ts_end > b.ts;
 
         SELECT * FROM res
