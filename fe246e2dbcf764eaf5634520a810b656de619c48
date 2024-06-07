@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1b033cb_3ba1d346",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-07T13:24:16Z",
+      "side": 1,
+      "message": "Sorry i lost track of this change. Makes ssense to me.  I find it annoying as well.",
+      "revId": "fe246e2dbcf764eaf5634520a810b656de619c48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
