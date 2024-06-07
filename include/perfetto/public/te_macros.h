@@ -333,6 +333,34 @@ static inline void PerfettoTeHlCall(struct PerfettoTeCategoryImpl* cat,
 #define PERFETTO_TE_SLICE(NAME) \
   { NAME, PERFETTO_TE_TYPE_SLICE_BEGIN }
 
+namespace perfetto::internal {
+// ScopeGuard ensures that the specified functor is executed no matter how the
+// current scope exits.
+template <typename F>
+class TeCleanup {
+ public:
+  constexpr TeCleanup(F&& f) : f_(std::forward<F>(f)) {}
+
+  ~TeCleanup() {
+    f_();
+  }
+
+  TeCleanup() = delete;
+  TeCleanup(const TeCleanup&) = delete;
+  void operator=(const TeCleanup&) = delete;
+  void operator=(TeCleanup&&) = delete;
+
+ private:
+  F f_;
+};
+
+template <typename F>
+TeCleanup<F> MakeTeCleanup(F&& f) {
+  return TeCleanup<F>(std::forward<F>(f));
+}
+
+}  // namespace perfetto::internal
+
 // ------------------------
 // PERFETTO_TE_SCOPED macro
 // ------------------------
@@ -363,17 +391,18 @@ static inline void PerfettoTeHlCall(struct PerfettoTeCategoryImpl* cat,
 // PERFETTO_TE_SCOPED(category, PERFETTO_TE_SLICE("name"),
 //                    PERFETTO_TE_ARG_UINT64("count", 42));
 //
-#define PERFETTO_TE_SCOPED(CAT, ...)               \
-  class PERFETTO_I_TE_UID(PerfettoTeEvent) {       \
-    struct Internal {                              \
-      Internal() {                                 \
-        PERFETTO_TE(CAT, __VA_ARGS__);             \
-      }                                            \
-      ~Internal() {                                \
-        PERFETTO_TE(CAT, PERFETTO_TE_SLICE_END()); \
-      }                                            \
-    } field;                                       \
-  } PERFETTO_I_TE_UID(perfetto_te_event)
+#define PERFETTO_TE_SCOPED(CAT, ...)                                         \
+  auto PERFETTO_I_TE_UID(perfetto_i_te_cleanup) =                            \
+      (((PERFETTO_UNLIKELY(PERFETTO_ATOMIC_LOAD_EXPLICIT(                    \
+            (CAT).enabled, PERFETTO_MEMORY_ORDER_RELAXED)))                  \
+            ? (PerfettoTeHlCall((CAT).impl,                                  \
+                                PERFETTO_I_TE_HL_MACRO_PARAMS(__VA_ARGS__)), \
+               0)                                                            \
+            : 0),                                                            \
+       perfetto::internal::MakeTeCleanup([&] {                               \
+         PERFETTO_I_TE_STATIC_ASSERT_NUM_PARAMS(__VA_ARGS__);                \
+         PERFETTO_TE(CAT, PERFETTO_TE_SLICE_END());                          \
+       }))
 
 #endif  // __cplusplus
 
