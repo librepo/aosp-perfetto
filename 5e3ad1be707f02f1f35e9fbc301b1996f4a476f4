@@ -16,6 +16,29 @@
       "message": "Sorry I lost track of this. addressing now so we close this.",
       "revId": "5e3ad1be707f02f1f35e9fbc301b1996f4a476f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee0041ef_79b114a8",
+        "filename": "ui/build.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-07T10:10:36Z",
+      "side": 1,
+      "message": "Curious, can we specify a list of valid values here?",
+      "range": {
+        "startLine": 144,
+        "startChar": 9,
+        "endLine": 144,
+        "endChar": 21
+      },
+      "revId": "5e3ad1be707f02f1f35e9fbc301b1996f4a476f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
