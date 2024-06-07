@@ -33,6 +33,24 @@
       "message": "Hi Eric, do you mind reviewing this patch for the stdlib roll to Perfetto?\n\nWe\u0027ve run into an issue where our V3 metric is tested both in chrome stdlib diff tests, and in Perfetto metrics tests. If we make any changes that alter what the metric outputs, it will break metrics diff tests in Perfetto, which prevents the autoroll. We\u0027ve updated the metrics test in this patch so that it tests against the new values, but it requires Perfetto owners to approve as it\u0027s outside of chrome/stdlib.\n\nFor context - this is a pretty niche occurrence, with the scroll jank v3 metric being the only case, and it should go away once metrics are removed.",
       "revId": "347ac747c0582c593e9562d2eb701996975e0361",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58d38495_e8fc6110",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-06-07T09:54:39Z",
+      "side": 1,
+      "message": "SG 😊",
+      "parentUuid": "a4677408_76ab31ac",
+      "revId": "347ac747c0582c593e9562d2eb701996975e0361",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
