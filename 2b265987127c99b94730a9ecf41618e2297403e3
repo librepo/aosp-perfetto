@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96cd6750_1e73ddb5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-07T07:45:09Z",
+      "side": 1,
+      "message": "let\u0027s add an explanation on why we need run_metric (because the cuj table has not been migrated to the std lib)",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 13
+      },
+      "revId": "2b265987127c99b94730a9ecf41618e2297403e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eac5abf5_80f90194",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-07T07:45:09Z",
+      "side": 1,
+      "message": "let\u0027s do this specific change in another cl, without also the rest?",
+      "range": {
+        "startLine": 20,
+        "startChar": 25,
+        "endLine": 20,
+        "endChar": 48
+      },
+      "revId": "2b265987127c99b94730a9ecf41618e2297403e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9254419a_e09ba928",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-07T07:45:09Z",
+      "side": 1,
+      "message": "What about supporting also different metrics in a single trace?",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 26
+      },
+      "revId": "2b265987127c99b94730a9ecf41618e2297403e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd65add0_68971571",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-07T07:45:09Z",
+      "side": 1,
+      "message": "why this? (note that the async slice with J\u003c prefix doesn\u0027t show the boundaies we consider for alerting)",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 176,
+        "endChar": 7
+      },
+      "revId": "2b265987127c99b94730a9ecf41618e2297403e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f056b89d_fe8d00e0",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-07T07:45:09Z",
+      "side": 1,
+      "message": "Neat!\n\nNote that perfetto has a shortcut to focus on a specific slice (`f`). I wonder if reusing that code could make this nicer and avoid the big query above",
+      "range": {
+        "startLine": 178,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 7
+      },
+      "revId": "2b265987127c99b94730a9ecf41618e2297403e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
