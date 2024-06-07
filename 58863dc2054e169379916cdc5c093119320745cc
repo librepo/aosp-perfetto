@@ -46,6 +46,30 @@
       },
       "revId": "58863dc2054e169379916cdc5c093119320745cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b092acf_746a4227",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidLongBatteryTracing/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2024-06-07T16:03:20Z",
+      "side": 1,
+      "message": "Re Simon: the cross join in sqlite forces join order. It happens to work well here, but as Lalit points out, forcing join order means the query planner is never allowed to get smarter about it in the future...\n\nUsing `AS MATERIALIZED` is actually slower, materializing to a Perfetto table is marginally faster. For now I\u0027ll just drop the `cross join` for a regular join.",
+      "parentUuid": "19a03fe3_155f4f3a",
+      "range": {
+        "startLine": 467,
+        "startChar": 4,
+        "endLine": 467,
+        "endChar": 14
+      },
+      "revId": "58863dc2054e169379916cdc5c093119320745cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
