@@ -33,6 +33,24 @@
       "message": "Friendly ping.",
       "revId": "0886ed80f430ca8dc8b474dac397539f329da57a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e107b95d_62b16075",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-07T10:15:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8628a099_fefdbfe7",
+      "revId": "0886ed80f430ca8dc8b474dac397539f329da57a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
