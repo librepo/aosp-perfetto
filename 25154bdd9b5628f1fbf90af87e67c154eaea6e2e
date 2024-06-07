@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7c30f60_5f5bf2d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-06-07T21:45:52Z",
+      "side": 1,
+      "message": "This one may require revisiting what trusted uids we support. This is only one of the two untrusted ones I\u0027ve been in the sample trace from the API team.",
+      "revId": "25154bdd9b5628f1fbf90af87e67c154eaea6e2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
