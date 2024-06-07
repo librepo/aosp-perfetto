@@ -40,7 +40,8 @@ base::Status VerifyIntegrity::Collect(
 
     if (std::find(trusted_uids.begin(), trusted_uids.end(), trusted_uid) ==
         trusted_uids.end()) {
-      return base::ErrStatus("VerifyIntegrity: untrusted uid.");
+      return base::ErrStatus("VerifyIntegrity: untrusted uid (uid = %d).",
+                             trusted_uid);
     }
   }
 

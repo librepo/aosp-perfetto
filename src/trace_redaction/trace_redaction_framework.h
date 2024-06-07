@@ -134,6 +134,7 @@ class Context {
   // event. In production we only expect:
   //
   //    1000: probably frame_timeline packets you will see those on.
+  //    1072: GPU service daemon
   //    9999: traced/traced_probes (sometimes called "nobody").
   //
   // While field traces are limited to these two uids, it created an artifical
@@ -141,7 +142,7 @@ class Context {
   //
   // When empty, all uids should be allowed. When non-empty, only uids found in
   // the collection are allowed.
-  std::vector<int32_t> trusted_uids = {1000, 9999};
+  std::vector<int32_t> trusted_uids = {1000, 1072, 9999};
 
   // The package list maps a package name to a uid. It is possible for multiple
   // package names to map to the same uid, for example:
