@@ -1,5 +1,80 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2f39990_fbd666bb",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2024-06-07T16:02:36Z",
+      "side": 1,
+      "message": "Do we want to take some of these std::string arguments by const reference, so we\u0027re not creating new copies when we call these methods?\n\ni.e.\n\n```\n                                      const std::string\u0026 col_name,\n                                      const std::string\u0026 table_name) {\n```",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 0
+      },
+      "revId": "3dc1958692b0a843ddc077101ec91cc41c0b3a8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bc5b794_c914e29a",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2024-06-07T16:02:36Z",
+      "side": 1,
+      "message": "Same question.",
+      "revId": "3dc1958692b0a843ddc077101ec91cc41c0b3a8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e1b8f59_e0f4da48",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2024-06-07T16:02:36Z",
+      "side": 1,
+      "message": "Same question.",
+      "revId": "3dc1958692b0a843ddc077101ec91cc41c0b3a8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8afb7467_50cada78",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2024-06-07T16:02:36Z",
+      "side": 1,
+      "message": "Same question.",
+      "revId": "3dc1958692b0a843ddc077101ec91cc41c0b3a8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
