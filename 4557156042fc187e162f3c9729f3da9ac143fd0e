@@ -35,6 +35,75 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3260af2a_ed11409a",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-07T13:17:49Z",
+      "side": 1,
+      "message": "nit: not a big deal but recently-ish the code style allows both backtick and | for enclosing variables. A bunch of us (Me and Deniele for sure) started using backticks as it\u0027s a bit less invasive visually and feels a bit more markdown-y.\nIt\u0027s by no means a big deal (in fact i didn\u0027t even bother changing the existing comments). Just pointing out in case you didn\u0027t know. If you prefer it this way, it\u0027s totally fine. It\u0027s not even one of those things that I\u0027d bother uniforming.",
+      "range": {
+        "startLine": 696,
+        "startChar": 61,
+        "endLine": 696,
+        "endChar": 67
+      },
+      "revId": "4557156042fc187e162f3c9729f3da9ac143fd0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6ed33ab_fbf28a36",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-07T13:17:49Z",
+      "side": 1,
+      "message": "stray t.",
+      "range": {
+        "startLine": 716,
+        "startChar": 58,
+        "endLine": 716,
+        "endChar": 60
+      },
+      "revId": "4557156042fc187e162f3c9729f3da9ac143fd0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "489e75fa_3e267ff4",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-07T13:17:49Z",
+      "side": 1,
+      "message": "well at this point also do \u003cclimits\u003e and \u003ccstring\u003e since you are touching everything",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "4557156042fc187e162f3c9729f3da9ac143fd0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bb8003f_f1d45aa2",
@@ -53,6 +122,161 @@
         "startChar": 0,
         "endLine": 42,
         "endChar": 0
+      },
+      "revId": "4557156042fc187e162f3c9729f3da9ac143fd0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "481015ce_0930041c",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-07T13:17:49Z",
+      "side": 1,
+      "message": "thb if find the name of this var a little bit misleading, because if you call this \"existing sessions\" they I expect the key std::string to be the session name (wihch originally confused me).\n\nI think this is really `sem_to_session` or `existing_semaphores` or `active_semaphores` and the struct probably SessionBySemaphore",
+      "range": {
+        "startLine": 810,
+        "startChar": 58,
+        "endLine": 810,
+        "endChar": 75
+      },
+      "revId": "4557156042fc187e162f3c9729f3da9ac143fd0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3af06a29_4cc461c4",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-07T13:17:49Z",
+      "side": 1,
+      "message": "a small comment that says\n\n`// For each semaphore, compute the number of active sessions and the MIN(limit)`\n\nwould help a lot",
+      "revId": "4557156042fc187e162f3c9729f3da9ac143fd0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f871c47_b52c665f",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-07T13:17:49Z",
+      "side": 1,
+      "message": "also ` || DISABLED`\nthere\u0027s an edge case where somebody could call DisableTracing without free buffers, and I think in that case we should not count the semarphores, because that session is effectively not taking any resources",
+      "range": {
+        "startLine": 812,
+        "startChar": 43,
+        "endLine": 812,
+        "endChar": 59
+      },
+      "revId": "4557156042fc187e162f3c9729f3da9ac143fd0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "913bcdc1_4a22eaa8",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-07T13:17:49Z",
+      "side": 1,
+      "message": "can you call this `sem`? I got a bit confused for a bit because I though this was s as session, and nothign was making sense to me? I\u0027m all for single-letter variables when used in a small loop, but in this case where you iterate over both Sessions and Semaphores that S is a bit ambiguous",
+      "range": {
+        "startLine": 814,
+        "startChar": 23,
+        "endLine": 814,
+        "endChar": 24
+      },
+      "revId": "4557156042fc187e162f3c9729f3da9ac143fd0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "652bf63a_2d64d8a1",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-07T13:17:49Z",
+      "side": 1,
+      "message": "Add a comment:\n\n```\n// Check if any of the semaphores declared by the config clashes with\n// any of the currently active semaphores.\n```\n```suggestion\n    // Check if any of the semaphores declared by the config clashes\n    // with any of the currently active semaphores.\n    for (const auto\u0026 semaphore : cfg.session_semaphores()) {\n```",
+      "range": {
+        "startLine": 823,
+        "startChar": 4,
+        "endLine": 823,
+        "endChar": 6
+      },
+      "revId": "4557156042fc187e162f3c9729f3da9ac143fd0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26b3f756_725e2e06",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-07T13:17:49Z",
+      "side": 1,
+      "message": "and at this point rename to `sem` here for consistency with above",
+      "range": {
+        "startLine": 823,
+        "startChar": 21,
+        "endLine": 823,
+        "endChar": 30
+      },
+      "revId": "4557156042fc187e162f3c9729f3da9ac143fd0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83b8ad0e_fb449012",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-07T13:17:49Z",
+      "side": 1,
+      "message": "why not just\n\n`if (it \u003d\u003d existing_session.end()) continue;`\n\nIf the semaphore doesn\u0027t exist, there is no chance you can fail on that one semaphore, so why bother with the rest of the logic?",
+      "range": {
+        "startLine": 825,
+        "startChar": 5,
+        "endLine": 826,
+        "endChar": 78
       },
       "revId": "4557156042fc187e162f3c9729f3da9ac143fd0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -100,6 +324,87 @@
         "endLine": 64,
         "endChar": 29
       },
+      "revId": "4557156042fc187e162f3c9729f3da9ac143fd0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f43a9662_0dda38c8",
+        "filename": "src/tracing/test/mock_consumer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-07T13:17:49Z",
+      "side": 1,
+      "message": "I think these should be called WaitForTracingDisabledWithError\nso it makes the code in the test easier to follow. It\u0027s not obvious at all otherwise.\nAlso maybe just take the regex as arguent here, rather than doing Lowecase(Regex(...)) and passing a matcher",
+      "range": {
+        "startLine": 64,
+        "startChar": 7,
+        "endLine": 64,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "12d1724b_d89e1f2a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tracing/test/mock_consumer.h",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "    return WaitForTracingDisabledWithError(3000, testing::_);\n"
+            },
+            {
+              "path": "src/tracing/test/mock_consumer.h",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "    return WaitForTracingDisabledWithError(timeout_ms, testing::_);\n"
+            },
+            {
+              "path": "src/tracing/test/mock_consumer.h",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "  void WaitForTracingDisabledWithError(\n"
+            },
+            {
+              "path": "src/tracing/test/mock_consumer.h",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "    return WaitForTracingDisabledWithError(3000, error_matcher);\n"
+            },
+            {
+              "path": "src/tracing/test/mock_consumer.h",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "  void WaitForTracingDisabledWithError(\n"
+            }
+          ]
+        }
+      ],
       "revId": "4557156042fc187e162f3c9729f3da9ac143fd0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
