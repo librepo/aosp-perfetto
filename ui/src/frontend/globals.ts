@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {BigintMath} from '../base/bigint_math';
-import {assertExists} from '../base/logging';
+import {assertExists, assertUnreachable} from '../base/logging';
 import {createStore, Store} from '../base/store';
 import {duration, Span, Time, time, TimeSpan} from '../base/time';
 import {Actions, DeferredAction} from '../common/actions';
@@ -57,6 +57,7 @@ import {exists} from '../base/utils';
 import {OmniboxManager} from './omnibox_manager';
 import {CallsiteInfo} from '../common/flamegraph_util';
 import {FlamegraphCache} from './flamegraph_panel';
+import {Aggregation, PivotTree, TableColumn} from './pivot_table_types';
 
 const INSTANT_FOCUS_DURATION = 1n;
 const INCOMPLETE_SLICE_DURATION = 30_000n;
@@ -235,6 +236,57 @@ export const defaultTraceContext: TraceContext = {
   gpuCount: 0,
 };
 
+// Auxiliary metadata needed to parse the query result, as well as to render it
+// correctly. Generated together with the text of query and passed without the
+// change to the query response.
+export interface PivotTableQueryMetadata {
+  pivotColumns: TableColumn[];
+  aggregationColumns: Aggregation[];
+  countIndex: number;
+}
+
+// Everything that's necessary to run the query for pivot table
+export interface PivotTableQuery {
+  text: string;
+  metadata: PivotTableQueryMetadata;
+}
+
+// Pivot table query result
+export interface PivotTableResult {
+  // Hierarchical pivot structure on top of rows
+  tree: PivotTree;
+  // Copy of the query metadata from the request, bundled up with the query
+  // result to ensure the correct rendering.
+  metadata: PivotTableQueryMetadata;
+}
+
+// Input parameters to check whether the pivot table needs to be re-queried.
+export interface PivotTableArea {
+  start: time;
+  end: time;
+  tracks: string[];
+}
+
+export interface PivotTableData {
+  selectionArea: PivotTableArea;
+
+  // Query response
+  queryResult: PivotTableResult | null;
+
+  // Selected pivots for tables other than slice.
+  // Because of the query generation, pivoting happens first on non-slice
+  // pivots; therefore, those can't be put after slice pivots. In order to
+  // maintain the separation more clearly, slice and non-slice pivots are
+  // located in separate arrays.
+  selectedPivots: TableColumn[];
+
+  // Selected aggregation columns. Stored same way as pivots.
+  selectedAggregations: Aggregation[];
+
+  // Whether the pivot table results should be constrained to the selected area.
+  constrainToArea: boolean;
+}
+
 /**
  * Global accessors for state/dispatch in the frontend.
  */
@@ -277,6 +329,10 @@ class Globals {
   private _trackManager = new TrackManager(this._store);
   private _selectionManager = new SelectionManager(this._store);
   private _hasFtrace: boolean = false;
+
+  // This is where the pivot table controller will put the pivot table data when
+  // it works it out
+  pivotTableData?: PivotTableData;
 
   omnibox = new OmniboxManager();
   areaFlamegraphCache = new FlamegraphCache('area');
@@ -778,21 +834,26 @@ class Globals {
     } else if (selection.kind === 'COUNTER') {
       return {start: selection.leftTs, end: selection.rightTs};
     } else if (selection.kind === 'AREA') {
-      const selectedArea = this.state.areas[selection.areaId];
-      // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
-      if (selectedArea) {
-        return {start: selectedArea.start, end: selectedArea.end};
-      }
+      return {start: selection.start, end: selection.end};
     } else if (selection.kind === 'NOTE') {
       const selectedNote = this.state.notes[selection.id];
-      // Notes can either be default or area notes. Area notes are handled
-      // above in the AREA case.
       // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
-      if (selectedNote && selectedNote.noteType === 'DEFAULT') {
-        return {
-          start: selectedNote.timestamp,
-          end: Time.add(selectedNote.timestamp, INSTANT_FOCUS_DURATION),
-        };
+      if (selectedNote) {
+        const kind = selectedNote.noteType;
+        switch (kind) {
+          case 'SPAN':
+            return {
+              start: selectedNote.start,
+              end: selectedNote.end,
+            };
+          case 'DEFAULT':
+            return {
+              start: selectedNote.timestamp,
+              end: Time.add(selectedNote.timestamp, INSTANT_FOCUS_DURATION),
+            };
+          default:
+            assertUnreachable(kind);
+        }
       }
     } else if (selection.kind === 'LOG') {
       // TODO(hjd): Make focus selection work for logs.

@@ -28,9 +28,9 @@ import {
   FlamegraphSelectionParams,
 } from './flamegraph_panel';
 import {ProfileType, TrackState, getLegacySelection} from '../common/state';
-import {AreaSelectionHandler} from '../controller/area_selection_handler';
 import {PERF_SAMPLES_PROFILE_TRACK_KIND} from '../core_plugins/perf_samples_profile';
 import {assertExists} from '../base/logging';
+import {Monitor} from '../base/monitor';
 
 interface View {
   key: string;
@@ -40,7 +40,6 @@ interface View {
 
 class AreaDetailsPanel implements m.ClassComponent {
   private currentTab: string | undefined = undefined;
-  private areaSelectionHandler = new AreaSelectionHandler();
   private flamegraphSelection?: FlamegraphSelectionParams;
 
   private getCurrentView(): string | undefined {
@@ -155,22 +154,20 @@ class AreaDetailsPanel implements m.ClassComponent {
     );
   }
 
+  private monitor = new Monitor([() => globals.state.selection]);
+
   private computeFlamegraphSelection() {
     const currentSelection = getLegacySelection(globals.state);
     if (currentSelection?.kind !== 'AREA') {
       return undefined;
     }
-    const [hasAreaChanged, area] = this.areaSelectionHandler.getAreaChange();
-    if (area === undefined) {
-      return undefined;
-    }
-    if (!hasAreaChanged) {
-      // If the AreaSelectionHandler says things have not changed, just return
-      // a copy of the last seen selection.
+    if (!this.monitor.ifStateChanged()) {
+      // If the selection has not changed, just return a copy of the last seen
+      // selection.
       return this.flamegraphSelection;
     }
     const upids = [];
-    for (const trackId of area.tracks) {
+    for (const trackId of currentSelection.tracks) {
       const track: TrackState | undefined = globals.state.tracks[trackId];
       const trackInfo = globals.trackManager.resolveTrackInfo(track?.uri);
       if (trackInfo?.kind !== PERF_SAMPLES_PROFILE_TRACK_KIND) {
@@ -183,8 +180,8 @@ class AreaDetailsPanel implements m.ClassComponent {
     }
     return {
       profileType: ProfileType.PERF_SAMPLE,
-      start: area.start,
-      end: area.end,
+      start: currentSelection.start,
+      end: currentSelection.end,
       upids,
     };
   }
