@@ -389,6 +389,28 @@ TeCleanup<F> MakeTeCleanup(F&& f) {
        perfetto::internal::MakeTeCleanup(         \
            [&] { PERFETTO_TE(CAT, PERFETTO_TE_SLICE_END()); }))
 
+// Equivalent to `PERFETTO_TE_SCOPED(CAT, PERFETTO_TE_SLICE(__func__))`.
+// Required in order to properly capture __func__.
+#define PERFETTO_TE_SCOPED_FUNC(CAT)                                   \
+  auto PERFETTO_I_TE_UID(perfetto_i_te_cleanup) =                      \
+      ([&, perfetto_i_te_func = __func__] {                            \
+        PERFETTO_TE(CAT, PERFETTO_TE_SLICE_BEGIN(perfetto_i_te_func)); \
+      }(),                                                             \
+       perfetto::internal::MakeTeCleanup(                              \
+           [&] { PERFETTO_TE(CAT, PERFETTO_TE_SLICE_END()); }))
+
+// Equivalent to `PERFETTO_TE_SCOPED(CAT, PERFETTO_TE_SLICE(__func__), ...)`.
+// Required in order to properly capture __func__.
+#define PERFETTO_TE_SCOPED_FUNC_WITH_ARGS(CAT, ...)              \
+  auto PERFETTO_I_TE_UID(perfetto_i_te_cleanup) =                \
+      ([&, perfetto_i_te_func = __func__] {                      \
+        PERFETTO_TE(CAT,                                         \
+                    PERFETTO_TE_SLICE_BEGIN(perfetto_i_te_func), \
+                    __VA_ARGS__);                                \
+      }(),                                                       \
+       perfetto::internal::MakeTeCleanup(                        \
+           [&] { PERFETTO_TE(CAT, PERFETTO_TE_SLICE_END()); }))
+
 #endif  // __cplusplus
 
 #endif  // INCLUDE_PERFETTO_PUBLIC_TE_MACROS_H_
