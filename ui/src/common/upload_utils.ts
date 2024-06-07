@@ -12,7 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {isString} from '../base/object_utils';
 import {RecordConfig} from '../controller/record_config_types';
 
 export const BUCKET_NAME = 'perfetto-ui-data';
@@ -105,50 +104,6 @@ export class TraceGcsUploader {
       this.donePromise.resolve();
     }
   }
-}
-
-// Bigint's are not serializable using JSON.stringify, so we use a special
-// object when serialising
-export type SerializedBigint = {
-  __kind: 'bigint';
-  value: string;
-};
-
-// Check if a value looks like a serialized bigint
-export function isSerializedBigint(value: unknown): value is SerializedBigint {
-  if (value === null) {
-    return false;
-  }
-  if (typeof value !== 'object') {
-    return false;
-  }
-  if ('__kind' in value && 'value' in value) {
-    return value.__kind === 'bigint' && isString(value.value);
-  }
-  return false;
-}
-
-export function serializeStateObject(object: unknown): string {
-  const json = JSON.stringify(object, (key, value) => {
-    if (typeof value === 'bigint') {
-      return {
-        __kind: 'bigint',
-        value: value.toString(),
-      };
-    }
-    return key === 'nonSerializableState' ? undefined : value;
-  });
-  return json;
-}
-
-export function deserializeStateObject<T>(json: string): T {
-  const object = JSON.parse(json, (_key, value) => {
-    if (isSerializedBigint(value)) {
-      return BigInt(value.value);
-    }
-    return value;
-  });
-  return object as T;
 }
 
 export async function saveState(
