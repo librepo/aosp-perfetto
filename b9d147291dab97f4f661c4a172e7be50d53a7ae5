@@ -16,6 +16,23 @@
       "message": "```\n[00:00:02] + git clone -q --no-tags --single-branch https://android.googlesource.com/platform/external/perfetto.git .\n[00:00:05] fatal: the remote end hung up upon initial contact\n```\n\nLooks like probably not your fault",
       "revId": "b9d147291dab97f4f661c4a172e7be50d53a7ae5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdf36f52_614dd278",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2024-06-07T18:17:46Z",
+      "side": 1,
+      "message": "Also adding Lalit in case you happen be around and are comfortable doing this review!",
+      "revId": "b9d147291dab97f4f661c4a172e7be50d53a7ae5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
