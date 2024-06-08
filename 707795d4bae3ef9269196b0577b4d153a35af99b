@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f37fc5d8_d8f74854",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1059977
+      },
+      "writtenOn": "2024-06-08T16:50:47Z",
+      "side": 1,
+      "message": "Thanks again for fixing this! I confirmed that this is now working as intended. You can see this for instance in internal link go/trace-uuid/84ab7366-28f4-e24e-ec7a-531ea280b590?ts\u003d46368173931\u0026dur\u003d9007826990, scroll to YouTube.",
+      "revId": "707795d4bae3ef9269196b0577b4d153a35af99b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
