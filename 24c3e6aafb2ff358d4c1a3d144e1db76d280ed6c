@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d37ccd57_0bb8ac34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-08T15:05:42Z",
+      "side": 1,
+      "message": "This should be something Primiano or Daniele look at not me.",
+      "revId": "24c3e6aafb2ff358d4c1a3d144e1db76d280ed6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
