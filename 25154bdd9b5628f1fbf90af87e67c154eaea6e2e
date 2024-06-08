@@ -16,6 +16,29 @@
       "message": "This one may require revisiting what trusted uids we support. This is only one of the two untrusted ones I\u0027ve been in the sample trace from the API team.",
       "revId": "25154bdd9b5628f1fbf90af87e67c154eaea6e2e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73ada644_9742f7ad",
+        "filename": "src/trace_redaction/trace_redaction_framework.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-08T15:08:38Z",
+      "side": 1,
+      "message": "What are the packets we are seeing from this? IMO this is unexpected.",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 32
+      },
+      "revId": "25154bdd9b5628f1fbf90af87e67c154eaea6e2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
