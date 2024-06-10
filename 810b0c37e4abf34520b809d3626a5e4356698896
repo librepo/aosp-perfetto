@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44b16962_a8b01963",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-10T14:06:17Z",
+      "side": 1,
+      "message": "add ALWAYS_INLINE to both methods?",
+      "range": {
+        "startLine": 340,
+        "startChar": 9,
+        "endLine": 340,
+        "endChar": 11
+      },
+      "revId": "810b0c37e4abf34520b809d3626a5e4356698896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4be5bc8a_08dfabcb",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-10T14:06:17Z",
+      "side": 1,
+      "message": "make it move-assignable but not movable or copiable (just to spot bugs if soembody touches the macro and misues this)?",
+      "range": {
+        "startLine": 344,
+        "startChar": 1,
+        "endLine": 344,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "019129a4_be661f7b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/public/te_macros.h",
+              "range": {
+                "startLine": 345,
+                "startChar": 0,
+                "endLine": 345,
+                "endChar": 0
+              },
+              "replacement": "  TeCleanup(TeCleanup\u0026\u0026) \u003d delete;\n"
+            },
+            {
+              "path": "include/perfetto/public/te_macros.h",
+              "range": {
+                "startLine": 346,
+                "startChar": 0,
+                "endLine": 346,
+                "endChar": 0
+              },
+              "replacement": "  TeCleanup\u0026 operator\u003d(TeCleanup\u0026\u0026) \u003d delete;\n  TeCleanup\u0026 operator\u003d(const TeCleanup\u0026) \u003d delete;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "810b0c37e4abf34520b809d3626a5e4356698896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
