@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c91a68f6_1de59127",
+        "filename": "protos/perfetto/metrics/android/android_broadcasts_metric.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-10T10:08:29Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "7f591e8d56b262f29effbfb75fd5e7b39d339131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3997801b_d1f1fa0b",
+        "filename": "protos/perfetto/metrics/android/android_broadcasts_metric.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-10T10:08:29Z",
+      "side": 1,
+      "message": "Not needed",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "7f591e8d56b262f29effbfb75fd5e7b39d339131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce481b78_d65810a4",
+        "filename": "protos/perfetto/metrics/android/android_broadcasts_metric.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-10T10:08:29Z",
+      "side": 1,
+      "message": "Not needed",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "7f591e8d56b262f29effbfb75fd5e7b39d339131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47ef177e_6f49a6c4",
+        "filename": "protos/perfetto/metrics/android/android_broadcasts_metric.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-10T10:08:29Z",
+      "side": 1,
+      "message": "Why split those two? Maybe you can just add count to the duration aggregation?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 5
+      },
+      "revId": "7f591e8d56b262f29effbfb75fd5e7b39d339131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19928f43_8faef966",
+        "filename": "src/trace_processor/metrics/sql/android/android_boot.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-10T10:08:29Z",
+      "side": 1,
+      "message": "cast_int!, here and everywhere else",
+      "range": {
+        "startLine": 402,
+        "startChar": 8,
+        "endLine": 402,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f069a164_fd37e61f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_boot.sql",
+              "range": {
+                "startLine": 370,
+                "startChar": 0,
+                "endLine": 371,
+                "endChar": 0
+              },
+              "replacement": "        cast_int(queue_id) AS queue_id_str,\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_boot.sql",
+              "range": {
+                "startLine": 402,
+                "startChar": 0,
+                "endLine": 403,
+                "endChar": 0
+              },
+              "replacement": "        cast_int(queue_id) as queue_id_str,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7f591e8d56b262f29effbfb75fd5e7b39d339131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
