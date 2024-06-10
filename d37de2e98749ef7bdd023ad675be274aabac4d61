@@ -74,6 +74,30 @@
       ],
       "revId": "d37de2e98749ef7bdd023ad675be274aabac4d61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d926e2b3_6e9d57d3",
+        "filename": "ui/src/frontend/app.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-10T17:48:42Z",
+      "side": 1,
+      "message": "\u003e I think this command should really be called DeleteSelection (or RemoveSelection).\n\nI think DeleteSelection is misleading as most selections cannot be deleted. Best to be explicit I think. We can just change the name of the command if we add another type of selection that can be deleted, but until then this name makes the most sense IMO.\n\n\u003e P.S. Are you sure we are in the state where we can bind hotkeys to single keys like Delete? Are we not going to swallwo accidentally delete keypresses in omnibox or query editor or other input elements?\n\nIt\u0027s handled at the hotkey level. Hotkeys do not take effect if an editable is currently focused.",
+      "parentUuid": "0eb5734b_74de287c",
+      "range": {
+        "startLine": 424,
+        "startChar": 20,
+        "endLine": 424,
+        "endChar": 38
+      },
+      "revId": "d37de2e98749ef7bdd023ad675be274aabac4d61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
