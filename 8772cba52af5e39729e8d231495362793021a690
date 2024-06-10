@@ -1,0 +1,131 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbf0c4bb_1280b562",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-10T17:33:42Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "8772cba52af5e39729e8d231495362793021a690",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93513132_fe181e73",
+        "filename": "ui/src/core_plugins/chrome_tasks/details.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-10T17:33:42Z",
+      "side": 1,
+      "message": "I think these `create()` functions are unused these days.",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 3
+      },
+      "revId": "8772cba52af5e39729e8d231495362793021a690",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0b6cca_7e34e490",
+        "filename": "ui/src/core_plugins/chrome_tasks/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-10T17:33:42Z",
+      "side": 1,
+      "message": "Should probably be `org.chromium.ChromeTasks#thread.${utid}` or similar for consistency with other plugins",
+      "range": {
+        "startLine": 89,
+        "startChar": 19,
+        "endLine": 89,
+        "endChar": 58
+      },
+      "revId": "8772cba52af5e39729e8d231495362793021a690",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b69a235_99d17eb0",
+        "filename": "ui/src/core_plugins/chrome_tasks/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-10T17:33:42Z",
+      "side": 1,
+      "message": "`org.chromium`",
+      "range": {
+        "startLine": 121,
+        "startChar": 13,
+        "endLine": 121,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cd508057_df92e2eb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/chrome_tasks/index.ts",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 122,
+                "endChar": 0
+              },
+              "replacement": "  pluginId: \u0027org.chromium.ChromeTasks\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8772cba52af5e39729e8d231495362793021a690",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4fefcab_05aa32b9",
+        "filename": "ui/src/core_plugins/chrome_tasks/track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-10T17:33:42Z",
+      "side": 1,
+      "message": "Typo?",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 41
+      },
+      "revId": "8772cba52af5e39729e8d231495362793021a690",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
