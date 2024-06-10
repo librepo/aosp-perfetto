@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec19e16f_594b6371",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-10T17:41:04Z",
+      "side": 1,
+      "message": "See comments",
+      "revId": "01475a86bd4ed8b45762e3d68708b4a92de9a842",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5f2edce_30e625e0",
+        "filename": "ui/src/core_plugins/chrome_tasks/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-10T17:41:04Z",
+      "side": 1,
+      "message": "```\nChromeTasks#PinRenderingThreads\n```",
+      "range": {
+        "startLine": 60,
+        "startChar": 24,
+        "endLine": 60,
+        "endChar": 55
+      },
+      "revId": "01475a86bd4ed8b45762e3d68708b4a92de9a842",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44729634_918860bd",
+        "filename": "ui/src/core_plugins/chrome_tasks/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-10T17:41:04Z",
+      "side": 1,
+      "message": "I\u0027d move this outside the track factory.\n\nThe core lazily calls the track factory only when it actually needs to render the track, so `renderingThreadTracks` will not be populated if none of these tracks are currently visible. Also, seeing as track factory can be called multiple times throughout the life of a plugin, this list will keep growing and growing.",
+      "range": {
+        "startLine": 130,
+        "startChar": 10,
+        "endLine": 132,
+        "endChar": 11
+      },
+      "revId": "01475a86bd4ed8b45762e3d68708b4a92de9a842",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
