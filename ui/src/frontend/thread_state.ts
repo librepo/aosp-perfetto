@@ -32,7 +32,7 @@ import {
   constraintsToQuerySuffix,
   fromNumNull,
   SQLConstraints,
-} from './sql_utils';
+} from '../trace_processor/sql_utils';
 import {getThreadInfo, ThreadInfo} from './thread_and_process_info';
 
 // Representation of a single thread state object, corresponding to

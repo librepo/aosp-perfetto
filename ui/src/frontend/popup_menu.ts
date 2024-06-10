@@ -14,8 +14,8 @@
 
 import m from 'mithril';
 
-import {SortDirection} from '../common/state';
 import {raf} from '../core/raf_scheduler';
+import {SortDirection} from '../base/comparison_utils';
 
 export interface RegularPopupMenuItem {
   itemType: 'regular';

@@ -55,7 +55,6 @@ import {
   ProfileType,
   RecordingTarget,
   SCROLLING_TRACK_GROUP,
-  SortDirection,
   State,
   Status,
   ThreadTrackSortKey,
@@ -63,6 +62,7 @@ import {
   UtidToTrackSortKey,
   VisibleState,
 } from './state';
+import {SortDirection} from '../base/comparison_utils';
 
 type StateDraft = Draft<State>;
 

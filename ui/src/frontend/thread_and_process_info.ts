@@ -23,7 +23,7 @@ import {Anchor} from '../widgets/anchor';
 import {MenuItem, PopupMenu2} from '../widgets/menu';
 
 import {Upid, Utid} from './sql_types';
-import {fromNumNull} from './sql_utils';
+import {fromNumNull} from '../trace_processor/sql_utils';
 
 // Interface definitions for process and thread-related information
 // and functions to extract them from SQL.

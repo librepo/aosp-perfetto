@@ -39,7 +39,10 @@ import {
   Upid,
   Utid,
 } from '../sql_types';
-import {constraintsToQuerySuffix, SQLConstraints} from '../sql_utils';
+import {
+  constraintsToQuerySuffix,
+  SQLConstraints,
+} from '../../trace_processor/sql_utils';
 import {
   getProcessInfo,
   getThreadInfo,
