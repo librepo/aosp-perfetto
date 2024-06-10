@@ -73,11 +73,13 @@ class TimelineSync implements Plugin {
       id: `dev.perfetto.SplitScreen#enableTimelineSync`,
       name: 'Enable timeline sync with other Perfetto UI tabs',
       callback: () => this.showTimelineSyncDialog(),
+      defaultHotkey: 'Mod+S',
     });
     ctx.registerCommand({
       id: `dev.perfetto.SplitScreen#disableTimelineSync`,
       name: 'Disable timeline sync',
       callback: () => this.disableTimelineSync(this._sessionId),
+      defaultHotkey: 'Mod+Shift+S',
     });
 
     // Start advertising this tab. This allows the command run in other

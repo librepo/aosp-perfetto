@@ -182,6 +182,7 @@ class AndroidCujs implements Plugin {
           );
         });
       },
+      defaultHotkey: 'Mod+J',
     });
 
     ctx.registerCommand({
@@ -192,6 +193,7 @@ class AndroidCujs implements Plugin {
           .query(JANK_CUJ_QUERY_PRECONDITIONS)
           .then(() => ctx.tabs.openQuery(JANK_CUJ_QUERY, 'Android Jank CUJs'));
       },
+      defaultHotkey: 'Mod+Shift+J',
     });
 
     ctx.registerCommand({
@@ -209,6 +211,7 @@ class AndroidCujs implements Plugin {
           [],
         );
       },
+      defaultHotkey: 'Mod+L',
     });
 
     ctx.registerCommand({
