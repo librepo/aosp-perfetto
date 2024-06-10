@@ -16,6 +16,64 @@
       "message": "PTAL, thanks!",
       "revId": "d37de2e98749ef7bdd023ad675be274aabac4d61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98100ae1_4f8189ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-10T13:57:59Z",
+      "side": 1,
+      "message": "LG with minor comments",
+      "revId": "d37de2e98749ef7bdd023ad675be274aabac4d61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eb5734b_74de287c",
+        "filename": "ui/src/frontend/app.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-10T13:57:59Z",
+      "side": 1,
+      "message": "I think this command should really be called DeleteSelection (or RemoveSelection).\nIn future this might grow to have other selection kinds.\nALternatively you need two commands, \n1. RemoveSelectedNote, which is NOT bound to any hotkey\n2. An entry.point RemoveSelection, which is bound to Delete, and that invokes RemoveSelectedNote if selection\u003d\u003d\u003d\u0027note\u0027\n\nP.S. Are you sure we are in the state where we can bind hotkeys to single keys like Delete? Are we not going to swallwo accidentally delete keypresses in omnibox or query editor or other input elements?\n\nDo we ever check that the event.target is not an input element or the like?",
+      "range": {
+        "startLine": 424,
+        "startChar": 20,
+        "endLine": 424,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5b5c1fce_90ae812b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/app.ts",
+              "range": {
+                "startLine": 424,
+                "startChar": 0,
+                "endLine": 426,
+                "endChar": 0
+              },
+              "replacement": "      id: \u0027perfetto.RemoveSelection\u0027,\n      name: \u0027Remove selection\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d37de2e98749ef7bdd023ad675be274aabac4d61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
