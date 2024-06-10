@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac5b10a_2f2bdf62",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-06-10T17:36:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44b16962_a8b01963",
+      "range": {
+        "startLine": 340,
+        "startChar": 9,
+        "endLine": 340,
+        "endChar": 11
+      },
+      "revId": "810b0c37e4abf34520b809d3626a5e4356698896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4be5bc8a_08dfabcb",
@@ -71,6 +95,30 @@
           ]
         }
       ],
+      "revId": "810b0c37e4abf34520b809d3626a5e4356698896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5d51770_50dddcb5",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-06-10T17:36:12Z",
+      "side": 1,
+      "message": "I deleted everything assignment and copy",
+      "parentUuid": "4be5bc8a_08dfabcb",
+      "range": {
+        "startLine": 344,
+        "startChar": 1,
+        "endLine": 344,
+        "endChar": 8
+      },
       "revId": "810b0c37e4abf34520b809d3626a5e4356698896",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
