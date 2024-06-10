@@ -30,7 +30,18 @@ import {ChromeTasksDetailsTab} from './details';
 import {chromeTasksTable} from './table';
 import {ChromeTasksThreadTrack} from './track';
 
+const RENDERING_RELATED_THREADS = [
+  'CrBrowserMain',
+  'CrRendererMain',
+  'CrGpuMain',
+  'VizCompositorThread',
+  'CompositorGpuThread',
+  'Compositor',
+];
+
 class ChromeTasksPlugin implements Plugin {
+  private renderingThreadTracks: string[] = [];
+
   onActivate() {}
 
   async onTraceLoad(ctx: PluginContextTrace) {
@@ -43,6 +54,16 @@ class ChromeTasksPlugin implements Plugin {
         addSqlTableTab({
           table: chromeTasksTable,
         }),
+    });
+
+    ctx.registerCommand({
+      id: 'org.chromium.ChromeTasks/PinRenderingThreads',
+      name: 'Chrome tasks: pin rendering-related threads',
+      callback: () => {
+        for (const uri of this.renderingThreadTracks) {
+          ctx.timeline.pinTrack(uri);
+        }
+      },
     });
   }
 
@@ -102,10 +123,15 @@ class ChromeTasksPlugin implements Plugin {
     for (; it.valid(); it.next()) {
       const utid = it.utid;
       const uri = `org.chromium.ChromeTasks.thread.${utid}`;
+      const threadName = it.threadName ?? '';
       ctx.registerStaticTrack({
         uri,
-        trackFactory: ({trackKey}) =>
-          new ChromeTasksThreadTrack(ctx.engine, trackKey, asUtid(utid)),
+        trackFactory: ({trackKey}) => {
+          if (RENDERING_RELATED_THREADS.includes(threadName)) {
+            this.renderingThreadTracks.push(trackKey);
+          }
+          return new ChromeTasksThreadTrack(ctx.engine, trackKey, asUtid(utid));
+        },
         groupName: `Chrome Tasks`,
         displayName: `${it.threadName} ${it.tid}`,
       });
