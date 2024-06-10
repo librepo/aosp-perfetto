@@ -33,6 +33,24 @@
       "message": "Note that this is a bit weird, because in unix, not giving the permission to a group means \"everybody but the shell group\" can read. At this point just do 777 and let selinux deal with this?\n\nWhat\u0027s the background of this? You say \"needs read to traverse\" but that seems a matter of \u0027x\u0027 not \u0027r\u0027 ? Can you add more context on the problem?",
       "revId": "24c3e6aafb2ff358d4c1a3d144e1db76d280ed6c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c74161_71108d9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1949865
+      },
+      "writtenOn": "2024-06-10T13:54:22Z",
+      "side": 1,
+      "message": "updated to 777\n\ntraverse is the wrong word, we need to list all contents of the directory which requires adding read in addition to execute we already have.",
+      "parentUuid": "a127b61e_12d24c44",
+      "revId": "24c3e6aafb2ff358d4c1a3d144e1db76d280ed6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
