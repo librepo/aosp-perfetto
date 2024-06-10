@@ -98,6 +98,54 @@
       },
       "revId": "d37de2e98749ef7bdd023ad675be274aabac4d61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db4b7d4b_e4ad8c9e",
+        "filename": "ui/src/frontend/app.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-10T20:26:52Z",
+      "side": 1,
+      "message": "If the hotkey is called RemoveSelectedNote, should not be bound to Delete, because i\u0027t soto generic.\nMy reasoning is:\n- if you bind something to Delete, that should be called DeleteSelectio (which the caveat that only some types of selection can be delete, in fact only one for now)\n- Say one day you have another thing thta you can Delete, and you have DeleteFoo, now which one will you bind to Delete?",
+      "parentUuid": "d926e2b3_6e9d57d3",
+      "range": {
+        "startLine": 424,
+        "startChar": 20,
+        "endLine": 424,
+        "endChar": 38
+      },
+      "revId": "d37de2e98749ef7bdd023ad675be274aabac4d61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ed2543c_7bf8fefd",
+        "filename": "ui/src/frontend/app.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-10T20:26:52Z",
+      "side": 1,
+      "message": "If the hotkey is called RemoveSelectedNote, should not be bound to Delete, because i\u0027t soto generic.\nMy reasoning is:\n- if you bind something to Delete, that should be called DeleteSelectio (which the caveat that only some types of selection can be delete, in fact only one for now)\n- Say one day you have another thing thta you can Delete, and you have DeleteFoo, now which one will you bind to Delete?",
+      "parentUuid": "d926e2b3_6e9d57d3",
+      "range": {
+        "startLine": 424,
+        "startChar": 20,
+        "endLine": 424,
+        "endChar": 38
+      },
+      "revId": "d37de2e98749ef7bdd023ad675be274aabac4d61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
