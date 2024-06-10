@@ -16,6 +16,23 @@
       "message": "This should be something Primiano or Daniele look at not me.",
       "revId": "24c3e6aafb2ff358d4c1a3d144e1db76d280ed6c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a127b61e_12d24c44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-10T12:55:31Z",
+      "side": 1,
+      "message": "Note that this is a bit weird, because in unix, not giving the permission to a group means \"everybody but the shell group\" can read. At this point just do 777 and let selinux deal with this?\n\nWhat\u0027s the background of this? You say \"needs read to traverse\" but that seems a matter of \u0027x\u0027 not \u0027r\u0027 ? Can you add more context on the problem?",
+      "revId": "24c3e6aafb2ff358d4c1a3d144e1db76d280ed6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
