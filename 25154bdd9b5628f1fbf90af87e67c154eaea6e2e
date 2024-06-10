@@ -80,6 +80,29 @@
       },
       "revId": "25154bdd9b5628f1fbf90af87e67c154eaea6e2e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb45895d_a54920a9",
+        "filename": "src/trace_redaction/verify_integrity.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-10T15:25:16Z",
+      "side": 1,
+      "message": "Can we change this instead to just accept everything strictly below AID_APP (1000)?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "25154bdd9b5628f1fbf90af87e67c154eaea6e2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
