@@ -16,6 +16,23 @@
       "message": "Friendly ping 😊",
       "revId": "0aac1e4db24d9d7fc9cba023b2741a03e6e78286",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d853bbe1_c4d1390d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-10T11:53:03Z",
+      "side": 1,
+      "message": "lgtm, thanks.\n\nBtw, I have an example of trace where the offsets are broken due to multiple instances of Chrome being present in the same trace - let me share it with you over the email.",
+      "revId": "0aac1e4db24d9d7fc9cba023b2741a03e6e78286",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
