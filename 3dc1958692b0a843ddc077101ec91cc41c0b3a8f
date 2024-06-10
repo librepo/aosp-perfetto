@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8575daf4_e33b76a6",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-10T10:14:04Z",
+      "side": 1,
+      "message": "Const reference would be better, and I will change it in the next CLs. Thanks!",
+      "parentUuid": "d2f39990_fbd666bb",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 0
+      },
+      "revId": "3dc1958692b0a843ddc077101ec91cc41c0b3a8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bc5b794_c914e29a",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-06-07T16:02:36Z",
       "side": 1,
       "message": "Same question.",
+      "revId": "3dc1958692b0a843ddc077101ec91cc41c0b3a8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87b46dd5_8df699a5",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-10T10:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bc5b794_c914e29a",
       "revId": "3dc1958692b0a843ddc077101ec91cc41c0b3a8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -58,6 +100,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6484040_29ec782f",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-10T10:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e1b8f59_e0f4da48",
+      "revId": "3dc1958692b0a843ddc077101ec91cc41c0b3a8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8afb7467_50cada78",
@@ -71,6 +131,24 @@
       "writtenOn": "2024-06-07T16:02:36Z",
       "side": 1,
       "message": "Same question.",
+      "revId": "3dc1958692b0a843ddc077101ec91cc41c0b3a8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f562c93_12d3713e",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-10T10:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8afb7467_50cada78",
       "revId": "3dc1958692b0a843ddc077101ec91cc41c0b3a8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
