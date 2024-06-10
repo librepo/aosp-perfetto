@@ -70,6 +70,30 @@
       },
       "revId": "e83924c7c9c0ad55384b048d89210a57de7c9818",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b05bbd9_6e73269c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-10T14:43:22Z",
+      "side": 1,
+      "message": "As discussed offline: it would make sense to enable some of those shortcuts only for some traces (e.g. the jank ones only if there is a clear intention the user is interested in jank).\n\nAlexander, would you be fine in keeping only the Mod+S/Mod+Shift+S for enabling/disabling timeline sync as generic ones? I find myself using them really a lot",
+      "parentUuid": "5dc36f7e_7a500b6b",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "e83924c7c9c0ad55384b048d89210a57de7c9818",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
