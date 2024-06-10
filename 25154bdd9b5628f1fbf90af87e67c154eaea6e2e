@@ -56,6 +56,30 @@
       },
       "revId": "25154bdd9b5628f1fbf90af87e67c154eaea6e2e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27c37e62_62f7b079",
+        "filename": "src/trace_redaction/trace_redaction_framework.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-06-10T14:25:30Z",
+      "side": 1,
+      "message": "```\npacket {\n  trusted_uid: 1072\n  timestamp: 2732937065421\n  trusted_packet_sequence_id: 3\n  previous_packet_dropped: true\n  timestamp_clock_id: 3\n  gpu_mem_total_event {\n    gpu_id: 0\n    pid: 2787\n    size: 286720\n  }\n  trusted_pid: 988\n  first_packet_on_sequence: true\n}\n```\n\nThere were also packets with `trusted_uid\u003d10167`, which falls between \"first app user\" and \"last app user\".\n\nSteven said:\n\n\u003e I think that is fine and probably expected, that was a system trace I collected via Tracuer app which is outside of all the profiling/redaction work that has been done.\n\nShould we be redacting this trace completely? While he gave it as an example, it doesn\u0027t sound like a representative trace. If that\u0027s the case, this change can be abandoned.",
+      "parentUuid": "73ada644_9742f7ad",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 32
+      },
+      "revId": "25154bdd9b5628f1fbf90af87e67c154eaea6e2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
