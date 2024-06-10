@@ -46,6 +46,30 @@
       },
       "revId": "e83924c7c9c0ad55384b048d89210a57de7c9818",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dc36f7e_7a500b6b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-10T14:14:01Z",
+      "side": 1,
+      "message": "Yep. There has been some talk about it, but not sure about the latest status of it – Steve should know more.",
+      "parentUuid": "4f760cd8_910393ec",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "e83924c7c9c0ad55384b048d89210a57de7c9818",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
