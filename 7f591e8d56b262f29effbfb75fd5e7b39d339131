@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db1d460c_16158f76",
+        "filename": "protos/perfetto/metrics/android/android_broadcasts_metric.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2024-06-10T13:39:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c91a68f6_1de59127",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "7f591e8d56b262f29effbfb75fd5e7b39d339131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3997801b_d1f1fa0b",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-10T10:08:29Z",
       "side": 1,
       "message": "Not needed",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "7f591e8d56b262f29effbfb75fd5e7b39d339131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d21b47c2_8f9efd3c",
+        "filename": "protos/perfetto/metrics/android/android_broadcasts_metric.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2024-06-10T13:39:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3997801b_d1f1fa0b",
       "range": {
         "startLine": 21,
         "startChar": 5,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c0c8928_945e1bd6",
+        "filename": "protos/perfetto/metrics/android/android_broadcasts_metric.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2024-06-10T13:39:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce481b78_d65810a4",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "7f591e8d56b262f29effbfb75fd5e7b39d339131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47ef177e_6f49a6c4",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-06-10T10:08:29Z",
       "side": 1,
       "message": "Why split those two? Maybe you can just add count to the duration aggregation?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 5
+      },
+      "revId": "7f591e8d56b262f29effbfb75fd5e7b39d339131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac32507_e90c4ad1",
+        "filename": "protos/perfetto/metrics/android/android_broadcasts_metric.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2024-06-10T13:39:36Z",
+      "side": 1,
+      "message": "Process doesn\u0027t have any relevant duration metric related to broadcasts.\nThe names of the metrics would be confusing.\n\nNaming the metrics poorly has been an issue with some other metrics with regressions. The engineers who are assigned the bug can\u0027t figure out the metrics.",
+      "parentUuid": "47ef177e_6f49a6c4",
       "range": {
         "startLine": 26,
         "startChar": 0,
@@ -140,6 +236,30 @@
           ]
         }
       ],
+      "revId": "7f591e8d56b262f29effbfb75fd5e7b39d339131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85463942_ed4be653",
+        "filename": "src/trace_processor/metrics/sql/android/android_boot.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2024-06-10T13:39:36Z",
+      "side": 1,
+      "message": "I ended up removing this metric on Zim\u0027s suggestion",
+      "parentUuid": "19928f43_8faef966",
+      "range": {
+        "startLine": 402,
+        "startChar": 8,
+        "endLine": 402,
+        "endChar": 30
+      },
       "revId": "7f591e8d56b262f29effbfb75fd5e7b39d339131",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
