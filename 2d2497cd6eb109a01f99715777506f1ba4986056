@@ -57,6 +57,30 @@
       ],
       "revId": "2d2497cd6eb109a01f99715777506f1ba4986056",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77d22c23_3a150662",
+        "filename": "ui/src/frontend/notes.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-10T17:51:31Z",
+      "side": 1,
+      "message": "Good idea!",
+      "parentUuid": "a3951023_1668f38b",
+      "range": {
+        "startLine": 26,
+        "startChar": 27,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "2d2497cd6eb109a01f99715777506f1ba4986056",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
