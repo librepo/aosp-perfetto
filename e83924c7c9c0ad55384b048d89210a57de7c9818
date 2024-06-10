@@ -22,6 +22,30 @@
       },
       "revId": "e83924c7c9c0ad55384b048d89210a57de7c9818",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f760cd8_910393ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-10T14:10:36Z",
+      "side": 1,
+      "message": "\u003e I wonder if a startup.json / settings.json is a more effective way forward here?\n\nDo you mean a user specific file?",
+      "parentUuid": "02e1e64a_109fae3f",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "e83924c7c9c0ad55384b048d89210a57de7c9818",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
