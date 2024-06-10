@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bbe7dbe_bbc5ad2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-10T12:52:50Z",
+      "side": 1,
+      "message": "LG with final nit",
+      "revId": "938274fac058cce2173c09f23bb9b88dd3c1f5f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88539c9f_e736c09e",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-10T12:52:50Z",
+      "side": 1,
+      "message": "nit: the linter is right, this should be %llu or %\" PRIu64, it will break on 32 bit where zu is 32 bit but the value is 64 bit",
+      "range": {
+        "startLine": 823,
+        "startChar": 76,
+        "endLine": 823,
+        "endChar": 78
+      },
+      "revId": "938274fac058cce2173c09f23bb9b88dd3c1f5f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
