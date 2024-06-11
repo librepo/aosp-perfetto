@@ -172,8 +172,10 @@ class AndroidClientServer implements Plugin {
         });
         for (; it.valid(); it.next()) {
           if (it.tstate_upid !== null) {
+            // TODO(stevegolton): Drop the created table when we remove our
+            // debug track.
             await addDebugSliceTrack(
-              ctx.engine,
+              ctx,
               {
                 sqlSource: `
                   SELECT ts, dur, name
@@ -186,8 +188,10 @@ class AndroidClientServer implements Plugin {
               [],
             );
           }
+          // TODO(stevegolton): Drop the created table when we remove our
+          // debug track.
           await addDebugSliceTrack(
-            ctx.engine,
+            ctx,
             {
               sqlSource: `
                 SELECT ts, dur, name
