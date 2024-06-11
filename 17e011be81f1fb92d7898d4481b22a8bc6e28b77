@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7d008f4_65ce8106",
+        "filename": "src/trace_processor/metrics/sql/android/startup/slow_start_reasons.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-06-11T20:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e520815_53d4d359",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 14
+      },
+      "revId": "17e011be81f1fb92d7898d4481b22a8bc6e28b77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71969752_4cf5ca30",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-11T12:55:53Z",
       "side": 1,
       "message": "Please put the id before the slice name",
+      "range": {
+        "startLine": 224,
+        "startChar": 20,
+        "endLine": 226,
+        "endChar": 15
+      },
+      "revId": "17e011be81f1fb92d7898d4481b22a8bc6e28b77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a539def9_6f5e9e5b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/startups.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-06-11T20:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71969752_4cf5ca30",
       "range": {
         "startLine": 224,
         "startChar": 20,
