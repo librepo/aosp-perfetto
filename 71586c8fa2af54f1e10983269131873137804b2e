@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78d43c61_3d0aa069",
+        "filename": "src/trace_redaction/broadphase_packet_filter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-11T12:52:55Z",
+      "side": 1,
+      "message": "I\u0027ve never heard of this concept before, is this something common in literature (if yes, can you please point to it 😊?)",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "71586c8fa2af54f1e10983269131873137804b2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
