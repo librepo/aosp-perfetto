@@ -41,6 +41,7 @@ import {
   buildScrollOffsetsGraph,
   getInputScrollDeltas,
   getJankIntervals,
+  getPredictorJankDeltas,
   getPresentedScrollDeltas,
 } from './scroll_delta_graph';
 import {
@@ -237,6 +238,10 @@ export class ScrollDetailsPanel extends BottomTab<GenericSliceDetailsTabConfig> 
         this.engine,
         this.data.id,
       );
+      const predictorDeltas = await getPredictorJankDeltas(
+        this.engine,
+        this.data.id,
+      );
       const jankIntervals = await getJankIntervals(
         this.engine,
         this.data.ts,
@@ -245,6 +250,7 @@ export class ScrollDetailsPanel extends BottomTab<GenericSliceDetailsTabConfig> 
       this.scrollDeltas = buildScrollOffsetsGraph(
         inputDeltas,
         presentedDeltas,
+        predictorDeltas,
         jankIntervals,
       );
 
