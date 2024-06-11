@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15caa18c_bc5612b3",
+        "filename": "ui/src/core_plugins/chrome_tasks/details.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-11T11:56:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93513132_fe181e73",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 3
+      },
+      "revId": "8772cba52af5e39729e8d231495362793021a690",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b0b6cca_7e34e490",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-06-10T17:33:42Z",
       "side": 1,
       "message": "Should probably be `org.chromium.ChromeTasks#thread.${utid}` or similar for consistency with other plugins",
+      "range": {
+        "startLine": 89,
+        "startChar": 19,
+        "endLine": 89,
+        "endChar": 58
+      },
+      "revId": "8772cba52af5e39729e8d231495362793021a690",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7941f16_f099d5a8",
+        "filename": "ui/src/core_plugins/chrome_tasks/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-11T11:56:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b0b6cca_7e34e490",
       "range": {
         "startLine": 89,
         "startChar": 19,
@@ -101,6 +149,30 @@
           ]
         }
       ],
+      "revId": "8772cba52af5e39729e8d231495362793021a690",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89c8aca4_1958a9ea",
+        "filename": "ui/src/core_plugins/chrome_tasks/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-11T11:56:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b69a235_99d17eb0",
+      "range": {
+        "startLine": 121,
+        "startChar": 13,
+        "endLine": 121,
+        "endChar": 21
+      },
       "revId": "8772cba52af5e39729e8d231495362793021a690",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
