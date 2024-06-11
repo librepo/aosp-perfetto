@@ -22,6 +22,39 @@ INCLUDE PERFETTO MODULE wattson.device_infos;
 
 CREATE PERFETTO TABLE _cpu_freq
 AS
+WITH first_cpu_freq_slices AS (
+  SELECT ts, cpu from cpu_freq_counters
+  GROUP BY cpu
+  ORDER by ts ASC
+),
+first_cpu_freq_timestamp AS (
+  SELECT min(ts) as ts
+  FROM first_cpu_freq_slices
+),
+first_cpu_idle_slices AS (
+  SELECT ts, cpu from cpu_idle_counters
+  GROUP BY cpu
+  ORDER by ts ASC
+),
+first_cpu_idle_timestamp AS (
+  SELECT min(ts) as ts
+  FROM first_cpu_idle_slices
+),
+first_cpu_timestamp AS (
+  SELECT min(ci.ts, cf.ts) as min_ts
+  FROM first_cpu_freq_timestamp as cf, first_cpu_idle_timestamp as ci
+)
+SELECT
+  cpu_ts.min_ts as ts,
+  first_slices.ts - cpu_ts.min_ts as dur,
+  0 as freq,
+  -- _get_min_freq(d_map.policy) as freq,
+  first_slices.cpu,
+  d_map.policy
+FROM first_cpu_freq_slices as first_slices, first_cpu_timestamp as cpu_ts
+JOIN _dev_cpu_policy_map as d_map
+ON first_slices.cpu = d_map.cpu
+UNION ALL
 SELECT
   ts,
   dur,
@@ -170,15 +203,15 @@ WHERE cpu = 7;
 
 CREATE VIRTUAL TABLE _stats_cpu01
 USING
-  SPAN_OUTER_JOIN(_stats_cpu1, _stats_cpu0);
+  SPAN_JOIN(_stats_cpu1, _stats_cpu0);
 
 CREATE VIRTUAL TABLE _stats_cpu012
 USING
-  SPAN_OUTER_JOIN(_stats_cpu2, _stats_cpu01);
+  SPAN_JOIN(_stats_cpu2, _stats_cpu01);
 
 CREATE VIRTUAL TABLE _stats_cpu0123
 USING
-  SPAN_OUTER_JOIN(_stats_cpu3, _stats_cpu012);
+  SPAN_JOIN(_stats_cpu3, _stats_cpu012);
 
 CREATE VIRTUAL TABLE _stats_cpu01234
 USING
