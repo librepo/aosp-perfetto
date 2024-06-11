@@ -1,0 +1,229 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f59f733_06853d49",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-11T13:53:52Z",
+      "side": 1,
+      "message": "I would create a new package wattson/curves for curves related files",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "revId": "571c34b21f1b015c9c4cecb732a3e263217bdf99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9be9620c_68b8eb3c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_split.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-11T13:53:52Z",
+      "side": 1,
+      "message": "Can you explain (in a comment) why do you do left join here? Don\u0027t you expect a lut to always be matched with iff on those constraints?",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ae97c35d_5af40279",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_split.sql",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "-- Left join to ensure that we have a curve for every combination of policy, idle, and freq.\n-- If there is no curve, the curve_value will be NULL.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "571c34b21f1b015c9c4cecb732a3e263217bdf99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54dd9798_e06d7905",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_split.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-11T13:53:52Z",
+      "side": 1,
+      "message": "Question - if all of those cover whole trace in non overlapping intervals, can\u0027t you just use normal _interval_intersect and not outer span join?",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 14
+      },
+      "revId": "571c34b21f1b015c9c4cecb732a3e263217bdf99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5ab94ea_35491eb7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/curves_grouped.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-11T13:53:52Z",
+      "side": 1,
+      "message": "This name is not clear enough to understand what is in this table",
+      "range": {
+        "startLine": 20,
+        "startChar": 22,
+        "endLine": 20,
+        "endChar": 40
+      },
+      "revId": "571c34b21f1b015c9c4cecb732a3e263217bdf99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cec5c12_62279b6f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/curves_grouped.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-11T13:53:52Z",
+      "side": 1,
+      "message": "Are policy{num} concepts that are usable by any wattson developer/user? If not then what is the concept underneath it?",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "571c34b21f1b015c9c4cecb732a3e263217bdf99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c561599_c3ef47ed",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/curves_grouped.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-11T13:53:52Z",
+      "side": 1,
+      "message": "I don\u0027t understand why you are summing it and then dividing by this number. There should be a comment for it.",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 29
+      },
+      "revId": "571c34b21f1b015c9c4cecb732a3e263217bdf99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9d58e68_909d096b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/device_curves.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-11T13:53:52Z",
+      "side": 1,
+      "message": "Do you have a go link to add some details for this? Here and below",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "571c34b21f1b015c9c4cecb732a3e263217bdf99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7000be76_43964c3e",
+        "filename": "test/trace_processor/diff_tests/stdlib/wattson/tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-11T13:53:52Z",
+      "side": 1,
+      "message": "order tests by ts to make them less brittle",
+      "range": {
+        "startLine": 206,
+        "startChar": 14,
+        "endLine": 206,
+        "endChar": 22
+      },
+      "revId": "571c34b21f1b015c9c4cecb732a3e263217bdf99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06324799_02eaf97f",
+        "filename": "test/trace_processor/diff_tests/stdlib/wattson/tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-11T13:53:52Z",
+      "side": 1,
+      "message": "This is always 0, so are you sure you have good data? Maybe change the query to also show the non 0 values? Same about the last two columns.",
+      "range": {
+        "startLine": 290,
+        "startChar": 33,
+        "endLine": 290,
+        "endChar": 41
+      },
+      "revId": "571c34b21f1b015c9c4cecb732a3e263217bdf99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
