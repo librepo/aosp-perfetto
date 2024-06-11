@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b534f437_db9522c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-11T19:04:52Z",
+      "side": 1,
+      "message": "Can we speak a bit tomorrow in person about this, there\u0027s a number of things i\u0027m missing in the intended e2e design.\n\n1. Why are we hopping through atrace? why are we not setting the sysprop here instead?\n2. The flag in atrace seems a global (it\u0027s not per-category) but here somehow seems per-category?",
+      "revId": "028ca8dd288453936ca1038dd30ebff2fcc17505",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c425d368_093d96a9",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-11T19:04:52Z",
+      "side": 1,
+      "message": "$0.02 just atrace_categories_prefer_sdk? a bit shorter.\nNot too strong on this, do whatever.",
+      "range": {
+        "startLine": 31,
+        "startChar": 43,
+        "endLine": 31,
+        "endChar": 54
+      },
+      "revId": "028ca8dd288453936ca1038dd30ebff2fcc17505",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d9d1897_0f78dab8",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-11T19:04:52Z",
+      "side": 1,
+      "message": "plz Depreferred -\u003e Optout, I find \"deprefer\" very confusing to read and reason about",
+      "range": {
+        "startLine": 34,
+        "startChar": 15,
+        "endLine": 34,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "58bc03cb_e124aa88",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/ftrace/atrace_wrapper.h",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "  virtual bool SupportsTrackEventOptout() \u003d 0;\n"
+            },
+            {
+              "path": "src/traced/probes/ftrace/atrace_wrapper.h",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "  bool SupportsTrackEventOptout() override;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "028ca8dd288453936ca1038dd30ebff2fcc17505",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5bbeb4c_b5c05246",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-11T19:04:52Z",
+      "side": 1,
+      "message": "i\u0027m a little bit confused. in the proto the list is positive (the set of categories to prefer) but here it seems to flip the semantic? what am I missing?",
+      "range": {
+        "startLine": 52,
+        "startChar": 49,
+        "endLine": 52,
+        "endChar": 57
+      },
+      "revId": "028ca8dd288453936ca1038dd30ebff2fcc17505",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
