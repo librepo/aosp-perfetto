@@ -117,3 +117,24 @@ SELECT
 FROM _device_min_volt_vote as vote_tbl
 JOIN _wattson_device as device
 WHERE vote_tbl.device = device.name;
+
+-- -- Minimum frequency defined for each CPU
+-- CREATE PERFETTO TABLE _device_min_freq
+-- AS
+-- WITH data(device, policy, freq) AS (
+--   VALUES
+--   ("monaco", 0, 614400),
+--   ("Tensor", 0, 300000),
+--   ("Tensor", 4, 400000),
+--   ("Tensor", 6, 500000)
+-- )
+-- select * from data;
+-- 
+-- -- Get minimum frequency available for a policy
+-- CREATE PERFETTO FUNCTION _get_min_freq(policy INT)
+-- RETURNS INT AS
+-- SELECT
+--   freq_tbl.freq
+-- FROM _device_min_freq as freq_tbl
+-- JOIN _wattson_device as device
+-- WHERE freq_tbl.device = device.name AND freq_tbl.policy = $policy;

@@ -16,6 +16,23 @@
 INCLUDE PERFETTO MODULE cpu.idle;
 INCLUDE PERFETTO MODULE wattson.device_infos;
 
+CREATE PERFETTO TABLE _first_cpu_timestamp
+AS
+WITH
+  first_cpu_freq_timestamp AS (
+    SELECT ts
+    FROM cpu_freq_counters
+    LIMIT 1
+  ),
+  first_cpu_idle_timestamp AS (
+    SELECT ts
+    FROM cpu_idle_counters
+    LIMIT 1
+  )
+SELECT
+  min(ci.ts, cf.ts) as min_ts
+FROM first_cpu_freq_timestamp as cf, first_cpu_idle_timestamp as ci;
+
 -- Get the corresponding deep idle time offset based on device and CPU.
 CREATE PERFETTO TABLE _filtered_deep_idle_offsets
 AS
@@ -30,6 +47,26 @@ ON offsets.device = device.name;
 CREATE PERFETTO TABLE _adjusted_deep_idle
 AS
 WITH
+  -- Get first idle transition per CPU
+  first_cpu_idle_slices AS (
+    SELECT ts, cpu, track_id FROM cpu_idle_counters
+    GROUP BY cpu
+    ORDER by ts ASC
+  ),
+  gapless_cpu_idle_counters AS (
+  SELECT
+    -- Construct slices from first cpu ts up to first idle event for each cpu
+    cpu_ts.min_ts as ts,
+    first_slices.ts - cpu_ts.min_ts as dur,
+    first_slices.cpu,
+    first_slices.track_id,
+    1 as idle
+    FROM first_cpu_idle_slices as first_slices, _first_cpu_timestamp as cpu_ts
+    UNION ALL
+    SELECT
+      ts, dur, cpu, track_id, idle
+    FROM cpu_idle_counters
+  ),
   idle_prev AS (
     SELECT
       ts,
@@ -37,7 +74,7 @@ WITH
       idle,
       lag(idle) OVER (PARTITION BY track_id ORDER BY ts) AS idle_prev,
       cpu
-    FROM cpu_idle_counters
+    FROM gapless_cpu_idle_counters
   ),
   -- Adjusted ts if applicable, which makes the current deep idle state
   -- slightly shorter.

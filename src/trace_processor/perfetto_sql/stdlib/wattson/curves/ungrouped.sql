@@ -71,22 +71,22 @@ SELECT
   IIF(idle_6 = -1, lut6.curve_value, -1) as static_6,
   IIF(idle_7 = -1, lut7.curve_value, -1) as static_7
 FROM _idle_freq_l3_hit_l3_miss_slice as base
-LEFT JOIN _filtered_curves_2d lut4 ON
+JOIN _filtered_curves_2d lut4 ON
   base.freq_0 = lut4.freq_khz AND
   base.freq_4 = lut4.other_freq_khz AND
   base.policy_4 = lut4.other_policy AND
   lut4.idle = 255
-LEFT JOIN _filtered_curves_2d lut5 ON
+JOIN _filtered_curves_2d lut5 ON
   base.freq_0 = lut5.freq_khz AND
   base.freq_5 = lut5.other_freq_khz AND
   base.policy_5 = lut5.other_policy AND
   lut5.idle = 255
-LEFT JOIN _filtered_curves_2d lut6 ON
+JOIN _filtered_curves_2d lut6 ON
   base.freq_0 = lut6.freq_khz AND
   base.freq_6 = lut6.other_freq_khz AND
   base.policy_6 = lut6.other_policy AND
   lut6.idle = 255
-LEFT JOIN _filtered_curves_2d lut7 ON
+JOIN _filtered_curves_2d lut7 ON
   base.freq_0 = lut7.freq_khz AND
   base.freq_7 = lut7.other_freq_khz AND
   base.policy_7 = lut7.other_policy AND
@@ -147,14 +147,19 @@ SELECT
   COALESCE(lut1.curve_value, cpu1_curve) as cpu1_curve,
   COALESCE(lut2.curve_value, cpu2_curve) as cpu2_curve,
   COALESCE(lut3.curve_value, cpu3_curve) as cpu3_curve,
-  COALESCE(base.cpu4_curve, 0.0) as cpu4_curve,
-  COALESCE(base.cpu5_curve, 0.0) as cpu5_curve,
-  COALESCE(base.cpu6_curve, 0.0) as cpu6_curve,
-  COALESCE(base.cpu7_curve, 0.0) as cpu7_curve,
+  base.cpu4_curve,
+  base.cpu5_curve,
+  base.cpu6_curve,
+  base.cpu7_curve,
   IIF(
     no_static = 1,
     0.0,
-    COALESCE(static_1d.curve_value, static_2d.curve_value)
+    --COALESCE(static_1d.curve_value, static_2d.curve_value)
+    IIF(
+      static_1d.curve_value = 0,
+      static_2d.curve_value,
+      static_1d.curve_value
+    )
   ) as static_curve,
   IIF(
     all_cpu_deep_idle = 1,
@@ -168,33 +173,33 @@ SELECT
   ) as l3_miss_value
 FROM _get_max_vote as base
 -- LUT for 2D dependencies
-LEFT JOIN _filtered_curves_2d lut0 ON
+JOIN _filtered_curves_2d lut0 ON
   lut0.idle = base.idle_0 AND
   lut0.freq_khz = base.freq_0 AND
   lut0.other_freq_khz = base.max_freq_vote AND
   lut0.other_policy = base.max_policy_vote
-LEFT JOIN _filtered_curves_2d lut1 ON
+JOIN _filtered_curves_2d lut1 ON
   lut1.idle = base.idle_1 AND
   lut1.freq_khz = base.freq_1 AND
   lut1.other_freq_khz = base.max_freq_vote AND
   lut1.other_policy = base.max_policy_vote
-LEFT JOIN _filtered_curves_2d lut2 ON
+JOIN _filtered_curves_2d lut2 ON
   lut2.idle = base.idle_2 AND
   lut2.freq_khz = base.freq_2 AND
   lut2.other_freq_khz = base.max_freq_vote AND
   lut2.other_policy = base.max_policy_vote
-LEFT JOIN _filtered_curves_2d lut3 ON
+JOIN _filtered_curves_2d lut3 ON
   lut3.idle = base.idle_3 AND
   lut3.freq_khz = base.freq_3 AND
   lut3.other_freq_khz = base.max_freq_vote AND
   lut3.other_policy = base.max_policy_vote
 -- LUT for static curve lookup
-LEFT JOIN _filtered_curves_2d static_2d ON
+JOIN _filtered_curves_2d static_2d ON
   static_2d.freq_khz = base.freq_0 AND
   static_2d.other_freq_khz = base.max_freq_vote AND
   static_2d.other_policy = base.max_policy_vote AND
   static_2d.idle = 255
-LEFT JOIN _filtered_curves_1d static_1d ON
+JOIN _filtered_curves_1d static_1d ON
   static_1d.freq_khz = base.freq_0 AND
   static_1d.policy = 0 AND
   static_1d.idle = 255
