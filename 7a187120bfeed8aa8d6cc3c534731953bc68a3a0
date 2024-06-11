@@ -16,6 +16,64 @@
       "message": "PTAL, thanks!",
       "revId": "7a187120bfeed8aa8d6cc3c534731953bc68a3a0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ae73994_5a6c44ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-11T09:22:07Z",
+      "side": 1,
+      "message": "Sweet! LG with one minor comment",
+      "revId": "7a187120bfeed8aa8d6cc3c534731953bc68a3a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f6671e7_56cd207a",
+        "filename": "ui/src/frontend/help_modal.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-11T09:22:07Z",
+      "side": 1,
+      "message": "Maybe \"Commands Mappings\" or \"Commands Hotkeys\" otherwise feels like this is the exhaustive set of commands, which is not",
+      "range": {
+        "startLine": 169,
+        "startChar": 15,
+        "endLine": 169,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aa6b9768_697d6b3b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/help_modal.ts",
+              "range": {
+                "startLine": 169,
+                "startChar": 0,
+                "endLine": 170,
+                "endChar": 0
+              },
+              "replacement": "      m(\u0027h2\u0027, \u0027Hotkeys\u0027),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7a187120bfeed8aa8d6cc3c534731953bc68a3a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
