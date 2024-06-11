@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd820ba4_8e7e530c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-06-11T06:24:24Z",
+      "side": 1,
+      "message": "@nicomazz@google.com I tested the changes locally, we don\u0027t need to make changes in the cuj metric.",
+      "revId": "e1fe2d087bbae449fa688edaa4acaaaaf764dbf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
