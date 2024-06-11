@@ -198,6 +198,30 @@
       },
       "revId": "8772cba52af5e39729e8d231495362793021a690",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77833c1c_c672568b",
+        "filename": "ui/src/core_plugins/chrome_tasks/track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-11T11:56:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4fefcab_05aa32b9",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 41
+      },
+      "revId": "8772cba52af5e39729e8d231495362793021a690",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
