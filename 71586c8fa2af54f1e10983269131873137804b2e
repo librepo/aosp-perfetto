@@ -22,6 +22,30 @@
       },
       "revId": "71586c8fa2af54f1e10983269131873137804b2e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2c1c5b0_d0aec276",
+        "filename": "src/trace_redaction/broadphase_packet_filter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-06-11T14:33:58Z",
+      "side": 1,
+      "message": "It\u0027s a term that\u0027s normally used in rendering (broad-phase and narrow-phase culling, broad-phase and narrow-phase collision detection). I come games where it is a common term (subset of divide-and-conquer).\n\nIs there a more accessible term?\n\nExample of its use: https://research.ncl.ac.uk/game/mastersdegree/gametechnologies/physicstutorials/6accelerationstructures/Physics%20-%20Spatial%20Acceleration%20Structures.pdf",
+      "parentUuid": "78d43c61_3d0aa069",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "71586c8fa2af54f1e10983269131873137804b2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
