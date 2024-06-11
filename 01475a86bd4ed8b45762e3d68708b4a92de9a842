@@ -62,6 +62,30 @@
       },
       "revId": "01475a86bd4ed8b45762e3d68708b4a92de9a842",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29e7fad6_7362d239",
+        "filename": "ui/src/core_plugins/chrome_tasks/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-11T12:01:40Z",
+      "side": 1,
+      "message": "The track should be created only on plugin load.\n\nThe challenge that I have here is that we need `trackKey` to pin the track — and I get it (AFAIK) only when the trackFactory actually runs and creates a track.\n\nDo we have an ability to pin tracks by their URI?",
+      "parentUuid": "44729634_918860bd",
+      "range": {
+        "startLine": 130,
+        "startChar": 10,
+        "endLine": 132,
+        "endChar": 11
+      },
+      "revId": "01475a86bd4ed8b45762e3d68708b4a92de9a842",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
