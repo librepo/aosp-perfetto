@@ -59,6 +59,7 @@ import {VizPage} from './viz_page';
 import {WidgetsPage} from './widgets_page';
 import {HttpRpcEngine} from '../trace_processor/http_rpc_engine';
 import {showModal} from '../widgets/modal';
+import { selectionExample } from '../common/selection_prototype';
 
 const EXTENSION_ID = 'lfmkphfpdbjijhpomgecfikhfohaoine';
 
@@ -432,3 +433,5 @@ function maybeChangeRpcPortFromFragment() {
 }
 
 main();
+
+selectionExample();
