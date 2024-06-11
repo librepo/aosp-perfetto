@@ -16,6 +16,173 @@
       "message": "PTAL, thanks!",
       "revId": "acc42410b957efafe3456ff00dc246df47c4cbd0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c6afa26_4538ebe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-11T19:14:25Z",
+      "side": 1,
+      "message": "LG with minor comments",
+      "revId": "acc42410b957efafe3456ff00dc246df47c4cbd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4ea7b0f_19859fe7",
+        "filename": "ui/src/base/disposable.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-11T19:14:25Z",
+      "side": 1,
+      "message": "rather than duplicating all these classes, shoudl we make Dispose/disposable always async? Just some classes will happen to implement it in a sync way, but doesn\u0027t seem to hurt. Dispose doens\u0027t seem a fastpath anyways, so I don\u0027t think it hurt just makinge everything async by default.\n\nThis adds too much thinking to places, because now you need to think if you dispose async or not.",
+      "range": {
+        "startLine": 21,
+        "startChar": 17,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "eaff429e_a0ead4fd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/base/disposable.ts",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/base/disposable.ts",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "export class AsyncDisposableCallback implements Disposable {\n"
+            },
+            {
+              "path": "ui/src/base/disposable.ts",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "  static from(callback: () \u003d\u003e Promise\u003cvoid\u003e): Disposable {\n"
+            },
+            {
+              "path": "ui/src/base/disposable.ts",
+              "range": {
+                "startLine": 111,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": "export class AsyncTrash implements Disposable {\n  private resources: Disposable[] \u003d [];\n"
+            },
+            {
+              "path": "ui/src/base/disposable.ts",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "  add(d: Disposable) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "acc42410b957efafe3456ff00dc246df47c4cbd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74b428a9_87201228",
+        "filename": "ui/src/frontend/debug_tracks.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-11T19:14:25Z",
+      "side": 1,
+      "message": "nit: format this comment, long line",
+      "range": {
+        "startLine": 155,
+        "startChar": 5,
+        "endLine": 155,
+        "endChar": 10
+      },
+      "revId": "acc42410b957efafe3456ff00dc246df47c4cbd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df584e6c_b3ae53c1",
+        "filename": "ui/src/frontend/debug_tracks.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-11T19:14:25Z",
+      "side": 1,
+      "message": "you are finally embracing my beautiful world where nobody and nothing ever dies :D\n\nwelcome, it\u0027s a beautiful place.",
+      "range": {
+        "startLine": 156,
+        "startChar": 14,
+        "endLine": 156,
+        "endChar": 51
+      },
+      "revId": "acc42410b957efafe3456ff00dc246df47c4cbd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc5f0cab_4cb961f7",
+        "filename": "ui/src/frontend/thread_slice_details_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-11T19:14:25Z",
+      "side": 1,
+      "message": "out of curiosity, why this place needs to worry about deletion? Isn\u0027t the debug track dispose that shoudl take care of this? why every single place has the todo?",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 23
+      },
+      "revId": "acc42410b957efafe3456ff00dc246df47c4cbd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
