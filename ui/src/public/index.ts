@@ -40,10 +40,7 @@ export {createStore, Migrate, Store} from '../base/store';
 export {PromptOption} from '../frontend/omnibox_manager';
 
 // This is a temporary fix until this is available in the plugin API.
-export {
-  createDebugSliceTrackActions,
-  addDebugSliceTrack,
-} from '../frontend/debug_tracks';
+export {addDebugSliceTrack} from '../frontend/debug_tracks';
 
 export interface Slice {
   // These properties are updated only once per query result when the Slice
@@ -159,16 +156,6 @@ export interface TrackContext {
 
   // Set of params passed in when the track was created.
   params: unknown;
-
-  // Creates a new store overlaying the track instance's state object.
-  // A migrate function must be passed to convert any existing state to a
-  // compatible format.
-  // When opening a fresh trace, the value of |init| will be undefined, and
-  // state should be updated to an appropriate default value.
-  // When loading a permalink, the value of |init| will be whatever was saved
-  // when the permalink was shared, which might be from an old version of this
-  // track.
-  mountStore<State>(migrate: Migrate<State>): Store<State>;
 }
 
 export interface SliceRect {

@@ -16,6 +16,7 @@ import {isString} from '../base/object_utils';
 import {SortDirection} from '../common/state';
 import {Engine} from '../trace_processor/engine';
 import {ColumnType, NUM} from '../trace_processor/query_result';
+import {AsyncDisposable, AsyncDisposableCallback} from '../base/disposable';
 
 export interface OrderClause {
   fieldName: string;
@@ -123,4 +124,36 @@ export async function getTableRowCount(
   return result.firstRow({
     count: NUM,
   }).count;
+}
+
+/**
+ * Asynchronously creates a 'perfetto' table using the given engine and returns
+ * an disposable object to handle its cleanup.
+ *
+ * @param engine - The database engine to execute the query.
+ * @param tableName - The name of the table to be created.
+ * @param expression - The SQL expression to define the table.
+ * @returns An AsyncDisposable which drops the created table when disposed.
+ *
+ * @example
+ * const engine = new Engine();
+ * const tableName = 'my_perfetto_table';
+ * const expression = 'SELECT * FROM source_table';
+ *
+ * const disposable = await createPerfettoTable(engine, tableName, expression);
+ *
+ * // Use the table...
+ *
+ * // Cleanup the table when done
+ * await disposable.dispose();
+ */
+export async function createPerfettoTable(
+  engine: Engine,
+  tableName: string,
+  expression: string,
+): Promise<AsyncDisposable> {
+  await engine.query(`CREATE PERFETTO TABLE ${tableName} AS ${expression}`);
+  return new AsyncDisposableCallback(async () => {
+    await engine.tryQuery(`DROP TABLE IF EXISTS ${tableName}`);
+  });
 }

@@ -38,7 +38,10 @@ class PixelMemory implements Plugin {
               memory_gpu_per_process PARTITIONED upid, memory_rss_and_swap_per_process PARTITIONED upid);
         `;
         await ctx.engine.query(RSS_ALL);
+        // TODO(stevegolton): Drop the created table when we remove our debug
+        // track.
         await addDebugCounterTrack(
+          ctx,
           {
             sqlSource: `
                 SELECT

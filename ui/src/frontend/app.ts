@@ -217,8 +217,16 @@ export class App implements m.ClassComponent {
           await engine.query(
             `INCLUDE PERFETTO MODULE sched.thread_executing_span;`,
           );
+          // TODO(stevegolton): Drop the created table when we remove our
+          // debug track.
           await addDebugSliceTrack(
-            engine,
+            // NOTE(stevegolton): This is a temporary patch, this menu should
+            // become part of a critical path plugin, at which point we can just
+            // use the plugin's context object.
+            {
+              engine,
+              registerTrack: (x) => globals.trackManager.registerTrack(x),
+            },
             {
               sqlSource: `
                    SELECT
@@ -259,8 +267,16 @@ export class App implements m.ClassComponent {
           await engine.query(
             `INCLUDE PERFETTO MODULE sched.thread_executing_span_with_slice;`,
           );
+          // TODO(stevegolton): Drop the created table when we remove our
+          // debug track.
           await addDebugSliceTrack(
-            engine,
+            // NOTE(stevegolton): This is a temporary patch, this menu should
+            // become part of a critical path plugin, at which point we can just
+            // use the plugin's context object.
+            {
+              engine,
+              registerTrack: (x) => globals.trackManager.registerTrack(x),
+            },
             {
               sqlSource: `
                         SELECT cr.id, cr.utid, cr.ts, cr.dur, cr.name, cr.table_name

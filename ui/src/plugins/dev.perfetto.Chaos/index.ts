@@ -51,8 +51,10 @@ class Chaos implements Plugin {
       id: 'dev.perfetto.Chaos#AddCrashingDebugTrack',
       name: 'Chaos: add crashing debug track',
       callback: () => {
+        // TODO(stevegolton): Drop the created table when we remove our
+        // debug track.
         addDebugSliceTrack(
-          ctx.engine,
+          ctx,
           {
             sqlSource: `
             syntactically
