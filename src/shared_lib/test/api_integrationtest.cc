@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include <fstream>
 #include <thread>
 
 #include "perfetto/public/abi/data_source_abi.h"
@@ -25,6 +26,7 @@
 #include "perfetto/public/pb_decoder.h"
 #include "perfetto/public/producer.h"
 #include "perfetto/public/protos/config/trace_config.pzc.h"
+#include "perfetto/public/protos/trace/clock_snapshot.pzc.h"
 #include "perfetto/public/protos/trace/interned_data/interned_data.pzc.h"
 #include "perfetto/public/protos/trace/test_event.pzc.h"
 #include "perfetto/public/protos/trace/trace.pzc.h"
@@ -1319,6 +1321,61 @@ TEST_F(SharedLibTrackEventTest, TrackEventLlInstant) {
                                     StringField("event")))))))));
   }
   EXPECT_TRUE(found);
+}
+
+TEST_F(SharedLibTrackEventTest, TrackEventLlEmitClockSnapshot) {
+  TracingSession tracing_session = TracingSession::Builder()
+                                       .set_data_source_name("track_event")
+                                       .add_enabled_category("*")
+                                       .Build();
+
+  // --- BEGIN ---
+  if (PERFETTO_UNLIKELY(PERFETTO_ATOMIC_LOAD_EXPLICIT(
+          cat1.enabled, PERFETTO_MEMORY_ORDER_RELAXED))) {
+    struct PerfettoTeTimestamp timestamp = PerfettoTeGetTimestamp();
+    for (struct PerfettoTeLlIterator ctx =
+             PerfettoTeLlBeginSlowPath(&cat1, timestamp);
+         ctx.impl.ds.tracer != nullptr;
+         PerfettoTeLlNext(&cat1, timestamp, &ctx)) {
+      struct PerfettoDsRootTracePacket trace_packet;
+      PerfettoTeLlPacketBegin(&ctx, &trace_packet);
+
+      PerfettoTeLlWriteTimestamp(&trace_packet.msg, &timestamp);
+
+      {
+        perfetto_protos_ClockSnapshot clock_snapshot;
+        perfetto_protos_TracePacket_begin_clock_snapshot(&trace_packet.msg,
+                                                         &clock_snapshot);
+
+        for (int i = 0; i < 2; i++) {
+          perfetto_protos_ClockSnapshot_Clock clock;
+          perfetto_protos_ClockSnapshot_begin_clocks(&clock_snapshot, &clock);
+
+          perfetto_protos_ClockSnapshot_Clock_set_clock_id(&clock, 42);
+          perfetto_protos_ClockSnapshot_Clock_set_timestamp(&clock, 42);
+          perfetto_protos_ClockSnapshot_Clock_set_is_incremental(&clock, true);
+          if (42 != 0) {
+            perfetto_protos_ClockSnapshot_Clock_set_unit_multiplier_ns(&clock,
+                                                                       42);
+          }
+
+          perfetto_protos_ClockSnapshot_end_clocks(&clock_snapshot, &clock);
+        }
+
+        perfetto_protos_TracePacket_end_clock_snapshot(&trace_packet.msg,
+                                                       &clock_snapshot);
+      }
+
+      PerfettoTeLlPacketEnd(&ctx, &trace_packet);
+    }
+  }
+  // --- END ---
+
+  tracing_session.StopBlocking();
+  std::vector<uint8_t> data = tracing_session.ReadBlocking();
+  std::ofstream o("/tmp/data.pftrace");
+  o.write(reinterpret_cast<const char*>(data.data()),
+          static_cast<std::streamsize>(data.size()));
 }
 
 TEST_F(SharedLibTrackEventTest, TrackEventHlInstantNoIntern) {
