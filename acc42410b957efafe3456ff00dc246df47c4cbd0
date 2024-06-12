@@ -116,6 +116,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b8a8cf_5505e436",
+        "filename": "ui/src/base/disposable.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-12T14:59:24Z",
+      "side": 1,
+      "message": "I think they serve separate use cases. Besides, all of this dispose stuff was put in to mirror the builtin disposables before Typescript 5.2 was released, which introduces it as a first class concept, including `AsyncDisposable` and the framework around it. This is just a patch while we were waiting for it to be released.\n\nSee https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html\n\nHowever, updating typescript is not trivial. I just tried it\u0027s a can of worms: breaking changes, eslint needs updating, nodejs needs updating, ...the list probably goes on.\n\nFor now I wanted a way to indicate that a function returns something that has some async cleanup associated with it, without having to think about the mental overhead of working out how to update.\n\nOnce we update typescript we can delete this file as it\u0027ll all be implemented in the core.",
+      "parentUuid": "a4ea7b0f_19859fe7",
+      "range": {
+        "startLine": 21,
+        "startChar": 17,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "acc42410b957efafe3456ff00dc246df47c4cbd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74b428a9_87201228",
@@ -129,6 +153,30 @@
       "writtenOn": "2024-06-11T19:14:25Z",
       "side": 1,
       "message": "nit: format this comment, long line",
+      "range": {
+        "startLine": 155,
+        "startChar": 5,
+        "endLine": 155,
+        "endChar": 10
+      },
+      "revId": "acc42410b957efafe3456ff00dc246df47c4cbd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8b47e26_b8aa10b2",
+        "filename": "ui/src/frontend/debug_tracks.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-12T14:59:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74b428a9_87201228",
       "range": {
         "startLine": 155,
         "startChar": 5,
@@ -175,6 +223,30 @@
       "writtenOn": "2024-06-11T19:14:25Z",
       "side": 1,
       "message": "out of curiosity, why this place needs to worry about deletion? Isn\u0027t the debug track dispose that shoudl take care of this? why every single place has the todo?",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 23
+      },
+      "revId": "acc42410b957efafe3456ff00dc246df47c4cbd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8452a75d_362f4b3c",
+        "filename": "ui/src/frontend/thread_slice_details_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-12T14:59:24Z",
+      "side": 1,
+      "message": "\u003e why this place needs to worry about deletion\n\nThis is the place where the AsyncDisposable is getting ignored\n\n\u003e Isn\u0027t the debug track dispose that should take care of this\n\nI\u0027ll fix this in upcoming CLs. The table needs to exist outside of the track lifecycle in order to render the details panel. The TODOs are here as a reminder to me to fix this.\n\n\u003e why every single place has the todo\n\nYeah maybe I went overboard with this. I\u0027ll just ignore the AsyncDisposable inside the addDebug*Track function (just don\u0027t return it), and put the TODO in there.",
+      "parentUuid": "dc5f0cab_4cb961f7",
       "range": {
         "startLine": 113,
         "startChar": 0,
