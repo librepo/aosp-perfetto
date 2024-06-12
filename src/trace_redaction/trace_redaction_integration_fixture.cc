@@ -18,7 +18,6 @@
 
 #include "perfetto/ext/base/file_utils.h"
 #include "src/base/test/utils.h"
-#include "src/trace_processor/util/status_macros.h"
 
 namespace perfetto::trace_redaction {
 
@@ -31,7 +30,12 @@ TraceRedactionIntegrationFixure::TraceRedactionIntegrationFixure() {
 base::Status TraceRedactionIntegrationFixure::Redact(
     const TraceRedactor& redactor,
     Context* context) {
-  RETURN_IF_ERROR(redactor.Redact(src_trace_, dest_trace_, context));
+  auto status = redactor.Redact(src_trace_, dest_trace_, context);
+
+  if (!status.ok()) {
+    return status;
+  }
+
   tmp_dir_.TrackFile("dst.pftrace");
   return base::OkStatus();
 }
