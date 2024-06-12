@@ -96,6 +96,7 @@ source_set("integrationtests") {
     "prune_package_list_integrationtest.cc",
     "redact_process_trees_integrationtest.cc",
     "redact_sched_events_integrationtest.cc",
+    "sample_end_to_end_integrationtest.cc",
     "scrub_process_stats_integrationtest.cc",
     "trace_redaction_integration_fixture.cc",
     "trace_redaction_integration_fixture.h",

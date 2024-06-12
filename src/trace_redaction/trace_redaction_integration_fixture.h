@@ -30,6 +30,10 @@ class TraceRedactionIntegrationFixure {
  protected:
   TraceRedactionIntegrationFixure();
 
+  std::string_view src_trace() const { return src_trace_; }
+
+  std::string_view dest_trace() const { return dest_trace_; }
+
   // Redact the source file and write it to the destination file. The contents
   // of each file can be read using LoadOriginal() and LoadRedacted().
   base::Status Redact();
@@ -38,16 +42,22 @@ class TraceRedactionIntegrationFixure {
 
   base::StatusOr<std::string> LoadRedacted() const;
 
+  // [DEPRECATED]: trace_redactor_ should be used instead because it allows test
+  // to have more control over the value.
   Context* context() { return &context_; }
 
-  TraceRedactor* trace_redactor() { return &trace_redactor_; }
+  // [DEPRECATED]: context_ should be used instead because it allows test to
+  // have more control over the value.
+  TraceRedactor* trace_redactor() { return trace_redactor_.get(); }
 
- private:
-  base::StatusOr<std::string> ReadRawTrace(const std::string& path) const;
+  // Default to an empty redactor, because that't what most tests need.
+  std::unique_ptr<TraceRedactor> trace_redactor_ =
+      std::make_unique<TraceRedactor>();
 
   Context context_;
 
-  TraceRedactor trace_redactor_;
+ private:
+  base::StatusOr<std::string> ReadRawTrace(const std::string& path) const;
 
   base::TmpDirTree tmp_dir_;
 
