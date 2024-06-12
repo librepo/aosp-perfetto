@@ -16,6 +16,110 @@
       "message": "PTAnL, thanks!",
       "revId": "01b8ca5a5fad4c7520921dc5b5fed6878a9f7793",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28bfbb97_aee5dbea",
+        "filename": "ui/src/core_plugins/counter/counter_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-12T14:17:03Z",
+      "side": 1,
+      "message": "One thing that I really, really want to achieve is to ensure that the details panel selection doesn\u0027t have to care about the changes to the selection itself and having to reactively care about the changes (because it\u0027s tricky and annoying).\n\nI would very much like to keep the implementation of details panel and their lifecycle to keep very simple: you get id, then you load the data and display it and you never have to think about the ids changing.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 25
+      },
+      "revId": "01b8ca5a5fad4c7520921dc5b5fed6878a9f7793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7592554b_c23b1add",
+        "filename": "ui/src/core_plugins/counter/counter_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-12T14:17:03Z",
+      "side": 1,
+      "message": "I wonder if `Details` from `sql/details` would help to reduce the boilerplace here?",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8f23866b_c6467154",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/counter/counter_details_panel.ts",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "    const counterDetails \u003d this.counterDetails;\n    if (counterDetails) {\n"
+            },
+            {
+              "path": "ui/src/core_plugins/counter/counter_details_panel.ts",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "                right: m(Timestamp, {ts: counterDetails.ts}),\n"
+            },
+            {
+              "path": "ui/src/core_plugins/counter/counter_details_panel.ts",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "                right: `${counterDetails.value.toLocaleString()}`,\n"
+            },
+            {
+              "path": "ui/src/core_plugins/counter/counter_details_panel.ts",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "                right: `${counterDetails.delta.toLocaleString()}`,\n"
+            },
+            {
+              "path": "ui/src/core_plugins/counter/counter_details_panel.ts",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "                right: m(DurationWidget, {dur: counterDetails.duration}),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "01b8ca5a5fad4c7520921dc5b5fed6878a9f7793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
