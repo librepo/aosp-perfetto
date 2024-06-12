@@ -1529,6 +1529,8 @@ if (enable_perfetto_grpc) {
       "grpc/src/third_party/utf8_range",
       "grpc/src/third_party/re2",
       "grpc/src/third_party/xxhash",
+      "grpc/src/third_party/abseil-cpp",
+      "grpc/protobuf_include",
     ]
     cflags = [ "-DGRPC_ARES=0" ]
   }
