@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6394473e_4ae3c566",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_idle.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-12T06:42:05Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t understand why are you doing the grouping if in the end you are just looking for the smallest `ts` in `cpu_freq_counters`.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 4
+      },
+      "revId": "bf437aadac967ad6f9115d436772db7c446b619e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e6ecea0_588c872c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_idle.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-12T06:42:05Z",
+      "side": 1,
+      "message": "`SELECT ts FROM first_cpu_idle_slices LIMIT 1` should be faster",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "bf437aadac967ad6f9115d436772db7c446b619e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bb5ed64_97caeaa2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_split.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-12T06:42:05Z",
+      "side": 1,
+      "message": "Isn\u0027t this the same as in cpu_idle.sql? If yes you can materialize it and reuse it.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 73
+      },
+      "revId": "bf437aadac967ad6f9115d436772db7c446b619e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed6e75d6_1a28bb32",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/curves/ungrouped.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-12T06:42:05Z",
+      "side": 1,
+      "message": "Quite often it\u0027s better to keep nulls, as nullable columns are generally faster for lookup.",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 47
+      },
+      "revId": "bf437aadac967ad6f9115d436772db7c446b619e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
