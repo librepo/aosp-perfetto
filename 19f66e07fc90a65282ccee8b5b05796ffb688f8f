@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22dffc5e_7f9bb12b",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-12T12:44:57Z",
+      "side": 1,
+      "message": "nit: please sort this list",
+      "range": {
+        "startLine": 1523,
+        "startChar": 17,
+        "endLine": 1533,
+        "endChar": 30
+      },
+      "revId": "19f66e07fc90a65282ccee8b5b05796ffb688f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
