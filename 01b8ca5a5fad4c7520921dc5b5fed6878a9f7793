@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b87635c_2df7be75",
+        "filename": "ui/src/core_plugins/counter/counter_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-12T15:52:21Z",
+      "side": 1,
+      "message": "Understood. Not for this CL though.",
+      "parentUuid": "28bfbb97_aee5dbea",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 25
+      },
+      "revId": "01b8ca5a5fad4c7520921dc5b5fed6878a9f7793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7592554b_c23b1add",
@@ -136,6 +160,30 @@
       "side": 1,
       "message": "(please ignore the AI suggestion)",
       "parentUuid": "7592554b_c23b1add",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 44
+      },
+      "revId": "01b8ca5a5fad4c7520921dc5b5fed6878a9f7793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dc56425_1831441e",
+        "filename": "ui/src/core_plugins/counter/counter_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-12T15:52:21Z",
+      "side": 1,
+      "message": "Quite possibly. This is mostly just copy-pasted from the previous incarnation of counter panel though, so this is definitely for a future CL.",
+      "parentUuid": "ed5d7e79_e6710c11",
       "range": {
         "startLine": 87,
         "startChar": 0,
