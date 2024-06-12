@@ -53,7 +53,7 @@ import {ServiceWorkerController} from './service_worker_controller';
 import {SliceSqlId} from './sql_types';
 import {PxSpan, TimeScale} from './time_scale';
 import {SelectionManager, LegacySelection} from '../core/selection_manager';
-import {Maybe, exists} from '../base/utils';
+import {Optional, exists} from '../base/utils';
 import {OmniboxManager} from './omnibox_manager';
 import {CallsiteInfo} from '../common/flamegraph_util';
 import {FlamegraphCache} from './flamegraph_panel';
@@ -762,7 +762,9 @@ class Globals {
     return Time.sub(ts, this.timestampOffset());
   }
 
-  async findTimeRangeOfSelection(): Promise<Maybe<{start: time; end: time}>> {
+  async findTimeRangeOfSelection(): Promise<
+    Optional<{start: time; end: time}>
+  > {
     const sel = globals.state.selection;
     if (sel.kind === 'area') {
       return sel;

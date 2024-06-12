@@ -26,4 +26,4 @@ export type Result<T, E = {}> =
   | {success: false; error: E};
 
 // Generic "optional" type
-export type Maybe<T> = T | undefined;
+export type Optional<T> = T | undefined;

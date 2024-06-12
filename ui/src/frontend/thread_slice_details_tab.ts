@@ -110,9 +110,17 @@ const ITEMS: ContextMenuItem[] = [
         INCLUDE PERFETTO MODULE android.monitor_contention;
       `,
         )
+        // TODO(stevegolton): Drop the created table when we remove our
+        // debug track.
         .then(() =>
           addDebugSliceTrack(
-            engine,
+            // NOTE(stevegolton): This is a temporary patch, this menu should
+            // become part of another plugin, at which point we can just use the
+            // plugin's context object.
+            {
+              engine,
+              registerTrack: (x) => globals.trackManager.registerTrack(x),
+            },
             {
               sqlSource: `
                                 WITH merged AS (

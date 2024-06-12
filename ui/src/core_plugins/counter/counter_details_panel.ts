@@ -45,9 +45,7 @@ interface CounterDetails {
   delta: number;
 }
 
-export class TraceProcessorCounterDetailsPanel
-  implements TrackSelectionDetailsPanel
-{
+export class CounterDetailsPanel implements TrackSelectionDetailsPanel {
   private readonly queryLimiter = new AsyncLimiter();
   private readonly engine: Engine;
   private readonly trackId: number;

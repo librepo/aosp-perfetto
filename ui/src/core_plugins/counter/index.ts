@@ -28,9 +28,9 @@ import {
 import {getTrackName} from '../../public/utils';
 import {CounterOptions} from '../../frontend/base_counter_track';
 import {TraceProcessorCounterTrack} from './trace_processor_counter_track';
-import {TraceProcessorCounterDetailsPanel} from './trace_processor_counter_details_panel';
+import {CounterDetailsPanel} from './counter_details_panel';
 import {Time, duration, time} from '../../base/time';
-import {Maybe} from '../../base/utils';
+import {Optional} from '../../base/utils';
 
 export const COUNTER_TRACK_KIND = 'CounterTrack';
 
@@ -111,7 +111,7 @@ async function getCounterEventBounds(
   engine: Engine,
   trackId: number,
   id: number,
-): Promise<Maybe<{ts: time; dur: duration}>> {
+): Promise<Optional<{ts: time; dur: duration}>> {
   const query = `
     WITH CTE AS (
       SELECT
@@ -190,11 +190,7 @@ class CounterPlugin implements Plugin {
           });
         },
         sortKey: PrimaryTrackSortKey.COUNTER_TRACK,
-        detailsPanel: new TraceProcessorCounterDetailsPanel(
-          ctx.engine,
-          trackId,
-          displayName,
-        ),
+        detailsPanel: new CounterDetailsPanel(ctx.engine, trackId, displayName),
         getEventBounds: async (id) => {
           return await getCounterEventBounds(ctx.engine, trackId, id);
         },
@@ -257,11 +253,7 @@ class CounterPlugin implements Plugin {
             options: getDefaultCounterOptions(name),
           });
         },
-        detailsPanel: new TraceProcessorCounterDetailsPanel(
-          ctx.engine,
-          trackId,
-          name,
-        ),
+        detailsPanel: new CounterDetailsPanel(ctx.engine, trackId, name),
         getEventBounds: async (id) => {
           return await getCounterEventBounds(ctx.engine, trackId, id);
         },
@@ -324,11 +316,7 @@ class CounterPlugin implements Plugin {
             options: getDefaultCounterOptions(name),
           });
         },
-        detailsPanel: new TraceProcessorCounterDetailsPanel(
-          ctx.engine,
-          trackId,
-          name,
-        ),
+        detailsPanel: new CounterDetailsPanel(ctx.engine, trackId, name),
         getEventBounds: async (id) => {
           return await getCounterEventBounds(ctx.engine, trackId, id);
         },
@@ -382,11 +370,7 @@ class CounterPlugin implements Plugin {
             options: getDefaultCounterOptions(name),
           });
         },
-        detailsPanel: new TraceProcessorCounterDetailsPanel(
-          ctx.engine,
-          trackId,
-          name,
-        ),
+        detailsPanel: new CounterDetailsPanel(ctx.engine, trackId, name),
         getEventBounds: async (id) => {
           return await getCounterEventBounds(ctx.engine, trackId, id);
         },
@@ -425,11 +409,7 @@ class CounterPlugin implements Plugin {
               options: getDefaultCounterOptions(name),
             });
           },
-          detailsPanel: new TraceProcessorCounterDetailsPanel(
-            ctx.engine,
-            trackId,
-            name,
-          ),
+          detailsPanel: new CounterDetailsPanel(ctx.engine, trackId, name),
           getEventBounds: async (id) => {
             return await getCounterEventBounds(ctx.engine, trackId, id);
           },

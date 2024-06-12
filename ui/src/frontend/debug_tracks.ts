@@ -12,18 +12,35 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {uuidv4} from '../base/uuid';
+import {uuidv4, uuidv4Sql} from '../base/uuid';
 import {Actions, DeferredAction} from '../common/actions';
 import {SCROLLING_TRACK_GROUP} from '../common/state';
-import {DebugTrackV2Config} from '../core_plugins/debug/slice_track';
-import {Engine, PrimaryTrackSortKey} from '../public';
-import {matchesSqlValue} from '../trace_processor/sql_utils';
-
 import {globals} from './globals';
+import {Engine, PrimaryTrackSortKey, TrackDescriptor} from '../public';
+import {DebugSliceTrack} from '../core_plugins/debug/slice_track';
+import {AsyncDisposable} from '../base/disposable';
+import {DebugCounterTrack} from '../core_plugins/debug/counter_track';
+import {
+  createPerfettoTable,
+  matchesSqlValue,
+} from '../trace_processor/sql_utils';
 
 export const ARG_PREFIX = 'arg_';
-export const DEBUG_SLICE_TRACK_URI = 'perfetto.DebugSlices';
-export const DEBUG_COUNTER_TRACK_URI = 'perfetto.DebugCounter';
+
+// We need to add debug tracks from the core and from plugins. In order to add a
+// debug track we need to pass a context through with we can add the track. This
+// is different for plugins vs the core. This interface defines the generic
+// shape of this context, which can be supplied from a plugin or built from
+// globals.
+//
+// TODO(stevegolton): In the future, both the core and plugins should
+// have access to some Context object which implements the various things we
+// want to do in a generic way, so that we don't have to do this mangling to get
+// this to work.
+interface Context {
+  engine: Engine;
+  registerTrack(track: TrackDescriptor): unknown;
+}
 
 // Names of the columns of the underlying view to be used as
 // ts / dur / name / pivot.
@@ -32,11 +49,6 @@ export interface SliceColumns {
   dur: string;
   name: string;
   pivot?: string;
-}
-
-export interface DebugTrackV2CreateConfig {
-  pinned?: boolean; // default true
-  closeable?: boolean; // default true
 }
 
 let debugTrackCount = 0;
@@ -56,52 +68,38 @@ export interface SqlDataSource {
 // have an effect. Use this variant if you want to create many tracks at
 // once or want to tweak the actions once produced. Otherwise, use
 // addDebugSliceTrack().
-export async function createDebugSliceTrackActions(
-  _engine: Engine,
-  data: SqlDataSource,
+function createAddDebugTrackActions(
   trackName: string,
-  sliceColumns: SliceColumns,
-  argColumns: string[],
-  config?: DebugTrackV2CreateConfig,
-): Promise<DeferredAction<{}>[]> {
+  uri: string,
+): DeferredAction<{}>[] {
   const debugTrackId = ++debugTrackCount;
-  const closeable = config?.closeable ?? true;
   const trackKey = uuidv4();
-
-  const trackConfig: DebugTrackV2Config = {
-    data,
-    columns: sliceColumns,
-    argColumns,
-  };
 
   const actions: DeferredAction<{}>[] = [
     Actions.addTrack({
       key: trackKey,
       name: trackName.trim() || `Debug Track ${debugTrackId}`,
-      uri: DEBUG_SLICE_TRACK_URI,
+      uri,
       trackSortKey: PrimaryTrackSortKey.DEBUG_TRACK,
       trackGroup: SCROLLING_TRACK_GROUP,
-      params: trackConfig,
-      closeable,
+      closeable: true,
     }),
+    Actions.toggleTrackPinned({trackKey}),
   ];
-  if (config?.pinned ?? true) {
-    actions.push(Actions.toggleTrackPinned({trackKey}));
-  }
+
   return actions;
 }
 
 export async function addPivotDebugSliceTracks(
-  engine: Engine,
+  ctx: Context,
   data: SqlDataSource,
   trackName: string,
   sliceColumns: SliceColumns,
   argColumns: string[],
-  config?: DebugTrackV2CreateConfig,
 ) {
   if (sliceColumns.pivot) {
     // Get distinct values to group by
-    const pivotValues = await engine.query(`
+    const pivotValues = await ctx.engine.query(`
       with all_vals as (${data.sqlSource})
       select DISTINCT ${sliceColumns.pivot} from all_vals;`);
 
@@ -116,16 +114,13 @@ export async function addPivotDebugSliceTracks(
         )}`,
       };
 
-      const actions = await createDebugSliceTrackActions(
-        engine,
+      await addDebugSliceTrack(
+        ctx,
         pivotDataSource,
         `${trackName.trim() || 'Pivot Track'}: ${iter.get(sliceColumns.pivot)}`,
         sliceColumns,
         argColumns,
-        config,
       );
-
-      globals.dispatchMultiple(actions);
     }
   }
 }
@@ -133,22 +128,67 @@ export async function addPivotDebugSliceTracks(
 // Adds a debug track immediately. Use createDebugSliceTrackActions() if you
 // want to create many tracks at once.
 export async function addDebugSliceTrack(
-  engine: Engine,
+  ctx: Context,
   data: SqlDataSource,
   trackName: string,
   sliceColumns: SliceColumns,
   argColumns: string[],
-  config?: DebugTrackV2CreateConfig,
-) {
-  const actions = await createDebugSliceTrackActions(
-    engine,
-    data,
-    trackName,
-    sliceColumns,
-    argColumns,
-    config,
+): Promise<AsyncDisposable> {
+  // Create a new table from the debug track definition. This will be used as
+  // the backing data source for our track and its details panel.
+  const tableName = `__debug_slice_${uuidv4Sql()}`;
+  const tableResource = await createPerfettoTable(
+    ctx.engine,
+    tableName,
+    createDebugSliceTrackTableExpr(data, sliceColumns, argColumns),
   );
+
+  const uri = `tmp.${uuidv4()}`;
+  ctx.registerTrack({
+    uri,
+    trackFactory: (trackCtx) => {
+      return new DebugSliceTrack(ctx.engine, trackCtx, tableName);
+    },
+  });
+
+  // TODO(stevegolton): Put this note wherever this function is used.
+  // Right now, the plugin lifecycle is not synchronized with the track lifecycle, so if we attempted to drop this table when the plugin is torn down, we could risk doing so in the middle of a track update cycle which could result in a crash.
+  // For now, we just leave this table lying around, and don't ever get around
+
+  // Create the actions to add this track to the tracklist
+  const actions = await createAddDebugTrackActions(trackName, uri);
   globals.dispatchMultiple(actions);
+
+  return tableResource;
+}
+
+function createDebugSliceTrackTableExpr(
+  data: SqlDataSource,
+  sliceColumns: SliceColumns,
+  argColumns: string[],
+): string {
+  const dataColumns =
+    data.columns !== undefined ? `(${data.columns.join(', ')})` : '';
+  const dur = sliceColumns.dur === '0' ? 0 : sliceColumns.dur;
+  return `
+    with data${dataColumns} as (
+      ${data.sqlSource}
+    ),
+    prepared_data as (
+      select
+        ${sliceColumns.ts} as ts,
+        ifnull(cast(${dur} as int), -1) as dur,
+        printf('%s', ${sliceColumns.name}) as name
+        ${argColumns.length > 0 ? ',' : ''}
+        ${argColumns.map((c) => `${c} as ${ARG_PREFIX}${c}`).join(',\n')}
+      from data
+    )
+    select
+      row_number() over (order by ts) as id,
+      *
+    from prepared_data
+    order by ts
+  `;
 }
 
 // Names of the columns of the underlying view to be used as ts / dur / name.
@@ -167,57 +207,50 @@ export interface CounterDebugTrackCreateConfig {
   closeable?: boolean; // default true
 }
 
-// Creates actions to add a debug track. The actions must be dispatched to
-// have an effect. Use this variant if you want to create many tracks at
-// once or want to tweak the actions once produced. Otherwise, use
-// addDebugCounterTrack().
-export async function createDebugCounterTrackActions(
-  data: SqlDataSource,
-  trackName: string,
-  columns: CounterColumns,
-  config?: CounterDebugTrackCreateConfig,
-) {
-  // To prepare displaying the provided data as a track, materialize it and
-  // compute depths.
-  const debugTrackId = ++debugTrackCount;
-
-  const closeable = config?.closeable ?? true;
-  const params: CounterDebugTrackConfig = {
-    data,
-    columns,
-  };
-
-  const trackKey = uuidv4();
-  const actions: DeferredAction<{}>[] = [
-    Actions.addTrack({
-      key: trackKey,
-      uri: DEBUG_COUNTER_TRACK_URI,
-      name: trackName.trim() || `Debug Track ${debugTrackId}`,
-      trackSortKey: PrimaryTrackSortKey.DEBUG_TRACK,
-      trackGroup: SCROLLING_TRACK_GROUP,
-      params,
-      closeable,
-    }),
-  ];
-  if (config?.pinned ?? true) {
-    actions.push(Actions.toggleTrackPinned({trackKey}));
-  }
-  return actions;
-}
-
 // Adds a debug track immediately. Use createDebugCounterTrackActions() if you
 // want to create many tracks at once.
 export async function addDebugCounterTrack(
+  ctx: Context,
   data: SqlDataSource,
   trackName: string,
   columns: CounterColumns,
-  config?: CounterDebugTrackCreateConfig,
-) {
-  const actions = await createDebugCounterTrackActions(
-    data,
-    trackName,
-    columns,
-    config,
+): Promise<AsyncDisposable> {
+  // Create a new table from the debug track definition. This will be used as
+  // the backing data source for our track and its details panel.
+  const tableName = `__debug_counter_${uuidv4Sql()}`;
+  const tableResource = await createPerfettoTable(
+    ctx.engine,
+    tableName,
+    createDebugCounterTrackTableExpr(data, columns),
   );
+
+  const uri = `tmp.${uuidv4()}`;
+  ctx.registerTrack({
+    uri,
+    trackFactory: (trackCtx) => {
+      return new DebugCounterTrack(ctx.engine, trackCtx, tableName);
+    },
+  });
+
+  // Create the actions to add this track to the tracklist
+  const actions = await createAddDebugTrackActions(trackName, uri);
   globals.dispatchMultiple(actions);
+
+  return tableResource;
+}
+
+function createDebugCounterTrackTableExpr(
+  data: SqlDataSource,
+  columns: CounterColumns,
+): string {
+  return `
+    with data as (
+      ${data.sqlSource}
+    )
+    select
+      ${columns.ts} as ts,
+      ${columns.value} as value
+    from data
+    order by ts
+  `;
 }

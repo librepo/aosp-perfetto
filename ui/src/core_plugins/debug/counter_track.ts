@@ -17,32 +17,16 @@ import m from 'mithril';
 import {BaseCounterTrack} from '../../frontend/base_counter_track';
 import {TrackContext} from '../../public';
 import {Engine} from '../../trace_processor/engine';
-import {CounterDebugTrackConfig} from '../../frontend/debug_tracks';
-import {Disposable, DisposableCallback} from '../../base/disposable';
-import {uuidv4Sql} from '../../base/uuid';
 
 export class DebugCounterTrack extends BaseCounterTrack {
-  private config: CounterDebugTrackConfig;
-  private sqlTableName: string;
+  private readonly sqlTableName: string;
 
-  constructor(engine: Engine, ctx: TrackContext) {
+  constructor(engine: Engine, ctx: TrackContext, tableName: string) {
     super({
       engine,
       trackKey: ctx.trackKey,
     });
-
-    // TODO(stevegolton): Validate params before type asserting.
-    // TODO(stevegolton): Avoid just pushing this config up for some base
-    // class to use. Be more explicit.
-    this.config = ctx.params as CounterDebugTrackConfig;
-    this.sqlTableName = `__debug_counter_${uuidv4Sql(this.trackKey)}`;
-  }
-
-  async onInit(): Promise<Disposable> {
-    await this.createTrackTable();
-    return new DisposableCallback(() => {
-      this.dropTrackTable();
-    });
+    this.sqlTableName = tableName;
   }
 
   getTrackShellButtons(): m.Children {
@@ -51,22 +35,5 @@ export class DebugCounterTrack extends BaseCounterTrack {
 
   getSqlSource(): string {
     return `select * from ${this.sqlTableName}`;
-  }
-
-  private async createTrackTable(): Promise<void> {
-    await this.engine.query(`
-        create table ${this.sqlTableName} as
-        with data as (
-          ${this.config.data.sqlSource}
-        )
-        select
-          ${this.config.columns.ts} as ts,
-          ${this.config.columns.value} as value
-        from data
-        order by ts;`);
-  }
-
-  private async dropTrackTable(): Promise<void> {
-    this.engine.tryQuery(`drop table if exists ${this.sqlTableName}`);
   }
 }

@@ -82,8 +82,10 @@ class AndroidPerfTraceCounters implements Plugin {
             )
         `;
 
+        // TODO(stevegolton): Drop the created table when we remove our
+        // debug track.
         await addDebugSliceTrack(
-          ctx.engine,
+          ctx,
           {
             sqlSource:
               sqlPrefix +
