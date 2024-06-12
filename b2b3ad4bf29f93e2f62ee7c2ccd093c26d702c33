@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4bd5386_86b0f35e",
+        "filename": "ui/src/base/utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-12T08:18:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8dc24ea_65969cf8",
+      "revId": "b2b3ad4bf29f93e2f62ee7c2ccd093c26d702c33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0023a07_4840647e",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-06-11T18:50:27Z",
       "side": 1,
       "message": "bit of a long name can this be just CounterDetailsPanel or CounterTableDetailsPanel or SqlCounterDetailPanel?",
+      "range": {
+        "startLine": 48,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 46
+      },
+      "revId": "b2b3ad4bf29f93e2f62ee7c2ccd093c26d702c33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb06105_a8779a43",
+        "filename": "ui/src/core_plugins/counter/trace_processor_counter_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-12T08:18:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0023a07_4840647e",
       "range": {
         "startLine": 48,
         "startChar": 13,
