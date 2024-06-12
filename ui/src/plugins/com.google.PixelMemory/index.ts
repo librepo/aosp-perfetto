@@ -39,6 +39,7 @@ class PixelMemory implements Plugin {
         `;
         await ctx.engine.query(RSS_ALL);
         await addDebugCounterTrack(
+          ctx,
           {
             sqlSource: `
                 SELECT
