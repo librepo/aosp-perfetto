@@ -25,7 +25,6 @@ import {
   SqlDataSource,
   addDebugCounterTrack,
   addDebugSliceTrack,
-  addPivotDebugSliceTracks,
 } from '../../frontend/debug_tracks';
 
 export const ARG_PREFIX = 'arg_';
@@ -184,38 +183,30 @@ export class AddDebugTrackMenu
         onSubmit: () => {
           switch (this.trackType) {
             case 'slice':
-              if (this.renderParams.pivot === '') {
-                addDebugSliceTrack(
-                  vnode.attrs.engine,
-                  vnode.attrs.dataSource,
-                  this.name,
-                  {
-                    ts: this.renderParams.ts,
-                    dur: this.renderParams.dur,
-                    name: this.renderParams.name,
-                  },
-                  this.columns,
-                );
-              } else {
-                addPivotDebugSliceTracks(
-                  vnode.attrs.engine,
-                  vnode.attrs.dataSource,
-                  this.name,
-                  {
-                    ts: this.renderParams.ts,
-                    dur: this.renderParams.dur,
-                    name: this.renderParams.name,
-                    pivot: this.renderParams.pivot,
-                  },
-                  this.columns,
-                );
-              }
+              addDebugSliceTrack(
+                vnode.attrs.engine,
+                vnode.attrs.dataSource,
+                this.name,
+                {
+                  ts: this.renderParams.ts,
+                  dur: this.renderParams.dur,
+                  name: this.renderParams.name,
+                  pivot: this.renderParams.pivot,
+                },
+                this.columns,
+              );
               break;
             case 'counter':
-              addDebugCounterTrack(vnode.attrs.dataSource, this.name, {
-                ts: this.renderParams.ts,
-                value: this.renderParams.value,
-              });
+              addDebugCounterTrack(
+                vnode.attrs.engine,
+                vnode.attrs.dataSource,
+                this.name,
+                {
+                  ts: this.renderParams.ts,
+                  value: this.renderParams.value,
+                  pivot: this.renderParams.pivot,
+                },
+              );
               break;
           }
         },
@@ -239,8 +230,8 @@ export class AddDebugTrackMenu
       renderSelect('ts'),
       this.trackType === 'slice' && renderSelect('dur'),
       this.trackType === 'slice' && renderSelect('name'),
-      this.trackType === 'slice' && renderSelect('pivot'),
       this.trackType === 'counter' && renderSelect('value'),
+      renderSelect('pivot'),
     );
   }
 }
