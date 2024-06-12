@@ -1,0 +1,275 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e55b1eef_cbd733b8",
+        "filename": "protos/perfetto/bigtrace/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-12T15:50:25Z",
+      "side": 1,
+      "message": "I\u0027d consider having two sets of build rules actually, one for the orchestrator, one for the worker. Will be cleaner and (if I\u0027m predicting correctly), make future changes easier.",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 1
+      },
+      "revId": "6317e280471b13bc3745e358942ade811dfbcaf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "065df50d_fd336c03",
+        "filename": "protos/perfetto/bigtrace/orchestrator.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-12T15:50:25Z",
+      "side": 1,
+      "message": "This is not a relevant comment anymore given the change in Orchestrator no longer being streaming.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 22
+      },
+      "revId": "6317e280471b13bc3745e358942ade811dfbcaf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89a5db49_2bf160b8",
+        "filename": "protos/perfetto/bigtrace/orchestrator.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-12T15:50:25Z",
+      "side": 1,
+      "message": "I\u0027d just call this Query tbh.",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "6317e280471b13bc3745e358942ade811dfbcaf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa84d893_4375472c",
+        "filename": "protos/perfetto/bigtrace/orchestrator.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-12T15:50:25Z",
+      "side": 1,
+      "message": "BigtraceQueryArgs",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 26
+      },
+      "revId": "6317e280471b13bc3745e358942ade811dfbcaf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35456569_28d36450",
+        "filename": "protos/perfetto/bigtrace/orchestrator.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-12T15:50:25Z",
+      "side": 1,
+      "message": "BigtraceQueryResponse.",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "6317e280471b13bc3745e358942ade811dfbcaf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb822a49_5ecc5034",
+        "filename": "protos/perfetto/bigtrace/worker.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-12T15:50:25Z",
+      "side": 1,
+      "message": "nit: remove, assignment doesn\u0027t happen anymore",
+      "range": {
+        "startLine": 26,
+        "startChar": 54,
+        "endLine": 26,
+        "endChar": 62
+      },
+      "revId": "6317e280471b13bc3745e358942ade811dfbcaf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec813beb_a8cdd684",
+        "filename": "protos/perfetto/bigtrace/worker.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-12T15:50:25Z",
+      "side": 1,
+      "message": "This will not be necessary.",
+      "range": {
+        "startLine": 28,
+        "startChar": 24,
+        "endLine": 34,
+        "endChar": 46
+      },
+      "revId": "6317e280471b13bc3745e358942ade811dfbcaf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16022a0e_43a6f9f4",
+        "filename": "protos/perfetto/bigtrace/worker.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-12T15:50:25Z",
+      "side": 1,
+      "message": "This should no longer be a stream.",
+      "range": {
+        "startLine": 40,
+        "startChar": 42,
+        "endLine": 40,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2fd62732_b3b788d2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/bigtrace/worker.proto",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "  rpc QueryTrace(QueryTraceArgs) returns (QueryTraceResponse);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6317e280471b13bc3745e358942ade811dfbcaf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acacd9db_59ec81c6",
+        "filename": "protos/perfetto/bigtrace/worker.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-12T15:50:25Z",
+      "side": 1,
+      "message": "This can be removed.",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "6317e280471b13bc3745e358942ade811dfbcaf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "521d594f_d90a5008",
+        "filename": "protos/perfetto/bigtrace/worker.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-12T15:50:25Z",
+      "side": 1,
+      "message": "This should be repeated now.",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 10
+      },
+      "revId": "6317e280471b13bc3745e358942ade811dfbcaf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b974e03a_bf3f2a60",
+        "filename": "src/bigtrace/orchestrator_main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-12T15:50:25Z",
+      "side": 1,
+      "message": "This is cool but AFAIK this will prodcue just an error right now? If so, I\u0027d save it for a future CL which loads something from test/data",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 0
+      },
+      "revId": "6317e280471b13bc3745e358942ade811dfbcaf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
