@@ -40,6 +40,30 @@
       ],
       "revId": "a631d1b4484e7cbc888b41cf2c4e786db188fd8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8c24b74_d0f9890a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/power_rails.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-12T07:26:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6253489d_bbbbb1be",
+      "range": {
+        "startLine": 67,
+        "startChar": 37,
+        "endLine": 67,
+        "endChar": 41
+      },
+      "revId": "a631d1b4484e7cbc888b41cf2c4e786db188fd8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
