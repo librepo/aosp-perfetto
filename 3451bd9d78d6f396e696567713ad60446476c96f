@@ -16,6 +16,24 @@
       "message": "Do we really need a hotkey for this? Seems rare enoguh that could go via ctrl-shift-p. just worried about filling up all the hotkeys too soon.\nAlso I\u0027d probably keep S for something else (everybody has muscle memory for Save, which we might need at some point in the future).\nIf you really want a hotkey, can we make it like Mod+AltS / Mod+Alt+Shift+S ?\nAlso do we really need two separate hotkeys? Can we have only one for toggle, that does enable and disable?",
       "revId": "3451bd9d78d6f396e696567713ad60446476c96f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5445705_1ff063bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-12T15:13:25Z",
+      "side": 1,
+      "message": "\u003e Seems rare enoguh that could go via ctrl-shift-p\n\nI\u0027m adding the hotkey because I\u0027m ending up doing this way too many times (to resync the trace correctly when timeline sync is enabled but traces are slighly different)\n\n\u003e can we make it like Mod+AltS\n\nActually at first I tried that, but I\u0027ve seen that the ts type definition was not allowing it, and I thought there was a legit reason for it. It seems it works fine though?\n\n\u003e Can we have only one for toggle, that does enable and disable?\n\nAgree, added one command to toggle this.",
+      "parentUuid": "9277f65f_14e97b0d",
+      "revId": "3451bd9d78d6f396e696567713ad60446476c96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

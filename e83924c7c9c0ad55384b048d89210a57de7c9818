@@ -94,6 +94,30 @@
       },
       "revId": "e83924c7c9c0ad55384b048d89210a57de7c9818",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e4a774b_5de4bb2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-12T15:13:25Z",
+      "side": 1,
+      "message": "Changed to have a more obscure hotkey that only toggles timeline sync: see Primiano comment below",
+      "parentUuid": "5b05bbd9_6e73269c",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "e83924c7c9c0ad55384b048d89210a57de7c9818",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
