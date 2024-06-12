@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c106d1_99f4dde3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-12T01:46:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f59f733_06853d49",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "revId": "571c34b21f1b015c9c4cecb732a3e263217bdf99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9be9620c_68b8eb3c",
@@ -65,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3e84595_d14abb0a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_split.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-12T01:46:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9be9620c_68b8eb3c",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 36
+      },
+      "revId": "571c34b21f1b015c9c4cecb732a3e263217bdf99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54dd9798_e06d7905",
@@ -78,6 +126,30 @@
       "writtenOn": "2024-06-11T13:53:52Z",
       "side": 1,
       "message": "Question - if all of those cover whole trace in non overlapping intervals, can\u0027t you just use normal _interval_intersect and not outer span join?",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 14
+      },
+      "revId": "571c34b21f1b015c9c4cecb732a3e263217bdf99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1efc530_06163415",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_split.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-12T01:46:40Z",
+      "side": 1,
+      "message": "The `_stats_cpu*` are all non-overlapping, but unfortunately they don\u0027t all cover the entire trace. If there is no activity on CPUx activity until 2s into the trace, then CPUx is missing the first 2s of the trace.\n\nI think I see what you are saying though- if `_stats_cpu*` all covered entire trace, we could use _interval_intersect and performance would be much better.",
+      "parentUuid": "54dd9798_e06d7905",
       "range": {
         "startLine": 108,
         "startChar": 0,
@@ -111,6 +183,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df02149_7025ca44",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/curves_grouped.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-12T01:46:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5ab94ea_35491eb7",
+      "range": {
+        "startLine": 20,
+        "startChar": 22,
+        "endLine": 20,
+        "endChar": 40
+      },
+      "revId": "571c34b21f1b015c9c4cecb732a3e263217bdf99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cec5c12_62279b6f",
@@ -124,6 +220,30 @@
       "writtenOn": "2024-06-11T13:53:52Z",
       "side": 1,
       "message": "Are policy{num} concepts that are usable by any wattson developer/user? If not then what is the concept underneath it?",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "571c34b21f1b015c9c4cecb732a3e263217bdf99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7007c05d_cb2a331c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/curves_grouped.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-12T01:46:40Z",
+      "side": 1,
+      "message": "Good call. I\u0027ve renamed `policy*` to `little_cpus`, `mid_cpus`, and `big_cpus`, which are what the `policy*` were actually representing and are a more understandable name for the end user.",
+      "parentUuid": "2cec5c12_62279b6f",
       "range": {
         "startLine": 27,
         "startChar": 10,
@@ -157,6 +277,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f5a43e1_df84e6ac",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/curves_grouped.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-12T01:46:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c561599_c3ef47ed",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 29
+      },
+      "revId": "571c34b21f1b015c9c4cecb732a3e263217bdf99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9d58e68_909d096b",
@@ -170,6 +314,30 @@
       "writtenOn": "2024-06-11T13:53:52Z",
       "side": 1,
       "message": "Do you have a go link to add some details for this? Here and below",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "571c34b21f1b015c9c4cecb732a3e263217bdf99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8de22749_0505cb92",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/device_curves.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-12T01:46:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9d58e68_909d096b",
       "range": {
         "startLine": 16,
         "startChar": 0,
@@ -203,6 +371,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e40eb45_ce94f653",
+        "filename": "test/trace_processor/diff_tests/stdlib/wattson/tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-12T01:46:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7000be76_43964c3e",
+      "range": {
+        "startLine": 206,
+        "startChar": 14,
+        "endLine": 206,
+        "endChar": 22
+      },
+      "revId": "571c34b21f1b015c9c4cecb732a3e263217bdf99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06324799_02eaf97f",
@@ -216,6 +408,30 @@
       "writtenOn": "2024-06-11T13:53:52Z",
       "side": 1,
       "message": "This is always 0, so are you sure you have good data? Maybe change the query to also show the non 0 values? Same about the last two columns.",
+      "range": {
+        "startLine": 290,
+        "startChar": 33,
+        "endLine": 290,
+        "endChar": 41
+      },
+      "revId": "571c34b21f1b015c9c4cecb732a3e263217bdf99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "998fd09c_d9a6f3c6",
+        "filename": "test/trace_processor/diff_tests/stdlib/wattson/tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-12T01:46:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06324799_02eaf97f",
       "range": {
         "startLine": 290,
         "startChar": 33,
