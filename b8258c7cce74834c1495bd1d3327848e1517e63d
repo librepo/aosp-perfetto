@@ -16,6 +16,24 @@
       "message": "Just checkign. is the relay service still behind some cmdline flag?\nHow are you going to enable this from init?",
       "revId": "b8258c7cce74834c1495bd1d3327848e1517e63d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "013e5715_a83d6478",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-06-12T02:24:17Z",
+      "side": 1,
+      "message": "We will add a rc to the vendor image and job is behind a property (ag/27730062 and the CL chain).",
+      "parentUuid": "2e6fd5fb_ee335fd4",
+      "revId": "b8258c7cce74834c1495bd1d3327848e1517e63d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
