@@ -16,6 +16,131 @@
       "message": "PTAnL, thanks!",
       "revId": "21c392180b8020a0fcaae2cc51dc8b1ba11f755b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34d1a30a_0342ddb6",
+        "filename": "ui/src/base/disposable.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-12T19:37:09Z",
+      "side": 1,
+      "message": "out of curisoity why this is called use? Is it part of ts5.2 (couldn\u0027t find it). It makes the code in other places look a bit funny, because it says \"trash.use\" when you want to say \"dispose later\"",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d9e3491d_963b785d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/base/disposable.ts",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "  add(d: Disposable) {\n"
+            },
+            {
+              "path": "ui/src/base/disposable.ts",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "  add(d: AsyncDisposable) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "21c392180b8020a0fcaae2cc51dc8b1ba11f755b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b717b9e0_d6526b1a",
+        "filename": "ui/src/base/disposable.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-12T19:37:09Z",
+      "side": 1,
+      "message": "this.resources.splice(0).forEach(r \u003d\u003e r.dispose());",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e66fcf32_763ca82a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/base/disposable.ts",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "    this.resources.splice(0).forEach(r \u003d\u003e r.dispose());\n"
+            },
+            {
+              "path": "ui/src/base/disposable.ts",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "    this.resources.splice(0).forEach(r \u003d\u003e r.disposeAsync());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "21c392180b8020a0fcaae2cc51dc8b1ba11f755b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c29ab258_06aff705",
+        "filename": "ui/src/base/disposable.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-12T19:37:09Z",
+      "side": 1,
+      "message": "can we have one class that deals with both? WHy do we need two?\n\nI\u0027m still wrapping my head around that there is DStack and AsyncDStack and both of them have both a sync use and an async defer?\n\nWHy can\u0027t we make disposable thigns always async, so  you don\u0027t have to worry about \"is this disposable or async disposable?\". A sync function is always valid in the context of something that expects an async function right?",
+      "range": {
+        "startLine": 57,
+        "startChar": 13,
+        "endLine": 57,
+        "endChar": 33
+      },
+      "revId": "21c392180b8020a0fcaae2cc51dc8b1ba11f755b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
