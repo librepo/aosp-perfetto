@@ -118,6 +118,30 @@
       },
       "revId": "e83924c7c9c0ad55384b048d89210a57de7c9818",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26f208c1_c9a665fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-12T19:15:40Z",
+      "side": 1,
+      "message": "\u003e Yep. There has been some talk about it, but not sure about the latest status of it – Steve should know more.\n\n\nYeah that would be the best, but we don\u0027t have it now and there are too many other things piled up. So for now is pragmatic enough to have a shortcut that doesn\u0027t take a common one.",
+      "parentUuid": "1e4a774b_5de4bb2f",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "e83924c7c9c0ad55384b048d89210a57de7c9818",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
