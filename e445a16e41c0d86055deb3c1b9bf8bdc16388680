@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "546a8acb_884cd802",
+        "filename": "ui/src/frontend/debug_tracks.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-12T14:19:53Z",
+      "side": 1,
+      "message": "Could we have \"debug slice\" in the URI to make debugging for future us easier?",
+      "range": {
+        "startLine": 154,
+        "startChar": 15,
+        "endLine": 154,
+        "endChar": 18
+      },
+      "revId": "e445a16e41c0d86055deb3c1b9bf8bdc16388680",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
