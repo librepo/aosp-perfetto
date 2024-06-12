@@ -216,6 +216,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ef936be_27ccb343",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-06-12T20:36:07Z",
+      "side": 1,
+      "message": "I came across this while looking at some V8 traces and their use of the Job API. Having seen how the API is used there it makes little sense to me to have a flow at the ThreadPool_RunTask level, as the actual Job can pretty much do whatever it wants wrt to \"logical execution flow\" and the entire A causes B can break spectacularly. \n\nE.g. in V8 we use a Job to run all the compilation. The basic unit of compilation is a JS function, the job just pops the next function from a queue, compiles it, and sends it of to the main thread for it to do hot code swap. Flow wise I only care about when a function was enqueued, when it compiled and when it was hot swapped. The arrows at the ThreadPool_RunTask have absolutely no meaning here.\n\nI guess ultimately my question here would be, what is it we are trying to surface here in the UI at the ThreadPool_RunTask level?. The only thing that comes to mind at this ThreadPool_RunTask level is to be able to see which of those spans all belong to the same Job. MAybe you are also interested in knowing when the Job increases or decreases concurrency. Not sure if arrows are the best way to represent that.",
+      "parentUuid": "ae08cf59_6aeb2cdc",
+      "revId": "cc2cb105761b8e2f8241de0e786c40888a1a2409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4993ee78_8d2f84c9",
         "filename": "ui/src/frontend/flow_events_renderer.ts",
         "patchSetId": 3
