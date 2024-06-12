@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include <fstream>
 #include <thread>
 
 #include "perfetto/public/abi/data_source_abi.h"
@@ -21,10 +22,12 @@
 #include "perfetto/public/abi/pb_decoder_abi.h"
 #include "perfetto/public/abi/tracing_session_abi.h"
 #include "perfetto/public/abi/track_event_abi.h"
+#include "perfetto/public/abi/track_event_ll_abi.h"
 #include "perfetto/public/data_source.h"
 #include "perfetto/public/pb_decoder.h"
 #include "perfetto/public/producer.h"
 #include "perfetto/public/protos/config/trace_config.pzc.h"
+#include "perfetto/public/protos/trace/clock_snapshot.pzc.h"
 #include "perfetto/public/protos/trace/interned_data/interned_data.pzc.h"
 #include "perfetto/public/protos/trace/test_event.pzc.h"
 #include "perfetto/public/protos/trace/trace.pzc.h"
@@ -33,6 +36,7 @@
 #include "perfetto/public/protos/trace/track_event/track_descriptor.pzc.h"
 #include "perfetto/public/protos/trace/track_event/track_event.pzc.h"
 #include "perfetto/public/protos/trace/trigger.pzc.h"
+#include "perfetto/public/stream_writer.h"
 #include "perfetto/public/te_category_macros.h"
 #include "perfetto/public/te_macros.h"
 #include "perfetto/public/track_event.h"
@@ -1319,6 +1323,43 @@ TEST_F(SharedLibTrackEventTest, TrackEventLlInstant) {
                                     StringField("event")))))))));
   }
   EXPECT_TRUE(found);
+}
+
+TEST_F(SharedLibTrackEventTest, TrackEventLlEmitClockSnapshot) {
+  TracingSession tracing_session = TracingSession::Builder()
+                                       .set_data_source_name("track_event")
+                                       .add_enabled_category("*")
+                                       .Build();
+
+  // --- BEGIN ---
+  if (PERFETTO_UNLIKELY(PERFETTO_ATOMIC_LOAD_EXPLICIT(
+          cat1.enabled, PERFETTO_MEMORY_ORDER_RELAXED))) {
+    struct PerfettoTeTimestamp timestamp = PerfettoTeGetTimestamp();
+    for (struct PerfettoTeLlImplIterator it =
+             PerfettoTeLlImplBegin(cat1.impl, timestamp);
+         it.ds.tracer != nullptr;
+         PerfettoTeLlImplNext(cat1.impl, timestamp, &it)) {
+      PerfettoStreamWriter writer = PerfettoDsTracerImplPacketBegin(it.ds.tracer);
+
+      // serialized perfetto.protos.TracePacket
+      std::string_view serialized_trace_packet =
+          "2\024\n\b\b*\020*\030\001 \001\n\b\b+\020+\030\001 \001";
+
+      PerfettoStreamWriterAppendBytes(
+          &writer,
+          reinterpret_cast<const uint8_t*>(serialized_trace_packet.data()),
+          serialized_trace_packet.size());
+
+      PerfettoDsTracerImplPacketEnd(it.ds.tracer, &writer);
+    }
+  }
+  // --- END ---
+
+  tracing_session.StopBlocking();
+  std::vector<uint8_t> data = tracing_session.ReadBlocking();
+  std::ofstream o("/tmp/data.pftrace");
+  o.write(reinterpret_cast<const char*>(data.data()),
+          static_cast<std::streamsize>(data.size()));
 }
 
 TEST_F(SharedLibTrackEventTest, TrackEventHlInstantNoIntern) {
