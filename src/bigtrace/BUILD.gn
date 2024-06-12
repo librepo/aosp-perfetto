@@ -24,6 +24,7 @@ if (enable_perfetto_grpc) {
     deps = [
       "../../gn:default_deps",
       "../../gn:grpc",
+      "../../protos/perfetto/bigtrace:bigtrace_grpc",
       "../base",
     ]
   }
@@ -33,6 +34,7 @@ if (enable_perfetto_grpc) {
     deps = [
       "../../gn:default_deps",
       "../../gn:grpc",
+      "../../protos/perfetto/bigtrace:bigtrace_grpc",
       "../base",
     ]
   }

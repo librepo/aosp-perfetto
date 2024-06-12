@@ -15,20 +15,40 @@
  */
 
 #include <grpcpp/grpcpp.h>
+#include <grpcpp/support/sync_stream.h>
 
 #include "perfetto/base/status.h"
+#include "protos/perfetto/bigtrace/worker.grpc.pb.h"
+#include "protos/perfetto/bigtrace/worker.pb.h"
 
 namespace perfetto {
 namespace bigtrace {
 namespace {
 
+class WorkerImpl final : public protos::BigtraceWorker::Service {
+  grpc::Status QueryTrace(
+      grpc::ServerContext*,
+      const protos::QueryTraceArgs* args,
+      grpc::ServerWriter<protos::QueryTraceResponse>* writer) override {
+    auto trace = args->trace();
+    protos::QueryTraceResponse response;
+    response.set_trace(trace + "_response");
+    for (int i = 0; i < 5; ++i) {
+      writer->Write(response);
+    }
+    return grpc::Status::OK;
+  }
+};
+
 base::Status WorkerMain(int, char**) {
-  std::string server_address("127.0.0.1:5052");
+  // Setup the Worker Server
+  std::string server_address("localhost:5052");
+  auto service = std::make_unique<WorkerImpl>();
   grpc::ServerBuilder builder;
-  auto cq = builder.AddCompletionQueue();
+  builder.RegisterService(service.get());
   builder.AddListeningPort(server_address, grpc::InsecureServerCredentials());
   std::unique_ptr<grpc::Server> server(builder.BuildAndStart());
-  PERFETTO_LOG("Orchestrator server listening on %s", server_address.c_str());
+  PERFETTO_LOG("Worker server listening on %s", server_address.c_str());
 
   server->Wait();
 
