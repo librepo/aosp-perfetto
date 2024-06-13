@@ -1,0 +1,137 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc19d8a_63b0a131",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/curves/grouped.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-13T06:29:59Z",
+      "side": 1,
+      "message": "I don\u0027t think the word grouped is needed here. As this is one of very few exposed tables here (which is good) you should think of it without the context of the internal stuff. wattson_power_usage_per_cpu_cluster?",
+      "range": {
+        "startLine": 20,
+        "startChar": 22,
+        "endLine": 20,
+        "endChar": 49
+      },
+      "revId": "88605a042a3b03d2d1b8cc2ddef22d50a49f2f1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1e682fe_94ae6699",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/curves/grouped.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-13T06:29:59Z",
+      "side": 1,
+      "message": "Please mention the unit.",
+      "range": {
+        "startLine": 27,
+        "startChar": 30,
+        "endLine": 27,
+        "endChar": 35
+      },
+      "revId": "88605a042a3b03d2d1b8cc2ddef22d50a49f2f1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84e35a09_dec718a6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/curves/grouped.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-13T06:29:59Z",
+      "side": 1,
+      "message": "Please use time_to_s if that\u0027s the point of this division. Here and below",
+      "range": {
+        "startLine": 55,
+        "startChar": 29,
+        "endLine": 55,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "09753ffc_43be9f41",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/wattson/curves/grouped.sql",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "    SUM(time_to_s(dur) * little_cpus) as total_little_cpus,\n    SUM(time_to_s(dur) * mid_cpus) as total_mid_cpus,\n    SUM(time_to_s(dur) * big_cpus) as total_big_cpus\n"
+            }
+          ]
+        }
+      ],
+      "revId": "88605a042a3b03d2d1b8cc2ddef22d50a49f2f1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "606af2b6_fcf2bb04",
+        "filename": "test/trace_processor/diff_tests/stdlib/wattson/tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-13T06:29:59Z",
+      "side": 1,
+      "message": "Always null in the out data.",
+      "range": {
+        "startLine": 210,
+        "startChar": 43,
+        "endLine": 210,
+        "endChar": 56
+      },
+      "revId": "88605a042a3b03d2d1b8cc2ddef22d50a49f2f1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e9500f9_0cc4fcf1",
+        "filename": "test/trace_processor/diff_tests/stdlib/wattson/tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-13T06:29:59Z",
+      "side": 1,
+      "message": "Always null in the out data.",
+      "range": {
+        "startLine": 210,
+        "startChar": 27,
+        "endLine": 210,
+        "endChar": 41
+      },
+      "revId": "88605a042a3b03d2d1b8cc2ddef22d50a49f2f1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
