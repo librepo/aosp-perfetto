@@ -93,6 +93,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6b5440f_04a57c1e",
+        "filename": "ui/src/base/disposable.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-13T08:42:09Z",
+      "side": 1,
+      "message": "Ah ok. ack for keeping the same naming. Can you please add a comment on the dop of the doc that says that this in inspired by TS5.2 (Adding hte link you pasted here) so we avoid that somebody in the future is tempted by a rename just for the sake of it?.",
+      "parentUuid": "7b5c748a_44bc0cec",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 5
+      },
+      "revId": "21c392180b8020a0fcaae2cc51dc8b1ba11f755b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b717b9e0_d6526b1a",
@@ -168,6 +192,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5df35166_d787bf67",
+        "filename": "ui/src/base/disposable.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-13T08:42:09Z",
+      "side": 1,
+      "message": "aaah ok. ack.",
+      "parentUuid": "ac1b94b1_5249167d",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 3
+      },
+      "revId": "21c392180b8020a0fcaae2cc51dc8b1ba11f755b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c29ab258_06aff705",
@@ -205,6 +253,30 @@
       "side": 1,
       "message": "\u003e can we have one class that deals with both? WHy do we need two?\n\nI think it\u0027s reasonable to assume that folks will want to dispose of synchronous things synchronously and asynchronous things asynchronously.\n\nThis is just supposed to be a simple shim that fills the gap before we can adopt the ts5.2 impl. I don\u0027t want to spend too much time talking about it.\n\n\u003e I\u0027m still wrapping my head around that there is DStack and AsyncDStack and both of them have both a sync use and an async defer?\n\nEh? defer and use are synchronous in both cases?\n\n\u003e WHy can\u0027t we make disposable thigns always async, so you don\u0027t have to worry about \"is this disposable or async disposable?\". A sync function is always valid in the context of something that expects an async function right?\n\n```ts\nconst trash \u003d new DisposableStack();\n// fill up trash\ntrash.dispose();\n// everything in trash should be disposed by now\n```\n\nThis is not the case if we used asyncdispose, as the continuation will only happen in the microtasks.\n\n```ts\nconst trash \u003d new AsyncDisposableStack();\n// fill up trash\ntrash.disposeAsync(); // Note no await\n// maybe the last entry in the stack will be disposed but nothing else\n```",
       "parentUuid": "c29ab258_06aff705",
+      "range": {
+        "startLine": 57,
+        "startChar": 13,
+        "endLine": 57,
+        "endChar": 33
+      },
+      "revId": "21c392180b8020a0fcaae2cc51dc8b1ba11f755b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc4bfa66_dcc6f7a9",
+        "filename": "ui/src/base/disposable.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-13T08:42:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "916f3909_a1401601",
       "range": {
         "startLine": 57,
         "startChar": 13,
