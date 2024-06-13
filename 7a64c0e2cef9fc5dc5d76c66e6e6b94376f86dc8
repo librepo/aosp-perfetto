@@ -1,0 +1,189 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97f95dcd_c6437b9f",
+        "filename": "src/trace_processor/metrics/sql/android/jank/frames.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-13T10:43:45Z",
+      "side": 1,
+      "message": "is this being used in this file right now?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 37
+      },
+      "revId": "7a64c0e2cef9fc5dc5d76c66e6e6b94376f86dc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d74f8c65_b6f32dfc",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-13T10:43:45Z",
+      "side": 1,
+      "message": "great, let\u0027s make sure to send this in a separate cl",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 49
+      },
+      "revId": "7a64c0e2cef9fc5dc5d76c66e6e6b94376f86dc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99fc696a_648ba577",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/debugTracks_handlers/fullTraceJank_handler.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-13T10:43:45Z",
+      "side": 1,
+      "message": "let\u0027s call the folder just handlers?",
+      "revId": "7a64c0e2cef9fc5dc5d76c66e6e6b94376f86dc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adf14971_969c3fe5",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/debugTracks_handlers/fullTraceJank_handler.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-13T10:43:45Z",
+      "side": 1,
+      "message": "what about defining an interface for all those handlers that has a method to check if the metric key matches, and another one that adds the debug track? Then in the top level plugin you just go thuogh them and add the debug track when it matches. It would also allow you to easily unit test the logic to detect if a metric matches",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "94bc9a96_9eb44939",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/debugTracks_handlers/fullTraceJank_handler.ts",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "export function pinFullTraceJank( // TODO: define an interface for all those handlers that has a\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7a64c0e2cef9fc5dc5d76c66e6e6b94376f86dc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85b556e9_ad3c64d1",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-13T10:43:45Z",
+      "side": 1,
+      "message": "probably you could define several interfaces, one for each metric, and then a generic type `MetricData` as the \"or\" of all those types?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e6bb31ec_a766be09",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "export interface FullTraceJankMetricData {\n  prefixedMetric: string; // perfetto_ft\n  process: string; // com.google.android.apps.nexuslauncher\n  jankType: string; // frames or sf_frames or app_frames\n}\n\nexport interface BlockingCallMetricData {\n  prefixedMetric: string; // perfetto_android_blocking_call\n  process: string; // com.google.android.apps.nexuslauncher\n  cujName: string; // TASKBAR_EXPAND\n  blockingCallName: string;\n  aggregation: string;\n}\n\nexport interface CujScopedJankMetricData {\n  prefixedMetric: string; // perfetto_cuj\n  process: string; // com.google.android.apps.nexuslauncher\n  cujName: string; // TASKBAR_EXPAND\n  jankType: string; // frames or sf_frames or app_frames\n}\n\nexport type MetricData \u003d FullTraceJankMetricData | BlockingCallMetricData | CujScopedJankMetricData;\n\nexport interface MetricHandler {\n  regex: RegExp;\n  handler: Function;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "    const metricHandlers: MetricHandler[] \u003d [\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": "    for (const {regex} of metricHandlers) {\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "      for (const {regex, handler} of metricHandlers) {\n        if (regex.test(Metric)) {\n          handler(parsedMetric, ctx);\n        }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7a64c0e2cef9fc5dc5d76c66e6e6b94376f86dc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
