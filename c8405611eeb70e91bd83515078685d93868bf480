@@ -50,6 +50,24 @@
       "message": "(lgtm if you don\u0027t want to do it now)",
       "revId": "c8405611eeb70e91bd83515078685d93868bf480",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a6ee87b_1b7ec6ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101588
+      },
+      "writtenOn": "2024-06-13T15:53:53Z",
+      "side": 1,
+      "message": "That would be great, but I know little about the protocols, so I would like to leave the task to the perfetto experts.",
+      "parentUuid": "a2a6e2d9_89c8c052",
+      "revId": "c8405611eeb70e91bd83515078685d93868bf480",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
