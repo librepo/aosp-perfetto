@@ -16,7 +16,7 @@ import m from 'mithril';
 import {Engine, TrackContext} from '../public';
 import {BaseCounterTrack, CounterOptions} from './base_counter_track';
 import {CounterColumns, SqlDataSource} from './debug_tracks/debug_tracks';
-import {Disposable} from '../base/disposable';
+import {AsyncDisposable} from '../base/disposable';
 import {uuidv4Sql} from '../base/uuid';
 
 export type SimpleCounterTrackConfig = {
@@ -43,13 +43,11 @@ export class SimpleCounterTrack extends BaseCounterTrack {
     this.sqlTableName = `__simple_counter_${uuidv4Sql()}`;
   }
 
-  async onInit(): Promise<Disposable> {
-    const trash = await super.onInit();
+  async onInit(): Promise<AsyncDisposable> {
     await this.createTrackTable();
     return {
-      dispose: () => {
-        trash.dispose();
-        this.dropTrackTable();
+      disposeAsync: async () => {
+        await this.dropTrackTable();
       },
     };
   }
