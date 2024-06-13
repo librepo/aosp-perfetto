@@ -72,6 +72,8 @@ class TraceRedactor {
     return ptr;
   }
 
+  static std::unique_ptr<TraceRedactor> CreateInstance();
+
  private:
   // Run all collectors on a packet because moving to the next package.
   //
