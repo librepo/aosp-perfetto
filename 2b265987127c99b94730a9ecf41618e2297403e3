@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d4b69d2_fdf49f77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-13T08:31:04Z",
+      "side": 1,
+      "message": "For now Just mentioning in the draft cl will later split and upload.",
+      "parentUuid": "55b1efb4_177404a5",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 13
+      },
+      "revId": "2b265987127c99b94730a9ecf41618e2297403e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eac5abf5_80f90194",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Yeah, this one will probably be used only in the scoped cuj metric for differentiating between app and sf missed frames so i\u0027ll move this to a seperate one",
       "parentUuid": "eac5abf5_80f90194",
+      "range": {
+        "startLine": 20,
+        "startChar": 25,
+        "endLine": 20,
+        "endChar": 48
+      },
+      "revId": "2b265987127c99b94730a9ecf41618e2297403e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c425165d_6f11d558",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-13T08:31:04Z",
+      "side": 1,
+      "message": "For now keeping everything together. Will split after i figure out some of the things wher to keep and how",
+      "parentUuid": "21f8e271_ba4c37ae",
       "range": {
         "startLine": 20,
         "startChar": 25,
@@ -142,6 +190,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f84c4f25_0abfa4e6",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-13T08:31:04Z",
+      "side": 1,
+      "message": "Done. Now the metrics can be added seperated by double hyphens \u0027--\u0027 at the end of the url",
+      "parentUuid": "245caca9_6d1e9990",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 26
+      },
+      "revId": "2b265987127c99b94730a9ecf41618e2297403e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd65add0_68971571",
@@ -189,6 +261,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c48c239_d9a0d40f",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-13T08:31:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "802f5cc7_5e5bf649",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 176,
+        "endChar": 7
+      },
+      "revId": "2b265987127c99b94730a9ecf41618e2297403e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f056b89d_fe8d00e0",
@@ -226,6 +322,30 @@
       "side": 1,
       "message": "Yes, on opening a query result for some track table there is the option to \"Go to Slice\" for that in the query result tab table on hovering over the row. I was trying to trace where that function call was going but couldn\u0027t find it. Ill look for it again. That function is directly adding the slice in the current selection tab also so i\u0027ll look into it.",
       "parentUuid": "f056b89d_fe8d00e0",
+      "range": {
+        "startLine": 178,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 7
+      },
+      "revId": "2b265987127c99b94730a9ecf41618e2297403e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba462047_c6fffea5",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-13T08:31:04Z",
+      "side": 1,
+      "message": "I have seen the code for that. I will see what exactly to add there inside the different handlers seperately. For now just uploading the skeleton.",
+      "parentUuid": "e2fb4483_62d94138",
       "range": {
         "startLine": 178,
         "startChar": 4,
