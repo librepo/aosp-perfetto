@@ -16,6 +16,174 @@
       "message": "PTAnL, thanks!",
       "revId": "3047684e3ce58342369f023df896f46c0f6290a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a2b5782_35135afa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-13T11:27:46Z",
+      "side": 1,
+      "message": "LG although there seem to be some rebase issues (esee comment below about disposable).\nIn future it might be nicer to split change like the track_kinds from the rest to make the CL easier to reaso about. but too late now, and not worth splitting this.\n\nSee Few minor comments below",
+      "revId": "3047684e3ce58342369f023df896f46c0f6290a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02afd13d_5ea957a5",
+        "filename": "ui/src/base/disposable.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-13T11:27:46Z",
+      "side": 1,
+      "message": "is this CL Missing a rebase? Seems to be pulling in pieces that you moved to the other cl",
+      "range": {
+        "startLine": 21,
+        "startChar": 17,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "3047684e3ce58342369f023df896f46c0f6290a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d197c23c_676dd34f",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-13T11:27:46Z",
+      "side": 1,
+      "message": "Can I assume that whatever this is, we\u0027ll revisit once we sort out tracks  and move onto sorting and grouping?",
+      "range": {
+        "startLine": 54,
+        "startChar": 12,
+        "endLine": 54,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "38494392_de71d012",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/common/state.ts",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "// Each track will have a sort key, which is either a primary sort key\n// (for non-thread tracks) or a tid and secondary sort key (mapping of tid to a\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3047684e3ce58342369f023df896f46c0f6290a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89a7c187_e3561e2d",
+        "filename": "ui/src/core/flamegraph_cache.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-13T11:27:46Z",
+      "side": 1,
+      "message": "is this change intended? This cl claims to be about debug track but is touchign flamegraph_cache?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "3047684e3ce58342369f023df896f46c0f6290a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3383e0b6_173a2a0c",
+        "filename": "ui/src/frontend/debug_tracks/counter_track.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-13T11:27:46Z",
+      "side": 1,
+      "message": "the base class (BaseCounterTrack) seem to be doing this already. why do you have to repeat this here?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7b924e87_28cf2614",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/debug_tracks/counter_track.ts",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "3047684e3ce58342369f023df896f46c0f6290a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93011459_d90eb4d0",
+        "filename": "ui/src/frontend/debug_tracks/debug_tracks.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-13T11:27:46Z",
+      "side": 1,
+      "message": "Just $0.02 for the future (it\u0027s fine in this CL as is): I think what we need here is some sort of refcounted object that composes with Disposable. Something that we can pass both to the Track and the details panel, and that that internally invokes dispose() (where you\u0027d do the drop table) only after it has seen both dispose() calls.\nANyhow no action needed now",
+      "range": {
+        "startLine": 227,
+        "startChar": 7,
+        "endLine": 228,
+        "endChar": 54
+      },
+      "revId": "3047684e3ce58342369f023df896f46c0f6290a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
