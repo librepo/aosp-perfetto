@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef445d82_963afe38",
+        "filename": "src/bigtrace/worker_main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-13T17:06:36Z",
+      "side": 1,
+      "message": "This returns a base::Status, we should convert this to grpc::Status and return it.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "3e4ac74138c0bb811169acd29559ca8c5ac131fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
