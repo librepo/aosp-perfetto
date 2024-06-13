@@ -89,18 +89,19 @@ function createAddDebugTrackActions(
   return actions;
 }
 
-export async function addPivotDebugSliceTracks(
+export async function addPivotTracks(
   ctx: Context,
   data: SqlDataSource,
   trackName: string,
-  sliceColumns: SliceColumns,
-  argColumns: string[],
+  columns: SliceColumns | CounterColumns,
+  argColumns?: string[],
 ) {
-  if (sliceColumns.pivot) {
+  if (columns.pivot) {
     // Get distinct values to group by
     const pivotValues = await ctx.engine.query(`
       with all_vals as (${data.sqlSource})
-      select DISTINCT ${sliceColumns.pivot} from all_vals;`);
+      select DISTINCT ${columns.pivot} from all_vals
+      order by ${columns.pivot};`);
 
     const iter = pivotValues.iter({});
 
@@ -108,18 +109,29 @@ export async function addPivotDebugSliceTracks(
       const pivotDataSource: SqlDataSource = {
         sqlSource: `select * from
         (${data.sqlSource})
-        where ${sliceColumns.pivot} ${matchesSqlValue(
-          iter.get(sliceColumns.pivot),
-        )}`,
+        where ${columns.pivot} ${matchesSqlValue(iter.get(columns.pivot))}`,
       };
 
-      await addDebugSliceTrack(
-        ctx,
-        pivotDataSource,
-        `${trackName.trim() || 'Pivot Track'}: ${iter.get(sliceColumns.pivot)}`,
-        sliceColumns,
-        argColumns,
-      );
+      if (argColumns) {
+        await createDebugSliceTrack(
+          ctx,
+          pivotDataSource,
+          `${trackName.trim() || 'Pivot Slice Track'}: ${iter.get(
+            columns.pivot,
+          )}`,
+          columns as SliceColumns,
+          argColumns,
+        );
+      } else {
+        await createDebugCounterTrack(
+          ctx,
+          pivotDataSource,
+          `${trackName.trim() || 'Pivot Counter Track'}: ${iter.get(
+            columns.pivot,
+          )}`,
+          columns as CounterColumns,
+        );
+      }
     }
   }
 }
@@ -133,6 +145,20 @@ export async function addDebugSliceTrack(
   sliceColumns: SliceColumns,
   argColumns: string[],
 ): Promise<void> {
+  if (sliceColumns.pivot === '') {
+    await createDebugSliceTrack(ctx, data, trackName, sliceColumns, argColumns);
+  } else {
+    addPivotTracks(ctx, data, trackName, sliceColumns, argColumns);
+  }
+}
+
+async function createDebugSliceTrack(
+  ctx: Context,
+  data: SqlDataSource,
+  trackName: string,
+  sliceColumns: SliceColumns,
+  argColumns: string[],
+) {
   // Create a new table from the debug track definition. This will be used as
   // the backing data source for our track and its details panel.
   const tableName = `__debug_slice_${uuidv4Sql()}`;
@@ -197,6 +223,7 @@ function createDebugSliceTrackTableExpr(
 export interface CounterColumns {
   ts: string;
   value: string;
+  pivot?: string;
 }
 
 export interface CounterDebugTrackConfig {
@@ -217,6 +244,19 @@ export async function addDebugCounterTrack(
   trackName: string,
   columns: CounterColumns,
 ): Promise<void> {
+  if (columns.pivot === '') {
+    await createDebugCounterTrack(ctx, data, trackName, columns);
+  } else {
+    addPivotTracks(ctx, data, trackName, columns);
+  }
+}
+
+async function createDebugCounterTrack(
+  ctx: Context,
+  data: SqlDataSource,
+  trackName: string,
+  columns: CounterColumns,
+) {
   // Create a new table from the debug track definition. This will be used as
   // the backing data source for our track and its details panel.
   const tableName = `__debug_counter_${uuidv4Sql()}`;
