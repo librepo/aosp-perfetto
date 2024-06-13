@@ -16,6 +16,29 @@
       "message": "PTAnL, thanks!",
       "revId": "598aa17f90130fbee9a7e002fadcf8fa4bb02abf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0074f2c3_d1be40f7",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-13T11:13:42Z",
+      "side": 1,
+      "message": "note: maybe this should be a string (or a bigint)\n\nSome tracks might use ts or similar as key, and they would be affected by 2**53 rounding errors if you use number.\nIMHO string is just easier to think about and more flexible",
+      "range": {
+        "startLine": 107,
+        "startChar": 11,
+        "endLine": 107,
+        "endChar": 17
+      },
+      "revId": "598aa17f90130fbee9a7e002fadcf8fa4bb02abf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
