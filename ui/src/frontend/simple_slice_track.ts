@@ -56,7 +56,7 @@ export class SimpleSliceTrack extends CustomSqlTableSliceTrack<NamedSliceTrackTy
     return {
       sqlTableName: this.sqlTableName,
       dispose: {
-        dispose: () => this.destroyTrackTable(),
+        disposeAsync: () => this.destroyTrackTable(),
       },
     };
   }

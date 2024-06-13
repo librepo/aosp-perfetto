@@ -15,7 +15,11 @@
 import m from 'mithril';
 
 import {searchSegment} from '../base/binary_search';
-import {Disposable, DisposableStack} from '../base/disposable';
+import {
+  AsyncDisposable,
+  AsyncDisposableStack,
+  Disposable,
+} from '../base/disposable';
 import {assertTrue, assertUnreachable} from '../base/logging';
 import {Time, time} from '../base/time';
 import {uuidv4Sql} from '../base/uuid';
@@ -32,6 +36,7 @@ import {checkerboardExcept} from './checkerboard';
 import {globals} from './globals';
 import {PanelSize} from './panel';
 import {NewTrackArgs} from './track';
+import {Optional} from '../base/utils';
 
 function roundAway(n: number): number {
   const exp = Math.ceil(Math.log10(Math.max(Math.abs(n), 1)));
@@ -213,6 +218,8 @@ export abstract class BaseCounterTrack implements Track {
   private defaultOptions: Partial<CounterOptions>;
   private options?: CounterOptions;
 
+  private readonly trash: AsyncDisposableStack;
+
   private getCounterOptions(): CounterOptions {
     if (this.options === undefined) {
       const options = this.getDefaultCounterOptions();
@@ -234,8 +241,8 @@ export abstract class BaseCounterTrack implements Track {
   // queries using the result of getSqlSource(). All persistent
   // state in trace_processor should be cleaned up when dispose is
   // called on the returned hook.
-  async onInit(): Promise<Disposable> {
-    return new DisposableStack();
+  async onInit(): Promise<Optional<AsyncDisposable>> {
+    return undefined;
   }
 
   // This should be an SQL expression returning the columns `ts` and `value`.
@@ -254,6 +261,7 @@ export abstract class BaseCounterTrack implements Track {
     this.engine = args.engine;
     this.trackKey = args.trackKey;
     this.defaultOptions = args.options ?? {};
+    this.trash = new AsyncDisposableStack();
   }
 
   getHeight() {
@@ -442,7 +450,8 @@ export abstract class BaseCounterTrack implements Track {
   }
 
   async onCreate(): Promise<void> {
-    this.initState = await this.onInit();
+    const result = await this.onInit();
+    result && this.trash.use(result);
     this.limits = await this.createTableAndFetchLimits(false);
   }
 
