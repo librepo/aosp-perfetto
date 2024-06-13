@@ -2812,6 +2812,21 @@ message UnsymbolizedFrames {
 
 // End of protos/perfetto/metrics/android/unsymbolized_frames.proto
 
+// Begin of protos/perfetto/metrics/android/wattson_app_startup.proto
+
+message AndroidWattsonComponentEstimate {
+  // name of the component being estimated (e.g. mid CPUs, Bluetooth, etc.)
+  optional string name = 1;
+  // estimate
+  optional float estimate = 2;
+}
+
+message AndroidWattsonAppStartupMetric {
+  repeated AndroidWattsonComponentEstimate component_info = 1;
+}
+
+// End of protos/perfetto/metrics/android/wattson_app_startup.proto
+
 // Begin of protos/perfetto/metrics/metrics.proto
 
 // Trace processor metadata
@@ -3053,6 +3068,9 @@ message TraceMetrics {
 
   // Android Broadcasts aggregated metrics
   optional AndroidBroadcastsMetric android_broadcasts = 68;
+
+  // Android Wattson app startup metrics.
+  optional AndroidWattsonAppStartupMetric wattson_app_startup = 69;
 
   // Android
   // Demo extensions.
