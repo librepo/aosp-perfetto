@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d7ae1f2_ef62ccca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-06-13T13:29:17Z",
+      "side": 1,
+      "message": "Thanks for the detailed review!",
+      "revId": "000005a0dcd20f29264cfd4a5c4d093c512b7038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63aea794_4a20b15a",
@@ -14,6 +31,30 @@
       "writtenOn": "2024-06-13T09:21:57Z",
       "side": 1,
       "message": "see my comment below, I think this requires deep comparison",
+      "range": {
+        "startLine": 853,
+        "startChar": 50,
+        "endLine": 853,
+        "endChar": 59
+      },
+      "revId": "000005a0dcd20f29264cfd4a5c4d093c512b7038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8660026_e637a3d2",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-06-13T13:29:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63aea794_4a20b15a",
       "range": {
         "startLine": 853,
         "startChar": 50,
@@ -59,6 +100,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e9db9ff_1af6c0af",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-06-13T13:29:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bbd425b_79f83510",
+      "revId": "000005a0dcd20f29264cfd4a5c4d093c512b7038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49fbdce4_82b45cb7",
@@ -96,6 +155,30 @@
           ]
         }
       ],
+      "revId": "000005a0dcd20f29264cfd4a5c4d093c512b7038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd4cbd0_702e6eb2",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-06-13T13:29:17Z",
+      "side": 1,
+      "message": "Very good point. Done and enhanced the test to cover this case.",
+      "parentUuid": "49fbdce4_82b45cb7",
+      "range": {
+        "startLine": 1087,
+        "startChar": 6,
+        "endLine": 1088,
+        "endChar": 56
+      },
       "revId": "000005a0dcd20f29264cfd4a5c4d093c512b7038",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -147,6 +230,30 @@
           ]
         }
       ],
+      "revId": "000005a0dcd20f29264cfd4a5c4d093c512b7038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef9dd4d9_8f88cbce",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-06-13T13:29:17Z",
+      "side": 1,
+      "message": "I think we\u0027re going to have a race here no matter what, but I think you\u0027re right. The race in the other direction is harmless. Thanks!",
+      "parentUuid": "71bd3b1b_b4d2468f",
+      "range": {
+        "startLine": 1087,
+        "startChar": 0,
+        "endLine": 1093,
+        "endChar": 3
+      },
       "revId": "000005a0dcd20f29264cfd4a5c4d093c512b7038",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
