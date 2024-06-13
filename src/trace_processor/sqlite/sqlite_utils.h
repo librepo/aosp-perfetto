@@ -162,7 +162,7 @@ inline void SetError(sqlite3_context* ctx,
 
 // For a given |sqlite3_index_info| struct received in a BestIndex call, returns
 // whether all |arg_count| arguments (with |is_arg_column| indicating whether a
-// given column is a function argument) have exactly one equaltiy constraint
+// given column is a function argument) have exactly one equality constraint
 // associated with them.
 //
 // If so, the associated constraint is omitted and the argvIndex is mapped to
