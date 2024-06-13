@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb02709c_516ee6f4",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1887,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-13T10:25:20Z",
+      "side": 1,
+      "message": "All of these strings can be interned once in the constructor and stored since they are just constants.",
+      "range": {
+        "startLine": 1887,
+        "startChar": 0,
+        "endLine": 1887,
+        "endChar": 64
+      },
+      "revId": "9fdb4198ebbb79c20872cb46dba54fe861c2e85e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c0fcbab_aa40e4f3",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1889,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-13T10:25:20Z",
+      "side": 1,
+      "message": "Please add a new group for these tracks.",
+      "range": {
+        "startLine": 1889,
+        "startChar": 27,
+        "endLine": 1889,
+        "endChar": 33
+      },
+      "revId": "9fdb4198ebbb79c20872cb46dba54fe861c2e85e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
