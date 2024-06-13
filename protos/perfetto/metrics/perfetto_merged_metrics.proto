@@ -2816,6 +2816,34 @@ message UnsymbolizedFrames {
 
 // End of protos/perfetto/metrics/android/unsymbolized_frames.proto
 
+// Begin of protos/perfetto/metrics/android/wattson_app_startup.proto
+
+message AndroidWattsonComponentEstimate {
+  // unique id identifiying startup instance
+  optional int32 startup_id = 1;
+  // estimate in mW of the SCU interconnect
+  optional float estimate_scu_interconnect_mw = 2;
+  // estimate in mW of the little CPU cluster
+  optional float estimate_little_cpus_mw = 3;
+  // estimate in mW of the mid CPU cluster
+  optional float estimate_mid_cpus_mw = 4;
+  // estimate in mW of the big CPU cluster
+  optional float estimate_big_cpus_mw = 5;
+}
+
+message AndroidWattsonAppStartupMetric {
+  // Average estimate in mW for HW components of each startup
+  repeated AndroidWattsonComponentEstimate startups_info = 1;
+  // Number of app startups
+  optional int32 num_startups = 2;
+  // Average duration of all app startups
+  optional int64 avg_startup_dur = 3;
+  // Average estimate in mW for HW components of all startups
+  optional AndroidWattsonComponentEstimate avg_startup_info = 4;
+}
+
+// End of protos/perfetto/metrics/android/wattson_app_startup.proto
+
 // Begin of protos/perfetto/metrics/metrics.proto
 
 // Trace processor metadata
@@ -2863,7 +2891,7 @@ message TraceAnalysisStats {
 
 // Root message for all Perfetto-based metrics.
 //
-// Next id: 69
+// Next id: 70
 message TraceMetrics {
   reserved 4, 10, 13, 14, 16, 19;
 
@@ -3057,6 +3085,9 @@ message TraceMetrics {
 
   // Android Broadcasts aggregated metrics
   optional AndroidBroadcastsMetric android_broadcasts = 68;
+
+  // Android Wattson app startup metrics.
+  optional AndroidWattsonAppStartupMetric wattson_app_startup = 69;
 
   // Android
   // Demo extensions.
