@@ -13,6 +13,7 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
+INCLUDE PERFETTO MODULE android.jank;
 DROP TABLE IF EXISTS vsync_missed_callback;
 CREATE PERFETTO TABLE vsync_missed_callback AS
 SELECT CAST(STR_SPLIT(name, 'Callback#', 1) AS INTEGER) AS vsync,
