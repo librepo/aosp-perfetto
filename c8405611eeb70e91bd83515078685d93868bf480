@@ -16,6 +16,23 @@
       "message": "Sending to Chrometto folks",
       "revId": "c8405611eeb70e91bd83515078685d93868bf480",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2a6e2d9_89c8c052",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-13T15:01:29Z",
+      "side": 1,
+      "message": "I wonder if it would be a good time to move this to //base/tracing/protos/chrome_track_event.proto in Chromium to ensure that we won\u0027t have multi-repo patches when touching this stuff going forward?",
+      "revId": "c8405611eeb70e91bd83515078685d93868bf480",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
