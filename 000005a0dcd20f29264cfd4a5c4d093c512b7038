@@ -1,0 +1,154 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63aea794_4a20b15a",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-13T09:21:57Z",
+      "side": 1,
+      "message": "see my comment below, I think this requires deep comparison",
+      "range": {
+        "startLine": 853,
+        "startChar": 50,
+        "endLine": 853,
+        "endChar": 59
+      },
+      "revId": "000005a0dcd20f29264cfd4a5c4d093c512b7038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bbd425b_79f83510",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-13T09:21:57Z",
+      "side": 1,
+      "message": "can you plz add a comment that summarizes our yesterday conversation? otherwise this whole logic is not obvious. something like:\n\n- Each data source express a prefernce in terms of categories to opt-in\n- But we want to have a conservative behaviour, so we want the opt-out (that is,\n  (the lack of opt-in) to win over opt-in.",
+      "fixSuggestions": [
+        {
+          "fixId": "ac03fb97_27194e89",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+              "range": {
+                "startLine": 1066,
+                "startChar": 0,
+                "endLine": 1066,
+                "endChar": 0
+              },
+              "replacement": "  // Each data source expresses a preference in terms of categories to opt-in\n  // and categories to opt-out. We need to combine the preferences of all data\n  // sources to determine the final set of categories to opt-in and opt-out.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "000005a0dcd20f29264cfd4a5c4d093c512b7038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49fbdce4_82b45cb7",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-13T09:21:57Z",
+      "side": 1,
+      "message": "I think that checking the size is not  sufficient  and we should do a deep comparison. I think you can add a config that keeps the size equal but changes the prefer-sdk categories.\n\nExample:\n```\nConfig Before:\n  cat:    a,b,c\n  prefer: a,b\n  optout: c\n  \nNew config:\n  cat:    a,b,c,d\n  prefer: a,c,d\n  optout: b\n\nNew final state:\n  prefer: a,d\n  optout: b,c  \n```\n\nif you look at prefer, it was [a,b] before and became [a,d] after. THe size is still 2, but the content changed.",
+      "range": {
+        "startLine": 1087,
+        "startChar": 6,
+        "endLine": 1088,
+        "endChar": 56
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "28ed60ca_08a742f7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+              "range": {
+                "startLine": 1087,
+                "startChar": 0,
+                "endLine": 1089,
+                "endChar": 0
+              },
+              "replacement": "  if (combined_categories_prefer_sdk !\u003d\n      current_state_.atrace_categories_prefer_sdk) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "000005a0dcd20f29264cfd4a5c4d093c512b7038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71bd3b1b_b4d2468f",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-13T09:21:57Z",
+      "side": 1,
+      "message": "shouldn\u0027t this block happen before starting atrace? Logicall feels you should first set the propery, and then enable the categories. otherwise you end up with some races where you first hit an atrace event, and before we get to setting the property, they go on the old path in ss",
+      "range": {
+        "startLine": 1087,
+        "startChar": 0,
+        "endLine": 1093,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f7a276c4_73908378",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+              "range": {
+                "startLine": 1076,
+                "startChar": 0,
+                "endLine": 1076,
+                "endChar": 0
+              },
+              "replacement": "\n  if (combined_categories_prefer_sdk.size() !\u003d\n      current_state_.atrace_categories_prefer_sdk.size()) {\n    if (SetAtracePreferSdk(combined_categories_prefer_sdk, atrace_errors)) {\n      current_state_.atrace_categories_prefer_sdk \u003d\n          combined_categories_prefer_sdk;\n    }\n  }\n"
+            },
+            {
+              "path": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+              "range": {
+                "startLine": 1086,
+                "startChar": 0,
+                "endLine": 1094,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "000005a0dcd20f29264cfd4a5c4d093c512b7038",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
