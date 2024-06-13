@@ -18,7 +18,10 @@
 #define SRC_TRACE_PROCESSOR_PERFETTO_SQL_INTRINSICS_OPERATORS_INTERVAL_INTERSECT_OPERATOR_H_
 
 #include <sqlite3.h>
+#include <array>
+#include <cstdint>
 #include <memory>
+#include <vector>
 
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/interval_tree.h"
@@ -29,9 +32,18 @@
 namespace perfetto::trace_processor {
 
 struct IntervalIntersectOperator : sqlite::Module<IntervalIntersectOperator> {
+  static constexpr uint16_t kSchemaColumns = 16;
+  struct SchemaCol {
+    bool to_fetch = false;
+    SqlValue::Type type = SqlValue::kNull;
+    uint16_t address_in_table;
+  };
+  using ColumnsMap = std::array<SchemaCol, kSchemaColumns>;
+
   enum OperatorType { kInner = 0, kOuter = 1 };
   struct State {
     PerfettoSqlEngine* engine;
+    std::array<std::optional<uint16_t>, kSchemaColumns> argv_to_col_map{};
   };
   struct Context {
     explicit Context(PerfettoSqlEngine* _engine) : engine(_engine) {}
@@ -43,16 +55,30 @@ struct IntervalIntersectOperator : sqlite::Module<IntervalIntersectOperator> {
   };
 
   struct Cursor : sqlite::Module<IntervalIntersectOperator>::Cursor {
+    struct TreesMap {
+      using Key = uint64_t;
+      bool empty() { return data_.size() == 0; }
+      base::FlatHashMap<Key, std::unique_ptr<IntervalTree>> data_;
+    };
+
     struct InnerData {
-      std::unique_ptr<IntervalTree> tree;
-      std::vector<uint32_t> result_ids;
+      TreesMap trees;
+      ColumnsMap additional_cols;
+
+      std::vector<uint32_t> query_results;
       uint32_t index = 0;
 
-      inline uint32_t GetResultId() const { return result_ids[index]; }
-      inline void Query(uint64_t start, uint64_t end) {
-        result_ids.clear();
+      inline uint32_t GetResultId() const { return query_results[index]; }
+      inline void Query(uint64_t start,
+                        uint64_t end,
+                        const TreesMap::Key& tree_key) {
+        query_results.clear();
         index = 0;
-        tree->FindOverlaps(start, end, result_ids);
+        auto* tree_ptr = trees.data_.Find(tree_key);
+        if (!tree_ptr) {
+          PERFETTO_FATAL("Tree not found");
+        }
+        (*tree_ptr)->FindOverlaps(start, end, query_results);
       }
     };
     struct OuterData {
@@ -60,14 +86,22 @@ struct IntervalIntersectOperator : sqlite::Module<IntervalIntersectOperator> {
       uint32_t ts_col_id = 0;
       uint32_t ts_end_col_id = 0;
       uint32_t id_col_id = 0;
+      ColumnsMap additional_cols;
 
       int64_t GetTs() { return it->Get(ts_col_id).AsLong(); }
       int64_t GetId() { return it->Get(id_col_id).AsLong(); }
       int64_t GetTsEnd() { return it->Get(ts_end_col_id).AsLong(); }
+      SqlValue GetAdditionalCol(int col) {
+        return it->Get(
+            additional_cols[static_cast<size_t>(col)].address_in_table);
+      }
     };
 
     OperatorType type;
     std::string table_name;
+    std::string exposed_cols_str;
+    const Table* table = nullptr;
+    //
 
     // Only one of those can be non null.
     InnerData inner;

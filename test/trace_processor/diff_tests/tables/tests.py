@@ -42,24 +42,25 @@ class Tables(TestSuite):
         query="""
 
         CREATE PERFETTO TABLE A AS
-          WITH data(id, ts, ts_end) AS (
+          WITH data(id, ts, ts_end, c0, c1) AS (
             VALUES
-            (0, 1, 7)
+            (0, 1, 7, 10, 3)
           )
           SELECT * FROM data;
 
         CREATE PERFETTO TABLE B AS
-          WITH data(id, ts, ts_end) AS (
+          WITH data(id, ts, ts_end, c0, c2) AS (
             VALUES
-            (0, 0, 2),
-            (1, 3, 5),
-            (2, 6, 8)
+            (0, 0, 2, 10, 100),
+            (1, 3, 5, 10, 200),
+            (2, 6, 8, 20, 300)
           )
           SELECT * FROM data;
 
         SELECT a.id AS a_id, b.id AS b_id
-        FROM __intrinsic_ii_with_interval_tree('A') a
-        JOIN __intrinsic_ii_with_interval_tree('B') b
+        FROM __intrinsic_ii_with_interval_tree('A', 'c0, c1') a
+        JOIN __intrinsic_ii_with_interval_tree('B', 'c0, c2') b
+        USING (c0)
         WHERE a.ts < b.ts_end AND a.ts_end > b.ts
         """,
         out=Csv("""
@@ -108,8 +109,8 @@ class Tables(TestSuite):
           MAX(ts) AS max_ts, MAX(dur) AS max_dur
         FROM (
           SELECT a.id AS left_id, b.id AS right_id, 0 AS ts, 0 AS dur, "it" AS cat
-          FROM __intrinsic_ii_with_interval_tree('big_foo') a
-          JOIN __intrinsic_ii_with_interval_tree('small_foo') b
+          FROM __intrinsic_ii_with_interval_tree('big_foo', '') a
+          JOIN __intrinsic_ii_with_interval_tree('small_foo', '') b
           WHERE a.ts < b.ts_end AND a.ts_end > b.ts
           UNION
           SELECT left_id, right_id, ts, dur, "ii" AS cat
@@ -152,8 +153,8 @@ class Tables(TestSuite):
 
         CREATE PERFETTO TABLE res AS
         SELECT a.id AS a_id, b.id AS b_id
-        FROM __intrinsic_ii_with_interval_tree('small_foo') a
-        JOIN __intrinsic_ii_with_interval_tree('big_foo') b
+        FROM __intrinsic_ii_with_interval_tree('small_foo', '') a
+        JOIN __intrinsic_ii_with_interval_tree('big_foo', '') b
         WHERE a.ts < b.ts_end AND a.ts_end > b.ts;
 
         SELECT * FROM res
