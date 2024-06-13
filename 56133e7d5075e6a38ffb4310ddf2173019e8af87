@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d3a9663_72f5458a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-13T14:50:58Z",
+      "side": 1,
+      "message": "I think Daniele can review this, it doesn\u0027t need my input.",
+      "revId": "56133e7d5075e6a38ffb4310ddf2173019e8af87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
