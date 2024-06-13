@@ -35,6 +35,7 @@ perfetto_sql_source_set("android") {
     "garbage_collection.sql",
     "input.sql",
     "io.sql",
+    "jank.sql",
     "job_scheduler.sql",
     "monitor_contention.sql",
     "network_packets.sql",
