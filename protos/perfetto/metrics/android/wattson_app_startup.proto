@@ -1,0 +1,42 @@
+/*
+ * Copyright (C) 2024 The Android Open Source Project
+ *
+ * Licensed under the Apache License; Version 2.0 (the "License")= ;
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing; software
+ * distributed under the License is distributed on an "AS IS" BASIS;
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND; either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+
+package perfetto.protos;
+
+message AndroidWattsonTimePeriodMetric {
+  repeated AndroidWattsonEstimateInfo periods_info = 1;
+  repeated AndroidWattsonAverageRailEstimate rail_average = 2;
+}
+
+message AndroidWattsonEstimateInfo {
+  optional int32 period_id = 1;
+  optional int64 period_dur = 2;
+  repeated AndroidWattsonRailEstimate rail = 3;
+}
+
+message AndroidWattsonRailEstimate {
+  optional string name = 1;
+  optional float estimate_mw = 2;
+}
+
+message AndroidWattsonAverageRailEstimate {
+  optional string name = 1;
+  optional int32 num_periods = 2;
+  optional int64 avg_period_dur = 3;
+  optional float avg_estimate_mw = 4;
+}
