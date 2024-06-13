@@ -362,3 +362,30 @@ class AndroidMetrics(TestSuite):
         trace=DataPath('android_postboot_unlock.pftrace'),
         query=Metric("android_broadcasts"),
         out=Path('android_broadcasts.out'))
+
+  def test_wattson_app_startup_output(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_calculator_startup.pb'),
+        query=Metric("wattson_app_startup"),
+        out=Csv("""
+          wattson_app_startup {
+            num_app_startups: 1
+            total_app_startups_dur: 385136434
+            component_info {
+              name: "l3"
+              estimate_mw: 1106.6316
+            }
+            component_info {
+              name: "little_cpus"
+              estimate_mw: 613.0307
+            }
+            component_info {
+              name: "mid_cpus"
+              estimate_mw: 683.67377
+            }
+            component_info {
+              name: "big_cpus"
+              estimate_mw: 2161.3948
+            }
+          }
+        """))
