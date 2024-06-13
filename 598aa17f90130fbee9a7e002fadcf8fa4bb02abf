@@ -39,6 +39,30 @@
       },
       "revId": "598aa17f90130fbee9a7e002fadcf8fa4bb02abf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ebcc63_84d8823c",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-13T11:55:21Z",
+      "side": 1,
+      "message": "ACK, I don\u0027t want to upset the whole CL stack so I\u0027ll tweak this later",
+      "parentUuid": "0074f2c3_d1be40f7",
+      "range": {
+        "startLine": 107,
+        "startChar": 11,
+        "endLine": 107,
+        "endChar": 17
+      },
+      "revId": "598aa17f90130fbee9a7e002fadcf8fa4bb02abf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
