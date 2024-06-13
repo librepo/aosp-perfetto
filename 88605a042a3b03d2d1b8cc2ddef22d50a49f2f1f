@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35c27869_77dd5b0e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/curves/grouped.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-13T20:17:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fc19d8a_63b0a131",
+      "range": {
+        "startLine": 20,
+        "startChar": 22,
+        "endLine": 20,
+        "endChar": 49
+      },
+      "revId": "88605a042a3b03d2d1b8cc2ddef22d50a49f2f1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1e682fe_94ae6699",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-13T06:29:59Z",
       "side": 1,
       "message": "Please mention the unit.",
+      "range": {
+        "startLine": 27,
+        "startChar": 30,
+        "endLine": 27,
+        "endChar": 35
+      },
+      "revId": "88605a042a3b03d2d1b8cc2ddef22d50a49f2f1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "062d4b4f_3c1b48d4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/curves/grouped.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-13T20:17:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1e682fe_94ae6699",
       "range": {
         "startLine": 27,
         "startChar": 30,
@@ -90,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63440cae_c0f6eb78",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/curves/grouped.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-13T20:17:37Z",
+      "side": 1,
+      "message": "I like the idea and would rather use it, but I actually haven\u0027t found a way to incorporate this. Does the function actually work well with aggregate functions?\n\nThe only one that worked for me is something like this, which isn\u0027t so great and unexpectedly loses some precision:\n`time_to_s(cast_int!(SUM(dur * little_cpus) * 100)) / 100`\n\n`SUM(time_to_s(dur) * little_cpus)` returns 0, maybe because dur is too small for each slice\n`time_to_s(SUM(dur * little_cpus))` doesn\u0027t work because time_to_s expects INT",
+      "parentUuid": "84e35a09_dec718a6",
+      "range": {
+        "startLine": 55,
+        "startChar": 29,
+        "endLine": 55,
+        "endChar": 39
+      },
+      "revId": "88605a042a3b03d2d1b8cc2ddef22d50a49f2f1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "606af2b6_fcf2bb04",
         "filename": "test/trace_processor/diff_tests/stdlib/wattson/tests.py",
         "patchSetId": 6
@@ -124,6 +196,54 @@
       "writtenOn": "2024-06-13T06:29:59Z",
       "side": 1,
       "message": "Always null in the out data.",
+      "range": {
+        "startLine": 210,
+        "startChar": 27,
+        "endLine": 210,
+        "endChar": 41
+      },
+      "revId": "88605a042a3b03d2d1b8cc2ddef22d50a49f2f1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0204aed0_7ab769a0",
+        "filename": "test/trace_processor/diff_tests/stdlib/wattson/tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-13T20:17:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "606af2b6_fcf2bb04",
+      "range": {
+        "startLine": 210,
+        "startChar": 43,
+        "endLine": 210,
+        "endChar": 56
+      },
+      "revId": "88605a042a3b03d2d1b8cc2ddef22d50a49f2f1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76bb3d87_0efe1eda",
+        "filename": "test/trace_processor/diff_tests/stdlib/wattson/tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-13T20:17:37Z",
+      "side": 1,
+      "message": "Thanks for pointing this out- it helped as I did make a change for better test coverage on this particular test, but there will always be some columns with NULL data. It\u0027s expected and actually something good to check that it actually is NULL in this table.",
+      "parentUuid": "9e9500f9_0cc4fcf1",
       "range": {
         "startLine": 210,
         "startChar": 27,
