@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e8960e1_d1aea787",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-13T15:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89c555a1_05af2551",
+      "range": {
+        "startLine": 43,
+        "startChar": 51,
+        "endLine": 58,
+        "endChar": 78
+      },
+      "revId": "b884ab6584a42d5ce6eb1f2d2fafa83d335d18da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f55d8d36_1686a00f",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-13T14:58:19Z",
       "side": 1,
       "message": "base::SplitString would simplify this.",
+      "range": {
+        "startLine": 208,
+        "startChar": 23,
+        "endLine": 223,
+        "endChar": 13
+      },
+      "revId": "b884ab6584a42d5ce6eb1f2d2fafa83d335d18da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd754adb_86a915dc",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-13T15:07:00Z",
+      "side": 1,
+      "message": "It is somehow significantly faster now. Consistently. From consistent 1070 to 1050.",
+      "parentUuid": "f55d8d36_1686a00f",
       "range": {
         "startLine": 208,
         "startChar": 23,
