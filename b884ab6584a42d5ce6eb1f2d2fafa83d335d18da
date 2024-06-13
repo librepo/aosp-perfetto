@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89c555a1_05af2551",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-13T14:58:19Z",
+      "side": 1,
+      "message": "Please extract these into sqlite_utils",
+      "range": {
+        "startLine": 43,
+        "startChar": 51,
+        "endLine": 58,
+        "endChar": 78
+      },
+      "revId": "b884ab6584a42d5ce6eb1f2d2fafa83d335d18da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f55d8d36_1686a00f",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-13T14:58:19Z",
+      "side": 1,
+      "message": "base::SplitString would simplify this.",
+      "range": {
+        "startLine": 208,
+        "startChar": 23,
+        "endLine": 223,
+        "endChar": 13
+      },
+      "revId": "b884ab6584a42d5ce6eb1f2d2fafa83d335d18da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
