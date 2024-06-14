@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ec869a9_5831db61",
+        "filename": "python/perfetto/bigtrace/protos/perfetto/common/descriptor_pb2_grpc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-14T15:07:29Z",
+      "side": 1,
+      "message": "Can we delete all the unnecessary _grpc files? Everything except the orchestrator is not really necessary.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 15
+      },
+      "revId": "a69ca75f91b9b9fe7af9d5d082958569a7a9bbe1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dfb65df_895dac84",
+        "filename": "tools/gen_bigtrace_grpc_protos.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-14T15:07:29Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 19,
+        "startChar": 41,
+        "endLine": 19,
+        "endChar": 42
+      },
+      "revId": "a69ca75f91b9b9fe7af9d5d082958569a7a9bbe1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73e0957e_a33944a0",
+        "filename": "tools/gen_bigtrace_grpc_protos.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-14T15:07:29Z",
+      "side": 1,
+      "message": "Because you are already in Python, you can just call the",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 39,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "43d38a2c_1c089a33",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/gen_bigtrace_grpc_protos.py",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tools/gen_bigtrace_grpc_protos.py",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "  main()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a69ca75f91b9b9fe7af9d5d082958569a7a9bbe1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "175bd874_b472109d",
+        "filename": "tools/gen_bigtrace_grpc_protos.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-14T15:07:29Z",
+      "side": 1,
+      "message": "nit: you\u0027re missing a return 0",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 4
+      },
+      "revId": "a69ca75f91b9b9fe7af9d5d082958569a7a9bbe1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
