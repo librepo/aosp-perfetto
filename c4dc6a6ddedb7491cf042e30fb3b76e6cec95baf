@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c35060dc_fe0c9a50",
+        "filename": "python/tools/check_ratchet.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-14T15:05:59Z",
+      "side": 1,
+      "message": "Since the index.ts file itself contains the prerequisite queries where run metrics is used, this change needs to include this otherwise it fails presubmit.",
+      "parentUuid": "6fe7441b_bc184e58",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "c4dc6a6ddedb7491cf042e30fb3b76e6cec95baf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f88cc86_1f15d80d",
@@ -75,6 +99,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb1f59a1_cde30ff8",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-14T15:05:59Z",
+      "side": 1,
+      "message": "We can do it but then we would need to OR each of the different classes into this shared on as this is used in the index.ts file. Also since prefix, process, and handler and aggregation are common everywhere, JANK type is common in full trace and cujscoped jank so it will just be repetition. Only blocking calls is present in only one handler. So keeping a shared one is easier to maintain I think as most of the fields are common.",
+      "parentUuid": "7f88cc86_1f15d80d",
+      "range": {
+        "startLine": 17,
+        "startChar": 17,
+        "endLine": 17,
+        "endChar": 27
+      },
+      "revId": "c4dc6a6ddedb7491cf042e30fb3b76e6cec95baf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07e3f8cd_fc47f6f8",
@@ -98,6 +146,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80f8ff1a_577d83a6",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-14T15:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07e3f8cd_fc47f6f8",
+      "range": {
+        "startLine": 27,
+        "startChar": 17,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "c4dc6a6ddedb7491cf042e30fb3b76e6cec95baf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89b13563_32fb294f",
@@ -111,6 +183,30 @@
       "writtenOn": "2024-06-14T14:45:49Z",
       "side": 1,
       "message": "it seems this is alrady defined in the registry?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 52
+      },
+      "revId": "c4dc6a6ddedb7491cf042e30fb3b76e6cec95baf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d008d41a_d52ec880",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-14T15:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89b13563_32fb294f",
       "range": {
         "startLine": 42,
         "startChar": 0,
@@ -212,6 +308,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "517ec77c_995cbaf6",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-14T15:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2da230cf_48a9830b",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 49,
+        "endChar": 20
+      },
+      "revId": "c4dc6a6ddedb7491cf042e30fb3b76e6cec95baf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2fc6b34_e274dd80",
@@ -225,6 +345,30 @@
       "writtenOn": "2024-06-14T14:45:49Z",
       "side": 1,
       "message": "we can probably let each single handler do this query?",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 54
+      },
+      "revId": "c4dc6a6ddedb7491cf042e30fb3b76e6cec95baf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3249b02_0e7deb44",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-14T15:05:59Z",
+      "side": 1,
+      "message": "We can do that but since all the handler are anyway goin to do this query, then for multiple metric it might be unnecessarily executed multiple times. So it will just add extra load time. That\u0027s why moving here to reduce that.",
+      "parentUuid": "a2fc6b34_e274dd80",
       "range": {
         "startLine": 61,
         "startChar": 8,
@@ -292,6 +436,30 @@
           ]
         }
       ],
+      "revId": "c4dc6a6ddedb7491cf042e30fb3b76e6cec95baf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a93f18b3_cf2bf8c0",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-14T15:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a075bfaf_9e16ab79",
+      "range": {
+        "startLine": 62,
+        "startChar": 15,
+        "endLine": 62,
+        "endChar": 28
+      },
       "revId": "c4dc6a6ddedb7491cf042e30fb3b76e6cec95baf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
