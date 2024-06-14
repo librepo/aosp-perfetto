@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b3c173_b2e32774",
+        "filename": "python/perfetto/bigtrace/protos/perfetto/common/descriptor_pb2_grpc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-06-14T15:34:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ec869a9_5831db61",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 15
+      },
+      "revId": "a69ca75f91b9b9fe7af9d5d082958569a7a9bbe1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dfb65df_895dac84",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-14T15:07:29Z",
       "side": 1,
       "message": "nit: ws",
+      "range": {
+        "startLine": 19,
+        "startChar": 41,
+        "endLine": 19,
+        "endChar": 42
+      },
+      "revId": "a69ca75f91b9b9fe7af9d5d082958569a7a9bbe1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c6134dc_4ce875e5",
+        "filename": "tools/gen_bigtrace_grpc_protos.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-06-14T15:34:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dfb65df_895dac84",
       "range": {
         "startLine": 19,
         "startChar": 41,
@@ -98,6 +146,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d3a6dbb_48b33cfb",
+        "filename": "tools/gen_bigtrace_grpc_protos.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-06-14T15:34:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73e0957e_a33944a0",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 39,
+        "endChar": 0
+      },
+      "revId": "a69ca75f91b9b9fe7af9d5d082958569a7a9bbe1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "175bd874_b472109d",
@@ -111,6 +183,30 @@
       "writtenOn": "2024-06-14T15:07:29Z",
       "side": 1,
       "message": "nit: you\u0027re missing a return 0",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 4
+      },
+      "revId": "a69ca75f91b9b9fe7af9d5d082958569a7a9bbe1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bbc52d3_000857f2",
+        "filename": "tools/gen_bigtrace_grpc_protos.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-06-14T15:34:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "175bd874_b472109d",
       "range": {
         "startLine": 50,
         "startChar": 2,
