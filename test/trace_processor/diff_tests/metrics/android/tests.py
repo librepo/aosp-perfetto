@@ -391,3 +391,32 @@ class AndroidMetrics(TestSuite):
             }
           }
         """))
+
+  def test_wattson_jank_cuj(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_sysui_one_handed_mode.pb'),
+        query=Metric("wattson_jank_cuj"),
+        out=Csv("""
+          wattson_jank_cuj {
+            component_info {
+              name: "l3"
+              estimate: 0.000000
+            }
+            component_info {
+              name: "little_cpus"
+              estimate: 299.179993
+            }
+            component_info {
+              name: "mid_cpus"
+              estimate: 139.899994
+            }
+            component_info {
+              name: "big_cpus"
+              estimate: 75.080002
+            }
+            component_info {
+              name: "total"
+              estimate: 514.159973
+            }
+          }
+        """))

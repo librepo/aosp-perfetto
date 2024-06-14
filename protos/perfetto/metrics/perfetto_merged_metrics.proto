@@ -2827,6 +2827,14 @@ message AndroidWattsonAppStartupMetric {
 
 // End of protos/perfetto/metrics/android/wattson_app_startup.proto
 
+// Begin of protos/perfetto/metrics/android/wattson_jank_cuj.proto
+
+message AndroidWattsonJankCujMetric {
+  repeated AndroidWattsonComponentEstimate component_info = 1;
+}
+
+// End of protos/perfetto/metrics/android/wattson_jank_cuj.proto
+
 // Begin of protos/perfetto/metrics/metrics.proto
 
 // Trace processor metadata
@@ -2874,7 +2882,7 @@ message TraceAnalysisStats {
 
 // Root message for all Perfetto-based metrics.
 //
-// Next id: 70
+// Next id: 71
 message TraceMetrics {
   reserved 4, 10, 13, 14, 16, 19;
 
@@ -3071,6 +3079,9 @@ message TraceMetrics {
 
   // Android Wattson app startup metrics.
   optional AndroidWattsonAppStartupMetric wattson_app_startup = 69;
+
+  // Android Wattson jank CUJ.
+  optional AndroidWattsonJankCujMetric wattson_jank_cuj = 70;
 
   // Android
   // Demo extensions.
