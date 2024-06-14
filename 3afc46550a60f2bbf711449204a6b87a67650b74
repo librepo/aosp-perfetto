@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6806806a_6e57f91d",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-14T09:27:57Z",
+      "side": 1,
+      "message": "Why do you only fetch the first app startup? This seems very brittle.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 40
+      },
+      "revId": "3afc46550a60f2bbf711449204a6b87a67650b74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc30b4ef_026eea39",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-14T09:27:57Z",
+      "side": 1,
+      "message": "Maybe it would make sense to expose this in standard library? Do you think it would be a common usecase to know the wattson_estimate_in_window? You can use _interval_intersect_single for it in place of span join.",
+      "range": {
+        "startLine": 28,
+        "startChar": 21,
+        "endLine": 28,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5f4f68ff_7306bf15",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "  FROM wattson_estimate_per_period(_app_startup_window)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3afc46550a60f2bbf711449204a6b87a67650b74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "382b60e5_50f3ee18",
+        "filename": "test/trace_processor/diff_tests/metrics/android/tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-14T09:27:57Z",
+      "side": 1,
+      "message": "Please add another tests where this will not be 0",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 374,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "62061d3f_0e98efcd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/metrics/android/tests.py",
+              "range": {
+                "startLine": 371,
+                "startChar": 0,
+                "endLine": 371,
+                "endChar": 0
+              },
+              "replacement": "          wattson_app_startup {\n            component_info {\n              name: \"little_cpus\"\n              estimate: 146.220001\n            }\n            component_info {\n              name: \"mid_cpus\"\n              estimate: 166.020004\n            }\n            component_info {\n              name: \"big_cpus\"\n              estimate: 490.320007\n            }\n            component_info {\n              name: \"total\"\n              estimate: 802.559998\n            }\n          }\n        \"\"\"))\n\n  def test_wattson_app_startup_output_with_l3(self):\n    return DiffTestBlueprint(\n        trace\u003dDataPath(\u0027android_calculator_startup.pb\u0027),\n        query\u003dMetric(\"wattson_app_startup\"),\n        out\u003dCsv(\"\"\"\n"
+            },
+            {
+              "path": "test/trace_processor/diff_tests/metrics/android/tests.py",
+              "range": {
+                "startLine": 374,
+                "startChar": 0,
+                "endLine": 375,
+                "endChar": 0
+              },
+              "replacement": "              estimate: 100.000000\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3afc46550a60f2bbf711449204a6b87a67650b74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
