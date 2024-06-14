@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79a6c56c_7c12520c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-14T14:50:54Z",
+      "side": 1,
+      "message": "This is very similar to the self interval intersect that we will be implementing soon in C++. Can you please make this an internal macro so that it doesn\u0027t spread too much and doesn\u0027t become the API?",
+      "range": {
+        "startLine": 102,
+        "startChar": 22,
+        "endLine": 102,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "845a2f1a_6ac3bf6b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO MACRO _intervals_flatten(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "59f2f9536106b71ad58052afa3448524f2d154e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acfb5090_62aa80c1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-14T14:50:54Z",
+      "side": 1,
+      "message": "_roots_without_children?",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 18
+      },
+      "revId": "59f2f9536106b71ad58052afa3448524f2d154e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d23a3b49_d19044d8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-14T14:50:54Z",
+      "side": 1,
+      "message": "_children_with_root_ts_and_dur?",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 11
+      },
+      "revId": "59f2f9536106b71ad58052afa3448524f2d154e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3404b1ff_bff4990d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/slices/flat_slices.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-14T14:50:54Z",
+      "side": 1,
+      "message": "please don\u0027t expose this and below tables.",
+      "range": {
+        "startLine": 18,
+        "startChar": 22,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ec840956_abfb2856",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/slices/flat_slices.sql",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO TABLE roots AS\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/slices/flat_slices.sql",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO TABLE children AS\n"
+            }
+          ]
+        }
+      ],
+      "revId": "59f2f9536106b71ad58052afa3448524f2d154e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
