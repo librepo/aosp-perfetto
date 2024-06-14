@@ -160,6 +160,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "377b8dc5_0d7dbc4f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/curves/grouped.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-14T09:23:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "63440cae_c0f6eb78",
+      "range": {
+        "startLine": 55,
+        "startChar": 29,
+        "endLine": 55,
+        "endChar": 39
+      },
+      "revId": "88605a042a3b03d2d1b8cc2ddef22d50a49f2f1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "606af2b6_fcf2bb04",
@@ -244,6 +268,30 @@
       "side": 1,
       "message": "Thanks for pointing this out- it helped as I did make a change for better test coverage on this particular test, but there will always be some columns with NULL data. It\u0027s expected and actually something good to check that it actually is NULL in this table.",
       "parentUuid": "9e9500f9_0cc4fcf1",
+      "range": {
+        "startLine": 210,
+        "startChar": 27,
+        "endLine": 210,
+        "endChar": 41
+      },
+      "revId": "88605a042a3b03d2d1b8cc2ddef22d50a49f2f1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1643fdc_c3e96602",
+        "filename": "test/trace_processor/diff_tests/stdlib/wattson/tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-14T09:23:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "76bb3d87_0efe1eda",
       "range": {
         "startLine": 210,
         "startChar": 27,
