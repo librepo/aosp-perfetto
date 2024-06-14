@@ -82,5 +82,6 @@ perfetto_proto_library("@TYPE@") {
     "trace_quality.proto",
     "unsymbolized_frames.proto",
     "wattson_app_startup.proto",
+    "wattson_jank_cuj.proto",
   ]
 }
