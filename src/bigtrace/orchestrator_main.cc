@@ -65,7 +65,7 @@ class OrchestratorImpl final : public protos::BigtraceOrchestrator::Service {
 
 base::Status OrchestratorMain(int argc, char** argv) {
   CommandLineOptions options = ParseCommandLineOptions(argc, argv);
-
+  
   std::string server_address("localhost:5051");
   std::string worker_address = !options.worker_address.empty()
                                    ? options.worker_address
