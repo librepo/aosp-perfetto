@@ -313,6 +313,11 @@ PerfettoSqlEngine::ExecuteUntilLastStatement(SqlSource sql_source) {
       auto sql = macro->sql;
       RETURN_IF_ERROR(ExecuteCreateMacro(*macro));
       source = RewriteToDummySql(sql);
+    } else if (auto* index = std::get_if<PerfettoSqlParser::CreateIndex>(
+                   &parser.statement())) {
+      // TODO(mayzner): Enable.
+      return base::ErrStatus("CREATE PERFETTO INDEX not implemented");
+      // source = RewriteToDummySql(parser.statement_sql());
     } else {
       // If none of the above matched, this must just be an SQL statement
       // directly executable by SQLite.
