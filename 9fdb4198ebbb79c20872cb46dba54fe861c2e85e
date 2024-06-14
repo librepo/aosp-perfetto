@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc3e7fa3_2b074ecd",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1887,
+      "author": {
+        "id": 1317226
+      },
+      "writtenOn": "2024-06-14T09:13:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb02709c_516ee6f4",
+      "range": {
+        "startLine": 1887,
+        "startChar": 0,
+        "endLine": 1887,
+        "endChar": 64
+      },
+      "revId": "9fdb4198ebbb79c20872cb46dba54fe861c2e85e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c0fcbab_aa40e4f3",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-13T10:25:20Z",
       "side": 1,
       "message": "Please add a new group for these tracks.",
+      "range": {
+        "startLine": 1889,
+        "startChar": 27,
+        "endLine": 1889,
+        "endChar": 33
+      },
+      "revId": "9fdb4198ebbb79c20872cb46dba54fe861c2e85e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "221626b9_061b1204",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1889,
+      "author": {
+        "id": 1317226
+      },
+      "writtenOn": "2024-06-14T09:13:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c0fcbab_aa40e4f3",
       "range": {
         "startLine": 1889,
         "startChar": 27,
