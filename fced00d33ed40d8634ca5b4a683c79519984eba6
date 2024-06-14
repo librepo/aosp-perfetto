@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5910ba91_60ff2a98",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-14T12:27:13Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be better to keep this and move to TODO into the engine?",
+      "range": {
+        "startLine": 218,
+        "startChar": 62,
+        "endLine": 221,
+        "endChar": 78
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b2710ea6_282c0287",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser.cc",
+              "range": {
+                "startLine": 218,
+                "startChar": 0,
+                "endLine": 222,
+                "endChar": 0
+              },
+              "replacement": "          return ParseCreatePerfettoIndex(replace, *first_non_space_token);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fced00d33ed40d8634ca5b4a683c79519984eba6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
