@@ -1,0 +1,299 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fe7441b_bc184e58",
+        "filename": "python/tools/check_ratchet.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-14T14:45:49Z",
+      "side": 1,
+      "message": "let\u0027s leave this for antother cl and keep this only for the skeleton of the plugin + interface definition",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "c4dc6a6ddedb7491cf042e30fb3b76e6cec95baf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f88cc86_1f15d80d",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-14T14:45:49Z",
+      "side": 1,
+      "message": "would it make sense to make each single handler define its own class instead? or is there a reason to have a single shared one?",
+      "range": {
+        "startLine": 17,
+        "startChar": 17,
+        "endLine": 17,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f8849ec0_3b6d018b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "  match(metricKey: string): {matched: boolean; metricData?: any};\n  addDebugTrack(metricData: any, ctx: PluginContextTrace): void;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c4dc6a6ddedb7491cf042e30fb3b76e6cec95baf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07e3f8cd_fc47f6f8",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-14T14:45:49Z",
+      "side": 1,
+      "message": "we should use singular form here",
+      "range": {
+        "startLine": 27,
+        "startChar": 17,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "c4dc6a6ddedb7491cf042e30fb3b76e6cec95baf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b13563_32fb294f",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-14T14:45:49Z",
+      "side": 1,
+      "message": "it seems this is alrady defined in the registry?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 52
+      },
+      "revId": "c4dc6a6ddedb7491cf042e30fb3b76e6cec95baf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2da230cf_48a9830b",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-14T14:45:49Z",
+      "side": 1,
+      "message": "usually uppercase variables are used to define constants",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 49,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "429fe546_8f13a152",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "  private metrics: string[] \u003d [];\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "        this.metrics \u003d capturedString.split(\u0027--\u0027);\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "        this.metrics \u003d [capturedString];\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "          this.call_handlers(this.metrics, ctx);\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "      if (this.metrics.length !\u003d\u003d 0) {\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "          this.call_handlers(this.metrics, ctx);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c4dc6a6ddedb7491cf042e30fb3b76e6cec95baf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2fc6b34_e274dd80",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-14T14:45:49Z",
+      "side": 1,
+      "message": "we can probably let each single handler do this query?",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 54
+      },
+      "revId": "c4dc6a6ddedb7491cf042e30fb3b76e6cec95baf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a075bfaf_9e16ab79",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-14T14:45:49Z",
+      "side": 1,
+      "message": "nit: let\u0027s keep consistency with method names in this file",
+      "range": {
+        "startLine": 62,
+        "startChar": 15,
+        "endLine": 62,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bd42d729_154bc578",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "          this.callHandlers(this.METRICS, ctx);\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "          this.callHandlers(this.METRICS, ctx);\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "  private callHandlers(MetricsList: string[], ctx: PluginContextTrace) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c4dc6a6ddedb7491cf042e30fb3b76e6cec95baf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
