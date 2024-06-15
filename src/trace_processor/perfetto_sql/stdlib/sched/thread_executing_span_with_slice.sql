@@ -17,14 +17,39 @@
 INCLUDE PERFETTO MODULE slices.flat_slices;
 INCLUDE PERFETTO MODULE sched.thread_executing_span;
 
-CREATE PERFETTO TABLE _critical_path_all AS
-SELECT * FROM  _thread_executing_span_critical_path_all();
+CREATE PERFETTO TABLE _critical_path_userspace
+AS
+SELECT *
+FROM
+  _userspace_critical_path
+    !((SELECT id FROM _wakeup_graph WHERE NOT is_kernel),
+      _critical_path_bounds
+        !((SELECT id FROM _wakeup_graph)));
+
+CREATE PERFETTO TABLE _critical_path_kernel
+AS
+SELECT *
+FROM
+  _kernel_critical_path
+    !(_critical_path_userspace,
+      _critical_path_bounds
+        !((SELECT id FROM _wakeup_graph)));
+
+CREATE PERFETTO TABLE _critical_path_all
+AS
+SELECT * FROM _merged_critical_path!(_critical_path_userspace, _critical_path_kernel);
+
+CREATE PERFETTO TABLE _critical_path_all_table
+AS
+SELECT _auto_id AS id, ts, ts + dur AS ts_end, utid AS c0 FROM _critical_path_all;
 
 -- Limited thread_state view that will later be span joined with the |_thread_executing_span_graph|.
 CREATE PERFETTO VIEW _span_thread_state_view
-AS SELECT id AS thread_state_id, ts, dur, utid, state, blocked_function as function, io_wait, cpu FROM thread_state;
+AS
+SELECT id AS thread_state_id, ts, dur, utid, state, blocked_function AS function, io_wait, cpu
+FROM thread_state;
 
--- Limited slice_view that will later be span joined with the |_thread_executing_span_graph|.
+-- Limited slice_view that will later be span joined with the critical path.
 CREATE PERFETTO VIEW _span_slice_view
 AS
 SELECT
@@ -36,50 +61,44 @@ SELECT
   utid
 FROM _slice_flattened;
 
-CREATE VIRTUAL TABLE _span_thread_state_slice_view
+-- thread state span joined with slice.
+CREATE VIRTUAL TABLE _span_thread_state_slice_sp
 USING
   SPAN_LEFT_JOIN(
     _span_thread_state_view PARTITIONED utid,
     _span_slice_view PARTITIONED utid);
 
--- |_thread_executing_span_graph| span joined with thread_state information.
-CREATE VIRTUAL TABLE _span_critical_path_thread_state_slice_sp
-USING
-  SPAN_JOIN(
-    _critical_path_all PARTITIONED utid,
-    _span_thread_state_slice_view PARTITIONED utid);
+CREATE PERFETTO TABLE _span_thread_state_slice
+AS
+SELECT * FROM _span_thread_state_slice_sp WHERE dur > 0;
 
--- |_thread_executing_span_graph| + thread_state view joined with critical_path information.
-CREATE PERFETTO TABLE _critical_path_thread_state_slice AS
-WITH span_starts AS (
-    SELECT
-      span.id,
-      span.utid,
-      span.critical_path_id,
-      span.critical_path_blocked_dur,
-      span.critical_path_blocked_state,
-      span.critical_path_blocked_function,
-      span.critical_path_utid,
-      thread_state_id,
-      MAX(thread_state.ts, span.ts) AS ts,
-      span.ts + span.dur AS span_end_ts,
-      thread_state.ts + thread_state.dur AS thread_state_end_ts,
-      thread_state.state,
-      thread_state.function,
-      thread_state.cpu,
-      thread_state.io_wait,
-      thread_state.slice_id,
-      thread_state.slice_name,
-      thread_state.slice_depth
-    FROM _critical_path_all span
-    JOIN _span_critical_path_thread_state_slice_sp thread_state USING(id)
-  )
+CREATE PERFETTO TABLE _span_thread_state_slice_table
+AS
+SELECT _auto_id AS id, ts, ts + dur AS ts_end, utid AS c0
+FROM _span_thread_state_slice
+WHERE dur > 0;
+
+CREATE PERFETTO TABLE _critical_path_thread_state_slice_raw
+AS
 SELECT
-  id,
+  cr.ts AS cr_ts,
+  cr.ts_end AS cr_ts_end,
+  th.ts AS th_ts,
+  th.ts_end AS th_ts_end,
+  cr.id AS cr_id,
+  th.id AS th_id
+FROM __intrinsic_ii_with_interval_tree('_critical_path_all_table', 'c0') cr
+JOIN __intrinsic_ii_with_interval_tree('_span_thread_state_slice_table', 'c0') th
+  USING (c0)
+WHERE cr.ts < th.ts_end AND cr.ts_end > th.ts;
+
+CREATE PERFETTO TABLE _critical_path_thread_state_slice
+AS
+SELECT
+  max(cr.ts, th.ts) as ts,
+  min(cr.ts + cr.dur, th.ts + th.dur) - max(cr.ts, th.ts) as dur,
+  cr.utid,
   thread_state_id,
-  ts,
-  MIN(span_end_ts, thread_state_end_ts) - ts AS dur,
-  utid,
   state,
   function,
   cpu,
@@ -87,13 +106,15 @@ SELECT
   slice_id,
   slice_name,
   slice_depth,
-  critical_path_id,
   critical_path_blocked_dur,
   critical_path_blocked_state,
   critical_path_blocked_function,
   critical_path_utid
-FROM span_starts
-WHERE MIN(span_end_ts, thread_state_end_ts) - ts > 0;
+FROM _critical_path_thread_state_slice_raw raw
+JOIN _critical_path_all cr
+  ON cr._auto_id = raw.cr_id
+JOIN _span_thread_state_slice th
+  ON th._auto_id = raw.th_id;
 
 -- Flattened slices span joined with their thread_states. This contains the 'self' information
 -- without 'critical_path' (blocking) information.
