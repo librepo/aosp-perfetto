@@ -96,22 +96,28 @@ FROM filtered
 -- each resulting interval is the leaf in the hierarchy at any given time. The result also
 -- denotes the 'self-time' of each interval.
 --
--- Each interval is a (root_id, id, parent_id, ts, dur) and the overlap is also represented as a
--- (root_id, id, parent_id, ts, dur).
+-- Each interval is a (root_id, id, parent_id, ts, dur, <value_colum>) and the overlap is also
+-- represented as a (root_id, id, parent_id, ts, dur, <value_column>).
 -- Note that, children intervals must not be longer than any ancestor interval.
 CREATE PERFETTO MACRO _intervals_flatten(
-  -- Table or subquery containing all the root intervals: (id, ts, dur). Note that parent_id
-  -- is not necessary in this table as it will be NULL anyways.
+  -- Table or subquery containing all the root intervals: (id, ts, dur, <value_colum>).
+  -- Note that parent_id is not necessary in this table as it will be NULL anyways.
   roots_table TableOrSubquery,
-  -- Table or subquery containing all the child intervals. (root_id, id, parent_id, ts, dur)
-  children_table TableOrSubquery)
+  -- Table or subquery containing all the child intervals:
+  -- (root_id, id, parent_id, ts, dur, <value_colum>)
+  children_table TableOrSubquery,
+  -- Value column to return from the |roots_table| and |children_table|. Useful for preserving
+  -- information about the original interval segments across the computation.
+  value_column Expr)
+-- The returned table has the schema (root_id UINT32, id UINT32, parent_id UINT32, ts INT64,
+-- dur INT64, <value_column>).
 RETURNS TableOrSubquery
-  AS (
-    -- Algorithm: Sort all the start and end timestamps of the children within a root.
-    -- The interval duration between one timestamp and the next is one result.
-    -- If the timestamp is a start, the id is the id of the interval, if it's an end,
-    -- it's the parent_id.
-    -- Special case the edges of the roots and roots without children.
+AS (
+  -- Algorithm: Sort all the start and end timestamps of the children within a root.
+  -- The interval duration between one timestamp and the next is one result.
+  -- If the timestamp is a start, the id is the id of the interval, if it's an end,
+  -- it's the parent_id.
+  -- Special case the edges of the roots and roots without children.
   WITH
     _roots AS (
       SELECT * FROM ($roots_table) WHERE dur > 0
@@ -129,41 +135,59 @@ RETURNS TableOrSubquery
         _roots.id AS root_id,
         _roots.ts AS root_ts,
         _roots.dur AS root_dur,
+        _roots.$value_column AS root_value_column,
+        _children.$value_column,
         _children.id,
         _children.parent_id,
         _children.ts,
-        _children.dur
+        _children.dur,
+        -- If a start and end overlap, the start has priority, in keeping with the goal of the algorithm
+        1 AS priority
       FROM _children
-      JOIN _roots ON _roots.id = root_id
+      JOIN _roots
+        ON _roots.id = root_id
+      ORDER BY _children.id
     ),
     _ends AS (
       SELECT
         child.root_id,
         child.root_ts,
         child.root_dur,
+        child.root_value_column,
+        IFNULL(parent.$value_column, child.root_value_column) AS $value_column,
         IFNULL(parent.id, child.root_id) AS id,
-        parent.parent_id,
-        child.ts + child.dur AS ts
+        parent.parent_id AS parent_id,
+        child.ts + child.dur AS ts,
+        0 AS priority
       FROM _children_with_root_ts_and_dur child
       LEFT JOIN _children_with_root_ts_and_dur parent
         ON child.parent_id = parent.id
     ),
     _events AS (
-      SELECT root_id, root_ts, root_dur, id, parent_id, ts FROM _children_with_root_ts_and_dur
+      SELECT root_id, root_ts, root_dur, root_value_column, id, parent_id, $value_column, ts, priority
+      FROM _children_with_root_ts_and_dur
       UNION ALL
-      SELECT root_id, root_ts, root_dur, id, parent_id, ts FROM _ends
+      SELECT root_id, root_ts, root_dur, root_value_column, id, parent_id, $value_column, ts, priority FROM _ends
+    ),
+    _events_deduped AS (
+      SELECT root_id, root_ts, root_dur, root_value_column, id, parent_id, $value_column, ts
+      FROM _events
+      GROUP BY root_id, ts
+      HAVING priority = MAX(priority)
     ),
     _intervals AS (
       SELECT
         root_id,
         root_ts,
         root_dur,
+        root_value_column,
         id,
         parent_id,
+        $value_column,
         ts,
         LEAD(ts)
           OVER (PARTITION BY root_id ORDER BY ts) - ts AS dur
-      FROM _events
+      FROM _events_deduped
     ),
     _only_middle AS (
       SELECT * FROM _intervals WHERE dur > 0
@@ -171,33 +195,38 @@ RETURNS TableOrSubquery
     _only_start AS (
       SELECT
         root_id,
-        parent_id AS id,
+        root_id AS id,
         NULL AS parent_id,
+        root_value_column AS $value_column,
         root_ts AS ts,
         MIN(ts) - root_ts AS dur
       FROM _only_middle
       GROUP BY root_id
+      HAVING dur > 0
     ),
     _only_end AS (
       SELECT
         root_id,
-        parent_id AS id,
+        root_id AS id,
         NULL AS parent_id,
+        root_value_column AS $value_column,
         MAX(ts + dur) AS ts,
         root_ts + root_dur - MAX(ts + dur) AS dur
       FROM _only_middle
       GROUP BY root_id
+      HAVING dur > 0
     ),
     _only_singleton AS (
-      SELECT id AS root_id, id, NULL AS parent_id, ts, dur
+      SELECT id AS root_id, id, NULL AS parent_id, $value_column, ts, dur
       FROM _roots
       JOIN _roots_without_children USING (id)
+      WHERE dur > 0
     )
-  SELECT root_id, id, parent_id, ts, dur FROM _only_middle
+  SELECT root_id, id, parent_id, $value_column, ts, dur FROM _only_middle
   UNION ALL
-  SELECT root_id, id, parent_id, ts, dur FROM _only_start
+  SELECT root_id, id, parent_id, $value_column, ts, dur FROM _only_start
   UNION ALL
-  SELECT root_id, id, parent_id, ts, dur FROM _only_end
+  SELECT root_id, id, parent_id, $value_column, ts, dur FROM _only_end
   UNION ALL
-  SELECT root_id, id, parent_id, ts, dur FROM _only_singleton
+  SELECT root_id, id, parent_id, $value_column, ts, dur FROM _only_singleton
 );

@@ -66,14 +66,14 @@ WITH
     WHERE slice.parent_id IS NOT NULL
   ),
   flat_slices AS (
-    SELECT id, ts, dur FROM _intervals_flatten !(root_slices, child_slices)
+    SELECT id, ts, dur, name FROM _intervals_flatten !(root_slices, child_slices, name)
   )
 SELECT
   id AS slice_id,
   flat_slices.ts,
   flat_slices.dur,
   depth,
-  name,
+  flat_slices.name,
   track_id,
   utid,
   tid,
