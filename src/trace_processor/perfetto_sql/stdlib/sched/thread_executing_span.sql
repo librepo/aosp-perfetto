@@ -15,6 +15,7 @@
 --
 
 INCLUDE PERFETTO MODULE graphs.search;
+INCLUDE PERFETTO MODULE intervals.overlap;
 
 -- A 'thread_executing_span' is thread_state span starting with a runnable slice
 -- until the next runnable slice that's woken up by a process (as opposed
@@ -46,7 +47,7 @@ SELECT
 FROM thread_state
 WHERE
   thread_state.dur != -1
-  AND thread_state.waker_utid IS NOT NULL
+  AND thread_state.waker_id IS NOT NULL
   AND (thread_state.irq_context = 0 OR thread_state.irq_context IS NULL);
 
 -- Similar to |_runnable_state| but finds the first runnable state at thread.
@@ -174,9 +175,7 @@ WITH
       ON s.utid = r.utid
   )
 SELECT
-  all_wakeups.*,
-  LAG(id) OVER (PARTITION BY utid ORDER BY ts) AS prev_id,
-  IFNULL(LEAD(prev_end_ts) OVER (PARTITION BY utid ORDER BY ts), thread_end.end_ts) AS end_ts
+  all_wakeups.*, thread_end.end_ts AS thread_end_ts
 FROM all_wakeups
 LEFT JOIN _thread_end_ts thread_end
   USING (utid);
@@ -212,147 +211,119 @@ SELECT id, waker_id FROM y WHERE state = 'Running' ORDER BY waker_id;
 CREATE PERFETTO TABLE _wakeup_graph
 AS
 SELECT
+  utid,
+  state,
+  blocked_function,
+  _wakeup.id,
   _wakeup_map.id AS waker_id,
-  prev_id,
-  prev_end_ts,
-  _wakeup.id AS id,
-  _wakeup.ts AS ts,
-  _wakeup.end_ts,
-  IIF(_wakeup.state IS NULL OR _wakeup.state = 'S', 0, 1) AS is_kernel,
-  _wakeup.utid,
-  _wakeup.state,
-  _wakeup.blocked_function
+  LAG(_wakeup.id) OVER (PARTITION BY utid ORDER BY ts) AS prev_id,
+  LEAD(_wakeup.id) OVER (PARTITION BY utid ORDER BY ts) AS next_id,
+  _wakeup.ts,
+  ts - prev_end_ts AS idle_dur,
+  prev_end_ts AS idle_ts,
+  IFNULL(LEAD(prev_end_ts) OVER (PARTITION BY utid ORDER BY ts), thread_end_ts) AS next_idle_ts,
+  IIF(state IS NULL OR state = 'S', 0, 1) AS is_prev_active,
+  LEAD(IIF(state IS NULL OR state = 'S', 0, 1)) OVER (PARTITION BY utid ORDER BY ts) AS is_next_active
 FROM _wakeup
 JOIN _wakeup_map USING(waker_id)
-ORDER BY id;
-
--- The inverse of thread_executing_spans. All the sleeping periods between thread_executing_spans.
-CREATE PERFETTO TABLE _sleep
-AS
-WITH
-  x AS (
-    SELECT
-      id,
-      ts,
-      prev_end_ts,
-      utid,
-      state,
-      blocked_function
-    FROM _wakeup_graph
-  )
-SELECT
-  ts - prev_end_ts AS dur,
-  prev_end_ts AS ts,
-  id AS root_node_id,
-  utid AS critical_path_utid,
-  id AS critical_path_id,
-  ts - prev_end_ts AS critical_path_blocked_dur,
-  state AS critical_path_blocked_state,
-  blocked_function AS critical_path_blocked_function
-FROM x
-WHERE ts IS NOT NULL;
+ORDER BY _wakeup.id;
 
 -- Given a set of critical paths identified by their |root_node_ids|, flattens
 -- the critical path tasks such that there are no overlapping intervals. The end of a
 -- task in the critical path is the start of the following task in the critical path.
-CREATE PERFETTO MACRO _flatten_critical_path_tasks(_critical_path_table TableOrSubquery)
+CREATE PERFETTO MACRO _flatten_critical_path_tasks(_critical_path_table TableOrSubquery,
+                                                   _node_table TableOrSubquery)
 RETURNS TableOrSubquery
 AS (
   WITH
     x AS (
       SELECT
-        LEAD(ts) OVER (PARTITION BY root_node_id ORDER BY node_id) AS ts,
+        LEAD(ts) OVER (PARTITION BY root_node_id ORDER BY node_id) AS next_ts,
         node_id,
-        ts AS node_ts,
-        root_node_id,
-        utid AS node_utid,
-        _wakeup_graph.prev_end_ts
+        ts,
+        root_node_id
       FROM $_critical_path_table
-      JOIN _wakeup_graph
-        ON node_id = id
+      JOIN $_node_table ON node_id = id
     )
-  SELECT node_ts AS ts, root_node_id, node_id, ts - node_ts AS dur, node_utid, prev_end_ts FROM x
+  SELECT ts, root_node_id, node_id, next_ts - ts AS dur FROM x
 );
 
 -- Converts a table with <ts, dur, utid> columns to a unique set of wakeup roots <id> that
 -- completely cover the time intervals.
-CREATE PERFETTO MACRO _intervals_to_roots(source_table TableOrSubQuery)
+CREATE PERFETTO MACRO _intervals_to_roots(source_table TableOrSubQuery, node_table TableOrSubQuery)
 RETURNS TableOrSubQuery
 AS (
-  WITH source AS (
-    SELECT * FROM $source_table
-  ), thread_bounds AS (
-    SELECT utid, MIN(ts) AS min_start, MAX(ts) AS max_start FROM _wakeup_graph GROUP BY utid
-  ), start AS (
-    SELECT
-      _wakeup_graph.utid, max(_wakeup_graph.id) AS start_id, source.ts, source.dur
-      FROM _wakeup_graph
+  WITH _interval_to_root_nodes AS (
+      SELECT * FROM $node_table
+    ),
+    source AS (
+      SELECT * FROM $source_table
+    ),
+    thread_bounds AS (
+      SELECT utid, MIN(ts) AS min_start, MAX(ts) AS max_start FROM _interval_to_root_nodes GROUP BY utid
+    ),
+    start AS (
+      SELECT
+        _interval_to_root_nodes.utid, max(_interval_to_root_nodes.id) AS start_id, source.ts, source.dur
+      FROM _interval_to_root_nodes
       JOIN thread_bounds
         USING (utid)
       JOIN source
-        ON source.utid = _wakeup_graph.utid AND MAX(source.ts, min_start) >= _wakeup_graph.ts
-     GROUP BY source.ts, source.utid
-  ), end AS (
-    SELECT
-      _wakeup_graph.utid, min(_wakeup_graph.id) AS end_id, source.ts, source.dur
-      FROM _wakeup_graph
-      JOIN thread_bounds
+        ON source.utid = _interval_to_root_nodes.utid AND MAX(source.ts, min_start) >= _interval_to_root_nodes.ts
+      GROUP BY source.ts, source.utid
+    ),
+      END AS (
+        SELECT
+          _interval_to_root_nodes.utid, min(_interval_to_root_nodes.id) AS end_id, source.ts, source.dur
+        FROM _interval_to_root_nodes
+        JOIN thread_bounds
           USING (utid)
-      JOIN source ON source.utid = _wakeup_graph.utid
-          AND MIN((source.ts + source.dur), max_start) <= _wakeup_graph.ts
-     GROUP BY source.ts, source.utid
-  ), bound AS (
-    SELECT start.utid, start.ts, start.dur, start_id, end_id
+        JOIN source
+          ON
+            source.utid = _interval_to_root_nodes.utid
+            AND MIN((source.ts + source.dur), max_start) <= _interval_to_root_nodes.ts
+        GROUP BY source.ts, source.utid
+      ),
+    bound AS (
+      SELECT start.utid, start.ts, start.dur, start_id, end_id
       FROM start
-      JOIN end ON start.ts = end.ts AND start.dur = end.dur AND start.utid = end.utid
-  )
-  SELECT DISTINCT _wakeup_graph.id FROM bound
-  JOIN _wakeup_graph ON _wakeup_graph.id BETWEEN start_id AND end_id
+      JOIN END
+        ON start.ts = end.ts AND start.dur = end.dur AND start.utid = end.utid
+    )
+  SELECT DISTINCT _interval_to_root_nodes.id
+  FROM bound
+  JOIN _interval_to_root_nodes
+    ON _interval_to_root_nodes.id BETWEEN start_id AND end_id AND _interval_to_root_nodes.utid = bound.utid
 );
 
 -- Flattens overlapping tasks within a critical path and flattens overlapping critical paths.
-CREATE PERFETTO MACRO _flatten_critical_paths(critical_path_table TableOrSubquery, sleeping_table TableOrSubquery)
+CREATE PERFETTO MACRO _flatten_critical_paths(critical_path_table TableOrSubquery, node_table TableOrSubquery)
 RETURNS TableOrSubquery
 AS (
   WITH
     span_starts AS (
       SELECT
-        cr.node_utid AS utid,
-        MAX(cr.ts, sleep.ts) AS ts,
-        sleep.ts + sleep.dur AS sleep_end_ts,
+        MAX(cr.ts, idle_ts) AS ts,
+        idle_ts + idle_dur AS idle_end_ts,
         cr.ts + cr.dur AS cr_end_ts,
         cr.node_id AS id,
-        cr.root_node_id AS root_id,
-        cr.prev_end_ts AS prev_end_ts,
-        critical_path_utid,
-        critical_path_id,
-        critical_path_blocked_dur,
-        critical_path_blocked_state,
-        critical_path_blocked_function
+        cr.root_node_id AS root_id
       FROM
-        _flatten_critical_path_tasks!($critical_path_table) cr
-      JOIN $sleeping_table sleep
-        USING (root_node_id)
+        _flatten_critical_path_tasks!($critical_path_table, $node_table) cr
+      JOIN $node_table idle ON cr.root_node_id = idle.id
     )
   SELECT
     ts,
-    MIN(cr_end_ts, sleep_end_ts) - ts AS dur,
-    utid,
+    MIN(cr_end_ts, idle_end_ts) - ts AS dur,
     id,
-    root_id,
-    prev_end_ts,
-    critical_path_utid,
-    critical_path_id,
-    critical_path_blocked_dur,
-    critical_path_blocked_state,
-    critical_path_blocked_function
+    root_id
   FROM span_starts
-  WHERE MIN(sleep_end_ts, cr_end_ts) - ts > 0
+  WHERE MIN(idle_end_ts, cr_end_ts) - ts > 0
 );
 
 -- Generates a critical path.
 CREATE PERFETTO MACRO _critical_path(
-        graph_table TableOrSubquery, root_table TableOrSubquery, sleeping_table TableOrSubquery)
+        graph_table TableOrSubquery, root_table TableOrSubquery, node_table TableOrSubquery)
 RETURNS TableOrSubquery
 AS (
   WITH
@@ -363,29 +334,27 @@ AS (
     ts,
     dur,
     root_id,
-    id,
-    utid,
-    critical_path_utid,
-    critical_path_id,
-    critical_path_blocked_dur,
-    critical_path_blocked_state,
-    critical_path_blocked_function
-  FROM _flatten_critical_paths!(critical_path, $sleeping_table)
+    id
+  FROM _flatten_critical_paths!(critical_path, $node_table)
   UNION ALL
   -- Add roots
   SELECT
     ts,
-    end_ts - ts AS dur,
-    id AS root_id,
-    id,
-    utid,
-    utid AS critical_path_utid,
-    NULL AS critical_path_id,
-    NULL AS critical_path_blocked_dur,
-    NULL AS critical_path_blocked_state,
-    NULL AS critical_path_blocked_function
+    next_idle_ts - ts AS dur,
+    root_node_id AS root_id,
+    root_node_id
   FROM $root_table
-  ORDER BY root_id
+);
+
+CREATE PERFETTO MACRO _critical_path_bounds(roots_table TableOrSubQuery, node_table TableOrSubQuery)
+RETURNS TableOrSubQuery
+AS (
+  WITH root_bounds AS (
+    SELECT MIN(id) AS min_root_id, MAX(id) AS max_root_id FROM (SELECT * FROM $roots_table)
+  )
+  SELECT COALESCE($node_table.prev_id, min_root_id) AS min_wakeup, max_root_id AS max_wakeup
+  FROM root_bounds
+  JOIN $node_table ON id = min_root_id
 );
 
 -- Generates the critical path for only the set of roots <id> passed in.
@@ -394,96 +363,214 @@ AS (
 -- binder transactions. It might be more efficient to generate the _critical_path
 -- for the entire trace, see _thread_executing_span_critical_path_all, but for a
 -- per-process susbset of binder txns for instance, this is likely faster.
-CREATE PERFETTO MACRO _critical_path_by_roots(roots_table TableOrSubQuery)
+CREATE PERFETTO MACRO _userspace_critical_path(roots_table TableOrSubQuery,
+                                               userspace_bounds TableOrSubQuery,
+                                               node_table TableOrSubQuery)
 RETURNS TableOrSubQuery
 AS (
-  WITH roots AS (
-    SELECT * FROM $roots_table
-  ), root_bounds AS (
-    SELECT MIN(id) AS min_root_id, MAX(id) AS max_root_id FROM roots
-  ), wakeup_bounds AS (
-    SELECT COALESCE(_wakeup_graph.prev_id, min_root_id) AS min_wakeup, max_root_id AS max_wakeup
-    FROM root_bounds
-    JOIN _wakeup_graph ON id = min_root_id
-  ) SELECT
-      id,
-      ts,
-      dur,
-      utid,
-      critical_path_id,
-      critical_path_blocked_dur,
-      critical_path_blocked_state,
-      critical_path_blocked_function,
-      critical_path_utid
+  WITH nodes AS (
+      SELECT * FROM $node_table
+    ),
+    roots AS (
+      SELECT * FROM $roots_table
+    ),
+    userspace_graph AS (
+      SELECT
+        id AS source_node_id,
+        COALESCE(IIF(is_prev_active, prev_id, waker_id), id) AS dest_node_id,
+        id - COALESCE(IIF(is_prev_active, prev_id, waker_id), id) AS edge_weight
+      FROM nodes
+      JOIN (SELECT * FROM $userspace_bounds)
+      WHERE id BETWEEN min_wakeup AND max_wakeup
+    ),
+    userspace_root AS (
+      SELECT
+        nodes.id AS root_node_id,
+        nodes.id - COALESCE(prev_id, nodes.id) AS root_target_weight,
+        ts,
+        next_idle_ts
+      FROM nodes
+      JOIN (SELECT * FROM roots) USING (id)
+    )
+    SELECT
+      root_id,
+      root_id AS parent_id,
+      IIF(is_next_active, next_id, id) AS id,
+      cr.ts,
+      cr.dur,
+      is_prev_active
+    FROM _critical_path !(userspace_graph, userspace_root, nodes) cr
+    JOIN nodes USING(id)
+);
+
+CREATE PERFETTO MACRO _kernel_critical_path(userspace_critical_path_table TableOrSubQuery,
+                                            kernel_bounds TableOrSubQuery, node_table TableOrSubQuery)
+RETURNS TableOrSubQuery
+AS (
+  WITH nodes AS (
+      SELECT * FROM $node_table
+    ),
+    userspace_critical_path AS (
+      SELECT * FROM $userspace_critical_path_table
+    ),
+    kernel_nodes AS (
+      SELECT root_id, userspace_critical_path.id
+      FROM userspace_critical_path
+      JOIN nodes
+        ON nodes.id = root_id
+      WHERE
+        userspace_critical_path.is_prev_active
+        AND userspace_critical_path.id > nodes.prev_id
+    ),
+    kernel_graph AS (
+      SELECT
+        id AS source_node_id,
+        COALESCE(waker_id, id) AS dest_node_id,
+        id - COALESCE(waker_id, id) AS edge_weight
+      FROM nodes
+      JOIN (SELECT * FROM $kernel_bounds)
+      WHERE id BETWEEN min_wakeup AND max_wakeup
+    ),
+    kernel_root AS (
+      SELECT
+        nodes.id AS root_node_id,
+        nodes.id - COALESCE(prev_id, nodes.id) AS root_target_weight,
+        ts,
+        next_idle_ts
+      FROM nodes
+      JOIN (SELECT DISTINCT id FROM kernel_nodes) USING (id)
+    ),
+    kernel_critical_path_raw AS (
+      SELECT DISTINCT
+        kernel_nodes.root_id,
+        cr.root_id AS parent_id,
+        nodes.next_id,
+        cr.id,
+        cr.ts,
+        cr.dur
       FROM
-        _critical_path
-        !(
-          (
-            SELECT
-              id AS source_node_id,
-              COALESCE(waker_id, id) AS dest_node_id,
-              id - COALESCE(waker_id, id) AS edge_weight
-            FROM _wakeup_graph
-            JOIN wakeup_bounds WHERE id BETWEEN min_wakeup AND max_wakeup
-          ),
-          (
-            SELECT
-              _wakeup_graph.id AS root_node_id,
-              _wakeup_graph.id - COALESCE(prev_id, _wakeup_graph.id) AS root_target_weight,
-              id,
-              ts,
-              end_ts,
-              utid
-            FROM _wakeup_graph
-            JOIN (SELECT * FROM roots) USING (id)
-          ),
-          _sleep));
+        _critical_path !(kernel_graph, kernel_root, nodes) cr
+      JOIN kernel_nodes ON kernel_nodes.id = cr.root_id
+      JOIN nodes ON nodes.id = cr.root_id
+    )
+    SELECT
+      kernel_cr.root_id,
+      IIF(kernel_cr.id = kernel_cr.parent_id, kernel_cr.next_id, kernel_cr.parent_id) AS parent_id,
+      kernel_cr.id,
+      MAX(kernel_cr.ts, userspace_cr.ts) AS ts,
+      MIN(kernel_cr.ts + kernel_cr.dur, userspace_cr.ts + userspace_cr.dur)
+        - MAX(kernel_cr.ts, userspace_cr.ts) AS dur
+    FROM kernel_critical_path_raw kernel_cr
+    JOIN userspace_critical_path userspace_cr
+      ON userspace_cr.id = kernel_cr.parent_id AND userspace_cr.root_id = kernel_cr.root_id
+);
+
+CREATE PERFETTO MACRO _merged_critical_path(userspace_critical_path_table TableOrSubQuery,
+                                            kernel_critical_path_table TableOrSubQuery)
+RETURNS TableOrSubQuery
+AS (
+  WITH userspace_critical_path AS (
+    SELECT * FROM $userspace_critical_path_table
+    ),
+    kernel_critical_path AS (
+      SELECT * FROM $kernel_critical_path_table
+    ),
+    merged_critical_path AS (
+      SELECT DISTINCT root_id, parent_id, id, ts, dur FROM userspace_critical_path
+      UNION ALL
+      SELECT DISTINCT root_id, parent_id, id, ts, dur FROM kernel_critical_path
+      WHERE id != parent_id
+    ),
+    roots_critical_path AS (
+      SELECT root_id, min(ts) AS root_ts, max(ts + dur) - min(ts) AS root_dur
+      FROM userspace_critical_path
+      GROUP BY root_id
+    ),
+    roots_and_merged_critical_path AS (
+      SELECT
+        root_id,
+        root_ts,
+        root_dur,
+        parent_id,
+        id,
+        ts,
+        dur
+      FROM merged_critical_path
+      JOIN roots_critical_path USING(root_id)
+    )
+    SELECT
+      flat.root_id,
+      flat.id,
+      flat.ts,
+      flat.dur
+    FROM
+    _intervals_flatten!(roots_and_merged_critical_path) flat
+    WHERE flat.dur > 0
+    GROUP BY flat.root_id, flat.ts
+);
+
+CREATE PERFETTO MACRO _critical_path_by_roots(roots_table TableOrSubQuery,
+                                              node_table TableOrSubQuery)
+RETURNS TableOrSubQuery
+AS (
+    WITH wakeup_bounds AS (
+      SELECT * FROM _critical_path_bounds!($roots_table, $node_table)
+    ),
+    userspace_critical_path_by_roots AS (
+      SELECT * FROM _userspace_critical_path!($roots_table, wakeup_bounds, $node_table)
+    ),
+    kernel_critical_path_by_roots AS (
+      SELECT * FROM _kernel_critical_path!(userspace_critical_path_by_roots, wakeup_bounds, $node_table)
+    ) SELECT * FROM _merged_critical_path!(userspace_critical_path_by_roots,
+                                           kernel_critical_path_by_roots)
+);
 
 -- Generates the critical path for only the time intervals for the utids given.
 -- Currently expensive because of naive interval_intersect implementation.
 -- Prefer _critical_paths_by_roots for performance. This is useful for a small
 -- set of intervals, e.g app startups in a trace.
-CREATE PERFETTO MACRO _critical_path_by_intervals(intervals_table TableOrSubQuery)
+CREATE PERFETTO MACRO _critical_path_by_intervals(intervals_table TableOrSubQuery, node_table TableOrSubQuery)
 RETURNS TableOrSubQuery AS (
-WITH span_starts AS (
+  WITH interval_nodes AS (
+    SELECT * FROM $node_table
+  ), span_starts AS (
     SELECT
-      id,
+      interval_nodes.utid AS root_utid,
+      root_id,
+      span.id,
       MAX(span.ts, intervals.ts) AS ts,
-      MIN(span.ts + span.dur, intervals.ts + intervals.dur) AS end_ts,
-      span.utid,
-      critical_path_id,
-      critical_path_blocked_dur,
-      critical_path_blocked_state,
-      critical_path_blocked_function,
-      critical_path_utid
-    FROM _critical_path_by_roots!(_intervals_to_roots!($intervals_table)) span
+      MIN(span.ts + span.dur, intervals.ts + intervals.dur) AS end_ts
+    FROM _critical_path_by_roots!(_intervals_to_roots!($intervals_table, $node_table), interval_nodes) span
+    JOIN interval_nodes ON interval_nodes.id = root_id
     -- TODO(zezeozue): Replace with interval_intersect when partitions are supported
-    JOIN (SELECT * FROM $intervals_table) intervals ON span.critical_path_utid = intervals.utid
+    JOIN (SELECT * FROM $intervals_table) intervals ON interval_nodes.utid = intervals.utid
         AND ((span.ts BETWEEN intervals.ts AND intervals.ts + intervals.dur)
              OR (intervals.ts BETWEEN span.ts AND span.ts + span.dur))
-) SELECT
-      id,
-      ts,
-      end_ts - ts AS dur,
-      utid,
-      critical_path_id,
-      critical_path_blocked_dur,
-      critical_path_blocked_state,
-      critical_path_blocked_function,
-      critical_path_utid
-   FROM span_starts);
+  ) SELECT
+      span_starts.root_utid,
+      span_starts.root_id,
+      span_starts.id,
+      span_starts.ts,
+      span_starts.end_ts - span_starts.ts AS dur,
+      interval_nodes.utid AS utid
+    FROM span_starts
+    JOIN interval_nodes USING(id));
 
 -- Generates the critical path for a given utid over the <ts, dur> interval.
 -- The duration of a thread executing span in the critical path is the range between the
 -- start of the thread_executing_span and the start of the next span in the critical path.
 CREATE PERFETTO FUNCTION _thread_executing_span_critical_path(
   -- Utid of the thread to compute the critical path for.
-  critical_path_utid INT,
+  root_utid INT,
   -- Timestamp.
   ts LONG,
   -- Duration.
   dur LONG)
 RETURNS TABLE(
+  -- Thread Utid the critical path was filtered to.
+  root_utid INT,
+  -- Id of thread executing span following the sleeping thread state for which the critical path is computed.
+  root_id INT,
   -- Id of the first (runnable) thread state in thread_executing_span.
   id INT,
   -- Timestamp of first thread_state in thread_executing_span.
@@ -491,53 +578,6 @@ RETURNS TABLE(
   -- Duration of thread_executing_span.
   dur LONG,
   -- Utid of thread with thread_state.
-  utid INT,
-  -- Id of thread executing span following the sleeping thread state for which the critical path is computed.
-  critical_path_id INT,
-  -- Critical path duration.
-  critical_path_blocked_dur LONG,
-  -- Sleeping thread state in critical path.
-  critical_path_blocked_state STRING,
-  -- Kernel blocked_function of the critical path.
-  critical_path_blocked_function STRING,
-  -- Thread Utid the critical path was filtered to.
-  critical_path_utid INT
+  utid INT
 ) AS
-SELECT * FROM _critical_path_by_intervals!((SELECT $critical_path_utid AS utid, $ts as ts, $dur AS dur));
-
--- Generates the critical path for all threads for the entire trace duration.
--- The duration of a thread executing span in the critical path is the range between the
--- start of the thread_executing_span and the start of the next span in the critical path.
-CREATE PERFETTO FUNCTION _thread_executing_span_critical_path_all()
-RETURNS
-  TABLE(
-    -- Id of the first (runnable) thread state in thread_executing_span.
-    id INT,
-    -- Timestamp of first thread_state in thread_executing_span.
-    ts LONG,
-    -- Duration of thread_executing_span.
-    dur LONG,
-    -- Utid of thread with thread_state.
-    utid INT,
-    -- Id of thread executing span following the sleeping thread state for which the critical path is computed.
-    critical_path_id INT,
-    -- Critical path duration.
-    critical_path_blocked_dur LONG,
-    -- Sleeping thread state in critical path.
-    critical_path_blocked_state STRING,
-    -- Kernel blocked_function of the critical path.
-    critical_path_blocked_function STRING,
-    -- Thread Utid the critical path was filtered to.
-    critical_path_utid INT)
-AS
-SELECT
-  id,
-  ts,
-  dur,
-  utid,
-  critical_path_id,
-  critical_path_blocked_dur,
-  critical_path_blocked_state,
-  critical_path_blocked_function,
-  critical_path_utid
-FROM _critical_path_by_roots!((SELECT id FROM _wakeup_graph));
+SELECT * FROM _critical_path_by_intervals!((SELECT $root_utid AS utid, $ts as ts, $dur AS dur), _wakeup_graph);

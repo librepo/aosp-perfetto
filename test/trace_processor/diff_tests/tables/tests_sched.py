@@ -149,11 +149,11 @@ class TablesSched(TestSuite):
         SELECT
           waker_id,
           prev_id,
-          prev_end_ts,
+          idle_ts,
           id,
           ts,
-          end_ts,
-          is_kernel,
+          next_idle_ts,
+          is_prev_active,
           utid,
           state,
           blocked_function
@@ -162,7 +162,7 @@ class TablesSched(TestSuite):
         LIMIT 10
         """,
         out=Csv("""
-        "waker_id","prev_id","prev_end_ts","id","ts","end_ts","is_kernel","utid","state","blocked_function"
+        "waker_id","prev_id","idle_ts","id","ts","next_idle_ts","is_prev_active","utid","state","blocked_function"
         "[NULL]","[NULL]","[NULL]",5,1735489812571,1735489896509,0,304,"[NULL]","[NULL]"
         6,"[NULL]","[NULL]",11,1735489876788,1735489953773,0,428,"[NULL]","[NULL]"
         5,"[NULL]","[NULL]",12,1735489879097,1735490217277,0,243,"[NULL]","[NULL]"
@@ -185,7 +185,7 @@ class TablesSched(TestSuite):
           waker_id,
           prev_id
         FROM _wakeup_graph
-          WHERE ts = 1735842081507 AND end_ts = 1735842081507 + 293868
+          WHERE ts = 1735842081507 AND next_idle_ts = 1735842081507 + 293868
         """,
         out=Csv("""
         "id","waker_id","prev_id"
@@ -209,11 +209,11 @@ class TablesSched(TestSuite):
         trace=DataPath('sched_wakeup_trace.atr'),
         query="""
         INCLUDE PERFETTO MODULE sched.thread_executing_span;
-        SELECT ts,end_ts FROM _wakeup_graph
-          WHERE end_ts IS NULL OR ts IS NULL
+        SELECT ts,next_idle_ts FROM _wakeup_graph
+          WHERE next_idle_ts IS NULL OR ts IS NULL
         """,
         out=Csv("""
-        "ts","end_ts"
+        "ts","next_idle_ts"
         """))
 
   def test_thread_executing_span_graph_accepts_null_irq_context(self):
@@ -247,28 +247,30 @@ class TablesSched(TestSuite):
           _wakeup_graph.id - COALESCE(prev_id, _wakeup_graph.id) AS root_target_weight,
           id,
           ts,
-          end_ts,
+          next_idle_ts,
           utid
         FROM _wakeup_graph LIMIT 10;
 
         CREATE PERFETTO TABLE critical_path AS
         SELECT * FROM graph_reachable_weight_bounded_dfs!(graph, roots, 1);
 
-        SELECT * FROM _flatten_critical_path_tasks!(critical_path);
+        SELECT * FROM _flatten_critical_path_tasks!(critical_path, _wakeup_graph);
         """,
         out=Csv("""
-        "ts","root_node_id","node_id","dur","node_utid","prev_end_ts"
-        807082868359903,29,29,"[NULL]",8,"[NULL]"
-        807082871734539,35,35,"[NULL]",9,"[NULL]"
-        807082871734539,38,35,45052,9,"[NULL]"
-        807082871779591,38,38,"[NULL]",5,807082871764903
-        807082878623081,45,45,"[NULL]",9,807082871805424
-        807082947156994,57,57,"[NULL]",9,807082878865945
-        807082947246838,62,62,"[NULL]",6,807082879179539
-        807082947261525,63,63,"[NULL]",12,"[NULL]"
-        807082947267463,64,64,"[NULL]",13,"[NULL]"
-        807082947278140,65,65,"[NULL]",14,"[NULL]"
-        807082947288765,66,66,"[NULL]",15,"[NULL]"
+        "ts","root_node_id","node_id","dur"
+        807082868359903,29,29,"[NULL]"
+        807082871734539,35,35,"[NULL]"
+        807082871734539,38,35,45052
+        807082871779591,38,38,"[NULL]"
+        807082871734539,45,35,45052
+        807082871779591,45,38,6843490
+        807082878623081,45,45,"[NULL]"
+        807082947156994,57,57,"[NULL]"
+        807082947246838,62,62,"[NULL]"
+        807082947261525,63,63,"[NULL]"
+        807082947267463,64,64,"[NULL]"
+        807082947278140,65,65,"[NULL]"
+        807082947288765,66,66,"[NULL]"
         """))
 
   def test_thread_executing_span_intervals_to_roots_edge_case(self):
@@ -278,21 +280,22 @@ class TablesSched(TestSuite):
         INCLUDE PERFETTO MODULE sched.thread_executing_span;
 
         SELECT * FROM
-        _intervals_to_roots!((SELECT 1477 AS utid, trace_start() AS ts, trace_end() - trace_start() AS dur))
+        _intervals_to_roots!((SELECT 1477 AS utid, trace_start() AS ts, trace_end() - trace_start() AS dur), _wakeup_graph)
+        ORDER BY id
         LIMIT 10;
         """,
         out=Csv("""
         "id"
         11889
-        11892
-        11893
-        11896
-        11897
-        11900
-        11911
-        11916
-        11917
-        11921
+        11980
+        12057
+        12254
+        12521
+        12672
+        12796
+        12802
+        12827
+        12833
         """))
 
   def test_thread_executing_span_intervals_to_roots(self):
@@ -302,21 +305,14 @@ class TablesSched(TestSuite):
         INCLUDE PERFETTO MODULE sched.thread_executing_span;
 
         SELECT * FROM
-        _intervals_to_roots!((SELECT 1477 AS utid, 1737362149192 AS ts, CAST(2e7 AS INT) AS dur))
+        _intervals_to_roots!((SELECT 1477 AS utid, 1737362149192 AS ts, CAST(2e7 AS INT) AS dur), _wakeup_graph)
         LIMIT 10;
         """,
         out=Csv("""
         "id"
         11980
-        11983
-        11984
-        11989
-        11990
-        11991
-        11992
-        11993
-        12001
-        12006
+        12057
+        12254
         """))
 
   def test_thread_executing_span_flatten_critical_paths(self):
@@ -338,20 +334,22 @@ class TablesSched(TestSuite):
           _wakeup_graph.id - COALESCE(prev_id, _wakeup_graph.id) AS root_target_weight,
           id,
           ts,
-          end_ts,
+          next_idle_ts,
           utid
         FROM _wakeup_graph;
 
         CREATE PERFETTO TABLE critical_path AS
         SELECT * FROM graph_reachable_weight_bounded_dfs!(graph, roots, 1);
 
-        SELECT * FROM _flatten_critical_paths!(critical_path, _sleep);
+        SELECT * FROM _flatten_critical_paths!(critical_path, _wakeup_graph);
         """,
         out=Csv("""
-        "ts","dur","utid","id","root_id","prev_end_ts","critical_path_utid","critical_path_id","critical_path_blocked_dur","critical_path_blocked_state","critical_path_blocked_function"
-        807082871764903,14688,9,35,38,"[NULL]",5,38,14688,"S","[NULL]"
-        807082947156994,351302,9,57,76,807082878865945,5,76,68858913,"S","[NULL]"
-        807083031589763,324114,21,127,130,"[NULL]",5,130,80026987,"S","[NULL]"
+        "ts","dur","id","root_id"
+        807082871764903,14688,35,38
+        807082871805424,6817657,38,45
+        807082947156994,351302,57,76
+        807082947593348,4229115,76,96
+        807083031589763,324114,127,130
         """))
 
   def test_thread_executing_span_critical_path(self):
@@ -371,36 +369,36 @@ class TablesSched(TestSuite):
         SELECT
           _wakeup_graph.id AS root_node_id,
           _wakeup_graph.id - COALESCE(prev_id, _wakeup_graph.id) AS root_target_weight,
-          id,
           ts,
-          end_ts,
-          utid
+          next_idle_ts
         FROM _wakeup_graph;
 
-        SELECT * FROM _critical_path!(graph, roots, _sleep);
+        SELECT * FROM _critical_path!(graph, roots, _wakeup_graph) ORDER BY root_id;
         """,
         out=Csv("""
-        "ts","dur","root_id","id","utid","critical_path_utid","critical_path_id","critical_path_blocked_dur","critical_path_blocked_state","critical_path_blocked_function"
-        807082868359903,81302,29,29,8,8,"[NULL]","[NULL]","[NULL]","[NULL]"
-        807082871734539,70885,35,35,9,9,"[NULL]","[NULL]","[NULL]","[NULL]"
-        807082871764903,14688,38,35,9,5,38,14688,"S","[NULL]"
-        807082871779591,55729,38,38,5,5,"[NULL]","[NULL]","[NULL]","[NULL]"
-        807082878623081,242864,45,45,9,9,"[NULL]","[NULL]","[NULL]","[NULL]"
-        807082947156994,436354,57,57,9,9,"[NULL]","[NULL]","[NULL]","[NULL]"
-        807082947246838,1038854,62,62,6,6,"[NULL]","[NULL]","[NULL]","[NULL]"
-        807082947261525,293594,63,63,12,12,"[NULL]","[NULL]","[NULL]","[NULL]"
-        807082947267463,228958,64,64,13,13,"[NULL]","[NULL]","[NULL]","[NULL]"
-        807082947278140,54114,65,65,14,14,"[NULL]","[NULL]","[NULL]","[NULL]"
-        807082947288765,338802,66,66,15,15,"[NULL]","[NULL]","[NULL]","[NULL]"
-        807082947294182,296875,67,67,16,16,"[NULL]","[NULL]","[NULL]","[NULL]"
-        807082947156994,351302,76,57,9,5,76,68858913,"S","[NULL]"
-        807082947508296,122083,76,76,5,5,"[NULL]","[NULL]","[NULL]","[NULL]"
-        807082951822463,104427,96,96,9,9,"[NULL]","[NULL]","[NULL]","[NULL]"
-        807082959173506,215104,107,107,6,6,"[NULL]","[NULL]","[NULL]","[NULL]"
-        807083031589763,436198,127,127,21,21,"[NULL]","[NULL]","[NULL]","[NULL]"
-        807083031589763,324114,130,127,21,5,130,80026987,"S","[NULL]"
-        807083031913877,166302,130,130,5,5,"[NULL]","[NULL]","[NULL]","[NULL]"
-        807083032278825,208490,135,135,2,2,"[NULL]","[NULL]","[NULL]","[NULL]"
+        "ts","dur","root_id","id"
+        807082868359903,81302,29,29
+        807082871734539,70885,35,35
+        807082871764903,14688,38,35
+        807082871779591,6869792,38,38
+        807082871805424,6817657,45,38
+        807082878623081,242864,45,45
+        807082947156994,436354,57,57
+        807082947246838,2000260,62,62
+        807082947261525,293594,63,63
+        807082947267463,228958,64,64
+        807082947278140,54114,65,65
+        807082947288765,338802,66,66
+        807082947294182,296875,67,67
+        807082947156994,351302,76,57
+        807082947508296,4378594,76,76
+        807082947593348,4229115,96,76
+        807082951822463,104427,96,96
+        807082959173506,73907090,107,107
+        807083031589763,436198,127,127
+        807083031589763,324114,130,127
+        807083031913877,166302,130,130
+        807083032278825,208490,135,135
         """))
 
   def test_thread_executing_span_critical_path_by_roots(self):
@@ -409,20 +407,12 @@ class TablesSched(TestSuite):
         query="""
         INCLUDE PERFETTO MODULE sched.thread_executing_span;
 
-        SELECT * FROM _critical_path_by_roots!(_intervals_to_roots!((SELECT 6 AS utid, trace_start() AS ts, trace_end() - trace_start() AS dur)));
+        SELECT * FROM _critical_path_by_roots!(_intervals_to_roots!((SELECT 6 AS utid, trace_start() AS ts, trace_end() - trace_start() AS dur), _wakeup_graph), _wakeup_graph);
         """,
         out=Csv("""
-        "id","ts","dur","utid","critical_path_id","critical_path_blocked_dur","critical_path_blocked_state","critical_path_blocked_function","critical_path_utid"
-        62,807082947246838,1038854,6,"[NULL]","[NULL]","[NULL]","[NULL]",6
-        63,807082947261525,293594,12,"[NULL]","[NULL]","[NULL]","[NULL]",12
-        64,807082947267463,228958,13,"[NULL]","[NULL]","[NULL]","[NULL]",13
-        65,807082947278140,54114,14,"[NULL]","[NULL]","[NULL]","[NULL]",14
-        66,807082947288765,338802,15,"[NULL]","[NULL]","[NULL]","[NULL]",15
-        67,807082947294182,296875,16,"[NULL]","[NULL]","[NULL]","[NULL]",16
-        57,807082947156994,351302,9,76,68858913,"S","[NULL]",5
-        76,807082947508296,122083,5,"[NULL]","[NULL]","[NULL]","[NULL]",5
-        96,807082951822463,104427,9,"[NULL]","[NULL]","[NULL]","[NULL]",9
-        107,807082959173506,215104,6,"[NULL]","[NULL]","[NULL]","[NULL]",6
+        "root_id","id","ts","dur"
+        62,62,807082947246838,2000260
+        107,107,807082959173506,73907090
         """))
 
   def test_thread_executing_span_critical_path_by_intervals(self):
@@ -431,12 +421,12 @@ class TablesSched(TestSuite):
         query="""
         INCLUDE PERFETTO MODULE sched.thread_executing_span;
 
-        SELECT * FROM _critical_path_by_intervals!((SELECT 6 AS utid, trace_start() AS ts, trace_end() - trace_start() AS dur));
+        SELECT * FROM _critical_path_by_intervals!((SELECT 6 AS utid, trace_start() AS ts, trace_end() - trace_start() AS dur), _wakeup_graph);
         """,
         out=Csv("""
-        "id","ts","dur","utid","critical_path_id","critical_path_blocked_dur","critical_path_blocked_state","critical_path_blocked_function","critical_path_utid"
-        62,807082947246838,1038854,6,"[NULL]","[NULL]","[NULL]","[NULL]",6
-        107,807082959173506,215104,6,"[NULL]","[NULL]","[NULL]","[NULL]",6
+        "root_utid","root_id","id","ts","dur","utid"
+        6,62,62,807082947246838,2000260,6
+        6,107,107,807082959173506,73907090,6
         """))
 
   def test_thread_executing_span_critical_path_utid(self):
@@ -445,31 +435,28 @@ class TablesSched(TestSuite):
         query="""
         INCLUDE PERFETTO MODULE sched.thread_executing_span;
         SELECT
+          root_id,
+          root_utid,
           id,
           ts,
           dur,
-          utid,
-          critical_path_id,
-          critical_path_blocked_dur,
-          critical_path_blocked_state,
-          critical_path_blocked_function,
-          critical_path_utid
+          utid
         FROM _thread_executing_span_critical_path((select utid from thread where tid = 3487), start_ts, end_ts), trace_bounds
         ORDER BY ts
         LIMIT 10
         """,
         out=Csv("""
-        "id","ts","dur","utid","critical_path_id","critical_path_blocked_dur","critical_path_blocked_state","critical_path_blocked_function","critical_path_utid"
-        11889,1737349401439,7705561,1477,"[NULL]","[NULL]","[NULL]","[NULL]",1477
-        11952,1737357107000,547583,1480,11980,547583,"S","[NULL]",1477
-        11980,1737357654583,8430762,1477,"[NULL]","[NULL]","[NULL]","[NULL]",1477
-        12052,1737366085345,50400,91,12057,50400,"S","[NULL]",1477
-        12057,1737366135745,6635927,1477,"[NULL]","[NULL]","[NULL]","[NULL]",1477
-        12081,1737372771672,12798314,1488,12254,12798314,"S","[NULL]",1477
-        12254,1737385569986,21830622,1477,"[NULL]","[NULL]","[NULL]","[NULL]",1477
-        12517,1737407400608,241267,91,12521,241267,"S","[NULL]",1477
-        12521,1737407641875,1830015,1477,"[NULL]","[NULL]","[NULL]","[NULL]",1477
-        12669,1737409471890,68590,91,12672,68590,"S","[NULL]",1477
+        "root_id","root_utid","id","ts","dur","utid"
+        11889,1477,11889,1737349401439,7705561,1477
+        11980,1477,11952,1737357107000,547583,1480
+        11980,1477,11980,1737357654583,8430762,1477
+        12057,1477,12052,1737366085345,50400,91
+        12057,1477,12057,1737366135745,6635927,1477
+        12254,1477,12081,1737372771672,12798314,1488
+        12254,1477,12254,1737385569986,21830622,1477
+        12521,1477,12517,1737407400608,241267,91
+        12521,1477,12521,1737407641875,1830015,1477
+        12672,1477,12669,1737409471890,68590,91
         """))
 
   def test_thread_executing_span_critical_path_stack(self):
@@ -485,13 +472,13 @@ class TablesSched(TestSuite):
           stack_depth,
           name,
           table_name,
-          critical_path_utid
+          root_utid
         FROM _thread_executing_span_critical_path_stack((select utid from thread where tid = 3487), start_ts, end_ts), trace_bounds
         WHERE ts = 1737500355691
         ORDER BY utid, id
         """,
         out=Csv("""
-        "id","ts","dur","utid","stack_depth","name","table_name","critical_path_utid"
+        "id","ts","dur","utid","stack_depth","name","table_name","root_utid"
         4271,1737500355691,1456753,1477,5,"bindApplication","slice",1477
         13120,1737500355691,1456753,1477,0,"thread_state: S","thread_state",1477
         13120,1737500355691,1456753,1477,1,"[NULL]","thread_state",1477
@@ -518,164 +505,164 @@ class TablesSched(TestSuite):
             message_type="perfetto.third_party.perftools.profiles.Profile",
             post_processing=PrintProfileProto,
             contents="""
-        Sample:
-        Values: 0
-        Stack:
-        bindApplication (0x0)
-        thread_name: rs.media.module (0x0)
-        process_name: com.android.providers.media.module (0x0)
-        thread_state: R (0x0)
-        critical path (0x0)
+            Sample:
+            Values: 0
+            Stack:
+            bindApplication (0x0)
+            thread_name: rs.media.module (0x0)
+            process_name: com.android.providers.media.module (0x0)
+            thread_state: R (0x0)
+            critical path (0x0)
 
-        Sample:
-        Values: 0
-        Stack:
-        bindApplication (0x0)
-        thread_name: rs.media.module (0x0)
-        process_name: com.android.providers.media.module (0x0)
-        thread_state: S (0x0)
-        critical path (0x0)
+            Sample:
+            Values: 0
+            Stack:
+            bindApplication (0x0)
+            thread_name: rs.media.module (0x0)
+            process_name: com.android.providers.media.module (0x0)
+            thread_state: S (0x0)
+            critical path (0x0)
 
-        Sample:
-        Values: 0
-        Stack:
-        binder reply (0x0)
-        blocking thread_name: binder:553_3 (0x0)
-        blocking process_name: /system/bin/mediaserver (0x0)
-        blocking thread_state: Running (0x0)
-        binder transaction (0x0)
-        bindApplication (0x0)
-        thread_name: rs.media.module (0x0)
-        process_name: com.android.providers.media.module (0x0)
-        thread_state: S (0x0)
-        critical path (0x0)
+            Sample:
+            Values: 0
+            Stack:
+            binder reply (0x0)
+            blocking thread_name: binder:553_3 (0x0)
+            blocking process_name: /system/bin/mediaserver (0x0)
+            blocking thread_state: Running (0x0)
+            binder transaction (0x0)
+            bindApplication (0x0)
+            thread_name: rs.media.module (0x0)
+            process_name: com.android.providers.media.module (0x0)
+            thread_state: S (0x0)
+            critical path (0x0)
 
-        Sample:
-        Values: 0
-        Stack:
-        binder transaction (0x0)
-        bindApplication (0x0)
-        thread_name: rs.media.module (0x0)
-        process_name: com.android.providers.media.module (0x0)
-        thread_state: S (0x0)
-        critical path (0x0)
+            Sample:
+            Values: 0
+            Stack:
+            binder transaction (0x0)
+            bindApplication (0x0)
+            thread_name: rs.media.module (0x0)
+            process_name: com.android.providers.media.module (0x0)
+            thread_state: S (0x0)
+            critical path (0x0)
 
-        Sample:
-        Values: 0
-        Stack:
-        blocking process_name: /system/bin/mediaserver (0x0)
-        blocking thread_state: Running (0x0)
-        binder transaction (0x0)
-        bindApplication (0x0)
-        thread_name: rs.media.module (0x0)
-        process_name: com.android.providers.media.module (0x0)
-        thread_state: S (0x0)
-        critical path (0x0)
+            Sample:
+            Values: 0
+            Stack:
+            blocking process_name: /system/bin/mediaserver (0x0)
+            blocking thread_state: Running (0x0)
+            binder transaction (0x0)
+            bindApplication (0x0)
+            thread_name: rs.media.module (0x0)
+            process_name: com.android.providers.media.module (0x0)
+            thread_state: S (0x0)
+            critical path (0x0)
 
-        Sample:
-        Values: 0
-        Stack:
-        blocking thread_name: binder:553_3 (0x0)
-        blocking process_name: /system/bin/mediaserver (0x0)
-        blocking thread_state: Running (0x0)
-        binder transaction (0x0)
-        bindApplication (0x0)
-        thread_name: rs.media.module (0x0)
-        process_name: com.android.providers.media.module (0x0)
-        thread_state: S (0x0)
-        critical path (0x0)
+            Sample:
+            Values: 0
+            Stack:
+            blocking thread_name: binder:553_3 (0x0)
+            blocking process_name: /system/bin/mediaserver (0x0)
+            blocking thread_state: Running (0x0)
+            binder transaction (0x0)
+            bindApplication (0x0)
+            thread_name: rs.media.module (0x0)
+            process_name: com.android.providers.media.module (0x0)
+            thread_state: S (0x0)
+            critical path (0x0)
 
-        Sample:
-        Values: 0
-        Stack:
-        blocking thread_state: Running (0x0)
-        binder transaction (0x0)
-        bindApplication (0x0)
-        thread_name: rs.media.module (0x0)
-        process_name: com.android.providers.media.module (0x0)
-        thread_state: S (0x0)
-        critical path (0x0)
+            Sample:
+            Values: 0
+            Stack:
+            blocking thread_state: Running (0x0)
+            binder transaction (0x0)
+            bindApplication (0x0)
+            thread_name: rs.media.module (0x0)
+            process_name: com.android.providers.media.module (0x0)
+            thread_state: S (0x0)
+            critical path (0x0)
 
-        Sample:
-        Values: 0
-        Stack:
-        process_name: com.android.providers.media.module (0x0)
-        thread_state: R (0x0)
-        critical path (0x0)
+            Sample:
+            Values: 0
+            Stack:
+            process_name: com.android.providers.media.module (0x0)
+            thread_state: R (0x0)
+            critical path (0x0)
 
-        Sample:
-        Values: 0
-        Stack:
-        process_name: com.android.providers.media.module (0x0)
-        thread_state: S (0x0)
-        critical path (0x0)
+            Sample:
+            Values: 0
+            Stack:
+            process_name: com.android.providers.media.module (0x0)
+            thread_state: S (0x0)
+            critical path (0x0)
 
-        Sample:
-        Values: 0
-        Stack:
-        thread_name: rs.media.module (0x0)
-        process_name: com.android.providers.media.module (0x0)
-        thread_state: R (0x0)
-        critical path (0x0)
+            Sample:
+            Values: 0
+            Stack:
+            thread_name: rs.media.module (0x0)
+            process_name: com.android.providers.media.module (0x0)
+            thread_state: R (0x0)
+            critical path (0x0)
 
-        Sample:
-        Values: 0
-        Stack:
-        thread_name: rs.media.module (0x0)
-        process_name: com.android.providers.media.module (0x0)
-        thread_state: S (0x0)
-        critical path (0x0)
+            Sample:
+            Values: 0
+            Stack:
+            thread_name: rs.media.module (0x0)
+            process_name: com.android.providers.media.module (0x0)
+            thread_state: S (0x0)
+            critical path (0x0)
 
-        Sample:
-        Values: 0
-        Stack:
-        thread_state: R (0x0)
-        critical path (0x0)
+            Sample:
+            Values: 0
+            Stack:
+            thread_state: R (0x0)
+            critical path (0x0)
 
-        Sample:
-        Values: 0
-        Stack:
-        thread_state: S (0x0)
-        critical path (0x0)
+            Sample:
+            Values: 0
+            Stack:
+            thread_state: S (0x0)
+            critical path (0x0)
 
-        Sample:
-        Values: 1101
-        Stack:
-        binder transaction (0x0)
-        bindApplication (0x0)
-        thread_name: rs.media.module (0x0)
-        process_name: com.android.providers.media.module (0x0)
-        thread_state: R (0x0)
-        critical path (0x0)
+            Sample:
+            Values: 1101
+            Stack:
+            binder transaction (0x0)
+            bindApplication (0x0)
+            thread_name: rs.media.module (0x0)
+            process_name: com.android.providers.media.module (0x0)
+            thread_state: R (0x0)
+            critical path (0x0)
 
-        Sample:
-        Values: 13010
-        Stack:
-        cpu: 0 (0x0)
-        binder reply (0x0)
-        blocking thread_name: binder:553_3 (0x0)
-        blocking process_name: /system/bin/mediaserver (0x0)
-        blocking thread_state: Running (0x0)
-        binder transaction (0x0)
-        bindApplication (0x0)
-        thread_name: rs.media.module (0x0)
-        process_name: com.android.providers.media.module (0x0)
-        thread_state: S (0x0)
-        critical path (0x0)
+            Sample:
+            Values: 13010
+            Stack:
+            cpu: 0 (0x0)
+            binder reply (0x0)
+            blocking thread_name: binder:553_3 (0x0)
+            blocking process_name: /system/bin/mediaserver (0x0)
+            blocking thread_state: Running (0x0)
+            binder transaction (0x0)
+            bindApplication (0x0)
+            thread_name: rs.media.module (0x0)
+            process_name: com.android.providers.media.module (0x0)
+            thread_state: S (0x0)
+            critical path (0x0)
 
-        Sample:
-        Values: 1889
-        Stack:
-        cpu: 0 (0x0)
-        blocking thread_name: binder:553_3 (0x0)
-        blocking process_name: /system/bin/mediaserver (0x0)
-        blocking thread_state: Running (0x0)
-        binder transaction (0x0)
-        bindApplication (0x0)
-        thread_name: rs.media.module (0x0)
-        process_name: com.android.providers.media.module (0x0)
-        thread_state: S (0x0)
-        critical path (0x0)
+            Sample:
+            Values: 1889
+            Stack:
+            cpu: 0 (0x0)
+            blocking thread_name: binder:553_3 (0x0)
+            blocking process_name: /system/bin/mediaserver (0x0)
+            blocking thread_state: Running (0x0)
+            binder transaction (0x0)
+            bindApplication (0x0)
+            thread_name: rs.media.module (0x0)
+            process_name: com.android.providers.media.module (0x0)
+            thread_state: S (0x0)
+            critical path (0x0)
         """))
 
   # Test machine_id ID of the sched table.
