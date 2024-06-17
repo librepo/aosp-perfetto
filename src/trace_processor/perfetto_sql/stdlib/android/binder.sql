@@ -16,6 +16,7 @@
 
 INCLUDE PERFETTO MODULE android.process_metadata;
 INCLUDE PERFETTO MODULE android.suspend;
+INCLUDE PERFETTO MODULE graphs.search;
 
 -- Count Binder transactions per process.
 CREATE PERFETTO VIEW android_binder_metrics_by_process(
@@ -57,10 +58,17 @@ WITH maybe_broken_binder_txn AS (
     GROUP BY ancestor.id
 ), nested_binder_txn AS (
   -- Detect the non-broken cases which are just nested binder txns
-    SELECT slice_out AS id
-    FROM maybe_broken_binder_txn
-    JOIN following_flow(maybe_broken_binder_txn.id)
-  ), broken_binder_txn AS (
+  SELECT DISTINCT root_node_id AS id
+    FROM
+      graph_reachable_weight_bounded_dfs
+        !((SELECT slice_out AS source_node_id, slice_in AS dest_node_id, 0 AS edge_weight FROM flow),
+          (
+            SELECT slice_out AS root_node_id, 1 AS root_target_weight
+            FROM flow
+            JOIN maybe_broken_binder_txn ON slice_out = maybe_broken_binder_txn.id
+          ),
+          1)
+), broken_binder_txn AS (
   -- Exclude the nested txns from the 'maybe broken' set
     SELECT * FROM maybe_broken_binder_txn
     EXCEPT
