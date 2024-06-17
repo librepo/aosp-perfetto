@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64110c89_fc7edb51",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-17T14:12:05Z",
+      "side": 1,
+      "message": "nit: probably a better commit title would be beneficial? something like `Add skeleton of plugin to automatically pin Android performance metrics`",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 83
+      },
+      "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eacec141_06a819f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-17T14:12:05Z",
+      "side": 1,
+      "message": "nit: no need for a new line between those 3 elements",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 52
+      },
+      "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f4d9bdf_45edaf17",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/handlerRegistry.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-17T14:12:05Z",
+      "side": 1,
+      "message": "nit; let\u0027s add a small todo with the bug id to say we\u0027re going to add the handelrs here",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2e2921f9_92b37e4c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/handlerRegistry.ts",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "// TODO(b/281551111): Add handlers for PinJankMetricSlice.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a889c30_953eeb1b",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-17T14:12:05Z",
+      "side": 1,
+      "message": "nit, for clarity: extract this in a local private method with a meaningful name? also it would be nice to include an example of how the URL would look like, probably in the plugin top level comment",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e2c154f1_41c52649",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "    this.metrics \u003d this.getMetricsFromHash();\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "\n  private getMetricsFromHash(): string[] {\n    const metricVal \u003d location.hash;\n    const match \u003d metricVal.match(\n      /dev\\.perfetto\\.PinJankMetricSlice:enable\u003d(.*)/,\n    );\n    if (match !\u003d\u003d null) {\n      const capturedString \u003d match[1];\n      if (capturedString.includes(\u0027--\u0027)) {\n        return capturedString.split(\u0027--\u0027);\n      } else {\n        return [capturedString];\n      }\n    }\n    return [];\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "611b32bc_bcc2e498",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-17T14:12:05Z",
+      "side": 1,
+      "message": "let\u0027s just call this for now in this cl, without the query preconditions?",
+      "range": {
+        "startLine": 47,
+        "startChar": 10,
+        "endLine": 47,
+        "endChar": 47
+      },
+      "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18ba400c_712c1622",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-17T14:12:05Z",
+      "side": 1,
+      "message": "why this timeout? is it to ensure ordering? if so.. it\u0027s quite error prone. Which is the problem here?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 22
+      },
+      "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
