@@ -125,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b5c0a07_057b6e3d",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-17T08:36:04Z",
+      "side": 1,
+      "message": "Let\u0027s create the different types used by several handlers here then. But I think those are details that we can keep only inside the handlers folder: index.ts shoulnd\u0027t know about them",
+      "parentUuid": "bb1f59a1_cde30ff8",
+      "range": {
+        "startLine": 17,
+        "startChar": 17,
+        "endLine": 17,
+        "endChar": 27
+      },
+      "revId": "c4dc6a6ddedb7491cf042e30fb3b76e6cec95baf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07e3f8cd_fc47f6f8",
         "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
         "patchSetId": 3
@@ -369,6 +393,30 @@
       "side": 1,
       "message": "We can do that but since all the handler are anyway goin to do this query, then for multiple metric it might be unnecessarily executed multiple times. So it will just add extra load time. That\u0027s why moving here to reduce that.",
       "parentUuid": "a2fc6b34_e274dd80",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 54
+      },
+      "revId": "c4dc6a6ddedb7491cf042e30fb3b76e6cec95baf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a4e0868_43d389c1",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-17T08:36:04Z",
+      "side": 1,
+      "message": "I see: let\u0027s make it clear by writing it in a comment. Could we move this to another cl thouogh? It will make it easier for the perfetto team to review the increase in the run_metric number",
+      "parentUuid": "a3249b02_0e7deb44",
       "range": {
         "startLine": 61,
         "startChar": 8,
