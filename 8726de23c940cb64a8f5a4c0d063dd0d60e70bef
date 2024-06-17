@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfd7154e_cb3f9dfb",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/array.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-17T06:27:30Z",
+      "side": 1,
+      "message": "Please describe array function and it\u0027s purpose here",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 63
+      },
+      "revId": "8726de23c940cb64a8f5a4c0d063dd0d60e70bef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
