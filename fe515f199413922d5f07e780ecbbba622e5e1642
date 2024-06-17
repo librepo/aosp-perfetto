@@ -1,0 +1,88 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f65261b_56daedb2",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/pinFullTraceJank.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-17T14:13:58Z",
+      "side": 1,
+      "message": "nit: missing return type?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 2
+      },
+      "revId": "fe515f199413922d5f07e780ecbbba622e5e1642",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ae5fd40_12101570",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/pinFullTraceJank.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-17T14:13:58Z",
+      "side": 1,
+      "message": "probably we can return an optional metricData instead of the matched boolean?",
+      "range": {
+        "startLine": 35,
+        "startChar": 11,
+        "endLine": 35,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3ce01737_d9e06fe8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/pinFullTraceJank.ts",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "export function match(metricKey: string): MetricData|undefined {\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/pinFullTraceJank.ts",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "    return metricData;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/pinFullTraceJank.ts",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "  return undefined;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fe515f199413922d5f07e780ecbbba622e5e1642",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
