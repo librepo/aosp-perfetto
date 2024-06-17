@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd870a02_917d4c30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-17T11:05:49Z",
+      "side": 1,
+      "message": "As with the array CL, open to suggestions as to how given there is no way to query the contents of structs from SQL.",
+      "parentUuid": "d9d79044_d80183c5",
+      "revId": "4a0c9597a972a0692653fdc59c9631a0b1895528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40c3cbb5_91c9c0fb",
         "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/struct.cc",
         "patchSetId": 1
@@ -48,6 +66,30 @@
       "writtenOn": "2024-06-17T06:31:57Z",
       "side": 1,
       "message": "a struct. And maybe write what do you mean by struct.",
+      "range": {
+        "startLine": 39,
+        "startChar": 43,
+        "endLine": 39,
+        "endChar": 52
+      },
+      "revId": "4a0c9597a972a0692653fdc59c9631a0b1895528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edf6dad9_76bb2a56",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/struct.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-17T11:05:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40c3cbb5_91c9c0fb",
       "range": {
         "startLine": 39,
         "startChar": 43,
@@ -71,6 +113,30 @@
       "writtenOn": "2024-06-17T06:31:57Z",
       "side": 1,
       "message": "Please add comment",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 64
+      },
+      "revId": "4a0c9597a972a0692653fdc59c9631a0b1895528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f97e88d_c52ac795",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/struct.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-17T11:05:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a3efad0_e6756395",
       "range": {
         "startLine": 26,
         "startChar": 0,
