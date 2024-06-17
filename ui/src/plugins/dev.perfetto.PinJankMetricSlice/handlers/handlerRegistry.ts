@@ -14,5 +14,9 @@
 
 import {MetricHandler} from './metricUtils';
 import {pinCujScopedJank} from './pinCujScoped';
+import {pinFullTraceJank} from './pinFullTraceJank';
 
-export const METRIC_HANDLERS: MetricHandler[] = [pinCujScopedJank];
+export const METRIC_HANDLERS: MetricHandler[] = [
+  pinCujScopedJank,
+  pinFullTraceJank,
+];
