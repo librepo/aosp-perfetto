@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02cc4fbb_5f5c5f81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-17T14:16:39Z",
+      "side": 1,
+      "message": "nit: could you rephrase as \"Extract jank classification between app/sf in std lib\"?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 58
+      },
+      "revId": "33ffec5609d1b1ad099ab9ab2366800410f90f21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47884e31_c87a0482",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-17T14:16:39Z",
+      "side": 1,
+      "message": "This is likely covered by some diff tests already: could you look for them and add the name of one here?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "33ffec5609d1b1ad099ab9ab2366800410f90f21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85bee3ae_50fad3b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-17T14:16:39Z",
+      "side": 1,
+      "message": "nit: likely unwanted?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 83
+      },
+      "revId": "33ffec5609d1b1ad099ab9ab2366800410f90f21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d856c7d1_c1ac2f36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-17T14:16:39Z",
+      "side": 1,
+      "message": "SGTM % nits. Feel free to send this cl independently of the others, as it\u0027s not dependent on any other code",
+      "revId": "33ffec5609d1b1ad099ab9ab2366800410f90f21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
