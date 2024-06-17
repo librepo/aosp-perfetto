@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eb3bf55_cc6563b5",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/binder.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-17T16:12:01Z",
+      "side": 1,
+      "message": "Can we maybe have a stdlib function to do this? (maybe added to the slice modules). Really we should look into deprecating following flow entirely.",
+      "range": {
+        "startLine": 59,
+        "startChar": 27,
+        "endLine": 70,
+        "endChar": 12
+      },
+      "revId": "b05e04142240512023d754777d9a42a6b2a06fc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
