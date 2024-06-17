@@ -16,6 +16,69 @@
       "message": "PTAL thanks!",
       "revId": "4a0c9597a972a0692653fdc59c9631a0b1895528",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9d79044_d80183c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-17T06:31:57Z",
+      "side": 1,
+      "message": "Please add diff tests",
+      "revId": "4a0c9597a972a0692653fdc59c9631a0b1895528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40c3cbb5_91c9c0fb",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/struct.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-17T06:31:57Z",
+      "side": 1,
+      "message": "a struct. And maybe write what do you mean by struct.",
+      "range": {
+        "startLine": 39,
+        "startChar": 43,
+        "endLine": 39,
+        "endChar": 52
+      },
+      "revId": "4a0c9597a972a0692653fdc59c9631a0b1895528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a3efad0_e6756395",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/struct.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-17T06:31:57Z",
+      "side": 1,
+      "message": "Please add comment",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 64
+      },
+      "revId": "4a0c9597a972a0692653fdc59c9631a0b1895528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
