@@ -13,5 +13,6 @@
 // limitations under the License.
 
 import {MetricHandler} from './metricUtils';
+import {pinCujScopedJank} from './pinCujScoped';
 
-export const METRIC_HANDLERS: MetricHandler[] = [];
+export const METRIC_HANDLERS: MetricHandler[] = [pinCujScopedJank];
