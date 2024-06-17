@@ -37,7 +37,7 @@ import dataclasses
 from dataclasses import dataclass
 
 EXPECTED_ANY_COUNT = 73
-EXPECTED_RUN_METRIC_COUNT = 5
+EXPECTED_RUN_METRIC_COUNT = 8
 
 ROOT_DIR = os.path.dirname(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
