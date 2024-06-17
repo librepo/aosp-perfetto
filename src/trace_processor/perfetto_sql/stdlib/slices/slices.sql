@@ -84,3 +84,31 @@ LEFT JOIN thread USING (utid)
 LEFT JOIN process process1 ON thread.upid = process1.upid
 LEFT JOIN process_track ON slice.track_id = process_track.id
 LEFT JOIN process process2 ON process_track.upid = process2.upid;
+
+-- Computes the "reachable" set of slices from the |flows| table, starting from slice ids
+-- specified in |source_table|. This provides a more efficient result than with the in-built
+-- following_flow operator.
+CREATE PERFETTO MACRO slice_following_flow(
+  -- A table/view/subquery corresponding to the nodes to start the reachability search.
+  -- This table must have a uint32 "id" column.
+  source_table TableOrSubquery
+)
+-- The returned table has the schema (root_node_id, node_id UINT32, parent_node_id UINT32).
+-- |root_node_id| is the id of the starting node under which this edge was encountered.
+-- |node_id| is the id of the node from the input graph and |parent_node_id|
+-- is the id of the node which was the first encountered predecessor in a DFS
+-- search of the graph.
+RETURNS TableOrSubquery AS
+(
+SELECT *
+FROM
+  graph_reachable_weight_bounded_dfs
+    !((SELECT slice_out AS source_node_id, slice_in AS dest_node_id, 0 AS edge_weight FROM flow),
+      (
+        SELECT slice_out AS root_node_id, 1 AS root_target_weight
+        FROM flow
+        JOIN (SELECT id FROM $source_table) source
+          ON slice_out = source.id
+      ),
+      1)
+);
