@@ -6459,6 +6459,50 @@ TEST_P(PerfettoStartupTracingApiTest, IncompatibleConfig) {
   EXPECT_THAT(slices, ElementsAre("E"));
 }
 
+TEST_P(PerfettoStartupTracingApiTest, TwoNamespacesAndSessionNotAdopted) {
+  // Register TrackEvent in the first namespace
+  perfetto::TrackEvent::Register();
+
+  // Configure and start a startup tracing session
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+
+  perfetto::protos::gen::TrackEventConfig te_cfg;
+  te_cfg.add_disabled_categories("*");
+  te_cfg.add_enabled_categories("foo");
+  te_cfg.add_enabled_categories("other_ns");
+  te_cfg.set_filter_debug_annotations(true);
+  ds_cfg->set_track_event_config_raw(te_cfg.SerializeAsString());
+
+  SetupStartupTracingOpts opts;
+  opts.backend = GetParam();
+  session_ = perfetto::Tracing::SetupStartupTracing(cfg, std::move(opts));
+  perfetto::test::SyncProducers();
+
+  // Now register TrackEvent in the second namespace
+  other_ns::TrackEvent::Register();
+
+  // Start a normal tracing session. The config will have
+  // |filter_debug_annotations| set to false, so it will not adopt the startup
+  // session.
+  auto* tracing_session = NewTraceWithCategories({"foo", "other_ns"});
+  tracing_session->get()->StartBlocking();
+
+  TRACE_EVENT_INSTANT("foo", "MainNamespaceEvent");
+  {
+    PERFETTO_USE_CATEGORIES_FROM_NAMESPACE_SCOPED(other_ns);
+    TRACE_EVENT_INSTANT("other_ns", "OtherNamespaceEvent");
+  }
+
+  // Expect that slices from both namespaces are in the trace
+  auto slices = StopSessionAndReadSlicesFromTrace(tracing_session);
+  EXPECT_THAT(slices, ElementsAre("I:foo.MainNamespaceEvent",
+                                  "I:other_ns.OtherNamespaceEvent"));
+}
+
 TEST_P(PerfettoStartupTracingApiTest, WithExistingSmb) {
   {
     // Start and tear down a first session, just to set up the SMB.
