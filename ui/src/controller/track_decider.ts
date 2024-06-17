@@ -75,6 +75,8 @@ const IRQ_REGEX = new RegExp('^(Irq|SoftIrq) Cpu.*');
 const CHROME_TRACK_REGEX = new RegExp('^Chrome.*|^InputLatency::.*');
 const CHROME_TRACK_GROUP = 'Chrome Global Tracks';
 const MISC_GROUP = 'Misc Global Tracks';
+const WATTSON_REGEX = new RegExp('^Wattson.*');
+const WATTSON_TRACK_GROUP = 'Wattson';
 
 export async function decideTracks(
   engine: EngineBase,
@@ -132,6 +134,28 @@ class TrackDecider {
         name,
         trackGroup: SCROLLING_TRACK_GROUP,
       });
+    }
+  }
+
+  async addCpuPowerTracks(engine: Engine): Promise<void> {
+    const cpus = globals.traceContext.cpus;
+
+    for (const cpu of cpus) {
+      const cpuPowerResults = await engine.query(`
+        INCLUDE PERFETTO MODULE wattson.curves.ungrouped;
+
+        SELECT cpu${cpu}_curve from _system_state_curves
+      `);
+
+      if (cpuPowerResults.numRows() > 0) {
+        this.tracksToAdd.push({
+          uri: `perfetto.CpuPower#CPU${cpu}`,
+          trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
+          name: `Wattson Cpu ${cpu} Power`,
+          trackGroup: SCROLLING_TRACK_GROUP,
+          // trackGroup: undefined,
+        });
+      }
     }
   }
 
@@ -1443,6 +1467,9 @@ class TrackDecider {
     await this.addAnnotationTracks(
       this.engine.getProxy('TrackDecider::addAnnotationTracks'),
     );
+    await this.addCpuPowerTracks(
+      this.engine.getProxy('TrackDecider::addCpuPowerTracks'),
+    );
     await this.groupGlobalIonTracks();
     await this.groupGlobalIostatTracks(F2FS_IOSTAT_TAG, F2FS_IOSTAT_GROUP_NAME);
     await this.groupGlobalIostatTracks(
@@ -1464,6 +1491,7 @@ class TrackDecider {
     await this.groupTracksByRegex(TEMPERATURE_REGEX, TEMPERATURE_GROUP);
     await this.groupTracksByRegex(IRQ_REGEX, IRQ_GROUP);
     await this.groupTracksByRegex(CHROME_TRACK_REGEX, CHROME_TRACK_GROUP);
+    await this.groupTracksByRegex(WATTSON_REGEX, WATTSON_TRACK_GROUP);
     await this.groupMiscNonAllowlistedTracks(MISC_GROUP);
 
     // Add user slice tracks before listing the processes. These tracks will
