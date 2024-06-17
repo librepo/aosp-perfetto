@@ -31,7 +31,7 @@ class GraphSearchTests(TestSuite):
             SELECT 0 as source_node_id, 0 AS dest_node_id
             WHERE FALSE
           )
-          SELECT * FROM graph_reachable_dfs!(foo, NULL)
+          SELECT * FROM graph_reachable_dfs!(foo, (SELECT NULL AS node_id))
         """,
         out=Csv("""
         "node_id","parent_node_id"
@@ -48,7 +48,7 @@ class GraphSearchTests(TestSuite):
             UNION ALL
             SELECT 10, 10
           )
-          SELECT * FROM graph_reachable_dfs!(foo, 5);
+          SELECT * FROM graph_reachable_dfs!(foo, (SELECT 5 AS node_id));
         """,
         out=Csv("""
         "node_id","parent_node_id"
@@ -69,7 +69,7 @@ class GraphSearchTests(TestSuite):
           UNION ALL
           VALUES (0, 10);
 
-          SELECT * FROM graph_reachable_dfs!(foo, 0);
+          SELECT * FROM graph_reachable_dfs!(foo, (SELECT 0 AS node_id));
         """,
         out=Csv("""
         "node_id","parent_node_id"
@@ -112,7 +112,7 @@ class GraphSearchTests(TestSuite):
               NULL,
               char(parent_node_id)
             ) AS parent_node_id
-          FROM graph_reachable_dfs!(bar, unicode('R'))
+          FROM graph_reachable_dfs!(bar, (SELECT unicode('R') AS node_id))
           ORDER BY node_id;
         """,
         out=Csv("""
