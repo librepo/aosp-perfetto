@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bfd3edb_69f75b61",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-18T17:32:25Z",
+      "side": 1,
+      "message": "Just a note: by doing this, you are forever making it such that your table cannot be ordered by timestamp. I see that right now you don\u0027t set the sorted flag on your tables (meaning any queries on timestamp you are doing will be less efficient): doing this means you will not be able to set this flag in the future.\n\nThe general practice we have is to \"reserve\" a row setting as much data as we can in the table and going back and fixing any columns retroactively. But we never touch columns like timestamp which we need to be sorted.\n\nJust my 2c, these are your tables you can do what you want but you are setting yourself up for inefficiencies in the future.",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4f28cd90_d93b5342",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/winscope/protolog_parser.cc",
+              "range": {
+                "startLine": 222,
+                "startChar": 0,
+                "endLine": 222,
+                "endChar": 0
+              },
+              "replacement": "  // TODO(b/289011111): Add sorting by timestamp to protolog table.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "308ce46f39c546c1ab31e148cc621a35b855c530",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
