@@ -22,6 +22,30 @@
       },
       "revId": "70624a4911755f662959f839395f7f85888c376b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b54c5cea_c8c2e6cb",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidLongBatteryTracing/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2024-06-18T14:13:29Z",
+      "side": 1,
+      "message": "Yeah it\u0027s sort of legit, the underlying atom unfortunately merges things that overlap by adding them. It\u0027s in practice close to a percentage but not quite. We probably shouldn\u0027t cap because it is useful to see how much we go over.\n\nYes, this is not beautiful.",
+      "parentUuid": "5ccebf3e_d857d314",
+      "range": {
+        "startLine": 1425,
+        "startChar": 0,
+        "endLine": 1425,
+        "endChar": 48
+      },
+      "revId": "70624a4911755f662959f839395f7f85888c376b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
