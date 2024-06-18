@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "211d7612_01f4eb4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896938
+      },
+      "writtenOn": "2024-06-18T06:00:11Z",
+      "side": 1,
+      "message": "LGTM, fix the commit message.",
+      "revId": "fe515f199413922d5f07e780ecbbba622e5e1642",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f65261b_56daedb2",
