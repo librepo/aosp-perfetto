@@ -17,8 +17,11 @@ import {METRIC_HANDLERS} from './handlers/handlerRegistry';
 
 const PLUGIN_ID = 'dev.perfetto.PinJankMetricSlice';
 
-// Plugin that adds and pins the debug track for the metric passed
-// For more context  - b/337774166
+const JANK_CUJ_QUERY_PRECONDITIONS = `
+  SELECT RUN_METRIC('android/android_blocking_calls_cuj_metric.sql');
+`;
+
+// Plugin that pins the relevant debug tracks according to the metric name
 class PinJankMetricSlice implements Plugin {
   private metrics: string[] = [];
 
@@ -47,12 +50,16 @@ class PinJankMetricSlice implements Plugin {
       id: 'dev.perfetto.PinJankMetricSlice#PinJankMetricSlice',
       name: 'Add and Pin: Jank Metric Slice',
       callback: () => {
-        this.callHandlers(this.metrics, ctx);
+        ctx.engine.query(JANK_CUJ_QUERY_PRECONDITIONS).then(() => {
+          this.callHandlers(this.metrics, ctx);
+        });
       },
     });
     setTimeout(() => {
       if (this.metrics.length !== 0) {
-        this.callHandlers(this.metrics, ctx);
+        ctx.engine.query(JANK_CUJ_QUERY_PRECONDITIONS).then(() => {
+          this.callHandlers(this.metrics, ctx);
+        });
       }
     }, 1000);
   }
