@@ -19,6 +19,7 @@ syntax = "proto3";
 package perfetto.protos;
 
 import "protos/perfetto/trace_processor/trace_processor.proto";
+import "protos/perfetto/bigtrace/worker.proto";
 
 // gRPC Interface for a Bigtrace Orchestrator
 
@@ -28,16 +29,11 @@ import "protos/perfetto/trace_processor/trace_processor.proto";
 service BigtraceOrchestrator {
   // Executes a SQL query on the specified list of traces and returns a stream
   // of the result of the query for a given trace
-  rpc Query(BigtraceQueryArgs) returns (stream BigtraceQueryResponse) {}
+  rpc Query(BigtraceQueryArgs) returns (stream BigtraceQueryTraceResponse) {}
 }
 
 // Request/Response for TraceListQuery
 message BigtraceQueryArgs {
   repeated string traces = 1;
   optional string sql_query = 2;
-}
-
-message BigtraceQueryResponse {
-  optional string trace = 1;
-  repeated QueryResult result = 2;
 }
