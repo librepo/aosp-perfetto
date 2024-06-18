@@ -437,6 +437,21 @@ BitVector BitVector::FromSortedIndexVector(
   return {words, counts, size};
 }
 
+BitVector BitVector::FromUnsortedIndexVector(
+    const std::vector<int64_t>& indices) {
+  if (indices.empty()) {
+    return {};
+  }
+  auto bv_size =
+      static_cast<uint32_t>(*std::max_element(indices.begin(), indices.end())) +
+      1;
+  BitVector bv(bv_size);
+  for (const int64_t& i : indices) {
+    bv.Set(static_cast<uint32_t>(i));
+  }
+  return bv;
+}
+
 BitVector BitVector::IntersectRange(uint32_t range_start,
                                     uint32_t range_end) const {
   // We should skip all bits until the index of first set bit bigger than

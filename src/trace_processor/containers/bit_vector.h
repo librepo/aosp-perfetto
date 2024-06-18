@@ -353,6 +353,15 @@ class BitVector {
   PERFETTO_WARN_UNUSED_RESULT static BitVector FromSortedIndexVector(
       const std::vector<int64_t>&);
 
+  // Creates BitVector from a vector of unsorted indices. Set bits in the
+  // resulting BitVector are values from the index vector.
+  // Note for callers - the passed index vector has to:
+  // - be sorted
+  // - have first element >= 0
+  // - last value smaller than numeric limit of uint32_t.
+  PERFETTO_WARN_UNUSED_RESULT static BitVector FromUnsortedIndexVector(
+      const std::vector<int64_t>&);
+
   // Creates a BitVector of size `min(range_end, size())` with bits between
   // |start| and |end| filled with corresponding bits from |this| BitVector.
   PERFETTO_WARN_UNUSED_RESULT BitVector
