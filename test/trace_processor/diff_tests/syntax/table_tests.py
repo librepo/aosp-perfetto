@@ -327,3 +327,16 @@ class PerfettoTable(TestSuite):
         "id","numeric","string","nullable"
         0,3111,460,0
         """))
+
+  def create_perfetto_index(self):
+    return DiffTestBlueprint(
+        trace=DataPath('example_android_trace_30s.pb'),
+        query="""
+        CREATE PERFETTO INDEX foo ON internal_slice(track_id);
+        SELECT count() FROM internal_slice
+        WHERE track_id > 10;
+        """,
+        out=Csv("""
+        "id","numeric","string","nullable"
+        0,3111,460,0
+        """))
