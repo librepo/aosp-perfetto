@@ -37,6 +37,10 @@
 
 namespace perfetto::trace_processor {
 
+namespace {
+using OrderedIndexes = column::DataLayerChain::OrderedIndices;
+}
+
 // Represents a table of data with named, strongly typed columns.
 class Table {
  public:
@@ -140,6 +144,25 @@ class Table {
     return Iterator(this, std::move(rm));
   }
 
+  bool HasIndexOnCol(uint32_t col_idx) const {
+    PERFETTO_DCHECK(indexes_.size() == columns_.size());
+    return indexes_[col_idx].has_value();
+  }
+
+  const column::DataLayerChain::OrderedIndices* GetIndexOnCol(
+      uint32_t col_idx) const {
+    PERFETTO_DCHECK(HasIndexOnCol(col_idx));
+    return &(*indexes_[col_idx]);
+  }
+
+  bool AddIndex(uint32_t col_idx, OrderedIndexes index) const {
+    if (HasIndexOnCol(col_idx)) {
+      return false;
+    }
+    indexes_[col_idx] = std::make_optional<OrderedIndexes>(std::move(index));
+    return true;
+  }
+
   // Sorts the table using the specified order by constraints.
   Table Sort(const std::vector<Order>&) const;
 
@@ -225,6 +248,8 @@ class Table {
   std::vector<RefPtr<column::DataLayer>> null_layers_;
   std::vector<RefPtr<column::DataLayer>> overlay_layers_;
   mutable std::vector<std::unique_ptr<column::DataLayerChain>> chains_;
+
+  mutable std::vector<std::optional<OrderedIndexes>> indexes_;
 };
 
 }  // namespace perfetto::trace_processor

@@ -33,6 +33,8 @@ namespace perfetto::trace_processor {
 namespace {
 
 using Range = RowMap::Range;
+using Indices = column::DataLayerChain::Indices;
+using OrderedIndices = column::DataLayerChain::OrderedIndices;
 
 }  // namespace
 
@@ -116,7 +118,6 @@ void QueryExecutor::IndexSearch(const Constraint& c,
   // Create outmost TableIndexVector.
   std::vector<uint32_t> table_indices = std::move(*rm).TakeAsIndexVector();
 
-  using Indices = column::DataLayerChain::Indices;
   Indices indices = Indices::Create(table_indices, Indices::State::kMonotonic);
   chain.IndexSearch(c.op, c.value, indices);
 
@@ -131,8 +132,34 @@ void QueryExecutor::IndexSearch(const Constraint& c,
 
 RowMap QueryExecutor::FilterLegacy(const Table* table,
                                    const std::vector<Constraint>& c_vec) {
+  uint32_t i = 0;
   RowMap rm(0, table->row_count());
-  for (const auto& c : c_vec) {
+  const auto& front_c = c_vec.front();
+
+  // Filter on index.
+  if (front_c.op != FilterOp::kGlob && front_c.op != FilterOp::kRegex &&
+      table->HasIndexOnCol(c_vec.front().col_idx)) {
+    i = 1;
+    const OrderedIndices* index = table->GetIndexOnCol(front_c.col_idx);
+
+    if (front_c.op == FilterOp::kNe) {
+      // For `kNe` we have to invert the results of filtering on `kEq`.
+      Range r = table->ChainForColumn(front_c.col_idx)
+                    .OrderedIndexSearch(FilterOp::kEq, front_c.value, *index);
+      std::vector<uint32_t> rm_vec(index->data, index->data + r.start);
+      rm_vec.insert(rm_vec.end(), index->data + r.end,
+                    index->data + index->size);
+      rm = RowMap(std::move(rm_vec));
+    } else {
+      Range r = table->ChainForColumn(front_c.col_idx)
+                    .OrderedIndexSearch(front_c.op, front_c.value, *index);
+      std::vector<uint32_t> rm_vec(index->data + r.start, index->data + r.end);
+      rm = RowMap(std::move(rm_vec));
+    }
+  }
+
+  for (; i < c_vec.size(); i++) {
+    const auto& c = c_vec[i];
     FilterColumn(c, table->ChainForColumn(c.col_idx), &rm);
   }
   return rm;
