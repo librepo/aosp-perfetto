@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed54a376_b7755343",
+        "filename": "python/perfetto/trace_processor/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-18T11:49:04Z",
+      "side": 1,
+      "message": "nit: this should be sorted.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 78
+      },
+      "revId": "37155bef31a269caa588e2a853c7354741b77f58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86689905_c419cb90",
+        "filename": "python/test/api_unittest.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-18T11:49:04Z",
+      "side": 1,
+      "message": "We should probably rename this file to match what it\u0027s testing now.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 52
+      },
+      "revId": "37155bef31a269caa588e2a853c7354741b77f58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50d1d343_6c4293a9",
+        "filename": "python/test/api_unittest.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-18T11:49:04Z",
+      "side": 1,
+      "message": "Some of these imports may not be necessary anymore.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 56
+      },
+      "revId": "37155bef31a269caa588e2a853c7354741b77f58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
