@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bf18202_58004a8a",
+        "filename": "python/perfetto/common/query_result_iterator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-06-18T14:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66787080_adb184a3",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "99bb6e77c4a1a281c8186a728515ab1aa8718ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ab234d5_98c1b13b",
@@ -105,6 +129,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "934d2e80_80dae3da",
+        "filename": "python/perfetto/common/query_result_iterator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-06-18T14:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ab234d5_98c1b13b",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 34
+      },
+      "revId": "99bb6e77c4a1a281c8186a728515ab1aa8718ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99e155e6_b20bef65",
@@ -118,6 +166,30 @@
       "writtenOn": "2024-06-18T13:06:48Z",
       "side": 1,
       "message": "We probably need to have a description of this here.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "99bb6e77c4a1a281c8186a728515ab1aa8718ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cceb5b6a_17638ffe",
+        "filename": "python/perfetto/common/query_result_iterator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-06-18T14:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99e155e6_b20bef65",
       "range": {
         "startLine": 23,
         "startChar": 0,
