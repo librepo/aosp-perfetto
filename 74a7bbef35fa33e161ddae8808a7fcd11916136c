@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3116b98_5bc52e9e",
+        "filename": "ui/src/frontend/debug_tracks/debug_tracks.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-18T17:26:35Z",
+      "side": 1,
+      "message": "Instead of checking for `argColumns`, could we just pass a lambda responsible for creating the track to this function?",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 0
+      },
+      "revId": "74a7bbef35fa33e161ddae8808a7fcd11916136c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2b61778_37c8997b",
+        "filename": "ui/src/frontend/debug_tracks/debug_tracks.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-18T17:26:35Z",
+      "side": 1,
+      "message": "Could we pass `undefined` here to indicate absence of the data rather than an empty string?",
+      "range": {
+        "startLine": 247,
+        "startChar": 24,
+        "endLine": 247,
+        "endChar": 27
+      },
+      "revId": "74a7bbef35fa33e161ddae8808a7fcd11916136c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
