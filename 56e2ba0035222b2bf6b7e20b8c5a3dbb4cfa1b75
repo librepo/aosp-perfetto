@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7210749_bb870e1e",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-18T14:11:04Z",
+      "side": 0,
+      "message": "I realise it\u0027s not clear, but this file should be considered legacy for the time being.\n\nYou can add tracks without touching this file by tweaking how you register tracks - see comments I\u0027ve left there.",
+      "revId": "56e2ba0035222b2bf6b7e20b8c5a3dbb4cfa1b75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
