@@ -16,6 +16,75 @@
       "message": "Not for landing, but a written proposal for handling selection",
       "revId": "2358fcaf50c70822b22209aff47689529d809bfc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd113e0f_cf3e8419",
+        "filename": "ui/src/common/selection_prototype.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-18T15:29:35Z",
+      "side": 1,
+      "message": "What do you mean by \"autocompletion\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "2358fcaf50c70822b22209aff47689529d809bfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c00fb9d_cfebf34b",
+        "filename": "ui/src/common/selection_prototype.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-18T15:29:35Z",
+      "side": 1,
+      "message": "What is a Slice then? Why isn\u0027t AndroidLogEvent an instant slice?",
+      "range": {
+        "startLine": 25,
+        "startChar": 62,
+        "endLine": 26,
+        "endChar": 74
+      },
+      "revId": "2358fcaf50c70822b22209aff47689529d809bfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ba641ec_5cb35ee9",
+        "filename": "ui/src/common/selection_prototype.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-18T15:29:35Z",
+      "side": 1,
+      "message": "I wonder if it would be more helpful to think about \"what we want to do with a (single) selection\" and go from there — specifically, keep selection abstract (track URI + id) and delegate the necessary operations (which core needs to be involved in) to methods on Track.\n\nThe list of operations on single selection I can currently think of:\n- Show the details panel.\n- Scroll to the selection.\n- Mark the selection range.\n- (not currently implemented) arrow navigation.\n\nI don\u0027t expect more operations, so it seems to me that it would be simpler to just have a \"return time range for this selection\" method on the track rather than baking this into the selection class itself.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "2358fcaf50c70822b22209aff47689529d809bfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
