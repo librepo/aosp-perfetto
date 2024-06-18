@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ccebf3e_d857d314",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidLongBatteryTracing/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2024-06-18T13:20:00Z",
+      "side": 1,
+      "message": "Is it legitimate when these go over 100%? Should the source query cap the values?",
+      "range": {
+        "startLine": 1425,
+        "startChar": 0,
+        "endLine": 1425,
+        "endChar": 48
+      },
+      "revId": "70624a4911755f662959f839395f7f85888c376b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
