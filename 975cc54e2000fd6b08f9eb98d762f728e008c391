@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed867846_628aed00",
+        "filename": "ui/src/core/default_plugins.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1896938
+      },
+      "writtenOn": "2024-06-18T05:03:54Z",
+      "side": 1,
+      "message": "question : Should this be added in the final cl ones everything is ready i.e. all the cls are submitted or is it fine if this runs even when only few of the cls are submitted in the chain?",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f4d9bdf_45edaf17",
         "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/handlerRegistry.ts",
         "patchSetId": 3
@@ -84,6 +107,75 @@
           ]
         }
       ],
+      "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "271bd619_ba873894",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1896938
+      },
+      "writtenOn": "2024-06-18T05:03:54Z",
+      "side": 1,
+      "message": "\u0027example: \u0027 same for below 2 examples\n\nAlso with regards to documentation of methods/interface - go/tsjs-style#method-and-function-comments , I feel its good to have a documentation when possible.",
+      "range": {
+        "startLine": 18,
+        "startChar": 29,
+        "endLine": 18,
+        "endChar": 30
+      },
+      "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bd058be_49ee6ee8",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1896938
+      },
+      "writtenOn": "2024-06-18T05:03:54Z",
+      "side": 1,
+      "message": "nit : adds and pins the debug track for the metric passed\n\nMore details can be added here, including the bugid for context",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc6b72bf_1216d20c",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1896938
+      },
+      "writtenOn": "2024-06-18T05:03:54Z",
+      "side": 1,
+      "message": "Im not sure about this plugin name, would something like \"AddJankDebugSlice\" suit better? \n@nicomazz@google.com any name suggestions or is the current one apt/fine.",
+      "range": {
+        "startLine": 23,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 24
+      },
       "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
