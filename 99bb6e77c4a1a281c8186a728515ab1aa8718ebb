@@ -1,0 +1,131 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66787080_adb184a3",
+        "filename": "python/perfetto/common/query_result_iterator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-18T13:06:48Z",
+      "side": 1,
+      "message": "nit: not needed.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "99bb6e77c4a1a281c8186a728515ab1aa8718ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ab234d5_98c1b13b",
+        "filename": "python/perfetto/common/query_result_iterator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-18T13:06:48Z",
+      "side": 1,
+      "message": "I guess you are doing this because you don\u0027t want to rely on TraceProcessorException. Unfortunately, this is going to change the API and cause problems in the situation where people rely on being able to catch TraceProcessorException: this is an API breaking change.",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3bac1867_e76fac59",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "python/perfetto/common/query_result_iterator.py",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "python/perfetto/common/query_result_iterator.py",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "      raise Exception(\"Cell count \" + str(len(self.__cells)) +\n                      \" is not a multiple of column count \" +\n                      str(len(self.__column_names)))\n"
+            },
+            {
+              "path": "python/perfetto/common/query_result_iterator.py",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": "            raise Exception(\u0027Invalid cell type\u0027)\n"
+            },
+            {
+              "path": "python/perfetto/common/query_result_iterator.py",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "      raise Exception(\n"
+            },
+            {
+              "path": "python/perfetto/common/query_result_iterator.py",
+              "range": {
+                "startLine": 158,
+                "startChar": 0,
+                "endLine": 159,
+                "endChar": 0
+              },
+              "replacement": "        raise Exception(\u0027Invalid cell type\u0027)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "99bb6e77c4a1a281c8186a728515ab1aa8718ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99e155e6_b20bef65",
+        "filename": "python/perfetto/common/query_result_iterator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-18T13:06:48Z",
+      "side": 1,
+      "message": "We probably need to have a description of this here.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "99bb6e77c4a1a281c8186a728515ab1aa8718ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
