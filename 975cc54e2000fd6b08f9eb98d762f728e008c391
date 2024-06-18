@@ -70,6 +70,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c34fcf_dca34466",
+        "filename": "ui/src/core/default_plugins.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-18T10:20:03Z",
+      "side": 1,
+      "message": "it\u0027s fine to add it now: it will not do any harm 😊",
+      "parentUuid": "ed867846_628aed00",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f4d9bdf_45edaf17",
@@ -129,6 +153,120 @@
         "startChar": 29,
         "endLine": 18,
         "endChar": 30
+      },
+      "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff468324_39a37c76",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-18T10:20:03Z",
+      "side": 1,
+      "message": "As I wrote in previous comments.. it would be nicer if this was split in different metric data, one for each handler, and if MetricData was the \"OR\" result between them.\n\nIn this way we can avoid having nullable fields, and better null safety\n\n(feel free instead to have an empty interface for now, and add fields as you add handlers as well)",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b86080a0_05f01c9b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "export interface MetricDataFT {\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "}\n\nexport interface MetricDataBlockingCall {\n  process?: string; // com.google.android.apps.nexuslauncher\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "}\n\nexport interface MetricDataJank {\n  process?: string; // com.google.android.apps.nexuslauncher\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "}\n\nexport interface MetricDataAggregation {\n  process?: string; // com.google.android.apps.nexuslauncher\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "export interface MetricData {\n  ft?: MetricDataFT;\n  blockingCall?: MetricDataBlockingCall;\n  jank?: MetricDataJank;\n  aggregation?: MetricDataAggregation;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "def7e05d_69e9123f",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-18T10:20:03Z",
+      "side": 1,
+      "message": "let\u0027s add a comment to all public methods and interfaces",
+      "range": {
+        "startLine": 32,
+        "startChar": 16,
+        "endLine": 32,
+        "endChar": 33
       },
       "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
