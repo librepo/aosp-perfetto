@@ -14,7 +14,6 @@
 
 import m from 'mithril';
 
-import {Actions} from '../common/actions';
 import {translateState} from '../common/thread_state';
 import {Anchor} from '../widgets/anchor';
 import {DetailsShell} from '../widgets/details_shell';
@@ -29,6 +28,7 @@ import {SlicePanel} from './slice_panel';
 import {DurationWidget} from './widgets/duration';
 import {Timestamp} from './widgets/timestamp';
 import {THREAD_STATE_TRACK_KIND} from '../core/track_kinds';
+import {URI} from '../public/utils';
 
 const MIN_NORMAL_SCHED_PRIORITY = 100;
 
@@ -241,13 +241,8 @@ export class SliceDetailsPanel extends SlicePanel {
 
     // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
     if (trackKey && sliceInfo.threadStateId) {
-      globals.makeSelection(
-        Actions.selectThreadState({
-          id: sliceInfo.threadStateId,
-          trackKey: trackKey.toString(),
-        }),
-      );
-
+      const uri = URI.forSqlRef('thread_state', 'id', sliceInfo.threadStateId);
+      globals.setSelection(uri);
       scrollToTrackAndTs(trackKey, sliceInfo.ts, true);
     }
   }

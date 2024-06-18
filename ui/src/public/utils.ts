@@ -18,6 +18,9 @@ import {LegacySelection} from '../common/state';
 import {BottomTab} from '../frontend/bottom_tab';
 
 import {LegacyDetailsPanel, Tab} from '.';
+import {duration, time} from '../base/time';
+import {Optional} from '../base/utils';
+import {assertFalse, assertTrue} from '../base/logging';
 
 export function getTrackName(
   args: Partial<{
@@ -166,4 +169,187 @@ export class BottomTabToTabAdapter implements Tab {
   render(): m.Children {
     return this.bottomTab.viewTab();
   }
+}
+
+export class URI {
+  constructor(private readonly uri: string) {}
+
+  static forSqlRef(table: string, col: string, value: string | number): URI {
+    return new URI(`/sql/${table}/${col}/${value}`);
+  }
+
+  static parseSqlRef(uri: string) {
+    if (!uri.startsWith('/sql/')) return undefined;
+    const parts = uri.split('/');
+    assertTrue(parts.length === 5 && parts[1] === 'sql');
+    return {
+      table: parts[2],
+      col: parts[3],
+      value: parts[4],
+    };
+  }
+
+  static forTrackEvent(trackKey: string, eventId: string | number): URI {
+    return new URI(`/event/${trackKey}/${eventId}`);
+  }
+
+  static parseTrackEvent(uri: string) {
+    if (!uri.startsWith('/event/')) return undefined;
+    const parts = uri.split('/');
+    assertTrue(parts.length === 4 && parts[1] === 'event');
+    const eventId = parseInt(parts[3]);
+    assertFalse(isNaN(eventId));
+    return {
+      trackKey: parts[2],
+      eventId,
+    };
+  }
+
+  // TODO the state of track uri/uuid/key this is a bit confusing we should
+  // rationalize this.
+  static forTrack(trackKey: string) {
+    return new URI(`/track/${trackKey}`);
+  }
+
+  static parseTrack(uri: string) {
+    if (!uri.startsWith('/track/')) return undefined;
+    const parts = uri.split('/');
+    assertTrue(parts.length === 3 && parts[1] === 'track');
+    return {
+      trackKey: parts[2],
+    };
+  }
+
+  toString() {
+    return this.uri;
+  }
+}
+
+// Utility class that is used to register generic handlers for URIs. This class
+// offers the ability to register matchers like:
+// /events/my.track.1  -> Handler1
+// /events/my.track.2  -> Handler2
+// /events/            -> GenericEventHandler
+// /track/             -> GenericTrackHandler
+//
+// And then allows to match full URIs, starting from the most specific handler
+// to the most generic one, e.g.:
+// match('/events/my.track.1/1234') -> Handler1
+// match('/events/my.track.2/1234') -> Handler2
+// match('/events/whatever')        -> GenericEventHandler
+// match('/unknown/1234')           -> Undefined
+export class UriHandlerMap<T> {
+  private _map = new Map<string, T>();
+
+  add(uriPrefix: string, handler: T): void {
+    assertTrue(uriPrefix.startsWith('/') && !uriPrefix.endsWith('/'));
+    this._map.set(uriPrefix, handler);
+  }
+
+  // Takes a full URI like /event/sched_track/1234 and matches it against the
+  // registered handlers, trying to match from the most specific one, to the
+  // most generic one.
+  match(uri: string): Optional<T> {
+    assertTrue(uri.startsWith('/') && !uri.endsWith('/'));
+    let parts = uri.split('/'); // '/a/b/c' -> ['', 'a', 'b', 'c',]
+    while (parts.length > 0) {
+      const prefix = parts.join('/');
+      const handler = this._map.get(prefix);
+      if (handler !== undefined) {
+        return handler;
+      }
+      // Remove the rightmost entry and retry with a more generic handler.
+      parts = parts.slice(0, -1);
+    }
+    return undefined;
+  }
+}
+
+// The base class for all Info types.
+abstract class InfoBase {
+  constructor(public readonly uri: URI) {}
+}
+
+// Used when we fail to find any info about the event. This is essentially an
+// object that will never match any info.get(InfoType) and is used only to
+// avoid having to propagate `| undefined` everywhere if the selection info is
+// not found.
+export class NoInfo extends InfoBase {
+  constructor(uri: URI) {
+    super(uri);
+  }
+}
+
+export class EventInfo extends InfoBase {
+  constructor(uri: URI, public readonly ts: time) {
+    super(uri);
+  }
+}
+
+export class SpanInfo extends EventInfo {
+  constructor(uri: URI, ts: time, public readonly dur: duration) {
+    super(uri, ts);
+  }
+}
+
+export class SqlInfo extends InfoBase {
+  constructor(
+    uri: URI,
+    public readonly table: string,
+    public readonly col: string,
+    public readonly value: string,
+  ) {
+    super(uri);
+  }
+}
+
+export class TrackEventInfo extends InfoBase {
+  constructor(
+    uri: URI,
+    public readonly trackKey: string,
+    public readonly eventId: number,
+  ) {
+    super(uri);
+  }
+}
+
+// The class type for T, i.e. what you obtain typing console.log(T) having
+// previously defined `class T {}`
+interface Constructor<T> {
+  new (...args: any): T;
+}
+type InfoClass<T = InfoBase> = Constructor<T>;
+
+export interface Info {
+  get<T extends InfoBase>(clazz: InfoClass<T>): T | undefined;
+  entries(): IterableIterator<[InfoClass, InfoBase]>;
+}
+
+class InfoImpl {
+  private _map = new Map<InfoClass, InfoBase>();
+
+  constructor(...args: InfoBase[]) {
+    for (const arg of args) {
+      // Walk all the base classes and add an entry for each base type.
+      for (
+        let clazz = arg.constructor as Constructor<InfoBase>;
+        clazz && clazz !== InfoBase;
+        clazz = Object.getPrototypeOf(clazz)
+      ) {
+        this._map.set(clazz, arg);
+      }
+    }
+  }
+
+  get<T extends InfoBase>(clazz: InfoClass<T>): T | undefined {
+    return this._map.get(clazz) as T | undefined;
+  }
+
+  entries() {
+    return this._map.entries();
+  }
+}
+
+export function createInfo(...args: InfoBase[]): Info {
+  return new InfoImpl(...args);
 }

@@ -34,6 +34,8 @@ import {
   TrackPredicate,
   GroupPredicate,
   TrackRef,
+  EventInfoProvider,
+  UriResolver,
 } from '../public';
 import {EngineBase, Engine} from '../trace_processor/engine';
 
@@ -46,6 +48,8 @@ import {raf} from '../core/raf_scheduler';
 import {defaultPlugins} from '../core/default_plugins';
 import {HighPrecisionTimeSpan} from './high_precision_time';
 import {PromptOption} from '../frontend/omnibox_manager';
+import {Info, URI} from '../public/utils';
+import {Optional} from '../base/utils';
 
 // Every plugin gets its own PluginContext. This is how we keep track
 // what each plugin is doing and how we can blame issues on particular
@@ -330,6 +334,10 @@ class PluginContextTraceImpl implements PluginContextTrace, Disposable {
       globals.timeline.updateVisibleTime(interval);
     },
 
+    setSelection(uri: URI): void {
+      globals.setSelection(uri);
+    },
+
     get viewport(): Span<time, duration> {
       return globals.timeline.visibleTimeSpan;
     },
@@ -361,6 +369,25 @@ class PluginContextTraceImpl implements PluginContextTrace, Disposable {
     options?: PromptOption[] | undefined,
   ): Promise<string> {
     return globals.omnibox.prompt(text, options);
+  }
+
+  registerEventInfoProvider(
+    uriPrefix: string,
+    provider: EventInfoProvider,
+  ): void {
+    globals.infoProviders.add(uriPrefix, provider);
+  }
+
+  async getEventInfo(uri: URI): Promise<Optional<Info>> {
+    return globals.getEventInfo(uri);
+  }
+
+  registerUriResolver(uriPrefix: string, resolver: UriResolver): void {
+    globals.uriResolvers.add(uriPrefix, resolver);
+  }
+
+  async resolveUri(uri: URI): Promise<URI[]> {
+    return globals.resolveUri(uri);
   }
 }
 

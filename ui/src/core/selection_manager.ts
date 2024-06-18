@@ -16,6 +16,7 @@ import {duration, time} from '../base/time';
 import {Store} from '../base/store';
 import {assertUnreachable} from '../base/logging';
 import {GenericSliceDetailsTabConfigBase} from './generic_slice_details_types';
+import {Info} from '../public/utils';
 
 export enum ProfileType {
   HEAP_PROFILE = 'heap_profile',
@@ -62,11 +63,6 @@ export interface ThreadSliceSelection {
   table?: string;
 }
 
-export interface ThreadStateSelection {
-  kind: 'THREAD_STATE';
-  id: number;
-}
-
 export interface LogSelection {
   kind: 'LOG';
   id: number;
@@ -88,7 +84,6 @@ export type LegacySelection = (
   | HeapProfileSelection
   | CpuProfileSampleSelection
   | ThreadSliceSelection
-  | ThreadStateSelection
   | PerfSamplesSelection
   | LogSelection
   | GenericSliceSelection
@@ -101,6 +96,20 @@ export interface LegacySelectionWrapper {
   legacySelection: LegacySelection;
 }
 
+// TODO This should replace SingleSelection.
+export interface UriSelection {
+  kind: 'uri';
+  // This should be a URI object, but need to fist do work to decouple state
+  // serialization.
+  uri: string;
+
+  // TODO: I think this will create problems with permalink serialization
+  // because it's not a POJO. Same as above, we need to decouple this.
+  info: Info;
+}
+
+// TODO this should go away in favour of UriSelection. I didn't bother to avoid
+// messing up the proof-of-concept CL.
 export interface SingleSelection {
   kind: 'single';
   trackKey: string;
@@ -129,6 +138,7 @@ export interface EmptySelection {
 }
 
 export type Selection =
+  | UriSelection
   | SingleSelection
   | AreaSelection
   | NoteSelection
@@ -142,6 +152,7 @@ export function selectionToLegacySelection(
   switch (selection.kind) {
     case 'area':
     case 'single':
+    case 'uri':
     case 'empty':
     case 'note':
       return null;
@@ -162,6 +173,10 @@ export function selectionToLegacySelection(
 }
 
 interface SelectionState {
+  // I think in the long run (after various refactorings, if we agree) this
+  // should become simply.
+  // timelineSelection: URI[];
+  // timelineAreaSelection: Optional<{start, end, tracks}>
   selection: Selection;
 }
 
@@ -190,6 +205,7 @@ export class SelectionManager {
           draft.selection.selections.push(selection);
           break;
         case 'single':
+        case 'uri':
         case 'legacy':
         case 'area':
         case 'note':

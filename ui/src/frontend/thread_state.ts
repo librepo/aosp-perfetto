@@ -17,7 +17,6 @@ import m from 'mithril';
 import {Icons} from '../base/semantic_icons';
 import {duration, Time, time} from '../base/time';
 import {exists} from '../base/utils';
-import {Actions} from '../common/actions';
 import {translateState} from '../common/thread_state';
 import {Engine} from '../trace_processor/engine';
 import {LONG, NUM, NUM_NULL, STR_NULL} from '../trace_processor/query_result';
@@ -36,6 +35,7 @@ import {
   CPU_SLICE_TRACK_KIND,
   THREAD_STATE_TRACK_KIND,
 } from '../core/track_kinds';
+import {URI} from '../public/utils';
 
 // Representation of a single thread state object, corresponding to
 // a row for the |thread_slice| table.
@@ -197,16 +197,14 @@ export class ThreadStateRef implements m.ClassComponent<ThreadStateRefAttrs> {
             }
           }
 
-          /* eslint-disable @typescript-eslint/strict-boolean-expressions */
+          // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
           if (trackKey) {
-            /* eslint-enable */
-            globals.makeSelection(
-              Actions.selectThreadState({
-                id: vnode.attrs.id,
-                trackKey: trackKey.toString(),
-              }),
-            );
+            const uri = URI.forTrackEvent(trackKey.toString(), vnode.attrs.id);
+            globals.setSelection(uri);
 
+            // TODO: in an ideal world setting the selection should
+            // automatically scroll to the event. It shouldn't be the caller
+            // responsibliity to do this. Figure out later.
             scrollToTrackAndTs(trackKey, vnode.attrs.ts, true);
           }
         },

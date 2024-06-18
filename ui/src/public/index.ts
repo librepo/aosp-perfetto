@@ -25,6 +25,7 @@ import {UntypedEventSet} from '../core/event_set';
 import {TraceContext} from '../frontend/globals';
 import {PromptOption} from '../frontend/omnibox_manager';
 import {Optional} from '../base/utils';
+import {Info, URI} from './utils';
 
 export {Engine} from '../trace_processor/engine';
 export {
@@ -315,6 +316,14 @@ export interface TrackSelectionDetailsPanel {
   isLoading?(): boolean;
 }
 
+export interface EventInfoProvider {
+  getEventInfo(uri: URI): Promise<Optional<Info>>;
+}
+
+export interface UriResolver {
+  resolveUri(uri: URI): URI[] | Promise<URI[]>;
+}
+
 // Similar to PluginContext but with additional methods to operate on the
 // currently loaded trace. Passed to trace-relevant hooks on a plugin instead of
 // PluginContext.
@@ -359,6 +368,9 @@ export interface PluginContextTrace extends PluginContext {
 
     // Move the viewport
     setViewportTime(start: time, end: time): void;
+
+    // Changes the timeline selection.
+    setSelection(uri: URI): void;
 
     // A span representing the current viewport location
     readonly viewport: Span<time, duration>;
@@ -407,6 +419,19 @@ export interface PluginContextTrace extends PluginContext {
 
   // Create a store mounted over the top of this plugin's persistent state.
   mountStore<T>(migrate: Migrate<T>): Store<T>;
+
+  // TODO comment
+  registerEventInfoProvider(
+    uriPrefix: string,
+    provider: EventInfoProvider,
+  ): void;
+
+  // TODO comment
+  getEventInfo(uri: URI): Promise<Optional<Info>>;
+
+  // TODO comment
+  registerUriResolver(uriPrefix: string, resolver: UriResolver): void;
+  resolveUri(uri: URI): Promise<URI[]>;
 
   trace: TraceContext;
 

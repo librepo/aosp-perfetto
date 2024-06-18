@@ -17,13 +17,14 @@ import {v4 as uuidv4} from 'uuid';
 import {AsyncDisposable, AsyncDisposableStack} from '../../base/disposable';
 import {Actions} from '../../common/actions';
 import {generateSqlWithInternalLayout} from '../../common/internal_layout_utils';
-import {LegacySelection} from '../../common/state';
+import {Selection} from '../../common/state';
 import {OnSliceClickArgs} from '../base_slice_track';
 import {GenericSliceDetailsTabConfigBase} from '../generic_slice_details_tab';
 import {globals} from '../globals';
 import {NamedSliceTrack, NamedSliceTrackTypes} from '../named_slice_track';
 import {NewTrackArgs} from '../track';
 import {createView} from '../../trace_processor/sql_utils';
+import {Optional} from '../../base/utils';
 
 export interface CustomSqlImportConfig {
   modules: string[];
@@ -101,11 +102,20 @@ export abstract class CustomSqlTableSliceTrack<
     return `SELECT * FROM ${this.tableName}`;
   }
 
-  isSelectionHandled(selection: LegacySelection) {
-    if (selection.kind !== 'GENERIC_SLICE') {
-      return false;
+  getSelectedSliceId(selection: Selection): Optional<number> {
+    if (selection.kind !== 'legacy') {
+      return undefined;
     }
-    return selection.trackKey === this.trackKey;
+
+    if (selection.legacySelection.kind !== 'GENERIC_SLICE') {
+      return undefined;
+    }
+
+    if (selection.legacySelection.trackKey === this.trackKey) {
+      return selection.legacySelection.id;
+    }
+
+    return undefined;
   }
 
   onSliceClick(args: OnSliceClickArgs<NamedSliceTrackTypes['slice']>) {

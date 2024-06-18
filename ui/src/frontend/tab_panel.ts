@@ -27,6 +27,7 @@ import {
 } from './drag_handle';
 import {globals} from './globals';
 import {raf} from '../core/raf_scheduler';
+import {TrackEventInfo, URI} from '../public/utils';
 
 interface TabWithContent extends Tab {
   content: m.Children;
@@ -156,6 +157,46 @@ export class TabPanel implements m.ClassComponent {
         if (panel) {
           return {
             content: panel.render(currentSelection.eventId),
+            isLoading: panel.isLoading?.() ?? false,
+          };
+        }
+      }
+    }
+
+    if (currentSelection.kind === 'uri') {
+      // There are two ways we could go about this at this point.
+
+      // --------------------------------------------------------------------
+      // Option 1: check if the URI is a /event/track.key/1234 and infer that
+      // the corresponding track URI is part of the URI itself.
+      const uriSel = URI.parseTrackEvent(currentSelection.uri);
+      let trackUri: string | undefined = undefined;
+      let eventId = 0;
+      if (uriSel !== undefined) {
+        trackUri = globals.state.tracks[uriSel.trackKey]?.uri;
+        eventId = uriSel.eventId;
+      }
+      // --------------------------------------------------------------------
+
+      // --------------------------------------------------------------------
+      // Option 2: rely on the more explicit fact that getEventInfo(eventUri)
+      // will set a TrackEventInfo which states the track URI and the event id
+      const info = currentSelection.info.get(TrackEventInfo);
+      if (info !== undefined) {
+        // NOTE: we shouldn't need this indirection. In reality TrackEventInfo
+        // should store the actual track URI, not the key. but we need to sort
+        // out the URI vs key thing first.
+        trackUri = globals.state.tracks[info.trackKey]?.uri;
+        eventId = info.eventId;
+      }
+      // --------------------------------------------------------------------
+
+      if (trackUri !== undefined) {
+        const trackDesc = globals.trackManager.resolveTrackInfo(trackUri);
+        const panel = trackDesc?.detailsPanel;
+        if (panel) {
+          return {
+            content: panel.render(eventId),
             isLoading: panel.isLoading?.() ?? false,
           };
         }

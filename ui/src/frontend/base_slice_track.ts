@@ -13,10 +13,10 @@
 // limitations under the License.
 
 import {AsyncDisposable, AsyncDisposableStack} from '../base/disposable';
-import {assertExists} from '../base/logging';
+import {assertExists, assertTrue} from '../base/logging';
 import {clamp, floatEqual} from '../base/math_utils';
 import {Time, time} from '../base/time';
-import {exists} from '../base/utils';
+import {Optional, exists} from '../base/utils';
 import {Actions} from '../common/actions';
 import {
   cropText,
@@ -25,14 +25,18 @@ import {
 } from '../common/canvas_utils';
 import {colorCompare} from '../core/color';
 import {UNEXPECTED_PINK} from '../core/colorizer';
-import {
-  LegacySelection,
-  SelectionKind,
-  getLegacySelection,
-} from '../common/state';
+import {Selection, SelectionKind} from '../common/state';
 import {featureFlags} from '../core/feature_flags';
 import {raf} from '../core/raf_scheduler';
-import {Engine, Slice, SliceRect, Track} from '../public';
+import {
+  Engine,
+  EventInfoProvider,
+  PluginContextTrace,
+  Slice,
+  SliceRect,
+  Track,
+  UriResolver,
+} from '../public';
 import {LONG, NUM} from '../trace_processor/query_result';
 
 import {checkerboardExcept} from './checkerboard';
@@ -42,6 +46,14 @@ import {DEFAULT_SLICE_LAYOUT, SliceLayout} from './slice_layout';
 import {NewTrackArgs} from './track';
 import {BUCKETS_PER_PIXEL, CacheKey} from '../core/timeline_cache';
 import {uuidv4Sql} from '../base/uuid';
+import {
+  Info,
+  SpanInfo,
+  SqlInfo,
+  TrackEventInfo,
+  URI,
+  createInfo,
+} from '../public/utils';
 
 // The common class that underpins all tracks drawing slices.
 
@@ -172,12 +184,17 @@ export interface BaseSliceTrackTypes {
 
 export abstract class BaseSliceTrack<
   T extends BaseSliceTrackTypes = BaseSliceTrackTypes,
-> implements Track
+> implements Track, EventInfoProvider, UriResolver
 {
   protected sliceLayout: SliceLayout = {...DEFAULT_SLICE_LAYOUT};
   protected engine: Engine;
   protected trackKey: string;
+  protected sliceUriPrefix: string; // '/event/track.uri'.
+  protected sqlUriPrefix: string; // '/sql/table_name/id'.
   protected trackUuid = uuidv4Sql();
+
+  // TODO make mandatory, see comment in NewTrackArgs.
+  protected ctx?: PluginContextTrace;
 
   // This is the over-skirted cached bounds:
   private slicesKey: CacheKey = CacheKey.zero();
@@ -257,6 +274,9 @@ export abstract class BaseSliceTrack<
   constructor(args: NewTrackArgs) {
     this.engine = args.engine;
     this.trackKey = args.trackKey;
+    this.sliceUriPrefix = `/event/${this.trackKey}`;
+    this.sqlUriPrefix = `/sql/${this.getTableName()}/id`;
+    this.ctx = args.ctx;
     // Work out the extra columns.
     // This is the union of the embedder-defined columns and the base columns
     // we know about (ts, dur, ...).
@@ -265,6 +285,42 @@ export abstract class BaseSliceTrack<
     this.extraSqlColumns = allCols.filter((key) => !baseCols.includes(key));
 
     this.trash = new AsyncDisposableStack();
+
+    if (this.ctx !== undefined) {
+      this.ctx.registerEventInfoProvider(this.sliceUriPrefix, this);
+      this.ctx.registerUriResolver(this.sqlUriPrefix, this);
+    }
+  }
+
+  async getEventInfo(uri: URI): Promise<Optional<Info>> {
+    // `uri` here MUST be of the form /event/trackKey/1234. The
+    // registerEventInfoProvider calls us only if we match the sliceUriPrefix.
+    // Hence the assertExists()
+    const trackEvent = assertExists(URI.parseTrackEvent(uri.toString()));
+    const sliceId = trackEvent.eventId;
+    // TODO this is incomplete. In theory one can request info about a slice
+    // that is no longer visible (because we panned away). This code should
+    // perform a SQL fetch to be correct, But that requires more refactorings.
+    // FOr now we handle only the case of getting event info for a recent
+    // selection. In that case, there is 99% chance that the just selected slice
+    // is in the cache.
+    for (const slice of this.slices) {
+      if (slice.id !== sliceId) continue;
+      return createInfo(
+        new SpanInfo(uri, slice.ts, slice.dur),
+        new SqlInfo(uri, this.getTableName(), 'id', sliceId.toString()),
+        new TrackEventInfo(uri, this.trackKey, sliceId),
+      );
+    }
+    return undefined;
+  }
+
+  resolveUri(uri: URI): URI[] {
+    // The registerUriResolve with a prefix guarantees us that we'll only see
+    // URIs of the form /sql/...., hence the assertExists().
+    const sqlRef = assertExists(URI.parseSqlRef(uri.toString()));
+    assertTrue(sqlRef.table === this.getTableName() && sqlRef.col === 'id');
+    return [new URI(this.sliceUriPrefix + '/' + sqlRef.value)];
   }
 
   setSliceLayout(sliceLayout: SliceLayout) {
@@ -290,14 +346,24 @@ export abstract class BaseSliceTrack<
     }
   }
 
-  protected isSelectionHandled(selection: LegacySelection): boolean {
-    // TODO(hjd): Remove when updating selection.
-    // We shouldn't know here about THREAD_SLICE. Maybe should be set by
-    // whatever deals with that. Dunno the namespace of selection is weird. For
-    // most cases in non-ambiguous (because most things are a 'slice'). But some
-    // others (e.g. THREAD_SLICE) have their own ID namespace so we need this.
+  protected getSelectedSliceId(selection: Selection): Optional<number> {
+    if (selection.kind === 'uri') {
+      // If the selection is a uri, it might or might not a TrackEvent (i.e. a
+      // {trackKey, eventId} tuple. If that's the case we are done.
+      const maybeTrackEvent = URI.parseTrackEvent(selection.uri);
+      if (maybeTrackEvent !== undefined) return maybeTrackEvent.eventId;
+    }
+
+    // TODO(hjd): Remove once we deprecate legacy selection
     const supportedSelectionKinds: SelectionKind[] = ['SCHED_SLICE', 'SLICE'];
-    return supportedSelectionKinds.includes(selection.kind);
+    if (selection.kind === 'legacy') {
+      const legacySelection = selection.legacySelection;
+      if (supportedSelectionKinds.includes(legacySelection.kind)) {
+        return legacySelection.id;
+      }
+    }
+
+    return undefined;
   }
 
   private getTitleFont(): string {
@@ -418,11 +484,7 @@ export abstract class BaseSliceTrack<
       vizTime.end.toTime('ceil'),
     );
 
-    let selection = getLegacySelection(globals.state);
-    if (!selection || !this.isSelectionHandled(selection)) {
-      selection = null;
-    }
-    const selectedId = selection ? (selection as {id: number}).id : undefined;
+    const selectedId = this.getSelectedSliceId(globals.state.selection);
     if (selectedId === undefined) {
       this.selectedSlice = undefined;
     }

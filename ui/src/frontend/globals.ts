@@ -57,6 +57,15 @@ import {Optional, exists} from '../base/utils';
 import {OmniboxManager} from './omnibox_manager';
 import {CallsiteInfo} from '../common/flamegraph_util';
 import {FlamegraphCache} from '../core/flamegraph_cache';
+import {EventInfoProvider, UriResolver} from '../public';
+import {
+  Info,
+  NoInfo,
+  SpanInfo,
+  URI,
+  UriHandlerMap,
+  createInfo,
+} from '../public/utils';
 
 const INSTANT_FOCUS_DURATION = 1n;
 const INCOMPLETE_SLICE_DURATION = 30_000n;
@@ -130,11 +139,6 @@ export interface Flow {
 
   category?: string;
   name?: string;
-}
-
-export interface ThreadStateDetails {
-  ts?: time;
-  dur?: duration;
 }
 
 export interface CpuProfileDetails {
@@ -248,7 +252,6 @@ class Globals {
   private _aggregateDataStore?: AggregateDataStore = undefined;
   private _threadMap?: ThreadMap = undefined;
   private _sliceDetails?: SliceDetails = undefined;
-  private _threadStateDetails?: ThreadStateDetails = undefined;
   private _connectedFlows?: Flow[] = undefined;
   private _selectedFlows?: Flow[] = undefined;
   private _visibleFlowCategories?: Map<string, boolean> = undefined;
@@ -298,6 +301,9 @@ class Globals {
 
   engines = new Map<string, EngineBase>();
 
+  readonly infoProviders = new UriHandlerMap<EventInfoProvider>();
+  readonly uriResolvers = new UriHandlerMap<UriResolver>();
+
   initialize(dispatch: Dispatch, router: Router) {
     this._dispatch = dispatch;
     this._router = router;
@@ -325,7 +331,6 @@ class Globals {
     this._connectedFlows = [];
     this._selectedFlows = [];
     this._visibleFlowCategories = new Map<string, boolean>();
-    this._threadStateDetails = {};
     this._cpuProfileDetails = {};
     this.engines.clear();
     this._selectionManager.clear();
@@ -402,14 +407,6 @@ class Globals {
 
   set sliceDetails(click: SliceDetails) {
     this._sliceDetails = assertExists(click);
-  }
-
-  get threadStateDetails() {
-    return assertExists(this._threadStateDetails);
-  }
-
-  set threadStateDetails(click: ThreadStateDetails) {
-    this._threadStateDetails = assertExists(click);
   }
 
   get connectedFlows() {
@@ -650,7 +647,6 @@ class Globals {
     this._overviewStore = undefined;
     this._threadMap = undefined;
     this._sliceDetails = undefined;
-    this._threadStateDetails = undefined;
     this._aggregateDataStore = undefined;
     this._numQueriesQueued = 0;
     this._metricResult = undefined;
@@ -802,6 +798,10 @@ class Globals {
         }
       }
       return undefined;
+    } else if (sel.kind === 'uri') {
+      const spanInfo = sel.info.get(SpanInfo);
+      if (spanInfo === undefined) return undefined;
+      return {start: spanInfo.ts, end: Time.add(spanInfo.ts, spanInfo.dur)};
     }
 
     const selection = getLegacySelection(this.state);
@@ -812,9 +812,6 @@ class Globals {
     if (selection.kind === 'SCHED_SLICE' || selection.kind === 'SLICE') {
       const slice = this.sliceDetails;
       return findTimeRangeOfSlice(slice);
-    } else if (selection.kind === 'THREAD_STATE') {
-      const threadState = this.threadStateDetails;
-      return findTimeRangeOfSlice(threadState);
     } else if (selection.kind === 'LOG') {
       // TODO(hjd): Make focus selection work for logs.
     } else if (selection.kind === 'GENERIC_SLICE') {
@@ -829,6 +826,37 @@ class Globals {
 
   panToTimestamp(ts: time): void {
     horizontalScrollToTs(ts);
+  }
+
+  // Changes the current timeline selection. It does the following:
+  // - Checks if there is a uri resolver registered. This is to allow calling
+  //   setSelection('/sql/slice/id/42') and get it automatically translated
+  //   into the authoritative slice ID ('/event/slice.track.uri/42').
+  //   If no resolver is found, assumes that URI is already authoritative.
+  // - Fetches the EventInfo for the resovled URI.
+  // - Atomically publishes the URI alongsides the Info in the state.
+  async setSelection(uri: URI): Promise<void> {
+    // TODO: if the resolver returns > 1 entry, we should turn this into a
+    // multiple (union) selection.
+    const resolvedUri = (await this.resolveUri(uri))[0] ?? uri;
+    let info = await this.getEventInfo(resolvedUri);
+    // TODO: what to do if we didn't fetch any info? I'd argue we should still
+    // set the uri as "this is the selected uri" even if we didnt' manage to
+    // find any info about it.
+    info = info ?? createInfo(new NoInfo(uri));
+    this.dispatch(Actions.setUriSelection({uri, info}));
+  }
+
+  async getEventInfo(uri: URI): Promise<Optional<Info>> {
+    const provider = globals.infoProviders.match(uri.toString());
+    if (provider === undefined) return undefined;
+    return provider.getEventInfo(uri);
+  }
+
+  async resolveUri(uri: URI): Promise<URI[]> {
+    const resolver = this.uriResolvers.match(uri.toString());
+    if (resolver === undefined) return [];
+    return await resolver.resolveUri(uri);
   }
 }
 

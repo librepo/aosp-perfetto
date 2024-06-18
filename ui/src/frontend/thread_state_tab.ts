@@ -25,8 +25,7 @@ import {SqlRef} from '../widgets/sql_ref';
 import {Tree, TreeNode} from '../widgets/tree';
 import {Intent} from '../widgets/common';
 
-import {BottomTab, NewBottomTabArgs} from './bottom_tab';
-import {SchedSqlId, ThreadStateSqlId} from './sql_types';
+import {SchedSqlId} from './sql_types';
 import {
   getFullThreadName,
   getProcessName,
@@ -44,11 +43,12 @@ import {DurationWidget, renderDuration} from './widgets/duration';
 import {Timestamp} from './widgets/timestamp';
 import {addDebugSliceTrack} from './debug_tracks/debug_tracks';
 import {globals} from './globals';
-
-interface ThreadStateTabConfig {
-  // Id into |thread_state| sql table.
-  readonly id: ThreadStateSqlId;
-}
+import {
+  Engine,
+  PluginContextTrace,
+  TrackSelectionDetailsPanel,
+} from '../public';
+import {AsyncLimiter} from '../base/async_limiter';
 
 interface RelatedThreadStates {
   prev?: ThreadState;
@@ -57,29 +57,30 @@ interface RelatedThreadStates {
   wakee?: ThreadState[];
 }
 
-export class ThreadStateTab extends BottomTab<ThreadStateTabConfig> {
-  static readonly kind = 'dev.perfetto.ThreadStateTab';
+export class ThreadStateDetailsPanel implements TrackSelectionDetailsPanel {
+  private readonly engine: Engine;
+  private readonly asyncLoader = new AsyncLimiter();
+  private id?: number;
+  private state?: ThreadState;
+  private relatedStates?: RelatedThreadStates;
 
-  state?: ThreadState;
-  relatedStates?: RelatedThreadStates;
-  loaded: boolean = false;
-
-  static create(args: NewBottomTabArgs<ThreadStateTabConfig>): ThreadStateTab {
-    return new ThreadStateTab(args);
+  constructor(ctx: PluginContextTrace) {
+    this.engine = ctx.engine;
   }
 
-  constructor(args: NewBottomTabArgs<ThreadStateTabConfig>) {
-    super(args);
-
-    this.load().then(() => {
-      this.loaded = true;
-      raf.scheduleFullRedraw();
-    });
+  render(id: number): m.Children {
+    if (id !== this.id) {
+      this.id = id;
+      this.asyncLoader.schedule(async () => {
+        await this.load(this.engine, id);
+        raf.scheduleFullRedraw();
+      });
+    }
+    return this.viewTab();
   }
 
-  async load() {
-    this.state = await getThreadState(this.engine, this.config.id);
-
+  async load(engine: Engine, id: number) {
+    this.state = await getThreadState(engine, id);
     if (!this.state) {
       return;
     }
@@ -126,11 +127,6 @@ export class ThreadStateTab extends BottomTab<ThreadStateTabConfig> {
     this.relatedStates = relatedStates;
   }
 
-  getTitle() {
-    // TODO(altimin): Support dynamic titles here.
-    return 'Current Selection';
-  }
-
   viewTab() {
     // TODO(altimin/stevegolton): Differentiate between "Current Selection" and
     // "Pinned" views in DetailsShell.
@@ -154,14 +150,14 @@ export class ThreadStateTab extends BottomTab<ThreadStateTabConfig> {
   }
 
   private renderLoadingText() {
-    if (!this.loaded) {
+    if (this.isLoading()) {
       return 'Loading';
     }
     if (!this.state) {
-      return `Thread state ${this.config.id} does not exist`;
+      return `Thread state ${this.id} does not exist`;
     }
     // TODO(stevegolton): Return something intelligent here.
-    return this.config.id;
+    return this.id;
   }
 
   private renderTree(state: ThreadState) {

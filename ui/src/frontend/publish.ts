@@ -28,7 +28,6 @@ import {
   QuantizedLoad,
   SliceDetails,
   ThreadDesc,
-  ThreadStateDetails,
   TraceContext,
 } from './globals';
 import {findCurrentSelection} from './keyboard_event_handler';
@@ -161,11 +160,6 @@ export function publishSliceDetails(click: SliceDetails) {
     findCurrentSelection();
     globals.dispatch(Actions.clearPendingScrollId({id: undefined}));
   }
-  globals.publishRedraw();
-}
-
-export function publishThreadStateDetails(click: ThreadStateDetails) {
-  globals.threadStateDetails = click;
   globals.publishRedraw();
 }
 

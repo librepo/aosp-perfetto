@@ -12,9 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {PluginContextTrace} from '../public';
 import {Engine} from '../trace_processor/engine';
 
 export interface NewTrackArgs {
   trackKey: string;
   engine: Engine;
+
+  // TODO this should be mandatory, and we should get rid of engine instead,
+  // becasue ctx subsubmes Engine. Making optional just to avoid touching too
+  // many files in this proof-of-concept CL.
+  ctx?: PluginContextTrace;
 }

@@ -12,9 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Actions} from '../../common/actions';
 import {colorForState} from '../../core/colorizer';
-import {LegacySelection} from '../../common/state';
 import {translateState} from '../../common/thread_state';
 import {
   BASE_ROW,
@@ -22,13 +20,13 @@ import {
   BaseSliceTrackTypes,
   OnSliceClickArgs,
 } from '../../frontend/base_slice_track';
-import {globals} from '../../frontend/globals';
 import {
   SLICE_LAYOUT_FLAT_DEFAULTS,
   SliceLayout,
 } from '../../frontend/slice_layout';
 import {NewTrackArgs} from '../../frontend/track';
 import {NUM_NULL, STR} from '../../trace_processor/query_result';
+import {URI} from '../../public/utils';
 
 export const THREAD_STATE_ROW = {
   ...BASE_ROW,
@@ -88,16 +86,15 @@ export class ThreadStateTrack extends BaseSliceTrack<ThreadStateTrackTypes> {
     }
   }
 
+  // TODO: at this point this could be moved back into base_slice_track.ts
+  // There is no track-specific behaviour here, as all this does it setting
+  // the URI, which is known by BaseSliceTrack because it's just
+  // /event/$trackUri/$eventId .
   onSliceClick(args: OnSliceClickArgs<ThreadStateTrackTypes['slice']>) {
-    globals.makeSelection(
-      Actions.selectThreadState({
-        id: args.slice.id,
-        trackKey: this.trackKey,
-      }),
-    );
-  }
-
-  protected isSelectionHandled(selection: LegacySelection): boolean {
-    return selection.kind === 'THREAD_STATE';
+    // TODO remove this if once the ctx in NewTrackArgs is mandatory.
+    if (this.ctx) {
+      const uri = new URI(`${this.sliceUriPrefix}/${args.slice.id}`);
+      this.ctx.timeline.setSelection(uri);
+    }
   }
 }
