@@ -63,6 +63,30 @@
       ],
       "revId": "27f2908c2a29dcdd6345169e35d532932ca131c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ac4a308_a14b00cb",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/pinCujScoped.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-18T12:39:46Z",
+      "side": 1,
+      "message": "Yes currently, the handlers interfaces are made to accept the parsed metric details along with the boolean matched or not. So here if nothing is matched then the metricData object will not be returned that\u0027s why. We could change the return type to be undefined as well but that won\u0027t really help I think.",
+      "parentUuid": "fb9c0a7c_9e7b5d61",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 13
+      },
+      "revId": "27f2908c2a29dcdd6345169e35d532932ca131c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
