@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc765a15_64d5ad2a",
+        "filename": "protos/perfetto/bigtrace/orchestrator.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-06-18T12:32:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce94579d_fb9722f2",
+      "range": {
+        "startLine": 32,
+        "startChar": 47,
+        "endLine": 32,
+        "endChar": 73
+      },
+      "revId": "9d4aded83931261a62118adcb20447e913f49beb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71a7bd1c_78686dd5",
@@ -65,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8628a508_f5b91a80",
+        "filename": "python/perfetto/bigtrace/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-06-18T12:32:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71a7bd1c_78686dd5",
+      "range": {
+        "startLine": 181,
+        "startChar": 41,
+        "endLine": 182,
+        "endChar": 52
+      },
+      "revId": "9d4aded83931261a62118adcb20447e913f49beb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76ea1d44_6ad81061",
@@ -88,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f78692b_ee838c4d",
+        "filename": "src/bigtrace/orchestrator_main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-06-18T12:32:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76ea1d44_6ad81061",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 53
+      },
+      "revId": "9d4aded83931261a62118adcb20447e913f49beb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d69a791f_2c163b5e",
@@ -101,6 +173,30 @@
       "writtenOn": "2024-06-18T11:46:26Z",
       "side": 1,
       "message": "nit: const std::string\u0026",
+      "range": {
+        "startLine": 68,
+        "startChar": 3,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "9d4aded83931261a62118adcb20447e913f49beb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e9a80c8_2c544c8b",
+        "filename": "src/bigtrace/orchestrator_main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-06-18T12:32:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d69a791f_2c163b5e",
       "range": {
         "startLine": 68,
         "startChar": 3,
@@ -152,6 +248,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65dc05e5_bfc0920c",
+        "filename": "src/bigtrace/orchestrator_main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-06-18T12:32:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87e59224_e55d13f7",
+      "range": {
+        "startLine": 69,
+        "startChar": 53,
+        "endLine": 70,
+        "endChar": 41
+      },
+      "revId": "9d4aded83931261a62118adcb20447e913f49beb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75ee4efe_ae8bc2b0",
@@ -165,6 +285,30 @@
       "writtenOn": "2024-06-18T11:46:26Z",
       "side": 1,
       "message": "CANCELLED is not necessarily the right status to return here: we should try to return the actual error.",
+      "range": {
+        "startLine": 78,
+        "startChar": 25,
+        "endLine": 79,
+        "endChar": 39
+      },
+      "revId": "9d4aded83931261a62118adcb20447e913f49beb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f528d32_1597cc23",
+        "filename": "src/bigtrace/orchestrator_main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-06-18T12:32:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75ee4efe_ae8bc2b0",
       "range": {
         "startLine": 78,
         "startChar": 25,
