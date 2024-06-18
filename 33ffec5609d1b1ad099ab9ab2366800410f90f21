@@ -85,6 +85,46 @@
       "message": "SGTM % nits. Feel free to send this cl independently of the others, as it\u0027s not dependent on any other code",
       "revId": "33ffec5609d1b1ad099ab9ab2366800410f90f21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9eb4d0a_deed9ca0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896938
+      },
+      "writtenOn": "2024-06-18T06:06:07Z",
+      "side": 1,
+      "message": "LGTM, fix the commit message as per review suggestions",
+      "revId": "33ffec5609d1b1ad099ab9ab2366800410f90f21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "409810de_257594da",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1896938
+      },
+      "writtenOn": "2024-06-18T06:06:07Z",
+      "side": 1,
+      "message": "nit : can follow this guidline go/sqlstyle#function-comments, for better readability, same for the other method below",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 46
+      },
+      "revId": "33ffec5609d1b1ad099ab9ab2366800410f90f21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
