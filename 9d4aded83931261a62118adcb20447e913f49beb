@@ -1,0 +1,178 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce94579d_fb9722f2",
+        "filename": "protos/perfetto/bigtrace/orchestrator.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-18T11:46:26Z",
+      "side": 1,
+      "message": "I would keep these separate actually.  Even if they are the same proto in schema, logically, having two copies of these protos is the right thing to do.",
+      "range": {
+        "startLine": 32,
+        "startChar": 47,
+        "endLine": 32,
+        "endChar": 73
+      },
+      "revId": "9d4aded83931261a62118adcb20447e913f49beb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71a7bd1c_78686dd5",
+        "filename": "python/perfetto/bigtrace/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-18T11:46:26Z",
+      "side": 1,
+      "message": "I\u0027d leave a TODO here to investigate whether this is the best way to do this. From my work with Pandas, it was often the case that doing the intuitive thing was also really slow.",
+      "range": {
+        "startLine": 181,
+        "startChar": 41,
+        "endLine": 182,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fc842bb3_68da3239",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "python/perfetto/bigtrace/api.py",
+              "range": {
+                "startLine": 181,
+                "startChar": 0,
+                "endLine": 181,
+                "endChar": 0
+              },
+              "replacement": "      # TODO(ivankc) Investigate whether this is the best way to do this.\n      # From my work with Pandas, it was often the case that doing the\n      # intuitive thing was also really slow. We want to avoid that\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9d4aded83931261a62118adcb20447e913f49beb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76ea1d44_6ad81061",
+        "filename": "src/bigtrace/orchestrator_main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-18T11:46:26Z",
+      "side": 1,
+      "message": "This should not be public. We should keep this private and add a constructor if the main needs to initialize this class.",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 53
+      },
+      "revId": "9d4aded83931261a62118adcb20447e913f49beb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d69a791f_2c163b5e",
+        "filename": "src/bigtrace/orchestrator_main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-18T11:46:26Z",
+      "side": 1,
+      "message": "nit: const std::string\u0026",
+      "range": {
+        "startLine": 68,
+        "startChar": 3,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "9d4aded83931261a62118adcb20447e913f49beb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e59224_e55d13f7",
+        "filename": "src/bigtrace/orchestrator_main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-18T11:46:26Z",
+      "side": 1,
+      "message": "This could potentially be shared among different calls to QueryTrace. If so, we should do it as it would be more efficient.",
+      "range": {
+        "startLine": 69,
+        "startChar": 53,
+        "endLine": 70,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3a6eb398_f12e4401",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator_main.cc",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "    // TODO(b/271111111): This can be shared amongst different workers.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9d4aded83931261a62118adcb20447e913f49beb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75ee4efe_ae8bc2b0",
+        "filename": "src/bigtrace/orchestrator_main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-18T11:46:26Z",
+      "side": 1,
+      "message": "CANCELLED is not necessarily the right status to return here: we should try to return the actual error.",
+      "range": {
+        "startLine": 78,
+        "startChar": 25,
+        "endLine": 79,
+        "endChar": 39
+      },
+      "revId": "9d4aded83931261a62118adcb20447e913f49beb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
