@@ -1,0 +1,78 @@
+// Copyright (C) 2024 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import {Plugin, PluginContextTrace, PluginDescriptor} from '../../public';
+import {METRIC_HANDLERS} from './handlers/handlerRegistry';
+
+const PLUGIN_ID = 'dev.perfetto.PinJankMetricSlice';
+
+// Plugin that adds and pins the debug track for the metric passed
+// For more context  - b/337774166
+class PinJankMetricSlice implements Plugin {
+  private metrics: string[] = [];
+
+  private getMetricsFromHash(): string[] {
+    const metricVal = location.hash;
+    const match = metricVal.match(
+      /dev\.perfetto\.PinJankMetricSlice:enable=(.*)/,
+    );
+    if (match !== null) {
+      const capturedString = match[1];
+      if (capturedString.includes('--')) {
+        return capturedString.split('--');
+      } else {
+        return [capturedString];
+      }
+    }
+    return [];
+  }
+
+  onActivate(): void {
+    this.metrics = this.getMetricsFromHash();
+  }
+
+  async onTraceLoad(ctx: PluginContextTrace) {
+    ctx.registerCommand({
+      id: 'dev.perfetto.PinJankMetricSlice#PinJankMetricSlice',
+      name: 'Add and Pin: Jank Metric Slice',
+      callback: () => {
+        this.callHandlers(this.metrics, ctx);
+      },
+    });
+    setTimeout(() => {
+      if (this.metrics.length !== 0) {
+        this.callHandlers(this.metrics, ctx);
+      }
+    }, 1000);
+  }
+
+  private callHandlers(MetricsList: string[], ctx: PluginContextTrace) {
+    for (const Metric of MetricsList) {
+      for (const MetricHandler of METRIC_HANDLERS) {
+        const match = MetricHandler.match(Metric);
+        if (match.matched) {
+          if (match.metricData) {
+            MetricHandler.addDebugTrack(match.metricData, ctx);
+            break;
+          }
+        }
+      }
+    }
+  }
+}
+
+export const plugin: PluginDescriptor = {
+  pluginId: PLUGIN_ID,
+  plugin: PinJankMetricSlice,
+};
