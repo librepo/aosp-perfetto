@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51b86f7a_247ad968",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-18T11:43:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64110c89_fc7edb51",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 83
+      },
+      "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eacec141_06a819f2",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-17T14:12:05Z",
       "side": 1,
       "message": "nit: no need for a new line between those 3 elements",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 52
+      },
+      "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e025067_e813e72b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-18T11:43:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eacec141_06a819f2",
       "range": {
         "startLine": 16,
         "startChar": 0,
@@ -135,6 +183,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ba33d29_ce26a8b5",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/handlerRegistry.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-18T11:43:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f4d9bdf_45edaf17",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 51
+      },
+      "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "271bd619_ba873894",
@@ -148,6 +220,30 @@
       "writtenOn": "2024-06-18T05:03:54Z",
       "side": 1,
       "message": "\u0027example: \u0027 same for below 2 examples\n\nAlso with regards to documentation of methods/interface - go/tsjs-style#method-and-function-comments , I feel its good to have a documentation when possible.",
+      "range": {
+        "startLine": 18,
+        "startChar": 29,
+        "endLine": 18,
+        "endChar": 30
+      },
+      "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ef2a1bb_61a7e822",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-18T11:43:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "271bd619_ba873894",
       "range": {
         "startLine": 18,
         "startChar": 29,
@@ -249,6 +345,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fea5e3e_a7081f38",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-18T11:43:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff468324_39a37c76",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "def7e05d_69e9123f",
@@ -272,6 +392,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a14a584_b60ba6a7",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-18T11:43:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "def7e05d_69e9123f",
+      "range": {
+        "startLine": 32,
+        "startChar": 16,
+        "endLine": 32,
+        "endChar": 33
+      },
+      "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bd058be_49ee6ee8",
@@ -285,6 +429,30 @@
       "writtenOn": "2024-06-18T05:03:54Z",
       "side": 1,
       "message": "nit : adds and pins the debug track for the metric passed\n\nMore details can be added here, including the bugid for context",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a66d373f_5a64f7a2",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-18T11:43:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bd058be_49ee6ee8",
       "range": {
         "startLine": 22,
         "startChar": 15,
@@ -369,6 +537,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1998b266_c3642171",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-18T11:43:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a889c30_953eeb1b",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 5
+      },
+      "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "611b32bc_bcc2e498",
@@ -392,6 +584,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48c2c244_b7b3cc7c",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-18T11:43:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "611b32bc_bcc2e498",
+      "range": {
+        "startLine": 47,
+        "startChar": 10,
+        "endLine": 47,
+        "endChar": 47
+      },
+      "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18ba400c_712c1622",
@@ -405,6 +621,30 @@
       "writtenOn": "2024-06-17T14:12:05Z",
       "side": 1,
       "message": "why this timeout? is it to ensure ordering? if so.. it\u0027s quite error prone. Which is the problem here?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 22
+      },
+      "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "149dd91d_cc80ac60",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-18T11:43:53Z",
+      "side": 1,
+      "message": "Not sure about the cause but when not using this hook, the traceload kind of fails and only adds the debug tracks. The other tracks that are normally always visible do not appear.",
+      "parentUuid": "18ba400c_712c1622",
       "range": {
         "startLine": 51,
         "startChar": 0,
