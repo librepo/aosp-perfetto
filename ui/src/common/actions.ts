@@ -63,6 +63,7 @@ import {
   UtidToTrackSortKey,
   VisibleState,
 } from './state';
+import {Info, URI} from '../public/utils';
 
 type StateDraft = Draft<State>;
 
@@ -620,6 +621,12 @@ export const StateActions = {
     state.pendingScrollId = args.scroll ? args.id : undefined;
   },
 
+  // This should be called only by the core after it has fetched the info.
+  // Don't use this in other places. Use globals.setSelection(uri) instead.
+  setUriSelection(state: StateDraft, args: {uri: URI; info: Info}): void {
+    state.selection = {kind: 'uri', uri: args.uri.toString(), info: args.info};
+  },
+
   selectGenericSlice(
     state: StateDraft,
     args: {
@@ -662,20 +669,6 @@ export const StateActions = {
 
   clearPendingScrollId(state: StateDraft, _: {}): void {
     state.pendingScrollId = undefined;
-  },
-
-  selectThreadState(
-    state: StateDraft,
-    args: {id: number; trackKey: string},
-  ): void {
-    state.selection = {
-      kind: 'legacy',
-      legacySelection: {
-        kind: 'THREAD_STATE',
-        id: args.id,
-        trackKey: args.trackKey,
-      },
-    };
   },
 
   startRecording(state: StateDraft, _: {}): void {

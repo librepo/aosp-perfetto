@@ -13,8 +13,9 @@
 // limitations under the License.
 
 import {profileType} from '../..//frontend/flamegraph_panel';
+import {Optional} from '../../base/utils';
 import {Actions} from '../../common/actions';
-import {ProfileType, LegacySelection} from '../../common/state';
+import {ProfileType, Selection} from '../../common/state';
 import {
   BASE_ROW,
   BaseSliceTrack,
@@ -104,7 +105,14 @@ export class HeapProfileTrack extends BaseSliceTrack<HeapProfileTrackTypes> {
     );
   }
 
-  protected isSelectionHandled(selection: LegacySelection): boolean {
-    return selection.kind === 'HEAP_PROFILE';
+  protected getSelectedSliceId(selection: Selection): Optional<number> {
+    if (
+      selection.kind === 'legacy' &&
+      selection.legacySelection.kind === 'HEAP_PROFILE'
+    ) {
+      return selection.legacySelection.id;
+    } else {
+      return undefined;
+    }
   }
 }

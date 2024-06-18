@@ -132,11 +132,6 @@ export interface Flow {
   name?: string;
 }
 
-export interface ThreadStateDetails {
-  ts?: time;
-  dur?: duration;
-}
-
 export interface CpuProfileDetails {
   id?: number;
   ts?: time;
@@ -248,7 +243,6 @@ class Globals {
   private _aggregateDataStore?: AggregateDataStore = undefined;
   private _threadMap?: ThreadMap = undefined;
   private _sliceDetails?: SliceDetails = undefined;
-  private _threadStateDetails?: ThreadStateDetails = undefined;
   private _connectedFlows?: Flow[] = undefined;
   private _selectedFlows?: Flow[] = undefined;
   private _visibleFlowCategories?: Map<string, boolean> = undefined;
@@ -325,7 +319,6 @@ class Globals {
     this._connectedFlows = [];
     this._selectedFlows = [];
     this._visibleFlowCategories = new Map<string, boolean>();
-    this._threadStateDetails = {};
     this._cpuProfileDetails = {};
     this.engines.clear();
     this._selectionManager.clear();
@@ -402,14 +395,6 @@ class Globals {
 
   set sliceDetails(click: SliceDetails) {
     this._sliceDetails = assertExists(click);
-  }
-
-  get threadStateDetails() {
-    return assertExists(this._threadStateDetails);
-  }
-
-  set threadStateDetails(click: ThreadStateDetails) {
-    this._threadStateDetails = assertExists(click);
   }
 
   get connectedFlows() {
@@ -650,7 +635,6 @@ class Globals {
     this._overviewStore = undefined;
     this._threadMap = undefined;
     this._sliceDetails = undefined;
-    this._threadStateDetails = undefined;
     this._aggregateDataStore = undefined;
     this._numQueriesQueued = 0;
     this._metricResult = undefined;
@@ -812,9 +796,6 @@ class Globals {
     if (selection.kind === 'SCHED_SLICE' || selection.kind === 'SLICE') {
       const slice = this.sliceDetails;
       return findTimeRangeOfSlice(slice);
-    } else if (selection.kind === 'THREAD_STATE') {
-      const threadState = this.threadStateDetails;
-      return findTimeRangeOfSlice(threadState);
     } else if (selection.kind === 'LOG') {
       // TODO(hjd): Make focus selection work for logs.
     } else if (selection.kind === 'GENERIC_SLICE') {

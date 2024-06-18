@@ -21,11 +21,8 @@ import {
   getLegacySelection,
 } from '../common/state';
 import {THREAD_SLICE_TRACK_KIND} from '../core/track_kinds';
-import {globals, SliceDetails, ThreadStateDetails} from '../frontend/globals';
-import {
-  publishSliceDetails,
-  publishThreadStateDetails,
-} from '../frontend/publish';
+import {globals, SliceDetails} from '../frontend/globals';
+import {publishSliceDetails} from '../frontend/publish';
 import {Engine} from '../trace_processor/engine';
 import {
   durationFromSql,
@@ -73,7 +70,6 @@ export class SelectionController extends Controller<'main'> {
       'SLICE',
       'SCHED_SLICE',
       'HEAP_PROFILE',
-      'THREAD_STATE',
     ];
     if (
       !selectWithId.includes(selection.kind) ||
@@ -92,8 +88,6 @@ export class SelectionController extends Controller<'main'> {
 
     if (selection.kind === 'SCHED_SLICE') {
       this.schedSliceDetails(selectedId as number);
-    } else if (selection.kind === 'THREAD_STATE') {
-      this.threadStateDetails(selection.id);
     } else if (selection.kind === 'SLICE') {
       this.sliceDetails(selection);
     }
@@ -320,33 +314,6 @@ export class SelectionController extends Controller<'main'> {
       }
     }
     return trackKey;
-  }
-
-  // TODO(altimin): We currently rely on the ThreadStateDetails for supporting
-  // marking the area (the rest goes is handled by ThreadStateTab
-  // directly. Refactor it to be plugin-friendly and remove this.
-  async threadStateDetails(id: number) {
-    const query = `
-      SELECT
-        ts,
-        thread_state.dur as dur
-      from thread_state
-      where thread_state.id = ${id}
-    `;
-    const result = await this.args.engine.query(query);
-
-    const selection = getLegacySelection(globals.state);
-    if (result.numRows() > 0 && selection) {
-      const row = result.firstRow({
-        ts: LONG,
-        dur: LONG,
-      });
-      const selected: ThreadStateDetails = {
-        ts: Time.fromRaw(row.ts),
-        dur: row.dur,
-      };
-      publishThreadStateDetails(selected);
-    }
   }
 
   async schedSliceDetails(id: number) {

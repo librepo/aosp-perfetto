@@ -12,20 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {uuidv4} from '../../base/uuid';
 import {THREAD_STATE_TRACK_KIND} from '../../public';
-import {asThreadStateSqlId} from '../../frontend/sql_types';
-import {ThreadStateTab} from '../../frontend/thread_state_tab';
-import {
-  BottomTabToSCSAdapter,
-  Plugin,
-  PluginContextTrace,
-  PluginDescriptor,
-} from '../../public';
+import {Plugin, PluginContextTrace, PluginDescriptor} from '../../public';
 import {getTrackName} from '../../public/utils';
 import {NUM, NUM_NULL, STR_NULL} from '../../trace_processor/query_result';
 
 import {ThreadStateTrack} from './thread_state_track';
+import {ThreadStateDetailsPanel} from '../../frontend/thread_state_tab';
 
 class ThreadState implements Plugin {
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
@@ -62,9 +55,11 @@ class ThreadState implements Plugin {
         displayName,
         kind: THREAD_STATE_TRACK_KIND,
         utid,
+        detailsPanel: new ThreadStateDetailsPanel(ctx),
         trackFactory: ({trackKey}) => {
           return new ThreadStateTrack(
             {
+              ctx,
               engine: ctx.engine,
               trackKey,
             },
@@ -73,24 +68,7 @@ class ThreadState implements Plugin {
         },
       });
     }
-
-    ctx.registerDetailsPanel(
-      new BottomTabToSCSAdapter({
-        tabFactory: (sel) => {
-          if (sel.kind !== 'THREAD_STATE') {
-            return undefined;
-          }
-          return new ThreadStateTab({
-            config: {
-              id: asThreadStateSqlId(sel.id),
-            },
-            engine: ctx.engine,
-            uuid: uuidv4(),
-          });
-        },
-      }),
-    );
-  }
+  } // onTraceLoad()
 }
 
 export const plugin: PluginDescriptor = {
