@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1da5a0d2_4c0ba134",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-18T12:57:59Z",
+      "side": 1,
+      "message": "I want to see how this evolves before making a decision on things like this.",
+      "parentUuid": "96be3809_ccb97409",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 22
+      },
+      "revId": "2a11e63d3f60dffdf69fbf8e45f575deb44d75ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0cfac4c_39ff9afd",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-18T12:31:42Z",
       "side": 1,
       "message": "`is not a`",
+      "range": {
+        "startLine": 116,
+        "startChar": 23,
+        "endLine": 116,
+        "endChar": 29
+      },
+      "revId": "2a11e63d3f60dffdf69fbf8e45f575deb44d75ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a573c2c_b9d4581e",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-18T12:57:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0cfac4c_39ff9afd",
       "range": {
         "startLine": 116,
         "startChar": 23,
@@ -138,6 +186,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fa1620a_aa16569a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-18T12:57:59Z",
+      "side": 1,
+      "message": "IMO it\u0027s clear enough: it\u0027s the set of nodes reachable in the graph with the nodes numbered using DFS. There\u0027s not much more clear you can make it.\n\nAnd disagree on it being a \"core macro\": it\u0027ll be used more by other macros to simplify working with things but I really don\u0027t expect people to use this directly.",
+      "parentUuid": "e82c2478_785eba23",
+      "range": {
+        "startLine": 40,
+        "startChar": 22,
+        "endLine": 40,
+        "endChar": 41
+      },
+      "revId": "2a11e63d3f60dffdf69fbf8e45f575deb44d75ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8551b727_c61364a1",
@@ -155,6 +227,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e673a17_897eede2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-18T12:57:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8551b727_c61364a1",
+      "revId": "2a11e63d3f60dffdf69fbf8e45f575deb44d75ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2b9c37b_abc5ae2a",
@@ -168,6 +258,30 @@
       "writtenOn": "2024-06-18T12:31:42Z",
       "side": 1,
       "message": "Can you add comments to all of those pointers?",
+      "range": {
+        "startLine": 84,
+        "startChar": 12,
+        "endLine": 84,
+        "endChar": 22
+      },
+      "revId": "2a11e63d3f60dffdf69fbf8e45f575deb44d75ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acc6f59a_a807e907",
+        "filename": "src/trace_processor/sqlite/bindings/sqlite_result.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-18T12:57:59Z",
+      "side": 1,
+      "message": "These are just direct wrappers around SQLite functions, the idea is that if you are using these functions you need to know what you are doing because you are interacting with SQLite: docs here would be redundant as it\u0027s already documented at the SQLite API level.",
+      "parentUuid": "b2b9c37b_abc5ae2a",
       "range": {
         "startLine": 84,
         "startChar": 12,
