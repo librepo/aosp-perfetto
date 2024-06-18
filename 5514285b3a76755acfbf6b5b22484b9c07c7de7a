@@ -26,6 +26,70 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2f5bff1_034b945a",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/pinBlockingCall.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-18T10:22:09Z",
+      "side": 1,
+      "message": "is there any advantage in creating it this way instead of having a class implementing an interface?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "90bba984_69dd4b57",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/pinBlockingCall.ts",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "export const pinBlockingCall: MetricHandler \u003d {\n  match,\n  addDebugTrack,\n};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5514285b3a76755acfbf6b5b22484b9c07c7de7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a62d3df3_b4ed89e3",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/pinBlockingCall.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-18T10:22:09Z",
+      "side": 1,
+      "message": "let\u0027s add some tests for this: can you pull a few metrics and verify they match as expected here?",
+      "range": {
+        "startLine": 22,
+        "startChar": 16,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "5514285b3a76755acfbf6b5b22484b9c07c7de7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cfd570ea_b7602f32",
         "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/pinBlockingCall.ts",
         "patchSetId": 2
