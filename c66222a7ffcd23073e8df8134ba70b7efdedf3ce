@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1e9a8cc_71d8faa5",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-18T13:12:02Z",
+      "side": 1,
+      "message": "nit: `FullTraceMetricData`? (I would suggest remaing also the next ones to put \"MetricData\" at the end",
+      "range": {
+        "startLine": 18,
+        "startChar": 27,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "41d0a4e4_459a0a30",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "export interface FullTraceMetricData {\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "export interface CujScopedMetricData {\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "export interface BlockingCallMetricData {\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "type MetricData \u003d FullTraceMetricData | CujScopedMetricData | BlockingCallMetricData;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c66222a7ffcd23073e8df8134ba70b7efdedf3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

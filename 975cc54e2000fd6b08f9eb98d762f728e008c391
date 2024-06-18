@@ -653,6 +653,30 @@
       },
       "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a721e36_18eb5cfe",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-18T13:12:02Z",
+      "side": 1,
+      "message": "@stevegolton@google.com, is adding debug tracks from `onTraceLoad` expected to work?",
+      "parentUuid": "149dd91d_cc80ac60",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 22
+      },
+      "revId": "975cc54e2000fd6b08f9eb98d762f728e008c391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

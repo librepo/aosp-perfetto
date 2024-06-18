@@ -1,0 +1,267 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "934acd5f_f771e347",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-18T13:12:02Z",
+      "side": 1,
+      "message": "let\u0027s add a todo? or directly introduce this class with the metric handler?",
+      "range": {
+        "startLine": 17,
+        "startChar": 48,
+        "endLine": 17,
+        "endChar": 59
+      },
+      "revId": "4d97668c100955612703e1e50bf1a609323596a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caad223c_d2c1a22f",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-18T13:12:02Z",
+      "side": 1,
+      "message": "let\u0027s add a comment saying what is this jank type? (e.g. app or sf)",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 10
+      },
+      "revId": "4d97668c100955612703e1e50bf1a609323596a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abd5bb8c_6bf8f371",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-18T13:12:02Z",
+      "side": 1,
+      "message": "nit: aggregation",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "4d97668c100955612703e1e50bf1a609323596a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5796ef84_ce4b1e79",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/metricUtils.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-18T13:12:02Z",
+      "side": 1,
+      "message": "what\u0027s the benefit of also returning a \u0027matched\u0027 element here? Wouldn\u0027t the nullable metric data be enough?",
+      "range": {
+        "startLine": 46,
+        "startChar": 28,
+        "endLine": 46,
+        "endChar": 72
+      },
+      "revId": "4d97668c100955612703e1e50bf1a609323596a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93952836_76d18cf6",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-18T13:12:02Z",
+      "side": 1,
+      "message": "nit: \"Slice\" is not exactly precise, as they are several slices.. Probably better making it more general, like \"PinAndroidPerfMetrics\"?",
+      "range": {
+        "startLine": 18,
+        "startChar": 45,
+        "endLine": 18,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fb069632_39e6cf4d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "const PLUGIN_ID \u003d \u0027dev.perfetto.PinAndroidPerformanceMetrics\u0027;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "      /dev\\.perfetto\\.PinAndroidPerformanceMetrics:enable\u003d(.*)/,\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "      id: \u0027dev.perfetto.PinAndroidPerformanceMetrics#PinAndroidPerformanceMetrics\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4d97668c100955612703e1e50bf1a609323596a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88c6ef24_7be2b6f9",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-18T13:12:02Z",
+      "side": 1,
+      "message": "this code is in aosp, so people will not have access to buganizer. Can you add all context needed directly here?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "4d97668c100955612703e1e50bf1a609323596a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f44f9884_e6856def",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-18T13:12:02Z",
+      "side": 1,
+      "message": "nit: let\u0027s keep private methods last in the file (public ones first)",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "4d97668c100955612703e1e50bf1a609323596a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b6a4426_ccfb83a4",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-18T13:12:02Z",
+      "side": 1,
+      "message": "let\u0027s use the plugin id here?",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "4d97668c100955612703e1e50bf1a609323596a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23fced78_7a299a48",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-18T13:12:02Z",
+      "side": 1,
+      "message": "why using `--`? probably `,` is a more common separator?",
+      "range": {
+        "startLine": 32,
+        "startChar": 35,
+        "endLine": 32,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c244576c_16bf3ed9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "      if (capturedString.includes(\u0027,\u0027)) {\n        return capturedString.split(\u0027,\u0027);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4d97668c100955612703e1e50bf1a609323596a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
