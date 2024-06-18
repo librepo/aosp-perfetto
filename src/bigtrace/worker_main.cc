@@ -43,7 +43,6 @@ class WorkerImpl final : public protos::BigtraceWorker::Service {
     if (!status.ok()) {
       return grpc::Status::CANCELLED;
     }
-
     auto iter = tp->ExecuteQuery(args->sql_query());
     trace_processor::QueryResultSerializer serializer =
         trace_processor::QueryResultSerializer(std::move(iter));
@@ -55,6 +54,7 @@ class WorkerImpl final : public protos::BigtraceWorker::Service {
       response->add_result()->ParseFromArray(
           serialized.data(), static_cast<int>(serialized.size()));
     }
+    response->set_trace(args->trace());
 
     return grpc::Status::OK;
   }
