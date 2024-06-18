@@ -1,0 +1,181 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96be3809_ccb97409",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-18T12:31:42Z",
+      "side": 1,
+      "message": "If this exsists maybe there should be a functions/graphs directory where this would be graph::utils?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 22
+      },
+      "revId": "2a11e63d3f60dffdf69fbf8e45f575deb44d75ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0cfac4c_39ff9afd",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-18T12:31:42Z",
+      "side": 1,
+      "message": "`is not a`",
+      "range": {
+        "startLine": 116,
+        "startChar": 23,
+        "endLine": 116,
+        "endChar": 29
+      },
+      "revId": "2a11e63d3f60dffdf69fbf8e45f575deb44d75ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e82c2478_785eba23",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-18T12:31:42Z",
+      "side": 1,
+      "message": "I don\u0027t really like this name - it is not very clear and quite buzzwordy. I\u0027m not sure about the graph as the first word here, especially as we intend it to be the core macro.",
+      "range": {
+        "startLine": 40,
+        "startChar": 22,
+        "endLine": 40,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e012c73a_9e6f335c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "-- FROM graph_reachable_dfs_from_start_nodes!(\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO MACRO graph_reachable_dfs_from_start_nodes(\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "-- FROM graph_reachable_bfs_from_start_nodes!(\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO MACRO graph_reachable_bfs_from_start_nodes(\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+              "range": {
+                "startLine": 183,
+                "startChar": 0,
+                "endLine": 184,
+                "endChar": 0
+              },
+              "replacement": "--   graph_reachable_dfs_from_start_nodes_bounded\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+              "range": {
+                "startLine": 199,
+                "startChar": 0,
+                "endLine": 200,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO MACRO graph_reachable_dfs_from_start_nodes_bounded(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2a11e63d3f60dffdf69fbf8e45f575deb44d75ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8551b727_c61364a1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-18T12:31:42Z",
+      "side": 1,
+      "message": "start_nodes is good enough. A set of things are always a table/subquery in SQL",
+      "revId": "2a11e63d3f60dffdf69fbf8e45f575deb44d75ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2b9c37b_abc5ae2a",
+        "filename": "src/trace_processor/sqlite/bindings/sqlite_result.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-18T12:31:42Z",
+      "side": 1,
+      "message": "Can you add comments to all of those pointers?",
+      "range": {
+        "startLine": 84,
+        "startChar": 12,
+        "endLine": 84,
+        "endChar": 22
+      },
+      "revId": "2a11e63d3f60dffdf69fbf8e45f575deb44d75ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
