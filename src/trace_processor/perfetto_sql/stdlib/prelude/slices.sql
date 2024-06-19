@@ -30,3 +30,83 @@ FROM slice ancestor
 JOIN slice descendant
 WHERE ancestor.id = $ancestor_id
   AND descendant.id = $descendant_id;
+
+-- Similar to `ancestor_slice`, but returns the slice itself in addition to strict ancestors.
+CREATE PERFETTO FUNCTION ancestor_and_self_slice(
+  -- Id of the slice.
+  slice_id LONG
+)
+RETURNS TABLE(
+  -- Alias of `slice.id`.
+  id LONG,
+  -- Alias of `slice.type`.
+  type STRING,
+  -- Alias of `slice.ts`.
+  ts LONG,
+  -- Alias of `slice.dur`.
+  dur LONG,
+  -- Alias of `slice.track_id`.
+  track_id LONG,
+  -- Alias of `slice.category`.
+  category STRING,
+  -- Alias of `slice.name`.
+  name STRING,
+  -- Alias of `slice.depth`.
+  depth LONG,
+  -- Alias of `slice.parent_id`.
+  parent_id LONG,
+  -- Alias of `slice.arg_set_id`.
+  arg_set_id LONG,
+  -- Alias of `slice.thread_ts`.
+  thread_ts LONG,
+  -- Alias of `slice.thread_dur`.
+  thread_dur LONG
+) AS
+SELECT
+  id, type, ts, dur, track_id, category, name, depth, parent_id, arg_set_id, thread_ts, thread_dur
+FROM slice
+WHERE id = $slice_id
+UNION ALL
+SELECT
+  id, type, ts, dur, track_id, category, name, depth, parent_id, arg_set_id, thread_ts, thread_dur
+FROM ancestor_slice($slice_id);
+
+-- Similar to `descendant_slice`, but returns the slice itself in addition to strict descendants.
+CREATE PERFETTO FUNCTION descendant_and_self_slice(
+  -- Id of the slice.
+  slice_id LONG
+)
+RETURNS TABLE(
+  -- Alias of `slice.id`.
+  id LONG,
+  -- Alias of `slice.type`.
+  type STRING,
+  -- Alias of `slice.ts`.
+  ts LONG,
+  -- Alias of `slice.dur`.
+  dur LONG,
+  -- Alias of `slice.track_id`.
+  track_id LONG,
+  -- Alias of `slice.category`.
+  category STRING,
+  -- Alias of `slice.name`.
+  name STRING,
+  -- Alias of `slice.depth`.
+  depth LONG,
+  -- Alias of `slice.parent_id`.
+  parent_id LONG,
+  -- Alias of `slice.arg_set_id`.
+  arg_set_id LONG,
+  -- Alias of `slice.thread_ts`.
+  thread_ts LONG,
+  -- Alias of `slice.thread_dur`.
+  thread_dur LONG
+) AS
+SELECT
+  id, type, ts, dur, track_id, category, name, depth, parent_id, arg_set_id, thread_ts, thread_dur
+FROM slice
+WHERE id = $slice_id
+UNION ALL
+SELECT
+  id, type, ts, dur, track_id, category, name, depth, parent_id, arg_set_id, thread_ts, thread_dur
+FROM descendant_slice($slice_id);
