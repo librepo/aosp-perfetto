@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b11a3b5_e12a35c2",
+        "filename": "ui/src/plugins/org.kernel.Wattson/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-19T00:24:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20c2bdf7_45e76b48",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "ac3a49a7ac83feaa3f23df272e392b212ad1d977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dbebb2b_2bae271b",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-18T14:11:04Z",
       "side": 1,
       "message": "You can just leave these out if you like",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 3
+      },
+      "revId": "ac3a49a7ac83feaa3f23df272e392b212ad1d977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bcd9166_5e54b376",
+        "filename": "ui/src/plugins/org.kernel.Wattson/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-19T00:24:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dbebb2b_2bae271b",
       "range": {
         "startLine": 49,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c93446d_d569eeeb",
+        "filename": "ui/src/plugins/org.kernel.Wattson/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-19T00:24:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92e55f60_bea45150",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 9
+      },
+      "revId": "ac3a49a7ac83feaa3f23df272e392b212ad1d977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6245e7cf_626bc4ad",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "556c2c68_eb792d7e",
+        "filename": "ui/src/plugins/org.kernel.Wattson/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-19T00:24:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6245e7cf_626bc4ad",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 3
+      },
+      "revId": "ac3a49a7ac83feaa3f23df272e392b212ad1d977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a522c74_5e52cc4c",
@@ -106,6 +202,54 @@
       "writtenOn": "2024-06-18T14:11:04Z",
       "side": 1,
       "message": "Take a look at `BaseCounterTrack`. I think it can do a lot of the heavy lifting for you, you just need to provide it a query to use.",
+      "range": {
+        "startLine": 93,
+        "startChar": 6,
+        "endLine": 93,
+        "endChar": 19
+      },
+      "revId": "ac3a49a7ac83feaa3f23df272e392b212ad1d977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e08e3a_4bec85c5",
+        "filename": "ui/src/plugins/org.kernel.Wattson/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-19T00:24:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a522c74_5e52cc4c",
+      "range": {
+        "startLine": 93,
+        "startChar": 6,
+        "endLine": 93,
+        "endChar": 19
+      },
+      "revId": "ac3a49a7ac83feaa3f23df272e392b212ad1d977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d823452_164f3dcb",
+        "filename": "ui/src/plugins/org.kernel.Wattson/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-19T00:24:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a522c74_5e52cc4c",
       "range": {
         "startLine": 93,
         "startChar": 6,
