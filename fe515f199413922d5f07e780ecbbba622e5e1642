@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29fb47f4_d0661135",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/pinFullTraceJank.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-19T11:01:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f65261b_56daedb2",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 2
+      },
+      "revId": "fe515f199413922d5f07e780ecbbba622e5e1642",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ae5fd40_12101570",
@@ -98,6 +122,30 @@
           ]
         }
       ],
+      "revId": "fe515f199413922d5f07e780ecbbba622e5e1642",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e704445_4621d024",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/pinFullTraceJank.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-19T11:01:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ae5fd40_12101570",
+      "range": {
+        "startLine": 35,
+        "startChar": 11,
+        "endLine": 35,
+        "endChar": 51
+      },
       "revId": "fe515f199413922d5f07e780ecbbba622e5e1642",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
