@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20601837_fb6e43a2",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-19T14:10:48Z",
+      "side": 1,
+      "message": "This table name is wrong, this table name refers to the internal mipmap table.",
+      "range": {
+        "startLine": 278,
+        "startChar": 37,
+        "endLine": 278,
+        "endChar": 49
+      },
+      "revId": "da28397bc867147e8341609cb2e3c2c27417eb86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a92f20ab_46288271",
         "filename": "ui/src/frontend/base_slice_track.ts",
         "patchSetId": 2
@@ -43,6 +66,52 @@
         "startChar": 8,
         "endLine": 296,
         "endChar": 59
+      },
+      "revId": "da28397bc867147e8341609cb2e3c2c27417eb86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94b40851_b54da0bf",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-19T14:10:48Z",
+      "side": 1,
+      "message": "Won\u0027t this result in selecting all thread state tracks?\n\nWe need to query for the utid for the id passed and check this track represents the utid. However, we probably want to avoid running one query per track as this could be slow if we have 1000s of tracks.\n\nIn my CL I put this resolver at the plugin level to avoid this problem - see https://android-review.git.corp.google.com/c/platform/external/perfetto/+/3132459/7/ui/src/core_plugins/thread_state/index.ts#97\n\nAlso these track objects don\u0027t currently exist when they are inside collapsed groups, so these callbacks won\u0027t even be registered, and presumably can get registered multiple times.",
+      "range": {
+        "startLine": 318,
+        "startChar": 2,
+        "endLine": 324,
+        "endChar": 3
+      },
+      "revId": "da28397bc867147e8341609cb2e3c2c27417eb86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d03c2a6d_349289ec",
+        "filename": "ui/src/public/utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-19T14:10:48Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of this wrapper? Can\u0027t we just use raw strings?",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 18
       },
       "revId": "da28397bc867147e8341609cb2e3c2c27417eb86",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
