@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74ad629f_ee76ae09",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-19T15:49:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a59dbdf_3f1c12e3",
+      "range": {
+        "startLine": 157,
+        "startChar": 48,
+        "endLine": 158,
+        "endChar": 31
+      },
+      "revId": "0ca5719964f0db3c4a1b98da1b78e61e5e6753a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c13511b_4bc73db9",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-19T14:57:34Z",
       "side": 1,
       "message": "Seems very much the wrong place to put this IMO.",
+      "range": {
+        "startLine": 148,
+        "startChar": 46,
+        "endLine": 149,
+        "endChar": 56
+      },
+      "revId": "0ca5719964f0db3c4a1b98da1b78e61e5e6753a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68e6bc85_948fa556",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-19T15:49:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c13511b_4bc73db9",
       "range": {
         "startLine": 148,
         "startChar": 46,
@@ -108,6 +156,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "41d2249b_15c9887c",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-19T15:49:29Z",
+      "side": 1,
+      "message": "I don\u0027t like it. Optional says - there is or isn\u0027t a vector. Having empty() is has the same functionality, of course, but just feels weird. Maybe if we wrap it in struct. \n\nPlus, this will have to be completely different when we implement multiple columns so I wouldn\u0027t worry too much.",
+      "parentUuid": "474bcb03_4e2f8f84",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 61
+      },
+      "revId": "0ca5719964f0db3c4a1b98da1b78e61e5e6753a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f7dad6ac_f7067876",
@@ -162,6 +234,30 @@
       "writtenOn": "2024-06-19T14:57:34Z",
       "side": 1,
       "message": "Please test CREATE OR REPLACE on the same column.",
+      "range": {
+        "startLine": 334,
+        "startChar": 17,
+        "endLine": 336,
+        "endChar": 74
+      },
+      "revId": "0ca5719964f0db3c4a1b98da1b78e61e5e6753a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "939df497_edf5bc31",
+        "filename": "test/trace_processor/diff_tests/syntax/table_tests.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-19T15:49:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a3093c9a_f58bc418",
       "range": {
         "startLine": 334,
         "startChar": 17,
