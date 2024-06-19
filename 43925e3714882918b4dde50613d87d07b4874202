@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c800fb9_3c5312f4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-19T15:38:49Z",
+      "side": 1,
+      "message": "Hm, is it? `ancestor/descendant_slice` are fairly widely used, so IMO it makes sense to make them available by default.\n\nIn any case, I would prefer consistency: `ancestor/descendant_and_self_slice` should live in the same namespace as `ancestor/descendant_slice`, so I would prefer for now to keep them in the same namespace.",
+      "parentUuid": "e2e22c86_aea7bf36",
+      "range": {
+        "startLine": 35,
+        "startChar": 25,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "43925e3714882918b4dde50613d87d07b4874202",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4af6ff76_165eccb7",
@@ -291,6 +315,30 @@
           ]
         }
       ],
+      "revId": "43925e3714882918b4dde50613d87d07b4874202",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14b91a59_40b6c11f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-19T15:38:49Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "4af6ff76_165eccb7",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 8
+      },
       "revId": "43925e3714882918b4dde50613d87d07b4874202",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
