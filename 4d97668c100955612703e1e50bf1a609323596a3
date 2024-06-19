@@ -478,6 +478,30 @@
       },
       "revId": "4d97668c100955612703e1e50bf1a609323596a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f77900cf_ab0f570c",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-19T12:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c408b6f_cc837815",
+      "range": {
+        "startLine": 32,
+        "startChar": 35,
+        "endLine": 32,
+        "endChar": 37
+      },
+      "revId": "4d97668c100955612703e1e50bf1a609323596a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
