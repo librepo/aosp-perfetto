@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02051f36_2e6402ac",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-19T13:05:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "079487d2_8209f114",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 37,
+        "endChar": 15
+      },
+      "revId": "68565d4899bf13b76586daeea8ed8027e9c0c80e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff463389_c3b19936",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-19T11:51:57Z",
       "side": 1,
       "message": "nit: I would suggest an early return inverting the if to increase clarity",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 14
+      },
+      "revId": "68565d4899bf13b76586daeea8ed8027e9c0c80e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58143ec2_1d3ce787",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-19T13:05:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff463389_c3b19936",
       "range": {
         "startLine": 44,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74f4ac9c_8c6dc922",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-19T13:05:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7040e065_5c48bb12",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 23
+      },
+      "revId": "68565d4899bf13b76586daeea8ed8027e9c0c80e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d8840c1_24dd8545",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf4433a7_75fb5623",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-19T13:05:31Z",
+      "side": 1,
+      "message": "Ok, I have replaced that with the boundary time cujs that are used in the other plugin to pin Android Jank CUJs.",
+      "parentUuid": "1d8840c1_24dd8545",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 5
+      },
+      "revId": "68565d4899bf13b76586daeea8ed8027e9c0c80e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b46b42d9_f6435fbe",
@@ -106,6 +202,30 @@
       "writtenOn": "2024-06-19T11:51:57Z",
       "side": 1,
       "message": "nit: let\u0027s remove this, or guard it with a `_DEBUG` const?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 31
+      },
+      "revId": "68565d4899bf13b76586daeea8ed8027e9c0c80e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66218910_75c4c060",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-19T13:05:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b46b42d9_f6435fbe",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -173,6 +293,30 @@
           ]
         }
       ],
+      "revId": "68565d4899bf13b76586daeea8ed8027e9c0c80e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd1de9f8_3158e28a",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-19T13:05:31Z",
+      "side": 1,
+      "message": "Done. Also, since no need to run the metrics again for other metrics, so kept it outside the for loop, otherwise will take unnecessary time.",
+      "parentUuid": "ca3ce2f5_0f36c3d2",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 54
+      },
       "revId": "68565d4899bf13b76586daeea8ed8027e9c0c80e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
