@@ -13,7 +13,20 @@
 // limitations under the License.
 
 import {MetricHandler} from './metricUtils';
+<<<<<<< PATCH SET (60555f Handler for fullTraceJank)
+import {pinCujScopedJank} from './pinCujScoped';
+import {pinFullTraceJank} from './pinFullTraceJank';
+=======
 import {pinCujScopedJankInstance} from './pinCujScoped';
+>>>>>>> BASE      (f6e5b2 Merge "UI: update prettier & eslint and re-prettify" into ma)
 
+<<<<<<< PATCH SET (60555f Handler for fullTraceJank)
+// TODO(b/337774166): Add handlers for the metric name categories here
+export const METRIC_HANDLERS: MetricHandler[] = [
+  pinCujScopedJank,
+  pinFullTraceJank,
+];
+=======
 // TODO: b/337774166 - Add handlers for the metric name categories here
 export const METRIC_HANDLERS: MetricHandler[] = [pinCujScopedJankInstance];
+>>>>>>> BASE      (f6e5b2 Merge "UI: update prettier & eslint and re-prettify" into ma)
