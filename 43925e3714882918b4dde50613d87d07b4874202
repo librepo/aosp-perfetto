@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de3a3642_e618f087",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-19T17:56:25Z",
+      "side": 1,
+      "message": "Re: resolving: sorry, the default state has been confusing me.",
+      "parentUuid": "3c40f70b_7766a899",
+      "range": {
+        "startLine": 35,
+        "startChar": 25,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "43925e3714882918b4dde50613d87d07b4874202",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4af6ff76_165eccb7",
