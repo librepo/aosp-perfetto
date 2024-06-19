@@ -21,10 +21,16 @@ const PLUGIN_ID = 'dev.perfetto.PinAndroidPerfMetrics';
 // For more context  - This plugin reads the names of regressed metrics from the url upon loading
 // It then checks the metric names against some handlers and if they match it accordingly adds the debug tracks for them
 // This way when comparing two different perfetto traces before and after the regression, the user will not ahve to manually search for the relevant causes
+const JANK_CUJ_QUERY_PRECONDITIONS = `
+  SELECT RUN_METRIC('android/android_blocking_calls_cuj_metric.sql');
+`;
+
+// Plugin that pins the relevant debug tracks according to the metric name
 class PinAndroidPerfMetrics implements Plugin {
   private metrics: string[] = [];
 
   onActivate(): void {
+    console.log(location.hash);
     this.metrics = this.getMetricsFromHash();
   }
 
@@ -33,12 +39,16 @@ class PinAndroidPerfMetrics implements Plugin {
       id: 'dev.perfetto.PinAndroidPerfMetrics#PinAndroidPerfMetrics',
       name: 'Add and Pin: Jank Metric Slice',
       callback: () => {
-        this.callHandlers(this.metrics, ctx);
+        ctx.engine.query(JANK_CUJ_QUERY_PRECONDITIONS).then(() => {
+          this.callHandlers(this.metrics, ctx);
+        });
       },
     });
     setTimeout(() => {
       if (this.metrics.length !== 0) {
-        this.callHandlers(this.metrics, ctx);
+        ctx.engine.query(JANK_CUJ_QUERY_PRECONDITIONS).then(() => {
+          this.callHandlers(this.metrics, ctx);
+        });
       }
     }, 1000);
   }
