@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ccbcb24_bbb6a665",
+        "filename": "python/perfetto/common/query_result_iterator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-06-19T14:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "822aedb9_71026448",
+      "range": {
+        "startLine": 15,
+        "startChar": 56,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "1c22c1c06cb290e00296516c6708be3d376b05eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2da86272_9443ea3f",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dfa7a86_e359ad17",
+        "filename": "python/perfetto/trace_processor/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-06-19T14:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2da86272_9443ea3f",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 29
+      },
+      "revId": "1c22c1c06cb290e00296516c6708be3d376b05eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd1aa35f_c718aa0a",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-06-19T09:25:52Z",
       "side": 1,
       "message": "This should not be necessary.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 43
+      },
+      "revId": "1c22c1c06cb290e00296516c6708be3d376b05eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44592e63_b7f17fd3",
+        "filename": "python/test/query_result_iterator_unittest.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-06-19T14:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd1aa35f_c718aa0a",
       "range": {
         "startLine": 23,
         "startChar": 0,
