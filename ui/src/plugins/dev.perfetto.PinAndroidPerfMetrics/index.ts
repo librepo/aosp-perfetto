@@ -1,0 +1,80 @@
+// Copyright (C) 2024 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import {Plugin, PluginContextTrace, PluginDescriptor} from '../../public';
+import {METRIC_HANDLERS} from './handlers/handlerRegistry';
+
+const PLUGIN_ID = 'dev.perfetto.PinAndroidPerfMetrics';
+
+/**
+ * Plugin that adds and pins the debug track for the metric passed
+ * For more context  - This plugin reads the names of regressed metrics from the url upon loading
+ * It then checks the metric names against some handlers and if they match it accordingly adds the debug tracks for them
+ * This way when comparing two different perfetto traces before and after the regression, the user will not ahve to manually search for the relevant causes
+ */
+class PinAndroidPerfMetrics implements Plugin {
+  private metrics: string[] = [];
+
+  onActivate(): void {
+    this.metrics = this.getMetricsFromHash();
+  }
+
+  async onTraceLoad(ctx: PluginContextTrace) {
+    ctx.registerCommand({
+      id: 'dev.perfetto.PinAndroidPerfMetrics#PinAndroidPerfMetrics',
+      name: 'Add and Pin: Jank Metric Slice',
+      callback: () => {
+        this.callHandlers(this.metrics, ctx);
+      },
+    });
+    // TODO: b/348157246 - Without the added delay, only debug tracks are added, normal tracks stop loading
+    setTimeout(() => {
+      if (this.metrics.length !== 0) {
+        this.callHandlers(this.metrics, ctx);
+      }
+    }, 1000);
+  }
+
+  private callHandlers(MetricsList: string[], ctx: PluginContextTrace) {
+    for (const Metric of MetricsList) {
+      for (const MetricHandler of METRIC_HANDLERS) {
+        const match = MetricHandler.match(Metric);
+        if (match) {
+          MetricHandler.addDebugTrack(match, ctx);
+          break;
+        }
+      }
+    }
+  }
+
+  private getMetricsFromHash(): string[] {
+    const metricVal = location.hash;
+    const regex = new RegExp(`${PLUGIN_ID}:enable=(.*)`);
+    const match = metricVal.match(regex);
+    if (match !== null) {
+      const capturedString = match[1];
+      if (capturedString.includes('--')) {
+        return capturedString.split('--');
+      } else {
+        return [capturedString];
+      }
+    }
+    return [];
+  }
+}
+
+export const plugin: PluginDescriptor = {
+  pluginId: PLUGIN_ID,
+  plugin: PinAndroidPerfMetrics,
+};
