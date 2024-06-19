@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c19927a9_9a193547",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-19T14:01:26Z",
+      "side": 1,
+      "message": "Not sure what you mean? I have added comments for all the strings. Do you want me to split them as inline comments beside the particular string?",
+      "parentUuid": "5adfeecb_4699bc20",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "d2e903e7d2bb639a1449935340c4e1e4e9662a2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bdbfafa0_1ae60764",
         "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
         "patchSetId": 8
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "d2e903e7d2bb639a1449935340c4e1e4e9662a2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bf67e3f_0faee579",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-19T14:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdbfafa0_1ae60764",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 67
+      },
       "revId": "d2e903e7d2bb639a1449935340c4e1e4e9662a2f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -102,6 +150,30 @@
           ]
         }
       ],
+      "revId": "d2e903e7d2bb639a1449935340c4e1e4e9662a2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "489d8689_1164d5ef",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-19T14:01:26Z",
+      "side": 1,
+      "message": "I am doing it only once whether any match is there or not. If I do it once for all the matches then that will take time. Or maybe you meant something else?",
+      "parentUuid": "5935fe23_650b1cb4",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 63
+      },
       "revId": "d2e903e7d2bb639a1449935340c4e1e4e9662a2f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
