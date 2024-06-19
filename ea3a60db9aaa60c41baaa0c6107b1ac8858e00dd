@@ -16,6 +16,57 @@
       "message": "PTAL thanks!",
       "revId": "ea3a60db9aaa60c41baaa0c6107b1ac8858e00dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "267d2ce8_e62f8af6",
+        "filename": "test/trace_processor/diff_tests/syntax/macro_tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-19T11:02:32Z",
+      "side": 1,
+      "message": "Is removing one quote expected?",
+      "range": {
+        "startLine": 74,
+        "startChar": 41,
+        "endLine": 74,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e721c995_25b14b84",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/syntax/macro_tests.py",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "        SELECT __intrinsic_stringify!(foo\u0027\u0027) as res\n"
+            },
+            {
+              "path": "test/trace_processor/diff_tests/syntax/macro_tests.py",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "        \"foo\u0027\u0027\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ea3a60db9aaa60c41baaa0c6107b1ac8858e00dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
