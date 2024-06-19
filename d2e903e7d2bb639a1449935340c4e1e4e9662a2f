@@ -200,6 +200,30 @@
       },
       "revId": "d2e903e7d2bb639a1449935340c4e1e4e9662a2f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d6a0fc7_78a2ef0e",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-19T14:21:33Z",
+      "side": 1,
+      "message": "I mean: we don\u0027t need to run this query to call the `match` method. We need it only to pin the queries in the next step. Wouldn\u0027t it make sense to run it only if we have any match? (also just once is fine)",
+      "parentUuid": "489d8689_1164d5ef",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 63
+      },
+      "revId": "d2e903e7d2bb639a1449935340c4e1e4e9662a2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
