@@ -1,0 +1,167 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb26696_e88f3e56",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped_unittest.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-19T14:14:59Z",
+      "side": 1,
+      "message": "would it make sense to structure metric keys and the expected CujScopedMetricData in a single object?",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d201c550_265c90e4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped_unittest.ts",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "const METRICS \u003d {\n  \u0027perfetto_cuj_systemui-NOTIFICATION_SHADE_EXPAND_COLLAPSE::Expand-timeline_metrics-missed_app_frames-mean\u0027:\n      {\n        process: \u0027com.android.systemui\u0027,\n        cujName: \u0027NOTIFICATION_SHADE_EXPAND_COLLAPSE::Expand\u0027,\n        jankType: \u0027app_frames\u0027,\n      },\n  \u0027perfetto_cuj_systemui-SHADE_DIALOG_OPEN::internet-timeline_metrics-missed_sf_frames-mean\u0027:\n      {\n        process: \u0027com.android.systemui\u0027,\n        cujName: \u0027SHADE_DIALOG_OPEN::internet\u0027,\n        jankType: \u0027sf_frames\u0027,\n      },\n  \u0027perfetto_cuj_launcher-RECENTS_SCROLLING-counter_metrics-missed_sf_frames-mean\u0027:\n      {\n        process: \u0027com.google.android.apps.nexuslauncher\u0027,\n        cujName: \u0027RECENTS_SCROLLING\u0027,\n        jankType: \u0027sf_frames\u0027,\n      },\n};\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped_unittest.ts",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "    for (const [metric, expectedData] of Object.entries(METRICS)) {\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped_unittest.ts",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "        expect(parsedData).toEqual(expectedData);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9aba3dbdb9ac9dff770e36170bdc26c1a3a01ba4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efea7e52_fe5a912c",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped_unittest.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-19T14:14:59Z",
+      "side": 1,
+      "message": "should we also add some test that show this doesn\u0027t parse metrics that have another format?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 56
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a84f961b_72c51588",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped_unittest.ts",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "  \u0027perfetto_cuj_systemui-NOTIFICATION_SHADE_EXPAND_COLLAPSE::Expand-timeline_metrics-missed_app_frames-mean-invalid\u0027,\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped_unittest.ts",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped_unittest.ts",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "      } else {\n        expect(metric).toEqual(METRICS[3]);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9aba3dbdb9ac9dff770e36170bdc26c1a3a01ba4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ebf52eb_7a623a02",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped_unittest.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-19T14:14:59Z",
+      "side": 1,
+      "message": "does this behave like java expect (so, all matches would be done and the test would pass or fail at the end of its execution), or fail imemdiately after the first mismatch?",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6f5f6e96_8d7b5302",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped_unittest.ts",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "      expect(parsedData).toEqual(METRICS_PARSED[i]);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9aba3dbdb9ac9dff770e36170bdc26c1a3a01ba4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
