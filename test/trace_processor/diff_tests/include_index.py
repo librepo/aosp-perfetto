@@ -121,7 +121,6 @@ from diff_tests.stdlib.memory.tests import Memory
 from diff_tests.stdlib.pkvm.tests import Pkvm
 from diff_tests.stdlib.prelude.math_functions_tests import PreludeMathFunctions
 from diff_tests.stdlib.prelude.pprof_functions_tests import PreludePprofFunctions
-from diff_tests.stdlib.prelude.slices_tests import PreludeSlices
 from diff_tests.stdlib.prelude.window_functions_tests import PreludeWindowFunctions
 from diff_tests.stdlib.sched.tests import StdlibSched
 from diff_tests.stdlib.slices.tests import Slices
@@ -226,7 +225,8 @@ def fetch_all_diff_tests(index_path: str) -> List['testing.TestCase']:
       *ParsingTracedStats(index_path, 'parser/parsing',
                           'ParsingTracedStats').fetch(),
       *Zip(index_path, 'parser/zip', 'Zip').fetch(),
-      *AndroidInputEvent(index_path, 'parser/android', 'AndroidInputEvent').fetch(),
+      *AndroidInputEvent(index_path, 'parser/android',
+                         'AndroidInputEvent').fetch(),
   ]
 
   metrics_tests = [
@@ -294,7 +294,6 @@ def fetch_all_diff_tests(index_path: str) -> List['testing.TestCase']:
       *PreludeWindowFunctions(index_path, 'stdlib/prelude',
                               'PreludeWindowFunctions').fetch(),
       *Pkvm(index_path, 'stdlib/pkvm', 'Pkvm').fetch(),
-      *PreludeSlices(index_path, 'stdlib/prelude', 'PreludeSlices').fetch(),
       *StdlibSmoke(index_path, 'stdlib', 'StdlibSmoke').fetch(),
       *StdlibCommon(index_path, 'stdlib/common', 'StdlibCommon').fetch(),
       *Slices(index_path, 'stdlib/slices', 'Slices').fetch(),
