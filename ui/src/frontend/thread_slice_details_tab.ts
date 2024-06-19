@@ -40,6 +40,8 @@ import {asSliceSqlId} from './sql_types';
 import {DurationWidget} from './widgets/duration';
 import {addDebugSliceTrack} from './debug_tracks/debug_tracks';
 import {addQueryResultsTab} from './query_result_tab';
+import {addSqlTableTab} from './sql_table/tab';
+import {SqlTables} from './sql_table/well_known_tables';
 
 interface ContextMenuItem {
   name: string;
@@ -84,6 +86,28 @@ function hasThreadName(slice: SliceDetails): boolean {
 }
 
 const ITEMS: ContextMenuItem[] = [
+  {
+    name: 'Ancestor slices',
+    shouldDisplay: (slice: SliceDetails) => slice.parentId !== undefined,
+    run: (slice: SliceDetails) =>
+      addSqlTableTab({
+        table: SqlTables.slice,
+        filters: [
+          `id IN (SELECT id FROM ancestor_and_self_slice(${slice.id}))`,
+        ],
+      }),
+  },
+  {
+    name: 'Descendant slices',
+    shouldDisplay: () => true,
+    run: (slice: SliceDetails) =>
+      addSqlTableTab({
+        table: SqlTables.slice,
+        filters: [
+          `id IN (SELECT id FROM descendant_and_self_slice(${slice.id}))`,
+        ],
+      }),
+  },
   {
     name: 'Average duration of slice name',
     shouldDisplay: (slice: SliceDetails) => hasName(slice),
