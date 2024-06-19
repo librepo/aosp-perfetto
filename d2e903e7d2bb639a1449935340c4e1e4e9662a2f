@@ -1,0 +1,109 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5adfeecb_4699bc20",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-19T13:27:59Z",
+      "side": 1,
+      "message": "let\u0027s have a comment per string?",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "d2e903e7d2bb639a1449935340c4e1e4e9662a2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdbfafa0_1ae60764",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-19T13:27:59Z",
+      "side": 1,
+      "message": "it seems this could be removed now?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6e797d7a_c2c9b435",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "        this.callHandlers(this.metrics, ctx);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d2e903e7d2bb639a1449935340c4e1e4e9662a2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5935fe23_650b1cb4",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-19T13:27:59Z",
+      "side": 1,
+      "message": "it seems this might take quite some time.. is it better to do it only once in case of any match?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bdd2c4b1_93bc1469",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "        this.callHandlers(this.metrics, ctx);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d2e903e7d2bb639a1449935340c4e1e4e9662a2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
