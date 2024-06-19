@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c40f70b_7766a899",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-19T16:12:27Z",
+      "side": 1,
+      "message": "We still consider this a mistake, as this is very specific to special characteristic of slices (them being a forest), which is not a property that is important for most users of Perfetto SQL. New direction on prelude is more related to the content (idea behind) of the function/table more then frequency of usage.\n\nPS: I nearly approved by mistake. Can you please not resolve comments if we didn\u0027t reach a consensus?",
+      "parentUuid": "5c800fb9_3c5312f4",
+      "range": {
+        "startLine": 35,
+        "startChar": 25,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "43925e3714882918b4dde50613d87d07b4874202",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4af6ff76_165eccb7",
         "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
         "patchSetId": 1
