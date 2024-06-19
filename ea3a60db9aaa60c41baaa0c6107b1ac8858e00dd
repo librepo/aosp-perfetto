@@ -67,6 +67,30 @@
       ],
       "revId": "ea3a60db9aaa60c41baaa0c6107b1ac8858e00dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f10671c8_8df07df6",
+        "filename": "test/trace_processor/diff_tests/syntax/macro_tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-19T11:08:29Z",
+      "side": 1,
+      "message": "yes, that how you escape single quotes in strings.",
+      "parentUuid": "267d2ce8_e62f8af6",
+      "range": {
+        "startLine": 74,
+        "startChar": 41,
+        "endLine": 74,
+        "endChar": 43
+      },
+      "revId": "ea3a60db9aaa60c41baaa0c6107b1ac8858e00dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
