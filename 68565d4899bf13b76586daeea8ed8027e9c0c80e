@@ -1,0 +1,180 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "079487d2_8209f114",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-19T11:51:57Z",
+      "side": 1,
+      "message": "should we return null if any group is not found?",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 37,
+        "endChar": 15
+      },
+      "revId": "68565d4899bf13b76586daeea8ed8027e9c0c80e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff463389_c3b19936",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-19T11:51:57Z",
+      "side": 1,
+      "message": "nit: I would suggest an early return inverting the if to increase clarity",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 14
+      },
+      "revId": "68565d4899bf13b76586daeea8ed8027e9c0c80e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7040e065_5c48bb12",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-19T11:51:57Z",
+      "side": 1,
+      "message": "is this the debug track name? probably better to also specify the process?\nFor example `app missed frames in systemui` or `sf missed frames in launcher`",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 23
+      },
+      "revId": "68565d4899bf13b76586daeea8ed8027e9c0c80e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d8840c1_24dd8545",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-19T11:51:57Z",
+      "side": 1,
+      "message": "Pinning CUJs in this way is actually wrong, as the real boudnaries we\u0027re using for alerts is different than the one of the J\u003c\u003e slice. Let\u0027s remove it from this cl and add the cuj pinning in another one? it will likely involve modularizing the plugin that currently pins jank cujs and re-use the code from here as well.\n\nFeel free to leave a TODO here",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 5
+      },
+      "revId": "68565d4899bf13b76586daeea8ed8027e9c0c80e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b46b42d9_f6435fbe",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-19T11:51:57Z",
+      "side": 1,
+      "message": "nit: let\u0027s remove this, or guard it with a `_DEBUG` const?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 31
+      },
+      "revId": "68565d4899bf13b76586daeea8ed8027e9c0c80e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca3ce2f5_0f36c3d2",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-19T11:51:57Z",
+      "side": 1,
+      "message": "probably it\u0027s better to do this inside call handlers directly instead of wrapping all callHandlers calls?",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "60eede91_68f09823",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "        this.callHandlers(this.metrics, ctx);\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "        this.callHandlers(this.metrics, ctx);\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "          ctx.engine.query(JANK_CUJ_QUERY_PRECONDITIONS).then(() \u003d\u003e {\n            MetricHandler.addDebugTrack(match, ctx);\n          });\n"
+            }
+          ]
+        }
+      ],
+      "revId": "68565d4899bf13b76586daeea8ed8027e9c0c80e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
