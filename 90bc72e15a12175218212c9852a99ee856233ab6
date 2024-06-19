@@ -1,0 +1,219 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a4ef499_beb39b36",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-19T11:38:00Z",
+      "side": 1,
+      "message": "go/todo-style",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 7
+      },
+      "revId": "90bc72e15a12175218212c9852a99ee856233ab6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f15883ec_c61e94dd",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-19T11:38:00Z",
+      "side": 1,
+      "message": "Those interfaces look good! However I would suggest adding them one by one as we add each new handler thuogh. It\u0027s fine to keep the `type MetricData` in the meantime thuogh",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 1
+      },
+      "revId": "90bc72e15a12175218212c9852a99ee856233ab6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6caf5733_ce257ed5",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-19T11:38:00Z",
+      "side": 1,
+      "message": "did you format this with prettyfier? didn\u0027t you have a precommit failure when uploading this cl?",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 127
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f2abee04_55238535",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "  /**\n   * Common interface for debug track handlers. Two functions match and\n   * addDebugTrack to have handler specific implementation.\n   * @match will return whether the metric falls into that handlers category and\n   *     if so then also return a MetricData object\n"
+            }
+          ]
+        }
+      ],
+      "revId": "90bc72e15a12175218212c9852a99ee856233ab6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f1b7bf1_8558e1bc",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-19T11:38:00Z",
+      "side": 1,
+      "message": "Could you follow the formatting advised in http://go/tshb/jsdoc-supported-types#param-and-returns ?",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 76
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4c4edb17_b9552ef5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "  /**\n   * Common interface for debug track handlers. Two functions match and\n   * addDebugTrack to have handler specific implementation.\n   * @param metricKey - will return whether the metric falls into that handlers\n   *     category and if so then also return a MetricData object\n   * @param ctx - will add the relevant debug track if match returns true\n"
+            }
+          ]
+        }
+      ],
+      "revId": "90bc72e15a12175218212c9852a99ee856233ab6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85795ee2_262c22cd",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-19T11:38:00Z",
+      "side": 1,
+      "message": "What about returning a nullable metric data (e.g. `MetricData | undefined`? (and removing the null from the type?) technically `null` is alrady in the type, but it\u0027s hard to realize this can be nullable looking at the interface. Probably using `undefined` is more in line with the rest of the codebase?",
+      "range": {
+        "startLine": 71,
+        "startChar": 28,
+        "endLine": 71,
+        "endChar": 38
+      },
+      "revId": "90bc72e15a12175218212c9852a99ee856233ab6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bd34498_1414213c",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-19T11:38:00Z",
+      "side": 1,
+      "message": "let\u0027s use a javadoc style comment?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 155
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d91e91ac_26987293",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Plugin that adds and pins the debug track for the metric passed\n * For more context  - This plugin reads the names of regressed metrics from the\n * url upon loading It then checks the metric names against some handlers and if\n * they match it accordingly adds the debug tracks for them This way when\n * comparing two different perfetto traces before and after the regression, the\n * user will not ahve to manually search for the relevant causes\n */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "90bc72e15a12175218212c9852a99ee856233ab6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d013e69a_a03f084d",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-19T11:38:00Z",
+      "side": 1,
+      "message": "Let\u0027s at least add a TODO with an opened bug tracking this and an explanation of why this is happening",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 13
+      },
+      "revId": "90bc72e15a12175218212c9852a99ee856233ab6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
