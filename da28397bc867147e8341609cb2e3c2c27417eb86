@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a92f20ab_46288271",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-19T12:13:34Z",
+      "side": 1,
+      "message": "I\u0027m rather wary of comments like this — the question that I\u0027m interested in when seeing those is why this can\u0027t be enforced in a type system (e.g. by passing prefix / track URI and id separately)?",
+      "range": {
+        "startLine": 296,
+        "startChar": 8,
+        "endLine": 296,
+        "endChar": 59
+      },
+      "revId": "da28397bc867147e8341609cb2e3c2c27417eb86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
