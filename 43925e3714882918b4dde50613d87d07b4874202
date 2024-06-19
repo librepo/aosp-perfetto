@@ -1,0 +1,298 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2e22c86_aea7bf36",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-19T15:17:01Z",
+      "side": 1,
+      "message": "Please put those functions into slices package of standard library. It\u0027s a mistake that `slice_is_ancestor` is in prelude.",
+      "range": {
+        "startLine": 35,
+        "startChar": 25,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "43925e3714882918b4dde50613d87d07b4874202",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4af6ff76_165eccb7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-19T15:17:01Z",
+      "side": 1,
+      "message": "`Alias of`. It\u0027s important as soon we will add this to schema of a column definition and I intend to search on `alias`",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a3081b3c_f1957d27",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "  -- Alias of `slice.id`.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "  -- Alias of `slice.type`.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "  -- Alias of `slice.ts`.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "  -- Alias of `slice.dur`.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "  -- Alias of `slice.track_id`.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "  -- Alias of `slice.category`.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "  -- Alias of `slice.name`.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "  -- Alias of `slice.depth`.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "  -- Alias of `slice.parent_id`.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "  -- Alias of `slice.arg_set_id`.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "  -- Alias of `slice.thread_ts`.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "  -- Alias of `slice.thread_dur`.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "  -- Alias of `slice.id`.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "  -- Alias of `slice.type`.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "  -- Alias of `slice.ts`.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "  -- Alias of `slice.dur`.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "  -- Alias of `slice.track_id`.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "  -- Alias of `slice.category`.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "  -- Alias of `slice.name`.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "  -- Alias of `slice.depth`.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": "  -- Alias of `slice.parent_id`.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "  -- Alias of `slice.arg_set_id`.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "  -- Alias of `slice.thread_ts`.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "  -- Alias of `slice.thread_dur`.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "43925e3714882918b4dde50613d87d07b4874202",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
