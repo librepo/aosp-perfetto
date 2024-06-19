@@ -17,16 +17,22 @@ import {METRIC_HANDLERS} from './handlers/handlerRegistry';
 
 const PLUGIN_ID = 'dev.perfetto.PinAndroidPerfMetrics';
 
+const JANK_CUJ_QUERY_PRECONDITIONS = `
+  SELECT RUN_METRIC('android/android_blocking_calls_cuj_metric.sql');
+`;
+
 /**
  * Plugin that adds and pins the debug track for the metric passed
  * For more context  - This plugin reads the names of regressed metrics from the url upon loading
  * It then checks the metric names against some handlers and if they match it accordingly adds the debug tracks for them
  * This way when comparing two different perfetto traces before and after the regression, the user will not ahve to manually search for the relevant causes
  */
+
 class PinAndroidPerfMetrics implements Plugin {
   private metrics: string[] = [];
 
   onActivate(): void {
+    console.log(location.hash);
     this.metrics = this.getMetricsFromHash();
   }
 
@@ -35,7 +41,9 @@ class PinAndroidPerfMetrics implements Plugin {
       id: 'dev.perfetto.PinAndroidPerfMetrics#PinAndroidPerfMetrics',
       name: 'Add and Pin: Jank Metric Slice',
       callback: () => {
-        this.callHandlers(this.metrics, ctx);
+        ctx.engine.query(JANK_CUJ_QUERY_PRECONDITIONS).then(() => {
+          this.callHandlers(this.metrics, ctx);
+        });
       },
     });
     // TODO: b/348157246 - Without the added delay, only debug tracks are added, normal tracks stop loading
@@ -47,15 +55,17 @@ class PinAndroidPerfMetrics implements Plugin {
   }
 
   private callHandlers(MetricsList: string[], ctx: PluginContextTrace) {
-    for (const Metric of MetricsList) {
-      for (const MetricHandler of METRIC_HANDLERS) {
-        const match = MetricHandler.match(Metric);
-        if (match) {
-          MetricHandler.addDebugTrack(match, ctx);
-          break;
+    ctx.engine.query(JANK_CUJ_QUERY_PRECONDITIONS).then(() => {
+      for (const Metric of MetricsList) {
+        for (const MetricHandler of METRIC_HANDLERS) {
+          const match = MetricHandler.match(Metric);
+          if (match) {
+            MetricHandler.addDebugTrack(match, ctx);
+            break;
+          }
         }
       }
-    }
+    });
   }
 
   private getMetricsFromHash(): string[] {

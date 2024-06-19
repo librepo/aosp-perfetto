@@ -17,8 +17,18 @@ import {PluginContextTrace} from '../../../public';
 // TODO: b/337774166 - Add MetricData interfaces for perfetto_ft_ handler
 export interface FullTraceMetricData {}
 
-// TODO: b/337774166 - Add MetricData interfaces for perfetto_cuj_ handler
-export interface CujScopedMetricData {}
+export interface CujScopedMetricData {
+  /**
+   * perfetto_cuj_$PROCESSNAME-$INTERACTIONNAME-counter_metrics-missed_$JANKTYPE_frames
+   * Eg.- perfetto_cuj_launcher-RECENTS_SCROLLING-counter_metrics-missed_sf_frames-mean
+   * @param {string} process - holds the process name eg. launcher changed to 'com.google.android.apps.nexuslauncher'
+   * @param {string} cujName - holds the interaction name eg. RECENTS_SCROLLING
+   * @param {string} jankType - holds the jank type eg. app or sf missed frame
+   */
+  process: string;
+  cujName: string;
+  jankType: string;
+}
 
 // TODO: b/337774166 - Add MetricData interfaces for perfetto_android_blocking_call_ handler
 export interface BlockingCallMetricData {}
