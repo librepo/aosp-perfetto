@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a59dbdf_3f1c12e3",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-19T14:57:34Z",
+      "side": 1,
+      "message": "nit: this constant should be extracted and IMO should be a lot bigger (something closer to 1024 probably).",
+      "range": {
+        "startLine": 157,
+        "startChar": 48,
+        "endLine": 158,
+        "endChar": 31
+      },
+      "revId": "0ca5719964f0db3c4a1b98da1b78e61e5e6753a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c13511b_4bc73db9",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-19T14:57:34Z",
+      "side": 1,
+      "message": "Seems very much the wrong place to put this IMO.",
+      "range": {
+        "startLine": 148,
+        "startChar": 46,
+        "endLine": 149,
+        "endChar": 56
+      },
+      "revId": "0ca5719964f0db3c4a1b98da1b78e61e5e6753a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "474bcb03_4e2f8f84",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-19T14:57:34Z",
+      "side": 1,
+      "message": "Can we not just use empty as an indication of the presence instead?",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8be44ed0_eb57ae50",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/db/table.h",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "    return !indexes_[col_idx].empty();\n"
+            },
+            {
+              "path": "src/trace_processor/db/table.h",
+              "range": {
+                "startLine": 158,
+                "startChar": 0,
+                "endLine": 160,
+                "endChar": 0
+              },
+              "replacement": "    o.data \u003d indexes_[col_idx].data();\n    o.size \u003d static_cast\u003cuint32_t\u003e(indexes_[col_idx].size());\n"
+            },
+            {
+              "path": "src/trace_processor/db/table.h",
+              "range": {
+                "startLine": 259,
+                "startChar": 0,
+                "endLine": 260,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cstd::vector\u003cuint32_t\u003e\u003e indexes_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0ca5719964f0db3c4a1b98da1b78e61e5e6753a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7dad6ac_f7067876",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-19T14:57:34Z",
+      "side": 1,
+      "message": "Funny aside: if there is already an index on this column, you\u0027re going to end up with a situation where we use one index for computing another 😊",
+      "range": {
+        "startLine": 615,
+        "startChar": 0,
+        "endLine": 621,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6cf8c768_1a08e224",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+              "range": {
+                "startLine": 620,
+                "startChar": 0,
+                "endLine": 627,
+                "endChar": 0
+              },
+              "replacement": "  t-\u003eSetIndex(*opt_col, t-\u003eQueryToRowMap(q).TakeAsIndexVector());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0ca5719964f0db3c4a1b98da1b78e61e5e6753a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3093c9a_f58bc418",
+        "filename": "test/trace_processor/diff_tests/syntax/table_tests.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-19T14:57:34Z",
+      "side": 1,
+      "message": "Please test CREATE OR REPLACE on the same column.",
+      "range": {
+        "startLine": 334,
+        "startChar": 17,
+        "endLine": 336,
+        "endChar": 74
+      },
+      "revId": "0ca5719964f0db3c4a1b98da1b78e61e5e6753a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
