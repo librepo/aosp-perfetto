@@ -225,21 +225,19 @@ class PerfettoSqlEngine {
     return GetStaticTableOrNull(name);
   }
 
+  Table* GetMutableTableOrNull(std::string_view name) {
+    if (auto maybe_runtime = GetMutableRuntimeTableOrNull(name);
+        maybe_runtime) {
+      return maybe_runtime;
+    }
+    return GetMutableStaticTableOrNull(name);
+  }
+
   // Find RuntimeTable registered with engine with provided name.
   const RuntimeTable* GetRuntimeTableOrNull(std::string_view) const;
 
   // Find static table registered with engine with provided name.
   const Table* GetStaticTableOrNull(std::string_view) const;
-
-  // Find static table (Static or Runtime) registered with engine with provided
-  // name.
-  const Table* GetMutableTableOrNull(std::string_view name) {
-    if (auto maybe_runtime = GetMutableRuntimeTableOrNull(name);
-        maybe_runtime) {
-      return maybe_runtime;
-    }
-    return GetStaticTableOrNull(name);
-  }
 
   // Find RuntimeTable registered with engine with provided name.
   RuntimeTable* GetMutableRuntimeTableOrNull(std::string_view);
@@ -260,6 +258,8 @@ class PerfettoSqlEngine {
   base::Status ExecuteCreateView(const PerfettoSqlParser::CreateView&);
 
   base::Status ExecuteCreateMacro(const PerfettoSqlParser::CreateMacro&);
+
+  base::Status ExecuteCreateIndex(const PerfettoSqlParser::CreateIndex&);
 
   template <typename Function>
   base::Status RegisterFunctionWithSqlite(
