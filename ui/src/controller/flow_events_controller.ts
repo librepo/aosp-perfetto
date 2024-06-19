@@ -315,6 +315,8 @@ export class FlowEventsController extends Controller<'main'> {
       : `directly_connected_flow(${sliceId})`;
 
     const query = `
+    INCLUDE PERFETTO MODULE slices.hierarchy;
+
     select
       f.slice_out as beginSliceId,
       t1.track_id as beginTrackId,
@@ -382,6 +384,8 @@ export class FlowEventsController extends Controller<'main'> {
     const endNs = area.end;
 
     const query = `
+    INCLUDE PERFETTO MODULE slices.hierarchy;
+
     select
       f.slice_out as beginSliceId,
       t1.track_id as beginTrackId,
