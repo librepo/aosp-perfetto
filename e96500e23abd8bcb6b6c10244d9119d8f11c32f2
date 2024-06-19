@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf039bf9_557d4a54",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/types/row_dataframe.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-19T06:38:54Z",
+      "side": 1,
+      "message": "Comment",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "e96500e23abd8bcb6b6c10244d9119d8f11c32f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68f8b7f4_02666651",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/types/row_dataframe.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-19T06:38:54Z",
+      "side": 1,
+      "message": "Cell is a new idea so it has to be mentioned in the comment",
+      "range": {
+        "startLine": 34,
+        "startChar": 35,
+        "endLine": 34,
+        "endChar": 40
+      },
+      "revId": "e96500e23abd8bcb6b6c10244d9119d8f11c32f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
