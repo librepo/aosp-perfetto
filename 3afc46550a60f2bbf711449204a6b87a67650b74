@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "937fd13b_25c80c86",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-20T17:15:28Z",
+      "side": 1,
+      "message": "This metric is used for a test, to my understanding, that only does one app startup. All the example of this test I\u0027ve seen only has one row within `android_startup`.\n\nIn the future if there are more rows within `android_startup`, how could I run the remaining operations in this file and take an \"average result\" using all rows of `android_startup`?",
+      "parentUuid": "6806806a_6e57f91d",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 40
+      },
+      "revId": "3afc46550a60f2bbf711449204a6b87a67650b74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc30b4ef_026eea39",
         "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
         "patchSetId": 3
@@ -77,6 +101,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74a563ab_4e028457",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-20T17:15:28Z",
+      "side": 1,
+      "message": "Is there a way to generically expose `wattson_estimate_in_window` to be an arbitrary window? The window will always change depending on the use case or test.\n\nFor `_interval_intersect_single`, I see that we need an ID for `wattson_estimate_per_component`. How can I add an ID to `wattson_estimate_per_component`?",
+      "parentUuid": "cc30b4ef_026eea39",
+      "range": {
+        "startLine": 28,
+        "startChar": 21,
+        "endLine": 28,
+        "endChar": 38
+      },
+      "revId": "3afc46550a60f2bbf711449204a6b87a67650b74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "382b60e5_50f3ee18",
         "filename": "test/trace_processor/diff_tests/metrics/android/tests.py",
         "patchSetId": 3
@@ -122,6 +170,54 @@
           ]
         }
       ],
+      "revId": "3afc46550a60f2bbf711449204a6b87a67650b74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bb6c330_3b1b3f87",
+        "filename": "test/trace_processor/diff_tests/metrics/android/tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-20T17:15:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "382b60e5_50f3ee18",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 374,
+        "endChar": 32
+      },
+      "revId": "3afc46550a60f2bbf711449204a6b87a67650b74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad93dedc_b0b61c8f",
+        "filename": "test/trace_processor/diff_tests/metrics/android/tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-20T17:15:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "382b60e5_50f3ee18",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 374,
+        "endChar": 32
+      },
       "revId": "3afc46550a60f2bbf711449204a6b87a67650b74",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
