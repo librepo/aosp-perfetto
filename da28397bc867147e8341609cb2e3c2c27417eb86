@@ -96,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7c0784b_86593ef2",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-20T13:55:39Z",
+      "side": 1,
+      "message": "\u003e Won\u0027t this result in selecting all thread state tracks?\n\nI think I got confused on what getTableName was and I though tthat these days every track creates its own view. You are right that this needs to be refined. \n\n\u003e \n\u003e We need to query for the utid for the id passed and check this track represents the utid. However, we probably want to avoid running one query per track as this could be slow if we have 1000s of tracks.\n\nWell then we can\u0027t do in base slice track, because, right, some track operate on the same table (slice) and some tracks on different tables with different sql discriminators.\n\n\u003e In my CL I put this resolver at the plugin level to avoid this problem - see https://android-review.git.corp.google.com/c/platform/external/perfetto/+/3132459/7/ui/src/core_plugins/thread_state/index.ts#97\n\u003e \n\u003e Also these track objects don\u0027t currently exist when they are inside collapsed groups, so these callbacks won\u0027t even be registered, and presumably can get registered multiple times.\n\nYeah I was assuming that we were already in a state where there is a single object that gets created when the notion of the track exists (rather than being created when displayed).\n\nThis is precisely the reason why I was pushing for \"one object to thinkg about\" precisely to avoid bugs like this one.",
+      "parentUuid": "94b40851_b54da0bf",
+      "range": {
+        "startLine": 318,
+        "startChar": 2,
+        "endLine": 324,
+        "endChar": 3
+      },
+      "revId": "da28397bc867147e8341609cb2e3c2c27417eb86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d03c2a6d_349289ec",
         "filename": "ui/src/public/utils.ts",
         "patchSetId": 2
@@ -107,6 +131,30 @@
       "writtenOn": "2024-06-19T14:10:48Z",
       "side": 1,
       "message": "What\u0027s the purpose of this wrapper? Can\u0027t we just use raw strings?",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 18
+      },
+      "revId": "da28397bc867147e8341609cb2e3c2c27417eb86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02274b10_ec73001f",
+        "filename": "ui/src/public/utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-20T13:55:39Z",
+      "side": 1,
+      "message": "We can but if you have a wrapper then you type dot (.) and see that this thing has methods to parse and turn it into typed objects.\nIf it\u0027s a string people might be tempted to do their own tokenization because they don\u0027t know about the helpers (think about the URL class / \"window.location\")",
+      "parentUuid": "d03c2a6d_349289ec",
       "range": {
         "startLine": 174,
         "startChar": 0,
