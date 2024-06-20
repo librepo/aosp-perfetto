@@ -40,6 +40,30 @@
       ],
       "revId": "308ce46f39c546c1ab31e148cc621a35b855c530",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f939491e_886ba71e",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2024-06-20T11:30:47Z",
+      "side": 1,
+      "message": "yeah that makes sense. Thanks for the tip! We were sorting the rows by timestamp on the Winscope side instead...\n\nI\u0027ve created aosp/3140736 to sort the rows by the timestamp column. And updated so that the row has the timestamp value when we first insert it into the table.",
+      "parentUuid": "0bfd3edb_69f75b61",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 27
+      },
+      "revId": "308ce46f39c546c1ab31e148cc621a35b855c530",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
