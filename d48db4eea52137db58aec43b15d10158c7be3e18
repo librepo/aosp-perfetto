@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f93924ec_3c2c0dd5",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/slices/slices.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-20T06:57:17Z",
+      "side": 1,
+      "message": "I think it should live in `flow` or `hierarchy` module of package `slices`. Wdyt?",
+      "range": {
+        "startLine": 91,
+        "startChar": 22,
+        "endLine": 91,
+        "endChar": 42
+      },
+      "revId": "d48db4eea52137db58aec43b15d10158c7be3e18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
