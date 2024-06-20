@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60371a76_6eebb5f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-20T06:09:22Z",
+      "side": 1,
+      "message": "Yeah, I thought I should mention the bug name somewhere at the top.",
+      "parentUuid": "0715a91f_8963ec08",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 83
+      },
+      "revId": "3c7b3be57175a4d16f65c068df77a60c65cf5268",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "963c954c_4ae2abb7",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-19T13:18:46Z",
       "side": 1,
       "message": "As there are no tests for this cl, either write \"None\" or \"Manual\"",
+      "range": {
+        "startLine": 21,
+        "startChar": 7,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "3c7b3be57175a4d16f65c068df77a60c65cf5268",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "858d5987_215fe85f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-20T06:09:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "963c954c_4ae2abb7",
       "range": {
         "startLine": 21,
         "startChar": 7,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aea82133_45cb262b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-20T06:09:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07a91fa6_ded32fc7",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 7
+      },
+      "revId": "3c7b3be57175a4d16f65c068df77a60c65cf5268",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da18d131_2cdee306",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-06-19T13:18:46Z",
       "side": 1,
       "message": "can we have a comment for each specific method?",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 5
+      },
+      "revId": "3c7b3be57175a4d16f65c068df77a60c65cf5268",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d886d55_6a534f41",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-20T06:09:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da18d131_2cdee306",
       "range": {
         "startLine": 33,
         "startChar": 2,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f358420d_ddc7fb0e",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-20T06:09:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ee7a87a_b95d1d93",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 1
+      },
+      "revId": "3c7b3be57175a4d16f65c068df77a60c65cf5268",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d620562_cfdbcf5d",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-06-19T13:18:46Z",
       "side": 1,
       "message": "probably something like \"metrics\"?",
+      "range": {
+        "startLine": 63,
+        "startChar": 43,
+        "endLine": 63,
+        "endChar": 49
+      },
+      "revId": "3c7b3be57175a4d16f65c068df77a60c65cf5268",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b69c45fd_c0156315",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-20T06:09:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d620562_cfdbcf5d",
       "range": {
         "startLine": 63,
         "startChar": 43,
