@@ -16,6 +16,77 @@
       "message": "PTAL thanks!",
       "revId": "a68bfb698bb7ce2ea66babd8de2a1d78e28773d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "935ab64d_197f9a9c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/heap_graph/dominator_tree.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1905288
+      },
+      "writtenOn": "2024-06-20T14:37:32Z",
+      "side": 1,
+      "message": "This function is part of the api so probably should not have \"_\" at the front.\nhttps://screenshot.googleplex.com/5uYnxurNysiYPNZ",
+      "range": {
+        "startLine": 41,
+        "startChar": 25,
+        "endLine": 41,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "27104c6d_f22d88c4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/heap_graph/dominator_tree.sql",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO FUNCTION heap_graph_super_root_fn()\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/heap_graph/dominator_tree.sql",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "  (SELECT heap_graph_super_root_fn()) as source_node_id,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/heap_graph/dominator_tree.sql",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "  (SELECT heap_graph_super_root_fn())\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/heap_graph/dominator_tree.sql",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "  WHERE idom_id IN (SELECT heap_graph_super_root_fn())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a68bfb698bb7ce2ea66babd8de2a1d78e28773d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
