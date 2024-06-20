@@ -1,5 +1,5 @@
 --
--- Copyright 2023 The Android Open Source Project
+-- Copyright 2024 The Android Open Source Project
 --
 -- Licensed under the Apache License, Version 2.0 (the "License");
 -- you may not use this file except in compliance with the License.
@@ -13,40 +13,54 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
--- CPU frequency counter per core.
-CREATE PERFETTO VIEW _cpu_freq_counters
-AS
-SELECT
-  ts,
-  dur,
-  value AS freq_value,
-  cct.cpu
-FROM experimental_counter_dur ecd
-LEFT JOIN cpu_counter_track cct
-  ON ecd.track_id = cct.id
-WHERE cct.name = 'cpufreq';
+INCLUDE PERFETTO MODULE counters.intervals;
+INCLUDE PERFETTO MODULE linux.cpu.frequency;
 
--- CPU idle counter per core.
-CREATE PERFETTO VIEW _cpu_idle_counters
+-- Counter information for each idle state change for each CPU. Finds each time
+-- region where a CPU idle state is constant.
+CREATE PERFETTO TABLE cpu_idle_counters(
+  -- Counter id.
+  id INT,
+  -- Joinable with 'counter_track.id'.
+  track_id INT,
+  -- Starting timestamp of the counter.
+  ts LONG,
+  -- Duration in which the counter is contant and idle state doesn't change.
+  dur INT,
+  -- Idle state of the CPU that corresponds to this counter. An idle state of -1
+  -- is defined to be active state for the CPU, and the larger the integer, the
+  -- deeper the idle state of the CPU. NULL if not found or undefined.
+  idle INT,
+  -- CPU that corresponds to this counter.
+  cpu INT
+)
 AS
 SELECT
-  ts,
-  dur,
-  -- Correct 4294967295 to -1 (both of them means an exit from the current state).
-  iif(value = 4294967295, -1, CAST(value AS int)) AS idle_value,
+  count_w_dur.id,
+  count_w_dur.track_id,
+  count_w_dur.ts,
+  count_w_dur.dur,
+  cast_int!(IIF(count_w_dur.value = 4294967295, -1, count_w_dur.value)) AS idle,
   cct.cpu
-FROM experimental_counter_dur ecd
-LEFT JOIN cpu_counter_track cct
-  ON ecd.track_id = cct.id
-WHERE cct.name = 'cpuidle';
+FROM
+counter_leading_intervals!((
+  SELECT c.*
+  FROM counter c
+  JOIN cpu_counter_track cct
+  ON cct.id = c.track_id and cct.name = 'cpuidle'
+)) count_w_dur
+JOIN cpu_counter_track cct
+ON track_id = cct.id;
 
 -- Combined cpu freq & idle counter
 CREATE VIRTUAL TABLE _freq_idle_counters
-USING
-  span_join(_cpu_freq_counters PARTITIONED cpu, _cpu_idle_counters PARTITIONED cpu);
+USING span_join(
+  cpu_frequency_counters PARTITIONED cpu,
+  cpu_idle_counters PARTITIONED cpu
+);
 
 -- Aggregates cpu idle statistics per core.
-CREATE PERFETTO TABLE linux_cpu_idle_stats(
+CREATE PERFETTO TABLE cpu_idle_stats(
   -- CPU core number.
   cpu INT,
   -- CPU idle state (C-states).
