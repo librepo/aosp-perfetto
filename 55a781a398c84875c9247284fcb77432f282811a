@@ -249,6 +249,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3de2d689_5140b244",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/slices/hierarchy.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-20T11:43:43Z",
+      "side": 1,
+      "message": "The reason why this exists is very similar to why `ancestor_slice` exists -- it\u0027s a fairly self-explanatory, so it\u0027s not clear to me what else needs to be here (given that it\u0027s a fairly low-level building block, mentioning specific use-cases won\u0027t be very useful here, imo).\n\nArguably `ancestor_slice` should behave like this in the first place and there should have been a separate `strict_ancestor_slice`, which excludes the starting slice, but it\u0027s more of a theoretical point at this point.",
+      "parentUuid": "a9749672_d0ac42dc",
+      "range": {
+        "startLine": 35,
+        "startChar": 25,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "55a781a398c84875c9247284fcb77432f282811a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e573ea3_a72daf91",
         "filename": "src/trace_processor/perfetto_sql/stdlib/slices/hierarchy.sql",
         "patchSetId": 6
