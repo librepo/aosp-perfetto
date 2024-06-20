@@ -12,15 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {isString} from '../base/object_utils';
-import {RecordConfig} from '../controller/record_config_types';
-
-export const BUCKET_NAME = 'perfetto-ui-data';
-import {v4 as uuidv4} from 'uuid';
-import {State} from './state';
 import {defer} from '../base/deferred';
 import {Time} from '../base/time';
+import {TraceFileStream} from '../core/trace_stream';
 
+export const BUCKET_NAME = 'perfetto-ui-data';
+export const MIME_JSON = 'application/json; charset=utf-8';
+export const MIME_BINARY = 'application/octet-stream';
+
+// TODO rename to just GcsUploader because this now deals also with uploading
+// both JSON and Trace files.
 export class TraceGcsUploader {
   state: 'UPLOADING' | 'UPLOADED' | 'ERROR' = 'UPLOADING';
   error = '';
@@ -29,27 +30,40 @@ export class TraceGcsUploader {
   uploadedUrl = '';
   onProgress: () => void;
   private req: XMLHttpRequest;
-  private reqUrl: string;
   private donePromise = defer<void>();
   private startTime = performance.now();
+  private mimeType: string;
 
-  constructor(trace: File | ArrayBuffer, onProgress?: () => void) {
-    // TODO(hjd): This should probably also be a hash but that requires
-    // trace processor support.
-    const name = uuidv4();
-    this.uploadedUrl = `https://storage.googleapis.com/${BUCKET_NAME}/${name}`;
-    this.reqUrl =
+  constructor(
+    trace: Blob | ArrayBuffer | string,
+    mimeType?: string,
+    onProgress?: () => void,
+  ) {
+    this.onProgress = onProgress ?? (() => {});
+    this.mimeType = mimeType ?? MIME_BINARY;
+    this.req = new XMLHttpRequest();
+    this.start(trace);
+  }
+
+  async start(trace: Blob | ArrayBuffer | string) {
+    let hash: string;
+    if (trace instanceof Blob) {
+      hash = await computeFileHashStreaming(trace);
+    } else {
+      hash = await toSha256(trace);
+    }
+    // TODO skip upload if file already exist. DNS
+    this.uploadedUrl = `https://storage.googleapis.com/${BUCKET_NAME}/${hash}`;
+    const reqUrl =
       'https://www.googleapis.com/upload/storage/v1/b/' +
       `${BUCKET_NAME}/o?uploadType=media` +
-      `&name=${name}&predefinedAcl=publicRead`;
-    this.onProgress = onProgress || (() => {});
-    this.req = new XMLHttpRequest();
+      `&name=${hash}&predefinedAcl=publicRead`;
     this.req.onabort = (e: ProgressEvent) => this.onRpcEvent(e);
     this.req.onerror = (e: ProgressEvent) => this.onRpcEvent(e);
     this.req.upload.onprogress = (e: ProgressEvent) => this.onRpcEvent(e);
     this.req.onloadend = (e: ProgressEvent) => this.onRpcEvent(e);
-    this.req.open('POST', this.reqUrl);
-    this.req.setRequestHeader('Content-Type', 'application/octet-stream');
+    this.req.open('POST', reqUrl, /* async= */ true);
+    this.req.setRequestHeader('Content-Type', this.mimeType);
     this.req.send(trace);
   }
 
@@ -107,91 +121,37 @@ export class TraceGcsUploader {
   }
 }
 
-// Bigint's are not serializable using JSON.stringify, so we use a special
-// object when serialising
-export type SerializedBigint = {
-  __kind: 'bigint';
-  value: string;
-};
-
-// Check if a value looks like a serialized bigint
-export function isSerializedBigint(value: unknown): value is SerializedBigint {
-  if (value === null) {
-    return false;
+async function toSha256(data: string | BufferSource): Promise<string> {
+  let buffer: BufferSource;
+  if (typeof data === 'string') {
+    buffer = new TextEncoder().encode(data);
+  } else {
+    buffer = data;
   }
-  if (typeof value !== 'object') {
-    return false;
-  }
-  if ('__kind' in value && 'value' in value) {
-    return value.__kind === 'bigint' && isString(value.value);
-  }
-  return false;
-}
-
-export function serializeStateObject(object: unknown): string {
-  const json = JSON.stringify(object, (key, value) => {
-    if (typeof value === 'bigint') {
-      return {
-        __kind: 'bigint',
-        value: value.toString(),
-      };
-    }
-    return key === 'nonSerializableState' ? undefined : value;
-  });
-  return json;
-}
-
-export function deserializeStateObject<T>(json: string): T {
-  const object = JSON.parse(json, (_key, value) => {
-    if (isSerializedBigint(value)) {
-      return BigInt(value.value);
-    }
-    return value;
-  });
-  return object as T;
-}
-
-export async function saveState(
-  stateOrConfig: State | RecordConfig,
-): Promise<string> {
-  const text = serializeStateObject(stateOrConfig);
-  const hash = await toSha256(text);
-  const url =
-    'https://www.googleapis.com/upload/storage/v1/b/' +
-    `${BUCKET_NAME}/o?uploadType=media` +
-    `&name=${hash}&predefinedAcl=publicRead`;
-  const response = await fetch(url, {
-    method: 'post',
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-    },
-    body: text,
-  });
-  await response.json();
-  return hash;
-}
-
-// This has a bug:
-// x.toString(16) doesn't zero pad so if the digest is:
-// [23, 7, 42, ...]
-// You get:
-// ['17', '7', '2a', ...] = 1772a...
-// Rather than:
-// ['17', '07', '2a', ...] = 17072a...
-// As you ought to (and as the hexdigest is computed by e.g. Python).
-// Unfortunately there are a lot of old permalinks out there so we
-// still need this broken implementation to check their hashes.
-export async function buggyToSha256(str: string): Promise<string> {
-  const buffer = new TextEncoder().encode(str);
   const digest = await crypto.subtle.digest('SHA-256', buffer);
-  return Array.from(new Uint8Array(digest))
-    .map((x) => x.toString(16))
-    .join('');
+  return digestToHex(digest);
 }
 
-export async function toSha256(str: string): Promise<string> {
-  const buffer = new TextEncoder().encode(str);
-  const digest = await crypto.subtle.digest('SHA-256', buffer);
+// Converts a hash for the given file in streaming mode, without loading the
+// whole file into memory. The result is "a" SHA-256 but is not the same of
+// `shasum -a 256 file`. The reason for this is that the crypto APIs support
+// only one-shot digest computation and lack the usual update() + digest()
+// chunked API. So we end up computing a SHA-256 of the concatenation of the
+// SHA-256 of each chunk.
+async function computeFileHashStreaming(file: Blob): Promise<string> {
+  const fileStream = new TraceFileStream(file);
+  let chunkDigests = '';
+  for (;;) {
+    const chunk = await fileStream.readChunk();
+    const digest = await crypto.subtle.digest('SHA-256', chunk.data);
+    chunkDigests += digestToHex(digest);
+    if (chunk.eof) break;
+  }
+  return toSha256(chunkDigests);
+}
+
+// Convers the return value of crypto.digest() to a hex string.
+function digestToHex(digest: ArrayBuffer): string {
   return Array.from(new Uint8Array(digest))
     .map((x) => x.toString(16).padStart(2, '0'))
     .join('');

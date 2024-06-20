@@ -97,6 +97,10 @@ import {
 import {decideTracks} from './track_decider';
 import {profileType} from '../frontend/flamegraph_panel';
 import {FlamegraphCache} from '../core/flamegraph_cache';
+import {
+  deserializeAppStatePhase1,
+  deserializeAppStatePhase2,
+} from '../common/state_serialization';
 
 type States = 'init' | 'loading_trace' | 'ready';
 
@@ -507,6 +511,10 @@ export class TraceController extends Controller<States> {
 
     await defineMaxLayoutDepthSqlFunction(engine);
 
+    if (globals.restoreAppStateAfterTraceLoad) {
+      deserializeAppStatePhase1(globals.restoreAppStateAfterTraceLoad);
+    }
+
     await pluginManager.onTraceLoad(engine, (id) => {
       this.updateStatus(`Running plugin: ${id}`);
     });
@@ -584,6 +592,21 @@ export class TraceController extends Controller<States> {
       }
     }
 
+    if (globals.restoreAppStateAfterTraceLoad) {
+      // Wait that plugins have completed their actions and then proceed with
+      // the final phase of app state restore. We don't have a good way to tell
+      // when all promises that plugins have kicked off are completed, so we
+      // just wait a bit.
+      // NOTE: this is just me being paranoid about pinned tracks. Honestly this
+      // seems to work even without the 1000ms delay. Discuss with Steve.
+      // TODO(primiano): this can probably be removed once we refactor tracks
+      // to be URI based and can deal with non-existing URIs.
+      const appState = globals.restoreAppStateAfterTraceLoad;
+      globals.restoreAppStateAfterTraceLoad = undefined;
+      setTimeout(() => {
+        deserializeAppStatePhase2(appState);
+      }, 1000);
+    }
     return engineMode;
   }
 
