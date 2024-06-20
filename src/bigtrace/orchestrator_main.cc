@@ -24,6 +24,8 @@
 
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/getopt.h"
+#include "perfetto/ext/base/threading/thread_pool.h"
+#include "perfetto/ext/base/waitable_event.h"
 #include "protos/perfetto/bigtrace/orchestrator.grpc.pb.h"
 #include "protos/perfetto/bigtrace/orchestrator.pb.h"
 #include "protos/perfetto/bigtrace/worker.grpc.pb.h"
@@ -62,31 +64,45 @@ class OrchestratorImpl final : public protos::BigtraceOrchestrator::Service {
       : stub(std::move(_stub)) {}
 
  private:
+  base::ThreadPool pool = base::ThreadPool(5);
   std::unique_ptr<protos::BigtraceWorker::Stub> stub;
+  std::mutex write_lock;
+
   grpc::Status Query(
       grpc::ServerContext*,
       const protos::BigtraceQueryArgs* args,
       grpc::ServerWriter<protos::BigtraceQueryResponse>* writer) override {
     const std::string& sql_query = args->sql_query();
+    base::WaitableEvent event;
     for (const std::string& trace : args->traces()) {
-      grpc::ClientContext client_context;
-      protos::BigtraceQueryTraceArgs trace_args;
-      protos::BigtraceQueryTraceResponse trace_response;
+      pool.PostTask([&]() {
+        grpc::ClientContext client_context;
+        protos::BigtraceQueryTraceArgs trace_args;
+        protos::BigtraceQueryTraceResponse trace_response;
 
-      trace_args.set_sql_query(sql_query);
-      trace_args.set_trace(trace);
-      grpc::Status status =
-          stub->QueryTrace(&client_context, trace_args, &trace_response);
-      if (!status.ok()) {
-        return status;
-      }
-      protos::BigtraceQueryResponse response;
-      response.set_trace(trace_response.trace());
-      for (const protos::QueryResult& query_result : trace_response.result()) {
-        response.add_result()->CopyFrom(query_result);
-      }
-      writer->Write(response);
+        trace_args.set_sql_query(sql_query);
+        trace_args.set_trace(trace);
+        grpc::Status status =
+            stub->QueryTrace(&client_context, trace_args, &trace_response);
+        if (!status.ok()) {
+          // TODO(ivankc) Add fault tolerance
+          PERFETTO_ELOG("QUERY TRACE FAILED");
+          event.Notify();
+        }
+        protos::BigtraceQueryResponse response;
+        response.set_trace(trace_response.trace());
+        for (const protos::QueryResult& query_result :
+             trace_response.result()) {
+          response.add_result()->CopyFrom(query_result);
+        }
+
+        write_lock.lock();
+        writer->Write(response);
+        write_lock.unlock();
+        event.Notify();
+      });
     }
+    event.Wait(static_cast<uint64_t>(args->traces_size()));
     return grpc::Status::OK;
   }
 };
