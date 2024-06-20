@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5981f5bc_e80e3138",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-20T11:38:03Z",
+      "side": 1,
+      "message": "Sorry, the merge went terribly wrong...",
+      "revId": "dc8a4d680fb5772698b891213fd5bfbcda17d3fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
