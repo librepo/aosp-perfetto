@@ -16,7 +16,7 @@ import m from 'mithril';
 
 import {ErrorDetails} from '../base/logging';
 import {EXTENSION_URL} from '../common/recordingV2/recording_utils';
-import {TraceGcsUploader} from '../common/upload_utils';
+import {MIME_BINARY, TraceGcsUploader} from '../common/upload_utils';
 import {RECORDING_V2_FLAG} from '../core/feature_flags';
 import {raf} from '../core/raf_scheduler';
 import {VERSION} from '../gen/perfetto_version';
@@ -232,7 +232,7 @@ class ErrorDialogComponent implements m.ClassComponent<ErrorDetails> {
     ) {
       this.traceState = 'UPLOADING';
       this.uploadStatus = '';
-      const uploader = new TraceGcsUploader(this.traceData, () => {
+      const uploader = new TraceGcsUploader(this.traceData, MIME_BINARY, () => {
         raf.scheduleFullRedraw();
         this.uploadStatus = uploader.getEtaString();
         if (uploader.state === 'UPLOADED') {
