@@ -271,6 +271,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ae3e74f_18f7feb4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/slices/hierarchy.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-20T12:26:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3de2d689_5140b244",
+      "range": {
+        "startLine": 35,
+        "startChar": 25,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "55a781a398c84875c9247284fcb77432f282811a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e573ea3_a72daf91",
@@ -284,6 +308,30 @@
       "writtenOn": "2024-06-20T06:54:20Z",
       "side": 1,
       "message": "As above",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 51
+      },
+      "revId": "55a781a398c84875c9247284fcb77432f282811a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ded3787_bf01f53b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/slices/hierarchy.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-20T12:26:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e573ea3_a72daf91",
       "range": {
         "startLine": 75,
         "startChar": 0,
