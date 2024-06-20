@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6040451_03e0acac",
+        "filename": "src/bigtrace/orchestrator_main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-20T14:31:40Z",
+      "side": 1,
+      "message": "Ideally we set some grpc::Status variable (with a mutex) in the main thread and use that to return an error to fail the whole RPC if this happens.",
+      "range": {
+        "startLine": 87,
+        "startChar": 27,
+        "endLine": 90,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2bcb3af9_a9bbaaf2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator_main.cc",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "  std::mutex lock;\n  bool error \u003d false;\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator_main.cc",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "          lock.lock();\n          error \u003d true;\n          lock.unlock();\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator_main.cc",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "        lock.lock();\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator_main.cc",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "        lock.unlock();\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator_main.cc",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": "    lock.lock();\n    if (error) {\n      lock.unlock();\n      return grpc::Status::CANCELLED;\n    }\n    lock.unlock();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2f950cef28dfa8be8cb07c8e71ef0e3f90d5f0aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fccef836_ba50f2da",
+        "filename": "src/bigtrace/orchestrator_main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-20T14:31:40Z",
+      "side": 1,
+      "message": "nit: we strongly prefer RAII (e.g. via std::mutex_lock) instead of using manual lock/unlock.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4dd9286a_dfc75fcb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator_main.cc",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "  base::Mutex write_lock;\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator_main.cc",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "        base::AutoMutexLock lock(\u0026write_lock);\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator_main.cc",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "2f950cef28dfa8be8cb07c8e71ef0e3f90d5f0aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
