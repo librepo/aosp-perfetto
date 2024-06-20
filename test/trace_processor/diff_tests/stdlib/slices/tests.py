@@ -77,7 +77,7 @@ class Slices(TestSuite):
         INCLUDE PERFETTO MODULE slices.hierarchy;
 
         SELECT name, ts, dur, depth
-        FROM slice_ancestor_and_self(
+        FROM _slice_ancestor_and_self(
           (SELECT id FROM slice WHERE name = 'NestedThreadSlice')
         );
       """,
@@ -94,7 +94,7 @@ class Slices(TestSuite):
         INCLUDE PERFETTO MODULE slices.hierarchy;
 
         SELECT name, ts, dur, depth
-        FROM slice_descendant_and_self(
+        FROM _slice_descendant_and_self(
           (SELECT id FROM slice WHERE name = 'ThreadSlice')
         );
       """,

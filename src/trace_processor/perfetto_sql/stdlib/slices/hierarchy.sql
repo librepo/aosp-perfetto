@@ -14,7 +14,7 @@
 -- limitations under the License.
 
 -- Similar to `ancestor_slice`, but returns the slice itself in addition to strict ancestors.
-CREATE PERFETTO FUNCTION slice_ancestor_and_self(
+CREATE PERFETTO FUNCTION _slice_ancestor_and_self(
   -- Id of the slice.
   slice_id LONG
 )
@@ -54,7 +54,7 @@ SELECT
 FROM ancestor_slice($slice_id);
 
 -- Similar to `descendant_slice`, but returns the slice itself in addition to strict descendants.
-CREATE PERFETTO FUNCTION slice_descendant_and_self(
+CREATE PERFETTO FUNCTION _slice_descendant_and_self(
   -- Id of the slice.
   slice_id LONG
 )
