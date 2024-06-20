@@ -344,3 +344,18 @@ class PerfettoTable(TestSuite):
         "track_idx","name_idx"
         20717,7098
         """))
+
+  def test_create_perfetto_index_multiple_cols(self):
+    return DiffTestBlueprint(
+        trace=DataPath('example_android_trace_30s.pb'),
+        query="""
+        CREATE PERFETTO INDEX foo ON internal_slice(track_id, name);
+
+        SELECT
+          COUNT() FILTER (WHERE track_id > 10 && name > "g") AS track_idx
+        FROM internal_slice;
+        """,
+        out=Csv("""
+        "track_idx","name_idx"
+        20717,7098
+        """))
