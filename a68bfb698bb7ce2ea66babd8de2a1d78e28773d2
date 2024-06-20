@@ -87,6 +87,30 @@
       ],
       "revId": "a68bfb698bb7ce2ea66babd8de2a1d78e28773d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "838d4477_839f392c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/heap_graph/dominator_tree.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-20T15:00:42Z",
+      "side": 1,
+      "message": "Discussed offline, we want to remove this from the API intentionally and switch to using NULL as the superroot id instead.",
+      "parentUuid": "935ab64d_197f9a9c",
+      "range": {
+        "startLine": 41,
+        "startChar": 25,
+        "endLine": 41,
+        "endChar": 26
+      },
+      "revId": "a68bfb698bb7ce2ea66babd8de2a1d78e28773d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
