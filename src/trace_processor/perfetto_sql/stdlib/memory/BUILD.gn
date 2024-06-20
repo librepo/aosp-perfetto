@@ -19,5 +19,5 @@ perfetto_sql_source_set("memory") {
     "android",
     "linux",
   ]
-  sources = [ "heap_graph_dominator_tree.sql" ]
+  sources = []
 }
