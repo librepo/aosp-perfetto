@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1da021eb_65af90ee",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/handlerRegistry.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-20T08:24:15Z",
+      "side": 1,
+      "message": "Just curious, why is this in a separate file?",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 28
+      },
+      "revId": "b63441a2b4f4c99f677c3679fd40ef3b1883f4cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "887fb80d_1654d892",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-20T08:24:15Z",
+      "side": 1,
+      "message": "I added a comment in the bug for more information.\n\nWe don\u0027t support adding debug tracks in `onTraceLoad()`. Just add a track using `registerStaticTrack()` instead like in this example: https://source.corp.google.com/piper///depot/google3/third_party/perfetto/ui/src/plugins/dev.perfetto.AndroidStartup/index.ts\n\nThis won\u0027t pin the track and there is no neat workaround for this right now, but one will hopefully be coming soon.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 13
+      },
+      "revId": "b63441a2b4f4c99f677c3679fd40ef3b1883f4cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
