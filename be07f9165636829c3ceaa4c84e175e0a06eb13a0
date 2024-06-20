@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4074a085_d74cf76e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-20T06:54:20Z",
+      "side": 0,
+      "message": "Please revert. This change should not touch prelude.",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "be07f9165636829c3ceaa4c84e175e0a06eb13a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "770efa8a_d784f5d7",
+        "filename": "test/trace_processor/diff_tests/include_index.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-20T06:54:20Z",
+      "side": 0,
+      "message": "Please revert",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 64
+      },
+      "revId": "be07f9165636829c3ceaa4c84e175e0a06eb13a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82b23b53_ebe593b7",
+        "filename": "test/trace_processor/diff_tests/include_index.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-20T06:54:20Z",
+      "side": 0,
+      "message": "Please revert",
+      "range": {
+        "startLine": 297,
+        "startChar": 6,
+        "endLine": 297,
+        "endChar": 76
+      },
+      "revId": "be07f9165636829c3ceaa4c84e175e0a06eb13a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
