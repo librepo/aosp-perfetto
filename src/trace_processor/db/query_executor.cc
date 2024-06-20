@@ -16,6 +16,8 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <optional>
+#include <unordered_set>
 #include <utility>
 #include <vector>
 
@@ -38,6 +40,24 @@ using Indices = column::DataLayerChain::Indices;
 using OrderedIndices = column::DataLayerChain::OrderedIndices;
 
 static constexpr uint32_t kIndexVectorThreshold = 1024;
+
+bool SortedFilterOp(FilterOp op) {
+  switch (op) {
+    case FilterOp::kEq:
+    case FilterOp::kLe:
+    case FilterOp::kLt:
+    case FilterOp::kGe:
+    case FilterOp::kGt:
+    case FilterOp::kIsNotNull:
+    case FilterOp::kIsNull:
+      return true;
+    case FilterOp::kGlob:
+    case FilterOp::kRegex:
+    case FilterOp::kNe:
+      return false;
+  }
+  PERFETTO_FATAL("For GCC");
+}
 
 }  // namespace
 
@@ -135,40 +155,72 @@ void QueryExecutor::IndexSearch(const Constraint& c,
 
 RowMap QueryExecutor::FilterLegacy(const Table* table,
                                    const std::vector<Constraint>& c_vec) {
-  RowMap rm(0, table->row_count());
-  if (c_vec.empty()) {
-    return rm;
-  }
+  uint32_t table_size = table->row_count();
+  RowMap rm(0, table_size);
 
-  uint32_t i = 0;
-  const auto& front_c = c_vec.front();
+  bool only_eq_before = true;
+  std::unordered_set<uint32_t> eq_cols;
 
-  // Filter on index.
-  if (front_c.op != FilterOp::kGlob && front_c.op != FilterOp::kRegex &&
-      front_c.op != FilterOp::kNe &&
-      table->HasIndexOnCol(c_vec.front().col_idx)) {
-    i = 1;
-    OrderedIndices index = table->GetIndexOnCol(front_c.col_idx);
+  for (const auto& c : c_vec) {
+    // Can't use index because |rm| was already too filtered.
+    if (!only_eq_before) {
+      FilterColumn(c, table->ChainForColumn(c.col_idx), &rm);
+      continue;
+    }
 
-    Range r = table->ChainForColumn(front_c.col_idx)
-                  .OrderedIndexSearch(front_c.op, front_c.value, index);
+    only_eq_before = c.op == FilterOp::kEq;
 
-    std::vector<uint32_t> in_table(index.data + r.start, index.data + r.end);
+    // Can't use index as it only makes sense for |c.op| that depend on sorted
+    // state.
+    if (!SortedFilterOp(c.op)) {
+      FilterColumn(c, table->ChainForColumn(c.col_idx), &rm);
+      continue;
+    }
+
+    std::optional<OrderedIndices> maybe_idx =
+        table->GetIndexOnCol(c.col_idx, eq_cols);
+
+    if (c.op == FilterOp::kEq) {
+      eq_cols.insert(c.col_idx);
+    }
+
+    // Index not found.
+    if (!maybe_idx) {
+      FilterColumn(c, table->ChainForColumn(c.col_idx), &rm);
+      continue;
+    }
+
+    PERFETTO_ELOG("Using index on col %u", c.col_idx);
+
+    // As the complexity of OrderedIndexSearch is O(logN) it's nearly always
+    // better to use it on whole table, rather than to try to apply |rm| on
+    // |maybe_index| at this stage.
+    Range r = table->ChainForColumn(c.col_idx).OrderedIndexSearch(c.op, c.value,
+                                                                  *maybe_idx);
+    std::vector<uint32_t> index_res(maybe_idx->data + r.start,
+                                    maybe_idx->data + r.end);
+
+    // It's worth to exclude this usecase as we don't have to intersect RowMaps.
 
     // For small vectors the cost of creating a BitVector might potentially be
     // bigger than gain with better RowMap base.
-    if (in_table.size() < kIndexVectorThreshold) {
-      std::sort(in_table.begin(), in_table.end());
-      rm = RowMap(std::move(in_table));
+    RowMap index_rm;
+    if (index_res.size() < kIndexVectorThreshold) {
+      std::sort(index_res.begin(), index_res.end());
+      index_rm = RowMap(std::move(index_res));
     } else {
-      rm = RowMap(BitVector::FromUnsortedIndexVector(std::move(in_table)));
+      index_rm =
+          RowMap(BitVector::FromUnsortedIndexVector(std::move(index_res)));
     }
+
+    if (rm.size() == table_size) {
+      rm = std::move(index_rm);
+      continue;
+    }
+
+    rm.Intersect(index_rm);
   }
 
-  for (; i < c_vec.size(); i++) {
-    const auto& c = c_vec[i];
-    FilterColumn(c, table->ChainForColumn(c.col_idx), &rm);
-  }
   return rm;
 }
 
