@@ -14,6 +14,7 @@
 
 import {Plugin, PluginContextTrace, PluginDescriptor} from '../../public';
 import {Engine} from '../../trace_processor/engine';
+import {addDebugSliceTrack} from '../../public';
 import {
   SimpleSliceTrack,
   SimpleSliceTrackConfig,
@@ -773,6 +774,189 @@ const WAKEUPS = `
     type,
     case when type = 'normal' then ifnull(str_split(item, ' ', 1), item) else item end as item
   from step8`;
+
+const PER_UID_OVERVIEW = `
+  create table if not exists per_uid_proc_state as
+  with base as (
+    select
+      ts,
+      extract_arg(arg_set_id, 'uid_process_state_changed.uid') as uid,
+      extract_arg(arg_set_id, 'uid_process_state_changed.state') as state
+    from slice
+    join track on (slice.track_id = track.id)
+    where track.name = 'Statsd Atoms'
+      and slice.name = 'uid_process_state_changed'
+  )
+  select
+    ts,
+    uid,
+    package_name,
+    replace(state, "PROCESS_STATE_", "") as name,
+    format("%s (%d)", package_name, uid) as pivot,
+    lead(ts, 1, ts-1) over (partition by uid order by ts) - ts as dur
+  from add_package_name!(base);
+
+
+  create table if not exists per_uid_notifications as
+  with base as (
+    select
+      ts,
+      0 as dur,
+      extract_arg(arg_set_id, 'notification_reported.uid') as uid,
+      extract_arg(arg_set_id, 'notification_reported.package_name') as package_name,
+      extract_arg(arg_set_id, 'notification_reported.category') as category,
+      extract_arg(arg_set_id, 'notification_reported.alerting') as alerting,
+      extract_arg(arg_set_id, 'notification_reported.importance') as importance,
+      extract_arg(arg_set_id, 'notification_reported.is_foreground_service') as is_foreground_service,
+      extract_arg(arg_set_id, 'notification_reported.is_group_summary') as is_group_summary,
+      extract_arg(arg_set_id, 'notification_reported.is_non_dismissible') as is_non_dismissible,
+      extract_arg(arg_set_id, 'notification_reported.is_ongoing') as is_ongoing
+    from slice, track
+    on (slice.track_id = track.id)
+    where track.name = 'Statsd Atoms'
+      and slice.name = 'notification_reported'
+  )
+  select
+    *,
+    format("%s (%d)", package_name, uid) as pivot,
+    iif(category="", "unknown category", category) as name
+  from base;
+
+
+  create table if not exists per_pid_freeze as
+  with base as (
+    select
+      ts,
+      extract_arg(arg_set_id, 'app_freeze_changed.pid') as pid,
+      extract_arg(arg_set_id, 'app_freeze_changed.action') as action,
+      extract_arg(arg_set_id, 'app_freeze_changed.process_name') as process_name,
+      extract_arg(arg_set_id, 'app_freeze_changed.unfreeze_reason_v2') as unfreeze_reason
+    from slice, track
+    on (slice.track_id = track.id)
+    where track.name = 'Statsd Atoms'
+      and slice.name = 'app_freeze_changed'
+  ),
+  with_duration as (
+    select *, lead(ts, 1, ts-1) over (partition by pid, process_name order by ts) - ts as dur
+    from base
+  )
+  select
+    ts,
+    dur,
+    pid,
+    process_name,
+    unfreeze_reason,
+    replace(action, "_APP", "") as action,
+    format("%s (%d)", process_name, pid) as pivot
+  from with_duration;
+
+
+  create table if not exists per_uid_job_state as
+  with scheduled_job_args as (
+    select
+      arg_set_id,
+      min(iif(key = 'scheduled_job_state_changed.attribution_node[0].uid', int_value, null)) as uid,
+      min(iif(key = 'scheduled_job_state_changed.job_id', int_value, null)) as job_id,
+      min(iif(key = 'scheduled_job_state_changed.job_name', string_value, null)) as job_name,
+      min(iif(key = 'scheduled_job_state_changed.state', string_value, null)) as state
+    from args
+    where key in (
+      'scheduled_job_state_changed.attribution_node[0].uid',
+      'scheduled_job_state_changed.job_id',
+      'scheduled_job_state_changed.job_name',
+      'scheduled_job_state_changed.state'
+    )
+    group by 1
+    order by 1
+  ),
+  scheduled_job_duration AS (
+    select
+      ts, uid, job_id, job_name, state,
+      lead(ts) over (partition by uid, job_id, job_name order by ts) - ts as dur,
+      lead(state) over (partition by uid, job_id, job_name order by ts) as next_state
+    from scheduled_job_args
+    join slice using (arg_set_id)
+  ),
+  merged_jobs AS (
+    select ts, dur, job_id, uid, next_state, job_name as name
+    from scheduled_job_duration
+    where state = 'STARTED' and dur is not null
+
+    union all
+
+    select ts, dur, 0, int_value, "", str_value
+    from android_battery_stats_event_slices
+    where track_name = 'battery_stats.job'
+      and not exists(select 1 from scheduled_job_duration limit 1)
+  )
+  select
+    *,
+    format("%s (%d)", package_name, uid) as pivot
+  from add_package_name!(merged_jobs);
+
+
+  create table if not exists per_uid_foreground_services as
+  with base as (
+    select
+      slice.ts,
+      extract_arg(arg_set_id, 'foreground_service_state_changed.uid') as uid,
+      extract_arg(arg_set_id, 'foreground_service_state_changed.state') as state,
+      extract_arg(arg_set_id, 'foreground_service_state_changed.fgs_types') as fgs_types,
+      extract_arg(arg_set_id, 'foreground_service_state_changed.api_state') as api_state,
+      extract_arg(arg_set_id, 'foreground_service_state_changed.api_type[0]') as api_type,
+      extract_arg(arg_set_id, 'foreground_service_state_changed.short_name') as short_name
+    from slice, track
+    on (slice.track_id = track.id)
+    where track.name = 'Statsd Atoms'
+      and slice.name = 'foreground_service_state_changed'
+  ),
+  fgs_type_raw(name, bitmask) as (
+    values
+      ('DATA_SYNC', 0x0001), ('MEDIA_PLAYBACK', 0x0002), ('PHONE_CALL', 0x0004),
+      ('LOCATION', 0x0008), ('CONNECTED_DEVICE', 0x0010), ('MEDIA_PROJECTION', 0x0020),
+      ('CAMERA', 0x0040), ('MICROPHONE', 0x0080), ('HEALTH', 0x0100), ('REMOTE_MESSAGING', 0x0200),
+      ('SYSTEM_EXEMPTED', 0x0400), ('SHORT_SERVICE', 0x0800), ('SPECIAL_USE', 0x40000000)
+  ),
+  fgs_type_name as (
+    select fgs_types, string_agg(name, ',') as fgs_types_name
+    from (select distinct fgs_types from base)
+    join fgs_type_raw on (fgs_types & bitmask)
+    group by 1
+  ),
+  reformat_api_calls as (
+    -- Non duration states (e.g. DENIED) will be shown as instants.
+    select *, (state glob "ENTER*" or state glob "EXIT*") as has_duration
+    from (
+      -- Legacy FGS events (non API_CALL) track durations from ENTER to EXIT based
+      -- on the short_name. New FGS events (API_CALL) track the duration of each API
+      -- based on the ENTER_WITH_FGS, EXIT_WITH(OUT)_FGS events. The following merges
+      -- both of these so that uid + name uniquely identifies a span type track.
+      select ts, uid, fgs_types, short_name, short_name as name,     state as state from base where state != 'API_CALL' union all
+      select ts, uid, fgs_types, short_name, api_type   as name, api_state as state from base where state  = 'API_CALL'
+    )
+  ),
+  with_windows as (
+    select *, lead(ts, 1, trace_end()) over (partition by uid, name, has_duration order by ts) - ts as dur
+    from (
+      select *, lag(state) over (partition by uid, name, has_duration order by ts) as last_state
+      from reformat_api_calls
+    )
+    where has_duration = false or last_state is null or last_state != state
+  )
+  select
+    ts,
+    uid,
+    name,
+    state,
+    short_name,
+    package_name,
+    fgs_types_name as fgs_types,
+    iif(has_duration, dur, 0) as dur,
+    format("%s (%d)", package_name, uid) as pivot
+  from add_package_name!(with_windows)
+  left join fgs_type_name using (fgs_types)
+  where has_duration = false or state glob "ENTER*";
+  `;
 
 const WAKEUPS_COLUMNS = [
   'item',
@@ -1821,8 +2005,118 @@ class AndroidLongBatteryTracing implements Plugin {
     await this.addContainedTraces(ctx, containedTraces);
   }
 
+  async showUidOverview(ctx: PluginContextTrace, pkg: string | null): Promise<void> {
+    if (pkg === undefined) {
+      pkg = prompt('Package or uid glob');
+      if (pkg === null) return;
+    }
+
+    await ctx.engine.query(PER_UID_OVERVIEW);
+
+    // We accumulate all pending tracks by their pivot, kind, and callback.
+    // These are sorted lexicographically before running the callbacks.
+    let tracks: Array<[string, string, () => Promise<void>]> = [];
+
+    // Add a debug slice track, columns must start with the ts, dur, and name
+    // column (in that order). Subsequent columns are considered args.
+    const debugTrack = (name: string, query: string, columns: string[]) =>
+      addDebugSliceTrack(
+        ctx,
+        {
+          sqlSource: `select ${columns.join(',')} from (${query})`,
+          columns: columns,
+        },
+        name,
+        {ts: columns[0], dur: columns[1], name: columns[2]},
+        columns.slice(3),
+      );
+
+    // Append each pivot of the query to `tracks`.
+    const appendTrack = async (name: string, query: string, cols: string[]) => {
+      // Get distinct values to group by
+      const pivotValues = await ctx.engine.query(`
+        select pivot from (${query}) group by 1 order by 1`);
+
+      const iter = pivotValues.iter({pivot: 'str'});
+      for (; iter.valid(); iter.next()) {
+        let pivot = iter.pivot;
+        let select = `select * from (${query}) where pivot = "${pivot}"`;
+        let fn = () => debugTrack(name + pivot, select, cols);
+        tracks.push([pivot, name, fn]);
+      }
+    };
+
+    await appendTrack(
+      'Notifications: ',
+      `select * from per_uid_notifications
+       where package_name glob "${pkg}"`,
+      [
+        'ts',
+        'dur',
+        'name',
+        'package_name',
+        'uid',
+        'category',
+        'alerting',
+        'importance',
+        'is_foreground_service',
+        'is_group_summary',
+        'is_non_dismissible',
+        'is_ongoing',
+      ],
+    );
+
+    await appendTrack(
+      'Proc state: ',
+      `select * from per_uid_proc_state
+       where package_name glob "${pkg}"`,
+      ['ts', 'dur', 'name', 'package_name', 'uid'],
+    );
+
+    await appendTrack(
+      'Jobs: ',
+      `select * from per_uid_job_state
+       where package_name glob "${pkg}"`,
+      ['ts', 'dur', 'name', 'package_name', 'uid', 'next_state', 'job_id'],
+    );
+
+    await appendTrack(
+      'Fgs: ',
+      `select * from per_uid_foreground_services
+       where package_name glob "${pkg}"`,
+      [
+        'ts',
+        'dur',
+        'name',
+        'package_name',
+        'short_name',
+        'uid',
+        'state',
+        'fgs_types',
+      ],
+    );
+
+    await appendTrack(
+      'Freezer: ',
+      `select * from per_pid_freeze
+       where process_name glob "${pkg}"`,
+      ['ts', 'dur', 'action', 'process_name', 'pid', 'unfreeze_reason'],
+    );
+
+    tracks.sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]));
+    for (let [_, __, fn] of tracks) {
+      await fn();
+    }
+  }
+
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
     await this.addTracks(ctx);
+
+    ctx.registerCommand({
+      id: 'dev.perfetto.AndroidLongBatteryTracing#UidOverview',
+      name: 'Add track: package overview from StatsD',
+      callback: (pkg) => this.showUidOverview(ctx, pkg),
+    });
   }
 }
 
