@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "368687c9_0e879e71",
+        "filename": "ui/src/plugins/org.kernel.Wattson/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-20T16:20:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed02fb84_eb647609",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 78
+      },
+      "revId": "66f2d72b55c789c1192455f56a3736ade3824620",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37387b83_3d2adc6f",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda50089_33f5ef9e",
+        "filename": "ui/src/plugins/org.kernel.Wattson/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-20T16:20:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37387b83_3d2adc6f",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 25
+      },
+      "revId": "66f2d72b55c789c1192455f56a3736ade3824620",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e9a5bc4_b01799ff",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-06-20T09:03:39Z",
       "side": 1,
       "message": "Please use the trackKey passed to the trackFactory instead of generating a random uuid (see comment above).",
+      "range": {
+        "startLine": 86,
+        "startChar": 16,
+        "endLine": 86,
+        "endChar": 25
+      },
+      "revId": "66f2d72b55c789c1192455f56a3736ade3824620",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fbf31be_1fbc96f1",
+        "filename": "ui/src/plugins/org.kernel.Wattson/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-20T16:20:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e9a5bc4_b01799ff",
       "range": {
         "startLine": 86,
         "startChar": 16,
