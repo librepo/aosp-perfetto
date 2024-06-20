@@ -27,6 +27,7 @@ perfetto_amalgamated_sql_header("stdlib") {
     "export",
     "gpu",
     "graphs",
+    "heap_graph",
     "intervals",
     "linux",
     "memory",
