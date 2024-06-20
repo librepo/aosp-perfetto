@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "803fd673_9e86222d",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/handlerRegistry.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-20T13:52:50Z",
+      "side": 1,
+      "message": "Only need to update the list for handlers here. This way there will be no circular dependencies between the handlers and other files. easier to maintain I believe.",
+      "parentUuid": "1da021eb_65af90ee",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 28
+      },
+      "revId": "b63441a2b4f4c99f677c3679fd40ef3b1883f4cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2660665_0cbdcb30",
@@ -75,6 +99,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aba60f04_6610e451",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-20T13:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2660665_0cbdcb30",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 155
+      },
+      "revId": "b63441a2b4f4c99f677c3679fd40ef3b1883f4cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "887fb80d_1654d892",
@@ -112,6 +160,30 @@
       "side": 1,
       "message": "Steve, pinning the track when the trace loads is a quite important requirement. Would you suggest to use registerStaticTrack + pinning it, or use the \"hack\" you suggested in chat of polling until the tracklist is no longer empty and then add debug tracks?",
       "parentUuid": "887fb80d_1654d892",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 13
+      },
+      "revId": "b63441a2b4f4c99f677c3679fd40ef3b1883f4cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37b7c32b_0012e33e",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-20T13:52:50Z",
+      "side": 1,
+      "message": "Removed the setTiemout hook. Using registerTrack in the followup CL(Handler for cuj scoped). But htere also have to keep polling to see whether the track is added to the global state or not and then pin it using pinTrackByPredicate.",
+      "parentUuid": "2159fe16_37e2f811",
       "range": {
         "startLine": 34,
         "startChar": 4,

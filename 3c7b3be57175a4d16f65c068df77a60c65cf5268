@@ -213,6 +213,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59ebeb74_e1440832",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-20T13:52:50Z",
+      "side": 1,
+      "message": "Changed that in the latest patch set.",
+      "parentUuid": "621aae66_c588524c",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 5
+      },
+      "revId": "3c7b3be57175a4d16f65c068df77a60c65cf5268",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baa8d12e_3f8fa0ee",
@@ -250,6 +274,30 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "baa8d12e_3f8fa0ee",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 99
+      },
+      "revId": "3c7b3be57175a4d16f65c068df77a60c65cf5268",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fef799e_9360428c",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-20T13:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e6579b3_1cb3cffb",
       "range": {
         "startLine": 42,
         "startChar": 0,
