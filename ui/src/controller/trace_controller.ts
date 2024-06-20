@@ -507,14 +507,17 @@ export class TraceController extends Controller<States> {
 
     await defineMaxLayoutDepthSqlFunction(engine);
 
+    // When we reload from a permalink don't create extra tracks:
+    const {pinnedTracks, tracks} = globals.state;
+    const shouldListTracks =
+      !pinnedTracks.length && !Object.keys(tracks).length;
+
     await pluginManager.onTraceLoad(engine, (id) => {
       this.updateStatus(`Running plugin: ${id}`);
     });
 
     {
-      // When we reload from a permalink don't create extra tracks:
-      const {pinnedTracks, tracks} = globals.state;
-      if (!pinnedTracks.length && !Object.keys(tracks).length) {
+      if (shouldListTracks) {
         await this.listTracks();
       }
     }
