@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "266c8f77_ca753380",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-20T21:09:04Z",
+      "side": 1,
+      "message": "I\u0027m sorry, I don\u0027t undestand what do you mean by test. Are you adding those stdlib components only for some test to pass? Android startups generally has more than one startup, I\u0027d like to understand why the traces you deal with would have only one.",
+      "parentUuid": "937fd13b_25c80c86",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 40
+      },
+      "revId": "3afc46550a60f2bbf711449204a6b87a67650b74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc30b4ef_026eea39",
         "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
         "patchSetId": 3
@@ -113,6 +137,30 @@
       "side": 1,
       "message": "Is there a way to generically expose `wattson_estimate_in_window` to be an arbitrary window? The window will always change depending on the use case or test.\n\nFor `_interval_intersect_single`, I see that we need an ID for `wattson_estimate_per_component`. How can I add an ID to `wattson_estimate_per_component`?",
       "parentUuid": "cc30b4ef_026eea39",
+      "range": {
+        "startLine": 28,
+        "startChar": 21,
+        "endLine": 28,
+        "endChar": 38
+      },
+      "revId": "3afc46550a60f2bbf711449204a6b87a67650b74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "861066ef_0777b086",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-20T21:09:04Z",
+      "side": 1,
+      "message": "ROW_NUMBER() can create a primary key to the table. You can use `interval_intersect_single` to make it a function that takes any ts + dur to give you the window.",
+      "parentUuid": "74a563ab_4e028457",
       "range": {
         "startLine": 28,
         "startChar": 21,
