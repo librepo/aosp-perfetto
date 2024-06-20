@@ -64,6 +64,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "995b6463_72a58c59",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped_unittest.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1896938
+      },
+      "writtenOn": "2024-06-20T04:19:07Z",
+      "side": 1,
+      "message": "+1, Also name the variable to denote its test_data { input_metric , expected_output_parsed_metric_data }",
+      "parentUuid": "dbb26696_e88f3e56",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "9aba3dbdb9ac9dff770e36170bdc26c1a3a01ba4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "994923b2_bfcf29b6",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped_unittest.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1896938
+      },
+      "writtenOn": "2024-06-20T04:19:07Z",
+      "side": 1,
+      "message": "is this like test name? then can name it testMetricParser",
+      "range": {
+        "startLine": 42,
+        "startChar": 10,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "9aba3dbdb9ac9dff770e36170bdc26c1a3a01ba4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "efea7e52_fe5a912c",
         "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped_unittest.ts",
         "patchSetId": 9
