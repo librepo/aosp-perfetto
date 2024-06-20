@@ -19,13 +19,13 @@ from python.generators.diff_tests.testing import DiffTestBlueprint
 from python.generators.diff_tests.testing import TestSuite
 
 
-class HeapGraphDominatorTree(TestSuite):
+class HeapGraph(TestSuite):
 
   def test_heap_graph_dominator_tree(self):
     return DiffTestBlueprint(
         trace=Path('heap_graph_for_dominator_tree.textproto'),
         query="""
-          INCLUDE PERFETTO MODULE memory.heap_graph_dominator_tree;
+          INCLUDE PERFETTO MODULE heap_graph.dominator_tree;
 
           SELECT
             node.id,
@@ -34,7 +34,7 @@ class HeapGraphDominatorTree(TestSuite):
             node.dominated_size_bytes,
             node.depth,
             cls.name AS type_name
-          FROM memory_heap_graph_dominator_tree node
+          FROM heap_graph_dominator_tree node
           JOIN heap_graph_object obj USING(id)
           JOIN heap_graph_class cls ON obj.type_id = cls.id
           ORDER BY type_name;
@@ -72,11 +72,11 @@ class HeapGraphDominatorTree(TestSuite):
     return DiffTestBlueprint(
         trace=Path('heap_graph_for_dominator_tree.textproto'),
         query="""
-          INCLUDE PERFETTO MODULE memory.heap_graph_dominator_tree;
+          INCLUDE PERFETTO MODULE heap_graph.dominator_tree;
 
-          SELECT memory_heap_graph_super_root_fn();
+          SELECT _heap_graph_super_root_fn();
         """,
         out=Csv("""
-          "memory_heap_graph_super_root_fn()"
+          "_heap_graph_super_root_fn()"
           25
         """))

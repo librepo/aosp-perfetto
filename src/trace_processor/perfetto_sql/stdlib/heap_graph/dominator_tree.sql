@@ -38,7 +38,7 @@ ORDER BY ref.id;
 -- Since a Java heap graph is a "forest" structure, we need to add a imaginary
 -- "super root" node which connects all the roots of the forest into a single
 -- connected component, so that the dominator tree algorithm can be performed.
-CREATE PERFETTO FUNCTION memory_heap_graph_super_root_fn()
+CREATE PERFETTO FUNCTION _heap_graph_super_root_fn()
 -- The assigned id of the "super root".
 RETURNS INT AS
 SELECT max(id) + 1 FROM heap_graph_object;
@@ -54,7 +54,7 @@ WHERE source_node.reachable
   AND ref.owned_id IS NOT NULL
 UNION ALL
 SELECT
-  (SELECT memory_heap_graph_super_root_fn()) as source_node_id,
+  (SELECT _heap_graph_super_root_fn()) as source_node_id,
   id AS dest_node_id
 FROM heap_graph_object
 WHERE root_type IS NOT NULL;
@@ -65,7 +65,7 @@ SELECT
   dominator_node_id AS idom_id
 FROM graph_dominator_tree!(
   _dominator_compatible_heap_graph,
-  (SELECT memory_heap_graph_super_root_fn())
+  (SELECT _heap_graph_super_root_fn())
 )
 -- Excluding the imaginary root.
 WHERE dominator_node_id IS NOT NULL
@@ -78,7 +78,7 @@ WITH RECURSIVE _tree_visitor(id, depth) AS (
   -- Let the super root have depth 0.
   SELECT id, 1 AS depth
   FROM _heap_graph_dominator_tree
-  WHERE idom_id IN (SELECT memory_heap_graph_super_root_fn())
+  WHERE idom_id IN (SELECT _heap_graph_super_root_fn())
   UNION ALL
   SELECT child.id, parent.depth + 1
   FROM _heap_graph_dominator_tree child
@@ -140,7 +140,7 @@ SELECT EXPERIMENTAL_MEMOIZE('_subtree_native_size_bytes');
 -- dominator is their parent node in the tree, and their dominated set is all
 -- their descendants in the tree. All size information come from the
 -- heap_graph_object prelude table.
-CREATE PERFETTO TABLE memory_heap_graph_dominator_tree (
+CREATE PERFETTO TABLE heap_graph_dominator_tree(
   -- Heap graph object id.
   id INT,
   -- Immediate dominator object id of the object.
