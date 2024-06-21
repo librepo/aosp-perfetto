@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "887687c0_ac935861",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-21T12:07:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad566f35_f90a945d",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 92
+      },
+      "revId": "ff965c4e3953d236c1224ca714f8fc24882a3513",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68737e0b_518c3740",
@@ -55,6 +79,30 @@
       "writtenOn": "2024-06-21T09:55:43Z",
       "side": 1,
       "message": "IIRC the hash part should be cleaned out soon after the trace loads. Probably it\u0027s better to ask for the metric name from the user once this command is triggered manually?",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 45,
+        "endChar": 7
+      },
+      "revId": "ff965c4e3953d236c1224ca714f8fc24882a3513",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19a34fd2_6bb3eedb",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-21T12:07:06Z",
+      "side": 1,
+      "message": "It will probably be fine as the metrics list passed in the URL is stored onActivate and then accessed onTraceload. But I have changed it to give a user prompt for comma separated metric names list.",
+      "parentUuid": "68737e0b_518c3740",
       "range": {
         "startLine": 39,
         "startChar": 3,
