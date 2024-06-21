@@ -3,6 +3,77 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "557cded8_2788966f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-21T15:14:48Z",
+      "side": 1,
+      "message": "Can we please place this inside the frames module? Jank is a property of frames and thus should live there.",
+      "range": {
+        "startLine": 13,
+        "startChar": 43,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4961c1d2_5542e7a8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": "-- Copyright 2023 The Android Open Source Project\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "-- True when the jank type represents sf jank\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "-- True when the jank type represents app jank\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2a62f2848b9c3d70948b43091278255a4dc93c70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4cff190d_0c07c8cf",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
         "patchSetId": 6
@@ -14,6 +85,77 @@
       "writtenOn": "2024-06-21T14:51:59Z",
       "side": 1,
       "message": "nit: is all this specing expected?",
+      "revId": "2a62f2848b9c3d70948b43091278255a4dc93c70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfa111b0_c23fcad4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-21T15:14:48Z",
+      "side": 1,
+      "message": "I\u0027m not sure how you\u0027re planning on using these functions in the future but in general, having functions like these are very inefficient because SQLite cannot \"see through\" them and pass down these GLOBs to trace processor leading to much less efficient queries in general.\n\nAs much as I discourage macros, this is unfortunately a good usecase for them.\n\nBut if they *are* macros, I would strongly encourage you to not make these public API by prefixing them with _ which will prevent them from being exposed in the documentation.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "542b735f_52bc705b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "-- Categorizes whether the jank type represents sf caused jank or app caused jank.\nCREATE PERFETTO FUNCTION android_jank_type(\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "RETURNS STRING AS\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "       IF($jank_type GLOB \u0027*SurfaceFlinger CPU Deadline Missed*\u0027\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "    OR $jank_type GLOB \u0027*Display HAL*\u0027,\n          \u0027sf\u0027,\n          IF($jank_type GLOB \u0027*App Deadline Missed*\u0027,\n             \u0027app\u0027,\n             \u0027unknown\u0027));"
+            }
+          ]
+        }
+      ],
       "revId": "2a62f2848b9c3d70948b43091278255a4dc93c70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
