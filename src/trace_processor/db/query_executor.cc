@@ -16,6 +16,8 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <optional>
+#include <unordered_set>
 #include <utility>
 #include <vector>
 
@@ -38,6 +40,24 @@ using Indices = column::DataLayerChain::Indices;
 using OrderedIndices = column::DataLayerChain::OrderedIndices;
 
 static constexpr uint32_t kIndexVectorThreshold = 1024;
+
+bool SortedFilterOp(FilterOp op) {
+  switch (op) {
+    case FilterOp::kEq:
+    case FilterOp::kLe:
+    case FilterOp::kLt:
+    case FilterOp::kGe:
+    case FilterOp::kGt:
+    case FilterOp::kIsNotNull:
+    case FilterOp::kIsNull:
+      return true;
+    case FilterOp::kGlob:
+    case FilterOp::kRegex:
+    case FilterOp::kNe:
+      return false;
+  }
+  PERFETTO_FATAL("For GCC");
+}
 
 }  // namespace
 
@@ -135,40 +155,144 @@ void QueryExecutor::IndexSearch(const Constraint& c,
 
 RowMap QueryExecutor::FilterLegacy(const Table* table,
                                    const std::vector<Constraint>& c_vec) {
-  RowMap rm(0, table->row_count());
-  if (c_vec.empty()) {
-    return rm;
-  }
+  struct CurIndexUsage {
+    std::string index_name;
+    Range range_into_idx;
+  };
+  uint32_t table_size = table->row_count();
+  RowMap rm(0, table_size);
+
+  bool only_eq_before = true;
+  std::optional<CurIndexUsage> cur_idx_usage;
+  std::unordered_set<uint32_t> eq_cols;
 
   uint32_t i = 0;
-  const auto& front_c = c_vec.front();
 
-  // Filter on index.
-  if (front_c.op != FilterOp::kGlob && front_c.op != FilterOp::kRegex &&
-      front_c.op != FilterOp::kNe &&
-      table->HasIndexOnCol(c_vec.front().col_idx)) {
-    i = 1;
-    OrderedIndices index = table->GetIndexOnCol(front_c.col_idx);
+  for (; i < c_vec.size(); i++) {
+    const Constraint& c = c_vec[i];
 
-    Range r = table->ChainForColumn(front_c.col_idx)
-                  .OrderedIndexSearch(front_c.op, front_c.value, index);
+    // Indexes need to have a filter op that supports using sorting.
+    if (!SortedFilterOp(c.op)) {
+      break;
+    }
+    only_eq_before = c.op == FilterOp::kEq;
 
-    std::vector<uint32_t> in_table(index.data + r.start, index.data + r.end);
+    std::optional<std::string> maybe_idx_name =
+        table->GetIndexName(c.col_idx, eq_cols);
 
-    // For small vectors the cost of creating a BitVector might potentially be
-    // bigger than gain with better RowMap base.
-    if (in_table.size() < kIndexVectorThreshold) {
-      std::sort(in_table.begin(), in_table.end());
-      rm = RowMap(std::move(in_table));
+    // There is no usable index.
+    if (!maybe_idx_name) {
+      break;
+    }
+
+    // The only index that can be used has to be the one as before.
+    // TODO(mayzner): Relax this constraint.
+    if (cur_idx_usage && cur_idx_usage->index_name != *maybe_idx_name) {
+      break;
+    }
+
+    // This column applies index on `kEq`.
+    if (c.op == FilterOp::kEq) {
+      eq_cols.insert(c.col_idx);
+    }
+
+    OrderedIndices o_idxs = table->GetIndex(*maybe_idx_name);
+
+    if (cur_idx_usage) {
+      o_idxs.data = o_idxs.data + cur_idx_usage->range_into_idx.start;
+      o_idxs.size = cur_idx_usage->range_into_idx.size();
+    }
+
+    Range r = table->ChainForColumn(c.col_idx).OrderedIndexSearch(c.op, c.value,
+                                                                  o_idxs);
+
+    if (cur_idx_usage) {
+      Range prev_r = cur_idx_usage->range_into_idx;
+      Range new_r(std::max(r.start + prev_r.start, prev_r.start),
+                  std::min(r.end + prev_r.start, prev_r.end));
+      cur_idx_usage->range_into_idx = new_r;
     } else {
-      rm = RowMap(BitVector::FromUnsortedIndexVector(std::move(in_table)));
+      cur_idx_usage = CurIndexUsage{};
+      cur_idx_usage->range_into_idx = r;
+      cur_idx_usage->index_name = *maybe_idx_name;
+    }
+  }
+
+  if (cur_idx_usage) {
+    PERFETTO_CHECK(rm.size() == table_size);
+    OrderedIndices idx = table->GetIndex(cur_idx_usage->index_name);
+    std::vector<uint32_t> index_res(
+        idx.data + cur_idx_usage->range_into_idx.start,
+        idx.data + cur_idx_usage->range_into_idx.end);
+    if (cur_idx_usage->range_into_idx.size() < kIndexVectorThreshold) {
+      std::sort(index_res.begin(), index_res.end());
+      rm = RowMap(std::move(index_res));
+    } else {
+      rm = RowMap(BitVector::FromUnsortedIndexVector(std::move(index_res)));
     }
   }
 
   for (; i < c_vec.size(); i++) {
-    const auto& c = c_vec[i];
-    FilterColumn(c, table->ChainForColumn(c.col_idx), &rm);
+    const Constraint& c = c_vec[i];
+    // Can't use index because |rm| was already too filtered.
+    if (!only_eq_before) {
+      FilterColumn(c, table->ChainForColumn(c.col_idx), &rm);
+      continue;
+    }
+
+    only_eq_before = c.op == FilterOp::kEq;
+
+    // Can't use index as it only makes sense for |c.op| that depend on sorted
+    // state.
+    if (!SortedFilterOp(c.op)) {
+      FilterColumn(c, table->ChainForColumn(c.col_idx), &rm);
+      continue;
+    }
+
+    std::optional<std::string> maybe_idx_name =
+        table->GetIndexName(c.col_idx, eq_cols);
+
+    if (c.op == FilterOp::kEq) {
+      eq_cols.insert(c.col_idx);
+    }
+
+    // Index not found.
+    if (!maybe_idx_name) {
+      FilterColumn(c, table->ChainForColumn(c.col_idx), &rm);
+      continue;
+    }
+
+    if (cur_idx_usage && cur_idx_usage->index_name != maybe_idx_name) {
+    }
+    OrderedIndices o_idxs = table->GetIndex(*maybe_idx_name);
+
+    Range r = table->ChainForColumn(c.col_idx).OrderedIndexSearch(c.op, c.value,
+                                                                  o_idxs);
+    CurIndexUsage delay;
+    delay.index_name = *maybe_idx_name;
+    delay.range_into_idx = r;
+
+    std::vector<uint32_t> index_res(o_idxs.data + r.start, o_idxs.data + r.end);
+
+    // It's worth to exclude this usecase as we don't have to intersect RowMaps.
+
+    // For small vectors the cost of creating a BitVector might potentially be
+    // bigger than gain with better RowMap base.
+    RowMap index_rm;
+    if (index_res.size() < kIndexVectorThreshold) {
+      std::sort(index_res.begin(), index_res.end());
+      index_rm = RowMap(std::move(index_res));
+    } else {
+      index_rm =
+          RowMap(BitVector::FromUnsortedIndexVector(std::move(index_res)));
+    }
+
+    if (rm.size() == table_size) {
+      rm = std::move(index_rm);
+      continue;
+    }
   }
+
   return rm;
 }
 

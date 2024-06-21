@@ -156,6 +156,7 @@ RowMap Select(const std::vector<uint32_t>& iv,
 // O(N), but 64 times faster than doing it bit by bit, as we compare words in
 // BitVectors.
 Variant IntersectInternal(BitVector& first, const BitVector& second) {
+  PERFETTO_ELOG("Intersect bv with bv");
   first.And(second);
   return std::move(first);
 }
