@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20f630f2_96bf3cd3",
+        "filename": "ui/src/common/state_serialization.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-21T17:26:50Z",
+      "side": 1,
+      "message": "two reasons:\n1. We have some logic to guess what\u0027s the \"best visible part\" somewhere in trace controller, but we want to override it\n2. if a plugin decides to change the visible viewport, i want to override it\n\nIn general I think everything should go into phase 2 (after plugin runs)\nphase1 should be just to bootstrap the store for plugins.",
+      "parentUuid": "2e677fe2_0ae6eef7",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 4
+      },
+      "revId": "15fbee851ee4bd03cb54f4cb0ebbeed404d1753b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e4f949b_abe3060f",
         "filename": "ui/src/controller/trace_controller.ts",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-21T17:11:17Z",
       "side": 1,
       "message": "I think we\u0027ll be fine without the delay.\n\nMost, if not all, plugins already await any promises within their onTraceLoad hook and add all their tracks before returning.\n\nThere\u0027s only so far we can go to protect plugin devs from themselves. Ultimately if a plugin doesn\u0027t abide by the rules and things get a bit racy there\u0027s no amount of delay that\u0027ll be sure to fix the problem as there\u0027s no upper bound on how long things can take.",
+      "range": {
+        "startLine": 595,
+        "startChar": 4,
+        "endLine": 609,
+        "endChar": 5
+      },
+      "revId": "15fbee851ee4bd03cb54f4cb0ebbeed404d1753b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b823216_3deefc49",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-21T17:26:50Z",
+      "side": 1,
+      "message": "SO the case I was thinking is the following:\n- today the logic for deserializing pinned tracks is very fragile, as I need to ensure that the track exists before deserializing\n- tracks are created by plugins\n- some plugins might do queries to decide to add a track (e.g. count the number of CPUs)\n\nhence this sleep.\nOr are you suggesting that plugins shoudl do their queries before returning their await, so this should be fine (effectively seems to work even without)",
+      "parentUuid": "8e4f949b_abe3060f",
       "range": {
         "startLine": 595,
         "startChar": 4,
