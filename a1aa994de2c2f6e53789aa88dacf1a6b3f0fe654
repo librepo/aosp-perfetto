@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "293dbedf_5773d541",
+        "filename": "python/generators/sql_processing/utils.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-21T12:05:19Z",
+      "side": 1,
+      "message": "I\u0027m not sure about that. I feel like if we are going into every OS having it\u0027s own cpu and memory the reason for having prefixes is even stronger.",
+      "range": {
+        "startLine": 116,
+        "startChar": 13,
+        "endLine": 116,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ea4350f0_47f79c07",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "python/generators/sql_processing/utils.py",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "    \u0027linux\u0027: [\u0027cpu\u0027, \u0027memory\u0027],\n    \u0027windows\u0027: [\u0027cpu\u0027, \u0027memory\u0027],\n    \u0027mac\u0027: [\u0027cpu\u0027, \u0027memory\u0027],\n    \u0027android\u0027: [\u0027cpu\u0027, \u0027memory\u0027],\n    \u0027chromeos\u0027: [\u0027cpu\u0027, \u0027memory\u0027],\n    \u0027fuchsia\u0027: [\u0027cpu\u0027, \u0027memory\u0027],\n    \u0027nacl\u0027: [\u0027cpu\u0027, \u0027memory\u0027],\n    \u0027ios\u0027: [\u0027cpu\u0027, \u0027memory\u0027],\n    \u0027wasm\u0027: [\u0027cpu\u0027, \u0027memory\u0027],\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a1aa994de2c2f6e53789aa88dacf1a6b3f0fe654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
