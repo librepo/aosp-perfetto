@@ -162,6 +162,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81af5b1d_ab83b117",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-21T15:38:52Z",
+      "side": 1,
+      "message": "\u003e I\u0027m not sure how you\u0027re planning on using these functions in the future\n\nThe plan is to use them to pin app OR sf missed frames from a plugin (this as part of the effort to automatically highlight what regressed in perfetto traces after opening a trace from a bug)\n\nIdeally, it would be nice to have this information in android_frame_stats directly (see b/324245198#comment3).\n\n@lalitm@google.com , would you be fine if we added wheter the jank is app or sf to https://perfetto.dev/docs/analysis/stdlib-docs#obj/android/android_frame_stats ?",
+      "parentUuid": "dfa111b0_c23fcad4",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "2a62f2848b9c3d70948b43091278255a4dc93c70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31b87ea2_53d67aa2",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
         "patchSetId": 6
