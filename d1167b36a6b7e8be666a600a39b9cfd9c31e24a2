@@ -22,6 +22,46 @@
       },
       "revId": "d1167b36a6b7e8be666a600a39b9cfd9c31e24a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0526f7d3_6e4bf4b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-21T16:22:19Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "d1167b36a6b7e8be666a600a39b9cfd9c31e24a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8fab911_37636597",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 22
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-21T16:22:19Z",
+      "side": 1,
+      "message": "Nit: this could be of type `\u0027static\u0027|\u0027debug\u0027`",
+      "range": {
+        "startLine": 55,
+        "startChar": 10,
+        "endLine": 55,
+        "endChar": 16
+      },
+      "revId": "d1167b36a6b7e8be666a600a39b9cfd9c31e24a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
