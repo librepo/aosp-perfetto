@@ -29,6 +29,7 @@ if (enable_perfetto_grpc) {
       "../../protos/perfetto/bigtrace:worker_grpc",
       "../../protos/perfetto/bigtrace:worker_lite",
       "../base",
+      "../base/threading",
     ]
   }
 
