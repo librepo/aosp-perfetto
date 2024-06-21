@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cff190d_0c07c8cf",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-21T14:51:59Z",
+      "side": 1,
+      "message": "nit: is all this specing expected?",
+      "revId": "2a62f2848b9c3d70948b43091278255a4dc93c70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31b87ea2_53d67aa2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-21T14:51:59Z",
+      "side": 1,
+      "message": "type",
+      "range": {
+        "startLine": 23,
+        "startChar": 22,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "2a62f2848b9c3d70948b43091278255a4dc93c70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "846932b2_5dbd2a0f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-21T14:51:59Z",
+      "side": 1,
+      "message": "nit: type",
+      "range": {
+        "startLine": 37,
+        "startChar": 22,
+        "endLine": 37,
+        "endChar": 26
+      },
+      "revId": "2a62f2848b9c3d70948b43091278255a4dc93c70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
