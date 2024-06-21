@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7c58707_12ae925b",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-21T15:54:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83780057_1cc74bf1",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 85
+      },
+      "revId": "b9100466627d53f47c1203889b336f6dd0d81682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dd34b67_376b5474",
@@ -55,6 +79,30 @@
       "writtenOn": "2024-06-21T10:03:20Z",
       "side": 1,
       "message": "Is this a parameter?",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 12
+      },
+      "revId": "b9100466627d53f47c1203889b336f6dd0d81682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c960a17f_94024079",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-21T15:54:48Z",
+      "side": 1,
+      "message": "I confused the documentation here and treated the interface like a function. removed in the next patch set.",
+      "parentUuid": "9dd34b67_376b5474",
       "range": {
         "startLine": 25,
         "startChar": 7,
@@ -88,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "129be708_e74e5a52",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-21T15:54:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e527fef_8cbb1142",
+      "range": {
+        "startLine": 72,
+        "startChar": 17,
+        "endLine": 72,
+        "endChar": 32
+      },
+      "revId": "b9100466627d53f47c1203889b336f6dd0d81682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e74d8450_678bcbff",
@@ -101,6 +173,30 @@
       "writtenOn": "2024-06-21T10:03:20Z",
       "side": 1,
       "message": "instead of duplicating this, can we just pin all CUJs using the code from the jank cuj plugin?",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 27
+      },
+      "revId": "b9100466627d53f47c1203889b336f6dd0d81682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "117dc2cd_404c8aac",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-21T15:54:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e74d8450_678bcbff",
       "range": {
         "startLine": 67,
         "startChar": 8,
@@ -134,6 +230,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dad00d8_85f6dd08",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-21T15:54:48Z",
+      "side": 1,
+      "message": "Not handling anything explicitly here. Replaced this with importing the Android jank cuj plugin code.",
+      "parentUuid": "1521d05e_096dffd7",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 101
+      },
+      "revId": "b9100466627d53f47c1203889b336f6dd0d81682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ede82c4_07a7655c",
@@ -147,6 +267,30 @@
       "writtenOn": "2024-06-21T10:03:20Z",
       "side": 1,
       "message": "is this actually needed? the next construct would fail anyway even without this, right?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 39
+      },
+      "revId": "b9100466627d53f47c1203889b336f6dd0d81682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5394c72_623332a0",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped_unittest.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-21T15:54:48Z",
+      "side": 1,
+      "message": "Just kept it for completeness. Works the same without it. Removed in the latest patch set.",
+      "parentUuid": "5ede82c4_07a7655c",
       "range": {
         "startLine": 58,
         "startChar": 0,
