@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e27e6be6_f970667c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-21T14:51:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e8200590_a59c0cd8",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "33ffec5609d1b1ad099ab9ab2366800410f90f21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85bee3ae_50fad3b9",
