@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fa6c1ef_0ac31948",
+        "filename": "ui/src/common/state_serialization.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-21T18:11:51Z",
+      "side": 1,
+      "message": "Ahh of course, forgot about that bit in the trace controller.",
+      "parentUuid": "20f630f2_96bf3cd3",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 4
+      },
+      "revId": "15fbee851ee4bd03cb54f4cb0ebbeed404d1753b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e4f949b_abe3060f",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "SO the case I was thinking is the following:\n- today the logic for deserializing pinned tracks is very fragile, as I need to ensure that the track exists before deserializing\n- tracks are created by plugins\n- some plugins might do queries to decide to add a track (e.g. count the number of CPUs)\n\nhence this sleep.\nOr are you suggesting that plugins shoudl do their queries before returning their await, so this should be fine (effectively seems to work even without)",
       "parentUuid": "8e4f949b_abe3060f",
+      "range": {
+        "startLine": 595,
+        "startChar": 4,
+        "endLine": 609,
+        "endChar": 5
+      },
+      "revId": "15fbee851ee4bd03cb54f4cb0ebbeed404d1753b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00e58b71_dbbd99c0",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-21T18:11:51Z",
+      "side": 1,
+      "message": "\u003e Or are you suggesting that plugins shoudl do their queries before returning their await, so this should be fine (effectively seems to work even without)\n\nI\u0027d go so far as to call this a requirement on the plugins, though we should probably document this somewhere.",
+      "parentUuid": "0b823216_3deefc49",
       "range": {
         "startLine": 595,
         "startChar": 4,
