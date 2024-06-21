@@ -141,6 +141,30 @@
       },
       "revId": "15fbee851ee4bd03cb54f4cb0ebbeed404d1753b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4db6093_da43a50e",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-21T18:20:49Z",
+      "side": 1,
+      "message": "agreed. removed setTimeout from the final CL (aosp/3140740)\nI\u0027m abandoning this prototype CL as I ended up splitting it",
+      "parentUuid": "00e58b71_dbbd99c0",
+      "range": {
+        "startLine": 595,
+        "startChar": 4,
+        "endLine": 609,
+        "endChar": 5
+      },
+      "revId": "15fbee851ee4bd03cb54f4cb0ebbeed404d1753b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
