@@ -13,12 +13,25 @@
 // limitations under the License.
 
 import {PluginContextTrace} from '../../../public';
+import {globals} from '../../../frontend/globals';
 
 // TODO: b/337774166 - Add MetricData interfaces for perfetto_ft_ handler
 export interface FullTraceMetricData {}
 
-// TODO: b/337774166 - Add MetricData interfaces for perfetto_cuj_ handler
-export interface CujScopedMetricData {}
+/**
+ * perfetto_cuj_$PROCESSNAME-$INTERACTIONNAME-counter_metrics-missed_$JANKTYPE_frames
+ * Eg.- perfetto_cuj_launcher-RECENTS_SCROLLING-counter_metrics-missed_sf_frames-mean
+ */
+export interface CujScopedMetricData {
+  /** @param {string} process - holds the process name eg. launcher changed to 'com.google.android.apps.nexuslauncher' */
+  process: string;
+
+  /** @param {string} cujName - holds the interaction name eg. RECENTS_SCROLLING */
+  cujName: string;
+
+  /** @param {string} jankType - holds the jank type eg. app or sf missed frame */
+  jankType: string;
+}
 
 // TODO: b/337774166 - Add MetricData interfaces for perfetto_android_blocking_call_ handler
 export interface BlockingCallMetricData {}
@@ -44,4 +57,43 @@ export interface MetricHandler {
    *                                   if match returns true
    */
   addDebugTrack(metricData: MetricData, ctx: PluginContextTrace): void;
+}
+
+// For systemui and launcher, the process name in the regression bug metric may need to be expanded
+export function expandProcessName(metricProcessName: string): string {
+  if (metricProcessName.includes('systemui')) {
+    return 'com.android.systemui';
+  } else if (metricProcessName.includes('launcher')) {
+    return 'com.google.android.apps.nexuslauncher';
+  } else {
+    return metricProcessName;
+  }
+}
+
+export function pinTracksWhenAvailable(
+  tracksToCheck: string[],
+  degubTrackGroupName: string,
+  ctx: PluginContextTrace,
+) {
+  const intervalId = setInterval(() => {
+    const availableTracks = Object.values(globals.state.tracks);
+    const missingTracks = tracksToCheck.filter(
+      (uri) => !availableTracks.some((track) => track.uri === uri),
+    );
+
+    if (missingTracks.length === 0) {
+      clearInterval(intervalId);
+      console.log('All tracks found:', tracksToCheck);
+      ctx.timeline.pinTracksByPredicate((tags) => {
+        return !!tags.groupName?.startsWith(degubTrackGroupName);
+      });
+    } else {
+      console.log('Missing tracks:', missingTracks);
+    }
+  }, 100); // Polling interval in milliseconds
+}
+
+export interface matchTesterData {
+  inputMetric: string;
+  expectedOutput: MetricData;
 }
