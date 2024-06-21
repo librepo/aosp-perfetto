@@ -56,19 +56,24 @@ void ArgsTracker::Flush() {
   if (args_.empty())
     return;
 
+  // We want to group the related entries with the same key together,
+  // while keeping the order of the keys. We achieve this by mapping each
+  // key to its first entry index.
+  base::FlatHashMap<StringId, size_t> first_key_entry;
+  for (const auto& arg : args_) {
+    first_key_entry.Insert(arg.key, first_key_entry.size());
+  }
+
   // We sort here because a single packet may add multiple args with different
   // rowids.
-  auto comparator = [](const Arg& f, const Arg& s) {
+  auto comparator = [&first_key_entry](const Arg& f, const Arg& s) {
     // We only care that all args for a specific arg set appear in a contiguous
     // block and that args within one arg set are sorted by key, but not about
     // the relative order of one block to another. The simplest way to achieve
     // that is to sort by table column pointer & row, which identify the arg
     // set, and then by key.
-    if (f.column == s.column && f.row == s.row)
-      return f.key < s.key;
-    if (f.column == s.column)
-      return f.row < s.row;
-    return f.column < s.column;
+    return std::tie(f.column, f.row, *first_key_entry.Find(f.key)) <
+           std::tie(s.column, s.row, *first_key_entry.Find(s.key));
   };
   std::stable_sort(args_.begin(), args_.end(), comparator);
 

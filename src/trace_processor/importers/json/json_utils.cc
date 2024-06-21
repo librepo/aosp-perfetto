@@ -205,6 +205,8 @@ bool AddJsonValueToArgs(const Json::Value& value,
   auto flat_key_id = storage->InternString(flat_key);
   auto key_id = storage->InternString(key);
 
+  fprintf(stderr, "### Add value %s(%d)\n", key.data(), key_id.raw_id());
+
   switch (value.type()) {
     case Json::ValueType::nullValue:
       break;
