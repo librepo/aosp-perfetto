@@ -388,10 +388,10 @@ TracingServiceImpl::ConnectConsumer(Consumer* consumer, uid_t uid) {
 }
 
 void TracingServiceImpl::DisconnectConsumer(TracingSessionID tsid) {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-
-  if (tsid)
-    FreeBuffers(tsid);  // Will also DisableTracing().
+  task_runnerw_.PostTask([this, tsid] {
+    if (tsid)
+      FreeBuffers(tsid);  // Will also DisableTracing().
+  });
 }
 
 std::unique_ptr<TracingService::RelayEndpoint>
@@ -417,11 +417,13 @@ void TracingServiceImpl::EnableTracing(const TraceConfig& cfg,
                                        TracingSessionID tsid,
                                        uid_t uid,
                                        uint32_t observable_events_mask) {
-  auto res =
-      EnableTracingInternal(cfg, uuid, tsid, uid, observable_events_mask);
-  if (!res.ok()) {
-    consumer_worker_->ErrorEnablingTracing(tsid, res.message());
-  }
+  task_runnerw_.PostTask([this, cfg, uuid, tsid, uid, observable_events_mask] {
+    auto res =
+        EnableTracingInternal(cfg, uuid, tsid, uid, observable_events_mask);
+    if (!res.ok()) {
+      consumer_worker_->ErrorEnablingTracing(tsid, res.message());
+    }
+  });
 }
 
 base::Status TracingServiceImpl::EnableTracingInternal(
@@ -752,6 +754,14 @@ base::Status TracingServiceImpl::EnableTracingInternal(
 
 void TracingServiceImpl::ChangeTraceConfig(TracingSessionID tsid,
                                            const TraceConfig& updated_cfg) {
+  task_runnerw_.PostTask([this, tsid, updated_cfg] {
+    ChangeTraceConfigInternal(tsid, updated_cfg);
+  });
+}
+
+void TracingServiceImpl::ChangeTraceConfigInternal(
+    TracingSessionID tsid,
+    const TraceConfig& updated_cfg) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   TracingSession* tracing_session = GetTracingSession(tsid);
   PERFETTO_DCHECK(tracing_session);
@@ -866,7 +876,7 @@ void TracingServiceImpl::ChangeTraceConfig(TracingSessionID tsid,
 }
 
 void TracingServiceImpl::StartTracing(TracingSessionID tsid) {
-  StartTracingInternal(tsid);
+  task_runnerw_.PostTask([this, tsid] { StartTracingInternal(tsid); });
 }
 
 base::Status TracingServiceImpl::StartTracingInternal(TracingSessionID tsid) {
@@ -1009,7 +1019,7 @@ void TracingServiceImpl::StartDataSourceInstance(
 }
 
 void TracingServiceImpl::DisableTracing(TracingSessionID tsid) {
-  DisableTracingInternal(tsid);
+  task_runnerw_.PostTask([this, tsid] { DisableTracingInternal(tsid); });
 }
 
 // DisableTracing just stops the data sources but doesn't free up any buffer.
@@ -1406,25 +1416,28 @@ void TracingServiceImpl::DisableTracingNotifyConsumerAndFlushFile(
 }
 
 void TracingServiceImpl::FinalWriteDone(TracingSessionID tsid) {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  TracingSession* tracing_session = GetTracingSession(tsid);
-  if (!tracing_session) {
-    return;
-  }
-  if (!tracing_session->notified_tracing_disabled) {
-    consumer_worker_->NotifyOnTracingDisabled(tracing_session->id, "");
-    tracing_session->notified_tracing_disabled = true;
-  }
-  if (tracing_session->should_free_when_write_finished) {
-    FreeBuffersFinalWriteHasFinished(tracing_session);
-  }
+  task_runnerw_.PostTask([this, tsid] {
+    TracingSession* tracing_session = GetTracingSession(tsid);
+    if (!tracing_session) {
+      return;
+    }
+    if (!tracing_session->notified_tracing_disabled) {
+      consumer_worker_->NotifyOnTracingDisabled(tracing_session->id, "");
+      tracing_session->notified_tracing_disabled = true;
+    }
+    if (tracing_session->should_free_when_write_finished) {
+      FreeBuffersFinalWriteHasFinished(tracing_session);
+    }
+  });
 }
 
 void TracingServiceImpl::Flush(TracingSessionID tsid,
                                uint32_t timeout_ms,
                                ConsumerEndpoint::FlushCallback callback,
                                FlushFlags flush_flags) {
-  FlushInternal(tsid, timeout_ms, callback, flush_flags);
+  task_runnerw_.PostTask([this, tsid, timeout_ms, callback, flush_flags] {
+    FlushInternal(tsid, timeout_ms, callback, flush_flags);
+  });
 }
 
 void TracingServiceImpl::FlushInternal(TracingSessionID tsid,
@@ -1781,38 +1794,39 @@ void TracingServiceImpl::PeriodicClearIncrementalStateTask(
 }
 
 void TracingServiceImpl::ReadBuffersIntoConsumer(TracingSessionID tsid) {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  TracingSession* tracing_session = GetTracingSession(tsid);
-  if (!tracing_session) {
-    PERFETTO_DLOG(
-        "Cannot ReadBuffersIntoConsumer(): no tracing session is active");
-    consumer_worker_->OnReadBuffersIntoConsumer(tsid, false, {}, false);
-    return;
-  }
+  task_runnerw_.PostTask([this, tsid] {
+    TracingSession* tracing_session = GetTracingSession(tsid);
+    if (!tracing_session) {
+      PERFETTO_DLOG(
+          "Cannot ReadBuffersIntoConsumer(): no tracing session is active");
+      consumer_worker_->OnReadBuffersIntoConsumer(tsid, false, {}, false);
+      return;
+    }
 
-  if (IsWaitingForTrigger(tracing_session)) {
-    consumer_worker_->OnReadBuffersIntoConsumer(tsid, false, {}, false);
-    return;
-  }
+    if (IsWaitingForTrigger(tracing_session)) {
+      consumer_worker_->OnReadBuffersIntoConsumer(tsid, false, {}, false);
+      return;
+    }
 
-  // This is a rough threshold to determine how much to read from the buffer in
-  // each task. This is to avoid executing a single huge sending task for too
-  // long and risk to hit the watchdog. This is *not* an upper bound: we just
-  // stop accumulating new packets and PostTask *after* we cross this threshold.
-  // This constant essentially balances the PostTask and IPC overhead vs the
-  // responsiveness of the service. An extremely small value will cause one IPC
-  // and one PostTask for each slice but will keep the service extremely
-  // responsive. An extremely large value will batch the send for the full
-  // buffer in one large task, will hit the blocking send() once the socket
-  // buffers are full and hang the service for a bit (until the consumer
-  // catches up).
-  static constexpr size_t kApproxBytesPerTask = 32768;
-  bool has_more;
-  std::vector<TracePacket> packets =
-      ReadBuffers(tracing_session, kApproxBytesPerTask, &has_more);
+    // This is a rough threshold to determine how much to read from the buffer
+    // in each task. This is to avoid executing a single huge sending task for
+    // too long and risk to hit the watchdog. This is *not* an upper bound: we
+    // just stop accumulating new packets and PostTask *after* we cross this
+    // threshold. This constant essentially balances the PostTask and IPC
+    // overhead vs the responsiveness of the service. An extremely small value
+    // will cause one IPC and one PostTask for each slice but will keep the
+    // service extremely responsive. An extremely large value will batch the
+    // send for the full buffer in one large task, will hit the blocking send()
+    // once the socket buffers are full and hang the service for a bit (until
+    // the consumer catches up).
+    static constexpr size_t kApproxBytesPerTask = 32768;
+    bool has_more;
+    std::vector<TracePacket> packets =
+        ReadBuffers(tracing_session, kApproxBytesPerTask, &has_more);
 
-  consumer_worker_->OnReadBuffersIntoConsumer(tsid, true, std::move(packets),
-                                              has_more);
+    consumer_worker_->OnReadBuffersIntoConsumer(tsid, true, std::move(packets),
+                                                has_more);
+  });
 }
 
 bool TracingServiceImpl::IsWaitingForTrigger(TracingSession* tracing_session) {
@@ -1852,20 +1866,22 @@ bool TracingServiceImpl::IsWaitingForTrigger(TracingSession* tracing_session) {
 
 void TracingServiceImpl::StartReadBuffers(TracingSessionID tsid,
                                           size_t threshold) {
-  TracingSession* tracing_session = GetTracingSession(tsid);
-  if (!tracing_session) {
-    // This will be hit systematically from the PostDelayedTask. Avoid logging,
-    // it would be just spam.
-    consumer_worker_->DoneReadBuffer(tsid, false, {}, false);
-    return;
-  }
+  task_runnerw_.PostTask([this, tsid, threshold] {
+    TracingSession* tracing_session = GetTracingSession(tsid);
+    if (!tracing_session) {
+      // This will be hit systematically from the PostDelayedTask. Avoid
+      // logging, it would be just spam.
+      consumer_worker_->DoneReadBuffer(tsid, false, {}, false);
+      return;
+    }
 
-  bool has_more = true;
+    bool has_more = true;
 
-  std::vector<TracePacket> packets =
-      ReadBuffers(tracing_session, threshold, &has_more);
+    std::vector<TracePacket> packets =
+        ReadBuffers(tracing_session, threshold, &has_more);
 
-  consumer_worker_->DoneReadBuffer(tsid, true, std::move(packets), has_more);
+    consumer_worker_->DoneReadBuffer(tsid, true, std::move(packets), has_more);
+  });
 }
 
 std::vector<TracePacket> TracingServiceImpl::ReadBuffers(
@@ -2042,13 +2058,15 @@ std::vector<TracePacket> TracingServiceImpl::ReadBuffers(
 }
 
 void TracingServiceImpl::FileFull(TracingSessionID tsid) {
-  TracingSession* tracing_session = GetTracingSession(tsid);
-  if (!tracing_session) {
-    return;
-  }
-  if (tracing_session->state == TracingSession::STARTED) {
-    DisableTracingInternal(tsid);
-  }
+  task_runnerw_.PostTask([this, tsid] {
+    TracingSession* tracing_session = GetTracingSession(tsid);
+    if (!tracing_session) {
+      return;
+    }
+    if (tracing_session->state == TracingSession::STARTED) {
+      DisableTracingInternal(tsid);
+    }
+  });
 }
 
 void TracingServiceImpl::MaybeFilterPackets(TracingSession* tracing_session,
@@ -2123,7 +2141,7 @@ void TracingServiceImpl::MaybeCompressPackets(
 }
 
 void TracingServiceImpl::FreeBuffers(TracingSessionID tsid) {
-  FreeBuffersInternal(tsid);
+  task_runnerw_.PostTask([this, tsid] { FreeBuffersInternal(tsid); });
 }
 
 void TracingServiceImpl::FreeBuffersInternal(TracingSessionID tsid) {
@@ -2188,44 +2206,50 @@ void TracingServiceImpl::FreeBuffersFinalWriteHasFinished(
 }
 
 void TracingServiceImpl::AttachTracingSession(TracingSessionID tsid) {
-  TracingSession* session = GetTracingSession(tsid);
-  if (!session) {
-    consumer_worker_->OnAttach(tsid, false, {});
-  } else {
-    consumer_worker_->OnAttach(tsid, true, session->config);
-  }
+  task_runnerw_.PostTask([this, tsid] {
+    TracingSession* session = GetTracingSession(tsid);
+    if (!session) {
+      consumer_worker_->OnAttach(tsid, false, {});
+    } else {
+      consumer_worker_->OnAttach(tsid, true, session->config);
+    }
+  });
 }
 
 void TracingServiceImpl::SetObservableEventsMask(TracingSessionID tsid,
                                                  uint32_t events_mask) {
-  TracingSession* session = GetTracingSession(tsid);
-  if (session) {
-    session->observable_events_mask = events_mask;
-  }
+  task_runnerw_.PostTask([this, tsid, events_mask] {
+    TracingSession* session = GetTracingSession(tsid);
+    if (session) {
+      session->observable_events_mask = events_mask;
+    }
+  });
 }
 
 void TracingServiceImpl::ObserveEvents(TracingSessionID tsid) {
-  TracingSession* session = GetTracingSession(tsid);
-  if (!session) {
-    return;
-  }
-
-  if (session->observable_events_mask &
-      ObservableEvents::TYPE_DATA_SOURCES_INSTANCES) {
-    // Issue initial states.
-    for (const auto& kv : session->data_source_instances) {
-      ProducerEndpointImpl* producer = GetProducer(kv.first);
-      PERFETTO_DCHECK(producer);
-      OnDataSourceInstanceStateChange(session, *producer, kv.second);
+  task_runnerw_.PostTask([this, tsid] {
+    TracingSession* session = GetTracingSession(tsid);
+    if (!session) {
+      return;
     }
-  }
 
-  // If the ObserveEvents() call happens after data sources have acked already
-  // notify immediately.
-  if (session->observable_events_mask &
-      ObservableEvents::TYPE_ALL_DATA_SOURCES_STARTED) {
-    MaybeNotifyAllDataSourcesStarted(session);
-  }
+    if (session->observable_events_mask &
+        ObservableEvents::TYPE_DATA_SOURCES_INSTANCES) {
+      // Issue initial states.
+      for (const auto& kv : session->data_source_instances) {
+        ProducerEndpointImpl* producer = GetProducer(kv.first);
+        PERFETTO_DCHECK(producer);
+        OnDataSourceInstanceStateChange(session, *producer, kv.second);
+      }
+    }
+
+    // If the ObserveEvents() call happens after data sources have acked already
+    // notify immediately.
+    if (session->observable_events_mask &
+        ObservableEvents::TYPE_ALL_DATA_SOURCES_STARTED) {
+      MaybeNotifyAllDataSourcesStarted(session);
+    }
+  });
 }
 
 void TracingServiceImpl::RegisterDataSource(ProducerID producer_id,
@@ -3257,6 +3281,18 @@ void TracingServiceImpl::FlushAndCloneSession(uid_t uid,
                                               TracingSessionID dst_tsid,
                                               bool skip_trace_filter,
                                               bool for_bugreport) {
+  task_runnerw_.PostTask(
+      [this, uid, src_tsid, dst_tsid, skip_trace_filter, for_bugreport] {
+        FlushAndCloneSessionInternal(uid, src_tsid, dst_tsid, skip_trace_filter,
+                                     for_bugreport);
+      });
+}
+
+void TracingServiceImpl::FlushAndCloneSessionInternal(uid_t uid,
+                                                      TracingSessionID src_tsid,
+                                                      TracingSessionID dst_tsid,
+                                                      bool skip_trace_filter,
+                                                      bool for_bugreport) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   auto clone_target = FlushFlags::CloneTarget::kUnknown;
 
@@ -3669,6 +3705,13 @@ ObservableEvents* TracingServiceImpl::AddObservableEvents(
 }
 
 void TracingServiceImpl::QueryServiceState(
+    ConsumerEndpoint::QueryServiceStateArgs args,
+    ConsumerEndpoint::QueryServiceStateCallback callback) {
+  task_runnerw_.PostTask(
+      [this, args, callback] { QueryServiceStateInternal(args, callback); });
+}
+
+void TracingServiceImpl::QueryServiceStateInternal(
     ConsumerEndpoint::QueryServiceStateArgs args,
     ConsumerEndpoint::QueryServiceStateCallback callback) {
   PERFETTO_DCHECK_THREAD(thread_checker_);

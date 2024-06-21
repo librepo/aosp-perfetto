@@ -704,6 +704,18 @@ class TracingServiceImpl : public TracingService {
 
   void FreeBuffersInternal(TracingSessionID);
 
+  void ChangeTraceConfigInternal(TracingSessionID, const TraceConfig&);
+
+  void FlushAndCloneSessionInternal(uid_t uid,
+                                    TracingSessionID src_tsid,
+                                    TracingSessionID dst_tsid,
+                                    bool skip_filter,
+                                    bool for_bugreport);
+
+  void QueryServiceStateInternal(
+      ConsumerEndpoint::QueryServiceStateArgs args,
+      ConsumerEndpoint::QueryServiceStateCallback callback);
+
   void FlushAndDisableTracing(TracingSessionID);
 
   void StartDataSourceInstance(ProducerEndpointImpl*,
