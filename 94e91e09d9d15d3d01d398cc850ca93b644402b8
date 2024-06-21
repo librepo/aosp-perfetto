@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c3edfd2_72a0dead",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-21T15:41:24Z",
+      "side": 1,
+      "message": "It seems registerTrack works on TraceLoad and not afterwards. But when calling the plugin throught the registered commands we can use the addDebugSliceTrack without any issues so I have added two modes in the addDebugTrack functions for that.",
+      "revId": "94e91e09d9d15d3d01d398cc850ca93b644402b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
