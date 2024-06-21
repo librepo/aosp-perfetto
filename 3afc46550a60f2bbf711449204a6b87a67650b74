@@ -245,6 +245,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3754200f_e064420b",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-21T18:14:42Z",
+      "side": 1,
+      "message": "Not as fast as using SPAN_JOIN(). Discussed offline.",
+      "parentUuid": "861066ef_0777b086",
+      "range": {
+        "startLine": 28,
+        "startChar": 21,
+        "endLine": 28,
+        "endChar": 38
+      },
+      "revId": "3afc46550a60f2bbf711449204a6b87a67650b74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "382b60e5_50f3ee18",
         "filename": "test/trace_processor/diff_tests/metrics/android/tests.py",
         "patchSetId": 3
