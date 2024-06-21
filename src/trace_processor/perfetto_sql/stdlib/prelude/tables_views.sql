@@ -12,6 +12,7 @@
 -- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
+
 -- Contains information of CPUs seen during the trace.
 CREATE PERFETTO VIEW cpu (
   -- Unique identifier for this CPU. Identical to |ucpu|, prefer using |ucpu|
@@ -45,7 +46,7 @@ WHERE
   cpu IS NOT NULL;
 
 -- Contains information of available frequencies of CPUs.
-CREATE PERFETTO VIEW cpu_frequencies (
+CREATE PERFETTO VIEW cpu_available_frequencies (
   -- Unique identifier for this cpu frequency.
   id UINT,
   -- The CPU for this frequency, meaningful only in single machine traces.
