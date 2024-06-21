@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad566f35_f90a945d",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-21T09:55:43Z",
+      "side": 1,
+      "message": "are you sure this and the rest of the file is \u003c 80 char?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 92
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b2aea3b3_974a2200",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "// TODO: b/337774166 - Add MetricData interfaces for\n// perfetto_android_blocking_call_ handler\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff965c4e3953d236c1224ca714f8fc24882a3513",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68737e0b_518c3740",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-21T09:55:43Z",
+      "side": 1,
+      "message": "IIRC the hash part should be cleaned out soon after the trace loads. Probably it\u0027s better to ask for the metric name from the user once this command is triggered manually?",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 45,
+        "endChar": 7
+      },
+      "revId": "ff965c4e3953d236c1224ca714f8fc24882a3513",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
