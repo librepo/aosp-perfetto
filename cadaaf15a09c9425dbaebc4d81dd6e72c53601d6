@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a09f6851_a30b4432",
+        "filename": "src/trace_processor/importers/common/args_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-21T15:37:02Z",
+      "side": 1,
+      "message": "This is a massive hot path in trace processor. I was already wanting to redo a bunch of this code for performance reasons: adding a random hashmap in the middle of things is just going to slow things down *massively*.\n\nYou can measure this easily by opening a field trace with Winscope data (or some chrome trace with a lot of debug annotations) and you\u0027ll see this causes a significant regression.",
+      "range": {
+        "startLine": 57,
+        "startChar": 11,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "cadaaf15a09c9425dbaebc4d81dd6e72c53601d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1945cf7_af35cec5",
+        "filename": "src/trace_processor/importers/json/json_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-21T15:37:02Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 73
+      },
+      "revId": "cadaaf15a09c9425dbaebc4d81dd6e72c53601d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
