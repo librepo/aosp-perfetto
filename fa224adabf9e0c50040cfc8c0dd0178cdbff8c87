@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0245f878_643b2e66",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/graph_scan.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-21T17:57:27Z",
+      "side": 1,
+      "message": "They\u0027re not really roots: in the context of a tree, these can be the leaves. They are really the starting point of iteration.",
+      "parentUuid": "2f7b6fff_6e728138",
+      "range": {
+        "startLine": 81,
+        "startChar": 36,
+        "endLine": 81,
+        "endChar": 42
+      },
+      "revId": "fa224adabf9e0c50040cfc8c0dd0178cdbff8c87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "210e1cbc_ac09cb73",
         "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/graph_scan.cc",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2024-06-21T12:22:15Z",
       "side": 1,
       "message": "Can you explain the algorithm in the code?",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 42
+      },
+      "revId": "fa224adabf9e0c50040cfc8c0dd0178cdbff8c87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24b1f348_5e576dd4",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/graph_scan.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-21T17:57:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "210e1cbc_ac09cb73",
       "range": {
         "startLine": 89,
         "startChar": 0,
