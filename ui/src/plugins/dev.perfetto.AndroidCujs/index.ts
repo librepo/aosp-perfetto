@@ -21,7 +21,7 @@ const JANK_CUJ_QUERY_PRECONDITIONS = `
   INCLUDE PERFETTO MODULE android.critical_blocking_calls;
 `;
 
-const JANK_CUJ_QUERY = `
+export const JANK_CUJ_QUERY = `
     SELECT
       CASE
         WHEN
@@ -81,7 +81,7 @@ const JANK_CUJ_QUERY = `
       AND cuj.dur > 0
 `;
 
-const JANK_COLUMNS = [
+export const JANK_COLUMNS = [
   'name',
   'total_frames',
   'missed_app_frames',
