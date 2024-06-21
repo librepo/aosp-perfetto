@@ -216,6 +216,30 @@
       },
       "revId": "b63441a2b4f4c99f677c3679fd40ef3b1883f4cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8496407c_52054f62",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-21T06:53:13Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ll proceed with the other CLs with this in mind.",
+      "parentUuid": "46de1309_71a3062e",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 13
+      },
+      "revId": "b63441a2b4f4c99f677c3679fd40ef3b1883f4cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
