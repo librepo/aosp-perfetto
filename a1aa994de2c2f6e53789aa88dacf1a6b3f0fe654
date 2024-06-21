@@ -40,6 +40,30 @@
       ],
       "revId": "a1aa994de2c2f6e53789aa88dacf1a6b3f0fe654",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e83165b0_ff808900",
+        "filename": "python/generators/sql_processing/utils.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-21T12:14:35Z",
+      "side": 1,
+      "message": "Sorry we need to deal with this when it becomes a problem. Otherwise the names will become unreasonably long.",
+      "parentUuid": "293dbedf_5773d541",
+      "range": {
+        "startLine": 116,
+        "startChar": 13,
+        "endLine": 116,
+        "endChar": 30
+      },
+      "revId": "a1aa994de2c2f6e53789aa88dacf1a6b3f0fe654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
