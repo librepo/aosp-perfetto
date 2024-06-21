@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c84ba7d6_29f6dc4d",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-21T16:02:42Z",
+      "side": 1,
+      "message": "if we reuse this in the other file, can we avoid increasing the run_metric count?",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 34
+      },
+      "revId": "93fa6c27f03df6e191ef47733664b24f7adc584b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd8e7453_0401a269",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-21T16:02:42Z",
+      "side": 1,
+      "message": "what about generating a method that also acceprts a filter for cuj name, and uses it to generate the sql query? in this way we can reuse it both here and in the other plugin\n\n(or even better, a method such as `pinAndroidJankCujs(nameFilter?: str)`",
+      "range": {
+        "startLine": 176,
+        "startChar": 25,
+        "endLine": 176,
+        "endChar": 39
+      },
+      "revId": "93fa6c27f03df6e191ef47733664b24f7adc584b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cd476dc_acdbd653",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-21T16:02:42Z",
+      "side": 1,
+      "message": "what about making this a proper type? (like `\u0027sf\u0027 | \u0027app\u0027 | \u0027other\u0027`)",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ed478fed_c67bc5b3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "  jankType: \u0027sf\u0027 | \u0027app\u0027 | \u0027other\u0027;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "93fa6c27f03df6e191ef47733664b24f7adc584b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
