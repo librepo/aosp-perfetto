@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f41391d1_ae5f42d4",
+        "filename": "src/trace_processor/importers/common/args_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-21T15:41:59Z",
+      "side": 1,
+      "message": "Could you send me a Winscope trace? On a Chrome example trace I\u0027ve seen 1.36s -\u003e 1.4s slowdown.\n\nIt\u0027s a bit unfortunate, but correctness is more important here than a small performance regression, IMO.",
+      "parentUuid": "a09f6851_a30b4432",
+      "range": {
+        "startLine": 57,
+        "startChar": 11,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "cadaaf15a09c9425dbaebc4d81dd6e72c53601d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1945cf7_af35cec5",
         "filename": "src/trace_processor/importers/json/json_utils.cc",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-21T15:37:02Z",
       "side": 1,
       "message": "?",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 73
+      },
+      "revId": "cadaaf15a09c9425dbaebc4d81dd6e72c53601d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9f5efcb_9a730a60",
+        "filename": "src/trace_processor/importers/json/json_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-21T15:41:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1945cf7_af35cec5",
       "range": {
         "startLine": 207,
         "startChar": 0,
