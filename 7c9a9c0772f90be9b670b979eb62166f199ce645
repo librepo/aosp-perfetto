@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcc76949_30fc6a5c",
+        "filename": "src/bigtrace/orchestrator_main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-21T09:34:12Z",
+      "side": 1,
+      "message": "nit (code style): all private fields should be suffixed with _",
+      "range": {
+        "startLine": 68,
+        "startChar": 9,
+        "endLine": 72,
+        "endChar": 0
+      },
+      "revId": "7c9a9c0772f90be9b670b979eb62166f199ce645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec240380_8fc78a74",
+        "filename": "src/bigtrace/orchestrator_main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-21T09:34:12Z",
+      "side": 1,
+      "message": "nit (code style): private methods should be placed above fields.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 75
+      },
+      "revId": "7c9a9c0772f90be9b670b979eb62166f199ce645",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
