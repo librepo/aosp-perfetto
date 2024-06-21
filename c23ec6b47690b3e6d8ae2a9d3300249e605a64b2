@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b95649f_58d649db",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-21T16:39:09Z",
+      "side": 1,
+      "message": "Do we really need to use an unordered set? Why not an std::vector or a base::Flat Set?",
+      "range": {
+        "startLine": 163,
+        "startChar": 27,
+        "endLine": 164,
+        "endChar": 39
+      },
+      "revId": "c23ec6b47690b3e6d8ae2a9d3300249e605a64b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95983c31_b288f5ed",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-21T16:39:09Z",
+      "side": 1,
+      "message": "Sorry I don\u0027t understand this design at all, not one bit. Why is this not just a very simple std::vector\u003cuint32_t\u003e of the columns in the index and a name? This seems very much an overcomplication of the situation.",
+      "range": {
+        "startLine": 256,
+        "startChar": 24,
+        "endLine": 259,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0cccdf5a_0cdcae77",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/db/table.h",
+              "range": {
+                "startLine": 159,
+                "startChar": 0,
+                "endLine": 160,
+                "endChar": 0
+              },
+              "replacement": "    return indexes_.CanUseIndex(col_idx, eq_cols, 0);\n"
+            },
+            {
+              "path": "src/trace_processor/db/table.h",
+              "range": {
+                "startLine": 166,
+                "startChar": 0,
+                "endLine": 167,
+                "endChar": 0
+              },
+              "replacement": "    return indexes_.GetIndexForColumn(col_idx, eq_cols, 0);\n"
+            },
+            {
+              "path": "src/trace_processor/db/table.h",
+              "range": {
+                "startLine": 184,
+                "startChar": 0,
+                "endLine": 185,
+                "endChar": 0
+              },
+              "replacement": "    return indexes_.InsertIndex(col_idxs, name);\n"
+            },
+            {
+              "path": "src/trace_processor/db/table.h",
+              "range": {
+                "startLine": 256,
+                "startChar": 0,
+                "endLine": 256,
+                "endChar": 0
+              },
+              "replacement": "  // This class is used to keep track of the indexes on the table.\n  //\n  // The indexes are stored in a tree structure. The root of the tree is the\n  // index on the first column. The children of the root are the indexes on the\n  // second column. The children of the second column are the indexes on the\n  // third column and so on.\n  //\n  // The indexes are stored in a tree structure because the indexes are used to\n  // filter the rows in the table. The rows are filtered in the order of the\n  // indexes. The indexes are used to filter the rows in the order of the tree\n  // structure.\n  //\n  // The indexes are stored in a tree structure because the indexes are used to\n  // filter the rows in the table. The rows are filtered in the order of the\n  // indexes. The indexes are used to filter the rows in the order of the tree\n  // structure.\n"
+            },
+            {
+              "path": "src/trace_processor/db/table.h",
+              "range": {
+                "startLine": 260,
+                "startChar": 0,
+                "endLine": 264,
+                "endChar": 0
+              },
+              "replacement": "    bool InsertIndex(const std::vector\u003cuint32_t\u003e\u0026 cols, std::string name) {\n      if (cols.size() \u003d\u003d 1) {\n"
+            },
+            {
+              "path": "src/trace_processor/db/table.h",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 273,
+                "endChar": 0
+              },
+              "replacement": "      return subindexes_[cols[0]].InsertIndex(cols, std::move(name));\n"
+            },
+            {
+              "path": "src/trace_processor/db/table.h",
+              "range": {
+                "startLine": 275,
+                "startChar": 0,
+                "endLine": 277,
+                "endChar": 0
+              },
+              "replacement": "    bool CanUseIndex(uint32_t col_idx, const std::unordered_set\u003cuint32_t\u003e\u0026 eq_cols,\n                     uint32_t offset) const {\n"
+            },
+            {
+              "path": "src/trace_processor/db/table.h",
+              "range": {
+                "startLine": 287,
+                "startChar": 0,
+                "endLine": 288,
+                "endChar": 0
+              },
+              "replacement": "          if (has_eq_col-\u003eCanUseIndex(col_idx, eq_cols, ++offset)) {\n"
+            },
+            {
+              "path": "src/trace_processor/db/table.h",
+              "range": {
+                "startLine": 296,
+                "startChar": 0,
+                "endLine": 299,
+                "endChar": 0
+              },
+              "replacement": "    std::optional\u003cstd::string\u003e GetIndexForColumn(uint32_t col_idx,\n                                                 const std::unordered_set\u003cuint32_t\u003e\u0026 eq_cols,\n                                                 uint32_t offset) const {\n"
+            },
+            {
+              "path": "src/trace_processor/db/table.h",
+              "range": {
+                "startLine": 304,
+                "startChar": 0,
+                "endLine": 305,
+                "endChar": 0
+              },
+              "replacement": "        return direct_idx-\u003eGetIndexForColumn(col_idx, eq_cols, ++offset);\n"
+            },
+            {
+              "path": "src/trace_processor/db/table.h",
+              "range": {
+                "startLine": 309,
+                "startChar": 0,
+                "endLine": 310,
+                "endChar": 0
+              },
+              "replacement": "          if (auto maybe_idx \u003d has_eq_col-\u003eGetIndexForColumn(col_idx, eq_cols, ++offset);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c23ec6b47690b3e6d8ae2a9d3300249e605a64b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "546a94f7_7c8acadc",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-21T16:39:09Z",
+      "side": 1,
+      "message": "This seems totally overkill. We just need std::vector\u003cIndex\u003e where Index is a struct:\n```\nstruct Index {\n  std::string name;\n  std::vector\u003cuint32_t\u003e columns;\n  std::vector\u003cuint32_t\u003e data;\n}\n```\n\nThat\u0027s it.",
+      "range": {
+        "startLine": 336,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 25
+      },
+      "revId": "c23ec6b47690b3e6d8ae2a9d3300249e605a64b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
