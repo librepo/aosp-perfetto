@@ -186,6 +186,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96c1b6e9_099341d8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-21T15:41:40Z",
+      "side": 1,
+      "message": "Absolutely, that would be fantastic! TBH it would be really great if you make whatever changes you want to the frames table: they were written best effort by @mayzner@google.com but we\u0027d be very happy to encode your institutional knowledge into these tables: that\u0027s really what they\u0027re meant for!",
+      "parentUuid": "81af5b1d_ab83b117",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "2a62f2848b9c3d70948b43091278255a4dc93c70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31b87ea2_53d67aa2",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
         "patchSetId": 6
