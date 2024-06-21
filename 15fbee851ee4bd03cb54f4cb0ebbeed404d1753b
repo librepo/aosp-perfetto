@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e677fe2_0ae6eef7",
+        "filename": "ui/src/common/state_serialization.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-21T17:11:17Z",
+      "side": 1,
+      "message": "Curious, how come this can\u0027t go into phase 1?",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 4
+      },
+      "revId": "15fbee851ee4bd03cb54f4cb0ebbeed404d1753b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e4f949b_abe3060f",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-21T17:11:17Z",
+      "side": 1,
+      "message": "I think we\u0027ll be fine without the delay.\n\nMost, if not all, plugins already await any promises within their onTraceLoad hook and add all their tracks before returning.\n\nThere\u0027s only so far we can go to protect plugin devs from themselves. Ultimately if a plugin doesn\u0027t abide by the rules and things get a bit racy there\u0027s no amount of delay that\u0027ll be sure to fix the problem as there\u0027s no upper bound on how long things can take.",
+      "range": {
+        "startLine": 595,
+        "startChar": 4,
+        "endLine": 609,
+        "endChar": 5
+      },
+      "revId": "15fbee851ee4bd03cb54f4cb0ebbeed404d1753b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
