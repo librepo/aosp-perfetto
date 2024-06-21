@@ -279,6 +279,8 @@ class Globals {
 
   traceContext = defaultTraceContext;
 
+  restoreAppStateAfterTraceLoad?: unknown;
+
   // TODO(hjd): Remove once we no longer need to update UUID on redraw.
   private _publishRedraw?: () => void = undefined;
 
