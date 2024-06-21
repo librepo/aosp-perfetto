@@ -210,6 +210,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2311cbdf_a8c61b14",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-21T15:46:32Z",
+      "side": 1,
+      "message": "Great! (still, we\u0027ll need this cl anyway to avoid duplicating the logic to define what\u0027s an app and a sf missed frame based on the jank type)",
+      "parentUuid": "96c1b6e9_099341d8",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "2a62f2848b9c3d70948b43091278255a4dc93c70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31b87ea2_53d67aa2",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/jank.sql",
         "patchSetId": 6
