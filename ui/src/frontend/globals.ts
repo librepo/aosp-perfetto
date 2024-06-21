@@ -279,6 +279,9 @@ class Globals {
 
   traceContext = defaultTraceContext;
 
+  // Used for permalink load by trace_controller.ts.
+  restoreAppStateAfterTraceLoad?: unknown;
+
   // TODO(hjd): Remove once we no longer need to update UUID on redraw.
   private _publishRedraw?: () => void = undefined;
 
