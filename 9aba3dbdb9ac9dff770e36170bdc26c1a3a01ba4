@@ -86,6 +86,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64276d0a_634a4f6c",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped_unittest.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-21T06:43:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "995b6463_72a58c59",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "9aba3dbdb9ac9dff770e36170bdc26c1a3a01ba4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "994923b2_bfcf29b6",
@@ -99,6 +123,30 @@
       "writtenOn": "2024-06-20T04:19:07Z",
       "side": 1,
       "message": "is this like test name? then can name it testMetricParser",
+      "range": {
+        "startLine": 42,
+        "startChar": 10,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "9aba3dbdb9ac9dff770e36170bdc26c1a3a01ba4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99cb66ae_d84010b8",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped_unittest.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-21T06:43:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "994923b2_bfcf29b6",
       "range": {
         "startLine": 42,
         "startChar": 10,
@@ -170,6 +218,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c997eab6_9271a442",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped_unittest.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-21T06:43:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efea7e52_fe5a912c",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 56
+      },
+      "revId": "9aba3dbdb9ac9dff770e36170bdc26c1a3a01ba4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ebf52eb_7a623a02",
@@ -207,6 +279,30 @@
           ]
         }
       ],
+      "revId": "9aba3dbdb9ac9dff770e36170bdc26c1a3a01ba4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2df81e4f_1369eb4c",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped_unittest.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-21T06:43:04Z",
+      "side": 1,
+      "message": "I am not sure about this. But this is using jest framework for the test and that stops at the first failure from what I could find. The reason why I put the if block there is that the typescript here does not allow the equal check without the object being confirmed to be defined.",
+      "parentUuid": "1ebf52eb_7a623a02",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 14
+      },
       "revId": "9aba3dbdb9ac9dff770e36170bdc26c1a3a01ba4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

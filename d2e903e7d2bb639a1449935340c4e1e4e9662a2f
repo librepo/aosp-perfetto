@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6662ebcb_c01dd465",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-21T06:43:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6645110e_48f857d1",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "d2e903e7d2bb639a1449935340c4e1e4e9662a2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdbfafa0_1ae60764",
@@ -216,6 +240,30 @@
       "side": 1,
       "message": "I mean: we don\u0027t need to run this query to call the `match` method. We need it only to pin the queries in the next step. Wouldn\u0027t it make sense to run it only if we have any match? (also just once is fine)",
       "parentUuid": "489d8689_1164d5ef",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 63
+      },
+      "revId": "d2e903e7d2bb639a1449935340c4e1e4e9662a2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df1bd6a6_ac573a7c",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-21T06:43:04Z",
+      "side": 1,
+      "message": "Got it. But there is actually an issue. The eslint typescript strict boolean checker is not allowing me to upload when i use a flag and then do it. This is because on the first match, the flag always turns true. I worked around this for now by added the same for loop once before to run the prequery and then break and then once below to actually handle it. Just check once in the pinCujScoped handler.",
+      "parentUuid": "8d6a0fc7_78a2ef0e",
       "range": {
         "startLine": 58,
         "startChar": 0,
