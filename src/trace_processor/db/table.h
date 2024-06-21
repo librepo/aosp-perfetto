@@ -21,10 +21,12 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <unordered_set>
 #include <utility>
 #include <vector>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/status_or.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/ref_counted.h"
@@ -38,8 +40,15 @@
 namespace perfetto::trace_processor {
 
 namespace {
-using OrderedIndexes = column::DataLayerChain::OrderedIndices;
+using OrderedIndices = column::DataLayerChain::OrderedIndices;
+
+OrderedIndices OrderedIndicesFromIndex(const std::vector<uint32_t>& index) {
+  OrderedIndices o;
+  o.data = index.data();
+  o.size = static_cast<uint32_t>(index.size());
+  return o;
 }
+}  // namespace
 
 // Represents a table of data with named, strongly typed columns.
 class Table {
@@ -145,29 +154,34 @@ class Table {
   }
 
   // Returns if there was an index created on column.
-  bool HasIndexOnCol(uint32_t col_idx) const {
-    PERFETTO_DCHECK(col_idx < indexes_.size());
-    return indexes_[col_idx].has_value();
+  bool CanUseIndex(uint32_t col_idx,
+                   const std::unordered_set<uint32_t>& eq_cols = {}) const {
+    return indexes_.CanUseIndex(col_idx, eq_cols);
   }
 
   // Returns OrderedIndices created based on index on the column.
-  const column::DataLayerChain::OrderedIndices GetIndexOnCol(
-      uint32_t col_idx) const {
-    PERFETTO_DCHECK(HasIndexOnCol(col_idx));
-    OrderedIndexes o;
-    o.data = indexes_[col_idx]->data();
-    o.size = static_cast<uint32_t>(indexes_[col_idx]->size());
-    return o;
+  const std::optional<std::string> GetIndexName(
+      uint32_t col_idx,
+      const std::unordered_set<uint32_t>& eq_cols) const {
+    return indexes_.GetIndexForColumn(col_idx, eq_cols);
+  }
+
+  const OrderedIndices GetIndex(const std::string& name) const {
+    auto idx_vec = indexes_map_.Find(name);
+    PERFETTO_CHECK(idx_vec);
+    return OrderedIndicesFromIndex(*idx_vec);
   }
 
   // Adds an index onto column. Returns false if there is already index on this
   // column.
-  bool SetIndex(uint32_t col_idx, std::vector<uint32_t> index) {
-    if (HasIndexOnCol(col_idx)) {
-      return false;
-    }
-    indexes_[col_idx] = std::move(index);
-    return true;
+  bool SetIndex(std::string name,
+                std::vector<uint32_t> col_idxs,
+                std::vector<uint32_t> index) {
+    PERFETTO_CHECK(!col_idxs.empty());
+    PERFETTO_CHECK(!index.empty());
+    indexes_map_[name] = std::move(index);
+
+    return indexes_.InsertIndex(col_idxs, 0, name);
   }
 
   // Sorts the table using the specified order by constraints.
@@ -239,6 +253,70 @@ class Table {
  private:
   friend class ColumnLegacy;
 
+  struct ColumnIndexes {
+    base::FlatHashMap<uint32_t, ColumnIndexes> subindexes_{};
+    std::optional<std::string> index_;
+
+    bool InsertIndex(const std::vector<uint32_t>& cols,
+                     uint32_t offset,
+                     std::string name) {
+      if (offset == cols.size() - 1) {
+        if (index_) {
+          return false;
+        }
+        index_ = std::move(name);
+        return true;
+      }
+
+      return subindexes_[cols[offset]].InsertIndex(cols, ++offset,
+                                                   std::move(name));
+    }
+
+    bool CanUseIndex(uint32_t col_idx,
+                     const std::unordered_set<uint32_t>& eq_cols) const {
+      if (index_) {
+        return true;
+      }
+
+      if (auto* direct_idx = subindexes_.Find(col_idx); direct_idx) {
+        return true;
+      }
+
+      for (const auto& eq_col : eq_cols) {
+        if (auto* has_eq_col = subindexes_.Find(eq_col); has_eq_col) {
+          if (has_eq_col->CanUseIndex(col_idx, eq_cols)) {
+            return true;
+          }
+        }
+      }
+
+      return false;
+    }
+
+    std::optional<std::string> GetIndexForColumn(
+        uint32_t col_idx,
+        const std::unordered_set<uint32_t>& eq_cols) const {
+      if (index_) {
+        return *index_;
+      }
+
+      if (auto* direct_idx = subindexes_.Find(col_idx); direct_idx) {
+        return direct_idx->GetIndexForColumn(col_idx, eq_cols);
+      }
+
+      for (const auto& eq_col : eq_cols) {
+        if (auto* has_eq_col = subindexes_.Find(eq_col); has_eq_col) {
+          if (auto maybe_idx = has_eq_col->GetIndexForColumn(col_idx, eq_cols);
+              maybe_idx) {
+            return maybe_idx;
+          }
+        }
+      }
+
+      return std::nullopt;
+    }
+  };
+
   void CreateChains() const;
 
   Table CopyExceptOverlays() const;
@@ -256,7 +334,8 @@ class Table {
   std::vector<RefPtr<column::DataLayer>> overlay_layers_;
   mutable std::vector<std::unique_ptr<column::DataLayerChain>> chains_;
 
-  std::vector<std::optional<std::vector<uint32_t>>> indexes_;
+  base::FlatHashMap<std::string, std::vector<uint32_t>> indexes_map_;
+  ColumnIndexes indexes_;
 };
 
 }  // namespace perfetto::trace_processor

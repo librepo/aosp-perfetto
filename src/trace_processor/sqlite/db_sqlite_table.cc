@@ -508,8 +508,8 @@ int DbSqliteModule::BestIndex(sqlite3_vtab* vtab, sqlite3_index_info* info) {
           // Extrinsically sorted column is more efficient to sort than unsorted
           // column.
           if (table) {
-            bool a_has_idx = table->HasIndexOnCol(a_idx);
-            bool b_has_idx = table->HasIndexOnCol(b_idx);
+            bool a_has_idx = table->CanUseIndex(a_idx);
+            bool b_has_idx = table->CanUseIndex(b_idx);
             if (a_has_idx || b_has_idx)
               return a_has_idx && !b_has_idx;
           }
