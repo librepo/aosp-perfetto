@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fdc92139_4a4c0f0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 22
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-21T17:08:40Z",
+      "side": 1,
+      "message": "Not really necessary as the description anyway explains the whole thing. Just left it as the bug name. Removed now.",
+      "parentUuid": "e33a6944_0774fa3d",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 83
+      },
+      "revId": "d1167b36a6b7e8be666a600a39b9cfd9c31e24a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0526f7d3_6e4bf4b1",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 22
@@ -54,6 +78,30 @@
       "writtenOn": "2024-06-21T16:22:19Z",
       "side": 1,
       "message": "Nit: this could be of type `\u0027static\u0027|\u0027debug\u0027`",
+      "range": {
+        "startLine": 55,
+        "startChar": 10,
+        "endLine": 55,
+        "endChar": 16
+      },
+      "revId": "d1167b36a6b7e8be666a600a39b9cfd9c31e24a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23b78142_f50e6e60",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 22
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-21T17:08:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8fab911_37636597",
       "range": {
         "startLine": 55,
         "startChar": 10,
