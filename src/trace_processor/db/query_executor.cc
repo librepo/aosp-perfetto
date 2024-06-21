@@ -16,6 +16,8 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <optional>
+#include <unordered_set>
 #include <utility>
 #include <vector>
 
@@ -38,6 +40,26 @@ using Indices = column::DataLayerChain::Indices;
 using OrderedIndices = column::DataLayerChain::OrderedIndices;
 
 static constexpr uint32_t kIndexVectorThreshold = 1024;
+
+// Returns if |op| is an operation that can use the fact that the data is
+// sorted.
+bool IsSortingOp(FilterOp op) {
+  switch (op) {
+    case FilterOp::kEq:
+    case FilterOp::kLe:
+    case FilterOp::kLt:
+    case FilterOp::kGe:
+    case FilterOp::kGt:
+    case FilterOp::kIsNotNull:
+    case FilterOp::kIsNull:
+      return true;
+    case FilterOp::kGlob:
+    case FilterOp::kRegex:
+    case FilterOp::kNe:
+      return false;
+  }
+  PERFETTO_FATAL("For GCC");
+}
 
 }  // namespace
 
@@ -136,39 +158,75 @@ void QueryExecutor::IndexSearch(const Constraint& c,
 RowMap QueryExecutor::FilterLegacy(const Table* table,
                                    const std::vector<Constraint>& c_vec) {
   RowMap rm(0, table->row_count());
-  if (c_vec.empty()) {
+
+  // Prework - use indexes if possible and decide which one.
+  int32_t cols_for_idx = -1;
+  std::unordered_set<uint32_t> eq_cols;
+
+  // Figure out the maximum number of
+  for (uint32_t i = 0; i < c_vec.size(); i++) {
+    const Constraint& c = c_vec[i];
+    // We can't use index on wrong operation.
+    if (!IsSortingOp(c.op)) {
+      break;
+    }
+
+    // There has to be an index available for all columns.
+    if (!table->CanUseIndex(c.col_idx, eq_cols)) {
+      break;
+    }
+
+    cols_for_idx++;
+
+    // If the operation is not equality we know that the next one can't use the
+    // index.
+    if (c.op != FilterOp::kEq) {
+      break;
+    }
+
+    eq_cols.insert(c.col_idx);
+  }
+
+  // If we can't use the index just filter in a standard way.
+  if (cols_for_idx == -1) {
+    for (const auto& c : c_vec) {
+      FilterColumn(c, table->ChainForColumn(c.col_idx), &rm);
+    }
     return rm;
   }
 
-  uint32_t i = 0;
-  const auto& front_c = c_vec.front();
+  // Get the index.
+  std::optional<std::string> idx_name = table->GetIndexName(
+      c_vec[static_cast<uint32_t>(cols_for_idx)].col_idx, eq_cols);
+  PERFETTO_CHECK(idx_name);
+  OrderedIndices o_idxs = table->GetIndex(*idx_name);
 
-  // Filter on index.
-  if (front_c.op != FilterOp::kGlob && front_c.op != FilterOp::kRegex &&
-      front_c.op != FilterOp::kNe &&
-      table->HasIndexOnCol(c_vec.front().col_idx)) {
-    i = 1;
-    OrderedIndices index = table->GetIndexOnCol(front_c.col_idx);
+  Range r(0, table->row_count());
+  for (uint32_t i = 0; i <= static_cast<uint32_t>(cols_for_idx); i++) {
+    const Constraint& c = c_vec[i];
 
-    Range r = table->ChainForColumn(front_c.col_idx)
-                  .OrderedIndexSearch(front_c.op, front_c.value, index);
+    // Decide what is the range that has to be filtered.
+    o_idxs.data += r.start;
+    o_idxs.size = r.size();
 
-    std::vector<uint32_t> in_table(index.data + r.start, index.data + r.end);
-
-    // For small vectors the cost of creating a BitVector might potentially be
-    // bigger than gain with better RowMap base.
-    if (in_table.size() < kIndexVectorThreshold) {
-      std::sort(in_table.begin(), in_table.end());
-      rm = RowMap(std::move(in_table));
-    } else {
-      rm = RowMap(BitVector::FromUnsortedIndexVector(std::move(in_table)));
-    }
+    r = table->ChainForColumn(c.col_idx).OrderedIndexSearch(c.op, c.value,
+                                                            o_idxs);
   }
 
-  for (; i < c_vec.size(); i++) {
-    const auto& c = c_vec[i];
+  std::vector<uint32_t> index_res(o_idxs.data + r.start, o_idxs.data + r.end);
+  if (index_res.size() < kIndexVectorThreshold) {
+    std::sort(index_res.begin(), index_res.end());
+    rm = RowMap(std::move(index_res));
+  } else {
+    rm = RowMap(BitVector::FromUnsortedIndexVector(std::move(index_res)));
+  }
+
+  for (uint32_t i = static_cast<uint32_t>(cols_for_idx) + 1; i < c_vec.size();
+       i++) {
+    const Constraint& c = c_vec[i];
     FilterColumn(c, table->ChainForColumn(c.col_idx), &rm);
   }
+
   return rm;
 }
 
