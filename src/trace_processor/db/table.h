@@ -22,6 +22,7 @@
 #include <optional>
 #include <string>
 #include <utility>
+#include <variant>
 #include <vector>
 
 #include "perfetto/base/logging.h"
@@ -34,6 +35,7 @@
 #include "src/trace_processor/db/column/data_layer.h"
 #include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/db/column_storage_overlay.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/types/node.h"
 
 namespace perfetto::trace_processor {
 
@@ -122,6 +124,11 @@ class Table {
     std::vector<Column> columns;
   };
 
+  struct CustomIndex {
+    std::string name;
+    std::variant<perfetto_sql::Graph> data;
+  };
+
   virtual ~Table();
 
   // We explicitly define the move constructor here because we need to update
@@ -168,6 +175,19 @@ class Table {
     }
     indexes_[col_idx] = std::move(index);
     return true;
+  }
+
+  void AddCutomIndex(CustomIndex index) {
+    custom_indexes_.push_back(std::move(index));
+  }
+
+  perfetto_sql::Graph* GetCustomIndex(const std::string& name) {
+    for (auto& index : custom_indexes_) {
+      if (index.name == name) {
+        return std::get_if<perfetto_sql::Graph>(&index.data);
+      }
+    }
+    return nullptr;
   }
 
   // Sorts the table using the specified order by constraints.
@@ -257,6 +277,7 @@ class Table {
   mutable std::vector<std::unique_ptr<column::DataLayerChain>> chains_;
 
   std::vector<std::optional<std::vector<uint32_t>>> indexes_;
+  std::vector<CustomIndex> custom_indexes_;
 };
 
 }  // namespace perfetto::trace_processor

@@ -30,14 +30,16 @@
 #include <variant>
 #include <vector>
 
-#include "perfetto/base/compiler.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/status_or.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/string_view.h"
+#include "perfetto/trace_processor/basic_types.h"
+#include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/containers/string_pool.h"
+#include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/db/runtime_table.h"
 #include "src/trace_processor/db/table.h"
 #include "src/trace_processor/perfetto_sql/engine/created_function.h"
@@ -46,6 +48,7 @@
 #include "src/trace_processor/perfetto_sql/engine/perfetto_sql_preprocessor.h"
 #include "src/trace_processor/perfetto_sql/engine/runtime_table_function.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/table_functions/static_table_function.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/types/node.h"
 #include "src/trace_processor/sqlite/db_sqlite_table.h"
 #include "src/trace_processor/sqlite/scoped_db.h"
 #include "src/trace_processor/sqlite/sql_source.h"
@@ -606,16 +609,69 @@ base::Status PerfettoSqlEngine::ExecuteCreateIndex(
     return base::ErrStatus("CREATE PERFETTO INDEX: Index can't be replaced");
   }
 
-  // TODO(mayzner): Enable after implementing support for multiple columns.
-  if (index.col_names.size() != 1) {
-    return base::ErrStatus(
-        "CREATE PERFETTO INDEX: Index takes exactly one take column");
-  }
-
   Table* t = GetMutableTableOrNull(index.table_name);
   if (!t) {
     return base::ErrStatus("CREATE PERFETTO INDEX: Table '%s' not found",
                            index.table_name.c_str());
+  }
+
+  if (index.index_type == "graph") {
+    if (index.col_names.size() != 2) {
+      return base::ErrStatus(
+          "CREATE PERFETTO INDEX: graph index requires "
+          "exactly two columns");
+    }
+    const std::optional<uint32_t> source_idx =
+        t->ColumnIdxFromName(index.col_names[0]);
+    const std::optional<uint32_t> target_idx =
+        t->ColumnIdxFromName(index.col_names[1]);
+    if (!source_idx || !target_idx) {
+      return base::ErrStatus(
+          "CREATE PERFETTO INDEX: graph index column not found in table '%s'",
+          index.table_name.c_str());
+    }
+    if (t->columns()[*source_idx].type() != SqlValue::kLong ||
+        t->columns()[*target_idx].type() != SqlValue::kLong) {
+      return base::ErrStatus(
+          "CREATE PERFETTO INDEX: graph index columns must be integers");
+    }
+    perfetto_sql::Graph graph;
+    for (auto it = t->IterateRows(); it; ++it) {
+      const auto& source = it.Get(*source_idx);
+      const auto& target = it.Get(*target_idx);
+      if (source.is_null() && target.is_null()) {
+        continue;
+      }
+      if (source.is_null()) {
+        auto cast_target = static_cast<uint32_t>(target.long_value);
+        if (cast_target >= graph.size()) {
+          graph.resize(cast_target + 1);
+        }
+        continue;
+      }
+      if (target.is_null()) {
+        auto cast_source = static_cast<uint32_t>(source.long_value);
+        if (cast_source >= graph.size()) {
+          graph.resize(cast_source + 1);
+        }
+        continue;
+      }
+      auto cast_source = static_cast<uint32_t>(source.long_value);
+      auto cast_target = static_cast<uint32_t>(target.long_value);
+      auto max = std::max(cast_source, cast_target);
+      if (max >= graph.size()) {
+        graph.resize(max + 1);
+      }
+      graph[cast_source].outgoing_edges.push_back(cast_target);
+    }
+    t->AddCutomIndex(Table::CustomIndex{index.name, std::move(graph)});
+    return base::OkStatus();
+  }
+
+  // TODO(mayzner): Enable after implementing support for multiple columns.
+  if (index.col_names.size() != 1) {
+    return base::ErrStatus(
+        "CREATE PERFETTO INDEX: Index takes exactly one take column");
   }
 
   const std::optional<uint32_t> opt_col =
