@@ -21,20 +21,22 @@
 #include <functional>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
-#include "perfetto/base/compiler.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/string_utils.h"
+#include "perfetto/ext/base/string_view.h"
+#include "src/trace_processor/perfetto_sql/engine/function_util.h"
 #include "src/trace_processor/perfetto_sql/engine/perfetto_sql_preprocessor.h"
 #include "src/trace_processor/sqlite/sql_source.h"
 #include "src/trace_processor/sqlite/sqlite_tokenizer.h"
+#include "src/trace_processor/util/sql_argument.h"
 
-namespace perfetto {
-namespace trace_processor {
+namespace perfetto::trace_processor {
 namespace {
 
 using Token = SqliteTokenizer::Token;
@@ -69,12 +71,9 @@ bool TokenIsCustomKeyword(std::string_view keyword, SqliteTokenizer::Token t) {
 }
 
 bool IsValidModuleWord(const std::string& word) {
-  for (const char& c : word) {
-    if (!std::isalnum(c) && (c != '_') && !std::islower(c)) {
-      return false;
-    }
-  }
-  return true;
+  return std::all_of(word.begin(), word.end(), [](char c) {
+    return (std::isalpha(c) && std::islower(c)) || std::isdigit(c) || c == '_';
+  });
 }
 
 bool ValidateModuleName(const std::string& name) {
@@ -304,7 +303,6 @@ bool PerfettoSqlParser::ParseCreatePerfettoTableOrView(
 
 bool PerfettoSqlParser::ParseCreatePerfettoIndex(bool replace,
                                                  Token first_non_space_token) {
-  base::ignore_result(replace, first_non_space_token);
   Token index_name_tok = tokenizer_.NextNonWhitespace();
   if (index_name_tok.token_type != SqliteTokenType::TK_ID) {
     base::StackString<1024> err("Invalid index name %.*s",
@@ -334,13 +332,12 @@ bool PerfettoSqlParser::ParseCreatePerfettoIndex(bool replace,
   token = tokenizer_.NextNonWhitespace();
   if (token.token_type != SqliteTokenType::TK_LP) {
     base::StackString<1024> err(
-        "Expected parenthesis after table name, received %*s.",
+        "Expected parenthesis or USING after table name, received %*s.",
         static_cast<int>(token.str.size()), token.str.data());
     return ErrorAtToken(token, err.c_str());
   }
 
   std::vector<std::string> cols;
-
   do {
     Token col_name_tok = tokenizer_.NextNonWhitespace();
     if (col_name_tok.token_type != SqliteTokenType::TK_ID) {
@@ -349,7 +346,7 @@ bool PerfettoSqlParser::ParseCreatePerfettoIndex(bool replace,
                                   col_name_tok.str.data());
       return ErrorAtToken(col_name_tok, err.c_str());
     }
-    cols.push_back(std::string(col_name_tok.str));
+    cols.emplace_back(col_name_tok.str);
     token = tokenizer_.NextNonWhitespace();
   } while (token.token_type == SqliteTokenType::TK_COMMA);
 
@@ -360,9 +357,37 @@ bool PerfettoSqlParser::ParseCreatePerfettoIndex(bool replace,
     return ErrorAtToken(token, err.c_str());
   }
 
-  Token terminal = tokenizer_.NextTerminal();
-  statement_sql_ = tokenizer_.Substr(first_non_space_token, terminal);
-  statement_ = CreateIndex{replace, index_name, table_name, cols};
+  token = tokenizer_.NextNonWhitespace();
+  bool is_using = token.token_type == SqliteTokenType::TK_GENERIC_KEYWORD &&
+                  token.str == "USING";
+  if (!token.IsTerminal() && !is_using) {
+    base::StackString<1024> err("Expected terminal or 'USING', received %*s.",
+                                static_cast<int>(token.str.size()),
+                                token.str.data());
+    return ErrorAtToken(token, err.c_str());
+  }
+  std::string index_type;
+  if (is_using) {
+    token = tokenizer_.NextNonWhitespace();
+    if (token.token_type != SqliteTokenType::TK_ID) {
+      base::StackString<1024> err("Expected index type, received %*s.",
+                                  static_cast<int>(token.str.size()),
+                                  token.str.data());
+      return ErrorAtToken(token, err.c_str());
+    }
+    index_type = token.str;
+    token = tokenizer_.NextNonWhitespace();
+    if (!token.IsTerminal()) {
+      base::StackString<1024> err("Expected terminal, received %*s.",
+                                  static_cast<int>(token.str.size()),
+                                  token.str.data());
+      return ErrorAtToken(token, err.c_str());
+    }
+  }
+  statement_sql_ = tokenizer_.Substr(first_non_space_token, token);
+  statement_ =
+      CreateIndex{replace, std::move(index_name), std::move(table_name),
+                  std::move(cols), std::move(index_type)};
   return true;
 }
 
@@ -457,6 +482,7 @@ bool PerfettoSqlParser::ParseCreatePerfettoMacro(bool replace) {
   if (!ParseRawArguments(raw_args)) {
     return false;
   }
+  args.reserve(raw_args.size());
   for (const auto& arg : raw_args) {
     args.emplace_back(tokenizer_.SubstrToken(arg.name),
                       tokenizer_.SubstrToken(arg.type));
@@ -549,7 +575,6 @@ bool PerfettoSqlParser::ParseRawArguments(std::vector<RawArgument>& args) {
     }
     id = tok;
     expected = kType;
-    continue;
   }
 }
 
@@ -598,5 +623,4 @@ bool PerfettoSqlParser::ErrorAtToken(const SqliteTokenizer::Token& token,
   return false;
 }
 
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor

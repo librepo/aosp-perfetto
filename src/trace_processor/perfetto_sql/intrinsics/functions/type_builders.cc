@@ -29,6 +29,7 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
+#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/public/compiler.h"
 #include "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/types/array.h"
@@ -270,6 +271,26 @@ struct RowDataframeAgg : public SqliteAggregateFunction<Struct> {
   }
 };
 
+// An SQL scalar function which creates an struct.
+struct IndexLookup : public SqliteFunction<IndexLookup> {
+  static constexpr char kName[] = "__intrinsic_index_lookup";
+  static constexpr int kArgCount = 1;
+  using UserDataContext = PerfettoSqlEngine;
+
+  static void Step(sqlite3_context* ctx, int rargc, sqlite3_value** argv) {
+    PERFETTO_DCHECK(rargc == kArgCount);
+    PerfettoSqlEngine* engine = GetUserData(ctx);
+    std::vector<std::string> split =
+        base::SplitString(sqlite::value::Text(argv[0]), ",");
+    auto* t = engine->GetMutableTableOrNull(split[0]);
+    if (!t) {
+      return sqlite::result::Error(ctx, "Table not found");
+    }
+    return sqlite::result::StaticPointer(ctx, t->GetCustomIndex(split[1]),
+                                         "GRAPH");
+  }
+};
+
 }  // namespace
 
 base::Status RegisterTypeBuilderFunctions(PerfettoSqlEngine& engine) {
@@ -277,6 +298,7 @@ base::Status RegisterTypeBuilderFunctions(PerfettoSqlEngine& engine) {
   RETURN_IF_ERROR(engine.RegisterSqliteFunction<Struct>(nullptr));
   RETURN_IF_ERROR(
       engine.RegisterSqliteAggregateFunction<RowDataframeAgg>(nullptr));
+  RETURN_IF_ERROR(engine.RegisterSqliteFunction<IndexLookup>(&engine));
   return engine.RegisterSqliteAggregateFunction<NodeAgg>(nullptr);
 }
 

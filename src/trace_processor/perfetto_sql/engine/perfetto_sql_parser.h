@@ -84,6 +84,7 @@ class PerfettoSqlParser {
     std::string name;
     std::string table_name;
     std::vector<std::string> col_names;
+    std::string index_type;
   };
   // Indicates that the specified SQL was a INCLUDE PERFETTO MODULE statement
   // with the following parameter.
@@ -173,6 +174,11 @@ class PerfettoSqlParser {
 
   bool ParseCreatePerfettoIndex(bool replace,
                                 SqliteTokenizer::Token first_non_space_token);
+
+  bool ParseCreatePerfettoIndexUsing(bool replace,
+                                     std::string index_name,
+                                     std::string table_name,
+                                     std::vector<std::string>);
 
   // Convert a "raw" argument (i.e. one that points to specific tokens) to the
   // argument definition consumed by the rest of the SQL code.

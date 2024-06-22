@@ -62,7 +62,7 @@ RETURNS TableOrSubquery AS
   -- Rename the generic columns of __intrinsic_table_ptr to the actual columns.
   SELECT c0 AS node_id, c1 AS parent_node_id
   FROM __intrinsic_table_ptr(__intrinsic_dfs(
-    (SELECT __intrinsic_graph_agg(g.source_node_id, g.dest_node_id) FROM $graph_table g),
+    (SELECT __intrinsic_index_lookup($graph_table)),
     (SELECT __intrinsic_array_agg(t.node_id) arr FROM $start_nodes t)
   ))
   -- Bind the dynamic columns in the |__intrinsic_table_ptr| to the columns of
