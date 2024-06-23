@@ -372,18 +372,20 @@ base::Status ConsumerWorker::EnableTracing(
 
 void ConsumerWorker::ErrorEnablingTracing(TracingSessionID tsid,
                                           std::string err) {
-  TracingSessionData* tracing_session = GetTracingSessionData(tsid);
+  task_runnerw_.PostTask([this, tsid, err] {
+    TracingSessionData* tracing_session = GetTracingSessionData(tsid);
 
-  if (!tracing_session) {
-    return;
-  }
+    if (!tracing_session) {
+      return;
+    }
 
-  if (tracing_session->weak_consumer) {
-    tracing_session->weak_consumer->NotifyOnTracingDisabled(err);
-    tracing_session->weak_consumer->tracing_session_id_ = 0;
-  }
+    if (tracing_session->weak_consumer) {
+      tracing_session->weak_consumer->NotifyOnTracingDisabled(err);
+      tracing_session->weak_consumer->tracing_session_id_ = 0;
+    }
 
-  tracing_sessions_.erase(tsid);
+    tracing_sessions_.erase(tsid);
+  });
 }
 
 void ConsumerWorker::TellMeFreeBuffers(TracingSessionID tsid) {
@@ -475,14 +477,16 @@ bool ConsumerWorker::AttachConsumer(
 void ConsumerWorker::OnAttach(TracingSessionID tsid,
                               bool success,
                               TraceConfig config) {
-  TracingSessionData* tracing_session = GetTracingSessionData(tsid);
-  if (!tracing_session) {
-    return;
-  }
+  task_runnerw_.PostTask([this, tsid, success, config = std::move(config)] {
+    TracingSessionData* tracing_session = GetTracingSessionData(tsid);
+    if (!tracing_session) {
+      return;
+    }
 
-  if (tracing_session->weak_consumer) {
-    tracing_session->weak_consumer->consumer_->OnAttach(success, config);
-  }
+    if (tracing_session->weak_consumer) {
+      tracing_session->weak_consumer->consumer_->OnAttach(success, config);
+    }
+  });
 }
 
 bool ConsumerWorker::GetStats(TracingSessionID tsid) {
@@ -497,14 +501,16 @@ bool ConsumerWorker::GetStats(TracingSessionID tsid) {
 void ConsumerWorker::OnTraceStats(TracingSessionID tsid,
                                   bool success,
                                   TraceStats stats) {
-  TracingSessionData* tracing_session = GetTracingSessionData(tsid);
-  if (!tracing_session) {
-    return;
-  }
+  task_runnerw_.PostTask([this, tsid, success, stats = std::move(stats)] {
+    TracingSessionData* tracing_session = GetTracingSessionData(tsid);
+    if (!tracing_session) {
+      return;
+    }
 
-  if (tracing_session->weak_consumer) {
-    tracing_session->weak_consumer->consumer_->OnTraceStats(success, stats);
-  }
+    if (tracing_session->weak_consumer) {
+      tracing_session->weak_consumer->consumer_->OnTraceStats(success, stats);
+    }
+  });
 }
 
 base::Status ConsumerWorker::FlushAndCloneSession(
@@ -585,108 +591,124 @@ void ConsumerWorker::OnReadBuffersIntoConsumer(TracingSessionID tsid,
                                                bool success,
                                                std::vector<TracePacket> packets,
                                                bool has_more) {
-  TracingSessionData* tracing_session = GetTracingSessionData(tsid);
-  if (!tracing_session) {
-    return;
-  }
-  ConsumerEndpointImpl* consumer = tracing_session->weak_consumer.get();
-  if (!consumer) {
-    return;
-  }
-
-  if (has_more) {
-    task_runnerw_.PostTask([this, tsid] { ReadBuffersIntoConsumer(tsid); });
-  }
-
-  if (!success) {
-    consumer->OnTraceData({}, /* has_more = */ false);
-    return;
-  }
-
-  consumer->OnTraceData(std::move(packets), has_more);
-}
-
-void ConsumerWorker::CloneDone(TracingSessionID tsid,
-                               const Consumer::OnSessionClonedArgs& args) {
-  ConsumerEndpointImpl* consumer = nullptr;
-  {
+  task_runnerw_.PostTask([this, tsid, success,
+                          packets = std::make_shared<std::vector<TracePacket>>(
+                              std::move(
+                                  packets)) /*XXX see if we can avoid it*/,
+                          has_more] {
     TracingSessionData* tracing_session = GetTracingSessionData(tsid);
     if (!tracing_session) {
       return;
     }
-    consumer = tracing_session->weak_consumer.get();
-  }
-
-  if (!consumer) {
-    tracing_sessions_.erase(tsid);
-    if (args.success) {
-      service_->FreeBuffers(tsid);
+    ConsumerEndpointImpl* consumer = tracing_session->weak_consumer.get();
+    if (!consumer) {
+      return;
     }
-    return;
-  }
 
-  consumer->consumer_->OnSessionCloned({args.success, args.error, args.uuid});
+    if (has_more) {
+      task_runnerw_.PostTask([this, tsid] { ReadBuffersIntoConsumer(tsid); });
+    }
 
-  if (!args.success) {
-    tracing_sessions_.erase(tsid);
-    consumer->tracing_session_id_ = 0;
-  }
+    if (!success) {
+      consumer->OnTraceData({}, /* has_more = */ false);
+      return;
+    }
+
+    consumer->OnTraceData(std::move(*packets), has_more);
+  });
+}
+
+void ConsumerWorker::CloneDone(TracingSessionID tsid,
+                               const Consumer::OnSessionClonedArgs& args) {
+  task_runnerw_.PostTask([this, tsid, args] {
+    ConsumerWorker::ConsumerEndpointImpl* consumer = nullptr;
+    {
+      TracingSessionData* tracing_session = GetTracingSessionData(tsid);
+      if (!tracing_session) {
+        return;
+      }
+      consumer = tracing_session->weak_consumer.get();
+    }
+
+    if (!consumer) {
+      tracing_sessions_.erase(tsid);
+      if (args.success) {
+        service_->FreeBuffers(tsid);
+      }
+      return;
+    }
+
+    consumer->consumer_->OnSessionCloned({args.success, args.error, args.uuid});
+
+    if (!args.success) {
+      tracing_sessions_.erase(tsid);
+      consumer->tracing_session_id_ = 0;
+    }
+  });
 }
 
 void ConsumerWorker::OnObservableEvents(TracingSessionID tsid,
                                         ObservableEvents events) {
-  TracingSessionData* tracing_session = GetTracingSessionData(tsid);
-  if (!tracing_session) {
-    return;
-  }
-  ConsumerEndpointImpl* consumer = tracing_session->weak_consumer.get();
+  task_runnerw_.PostTask([this, tsid, events] {
+    TracingSessionData* tracing_session = GetTracingSessionData(tsid);
+    if (!tracing_session) {
+      return;
+    }
+    ConsumerEndpointImpl* consumer = tracing_session->weak_consumer.get();
 
-  if (!consumer) {
-    return;
-  }
+    if (!consumer) {
+      return;
+    }
 
-  consumer->consumer_->OnObservableEvents(events);
+    consumer->consumer_->OnObservableEvents(events);
+  });
 }
 
 void ConsumerWorker::NotifyOnTracingDisabled(TracingSessionID tsid,
                                              const std::string& error) {
-  TracingSessionData* tracing_session = GetTracingSessionData(tsid);
-  if (!tracing_session) {
-    return;
-  }
-  ConsumerEndpointImpl* consumer = tracing_session->weak_consumer.get();
+  task_runnerw_.PostTask([this, tsid, error] {
+    TracingSessionData* tracing_session = GetTracingSessionData(tsid);
+    if (!tracing_session) {
+      return;
+    }
+    ConsumerEndpointImpl* consumer = tracing_session->weak_consumer.get();
 
-  if (!consumer) {
-    tracing_sessions_.erase(tsid);
-    return;
-  }
+    if (!consumer) {
+      tracing_sessions_.erase(tsid);
+      return;
+    }
 
-  consumer->NotifyOnTracingDisabled(error);
+    consumer->NotifyOnTracingDisabled(error);
+  });
 }
 
 void ConsumerWorker::FinalWrite(TracingSessionID tsid) {
-  TracingSessionData* tracing_session = GetTracingSessionData(tsid);
-  if (!tracing_session) {
-    return;
-  }
+  task_runnerw_.PostTask([this, tsid] {
+    TracingSessionData* tracing_session = GetTracingSessionData(tsid);
+    if (!tracing_session) {
+      return;
+    }
 
-  if (!tracing_session->write_into_file) {
-    service_->FinalWriteDone(tsid);
-  }
+    if (!tracing_session->write_into_file) {
+      service_->FinalWriteDone(tsid);
+    }
 
-  tracing_session->final_write = true;
-  task_runnerw_.PostTask([this, tsid] { ReadBuffersIntoFile(tsid); });
+    tracing_session->final_write = true;
+    task_runnerw_.PostTask([this, tsid] { ReadBuffersIntoFile(tsid); });
+  });
 }
 
 void ConsumerWorker::StartReadBufferIntoFile(TracingSessionID tsid) {
-  TracingSessionData* tracing_session = GetTracingSessionData(tsid);
-  if (!tracing_session) {
-    return;
-  }
+  task_runnerw_.PostTask([this, tsid] {
+    TracingSessionData* tracing_session = GetTracingSessionData(tsid);
+    if (!tracing_session) {
+      return;
+    }
 
-  task_runnerw_.PostDelayedTask(
-      [this, tsid] { ReadBuffersIntoFile(tsid); },
-      tracing_session->delay_to_next_write_period_ms());
+    task_runnerw_.PostDelayedTask(
+        [this, tsid] { ReadBuffersIntoFile(tsid); },
+        tracing_session->delay_to_next_write_period_ms());
+  });
 }
 
 void ConsumerWorker::ReadBuffersIntoFile(TracingSessionID tsid) {
@@ -721,48 +743,54 @@ void ConsumerWorker::DoneReadBuffer(TracingSessionID tsid,
                                     bool success,
                                     std::vector<TracePacket> packets,
                                     bool has_more) {
-  TracingSessionData* tracing_session = GetTracingSessionData(tsid);
-  if (!tracing_session) {
-    // This will be hit systematically from the PostDelayedTask. Avoid logging,
-    // it would be just spam.
-    return;
-  }
+  task_runnerw_.PostTask(
+      [this, tsid, success,
+       packets = std::make_shared<std::vector<TracePacket>>(
+           std::move(packets)) /* XXX se if we can avoid it*/,
+       has_more] {
+        TracingSessionData* tracing_session = GetTracingSessionData(tsid);
+        if (!tracing_session) {
+          // This will be hit systematically from the PostDelayedTask. Avoid
+          // logging, it would be just spam.
+          return;
+        }
 
-  if (!success) {
-    if (tracing_session->final_write) {
-      service_->FinalWriteDone(tsid);
-    }
-    return;
-  }
+        if (!success) {
+          if (tracing_session->final_write) {
+            service_->FinalWriteDone(tsid);
+          }
+          return;
+        }
 
-  bool stop_writing_into_file =
-      WriteIntoFile(tracing_session, std::move(packets));
+        bool stop_writing_into_file =
+            WriteIntoFile(tracing_session, std::move(*packets));
 
-  if (stop_writing_into_file || tracing_session->write_period_ms == 0) {
-    // Ensure all data was written to the file before we close it.
-    base::FlushFile(tracing_session->write_into_file.get());
-    tracing_session->write_into_file.reset();
-    tracing_session->write_period_ms = 0;
-    service_->FileFull(tsid);
-    if (tracing_session->final_write) {
-      service_->FinalWriteDone(tsid);
-    }
-    return;
-  }
+        if (stop_writing_into_file || tracing_session->write_period_ms == 0) {
+          // Ensure all data was written to the file before we close it.
+          base::FlushFile(tracing_session->write_into_file.get());
+          tracing_session->write_into_file.reset();
+          tracing_session->write_period_ms = 0;
+          service_->FileFull(tsid);
+          if (tracing_session->final_write) {
+            service_->FinalWriteDone(tsid);
+          }
+          return;
+        }
 
-  if (has_more) {
-    task_runnerw_.PostTask([this, tsid] { ReadBuffersIntoFile(tsid); });
-    return;
-  }
+        if (has_more) {
+          task_runnerw_.PostTask([this, tsid] { ReadBuffersIntoFile(tsid); });
+          return;
+        }
 
-  if (tracing_session->final_write) {
-    service_->FinalWriteDone(tsid);
-    return;
-  }
+        if (tracing_session->final_write) {
+          service_->FinalWriteDone(tsid);
+          return;
+        }
 
-  task_runnerw_.PostDelayedTask(
-      [this, tsid] { ReadBuffersIntoFile(tsid); },
-      tracing_session->delay_to_next_write_period_ms());
+        task_runnerw_.PostDelayedTask(
+            [this, tsid] { ReadBuffersIntoFile(tsid); },
+            tracing_session->delay_to_next_write_period_ms());
+      });
 }
 
 bool ConsumerWorker::WriteIntoFile(TracingSessionData* tracing_session,
@@ -868,11 +896,14 @@ void ConsumerWorker::QueryServiceState(
 void ConsumerWorker::DoneQueryServiceState(
     TracingServiceState svc_state,
     ConsumerEndpoint::QueryServiceStateCallback callback) {
-  callback(true, std::move(svc_state));
+  task_runnerw_.PostTask(
+      [svc_state = std::move(svc_state), callback = std::move(callback)] {
+        callback(true, std::move(svc_state));
+      });
 }
 
 void ConsumerWorker::SetMinWritePeriodMsForTesting(uint32_t val) {
-  min_write_period_ms_ = val;
+  task_runnerw_.PostTask([this, val] { min_write_period_ms_ = val; });
 }
 
 ////////////////////////////////////////////////////////////////////////////////

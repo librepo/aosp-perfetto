@@ -3525,12 +3525,13 @@ TEST_F(TracingServiceImplTest, ScrapeBuffersFromAnotherThread) {
   consumer->DisableTracing();
   writer_thread.join();
 
+  producer->WaitForDataSourceStop("data_source");
+
   // Because we don't synchronize with the producer thread, we can't make any
   // guarantees about the number of packets we will successfully read. We just
   // verify that no TSAN races are reported.
   consumer->ReadBuffers();
 
-  producer->WaitForDataSourceStop("data_source");
   consumer->WaitForTracingDisabled();
 }
 
@@ -4035,6 +4036,8 @@ TEST_F(TracingServiceImplTest, ObserveEventsDataSourceInstances) {
   // Disabling should cause an instance state change to STOPPED.
   consumer->DisableTracing();
 
+  producer->WaitForDataSourceStop("data_source");
+
   {
     auto events = consumer->WaitForObservableEvents();
 
@@ -4046,7 +4049,6 @@ TEST_F(TracingServiceImplTest, ObserveEventsDataSourceInstances) {
     EXPECT_THAT(events.instance_state_changes(), Contains(Eq(change)));
   }
 
-  producer->WaitForDataSourceStop("data_source");
   consumer->WaitForTracingDisabled();
   consumer->FreeBuffers();
 
@@ -4055,6 +4057,8 @@ TEST_F(TracingServiceImplTest, ObserveEventsDataSourceInstances) {
   trace_config.set_deferred_start(true);
   consumer->EnableTracing(trace_config);
 
+  producer->WaitForDataSourceSetup("data_source");
+
   {
     auto events = consumer->WaitForObservableEvents();
 
@@ -4066,10 +4070,10 @@ TEST_F(TracingServiceImplTest, ObserveEventsDataSourceInstances) {
     EXPECT_THAT(events.instance_state_changes(), Contains(Eq(change)));
   }
 
-  producer->WaitForDataSourceSetup("data_source");
-
   // Should move the instance into STARTED state and thus cause an event.
   consumer->StartTracing();
+
+  producer->WaitForDataSourceStart("data_source");
 
   {
     auto events = consumer->WaitForObservableEvents();
@@ -4081,8 +4085,6 @@ TEST_F(TracingServiceImplTest, ObserveEventsDataSourceInstances) {
     EXPECT_EQ(events.instance_state_changes_size(), 1);
     EXPECT_THAT(events.instance_state_changes(), Contains(Eq(change)));
   }
-
-  producer->WaitForDataSourceStart("data_source");
 
   // Stop observing events.
   consumer->ObserveEvents(0);
