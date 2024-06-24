@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64ca49fb_df458301",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-24T11:11:05Z",
+      "side": 1,
+      "message": "Can we actually call this file jank_type.sql? We\u0027ll likely want to put more jank stuff in these files and we like to keep the modules quite small.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "74b74c82_affab0a5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank.sql",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "SELECT 1;"
+            }
+          ]
+        }
+      ],
+      "revId": "d99850d897b3cfbffd34e547ef4d44aed1e06497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
