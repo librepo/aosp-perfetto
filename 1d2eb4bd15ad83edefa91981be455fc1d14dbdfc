@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "168de1ef_2f57beb9",
+        "filename": "src/trace_processor/importers/pigweed/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-24T21:38:03Z",
+      "side": 1,
+      "message": "All of the pigweed code needs to be added here as .h and .cc files to make both the CI and Android Treehugger happy (and this all to work in Google3).",
+      "range": {
+        "startLine": 17,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 23
+      },
+      "revId": "1d2eb4bd15ad83edefa91981be455fc1d14dbdfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60d81b8d_eb9b9511",
+        "filename": "src/trace_processor/importers/pigweed/pigweed_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-24T21:38:03Z",
+      "side": 1,
+      "message": "Can we use base::SplitString for this?",
+      "range": {
+        "startLine": 53,
+        "startChar": 44,
+        "endLine": 72,
+        "endChar": 0
+      },
+      "revId": "1d2eb4bd15ad83edefa91981be455fc1d14dbdfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af70e12c_517a5a2e",
+        "filename": "src/trace_processor/importers/pigweed/pigweed_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-24T21:38:03Z",
+      "side": 1,
+      "message": "If this is specific to modem, should we not return this here and then do the rest in the modem parsing code?",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 39
+      },
+      "revId": "1d2eb4bd15ad83edefa91981be455fc1d14dbdfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57244e52_99d2458b",
+        "filename": "src/trace_processor/importers/pigweed/pw_assert/assert.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-24T21:38:03Z",
+      "side": 1,
+      "message": "can we put all the pigweed code into a pigweed_lib folder?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 37
+      },
+      "revId": "1d2eb4bd15ad83edefa91981be455fc1d14dbdfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b320c7ea_006d5ba0",
+        "filename": "src/trace_processor/importers/pigweed/pw_tokenizer/detokenize.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-24T21:38:03Z",
+      "side": 1,
+      "message": "To me it seems like we don\u0027t need much of the code in this library if these are the only things we care about. Can we strip down all the code to only the bits which matter and drop the rest? For example, I really doubt we need the encoding functionality.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "1d2eb4bd15ad83edefa91981be455fc1d14dbdfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62cdd30d_bf207a9d",
+        "filename": "src/trace_processor/importers/proto/pigweed_module.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-24T21:38:03Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be called PixelModemModule instead? It\u0027s only dealing with modem stuff and any pigweed code would live in a different module almost certainly.",
+      "range": {
+        "startLine": 17,
+        "startChar": 46,
+        "endLine": 17,
+        "endChar": 60
+      },
+      "revId": "1d2eb4bd15ad83edefa91981be455fc1d14dbdfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea170f5e_27ea7398",
+        "filename": "src/trace_processor/importers/proto/pigweed_module.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-24T21:38:03Z",
+      "side": 1,
+      "message": "This is already being passed to you in the first parameter: you can just use that.",
+      "range": {
+        "startLine": 48,
+        "startChar": 24,
+        "endLine": 50,
+        "endChar": 65
+      },
+      "revId": "1d2eb4bd15ad83edefa91981be455fc1d14dbdfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74c45834_9ead8ad7",
+        "filename": "src/trace_processor/importers/proto/pigweed_module.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-24T21:38:03Z",
+      "side": 1,
+      "message": "nit: just db.",
+      "range": {
+        "startLine": 56,
+        "startChar": 62,
+        "endLine": 56,
+        "endChar": 78
+      },
+      "revId": "1d2eb4bd15ad83edefa91981be455fc1d14dbdfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5dd2a5e_9a11e7a5",
+        "filename": "src/trace_processor/importers/proto/pigweed_module.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-24T21:38:03Z",
+      "side": 1,
+      "message": "Is this accurate? How many events/trace are we expecting to see here?",
+      "range": {
+        "startLine": 70,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 53
+      },
+      "revId": "1d2eb4bd15ad83edefa91981be455fc1d14dbdfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
