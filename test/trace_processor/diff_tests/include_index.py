@@ -106,7 +106,7 @@ from diff_tests.stdlib.android.gpu import AndroidGpu
 from diff_tests.stdlib.android.memory import AndroidMemory
 from diff_tests.stdlib.chrome.chrome_stdlib_testsuites import CHROME_STDLIB_TESTSUITES
 from diff_tests.stdlib.common.tests import StdlibCommon
-from diff_tests.stdlib.common.tests import StdlibCommon
+from diff_tests.stdlib.counters.tests import StdlibCounterDelta
 from diff_tests.stdlib.counters.tests import StdlibCounterIntervals
 from diff_tests.stdlib.dynamic_tables.tests import DynamicTables
 from diff_tests.stdlib.export.tests import ExportTests
@@ -226,7 +226,8 @@ def fetch_all_diff_tests(index_path: str) -> List['testing.TestCase']:
       *ParsingTracedStats(index_path, 'parser/parsing',
                           'ParsingTracedStats').fetch(),
       *Zip(index_path, 'parser/zip', 'Zip').fetch(),
-      *AndroidInputEvent(index_path, 'parser/android', 'AndroidInputEvent').fetch(),
+      *AndroidInputEvent(index_path, 'parser/android',
+                         'AndroidInputEvent').fetch(),
   ]
 
   metrics_tests = [
@@ -282,6 +283,8 @@ def fetch_all_diff_tests(index_path: str) -> List['testing.TestCase']:
                            'GraphPartitionTests').fetch(),
       *StdlibCounterIntervals(index_path, 'stdlib/counters',
                               'StdlibCounterIntervals').fetch(),
+      *StdlibCounterDelta(index_path, 'stdlib/counters',
+                          'StdlibCounterDelta').fetch(),
       *DynamicTables(index_path, 'stdlib/dynamic_tables',
                      'DynamicTables').fetch(),
       *Memory(index_path, 'stdlib/linux', 'Memory').fetch(),
