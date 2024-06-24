@@ -1,0 +1,154 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87926b00_60a31978",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-24T15:20:24Z",
+      "side": 1,
+      "message": "creating indices in plain SQLite.",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 41
+      },
+      "revId": "ef9b9dab34b2f79194dd01710bbfa4c27e060a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c9919c2_5b443bac",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-24T15:20:24Z",
+      "side": 1,
+      "message": "for them. This is usually the case if you are joining on the columns in the index or frequently query the data inside.",
+      "range": {
+        "startLine": 138,
+        "startChar": 21,
+        "endLine": 138,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ef094404_9248e794",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/analysis/perfetto-sql-syntax.md",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "when there is a need for performance improvement. If you are not sure, please\nreach out to perfetto-dev@google.com.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ef9b9dab34b2f79194dd01710bbfa4c27e060a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9952f72d_75d8f5f9",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-24T15:20:24Z",
+      "side": 1,
+      "message": "We should add a note that it\u0027s not necessary to create indexes on id columns as there are already optimizations to speed those up. But we need to phrase it in a way that people will understand that it\u0027s only applicable to \"primary key\" columns (e.g. it\u0027s ok to create an index on track_id in slice but not id on track).",
+      "revId": "ef9b9dab34b2f79194dd01710bbfa4c27e060a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf5bd3b5_3ecebdff",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-24T15:20:24Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 5
+      },
+      "revId": "ef9b9dab34b2f79194dd01710bbfa4c27e060a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa190cd6_b2dbae0d",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-24T15:20:24Z",
+      "side": 1,
+      "message": "Make a note that they will be used for views.",
+      "range": {
+        "startLine": 141,
+        "startChar": 54,
+        "endLine": 141,
+        "endChar": 64
+      },
+      "revId": "ef9b9dab34b2f79194dd01710bbfa4c27e060a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7106a39_36e72830",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-24T15:20:24Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is a good example as it stands today because we have special casing here.",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 61
+      },
+      "revId": "ef9b9dab34b2f79194dd01710bbfa4c27e060a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
