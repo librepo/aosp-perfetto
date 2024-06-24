@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c206ef2_0110fe7e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-24T09:29:03Z",
+      "side": 1,
+      "message": "Can you expand the message? What do you mean by available?",
+      "range": {
+        "startLine": 48,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "efdeabc6_bda4c9c4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "--\n-- This table contains the available frequencies of CPUs. The frequency is\n-- measured in KHz.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "eaff3067df454678827420a4edb1ba5833edf456",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
