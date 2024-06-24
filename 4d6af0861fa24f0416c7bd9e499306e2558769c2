@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ae05135_8e33248c",
+        "filename": "protos/perfetto/metrics/android/wattson_app_startup.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-24T23:33:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4c056e2_4701b3d1",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 13
+      },
+      "revId": "4d6af0861fa24f0416c7bd9e499306e2558769c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6b967c1_35d1df99",
@@ -65,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43d1d3fd_ff4b10da",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-24T23:33:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6b967c1_35d1df99",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 65
+      },
+      "revId": "4d6af0861fa24f0416c7bd9e499306e2558769c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f52047f_356c38ea",
@@ -78,6 +126,30 @@
       "writtenOn": "2024-06-24T10:35:37Z",
       "side": 1,
       "message": "You are not scaling anything.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 43
+      },
+      "revId": "4d6af0861fa24f0416c7bd9e499306e2558769c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc9d6ed_aff93acc",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-24T23:33:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f52047f_356c38ea",
       "range": {
         "startLine": 36,
         "startChar": 0,
@@ -113,6 +185,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72eb79ca_e51e9f27",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-24T23:33:18Z",
+      "side": 1,
+      "message": "Right, we want something with a little more resolution than just integer.",
+      "parentUuid": "3419cb38_95ea222f",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "4d6af0861fa24f0416c7bd9e499306e2558769c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd551b30_d0cb0d8d",
         "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
         "patchSetId": 6
@@ -124,6 +220,30 @@
       "writtenOn": "2024-06-24T10:35:37Z",
       "side": 1,
       "message": "Are you sure you don\u0027t want to group by startup? I\u0027m not sure that this value has sense now.",
+      "range": {
+        "startLine": 53,
+        "startChar": 24,
+        "endLine": 53,
+        "endChar": 27
+      },
+      "revId": "4d6af0861fa24f0416c7bd9e499306e2558769c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7839c7be_68569a07",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-24T23:33:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd551b30_d0cb0d8d",
       "range": {
         "startLine": 53,
         "startChar": 24,
