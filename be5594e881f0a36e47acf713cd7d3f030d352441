@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc6179c8_9f892593",
+        "filename": "ui/src/common/state_serialization.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-24T23:02:30Z",
+      "side": 1,
+      "message": "Actually done better, I created a zTime object that uses zod transform to go all the way to string -\u003e BigInt -\u003e base.Time",
+      "parentUuid": "515c47b2_6bc83967",
+      "range": {
+        "startLine": 76,
+        "startChar": 15,
+        "endLine": 76,
+        "endChar": 21
+      },
+      "revId": "be5594e881f0a36e47acf713cd7d3f030d352441",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23986853_110a6809",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-24T12:02:00Z",
       "side": 1,
       "message": "Just a thought, could we take advantage of zod\u0027s default values for some of these fields instead of using partial? I quite like the idea of getting zod to do as much as possible for us.\n\nThe default values would be mostly empty arrays for all the array types, but `viewport` would still be optional.\n\nhttps://zod.dev/?id\u003ddefault",
+      "range": {
+        "startLine": 83,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 10
+      },
+      "revId": "be5594e881f0a36e47acf713cd7d3f030d352441",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee3d18d1_f8dd2d68",
+        "filename": "ui/src/common/state_serialization.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-24T23:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23986853_110a6809",
       "range": {
         "startLine": 83,
         "startChar": 3,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26064de5_4481bd3b",
+        "filename": "ui/src/common/state_serialization.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-24T23:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afc92116_805ee4ad",
+      "range": {
+        "startLine": 167,
+        "startChar": 16,
+        "endLine": 167,
+        "endChar": 41
+      },
+      "revId": "be5594e881f0a36e47acf713cd7d3f030d352441",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c4f4970_1f4aac79",
@@ -87,6 +159,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e31c2ec_0a34fd8a",
+        "filename": "ui/src/common/state_serialization.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-24T23:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c4f4970_1f4aac79",
+      "revId": "be5594e881f0a36e47acf713cd7d3f030d352441",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e755ea17_bcdb216f",
@@ -100,6 +190,30 @@
       "writtenOn": "2024-06-24T12:02:00Z",
       "side": 1,
       "message": "What happens when parsing fails and zod throws an exception? We should probably catch this (or use `.safeParse()`) and just abort state recovery, right?\n\nOr does this already handled outside of the changes in this CL?\n\nEdit: Ooh I just saw that this can technically never fail as it\u0027s already pre-checked. See comment above.",
+      "range": {
+        "startLine": 196,
+        "startChar": 29,
+        "endLine": 196,
+        "endChar": 34
+      },
+      "revId": "be5594e881f0a36e47acf713cd7d3f030d352441",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f07a3979_66ac227f",
+        "filename": "ui/src/common/state_serialization.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-24T23:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e755ea17_bcdb216f",
       "range": {
         "startLine": 196,
         "startChar": 29,
@@ -133,6 +247,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d79d7686_76368c83",
+        "filename": "ui/src/common/state_serialization.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-24T23:02:30Z",
+      "side": 1,
+      "message": "Nah I\u0027m not going to bother restoring things that are too niche just for a little bit. If anybody complains send them to me (and if the complaint reason is legit i\u0027ll add some code). Not worth it for a few weeks",
+      "parentUuid": "b38a3f11_d83af873",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 16
+      },
+      "revId": "be5594e881f0a36e47acf713cd7d3f030d352441",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a85c861_48e7c323",
@@ -146,6 +284,30 @@
       "writtenOn": "2024-06-24T12:02:00Z",
       "side": 1,
       "message": "IDK about this, I\u0027m not sure I would bother attempting to parse old permalinks. I reckon we should just make sure that old configs loaded with zod don\u0027t result in weird subtle issues and then leave the old format in the past.\n\nLike we discussed, every time we bump the version number currently this breaks backward compat entirely, and this happens several times per month.",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 1
+      },
+      "revId": "be5594e881f0a36e47acf713cd7d3f030d352441",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebc2c689_7e3adbf1",
+        "filename": "ui/src/frontend/permalink.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-24T23:02:30Z",
+      "side": 1,
+      "message": "Well i\u0027m just going to try to resover two numbers and a list of pinned track keys (and I handle gracefully the case when they don\u0027t exist).\nI don\u0027t think much can go to wrong here, as I\u0027m assuming anything could be undefined.\nImho worth the trouble as it restores 90% of what most people care about.",
+      "parentUuid": "0a85c861_48e7c323",
       "range": {
         "startLine": 169,
         "startChar": 0,
