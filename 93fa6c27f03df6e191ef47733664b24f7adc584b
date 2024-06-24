@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61269682_bfe01680",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-24T09:37:29Z",
+      "side": 1,
+      "message": "Removing jank/internal/counters metric from here as it is redundant. Adding the blocking calls run metric in the new plugin. Changing the count back to 5.",
+      "parentUuid": "c84ba7d6_29f6dc4d",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 34
+      },
+      "revId": "93fa6c27f03df6e191ef47733664b24f7adc584b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd8e7453_0401a269",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-21T16:02:42Z",
       "side": 1,
       "message": "what about generating a method that also acceprts a filter for cuj name, and uses it to generate the sql query? in this way we can reuse it both here and in the other plugin\n\n(or even better, a method such as `pinAndroidJankCujs(nameFilter?: str)`",
+      "range": {
+        "startLine": 176,
+        "startChar": 25,
+        "endLine": 176,
+        "endChar": 39
+      },
+      "revId": "93fa6c27f03df6e191ef47733664b24f7adc584b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d51f3c5a_b06db5bd",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-24T09:37:29Z",
+      "side": 1,
+      "message": "I have implemented a function in the AndroidCujs plugin that can filter the jank cuj query with a list of cuj names. But this function does not directly pin the tracks. Thats because, when the tracks are added on load, we are using registerStatic track and when we are adding the tracks via command, then we are using the addDebugSliceTrack. So while we can reuse the query, columns and other data we can pin them directly.",
+      "parentUuid": "bd8e7453_0401a269",
       "range": {
         "startLine": 176,
         "startChar": 25,
@@ -84,6 +132,30 @@
           ]
         }
       ],
+      "revId": "93fa6c27f03df6e191ef47733664b24f7adc584b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbf295b7_d823f10e",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-24T09:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cd476dc_acdbd653",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 18
+      },
       "revId": "93fa6c27f03df6e191ef47733664b24f7adc584b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
