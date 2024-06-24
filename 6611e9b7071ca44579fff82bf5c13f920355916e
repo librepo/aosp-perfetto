@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d63ebf5d_e9830980",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-24T10:40:46Z",
+      "side": 1,
+      "message": "From `args.display_value` with key \u003d \"Jank type\".",
+      "range": {
+        "startLine": 19,
+        "startChar": 14,
+        "endLine": 19,
+        "endChar": 27
+      },
+      "revId": "6611e9b7071ca44579fff82bf5c13f920355916e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
