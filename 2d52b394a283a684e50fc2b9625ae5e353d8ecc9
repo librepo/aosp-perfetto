@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9f9651a_67f0dd9a",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-24T09:53:41Z",
+      "side": 1,
+      "message": "what about having a method that receives a string, and one that receives a string[]? The `string` one will just call the `string[]` one with one element. In this way we can avoid the typeof check which is not super nice",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8f2e474e_f815eda6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "export function jankCujQueryGenerator(cujName: string): SimpleSliceTrackConfig {\n  return jankCujQueryGeneratorInternal([cujName]);\n}\n\nexport function jankCujQueryGeneratorInternal(\n  cujNames: string[],\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "  if (cujNames.length \u003e 0) {\n    const cujNameList \u003d cujNames.map((name) \u003d\u003e `\u0027J\u003c${name}\u003e\u0027`).join(\u0027,\u0027);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2d52b394a283a684e50fc2b9625ae5e353d8ecc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "626e1ff3_c36cff5b",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-24T09:53:41Z",
+      "side": 1,
+      "message": "feel free to extract it in `JankType` once this is needed for other metics",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 50
+      },
+      "revId": "2d52b394a283a684e50fc2b9625ae5e353d8ecc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
