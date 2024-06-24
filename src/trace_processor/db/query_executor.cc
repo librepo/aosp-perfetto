@@ -200,6 +200,8 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
     return rm;
   }
 
+  PERFETTO_FATAL("Indexed used");
+
   for (uint32_t i = 0; i < maybe_idx_cols.size(); i++) {
     const Constraint& c = c_vec[i];
 

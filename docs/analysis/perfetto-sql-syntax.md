@@ -128,16 +128,17 @@ SELECT 1 as x, 'test' as y
 ### Index
 
 `CREATE PERFETTO INDEX` lets you create indexes on Perfetto tables, similar to
-how you create indexes in SQLite databases. These indexes are built on specific
+creating indices in plain SQLite. These indexes are built on specific
 columns, and Perfetto internally maintains these columns in a sorted order.
 This means any operation on an indexed column (or group of columns) will be
 significantly faster, as if you were operating on a column that's already
 sorted.
 
 NOTE: Indexes have non-trivial memory cost, so it's important to only use them
-when there is a need for performance improvement.
+when there is a need for for them. This is usually the case if you are joining
+on the columns in the index or frequently query the data inside.
 
-NOTE:Indexes will be used by views created on the indexed table, but they will 
+NOTE: Indexes will be used by views created on the indexed table, but they will
 not be inherited by any child tables, as shown in the below SQL.
 
 Example of usage:
@@ -163,9 +164,15 @@ SELECT * FROM foo WHERE track_id = 10 AND name > "b";
 
 -- The biggest difference should be noticeable on joins:
 -- This join:
-SELECT * FROM slice JOIN track WHERE slice.track_id = track.id;
+SELECT * 
+FROM slice 
+JOIN track USING slice.track_id = track.id 
+WHERE slice.name > "b";
 -- will be noticeably slower than this:
-SELECT * FROM foo JOIN track WHERE slice.track_id = track.id;
+SELECT * 
+FROM foo 
+JOIN track USING slice.track_id = track.id 
+WHERE foo.name > "b";
 ```
 
 Indexes can be dropped:
