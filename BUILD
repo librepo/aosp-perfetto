@@ -242,6 +242,10 @@ perfetto_cc_library(
         ":src_trace_processor_importers_perf_perf",
         ":src_trace_processor_importers_perf_record",
         ":src_trace_processor_importers_perf_tracker",
+        ":src_trace_processor_importers_pigweed_full",
+        ":src_trace_processor_importers_pigweed_pw_base64_full",
+        ":src_trace_processor_importers_pigweed_pw_tokenizer_full",
+        ":src_trace_processor_importers_pigweed_pw_varint_full",
         ":src_trace_processor_importers_proto_full",
         ":src_trace_processor_importers_proto_minimal",
         ":src_trace_processor_importers_proto_packet_sequence_state_generation_hdr",
@@ -1762,6 +1766,46 @@ perfetto_filegroup(
     ],
 )
 
+# GN target: //src/trace_processor/importers/pigweed/pw_base64:full
+perfetto_filegroup(
+    name = "src_trace_processor_importers_pigweed_pw_base64_full",
+    srcs = [
+        "src/trace_processor/importers/pigweed/pw_base64/base64.cc",
+        "src/trace_processor/importers/pigweed/pw_base64/base64.h",
+    ],
+)
+
+# GN target: //src/trace_processor/importers/pigweed/pw_tokenizer:full
+perfetto_filegroup(
+    name = "src_trace_processor_importers_pigweed_pw_tokenizer_full",
+    srcs = [
+        "src/trace_processor/importers/pigweed/pw_tokenizer/decode.cc",
+        "src/trace_processor/importers/pigweed/pw_tokenizer/detokenize.cc",
+        "src/trace_processor/importers/pigweed/pw_tokenizer/detokenize.h",
+        "src/trace_processor/importers/pigweed/pw_tokenizer/token_database.cc",
+        "src/trace_processor/importers/pigweed/pw_tokenizer/token_database.h",
+    ],
+)
+
+# GN target: //src/trace_processor/importers/pigweed/pw_varint:full
+perfetto_filegroup(
+    name = "src_trace_processor_importers_pigweed_pw_varint_full",
+    srcs = [
+        "src/trace_processor/importers/pigweed/pw_varint/varint.cc",
+        "src/trace_processor/importers/pigweed/pw_varint/varint.h",
+        "src/trace_processor/importers/pigweed/pw_varint/varint_c.c",
+    ],
+)
+
+# GN target: //src/trace_processor/importers/pigweed:full
+perfetto_filegroup(
+    name = "src_trace_processor_importers_pigweed_full",
+    srcs = [
+        "src/trace_processor/importers/pigweed/pigweed_parser.cc",
+        "src/trace_processor/importers/pigweed/pigweed_parser.h",
+    ],
+)
+
 # GN target: //src/trace_processor/importers/proto/winscope:full
 perfetto_filegroup(
     name = "src_trace_processor_importers_proto_winscope_full",
@@ -1830,6 +1874,8 @@ perfetto_filegroup(
         "src/trace_processor/importers/proto/heap_graph_tracker.h",
         "src/trace_processor/importers/proto/metadata_module.cc",
         "src/trace_processor/importers/proto/metadata_module.h",
+        "src/trace_processor/importers/proto/pigweed_module.cc",
+        "src/trace_processor/importers/proto/pigweed_module.h",
         "src/trace_processor/importers/proto/statsd_module.cc",
         "src/trace_processor/importers/proto/statsd_module.h",
         "src/trace_processor/importers/proto/string_encoding_utils.cc",
@@ -6077,6 +6123,10 @@ perfetto_cc_library(
         ":src_trace_processor_importers_perf_perf",
         ":src_trace_processor_importers_perf_record",
         ":src_trace_processor_importers_perf_tracker",
+        ":src_trace_processor_importers_pigweed_full",
+        ":src_trace_processor_importers_pigweed_pw_base64_full",
+        ":src_trace_processor_importers_pigweed_pw_tokenizer_full",
+        ":src_trace_processor_importers_pigweed_pw_varint_full",
         ":src_trace_processor_importers_proto_full",
         ":src_trace_processor_importers_proto_minimal",
         ":src_trace_processor_importers_proto_packet_sequence_state_generation_hdr",
@@ -6258,6 +6308,10 @@ perfetto_cc_binary(
         ":src_trace_processor_importers_perf_perf",
         ":src_trace_processor_importers_perf_record",
         ":src_trace_processor_importers_perf_tracker",
+        ":src_trace_processor_importers_pigweed_full",
+        ":src_trace_processor_importers_pigweed_pw_base64_full",
+        ":src_trace_processor_importers_pigweed_pw_tokenizer_full",
+        ":src_trace_processor_importers_pigweed_pw_varint_full",
         ":src_trace_processor_importers_proto_full",
         ":src_trace_processor_importers_proto_minimal",
         ":src_trace_processor_importers_proto_packet_sequence_state_generation_hdr",
@@ -6499,6 +6553,10 @@ perfetto_cc_binary(
         ":src_trace_processor_importers_perf_perf",
         ":src_trace_processor_importers_perf_record",
         ":src_trace_processor_importers_perf_tracker",
+        ":src_trace_processor_importers_pigweed_full",
+        ":src_trace_processor_importers_pigweed_pw_base64_full",
+        ":src_trace_processor_importers_pigweed_pw_tokenizer_full",
+        ":src_trace_processor_importers_pigweed_pw_varint_full",
         ":src_trace_processor_importers_proto_full",
         ":src_trace_processor_importers_proto_minimal",
         ":src_trace_processor_importers_proto_packet_sequence_state_generation_hdr",
