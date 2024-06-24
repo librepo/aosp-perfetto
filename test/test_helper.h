@@ -135,7 +135,8 @@ class ServiceThread {
       TracingService::InitOpts init_opts = {};
       if (enable_relay_endpoint_)
         init_opts.enable_relay_endpoint = true;
-      svc_ = ServiceIPCHost::CreateInstance(runner_->get(), init_opts);
+      svc_ = ServiceIPCHost::CreateInstance(runner_->get(), runner_->get(),
+                                            init_opts);
       auto producer_sockets = TokenizeProducerSockets(producer_socket_.c_str());
       for (const auto& producer_socket : producer_sockets) {
         // In some cases the socket is a TCP or abstract unix.

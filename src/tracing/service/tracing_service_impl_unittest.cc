@@ -205,7 +205,7 @@ class TracingServiceImplTest : public testing::Test {
         std::unique_ptr<SharedMemory::Factory>(new TestSharedMemory::Factory());
     svc.reset(static_cast<TracingServiceImpl*>(
         TracingService::CreateInstance(std::move(shm_factory), &task_runner,
-                                       init_opts)
+                                       &task_runner, init_opts)
             .release()));
     svc->SetMinWritePeriodMsForTesting(1);
   }

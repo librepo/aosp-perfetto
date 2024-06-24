@@ -44,7 +44,7 @@ class TracingServiceThread {
         producer_socket_(producer_socket),
         consumer_socket_(consumer_socket) {
     runner_.PostTaskAndWaitForTesting([this]() {
-      svc_ = ServiceIPCHost::CreateInstance(&runner_);
+      svc_ = ServiceIPCHost::CreateInstance(&runner_, &runner_);
       bool res =
           svc_->Start(producer_socket_.c_str(), consumer_socket_.c_str());
       if (!res) {

@@ -34,14 +34,18 @@ class Host;
 class ServiceIPCHostImpl : public ServiceIPCHost {
  public:
   explicit ServiceIPCHostImpl(base::TaskRunner*,
+                              base::TaskRunner*,
                               TracingService::InitOpts init_opts = {});
   ~ServiceIPCHostImpl() override;
 
   // ServiceIPCHost implementation.
   bool Start(const std::vector<std::string>& producer_socket_names,
              const char* consumer_socket_name) override;
-  bool Start(base::ScopedSocketHandle producer_socket_fd,
-             base::ScopedSocketHandle consumer_socket_fd) override;
+  bool StartProducer(
+      const std::vector<std::string>& producer_socket_names) override;
+  bool StartConsumer(const char* consumer_socket_name) override;
+  bool StartProducer(base::ScopedSocketHandle producer_socket_fd) override;
+  bool StartConsumer(base::ScopedSocketHandle consumer_socket_fd) override;
   bool Start(std::unique_ptr<ipc::Host> producer_host,
              std::unique_ptr<ipc::Host> consumer_host) override;
 
@@ -49,9 +53,12 @@ class ServiceIPCHostImpl : public ServiceIPCHost {
 
  private:
   bool DoStart();
+  bool DoStartProducer();
+  bool DoStartConsumer();
   void Shutdown();
 
-  base::TaskRunner* const task_runner_;
+  base::TaskRunner* const producer_task_runner_;
+  base::TaskRunner* const consumer_task_runner_;
   const TracingService::InitOpts init_opts_;
   std::unique_ptr<TracingService> svc_;  // The service business logic.
 

@@ -141,7 +141,8 @@ class TracingIntegrationTest : public ::testing::Test {
     task_runner_.reset(new base::TestTaskRunner());
 
     // Create the service host.
-    svc_ = ServiceIPCHost::CreateInstance(task_runner_.get());
+    svc_ =
+        ServiceIPCHost::CreateInstance(task_runner_.get(), task_runner_.get());
     svc_->Start(kProducerSock.name(), kConsumerSock.name());
 
     // Create and connect a Producer.

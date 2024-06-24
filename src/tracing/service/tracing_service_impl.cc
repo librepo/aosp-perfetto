@@ -241,15 +241,18 @@ std::optional<protozero::StringFilter::Policy> ConvertPolicy(
 // static
 std::unique_ptr<TracingService> TracingService::CreateInstance(
     std::unique_ptr<SharedMemory::Factory> shm_factory,
-    base::TaskRunner* task_runner,
+    base::TaskRunner* producer_task_runner,
+    base::TaskRunner* consumer_task_runner,
     InitOpts init_opts) {
   return std::unique_ptr<TracingService>(
-      new TracingServiceImpl(std::move(shm_factory), task_runner, init_opts));
+      new TracingServiceImpl(std::move(shm_factory), producer_task_runner,
+                             consumer_task_runner, init_opts));
 }
 
 TracingServiceImpl::TracingServiceImpl(
     std::unique_ptr<SharedMemory::Factory> shm_factory,
-    base::TaskRunner* task_runner,
+    base::TaskRunner* producer_task_runner,
+    base::TaskRunner* consumer_task_runner,
     InitOpts init_opts)
     : init_opts_(init_opts),
       shm_factory_(std::move(shm_factory)),
@@ -257,9 +260,11 @@ TracingServiceImpl::TracingServiceImpl(
       buffer_ids_(kMaxTraceBufferID),
       trigger_probability_rand_(
           static_cast<uint32_t>(base::GetWallTimeNs().count())),
-      consumer_worker_(std::make_unique<ConsumerWorker>(task_runner, this)),
-      task_runnerw_(task_runner) {
-  PERFETTO_DCHECK(task_runner);
+      consumer_worker_(
+          std::make_unique<ConsumerWorker>(consumer_task_runner, this)),
+      task_runnerw_(producer_task_runner) {
+  PERFETTO_DCHECK(producer_task_runner);
+  PERFETTO_DCHECK(consumer_task_runner);
 }
 
 TracingServiceImpl::~TracingServiceImpl() {

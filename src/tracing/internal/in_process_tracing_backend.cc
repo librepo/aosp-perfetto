@@ -68,7 +68,8 @@ TracingService* InProcessTracingBackend::GetOrCreateService(
   if (!service_) {
     std::unique_ptr<InProcessSharedMemory::Factory> shm(
         new InProcessSharedMemory::Factory());
-    service_ = TracingService::CreateInstance(std::move(shm), task_runner);
+    service_ = TracingService::CreateInstance(std::move(shm), task_runner,
+                                              task_runner);
     service_->SetSMBScrapingEnabled(true);
   }
   return service_.get();

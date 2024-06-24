@@ -348,7 +348,8 @@ class PERFETTO_EXPORT_COMPONENT TracingService {
   // nullptr, in which case TracingService will not support compression.
   static std::unique_ptr<TracingService> CreateInstance(
       std::unique_ptr<SharedMemory::Factory>,
-      base::TaskRunner*,
+      base::TaskRunner* producer_task_runner,
+      base::TaskRunner* consumer_task_runner,
       InitOpts init_opts = {});
 
   virtual ~TracingService();

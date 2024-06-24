@@ -44,6 +44,7 @@ class PERFETTO_EXPORT_COMPONENT ServiceIPCHost {
  public:
   static std::unique_ptr<ServiceIPCHost> CreateInstance(
       base::TaskRunner*,
+      base::TaskRunner*,
       TracingService::InitOpts = {});
   virtual ~ServiceIPCHost();
 
@@ -59,11 +60,17 @@ class PERFETTO_EXPORT_COMPONENT ServiceIPCHost {
   virtual bool Start(const std::vector<std::string>& producer_socket_names,
                      const char* consumer_socket_name) = 0;
 
+  // Start listening on the Producer & Consumer ports. Returns false in case of
+  // failure (e.g., something else is listening on |socket_name|).
+  virtual bool StartProducer(
+      const std::vector<std::string>& producer_socket_names) = 0;
+  virtual bool StartConsumer(const char* consumer_socket_name) = 0;
+
   // Like the above, but takes two file descriptors to already bound sockets.
   // This is used when building as part of the Android tree, where init opens
   // and binds the socket beore exec()-ing us.
-  virtual bool Start(base::ScopedSocketHandle producer_socket_fd,
-                     base::ScopedSocketHandle consumer_socket_fd) = 0;
+  virtual bool StartProducer(base::ScopedSocketHandle producer_socket_fd) = 0;
+  virtual bool StartConsumer(base::ScopedSocketHandle consumer_socket_fd) = 0;
 
   // Allows callers to supply preconstructed Hosts.
   virtual bool Start(std::unique_ptr<ipc::Host> producer_host,

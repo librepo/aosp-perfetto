@@ -241,7 +241,8 @@ class TracingServiceImpl : public TracingService {
   };
 
   explicit TracingServiceImpl(std::unique_ptr<SharedMemory::Factory>,
-                              base::TaskRunner*,
+                              base::TaskRunner* producer_task_runner,
+                              base::TaskRunner* consumer_task_runner,
                               InitOpts = {});
   ~TracingServiceImpl() override;
 

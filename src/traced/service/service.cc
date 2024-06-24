@@ -21,6 +21,7 @@
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/getopt.h"
 #include "perfetto/ext/base/string_utils.h"
+#include "perfetto/ext/base/thread_task_runner.h"
 #include "perfetto/ext/base/unix_socket.h"
 #include "perfetto/ext/base/unix_task_runner.h"
 #include "perfetto/ext/base/utils.h"
@@ -130,6 +131,8 @@ int PERFETTO_EXPORT_ENTRYPOINT ServiceMain(int argc, char** argv) {
   }
 
   base::UnixTaskRunner task_runner;
+  base::ThreadTaskRunner consumer_task_runner =
+      base::ThreadTaskRunner::CreateAndStart("consumer_thread");
   std::unique_ptr<ServiceIPCHost> svc;
   TracingService::InitOpts init_opts = {};
 #if PERFETTO_BUILDFLAG(PERFETTO_ZLIB)
@@ -137,7 +140,8 @@ int PERFETTO_EXPORT_ENTRYPOINT ServiceMain(int argc, char** argv) {
 #endif
   if (enable_relay_endpoint)
     init_opts.enable_relay_endpoint = true;
-  svc = ServiceIPCHost::CreateInstance(&task_runner, init_opts);
+  svc = ServiceIPCHost::CreateInstance(&task_runner, &consumer_task_runner,
+                                       init_opts);
 
   // When built as part of the Android tree, the two socket are created and
   // bound by init and their fd number is passed in two env variables.
@@ -151,8 +155,12 @@ int PERFETTO_EXPORT_ENTRYPOINT ServiceMain(int argc, char** argv) {
     PERFETTO_CHECK(false);
 #else
     base::ScopedFile producer_fd(atoi(env_prod));
-    base::ScopedFile consumer_fd(atoi(env_cons));
-    started = svc->Start(std::move(producer_fd), std::move(consumer_fd));
+    started = svc->StartProducer(std::move(producer_fd));
+    // XXX this uses ForTesting
+    consumer_task_runner.PostTaskAndWaitForTesting([&svc, env_cons] {
+      base::ScopedFile consumer_fd(atoi(env_cons));
+      svc->StartConsumer(std::move(consumer_fd));
+    });
 #endif
   } else {
     auto producer_sockets = TokenizeProducerSockets(GetProducerSocket());
@@ -160,7 +168,9 @@ int PERFETTO_EXPORT_ENTRYPOINT ServiceMain(int argc, char** argv) {
       remove(producer_socket.c_str());
     }
     remove(GetConsumerSocket());
-    started = svc->Start(producer_sockets, GetConsumerSocket());
+    started = svc->StartProducer(producer_sockets);
+    consumer_task_runner.PostTaskAndWaitForTesting(
+        [&svc] { svc->StartConsumer(GetConsumerSocket()); });
 
     if (!producer_socket_group.empty()) {
       auto status = base::OkStatus();

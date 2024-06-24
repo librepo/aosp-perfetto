@@ -41,15 +41,19 @@ constexpr uint32_t kProducerSocketTxTimeoutMs = 10;
 // Implements the publicly exposed factory method declared in
 // include/tracing/posix_ipc/posix_service_host.h.
 std::unique_ptr<ServiceIPCHost> ServiceIPCHost::CreateInstance(
-    base::TaskRunner* task_runner,
+    base::TaskRunner* producer_task_runner,
+    base::TaskRunner* consumer_task_runner,
     TracingService::InitOpts init_opts) {
-  return std::unique_ptr<ServiceIPCHost>(
-      new ServiceIPCHostImpl(task_runner, init_opts));
+  return std::unique_ptr<ServiceIPCHost>(new ServiceIPCHostImpl(
+      producer_task_runner, consumer_task_runner, init_opts));
 }
 
-ServiceIPCHostImpl::ServiceIPCHostImpl(base::TaskRunner* task_runner,
+ServiceIPCHostImpl::ServiceIPCHostImpl(base::TaskRunner* producer_task_runner,
+                                       base::TaskRunner* consumer_task_runner,
                                        TracingService::InitOpts init_opts)
-    : task_runner_(task_runner), init_opts_(init_opts) {}
+    : producer_task_runner_(producer_task_runner),
+      consumer_task_runner_(consumer_task_runner),
+      init_opts_(init_opts) {}
 
 ServiceIPCHostImpl::~ServiceIPCHostImpl() {}
 
@@ -60,23 +64,44 @@ bool ServiceIPCHostImpl::Start(
 
   // Initialize the IPC transport.
   for (const auto& producer_socket_name : producer_socket_names)
-    producer_ipc_ports_.emplace_back(
-        ipc::Host::CreateInstance(producer_socket_name.c_str(), task_runner_));
+    producer_ipc_ports_.emplace_back(ipc::Host::CreateInstance(
+        producer_socket_name.c_str(), producer_task_runner_));
   consumer_ipc_port_ =
-      ipc::Host::CreateInstance(consumer_socket_name, task_runner_);
+      ipc::Host::CreateInstance(consumer_socket_name, consumer_task_runner_);
   return DoStart();
 }
 
-bool ServiceIPCHostImpl::Start(base::ScopedSocketHandle producer_socket_fd,
-                               base::ScopedSocketHandle consumer_socket_fd) {
+bool ServiceIPCHostImpl::StartProducer(
+    const std::vector<std::string>& producer_socket_names) {
+  // Initialize the IPC transport.
+  for (const auto& producer_socket_name : producer_socket_names)
+    producer_ipc_ports_.emplace_back(ipc::Host::CreateInstance(
+        producer_socket_name.c_str(), producer_task_runner_));
+  return DoStartProducer();
+}
+
+bool ServiceIPCHostImpl::StartConsumer(const char* consumer_socket_name) {
+  // Initialize the IPC transport.
+  consumer_ipc_port_ =
+      ipc::Host::CreateInstance(consumer_socket_name, consumer_task_runner_);
+  return DoStartConsumer();
+}
+
+bool ServiceIPCHostImpl::StartProducer(
+    base::ScopedSocketHandle producer_socket_fd) {
+  // Initialize the IPC transport.
+  producer_ipc_ports_.emplace_back(ipc::Host::CreateInstance(
+      std::move(producer_socket_fd), producer_task_runner_));
+  return DoStartProducer();
+}
+
+bool ServiceIPCHostImpl::StartConsumer(
+    base::ScopedSocketHandle consumer_socket_fd) {
   PERFETTO_CHECK(!svc_);  // Check if already started.
 
-  // Initialize the IPC transport.
-  producer_ipc_ports_.emplace_back(
-      ipc::Host::CreateInstance(std::move(producer_socket_fd), task_runner_));
-  consumer_ipc_port_ =
-      ipc::Host::CreateInstance(std::move(consumer_socket_fd), task_runner_);
-  return DoStart();
+  consumer_ipc_port_ = ipc::Host::CreateInstance(std::move(consumer_socket_fd),
+                                                 consumer_task_runner_);
+  return DoStartConsumer();
 }
 
 bool ServiceIPCHostImpl::Start(std::unique_ptr<ipc::Host> producer_host,
@@ -93,6 +118,18 @@ bool ServiceIPCHostImpl::Start(std::unique_ptr<ipc::Host> producer_host,
 }
 
 bool ServiceIPCHostImpl::DoStart() {
+  bool res = DoStartProducer();
+  if (!res) {
+    return false;
+  }
+  res = DoStartConsumer();
+  if (!res) {
+    return false;
+  }
+  return true;
+}
+
+bool ServiceIPCHostImpl::DoStartProducer() {
   // Create and initialize the platform-independent tracing business logic.
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
   std::unique_ptr<SharedMemory::Factory> shm_factory(
@@ -101,10 +138,11 @@ bool ServiceIPCHostImpl::DoStart() {
   std::unique_ptr<SharedMemory::Factory> shm_factory(
       new PosixSharedMemory::Factory());
 #endif
-  svc_ = TracingService::CreateInstance(std::move(shm_factory), task_runner_,
-                                        init_opts_);
+  svc_ = TracingService::CreateInstance(std::move(shm_factory),
+                                        producer_task_runner_,
+                                        consumer_task_runner_, init_opts_);
 
-  if (producer_ipc_ports_.empty() || !consumer_ipc_port_) {
+  if (producer_ipc_ports_.empty()) {
     Shutdown();
     return false;
   }
@@ -135,11 +173,17 @@ bool ServiceIPCHostImpl::DoStart() {
         std::unique_ptr<ipc::Service>(new RelayIPCService(svc_.get())));
     PERFETTO_CHECK(relay_service_exposed);
   }
+  return true;
+}
 
+bool ServiceIPCHostImpl::DoStartConsumer() {
+  if (!consumer_ipc_port_) {
+    // XXX This used to shutdown!!
+    return false;
+  }
   bool consumer_service_exposed = consumer_ipc_port_->ExposeService(
       std::unique_ptr<ipc::Service>(new ConsumerIPCService(svc_.get())));
   PERFETTO_CHECK(consumer_service_exposed);
-
   return true;
 }
 
