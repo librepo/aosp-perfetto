@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dea7293_8f794e40",
+        "filename": "CHANGELOG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-24T13:54:23Z",
+      "side": 1,
+      "message": "Can we add some documentation to the syntax page as well?",
+      "range": {
+        "startLine": 22,
+        "startChar": 18,
+        "endLine": 24,
+        "endChar": 49
+      },
+      "revId": "38086f711928599ba16a7d94ae825e50935a6e6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
