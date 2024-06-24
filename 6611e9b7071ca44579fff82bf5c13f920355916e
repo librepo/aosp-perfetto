@@ -22,6 +22,30 @@
       },
       "revId": "6611e9b7071ca44579fff82bf5c13f920355916e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "992c5fae_dfbeb987",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-24T10:54:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d63ebf5d_e9830980",
+      "range": {
+        "startLine": 19,
+        "startChar": 14,
+        "endLine": 19,
+        "endChar": 27
+      },
+      "revId": "6611e9b7071ca44579fff82bf5c13f920355916e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
