@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb98067c_60b5149d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/slices/flow.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-24T16:30:38Z",
+      "side": 1,
+      "message": "For now, can we keep this _ prefixed? We\u0027re taking a more cautious approach to exposing very broad operators like this.",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 42
+      },
+      "revId": "9014552e2230e7fcb848021cf2aded5b8c2a9fa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
