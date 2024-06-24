@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "515c47b2_6bc83967",
+        "filename": "ui/src/common/state_serialization.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-24T12:02:00Z",
+      "side": 1,
+      "message": "I kinda like the idea that these are of type `z.bigint()`, which allows us to define extra formatting rules like `bigint().positive()`.\n\nThis would involve defining a custom JSON serializer/reviver though like we did before, as they would need to be bigint by the time they get to zod.\n\nAnyway, just a suggestion. I\u0027m not going to block this CL on this. Just aware that changing it in the future would break the format.",
+      "range": {
+        "startLine": 76,
+        "startChar": 15,
+        "endLine": 76,
+        "endChar": 21
+      },
+      "revId": "be5594e881f0a36e47acf713cd7d3f030d352441",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23986853_110a6809",
+        "filename": "ui/src/common/state_serialization.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-24T12:02:00Z",
+      "side": 1,
+      "message": "Just a thought, could we take advantage of zod\u0027s default values for some of these fields instead of using partial? I quite like the idea of getting zod to do as much as possible for us.\n\nThe default values would be mostly empty arrays for all the array types, but `viewport` would still be optional.\n\nhttps://zod.dev/?id\u003ddefault",
+      "range": {
+        "startLine": 83,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 10
+      },
+      "revId": "be5594e881f0a36e47acf713cd7d3f030d352441",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afc92116_805ee4ad",
+        "filename": "ui/src/common/state_serialization.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-24T12:02:00Z",
+      "side": 1,
+      "message": "Oh this confused me, could we avoid calling schema.parse/safeParse three times and just call it once, storing the parsed results in globals instead?",
+      "range": {
+        "startLine": 167,
+        "startChar": 16,
+        "endLine": 167,
+        "endChar": 41
+      },
+      "revId": "be5594e881f0a36e47acf713cd7d3f030d352441",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c4f4970_1f4aac79",
+        "filename": "ui/src/common/state_serialization.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-24T12:02:00Z",
+      "side": 1,
+      "message": "Should we also add a version number in here in case we need to deprecate or change the format of a field?",
+      "revId": "be5594e881f0a36e47acf713cd7d3f030d352441",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e755ea17_bcdb216f",
+        "filename": "ui/src/common/state_serialization.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-24T12:02:00Z",
+      "side": 1,
+      "message": "What happens when parsing fails and zod throws an exception? We should probably catch this (or use `.safeParse()`) and just abort state recovery, right?\n\nOr does this already handled outside of the changes in this CL?\n\nEdit: Ooh I just saw that this can technically never fail as it\u0027s already pre-checked. See comment above.",
+      "range": {
+        "startLine": 196,
+        "startChar": 29,
+        "endLine": 196,
+        "endChar": 34
+      },
+      "revId": "be5594e881f0a36e47acf713cd7d3f030d352441",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b38a3f11_d83af873",
+        "filename": "ui/src/common/state_serialization.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-24T12:02:00Z",
+      "side": 1,
+      "message": "I know they\u0027re hopefully going away soon, but this isn\u0027t an exhaustive list of legacy selection types, right? Or did you make the executive decision to ignore any other types?",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 16
+      },
+      "revId": "be5594e881f0a36e47acf713cd7d3f030d352441",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a85c861_48e7c323",
+        "filename": "ui/src/frontend/permalink.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-24T12:02:00Z",
+      "side": 1,
+      "message": "IDK about this, I\u0027m not sure I would bother attempting to parse old permalinks. I reckon we should just make sure that old configs loaded with zod don\u0027t result in weird subtle issues and then leave the old format in the past.\n\nLike we discussed, every time we bump the version number currently this breaks backward compat entirely, and this happens several times per month.",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 1
+      },
+      "revId": "be5594e881f0a36e47acf713cd7d3f030d352441",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
