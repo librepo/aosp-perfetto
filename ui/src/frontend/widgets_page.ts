@@ -55,6 +55,7 @@ import {
   VirtualTableAttrs,
   VirtualTableRow,
 } from '../widgets/virtual_table';
+import {TagInput} from '../widgets/tag_input';
 
 const DATA_ENGLISH_LETTER_FREQUENCY = {
   table: [
@@ -589,6 +590,9 @@ let virtualTableData: {offset: number; rows: VirtualTableRow[]} = {
   offset: 0,
   rows: [],
 };
+
+const tags: string[] = [];
+let tagInputValue: string = '';
 
 export const WidgetsPage = createPage({
   view() {
@@ -1203,6 +1207,28 @@ export const WidgetsPage = createPage({
             },
           };
           return m(VirtualTable, attrs);
+        },
+      }),
+      m(WidgetShowcase, {
+        label: 'Tag Input',
+        description: `Input with tags`,
+        renderWidget: () => {
+          return m(TagInput, {
+            tags,
+            value: tagInputValue,
+            onTagAdd: (tag) => {
+              tags.push(tag);
+              tagInputValue = '';
+              raf.scheduleFullRedraw();
+            },
+            onChange: (value) => {
+              tagInputValue = value;
+            },
+            onTagRemove: (index) => {
+              tags.splice(index, 1);
+              raf.scheduleFullRedraw();
+            },
+          });
         },
       }),
     );
