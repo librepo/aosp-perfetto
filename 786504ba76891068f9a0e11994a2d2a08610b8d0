@@ -16,6 +16,23 @@
       "message": "Would it make sense to add this to the stdlib? It is something we use quite a lot when attributing some counter changes to random time intervals.",
       "revId": "786504ba76891068f9a0e11994a2d2a08610b8d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f40646c_6b77d52d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-24T11:32:22Z",
+      "side": 1,
+      "message": "Can you take a look at macro counter_leading_intervals! and decide whether it might be good enough?",
+      "revId": "786504ba76891068f9a0e11994a2d2a08610b8d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
