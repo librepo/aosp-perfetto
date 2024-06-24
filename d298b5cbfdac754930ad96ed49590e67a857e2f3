@@ -1,0 +1,219 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7e20f18_fd74b78b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-24T13:36:07Z",
+      "side": 1,
+      "message": "Very nice, few comments but otherwise looks in good shape",
+      "revId": "d298b5cbfdac754930ad96ed49590e67a857e2f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9881e177_c518fc50",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-24T13:36:07Z",
+      "side": 1,
+      "message": "assigning this does very little as this doesn\u0027t condition the PLOG.\n\nWhat I would do is more something along the lines of creating a helper function like LogOpenFailureOnce(const std::string\u0026) and use it everywhere\n\nThese thermal_error_logged_ are used inconsistently here",
+      "range": {
+        "startLine": 272,
+        "startChar": 4,
+        "endLine": 272,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f061e411_eb4249c8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "\nvoid LogOpenFailureOnce(const std::string\u0026 path) {\n  static bool logged \u003d false;\n  if (!logged) {\n    PERFETTO_PLOG(\"Failed to open %s\", path.c_str());\n    logged \u003d true;\n  }\n}\n"
+            },
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 257,
+                "startChar": 0,
+                "endLine": 260,
+                "endChar": 0
+              },
+              "replacement": "  if (!thermal_dir) {\n    LogOpenFailureOnce(\"/sys/class/thermal\");\n"
+            },
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 272,
+                "startChar": 0,
+                "endLine": 274,
+                "endChar": 0
+              },
+              "replacement": "    LogOpenFailureOnce(thermal_zone_temp_path.c_str());\n"
+            },
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 292,
+                "startChar": 0,
+                "endLine": 294,
+                "endChar": 0
+              },
+              "replacement": "    LogOpenFailureOnce(thermal_zone_temp_path.c_str());\n"
+            },
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 486,
+                "startChar": 0,
+                "endLine": 489,
+                "endChar": 0
+              },
+              "replacement": "  if (!devfreq_dir) {\n    LogOpenFailureOnce(\"/sys/class/devfreq\");\n"
+            },
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 500,
+                "startChar": 0,
+                "endLine": 503,
+                "endChar": 0
+              },
+              "replacement": "  if (!fd) {\n    LogOpenFailureOnce(cur_freq_path.c_str());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d298b5cbfdac754930ad96ed49590e67a857e2f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b65d701_a75633b0",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-24T13:36:07Z",
+      "side": 1,
+      "message": "nit: plz run this through clang-format",
+      "range": {
+        "startLine": 280,
+        "startChar": 8,
+        "endLine": 280,
+        "endChar": 10
+      },
+      "revId": "d298b5cbfdac754930ad96ed49590e67a857e2f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40ff0a39_b02025b8",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-24T13:36:07Z",
+      "side": 1,
+      "message": "out of curiosity, why do you do things in two stages?\nI think it\u0027s clearer if you make this:\n\nbase::StackString\u003c256\u003e thermal_zone_temp_path(\"/sys/calss/thermal/%s/%s\", ... ..",
+      "range": {
+        "startLine": 288,
+        "startChar": 49,
+        "endLine": 288,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b322c221_b365ea38",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 268,
+                "startChar": 0,
+                "endLine": 269,
+                "endChar": 0
+              },
+              "replacement": "  base::StackString\u003c256\u003e thermal_zone_temp_path(\"//%s/%s/%s\", thermal_base_path,\n"
+            },
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 288,
+                "startChar": 0,
+                "endLine": 289,
+                "endChar": 0
+              },
+              "replacement": "  base::StackString\u003c256\u003e thermal_zone_temp_path(\"//%s/%s/%s\", thermal_base_path,\n"
+            },
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 497,
+                "startChar": 0,
+                "endLine": 498,
+                "endChar": 0
+              },
+              "replacement": "  base::StackString\u003c256\u003e cur_freq_path(\"//%s/%s/%s\", devfreq_base_path,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d298b5cbfdac754930ad96ed49590e67a857e2f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a779bbc_90b96e06",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-24T13:36:07Z",
+      "side": 1,
+      "message": "a bit more reeadable if you do:\n\n```\nif (!thermal_dir)\n  return;\n  \n... so the rest is not indented further\n\n```",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 20
+      },
+      "revId": "d298b5cbfdac754930ad96ed49590e67a857e2f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
