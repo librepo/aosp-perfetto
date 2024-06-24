@@ -1,0 +1,402 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fea22a7_3c556959",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-24T15:10:47Z",
+      "side": 1,
+      "message": "nit: `generateJankCujTrackConfig`?",
+      "range": {
+        "startLine": 24,
+        "startChar": 16,
+        "endLine": 24,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9b1dd120_3d3285c7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "export function generateJankCujQuery(\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "    return generateJankCujQueryMultiple();\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "  return generateJankCujQueryMultiple([cujName]);\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "export function generateJankCujQueryMultiple(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2baac7d58da8f2f1d86e165a65e74fef9512dbfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb7f07d4_1904f771",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-24T15:10:47Z",
+      "side": 1,
+      "message": "```\n  const cujNames \u003d cujName ? [cujName] : [];\n  return generateJankCujQuery(cujNames);\n```",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2446fcd3_55a50806",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "  const cujNames \u003d cujName ? [cujName] : [];\n  return generateJankCujQuery(cujNames);\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "export function generateJankCujQuery(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2baac7d58da8f2f1d86e165a65e74fef9512dbfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5e168d3_07f7641e",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-24T15:10:47Z",
+      "side": 1,
+      "message": "can we use this in this plugin as well?",
+      "range": {
+        "startLine": 33,
+        "startChar": 16,
+        "endLine": 33,
+        "endChar": 45
+      },
+      "revId": "2baac7d58da8f2f1d86e165a65e74fef9512dbfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f164f80_2bb92693",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-24T15:10:47Z",
+      "side": 1,
+      "message": "probably this is not needed anymore?",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 50
+      },
+      "revId": "2baac7d58da8f2f1d86e165a65e74fef9512dbfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a78a80e_edd3e252",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-24T15:10:47Z",
+      "side": 1,
+      "message": "why creating an object here?",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 46
+      },
+      "revId": "2baac7d58da8f2f1d86e165a65e74fef9512dbfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "520be056_6c95b9f0",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-24T15:10:47Z",
+      "side": 1,
+      "message": "```\n if (!match?.groups) {\n    return undefined;\n  }\n\n  const { process, cujName, jankType } \u003d match.groups;\n```",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "2baac7d58da8f2f1d86e165a65e74fef9512dbfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d324b8f_bfc106ba",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-24T15:10:47Z",
+      "side": 1,
+      "message": "let\u0027s always add doc snippets to public exported methods",
+      "range": {
+        "startLine": 55,
+        "startChar": 22,
+        "endLine": 55,
+        "endChar": 35
+      },
+      "revId": "2baac7d58da8f2f1d86e165a65e74fef9512dbfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60db15b6_56a99410",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-24T15:10:47Z",
+      "side": 1,
+      "message": "any reason to make this async?",
+      "range": {
+        "startLine": 55,
+        "startChar": 7,
+        "endLine": 55,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0e625ba4_3d417423",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "export function addDebugTrack(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2baac7d58da8f2f1d86e165a65e74fef9512dbfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cae809a0_ee5fb4e7",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-24T15:10:47Z",
+      "side": 1,
+      "message": "nit: `jankyFramesDuringCujQuery`",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 22
+      },
+      "revId": "2baac7d58da8f2f1d86e165a65e74fef9512dbfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94f912c9_43822f60",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-24T15:10:47Z",
+      "side": 1,
+      "message": "nit; remove trailing spaces",
+      "range": {
+        "startLine": 76,
+        "startChar": 10,
+        "endLine": 76,
+        "endChar": 11
+      },
+      "revId": "2baac7d58da8f2f1d86e165a65e74fef9512dbfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9058835_2678931f",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-24T15:10:47Z",
+      "side": 1,
+      "message": "can we always only use \u0027static\u0027 ?",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "00b3c2c9_9821e696",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "  ctx.registerStaticTrack({\n    uri: `${PLUGIN_ID}#CUJScopedBoundaryTimes#${metricData}`,\n    displayName: `Jank CUJ: ${cuj}`,\n    groupName: DEBUG_TRACK_GROUP_NAME,\n    isPinned: true,\n    trackFactory: (trackCtx) \u003d\u003e {\n      return new SimpleSliceTrack(ctx.engine, trackCtx, jankCujTrackConfig);\n    },\n  });\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": "  const cujScopedJankSlice: SimpleSliceTrackConfig \u003d {\n    data: {\n      sqlSource: cujScopedQuery,\n      columns: [\u0027id\u0027, \u0027ts\u0027, \u0027dur\u0027],\n    },\n    columns: {ts: \u0027ts\u0027, dur: \u0027dur\u0027, name: \u0027id\u0027},\n    argColumns: [\u0027id\u0027, \u0027ts\u0027, \u0027dur\u0027],\n  };\n  ctx.registerStaticTrack({\n    uri: `${PLUGIN_ID}#CUJScopedJankSlice#${metricData}`,\n    displayName: jankTypeDisplayName + \u0027 missed frames in \u0027 + processName,\n    groupName: DEBUG_TRACK_GROUP_NAME,\n    isPinned: true,\n    trackFactory: (trackCtx) \u003d\u003e {\n      return new SimpleSliceTrack(ctx.engine, trackCtx, cujScopedJankSlice);\n    },\n  });\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2baac7d58da8f2f1d86e165a65e74fef9512dbfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df76078e_b647fea3",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-24T15:10:47Z",
+      "side": 1,
+      "message": "let\u0027s move this to a private method called `pinSingleCuj()` to improve clarity?",
+      "range": {
+        "startLine": 85,
+        "startChar": 3,
+        "endLine": 93,
+        "endChar": 7
+      },
+      "revId": "2baac7d58da8f2f1d86e165a65e74fef9512dbfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
