@@ -22,6 +22,30 @@
       },
       "revId": "38086f711928599ba16a7d94ae825e50935a6e6c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef6f03c6_4a0e796b",
+        "filename": "CHANGELOG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-24T16:08:26Z",
+      "side": 1,
+      "message": "I am doing this in next CL.",
+      "parentUuid": "9dea7293_8f794e40",
+      "range": {
+        "startLine": 22,
+        "startChar": 18,
+        "endLine": 24,
+        "endChar": 49
+      },
+      "revId": "38086f711928599ba16a7d94ae825e50935a6e6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
