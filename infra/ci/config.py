@@ -95,7 +95,7 @@ JOB_CONFIGS = {
     },
     'linux-gcc7-x86_64-release': {
         'PERFETTO_TEST_GN_ARGS':
-            'is_debug=false is_clang=false enable_perfetto_grpc=true'
+            'is_debug=false is_clang=false enable_perfetto_grpc=true '
             'cc="gcc-7" cxx="g++-7"',
         'PERFETTO_TEST_SCRIPT': 'test/ci/linux_tests.sh',
         'INSTALL_BUILD_DEPS': '--grpc',
