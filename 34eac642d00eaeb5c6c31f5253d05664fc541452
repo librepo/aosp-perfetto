@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fe4c97b_33ad445f",
+        "filename": "src/trace_processor/metrics/sql/android/jank/frames.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-24T07:58:16Z",
+      "side": 1,
+      "message": "nit: new line after this",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 44
+      },
+      "revId": "34eac642d00eaeb5c6c31f5253d05664fc541452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
