@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ad6199b_bbb5a17f",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/graph_scan.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-24T11:27:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be6a0daa_313bfbd1",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 65
+      },
+      "revId": "9c249db180a915665b324c29c12d646886375008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "882e23f7_df8a1e17",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d50db62c_87154071",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/scan.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-24T11:27:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "882e23f7_df8a1e17",
+      "range": {
+        "startLine": 25,
+        "startChar": 22,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "9c249db180a915665b324c29c12d646886375008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55be10fe_29a8d4f4",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-06-24T09:55:08Z",
       "side": 1,
       "message": "wraps around/to/for?",
+      "range": {
+        "startLine": 25,
+        "startChar": 22,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "9c249db180a915665b324c29c12d646886375008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca8ec2e_54a9f035",
+        "filename": "src/trace_processor/sqlite/bindings/sqlite_bind.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-24T11:27:44Z",
+      "side": 1,
+      "message": "This is a legitimate way to phrase.",
+      "parentUuid": "55be10fe_29a8d4f4",
       "range": {
         "startLine": 25,
         "startChar": 22,
@@ -111,6 +183,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39f8721a_a0bca84d",
+        "filename": "src/trace_processor/sqlite/bindings/sqlite_column.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-24T11:27:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3e7af816_eb786161",
+      "range": {
+        "startLine": 27,
+        "startChar": 22,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "9c249db180a915665b324c29c12d646886375008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a78a21f_e5c8bb5a",
@@ -134,6 +230,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "915e4a8f_4e10b165",
+        "filename": "src/trace_processor/sqlite/bindings/sqlite_stmt.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-24T11:27:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1a78a21f_e5c8bb5a",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "9c249db180a915665b324c29c12d646886375008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d396d951_e5394821",
@@ -147,6 +267,30 @@
       "writtenOn": "2024-06-24T09:55:08Z",
       "side": 1,
       "message": "FATAL_IF_ERROR maybe? It\u0027s quite common.",
+      "range": {
+        "startLine": 761,
+        "startChar": 6,
+        "endLine": 761,
+        "endChar": 47
+      },
+      "revId": "9c249db180a915665b324c29c12d646886375008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e2cd4dc_5d1859fc",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-24T11:27:44Z",
+      "side": 1,
+      "message": "Not for now, I think we should do something better here by extracting all of this out into a function.",
+      "parentUuid": "d396d951_e5394821",
       "range": {
         "startLine": 761,
         "startChar": 6,
