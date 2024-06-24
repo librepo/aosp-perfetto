@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d63e1d1_b1cf9007",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_idle.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-24T23:34:32Z",
+      "side": 1,
+      "message": "I want the smallest `ts` in `cpu_freq_counters` as well as the smallest `ts` per cpu, so that I can fill in the \"gap\" from the very first `ts` to the first `ts` per cpu.\n\nThis means all per CPU tracks start at the same time (they already end at same time) so I can do a SPAN_JOIN instead of SPAN_OUTER_JOIN.\n\nI split this portion up into 2 so hopefully it\u0027s clearer:\n1. find min `ts`\n2. find min `ts` per cpu",
+      "parentUuid": "6394473e_4ae3c566",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 4
+      },
+      "revId": "bf437aadac967ad6f9115d436772db7c446b619e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e6ecea0_588c872c",
         "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_idle.sql",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-12T06:42:05Z",
       "side": 1,
       "message": "`SELECT ts FROM first_cpu_idle_slices LIMIT 1` should be faster",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "bf437aadac967ad6f9115d436772db7c446b619e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "976a3e85_b5803bac",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_idle.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-24T23:34:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e6ecea0_588c872c",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6d0c09f_b0b057d8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_split.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-24T23:34:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bb5ed64_97caeaa2",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 73
+      },
+      "revId": "bf437aadac967ad6f9115d436772db7c446b619e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed6e75d6_1a28bb32",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-06-12T06:42:05Z",
       "side": 1,
       "message": "Quite often it\u0027s better to keep nulls, as nullable columns are generally faster for lookup.",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 47
+      },
+      "revId": "bf437aadac967ad6f9115d436772db7c446b619e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c8cc26_fa349cb1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/curves/ungrouped.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-24T23:34:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed6e75d6_1a28bb32",
       "range": {
         "startLine": 150,
         "startChar": 0,
