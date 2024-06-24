@@ -1,0 +1,160 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be6a0daa_313bfbd1",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/graph_scan.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-24T09:55:08Z",
+      "side": 1,
+      "message": "Please mention somewhere the complexities of both creation, query (if applicable) and memory.",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 65
+      },
+      "revId": "9c249db180a915665b324c29c12d646886375008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "882e23f7_df8a1e17",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/scan.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-24T09:55:08Z",
+      "side": 1,
+      "message": "Can you please add a comment about the usage? I know it\u0027s not exposed but there is no high cost in explaining how to use this functions. What is the required schema of the argument tables and so on.",
+      "range": {
+        "startLine": 25,
+        "startChar": 22,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "9c249db180a915665b324c29c12d646886375008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55be10fe_29a8d4f4",
+        "filename": "src/trace_processor/sqlite/bindings/sqlite_bind.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-24T09:55:08Z",
+      "side": 1,
+      "message": "wraps around/to/for?",
+      "range": {
+        "startLine": 25,
+        "startChar": 22,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "9c249db180a915665b324c29c12d646886375008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e7af816_eb786161",
+        "filename": "src/trace_processor/sqlite/bindings/sqlite_column.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-24T09:55:08Z",
+      "side": 1,
+      "message": "wraps around/to/for?",
+      "range": {
+        "startLine": 27,
+        "startChar": 22,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "627e6fbc_a3558c7e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/sqlite/bindings/sqlite_column.h",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "// This file wraps the SQLite functions which operate on stmt\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9c249db180a915665b324c29c12d646886375008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a78a21f_e5c8bb5a",
+        "filename": "src/trace_processor/sqlite/bindings/sqlite_stmt.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-24T09:55:08Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "9c249db180a915665b324c29c12d646886375008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d396d951_e5394821",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-24T09:55:08Z",
+      "side": 1,
+      "message": "FATAL_IF_ERROR maybe? It\u0027s quite common.",
+      "range": {
+        "startLine": 761,
+        "startChar": 6,
+        "endLine": 761,
+        "endChar": 47
+      },
+      "revId": "9c249db180a915665b324c29c12d646886375008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

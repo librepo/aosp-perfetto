@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2113569c_e64d8405",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/graph_scan.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-24T09:55:08Z",
+      "side": 1,
+      "message": "Ok. Just in my definition starting point was a root of the algorithm, but yeah, this word is overloaded when talking about trees.",
+      "parentUuid": "0245f878_643b2e66",
+      "range": {
+        "startLine": 81,
+        "startChar": 36,
+        "endLine": 81,
+        "endChar": 42
+      },
+      "revId": "fa224adabf9e0c50040cfc8c0dd0178cdbff8c87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "210e1cbc_ac09cb73",
