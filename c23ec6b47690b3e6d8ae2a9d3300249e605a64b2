@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90b381a1_d5df4c80",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-24T11:30:06Z",
+      "side": 1,
+      "message": "I was thinking for the future where we might want to reorder eq constraints depending on whether there is an index for this specific order. This can wait until we cleanup best index.",
+      "parentUuid": "6b95649f_58d649db",
+      "range": {
+        "startLine": 163,
+        "startChar": 27,
+        "endLine": 164,
+        "endChar": 39
+      },
+      "revId": "c23ec6b47690b3e6d8ae2a9d3300249e605a64b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95983c31_b288f5ed",
@@ -165,6 +189,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e0d664_b36b8b90",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-24T11:30:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95983c31_b288f5ed",
+      "range": {
+        "startLine": 256,
+        "startChar": 24,
+        "endLine": 259,
+        "endChar": 0
+      },
+      "revId": "c23ec6b47690b3e6d8ae2a9d3300249e605a64b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "546a94f7_7c8acadc",
@@ -178,6 +226,30 @@
       "writtenOn": "2024-06-21T16:39:09Z",
       "side": 1,
       "message": "This seems totally overkill. We just need std::vector\u003cIndex\u003e where Index is a struct:\n```\nstruct Index {\n  std::string name;\n  std::vector\u003cuint32_t\u003e columns;\n  std::vector\u003cuint32_t\u003e data;\n}\n```\n\nThat\u0027s it.",
+      "range": {
+        "startLine": 336,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 25
+      },
+      "revId": "c23ec6b47690b3e6d8ae2a9d3300249e605a64b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cf58c6e_6d20cca0",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-24T11:30:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "546a94f7_7c8acadc",
       "range": {
         "startLine": 336,
         "startChar": 0,
