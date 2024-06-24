@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1672788d_4af51e0b",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-24T12:46:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9f9651a_67f0dd9a",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "revId": "2d52b394a283a684e50fc2b9625ae5e353d8ecc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "626e1ff3_c36cff5b",
@@ -65,6 +89,30 @@
       "writtenOn": "2024-06-24T09:53:41Z",
       "side": 1,
       "message": "feel free to extract it in `JankType` once this is needed for other metics",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 50
+      },
+      "revId": "2d52b394a283a684e50fc2b9625ae5e353d8ecc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ce8611_fa08e8c5",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-24T12:46:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "626e1ff3_c36cff5b",
       "range": {
         "startLine": 32,
         "startChar": 12,
