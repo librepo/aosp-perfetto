@@ -12,14 +12,39 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {SimpleSliceTrackConfig} from '../../frontend/simple_slice_track';
 import {addDebugSliceTrack} from '../../public';
 import {Plugin, PluginContextTrace, PluginDescriptor} from '../../public';
 
 const JANK_CUJ_QUERY_PRECONDITIONS = `
   SELECT RUN_METRIC('android/android_jank_cuj.sql');
-  SELECT RUN_METRIC('android/jank/internal/counters.sql');
   INCLUDE PERFETTO MODULE android.critical_blocking_calls;
 `;
+
+export function jankCujQueryGenerator(
+  cujName?: string | string[],
+): SimpleSliceTrackConfig {
+  const jankCujQuery = JANK_CUJ_QUERY;
+  const jankCujColumns = JANK_COLUMNS;
+  let filterCuj: string = '';
+
+  if (typeof cujName == 'string') {
+    filterCuj = ` AND cuj.name = 'J<${cujName}>'`;
+  } else if (Array.isArray(cujName) && cujName.length > 0) {
+    const cujNameList = cujName.map((name) => `'J<${name}>'`).join(',');
+    filterCuj = ` AND cuj.name IN (${cujNameList})`;
+  }
+
+  const jankCujTrackConfig: SimpleSliceTrackConfig = {
+    data: {
+      sqlSource: `${jankCujQuery}${filterCuj}`,
+      columns: jankCujColumns,
+    },
+    columns: {ts: 'ts', dur: 'dur', name: 'name'},
+    argColumns: jankCujColumns,
+  };
+  return jankCujTrackConfig;
+}
 
 const JANK_CUJ_QUERY = `
     SELECT

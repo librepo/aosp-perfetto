@@ -17,8 +17,20 @@ import {PluginContextTrace} from '../../../public';
 // TODO: b/337774166 - Perfetto FT handler MetricData
 export interface FullTraceMetricData {}
 
-// TODO: b/337774166 - Perfetto CUJ handler MetricData
-export interface CujScopedMetricData {}
+/**
+ * Represents data for a CUJ scoped metric
+ * Eg.- perfetto_cuj_launcher-RECENTS_SCROLLING-counter_metrics-missed_sf_frames-mean
+ */
+export interface CujScopedMetricData {
+  /** Process name (e.g., com.google.android.apps.nexuslauncher) */
+  process: string;
+
+  /** Cuj interaction name (e.g., RECENTS_SCROLLING) */
+  cujName: string;
+
+  /** Jank type (e.g., app or sf missed frame) */
+  jankType: 'sf_frames' | 'app_frames' | 'frames';
+}
 
 // TODO: b/337774166 - Blocking Call handler MetricData
 export interface BlockingCallMetricData {}
@@ -54,4 +66,15 @@ export interface MetricHandler {
     ctx: PluginContextTrace,
     type: 'static' | 'debug',
   ): void;
+}
+
+// Expand process name for specific system processes
+export function expandProcessName(metricProcessName: string): string {
+  if (metricProcessName.includes('systemui')) {
+    return 'com.android.systemui';
+  } else if (metricProcessName.includes('launcher')) {
+    return 'com.google.android.apps.nexuslauncher';
+  } else {
+    return metricProcessName;
+  }
 }
