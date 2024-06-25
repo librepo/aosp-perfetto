@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3cb942f_6bce0a0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-25T11:35:38Z",
+      "side": 1,
+      "message": "Cool, looks good % a few comments",
+      "revId": "a8429050d5ce04014ec5d276f333f694c0605ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "480b9a32_add42596",
+        "filename": "docs/contributing/build-instructions.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-25T11:35:38Z",
+      "side": 1,
+      "message": "Can you define what `changed files` means here?",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 43
+      },
+      "revId": "a8429050d5ce04014ec5d276f333f694c0605ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "189a5ce5_ae4b544f",
+        "filename": "ui/format-sources",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-25T11:35:38Z",
+      "side": 1,
+      "message": "Perhaps we could just fall back to `--all` when no upstream is set (and this command fails)",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 14
+      },
+      "revId": "a8429050d5ce04014ec5d276f333f694c0605ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "352f67af_33aa1af9",
+        "filename": "ui/format-sources",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-25T11:35:38Z",
+      "side": 1,
+      "message": "I get an ugly set of warnings from eslint now. It seems to be a result of running esling on a specific list of files, some of which are in the `.eslintignore` file.\n\nThey\u0027re easy enough to ignore, but they might hide more serious warnings, and it\u0027s visual noise I don\u0027t want to parse when checking the output of the command.\n\nBefore we got around this by using the `ext` option to run it over all files with a given extension, which doesn\u0027t produce the warnings.\n\n```\neslint \u003cdir\u003e --ext \".js,.ts\"\n```\n\nPerhaps if the user specifies --all to format-sources, we could just use this instead of passing a specific list to eslint. Otherwise I guess we could try and suppress the warning some other way.",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 61
+      },
+      "revId": "a8429050d5ce04014ec5d276f333f694c0605ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
