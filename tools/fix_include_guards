@@ -27,7 +27,8 @@ def fix_guards(fpath, checkonly):
   with open(fpath, 'r', encoding='utf-8') as f:
     lines = [l.strip('\n') for l in f.readlines()]
 
-  if any(x.startswith('// fix_include_guards: off') for x in lines):
+  if any(x.startswith('// fix_include_guards: off')
+         or x.startswith('#pragma once') for x in lines):
     return 0
 
   res = []

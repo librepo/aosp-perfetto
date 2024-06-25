@@ -1,0 +1,73 @@
+# Copyright (C) 2024 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+source_set("full") {
+  configs -= [ "//gn/standalone:extra_warnings" ]
+  sources = [
+    "pigweed_lib/pw_assert/assert.h",
+    "pigweed_lib/pw_base64/base64.cc",
+    "pigweed_lib/pw_base64/base64.h",
+    "pigweed_lib/pw_bytes/array.h",
+    "pigweed_lib/pw_bytes/bit.h",
+    "pigweed_lib/pw_bytes/endian.h",
+    "pigweed_lib/pw_bytes/span.h",
+    "pigweed_lib/pw_containers/to_array.h",
+    "pigweed_lib/pw_polyfill/language_feature_macros.h",
+    "pigweed_lib/pw_polyfill/standard.h",
+    "pigweed_lib/pw_polyfill/static_assert.h",
+    "pigweed_lib/pw_preprocessor/compiler.h",
+    "pigweed_lib/pw_preprocessor/util.h",
+    "pigweed_lib/pw_result/internal/result_internal.h",
+    "pigweed_lib/pw_result/result.h",
+    "pigweed_lib/pw_span/internal/config.h",
+    "pigweed_lib/pw_span/internal/span_impl.h",
+    "pigweed_lib/pw_span/span.h",
+    "pigweed_lib/pw_status/internal/config.h",
+    "pigweed_lib/pw_status/status.h",
+    "pigweed_lib/pw_string/internal/string_impl.h",
+    "pigweed_lib/pw_string/string.h",
+    "pigweed_lib/pw_tokenizer/base64.cc",
+    "pigweed_lib/pw_tokenizer/base64.h",
+    "pigweed_lib/pw_tokenizer/config.h",
+    "pigweed_lib/pw_tokenizer/decode.cc",
+    "pigweed_lib/pw_tokenizer/detokenize.cc",
+    "pigweed_lib/pw_tokenizer/detokenize.h",
+    "pigweed_lib/pw_tokenizer/hash.h",
+    "pigweed_lib/pw_tokenizer/internal/decode.h",
+    "pigweed_lib/pw_tokenizer/internal/tokenize_string.h",
+    "pigweed_lib/pw_tokenizer/nested_tokenization.h",
+    "pigweed_lib/pw_tokenizer/token_database.cc",
+    "pigweed_lib/pw_tokenizer/token_database.h",
+    "pigweed_lib/pw_varint/varint.cc",
+    "pigweed_lib/pw_varint/varint.h",
+    "pigweed_lib/pw_varint/varint_c.c",
+    "pigweed_lib/stdcompat/bit.h",
+    "pigweed_lib/stdcompat/internal/bit.h",
+    "pigweed_lib/stdcompat/internal/type_traits.h",
+    "pigweed_lib/stdcompat/memory.h",
+    "pigweed_lib/stdcompat/type_traits.h",
+    "pigweed_lib/stdcompat/version.h",
+    "pixel_modem_parser.cc",
+    "pixel_modem_parser.h",
+  ]
+  deps = [
+    "../../../../gn:default_deps",
+    "../../../../include/perfetto/protozero:protozero",
+    "../../../../protos/perfetto/trace:zero",
+    "../../../base",
+    "../../storage",
+    "../../types",
+    "../common",
+  ]
+}
