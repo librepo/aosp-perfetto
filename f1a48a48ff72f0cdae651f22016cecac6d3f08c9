@@ -110,6 +110,167 @@
       ],
       "revId": "f1a48a48ff72f0cdae651f22016cecac6d3f08c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5433cc3f_bde83d53",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-25T11:31:53Z",
+      "side": 1,
+      "message": "let\u0027s just rename it `addTrack`? or `addMetricTrack`?",
+      "range": {
+        "startLine": 64,
+        "startChar": 9,
+        "endLine": 64,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8dc26850_a8bb054a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "  public addTrack(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f1a48a48ff72f0cdae651f22016cecac6d3f08c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18a6c3b1_10f6a32f",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped_unittest.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-25T11:31:53Z",
+      "side": 1,
+      "message": "does this stop at the first failure, or execute all of them and then outputs which one failed? Ideally the latter option would be preferable",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 60
+      },
+      "revId": "f1a48a48ff72f0cdae651f22016cecac6d3f08c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce975e7c_913cbe61",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-25T11:31:53Z",
+      "side": 1,
+      "message": "I think we still don\u0027t need this for the handler that is being added here right? or Are you adding it here as it inside calls all the other metrics we need?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e11b9984_78a3a4a5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "import {JANK_CUJ_QUERY_PRECONDITIONS} from \u0027./handlers/jankCujHandler\u0027;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "f1a48a48ff72f0cdae651f22016cecac6d3f08c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bf90a26_f2249edd",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-25T11:31:53Z",
+      "side": 1,
+      "message": "nit: let\u0027s remove this?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "f1a48a48ff72f0cdae651f22016cecac6d3f08c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "795ce2ed_70cb48f6",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-25T11:31:53Z",
+      "side": 1,
+      "message": "```\nfor (const { metricData, handler } of validMetrics) {\n        handler.addDebugTrack(metricData, ctx, type);\n      }\n```",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 44
+      },
+      "revId": "f1a48a48ff72f0cdae651f22016cecac6d3f08c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
