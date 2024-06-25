@@ -22,6 +22,30 @@
       },
       "revId": "f9098afffa2c70acecfec66ba520f59b3864be83",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5f93357_e6f4837c",
+        "filename": "infra/ci/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-06-25T13:48:28Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "3dbcb37b_050f6ede",
+      "range": {
+        "startLine": 95,
+        "startChar": 6,
+        "endLine": 96,
+        "endChar": 34
+      },
+      "revId": "f9098afffa2c70acecfec66ba520f59b3864be83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
