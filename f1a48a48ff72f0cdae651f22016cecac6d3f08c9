@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b9d34dc_00abbb37",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-25T12:24:41Z",
+      "side": 1,
+      "message": "This plugin only concerns Jank CUJs and blocking calls so I think the latency CUJ query will not be used here. An independent CL can be added later I suppose?",
+      "parentUuid": "d3acd163_453a74c9",
+      "range": {
+        "startLine": 24,
+        "startChar": 16,
+        "endLine": 24,
+        "endChar": 42
+      },
+      "revId": "f1a48a48ff72f0cdae651f22016cecac6d3f08c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d755d69f_9a7394f3",
@@ -112,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc7bb280_e9fb334e",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-25T12:24:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d755d69f_9a7394f3",
+      "range": {
+        "startLine": 31,
+        "startChar": 16,
+        "endLine": 31,
+        "endChar": 50
+      },
+      "revId": "f1a48a48ff72f0cdae651f22016cecac6d3f08c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5433cc3f_bde83d53",
@@ -153,6 +201,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "530e7334_30d0ea8e",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-25T12:24:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5433cc3f_bde83d53",
+      "range": {
+        "startLine": 64,
+        "startChar": 9,
+        "endLine": 64,
+        "endChar": 22
+      },
+      "revId": "f1a48a48ff72f0cdae651f22016cecac6d3f08c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18a6c3b1_10f6a32f",
@@ -166,6 +238,30 @@
       "writtenOn": "2024-06-25T11:31:53Z",
       "side": 1,
       "message": "does this stop at the first failure, or execute all of them and then outputs which one failed? Ideally the latter option would be preferable",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 60
+      },
+      "revId": "f1a48a48ff72f0cdae651f22016cecac6d3f08c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b657b4_ca8dcce5",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped_unittest.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-25T12:24:41Z",
+      "side": 1,
+      "message": "It runs all the tests and then tells which one fails. Inside a single test, it does not report which case failed. Like here, there are two tests that are described by the it cause - expect data and expect undefined. Both of these will run and output whether it passes or not. Inside any test (lets say the expect data one), it will fail at the first instance and not tell which item (of the multiple items in the list) caused the failure. I see that most tests follow this format eg. plugins_unittest.ts and some other ones follow the same format so I have also kept it this way.",
+      "parentUuid": "18a6c3b1_10f6a32f",
       "range": {
         "startLine": 63,
         "startChar": 0,
@@ -227,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c0199ff_4b6d9689",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-25T12:24:41Z",
+      "side": 1,
+      "message": "I am adding it here as it calls all the other metrics inside it. It includes the android_jank_cuj metric also. We don\u0027t need anything specific from this blocking call metric inside this CL but in the pinBlockingCall handler we will need it.",
+      "parentUuid": "ce975e7c_913cbe61",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 69
+      },
+      "revId": "f1a48a48ff72f0cdae651f22016cecac6d3f08c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bf90a26_f2249edd",
@@ -250,6 +370,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a3ef0f9_f286293e",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-25T12:24:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bf90a26_f2249edd",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "f1a48a48ff72f0cdae651f22016cecac6d3f08c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "795ce2ed_70cb48f6",
@@ -263,6 +407,30 @@
       "writtenOn": "2024-06-25T11:31:53Z",
       "side": 1,
       "message": "```\nfor (const { metricData, handler } of validMetrics) {\n        handler.addDebugTrack(metricData, ctx, type);\n      }\n```",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 44
+      },
+      "revId": "f1a48a48ff72f0cdae651f22016cecac6d3f08c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb74adf_9a840939",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-25T12:24:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "795ce2ed_70cb48f6",
       "range": {
         "startLine": 84,
         "startChar": 0,
