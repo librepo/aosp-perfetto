@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e389f243_49b8e6bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-25T09:12:57Z",
+      "side": 1,
+      "message": "Very nice!",
+      "revId": "1335ae8559d8898fa6aa26b722000feaed0b524f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d52256ef_e7588c60",
+        "filename": "ui/src/common/state_serialization.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-25T09:12:57Z",
+      "side": 1,
+      "message": "Tiny insignificant nit: could we reuse the `Result` type here - `Result\u003cParseStateResult\u003e`?",
+      "range": {
+        "startLine": 137,
+        "startChar": 12,
+        "endLine": 137,
+        "endChar": 28
+      },
+      "revId": "1335ae8559d8898fa6aa26b722000feaed0b524f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
