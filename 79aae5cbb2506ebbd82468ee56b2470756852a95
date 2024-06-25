@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "229ffd51_4a6cec77",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-25T12:27:07Z",
+      "side": 1,
+      "message": "Not any operation, we should not oversell what indexes can do 😊\n\nIt\u0027s only sorting style operations.",
+      "range": {
+        "startLine": 133,
+        "startChar": 11,
+        "endLine": 133,
+        "endChar": 25
+      },
+      "revId": "79aae5cbb2506ebbd82468ee56b2470756852a95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
