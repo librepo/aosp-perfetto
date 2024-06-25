@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb7481b0_53a8c14f",
+        "filename": "src/trace_processor/db/column/range_overlay.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-25T13:53:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4d466c8c_42e1243d",
+      "range": {
+        "startLine": 53,
+        "startChar": 29,
+        "endLine": 57,
+        "endChar": 3
+      },
+      "revId": "b17c34c3409d4b79c0c880b4bc468d7b8f2336c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7e57cfd_7541a3d0",
