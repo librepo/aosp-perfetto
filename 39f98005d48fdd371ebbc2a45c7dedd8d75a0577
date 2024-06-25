@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2041223_6d339ebd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-25T16:57:27Z",
+      "side": 1,
+      "message": "Looks good in general, but see comments on dependencies.",
+      "revId": "39f98005d48fdd371ebbc2a45c7dedd8d75a0577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16ec9359_c6734bd3",
+        "filename": "ui/src/controller/aggregation/wattson_aggregation_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-25T16:57:27Z",
+      "side": 1,
+      "message": "Core code like this controller shouldn\u0027t really access core_plugins (see comment below).",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 33
+      },
+      "revId": "39f98005d48fdd371ebbc2a45c7dedd8d75a0577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69c3ffd5_d0ecf0f7",
+        "filename": "ui/src/core_plugins/counter/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-25T16:57:27Z",
+      "side": 1,
+      "message": "Looks like you\u0027ve hit the ceiling of things you can do from within a pure plugin. Aggregations from plugins are coming soon (TM), but they\u0027re not here yet.\n\nAs you\u0027ve discovered, you need to modify the core to get the new controller working, but they share some common data. Plugins shouldn\u0027t be able to include things from the core, but \u0027core_plugins\u0027 are a special case, they can import what they like from the core. (By \u0027core\u0027 I\u0027m referring to anything in the base/controllers/frontend/core/etc... dirs). \u0027core_plugins\u0027 is the bucket where we shoved all the existing plugin-like things that were too intertwined to easily unpick from the core properly.\n\nHowever, there are still a few rules. The core should never depend on plugins (even core plugins) and plugins should not depend on other plugins. There are some violations that are difficult to remove, but we\u0027re trying to stop new code from doing so.\n\nThis is a long winded way of saying: could you move your entire plugin into the \u0027core_plugins\u0027 dir, then move `CPUSS_ESTIMATE_TRACK_KIND` into `src/core/track_kinds.ts`.\n\nOnce we work out how to get aggregations working from within plugins, someone can refactor this out into that plugin, and we can move your plugin back into the \u0027plugins\u0027 dir.",
+      "range": {
+        "startLine": 36,
+        "startChar": 13,
+        "endLine": 36,
+        "endChar": 38
+      },
+      "revId": "39f98005d48fdd371ebbc2a45c7dedd8d75a0577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
