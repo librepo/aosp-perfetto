@@ -33,6 +33,24 @@
       "message": "A couple of fly-by comments (thanks for adding this):\n- Would be nice if `backspace` on an empty input field ended up deleting the last tag.\n- (for the future) would be nice to have a similar widget, where the user can select tags from a predefined set.",
       "revId": "0368f3f4fd6e16949645863d1966212c866d2f1a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ecf9602_2a7dd13a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-25T14:48:36Z",
+      "side": 1,
+      "message": "\u003e Would be nice if backspace on an empty input field ended up deleting the last tag.\n\nDone\n\n\u003e (for the future) would be nice to have a similar widget, where the user can select tags from a predefined set.\n\nDefinitely - this was going to be my next step.",
+      "parentUuid": "adbbc325_f1a7ad4b",
+      "revId": "0368f3f4fd6e16949645863d1966212c866d2f1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
