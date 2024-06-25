@@ -664,6 +664,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a769e8f_443b633c",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-25T13:58:03Z",
+      "side": 1,
+      "message": "Checked with Steve offline.. let\u0027s keep this for now as there is no better way and change it once the interface for adding tracks is refactored",
+      "parentUuid": "207f2eb6_ebdba316",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "2baac7d58da8f2f1d86e165a65e74fef9512dbfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df76078e_b647fea3",
