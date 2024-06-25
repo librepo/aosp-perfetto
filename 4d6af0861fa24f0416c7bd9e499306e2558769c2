@@ -137,6 +137,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2001782f_32cc4186",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-25T20:14:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f456e0e_5eaa891a",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 65
+      },
+      "revId": "4d6af0861fa24f0416c7bd9e499306e2558769c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f52047f_356c38ea",
