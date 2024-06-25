@@ -270,7 +270,7 @@ class LogTagsWidget implements m.ClassComponent<LogTagsWidgetAttrs> {
           e.stopPropagation();
           const htmlElement = e.target as HTMLInputElement;
 
-          // When the user clicks 'Backspace' we delete the previous tag.
+          // When the user hits 'Backspace' we delete the previous tag.
           if (
             e.key === 'Backspace' &&
             tags.length > 0 &&
