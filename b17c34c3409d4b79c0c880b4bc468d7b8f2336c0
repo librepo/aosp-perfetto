@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d466c8c_42e1243d",
+        "filename": "src/trace_processor/db/column/range_overlay.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-25T13:29:21Z",
+      "side": 1,
+      "message": "It will depend on a definition on chain - chain will have to have a storage layer. I\u0027m not sure it\u0027s a good idea.",
+      "parentUuid": "71d89006_0c81fd8b",
+      "range": {
+        "startLine": 53,
+        "startChar": 29,
+        "endLine": 57,
+        "endChar": 3
+      },
+      "revId": "b17c34c3409d4b79c0c880b4bc468d7b8f2336c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7e57cfd_7541a3d0",
         "filename": "src/trace_processor/db/column/selector_overlay.cc",
         "patchSetId": 1
