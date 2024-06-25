@@ -15,22 +15,11 @@
 import m from 'mithril';
 
 import {assertExists, assertTrue} from '../base/logging';
-import {
-  oneOf,
-  optBool,
-  optStr,
-  record,
-  runValidator,
-  ValidatedType,
-} from '../base/validators';
-
 import {PageAttrs} from './pages';
+import {z} from 'zod';
 
 export const ROUTE_PREFIX = '#!';
 const DEFAULT_ROUTE = '/';
-
-const modes = ['embedded', undefined] as const;
-type Mode = (typeof modes)[number];
 
 // The set of args that can be set on the route via #!/page?a=1&b2.
 // Route args are orthogonal to pages (i.e. should NOT make sense only in a
@@ -48,51 +37,59 @@ type Mode = (typeof modes)[number];
 //   This is client-only. All the routing logic in the Perfetto UI uses only
 //   this.
 
-const routeArgs = record({
-  // The local_cache_key is special and is persisted across navigations.
-  local_cache_key: optStr,
+const ROUTE_SCHEMA = z
+  .object({
+    // The local_cache_key is special and is persisted across navigations.
+    local_cache_key: z.string(),
 
-  // These are transient and are really set only on startup.
+    // These are transient and are really set only on startup.
 
-  // Are we loading a trace via ABT.
-  openFromAndroidBugTool: optBool,
+    // Are we loading a trace via ABT.
+    openFromAndroidBugTool: z.boolean(),
 
-  // For permalink hash.
-  s: optStr,
+    // For permalink hash.
+    s: z.string(),
 
-  // DEPRECATED: for #!/record?p=cpu subpages (b/191255021).
-  p: optStr,
+    // DEPRECATED: for #!/record?p=cpu subpages (b/191255021).
+    p: z.string(),
 
-  // For fetching traces from Cloud Storage or local servers
-  // as with record_android_trace.
-  url: optStr,
+    // For fetching traces from Cloud Storage or local servers
+    // as with record_android_trace.
+    url: z.string(),
 
-  // For connecting to a trace_processor_shell --httpd instance running on a
-  // non-standard port. This requires the CSP_WS_PERMISSIVE_PORT flag to relax
-  // the Content Security Policy.
-  rpc_port: optStr,
+    // For connecting to a trace_processor_shell --httpd instance running on a
+    // non-standard port. This requires the CSP_WS_PERMISSIVE_PORT flag to relax
+    // the Content Security Policy.
+    rpc_port: z.string(),
 
-  // Override the referrer. Useful for scripts such as
-  // record_android_trace to record where the trace is coming from.
-  referrer: optStr,
+    // Override the referrer. Useful for scripts such as
+    // record_android_trace to record where the trace is coming from.
+    referrer: z.string(),
 
-  // For the 'mode' of the UI. For example when the mode is 'embedded'
-  // some features are disabled.
-  mode: oneOf<Mode>(modes, undefined),
+    // For the 'mode' of the UI. For example when the mode is 'embedded'
+    // some features are disabled.
+    mode: z.enum(['embedded']),
 
-  // Should we hide the sidebar?
-  hideSidebar: optBool,
+    // Should we hide the sidebar?
+    hideSidebar: z.boolean(),
 
-  // Deep link support
-  ts: optStr,
-  dur: optStr,
-  tid: optStr,
-  pid: optStr,
-  query: optStr,
-  visStart: optStr,
-  visEnd: optStr,
-});
-type RouteArgs = ValidatedType<typeof routeArgs>;
+    // Deep link support
+    ts: z.string(),
+    dur: z.string(),
+    tid: z.string(),
+    pid: z.string(),
+    query: z.string(),
+    visStart: z.string(),
+    visEnd: z.string(),
+  })
+  .partial();
+
+type RouteArgs = z.infer<typeof ROUTE_SCHEMA>;
+
+function parseRouteOrDefault(rawRoute: unknown): RouteArgs {
+  const res = ROUTE_SCHEMA.safeParse(rawRoute);
+  return res.success ? res.data : {};
+}
 
 // A broken down representation of a route.
 // For instance: #!/record/gpu?local_cache_key=a0b1
@@ -239,7 +236,7 @@ export class Router {
       rawArgs = Router.parseQueryString(url.search);
     }
 
-    const args = runValidator(routeArgs, rawArgs).result;
+    const args = parseRouteOrDefault(rawArgs);
 
     // Javascript sadly distinguishes between foo[bar] === undefined
     // and foo[bar] is not set at all. Here we need the second case to
@@ -268,7 +265,7 @@ export class Router {
   private static parseSearchParams(url: string): RouteArgs {
     const query = new URL(url).search;
     const rawArgs = Router.parseQueryString(query);
-    const args = runValidator(routeArgs, rawArgs).result;
+    const args = parseRouteOrDefault(rawArgs);
 
     // Javascript sadly distinguishes between foo[bar] === undefined
     // and foo[bar] is not set at all. Here we need the second case to
