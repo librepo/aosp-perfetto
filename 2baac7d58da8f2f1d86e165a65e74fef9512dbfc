@@ -642,6 +642,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "207f2eb6_ebdba316",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-25T09:35:57Z",
+      "side": 1,
+      "message": "@stevegolton@google.com, is it expected that registerStaticTrack with `isPinned: true` only pins it when it\u0027s registered during onTraceLoad? would it be possible to make it work all the times?",
+      "parentUuid": "fd29bf8c_3601e7a5",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "2baac7d58da8f2f1d86e165a65e74fef9512dbfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df76078e_b647fea3",
         "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
         "patchSetId": 18
