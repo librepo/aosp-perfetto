@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b65403cc_134ae8d8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_idle.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-25T10:33:10Z",
+      "side": 1,
+      "message": "Oh, sorry. I completely missed that you reused `first_cpu_idle_slices` when I wrote this comment. My bad.",
+      "parentUuid": "5d63e1d1_b1cf9007",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 4
+      },
+      "revId": "bf437aadac967ad6f9115d436772db7c446b619e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e6ecea0_588c872c",
