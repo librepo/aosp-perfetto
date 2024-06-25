@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca7203d_6de15f26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2024-06-25T15:39:03Z",
+      "side": 1,
+      "message": "Thanks! I can sync Chrome once this is merged",
+      "revId": "c2dfaef47892ecdfe3f4b6a8efee04357efcf71a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
