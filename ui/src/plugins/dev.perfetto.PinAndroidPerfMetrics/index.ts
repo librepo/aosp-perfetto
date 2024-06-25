@@ -14,8 +14,13 @@
 
 import {Plugin, PluginContextTrace, PluginDescriptor} from '../../public';
 import {METRIC_HANDLERS} from './handlers/handlerRegistry';
+import {MetricData, MetricHandler} from './handlers/metricUtils';
 
-const PLUGIN_ID = 'dev.perfetto.PinAndroidPerfMetrics';
+export const PLUGIN_ID = 'dev.perfetto.PinAndroidPerfMetrics';
+
+const JANK_CUJ_QUERY_PRECONDITIONS = `
+  SELECT RUN_METRIC('android/android_blocking_calls_cuj_metric.sql');
+`;
 
 /**
  * Plugin that adds and pins the debug track for the metric passed
@@ -31,6 +36,7 @@ class PinAndroidPerfMetrics implements Plugin {
   private metrics: string[] = [];
 
   onActivate(): void {
+    console.log(location.hash);
     this.metrics = this.getMetricsFromHash();
   }
 
@@ -55,14 +61,30 @@ class PinAndroidPerfMetrics implements Plugin {
     ctx: PluginContextTrace,
     type: 'static' | 'debug',
   ) {
+    // List of metrics that actually match some handler
+    const validMetrics: {
+      metriData: MetricData;
+      metricHandler: MetricHandler;
+    }[] = [];
     for (const metric of metricsList) {
       for (const metricHandler of METRIC_HANDLERS) {
         const match = metricHandler.match(metric);
         if (match) {
-          metricHandler.addDebugTrack(match, ctx, type);
+          validMetrics.push({
+            metriData: match,
+            metricHandler: metricHandler,
+          });
           break;
         }
       }
+    }
+
+    if (validMetrics.length !== 0) {
+      ctx.engine.query(JANK_CUJ_QUERY_PRECONDITIONS).then(() => {
+        for (const metric of validMetrics) {
+          metric.metricHandler.addDebugTrack(metric.metriData, ctx, type);
+        }
+      });
     }
   }
 

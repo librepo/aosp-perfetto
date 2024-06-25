@@ -12,14 +12,57 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {SimpleSliceTrackConfig} from '../../frontend/simple_slice_track';
 import {addDebugSliceTrack} from '../../public';
 import {Plugin, PluginContextTrace, PluginDescriptor} from '../../public';
 
 const JANK_CUJ_QUERY_PRECONDITIONS = `
   SELECT RUN_METRIC('android/android_jank_cuj.sql');
-  SELECT RUN_METRIC('android/jank/internal/counters.sql');
   INCLUDE PERFETTO MODULE android.critical_blocking_calls;
 `;
+
+export function generateJankCujTrackConfig(
+  cujName?: string,
+): SimpleSliceTrackConfig {
+  const cujNames = cujName ? [cujName] : [];
+  return generateJankCujTrackConfigMultiple(cujNames);
+}
+
+export function generateJankCujTrackConfigMultiple(
+  cujName: string[],
+): SimpleSliceTrackConfig {
+  const jankCujQuery = JANK_CUJ_QUERY;
+  const jankCujColumns = JANK_COLUMNS;
+  const filterCuj =
+    cujName?.length > 0
+      ? ` AND cuj.name IN (${cujName.map((name) => `'J<${name}>'`).join(',')})`
+      : '';
+
+  const jankCujTrackConfig: SimpleSliceTrackConfig = {
+    data: {
+      sqlSource: `${jankCujQuery}${filterCuj}`,
+      columns: jankCujColumns,
+    },
+    columns: {ts: 'ts', dur: 'dur', name: 'name'},
+    argColumns: jankCujColumns,
+  };
+  return jankCujTrackConfig;
+}
+
+export function addJankCUJDebugTrack(
+  ctx: PluginContextTrace,
+  cujName?: string,
+) {
+  const jankCujTrackConfig: SimpleSliceTrackConfig =
+    generateJankCujTrackConfig(cujName);
+  addDebugSliceTrack(
+    ctx,
+    jankCujTrackConfig.data,
+    `Jank CUJs`,
+    jankCujTrackConfig.columns,
+    jankCujTrackConfig.argColumns,
+  );
+}
 
 const JANK_CUJ_QUERY = `
     SELECT
@@ -170,16 +213,7 @@ class AndroidCujs implements Plugin {
       name: 'Add track: Android jank CUJs',
       callback: () => {
         ctx.engine.query(JANK_CUJ_QUERY_PRECONDITIONS).then(() => {
-          addDebugSliceTrack(
-            ctx,
-            {
-              sqlSource: JANK_CUJ_QUERY,
-              columns: JANK_COLUMNS,
-            },
-            'Jank CUJs',
-            {ts: 'ts', dur: 'dur', name: 'name'},
-            JANK_COLUMNS,
-          );
+          addJankCUJDebugTrack(ctx);
         });
       },
     });
