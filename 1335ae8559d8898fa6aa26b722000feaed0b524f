@@ -39,6 +39,30 @@
       },
       "revId": "1335ae8559d8898fa6aa26b722000feaed0b524f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10059f7e_d5e5d709",
+        "filename": "ui/src/common/state_serialization.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-25T11:12:31Z",
+      "side": 1,
+      "message": "I wanted to make it look like the output of z.Parse(). honestly lukewarm on this, imoh not worth another patchset",
+      "parentUuid": "d52256ef_e7588c60",
+      "range": {
+        "startLine": 137,
+        "startChar": 12,
+        "endLine": 137,
+        "endChar": 28
+      },
+      "revId": "1335ae8559d8898fa6aa26b722000feaed0b524f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
