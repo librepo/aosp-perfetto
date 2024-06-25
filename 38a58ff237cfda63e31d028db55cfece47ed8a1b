@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "694e79a0_95c8dd49",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-25T10:03:04Z",
+      "side": 1,
+      "message": "Not needed, you can return the above select directly.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 40
+      },
+      "revId": "38a58ff237cfda63e31d028db55cfece47ed8a1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2011a7c3_c0044a4a",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-25T10:03:04Z",
+      "side": 1,
+      "message": "You added startup id, it would be cleaner to use it. Also you can just do `SELECT count() FROM tab` to get count of all rows in the table.",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a6a2860c_f7254496",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "  \u0027num_startups\u0027, (SELECT COUNT(startup_id) FROM _app_startup_window),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "38a58ff237cfda63e31d028db55cfece47ed8a1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1286df3a_c8c7282b",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-25T10:03:04Z",
+      "side": 1,
+      "message": "This doesn\u0027t look good too me. Also, what if you wanted any additional (max/min/median/p90?) values? It would be cleaner to just add all of those columns directly to AndroidWattsonAppStartupMetric as for example `avg_scu_interconnect_mw` and so on.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 40
+      },
+      "revId": "38a58ff237cfda63e31d028db55cfece47ed8a1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

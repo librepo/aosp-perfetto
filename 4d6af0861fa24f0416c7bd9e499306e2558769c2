@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f456e0e_5eaa891a",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-25T10:03:04Z",
+      "side": 1,
+      "message": "Table android_startups already has startup_id",
+      "parentUuid": "43d1d3fd_ff4b10da",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 65
+      },
+      "revId": "4d6af0861fa24f0416c7bd9e499306e2558769c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f52047f_356c38ea",
         "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
         "patchSetId": 6
@@ -197,6 +221,30 @@
       "side": 1,
       "message": "Right, we want something with a little more resolution than just integer.",
       "parentUuid": "3419cb38_95ea222f",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "4d6af0861fa24f0416c7bd9e499306e2558769c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "799fc7cc_d32f08ff",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-25T10:03:04Z",
+      "side": 1,
+      "message": "It\u0027s not an issue or anything, but I don\u0027t understand why you round at all.",
+      "parentUuid": "72eb79ca_e51e9f27",
       "range": {
         "startLine": 44,
         "startChar": 6,
