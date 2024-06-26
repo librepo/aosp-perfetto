@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82939b66_bc506135",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-26T08:58:34Z",
+      "side": 1,
+      "message": "COUNT() was fine. This is fragile, as if you start to filter out startups you might be left with incorrect number. (and if you were to use it you should do MAX(startup_id)+1).",
+      "range": {
+        "startLine": 72,
+        "startChar": 26,
+        "endLine": 72,
+        "endChar": 41
+      },
+      "revId": "b298c1708c768c3d0d4c6b21b7ced7fc13a790f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
