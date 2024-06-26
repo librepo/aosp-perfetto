@@ -25,6 +25,7 @@
 #include "perfetto/trace_processor/trace_processor.h"
 #include "protos/perfetto/bigtrace/worker.grpc.pb.h"
 #include "protos/perfetto/bigtrace/worker.pb.h"
+#include "src/bigtrace/worker/worker_impl.h"
 
 #include "perfetto/ext/base/getopt.h"
 
