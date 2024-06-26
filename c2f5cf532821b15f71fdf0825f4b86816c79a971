@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d1546fa_84742ab3",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 25
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-26T15:04:52Z",
+      "side": 1,
+      "message": "can we avoid exporting this?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 6
+      },
+      "revId": "c2f5cf532821b15f71fdf0825f4b86816c79a971",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
