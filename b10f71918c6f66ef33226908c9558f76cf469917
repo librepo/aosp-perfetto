@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d132c2c_b74dcb60",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-26T13:56:18Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be cleaner to just define flag `is_gcc` properly?",
+      "range": {
+        "startLine": 1536,
+        "startChar": 0,
+        "endLine": 1536,
+        "endChar": 46
+      },
+      "revId": "b10f71918c6f66ef33226908c9558f76cf469917",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
