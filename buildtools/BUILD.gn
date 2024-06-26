@@ -1533,7 +1533,7 @@ if (enable_perfetto_grpc) {
       "grpc/src/third_party/xxhash",
     ]
     cflags = [ "-DGRPC_ARES=0" ]
-    if (is_gcc) {
+    if (!is_clang && !is_win) {  # implies gcc
       cflags += [
         "-Wno-attributes",
         "-Wno-return-type",
