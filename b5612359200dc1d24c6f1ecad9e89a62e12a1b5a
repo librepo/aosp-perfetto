@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97eae47c_076be419",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/memory/dmabuf.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-26T13:01:01Z",
+      "side": 1,
+      "message": "Maybe also add thread_name and process_name here?",
+      "range": {
+        "startLine": 78,
+        "startChar": 11,
+        "endLine": 80,
+        "endChar": 10
+      },
+      "revId": "b5612359200dc1d24c6f1ecad9e89a62e12a1b5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
