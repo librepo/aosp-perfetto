@@ -600,7 +600,7 @@ function onStartRecordingPressed() {
     isChromeTarget(target) ||
     isWindowsTarget(target)
   ) {
-    globals.logging.logEvent('Record Trace', `Record trace (${target.os})`);
+    globals.analytics.logEvent('Record Trace', `Record trace (${target.os})`);
     globals.dispatch(Actions.startRecording({}));
   }
 }

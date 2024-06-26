@@ -45,7 +45,7 @@ import {raf} from '../core/raf_scheduler';
 import {ServiceWorkerController} from './service_worker_controller';
 import {EngineBase} from '../trace_processor/engine';
 import {HttpRpcState} from '../trace_processor/http_rpc_engine';
-import {Analytics, initAnalytics} from './analytics';
+import {Analytics, NullAnalytics} from './analytics_interface';
 import {Timeline} from './frontend_local_state';
 import {Router} from './router';
 import {SliceSqlId} from './sql_types';
@@ -223,7 +223,7 @@ class Globals {
   private _store = createStore<State>(createEmptyState());
   private _timeline?: Timeline = undefined;
   private _serviceWorkerController?: ServiceWorkerController = undefined;
-  private _logging?: Analytics = undefined;
+  private _analytics?: Analytics = undefined;
   private _isInternalUser: boolean | undefined = undefined;
 
   // TODO(hjd): Unify trackDataStore, queryResults, overviewStore, threads.
@@ -298,10 +298,12 @@ class Globals {
 
     this._serviceWorkerController = new ServiceWorkerController();
     this._testing =
-      /* eslint-disable @typescript-eslint/strict-boolean-expressions */
-      self.location && self.location.search.indexOf('testing=1') >= 0;
-    /* eslint-enable */
-    this._logging = initAnalytics();
+      self.location !== undefined &&
+      self.location.search.indexOf('testing=1') >= 0;
+
+    // frontend/index.ts sets it by calling initAnalytics after the
+    // is_internal_user.js script has loaded.
+    this._analytics = new NullAnalytics();
 
     // TODO(hjd): Unify trackDataStore, queryResults, overviewStore, threads.
     this._trackDataStore = new Map<string, {}>();
@@ -359,8 +361,12 @@ class Globals {
     return assertExists(this._timeline);
   }
 
-  get logging() {
-    return assertExists(this._logging);
+  get analytics() {
+    return assertExists(this._analytics);
+  }
+
+  set analytics(analytics: Analytics) {
+    this._analytics = analytics;
   }
 
   get serviceWorkerController() {

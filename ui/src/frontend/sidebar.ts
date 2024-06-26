@@ -348,7 +348,10 @@ export async function getCurrentTrace(): Promise<Blob> {
 function openCurrentTraceWithOldUI(e: Event) {
   e.preventDefault();
   assertTrue(isTraceLoaded());
-  globals.logging.logEvent('Trace Actions', 'Open current trace in legacy UI');
+  globals.analytics.logEvent(
+    'Trace Actions',
+    'Open current trace in legacy UI',
+  );
   if (!isTraceLoaded()) return;
   getCurrentTrace()
     .then((file) => {
@@ -362,7 +365,7 @@ function openCurrentTraceWithOldUI(e: Event) {
 function convertTraceToSystrace(e: Event) {
   e.preventDefault();
   assertTrue(isTraceLoaded());
-  globals.logging.logEvent('Trace Actions', 'Convert to .systrace');
+  globals.analytics.logEvent('Trace Actions', 'Convert to .systrace');
   if (!isTraceLoaded()) return;
   getCurrentTrace()
     .then((file) => {
@@ -376,7 +379,7 @@ function convertTraceToSystrace(e: Event) {
 function convertTraceToJson(e: Event) {
   e.preventDefault();
   assertTrue(isTraceLoaded());
-  globals.logging.logEvent('Trace Actions', 'Convert to .json');
+  globals.analytics.logEvent('Trace Actions', 'Convert to .json');
   if (!isTraceLoaded()) return;
   getCurrentTrace()
     .then((file) => {
@@ -393,7 +396,7 @@ export function isTraceLoaded(): boolean {
 
 export function openTraceUrl(url: string): (e: Event) => void {
   return (e) => {
-    globals.logging.logEvent('Trace Actions', 'Open example trace');
+    globals.analytics.logEvent('Trace Actions', 'Open example trace');
     e.preventDefault();
     globals.dispatch(Actions.openTraceFromUrl({url}));
   };
@@ -413,13 +416,13 @@ function onInputElementFileSelectionChanged(e: Event) {
     return;
   }
 
-  globals.logging.logEvent('Trace Actions', 'Open trace from file');
+  globals.analytics.logEvent('Trace Actions', 'Open trace from file');
   globals.dispatch(Actions.openTraceFromFile({file}));
 }
 
 async function openWithLegacyUi(file: File) {
   // Switch back to the old catapult UI.
-  globals.logging.logEvent('Trace Actions', 'Open trace in Legacy UI');
+  globals.analytics.logEvent('Trace Actions', 'Open trace in Legacy UI');
   if (await isLegacyTrace(file)) {
     openFileWithLegacyTraceViewer(file);
     return;
@@ -535,7 +538,7 @@ function handleShareTrace(e: Event) {
 function downloadTrace(e: Event) {
   e.preventDefault();
   if (!isDownloadable() || !isTraceLoaded()) return;
-  globals.logging.logEvent('Trace Actions', 'Download trace');
+  globals.analytics.logEvent('Trace Actions', 'Download trace');
 
   const engine = globals.getCurrentEngine();
   if (!engine) return;
@@ -583,7 +586,7 @@ function highPrecisionTimersAvailable(): boolean {
 
 function recordMetatrace(e: Event) {
   e.preventDefault();
-  globals.logging.logEvent('Trace Actions', 'Record metatrace');
+  globals.analytics.logEvent('Trace Actions', 'Record metatrace');
 
   const engine = getCurrentEngine();
   if (!engine) return;
@@ -624,7 +627,7 @@ Alternatively, connect to a trace_processor_shell --httpd instance.
 
 async function finaliseMetatrace(e: Event) {
   e.preventDefault();
-  globals.logging.logEvent('Trace Actions', 'Finalise metatrace');
+  globals.analytics.logEvent('Trace Actions', 'Finalise metatrace');
 
   const jsEvents = disableMetatracingAndGetTrace();
 

@@ -428,7 +428,7 @@ export class RecordingPageController {
 
     const target = this.getTarget();
     const targetInfo = target.getInfo();
-    globals.logging.logEvent(
+    globals.analytics.logEvent(
       'Record Trace',
       `Record trace (${targetInfo.targetType})`,
     );

@@ -29,7 +29,7 @@ import {HotkeyGlyphs} from '../widgets/hotkey_glyphs';
 import {assertExists} from '../base/logging';
 
 export function toggleHelp() {
-  globals.logging.logEvent('User Actions', 'Show help');
+  globals.analytics.logEvent('User Actions', 'Show help');
   showHelp();
 }
 

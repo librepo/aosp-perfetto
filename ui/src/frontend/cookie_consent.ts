@@ -26,7 +26,7 @@ export class CookieConsent implements m.ClassComponent {
   oninit() {
     this.showCookieConsent = true;
     if (
-      !globals.logging.isEnabled() ||
+      !globals.analytics.isEnabled() ||
       localStorage.getItem(COOKIE_ACK_KEY) === 'true'
     ) {
       this.showCookieConsent = false;
