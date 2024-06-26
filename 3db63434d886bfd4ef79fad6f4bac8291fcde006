@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09c96522_b7b25c1e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/memory/dmabuf.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-26T12:43:14Z",
+      "side": 1,
+      "message": "nit: copyright header.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 37
+      },
+      "revId": "3db63434d886bfd4ef79fad6f4bac8291fcde006",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18702c73_1a160da4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/memory/dmabuf.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-26T12:43:14Z",
+      "side": 1,
+      "message": "Please just make these tables.",
+      "range": {
+        "startLine": 3,
+        "startChar": 44,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "3db63434d886bfd4ef79fad6f4bac8291fcde006",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
