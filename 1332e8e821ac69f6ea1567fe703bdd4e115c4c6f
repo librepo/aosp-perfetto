@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd5dbaa8_7c19e3f5",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-06-26T16:28:03Z",
+      "side": 1,
+      "message": "I think we need to specify `1` here, otherwise we will delete all tags, starting from the current one.\n\nOverall, however, I wonder if it\u0027s actually the best interface? From the user perspective, I wonder if a simpler interface with a single callback (`onTagListChanged`) would be easier to use? I can\u0027t think of a case when the user would want to do anything non-trivial in onTagRemove / onTagAdd.",
+      "range": {
+        "startLine": 612,
+        "startChar": 22,
+        "endLine": 612,
+        "endChar": 27
+      },
+      "revId": "1332e8e821ac69f6ea1567fe703bdd4e115c4c6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
