@@ -12,14 +12,67 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {SimpleSliceTrackConfig} from '../../frontend/simple_slice_track';
 import {addDebugSliceTrack} from '../../public';
 import {Plugin, PluginContextTrace, PluginDescriptor} from '../../public';
 
 const JANK_CUJ_QUERY_PRECONDITIONS = `
   SELECT RUN_METRIC('android/android_jank_cuj.sql');
-  SELECT RUN_METRIC('android/jank/internal/counters.sql');
   INCLUDE PERFETTO MODULE android.critical_blocking_calls;
 `;
+
+/**
+ * Generate the Track config for a multiple Jank CUJ slices
+ *
+ * @param {string} cujName List of Jank CUJs to pin
+ * @returns {SimpleSliceTrackConfig} Returns the track config for given CUJs
+ */
+export function generateMultipleJankCujTrackConfig(
+  cujName: string | string[] = [],
+): SimpleSliceTrackConfig {
+  // This method expects the caller to have run JANK_CUJ_QUERY_PRECONDITIONS
+  // Not running the precondition query here to save time in case already run
+  const jankCujQuery = JANK_CUJ_QUERY;
+  const jankCujColumns = JANK_COLUMNS;
+  if (typeof cujName === 'string') {
+    cujName = [cujName];
+  }
+  const filterCuj =
+    cujName?.length > 0
+      ? ` AND cuj.name IN (${cujName.map((name) => `'J<${name}>'`).join(',')})`
+      : '';
+
+  const jankCujTrackConfig: SimpleSliceTrackConfig = {
+    data: {
+      sqlSource: `${jankCujQuery}${filterCuj}`,
+      columns: jankCujColumns,
+    },
+    columns: {ts: 'ts', dur: 'dur', name: 'name'},
+    argColumns: jankCujColumns,
+  };
+  return jankCujTrackConfig;
+}
+
+/**
+ * Adds the Debug Slice Track for given Jank CUJ name
+ *
+ * @param {PluginContextTrace} ctx For properties and methods of trace viewer
+ * @param {string} cujName Name of the Jank CUJ to pin
+ */
+export function addJankCUJDebugTrack(
+  ctx: PluginContextTrace,
+  cujName?: string[],
+) {
+  const jankCujTrackConfig: SimpleSliceTrackConfig =
+    generateMultipleJankCujTrackConfig(cujName);
+  addDebugSliceTrack(
+    ctx,
+    jankCujTrackConfig.data,
+    `Jank CUJs`,
+    jankCujTrackConfig.columns,
+    jankCujTrackConfig.argColumns,
+  );
+}
 
 const JANK_CUJ_QUERY = `
     SELECT
@@ -170,16 +223,7 @@ class AndroidCujs implements Plugin {
       name: 'Add track: Android jank CUJs',
       callback: () => {
         ctx.engine.query(JANK_CUJ_QUERY_PRECONDITIONS).then(() => {
-          addDebugSliceTrack(
-            ctx,
-            {
-              sqlSource: JANK_CUJ_QUERY,
-              columns: JANK_COLUMNS,
-            },
-            'Jank CUJs',
-            {ts: 'ts', dur: 'dur', name: 'name'},
-            JANK_COLUMNS,
-          );
+          addJankCUJDebugTrack(ctx);
         });
       },
     });
