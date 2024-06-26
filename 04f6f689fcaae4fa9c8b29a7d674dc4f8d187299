@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a31d71e3_4db1f713",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-26T07:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26c7c747_ef63fa0e",
+      "range": {
+        "startLine": 38,
+        "startChar": 35,
+        "endLine": 38,
+        "endChar": 41
+      },
+      "revId": "04f6f689fcaae4fa9c8b29a7d674dc4f8d187299",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "087f23e7_0f72ba08",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-06-25T13:58:03Z",
       "side": 1,
       "message": "let\u0027s remove list?",
+      "range": {
+        "startLine": 43,
+        "startChar": 42,
+        "endLine": 43,
+        "endChar": 46
+      },
+      "revId": "04f6f689fcaae4fa9c8b29a7d674dc4f8d187299",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d15a3e2_6fcdbc61",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-26T07:59:59Z",
+      "side": 1,
+      "message": "Not sure about that actually. The single and multiple CUJ functions will have the same name then. Typescript does not seem to allow that. Or we can just removed the single one and where we are calling it we can call with an empty list directly?",
+      "parentUuid": "087f23e7_0f72ba08",
       "range": {
         "startLine": 43,
         "startChar": 42,
@@ -105,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "193b19d3_5a5c7101",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-26T07:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27a36026_4d88f65d",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "04f6f689fcaae4fa9c8b29a7d674dc4f8d187299",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f9bf21d_f2a14f1f",
@@ -146,6 +218,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc38419_4726c31d",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-26T07:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f9bf21d_f2a14f1f",
+      "range": {
+        "startLine": 64,
+        "startChar": 33,
+        "endLine": 64,
+        "endChar": 91
+      },
+      "revId": "04f6f689fcaae4fa9c8b29a7d674dc4f8d187299",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73d48774_8e6f3d61",
@@ -169,6 +265,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acc1f4fb_05d7027e",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-26T07:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73d48774_8e6f3d61",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 27
+      },
+      "revId": "04f6f689fcaae4fa9c8b29a7d674dc4f8d187299",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cb2b340_b4382237",
@@ -182,6 +302,30 @@
       "writtenOn": "2024-06-25T13:58:03Z",
       "side": 1,
       "message": "nit: let\u0027s extract this to another method, also with the query, to make this a bit more clear?",
+      "range": {
+        "startLine": 92,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 8
+      },
+      "revId": "04f6f689fcaae4fa9c8b29a7d674dc4f8d187299",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b90e099d_62a201b4",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-26T07:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cb2b340_b4382237",
       "range": {
         "startLine": 92,
         "startChar": 6,
@@ -263,6 +407,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bf407b3_6a933471",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-26T07:59:59Z",
+      "side": 1,
+      "message": "Done. But I am not sure if we should use this method inside the AndroidCujs plugin or not. For now I think we should not import this from metricUtils to there. The handlers will all be using it thats why i added it here. Also added one for registerStaticTrack",
+      "parentUuid": "5213da47_5a64f5c9",
+      "range": {
+        "startLine": 110,
+        "startChar": 6,
+        "endLine": 119,
+        "endChar": 8
+      },
+      "revId": "04f6f689fcaae4fa9c8b29a7d674dc4f8d187299",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5776d66_a53441ef",
@@ -276,6 +444,30 @@
       "writtenOn": "2024-06-25T13:58:03Z",
       "side": 1,
       "message": "it would probably be a bit cleaner like this, using await (instead of then), end extracting the nested loops \n\n```\ntype MetricHandlerMatch \u003d {\n  metricData: MetricData;\n  metricHandler: MetricHandler;\n};\n\n...\n  const metricsToShow: MetricHandlerMatch[] \u003d this.getMetricsToShow(metricsList);\n\n  if (validMetrics.length \u003d\u003d\u003d 0) {\n    return;\n  }\n\n  await ctx.engine.query(JANK_CUJ_QUERY_PRECONDITIONS);\n\n   for (const {metricData, metricHandler} of validMetrics) {\n          metricHandler.addMetricTrack(metricData, ctx, type);\n        }\n}\n\nprivate getMetricsToShow(metricsList: string[]): MetricHandlerMatch[] {\n  const validMetrics: MetricHandlerMatch[] \u003d [];\n\n  metricsList.forEach(metric \u003d\u003e {\n    const matchedHandler \u003d this.matchMetricToHandler(metric);\n    if (matchedHandler) {\n      validMetrics.push(matchedHandler);\n    }\n  });\n\n  return validMetrics;\n}\n\nprivate matchMetricToHandler(metric: string): MetricHandlerMatch | null {\n  for (const metricHandler of METRIC_HANDLERS) {\n    const match \u003d metricHandler.match(metric);\n    if (match) {\n      return { metricData: match, metricHandler };\n    }\n  }\n  return null;\n}\n\n```",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "04f6f689fcaae4fa9c8b29a7d674dc4f8d187299",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e13d1c8c_9770fd27",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-26T07:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5776d66_a53441ef",
       "range": {
         "startLine": 58,
         "startChar": 2,
