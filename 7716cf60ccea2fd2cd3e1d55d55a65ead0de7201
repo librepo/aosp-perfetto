@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ae673d7_2a04f5f2",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-26T13:25:08Z",
+      "side": 1,
+      "message": "Actually I was thinking that maybe we can remove the single CUJ function. Since the single CUJ one is anyway calling the multiple one to generate the track config, we can just call the multiple one everywhere with either empty list [], or a single name[cujName], or the full list [cuj1, cuj2,...]. By default if nothing is entered then we can take it as an empty list. Take a look if it seems fine.",
+      "parentUuid": "1aaab5d1_cbde8baa",
+      "range": {
+        "startLine": 72,
+        "startChar": 16,
+        "endLine": 72,
+        "endChar": 36
+      },
+      "revId": "7716cf60ccea2fd2cd3e1d55d55a65ead0de7201",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ddb11374_d670427f",
         "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
         "patchSetId": 23
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "7716cf60ccea2fd2cd3e1d55d55a65ead0de7201",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe5ba063_425a4c62",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-26T13:25:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddb11374_d670427f",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 47
+      },
       "revId": "7716cf60ccea2fd2cd3e1d55d55a65ead0de7201",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -116,6 +164,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b243a0a4_8ff59da6",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-26T13:25:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c841eb2e_f1d13074",
+      "range": {
+        "startLine": 133,
+        "startChar": 16,
+        "endLine": 133,
+        "endChar": 37
+      },
+      "revId": "7716cf60ccea2fd2cd3e1d55d55a65ead0de7201",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bb4ad8a_8b430c99",
@@ -139,6 +211,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c3ebb78_e460244d",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-26T13:25:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bb4ad8a_8b430c99",
+      "range": {
+        "startLine": 158,
+        "startChar": 3,
+        "endLine": 158,
+        "endChar": 33
+      },
+      "revId": "7716cf60ccea2fd2cd3e1d55d55a65ead0de7201",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa2fef46_9ffc0b05",
@@ -152,6 +248,30 @@
       "writtenOn": "2024-06-26T12:38:26Z",
       "side": 1,
       "message": "it would be great if we could move this to the androidCUJ plugin, and just call `addJankCujsTrack(cujs, type, ctx)`",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 3
+      },
+      "revId": "7716cf60ccea2fd2cd3e1d55d55a65ead0de7201",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74b18e39_ba1ac2e2",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-26T13:25:08Z",
+      "side": 1,
+      "message": "I am not sure if we should do this. In the AndroidCUJ plugin, we only run commands to add tracks so we don\u0027t have any need for the registerTrack functionality. Secondly, the type and other functions used are defined in the metricUtils file in this plugin. If we import them there then it would just create unneeded dependencies. If we move all the needed things to the AndroidCUJ plugin, then it will just become cluttered. So it is probably better to keep it as it is and not have any dependencies in this direction.\n\nI have seen that some other plugins have defined their own functions to add tracks which wrap around registertrack and add debug track, so it would be better to keep it plugin specific maybe.",
+      "parentUuid": "fa2fef46_9ffc0b05",
       "range": {
         "startLine": 74,
         "startChar": 2,
