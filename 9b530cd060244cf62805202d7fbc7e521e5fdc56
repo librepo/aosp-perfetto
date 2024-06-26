@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c227296_7bf8247a",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 24
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-26T14:15:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e994d725_4786930d",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "9b530cd060244cf62805202d7fbc7e521e5fdc56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "597b0361_19332d2f",
@@ -75,6 +99,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca2518b3_76aaab69",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 24
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-26T14:15:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "597b0361_19332d2f",
+      "range": {
+        "startLine": 30,
+        "startChar": 24,
+        "endLine": 30,
+        "endChar": 32
+      },
+      "revId": "9b530cd060244cf62805202d7fbc7e521e5fdc56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "235b0e61_9362827b",
@@ -116,6 +164,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c98ca002_3eb32bfe",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 24
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-26T14:15:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "235b0e61_9362827b",
+      "range": {
+        "startLine": 60,
+        "startChar": 19,
+        "endLine": 60,
+        "endChar": 54
+      },
+      "revId": "9b530cd060244cf62805202d7fbc7e521e5fdc56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f69057f5_b0294514",
@@ -139,6 +211,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "640b0c88_711b7d2b",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 24
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-26T14:15:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f69057f5_b0294514",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 9
+      },
+      "revId": "9b530cd060244cf62805202d7fbc7e521e5fdc56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4f0f085_2d499a6e",
@@ -152,6 +248,30 @@
       "writtenOn": "2024-06-26T13:46:20Z",
       "side": 1,
       "message": "let\u0027s briefly write why this is needed",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 48
+      },
+      "revId": "9b530cd060244cf62805202d7fbc7e521e5fdc56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7b8ba02_997fc476",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 24
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-26T14:15:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4f0f085_2d499a6e",
       "range": {
         "startLine": 106,
         "startChar": 0,
@@ -203,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "265be4b4_b47f9641",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 24
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-26T14:15:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63240754_3ca1e529",
+      "range": {
+        "startLine": 152,
+        "startChar": 3,
+        "endLine": 152,
+        "endChar": 52
+      },
+      "revId": "9b530cd060244cf62805202d7fbc7e521e5fdc56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb45c3cd_43527d16",
@@ -244,6 +388,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb814160_c180dd8b",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 24
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-26T14:15:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb45c3cd_43527d16",
+      "range": {
+        "startLine": 161,
+        "startChar": 16,
+        "endLine": 161,
+        "endChar": 32
+      },
+      "revId": "9b530cd060244cf62805202d7fbc7e521e5fdc56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "727f808c_e7fdde77",
@@ -257,6 +425,30 @@
       "writtenOn": "2024-06-26T13:46:20Z",
       "side": 1,
       "message": "Let\u0027s extract those 3 generic methods to another file, as they are unrelated to anything else here and are generic utils that could be useful for everyone? We can just put them in the AndroidCUJ plugin folder for now (and make this plugin depend on it, not vice-versa)",
+      "range": {
+        "startLine": 105,
+        "startChar": 1,
+        "endLine": 172,
+        "endChar": 3
+      },
+      "revId": "9b530cd060244cf62805202d7fbc7e521e5fdc56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef34cac1_15ad4543",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 24
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-26T14:15:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "727f808c_e7fdde77",
       "range": {
         "startLine": 105,
         "startChar": 1,
