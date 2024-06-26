@@ -39,6 +39,30 @@
       },
       "revId": "83cb88335e075925b1348495bca3e6cc6ec1a34a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "121d2998_77da3a8d",
+        "filename": "ui/PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-26T15:38:30Z",
+      "side": 1,
+      "message": "Yeah it was failing presubmit otherwise with a Python error 😊",
+      "parentUuid": "4dd611c8_dae68cf0",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 13
+      },
+      "revId": "83cb88335e075925b1348495bca3e6cc6ec1a34a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
