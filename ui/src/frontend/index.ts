@@ -72,52 +72,6 @@ const CSP_WS_PERMISSIVE_PORT = featureFlags.register({
   defaultValue: false,
 });
 
-class FrontendApi {
-  constructor() {
-    globals.store.subscribe(this.handleStoreUpdate);
-  }
-
-  private handleStoreUpdate = (store: Store<State>, oldState: State) => {
-    const newState = store.state;
-
-    // If the visible time in the global state has been updated more
-    // recently than the visible time handled by the frontend @ 60fps,
-    // update it. This typically happens when restoring the state from a
-    // permalink.
-    globals.timeline.mergeState(newState.frontendLocalState);
-
-    // Only redraw if something other than the frontendLocalState changed.
-    let key: keyof State;
-    for (key in store.state) {
-      if (key !== 'frontendLocalState' && oldState[key] !== newState[key]) {
-        raf.scheduleFullRedraw();
-        break;
-      }
-    }
-
-    // Run in microtask to avoid avoid reentry
-    setTimeout(runControllers, 0);
-  };
-
-  dispatchMultiple(actions: DeferredAction[]) {
-    const edits = actions.map((action) => {
-      return traceEvent(
-        `action.${action.type}`,
-        () => {
-          return (draft: Draft<State>) => {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            (StateActions as any)[action.type](draft, action.args);
-          };
-        },
-        {
-          args: flattenArgs(action.args),
-        },
-      );
-    });
-    globals.store.edit(edits);
-  }
-}
-
 function setExtensionAvailability(available: boolean) {
   globals.dispatch(
     Actions.setExtensionAvailable({
@@ -248,20 +202,16 @@ function main() {
   initWasm(globals.root);
   initController(extensionLocalChannel.port1);
 
-  const dispatch = (action: DeferredAction) => {
-    frontendApi.dispatchMultiple([action]);
-  };
-
   // These need to be set before globals.initialize.
   const route = Router.parseUrl(window.location.href);
   globals.embeddedMode = route.args.mode === 'embedded';
   globals.hideSidebar = route.args.hideSidebar === true;
 
-  globals.initialize(dispatch);
+  globals.initialize(stateActionDispatcher);
 
   globals.serviceWorkerController.install();
 
-  const frontendApi = new FrontendApi();
+  globals.store.subscribe(mergeTimelineAndRunControllersOnStateChange);
   globals.publishRedraw = () => raf.scheduleFullRedraw();
 
   // We proxy messages between the extension and the controller because the
@@ -429,6 +379,49 @@ function maybeChangeRpcPortFromFragment() {
       HttpRpcEngine.rpcPort = route.args.rpc_port;
     }
   }
+}
+
+function stateActionDispatcher(actions: DeferredAction[]) {
+  const edits = actions.map((action) => {
+    return traceEvent(
+      `action.${action.type}`,
+      () => {
+        return (draft: Draft<State>) => {
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          (StateActions as any)[action.type](draft, action.args);
+        };
+      },
+      {
+        args: flattenArgs(action.args),
+      },
+    );
+  });
+  globals.store.edit(edits);
+}
+
+function mergeTimelineAndRunControllersOnStateChange(
+  store: Store<State>,
+  oldState: State,
+) {
+  const newState = store.state;
+
+  // If the visible time in the global state has been updated more
+  // recently than the visible time handled by the frontend @ 60fps,
+  // update it. This typically happens when restoring the state from a
+  // permalink.
+  globals.timeline.mergeState(newState.frontendLocalState);
+
+  // Only redraw if something other than the frontendLocalState changed.
+  let key: keyof State;
+  for (key in store.state) {
+    if (key !== 'frontendLocalState' && oldState[key] !== newState[key]) {
+      raf.scheduleFullRedraw();
+      break;
+    }
+  }
+
+  // Run in microtask to avoid avoid reentry
+  setTimeout(runControllers, 0);
 }
 
 main();
