@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d2b8154_1a8b4c75",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/type_builders.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-26T15:40:02Z",
+      "side": 1,
+      "message": "Why do you need this btw?",
+      "range": {
+        "startLine": 277,
+        "startChar": 50,
+        "endLine": 278,
+        "endChar": 53
+      },
+      "revId": "d2a6acdb35ce519cbeb628b11cdd9f1a33ee25d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
