@@ -43,7 +43,7 @@ import {TrackManager} from '../common/track_cache';
 import {setPerfHooks} from '../core/perf';
 import {raf} from '../core/raf_scheduler';
 import {ServiceWorkerController} from './service_worker_controller';
-import {EngineBase} from '../trace_processor/engine';
+import {EngineBase, Engine} from '../trace_processor/engine';
 import {HttpRpcState} from '../trace_processor/http_rpc_engine';
 import {Analytics, initAnalytics} from './analytics';
 import {Timeline} from './frontend_local_state';
@@ -57,6 +57,8 @@ import {CallsiteInfo} from '../common/legacy_flamegraph_util';
 import {FlamegraphCache} from '../core/flamegraph_cache';
 import {SerializedAppState} from '../common/state_serialization_schema';
 import {getServingRoot} from '../base/http_utils';
+
+import m from 'mithril';
 
 const INSTANT_FOCUS_DURATION = 1n;
 const INCOMPLETE_SLICE_DURATION = 30_000n;
@@ -212,6 +214,11 @@ export const defaultTraceContext: TraceContext = {
   gpuCount: 0,
 };
 
+export interface SqlResultsMenuItem {
+  renderPopup(engine: Engine, query: string, columns: string[]): m.Children;
+  readonly text: string;
+}
+
 /**
  * Global accessors for state/dispatch in the frontend.
  */
@@ -266,6 +273,20 @@ class Globals {
 
   // Used for permalink load by trace_controller.ts.
   restoreAppStateAfterTraceLoad?: SerializedAppState;
+
+  // This is registry is an extension point where interested parties can
+  // register extra context menu items which can operate arbitrary SQL queries.
+  // The initial use case for this is the "Add debug track" menu item, which can
+  // create debug tracks from arbitrary queries.
+  //
+  // The reason for this indirection is to:
+  // 1. Reduce code duplication
+  // 2. Fix circular dependency (many details panels including the debug track's
+  //    details panels can indirectly create debug tracks - via the slice tab
+  //    page - so we have to break the chain somewhere to avoid the circular
+  //    dependency, and this seemed like the best place to do it)
+  // 3. Allow plugins to add extra menu items in the future.
+  sqlResultsMenuItems = new Set<SqlResultsMenuItem>();
 
   // TODO(hjd): Remove once we no longer need to update UUID on redraw.
   private _publishRedraw?: () => void = undefined;
