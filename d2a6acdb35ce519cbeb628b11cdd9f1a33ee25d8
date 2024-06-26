@@ -22,6 +22,30 @@
       },
       "revId": "d2a6acdb35ce519cbeb628b11cdd9f1a33ee25d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f511975d_ce89511c",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/type_builders.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-26T16:27:36Z",
+      "side": 1,
+      "message": "We don\u0027t we can create the tree later. And also this way we can avoid creating this if we don\u0027t have to.",
+      "parentUuid": "9d2b8154_1a8b4c75",
+      "range": {
+        "startLine": 277,
+        "startChar": 50,
+        "endLine": 278,
+        "endChar": 53
+      },
+      "revId": "d2a6acdb35ce519cbeb628b11cdd9f1a33ee25d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
