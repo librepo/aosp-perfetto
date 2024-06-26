@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d43bb56_1ab8a3aa",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 22
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-26T11:06:56Z",
+      "side": 1,
+      "message": "Not sure about automatically detecting, right now i have moved all the logic to the metricUtils to take the tracktype and then check if static or debug",
+      "parentUuid": "0070e8e3_a63918a9",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 52
+      },
+      "revId": "2da7ba775426cb6c2a21a6ebf5f123cddefcf0bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6e7fd59_292bbc82",
@@ -65,6 +89,30 @@
       "writtenOn": "2024-06-26T10:32:27Z",
       "side": 1,
       "message": "nit: newline before each method",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 23
+      },
+      "revId": "2da7ba775426cb6c2a21a6ebf5f123cddefcf0bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9388fc3_7afe3221",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 22
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-26T11:06:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6e7fd59_292bbc82",
       "range": {
         "startLine": 83,
         "startChar": 0,
