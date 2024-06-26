@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0070e8e3_a63918a9",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 22
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-26T10:32:27Z",
+      "side": 1,
+      "message": "can we have a single method that pins a cuj? Probably using the same \"static | debug\" method used here?\n\nI wonder if we can always just automatically detect which way we should use, and extract this logic in a single method (so that we can avoid having duplicated ways of adding tracks everywhere)\n\n@stevegolton@google.com, any suggestion?",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8ef23e15_d4f97984",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "2da7ba775426cb6c2a21a6ebf5f123cddefcf0bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6e7fd59_292bbc82",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 22
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-26T10:32:27Z",
+      "side": 1,
+      "message": "nit: newline before each method",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 23
+      },
+      "revId": "2da7ba775426cb6c2a21a6ebf5f123cddefcf0bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
