@@ -1,0 +1,76 @@
+-- required for gralloc reattribution
+INCLUDE PERFETTO MODULE android.binder;
+INCLUDE PERFETTO MODULE slices.with_context;
+
+-- Raw ftrace events
+CREATE PERFETTO VIEW _raw_dmabuf_events AS
+SELECT
+  (SELECT int_value FROM args WHERE arg_set_id = c.arg_set_id AND key = 'inode') AS inode,
+  tt.utid,
+  c.ts,
+  CAST(c.value AS INT) AS buf_size
+FROM thread_counter_track tt
+  JOIN counter c ON c.track_id = tt.id
+WHERE tt.name = 'mem.dma_heap_change';
+
+-- gralloc binder reply slices
+CREATE PERFETTO VIEW _gralloc_binders AS
+SELECT
+  id AS gralloc_binder_reply_id,
+  utid,
+  ts,
+  dur
+FROM thread_slice
+WHERE process_name GLOB '/vendor/bin/hw/android.hardware.graphics.allocator*'
+AND name = 'binder reply';
+
+-- Match gralloc thread allocations to inbound binders
+CREATE PERFETTO TABLE _attributed_dmabufs AS
+SELECT
+  r.inode,
+  r.ts,
+  r.buf_size,
+  IFNULL(b.client_utid, r.utid) AS attr_utid
+FROM _raw_dmabuf_events r
+LEFT JOIN _gralloc_binders gb ON r.utid = gb.utid AND r.ts BETWEEN gb.ts AND gb.ts + gb.dur
+LEFT JOIN android_binder_txns b ON gb.gralloc_binder_reply_id = b.binder_reply_id
+ORDER BY r.inode, r.ts;
+
+CREATE PERFETTO FUNCTION _alloc_source(is_alloc BOOL, inode INT, ts INT)
+RETURNS INT AS
+SELECT attr_utid
+FROM _attributed_dmabufs
+WHERE
+  inode = $inode
+  AND (
+    ($is_alloc AND ts = $ts) OR
+    (NOT $is_alloc AND ts < $ts)
+  )
+ORDER BY ts DESC
+LIMIT 1;
+
+-- Track dmabuf allocations, re-attributing gralloc allocations to their source
+-- (if binder transactions to gralloc are recorded).
+CREATE PERFETTO TABLE android_dmabuf_allocs (
+  -- timestamp of the allocation
+  ts INT,
+  -- allocation size (will be negative for release)
+  buf_size INT,
+  -- dmabuf inode
+  inode INT,
+  -- utid of thread responsible for the allocation
+  -- if a dmabuf is allocated by gralloc we follow the binder transaction
+  -- to the requesting thread (requires binder tracing)
+  utid INT,
+  -- tid of thread responsible for the allocation
+  tid INT,
+  -- upid of process responsible for the allocation (matches utid)
+  upid INT
+) AS
+WITH _thread_allocs AS (
+  SELECT inode, ts, buf_size, _alloc_source(buf_size > 0, inode, ts) AS utid
+  FROM _attributed_dmabufs
+)
+SELECT ts, buf_size, inode, utid, tid, upid
+FROM _thread_allocs allocs JOIN thread USING (utid)
+ORDER BY ts;
