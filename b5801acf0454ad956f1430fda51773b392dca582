@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21419f6e_b391a578",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/type_builders.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-26T15:31:44Z",
+      "side": 1,
+      "message": "interval_tree_agg",
+      "range": {
+        "startLine": 286,
+        "startChar": 16,
+        "endLine": 286,
+        "endChar": 33
+      },
+      "revId": "b5801acf0454ad956f1430fda51773b392dca582",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
