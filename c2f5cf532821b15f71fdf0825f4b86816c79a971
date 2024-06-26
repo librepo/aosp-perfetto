@@ -22,6 +22,30 @@
       },
       "revId": "c2f5cf532821b15f71fdf0825f4b86816c79a971",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00486126_efeb9d0a",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 25
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-06-26T15:48:19Z",
+      "side": 1,
+      "message": "Done. Extended the addJankCUJDebug function to hold more data like trackname and uri for addDebug to work.",
+      "parentUuid": "2d1546fa_84742ab3",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 6
+      },
+      "revId": "c2f5cf532821b15f71fdf0825f4b86816c79a971",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
