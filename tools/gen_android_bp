@@ -319,6 +319,8 @@ def enable_protobuf_full(module):
   else:
     module.shared_libs.add('libprotobuf-cpp-full')
 
+def enable_pigweed(module):
+  module.static_libs.add('pw_detokenizer')
 
 def enable_protobuf_lite(module):
   module.shared_libs.add('libprotobuf-cpp-lite')
@@ -405,6 +407,8 @@ builtin_deps = {
         enable_gtest_and_gmock,
     '//gn:libunwind':
         enable_libunwind,
+    '//gn:pigweed':
+        enable_pigweed,
     '//gn:protobuf_full':
         enable_protobuf_full,
     '//gn:protobuf_lite':
