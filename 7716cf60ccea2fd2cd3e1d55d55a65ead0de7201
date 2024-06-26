@@ -280,6 +280,30 @@
       },
       "revId": "7716cf60ccea2fd2cd3e1d55d55a65ead0de7201",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a1a154_c1467619",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-26T13:46:20Z",
+      "side": 1,
+      "message": "See comment in the other file: agree that we shouldn\u0027t have circular deps, but we shouldn\u0027t spread similar methods in several plugins and have messy interfaces as well. I would suggest to have a nicer api to add everything related to CUJs directly in the AndroidCUJ plugin dir, and simply use them from here (and extract generic methods to add tracks to another file, as suggested in the other comment)",
+      "parentUuid": "74b18e39_ba1ac2e2",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 3
+      },
+      "revId": "7716cf60ccea2fd2cd3e1d55d55a65ead0de7201",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
