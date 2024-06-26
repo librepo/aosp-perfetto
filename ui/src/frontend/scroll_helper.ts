@@ -14,30 +14,9 @@
 
 import {time} from '../base/time';
 import {Actions} from '../common/actions';
-import {
-  HighPrecisionTime,
-  HighPrecisionTimeSpan,
-} from '../common/high_precision_time';
+import {HighPrecisionTimeSpan} from '../common/high_precision_time';
 import {getContainingGroupKey} from '../common/state';
-
 import {globals} from './globals';
-
-// Given a timestamp, if |ts| is not currently in view move the view to
-// center |ts|, keeping the same zoom level.
-export function horizontalScrollToTs(ts: time) {
-  const time = HighPrecisionTime.fromTime(ts);
-  const visibleWindow = globals.timeline.visibleWindowTime;
-  if (!visibleWindow.contains(time)) {
-    // TODO(hjd): This is an ugly jump, we should do a smooth pan instead.
-    const halfDuration = visibleWindow.duration.divide(2);
-    const newStart = time.sub(halfDuration);
-    const newWindow = new HighPrecisionTimeSpan(
-      newStart,
-      newStart.add(visibleWindow.duration),
-    );
-    globals.timeline.updateVisibleTime(newWindow);
-  }
-}
 
 // Given a start and end timestamp (in ns), move the viewport to center this
 // range and zoom if necessary:
@@ -158,7 +137,7 @@ export function scrollToTrackAndTs(
   if (trackKey !== undefined) {
     verticalScrollToTrack(trackKey, openGroup);
   }
-  horizontalScrollToTs(ts);
+  globals.panToTimestamp(ts);
 }
 
 // Scroll vertically and horizontally to a track and time range

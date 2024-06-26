@@ -42,13 +42,12 @@ import {TimestampFormat, timestampFormat} from '../core/timestamp_format';
 import {TrackManager} from '../common/track_cache';
 import {setPerfHooks} from '../core/perf';
 import {raf} from '../core/raf_scheduler';
-import {EngineBase} from '../trace_processor/engine';
+import {Engine, EngineBase} from '../trace_processor/engine';
 import {HttpRpcState} from '../trace_processor/http_rpc_engine';
 
 import {Analytics, initAnalytics} from './analytics';
 import {Timeline} from './frontend_local_state';
 import {Router} from './router';
-import {horizontalScrollToTs} from './scroll_helper';
 import {ServiceWorkerController} from './service_worker_controller';
 import {SliceSqlId} from './sql_types';
 import {PxSpan, TimeScale} from './time_scale';
@@ -58,6 +57,8 @@ import {OmniboxManager} from './omnibox_manager';
 import {CallsiteInfo} from '../common/legacy_flamegraph_util';
 import {FlamegraphCache} from '../core/flamegraph_cache';
 import {SerializedAppState} from '../common/state_serialization_schema';
+
+import m from 'mithril';
 
 const INSTANT_FOCUS_DURATION = 1n;
 const INCOMPLETE_SLICE_DURATION = 30_000n;
@@ -228,6 +229,11 @@ export const defaultTraceContext: TraceContext = {
   gpuCount: 0,
 };
 
+export interface SqlResultsMenuItem {
+  renderPopup(engine: Engine, query: string, columns: string[]): m.Children;
+  readonly text: string;
+}
+
 /**
  * Global accessors for state/dispatch in the frontend.
  */
@@ -282,6 +288,8 @@ class Globals {
 
   // Used for permalink load by trace_controller.ts.
   restoreAppStateAfterTraceLoad?: SerializedAppState;
+
+  sqlResultsMenuItems = new Set<SqlResultsMenuItem>();
 
   // TODO(hjd): Remove once we no longer need to update UUID on redraw.
   private _publishRedraw?: () => void = undefined;
@@ -831,8 +839,21 @@ class Globals {
     return undefined;
   }
 
+  // Given a timestamp, if |ts| is not currently in view move the view to
+  // center |ts|, keeping the same zoom level.
   panToTimestamp(ts: time): void {
-    horizontalScrollToTs(ts);
+    const time = HighPrecisionTime.fromTime(ts);
+    const visibleWindow = globals.timeline.visibleWindowTime;
+    if (!visibleWindow.contains(time)) {
+      // TODO(hjd): This is an ugly jump, we should do a smooth pan instead.
+      const halfDuration = visibleWindow.duration.divide(2);
+      const newStart = time.sub(halfDuration);
+      const newWindow = new HighPrecisionTimeSpan(
+        newStart,
+        newStart.add(visibleWindow.duration),
+      );
+      this.timeline.updateVisibleTime(newWindow);
+    }
   }
 }
 

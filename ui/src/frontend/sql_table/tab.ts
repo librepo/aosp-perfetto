@@ -17,7 +17,6 @@ import m from 'mithril';
 import {copyToClipboard} from '../../base/clipboard';
 import {Icons} from '../../base/semantic_icons';
 import {exists} from '../../base/utils';
-import {AddDebugTrackMenu} from '../debug_tracks/add_debug_track_menu';
 import {Button} from '../../widgets/button';
 import {DetailsShell} from '../../widgets/details_shell';
 import {Popup, PopupPosition} from '../../widgets/popup';
@@ -95,20 +94,17 @@ export class SqlTableTab extends BottomTab<SqlTableTabConfig> {
       }),
     ];
     const {selectStatement, columns} = this.state.buildSqlSelectStatement();
-    const addDebugTrack = m(
-      Popup,
-      {
-        trigger: m(Button, {label: 'Show debug track'}),
-        position: PopupPosition.Top,
-      },
-      m(AddDebugTrackMenu, {
-        dataSource: {
-          sqlSource: selectStatement,
-          columns: columns,
+
+    const items = Array.from(globals.sqlResultsMenuItems).map((item) => {
+      return m(
+        Popup,
+        {
+          trigger: m(Button, {label: item.text}),
+          position: PopupPosition.Top,
         },
-        engine: this.engine,
-      }),
-    );
+        item.renderPopup(this.engine, selectStatement, columns),
+      );
+    });
 
     return m(
       DetailsShell,
@@ -117,7 +113,7 @@ export class SqlTableTab extends BottomTab<SqlTableTabConfig> {
         description: this.getDisplayName(),
         buttons: [
           ...navigation,
-          addDebugTrack,
+          items,
           m(Button, {
             label: 'Copy SQL query',
             onclick: () =>
