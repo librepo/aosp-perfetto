@@ -19,10 +19,7 @@ import {assertExists} from '../base/logging';
 import {QueryResponse, runQuery} from '../common/queries';
 import {raf} from '../core/raf_scheduler';
 import {QueryError} from '../trace_processor/query_result';
-import {
-  AddDebugTrackMenu,
-  uuidToViewName,
-} from './debug_tracks/add_debug_track_menu';
+import {uuidToViewName} from './debug_tracks/add_debug_track_menu';
 import {Button} from '../widgets/button';
 import {PopupMenu2} from '../widgets/menu';
 import {PopupPosition} from '../widgets/popup';
@@ -124,24 +121,26 @@ export class QueryResultTab extends BottomTab<QueryResultTabConfig> {
       query: this.config.query,
       resp: this.queryResponse,
       fillParent: true,
-      contextButtons: [
-        this.sqlViewName === undefined
-          ? null
-          : m(
-              PopupMenu2,
-              {
-                trigger: m(Button, {label: 'Show debug track'}),
-                popupPosition: PopupPosition.Top,
-              },
-              m(AddDebugTrackMenu, {
-                dataSource: {
-                  sqlSource: `select * from ${this.sqlViewName}`,
-                  columns: assertExists(this.queryResponse).columns,
-                },
-                engine: this.engine,
-              }),
-            ),
-      ],
+      contextButtons: this.renderMenuItems(),
+    });
+  }
+
+  private renderMenuItems(): m.Child[] | undefined {
+    if (this.sqlViewName === undefined) return undefined;
+
+    return Array.from(globals.sqlResultsMenuItems).map((item) => {
+      return m(
+        PopupMenu2,
+        {
+          trigger: m(Button, {label: item.text}),
+          position: PopupPosition.Top,
+        },
+        item.renderPopup(
+          this.engine,
+          `select * from ${this.sqlViewName}`,
+          assertExists(this.queryResponse).columns,
+        ),
+      );
     });
   }
 
