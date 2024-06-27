@@ -20,14 +20,13 @@
 #include <memory>
 
 #include "perfetto/base/status.h"
+#include "perfetto/ext/base/getopt.h"
 #include "perfetto/ext/trace_processor/rpc/query_result_serializer.h"
 #include "perfetto/trace_processor/read_trace.h"
 #include "perfetto/trace_processor/trace_processor.h"
 #include "protos/perfetto/bigtrace/worker.grpc.pb.h"
 #include "protos/perfetto/bigtrace/worker.pb.h"
 #include "src/bigtrace/worker/worker_impl.h"
-
-#include "perfetto/ext/base/getopt.h"
 
 namespace perfetto {
 namespace bigtrace {
@@ -60,7 +59,7 @@ base::Status WorkerMain(int argc, char** argv) {
   CommandLineOptions options = ParseCommandLineOptions(argc, argv);
   std::string port = !options.port.empty() ? options.port : "5052";
 
-  std::string server_address("localhost:" + port);
+  std::string server_address("127.0.0.1:" + port);
   auto service = std::make_unique<WorkerImpl>();
   grpc::ServerBuilder builder;
   builder.RegisterService(service.get());
