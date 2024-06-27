@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78103e93_32d205f1",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-27T14:54:52Z",
+      "side": 1,
+      "message": "nit: please add comment.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 67
+      },
+      "revId": "d70e0f92898021af9f701096d2d3d9e3c509525d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0c47cb0_f06235e9",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/interval_intersect.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-27T14:54:52Z",
+      "side": 1,
+      "message": "You can switch back.",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d9c5d065_6670b1bb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/functions/interval_intersect.cc",
+              "range": {
+                "startLine": 163,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": "    return sqlite::result::UniquePointer(\n        ctx, std::move(builder).Build(static_cast\u003cuint32_t\u003e(res.size())),\n        \"TABLE\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d70e0f92898021af9f701096d2d3d9e3c509525d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0929a5e5_776bee54",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-27T14:54:52Z",
+      "side": 1,
+      "message": "nit: here and below: ws.",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 9
+      },
+      "revId": "d70e0f92898021af9f701096d2d3d9e3c509525d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
