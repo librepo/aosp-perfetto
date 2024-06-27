@@ -40,6 +40,7 @@ cc_test {
   test_suites: [
     "cts",
     "mts",
+    "mcts",
     "vts10",
     "general-tests",
   ],
