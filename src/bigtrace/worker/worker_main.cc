@@ -20,29 +20,25 @@
 #include <memory>
 
 #include "perfetto/base/status.h"
-#include "perfetto/ext/trace_processor/rpc/query_result_serializer.h"
-#include "perfetto/trace_processor/read_trace.h"
-#include "perfetto/trace_processor/trace_processor.h"
-#include "protos/perfetto/bigtrace/worker.grpc.pb.h"
-#include "protos/perfetto/bigtrace/worker.pb.h"
-#include "src/bigtrace/worker/worker_impl.h"
-
 #include "perfetto/ext/base/getopt.h"
+#include "src/bigtrace/worker/worker_impl.h"
 
 namespace perfetto {
 namespace bigtrace {
 namespace {
 
 struct CommandLineOptions {
+  std::string address;
   std::string port;
 };
 
 CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
   CommandLineOptions command_line_options;
-  static option long_options[] = {{"port", required_argument, nullptr, 'p'},
+  static option long_options[] = {{"address", required_argument, nullptr, 'a'},
+                                  {"port", required_argument, nullptr, 'p'},
                                   {nullptr, 0, nullptr, 0}};
   int c;
-  while ((c = getopt_long(argc, argv, "w:", long_options, nullptr)) != -1) {
+  while ((c = getopt_long(argc, argv, "a:p:", long_options, nullptr)) != -1) {
     switch (c) {
       case 'p':
         command_line_options.port = optarg;
@@ -59,8 +55,9 @@ base::Status WorkerMain(int argc, char** argv) {
   // Setup the Worker Server
   CommandLineOptions options = ParseCommandLineOptions(argc, argv);
   std::string port = !options.port.empty() ? options.port : "5052";
+  std::string address = !options.address.empty() ? options.address : "0.0.0.0";
 
-  std::string server_address("localhost:" + port);
+  std::string server_address(address + ":" + port);
   auto service = std::make_unique<WorkerImpl>();
   grpc::ServerBuilder builder;
   builder.RegisterService(service.get());

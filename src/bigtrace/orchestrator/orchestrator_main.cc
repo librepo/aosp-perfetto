@@ -28,14 +28,7 @@
 
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/getopt.h"
-#include "perfetto/ext/base/threading/thread_pool.h"
-#include "perfetto/ext/base/waitable_event.h"
-#include "protos/perfetto/bigtrace/orchestrator.grpc.pb.h"
-#include "protos/perfetto/bigtrace/orchestrator.pb.h"
 #include "protos/perfetto/bigtrace/worker.grpc.pb.h"
-#include "protos/perfetto/bigtrace/worker.pb.h"
-#include "src/cpp/server/thread_pool_interface.h"
-
 #include "src/bigtrace/orchestrator/orchestrator_impl.h"
 
 namespace perfetto {
@@ -43,32 +36,74 @@ namespace bigtrace {
 namespace {
 
 struct CommandLineOptions {
+  std::string server_address;
+  std::string server_port;
   std::string worker_address;
+  uint16_t worker_port;
   uint64_t worker_count;
+  std::string worker_address_list;
+  std::string name_resolution_scheme;
 };
 
 CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
   CommandLineOptions command_line_options;
+
   static option long_options[] = {
-      {"worker", required_argument, nullptr, 'w'},
-      {"num_workers", required_argument, nullptr, 'n'},
+      {"server_address", optional_argument, nullptr, 's'},
+      {"server_port", optional_argument, nullptr, 'p'},
+      {"worker_address", optional_argument, nullptr, 'w'},
+      {"worker_port", optional_argument, nullptr, 'q'},
+      {"num_workers", optional_argument, nullptr, 'n'},
+      {"worker_list", optional_argument, nullptr, 'l'},
+      {"name_resolution_scheme", optional_argument, nullptr, 'r'},
       {nullptr, 0, nullptr, 0}};
   int c;
-  while ((c = getopt_long(argc, argv, "w:n:", long_options, nullptr)) != -1) {
+  while ((c = getopt_long(argc, argv, "s:p:w:q:n:l:r:", long_options,
+                          nullptr)) != -1) {
     switch (c) {
+      case 's':
+        command_line_options.server_address = optarg;
+        break;
+      case 'p':
+        command_line_options.server_port = optarg;
+        break;
       case 'w':
         command_line_options.worker_address = optarg;
+        break;
+      case 'q':
+        command_line_options.worker_port = static_cast<uint16_t>(atoi(optarg));
         break;
       case 'n':
         command_line_options.worker_count = static_cast<uint64_t>(atoi(optarg));
         break;
+      case 'l':
+        command_line_options.worker_address_list = optarg;
+        break;
+      case 'r':
+        command_line_options.name_resolution_scheme = optarg;
+        break;
       default:
         PERFETTO_ELOG(
-            "Usage: %s --worker=worker_address --worker_count=worker_count",
+            "Usage: %s --worker_address=worker_address "
+            "--worker_port=worker_port --worker_count=worker_count (OR "
+            "--worker_list=\"worker_address:port,worker_address:port\")",
             argv[0]);
         break;
     }
   }
+
+  bool has_worker_address_port_and_count =
+      command_line_options.worker_count && command_line_options.worker_port &&
+      !command_line_options.worker_address.empty();
+
+  bool has_worker_list = !command_line_options.worker_address_list.empty();
+
+  // Ensure that either a worker count + worker address is specified OR a list
+  // of addresses is specified
+  PERFETTO_CHECK(has_worker_address_port_and_count != has_worker_list);
+
+  // Ensure that the worker count is greater than 0 if specified
+  PERFETTO_CHECK(command_line_options.worker_count > 0 || has_worker_list);
 
   return command_line_options;
 }
@@ -76,19 +111,36 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
 base::Status OrchestratorMain(int argc, char** argv) {
   CommandLineOptions options = ParseCommandLineOptions(argc, argv);
 
-  std::string server_address("localhost:5051");
+  std::string server_address =
+      !options.server_address.empty() ? options.server_address : "0.0.0.0";
+  std::string server_port =
+      !options.server_port.empty() ? options.server_port : "5051";
+
+  std::string server_socket = server_address + ":" + server_port;
+
   std::string worker_address =
-      !options.worker_address.empty() ? options.worker_address : "localhost";
+      !options.worker_address.empty() ? options.worker_address : "127.0.0.1";
+  uint16_t worker_port = options.worker_port ? options.worker_port : 5052;
+  std::string worker_address_list =
+      !options.worker_address_list.empty() ? options.worker_address_list : "";
 
   uint64_t worker_count = options.worker_count;
-  PERFETTO_CHECK(worker_count > 0);
 
   // TODO(ivankc) Replace with DNS resolver
-  std::string target_address = "ipv4:";
+  std::string target_address = !options.name_resolution_scheme.empty()
+                                   ? options.name_resolution_scheme
+                                   : "ipv4:";
 
-  for (uint64_t i = 0; i < worker_count; ++i) {
-    std::string address = worker_address + ":" + std::to_string(5052 + i) + ",";
-    target_address += address;
+  if (!worker_address_list.empty()) {
+    // Use a list of workers passed as an option
+    target_address += worker_address_list;
+  } else {
+    // Use a set of n workers incrementing from a starting port
+    for (uint64_t i = 0; i < worker_count; ++i) {
+      std::string address =
+          worker_address + ":" + std::to_string(worker_port + i) + ",";
+      target_address += address;
+    }
   }
 
   grpc::ChannelArguments args;
@@ -105,10 +157,10 @@ base::Status OrchestratorMain(int argc, char** argv) {
 
   // Setup the Orchestrator Server
   grpc::ServerBuilder builder;
-  builder.AddListeningPort(server_address, grpc::InsecureServerCredentials());
+  builder.AddListeningPort(server_socket, grpc::InsecureServerCredentials());
   builder.RegisterService(service.get());
   std::unique_ptr<grpc::Server> server(builder.BuildAndStart());
-  PERFETTO_LOG("Orchestrator server listening on %s", server_address.c_str());
+  PERFETTO_LOG("Orchestrator server listening on %s", server_socket.c_str());
 
   server->Wait();
 
