@@ -28,7 +28,7 @@ def RunAndReportIfLong(func, *args, **kargs):
   name = func.__name__
   runtime = end - start
   if runtime > limit:
-    print("{} took >{:.2}s ({:.2}s)".format(name, limit, runtime))
+    print("{} took >{}s ({:.2}s)".format(name, limit, runtime))
   return results
 
 
