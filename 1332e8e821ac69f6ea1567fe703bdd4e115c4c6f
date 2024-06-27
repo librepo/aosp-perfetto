@@ -22,6 +22,30 @@
       },
       "revId": "1332e8e821ac69f6ea1567fe703bdd4e115c4c6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0559dedf_16778658",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-27T07:16:38Z",
+      "side": 1,
+      "message": "I snuck a fix into aosp/3146557",
+      "parentUuid": "bd5dbaa8_7c19e3f5",
+      "range": {
+        "startLine": 612,
+        "startChar": 22,
+        "endLine": 612,
+        "endChar": 27
+      },
+      "revId": "1332e8e821ac69f6ea1567fe703bdd4e115c4c6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
