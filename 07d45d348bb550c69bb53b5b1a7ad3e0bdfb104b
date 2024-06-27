@@ -22,6 +22,30 @@
       },
       "revId": "07d45d348bb550c69bb53b5b1a7ad3e0bdfb104b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0529c45e_0741ef54",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-27T12:36:58Z",
+      "side": 0,
+      "message": "That\u0027s a really great point I hadn\u0027t considered.",
+      "parentUuid": "a3219913_d358d1b6",
+      "range": {
+        "startLine": 602,
+        "startChar": 29,
+        "endLine": 614,
+        "endChar": 10
+      },
+      "revId": "07d45d348bb550c69bb53b5b1a7ad3e0bdfb104b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
