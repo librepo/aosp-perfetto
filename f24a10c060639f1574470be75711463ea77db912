@@ -40,6 +40,30 @@
       ],
       "revId": "f24a10c060639f1574470be75711463ea77db912",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d805262_dba318a4",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-27T16:05:44Z",
+      "side": 1,
+      "message": "Well spotted: fixed in aosp/3148576 oddly enough!",
+      "parentUuid": "cc264385_f60bea2e",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "f24a10c060639f1574470be75711463ea77db912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
