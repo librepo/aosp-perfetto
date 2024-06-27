@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3219913_d358d1b6",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-27T10:23:26Z",
+      "side": 0,
+      "message": "I actually prefer this interface. I want to validate the input in flamegraph filters, I\u0027d rather be able to see the add/remove commands separately than have to infer it.",
+      "range": {
+        "startLine": 602,
+        "startChar": 29,
+        "endLine": 614,
+        "endChar": 10
+      },
+      "revId": "07d45d348bb550c69bb53b5b1a7ad3e0bdfb104b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
