@@ -592,7 +592,7 @@ let virtualTableData: {offset: number; rows: VirtualTableRow[]} = {
 };
 
 function TagInputDemo() {
-  const tags: string[] = ['foo', 'bar', 'baz'];
+  let tags: string[] = ['foo', 'bar', 'baz'];
   let tagInputValue: string = '';
 
   return {
@@ -600,17 +600,13 @@ function TagInputDemo() {
       return m(TagInput, {
         tags,
         value: tagInputValue,
-        onTagAdd: (tag) => {
-          tags.push(tag);
+        onTagsChange: (newTags) => {
+          tags = newTags;
           tagInputValue = '';
           raf.scheduleFullRedraw();
         },
         onChange: (value) => {
           tagInputValue = value;
-        },
-        onTagRemove: (index) => {
-          tags.splice(index, 1);
-          raf.scheduleFullRedraw();
         },
       });
     },

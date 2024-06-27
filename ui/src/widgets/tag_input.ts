@@ -21,9 +21,8 @@ import {findRef} from '../base/dom_utils';
 export interface TagInputAttrs extends HTMLAttrs {
   value?: string;
   onChange?: (text: string) => void;
-  tags: string[];
-  onTagAdd: (text: string) => void;
-  onTagRemove: (index: number) => void;
+  tags: ReadonlyArray<string>;
+  onTagsChange: (tags: string[]) => void;
   placeholder?: string;
 }
 
@@ -48,16 +47,15 @@ const INPUT_REF = 'input';
  * In this example, we only have access to the list of tags from outside.
  *
  * ```
- * const tags = [];
+ * let tags = [];
  *
  * m(TagInput, {
  *   tags,
- *   onTagAdd: (tag) => tags.push(tag),
- *   onTagRemove: (index) => tags.splice(index),
+ *   onTagsChange: (newTags) => tags = newTags,
  * });
  * ```
  *
- * Controlled example:
+ * Controlled value example:
  *
  * In this example we have complete control over the value in the text field.
  *
@@ -67,11 +65,10 @@ const INPUT_REF = 'input';
  *
  * m(TagInput, {
  *   tags,
- *   onTagAdd: (tag) => {
- *     tags.push(tag);
+ *   onTagsChange: (newTags) => {
+ *     tags = newTags;
  *     value = ''; // The value is controlled so we must manually clear it here
  *   },
- *   onTagRemove: (index) => tags.splice(index),
  *   value,
  *   onChange: (x) => value = x,
  * });
@@ -81,17 +78,22 @@ const INPUT_REF = 'input';
 
 export class TagInput implements m.ClassComponent<TagInputAttrs> {
   view({attrs}: m.CVnode<TagInputAttrs>) {
-    const {
-      value,
-      onChange,
-      tags,
-      onTagAdd,
-      onTagRemove,
-      placeholder,
-      ...htmlAttrs
-    } = attrs;
+    const {value, onChange, tags, onTagsChange, placeholder, ...htmlAttrs} =
+      attrs;
 
     const valueIsControlled = value !== undefined;
+
+    function handleTagRemove(index: number): void {
+      const newTags = [...tags];
+      newTags.splice(index, 1);
+      onTagsChange(newTags);
+    }
+
+    function handleTagAdd(value: string): void {
+      const newTags = [...tags];
+      newTags.push(value);
+      onTagsChange(newTags);
+    }
 
     return m(
       '.pf-tag-input',
@@ -105,7 +107,7 @@ export class TagInput implements m.ClassComponent<TagInputAttrs> {
         },
         ...htmlAttrs,
       },
-      tags.map((tag, index) => renderTag(tag, () => onTagRemove(index))),
+      tags.map((tag, index) => renderTag(tag, () => handleTagRemove(index))),
       m('input', {
         ref: INPUT_REF,
         value,
@@ -114,7 +116,7 @@ export class TagInput implements m.ClassComponent<TagInputAttrs> {
           if (ev.key === 'Enter') {
             const el = ev.target as HTMLInputElement;
             if (el.value.trim() !== '') {
-              onTagAdd(el.value);
+              handleTagAdd(el.value);
               if (!valueIsControlled) {
                 el.value = '';
               }
@@ -125,7 +127,7 @@ export class TagInput implements m.ClassComponent<TagInputAttrs> {
             if (tags.length === 0) return;
 
             const lastTagIndex = tags.length - 1;
-            onTagRemove(lastTagIndex);
+            handleTagRemove(lastTagIndex);
           }
         },
         oninput: (ev: InputEvent) => {

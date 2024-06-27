@@ -289,14 +289,9 @@ export class LogsFilters implements m.ClassComponent<LogsFiltersAttrs> {
       m(TagInput, {
         placeholder: 'Filter by tag...',
         tags: attrs.store.state.tags,
-        onTagAdd: (tag) => {
+        onTagsChange: (newTags) => {
           attrs.store.edit((draft) => {
-            draft.tags.push(tag);
-          });
-        },
-        onTagRemove: (index) => {
-          attrs.store.edit((draft) => {
-            draft.tags.splice(index, 1);
+            draft.tags = newTags;
           });
         },
       }),
