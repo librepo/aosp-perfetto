@@ -242,6 +242,7 @@ perfetto_cc_library(
         ":src_trace_processor_importers_perf_perf",
         ":src_trace_processor_importers_perf_record",
         ":src_trace_processor_importers_perf_tracker",
+        ":src_trace_processor_importers_pigweed_full",
         ":src_trace_processor_importers_proto_full",
         ":src_trace_processor_importers_proto_minimal",
         ":src_trace_processor_importers_proto_packet_sequence_state_generation_hdr",
@@ -367,6 +368,7 @@ perfetto_cc_library(
                ":src_trace_processor_perfetto_sql_prelude_prelude",
                ":src_trace_processor_perfetto_sql_stdlib_stdlib",
            ] + PERFETTO_CONFIG.deps.jsoncpp +
+           PERFETTO_CONFIG.deps.pigweed +
            PERFETTO_CONFIG.deps.sqlite +
            PERFETTO_CONFIG.deps.sqlite_ext_percentile +
            PERFETTO_CONFIG.deps.zlib +
@@ -1762,6 +1764,15 @@ perfetto_filegroup(
     ],
 )
 
+# GN target: //src/trace_processor/importers/pigweed:full
+perfetto_filegroup(
+    name = "src_trace_processor_importers_pigweed_full",
+    srcs = [
+        "src/trace_processor/importers/pigweed/pixel_modem_parser.cc",
+        "src/trace_processor/importers/pigweed/pixel_modem_parser.h",
+    ],
+)
+
 # GN target: //src/trace_processor/importers/proto/winscope:full
 perfetto_filegroup(
     name = "src_trace_processor_importers_proto_winscope_full",
@@ -1830,6 +1841,8 @@ perfetto_filegroup(
         "src/trace_processor/importers/proto/heap_graph_tracker.h",
         "src/trace_processor/importers/proto/metadata_module.cc",
         "src/trace_processor/importers/proto/metadata_module.h",
+        "src/trace_processor/importers/proto/pixel_modem_module.cc",
+        "src/trace_processor/importers/proto/pixel_modem_module.h",
         "src/trace_processor/importers/proto/statsd_module.cc",
         "src/trace_processor/importers/proto/statsd_module.h",
         "src/trace_processor/importers/proto/string_encoding_utils.cc",
@@ -6085,6 +6098,7 @@ perfetto_cc_library(
         ":src_trace_processor_importers_perf_perf",
         ":src_trace_processor_importers_perf_record",
         ":src_trace_processor_importers_perf_tracker",
+        ":src_trace_processor_importers_pigweed_full",
         ":src_trace_processor_importers_proto_full",
         ":src_trace_processor_importers_proto_minimal",
         ":src_trace_processor_importers_proto_packet_sequence_state_generation_hdr",
@@ -6209,6 +6223,7 @@ perfetto_cc_library(
                ":src_trace_processor_perfetto_sql_prelude_prelude",
                ":src_trace_processor_perfetto_sql_stdlib_stdlib",
            ] + PERFETTO_CONFIG.deps.jsoncpp +
+           PERFETTO_CONFIG.deps.pigweed +
            PERFETTO_CONFIG.deps.sqlite +
            PERFETTO_CONFIG.deps.sqlite_ext_percentile +
            PERFETTO_CONFIG.deps.zlib +
@@ -6266,6 +6281,7 @@ perfetto_cc_binary(
         ":src_trace_processor_importers_perf_perf",
         ":src_trace_processor_importers_perf_record",
         ":src_trace_processor_importers_perf_tracker",
+        ":src_trace_processor_importers_pigweed_full",
         ":src_trace_processor_importers_proto_full",
         ":src_trace_processor_importers_proto_minimal",
         ":src_trace_processor_importers_proto_packet_sequence_state_generation_hdr",
@@ -6382,6 +6398,7 @@ perfetto_cc_binary(
                ":src_trace_processor_perfetto_sql_stdlib_stdlib",
            ] + PERFETTO_CONFIG.deps.jsoncpp +
            PERFETTO_CONFIG.deps.linenoise +
+           PERFETTO_CONFIG.deps.pigweed +
            PERFETTO_CONFIG.deps.protobuf_full +
            PERFETTO_CONFIG.deps.sqlite +
            PERFETTO_CONFIG.deps.sqlite_ext_percentile +
@@ -6507,6 +6524,7 @@ perfetto_cc_binary(
         ":src_trace_processor_importers_perf_perf",
         ":src_trace_processor_importers_perf_record",
         ":src_trace_processor_importers_perf_tracker",
+        ":src_trace_processor_importers_pigweed_full",
         ":src_trace_processor_importers_proto_full",
         ":src_trace_processor_importers_proto_minimal",
         ":src_trace_processor_importers_proto_packet_sequence_state_generation_hdr",
@@ -6623,6 +6641,7 @@ perfetto_cc_binary(
                ":src_traceconv_gen_cc_trace_descriptor",
                ":src_traceconv_gen_cc_winscope_descriptor",
            ] + PERFETTO_CONFIG.deps.jsoncpp +
+           PERFETTO_CONFIG.deps.pigweed +
            PERFETTO_CONFIG.deps.sqlite +
            PERFETTO_CONFIG.deps.sqlite_ext_percentile +
            PERFETTO_CONFIG.deps.zlib +
