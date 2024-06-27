@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "042fcb3a_b21f2292",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2024-06-27T21:13:44Z",
+      "side": 1,
+      "message": "Why is the default here 10 instead of 0 (unspecified seems like a reasonable default)",
+      "range": {
+        "startLine": 281,
+        "startChar": 38,
+        "endLine": 281,
+        "endChar": 40
+      },
+      "revId": "f7828ee926e53e2589a0d1041a9591d05eae2751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
