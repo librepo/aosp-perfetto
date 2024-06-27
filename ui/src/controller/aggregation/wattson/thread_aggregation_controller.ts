@@ -12,16 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {exists} from '../../base/utils';
-import {ColumnDef} from '../../common/aggregation_data';
-import {Area, Sorting} from '../../common/state';
-import {globals} from '../../frontend/globals';
-import {Engine} from '../../trace_processor/engine';
-import {NUM} from '../../trace_processor/query_result';
-import {CPU_SLICE_TRACK_KIND} from '../../core/track_kinds';
-import {AggregationController} from './aggregation_controller';
+import {exists} from '../../../base/utils';
+import {ColumnDef} from '../../../common/aggregation_data';
+import {Area, Sorting} from '../../../common/state';
+import {globals} from '../../../frontend/globals';
+import {Engine} from '../../../trace_processor/engine';
+import {NUM} from '../../../trace_processor/query_result';
+import {CPU_SLICE_TRACK_KIND} from '../../../core/track_kinds';
+import {AggregationController} from '../aggregation_controller';
 
-export class WattsonProcessAggregationController extends AggregationController {
+export class WattsonThreadAggregationController extends AggregationController {
   async createAggregateView(engine: Engine, area: Area) {
     await engine.query(`drop view if exists ${this.kind};`);
 
@@ -32,17 +32,17 @@ export class WattsonProcessAggregationController extends AggregationController {
     `);
     if (deviceInfo.firstRow({isValid: NUM}).isValid === 0) return false;
 
-    const estimateProcesses: number[] = [];
+    const estimateThreads: number[] = [];
     for (const trackKey of area.tracks) {
       const track = globals.state.tracks[trackKey];
       if (track?.uri) {
         const trackInfo = globals.trackManager.resolveTrackInfo(track.uri);
         if (trackInfo?.kind === CPU_SLICE_TRACK_KIND) {
-          exists(trackInfo.cpu) && estimateProcesses.push(trackInfo.cpu);
+          exists(trackInfo.cpu) && estimateThreads.push(trackInfo.cpu);
         }
       }
     }
-    if (estimateProcesses.length === 0) return false;
+    if (estimateThreads.length === 0) return false;
 
     const duration = area.end - area.start;
     const queryPrefix = `
@@ -52,34 +52,34 @@ export class WattsonProcessAggregationController extends AggregationController {
         ${area.start} as ts,
         ${duration} as dur;
     `;
-    engine.query(this.getEstimateProcessQuery(queryPrefix, estimateProcesses));
+    engine.query(this.getEstimateThreadsQuery(queryPrefix, estimateThreads));
 
     return true;
   }
 
   // This function returns a query that gets the average and estimate from
-  // Wattson for the selection in the UI window based on process. The grouping
-  // by thread needs to 'remove' 2 dimensions; the threads need to be grouped
-  // over time and the processes need to be grouped over CPUs.
-  // 1. Window and associate process with proper Wattson estimate slice
-  // 2. Group all processes over time on a per CPU basis
-  // 3. Group all processes over all CPUs
-  getEstimateProcessQuery(
+  // Wattson for the selection in the UI window based on thread. The grouping by
+  // thread needs to 'remove' 2 dimensions; the threads need to be grouped over
+  // time and the threads need to be grouped over CPUs.
+  // 1. Window and associate thread with proper Wattson estimate slice
+  // 2. Group all threads over time on a per CPU basis
+  // 3. Group all threads over all CPUs
+  getEstimateThreadsQuery(
     queryPrefix: string,
-    estimateProcesses: number[],
+    estimateThread: number[],
   ): string {
     let query = queryPrefix;
 
-    // Estimate and total per UPID per CPU
-    estimateProcesses.forEach((cpu) => {
+    // Estimate and total per UTID per CPU
+    estimateThread.forEach((cpu) => {
       query += `
-        -- Processes filtered by CPU
+        -- Threads filtered by CPU
         DROP TABLE IF EXISTS _per_cpu_threads;
         CREATE PERFETTO TABLE _per_cpu_threads AS
         SELECT ts, dur, cpu, utid
         FROM sched WHERE cpu = ${cpu};
 
-        -- Processes filtered by CPU within the UI defined time window
+        -- Threads filtered by CPU within the UI defined time window
         DROP TABLE IF EXISTS _windowed_per_cpu_threads;
         CREATE VIRTUAL TABLE _windowed_per_cpu_threads
         USING
@@ -96,33 +96,30 @@ export class WattsonProcessAggregationController extends AggregationController {
         CREATE VIRTUAL TABLE _windowed_thread_curve
         USING SPAN_JOIN(_per_cpu_curve, _windowed_per_cpu_threads);
 
-        -- Total estimate per UPID per CPU
-        DROP TABLE IF EXISTS _total_per_process_cpu${cpu};
-        CREATE PERFETTO TABLE _total_per_process_cpu${cpu} AS
+        -- Total estimate per UTID per CPU
+        DROP TABLE IF EXISTS _total_per_thread_cpu${cpu};
+        CREATE PERFETTO TABLE _total_per_thread_cpu${cpu} AS
         SELECT
           SUM(cpu${cpu}_curve * dur) as total_pws,
           SUM(dur) as dur,
           COUNT(dur) as occurences,
-          process.upid,
-          process.name as p_name,
-          thread.name as t_name,
+          utid,
           cpu
-        FROM _windowed_thread_curve as _thread_lvl
-        JOIN thread on _thread_lvl.utid = thread.utid
-        JOIN process on thread.upid = process.upid
-        GROUP BY thread.upid;
+        FROM _windowed_thread_curve
+        GROUP BY utid;
       `;
     });
 
-    // Estimate and total per UPID, removing CPU dimension
+    // Estimate and total per UTID, removing CPU dimension
     query += `
-      -- Grouped again by UPID, but this time to make it CPU agnostic
-      CREATE VIEW ${this.kind} AS
-      WITH _unioned_per_process_per_cpu AS (
+      -- Grouped again by UTID, but this time to make it CPU agnostic
+      DROP TABLE IF EXISTS _total_per_thread;
+      CREATE PERFETTO TABLE _total_per_thread AS
+      WITH _unioned_per_thread_per_cpu AS (
     `;
-    estimateProcesses.forEach((cpu, i) => {
+    estimateThread.forEach((cpu, i) => {
       query += i != 0 ? `UNION ALL\n` : ``;
-      query += `SELECT * from _total_per_process_cpu${cpu}\n`;
+      query += `SELECT * from _total_per_thread_cpu${cpu}\n`;
     });
     query += `
       )
@@ -131,11 +128,18 @@ export class WattsonProcessAggregationController extends AggregationController {
         ROUND(SUM(total_pws) / 1000000000, 2) as total_mws,
         SUM(dur) as dur,
         SUM(occurences) as occurences,
-        upid,
-        p_name,
-        t_name
-      FROM _unioned_per_process_per_cpu
-      GROUP BY upid;
+        utid
+      FROM _unioned_per_thread_per_cpu
+      GROUP BY utid;
+    `;
+
+    // Final table outputted in UI
+    query += `
+      CREATE VIEW ${this.kind} AS
+      SELECT tpt.*, thread.name as t_name, process.name as p_name, thread.upid
+      FROM _total_per_thread as tpt
+      JOIN thread on tpt.utid = thread.utid
+      JOIN process on thread.upid = process.upid;
     `;
 
     return query;
@@ -150,10 +154,22 @@ export class WattsonProcessAggregationController extends AggregationController {
         columnId: 'p_name',
       },
       {
+        title: 'Thread Name',
+        kind: 'STRING',
+        columnConstructor: Uint16Array,
+        columnId: 't_name',
+      },
+      {
         title: 'UPID',
         kind: 'NUMBER',
         columnConstructor: Uint16Array,
         columnId: 'upid',
+      },
+      {
+        title: 'UTID',
+        kind: 'NUMBER',
+        columnConstructor: Uint16Array,
+        columnId: 'utid',
       },
       {
         title: 'Total Duration',
@@ -185,7 +201,7 @@ export class WattsonProcessAggregationController extends AggregationController {
   async getExtra() {}
 
   getTabName() {
-    return 'Wattson by process';
+    return 'Wattson by thread';
   }
 
   getDefaultSorting(): Sorting {
