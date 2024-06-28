@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e86ffc51_4c8b812e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-28T16:04:22Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 6
+      },
+      "revId": "efba3aa07649adcfef2978a9ef0771222d794f4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
