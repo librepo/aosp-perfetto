@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cb22e29_a5966058",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 26
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-28T12:36:56Z",
+      "side": 1,
+      "message": "nit: reassigning param values is not a good pattern: what about creating a new const instead with a different name?",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b7782715_b75cd14c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "  const cujNamesArray \u003d typeof cujNames \u003d\u003d\u003d \u0027string\u0027 ? [cujNames] : cujNames;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "    cujNamesArray?.length \u003e 0\n      ? ` AND cuj.name IN (${cujNamesArray.map((name) \u003d\u003e `\u0027J\u003c${name}\u003e\u0027`).join(\u0027,\u0027)})`\n"
+            }
+          ]
+        }
+      ],
+      "revId": "33d34441c2041bae7e94c4d2d61232e6235f207e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9444134a_4ab3fcd4",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 26
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-06-28T12:36:56Z",
+      "side": 1,
+      "message": "let\u0027s move public methods to the top?",
+      "range": {
+        "startLine": 66,
+        "startChar": 16,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "33d34441c2041bae7e94c4d2d61232e6235f207e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
