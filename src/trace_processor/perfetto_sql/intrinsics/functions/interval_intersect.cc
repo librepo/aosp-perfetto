@@ -20,6 +20,7 @@
 #include <cinttypes>
 #include <cstdint>
 #include <memory>
+#include <numeric>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -28,6 +29,7 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
+#include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/status_or.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "src/trace_processor/containers/interval_tree.h"
@@ -58,7 +60,7 @@ namespace {
 struct IntervalIntersect : public SqliteFunction<IntervalIntersect> {
   static constexpr char kName[] = "__intrinsic_interval_intersect";
   // First and second tables and an empty set of columns.
-  static constexpr int kArgCount = -1;
+  static constexpr int kArgCount = 2;
   static constexpr int kIdxColOffset = 2;
 
   struct UserDataContext {
@@ -83,36 +85,15 @@ struct IntervalIntersect : public SqliteFunction<IntervalIntersect> {
     }
   };
 
-  static void Step(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
-    PERFETTO_DCHECK(argc >= 3);
-    size_t tables_count = static_cast<size_t>(argc - 1);
-    std::vector<std::string> col_names;
-    col_names.push_back("ts");
-    col_names.push_back("dur");
-    for (uint32_t i = 0; i < tables_count; i++) {
-      base::StackString<32> x("id_%u", i);
-      col_names.push_back(x.ToStdString());
-    }
-
-    auto* user_data = GetUserData(ctx);
-
-    // Get SortedIntervals from all tables.
-    std::vector<perfetto_sql::SortedIntervals*> table_intervals(tables_count);
+  static base::StatusOr<uint32_t> PushUnpartitioned(
+      RuntimeTable::Builder& builder,
+      const std::vector<std::vector<IntervalTree::Interval>*>&
+          table_intervals) {
+    size_t tables_count = table_intervals.size();
     std::vector<uint32_t> tables_order(tables_count);
-    for (uint32_t i = 0; i < tables_count; i++) {
-      table_intervals[i] =
-          sqlite::value::Pointer<perfetto_sql::SortedIntervals>(
-              argv[i], "INTERVAL_TREE_INTERVALS");
-      if (!table_intervals[i] || table_intervals[i]->empty()) {
-        SQLITE_ASSIGN_OR_RETURN(
-            ctx, auto table,
-            RuntimeTable::Builder(user_data->pool, col_names).Build(0));
-        return sqlite::result::UniquePointer(ctx, std::move(table), "TABLE");
-      }
-      tables_order[i] = i;
-    }
+    std::iota(tables_order.begin(), tables_order.end(), 0);
 
-    // Sort `tables_order[i]` from the smallest to the biggest
+    // Sort `tables_order` from the smallest to the biggest
     std::sort(tables_order.begin(), tables_order.end(),
               [table_intervals](const uint32_t idx_a, const uint32_t idx_b) {
                 return table_intervals[idx_a]->size() <
@@ -152,17 +133,108 @@ struct IntervalIntersect : public SqliteFunction<IntervalIntersect> {
       res = std::move(overlaps_with_this_table);
     }
 
-    // Push this into the runtime table.
-    RuntimeTable::Builder builder(user_data->pool, col_names);
-
     for (const MultiIndexInterval& interval : res) {
-      SQLITE_RETURN_IF_ERROR(
-          ctx, interval.AddRow(builder, static_cast<uint32_t>(tables_count)));
+      RETURN_IF_ERROR(
+          interval.AddRow(builder, static_cast<uint32_t>(tables_count)));
     }
 
-    SQLITE_ASSIGN_OR_RETURN(
-        ctx, std::unique_ptr<RuntimeTable> ret_tab,
-        std::move(builder).Build(static_cast<uint32_t>(res.size())));
+    return static_cast<uint32_t>(res.size());
+  }
+
+  static void Step(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
+    PERFETTO_DCHECK(argc == 2);
+    size_t tables_count = static_cast<size_t>(argc);
+
+    // Get resulting table column names.
+    std::vector<std::string> col_names;
+    col_names.push_back("ts");
+    col_names.push_back("dur");
+    for (uint32_t i = 0; i < tables_count; i++) {
+      base::StackString<32> x("id_%u", i);
+      col_names.push_back(x.ToStdString());
+    }
+
+    auto* user_data = GetUserData(ctx);
+    RuntimeTable::Builder builder(user_data->pool, col_names);
+
+    // Get SortedIntervals from all tables.
+    std::vector<perfetto_sql::Intervals*> table_intervals(tables_count);
+    for (uint32_t i = 0; i < tables_count; i++) {
+      table_intervals[i] = sqlite::value::Pointer<perfetto_sql::Intervals>(
+          argv[i], "INTERVAL_TREE_INTERVALS");
+      if (!table_intervals[i] ||
+          (table_intervals[i]->unpartitioned_intervals.empty() &&
+           table_intervals[i]->partitioned_intervals.size() == 0)) {
+        SQLITE_ASSIGN_OR_RETURN(ctx, auto table, std::move(builder).Build(0));
+        return sqlite::result::UniquePointer(ctx, std::move(table), "TABLE");
+      }
+    }
+
+    // Unpartitioned state.
+    if (table_intervals[0]->column_names.empty()) {
+      std::vector<std::vector<IntervalTree::Interval>*> unpartitioned_intervals;
+      for (const auto& all_intervals : table_intervals) {
+        unpartitioned_intervals.push_back(
+            &(all_intervals->unpartitioned_intervals));
+      }
+      SQLITE_ASSIGN_OR_RETURN(
+          ctx, uint32_t size,
+          PushUnpartitioned(builder, unpartitioned_intervals));
+      SQLITE_ASSIGN_OR_RETURN(ctx, std::unique_ptr<RuntimeTable> ret_tab,
+                              std::move(builder).Build(size));
+      return sqlite::result::UniquePointer(ctx, std::move(ret_tab), "TABLE");
+    }
+
+    // Sort `tables_order[i]` from the table with the most partitions to the
+    // least. If a partition is not present in all tables there is no need to
+    // intersect.
+    std::vector<uint32_t> tmp_order(tables_count);
+    std::iota(tmp_order.begin(), tmp_order.end(), 0);
+    uint32_t table_with_least_partitions = *std::min_element(
+        tmp_order.begin(), tmp_order.end(),
+        [table_intervals](const uint32_t idx_a, const uint32_t idx_b) {
+          return table_intervals[idx_a]->partitioned_intervals.size() <
+                 table_intervals[idx_b]->partitioned_intervals.size();
+        });
+
+    // The only partitions we should look at are partitions from the table with
+    // the least partitions.
+    const auto& p_intervals =
+        table_intervals[table_with_least_partitions]->partitioned_intervals;
+
+    // For each partition insert into table.
+    uint32_t rows = 0;
+    for (auto p_it = p_intervals.GetIterator(); p_it; ++p_it) {
+      std::vector<std::vector<IntervalTree::Interval>*> unpartitioned_intervals;
+      bool all_have_p = true;
+
+      // From each table get all vectors of intervals.
+      for (uint32_t i = 0; i < tables_count; i++) {
+        perfetto_sql::Intervals* t = table_intervals[i];
+        if (i == table_with_least_partitions) {
+          unpartitioned_intervals.push_back(&p_it.value());
+          continue;
+        }
+
+        auto found = t->partitioned_intervals.Find(p_it.key());
+        if (found) {
+          unpartitioned_intervals.push_back(found);
+        } else {
+          all_have_p = false;
+          break;
+        }
+      }
+
+      if (all_have_p) {
+        SQLITE_ASSIGN_OR_RETURN(
+            ctx, uint32_t pushed_rows,
+            PushUnpartitioned(builder, unpartitioned_intervals));
+        rows += pushed_rows;
+      }
+    }
+
+    SQLITE_ASSIGN_OR_RETURN(ctx, std::unique_ptr<RuntimeTable> ret_tab,
+                            std::move(builder).Build(rows));
 
     return sqlite::result::UniquePointer(ctx, std::move(ret_tab), "TABLE");
   }

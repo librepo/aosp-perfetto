@@ -20,11 +20,22 @@
 #include <cstdint>
 #include <string>
 #include <vector>
+#include "perfetto/ext/base/flat_hash_map.h"
 #include "src/trace_processor/containers/interval_tree.h"
 
 namespace perfetto::trace_processor::perfetto_sql {
 
-using SortedIntervals = std::vector<IntervalTree::Interval>;
+struct Intervals {
+  using Key = uint64_t;
+
+  std::vector<IntervalTree::Interval> unpartitioned_intervals;
+
+  base::FlatHashMap<Key,
+                    std::vector<IntervalTree::Interval>,
+                    base::AlreadyHashed<Key>>
+      partitioned_intervals;
+  std::vector<std::string> column_names;
+};
 
 }  // namespace perfetto::trace_processor::perfetto_sql
 
