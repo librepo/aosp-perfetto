@@ -12,7 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-module.exports = {
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+export default {
   transform: {},
   testRegex: '.*_integrationtest.js$',
   globalSetup: __dirname + '/integrationtest_setup.js',
