@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a69ee492_f4bbd4dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-28T10:35:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6923fcb1_79fc16c8",
+      "revId": "fcd25209ac3b88b9c468a278245804b496ca5cb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8404167c_77166565",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-06-28T07:19:05Z",
       "side": 1,
       "message": "Some of these modifications (here and below) change the behaviour when values are falsey but not nullish e.g. when the value is `0` or `\u0027\u0027` (empty string).\n\nAre you sure these are equivalent?",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 60
+      },
+      "revId": "fcd25209ac3b88b9c468a278245804b496ca5cb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10554dcc_3479202e",
+        "filename": "ui/src/common/metatracing.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-28T10:35:48Z",
+      "side": 1,
+      "message": "YOu are right. Created an explicit helper function for this to keep it explicit",
+      "parentUuid": "8404167c_77166565",
       "range": {
         "startLine": 53,
         "startChar": 2,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ba7199a_f87b660e",
+        "filename": "ui/src/common/recordingV2/traced_tracing_session.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-28T10:35:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2f9bbd7_a9a36835",
+      "range": {
+        "startLine": 332,
+        "startChar": 8,
+        "endLine": 333,
+        "endChar": 46
+      },
+      "revId": "fcd25209ac3b88b9c468a278245804b496ca5cb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c955ed60_642c38eb",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-06-28T07:19:05Z",
       "side": 1,
       "message": "Nit: could use `exists(msgBindServiceReply.serviceId)` here.",
+      "range": {
+        "startLine": 354,
+        "startChar": 0,
+        "endLine": 355,
+        "endChar": 48
+      },
+      "revId": "fcd25209ac3b88b9c468a278245804b496ca5cb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad336381_0a685b1c",
+        "filename": "ui/src/controller/adb_socket_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-28T10:35:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c955ed60_642c38eb",
       "range": {
         "startLine": 354,
         "startChar": 0,
