@@ -83,7 +83,7 @@ SELECT
   idle_6,
   freq_7,
   idle_7,
-  IFNULL(suspended, FALSE) as suspended
+  suspended
 FROM _idle_freq_l3_hit_l3_miss_slice
 -- Needs to be at least 1us to reduce inconsequential rows.
 WHERE dur > time_from_us(1);

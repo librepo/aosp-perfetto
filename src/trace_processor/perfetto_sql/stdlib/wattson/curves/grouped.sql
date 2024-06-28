@@ -35,9 +35,8 @@ AS
 SELECT
   ts,
   dur,
-  IFNULL(l3_hit_value, 0.0) + IFNULL(l3_miss_value, 0.0) as l3,
-  IFNULL(cpu0_curve, 0.0) + IFNULL(cpu1_curve, 0.0) + IFNULL(cpu2_curve, 0.0) +
-    IFNULL(cpu3_curve, 0.0) + static_curve as little_cpus,
+  l3_hit_value + l3_miss_value as l3,
+  cpu0_curve + cpu1_curve + cpu2_curve + cpu3_curve + static_curve as little_cpus,
   cpu4_curve + cpu5_curve as mid_cpus,
   cpu6_curve + cpu7_curve as big_cpus
 FROM _system_state_curves;
