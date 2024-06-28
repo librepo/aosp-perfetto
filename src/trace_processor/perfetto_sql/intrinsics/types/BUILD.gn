@@ -29,5 +29,6 @@ source_set("types") {
   deps = [
     "../../../../../gn:default_deps",
     "../../../containers",
+    "../../../../../include/perfetto/ext/base:base"
   ]
 }
