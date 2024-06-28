@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "efb245c7_c3e01200",
+        "filename": "ui/build.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-28T18:02:17Z",
+      "side": 1,
+      "message": "Yes. So these protos are reundant in the current version of protobufjs and will create problems in the next one (because cause redefinitions).\nI could have removed, but also doesn\u0027t matter much.",
+      "parentUuid": "d2b22e3a_6b83d125",
+      "range": {
+        "startLine": 412,
+        "startChar": 3,
+        "endLine": 417,
+        "endChar": 33
+      },
+      "revId": "5641c93f49c6d8b1b2ceb98d54d2157dc22099db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5aa3c1a5_0cfb993a",
         "filename": "ui/src/frontend/index.ts",
         "patchSetId": 13
