@@ -14,10 +14,7 @@
 -- limitations under the License.
 
 INCLUDE PERFETTO MODULE slices.flat_slices;
-
--- Create a table which joins the thread state across the flattened slices.
-CREATE VIRTUAL TABLE __span_joined_thread USING
-  SPAN_JOIN(_slice_flattened PARTITIONED utid, thread_state PARTITIONED utid);
+INCLUDE PERFETTO MODULE intervals.intersect;
 
 -- Get the thread state breakdown of a flattened slice from its slice id.
 -- This table pivoted and summed for better visualization and aggregation.
@@ -71,9 +68,9 @@ interesting_slice AS (
     AND (($utid IS NOT NULL AND utid = $utid) OR ($utid IS NULL))
 )
 SELECT
-  ts,
-  dur,
-  utid,
+  ii.ts,
+  ii.dur,
+  f.utid,
   depth,
   name,
   slice_id,
@@ -84,11 +81,17 @@ SELECT
   blocked_function,
   waker_utid,
   irq_context
-FROM __span_joined_thread
+FROM _interval_intersect!(
+  (SELECT * FROM _slice_flattened WHERE dur > 0),
+  (SELECT * FROM thread_state WHERE dur > 0),
+  (utid)
+  ) AS ii
+JOIN _slice_flattened f ON ii.id_0 = f.id
+JOIN thread_state ts ON ii.id_1 = ts.id
 WHERE
   track_id = (SELECT track_id FROM interesting_slice)
-  AND ts >= (SELECT ts FROM interesting_slice)
-  AND ts < (SELECT ts + dur FROM interesting_slice);
+  AND ii.ts >= (SELECT ts FROM interesting_slice)
+  AND ii.ts < (SELECT ts + dur FROM interesting_slice);
 
 -- Get the thread state breakdown of a flattened slice from slice id.
 -- This table pivoted and summed for better visualization and aggragation.

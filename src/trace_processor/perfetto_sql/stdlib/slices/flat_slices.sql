@@ -39,7 +39,7 @@ INCLUDE PERFETTO MODULE intervals.overlap;
 -- A----C----D----B.
 -- ```
 --
--- @column slice_id           Id of most active slice.
+-- @column id           Id of most active slice.
 -- @column ts                 Timestamp when `slice.id` became the most active slice.
 -- @column dur                Duration of `slice.id` as the most active slice until the next active slice.
 -- @column depth              Depth of `slice.id` in the original stack.
@@ -53,6 +53,7 @@ INCLUDE PERFETTO MODULE intervals.overlap;
 -- @column upid               Alias for `process.upid`.
 -- @column pid                Alias for `process.pid`.
 -- @column process_name       Alias for `process.name`.
+-- @column slice_id           DEPRECATED. Use `id` instead.
 CREATE PERFETTO TABLE _slice_flattened
 AS
 WITH
@@ -70,7 +71,7 @@ WITH
     FROM _intervals_flatten !(_intervals_merge_root_and_children!(root_slices, child_slices))
   )
 SELECT
-  id AS slice_id,
+  id,
   flat_slices.ts,
   flat_slices.dur,
   depth,
@@ -81,13 +82,12 @@ SELECT
   thread_name,
   upid,
   pid,
-  process_name
+  process_name,
+  id AS slice_id
 FROM flat_slices
 JOIN thread_slice
-  USING (id);
+  USING (id)
+ORDER BY flat_slices.ts;
 
 CREATE PERFETTO INDEX _slice_flattened_id_idx
 ON _slice_flattened(slice_id);
-
-CREATE PERFETTO INDEX _slice_flattened_ts_idx
-ON _slice_flattened(ts);

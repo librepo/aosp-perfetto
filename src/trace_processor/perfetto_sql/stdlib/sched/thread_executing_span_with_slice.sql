@@ -16,6 +16,7 @@
 
 INCLUDE PERFETTO MODULE slices.flat_slices;
 INCLUDE PERFETTO MODULE sched.thread_executing_span;
+INCLUDE PERFETTO MODULE intervals.intersect;
 
 CREATE PERFETTO TABLE _critical_path_all AS
 SELECT * FROM  _thread_executing_span_critical_path_all();
@@ -31,10 +32,10 @@ SELECT
   slice_id,
   depth AS slice_depth,
   name AS slice_name,
-  CAST(ts AS INT) AS ts,
-  CAST(dur AS INT) AS dur,
+  cast_int!(ts) AS ts,
+  cast_int!(dur) AS dur,
   utid
-FROM _slice_flattened;
+FROM _slice_flattened WHERE dur > 0;
 
 CREATE VIRTUAL TABLE _span_thread_state_slice_view
 USING
@@ -95,27 +96,28 @@ SELECT
 FROM span_starts
 WHERE MIN(span_end_ts, thread_state_end_ts) - ts > 0;
 
--- Flattened slices span joined with their thread_states. This contains the 'self' information
--- without 'critical_path' (blocking) information.
-CREATE VIRTUAL TABLE _self_sp USING
-  SPAN_LEFT_JOIN(thread_state PARTITIONED utid, _slice_flattened PARTITIONED utid);
-
 -- Limited view of |_self_sp|.
-CREATE PERFETTO VIEW _self_view
+CREATE PERFETTO TABLE _self_view
   AS
   SELECT
-    id AS self_thread_state_id,
-    slice_id AS self_slice_id,
-    ts,
-    dur,
-    utid AS critical_path_utid,
+    id_0 AS self_thread_state_id,
+    id_1 AS self_slice_id,
+    ii.ts,
+    ii.dur,
+    ts.utid AS critical_path_utid,
     state AS self_state,
     blocked_function AS self_function,
     cpu AS self_cpu,
     io_wait AS self_io_wait,
     name AS self_slice_name,
     depth AS self_slice_depth
-    FROM _self_sp;
+    FROM _interval_intersect!(
+      (SELECT * FROM thread_state WHERE dur > 0),
+      (SELECT * FROM _slice_flattened WHERE dur > 0),
+      (utid)
+       ) ii
+    JOIN thread_state ts ON ii.id_0 = ts.id
+    JOIN _slice_flattened f ON ii.id_1 = f.id;
 
 -- Self and critical path span join. This contains the union of the time intervals from the following:
 --  a. Self slice stack + thread_state.

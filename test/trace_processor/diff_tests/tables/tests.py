@@ -306,7 +306,8 @@ class Tables(TestSuite):
         trace=DataPath('android_monitor_contention_trace.atr'),
         query="""
       INCLUDE PERFETTO MODULE sched.thread_state_flattened;
-      select * from _get_flattened_thread_state_aggregated(11155, NULL);
+      select * from _get_flattened_thread_state_aggregated(11155, NULL)
+      ORDER BY slice_id;
       """,
         out=Path('thread_state_flattened_aggregated_csv.out'))
 
