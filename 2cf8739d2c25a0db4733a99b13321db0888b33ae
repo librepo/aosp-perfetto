@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9589c36_124931e7",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-28T14:50:02Z",
+      "side": 1,
+      "message": "You can make this use the other consturctor.",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 3
+      },
+      "revId": "2cf8739d2c25a0db4733a99b13321db0888b33ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52930e32_368109da",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-28T14:50:02Z",
+      "side": 1,
+      "message": "nit: move below.",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 28
+      },
+      "revId": "2cf8739d2c25a0db4733a99b13321db0888b33ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c89c9fa_48a68f13",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/interval_intersect.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-28T14:50:02Z",
+      "side": 1,
+      "message": "DCHECK table is not empty?",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 53
+      },
+      "revId": "2cf8739d2c25a0db4733a99b13321db0888b33ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aff67dc_c9103578",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/interval_intersect.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-28T14:50:02Z",
+      "side": 1,
+      "message": "In that case, why not just allow people to do that now? Yes the macro won\u0027t work but that\u0027s OK.",
+      "range": {
+        "startLine": 148,
+        "startChar": 74,
+        "endLine": 152,
+        "endChar": 47
+      },
+      "revId": "2cf8739d2c25a0db4733a99b13321db0888b33ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffb414cf_1d82826f",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/types/interval_tree.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-28T14:50:02Z",
+      "side": 1,
+      "message": "This is PartitionedIntervals.",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "2cf8739d2c25a0db4733a99b13321db0888b33ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7da299a2_ee8dbb64",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/types/interval_tree.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-28T14:50:02Z",
+      "side": 1,
+      "message": "Why do you need this here? Why is this not just being passed into II?",
+      "range": {
+        "startLine": 33,
+        "startChar": 17,
+        "endLine": 34,
+        "endChar": 40
+      },
+      "revId": "2cf8739d2c25a0db4733a99b13321db0888b33ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
