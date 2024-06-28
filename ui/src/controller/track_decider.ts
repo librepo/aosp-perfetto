@@ -43,6 +43,7 @@ import {
   THREAD_SLICE_TRACK_KIND,
   THREAD_STATE_TRACK_KIND,
 } from '../core/track_kinds';
+import {exists} from '../base/utils';
 
 const MEM_DMA_COUNTER_NAME = 'mem.dma_heap';
 const MEM_DMA = 'mem.dma_buffer';
@@ -556,7 +557,7 @@ class TrackDecider {
       let trackGroupId =
         upid === 0 ? SCROLLING_TRACK_GROUP : this.upidToUuid.get(upid);
 
-      if (groupName) {
+      if (exists(groupName)) {
         // If this is the first track encountered for a certain group,
         // create an id for the group and use this track as the group's
         // summary track.
@@ -1038,7 +1039,7 @@ class TrackDecider {
         name,
         trackSortKey: await this.resolveTrackSortKeyForProcessCounterTrack(
           upid,
-          trackName || undefined,
+          trackName ?? undefined,
         ),
         trackGroup: uuid,
       });
@@ -1374,9 +1375,9 @@ class TrackDecider {
       const groupName = info.groupName;
 
       let groupUuid = SCROLLING_TRACK_GROUP;
-      if (groupName) {
+      if (exists(groupName)) {
         const uuid = groupNameToUuid.get(groupName);
-        if (uuid) {
+        if (exists(uuid)) {
           groupUuid = uuid;
         } else {
           // Add the group

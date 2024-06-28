@@ -98,7 +98,7 @@ export function moveByFocusedFlow(direction: Direction): void {
       const flowPoint = direction === 'Backward' ? flow.begin : flow.end;
       const trackKeyByTrackId = globals.trackManager.trackKeyByTrackId;
       const trackKey = trackKeyByTrackId.get(flowPoint.trackId);
-      if (trackKey) {
+      if (trackKey !== undefined) {
         globals.setLegacySelection(
           {
             kind: 'SLICE',
@@ -126,7 +126,7 @@ export async function findCurrentSelection() {
     focusHorizontalRange(range.start, range.end);
   }
 
-  if (selection.trackKey) {
+  if (selection.trackKey !== undefined) {
     verticalScrollToTrack(selection.trackKey, true);
   }
 }

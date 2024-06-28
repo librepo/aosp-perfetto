@@ -80,7 +80,10 @@ class TraceErrorIcon implements m.ClassComponent {
     const mode = globals.state.omniboxState.mode;
 
     const errors = globals.traceErrors;
-    if ((!Boolean(errors) && !globals.metricError) || mode === 'COMMAND') {
+    if (
+      (!Boolean(errors) && globals.metricError !== undefined) ||
+      mode === 'COMMAND'
+    ) {
       return;
     }
     const message = Boolean(errors)

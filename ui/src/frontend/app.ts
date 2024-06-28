@@ -60,7 +60,7 @@ import {THREAD_STATE_TRACK_KIND} from '../core/track_kinds';
 
 function renderPermalink(): m.Children {
   const hash = globals.permalinkHash;
-  if (!hash) return null;
+  if (hash !== undefined) return null;
   const url = `${self.location.origin}/#!/?s=${hash}`;
   const linkProps = {title: 'Click to copy the URL', onclick: onClickCopy(url)};
 
@@ -138,7 +138,7 @@ export class App implements m.ClassComponent {
         return globals.state.tracks[trackId];
       });
 
-      if (firstThreadStateTrack) {
+      if (firstThreadStateTrack !== undefined) {
         const trackInfo = globals.state.tracks[firstThreadStateTrack];
         const trackDesc = globals.trackManager.resolveTrackInfo(trackInfo.uri);
         if (

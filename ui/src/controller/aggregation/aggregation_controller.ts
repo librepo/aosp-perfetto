@@ -165,7 +165,7 @@ export abstract class AggregationController extends Controller<'main'> {
   }
 
   async getSum(def: ColumnDef): Promise<string> {
-    if (!def.sum) return '';
+    if (def.sum !== true) return '';
     const result = await this.args.engine.query(
       `select ifnull(sum(${def.columnId}), 0) as s from ${this.kind}`,
     );

@@ -74,7 +74,7 @@ export class Probe implements m.ClassComponent<ProbeAttrs> {
 
     return m(
       `.probe${attrs.compact ? '.compact' : ''}${enabled ? '.enabled' : ''}`,
-      attrs.img &&
+      attrs.img !== undefined &&
         m('img', {
           src: `${globals.root}assets/${attrs.img}`,
           onclick: () => onToggle(!enabled),
@@ -92,7 +92,7 @@ export class Probe implements m.ClassComponent<ProbeAttrs> {
       attrs.compact
         ? ''
         : m(
-            `div${attrs.img ? '' : '.extended-desc'}`,
+            `div${attrs.img !== undefined ? '' : '.extended-desc'}`,
             m('div', attrs.descr),
             m('.probe-config', children),
           ),
@@ -139,7 +139,7 @@ export class Toggle implements m.ClassComponent<ToggleAttrs> {
     const enabled = attrs.isEnabled(globals.state.recordConfig);
 
     return m(
-      `.toggle${enabled ? '.enabled' : ''}${attrs.cssClass || ''}`,
+      `.toggle${enabled ? '.enabled' : ''}${attrs.cssClass ?? ''}`,
       m(
         'label',
         m(`input[type=checkbox]`, {
@@ -232,9 +232,9 @@ export class Slider implements m.ClassComponent<SliderAttrs> {
       };
     }
     return m(
-      '.slider' + (attrs.cssClass || ''),
+      '.slider' + (attrs.cssClass ?? ''),
       m('header', attrs.title),
-      description ? m('header.descr', attrs.description) : '',
+      description !== undefined ? m('header.descr', attrs.description) : '',
       attrs.icon !== undefined ? m('i.material-icons', attrs.icon) : [],
       m(`input[id="${id}"][type=range][min=0][max=${maxIdx}][value=${idx}]`, {
         disabled,
@@ -301,7 +301,7 @@ export class Dropdown implements m.ClassComponent<DropdownAttrs> {
     }
     const label = `${attrs.title} ${numSelected ? `(${numSelected})` : ''}`;
     return m(
-      `select.dropdown${attrs.cssClass || ''}[multiple=multiple]`,
+      `select.dropdown${attrs.cssClass ?? ''}[multiple=multiple]`,
       {
         onblur: (e: Event) => this.resetScroll(e.target as HTMLSelectElement),
         onmouseleave: (e: Event) =>
@@ -341,9 +341,12 @@ export class Textarea implements m.ClassComponent<TextareaAttrs> {
       m(
         'header',
         attrs.title,
-        attrs.docsLink && [' ', m(DocsChip, {href: attrs.docsLink})],
+        attrs.docsLink !== undefined && [
+          ' ',
+          m(DocsChip, {href: attrs.docsLink}),
+        ],
       ),
-      m(`textarea.extra-input${attrs.cssClass || ''}`, {
+      m(`textarea.extra-input${attrs.cssClass ?? ''}`, {
         onchange: (e: Event) =>
           this.onChange(attrs, e.target as HTMLTextAreaElement),
         placeholder: attrs.placeholder,

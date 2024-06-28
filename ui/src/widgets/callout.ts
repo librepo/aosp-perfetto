@@ -29,7 +29,7 @@ export class Callout implements m.ClassComponent<CalloutAttrs> {
     return m(
       '.pf-callout',
       htmlAttrs,
-      icon && m(Icon, {className: 'pf-left-icon', icon}),
+      icon !== undefined && m(Icon, {className: 'pf-left-icon', icon}),
       children,
     );
   }

@@ -81,14 +81,14 @@ export class Form implements m.ClassComponent<FormAttrs> {
           },
         }),
         // This cancel button just closes the popup if we are inside one.
-        cancelLabel &&
+        cancelLabel !== undefined &&
           m(Button, {
             type: 'button',
             label: cancelLabel,
             className: Popup.DISMISS_POPUP_GROUP_CLASS,
           }),
         // This reset button just clears the form.
-        resetLabel &&
+        resetLabel !== undefined &&
           m(Button, {
             label: resetLabel,
             type: 'reset',

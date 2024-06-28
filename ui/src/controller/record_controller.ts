@@ -302,7 +302,7 @@ export class RecordController extends Controller<'main'> implements Consumer {
       // The line underneath is 'misusing' the format ReadBuffersResponse.
       // The boolean field 'lastSliceForPacket' is used as 'lastPacketInTrace'.
       // See http://shortn/_53WB8A1aIr.
-      if (data.slices[0].lastSliceForPacket) this.onTraceComplete();
+      if (data.slices[0].lastSliceForPacket === true) this.onTraceComplete();
     } else if (isEnableTracingResponse(data)) {
       this.readBuffers();
     } else if (isGetTraceStatsResponse(data)) {

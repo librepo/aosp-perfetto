@@ -28,7 +28,7 @@ export class Anchor implements m.ClassComponent<AnchorAttrs> {
     return m(
       'a.pf-anchor',
       htmlAttrs,
-      icon && m('i.material-icons', icon),
+      icon !== undefined && m('i.material-icons', icon),
       children,
     );
   }

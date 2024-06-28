@@ -41,7 +41,7 @@ export function columnFromSqlTableColumn(c: RegularSqlTableColumn): Column {
   return {
     expression: c.name,
     alias: c.name,
-    title: c.title || c.name,
+    title: c.title ?? c.name,
     display: c.display,
   };
 }

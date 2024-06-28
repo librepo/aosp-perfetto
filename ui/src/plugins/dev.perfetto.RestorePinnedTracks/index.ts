@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {exists} from '../../base/utils';
 import {
   Plugin,
   PluginContext,
@@ -66,7 +67,7 @@ class RestorePinnedTrack implements Plugin {
 
   private restoreTracks() {
     const savedTracks = window.localStorage.getItem(SAVED_TRACKS_KEY);
-    if (!savedTracks) {
+    if (!exists(savedTracks)) {
       alert('No saved tracks. Use the Save command first');
       return;
     }
@@ -76,7 +77,7 @@ class RestorePinnedTrack implements Plugin {
       // Check for an exact match
       const exactMatch = tracks.find((track) => {
         return (
-          track.key &&
+          track.key !== undefined &&
           trackToRestore.trackName === track.displayName &&
           trackToRestore.groupName === track.groupName
         );
@@ -96,7 +97,7 @@ class RestorePinnedTrack implements Plugin {
         // other process matching the package name is attempted.
         const fuzzyMatch = tracks.find((track) => {
           return (
-            track.key &&
+            track.key !== undefined &&
             this.removeNumbers(trackToRestore.trackName) ===
               this.removeNumbers(track.displayName) &&
             this.removeNumbers(trackToRestore.groupName) ===

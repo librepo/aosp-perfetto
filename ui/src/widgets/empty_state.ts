@@ -41,7 +41,7 @@ export class EmptyState implements m.ClassComponent<EmptyStateAttrs> {
       '.pf-empty-state',
       {className},
       m('i.material-icons', icon),
-      title && m('.pf-empty-state-title', title),
+      title !== undefined && m('.pf-empty-state-title', title),
       m('.pf-empty-state-content', children),
     );
   }

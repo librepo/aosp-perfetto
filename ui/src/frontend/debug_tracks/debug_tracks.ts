@@ -96,7 +96,7 @@ export async function addPivotDebugSliceTracks(
   sliceColumns: SliceColumns,
   argColumns: string[],
 ) {
-  if (sliceColumns.pivot) {
+  if (sliceColumns.pivot !== undefined) {
     // Get distinct values to group by
     const pivotValues = await ctx.engine.query(`
       with all_vals as (${data.sqlSource})

@@ -225,7 +225,7 @@ class TraceViewer implements m.ClassComponent {
     for (const group of Object.values(globals.state.trackGroups)) {
       const key = group.summaryTrack;
       let headerPanel;
-      if (key) {
+      if (key !== undefined) {
         const trackBundle = this.resolveTrack(key);
         headerPanel = new TrackGroupPanel({
           groupKey: group.key,

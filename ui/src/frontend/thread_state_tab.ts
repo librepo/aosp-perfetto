@@ -186,7 +186,7 @@ export class ThreadStateTab extends BottomTab<ThreadStateTabConfig> {
           state.ts,
         ),
       }),
-      state.blockedFunction &&
+      state.blockedFunction !== undefined &&
         m(TreeNode, {
           left: 'Blocked function',
           right: state.blockedFunction,

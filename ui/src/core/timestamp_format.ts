@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import {isEnumValue} from '../base/object_utils';
+import {exists} from '../base/utils';
 
 export enum TimestampFormat {
   Timecode = 'timecode',
@@ -33,7 +34,7 @@ export function timestampFormat(): TimestampFormat {
     return timestampFormatCached;
   } else {
     const storedFormat = localStorage.getItem(TIMESTAMP_FORMAT_KEY);
-    if (storedFormat && isEnumValue(TimestampFormat, storedFormat)) {
+    if (exists(storedFormat) && isEnumValue(TimestampFormat, storedFormat)) {
       timestampFormatCached = storedFormat;
     } else {
       timestampFormatCached = DEFAULT_TIMESTAMP_FORMAT;
@@ -62,7 +63,7 @@ export function durationPrecision(): DurationPrecision {
     return durationFormatCached;
   } else {
     const storedFormat = localStorage.getItem(DURATION_FORMAT_KEY);
-    if (storedFormat && isEnumValue(DurationPrecision, storedFormat)) {
+    if (exists(storedFormat) && isEnumValue(DurationPrecision, storedFormat)) {
       durationFormatCached = storedFormat;
     } else {
       durationFormatCached = DEFAULT_DURATION_FORMAT;

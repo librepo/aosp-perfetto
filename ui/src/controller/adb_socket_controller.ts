@@ -254,7 +254,7 @@ export class AdbSocketConsumerPort extends AdbBaseConsumerPort {
     hasMore = false,
   ) {
     const method = this.requestMethods.get(requestId);
-    if (!method) {
+    if (method === undefined) {
       console.error(`Unknown request id: ${requestId}`);
       this.sendErrorMessage(`Wire protocol error.`);
       return;
@@ -284,7 +284,7 @@ export class AdbSocketConsumerPort extends AdbBaseConsumerPort {
   handleSlices(slices: ISlice[]) {
     for (const slice of slices) {
       this.partialPacket.push(slice);
-      if (slice.lastSliceForPacket) {
+      if (slice.lastSliceForPacket === true) {
         const tracePacket = this.generateTracePacket(this.partialPacket);
         this.traceProtoWriter.uint32(TRACE_PACKET_PROTO_TAG);
         this.traceProtoWriter.bytes(tracePacket);
@@ -366,7 +366,7 @@ export class AdbSocketConsumerPort extends AdbBaseConsumerPort {
       case 'msgInvokeMethodReply': {
         const msgInvokeMethodReply = frame.msgInvokeMethodReply;
         if (msgInvokeMethodReply && msgInvokeMethodReply.replyProto) {
-          if (!msgInvokeMethodReply.success) {
+          if (msgInvokeMethodReply.success !== true) {
             console.error(
               'Unsuccessful method invocation: ',
               msgInvokeMethodReply,

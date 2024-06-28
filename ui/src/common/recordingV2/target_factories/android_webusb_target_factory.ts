@@ -37,7 +37,7 @@ interface DeviceValidity {
 
 function createDeviceErrorMessage(device: USBDevice, issue: string): string {
   const productName = device.productName;
-  return `USB device${productName ? ' ' + productName : ''} has ${issue}`;
+  return `USB device ${productName ?? ''} has ${issue}`;
 }
 
 export class AndroidWebusbTargetFactory implements TargetFactory {
@@ -139,7 +139,7 @@ export class AndroidWebusbTargetFactory implements TargetFactory {
 
   private checkDeviceValidity(device: USBDevice): DeviceValidity {
     const deviceValidity: DeviceValidity = {isValid: true, issues: []};
-    if (!device.serialNumber) {
+    if ((device.serialNumber ?? '') === '') {
       deviceValidity.issues.push(
         createDeviceErrorMessage(device, SERIAL_NUMBER_ISSUE),
       );

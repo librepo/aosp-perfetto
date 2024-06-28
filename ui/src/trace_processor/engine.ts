@@ -207,7 +207,7 @@ export abstract class EngineBase implements Engine {
       case TPM.TPM_APPEND_TRACE_DATA:
         const appendResult = assertExists(rpc.appendResult);
         const pendingPromise = assertExists(this.pendingParses.shift());
-        if (appendResult.error && appendResult.error.length > 0) {
+        if ((appendResult.error ?? '').length > 0) {
           pendingPromise.reject(appendResult.error);
         } else {
           pendingPromise.resolve();
@@ -247,9 +247,9 @@ export abstract class EngineBase implements Engine {
           pendingComputeMetric.reject(error);
         } else {
           const result =
-            metricRes.metricsAsPrototext ||
-            metricRes.metricsAsJson ||
-            metricRes.metrics ||
+            metricRes.metricsAsPrototext ??
+            metricRes.metricsAsJson ??
+            metricRes.metrics ??
             '';
           pendingComputeMetric.resolve(result);
         }
@@ -388,7 +388,7 @@ export abstract class EngineBase implements Engine {
     rpc.request = TPM.TPM_QUERY_STREAMING;
     rpc.queryArgs = new QueryArgs();
     rpc.queryArgs.sqlQuery = sqlQuery;
-    if (tag) {
+    if (tag !== undefined) {
       rpc.queryArgs.tag = tag;
     }
     const result = createQueryResult({

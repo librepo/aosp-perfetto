@@ -897,7 +897,7 @@ export function getContainingGroupKey(
     return null;
   }
   const parentGroupKey = track.trackGroup;
-  if (!parentGroupKey) {
+  if (parentGroupKey === undefined) {
     return null;
   }
   return parentGroupKey;

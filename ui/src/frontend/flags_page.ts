@@ -154,7 +154,7 @@ export const FlagsPage = createPage({
   oncreate(vnode: m.VnodeDOM) {
     const route = Router.parseUrl(window.location.href);
     const flagId = /[/](\w+)/.exec(route.subpage)?.slice(1, 2)[0];
-    if (flagId) {
+    if (flagId !== undefined) {
       const flag = vnode.dom.querySelector(`#${flagId}`);
       if (flag) {
         flag.scrollIntoView({block: 'center'});

@@ -330,7 +330,7 @@ export abstract class BaseCounterTrack implements Track {
         },
       }),
 
-      options.yRangeSharingKey &&
+      options.yRangeSharingKey !== undefined &&
         m(MenuItem, {
           label: `Share y-axis scale (group: ${options.yRangeSharingKey})`,
           icon: RangeSharer.get().isEnabled(options.yRangeSharingKey)

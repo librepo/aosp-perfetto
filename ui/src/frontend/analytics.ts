@@ -36,7 +36,7 @@ function isValidUrl(s: string) {
 function getReferrerOverride(): string | undefined {
   const route = Router.parseUrl(window.location.href);
   const referrer = route.args.referrer;
-  if (referrer) {
+  if ((referrer ?? '') !== '') {
     return referrer;
   } else {
     return undefined;
@@ -48,7 +48,7 @@ function getReferrerOverride(): string | undefined {
 // - document.referrer
 function getReferrer(): string {
   const referrer = getReferrerOverride();
-  if (referrer) {
+  if (referrer !== undefined) {
     if (isValidUrl(referrer)) {
       return referrer;
     } else {

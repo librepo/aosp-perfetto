@@ -28,7 +28,7 @@ export const ALL_CATEGORIES = '_all_';
 export function getFlowCategories(flow: Flow): string[] {
   const categories: string[] = [];
   // v1 flows have their own categories
-  if (flow.category) {
+  if (flow.category !== undefined && flow.category !== '') {
     categories.push(...flow.category.split(','));
     return categories;
   }
@@ -66,7 +66,7 @@ export class FlowEventsPanel implements m.ClassComponent {
 
     const flowClickHandler = (sliceId: number, trackId: number) => {
       const trackKey = globals.trackManager.trackKeyByTrackId.get(trackId);
-      if (trackKey) {
+      if (trackKey !== undefined) {
         globals.setLegacySelection(
           {
             kind: 'SLICE',
@@ -139,8 +139,8 @@ export class FlowEventsPanel implements m.ClassComponent {
       ];
 
       if (haveCategories) {
-        data.push(m('td.flow-info', flow.category || '-'));
-        data.push(m('td.flow-info', flow.name || '-'));
+        data.push(m('td.flow-info', flow.category ?? '-'));
+        data.push(m('td.flow-info', flow.name ?? '-'));
       }
 
       rows.push(m('tr', data));

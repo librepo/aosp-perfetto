@@ -23,6 +23,7 @@ import {loadAndroidBugToolInfo} from './android_bug_tool';
 import {globals} from './globals';
 import {Route, Router} from './router';
 import {taskTracker} from './task_tracker';
+import {exists} from '../base/utils';
 
 function getCurrentTraceUrl(): undefined | string {
   const source = globals.getCurrentEngine()?.source;
@@ -33,14 +34,14 @@ function getCurrentTraceUrl(): undefined | string {
 }
 
 export function maybeOpenTraceFromRoute(route: Route) {
-  if (route.args.s) {
+  if (exists(route.args.s) && route.args.s !== '') {
     // /?s=xxxx for permalinks.
     loadPermalink(route.args.s);
     return;
   }
 
-  const url = route.args.url;
-  if (url && url !== getCurrentTraceUrl()) {
+  const url = route.args.url ?? '';
+  if (url !== '' && url !== getCurrentTraceUrl()) {
     // /?url=https://commondatastorage.googleapis.com/bucket/trace
     // This really works only for GCS because the Content Security Policy
     // forbids any other url.
@@ -54,7 +55,7 @@ export function maybeOpenTraceFromRoute(route: Route) {
     return;
   }
 
-  if (route.args.p && route.page === '/record') {
+  if ((route.args.p ?? '') !== '' && route.page === '/record') {
     // Handles backwards compatibility for old URLs (linked from various docs),
     // generated before we switched URL scheme. e.g., 'record?p=power' vs
     // 'record/power'. See b/191255021#comment2.
@@ -62,7 +63,7 @@ export function maybeOpenTraceFromRoute(route: Route) {
     return;
   }
 
-  if (route.args.local_cache_key) {
+  if (exists(route.args.local_cache_key) && route.args.local_cache_key !== '') {
     // Handles the case of loading traces from the cache storage.
     maybeOpenCachedTrace(route.args.local_cache_key);
     return;
@@ -132,7 +133,7 @@ async function maybeOpenCachedTrace(traceUuid: string) {
 
   const navigateToOldTraceUuid = () => {
     Router.navigate(
-      `#!/viewer?local_cache_key=${globals.state.traceUuid || ''}`,
+      `#!/viewer?local_cache_key=${globals.state.traceUuid ?? ''}`,
     );
   };
 
@@ -226,7 +227,7 @@ function loadTraceFromUrl(url: string) {
     // traces from a local webserver and killing it immediately after having
     // seen the HTTP GET request. In those cases store the trace as a file, so
     // when users click on share we don't fail the re-fetch().
-    const fileName = url.split('/').pop() || 'local_trace.pftrace';
+    const fileName = url.split('/').pop() ?? 'local_trace.pftrace';
     const request = fetch(url)
       .then((response) => response.blob())
       .then((blob) => {

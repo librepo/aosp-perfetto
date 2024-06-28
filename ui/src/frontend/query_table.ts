@@ -197,7 +197,7 @@ class QueryTableContent implements m.ClassComponent<QueryTableContentAttrs> {
       m(QueryTableRow, {row, columns: resp.columns}),
     );
 
-    if (resp.error) {
+    if (resp.error !== undefined) {
       return m('.query-error', `SQL error: ${resp.error}`);
     } else {
       return m(
@@ -236,7 +236,8 @@ export class QueryTable implements m.ClassComponent<QueryTableAttrs> {
     if (!resp) {
       return 'Query - running';
     }
-    const result = resp.error ? 'error' : `${resp.rows.length} rows`;
+    const result =
+      resp.error !== undefined ? 'error' : `${resp.rows.length} rows`;
     return `Query result (${result}) - ${resp.durationMs.toLocaleString()}ms`;
   }
 

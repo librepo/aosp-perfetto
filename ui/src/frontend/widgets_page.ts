@@ -308,9 +308,9 @@ function PortalButton() {
             Portal,
             {
               style: {
-                position: absolute && 'absolute',
-                top: top && '0',
-                zIndex: zIndex ? '10' : '0',
+                position: Boolean(absolute) ? 'absolute' : undefined,
+                top: Boolean(top) ? '0' : undefined,
+                zIndex: Boolean(zIndex) ? '10' : '0',
                 background: 'white',
               },
             },
@@ -450,7 +450,7 @@ class WidgetShowcase implements m.ClassComponent<WidgetShowcaseAttrs> {
 
     return [
       m(WidgetTitle, {label}),
-      description && m('p', description),
+      description === undefined ? undefined : m('p', description),
       m(
         '.widget-block',
         m(
@@ -487,7 +487,7 @@ class WidgetShowcase implements m.ClassComponent<WidgetShowcaseAttrs> {
       checked: this.optValues[key],
       label: key,
       onchange: () => {
-        this.optValues[key] = !this.optValues[key];
+        this.optValues[key] = !Boolean(this.optValues[key]);
         raf.scheduleFullRedraw();
       },
     });
@@ -629,9 +629,9 @@ export const WidgetsPage = createPage({
         label: 'Button',
         renderWidget: ({label, icon, rightIcon, ...rest}) =>
           m(Button, {
-            icon: icon ? 'send' : undefined,
-            rightIcon: rightIcon ? 'arrow_forward' : undefined,
-            label: label ? 'Button' : '',
+            icon: Boolean(icon) ? 'send' : undefined,
+            rightIcon: Boolean(rightIcon) ? 'arrow_forward' : undefined,
+            label: Boolean(label) ? 'Button' : '',
             ...rest,
           }),
         initialOpts: {
@@ -656,7 +656,7 @@ export const WidgetsPage = createPage({
         label: 'Switch',
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         renderWidget: ({label, ...rest}: any) =>
-          m(Switch, {label: label ? 'Switch' : undefined, ...rest}),
+          m(Switch, {label: Boolean(label) ? 'Switch' : undefined, ...rest}),
         initialOpts: {
           label: true,
           disabled: false,
@@ -666,7 +666,7 @@ export const WidgetsPage = createPage({
         label: 'Text Input',
         renderWidget: ({placeholder, ...rest}) =>
           m(TextInput, {
-            placeholder: placeholder ? 'Placeholder...' : '',
+            placeholder: Boolean(placeholder) ? 'Placeholder...' : '',
             ...rest,
           }),
         initialOpts: {
@@ -700,9 +700,9 @@ export const WidgetsPage = createPage({
           m(
             EmptyState,
             {
-              title: header && 'No search results found...',
+              title: Boolean(header) ? 'No search results found...' : undefined,
             },
-            content && m(Button, {label: 'Try again'}),
+            Boolean(content) ? m(Button, {label: 'Try again'}) : undefined,
           ),
         initialOpts: {
           header: true,
@@ -715,7 +715,7 @@ export const WidgetsPage = createPage({
           m(
             Anchor,
             {
-              icon: icon && 'open_in_new',
+              icon: Boolean(icon) ? 'open_in_new' : undefined,
               href: 'https://perfetto.dev/docs/',
               target: '_blank',
             },
@@ -820,7 +820,7 @@ export const WidgetsPage = createPage({
             }),
             popupPosition: PopupPosition.Top,
             label: 'Multi Select',
-            icon: icon ? Icons.LibraryAddCheck : undefined,
+            icon: Boolean(icon) ? Icons.LibraryAddCheck : undefined,
             onChange: (diffs: MultiSelectDiff[]) => {
               diffs.forEach(({id, checked}) => {
                 options[id] = checked;

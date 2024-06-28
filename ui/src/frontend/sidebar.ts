@@ -547,9 +547,9 @@ function downloadTrace(e: Event) {
     const inputFileName = window.prompt(
       'Please enter a name for your file or leave blank',
     );
-    if (inputFileName) {
+    if ((inputFileName ?? '') !== '') {
       fileName = `${inputFileName}.perfetto_trace.gz`;
-    } else if (src.fileName) {
+    } else if (src.fileName !== undefined) {
       fileName = src.fileName;
     }
     url = URL.createObjectURL(blob);

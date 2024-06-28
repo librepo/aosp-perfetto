@@ -87,7 +87,9 @@ export class FlowEventsRendererArgs {
 export class FlowEventsRenderer {
   private getTrackGroupIdByTrackId(trackId: number): string | undefined {
     const trackKey = globals.trackManager.trackKeyByTrackId.get(trackId);
-    return trackKey ? globals.state.tracks[trackKey].trackGroup : undefined;
+    return trackKey !== undefined
+      ? globals.state.tracks[trackKey].trackGroup
+      : undefined;
   }
 
   private getTrackGroupYCoordinate(
@@ -95,7 +97,7 @@ export class FlowEventsRenderer {
     trackId: number,
   ): number | undefined {
     const trackGroupId = this.getTrackGroupIdByTrackId(trackId);
-    if (!trackGroupId) {
+    if (trackGroupId === undefined) {
       return undefined;
     }
     const trackGroupInfo = args.groupIdToTrackGroupPanel.get(trackGroupId);

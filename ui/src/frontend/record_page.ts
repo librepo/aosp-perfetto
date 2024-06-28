@@ -58,6 +58,7 @@ import {RecordingSectionAttrs} from './recording/recording_sections';
 import {RecordingSettings} from './recording/recording_settings';
 import {EtwSettings} from './recording/etw_settings';
 import {createPermalink} from './permalink';
+import {exists} from '../base/utils';
 
 export const PERSIST_CONFIG_FLAG = featureFlags.register({
   id: 'persistConfigsUI',
@@ -607,13 +608,13 @@ function onStartRecordingPressed() {
 
 function RecordingStatusLabel() {
   const recordingStatus = globals.state.recordingStatus;
-  if (!recordingStatus) return [];
+  if (recordingStatus === undefined) return [];
   return m('label', recordingStatus);
 }
 
 export function ErrorLabel() {
   const lastRecordingError = globals.state.lastRecordingError;
-  if (!lastRecordingError) return [];
+  if (lastRecordingError === undefined) return [];
   return m('label.error-label', `Error:  ${lastRecordingError}`);
 }
 
@@ -637,7 +638,7 @@ async function addAndroidDevice() {
     return;
   }
 
-  if (!device.serialNumber) {
+  if (device.serialNumber === undefined) {
     console.error('serial number undefined');
     return;
   }
@@ -669,7 +670,7 @@ export async function updateAvailableAdbDevices(
 
   const availableAdbDevices: AdbRecordingTarget[] = [];
   devices.forEach((d) => {
-    if (d.productName && d.serialNumber) {
+    if (exists(d.productName) && exists(d.serialNumber)) {
       // TODO(nicomazz): At this stage, we can't know the OS version, so we
       // assume it is 'Q'. This can create problems with devices with an old
       // version of perfetto. The os detection should be done after the adb
@@ -679,7 +680,10 @@ export async function updateAvailableAdbDevices(
         serial: d.serialNumber,
         os: USE_ANDROID_S_AS_DEFAULT_FLAG.get() ? 'S' : 'Q',
       });
-      if (preferredDeviceSerial && preferredDeviceSerial === d.serialNumber) {
+      if (
+        preferredDeviceSerial !== undefined &&
+        preferredDeviceSerial === d.serialNumber
+      ) {
         recordingTarget = availableAdbDevices[availableAdbDevices.length - 1];
       }
     }
@@ -891,7 +895,7 @@ export const RecordPage = createPage({
   view({attrs}: m.Vnode<PageAttrs>) {
     const pages: m.Children = [];
     // we need to remove the `/` character from the route
-    let routePage = attrs.subpage ? attrs.subpage.substr(1) : '';
+    let routePage = (attrs.subpage ?? '').substring(1);
     if (!RECORDING_SECTIONS.includes(routePage)) {
       routePage = 'buffers';
     }

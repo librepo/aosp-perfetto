@@ -31,6 +31,7 @@ import {
 import {ITraceStats, TraceConfig} from '../protos';
 
 import {DevToolsSocket} from './devtools_socket';
+import {exists} from '../base/utils';
 
 const CHUNK_SIZE: number = 1024 * 1024 * 16; // 16Mb
 
@@ -135,7 +136,7 @@ export class ChromeTracingController extends RpcConsumerPort {
     // in the TraceConfig.
     const convertedConfig = this.convertDictKeys(config);
     // recordMode is specified as an enum with camelCase values.
-    if (convertedConfig.recordMode) {
+    if (Boolean(convertedConfig.recordMode)) {
       convertedConfig.recordMode = this.toCamelCase(
         convertedConfig.recordMode as string,
         '-',
@@ -152,8 +153,8 @@ export class ChromeTracingController extends RpcConsumerPort {
       if (
         ds.config &&
         ds.config.name === 'org.chromium.trace_event' &&
-        ds.config.chromeConfig &&
-        ds.config.chromeConfig.traceConfig
+        exists(ds.config.chromeConfig) &&
+        exists(ds.config.chromeConfig.traceConfig)
       ) {
         const chromeConfigJsonString = ds.config.chromeConfig.traceConfig;
         const config = JSON.parse(chromeConfigJsonString);
@@ -236,7 +237,7 @@ export class ChromeTracingController extends RpcConsumerPort {
     }
     // Otherwise, we attach temporarily.
     this.devtoolsSocket.attachToBrowser(async (error?: string) => {
-      if (error) {
+      if (error !== undefined) {
         this.sendErrorMessage(
           `Could not attach to DevTools browser target ` +
             `(req. Chrome >= M81): ${error}`,
@@ -264,7 +265,7 @@ export class ChromeTracingController extends RpcConsumerPort {
 
   handleStartTracing(traceConfigProto: Uint8Array) {
     this.devtoolsSocket.attachToBrowser(async (error?: string) => {
-      if (error) {
+      if (error !== undefined) {
         this.sendErrorMessage(
           `Could not attach to DevTools browser target ` +
             `(req. Chrome >= M81): ${error}`,

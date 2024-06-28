@@ -190,7 +190,7 @@ export class ChromeTracedTracingSession implements TracingSession {
           data: binaryDecode(messageSlice.data),
         };
         this.partialPacket.push(decodedSlice);
-        if (messageSlice.lastSliceForPacket) {
+        if (messageSlice.lastSliceForPacket === true) {
           let bufferSize = 0;
           for (const slice of this.partialPacket) {
             bufferSize += slice.data!.length;

@@ -153,7 +153,7 @@ class ErrorDialogComponent implements m.ClassComponent<ErrorDetails> {
     msg += '\n';
 
     // Append the trace URL.
-    if (this.attachTrace && this.traceUrl) {
+    if (this.attachTrace && this.traceUrl !== undefined) {
       msg += `Trace: ${this.traceUrl}\n`;
     } else if (this.attachTrace && this.traceState === 'UPLOADING') {
       msg += `Trace: uploading...\n`;

@@ -322,7 +322,7 @@ export class PanelContainer
       const panel = assertExists(this.panelById.get(panelId));
 
       // NOTE: the id can be undefined for singletons like overview timeline.
-      const key = panel.trackKey || panel.groupKey || '';
+      const key = panel.trackKey ?? panel.groupKey ?? '';
       const rect = panelElement.getBoundingClientRect();
       this.panelInfos.push({
         trackOrGroupKey: key,

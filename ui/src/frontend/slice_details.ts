@@ -67,7 +67,7 @@ export function renderDetails(
       m(TreeNode, {
         left: 'Category',
         right:
-          !slice.category || slice.category === '[NULL]'
+          slice.category === undefined || slice.category === '[NULL]'
             ? 'N/A'
             : slice.category,
       }),
@@ -108,7 +108,7 @@ export function renderDetails(
           right: slice.process.uid,
         }),
       slice.process &&
-        slice.process.packageName &&
+        slice.process.packageName !== undefined &&
         m(TreeNode, {
           left: 'Package name',
           right: slice.process.packageName,

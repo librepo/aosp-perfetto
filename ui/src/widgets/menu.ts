@@ -20,6 +20,7 @@ import {hasChildren} from '../base/mithril_utils';
 import {HTMLAttrs} from './common';
 import {Icon} from './icon';
 import {Popup, PopupAttrs, PopupPosition} from './popup';
+import {exists} from '../base/utils';
 
 export interface MenuItemAttrs extends HTMLAttrs {
   // Text to display on the menu button.
@@ -103,8 +104,9 @@ export class MenuItem implements m.ClassComponent<MenuItemAttrs> {
         ...htmlAttrs,
         className: classes,
       },
-      icon && m(Icon, {className: 'pf-left-icon', icon}),
-      rightIcon && m(Icon, {className: 'pf-right-icon', icon: rightIcon}),
+      exists(icon) && m(Icon, {className: 'pf-left-icon', icon}),
+      exists(rightIcon) &&
+        m(Icon, {className: 'pf-right-icon', icon: rightIcon}),
       label,
     );
   }

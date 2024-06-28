@@ -30,6 +30,7 @@ import {
 } from '../record_widgets';
 
 import {RecordingSectionAttrs} from './recording_sections';
+import {exists} from '../../base/utils';
 
 const LOG_BUFFERS = new Map<string, string>();
 LOG_BUFFERS.set('LID_CRASH', 'Crash');
@@ -117,8 +118,8 @@ export class AndroidSettings
 
       atraceCategories = new Map<string, string>();
       for (const atrace of atraces) {
-        if (atrace.name) {
-          atraceCategories.set(atrace.name, atrace.description || '');
+        if (exists(atrace.name)) {
+          atraceCategories.set(atrace.name, atrace.description ?? '');
         }
       }
     }

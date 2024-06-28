@@ -155,7 +155,7 @@ export class Router {
 
     if (
       newRoute.args.local_cache_key === undefined &&
-      oldRoute.args.local_cache_key
+      (oldRoute.args.local_cache_key ?? '') !== ''
     ) {
       // Propagate `local_cache_key across` navigations. When a trace is loaded,
       // the URL becomes #!/viewer?local_cache_key=123. `local_cache_key` allows

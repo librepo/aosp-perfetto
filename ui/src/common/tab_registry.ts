@@ -144,7 +144,7 @@ export class TabManager implements Disposable {
     tab.onHide?.();
 
     // If ephemeral, also unregister the tab
-    if (tab.isEphemeral) {
+    if (tab.isEphemeral === true) {
       this._registry.delete(tab.uri);
     }
   }

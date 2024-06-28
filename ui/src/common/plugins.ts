@@ -228,8 +228,10 @@ class PluginContextTraceImpl implements PluginContextTrace, Disposable {
       for (const track of tracks) {
         const tags = {
           name: track.name,
-          groupName: (track.trackGroup ? groups[track.trackGroup] : undefined)
-            ?.name,
+          groupName: (track.trackGroup !== undefined
+            ? groups[track.trackGroup]
+            : undefined
+          )?.name,
         };
         if (predicate(tags) && !isPinned(track.key)) {
           globals.dispatch(
@@ -311,9 +313,10 @@ class PluginContextTraceImpl implements PluginContextTrace, Disposable {
       const pinnedTracks = globals.state.pinnedTracks;
       const groups = globals.state.trackGroups;
       return tracks.map((trackState) => {
-        const group = trackState.trackGroup
-          ? groups[trackState.trackGroup]
-          : undefined;
+        const group =
+          trackState.trackGroup !== undefined
+            ? groups[trackState.trackGroup]
+            : undefined;
         return {
           displayName: trackState.name,
           uri: trackState.uri,
@@ -446,7 +449,7 @@ export class PluginManager {
     if (flag) {
       flag.set(true);
     }
-    now && (await this.activatePlugin(id));
+    now === true && (await this.activatePlugin(id));
   }
 
   /**
@@ -459,7 +462,7 @@ export class PluginManager {
     if (flag) {
       flag.set(false);
     }
-    now && (await this.deactivatePlugin(id));
+    now === true && (await this.deactivatePlugin(id));
   }
 
   /**
@@ -525,7 +528,7 @@ export class PluginManager {
       const pluginId = plugin.pluginId;
       const flag = assertExists(this.flags.get(pluginId));
       flag.reset();
-      if (now) {
+      if (now === true) {
         if (flag.get()) {
           await this.activatePlugin(plugin.pluginId);
         } else {

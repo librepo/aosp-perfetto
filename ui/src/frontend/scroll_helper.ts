@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import {time} from '../base/time';
+import {exists} from '../base/utils';
 import {Actions} from '../common/actions';
 import {
   HighPrecisionTime,
@@ -128,11 +129,11 @@ export function verticalScrollToTrack(
 
   let trackGroup = null;
   const groupKey = getContainingGroupKey(globals.state, trackKeyString);
-  if (groupKey) {
+  if (exists(groupKey)) {
     trackGroup = document.querySelector('#track_' + groupKey);
   }
 
-  if (!groupKey || !trackGroup) {
+  if (!exists(groupKey) || !exists(trackGroup)) {
     console.error(`Can't scroll, track (${trackKeyString}) not found.`);
     return;
   }

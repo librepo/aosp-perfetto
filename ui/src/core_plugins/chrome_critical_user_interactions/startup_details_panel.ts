@@ -85,7 +85,7 @@ export class StartupDetailsPanel extends BottomTab<GenericSliceDetailsTabConfig>
       upid: asUpid(iter.upid),
     };
 
-    if (iter.launchCause) {
+    if (iter.launchCause !== null) {
       this.data.launchCause = iter.launchCause;
     }
 
@@ -102,7 +102,7 @@ export class StartupDetailsPanel extends BottomTab<GenericSliceDetailsTabConfig>
     details['Duration to First Visible Content'] = m(DurationWidget, {
       dur: this.data.durToFirstVisibleContent,
     });
-    if (this.data.launchCause) {
+    if (this.data.launchCause !== null) {
       details['Launch Cause'] = this.data.launchCause;
     }
     details['SQL ID'] = m(SqlRef, {

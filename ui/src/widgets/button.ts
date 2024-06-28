@@ -83,7 +83,7 @@ export class Button implements m.ClassComponent<ButtonAttrs> {
       active && 'pf-active',
       compact && 'pf-compact',
       classForIntent(intent),
-      icon && !label && 'pf-icon-only',
+      icon !== undefined && label === undefined && 'pf-icon-only',
       dismissPopup && Popup.DISMISS_POPUP_GROUP_CLASS,
       className,
     );
@@ -95,13 +95,13 @@ export class Button implements m.ClassComponent<ButtonAttrs> {
         className: classes,
       },
       this.renderIcon(attrs),
-      rightIcon &&
+      rightIcon !== undefined &&
         m(Icon, {
           className: 'pf-right-icon',
           icon: rightIcon,
           filled: iconFilled,
         }),
-      label || '\u200B', // Zero width space keeps button in-flow
+      label !== undefined || '\u200B', // Zero width space keeps button in-flow
     );
   }
 
@@ -110,7 +110,7 @@ export class Button implements m.ClassComponent<ButtonAttrs> {
     const className = 'pf-left-icon';
     if (attrs.loading) {
       return m(Spinner, {className});
-    } else if (icon) {
+    } else if (icon !== undefined) {
       return m(Icon, {className, icon, filled: iconFilled});
     } else {
       return undefined;

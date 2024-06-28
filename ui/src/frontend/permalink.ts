@@ -204,7 +204,7 @@ export async function loadPermalink(gcsFileName: string): Promise<void> {
       error = parseRes.error;
     }
   }
-  if (permalink.traceUrl) {
+  if (permalink.traceUrl !== undefined) {
     globals.dispatch(Actions.openTraceFromUrl({url: permalink.traceUrl}));
   }
 

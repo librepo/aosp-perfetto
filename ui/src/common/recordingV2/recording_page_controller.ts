@@ -339,7 +339,7 @@ export class RecordingPageController {
     if (this.tracingSessionWrapper !== tracingSessionWrapper) {
       return;
     }
-    if (errorMessage) {
+    if (errorMessage !== undefined) {
       showRecordingModal(errorMessage);
     }
     this.clearRecordingState();
