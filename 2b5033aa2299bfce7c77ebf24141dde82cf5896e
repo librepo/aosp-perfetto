@@ -16,6 +16,149 @@
       "message": "Is this ready for a review pass?",
       "revId": "2b5033aa2299bfce7c77ebf24141dde82cf5896e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53efa25a_2cec4d16",
+        "filename": "src/bigtrace/orchestrator/orchestrator_main.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-28T12:28:45Z",
+      "side": 1,
+      "message": "nit: please remove whitespace.",
+      "range": {
+        "startLine": 52,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 68
+      },
+      "revId": "2b5033aa2299bfce7c77ebf24141dde82cf5896e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e50f945f_edc44011",
+        "filename": "src/bigtrace/orchestrator/orchestrator_main.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-28T12:28:45Z",
+      "side": 1,
+      "message": "ASSIGN_OR_RETURN",
+      "range": {
+        "startLine": 138,
+        "startChar": 54,
+        "endLine": 143,
+        "endChar": 3
+      },
+      "revId": "2b5033aa2299bfce7c77ebf24141dde82cf5896e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b23a9415_dde09557",
+        "filename": "src/bigtrace/orchestrator/orchestrator_main.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-28T12:28:45Z",
+      "side": 1,
+      "message": "here and below: you should invert these https://goto.google.com/tott/651",
+      "range": {
+        "startLine": 150,
+        "startChar": 5,
+        "endLine": 150,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1d94cb70_dad57a1e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_main.cc",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 152,
+                "endChar": 0
+              },
+              "replacement": "      options-\u003eworker_address.empty() ? \"127.0.0.1\" : options-\u003eworker_address;\n  uint16_t worker_port \u003d options-\u003eworker_port ? 5052 : options-\u003eworker_port;\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_main.cc",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "      options-\u003eworker_address_list.empty() ? \"\" : options-\u003eworker_address_list;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2b5033aa2299bfce7c77ebf24141dde82cf5896e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cf3cb8e_720acac8",
+        "filename": "src/bigtrace/orchestrator/orchestrator_main.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-28T12:28:45Z",
+      "side": 1,
+      "message": "I\u0027d dcheck here that you have what you need here.",
+      "range": {
+        "startLine": 165,
+        "startChar": 10,
+        "endLine": 167,
+        "endChar": 49
+      },
+      "revId": "2b5033aa2299bfce7c77ebf24141dde82cf5896e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19054c56_a8bee9f9",
+        "filename": "src/bigtrace/worker/worker_main.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-28T12:28:45Z",
+      "side": 1,
+      "message": "https://goto.google.com/tott/651",
+      "range": {
+        "startLine": 54,
+        "startChar": 67,
+        "endLine": 56,
+        "endChar": 66
+      },
+      "revId": "2b5033aa2299bfce7c77ebf24141dde82cf5896e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
