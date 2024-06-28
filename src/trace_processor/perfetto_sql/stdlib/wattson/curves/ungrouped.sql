@@ -13,7 +13,6 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
-INCLUDE PERFETTO MODULE time.conversion;
 INCLUDE PERFETTO MODULE wattson.arm_dsu;
 INCLUDE PERFETTO MODULE wattson.cpu_split;
 INCLUDE PERFETTO MODULE wattson.curves.utils;
@@ -23,10 +22,7 @@ INCLUDE PERFETTO MODULE wattson.device_infos;
 CREATE PERFETTO TABLE _w_independent_cpus_calc
 AS
 SELECT
-  ts,
-  dur,
-  cast_int!(l3_hit_rate * dur) as l3_hit_count,
-  cast_int!(l3_miss_rate * dur) as l3_miss_count,
+  suspended,
   freq_0,
   idle_0,
   freq_1,
@@ -50,12 +46,7 @@ SELECT
   IIF(
     suspended = 1,
     1,
-    MIN(
-      IFNULL(idle_0, 1),
-      IFNULL(idle_1, 1),
-      IFNULL(idle_2, 1),
-      IFNULL(idle_3, 1)
-    )
+    MIN(idle_0, idle_1, idle_2, idle_3)
   ) as no_static,
   IIF(suspended = 1, 0, cpu0_curve) as cpu0_curve,
   IIF(suspended = 1, 0, cpu1_curve) as cpu1_curve,
@@ -91,8 +82,9 @@ LEFT JOIN _filtered_curves_2d lut7 ON
   base.policy_7 = lut7.other_policy AND
   base.freq_7 = lut7.other_freq_khz AND
   lut7.idle = 255
--- Needs to be at least 1us to reduce inconsequential rows.
-WHERE dur > time_from_us(1);
+GROUP BY suspended,
+  freq_0, idle_0, freq_1, idle_1, freq_2, idle_2, freq_3, idle_3,
+  freq_4, idle_4, freq_5, idle_5, freq_6, idle_6, freq_7, idle_7;
 
 -- Find the CPU states creating the max vote
 CREATE PERFETTO TABLE _get_max_vote
@@ -101,20 +93,9 @@ WITH max_power_tbl AS (
   SELECT
     *,
     -- Indicates if all CPUs are in deep idle
-    MIN(
-      no_static,
-      IFNULL(idle_4, 1),
-      IFNULL(idle_5, 1),
-      IFNULL(idle_6, 1),
-      IFNULL(idle_7, 1)
-    ) as all_cpu_deep_idle,
+    MIN(no_static, idle_4, idle_5, idle_6, idle_7) as all_cpu_deep_idle,
     -- Determines which CPU has highest vote
-    MAX(
-      static_4,
-      static_5,
-      static_6,
-      static_7
-    ) as max_static_vote
+    MAX(static_4, static_5, static_6, static_7) as max_static_vote
   FROM _w_independent_cpus_calc
 )
 SELECT
@@ -137,12 +118,27 @@ SELECT
   END max_policy_vote
 FROM max_power_tbl;
 
--- Final table showing the curves per CPU per slice
-CREATE PERFETTO TABLE _system_state_curves
+-- Unique system states with the appropriate curves selected
+CREATE TABLE _system_state_curve_map
 AS
 SELECT
-  base.ts,
-  base.dur,
+  suspended,
+  freq_0,
+  idle_0,
+  freq_1,
+  idle_1,
+  freq_2,
+  idle_2,
+  freq_3,
+  idle_3,
+  freq_4,
+  idle_4,
+  freq_5,
+  idle_5,
+  freq_6,
+  idle_6,
+  freq_7,
+  idle_7,
   COALESCE(lut0.curve_value, cpu0_curve) as cpu0_curve,
   COALESCE(lut1.curve_value, cpu1_curve) as cpu1_curve,
   COALESCE(lut2.curve_value, cpu2_curve) as cpu2_curve,
@@ -159,12 +155,12 @@ SELECT
   IIF(
     all_cpu_deep_idle = 1,
     0,
-    base.l3_hit_count * l3_hit_lut.curve_value
+    l3_hit_lut.curve_value
   ) as l3_hit_value,
   IIF(
     all_cpu_deep_idle = 1,
     0,
-    base.l3_miss_count * l3_miss_lut.curve_value
+    l3_miss_lut.curve_value
   ) as l3_miss_value
 FROM _get_max_vote as base
 -- LUT for 2D dependencies
@@ -210,3 +206,46 @@ LEFT JOIN _filtered_curves_l3 l3_miss_lut ON
   l3_miss_lut.other_freq_khz = base.max_freq_vote AND
   l3_miss_lut.action = 'miss';
 
+CREATE INDEX curves_lookup_index
+ON _system_state_curve_map(
+  suspended,
+  freq_0, idle_0, freq_1, idle_1, freq_2, idle_2, freq_3, idle_3,
+  freq_4, idle_4, freq_5, idle_5, freq_6, idle_6, freq_7, idle_7
+);
+
+-- Final table showing the curves per CPU per slice
+CREATE PERFETTO TABLE _system_state_curves
+AS
+SELECT
+  base.ts,
+  base.dur,
+  map.cpu0_curve,
+  map.cpu1_curve,
+  map.cpu2_curve,
+  map.cpu3_curve,
+  map.cpu4_curve,
+  map.cpu5_curve,
+  map.cpu6_curve,
+  map.cpu7_curve,
+  map.static_curve,
+  cast_int!(base.dur * base.l3_hit_rate) * map.l3_hit_value as l3_hit_value,
+  cast_int!(base.dur * base.l3_miss_rate) * map.l3_miss_value as l3_miss_value
+FROM _idle_freq_l3_hit_l3_miss_slice as base
+JOIN _system_state_curve_map as map
+ON map.suspended = base.suspended AND
+  map.freq_0 = base.freq_0 AND
+  map.idle_0 = base.idle_0 AND
+  map.freq_1 = base.freq_1 AND
+  map.idle_1 = base.idle_1 AND
+  map.freq_2 = base.freq_2 AND
+  map.idle_2 = base.idle_2 AND
+  map.freq_3 = base.freq_3 AND
+  map.idle_3 = base.idle_3 AND
+  map.freq_4 = base.freq_4 AND
+  map.idle_4 = base.idle_4 AND
+  map.freq_5 = base.freq_5 AND
+  map.idle_5 = base.idle_5 AND
+  map.freq_6 = base.freq_6 AND
+  map.idle_6 = base.idle_6 AND
+  map.freq_7 = base.freq_7 AND
+  map.idle_7 = base.idle_7;

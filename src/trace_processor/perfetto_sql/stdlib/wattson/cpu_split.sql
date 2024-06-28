@@ -215,6 +215,58 @@ USING
   SPAN_OUTER_JOIN(_idle_freq_suspend_slice, _arm_l3_hit_rate);
 
 -- Combine system state so that it has idle, freq, L3 hit, and L3 miss info.
-CREATE VIRTUAL TABLE _idle_freq_l3_hit_l3_miss_slice
+CREATE VIRTUAL TABLE _idle_freq_l3_hit_l3_miss_slice_virtual
 USING
   SPAN_OUTER_JOIN(_idle_freq_l3_hit_slice, _arm_l3_miss_rate);
+
+-- INDEX-able table that is referenced twice to come up with curves
+-- 1. This table is GROUP-ed and then the LUT algorithm is run
+-- 2. Since this table has slices (ts/dur), this table is JOIN-ed with the table
+--    from #1 so the LUT algorithm is only run per state instead of per slice
+CREATE TABLE _idle_freq_l3_hit_l3_miss_slice
+AS SELECT
+  -- Convert to INT if NULL in order to match JOIN ON clause more efficiently
+  IFNULL(suspended, 0) as suspended,
+  IFNULL(freq_0, 0) as freq_0,
+  IFNULL(freq_1, 0) as freq_1,
+  IFNULL(freq_2, 0) as freq_2,
+  IFNULL(freq_3, 0) as freq_3,
+  IFNULL(freq_4, 0) as freq_4,
+  IFNULL(freq_5, 0) as freq_5,
+  IFNULL(freq_6, 0) as freq_6,
+  IFNULL(freq_7, 0) as freq_7,
+  IFNULL(idle_0, 1) as idle_0,
+  IFNULL(idle_1, 1) as idle_1,
+  IFNULL(idle_2, 1) as idle_2,
+  IFNULL(idle_3, 1) as idle_3,
+  IFNULL(idle_4, 1) as idle_4,
+  IFNULL(idle_5, 1) as idle_5,
+  IFNULL(idle_6, 1) as idle_6,
+  IFNULL(idle_7, 1) as idle_7,
+  IFNULL(l3_hit_rate, 0) as l3_hit_rate,
+  IFNULL(l3_miss_rate, 0) as l3_miss_rate,
+  ts,
+  dur,
+  cpu0_curve,
+  cpu1_curve,
+  cpu2_curve,
+  cpu3_curve,
+  cpu4_curve,
+  cpu5_curve,
+  cpu6_curve,
+  cpu7_curve,
+  policy_4,
+  policy_5,
+  policy_6,
+  policy_7
+FROM _idle_freq_l3_hit_l3_miss_slice_virtual
+-- Remove inconsequential rows
+WHERE dur > time_from_us(1);
+
+CREATE INDEX _idle_freq_l3_index
+ON _idle_freq_l3_hit_l3_miss_slice(
+  suspended,
+  freq_0, idle_0, freq_1, idle_1, freq_2, idle_2, freq_3, idle_3,
+  freq_4, idle_4, freq_5, idle_5, freq_6, idle_6, freq_7, idle_7,
+  ts, dur
+);
