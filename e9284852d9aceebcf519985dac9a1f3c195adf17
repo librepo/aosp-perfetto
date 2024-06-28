@@ -33,6 +33,24 @@
       "message": "Previously the depth for the root objects (not the super root) was 1. Changing to 0 will affect the query used in legacy_flamegraph_panel.ts. Please either update it here to be 1, or change the query in legacy_flamegraph_panel.ts and update the api doc below. Thanks!\n\nAlso why didn\u0027t the diff_tests (heap_graph_tests.py) catch this?",
       "revId": "e9284852d9aceebcf519985dac9a1f3c195adf17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2091c589_0e3c1fc6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/dominator_tree.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-28T12:34:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fde8c5a_dc384a8d",
+      "revId": "e9284852d9aceebcf519985dac9a1f3c195adf17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
