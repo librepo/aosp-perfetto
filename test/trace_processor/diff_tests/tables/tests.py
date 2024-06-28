@@ -81,7 +81,7 @@ class Tables(TestSuite):
           ts + dur as ts_end,
           id * 10 AS id
         FROM sched
-        WHERE utid == 1;
+        WHERE utid == 1 AND dur > 0;
 
         CREATE PERFETTO TABLE small_foo AS
         SELECT
@@ -89,7 +89,7 @@ class Tables(TestSuite):
         ts + dur + 1000 AS ts_end,
         id
         FROM sched
-        WHERE utid == 1;
+        WHERE utid == 1 AND dur > 0;
 
         CREATE PERFETTO TABLE small_foo_for_ii AS
         SELECT id, ts, ts_end - ts AS dur
@@ -101,22 +101,22 @@ class Tables(TestSuite):
 
         CREATE PERFETTO TABLE both AS
         SELECT
-          left_id,
-          right_id,
+          id_0,
+          id_1,
           cat,
           count() AS c,
           MAX(ts) AS max_ts, MAX(dur) AS max_dur
         FROM (
-          SELECT a.id AS left_id, b.id AS right_id, 0 AS ts, 0 AS dur, "it" AS cat
+          SELECT a.id AS id_0, b.id AS id_1, 0 AS ts, 0 AS dur, "it" AS cat
           FROM __intrinsic_ii_with_interval_tree('big_foo', '') a
           JOIN __intrinsic_ii_with_interval_tree('small_foo', '') b
           WHERE a.ts < b.ts_end AND a.ts_end > b.ts
           UNION
-          SELECT left_id, right_id, ts, dur, "ii" AS cat
-          FROM _interval_intersect!(big_foo_for_ii, small_foo_for_ii)
+          SELECT id_0, id_1, ts, dur, "ii" AS cat
+          FROM _interval_intersect!(big_foo_for_ii, small_foo_for_ii, ())
           WHERE dur != 0
         )
-          GROUP BY left_id, right_id;
+          GROUP BY id_0, id_1;
 
         SELECT
           SUM(c) FILTER (WHERE c == 2) AS good,
@@ -177,21 +177,21 @@ class Tables(TestSuite):
         
         CREATE PERFETTO TABLE both AS
         SELECT
-          left_id,
-          right_id,
+          id_0,
+          id_1,
           cat,
           count() AS c,
           MAX(ts) AS max_ts, MAX(dur) AS max_dur
         FROM (
-          SELECT a.id AS left_id, b.id AS right_id, 0 AS ts, 0 AS dur, "it" AS cat
+          SELECT a.id AS id_0, b.id AS id_1, 0 AS ts, 0 AS dur, "it" AS cat
           FROM __intrinsic_ii_with_interval_tree('big_foo', 'c0') a
           JOIN __intrinsic_ii_with_interval_tree('small_foo', 'c0') b
           USING (c0)
           WHERE a.ts < b.ts_end AND a.ts_end > b.ts
           UNION
-          SELECT big_id AS left_id, small_id AS right_id, ts, dur, "sj" AS cat FROM sj_res
+          SELECT big_id AS id_0, small_id AS id_1, ts, dur, "sj" AS cat FROM sj_res
         )
-          GROUP BY left_id, right_id;
+          GROUP BY id_0, id_1;
 
         SELECT
           SUM(c) FILTER (WHERE c == 2) AS good,
@@ -202,7 +202,7 @@ class Tables(TestSuite):
           "good","bad"
           1538288,"[NULL]"
         """))
-  
+
   def test_ii_partitioned_big(self):
     return DiffTestBlueprint(
         trace=DataPath('example_android_trace_30s.pb'),

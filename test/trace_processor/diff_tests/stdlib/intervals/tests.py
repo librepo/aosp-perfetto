@@ -141,7 +141,7 @@ class StdlibIntervals(TestSuite):
           )
           SELECT * FROM data;
 
-        SELECT * FROM _new_interval_intersect!(A, B, ())
+        SELECT * FROM _interval_intersect!(A, B, ())
         ORDER BY ts;
         """,
         out=Csv("""
@@ -204,7 +204,7 @@ class StdlibIntervals(TestSuite):
           count() AS c
         FROM (
           SELECT id_0 AS left_id, id_1 AS right_id, ts, dur, "ii" AS cat
-          FROM _new_interval_intersect!(big_foo, small_foo, (cpu))
+          FROM _interval_intersect!(big_foo, small_foo, (cpu))
           UNION
           SELECT big_id AS left_id, small_id AS right_id, ts, dur, "sj" AS cat FROM sj_res
         )
@@ -269,7 +269,7 @@ class StdlibIntervals(TestSuite):
           count() AS c
         FROM (
           SELECT id_0 AS left_id, id_1 AS right_id, ts, dur, "ii" AS cat
-          FROM _new_interval_intersect!(big_foo, small_foo, ())
+          FROM _interval_intersect!(big_foo, small_foo, ())
           UNION
           SELECT big_id AS left_id, small_id AS right_id, ts, dur, "sj" AS cat FROM sj_res
         )
@@ -308,7 +308,7 @@ class StdlibIntervals(TestSuite):
           SELECT * FROM data;
 
         SELECT id_0, id_1
-        FROM _new_interval_intersect!(A, B, (c0))
+        FROM _interval_intersect!(A, B, (c0))
         ORDER BY 1, 2;
         """,
         out=Csv("""
@@ -333,7 +333,7 @@ class StdlibIntervals(TestSuite):
         WITH x(id, ts, dur, c0) AS (VALUES(1, 5, 1, 3))
         SELECT * FROM x;
 
-        SELECT ts FROM _new_interval_intersect!(A, B, (c0));
+        SELECT ts FROM _interval_intersect!(A, B, (c0));
         """,
         out=Csv("""
         "ts"
