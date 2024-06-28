@@ -12,10 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-const NodeEnvironment = require('jest-environment-node');
-const puppeteer = require('puppeteer');
+import {TestEnvironment} from 'jest-environment-node';
+import puppeteer from 'puppeteer';
 
-module.exports = class IntegrationtestEnvironment extends NodeEnvironment {
+export default class IntegrationtestEnvironment extends TestEnvironment {
   constructor(config) {
     super(config);
   }

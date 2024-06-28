@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-module.exports = async function() {
+export default async function() {
   const proc = global.__DEV_SERVER__;
   // Kill the HTTP server.
   proc.kill();

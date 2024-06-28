@@ -53,7 +53,7 @@ def main():
     print('Run tools/install-build-deps --ui')
     return 1
 
-  with open('.eslintignore', 'r') as f:
+  with open('.prettierignore', 'r') as f:
     ignorelist = set(f.read().strip().split('\n'))
 
   all_files = set()
@@ -82,7 +82,7 @@ def main():
   prettier_args = []
   eslint_args = []
   if args.check_only:
-    prettier_args = ['--loglevel=silent', '--check']
+    prettier_args = ['--log-level=warn', '--check']
   else:
     eslint_args = ['--fix']
     prettier_args = ['--write']
@@ -113,7 +113,7 @@ def call_or_die(cmd):
   try:
     subprocess.check_call(cmd)
   except subprocess.CalledProcessError as ex:
-    print('`%s` returned %d' % (' '.join(cmd), ex.returncode))
+    print('`%s` returned %d' % (' '.join(cmd)[:128], ex.returncode))
     sys.exit(ex.returncode)
 
 

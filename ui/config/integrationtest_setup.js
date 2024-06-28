@@ -12,12 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-const path = require('path');
-const http = require('http');
-const childProcess = require('child_process');
+import path from 'path';
+import http from 'http';
+import childProcess from 'child_process';
+import {fileURLToPath} from 'node:url';
 
-module.exports = async function() {
+export default async function() {
   // Start the local HTTP server.
+  const __dirname = path.dirname(fileURLToPath(import.meta.url));
   const ROOT_DIR = path.dirname(path.dirname(__dirname));
   const node = path.join(ROOT_DIR, 'ui', 'node');
   const args = [
