@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "807b7ebb_aa166f7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-06-28T18:03:00Z",
+      "side": 1,
+      "message": "Just one thing - it seems this patch has introduced a circular dependency (check the output of the build).\n\n```\nui/tsc/plugins/dev.perfetto.PinAndroidPerfMetrics/index.js -\u003e ui/tsc/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/handlerRegistry.js -\u003e ui/tsc/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.js -\u003e ui/tsc/plugins/dev.perfetto.PinAndroidPerfMetrics/index.js\n```\n\nI know there are a few pre-existing circular deps right now, but we are currently in the process of trying to remove them.",
+      "revId": "817df95b7114993270175d9fdd84f3272b11970d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
