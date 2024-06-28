@@ -12,8 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-module.exports = {
+export default {
   transform: {},
   testRegex: '_(unittest|jsdomtest)[.]js$',
-  testEnvironment: 'jsdom',
+  testEnvironment: '../../../ui/config/JestJsdomEnv.js',
 };
