@@ -1,0 +1,239 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76c12aab_eadaa187",
+        "filename": "src/bigtrace/orchestrator/orchestrator_main.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-28T11:50:45Z",
+      "side": 1,
+      "message": "Merge these?",
+      "range": {
+        "startLine": 51,
+        "startChar": 34,
+        "endLine": 53,
+        "endChar": 55
+      },
+      "revId": "f2210f3a1cb547794bf8588d956cdd94d43f384c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d725bc22_85a3cc64",
+        "filename": "src/bigtrace/orchestrator/orchestrator_main.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-28T11:50:45Z",
+      "side": 1,
+      "message": "We\u0027ll need proper help text. (see trace_processor_shell)",
+      "range": {
+        "startLine": 85,
+        "startChar": 14,
+        "endLine": 89,
+        "endChar": 73
+      },
+      "revId": "f2210f3a1cb547794bf8588d956cdd94d43f384c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae8441da_67752d3e",
+        "filename": "src/bigtrace/orchestrator/orchestrator_main.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-28T11:50:45Z",
+      "side": 1,
+      "message": "You want to return base::StatusOr\u003cCommandLineArguments\u003e and then make the caller ELOG + return.",
+      "range": {
+        "startLine": 99,
+        "startChar": 75,
+        "endLine": 106,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f080b9fb_1115aae6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_main.cc",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "        PERFETTO_ELOG(\"Usage: %s --worker_address\u003dworker_address \"\n                       \"--worker_port\u003dworker_port --worker_count\u003dworker_count \"\n                       \"(OR --worker_list\u003d\\\"worker_address:port,worker_address:\"\n                       \"port\\\")\",\n                      argv[0]);\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_main.cc",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "  if (has_worker_address_port_and_count \u003d\u003d has_worker_list) {\n    PERFETTO_ELOG(\"Usage: %s --worker_address\u003dworker_address \"\n                   \"--worker_port\u003dworker_port --worker_count\u003dworker_count (OR \"\n                   \"--worker_list\u003d\\\"worker_address:port,worker_address:port\\\")\",\n                  argv[0]);\n    return command_line_options;\n  }\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_main.cc",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "  if (command_line_options.worker_count \u003d\u003d 0 \u0026\u0026 !has_worker_list) {\n    PERFETTO_ELOG(\"Usage: %s --worker_address\u003dworker_address \"\n                   \"--worker_port\u003dworker_port --worker_count\u003dworker_count (OR \"\n                   \"--worker_list\u003d\\\"worker_address:port,worker_address:port\\\")\",\n                  argv[0]);\n    return command_line_options;\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f2210f3a1cb547794bf8588d956cdd94d43f384c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05fc0f9c_be2f08e3",
+        "filename": "src/bigtrace/orchestrator/orchestrator_main.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-28T11:50:45Z",
+      "side": 1,
+      "message": "Better to have this as localhost.",
+      "range": {
+        "startLine": 115,
+        "startChar": 66,
+        "endLine": 115,
+        "endChar": 73
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "80f4382d_9a35688c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_main.cc",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "      !options.server_address.empty() ? options.server_address : \"localhost\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f2210f3a1cb547794bf8588d956cdd94d43f384c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b337e50_8f21e557",
+        "filename": "src/bigtrace/orchestrator/orchestrator_main.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-28T11:50:45Z",
+      "side": 1,
+      "message": "Either list or address + port",
+      "range": {
+        "startLine": 119,
+        "startChar": 65,
+        "endLine": 126,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b000a141_fee1ae84",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_main.cc",
+              "range": {
+                "startLine": 119,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "  std::string server_socket \u003d\n      !options.worker_address_list.empty()\n          ? options.worker_address_list\n          : server_address + \":\" + server_port;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f2210f3a1cb547794bf8588d956cdd94d43f384c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b961e1e2_024d8705",
+        "filename": "src/bigtrace/worker/worker_main.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-28T11:50:45Z",
+      "side": 1,
+      "message": "Merge these?",
+      "range": {
+        "startLine": 36,
+        "startChar": 42,
+        "endLine": 38,
+        "endChar": 76
+      },
+      "revId": "f2210f3a1cb547794bf8588d956cdd94d43f384c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "351cfea8_5f0068d7",
+        "filename": "src/bigtrace/worker/worker_main.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-06-28T11:50:45Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 58,
+        "startChar": 70,
+        "endLine": 58,
+        "endChar": 79
+      },
+      "revId": "f2210f3a1cb547794bf8588d956cdd94d43f384c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
