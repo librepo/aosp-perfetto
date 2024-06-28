@@ -79,13 +79,13 @@ def main():
     changed_files = [os.path.relpath(x, 'ui') for x in changed_files]
     files_to_check = all_files.intersection(changed_files)
 
-  prettier_args = []
+  prettier_args = ['--log-level=warn']
   eslint_args = []
   if args.check_only:
-    prettier_args = ['--log-level=warn', '--check']
+    prettier_args += ['--check']
   else:
-    eslint_args = ['--fix']
-    prettier_args = ['--write']
+    eslint_args += ['--fix']
+    prettier_args += ['--write']
 
   if len(files_to_check) == 0:
     if not args.check_only:
