@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "810a5961_3c09dc97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-06-28T00:15:20Z",
+      "side": 1,
+      "message": "3 of the patches in the patchset are very similar, so was wondering if you have any suggestions as to how to re-use the code instead of duplicating it",
+      "revId": "a58483ef741f02cc7b8bc8ccc7950abd83db41f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
