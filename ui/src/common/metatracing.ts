@@ -50,7 +50,7 @@ function getInitialCategories(): MetatraceCategories | undefined {
 let enabledCategories: MetatraceCategories | undefined = getInitialCategories();
 
 export function enableMetatracing(categories?: MetatraceCategories) {
-  enabledCategories = categories || MetatraceCategories.ALL;
+  enabledCategories = categories ?? MetatraceCategories.ALL;
 }
 
 export function disableMetatracingAndGetTrace(): Uint8Array {

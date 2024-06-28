@@ -351,10 +351,9 @@ export class AdbSocketConsumerPort extends AdbBaseConsumerPort {
         if (
           msgBindServiceReply &&
           msgBindServiceReply.methods &&
-          /* eslint-disable @typescript-eslint/strict-boolean-expressions */
-          msgBindServiceReply.serviceId
+          msgBindServiceReply.serviceId !== undefined &&
+          msgBindServiceReply.serviceId !== null
         ) {
-          /* eslint-enable */
           console.assert(msgBindServiceReply.success);
           this.availableMethods = msgBindServiceReply.methods;
           this.serviceId = msgBindServiceReply.serviceId;
