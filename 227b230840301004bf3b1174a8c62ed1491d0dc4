@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6f6b96c_1579fe24",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-28T03:05:19Z",
+      "side": 1,
+      "message": "Numbers like this have to be constants with comments explaining them",
+      "range": {
+        "startLine": 25,
+        "startChar": 53,
+        "endLine": 25,
+        "endChar": 55
+      },
+      "revId": "227b230840301004bf3b1174a8c62ed1491d0dc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
