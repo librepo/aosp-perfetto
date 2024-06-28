@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5f1edb0_c5a4a2c2",
+        "filename": "src/bigtrace/orchestrator/orchestrator_main.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-06-28T12:58:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53efa25a_2cec4d16",
+      "range": {
+        "startLine": 52,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 68
+      },
+      "revId": "2b5033aa2299bfce7c77ebf24141dde82cf5896e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e50f945f_edc44011",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-06-28T12:28:45Z",
       "side": 1,
       "message": "ASSIGN_OR_RETURN",
+      "range": {
+        "startLine": 138,
+        "startChar": 54,
+        "endLine": 143,
+        "endChar": 3
+      },
+      "revId": "2b5033aa2299bfce7c77ebf24141dde82cf5896e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c649c5eb_906ef8c3",
+        "filename": "src/bigtrace/orchestrator/orchestrator_main.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-06-28T12:58:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e50f945f_edc44011",
       "range": {
         "startLine": 138,
         "startChar": 54,
@@ -115,6 +163,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf8588f_ffa46382",
+        "filename": "src/bigtrace/orchestrator/orchestrator_main.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-06-28T12:58:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b23a9415_dde09557",
+      "range": {
+        "startLine": 150,
+        "startChar": 5,
+        "endLine": 150,
+        "endChar": 38
+      },
+      "revId": "2b5033aa2299bfce7c77ebf24141dde82cf5896e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cf3cb8e_720acac8",
@@ -138,6 +210,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd5417fc_32794035",
+        "filename": "src/bigtrace/orchestrator/orchestrator_main.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-06-28T12:58:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cf3cb8e_720acac8",
+      "range": {
+        "startLine": 165,
+        "startChar": 10,
+        "endLine": 167,
+        "endChar": 49
+      },
+      "revId": "2b5033aa2299bfce7c77ebf24141dde82cf5896e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19054c56_a8bee9f9",
@@ -151,6 +247,30 @@
       "writtenOn": "2024-06-28T12:28:45Z",
       "side": 1,
       "message": "https://goto.google.com/tott/651",
+      "range": {
+        "startLine": 54,
+        "startChar": 67,
+        "endLine": 56,
+        "endChar": 66
+      },
+      "revId": "2b5033aa2299bfce7c77ebf24141dde82cf5896e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "173a9b21_6b5e5942",
+        "filename": "src/bigtrace/worker/worker_main.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-06-28T12:58:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19054c56_a8bee9f9",
       "range": {
         "startLine": 54,
         "startChar": 67,
