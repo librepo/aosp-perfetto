@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "506ff82d_4c70e587",
+        "filename": "src/bigtrace/orchestrator/orchestrator_main.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-06-28T14:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1b6a723_3c4d76f2",
+      "range": {
+        "startLine": 54,
+        "startChar": 58,
+        "endLine": 70,
+        "endChar": 68
+      },
+      "revId": "f3d7d782adf512b3f62dda7c680570e7154e9bfa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "983b7ebe_fabf5c0f",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4052e028_d752d88f",
+        "filename": "src/bigtrace/orchestrator/orchestrator_main.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-06-28T14:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "983b7ebe_fabf5c0f",
+      "range": {
+        "startLine": 140,
+        "startChar": 51,
+        "endLine": 151,
+        "endChar": 3
+      },
+      "revId": "f3d7d782adf512b3f62dda7c680570e7154e9bfa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62222af9_cecc7e8a",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-06-28T13:00:16Z",
       "side": 1,
       "message": "As above.",
+      "range": {
+        "startLine": 54,
+        "startChar": 67,
+        "endLine": 58,
+        "endChar": 3
+      },
+      "revId": "f3d7d782adf512b3f62dda7c680570e7154e9bfa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b2e9fb4_d430a1ee",
+        "filename": "src/bigtrace/worker/worker_main.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-06-28T14:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62222af9_cecc7e8a",
       "range": {
         "startLine": 54,
         "startChar": 67,
