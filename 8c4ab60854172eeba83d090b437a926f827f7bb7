@@ -1,0 +1,102 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23454975_9f250ca3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-28T15:33:19Z",
+      "side": 1,
+      "message": "I like the overall, just wondering if we can make it so that people don\u0027t accidentalyl forget to clone() ?",
+      "revId": "8c4ab60854172eeba83d090b437a926f827f7bb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5924192_a67d8dd0",
+        "filename": "ui/src/base/shared_disposable.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-06-28T15:33:19Z",
+      "side": 1,
+      "message": "is there a way we could enforce in the type system that you do the .clone here so you don\u0027t potentially forget in doStuff()?\nimho even something where the type is called XxxYouForgotToUseCLone until you call clone() which makes it more evident",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "77b210a2_2efed0ba",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/base/shared_disposable.ts",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": " * doStuff(sharedResource.clone());\n"
+            },
+            {
+              "path": "ui/src/base/shared_disposable.ts",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": " * async function doStuff(shared: SharedAsyncDisposable\u003cT\u003e) {\n"
+            },
+            {
+              "path": "ui/src/base/shared_disposable.ts",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": " *   await shared.get().doStuff(...);\n"
+            },
+            {
+              "path": "ui/src/base/shared_disposable.ts",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": " *   await shared.disposeAsync();\n"
+            },
+            {
+              "path": "ui/src/base/shared_disposable.ts",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": " *   doStuff(shared.clone());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8c4ab60854172eeba83d090b437a926f827f7bb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
