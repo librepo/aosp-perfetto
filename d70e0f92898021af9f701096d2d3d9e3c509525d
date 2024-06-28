@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7376b6a0_949048d6",
+        "filename": "src/trace_processor/containers/interval_tree.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-28T03:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78103e93_32d205f1",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 67
+      },
+      "revId": "d70e0f92898021af9f701096d2d3d9e3c509525d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0c47cb0_f06235e9",
@@ -65,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03343685_f859a028",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/interval_intersect.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-28T03:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0c47cb0_f06235e9",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 5
+      },
+      "revId": "d70e0f92898021af9f701096d2d3d9e3c509525d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0929a5e5_776bee54",
@@ -78,6 +126,30 @@
       "writtenOn": "2024-06-27T14:54:52Z",
       "side": 1,
       "message": "nit: here and below: ws.",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 9
+      },
+      "revId": "d70e0f92898021af9f701096d2d3d9e3c509525d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f61d3017_2fa070f1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-28T03:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0929a5e5_776bee54",
       "range": {
         "startLine": 61,
         "startChar": 7,
