@@ -141,7 +141,7 @@ class StdlibIntervals(TestSuite):
           )
           SELECT * FROM data;
 
-        SELECT * FROM _new_interval_intersect!(A, B)
+        SELECT * FROM _new_interval_intersect!(A, B, ())
         ORDER BY ts;
         """,
         out=Csv("""
@@ -161,39 +161,41 @@ class StdlibIntervals(TestSuite):
         SELECT
           ts,
           dur,
-          id
+          id,
+          cpu
         FROM sched
-        WHERE dur > 0
-        AND cpu = 0;
+        WHERE dur > 0;
 
         CREATE PERFETTO TABLE small_foo AS
         SELECT
           ts + 1000 AS ts,
           dur + 1000 AS dur,
-          id * 10 AS id
+          id * 10 AS id,
+          cpu
         FROM sched
-        WHERE dur > 0
-        AND cpu = 0;
+        WHERE dur > 0;
 
         CREATE PERFETTO TABLE small_foo_for_sj AS
-        SELECT 
-          id AS small_id, 
-          ts, 
-          dur
+        SELECT
+          id AS small_id,
+          ts,
+          dur,
+          cpu
         FROM small_foo;
 
         CREATE PERFETTO TABLE big_foo_for_sj AS
-        SELECT 
-          id AS big_id, 
-          ts, 
-          dur
+        SELECT
+          id AS big_id,
+          ts,
+          dur,
+          cpu
         FROM big_foo;
 
         CREATE VIRTUAL TABLE sj_res
         USING SPAN_JOIN(
-          small_foo_for_sj, 
-          big_foo_for_sj);
-        
+          small_foo_for_sj PARTITIONED cpu,
+          big_foo_for_sj PARTITIONED cpu);
+
         CREATE PERFETTO TABLE both AS
         SELECT
           left_id,
@@ -202,7 +204,7 @@ class StdlibIntervals(TestSuite):
           count() AS c
         FROM (
           SELECT id_0 AS left_id, id_1 AS right_id, ts, dur, "ii" AS cat
-          FROM _new_interval_intersect!(big_foo, small_foo)
+          FROM _new_interval_intersect!(big_foo, small_foo, (cpu))
           UNION
           SELECT big_id AS left_id, small_id AS right_id, ts, dur, "sj" AS cat FROM sj_res
         )
@@ -215,5 +217,5 @@ class StdlibIntervals(TestSuite):
         """,
         out=Csv("""
           "good","bad"
-          188662,"[NULL]"
+          1538288,"[NULL]"
         """))
