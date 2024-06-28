@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e331e8_e69651ce",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-28T15:29:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9589c36_124931e7",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 3
+      },
+      "revId": "2cf8739d2c25a0db4733a99b13321db0888b33ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52930e32_368109da",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-28T14:50:02Z",
       "side": 1,
       "message": "nit: move below.",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 28
+      },
+      "revId": "2cf8739d2c25a0db4733a99b13321db0888b33ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1bd8ebc_613c32cc",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-28T15:29:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52930e32_368109da",
       "range": {
         "startLine": 332,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9f1dc7c_176e68bb",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/interval_intersect.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-28T15:29:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c89c9fa_48a68f13",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 53
+      },
+      "revId": "2cf8739d2c25a0db4733a99b13321db0888b33ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2aff67dc_c9103578",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-06-28T14:50:02Z",
       "side": 1,
       "message": "In that case, why not just allow people to do that now? Yes the macro won\u0027t work but that\u0027s OK.",
+      "range": {
+        "startLine": 148,
+        "startChar": 74,
+        "endLine": 152,
+        "endChar": 47
+      },
+      "revId": "2cf8739d2c25a0db4733a99b13321db0888b33ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56f99ae7_dcba6dc6",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/interval_intersect.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-28T15:29:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aff67dc_c9103578",
       "range": {
         "startLine": 148,
         "startChar": 74,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ba273c4_d580c574",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/types/interval_tree.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-28T15:29:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffb414cf_1d82826f",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "2cf8739d2c25a0db4733a99b13321db0888b33ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7da299a2_ee8dbb64",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-06-28T14:50:02Z",
       "side": 1,
       "message": "Why do you need this here? Why is this not just being passed into II?",
+      "range": {
+        "startLine": 33,
+        "startChar": 17,
+        "endLine": 34,
+        "endChar": 40
+      },
+      "revId": "2cf8739d2c25a0db4733a99b13321db0888b33ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f21bf5c_6de7528a",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/types/interval_tree.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-06-28T15:29:15Z",
+      "side": 1,
+      "message": "I don\u0027t need this at all.",
+      "parentUuid": "7da299a2_ee8dbb64",
       "range": {
         "startLine": 33,
         "startChar": 17,
