@@ -1,3 +1,4 @@
+# NOTE: ui/format-sources depends also on this file.
 node_modules
 src/service_worker
 src/bigtrace
@@ -6,4 +7,4 @@ src/test/diff_viewer
 out
 config
 build.js
-.eslintrc.js
+eslint.config.js

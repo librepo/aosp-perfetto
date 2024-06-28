@@ -12,14 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {fileURLToPath} from 'node:url';
 import commonjs from '@rollup/plugin-commonjs';
 import nodeResolve from '@rollup/plugin-node-resolve';
+import path from 'path';
 import replace from 'rollup-plugin-re';
 import sourcemaps from 'rollup-plugin-sourcemaps';
-import {uglify} from 'rollup-plugin-uglify';
+import uglify from 'rollup-plugin-uglify';
 
-const path = require('path');
-const ROOT_DIR = path.dirname(path.dirname(__dirname)); // The repo root.
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT_DIR = path.dirname(path.dirname(__dirname));  // The repo root.
 const OUT_SYMLINK = path.join(ROOT_DIR, 'ui/out');
 
 function defBundle(tsRoot, bundle, distDir) {
@@ -63,7 +66,7 @@ function defBundle(tsRoot, bundle, distDir) {
       // Ignore circular dependency warnings coming from third party code.
       if (
         warning.code === 'CIRCULAR_DEPENDENCY' &&
-        warning.importer.includes('node_modules')
+        warning.message.includes('node_modules')
       ) {
         return;
       }

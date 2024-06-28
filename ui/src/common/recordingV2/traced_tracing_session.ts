@@ -240,8 +240,7 @@ export class TracedTracingSession implements TracingSession {
       return;
     }
     const method = this.availableMethods.find((m) => m.name === methodName);
-    // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
-    if (!method || !method.id) {
+    if (method === undefined || method.id === undefined) {
       throw new RecordingError(
         `Method ${methodName} not supported by the target`,
       );
@@ -327,13 +326,12 @@ export class TracedTracingSession implements TracingSession {
     const frame = IPCFrame.decode(frameBuffer.slice());
     if (frame.msg === 'msgBindServiceReply') {
       const msgBindServiceReply = frame.msgBindServiceReply;
-      /* eslint-disable @typescript-eslint/strict-boolean-expressions */
       if (
         msgBindServiceReply &&
         msgBindServiceReply.methods &&
-        msgBindServiceReply.serviceId
+        msgBindServiceReply.serviceId !== undefined &&
+        msgBindServiceReply.serviceId !== null
       ) {
-        /* eslint-enable */
         assertTrue(msgBindServiceReply.success === true);
         this.availableMethods = msgBindServiceReply.methods;
         this.serviceId = msgBindServiceReply.serviceId;
