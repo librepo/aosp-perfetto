@@ -38,6 +38,8 @@
 namespace perfetto::trace_processor {
 namespace {
 
+using Token = SqliteTokenizer::Token;
+
 base::Status ErrorAtToken(const SqliteTokenizer& tokenizer,
                           const SqliteTokenizer::Token& token,
                           const char* error) {
@@ -46,7 +48,7 @@ base::Status ErrorAtToken(const SqliteTokenizer& tokenizer,
 }
 
 struct InvocationArg {
-  std::optional<SqlSource> arg;
+  std::optional<std::pair<Token, Token>> bounds;
   bool has_more;
 };
 
@@ -78,8 +80,8 @@ base::StatusOr<InvocationArg> ParseMacroInvocationArg(
         return ErrorAtToken(tokenizer, tok, "Macro arg is empty");
       }
       return InvocationArg{
-          seen_token_in_arg ? std::make_optional(tokenizer.Substr(start, tok))
-                            : std::optional<SqlSource>(std::nullopt),
+          seen_token_in_arg ? std::make_optional(std::make_pair(start, tok))
+                            : std::nullopt,
           tok.token_type == SqliteTokenType::TK_COMMA,
       };
     }
@@ -99,17 +101,25 @@ base::StatusOr<InvocationArg> ParseMacroInvocationArg(
 base::StatusOr<std::optional<SqlSource>> ExecuteStringify(
     const SqliteTokenizer& tokenizer,
     const SqliteTokenizer::Token& name_token,
-    const std::vector<SqlSource>& args) {
-  if (args.size() != 1) {
+    const std::vector<PerfettoSqlPreprocessor::TokenListElem>& args) {
+  if (args.empty()) {
     return ErrorAtToken(tokenizer, name_token,
                         "stringify: stringify must have exactly one argument");
   }
-  SqliteTokenizer t(args[0]);
-  auto tok = t.NextNonWhitespace();
-  if (tok.token_type == SqliteTokenType::TK_VARIABLE) {
-    return {std::nullopt};
+  std::unordered_set<std::string> ignored_variables;
+  for (uint32_t i = 1; i < args.size(); ++i) {
+    ignored_variables.emplace(args[i].rewrite.sql());
   }
-  std::string res = "'" + args[0].sql() + "'";
+
+  SqliteTokenizer t(args[0].rewrite);
+  for (auto tok = t.NextNonWhitespace(); !tok.IsTerminal();
+       tok = t.NextNonWhitespace()) {
+    if (tok.token_type == SqliteTokenType::TK_VARIABLE &&
+        !ignored_variables.count(std::string(tok.str.substr(1)))) {
+      return {std::nullopt};
+    }
+  }
+  std::string res = "'" + args[0].rewrite.sql() + "'";
   return {SqlSource::FromTraceProcessorImplementation(std::move(res))};
 }
 
@@ -164,7 +174,8 @@ base::StatusOr<SqlSource> PerfettoSqlPreprocessor::RewriteInternal(
       }
       auto binding_it = arg_bindings.find(std::string(tok.str.substr(1)));
       if (binding_it == arg_bindings.end()) {
-        return ErrorAtToken(tokenizer, tok, "Variable not found");
+        continue;
+        // return ErrorAtToken(tokenizer, tok, "Variable not found");
       }
       tokenizer.RewriteToken(rewriter, tok, binding_it->second);
       continue;
@@ -185,10 +196,11 @@ base::StatusOr<SqlSource> PerfettoSqlPreprocessor::RewriteInternal(
     }
 
     // Go to the opening parenthesis of the macro invocation.
-    tok = tokenizer.NextNonWhitespace();
+    auto paren = tokenizer.NextNonWhitespace();
+    tok = paren;
 
     std::string macro_name(name_token.str);
-    ASSIGN_OR_RETURN(std::vector<SqlSource> token_list,
+    ASSIGN_OR_RETURN(std::vector<TokenListElem> token_list,
                      ParseTokenList(tokenizer, tok, arg_bindings));
     if (macro_name == "__intrinsic_stringify") {
       ASSIGN_OR_RETURN(std::optional<SqlSource> res,
@@ -196,6 +208,17 @@ base::StatusOr<SqlSource> PerfettoSqlPreprocessor::RewriteInternal(
       if (res) {
         tokenizer.Rewrite(rewriter, prev, tok, *std::move(res),
                           SqliteTokenizer::EndToken::kInclusive);
+      } else {
+        std::vector<std::string> pieces;
+        pieces.reserve(token_list.size());
+        for (const auto& list : token_list) {
+          pieces.push_back(list.rewrite.sql());
+        }
+        tokenizer.Rewrite(
+            rewriter, prev, tok,
+            SqlSource::FromTraceProcessorImplementation(
+                "__intrinsic_stringify!(" + base::Join(pieces, ", ") + ")"),
+            SqliteTokenizer::EndToken::kInclusive);
       }
       continue;
     }
@@ -228,22 +251,25 @@ base::StatusOr<SqlSource> PerfettoSqlPreprocessor::RewriteInternal(
   return std::move(rewriter).Build();
 }
 
-base::StatusOr<std::vector<SqlSource>> PerfettoSqlPreprocessor::ParseTokenList(
+base::StatusOr<std::vector<PerfettoSqlPreprocessor::TokenListElem>>
+PerfettoSqlPreprocessor::ParseTokenList(
     SqliteTokenizer& tokenizer,
     SqliteTokenizer::Token& tok,
     const std::unordered_map<std::string, SqlSource>& bindings) {
   if (tok.token_type != SqliteTokenType::TK_LP) {
     return ErrorAtToken(tokenizer, tok, "( expected to open token list");
   }
-  std::vector<SqlSource> tokens;
+  std::vector<TokenListElem> tokens;
   bool has_more = true;
   while (has_more) {
     ASSIGN_OR_RETURN(InvocationArg invocation_arg,
                      ParseMacroInvocationArg(tokenizer, tok, !tokens.empty()));
-    if (invocation_arg.arg) {
-      ASSIGN_OR_RETURN(SqlSource res,
-                       RewriteInternal(invocation_arg.arg.value(), bindings));
-      tokens.emplace_back(std::move(res));
+    if (invocation_arg.bounds) {
+      SqlSource arg = tokenizer.Substr(invocation_arg.bounds->first,
+                                       invocation_arg.bounds->second);
+      ASSIGN_OR_RETURN(SqlSource res, RewriteInternal(arg, bindings));
+      tokens.emplace_back(
+          TokenListElem{*invocation_arg.bounds, std::move(res)});
     }
     has_more = invocation_arg.has_more;
   }
@@ -254,7 +280,7 @@ base::StatusOr<SqlSource> PerfettoSqlPreprocessor::ExecuteMacroInvocation(
     const SqliteTokenizer& tokenizer,
     const SqliteTokenizer::Token& name_token,
     const std::string& macro_name,
-    std::vector<SqlSource> token_list) {
+    std::vector<TokenListElem> token_list) {
   Macro* macro = macros_->Find(macro_name);
   if (!macro) {
     // TODO(b/290185551): add a link to macro documentation.
@@ -273,7 +299,8 @@ base::StatusOr<SqlSource> PerfettoSqlPreprocessor::ExecuteMacroInvocation(
   }
   std::unordered_map<std::string, SqlSource> inner_bindings;
   for (auto& t : token_list) {
-    inner_bindings.emplace(macro->args[inner_bindings.size()], std::move(t));
+    inner_bindings.emplace(macro->args[inner_bindings.size()],
+                           std::move(t).rewrite);
   }
   PERFETTO_CHECK(inner_bindings.size() == macro->args.size());
 
@@ -287,29 +314,29 @@ base::StatusOr<std::optional<SqlSource>>
 PerfettoSqlPreprocessor::ExecuteTokenZipJoin(
     const SqliteTokenizer& tokenizer,
     const SqliteTokenizer::Token& name_token,
-    std::vector<SqlSource> token_list) {
+    std::vector<TokenListElem> token_list) {
   if (token_list.size() != 4) {
     return ErrorAtToken(tokenizer, name_token,
                         "token_zip_join: must have exactly four args");
   }
 
-  SqliteTokenizer first_tokenizer(std::move(token_list[0]));
+  SqliteTokenizer first_tokenizer(std::move(token_list[0].rewrite));
   SqliteTokenizer::Token inner_tok = first_tokenizer.NextNonWhitespace();
   if (inner_tok.token_type == SqliteTokenType::TK_VARIABLE) {
     return {std::nullopt};
   }
-  ASSIGN_OR_RETURN(std::vector<SqlSource> first_sources,
+  ASSIGN_OR_RETURN(std::vector<TokenListElem> first_sources,
                    ParseTokenList(first_tokenizer, inner_tok, {}));
 
-  SqliteTokenizer second_tokenizer(std::move(token_list[1]));
+  SqliteTokenizer second_tokenizer(std::move(token_list[1].rewrite));
   inner_tok = second_tokenizer.NextNonWhitespace();
   if (inner_tok.token_type == SqliteTokenType::TK_VARIABLE) {
     return {std::nullopt};
   }
-  ASSIGN_OR_RETURN(std::vector<SqlSource> second_sources,
+  ASSIGN_OR_RETURN(std::vector<TokenListElem> second_sources,
                    ParseTokenList(second_tokenizer, inner_tok, {}));
 
-  SqliteTokenizer name_tokenizer(token_list[2]);
+  SqliteTokenizer name_tokenizer(token_list[2].rewrite);
   inner_tok = name_tokenizer.NextNonWhitespace();
   if (inner_tok.token_type == SqliteTokenType::TK_VARIABLE) {
     return {std::nullopt};
@@ -318,14 +345,14 @@ PerfettoSqlPreprocessor::ExecuteTokenZipJoin(
   size_t zip_count = std::min(first_sources.size(), second_sources.size());
   std::vector<std::string> res;
   for (uint32_t i = 0; i < zip_count; ++i) {
-    ASSIGN_OR_RETURN(
-        SqlSource invocation_res,
-        ExecuteMacroInvocation(tokenizer, name_token, token_list[2].sql(),
-                               {first_sources[i], second_sources[i]}));
+    ASSIGN_OR_RETURN(SqlSource invocation_res,
+                     ExecuteMacroInvocation(
+                         tokenizer, name_token, token_list[2].rewrite.sql(),
+                         {first_sources[i], second_sources[i]}));
     res.push_back(invocation_res.sql());
   }
   return {SqlSource::FromTraceProcessorImplementation(
-      base::Join(res, " " + token_list[3].sql() + " "))};
+      base::Join(res, " " + token_list[3].rewrite.sql() + " "))};
 }
 
 }  // namespace perfetto::trace_processor
