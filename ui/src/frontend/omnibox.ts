@@ -55,7 +55,7 @@ class OmniboxOptionRow implements m.ClassComponent<OmniboxOptionRowAttrs> {
         ...htmlAttrs,
       },
       m('span.pf-title', this.renderTitle(displayName)),
-      label && m('span.pf-tag', label),
+      exists(label) && m('span.pf-tag', label),
       rightContent,
     );
   }
