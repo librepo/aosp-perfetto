@@ -21,9 +21,11 @@ import {findRef} from '../base/dom_utils';
 export interface TagInputAttrs extends HTMLAttrs {
   value?: string;
   onChange?: (text: string) => void;
-  tags: string[];
+  tags: ReadonlyArray<string>;
   onTagAdd: (text: string) => void;
   onTagRemove: (index: number) => void;
+  onFocus?: () => void;
+  onBlur?: () => void;
   placeholder?: string;
 }
 
@@ -87,6 +89,8 @@ export class TagInput implements m.ClassComponent<TagInputAttrs> {
       tags,
       onTagAdd,
       onTagRemove,
+      onFocus,
+      onBlur,
       placeholder,
       ...htmlAttrs
     } = attrs;
@@ -131,6 +135,12 @@ export class TagInput implements m.ClassComponent<TagInputAttrs> {
         oninput: (ev: InputEvent) => {
           const el = ev.target as HTMLInputElement;
           onChange?.(el.value);
+        },
+        onfocus: () => {
+          onFocus?.();
+        },
+        onblur: () => {
+          onBlur?.();
         },
       }),
     );
