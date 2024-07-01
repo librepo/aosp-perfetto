@@ -16,6 +16,52 @@
       "message": "Anna should take the lead on this.",
       "revId": "8ed66d2cd59ca0898a39bc3a33977ae46f020f14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ce9762_c04d1cb9",
+        "filename": "src/trace_processor/importers/common/clock_tracker.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-01T12:12:07Z",
+      "side": 1,
+      "message": "please separate this from this function - as this handling is specific to multimachine situation, it would be cleanest if handling it would also be separate. Also it would make it easier for us to create a different class to handle multimachine cases in a different layer to clock_tracker which would only have to handle single machine while treating snapshots as source of truth (without offsets).",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 5
+      },
+      "revId": "8ed66d2cd59ca0898a39bc3a33977ae46f020f14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dfcf2da_d32af7da",
+        "filename": "src/trace_processor/importers/common/clock_tracker.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-01T12:12:07Z",
+      "side": 1,
+      "message": "RETURN_IF_ERROR macro would do this for you",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 29
+      },
+      "revId": "8ed66d2cd59ca0898a39bc3a33977ae46f020f14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
