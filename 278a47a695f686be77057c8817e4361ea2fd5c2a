@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a11d729_936e91b1",
+        "filename": "MODULE.bazel",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2024-07-01T14:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7cda8bf_4dfdc627",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "278a47a695f686be77057c8817e4361ea2fd5c2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46237876_c4daf57b",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-07-01T10:35:21Z",
       "side": 1,
       "message": "It seems like when building the tokenizer/assert, this is not actually taking affect. See CI failure.",
+      "range": {
+        "startLine": 23,
+        "startChar": 13,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "278a47a695f686be77057c8817e4361ea2fd5c2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c6f9ace_f0cd6b76",
+        "filename": "bazel/pigweed.BUILD",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2024-07-01T14:11:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "46237876_c4daf57b",
       "range": {
         "startLine": 23,
         "startChar": 13,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45039f4e_1f5eb7d9",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 1646,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2024-07-01T14:11:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4a0e9b61_873353af",
+      "range": {
+        "startLine": 1602,
+        "startChar": 13,
+        "endLine": 1646,
+        "endChar": 89
+      },
+      "revId": "278a47a695f686be77057c8817e4361ea2fd5c2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16093b5c_7abf5812",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-07-01T10:35:21Z",
       "side": 1,
       "message": "Given this is Pixel specific and there is no actual pigweed code in this folder anymore, can we move this to importers/proto (beside the module)?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 0
+      },
+      "revId": "278a47a695f686be77057c8817e4361ea2fd5c2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b347278_017c816d",
+        "filename": "src/trace_processor/importers/pigweed/pixel_modem_parser.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2024-07-01T14:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16093b5c_7abf5812",
       "range": {
         "startLine": 32,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d82eba8f_e8fd64c2",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 11
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2024-07-01T14:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "706218ee_8cf3d474",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 34
+      },
+      "revId": "278a47a695f686be77057c8817e4361ea2fd5c2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "311177f5_e078f8bb",
@@ -146,6 +266,30 @@
       "writtenOn": "2024-07-01T10:35:21Z",
       "side": 1,
       "message": "nit: remove",
+      "range": {
+        "startLine": 415,
+        "startChar": 25,
+        "endLine": 417,
+        "endChar": 23
+      },
+      "revId": "278a47a695f686be77057c8817e4361ea2fd5c2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb0272ef_28de90c6",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 11
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2024-07-01T14:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "311177f5_e078f8bb",
       "range": {
         "startLine": 415,
         "startChar": 25,
