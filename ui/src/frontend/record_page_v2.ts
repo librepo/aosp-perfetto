@@ -167,7 +167,7 @@ export function targetSelection(): m.Vnode | undefined {
 // page header.
 function RecordingStatusLabel() {
   const recordingStatus = globals.state.recordingStatus;
-  if (!recordingStatus) return undefined;
+  if (recordingStatus === undefined) return undefined;
   return m('label', recordingStatus);
 }
 
@@ -602,7 +602,7 @@ function getRecordContainer(subpage?: string): m.Vnode<any, any> {
 
   const pages: m.Children = [];
   // we need to remove the `/` character from the route
-  let routePage = subpage ? subpage.substr(1) : '';
+  let routePage = (subpage ?? '').substring(1);
   if (!RECORDING_SECTIONS.includes(routePage)) {
     routePage = 'buffers';
   }
