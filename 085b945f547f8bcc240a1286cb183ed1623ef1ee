@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64bed6a5_0b1fa57e",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-07-01T15:24:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08296e35_09bad235",
+      "range": {
+        "startLine": 205,
+        "startChar": 32,
+        "endLine": 205,
+        "endChar": 61
+      },
+      "revId": "085b945f547f8bcc240a1286cb183ed1623ef1ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6734879e_771dac2b",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-07-01T14:18:25Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 213,
+        "startChar": 32,
+        "endLine": 213,
+        "endChar": 61
+      },
+      "revId": "085b945f547f8bcc240a1286cb183ed1623ef1ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd6fc518_4eceaa2f",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-07-01T15:24:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6734879e_771dac2b",
       "range": {
         "startLine": 213,
         "startChar": 32,
