@@ -21,6 +21,7 @@
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 #include <vector>
 
 #include "perfetto/base/status.h"
@@ -42,6 +43,10 @@ class PerfettoSqlPreprocessor {
     std::string name;
     std::vector<std::string> args;
     SqlSource sql;
+  };
+  struct TokenListElem {
+    std::pair<SqliteTokenizer::Token, SqliteTokenizer::Token> bounds;
+    SqlSource rewrite;
   };
 
   // Creates a preprocessor acting on the given SqlSource.
@@ -72,7 +77,7 @@ class PerfettoSqlPreprocessor {
       const SqlSource&,
       const std::unordered_map<std::string, SqlSource>& arg_bindings);
 
-  base::StatusOr<std::vector<SqlSource>> ParseTokenList(
+  base::StatusOr<std::vector<TokenListElem>> ParseTokenList(
       SqliteTokenizer& tokenizer,
       SqliteTokenizer::Token& token,
       const std::unordered_map<std::string, SqlSource>& arg_bindings);
@@ -81,12 +86,12 @@ class PerfettoSqlPreprocessor {
       const SqliteTokenizer& tokenizer,
       const SqliteTokenizer::Token& name_token,
       const std::string& macro_name,
-      std::vector<SqlSource> token_list);
+      std::vector<TokenListElem> token_list);
 
   base::StatusOr<std::optional<SqlSource>> ExecuteTokenZipJoin(
       const SqliteTokenizer& tokenizer,
       const SqliteTokenizer::Token& name_token,
-      std::vector<SqlSource> token_list);
+      std::vector<TokenListElem> token_list);
 
   SqliteTokenizer global_tokenizer_;
   const base::FlatHashMap<std::string, Macro>* macros_ = nullptr;
