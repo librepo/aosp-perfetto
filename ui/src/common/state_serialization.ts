@@ -182,7 +182,7 @@ export function deserializeAppStatePhase1(appState: SerializedAppState): void {
  */
 export function deserializeAppStatePhase2(appState: SerializedAppState): void {
   if (appState.viewport !== undefined) {
-    globals.timeline.updateVisibleTime(
+    globals.timeline.updateVisibleTimeHP(
       new HighPrecisionTimeSpan(appState.viewport.start, appState.viewport.end),
     );
   }
