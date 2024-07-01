@@ -70,6 +70,30 @@
       },
       "revId": "07d45d348bb550c69bb53b5b1a7ad3e0bdfb104b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82a6df9d_5ed0da7a",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-01T13:44:05Z",
+      "side": 0,
+      "message": "I would be fine with a function like that but IMO it\u0027s best not too over-specificise on this widget. maybe it\u0027s best to have a default onAdd/onRemove which calls onChange isntead?",
+      "parentUuid": "3a1d754a_d715d3e1",
+      "range": {
+        "startLine": 602,
+        "startChar": 29,
+        "endLine": 614,
+        "endChar": 10
+      },
+      "revId": "07d45d348bb550c69bb53b5b1a7ad3e0bdfb104b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
