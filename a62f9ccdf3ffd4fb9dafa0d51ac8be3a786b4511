@@ -39,6 +39,30 @@
       },
       "revId": "a62f9ccdf3ffd4fb9dafa0d51ac8be3a786b4511",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f9ba19b_67645ea9",
+        "filename": "ui/src/widgets/flamegraph.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-01T21:50:13Z",
+      "side": 1,
+      "message": "Feel free to write something on top of this for what you suggest (or i might get to it myself when I migrate the next details panel).\n\nI didn\u0027t do this here for two reasons:\n1) widgets cannot depend on TP\n2) Over-specialising UI code is how we made the UI difficult to work with in the first place. I\u0027m not going to repeat that mistake.\n\nWe should very clearly have both low-level primitives which make the foundation strong while also having higher level primitives to make life easier. Short-circuiting leads to people over-indexing on what the current state of affairs and not \"dream bigger\".",
+      "parentUuid": "5b68b9a3_e62673c1",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 66
+      },
+      "revId": "a62f9ccdf3ffd4fb9dafa0d51ac8be3a786b4511",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
