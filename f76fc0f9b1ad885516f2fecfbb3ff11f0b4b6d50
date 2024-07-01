@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e7cbe59_ce67c6c1",
+        "filename": "src/bigtrace/compose.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-01T11:59:56Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we have multiple copies of the worker to test the multi-worker setup?",
+      "range": {
+        "startLine": 15,
+        "startChar": 9,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "f76fc0f9b1ad885516f2fecfbb3ff11f0b4b6d50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35e77c34_2c1b2bf3",
+        "filename": "src/bigtrace/compose.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-01T11:59:56Z",
+      "side": 1,
+      "message": "Why are we exposing these ports? The whole point of docker is that we have an isolated network and make the worker/orchestrator talk to each other on this network.",
+      "range": {
+        "startLine": 27,
+        "startChar": 28,
+        "endLine": 29,
+        "endChar": 19
+      },
+      "revId": "f76fc0f9b1ad885516f2fecfbb3ff11f0b4b6d50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aeaf8a9_5240d535",
+        "filename": "src/bigtrace/orchestrator/Dockerfile",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-01T11:59:56Z",
+      "side": 1,
+      "message": "This should be done at the start.",
+      "range": {
+        "startLine": 22,
+        "startChar": 19,
+        "endLine": 22,
+        "endChar": 34
+      },
+      "revId": "f76fc0f9b1ad885516f2fecfbb3ff11f0b4b6d50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d578ba1_ed99630d",
+        "filename": "src/bigtrace/orchestrator/orchestrator_main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-01T11:59:56Z",
+      "side": 1,
+      "message": "Please create a vector of string instead and use base::Join.",
+      "range": {
+        "startLine": 160,
+        "startChar": 65,
+        "endLine": 170,
+        "endChar": 10
+      },
+      "revId": "f76fc0f9b1ad885516f2fecfbb3ff11f0b4b6d50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f17860ae_6270305e",
+        "filename": "src/bigtrace/worker/Dockerfile",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-01T11:59:56Z",
+      "side": 1,
+      "message": "This should just be done at the start.",
+      "range": {
+        "startLine": 22,
+        "startChar": 19,
+        "endLine": 22,
+        "endChar": 34
+      },
+      "revId": "f76fc0f9b1ad885516f2fecfbb3ff11f0b4b6d50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
