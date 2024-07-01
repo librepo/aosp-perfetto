@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd2dd431_01376795",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-01T14:01:52Z",
+      "side": 1,
+      "message": "Okay let\u0027s do this for now, the othe seems too convoluted.\nTHanks for checking and writing both",
+      "revId": "8c4ab60854172eeba83d090b437a926f827f7bb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5924192_a67d8dd0",
@@ -119,6 +136,57 @@
         "endLine": 33,
         "endChar": 25
       },
+      "revId": "8c4ab60854172eeba83d090b437a926f827f7bb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb66e3ce_841e26bd",
+        "filename": "ui/src/base/shared_disposable.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-01T14:01:52Z",
+      "side": 1,
+      "message": "nit: inho either add the types here as well, or make this \"private readonly\" in the constructor and leave it only there, where the type is visible.\n\nThis imho makes it harder to read because the type is only there in the ctor",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d8599197_5c88edf4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/base/shared_disposable.ts",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/base/shared_disposable.ts",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "  // A shared core which is referenced by al instances of this class used to\n  // store the reference count\n  private readonly sharedCore;\n\n"
+            }
+          ]
+        }
+      ],
       "revId": "8c4ab60854172eeba83d090b437a926f827f7bb7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
