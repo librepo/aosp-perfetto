@@ -21,9 +21,9 @@
 namespace perfetto {
 namespace bigtrace {
 OrchestratorImpl::OrchestratorImpl(
-    std::unique_ptr<protos::BigtraceWorker::Stub> stub)
-    : stub_(std::move(stub)),
-      pool_(base::ThreadPool(std::thread::hardware_concurrency())) {}
+    std::unique_ptr<protos::BigtraceWorker::Stub> stub,
+    uint32_t pool_size)
+    : stub_(std::move(stub)), pool_(base::ThreadPool(pool_size)) {}
 
 grpc::Status OrchestratorImpl::Query(
     grpc::ServerContext*,
