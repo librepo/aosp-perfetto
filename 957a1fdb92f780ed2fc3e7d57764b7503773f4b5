@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74b13236_402b2ff3",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_preprocessor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-01T13:03:01Z",
+      "side": 1,
+      "message": "Change the error message.",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 79
+      },
+      "revId": "957a1fdb92f780ed2fc3e7d57764b7503773f4b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7010493_81dd7cea",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_preprocessor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-01T13:03:01Z",
+      "side": 1,
+      "message": "I\u0027m sorry but I don\u0027t really understand the name of this struct. `TokenListElem` sounds like a `Token`. Can you please think of a better name? Or at least add a comment?",
+      "range": {
+        "startLine": 47,
+        "startChar": 9,
+        "endLine": 47,
+        "endChar": 22
+      },
+      "revId": "957a1fdb92f780ed2fc3e7d57764b7503773f4b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
