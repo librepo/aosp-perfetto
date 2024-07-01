@@ -15,9 +15,12 @@
 
 include $(shell python3 ../config.py makefile)
 
+.EXPORT_ALL_VARIABLES:
+GOOGLE_CLOUD_PROJECT=${PROJECT}
+
 test: lib/.stamp config.py common_utils.py
-	GOOGLE_APPLICATION_CREDENTIALS=../test-credentials.json \
-		python3 `which dev_appserver.py` app.yaml --dev_appserver_log_level ${LOGLEVEL}
+	# gcloud auth application-default login --impersonate-service-account test-dev-credentials@perfetto-ci.iam.gserviceaccount.com
+	python3 `which dev_appserver.py` app.yaml --log_level ${LOGLEVEL}
 
 deploy: lib/.stamp config.py common_utils.py
 	gcloud app deploy -q app.yaml queue.yaml cron.yaml \
@@ -31,8 +34,9 @@ stop:
 		--project ${PROJECT} -v ${GAE_VERSION} -s default -q
 
 lib/.stamp:
-	echo "If this fails run sudo apt install python-pip"
-	python2.7 -m pip install -t lib/ rsa==4.0 oauth2client==4.1.3 httplib2==0.20.4
+	mkdir -p lib
+	# echo "If this fails run sudo apt install python-pip"
+	# python3 -m pip install -t lib/ -r requirements.txt
 	touch $@
 
 config.py: ../config.py

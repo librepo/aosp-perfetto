@@ -1,0 +1,7 @@
+google-auth
+google-cloud
+google-cloud-logging
+Flask>=2.2.2
+oauth2client
+requests
+gunicorn
