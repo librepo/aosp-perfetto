@@ -40,13 +40,14 @@ export interface Config {
 }
 
 export class FtraceRawTrack implements Track {
-  private fetcher = new TimelineFetcher(this.onBoundsChange.bind(this));
+  private fetcher;
   private engine: Engine;
   private cpu: number;
   private store: Store<FtraceFilter>;
   private readonly monitor: Monitor;
 
   constructor(engine: Engine, cpu: number, store: Store<FtraceFilter>) {
+    this.fetcher = new TimelineFetcher(this.onBoundsChange.bind(this));
     this.engine = engine;
     this.cpu = cpu;
     this.store = store;

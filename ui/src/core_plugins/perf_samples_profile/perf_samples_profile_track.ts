@@ -36,14 +36,17 @@ const MARGIN_TOP = 4.5;
 const RECT_HEIGHT = 30.5;
 
 export class PerfSamplesProfileTrack implements Track {
-  private centerY = this.getHeight() / 2;
-  private markerWidth = (this.getHeight() - MARGIN_TOP) / 2;
+  private centerY;
+  private markerWidth;
   private hoveredTs: time | undefined = undefined;
-  private fetcher = new TimelineFetcher(this.onBoundsChange.bind(this));
+  private fetcher;
   private upid: number;
   private engine: Engine;
 
   constructor(engine: Engine, upid: number) {
+    this.centerY = this.getHeight() / 2;
+    this.markerWidth = (this.getHeight() - MARGIN_TOP) / 2;
+    this.fetcher = new TimelineFetcher(this.onBoundsChange.bind(this));
     this.upid = upid;
     this.engine = engine;
   }

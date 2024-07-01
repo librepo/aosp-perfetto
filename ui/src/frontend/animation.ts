@@ -17,9 +17,11 @@ import {raf} from '../core/raf_scheduler';
 export class Animation {
   private startMs = 0;
   private endMs = 0;
-  private boundOnAnimationFrame = this.onAnimationFrame.bind(this);
+  private boundOnAnimationFrame;
 
-  constructor(private onAnimationStep: (timeSinceStartMs: number) => void) {}
+  constructor(private onAnimationStep: (timeSinceStartMs: number) => void) {
+    this.boundOnAnimationFrame = this.onAnimationFrame.bind(this);
+  }
 
   start(durationMs: number) {
     const nowMs = performance.now();

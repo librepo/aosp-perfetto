@@ -50,9 +50,11 @@ interface LevelCfg {
 }
 
 export class AndroidLogTrack implements Track {
-  private fetcher = new TimelineFetcher<Data>(this.onBoundsChange.bind(this));
+  private fetcher;
 
-  constructor(private engine: Engine) {}
+  constructor(private engine: Engine) {
+    this.fetcher = new TimelineFetcher<Data>(this.onBoundsChange.bind(this));
+  }
 
   async onUpdate(): Promise<void> {
     await this.fetcher.requestDataForCurrentTime();

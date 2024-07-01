@@ -55,13 +55,14 @@ export interface Config {
 export class ProcessSchedulingTrack implements Track {
   private mousePos?: {x: number; y: number};
   private utidHoveredInThisTrack = -1;
-  private fetcher = new TimelineFetcher(this.onBoundsChange.bind(this));
+  private fetcher;
   private cpuCount: number;
   private engine: Engine;
   private trackUuid = uuidv4Sql();
   private config: Config;
 
   constructor(engine: Engine, config: Config, cpuCount: number) {
+    this.fetcher = new TimelineFetcher(this.onBoundsChange.bind(this));
     this.engine = engine;
     this.config = config;
     this.cpuCount = cpuCount;

@@ -46,12 +46,13 @@ const TRACK_HEIGHT = MARGIN_TOP * 2 + RECT_HEIGHT;
 const SUMMARY_HEIGHT = TRACK_HEIGHT - MARGIN_TOP;
 
 export class ProcessSummaryTrack implements Track {
-  private fetcher = new TimelineFetcher<Data>(this.onBoundsChange.bind(this));
+  private fetcher;
   private engine: Engine;
   private uuid = uuidv4();
   private config: Config;
 
   constructor(engine: Engine, config: Config) {
+    this.fetcher = new TimelineFetcher<Data>(this.onBoundsChange.bind(this));
     this.engine = engine;
     this.config = config;
   }

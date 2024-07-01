@@ -697,7 +697,7 @@ class RowIteratorImpl implements RowIteratorBase {
   private numColumns = 0;
   private cellTypesEnd = -1; // -1 so the 1st next() hits tryMoveToNextBatch().
   private float64Cells = new Float64Array();
-  private varIntReader = protobuf.Reader.create(this.batchBytes);
+  private varIntReader;
   private blobCells: Uint8Array[] = [];
   private stringCells: string[] = [];
 
@@ -711,6 +711,7 @@ class RowIteratorImpl implements RowIteratorBase {
 
   constructor(querySpec: Row, rowData: Row, res: QueryResultImpl) {
     Object.assign(this, querySpec);
+    this.varIntReader = protobuf.Reader.create(this.batchBytes);
     this.rowData = rowData;
     this.rowSpec = {...querySpec}; // ... -> Copy all the key/value pairs.
     this.resultObj = res;

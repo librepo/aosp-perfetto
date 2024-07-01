@@ -93,10 +93,10 @@ function keyToZoom(e: KeyboardEvent): Zoom {
  */
 export class PanAndZoomHandler implements Disposable {
   private mousePositionX: number | null = null;
-  private boundOnMouseMove = this.onMouseMove.bind(this);
-  private boundOnWheel = this.onWheel.bind(this);
-  private boundOnKeyDown = this.onKeyDown.bind(this);
-  private boundOnKeyUp = this.onKeyUp.bind(this);
+  private boundOnMouseMove;
+  private boundOnWheel;
+  private boundOnKeyDown;
+  private boundOnKeyUp;
   private shiftDown = false;
   private panning: Pan = Pan.None;
   private panOffsetPx = 0;
@@ -104,8 +104,8 @@ export class PanAndZoomHandler implements Disposable {
   private zooming: Zoom = Zoom.None;
   private zoomRatio = 0;
   private targetZoomRatio = 0;
-  private panAnimation = new Animation(this.onPanAnimationStep.bind(this));
-  private zoomAnimation = new Animation(this.onZoomAnimationStep.bind(this));
+  private panAnimation;
+  private zoomAnimation;
 
   private element: HTMLElement;
   private onPanned: (movedPx: number) => void;
@@ -144,6 +144,12 @@ export class PanAndZoomHandler implements Disposable {
     ) => void;
     endSelection: (edit: boolean) => void;
   }) {
+    this.boundOnMouseMove = this.onMouseMove.bind(this);
+    this.boundOnWheel = this.onWheel.bind(this);
+    this.boundOnKeyDown = this.onKeyDown.bind(this);
+    this.boundOnKeyUp = this.onKeyUp.bind(this);
+    this.panAnimation = new Animation(this.onPanAnimationStep.bind(this));
+    this.zoomAnimation = new Animation(this.onZoomAnimationStep.bind(this));
     this.element = element;
     this.onPanned = onPanned;
     this.onZoomed = onZoomed;

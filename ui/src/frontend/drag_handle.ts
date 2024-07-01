@@ -96,14 +96,19 @@ function getFullScreenHeight() {
 export class DragHandle implements m.ClassComponent<DragHandleAttrs> {
   private dragStartHeight = 0;
   private height = 0;
-  private previousHeight = this.height;
+  private previousHeight;
   private resize: (height: number) => void = () => {};
-  private isClosed = this.height <= 0;
+  private isClosed;
   private isFullscreen = false;
   // We can't get real fullscreen height until the pan_and_zoom_handler
   // exists.
   private fullscreenHeight = 0;
   private trash = new DisposableStack();
+
+  constructor() {
+    this.previousHeight = this.height;
+    this.isClosed = this.height <= 0;
+  }
 
   oncreate({dom, attrs}: m.CVnodeDOM<DragHandleAttrs>) {
     this.resize = attrs.resize;

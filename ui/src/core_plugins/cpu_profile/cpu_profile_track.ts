@@ -36,14 +36,17 @@ interface Data extends TrackData {
 }
 
 export class CpuProfileTrack implements Track {
-  private centerY = this.getHeight() / 2 + BAR_HEIGHT;
-  private markerWidth = (this.getHeight() - MARGIN_TOP - BAR_HEIGHT) / 2;
+  private centerY;
+  private markerWidth;
   private hoveredTs: time | undefined = undefined;
-  private fetcher = new TimelineFetcher<Data>(this.onBoundsChange.bind(this));
+  private fetcher;
   private engine: Engine;
   private utid: number;
 
   constructor(engine: Engine, utid: number) {
+    this.centerY = this.getHeight() / 2 + BAR_HEIGHT;
+    this.markerWidth = (this.getHeight() - MARGIN_TOP - BAR_HEIGHT) / 2;
+    this.fetcher = new TimelineFetcher<Data>(this.onBoundsChange.bind(this));
     this.engine = engine;
     this.utid = utid;
   }

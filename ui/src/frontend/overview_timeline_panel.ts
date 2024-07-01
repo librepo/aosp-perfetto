@@ -48,7 +48,11 @@ export class OverviewTimelinePanel implements Panel {
   private timeScale?: TimeScale;
   private traceTime?: Span<time, duration>;
   private dragStrategy?: DragStrategy;
-  private readonly boundOnMouseMove = this.onMouseMove.bind(this);
+  private readonly boundOnMouseMove;
+
+  constructor() {
+    this.boundOnMouseMove = this.onMouseMove.bind(this);
+  }
 
   // Must explicitly type now; arguments types are no longer auto-inferred.
   // https://github.com/Microsoft/TypeScript/issues/1373

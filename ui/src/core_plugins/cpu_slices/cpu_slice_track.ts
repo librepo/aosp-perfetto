@@ -55,7 +55,7 @@ const CPU_SLICE_FLAGS_REALTIME = 2;
 export class CpuSliceTrack implements Track {
   private mousePos?: {x: number; y: number};
   private utidHoveredInThisTrack = -1;
-  private fetcher = new TimelineFetcher<Data>(this.onBoundsChange.bind(this));
+  private fetcher;
 
   private lastRowId = -1;
   private engine: Engine;
@@ -64,6 +64,7 @@ export class CpuSliceTrack implements Track {
   private trackUuid = uuidv4Sql();
 
   constructor(engine: Engine, trackKey: string, cpu: number) {
+    this.fetcher = new TimelineFetcher<Data>(this.onBoundsChange.bind(this));
     this.engine = engine;
     this.trackKey = trackKey;
     this.cpu = cpu;

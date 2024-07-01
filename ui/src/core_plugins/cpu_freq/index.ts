@@ -60,13 +60,14 @@ class CpuFreqTrack implements Track {
   private hoveredTs: time | undefined = undefined;
   private hoveredTsEnd: time | undefined = undefined;
   private hoveredIdle: number | undefined = undefined;
-  private fetcher = new TimelineFetcher<Data>(this.onBoundsChange.bind(this));
+  private fetcher;
 
   private engine: Engine;
   private config: Config;
   private trackUuid = uuidv4Sql();
 
   constructor(config: Config, engine: Engine) {
+    this.fetcher = new TimelineFetcher<Data>(this.onBoundsChange.bind(this));
     this.config = config;
     this.engine = engine;
   }

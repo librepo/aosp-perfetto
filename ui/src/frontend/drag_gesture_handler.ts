@@ -15,9 +15,9 @@
 import {Disposable} from '../base/disposable';
 
 export class DragGestureHandler implements Disposable {
-  private readonly boundOnMouseDown = this.onMouseDown.bind(this);
-  private readonly boundOnMouseMove = this.onMouseMove.bind(this);
-  private readonly boundOnMouseUp = this.onMouseUp.bind(this);
+  private readonly boundOnMouseDown;
+  private readonly boundOnMouseMove;
+  private readonly boundOnMouseUp;
   private clientRect?: DOMRect;
   private pendingMouseDownEvent?: MouseEvent;
   private _isDragging = false;
@@ -28,6 +28,9 @@ export class DragGestureHandler implements Disposable {
     private onDragStarted: (x: number, y: number) => void = () => {},
     private onDragFinished = () => {},
   ) {
+    this.boundOnMouseDown = this.onMouseDown.bind(this);
+    this.boundOnMouseMove = this.onMouseMove.bind(this);
+    this.boundOnMouseUp = this.onMouseUp.bind(this);
     element.addEventListener('mousedown', this.boundOnMouseDown);
   }
 

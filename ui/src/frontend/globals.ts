@@ -252,8 +252,8 @@ class Globals {
   private _hideSidebar?: boolean = undefined;
   private _cmdManager = new CommandManager();
   private _tabManager = new TabManager();
-  private _trackManager = new TrackManager(this._store);
-  private _selectionManager = new SelectionManager(this._store);
+  private _trackManager: TrackManager;
+  private _selectionManager: SelectionManager;
   private _hasFtrace: boolean = false;
 
   omnibox = new OmniboxManager();
@@ -298,6 +298,8 @@ class Globals {
   constructor() {
     const {start, end} = defaultTraceContext;
     this._timeline = new Timeline(this._store, new TimeSpan(start, end));
+    this._trackManager = new TrackManager(this._store);
+    this._selectionManager = new SelectionManager(this._store);
   }
 
   initialize(dispatch: Dispatch) {
