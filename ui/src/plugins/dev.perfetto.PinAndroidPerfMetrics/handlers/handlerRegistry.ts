@@ -14,6 +14,10 @@
 
 import {MetricHandler} from './metricUtils';
 import {pinCujScopedJankInstance} from './pinCujScoped';
+import {pinFullTraceJankInstance} from './pinFullTrace';
 
 // TODO: b/337774166 - Add handlers for the metric name categories here
-export const METRIC_HANDLERS: MetricHandler[] = [pinCujScopedJankInstance];
+export const METRIC_HANDLERS: MetricHandler[] = [
+  pinCujScopedJankInstance,
+  pinFullTraceJankInstance,
+];
