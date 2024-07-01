@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2616935_85ee59a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-01T14:18:25Z",
+      "side": 1,
+      "message": "Brilliant",
+      "revId": "085b945f547f8bcc240a1286cb183ed1623ef1ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08296e35_09bad235",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-01T14:18:25Z",
+      "side": 1,
+      "message": "given this is going to become an ABI should we have different types here for float/bools just in case in the future we want to do something different? For now we\u0027d still treat the same but in future if you want to change binary format it might make it easier to deal with them.",
+      "range": {
+        "startLine": 205,
+        "startChar": 32,
+        "endLine": 205,
+        "endChar": 61
+      },
+      "revId": "085b945f547f8bcc240a1286cb183ed1623ef1ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6734879e_771dac2b",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-01T14:18:25Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 213,
+        "startChar": 32,
+        "endLine": 213,
+        "endChar": 61
+      },
+      "revId": "085b945f547f8bcc240a1286cb183ed1623ef1ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
