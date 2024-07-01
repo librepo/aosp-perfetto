@@ -22,6 +22,30 @@
       },
       "revId": "de565ee8f3ba39df21c926f67cb4e646e7adffc9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ebd9641_bc07e43b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/class_tree.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-01T12:30:52Z",
+      "side": 1,
+      "message": "Commented here and the underying macros in helpers.sql.",
+      "parentUuid": "675401e6_7c22645f",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 58
+      },
+      "revId": "de565ee8f3ba39df21c926f67cb4e646e7adffc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
