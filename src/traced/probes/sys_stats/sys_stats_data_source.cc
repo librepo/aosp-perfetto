@@ -18,11 +18,11 @@
 
 #include <stdlib.h>
 #include <unistd.h>
-
 #include <algorithm>
 #include <array>
 #include <bitset>
 #include <limits>
+#include <regex>
 #include <utility>
 
 #include "perfetto/base/task_runner.h"
@@ -147,8 +147,8 @@ SysStatsDataSource::SysStatsDataSource(
     stat_enabled_fields_ |= 1ul << static_cast<uint32_t>(*counter);
   }
 
-  std::array<uint32_t, 9> periods_ms{};
-  std::array<uint32_t, 9> ticks{};
+  std::array<uint32_t, 10> periods_ms{};
+  std::array<uint32_t, 10> ticks{};
   static_assert(periods_ms.size() == ticks.size(), "must have same size");
 
   periods_ms[0] = ClampTo10Ms(cfg.meminfo_period_ms(), "meminfo_period_ms");
@@ -160,6 +160,7 @@ SysStatsDataSource::SysStatsDataSource(
   periods_ms[6] = ClampTo10Ms(cfg.diskstat_period_ms(), "diskstat_period_ms");
   periods_ms[7] = ClampTo10Ms(cfg.psi_period_ms(), "psi_period_ms");
   periods_ms[8] = ClampTo10Ms(cfg.thermal_period_ms(), "thermal_period_ms");
+  periods_ms[9] = ClampTo10Ms(cfg.cpuidle_period_ms(), "cpuidle_period_ms");
 
   tick_period_ms_ = 0;
   for (uint32_t ms : periods_ms) {
@@ -187,6 +188,7 @@ SysStatsDataSource::SysStatsDataSource(
   diskstat_ticks_ = ticks[6];
   psi_ticks_ = ticks[7];
   thermal_ticks_ = ticks[8];
+  cpuidle_ticks_ = ticks[9];
 }
 
 void SysStatsDataSource::Start() {
@@ -245,17 +247,20 @@ void SysStatsDataSource::ReadSysStats() {
   if (thermal_ticks_ && tick_ % thermal_ticks_ == 0)
     ReadThermalZones(sys_stats);
 
+  if (cpuidle_ticks_ && tick_ % cpuidle_ticks_ == 0)
+    ReadCpuIdleStates(sys_stats);
+
   sys_stats->set_collection_end_timestamp(
       static_cast<uint64_t>(base::GetBootTimeNs().count()));
 
   tick_++;
 }
 
-base::ScopedDir SysStatsDataSource::OpenDirWithErrorFlag(const char* dir_path,
+base::ScopedDir SysStatsDataSource::OpenDirWithErrorFlag(std::string dir_path,
                                                          bool error_flag) {
-  base::ScopedDir dir(opendir(dir_path));
+  base::ScopedDir dir(opendir(dir_path.c_str()));
   if (!dir) {
-    LogOpenFailureOnce(error_flag, dir_path);
+    LogOpenFailureOnce(error_flag, dir_path.c_str());
   }
   return dir;
 }
@@ -273,6 +278,7 @@ std::optional<uint64_t> SysStatsDataSource::ReadThermalZoneTemp(
     const std::string& thermal_zone) {
   base::StackString<256> thermal_zone_temp_path("/sys/class/thermal/%s/temp",
                                                 thermal_zone.c_str());
+
   base::ScopedFile fd = OpenReadOnly(thermal_zone_temp_path.c_str());
   if (!fd) {
     LogOpenFailureOnce(thermal_error_logged_, thermal_zone_temp_path.c_str());
@@ -302,7 +308,7 @@ std::optional<std::string> SysStatsDataSource::ReadThermalZoneType(
 }
 
 void SysStatsDataSource::ReadThermalZones(protos::pbzero::SysStats* sys_stats) {
-  const char* base_dir = "/sys/class/thermal/";
+  std::string base_dir = "/sys/class/thermal/";
   base::ScopedDir thermal_dir =
       OpenDirWithErrorFlag(base_dir, thermal_error_logged_);
   if (!thermal_dir) {
@@ -325,6 +331,81 @@ void SysStatsDataSource::ReadThermalZones(protos::pbzero::SysStats* sys_stats) {
     auto type = ReadThermalZoneType(name);
     if (type) {
       thermal_zone->set_type(*type);
+    }
+  }
+}
+
+std::optional<std::string> SysStatsDataSource::ReadCStateName(
+    const std::string& cpu,
+    const std::string& state) {
+  base::StackString<256> cstate_name_path(
+      "/sys/devices/system/cpu/%s/cpuidle/%s/name", cpu.c_str(), state.c_str());
+  base::ScopedFile fd = OpenReadOnly(cstate_name_path.c_str());
+  if (!fd) {
+    LogOpenFailureOnce(cpuidle_error_logged, cstate_name_path.c_str());
+    return std::nullopt;
+  }
+  size_t rsize = ReadFile(&fd, cstate_name_path.c_str());
+  if (!rsize)
+    return std::nullopt;
+  return base::StripSuffix(static_cast<char*>(read_buf_.Get()), "\n");
+}
+
+std::optional<uint64_t> SysStatsDataSource::ReadCStateTime(
+    const std::string& cpu,
+    const std::string& state) {
+  base::StackString<256> cstate_time_path(
+      "/sys/devices/system/cpu/%s/cpuidle/%s/time", cpu.c_str(), state.c_str());
+  base::ScopedFile fd = OpenReadOnly(cstate_time_path.c_str());
+  if (!fd) {
+    LogOpenFailureOnce(cpuidle_error_logged, cstate_time_path.c_str());
+    return std::nullopt;
+  }
+  size_t rsize = ReadFile(&fd, cstate_time_path.c_str());
+  if (!rsize)
+    return std::nullopt;
+
+  return static_cast<uint64_t>(
+      strtoll(static_cast<char*>(read_buf_.Get()), nullptr, 10));
+}
+
+void SysStatsDataSource::ReadCpuIdleStates(
+    protos::pbzero::SysStats* sys_stats) {
+  std::string cpu_dir_path = "/sys/devices/system/cpu/";
+  base::ScopedDir cpu_dir =
+      OpenDirWithErrorFlag(cpu_dir_path, cpuidle_error_logged);
+  if (!cpu_dir) {
+    return;
+  }
+  while (struct dirent* cpu_dir_ent = readdir(*cpu_dir)) {
+    const char* cpu_name = cpu_dir_ent->d_name;
+    if (!std::regex_match(cpu_name, std::regex("^cpu\\d+$"))) {
+      continue;
+    }
+    auto* cpuidle_stats = sys_stats->add_cpu_idle();
+    cpuidle_stats->set_cpu(cpu_name);
+    std::string cpuidle_path =
+        "/sys/devices/system/cpu/" + std::string(cpu_name) + "/cpuidle/";
+    base::ScopedDir cpu_state_dir =
+        OpenDirWithErrorFlag(cpuidle_path, cpuidle_error_logged);
+
+    if (!cpu_state_dir) {
+      return;
+    }
+    while (struct dirent* state_dir_ent = readdir(*cpu_state_dir)) {
+      const char* state_name = state_dir_ent->d_name;
+      if (!std::regex_match(state_name, std::regex("^state\\d+$"))) {
+        continue;
+      }
+      auto cstate = cpuidle_stats->add_cstate();
+      auto cstate_name = ReadCStateName(cpu_name, state_name);
+      if (cstate_name) {
+        cstate->set_state(*cstate_name);
+      }
+      auto time = ReadCStateTime(cpu_name, state_name);
+      if (time) {
+        cstate->set_time(*time);
+      }
     }
   }
 }

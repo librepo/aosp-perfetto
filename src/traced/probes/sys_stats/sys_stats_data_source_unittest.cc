@@ -210,6 +210,8 @@ full avg10=9.00 avg60=19.20 avg300=3.23 total=205933)";
 
 const uint64_t kMockThermalTemp = 25000;
 const char kMockThermalType[] = "TSR0";
+const uint64_t kMockCStateTime = 10000;
+const char kMockCStateName[] = "STATE0";
 
 class TestSysStatsDataSource : public SysStatsDataSource {
  public:
@@ -228,7 +230,7 @@ class TestSysStatsDataSource : public SysStatsDataSource {
 
   MOCK_METHOD(base::ScopedDir,
               OpenDirWithErrorFlag,
-              (const char* dir_path, bool error_flag),
+              (std::string dir_path, bool error_flag),
               (override));
   MOCK_METHOD(const char*,
               ReadDevfreqCurFreq,
@@ -241,6 +243,14 @@ class TestSysStatsDataSource : public SysStatsDataSource {
   MOCK_METHOD(std::optional<std::string>,
               ReadThermalZoneType,
               (const std::string& name),
+              (override));
+  MOCK_METHOD(std::optional<uint64_t>,
+              ReadCStateTime,
+              (const std::string& cpu, const std::string& state),
+              (override));
+  MOCK_METHOD(std::optional<std::string>,
+              ReadCStateName,
+              (const std::string& cpu, const std::string& state),
               (override));
 };
 
@@ -504,6 +514,63 @@ TEST_F(SysStatsDataSourceTest, Thermal) {
     base::Rmdir(path);
   for (const std::string& path : symlinks_to_delete)
     remove(path.c_str());
+}
+
+TEST_F(SysStatsDataSourceTest, CpuIdleStates) {
+  DataSourceConfig config;
+  protos::gen::SysStatsConfig sys_cfg;
+  sys_cfg.set_cpuidle_period_ms(10);
+  config.set_sys_stats_config_raw(sys_cfg.SerializeAsString());
+  auto data_source = GetSysStatsDataSource(config);
+
+  // Create dirs.
+  std::vector<std::string> dirs_to_delete;
+  auto make_cpuidle_paths = [&dirs_to_delete](base::TempDir& temp_dir,
+                                              std::string name) {
+    std::string path = temp_dir.path() + "/" + name;
+    dirs_to_delete.push_back(path);
+    mkdir(path.c_str(), 0755);
+  };
+  auto fake_cpuidle = base::TempDir::Create();
+
+  std::string cpu_name[3] = {"/cpu0", "/cpu0/cpuidle", "/cpu0/cpuidle/state0"};
+  for (const std::string& path : cpu_name) {
+    make_cpuidle_paths(fake_cpuidle, path);
+  }
+
+  EXPECT_CALL(*data_source,
+              OpenDirWithErrorFlag("/sys/devices/system/cpu/", false))
+      .WillOnce(Invoke([&fake_cpuidle] {
+        return base::ScopedDir(opendir(fake_cpuidle.path().c_str()));
+      }));
+
+  EXPECT_CALL(*data_source, OpenDirWithErrorFlag(
+                                "/sys/devices/system/cpu/cpu0/cpuidle/", false))
+      .WillRepeatedly(Invoke([&fake_cpuidle] {
+        std::string path = fake_cpuidle.path() + "/cpu0/cpuidle";
+        return base::ScopedDir(opendir(path.c_str()));
+      }));
+
+  EXPECT_CALL(*data_source, ReadCStateTime("cpu0", "state0"))
+      .WillRepeatedly(Return(std::optional<uint64_t>(kMockCStateTime)));
+  EXPECT_CALL(*data_source, ReadCStateName("cpu0", "state0"))
+      .WillRepeatedly(Return(std::optional<std::string>(kMockCStateName)));
+
+  WaitTick(data_source.get());
+
+  protos::gen::TracePacket packet = writer_raw_->GetOnlyTracePacket();
+  ASSERT_TRUE(packet.has_sys_stats());
+  const auto& sys_stats = packet.sys_stats();
+
+  EXPECT_EQ(sys_stats.cpu_idle_size(), 1);
+  EXPECT_EQ(sys_stats.cpu_idle()[0].cpu(), "cpu0");
+  EXPECT_EQ(sys_stats.cpu_idle()[0].cstate_size(), 1);
+  EXPECT_EQ(sys_stats.cpu_idle()[0].cstate()[0].state(), kMockCStateName);
+  EXPECT_EQ(sys_stats.cpu_idle()[0].cstate()[0].time(), kMockCStateTime);
+
+  for (auto i = dirs_to_delete.size(); i > 0; i--) {
+    base::Rmdir(dirs_to_delete[i - 1]);
+  }
 }
 
 TEST_F(SysStatsDataSourceTest, DevfreqAll) {
