@@ -29,6 +29,7 @@
 #include "perfetto/ext/tracing/core/basic_types.h"
 #include "perfetto/ext/tracing/core/trace_writer.h"
 #include "perfetto/tracing/core/data_source_config.h"
+#include "protos/perfetto/trace/sys_stats/sys_stats.pbzero.h"
 #include "src/traced/probes/common/cpu_freq_info.h"
 #include "src/traced/probes/probes_data_source.h"
 
@@ -67,7 +68,7 @@ class SysStatsDataSource : public ProbesDataSource {
   uint32_t tick_for_testing() const { return tick_; }
 
   // Virtual for testing
-  virtual base::ScopedDir OpenDirAndLogOnErrorOnce(const char* dir_path,
+  virtual base::ScopedDir OpenDirAndLogOnErrorOnce(std::string dir_path,
                                                    bool* already_logged);
   virtual const char* ReadDevfreqCurFreq(const std::string& name);
   virtual std::optional<uint64_t> ReadThermalZoneTemp(const std::string& name);
@@ -77,6 +78,12 @@ class SysStatsDataSource : public ProbesDataSource {
  protected:
   bool thermal_error_logged_ = false;
   bool devfreq_error_logged_ = false;
+  bool cpuidle_error_logged_ = false;
+
+  virtual std::optional<uint64_t> ReadCStateTime(const std::string& cpu,
+                                                 const std::string& state);
+  virtual std::optional<std::string> ReadCStateName(const std::string& cpu,
+                                                    const std::string& state);
 
  private:
   struct CStrCmp {
@@ -99,6 +106,8 @@ class SysStatsDataSource : public ProbesDataSource {
   void ReadDiskStat(protos::pbzero::SysStats* sys_stats);
   void ReadPsi(protos::pbzero::SysStats* sys_stats);
   void ReadThermalZones(protos::pbzero::SysStats* sys_stats);
+  void ReadCpuIdleStates(protos::pbzero::SysStats* sys_stats);
+
   size_t ReadFile(base::ScopedFile*, const char* path);
 
   base::TaskRunner* const task_runner_;
@@ -128,6 +137,7 @@ class SysStatsDataSource : public ProbesDataSource {
   uint32_t diskstat_ticks_ = 0;
   uint32_t psi_ticks_ = 0;
   uint32_t thermal_ticks_ = 0;
+  uint32_t cpuidle_ticks_ = 0;
 
   std::unique_ptr<CpuFreqInfo> cpu_freq_info_;
 
