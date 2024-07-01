@@ -16,6 +16,23 @@
       "message": "PTanL, thanks!",
       "revId": "c33c9f5a71e80904976e9c9a45249d658df206a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffb44c6e_e423cac6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-01T14:04:48Z",
+      "side": 1,
+      "message": "as discussed offline, i\u0027m not 100% convinced about the extra plumbing it adds to globals.\nI\u0027d probably park this for now as I can\u0027t think to a very good solution. also seems these circ deps warnings went away with the new rollup",
+      "revId": "c33c9f5a71e80904976e9c9a45249d658df206a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
