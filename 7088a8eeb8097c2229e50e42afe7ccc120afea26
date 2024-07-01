@@ -1,0 +1,131 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b11e4482_1b59b2b1",
+        "filename": "ui/src/widgets/flamegraph.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-01T17:46:30Z",
+      "side": 1,
+      "message": "I think you\u0027d probably want to call this from oncreate() as well, otherwise it won\u0027t actually run the first render cycle",
+      "range": {
+        "startLine": 234,
+        "startChar": 2,
+        "endLine": 234,
+        "endChar": 10
+      },
+      "revId": "7088a8eeb8097c2229e50e42afe7ccc120afea26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c773c2f8_08d9c105",
+        "filename": "ui/src/widgets/flamegraph.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-01T17:46:30Z",
+      "side": 1,
+      "message": "Nit: private?",
+      "range": {
+        "startLine": 333,
+        "startChar": 2,
+        "endLine": 333,
+        "endChar": 13
+      },
+      "revId": "7088a8eeb8097c2229e50e42afe7ccc120afea26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32e557d9_ed4e5c89",
+        "filename": "ui/src/widgets/flamegraph.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-01T17:46:30Z",
+      "side": 1,
+      "message": "Nit: private?",
+      "range": {
+        "startLine": 397,
+        "startChar": 2,
+        "endLine": 397,
+        "endChar": 15
+      },
+      "revId": "7088a8eeb8097c2229e50e42afe7ccc120afea26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09896c6e_b1af90e0",
+        "filename": "ui/src/widgets/flamegraph.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-01T17:46:30Z",
+      "side": 1,
+      "message": "Nit: private?\n\nAlso a pseudo standard I\u0027ve adopted is calling all these function that return mithril nodes `renderXXX`, so this would be `renderFilterBar`",
+      "fixSuggestions": [
+        {
+          "fixId": "a2930019_8b32e5be",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/widgets/flamegraph.ts",
+              "range": {
+                "startLine": 411,
+                "startChar": 0,
+                "endLine": 412,
+                "endChar": 0
+              },
+              "replacement": "  private filterBar(attrs: FlamegraphAttrs) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7088a8eeb8097c2229e50e42afe7ccc120afea26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aad6aa85_1ecd0a1c",
+        "filename": "ui/src/widgets/flamegraph.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-01T17:46:30Z",
+      "side": 1,
+      "message": "Nit: private?",
+      "range": {
+        "startLine": 485,
+        "startChar": 6,
+        "endLine": 485,
+        "endChar": 20
+      },
+      "revId": "7088a8eeb8097c2229e50e42afe7ccc120afea26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
