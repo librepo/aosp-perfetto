@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {BigintMath} from '../base/bigint_math';
 import {sqliteString} from '../base/string_utils';
 import {Duration, duration, Span, time, Time, TimeSpan} from '../base/time';
 import {exists} from '../base/utils';
@@ -33,6 +34,8 @@ import {Controller} from './controller';
 export interface SearchControllerArgs {
   engine: Engine;
 }
+
+const FIXED_SEARCH_WINDOW_WIDTH = 1000;
 
 export class SearchController extends Controller<'main'> {
   private engine: Engine;
@@ -75,7 +78,9 @@ export class SearchController extends Controller<'main'> {
     }
     const newSpan = globals.timeline.visibleTimeSpan;
     const newOmniboxState = omniboxState;
-    const newResolution = globals.getCurResolution();
+    const newResolution = BigintMath.bitFloor(
+      BigInt(Math.floor(Number(newSpan.duration) / FIXED_SEARCH_WINDOW_WIDTH)),
+    );
     if (
       this.previousSpan.contains(newSpan) &&
       this.previousResolution === newResolution &&
