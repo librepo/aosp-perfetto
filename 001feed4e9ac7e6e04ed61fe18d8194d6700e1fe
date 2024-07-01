@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "526d0a8d_e5b5bfe3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-01T13:07:57Z",
+      "side": 1,
+      "message": "I will take a look at it and check if this path was really not using the index. Unfortunately our indexes have some additional costs that we will fix, some sooner or earlier. We discovered an issue with OrderedIndexSearch recently which is using a binary search but with a big overhead. I will measure if this is indeed the issue and if yes, I\u0027d ask you to allow list your tables in `check_perfetto_modules.sql` and I will fix it ASAP.",
+      "revId": "001feed4e9ac7e6e04ed61fe18d8194d6700e1fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
