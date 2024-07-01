@@ -22,6 +22,23 @@
       },
       "revId": "f3e74d59d267750a879737d1d31d877f180b2c9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16bb4756_b1a0663a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896938
+      },
+      "writtenOn": "2024-07-01T14:14:31Z",
+      "side": 1,
+      "message": "Can you paste the circular dependency error log, thanks",
+      "revId": "f3e74d59d267750a879737d1d31d877f180b2c9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
