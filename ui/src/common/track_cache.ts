@@ -13,20 +13,22 @@
 // limitations under the License.
 
 import {Disposable} from '../base/disposable';
-import {exists} from '../base/utils';
+import {Optional, exists} from '../base/utils';
 import {Registry} from '../base/registry';
 import {Store} from '../base/store';
 import {Size} from '../base/geom';
 import {Track, TrackContext, TrackDescriptor, TrackRef} from '../public';
 
 import {ObjectByKey, State, TrackState} from './state';
+import {AsyncLimiter} from '../base/async_limiter';
+import {assertFalse} from '../base/logging';
 
 export interface TrackCacheEntry {
   track: Track;
   desc: TrackDescriptor;
   update(): void;
   render(ctx: CanvasRenderingContext2D, size: Size): void;
-  destroy(): void;
+  dispose(): void;
   getError(): Error | undefined;
 }
 
@@ -130,7 +132,7 @@ export class TrackManager {
   flushOldTracks() {
     for (const [key, entry] of this.currentTracks.entries()) {
       if (!this.newTracks.has(key)) {
-        entry.destroy();
+        entry.dispose();
       }
     }
 
@@ -164,159 +166,101 @@ export class TrackManager {
   }
 }
 
-enum TrackFSMState {
-  NotCreated = 'not_created',
-  Creating = 'creating',
-  Ready = 'ready',
-  UpdatePending = 'update_pending',
-  Updating = 'updating',
-  DestroyPending = 'destroy_pending',
-  Destroyed = 'destroyed', // <- Final state, cannot escape.
-  Error = 'error',
-}
-
 /**
  * Wrapper that manages lifecycle hooks on behalf of a track, ensuring lifecycle
  * hooks are called synchronously and in the correct order.
  */
 class TrackFSM implements TrackCacheEntry {
-  private state: TrackFSMState;
-  private error?: Error;
+  public readonly track: Track;
+  public readonly desc: TrackDescriptor;
 
-  constructor(
-    public track: Track,
-    public desc: TrackDescriptor,
-    private readonly ctx: TrackContext,
-  ) {
-    this.state = TrackFSMState.NotCreated;
+  private readonly limiter = new AsyncLimiter();
+  private readonly ctx: TrackContext;
+  private error?: Error;
+  private generator?: AsyncGenerator<void, void, boolean>;
+  private isDisposed = false;
+
+  constructor(track: Track, desc: TrackDescriptor, ctx: TrackContext) {
+    this.track = track;
+    this.desc = desc;
+    this.ctx = ctx;
+  }
+
+  // This function describes the lifecycle of a track.
+  //
+  // This is a good fit for an async generator, as it can describe the state
+  // machine of the track implicitly in a nice sequential fashion that should be
+  // easy to understand.
+  //
+  // This also forces all lifecycle methods to be run in sequence so e.g. the
+  // onUpdate function cannot be called while the onCreate function is still
+  // running, or the onDestroy function cannot be called while the onUpdate or
+  // onCreate function is still running. We want to avoid dropping tables in the
+  // middle of an update cycle!
+  //
+  // const gen = run()
+
+  // gen.next(true)
+  // onCreate()
+
+  // gen.next(true)
+  // onUpdate()
+
+  // gen.next(true)
+  // onUpdate()
+
+  // gen.next(false)
+  // onDestroy()
+
+  private async *run(
+    track: Track,
+    ctx: TrackContext,
+  ): AsyncGenerator<void, void, boolean> {
+    try {
+      await Promise.resolve(track.onCreate?.(ctx));
+      do {
+        await Promise.resolve(track.onUpdate?.());
+      } while (yield);
+    } catch (e) {
+      this.error = e;
+    } finally {
+      await Promise.resolve(track.onDestroy?.());
+    }
   }
 
   update(): void {
-    switch (this.state) {
-      case TrackFSMState.NotCreated:
-        Promise.resolve(this.track.onCreate?.(this.ctx))
-          .then(() => this.onTrackCreated())
-          .catch((e) => {
-            this.error = e;
-            this.state = TrackFSMState.Error;
-          });
-        this.state = TrackFSMState.Creating;
-        break;
-      case TrackFSMState.Creating:
-      case TrackFSMState.Updating:
-        this.state = TrackFSMState.UpdatePending;
-        break;
-      case TrackFSMState.Ready:
-        const result = this.track.onUpdate?.();
-        Promise.resolve(result)
-          .then(() => this.onTrackUpdated())
-          .catch((e) => {
-            this.error = e;
-            this.state = TrackFSMState.Error;
-          });
-        this.state = TrackFSMState.Updating;
-        break;
-      case TrackFSMState.UpdatePending:
-        // Update already pending... do nothing!
-        break;
-      case TrackFSMState.Error:
-        break;
-      default:
-        throw new Error('Invalid state transition');
+    assertFalse(this.isDisposed);
+
+    // The first time, just kick off a new lifecycle
+    if (!this.generator) {
+      this.generator = this.run(this.track, this.ctx);
     }
+
+    const generator = this.generator;
+    this.limiter.schedule(async () => {
+      await generator.next(true);
+    });
   }
 
-  destroy(): void {
-    switch (this.state) {
-      case TrackFSMState.NotCreated:
-        // Nothing to do
-        this.state = TrackFSMState.Destroyed;
-        break;
-      case TrackFSMState.Ready:
-        // Don't bother awaiting this as the track can no longer be used.
-        Promise.resolve(this.track.onDestroy?.()).catch(() => {
-          // Track crashed while being destroyed
-          // There's not a lot we can do here - just swallow the error
-        });
-        this.state = TrackFSMState.Destroyed;
-        break;
-      case TrackFSMState.Creating:
-      case TrackFSMState.Updating:
-      case TrackFSMState.UpdatePending:
-        this.state = TrackFSMState.DestroyPending;
-        break;
-      case TrackFSMState.Error:
-        break;
-      default:
-        throw new Error('Invalid state transition');
-    }
-  }
+  dispose(): void {
+    assertFalse(this.isDisposed);
+    this.isDisposed = true;
 
-  private onTrackCreated() {
-    switch (this.state) {
-      case TrackFSMState.DestroyPending:
-        // Don't bother awaiting this as the track can no longer be used.
-        this.track.onDestroy?.();
-        this.state = TrackFSMState.Destroyed;
-        break;
-      case TrackFSMState.Creating:
-      case TrackFSMState.UpdatePending:
-        const result = this.track.onUpdate?.();
-        Promise.resolve(result)
-          .then(() => this.onTrackUpdated())
-          .catch((e) => {
-            this.error = e;
-            this.state = TrackFSMState.Error;
-          });
-        this.state = TrackFSMState.Updating;
-        break;
-      case TrackFSMState.Error:
-        break;
-      default:
-        throw new Error('Invalid state transition');
-    }
-  }
+    // Never started, nothing to do
+    if (!this.generator) return;
 
-  private onTrackUpdated() {
-    switch (this.state) {
-      case TrackFSMState.DestroyPending:
-        // Don't bother awaiting this as the track can no longer be used.
-        this.track.onDestroy?.();
-        this.state = TrackFSMState.Destroyed;
-        break;
-      case TrackFSMState.UpdatePending:
-        const result = this.track.onUpdate?.();
-        Promise.resolve(result)
-          .then(() => this.onTrackUpdated())
-          .catch((e) => {
-            this.error = e;
-            this.state = TrackFSMState.Error;
-          });
-        this.state = TrackFSMState.Updating;
-        break;
-      case TrackFSMState.Updating:
-        this.state = TrackFSMState.Ready;
-        break;
-      case TrackFSMState.Error:
-        break;
-      default:
-        throw new Error('Invalid state transition');
-    }
+    // Poll the generator again, it should finish after this
+    const generator = this.generator;
+    this.limiter.schedule(async () => {
+      await generator.next(false);
+    });
   }
 
   render(ctx: CanvasRenderingContext2D, size: Size): void {
-    try {
-      this.track.render(ctx, size);
-    } catch {
-      this.state = TrackFSMState.Error;
-    }
+    this.track.render(ctx, size);
   }
 
-  getError(): Error | undefined {
-    if (this.state === TrackFSMState.Error) {
-      return this.error;
-    } else {
-      return undefined;
-    }
+  getError(): Optional<Error> {
+    return this.error;
   }
 }

@@ -109,6 +109,7 @@ export interface Track {
    * render().
    * If this function returns a Promise, this promise is awaited before another
    * onUpdate is called or onDestroy is called.
+   * @param size This is the dimensions of the track on the canvas.
    */
   onUpdate?(): Promise<void> | void;
 
