@@ -19,10 +19,6 @@ import {Duration, duration, Span, time, Time, TimeSpan} from '../base/time';
 import {Actions, DeferredAction} from '../common/actions';
 import {cacheTrace} from '../common/cache_manager';
 import {
-  HighPrecisionTime,
-  HighPrecisionTimeSpan,
-} from '../common/high_precision_time';
-import {
   getEnabledMetatracingCategories,
   isMetatracingEnabled,
 } from '../common/metatracing';
@@ -1082,9 +1078,7 @@ export class TraceController extends Controller<States> {
       return;
     }
 
-    globals.timeline.updateVisibleTime(
-      HighPrecisionTimeSpan.fromTime(visualStart, visualEnd),
-    );
+    globals.timeline.updateVisibleTime(new TimeSpan(visualStart, visualEnd));
   }
 }
 
@@ -1112,7 +1106,7 @@ async function computeVisibleTime(
   traceEnd: time,
   isJsonTrace: boolean,
   engine: Engine,
-): Promise<Span<HighPrecisionTime>> {
+): Promise<TimeSpan> {
   // if we have non-default visible state, update the visible time to it
   const previousVisibleState = globals.timeline.visibleTimeSpan;
   const defaultTraceSpan = new TimeSpan(
@@ -1127,10 +1121,7 @@ async function computeVisibleTime(
     previousVisibleState.start >= traceStart &&
     previousVisibleState.end <= traceEnd
   ) {
-    return HighPrecisionTimeSpan.fromTime(
-      previousVisibleState.start,
-      previousVisibleState.end,
-    );
+    return new TimeSpan(previousVisibleState.start, previousVisibleState.end);
   }
 
   // initialise visible time to the trace time bounds
@@ -1158,7 +1149,7 @@ async function computeVisibleTime(
     // Avoid moving start of visible window past its end!
     visibleStart = Time.min(ftraceBounds.start, visibleEnd);
   }
-  return HighPrecisionTimeSpan.fromTime(visibleStart, visibleEnd);
+  return new TimeSpan(visibleStart, visibleEnd);
 }
 
 async function getTraceTimeDetails(
