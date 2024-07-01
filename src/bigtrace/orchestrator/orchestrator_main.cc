@@ -152,7 +152,7 @@ base::Status OrchestratorMain(int argc, char** argv) {
 
   // TODO(ivankc) Replace with DNS resolver
   std::string target_address = options->name_resolution_scheme.empty()
-                                   ? "ipv4:"
+                                   ? ""
                                    : options->name_resolution_scheme;
 
   if (worker_address_list.empty()) {
@@ -162,6 +162,10 @@ base::Status OrchestratorMain(int argc, char** argv) {
       std::string address =
           worker_address + ":" + std::to_string(worker_port + i) + ",";
       target_address += address;
+    }
+    if (target_address.size() > 0) {
+      // Remove trailing comma
+      target_address.pop_back();
     }
   } else {
     // Use a list of workers passed as an option
