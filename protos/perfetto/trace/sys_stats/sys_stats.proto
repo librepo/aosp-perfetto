@@ -167,4 +167,15 @@ message SysStats {
     optional string type = 3;
   }
   repeated ThermalZone thermal_zone = 15;
+
+  // Reading from /sys/devices/system/cpu/cpu*/cpuidle/state*.
+  message CpuIdle {
+    optional string state = 1;
+    optional uint64 time = 2;
+  }
+  message Cpu {
+    optional uint32 cpu_id = 1;
+    repeated CpuIdle cpuidle = 2;
+  }
+  repeated Cpu cpu = 16;
 }
