@@ -16,6 +16,29 @@
       "message": "Thanks!",
       "revId": "a62f9ccdf3ffd4fb9dafa0d51ac8be3a786b4511",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b68b9a3_e62673c1",
+        "filename": "ui/src/widgets/flamegraph.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-07-01T21:42:03Z",
+      "side": 1,
+      "message": "Forcing the user to provide all of this data makes adding new flamegraphs (e.g. to plugins) really difficult.\n\nWe just want to create flamegraphs from the SQL data, right? In that case, I would recommend exposing a high-level interface which just takes the necessary data and handles everything (including fetching the data) internally.\n\n```\nconst data \u003d new FlamegraphData({\n  engine: engine,\n  table: \u0027$TABLE\u0027,\n  id: \u0027id\u0027,\n  parentId: \u0027parent_id\u0027,\n  metrics: [\u0027size\u0027, \u0027count\u0027],\n});\n\nreturn m(Flamegraph, {\n  data: data,\n});\n```",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 66
+      },
+      "revId": "a62f9ccdf3ffd4fb9dafa0d51ac8be3a786b4511",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
