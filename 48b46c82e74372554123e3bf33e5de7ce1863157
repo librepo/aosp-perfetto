@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3407540_d4228a12",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-01T12:35:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8504ae6a_e819ce28",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 62
+      },
+      "revId": "48b46c82e74372554123e3bf33e5de7ce1863157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8ceaaa1_3aa18537",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-01T11:44:11Z",
       "side": 1,
       "message": "nit: `FullTraceJankMetricHandler`?",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "48b46c82e74372554123e3bf33e5de7ce1863157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dd5be53_9e1a921b",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinFullTrace.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-01T12:35:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8ceaaa1_3aa18537",
       "range": {
         "startLine": 28,
         "startChar": 6,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a195ea30_9e35d27d",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinFullTrace.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-01T12:35:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62700172_d230bcc3",
+      "range": {
+        "startLine": 56,
+        "startChar": 100,
+        "endLine": 56,
+        "endChar": 101
+      },
+      "revId": "48b46c82e74372554123e3bf33e5de7ce1863157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a7b7588_6c82eac9",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-07-01T11:44:11Z",
       "side": 1,
       "message": "let\u0027s use await as in the other file?",
+      "range": {
+        "startLine": 71,
+        "startChar": 3,
+        "endLine": 73,
+        "endChar": 7
+      },
+      "revId": "48b46c82e74372554123e3bf33e5de7ce1863157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "923431be_ec2b3690",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinFullTrace.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-01T12:35:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a7b7588_6c82eac9",
       "range": {
         "startLine": 71,
         "startChar": 3,
@@ -144,6 +240,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b99ae9f_f5f5bc86",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinFullTrace.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-01T12:35:09Z",
+      "side": 1,
+      "message": "Not sure really. In both the files, the expressions assigned are slightly different and will need to pass that also in the function then",
+      "parentUuid": "bebc9cb5_b49c5afe",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 5
+      },
+      "revId": "48b46c82e74372554123e3bf33e5de7ce1863157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52d5b3d6_13308e9c",
@@ -157,6 +277,30 @@
       "writtenOn": "2024-07-01T11:44:11Z",
       "side": 1,
       "message": "Could yo add a todo here to refactor this once we add jank type info to the stdlib? (FYI @mayzner@google.com )",
+      "range": {
+        "startLine": 91,
+        "startChar": 10,
+        "endLine": 91,
+        "endChar": 28
+      },
+      "revId": "48b46c82e74372554123e3bf33e5de7ce1863157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc18f153_e82794df",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinFullTrace.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-01T12:35:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52d5b3d6_13308e9c",
       "range": {
         "startLine": 91,
         "startChar": 10,
