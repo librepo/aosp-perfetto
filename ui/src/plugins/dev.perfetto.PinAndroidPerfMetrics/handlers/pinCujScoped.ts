@@ -20,12 +20,12 @@ import {
 } from './metricUtils';
 import {PluginContextTrace} from '../../../public';
 import {SimpleSliceTrackConfig} from '../../../frontend/simple_slice_track';
-import {PLUGIN_ID} from '..';
 import {addJankCUJDebugTrack} from '../../dev.perfetto.AndroidCujs';
 import {
   addAndPinSliceTrack,
   TrackType,
 } from '../../dev.perfetto.AndroidCujs/trackUtils';
+import {PLUGIN_ID} from '../pluginUtils';
 
 class PinCujScopedJank implements MetricHandler {
   /**
@@ -56,7 +56,7 @@ class PinCujScopedJank implements MetricHandler {
    *
    * @param {CujScopedMetricData} metricData Parsed metric data for the cuj scoped jank
    * @param {PluginContextTrace} ctx PluginContextTrace for trace related properties and methods
-   * @param {TrackType} type 'static' when called onTraceload and 'debug' when called through command
+   * @param {TrackType} type 'static' for onTraceload and 'debug' for command
    * @returns {void} Adds one track for Jank CUJ slice and one for Janky CUJ frames
    */
   public addMetricTrack(
