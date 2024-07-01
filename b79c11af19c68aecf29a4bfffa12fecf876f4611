@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4445c13d_ef2b239a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-01T14:28:48Z",
+      "side": 1,
+      "message": "Neat, sg form my side, i\u0027l lleave TP to lalit",
+      "revId": "b79c11af19c68aecf29a4bfffa12fecf876f4611",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
