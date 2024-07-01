@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74f5dea8_5667abc1",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/graph_scan.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-01T18:46:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "684478bb_905ad4fd",
+      "range": {
+        "startLine": 410,
+        "startChar": 39,
+        "endLine": 410,
+        "endChar": 41
+      },
+      "revId": "a1d74721b39467ddfeb20edf8f820123cd2dea7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd590496_ce515505",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-01T17:46:30Z",
       "side": 1,
       "message": "You could consider moving this css into a new file under `asserts/widgets` if the flamegraph is a widget.",
+      "range": {
+        "startLine": 512,
+        "startChar": 1,
+        "endLine": 512,
+        "endChar": 11
+      },
+      "revId": "a1d74721b39467ddfeb20edf8f820123cd2dea7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af23f70d_15709709",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-01T18:46:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd590496_ce515505",
       "range": {
         "startLine": 512,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c08564e_b393e734",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-01T18:46:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5618049f_d6135ffd",
+      "range": {
+        "startLine": 545,
+        "startChar": 6,
+        "endLine": 546,
+        "endChar": 24
+      },
+      "revId": "a1d74721b39467ddfeb20edf8f820123cd2dea7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53126757_fd2040c0",
@@ -87,6 +159,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d0c7090_d734ac96",
+        "filename": "ui/src/trace_processor/flamegraph_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-01T18:46:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53126757_fd2040c0",
+      "revId": "a1d74721b39467ddfeb20edf8f820123cd2dea7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4e82dfc_11fac390",
@@ -100,6 +190,30 @@
       "writtenOn": "2024-07-01T17:46:30Z",
       "side": 1,
       "message": "Perhaps this whole thing could be wrapped in a try-finally, in case something crashes in the middle so we still clean up the tables that have been created thusfar.\n\nOr do we have bigger issues if something fails?\n\nNote this will be so much easier once we have \u0027using\u0027 available in TS5.2 + ES2022 (soon, so soon)!",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 34
+      },
+      "revId": "a1d74721b39467ddfeb20edf8f820123cd2dea7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5f1ce8e_cafda6ce",
+        "filename": "ui/src/trace_processor/flamegraph_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-01T18:46:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4e82dfc_11fac390",
       "range": {
         "startLine": 37,
         "startChar": 2,
@@ -133,6 +247,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ef44682_b94fb1b3",
+        "filename": "ui/src/widgets/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-01T18:46:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc3028fc_eb171cf1",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "a1d74721b39467ddfeb20edf8f820123cd2dea7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75683a80_b45abd30",
@@ -146,6 +284,30 @@
       "writtenOn": "2024-07-01T17:46:30Z",
       "side": 1,
       "message": "Nit: Maybe just use the standard `onfocus` and `onblur` capitalization scheme here and forward directly to the underlying input element.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "a1d74721b39467ddfeb20edf8f820123cd2dea7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea8013b8_dabb84aa",
+        "filename": "ui/src/widgets/tag_input.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-01T18:46:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75683a80_b45abd30",
       "range": {
         "startLine": 27,
         "startChar": 0,
@@ -179,6 +341,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "133a1d8d_895af9bb",
+        "filename": "ui/src/widgets/tag_input.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-01T18:46:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9ec45a9_fb7a0289",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 13
+      },
+      "revId": "a1d74721b39467ddfeb20edf8f820123cd2dea7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a75996b6_2c5e6428",
@@ -192,6 +378,30 @@
       "writtenOn": "2024-07-01T17:46:30Z",
       "side": 1,
       "message": "```suggestion\n        onfocus,\n        onblur,\n```",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 10
+      },
+      "revId": "a1d74721b39467ddfeb20edf8f820123cd2dea7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfc0250d_5bcd0af0",
+        "filename": "ui/src/widgets/tag_input.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-01T18:46:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a75996b6_2c5e6428",
       "range": {
         "startLine": 139,
         "startChar": 0,
