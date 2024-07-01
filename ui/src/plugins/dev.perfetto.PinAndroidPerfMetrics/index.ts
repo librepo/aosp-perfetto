@@ -15,9 +15,7 @@
 import {Plugin, PluginContextTrace, PluginDescriptor} from '../../public';
 import {TrackType} from '../dev.perfetto.AndroidCujs/trackUtils';
 import {METRIC_HANDLERS} from './handlers/handlerRegistry';
-import {MetricHandlerMatch} from './handlers/metricUtils';
-
-export const PLUGIN_ID = 'dev.perfetto.PinAndroidPerfMetrics';
+import {MetricHandlerMatch, PLUGIN_ID} from './handlers/metricUtils';
 
 const JANK_CUJ_QUERY_PRECONDITIONS = `
   SELECT RUN_METRIC('android/android_blocking_calls_cuj_metric.sql');

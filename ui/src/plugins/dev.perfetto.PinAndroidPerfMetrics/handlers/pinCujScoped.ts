@@ -17,10 +17,10 @@ import {
   CujScopedMetricData,
   MetricHandler,
   JankType,
+  PLUGIN_ID,
 } from './metricUtils';
 import {PluginContextTrace} from '../../../public';
 import {SimpleSliceTrackConfig} from '../../../frontend/simple_slice_track';
-import {PLUGIN_ID} from '..';
 import {addJankCUJDebugTrack} from '../../dev.perfetto.AndroidCujs';
 import {
   addAndPinSliceTrack,
