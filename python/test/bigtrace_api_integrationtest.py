@@ -22,19 +22,30 @@ from perfetto.common.exceptions import PerfettoException
 
 
 class BigtraceTest(unittest.TestCase):
-
   @classmethod
   def setUpClass(self):
     self.root_dir = os.environ["ROOT_DIR"]
-    self.worker = subprocess.Popen(os.environ["WORKER_PATH"])
-    self.orchestrator = subprocess.Popen(
-        [os.environ["ORCHESTRATOR_PATH"], "-l", "127.0.0.1:5052"])
-    self.client = perfetto.bigtrace.api.Bigtrace()
+    self.worker_1 = subprocess.Popen(
+        [os.environ["WORKER_PATH"], "-s", "127.0.0.1:5052"])
+    self.worker_2 = subprocess.Popen(
+        [os.environ["WORKER_PATH"], "-s", "127.0.0.1:5053"])
+    self.worker_3 = subprocess.Popen(
+        [os.environ["WORKER_PATH"], "-s", "127.0.0.1:5054"])
+    self.worker_4 = subprocess.Popen(
+        [os.environ["WORKER_PATH"], "-s", "127.0.0.1:5055"])
+    self.worker_5 = subprocess.Popen(
+        [os.environ["WORKER_PATH"], "-s", "127.0.0.1:5056"])
+    self.orchestrator = subprocess.Popen([
+        os.environ["ORCHESTRATOR_PATH"], "-n", "5", "-w", "127.0.0.1", "-p",
+        "5052"
+    ])
     time.sleep(1)
+    self.client = perfetto.bigtrace.api.Bigtrace()
 
   @classmethod
   def tearDownClass(self):
-    self.worker.kill()
+    self.worker_1.kill()
+    self.worker_2.kill()
     self.orchestrator.kill()
     del self.client
 
