@@ -97,6 +97,30 @@
       ],
       "revId": "8c4ab60854172eeba83d090b437a926f827f7bb7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa4c80e8_dd596207",
+        "filename": "ui/src/base/shared_disposable.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-01T09:46:53Z",
+      "side": 1,
+      "message": "\u003e is there a way we could enforce in the type system that you do the .clone here so you don\u0027t potentially forget in doStuff()?\n\nI\u0027m not aware of any way to do this in JS, we\u0027d need to be able to override the copy operator or some equivalent analogy of copying in JS (reference copying??).\n\n\u003e imho even something where the type is called XxxYouForgotToUseCLone until you call clone() which makes it more evident\n\nIf we want to do this, I guess we\u0027d have to make two different classes, one that contains the shared core and stores the reference count, and one that acts as a handle which exposes the underlying disposable. That way you\u0027d have to create a handle if you want to access the underlying disposable.\n\nI created a new patch for a more direct comparison: aosp/3154176\n\nLet me know what you think?",
+      "parentUuid": "a5924192_a67d8dd0",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "8c4ab60854172eeba83d090b437a926f827f7bb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
