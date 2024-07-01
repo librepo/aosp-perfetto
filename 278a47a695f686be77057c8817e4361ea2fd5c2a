@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "946ddc53_7c1f0e4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-01T10:35:21Z",
+      "side": 1,
+      "message": "LGTM % below and making it build on CI.",
+      "revId": "278a47a695f686be77057c8817e4361ea2fd5c2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7cda8bf_4dfdc627",
+        "filename": "MODULE.bazel",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-01T10:35:21Z",
+      "side": 1,
+      "message": "nit: please remove",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "278a47a695f686be77057c8817e4361ea2fd5c2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46237876_c4daf57b",
+        "filename": "bazel/pigweed.BUILD",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-01T10:35:21Z",
+      "side": 1,
+      "message": "It seems like when building the tokenizer/assert, this is not actually taking affect. See CI failure.",
+      "range": {
+        "startLine": 23,
+        "startChar": 13,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "278a47a695f686be77057c8817e4361ea2fd5c2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0e9b61_873353af",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 1646,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-01T10:35:21Z",
+      "side": 1,
+      "message": "There appears to be some things still missing here as the clang CI is failing with linker errors.",
+      "range": {
+        "startLine": 1602,
+        "startChar": 13,
+        "endLine": 1646,
+        "endChar": 89
+      },
+      "revId": "278a47a695f686be77057c8817e4361ea2fd5c2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16093b5c_7abf5812",
+        "filename": "src/trace_processor/importers/pigweed/pixel_modem_parser.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-01T10:35:21Z",
+      "side": 1,
+      "message": "Given this is Pixel specific and there is no actual pigweed code in this folder anymore, can we move this to importers/proto (beside the module)?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 0
+      },
+      "revId": "278a47a695f686be77057c8817e4361ea2fd5c2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "706218ee_8cf3d474",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 11
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-01T10:35:21Z",
+      "side": 1,
+      "message": "nit: remove.",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 34
+      },
+      "revId": "278a47a695f686be77057c8817e4361ea2fd5c2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "311177f5_e078f8bb",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 11
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-01T10:35:21Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 415,
+        "startChar": 25,
+        "endLine": 417,
+        "endChar": 23
+      },
+      "revId": "278a47a695f686be77057c8817e4361ea2fd5c2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
