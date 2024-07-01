@@ -15,8 +15,20 @@
 import {TrackType} from '../../dev.perfetto.AndroidCujs/trackUtils';
 import {PluginContextTrace} from '../../../public';
 
-// TODO: b/337774166 - Perfetto FT handler MetricData
-export interface FullTraceMetricData {}
+// Plugin ID moved here to avoid circular dependencies
+export const PLUGIN_ID = 'dev.perfetto.PinAndroidPerfMetrics';
+
+/**
+ * Represents data for a Full trace metric
+ * Eg.- perfetto_ft_launcher-missed_sf_frames-mean
+ */
+export interface FullTraceMetricData {
+  /** Process name (e.g., com.google.android.apps.nexuslauncher) */
+  process: string;
+
+  /** Jank type (e.g., app or sf missed frame) */
+  jankType: JankType;
+}
 
 /**
  * Represents data for a CUJ scoped metric
