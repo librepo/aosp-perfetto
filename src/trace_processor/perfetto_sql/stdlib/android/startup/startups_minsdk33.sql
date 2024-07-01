@@ -59,6 +59,3 @@ SELECT
   startup_type
 FROM _startup_async_events
 JOIN _startup_complete_events USING (startup_id);
-
-
-
