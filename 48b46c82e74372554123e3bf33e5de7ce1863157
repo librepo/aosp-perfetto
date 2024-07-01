@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8504ae6a_e819ce28",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/metricUtils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-01T11:44:11Z",
+      "side": 1,
+      "message": "having this in metricUtils looks a bit odd.. Probably better to craete a file just for this in the `PinAndroidPerfMetrics` directory directly?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 62
+      },
+      "revId": "48b46c82e74372554123e3bf33e5de7ce1863157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8ceaaa1_3aa18537",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinFullTrace.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-01T11:44:11Z",
+      "side": 1,
+      "message": "nit: `FullTraceJankMetricHandler`?",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "48b46c82e74372554123e3bf33e5de7ce1863157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62700172_d230bcc3",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinFullTrace.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-01T11:44:11Z",
+      "side": 1,
+      "message": "nit: max line length 80char",
+      "range": {
+        "startLine": 56,
+        "startChar": 100,
+        "endLine": 56,
+        "endChar": 101
+      },
+      "revId": "48b46c82e74372554123e3bf33e5de7ce1863157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a7b7588_6c82eac9",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinFullTrace.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-01T11:44:11Z",
+      "side": 1,
+      "message": "let\u0027s use await as in the other file?",
+      "range": {
+        "startLine": 71,
+        "startChar": 3,
+        "endLine": 73,
+        "endChar": 7
+      },
+      "revId": "48b46c82e74372554123e3bf33e5de7ce1863157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bebc9cb5_b49c5afe",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinFullTrace.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-01T11:44:11Z",
+      "side": 1,
+      "message": "I wonder if it\u0027s worth extracting this in the common util file as we\u0027re re-using it for multiple scenarios in the same way",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "158bd8ba_15fcb0ee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinFullTrace.ts",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "  jankTypeFilter,\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinFullTrace.ts",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "    let jankTypeFilter \u003d \u0027\u0027;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "48b46c82e74372554123e3bf33e5de7ce1863157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52d5b3d6_13308e9c",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinFullTrace.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-01T11:44:11Z",
+      "side": 1,
+      "message": "Could yo add a todo here to refactor this once we add jank type info to the stdlib? (FYI @mayzner@google.com )",
+      "range": {
+        "startLine": 91,
+        "startChar": 10,
+        "endLine": 91,
+        "endChar": 28
+      },
+      "revId": "48b46c82e74372554123e3bf33e5de7ce1863157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
