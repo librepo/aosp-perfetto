@@ -136,20 +136,26 @@ struct Bfs : public SqliteAggregateFunction<Bfs> {
     std::vector<bool> visited(graph->size());
     base::CircularQueue<State> queue;
     for (int64_t x : *start_ids) {
-      queue.emplace_back(State{static_cast<uint32_t>(x), std::nullopt});
+      auto n = static_cast<uint32_t>(x);
+      if (n >= graph->size() || visited[n]) {
+        continue;
+      }
+      visited[n] = true;
+      queue.emplace_back(State{n, std::nullopt});
     }
     while (!queue.empty()) {
       State state = queue.front();
       queue.pop_front();
 
-      auto& node = (*graph)[state.id];
-      if (visited[state.id]) {
-        continue;
-      }
+      PERFETTO_DCHECK(!visited[state.id]);
       table->Insert({state.id, state.parent_id});
-      visited[state.id] = true;
 
+      auto& node = (*graph)[state.id];
       for (uint32_t n : node.outgoing_edges) {
+        if (visited[n]) {
+          continue;
+        }
+        visited[n] = true;
         queue.emplace_back(State{n, state.id});
       }
     }
