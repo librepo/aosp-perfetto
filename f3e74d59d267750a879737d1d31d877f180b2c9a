@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e69bfba2_d43f0134",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-01T14:13:36Z",
+      "side": 1,
+      "message": "Nit; probably not needed?",
+      "range": {
+        "startLine": 9,
+        "startChar": 93,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "f3e74d59d267750a879737d1d31d877f180b2c9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
