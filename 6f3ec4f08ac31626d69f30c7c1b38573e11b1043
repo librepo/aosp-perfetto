@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb88bf69_19c0f4a6",
+        "filename": "ui/src/common/recordingV2/adb_file_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-01T18:53:49Z",
+      "side": 1,
+      "message": "I was slightly confused as to why we need this. Then, I discovered our base/utils module, and now I\u0027m even more confused!",
+      "range": {
+        "startLine": 81,
+        "startChar": 45,
+        "endLine": 81,
+        "endChar": 55
+      },
+      "revId": "6f3ec4f08ac31626d69f30c7c1b38573e11b1043",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbaa9706_85630e6d",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-01T18:53:49Z",
+      "side": 1,
+      "message": "Nit: `arg\u003cT\u003e(` - Functions should start lower case?",
+      "range": {
+        "startLine": 245,
+        "startChar": 9,
+        "endLine": 245,
+        "endChar": 12
+      },
+      "revId": "6f3ec4f08ac31626d69f30c7c1b38573e11b1043",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
