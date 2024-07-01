@@ -46,6 +46,30 @@
       },
       "revId": "07d45d348bb550c69bb53b5b1a7ad3e0bdfb104b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a1d754a_d715d3e1",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-07-01T13:41:37Z",
+      "side": 0,
+      "message": "Are you just interested in the validation or something else as well?\n\nIf it\u0027s the latter, could we just add an optional `validate: (tag: string) \u003d\u003e boolean` parameter?\n\nI think that the current interface is annoying for 95%+ of use-cases, so it would be great to have something simpler (maybe building on a lower-level API such as this one).",
+      "parentUuid": "0529c45e_0741ef54",
+      "range": {
+        "startLine": 602,
+        "startChar": 29,
+        "endLine": 614,
+        "endChar": 10
+      },
+      "revId": "07d45d348bb550c69bb53b5b1a7ad3e0bdfb104b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
