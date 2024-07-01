@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "684478bb_905ad4fd",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/graph_scan.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-01T13:04:28Z",
+      "side": 1,
+      "message": "Please put strings in quotes.",
+      "range": {
+        "startLine": 410,
+        "startChar": 39,
+        "endLine": 410,
+        "endChar": 41
+      },
+      "revId": "a1d74721b39467ddfeb20edf8f820123cd2dea7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
