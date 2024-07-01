@@ -114,8 +114,8 @@ class CpuFreqTrack implements Track {
     `);
   }
 
-  async onUpdate() {
-    await this.fetcher.requestDataForCurrentTime();
+  async onUpdate(size: Size) {
+    await this.fetcher.requestDataForCurrentTime(size.width);
   }
 
   async onDestroy(): Promise<void> {

@@ -42,6 +42,7 @@ import {DEFAULT_SLICE_LAYOUT, SliceLayout} from './slice_layout';
 import {NewTrackArgs} from './track';
 import {BUCKETS_PER_PIXEL, CacheKey} from '../core/timeline_cache';
 import {uuidv4Sql} from '../base/uuid';
+import {PxSpan, TimeScale} from './time_scale';
 
 // The common class that underpins all tracks drawing slices.
 
@@ -382,11 +383,10 @@ export abstract class BaseSliceTrack<
     });
   }
 
-  async onUpdate(): Promise<void> {
-    const {visibleTimeScale: timeScale, visibleWindowTime: vizTime} =
-      globals.timeline;
+  async onUpdate(size: Size): Promise<void> {
+    const {visibleWindowTime: vizTime} = globals.timeline;
 
-    const windowSizePx = Math.max(1, timeScale.pxSpan.delta);
+    const windowSizePx = Math.max(1, size.width);
     const rawStartNs = vizTime.start.toTime();
     const rawEndNs = vizTime.end.toTime();
     const rawSlicesKey = CacheKey.create(rawStartNs, rawEndNs, windowSizePx);
@@ -399,8 +399,13 @@ export abstract class BaseSliceTrack<
   render(ctx: CanvasRenderingContext2D, size: Size): void {
     // TODO(hjd): fonts and colors should come from the CSS and not hardcoded
     // here.
-    const {visibleTimeScale: timeScale, visibleWindowTime: vizTime} =
-      globals.timeline;
+    const {visibleWindowTime: vizTime} = globals.timeline;
+
+    const timeScale = new TimeScale(
+      vizTime.start,
+      vizTime.duration.nanos,
+      new PxSpan(0, size.width),
+    );
 
     // In any case, draw whatever we have (which might be stale/incomplete).
     let charWidth = this.charWidth;

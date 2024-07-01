@@ -44,10 +44,14 @@ export class TimelineFetcher<Data> implements Disposable {
     this.latestResolution = 0n;
   }
 
-  async requestDataForCurrentTime(): Promise<void> {
-    const currentTimeSpan = globals.timeline.visibleTimeSpan;
-    const currentResolution = globals.getCurResolution();
-    await this.requestData(currentTimeSpan, currentResolution);
+  async requestDataForCurrentTime(timelineWidthPx: number): Promise<void> {
+    // Calculate the resolution given the current visible window, and the time window
+    const ts = globals.timeline.visibleTimeSpan;
+    const resolution = BigintMath.bitFloor(
+      BigInt(Math.floor(Number(ts.end - ts.start) / timelineWidthPx)),
+    );
+
+    await this.requestData(ts, resolution);
   }
 
   async requestData(timespan: TimeSpan, resolution: duration): Promise<void> {
