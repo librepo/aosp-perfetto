@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "675401e6_7c22645f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/class_tree.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-01T12:15:08Z",
+      "side": 1,
+      "message": "Can you please add a comment (one sentence) on each of those objects to explain what are they doing and why? Here and below. This code is quite complicated and it would be nice if it wouldn\u0027t require long time to parse it if needed to in the future.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 58
+      },
+      "revId": "de565ee8f3ba39df21c926f67cb4e646e7adffc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
