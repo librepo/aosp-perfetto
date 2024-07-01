@@ -140,6 +140,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ccf996_6f8da25a",
+        "filename": "ui/src/base/shared_disposable.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-01T14:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa4c80e8_dd596207",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "8c4ab60854172eeba83d090b437a926f827f7bb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb66e3ce_841e26bd",
@@ -187,6 +211,30 @@
           ]
         }
       ],
+      "revId": "8c4ab60854172eeba83d090b437a926f827f7bb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27737203_20e9d4e9",
+        "filename": "ui/src/base/shared_disposable.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-01T14:19:25Z",
+      "side": 1,
+      "message": "Moved the types up to the top. Using `private readonly` in the constructor made `core` possibly undefined, which was not intended, and I couldn\u0027t work out a nice way around this.",
+      "parentUuid": "eb66e3ce_841e26bd",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 30
+      },
       "revId": "8c4ab60854172eeba83d090b437a926f827f7bb7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
