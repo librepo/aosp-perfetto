@@ -12,21 +12,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import asyncio
+import flask
 import logging
 import re
-import time
-import urllib
+import urllib.parse
 
 from datetime import datetime, timedelta
-from google.appengine.api import taskqueue
-
-import webapp2
-
-from common_utils import req, utc_now_iso, parse_iso_time, SCOPES
+from common_utils import init_logging, defer, req_async, utc_now_iso, parse_iso_time, SCOPES
 from config import DB, GERRIT_HOST, GERRIT_PROJECT, GERRIT_POLL_SEC, PROJECT
 from config import CI_SITE, GERRIT_VOTING_ENABLED, JOB_CONFIGS, LOGS_TTL_DAYS
 from config import TRUSTED_EMAILS, GCS_ARTIFACTS, JOB_TIMEOUT_SEC
 from config import CL_TIMEOUT_SEC
+from functools import wraps
 from stackdriver_metrics import STACKDRIVER_METRICS
 
 STACKDRIVER_API = 'https://monitoring.googleapis.com/v3/projects/%s' % PROJECT
@@ -37,108 +35,95 @@ SCOPES.append('https://www.googleapis.com/auth/datastore')
 SCOPES.append('https://www.googleapis.com/auth/monitoring')
 SCOPES.append('https://www.googleapis.com/auth/monitoring.write')
 
-last_tick = 0
+app = flask.Flask(__name__)
+
+is_handling_route = {}
 
 # ------------------------------------------------------------------------------
 # Misc utility functions
 # ------------------------------------------------------------------------------
 
 
-def defer(action, **kwargs):
-  '''Appends a task to the deferred queue.
-
-  Each task will become a new HTTP request made by the AppEngine service.
-  This pattern is used extensively here for several reasons:
-  - Auditability in logs: it's easier to scrape logs and debug.
-  - Stability: an exception fails only the current task not the whole function.
-  - Reliability: The AppEngine runtime will retry failed tasks with exponential
-    backoff.
-  - Performance: tasks are run concurrently, which is quite important given that
-    most of them are bound by HTTP latency to Gerrit of Firebase.
-  '''
-  taskqueue.add(
-      queue_name='deferred-jobs',
-      url='/controller/' + action,
-      params=kwargs,
-      method='GET')
-
-
-def create_stackdriver_metric_definitions():
-  logging.info('Creating Stackdriver metric definitions')
-  for name, metric in STACKDRIVER_METRICS.iteritems():
-    logging.info('Creating metric %s', name)
-    req('POST', STACKDRIVER_API + '/metricDescriptors', body=metric)
-
-
-def write_metrics(metric_dict):
-  now = utc_now_iso()
-  desc = {'timeSeries': []}
-  for key, spec in metric_dict.iteritems():
-    desc['timeSeries'] += [{
-        'metric': {
-            'type': STACKDRIVER_METRICS[key]['type'],
-            'labels': spec.get('l', {})
-        },
-        'resource': {
-            'type': 'global'
-        },
-        'points': [{
-            'interval': {
-                'endTime': now
-            },
-            'value': {
-                'int64Value': str(spec['v'])
-            }
-        }]
-    }]
-  try:
-    req('POST', STACKDRIVER_API + '/timeSeries', body=desc)
-  except Exception as e:
-    # Metric updates can easily fail due to Stackdriver API limitations.
-    msg = str(e)
-    if 'written more frequently than the maximum sampling' not in msg:
-      logging.error('Metrics update failed: %s', msg)
-
-
 def is_trusted(email):
   return re.match(TRUSTED_EMAILS, email)
 
 
+def no_concurrency(f):
+  route_name = f.__name__
+  is_handling_route[route_name] = False
+
+  @wraps(f)
+  async def decorated_function(*args, **kwargs):
+    if is_handling_route[route_name]:
+      return flask.abort(423, description='Handler already running')
+    is_handling_route[route_name] = True
+    try:
+      return await f(*args, **kwargs)
+    finally:
+      is_handling_route[route_name] = False
+
+  return decorated_function
+
+
 # ------------------------------------------------------------------------------
-# Deferred job handlers
+# HTTP handlers
 # ------------------------------------------------------------------------------
 
 
-def start(handler):
-  create_stackdriver_metric_definitions()
-  tick(handler)
+@app.route('/_ah/start', methods=['GET', 'POST'])
+async def start():
+  init_logging()
+  await create_stackdriver_metric_definitions()
+  return 'OK'
 
 
-def tick(handler):
-  global last_tick
-  now = time.time()
-  # Avoid avalanching effects due to the failsafe tick job in cron.yaml.
-  if now - last_tick < GERRIT_POLL_SEC - 1:
-    return
-  taskqueue.add(
-      url='/controller/tick', queue_name='tick', countdown=GERRIT_POLL_SEC)
-  defer('check_new_cls')
-  defer('check_pending_cls')
-  defer('update_queue_metrics')
-  last_tick = now
+@app.route('/controller/tick', methods=['GET', 'POST'])
+@no_concurrency
+async def tick():
+  await check_new_cls()
+  await check_pending_cls()
+  await update_queue_metrics()
+  return 'OK'
 
 
-def check_new_cls(handler):
+@app.route('/controller/queue_postsubmit_jobs', methods=['GET', 'POST'])
+@no_concurrency
+async def queue_postsubmit_jobs():
+  await do_queue_postsubmit_jobs('main')
+  return 'OK'
+
+
+@app.route('/controller/delete_expired_logs', methods=['GET', 'POST'])
+@no_concurrency
+async def delete_expired_logs():
+  await do_delete_expired_logs()
+  return 'OK'
+
+
+@app.route('/controller/delete_stale_jobs', methods=['GET', 'POST'])
+@no_concurrency
+async def delete_stale_jobs():
+  await do_delete_stale_jobs()
+  return 'OK'
+
+
+# ------------------------------------------------------------------------------
+# Deferred jobs
+# ------------------------------------------------------------------------------
+
+
+async def check_new_cls():
   ''' Poll for new CLs and asynchronously enqueue jobs for them.'''
   logging.info('Polling for new Gerrit CLs')
   date_limit = (datetime.utcnow() - timedelta(days=1)).strftime('%Y-%m-%d')
   url = 'https://%s/a/changes/' % GERRIT_HOST
-  url += '?o=CURRENT_REVISION&o=DETAILED_ACCOUNTS&o=LABELS&n=200'
+  url += '?o=CURRENT_REVISION&o=DETAILED_ACCOUNTS&o=LABELS&n=10'
   url += '&q=branch:main+project:%s' % GERRIT_PROJECT
   url += '+is:open+after:%s' % date_limit
-  resp = req('GET', url, gerrit=True)
+  resp = await req_async('GET', url, gerrit=True)
+  tasks = []
   for change in (change for change in resp if 'revisions' in change):
-    rev_hash = change['revisions'].keys()[0]
+    rev_hash = list(change['revisions'].keys())[0]
     rev = change['revisions'][rev_hash]
     owner = rev['uploader']['email']
     prs_ready = change['labels'].get('Presubmit-Ready', {}).get('approved', {})
@@ -147,15 +132,16 @@ def check_new_cls(handler):
     # account or are marked as Presubmit-Verified by a trustd account.
     if not is_trusted(owner) and not is_trusted(prs_owner):
       continue
-    defer(
-        'check_new_cl',
-        cl=str(change['_number']),
-        patchset=str(rev['_number']),
-        change_id=change['id'],
-        rev_hash=rev_hash,
-        ref=rev['ref'],
-        owner=rev['uploader']['email'],
-        wants_vote='1' if prs_ready else '0')
+    tasks.append(
+        defer(
+            check_new_cl(
+                cl=str(change['_number']),
+                patchset=str(rev['_number']),
+                change_id=change['id'],
+                rev_hash=rev_hash,
+                ref=rev['ref'],
+                wants_vote=True if prs_ready else False)))
+  await asyncio.gather(*tasks)
 
 
 def append_jobs(patch_obj, src, git_ref, now=None):
@@ -170,7 +156,7 @@ def append_jobs(patch_obj, src, git_ref, now=None):
   '''
   logging.info('Enqueueing jobs fos cl %s', src)
   timestamp = (now or datetime.utcnow()).strftime('%Y%m%d%H%M%S')
-  for cfg_name, env in JOB_CONFIGS.iteritems():
+  for cfg_name, env in JOB_CONFIGS.items():
     job_id = '%s--%s--%s' % (timestamp, src.replace('/', '-'), cfg_name)
     logging.info('Enqueueing job %s', job_id)
     patch_obj['jobs/' + job_id] = {
@@ -184,39 +170,35 @@ def append_jobs(patch_obj, src, git_ref, now=None):
     patch_obj[src]['jobs'][job_id] = 0
 
 
-def check_new_cl(handler):
+async def check_new_cl(change_id: str, rev_hash: str, cl: str, patchset: str,
+                       ref: str, wants_vote: bool):
   '''Creates the CL + jobs entries in the DB for the given CL if doesn't exist
 
   If exists check if a Presubmit-Ready label has been added and if so updates it
   with the message + vote.
   '''
-  change_id = handler.request.get('change_id')
-  rev_hash = handler.request.get('rev_hash')
-  cl = handler.request.get('cl')
-  patchset = handler.request.get('patchset')
-  ref = handler.request.get('ref')
-  wants_vote = handler.request.get('wants_vote') == '1'
-
   # We want to do two things here:
   # 1) If the CL doesn't exist (hence vote_prop is None) carry on below and
   #    enqueue jobs for it.
   # 2) If the CL exists, we don't need to kick new jobs. However, the user
   #    might have addeed a Presubmit-Ready label after we created the CL. In
   #    this case update the |wants_vote| flag and return.
-  vote_prop = req('GET', '%s/cls/%s-%s/wants_vote.json' % (DB, cl, patchset))
+  vote_prop = await req_async(
+      'GET', '%s/cls/%s-%s/wants_vote.json' % (DB, cl, patchset))
   if vote_prop is not None:
     if vote_prop != wants_vote and wants_vote:
       logging.info('Updating wants_vote flag on %s-%s', cl, patchset)
-      req('PUT', '%s/cls/%s-%s/wants_vote.json' % (DB, cl, patchset), body=True)
+      await req_async(
+          'PUT', '%s/cls/%s-%s/wants_vote.json' % (DB, cl, patchset), body=True)
       # If the label is applied after we have finished running all the jobs just
       # jump straight to the voting.
-      defer('check_pending_cl', cl_and_ps='%s-%s' % (cl, patchset))
+      await check_pending_cl(cl_and_ps='%s-%s' % (cl, patchset))
     return
 
   # This is the first time we see this patchset, enqueue jobs for it.
 
   # Dequeue jobs for older patchsets, if any.
-  defer('cancel_older_jobs', cl=cl, patchset=patchset)
+  await cancel_older_jobs(cl=cl, patchset=patchset)
 
   src = 'cls/%s-%s' % (cl, patchset)
   # Enqueue jobs for the latest patchset.
@@ -230,42 +212,44 @@ def check_new_cl(handler):
       'wants_vote': wants_vote,
   }
   append_jobs(patch_obj, src, ref)
-  req('PATCH', DB + '.json', body=patch_obj)
+  await req_async('PATCH', DB + '.json', body=patch_obj)
 
 
-def cancel_older_jobs(handler):
-  cl = handler.request.get('cl')
-  patchset = handler.request.get('patchset')
+async def cancel_older_jobs(cl: str, patchset: str):
   first_key = '%s-0' % cl
   last_key = '%s-z' % cl
   filt = 'orderBy="$key"&startAt="%s"&endAt="%s"' % (first_key, last_key)
-  cl_objs = req('GET', '%s/cls.json?%s' % (DB, filt)) or {}
-  for cl_and_ps, cl_obj in cl_objs.iteritems():
+  cl_objs = await req_async('GET', '%s/cls.json?%s' % (DB, filt)) or {}
+  tasks = []
+  for cl_and_ps, cl_obj in cl_objs.items():
     ps = int(cl_and_ps.split('-')[-1])
     if cl_obj.get('time_ended') or ps >= int(patchset):
       continue
     logging.info('Cancelling jobs for previous patchset %s', cl_and_ps)
-    map(lambda x: defer('cancel_job', job_id=x), cl_obj['jobs'].keys())
+    for job_id in cl_obj['jobs'].keys():
+      tasks.append(defer(cancel_job(job_id=job_id)))
+  await asyncio.gather(*tasks)
 
 
-def check_pending_cls(handler):
+async def check_pending_cls():
   # Check if any pending CL has completed (all jobs are done). If so publish
   # the comment and vote on the CL.
-  pending_cls = req('GET', '%s/cls_pending.json' % DB) or {}
-  for cl_and_ps, _ in pending_cls.iteritems():
-    defer('check_pending_cl', cl_and_ps=cl_and_ps)
+  pending_cls = await req_async('GET', '%s/cls_pending.json' % DB) or {}
+  tasks = []
+  for cl_and_ps, _ in pending_cls.items():
+    tasks.append(defer(check_pending_cl(cl_and_ps=cl_and_ps)))
+  await asyncio.gather(*tasks)
 
 
-def check_pending_cl(handler):
+async def check_pending_cl(cl_and_ps: str):
   # This function can be called twice on the same CL, e.g., in the case when the
   # Presubmit-Ready label is applied after we have finished running all the
   # jobs (we run presubmit regardless, only the voting is conditioned by PR).
-  cl_and_ps = handler.request.get('cl_and_ps')
-  cl_obj = req('GET', '%s/cls/%s.json' % (DB, cl_and_ps))
+  cl_obj = await req_async('GET', '%s/cls/%s.json' % (DB, cl_and_ps))
   all_jobs = cl_obj.get('jobs', {}).keys()
   pending_jobs = []
   for job_id in all_jobs:
-    job_status = req('GET', '%s/jobs/%s/status.json' % (DB, job_id))
+    job_status = await req_async('GET', '%s/jobs/%s/status.json' % (DB, job_id))
     pending_jobs += [job_id] if job_status in ('QUEUED', 'STARTED') else []
 
   if pending_jobs:
@@ -276,7 +260,8 @@ def check_pending_cl(handler):
     if age_sec > CL_TIMEOUT_SEC:
       logging.warning('Canceling %s, it has been pending for too long (%s sec)',
                       cl_and_ps, int(age_sec))
-      map(lambda x: defer('cancel_job', job_id=x), pending_jobs)
+      tasks = [defer(cancel_job(job_id)) for job_id in pending_jobs]
+      await asyncio.gather(*tasks)
     return
 
   logging.info('All jobs completed for CL %s', cl_and_ps)
@@ -286,16 +271,16 @@ def check_pending_cl(handler):
       'cls_pending/%s' % cl_and_ps: {},  # = DELETE
       'cls/%s/time_ended' % cl_and_ps: cl_obj.get('time_ended', utc_now_iso()),
   }
-  req('PATCH', '%s.json' % DB, body=patch_obj)
-  defer('update_cl_metrics', src='cls/' + cl_and_ps)
-  map(lambda x: defer('update_job_metrics', job_id=x), all_jobs)
+  await req_async('PATCH', '%s.json' % DB, body=patch_obj)
+  await update_cl_metrics(src='cls/' + cl_and_ps)
+  tasks = [defer(update_job_metrics(job_id)) for job_id in all_jobs]
+  await asyncio.gather(*tasks)
   if cl_obj.get('wants_vote'):
-    defer('comment_and_vote_cl', cl_and_ps=cl_and_ps)
+    await comment_and_vote_cl(cl_and_ps=cl_and_ps)
 
 
-def comment_and_vote_cl(handler):
-  cl_and_ps = handler.request.get('cl_and_ps')
-  cl_obj = req('GET', '%s/cls/%s.json' % (DB, cl_and_ps))
+async def comment_and_vote_cl(cl_and_ps: str):
+  cl_obj = await req_async('GET', '%s/cls/%s.json' % (DB, cl_and_ps))
 
   if cl_obj.get('voted'):
     logging.error('Already voted on CL %s', cl_and_ps)
@@ -311,7 +296,7 @@ def comment_and_vote_cl(handler):
   ui_links = []
   cancelled = False
   for job_id in cl_obj['jobs'].keys():
-    job_obj = req('GET', '%s/jobs/%s.json' % (DB, job_id))
+    job_obj = await req_async('GET', '%s/jobs/%s.json' % (DB, job_id))
     job_config = JOB_CONFIGS.get(job_obj['type'], {})
     if job_obj['status'] == 'CANCELLED':
       cancelled = True
@@ -336,7 +321,7 @@ def comment_and_vote_cl(handler):
     msg += 'FAIL:\n'
     msg += ''.join([
         '- %s/%s (%s)\n' % (log_url, job_id, status)
-        for (job_id, status) in failed_jobs.iteritems()
+        for (job_id, status) in failed_jobs.items()
     ])
   if passed_jobs:
     msg += '#\nPASS:\n'
@@ -351,33 +336,31 @@ def comment_and_vote_cl(handler):
   logging.info('Posting results for CL %s', cl_and_ps)
   url = 'https://%s/a/changes/%s/revisions/%s/review' % (
       GERRIT_HOST, cl_obj['change_id'], cl_obj['revision_id'])
-  req('POST', url, body=body, gerrit=True)
-  req('PUT', '%s/cls/%s/voted.json' % (DB, cl_and_ps), body=True)
+  await req_async('POST', url, body=body, gerrit=True)
+  await req_async('PUT', '%s/cls/%s/voted.json' % (DB, cl_and_ps), body=True)
 
 
-def queue_postsubmit_jobs(handler):
+async def do_queue_postsubmit_jobs(branch: str, revision: str = None):
   '''Creates the jobs entries in the DB for the given branch or revision
 
   Can be called in two modes:
     1. ?branch=main: Will retrieve the SHA1 of main and call the one below.
     2. ?branch=main&rev=deadbeef1234: queues jobs for the given revision.
   '''
-  prj = urllib.quote(GERRIT_PROJECT, '')
-  branch = handler.request.get('branch')
-  revision = handler.request.get('revision')
-  assert branch
+  prj = urllib.parse.quote(GERRIT_PROJECT, '')
+  assert (branch)
 
   if not revision:
     # Get the commit SHA1 of the head of the branch.
     url = 'https://%s/a/projects/%s/branches/%s' % (GERRIT_HOST, prj, branch)
-    revision = req('GET', url, gerrit=True)['revision']
-    assert revision
-    defer('queue_postsubmit_jobs', branch=branch, revision=revision)
+    revision = await req_async('GET', url, gerrit=True)['revision']
+    assert (revision)
+    await queue_postsubmit_jobs(branch=branch, revision=revision)
     return
 
   # Get the committer datetime for the given revision.
   url = 'https://%s/a/projects/%s/commits/%s' % (GERRIT_HOST, prj, revision)
-  commit_info = req('GET', url, gerrit=True)
+  commit_info = await req_async('GET', url, gerrit=True)
   time_committed = commit_info['committer']['date'].split('.')[0]
   time_committed = datetime.strptime(time_committed, '%Y-%m-%d %H:%M:%S')
 
@@ -396,30 +379,42 @@ def queue_postsubmit_jobs(handler):
   }
   ref = 'refs/heads/' + branch
   append_jobs(patch_obj, src, ref, now)
-  req('PATCH', DB + '.json', body=patch_obj)
+  await req_async('PATCH', DB + '.json', body=patch_obj)
 
 
-def delete_stale_jobs(handler):
+async def do_delete_expired_logs():
+  logs = await req_async('GET', '%s/logs.json?shallow=true' % (DB)) or {}
+  tasks = []
+  for job_id in logs.keys():
+    age_days = (datetime.now() - datetime.strptime(job_id[:8], '%Y%m%d')).days
+    if age_days > LOGS_TTL_DAYS:
+      tasks.append(defer(delete_job_logs(job_id=job_id)))
+  await asyncio.gather(*tasks)
+
+
+async def do_delete_stale_jobs():
   '''Deletes jobs that are left in the running queue for too long
 
   This is usually due to a crash in the VM that handles them.
   '''
-  running_jobs = req('GET', '%s/jobs_running.json?shallow=true' % (DB)) or {}
-  for job_id in running_jobs.iterkeys():
-    job = req('GET', '%s/jobs/%s.json' % (DB, job_id))
+  running_jobs = await req_async('GET', '%s/jobs_running.json?shallow=true' %
+                                 (DB)) or {}
+  tasks = []
+  for job_id in running_jobs.keys():
+    job = await req_async('GET', '%s/jobs/%s.json' % (DB, job_id))
     time_started = parse_iso_time(job.get('time_started', utc_now_iso()))
     age = (datetime.now() - time_started).total_seconds()
     if age > JOB_TIMEOUT_SEC * 2:
-      defer('cancel_job', job_id=job_id)
+      tasks.append(defer(cancel_job(job_id=job_id)))
+  await asyncio.gather(*tasks)
 
 
-def cancel_job(handler):
+async def cancel_job(job_id: str):
   '''Cancels a job if not completed or failed.
 
   This function is racy: workers can complete the queued jobs while we mark them
   as cancelled. The result of such race is still acceptable.'''
-  job_id = handler.request.get('job_id')
-  status = req('GET', '%s/jobs/%s/status.json' % (DB, job_id))
+  status = await req_async('GET', '%s/jobs/%s/status.json' % (DB, job_id))
   patch_obj = {
       'jobs_running/%s' % job_id: {},  # = DELETE,
       'jobs_queued/%s' % job_id: {},  # = DELETE,
@@ -427,26 +422,18 @@ def cancel_job(handler):
   if status in ('QUEUED', 'STARTED'):
     patch_obj['jobs/%s/status' % job_id] = 'CANCELLED'
     patch_obj['jobs/%s/time_ended' % job_id] = utc_now_iso()
-  req('PATCH', DB + '.json', body=patch_obj)
+  await req_async('PATCH', DB + '.json', body=patch_obj)
 
 
-def delete_expired_logs(handler):
-  logs = req('GET', '%s/logs.json?shallow=true' % (DB)) or {}
-  for job_id in logs.iterkeys():
-    age_days = (datetime.now() - datetime.strptime(job_id[:8], '%Y%m%d')).days
-    if age_days > LOGS_TTL_DAYS:
-      defer('delete_job_logs', job_id=job_id)
+async def delete_job_logs(job_id: str):
+  await req_async('DELETE', '%s/logs/%s.json' % (DB, job_id))
 
 
-def delete_job_logs(handler):
-  req('DELETE', '%s/logs/%s.json' % (DB, handler.request.get('job_id')))
-
-
-def update_cl_metrics(handler):
-  cl_obj = req('GET', '%s/%s.json' % (DB, handler.request.get('src')))
+async def update_cl_metrics(src: str):
+  cl_obj = await req_async('GET', '%s/%s.json' % (DB, src))
   t_queued = parse_iso_time(cl_obj['time_queued'])
   t_ended = parse_iso_time(cl_obj['time_ended'])
-  write_metrics({
+  await write_metrics({
       'ci_cl_completion_time': {
           'l': {},
           'v': int((t_ended - t_queued).total_seconds())
@@ -454,9 +441,8 @@ def update_cl_metrics(handler):
   })
 
 
-def update_job_metrics(handler):
-  job_id = handler.request.get('job_id')
-  job = req('GET', '%s/jobs/%s.json' % (DB, job_id))
+async def update_job_metrics(job_id: str):
+  job = await req_async('GET', '%s/jobs/%s.json' % (DB, job_id))
   metrics = {}
   if 'time_queued' in job and 'time_started' in job:
     t_queued = parse_iso_time(job['time_queued'])
@@ -477,47 +463,49 @@ def update_job_metrics(handler):
         'v': int((t_ended - t_started).total_seconds())
     }
   if metrics:
-    write_metrics(metrics)
+    await write_metrics(metrics)
 
 
-def update_queue_metrics(handler):
+async def update_queue_metrics():
   # Update the stackdriver metric that will drive the autoscaler.
-  queued = req('GET', DB + '/jobs_queued.json?shallow=true') or {}
-  running = req('GET', DB + '/jobs_running.json?shallow=true') or {}
-  write_metrics({'ci_job_queue_len': {'v': len(queued) + len(running)}})
+  queued = await req_async('GET', DB + '/jobs_queued.json?shallow=true') or {}
+  running = await req_async('GET', DB + '/jobs_running.json?shallow=true') or {}
+  logging.info('ci_job_queue_len: %d + %d', len(queued), len(running))
+  await write_metrics({'ci_job_queue_len': {'v': len(queued) + len(running)}})
 
 
-class ControllerHandler(webapp2.RequestHandler):
-  ACTIONS = {
-      'start': start,
-      'tick': tick,
-      'check_pending_cls': check_pending_cls,
-      'check_pending_cl': check_pending_cl,
-      'check_new_cls': check_new_cls,
-      'check_new_cl': check_new_cl,
-      'comment_and_vote_cl': comment_and_vote_cl,
-      'cancel_older_jobs': cancel_older_jobs,
-      'queue_postsubmit_jobs': queue_postsubmit_jobs,
-      'update_job_metrics': update_job_metrics,
-      'update_queue_metrics': update_queue_metrics,
-      'update_cl_metrics': update_cl_metrics,
-      'delete_expired_logs': delete_expired_logs,
-      'delete_job_logs': delete_job_logs,
-      'delete_stale_jobs': delete_stale_jobs,
-      'cancel_job': cancel_job,
-  }
-
-  def handle(self, action):
-    if action in ControllerHandler.ACTIONS:
-      return ControllerHandler.ACTIONS[action](self)
-    raise Exception('Invalid request %s' % action)
-
-  get = handle
-  post = handle
+async def create_stackdriver_metric_definitions():
+  logging.info('Creating Stackdriver metric definitions')
+  for name, metric in STACKDRIVER_METRICS.items():
+    logging.info('Creating metric %s', name)
+    await req_async('POST', STACKDRIVER_API + '/metricDescriptors', body=metric)
 
 
-app = webapp2.WSGIApplication([
-    ('/_ah/(start)', ControllerHandler),
-    (r'/controller/(\w+)', ControllerHandler),
-],
-                              debug=True)
+async def write_metrics(metric_dict):
+  now = utc_now_iso()
+  desc = {'timeSeries': []}
+  for key, spec in metric_dict.items():
+    desc['timeSeries'] += [{
+        'metric': {
+            'type': STACKDRIVER_METRICS[key]['type'],
+            'labels': spec.get('l', {})
+        },
+        'resource': {
+            'type': 'global'
+        },
+        'points': [{
+            'interval': {
+                'endTime': now
+            },
+            'value': {
+                'int64Value': str(spec['v'])
+            }
+        }]
+    }]
+  try:
+    await req_async('POST', STACKDRIVER_API + '/timeSeries', body=desc)
+  except Exception as e:
+    # Metric updates can easily fail due to Stackdriver API limitations.
+    msg = str(e)
+    if 'written more frequently than the maximum sampling' not in msg:
+      logging.error('Metrics update failed: %s', msg)
