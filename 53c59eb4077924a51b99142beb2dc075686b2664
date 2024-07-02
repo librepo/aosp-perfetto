@@ -34,6 +34,23 @@
       "parentUuid": "bbd12e87_663fa4af",
       "revId": "53c59eb4077924a51b99142beb2dc075686b2664",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb46e12a_f793dfe6",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2024-07-02T12:30:46Z",
+      "side": 1,
+      "message": "Did we intend this to be:\n\n```\nPERFETTO_CHECK(parent_id_it !\u003d parents.end());\n```\n\ninstead?  (Maybe a copy/paste of the above check which didn\u0027t get fully changed?)",
+      "revId": "53c59eb4077924a51b99142beb2dc075686b2664",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
