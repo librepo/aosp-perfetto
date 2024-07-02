@@ -13,13 +13,15 @@
 # limitations under the License.
 
 import json
-import httplib2
 import os
 import logging
 import threading
+import google.auth
+import google.auth.transport.requests
+import requests
 
+from base64 import b64encode
 from datetime import datetime
-from oauth2client.client import GoogleCredentials
 from config import PROJECT
 
 tls = threading.local()
@@ -30,6 +32,13 @@ SCOPES = []
 
 class ConcurrentModificationError(Exception):
   pass
+
+
+def get_access_token():
+  credentials, _project = google.auth.default(scopes=SCOPES)
+  request = google.auth.transport.requests.Request()
+  credentials.refresh(request)
+  return credentials.token
 
 
 def get_gerrit_credentials():
@@ -52,7 +61,7 @@ def get_gerrit_credentials():
   return user, gitcookie
 
 
-def req(method, uri, body=None, req_etag=False, etag=None, gerrit=False):
+def req(method, url, body=None, req_etag=False, etag=None, gerrit=False):
   '''Helper function to handle authenticated HTTP requests.
 
   Cloud API and Gerrit require two different types of authentication and as
@@ -64,27 +73,29 @@ def req(method, uri, body=None, req_etag=False, etag=None, gerrit=False):
   hdr = {'Content-Type': 'application/json; charset=UTF-8'}
   tls_key = 'gerrit_http' if gerrit else 'oauth2_http'
   if hasattr(tls, tls_key):
-    http = getattr(tls, tls_key)
+    auth_header = getattr(tls, tls_key)
   else:
-    http = httplib2.Http()
-    setattr(tls, tls_key, http)
     if gerrit:
-      http.add_credentials(*get_gerrit_credentials())
+      creds = '%s:%s' % get_gerrit_credentials()
+      auth_header = 'Basic ' + b64encode(creds.encode('utf-8')).decode('utf-8')
     elif SCOPES:
-      creds = GoogleCredentials.get_application_default().create_scoped(SCOPES)
-      creds.authorize(http)
+      auth_header = 'Bearer ' + get_access_token()
+    setattr(tls, tls_key, auth_header)
 
+  hdr['Authorization'] = auth_header
   if req_etag:
     hdr['X-Firebase-ETag'] = 'true'
   if etag:
     hdr['if-match'] = etag
   body = None if body is None else json.dumps(body)
-  logging.debug('%s %s', method, uri)
-  resp, res = http.request(uri, method=method, headers=hdr, body=body)
-  if resp.status == 200:
+  logging.info('%s %s', method, url)
+  resp = requests.request(method, url, headers=hdr, data=body)
+  res = resp.content.decode('utf-8')
+  if resp.status_code == 200:
     res = res[4:] if gerrit else res  # Strip Gerrit XSSI projection chars.
-    return (json.loads(res), resp['etag']) if req_etag else json.loads(res)
-  elif resp.status == 412:
+    resp_etag = resp.headers.get('etag')
+    return (json.loads(res), resp_etag) if req_etag else json.loads(res)
+  elif resp.status_code == 412:
     raise ConcurrentModificationError()
   else:
     delattr(tls, tls_key)
@@ -105,6 +116,6 @@ def utc_now_iso(utcnow=None):
 
 def init_logging():
   logging.basicConfig(
-      format='%(asctime)s %(levelname)-8s %(message)s',
+      format='%(levelname)-8s %(asctime)s %(message)s',
       level=logging.DEBUG if os.getenv('VERBOSE') else logging.INFO,
       datefmt=r'%Y-%m-%d %H:%M:%S')

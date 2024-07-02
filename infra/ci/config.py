@@ -31,7 +31,7 @@ GERRIT_VOTING_ENABLED = True
 LOGLEVEL = 'info'
 
 # Cloud config (GCE = Google Compute Engine, GAE = Google App Engine)
-PROJECT = 'perfetto-ci'
+PROJECT = 'perfetto-ci-testing'
 GAE_VERSION = 'prod'
 DB_ROOT = 'https://%s.firebaseio.com' % PROJECT
 DB = DB_ROOT + '/ci'
