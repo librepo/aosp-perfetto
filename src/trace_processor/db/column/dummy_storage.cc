@@ -18,6 +18,7 @@
 
 #include <cstdint>
 #include <optional>
+#include <vector>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/trace_processor/basic_types.h"
@@ -69,6 +70,10 @@ std::optional<Token> DummyStorage::ChainImpl::MaxElement(Indices&) const {
 }
 
 std::optional<Token> DummyStorage::ChainImpl::MinElement(Indices&) const {
+  PERFETTO_FATAL("Shouldn't be called");
+}
+
+std::vector<SqlValue> DummyStorage::ChainImpl::GetColumn(Range) const {
   PERFETTO_FATAL("Shouldn't be called");
 }
 

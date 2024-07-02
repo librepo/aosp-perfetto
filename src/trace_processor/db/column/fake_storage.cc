@@ -130,6 +130,10 @@ void FakeStorageChain::StableSort(SortToken*, SortToken*, SortDirection) const {
   PERFETTO_FATAL("Not implemented");
 }
 
+std::vector<SqlValue> FakeStorageChain::GetColumn(Range) const {
+  PERFETTO_FATAL("Not implemented");
+}
+
 SqlValue FakeStorageChain::Get_AvoidUsingBecauseSlow(uint32_t) const {
   PERFETTO_FATAL("Not implemented");
 }

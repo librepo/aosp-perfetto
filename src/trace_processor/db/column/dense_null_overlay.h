@@ -67,6 +67,8 @@ class DenseNullOverlay final : public DataLayer {
 
     std::optional<Token> MinElement(Indices&) const override;
 
+    std::vector<SqlValue> GetColumn(Range) const override;
+
     SqlValue Get_AvoidUsingBecauseSlow(uint32_t index) const override;
 
     void Serialize(StorageProto*) const override;

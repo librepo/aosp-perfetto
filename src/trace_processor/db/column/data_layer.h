@@ -325,6 +325,9 @@ class DataLayerChain {
                                     SqlValue value,
                                     const OrderedIndices& indices) const;
 
+  // Returns the vector representing the column.
+  virtual std::vector<SqlValue> GetColumn(Range) const = 0;
+
   // Returns the SqlValue representing the value at a given index.
   //
   // This function might be very tempting to use as it appears cheap on the

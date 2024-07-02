@@ -631,6 +631,16 @@ std::optional<Token> StringStorage::ChainImpl::MinElement(
   return *tok;
 }
 
+std::vector<SqlValue> StringStorage::ChainImpl::GetColumn(Range range) const {
+  std::vector<SqlValue> ret;
+  ret.reserve(range.size());
+  for (uint32_t i = 0; i < range.size(); i++) {
+    ret.push_back(
+        SqlValue::String(string_pool_->Get((*data_)[range.start + i]).c_str()));
+  }
+  return ret;
+}
+
 SqlValue StringStorage::ChainImpl::Get_AvoidUsingBecauseSlow(
     uint32_t index) const {
   StringPool::Id id = (*data_)[index];

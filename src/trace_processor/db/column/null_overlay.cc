@@ -322,6 +322,28 @@ std::optional<Token> NullOverlay::ChainImpl::MinElement(
   return inner_->MinElement(indices);
 }
 
+std::vector<SqlValue> NullOverlay::ChainImpl::GetColumn(Range r) const {
+  std::vector<SqlValue> inner_res = inner_->GetColumn(
+      Range(non_null_->CountSetBits(r.start), non_null_->CountSetBits(r.end)));
+
+  // Initialize a vector of SqlValue nulls.
+  std::vector<SqlValue> ret(r.size());
+
+  // For each set bit in |non_null_| in Range |r|, push the corresponding value
+  // from |inner_res|.
+  uint32_t inner_i = 0;
+  for (auto i : non_null_->GetSetBitIndices()) {
+    if (!r.Contains(i)) {
+      continue;
+    }
+    ret[i] = inner_res[inner_i];
+    inner_i++;
+  }
+  PERFETTO_DCHECK(inner_i == inner_res.size());
+
+  return ret;
+}
+
 SqlValue NullOverlay::ChainImpl::Get_AvoidUsingBecauseSlow(
     uint32_t index) const {
   return non_null_->IsSet(index)

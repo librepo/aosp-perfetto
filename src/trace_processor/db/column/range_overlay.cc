@@ -149,6 +149,11 @@ std::optional<Token> RangeOverlay::ChainImpl::MaxElement(
   return inner_->MaxElement(indices);
 }
 
+std::vector<SqlValue> RangeOverlay::ChainImpl::GetColumn(Range r) const {
+  return inner_->GetColumn(
+      Range(r.start + range_->start, r.end + range_->start));
+}
+
 SqlValue RangeOverlay::ChainImpl::Get_AvoidUsingBecauseSlow(
     uint32_t index) const {
   return inner_->Get_AvoidUsingBecauseSlow(index + range_->start);

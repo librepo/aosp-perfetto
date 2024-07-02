@@ -273,6 +273,19 @@ std::optional<Token> DenseNullOverlay::ChainImpl::MinElement(
                                                  : *first_null_it;
 }
 
+std::vector<SqlValue> DenseNullOverlay::ChainImpl::GetColumn(
+    Range range) const {
+  std::vector<SqlValue> ret = inner_->GetColumn(range);
+
+  for (uint32_t i = 0; i < range.size(); i++) {
+    if (!non_null_->IsSet(i + range.start)) {
+      ret[i] = SqlValue();
+    }
+  }
+
+  return ret;
+}
+
 SqlValue DenseNullOverlay::ChainImpl::Get_AvoidUsingBecauseSlow(
     uint32_t index) const {
   return non_null_->IsSet(index) ? inner_->Get_AvoidUsingBecauseSlow(index)

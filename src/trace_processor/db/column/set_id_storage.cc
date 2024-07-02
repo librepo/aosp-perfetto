@@ -341,6 +341,15 @@ std::optional<Token> SetIdStorage::ChainImpl::MinElement(
   return *tok;
 }
 
+std::vector<SqlValue> SetIdStorage::ChainImpl::GetColumn(Range range) const {
+  std::vector<SqlValue> ret;
+  ret.reserve(range.size());
+  for (uint32_t i = 0; i < range.size(); i++) {
+    ret.push_back(SqlValue::Long((*values_)[range.start + i]));
+  }
+  return ret;
+}
+
 SqlValue SetIdStorage::ChainImpl::Get_AvoidUsingBecauseSlow(
     uint32_t index) const {
   return SqlValue::Long((*values_)[index]);
