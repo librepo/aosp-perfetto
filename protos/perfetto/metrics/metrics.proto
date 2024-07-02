@@ -318,7 +318,7 @@ message TraceMetrics {
   optional AndroidBroadcastsMetric android_broadcasts = 68;
 
   // Android Wattson app startup metrics.
-  optional AndroidWattsonAppStartupMetric wattson_app_startup = 69;
+  optional AndroidWattsonTimePeriodMetric wattson_app_startup = 69;
 
   // Android
   // Demo extensions.

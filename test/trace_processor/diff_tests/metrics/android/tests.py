@@ -371,16 +371,53 @@ class AndroidMetrics(TestSuite):
         wattson_app_startup {
           startups_info {
             startup_id: 1
-            estimate_scu_interconnect_mw: 1107.46
-            estimate_little_cpus_mw: 613.49
-            estimate_mid_cpus_mw: 684.19
-            estimate_big_cpus_mw: 2163.02
+            startup_dur: 385136434
+            cpu_subsystem {
+              name: "cpu_subsystem"
+              estimate_mw: 4568.159180
+              subsystem {
+                name: "dsu"
+                estimate_mw: 1142.600708
+              }
+              subsystem {
+                name: "cpu0"
+                estimate_mw: 149.026062
+              }
+              subsystem {
+                name: "cpu1"
+                estimate_mw: 130.140015
+              }
+              subsystem {
+                name: "cpu2"
+                estimate_mw: 127.601807
+              }
+              subsystem {
+                name: "cpu3"
+                estimate_mw: 171.585205
+              }
+              subsystem {
+                name: "cpu4"
+                estimate_mw: 344.394531
+              }
+              subsystem {
+                name: "cpu5"
+                estimate_mw: 339.792725
+              }
+              subsystem {
+                name: "cpu6"
+                estimate_mw: 1080.465820
+              }
+              subsystem {
+                name: "cpu7"
+                estimate_mw: 1082.552246
+              }
+            }
           }
-          num_startups: 1
-          avg_startup_dur: 385136434
-          avg_estimate_scu_interconnect_mw: 1107.46
-          avg_estimate_little_cpus_mw: 613.49
-          avg_estimate_mid_cpus_mw: 684.19
-          avg_estimate_big_cpus_mw: 2163.02
+          avg_cpu_subsystem {
+            subsystem_name: "cpu_subsystem"
+            num_startups: 1
+            avg_startup_dur: 384847394
+            avg_estimate_mw: 4568.159180
+          }
         }
         """))

@@ -2839,34 +2839,32 @@ message UnsymbolizedFrames {
 
 // Begin of protos/perfetto/metrics/android/wattson_app_startup.proto
 
-message AndroidWattsonComponentEstimate {
-  // Unique id identifiying startup instance
-  optional int32 startup_id = 1;
-  // Estimate in mW of the SCU interconnect
-  optional float estimate_scu_interconnect_mw = 2;
-  // Estimate in mW of the little CPU cluster
-  optional float estimate_little_cpus_mw = 3;
-  // Estimate in mW of the mid CPU cluster
-  optional float estimate_mid_cpus_mw = 4;
-  // Estimate in mW of the big CPU cluster
-  optional float estimate_big_cpus_mw = 5;
+// Root metric from which other metrics are encapsulated
+message AndroidWattsonTimePeriodMetric {
+  repeated AndroidWattsonEstimateInfo startups_info = 1;
+  optional AndroidWattsonAverageSubsystemEstimate avg_cpu_subsystem = 2;
 }
 
-message AndroidWattsonAppStartupMetric {
-  // Average estimate in mW for HW components of each startup
-  repeated AndroidWattsonComponentEstimate startups_info = 1;
-  // Number of app startups
+// Lists per subsystem estimate for each startup
+message AndroidWattsonEstimateInfo {
+  optional int32 startup_id = 1;
+  optional int64 startup_dur = 2;
+  // Can extend this in future to more subsystems (e.g. gpu_subsystem, BT, etc.)
+  repeated AndroidWattsonSubsystemEstimate cpu_subsystem = 3;
+}
+
+message AndroidWattsonSubsystemEstimate {
+  optional string name = 1;
+  optional float estimate_mw = 2;
+  // Recursive to get breakdown of subsystems within each subsystem
+  repeated AndroidWattsonSubsystemEstimate subsystem = 3;
+}
+
+message AndroidWattsonAverageSubsystemEstimate {
+  optional string subsystem_name = 1;
   optional int32 num_startups = 2;
-  // Average duration of all app startups
   optional int64 avg_startup_dur = 3;
-  // Average estimate of startups in mW of the SCU interconnect
-  optional float avg_estimate_scu_interconnect_mw = 4;
-  // Average estimate of startups in mW of the little CPU cluster
-  optional float avg_estimate_little_cpus_mw = 5;
-  // Average estimate of startups in mW of the mid CPU cluster
-  optional float avg_estimate_mid_cpus_mw = 6;
-  // Average estimate in of startups mW of the big CPU cluster
-  optional float avg_estimate_big_cpus_mw = 7;
+  optional float avg_estimate_mw = 4;
 }
 
 // End of protos/perfetto/metrics/android/wattson_app_startup.proto
@@ -3114,7 +3112,7 @@ message TraceMetrics {
   optional AndroidBroadcastsMetric android_broadcasts = 68;
 
   // Android Wattson app startup metrics.
-  optional AndroidWattsonAppStartupMetric wattson_app_startup = 69;
+  optional AndroidWattsonTimePeriodMetric wattson_app_startup = 69;
 
   // Android
   // Demo extensions.

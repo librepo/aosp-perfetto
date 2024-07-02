@@ -14,7 +14,7 @@
 -- limitations under the License.
 
 INCLUDE PERFETTO MODULE android.startup.startups;
-INCLUDE PERFETTO MODULE wattson.curves.grouped;
+INCLUDE PERFETTO MODULE wattson.curves.ungrouped;
 
 DROP VIEW IF EXISTS _app_startup_window;
 CREATE PERFETTO VIEW _app_startup_window AS
@@ -27,61 +27,146 @@ FROM android_startups;
 DROP TABLE IF EXISTS _windowed_wattson;
 CREATE VIRTUAL TABLE _windowed_wattson
 USING
-  SPAN_JOIN(_app_startup_window, wattson_estimate_per_component);
+  SPAN_JOIN(_app_startup_window, _system_state_curves);
 
-DROP VIEW IF EXISTS _wattson_components_filtered;
-CREATE PERFETTO VIEW _wattson_components_filtered AS
-WITH _energy_in_windows AS (
-  SELECT
-    SUM(l3) as total_l3_mws,
-    SUM(dur * little_cpus) total_little_cpus_mws,
-    SUM(dur * mid_cpus) total_mid_cpus_mws,
-    SUM(dur * big_cpus) total_big_cpus_mws,
-    SUM(dur) as total_dur,
-    startup_id
-  FROM _windowed_wattson
-  GROUP BY startup_id
-  )
+DROP VIEW IF EXISTS _wattson_base_components_pws;
+CREATE PERFETTO VIEW _wattson_base_components_pws AS
 SELECT
+  -- *_curve is in units of mW, so multiplying by ns gives pWs
+  SUM(static_curve * dur) as static_pws,
+  SUM(cpu0_curve * dur) as cpu0_pws,
+  SUM(cpu1_curve * dur) as cpu1_pws,
+  SUM(cpu2_curve * dur) as cpu2_pws,
+  SUM(cpu3_curve * dur) as cpu3_pws,
+  SUM(cpu4_curve * dur) as cpu4_pws,
+  SUM(cpu5_curve * dur) as cpu5_pws,
+  SUM(cpu6_curve * dur) as cpu6_pws,
+  SUM(cpu7_curve * dur) as cpu7_pws,
   -- L3/SCU interconnect is already scaled by 10^6 in the L3 LUTs, so when
-  -- converting to mW by dividing by ns, need to scale by 10^3
-  ROUND(total_l3_mws * 1000 / total_dur, 2) as estimate_scu_interconnect_mw,
-  ROUND(total_little_cpus_mws / total_dur, 2) as estimate_little_cpus_mw,
-  ROUND(total_mid_cpus_mws / total_dur, 2) as estimate_mid_cpus_mw,
-  ROUND(total_big_cpus_mws / total_dur, 2) as estimate_big_cpus_mw,
-  total_dur,
+  -- converting to pWs need to scale by 10^3
+  SUM(l3_hit_value + l3_miss_value) * 1000 as l3_pws,
+  SUM(dur) as total_dur,
   startup_id
-FROM _energy_in_windows
+FROM _windowed_wattson
+GROUP BY startup_id;
+
+DROP VIEW IF EXISTS _wattson_cpu_subsystem_grouped;
+CREATE PERFETTO VIEW _wattson_cpu_subsystem_grouped AS
+SELECT
+  startup_id,
+  total_dur,
+  'cpu_subsystem' as name,
+  (cpu0_pws + cpu1_pws + cpu2_pws + cpu3_pws +
+    cpu4_pws + cpu5_pws + cpu6_pws + cpu7_pws +
+    static_pws + l3_pws) / total_dur as estimate_mw
+FROM _wattson_base_components_pws
+GROUP BY startup_id;
+
+DROP VIEW IF EXISTS _wattson_cpu_subsubsystem_grouped;
+CREATE PERFETTO VIEW _wattson_cpu_subsubsystem_grouped AS
+SELECT
+  startup_id,
+  'dsu' as name,
+  (static_pws + l3_pws) / total_dur as estimate_mw
+FROM _wattson_base_components_pws GROUP BY startup_id
+UNION ALL
+SELECT
+  startup_id,
+  'cpu0' as name,
+  cpu0_pws / total_dur as estimate_mw
+FROM _wattson_base_components_pws GROUP BY startup_id
+UNION ALL
+SELECT
+  startup_id,
+  'cpu1' as name,
+  cpu1_pws / total_dur as estimate_mw
+FROM _wattson_base_components_pws GROUP BY startup_id
+UNION ALL
+SELECT
+  startup_id,
+  'cpu2' as name,
+  cpu2_pws / total_dur as estimate_mw
+FROM _wattson_base_components_pws GROUP BY startup_id
+UNION ALL
+SELECT
+  startup_id,
+  'cpu3' as name,
+  cpu3_pws / total_dur as estimate_mw
+FROM _wattson_base_components_pws GROUP BY startup_id
+UNION ALL
+SELECT
+  startup_id,
+  'cpu4' as name,
+  cpu4_pws / total_dur as estimate_mw
+FROM _wattson_base_components_pws GROUP BY startup_id
+UNION ALL
+SELECT
+  startup_id,
+  'cpu5' as name,
+  cpu5_pws / total_dur as estimate_mw
+FROM _wattson_base_components_pws GROUP BY startup_id
+UNION ALL
+SELECT
+  startup_id,
+  'cpu6' as name,
+  cpu6_pws / total_dur as estimate_mw
+FROM _wattson_base_components_pws GROUP BY startup_id
+UNION ALL
+SELECT
+  startup_id,
+  'cpu7' as name,
+  cpu7_pws / total_dur as estimate_mw
+FROM _wattson_base_components_pws GROUP BY startup_id;
+
+DROP VIEW IF EXISTS cpu_subsubsystem_estimate_per_startup_proto;
+CREATE PERFETTO VIEW cpu_subsubsystem_estimate_per_startup_proto AS
+SELECT
+  startup_id,
+  RepeatedField(
+    AndroidWattsonSubsystemEstimate(
+      'name', name,
+      'estimate_mw', estimate_mw
+    )
+  ) AS proto
+FROM _wattson_cpu_subsubsystem_grouped
+GROUP BY startup_id;
+
+DROP VIEW IF EXISTS cpu_subsystem_estimate_per_startup_proto;
+CREATE PERFETTO VIEW cpu_subsystem_estimate_per_startup_proto AS
+SELECT
+  startup_id,
+  RepeatedField(
+    AndroidWattsonSubsystemEstimate(
+      'name', name,
+      'estimate_mw', estimate_mw,
+      'subsystem', cpu_subsubsystem_estimate_per_startup_proto.proto
+    )
+  ) AS proto
+FROM _wattson_cpu_subsystem_grouped
+JOIN cpu_subsubsystem_estimate_per_startup_proto USING (startup_id)
 GROUP BY startup_id;
 
 DROP VIEW IF EXISTS wattson_app_startup_output;
 CREATE PERFETTO VIEW wattson_app_startup_output AS
-SELECT AndroidWattsonAppStartupMetric(
+SELECT AndroidWattsonTimePeriodMetric(
   'startups_info', (
     SELECT RepeatedField(
-      AndroidWattsonComponentEstimate(
+      AndroidWattsonEstimateInfo(
         'startup_id', startup_id,
-        'estimate_scu_interconnect_mw', estimate_scu_interconnect_mw,
-        'estimate_little_cpus_mw', estimate_little_cpus_mw,
-        'estimate_mid_cpus_mw', estimate_mid_cpus_mw,
-        'estimate_big_cpus_mw', estimate_big_cpus_mw
+        'startup_dur', dur,
+        'cpu_subsystem', cpu_subsystem_estimate_per_startup_proto.proto
       )
     )
-    FROM _wattson_components_filtered
+    FROM _app_startup_window
+    JOIN cpu_subsystem_estimate_per_startup_proto USING (startup_id)
   ),
-  'num_startups', (SELECT COUNT(startup_id) FROM _app_startup_window),
-  'avg_startup_dur', (SELECT cast_int!(AVG(dur)) FROM _app_startup_window),
-  'avg_estimate_scu_interconnect_mw',
-  (SELECT AVG(estimate_scu_interconnect_mw) as estimate_scu_interconnect_mw
-    FROM _wattson_components_filtered),
-  'avg_estimate_little_cpus_mw',
-  (SELECT AVG(estimate_little_cpus_mw) as estimate_little_cpus_mw
-    FROM _wattson_components_filtered),
-  'avg_estimate_mid_cpus_mw',
-  (SELECT AVG(estimate_mid_cpus_mw) as estimate_mid_cpus_mw
-    FROM _wattson_components_filtered),
-  'avg_estimate_big_cpus_mw',
-  (SELECT AVG(estimate_big_cpus_mw) as estimate_big_cpus_mw
-    FROM _wattson_components_filtered)
+  'avg_cpu_subsystem', (
+    SELECT AndroidWattsonAverageSubsystemEstimate(
+      'subsystem_name', 'cpu_subsystem',
+      'num_startups', (SELECT COUNT(startup_id) FROM _wattson_cpu_subsystem_grouped),
+      'avg_startup_dur', (SELECT cast_int!(AVG(total_dur)) FROM _wattson_cpu_subsystem_grouped),
+      'avg_estimate_mw', (SELECT AVG(estimate_mw) FROM _wattson_cpu_subsystem_grouped)
+    )
+  )
 );
 
