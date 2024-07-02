@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dfa9101_4a943069",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-02T08:39:55Z",
+      "side": 1,
+      "message": "Turns out the class field initialization issue isn\u0027t a problem on TS 5.5.",
+      "revId": "f82fa173938112320366503935da1f21bebd658b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
