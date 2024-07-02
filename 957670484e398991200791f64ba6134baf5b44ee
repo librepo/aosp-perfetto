@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e968b29_6146a893",
+        "filename": "ui/src/controller/aggregation/wattson_thread_aggregation_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-02T18:30:26Z",
+      "side": 1,
+      "message": "Going to do this create subsequent patch to address this so this can go in",
+      "parentUuid": "390a39d2_6e7ecd55",
+      "range": {
+        "startLine": 35,
+        "startChar": 10,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "957670484e398991200791f64ba6134baf5b44ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4658bc7_c6c60a58",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a96ffce_93044290",
+        "filename": "ui/src/controller/aggregation/wattson_thread_aggregation_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-02T18:30:26Z",
+      "side": 1,
+      "message": "Going to do this create subsequent patch to address this so this can go in",
+      "parentUuid": "c4658bc7_c6c60a58",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 5
+      },
+      "revId": "957670484e398991200791f64ba6134baf5b44ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "536a27ca_6d7ffaa8",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-07-02T17:23:48Z",
       "side": 1,
       "message": "Nit: I noticed that the order of these columns was slightly different to their order in the other aggregation tab, could possibly make this the same for consistency",
+      "range": {
+        "startLine": 150,
+        "startChar": 6,
+        "endLine": 173,
+        "endChar": 8
+      },
+      "revId": "957670484e398991200791f64ba6134baf5b44ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d3056df_93151572",
+        "filename": "ui/src/controller/aggregation/wattson_thread_aggregation_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-02T18:30:26Z",
+      "side": 1,
+      "message": "The different tabs have different elements, but of the ones common to all the tabs are in the same order.",
+      "parentUuid": "536a27ca_6d7ffaa8",
       "range": {
         "startLine": 150,
         "startChar": 6,
