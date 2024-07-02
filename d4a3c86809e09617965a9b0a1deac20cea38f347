@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae9fb150_3e2a3952",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-02T20:48:56Z",
+      "side": 1,
+      "message": "The amazing thing is that the AI has written 90% of this script :D",
+      "revId": "d4a3c86809e09617965a9b0a1deac20cea38f347",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
