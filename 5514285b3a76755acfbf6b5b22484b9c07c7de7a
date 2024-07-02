@@ -113,6 +113,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82a18d76_5c5bdc96",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/pinBlockingCall.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-02T04:21:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8587b07c_c3634cee",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 69
+      },
+      "revId": "5514285b3a76755acfbf6b5b22484b9c07c7de7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a62d3df3_b4ed89e3",
@@ -150,6 +174,30 @@
       "side": 1,
       "message": "Yes I am looking into it. I have actually made a list of metric names to try for each of the handlers\u0027 match functions but I am not sure where to upload them. I will edit the description later when uploading the tests.",
       "parentUuid": "a62d3df3_b4ed89e3",
+      "range": {
+        "startLine": 22,
+        "startChar": 16,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "5514285b3a76755acfbf6b5b22484b9c07c7de7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00df8513_a81dbfdf",
+        "filename": "ui/src/plugins/dev.perfetto.PinJankMetricSlice/handlers/pinBlockingCall.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-02T04:21:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f61c9fd_c5a73198",
       "range": {
         "startLine": 22,
         "startChar": 16,
