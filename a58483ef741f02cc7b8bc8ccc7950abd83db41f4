@@ -16,6 +16,29 @@
       "message": "3 of the patches in the patchset are very similar, so was wondering if you have any suggestions as to how to re-use the code instead of duplicating it",
       "revId": "a58483ef741f02cc7b8bc8ccc7950abd83db41f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73b08cd5_adcd30ae",
+        "filename": "ui/src/controller/aggregation/wattson_process_aggregation_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-02T17:25:27Z",
+      "side": 1,
+      "message": "As mentioned in the earlier patch, perhaps this is common enough with the other controllers to be pulled out into a separate function",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 5
+      },
+      "revId": "a58483ef741f02cc7b8bc8ccc7950abd83db41f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
