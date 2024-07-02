@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70563fac_188a64d3",
+        "filename": "test/trace_processor/diff_tests/parser/android/tests_windowmanager.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-02T11:47:00Z",
+      "side": 1,
+      "message": "Please do not expose id, id values are not guarantied to be stable over time, this makes the tests brittle.",
+      "range": {
+        "startLine": 28,
+        "startChar": 63,
+        "endLine": 32,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0f364baf_35059695",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/parser/android/tests_windowmanager.py",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "          ts\n"
+            },
+            {
+              "path": "test/trace_processor/diff_tests/parser/android/tests_windowmanager.py",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "        \"ts\"\n        558296470731\n        558884171862\n"
+            }
+          ]
+        }
+      ],
+      "revId": "083cf936a11b2c363269c6e633dd471cd53a46c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
