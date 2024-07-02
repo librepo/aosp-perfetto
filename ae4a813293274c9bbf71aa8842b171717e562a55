@@ -16,6 +16,24 @@
       "message": "Can you explain a bit how the recoridng page here has anything to do with ETW? the cl doesn\u0027t look problematic at all but i\u0027m missing something here",
       "revId": "ae4a813293274c9bbf71aa8842b171717e562a55",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6970d222_60f0c379",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-07-02T20:33:49Z",
+      "side": 1,
+      "message": "The goal is to enable users to start an ETW tracing session directly through the Perfetto UI, similar to how we initiate Chrome tracing through the recording page. This will allow users to seamlessly open and analyze ETW traces within Perfetto. (I\u0027ll update the CL description to clarify this.)\n\nFor context, this CL builds upon previous work that aimed to add ETW tracing capabilities to the Perfetto UI. We now have the infrastructure in place to pass information from the UI, collect trace data, process it using trace_processor, and display it within Perfetto. This CL focuses on streamlining this process to make it more user-friendly and accessible directly through Perfetto.\n\nAn important caveat is that, currently, this feature requires launching Chrome with administrator privileges. We do have a plan to remove this limitation in the future, allowing ETW tracing sessions to be started without the necessity to start chrome with admin rights.",
+      "parentUuid": "1ad68120_9a1d0821",
+      "revId": "ae4a813293274c9bbf71aa8842b171717e562a55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
