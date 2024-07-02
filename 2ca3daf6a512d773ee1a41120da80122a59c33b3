@@ -34,6 +34,24 @@
       "parentUuid": "3f741425_7ea3afff",
       "revId": "2ca3daf6a512d773ee1a41120da80122a59c33b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53374df1_c7ba23b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-02T13:05:42Z",
+      "side": 1,
+      "message": "What I mean by immediately \u003d in the same stack that you get called parse on (i.e. you are not storing the event in a hashmap to insert at some point later).",
+      "parentUuid": "0ed219aa_cbbad7f1",
+      "revId": "2ca3daf6a512d773ee1a41120da80122a59c33b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
