@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4d8b5f3_d41e0c6d",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_preprocessor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-02T08:03:40Z",
+      "side": 1,
+      "message": "Well, now it\u0027s invalid again :)",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f52e78d1_109af32b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/engine/perfetto_sql_preprocessor.cc",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": "    return ErrorAtToken(\n        tokenizer, name_token,\n        \"stringify: stringify must have exactly one argument\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "11ed0a157b5c3e860b1cd900e02c19ac560b536b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
