@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a126bd2_7334b885",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-07-02T09:51:09Z",
+      "side": 1,
+      "message": "I think we are tracking this somewhat in b/339801611, which was slow even before predictor metrics were added.\n\nI suspect the slowdown has to do with our V3 metric and, and particularly the plugin tracks creating views rather than tables, and we also seem to have some slower joins (e.g. joining to the args table) as part of existing refactoring. In contrast, the scroll offsets and predictor metrics are all materialized as tables.\n\nOn the bug, Alexander suggested to materialize relevant EventLatency slices into a single table so we don\u0027t have to query it directly",
+      "parentUuid": "a9082d65_c34c540a",
+      "revId": "5d346c2fa4f6818ba84e829053946add56d8c8ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c8242c3_8ceb3bc8",
         "filename": "ui/src/core_plugins/chrome_scroll_jank/scroll_delta_graph.ts",
         "patchSetId": 13
@@ -75,6 +93,30 @@
           ]
         }
       ],
+      "revId": "5d346c2fa4f6818ba84e829053946add56d8c8ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e84957ed_dde19807",
+        "filename": "ui/src/core_plugins/chrome_scroll_jank/scroll_delta_graph.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-07-02T09:51:09Z",
+      "side": 1,
+      "message": "This is now fixed",
+      "parentUuid": "6c8242c3_8ceb3bc8",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 61
+      },
       "revId": "5d346c2fa4f6818ba84e829053946add56d8c8ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
