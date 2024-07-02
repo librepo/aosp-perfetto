@@ -52,6 +52,24 @@
       "parentUuid": "0ed219aa_cbbad7f1",
       "revId": "2ca3daf6a512d773ee1a41120da80122a59c33b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bdd0f33_a2c1fb9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-07-02T13:16:15Z",
+      "side": 1,
+      "message": "Then, there is a table were the insertion doesn\u0027t happen immediately. I updated the cl. Thanks for checking!",
+      "parentUuid": "53374df1_c7ba23b3",
+      "revId": "2ca3daf6a512d773ee1a41120da80122a59c33b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
