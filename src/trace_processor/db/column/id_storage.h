@@ -66,6 +66,14 @@ class IdStorage final : public DataLayer {
 
     std::optional<Token> MinElement(Indices&) const override;
 
+    std::vector<SqlValue> GetColumn(Range range) const override {
+      std::vector<SqlValue> ret(range.size());
+      for (uint32_t i = 0; i < range.size(); i++) {
+        ret[i].Long(i + range.start);
+      }
+      return ret;
+    }
+
     SqlValue Get_AvoidUsingBecauseSlow(uint32_t index) const override;
 
     void Serialize(StorageProto*) const override;

@@ -142,6 +142,22 @@ class NumericStorage final : public NumericStorageBase {
       return *tok;
     }
 
+    std::vector<SqlValue> GetColumn(Range range) const override {
+      std::vector<SqlValue> ret;
+      ret.reserve(range.size());
+
+      if constexpr (std::is_same_v<T, double>) {
+        for (uint32_t i = 0; i < range.size(); i++) {
+          ret[i] = SqlValue::Double((*vector_)[range.start + i]);
+        }
+      } else {
+        for (uint32_t i = 0; i < range.size(); i++) {
+          ret[i] = SqlValue::Long((*vector_)[range.start + i]);
+        }
+      }
+      return ret;
+    }
+
     SqlValue Get_AvoidUsingBecauseSlow(uint32_t index) const override {
       if constexpr (std::is_same_v<T, double>) {
         return SqlValue::Double((*vector_)[index]);

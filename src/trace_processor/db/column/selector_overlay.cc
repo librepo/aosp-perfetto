@@ -65,7 +65,7 @@ RangeOrBitVector SelectorOverlay::ChainImpl::SearchValidated(FilterOp op,
   PERFETTO_TP_TRACE(metatrace::Category::DB,
                     "SelectorOverlay::ChainImpl::Search");
 
-  // Figure out the bounds of the OrderedIndices in the underlying storage and
+  // Figure out the bounds of the indicess in the underlying storage and
   // search it.
   uint32_t start_idx = selector_->IndexOfNthSet(in.start);
   uint32_t end_idx = selector_->IndexOfNthSet(in.end - 1) + 1;
@@ -133,6 +133,25 @@ std::optional<Token> SelectorOverlay::ChainImpl::MinElement(
                     "SelectorOverlay::ChainImpl::MinElement");
   TranslateToInnerIndices(indices);
   return inner_->MinElement(indices);
+}
+
+std::vector<SqlValue> SelectorOverlay::ChainImpl::GetColumn(Range range) const {
+  uint32_t start_idx = selector_->IndexOfNthSet(range.start);
+  uint32_t end_idx = selector_->IndexOfNthSet(range.end - 1) + 1;
+  std::vector<SqlValue> inner_ret =
+      inner_->GetColumn(Range(start_idx, end_idx));
+
+  std::vector<SqlValue> ret;
+  ret.reserve(range.size());
+
+  auto set_bits = selector_->GetSetBitIndices();
+  auto* set_bits_in_range = set_bits.data() + range.start;
+
+  for (uint32_t i = 0; i < range.size(); i++, set_bits_in_range++) {
+    ret[i] = inner_ret[*set_bits_in_range];
+  }
+
+  return ret;
 }
 
 SqlValue SelectorOverlay::ChainImpl::Get_AvoidUsingBecauseSlow(

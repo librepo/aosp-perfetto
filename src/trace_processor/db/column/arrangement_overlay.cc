@@ -205,6 +205,23 @@ std::optional<Token> ArrangementOverlay::ChainImpl::MinElement(
   return inner_->MinElement(indices);
 }
 
+std::vector<SqlValue> ArrangementOverlay::ChainImpl::GetColumn(
+    Range range) const {
+  const auto [min_i, max_i] = std::minmax_element(
+      arrangement_->begin() + static_cast<int32_t>(range.start),
+      arrangement_->begin() + static_cast<int32_t>(range.end));
+  std::vector<SqlValue> inner_ret =
+      inner_->GetColumn(Range(*min_i, *max_i + 1));
+
+  std::vector<SqlValue> ret;
+  ret.reserve(range.size());
+
+  for (uint32_t i = 0; i < range.size(); ++i) {
+    ret.push_back(inner_ret[(*arrangement_)[i + range.start] - *min_i]);
+  }
+  return ret;
+}
+
 SqlValue ArrangementOverlay::ChainImpl::Get_AvoidUsingBecauseSlow(
     uint32_t index) const {
   return inner_->Get_AvoidUsingBecauseSlow((*arrangement_)[index]);
