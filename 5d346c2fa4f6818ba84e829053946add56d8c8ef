@@ -1,0 +1,82 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9082d65_c34c540a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-07-02T09:37:50Z",
+      "side": 1,
+      "message": "This seems fine from the look of it, but I\u0027m really struggling in both the release (autoroll) version and the CI version of this CL to get a trace (60MB) to get pass the \"Running Plugin: perfetto.ChromeScrollJank\"\n\nIs it possible some of the rolled refactoring has made this super slow even without using the predictor jank yet?\n\nIt is actually slow all the way on Stable so perhaps this is a larger problem?",
+      "revId": "5d346c2fa4f6818ba84e829053946add56d8c8ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c8242c3_8ceb3bc8",
+        "filename": "ui/src/core_plugins/chrome_scroll_jank/scroll_delta_graph.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-07-02T09:37:50Z",
+      "side": 1,
+      "message": "When using the CI created UI: https://storage.googleapis.com/perfetto-ci-artifacts/20240701155016--cls-3027284-13--ui-clang-x86_64-release/ui/index.html#!/viewer\n\n```\nUI: https://storage.googleapis.com/v46.0-8eb04d167\n\nTraceback (most recent call last):\n  File \"stdin\" line 8 col 7\n          offset_y AS offsetY,\n          ^\nno such column: offset_y\nQuery:\n\n    INCLUDE PERFETTO MODULE chrome.scroll_jank.predictor_jank;\n\n    SELECT\n      present_ts AS ts,\n      IFNULL(scroll_update_id, 0) AS scrollUpdateId,\n      delta_y AS deltaY,\n      offset_y AS offsetY,\n      predictor_jank AS predictorJank\n    FROM chrome_predictor_jank\n    WHERE scroll_id \u003d 99941\n      AND predictor_jank !\u003d 0 AND predictor_jank IS NOT NULL;\n -  (Error: Traceback (most recent call last):)\n - WasmEngineProxy.query (/perfetto-ci-artifacts/20240701155016--cls-3027284-13--ui-clang-x86_64-release/uifrontend_bundle.js:191645:14)\n - async EngineProxy.query (/perfetto-ci-artifacts/20240701155016--cls-3027284-13--ui-clang-x86_64-release/uifrontend_bundle.js:191713:17)\n - async getPredictorJankDeltas (/perfetto-ci-artifacts/20240701155016--cls-3027284-13--ui-clang-x86_64-release/uifrontend_bundle.js:164077:26)\n - async ScrollDetailsPanel.loadScrollOffsets (/perfetto-ci-artifacts/20240701155016--cls-3027284-13--ui-clang-x86_64-release/uifrontend_bundle.js:164449:38)\n - async ScrollDetailsPanel.loadMetrics (/perfetto-ci-artifacts/20240701155016--cls-3027284-13--ui-clang-x86_64-release/uifrontend_bundle.js:164364:10)\n - async ScrollDetailsPanel.loadData (/perfetto-ci-artifacts/20240701155016--cls-3027284-13--ui-clang-x86_64-release/uifrontend_bundle.js:164356:10)\n\nTrace: not available (FILE). Provide repro steps.\nUA: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36\nReferrer: \n```",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "766ffa25_7a832cd2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/chrome_scroll_jank/scroll_delta_graph.ts",
+              "range": {
+                "startLine": 258,
+                "startChar": 0,
+                "endLine": 259,
+                "endChar": 0
+              },
+              "replacement": "          \"field\": \"start_ts\",\n"
+            },
+            {
+              "path": "ui/src/core_plugins/chrome_scroll_jank/scroll_delta_graph.ts",
+              "range": {
+                "startLine": 262,
+                "startChar": 0,
+                "endLine": 263,
+                "endChar": 0
+              },
+              "replacement": "          \"field\": \"end_ts\",\n"
+            },
+            {
+              "path": "ui/src/core_plugins/chrome_scroll_jank/scroll_delta_graph.ts",
+              "range": {
+                "startLine": 357,
+                "startChar": 0,
+                "endLine": 359,
+                "endChar": 0
+              },
+              "replacement": "      \"start_ts\": ${jank.start_ts / 10e8},\n      \"end_ts\": ${jank.end_ts / 10e8}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5d346c2fa4f6818ba84e829053946add56d8c8ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
