@@ -32,7 +32,6 @@
  * using the "floating" canvas technique described above.
  */
 
-import {Disposable, DisposableStack} from '../base/disposable';
 import {
   Rect,
   Size,
@@ -251,7 +250,7 @@ export class VirtualCanvas implements Disposable {
   /**
    * Stop listening to DOM events.
    */
-  dispose(): void {
+  [Symbol.dispose]() {
     this._trash.dispose();
   }
 

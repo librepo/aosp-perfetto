@@ -14,6 +14,7 @@
     "lib": [
       "dom",                               // Need to be explicitly mentioned now since we're overriding default included libs.
       "es2022",                            // Need this to use Promise.allSettled, replaceAll, etc
+      "esnext.disposable",                 // Required for using Disposable
     ],
     "paths": {
       "*" : ["*", "./node_modules/@tsundoku/micromodal_types/*"]

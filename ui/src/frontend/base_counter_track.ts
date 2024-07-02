@@ -15,7 +15,7 @@
 import m from 'mithril';
 
 import {searchSegment} from '../base/binary_search';
-import {AsyncDisposable, AsyncDisposableStack} from '../base/disposable';
+
 import {assertTrue, assertUnreachable} from '../base/logging';
 import {Time, time} from '../base/time';
 import {uuidv4Sql} from '../base/uuid';

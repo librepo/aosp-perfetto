@@ -19,5 +19,6 @@ module.exports = {
   setupFiles: [
     'jest-canvas-mock',
     'jest-localstorage-mock',
+    './core/disposablestack_polyfill.js',
   ],
 };

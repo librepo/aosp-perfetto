@@ -14,7 +14,6 @@
 
 import {produce, Draft} from 'immer';
 
-import {Disposable} from './disposable';
 import {getPath, Path, setPath} from './object_utils';
 
 export type Migrate<T> = (init: unknown) => T;
@@ -151,13 +150,13 @@ class RootStore<T> implements Store<T> {
   subscribe(callback: Callback<T>): Disposable {
     this.subscriptions.add(callback);
     return {
-      dispose: () => {
+      [Symbol.dispose]: () => {
         this.subscriptions.delete(callback);
       },
     };
   }
 
-  dispose(): void {
+  [Symbol.dispose]() {
     // No-op
   }
 }
@@ -259,13 +258,13 @@ class SubStore<T, ParentT> implements Store<T> {
   subscribe(callback: Callback<T>): Disposable {
     this.subscriptions.add(callback);
     return {
-      dispose: () => {
+      [Symbol.dispose]: () => {
         this.subscriptions.delete(callback);
       },
     };
   }
 
-  dispose(): void {
-    this.parentStoreSubscription.dispose();
+  [Symbol.dispose]() {
+    this.parentStoreSubscription[Symbol.dispose]();
   }
 }

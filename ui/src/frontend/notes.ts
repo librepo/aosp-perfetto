@@ -14,8 +14,6 @@
 
 import m from 'mithril';
 
-import {Disposable, DisposableStack} from '../base/disposable';
-
 import {globals} from './globals';
 import {NotesManager} from './notes_manager';
 import {NotesEditorTab} from './notes_panel';
@@ -46,7 +44,7 @@ export class Notes implements Disposable {
     );
   }
 
-  dispose(): void {
+  [Symbol.dispose]() {
     this.trash.dispose();
   }
 }

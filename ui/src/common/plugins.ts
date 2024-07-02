@@ -14,7 +14,6 @@
 
 import {v4 as uuidv4} from 'uuid';
 
-import {Disposable, DisposableStack} from '../base/disposable';
 import {Registry} from '../base/registry';
 import {Span, duration, time} from '../base/time';
 import {TraceContext, globals} from '../frontend/globals';
@@ -90,7 +89,7 @@ export class PluginContextImpl implements PluginContext, Disposable {
 
   constructor(readonly pluginId: string) {}
 
-  dispose(): void {
+  [Symbol.dispose]() {
     this.trash.dispose();
     this.alive = false;
   }
@@ -338,7 +337,7 @@ class PluginContextTraceImpl implements PluginContextTrace, Disposable {
     },
   };
 
-  dispose(): void {
+  [Symbol.dispose]() {
     this.trash.dispose();
     this.alive = false;
   }
@@ -508,7 +507,7 @@ export class PluginManager {
     await doPluginTraceUnload(pluginDetails);
 
     plugin.onDeactivate && plugin.onDeactivate(context);
-    context.dispose();
+    context[Symbol.dispose]();
 
     this._plugins.delete(id);
 
@@ -615,7 +614,7 @@ async function doPluginTraceUnload(
 
   if (traceContext) {
     plugin.onTraceUnload && (await plugin.onTraceUnload(traceContext));
-    traceContext.dispose();
+    traceContext[Symbol.dispose]();
     pluginDetails.traceContext = undefined;
   }
 }
