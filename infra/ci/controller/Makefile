@@ -15,12 +15,15 @@
 
 include $(shell python3 ../config.py makefile)
 
-test: lib/.stamp config.py common_utils.py
-	GOOGLE_APPLICATION_CREDENTIALS=../test-credentials.json \
-		python3 `which dev_appserver.py` app.yaml --dev_appserver_log_level ${LOGLEVEL}
+.EXPORT_ALL_VARIABLES:
+GOOGLE_CLOUD_PROJECT=${PROJECT}
 
-deploy: lib/.stamp config.py common_utils.py
-	gcloud app deploy -q app.yaml queue.yaml cron.yaml \
+test: static_3p config.py common_utils.py
+	# gcloud auth application-default login --impersonate-service-account test-dev-credentials@perfetto-ci.iam.gserviceaccount.com
+	python3 `which dev_appserver.py` app.yaml --log_level ${LOGLEVEL}
+
+deploy: static_3p config.py common_utils.py
+	gcloud app deploy -q app.yaml cron.yaml \
 		--project ${PROJECT} \
 		-v ${GAE_VERSION} \
 		--stop-previous-version
@@ -30,15 +33,36 @@ stop:
 		$(shell gcloud app instances list --project ${PROJECT} -v ${GAE_VERSION} -s default | tail -n1 | awk '{print $$3}') \
 		--project ${PROJECT} -v ${GAE_VERSION} -s default -q
 
-lib/.stamp:
-	echo "If this fails run sudo apt install python-pip"
-	python2.7 -m pip install -t lib/ rsa==4.0 oauth2client==4.1.3 httplib2==0.20.4
-	touch $@
-
 config.py: ../config.py
 	cp ../$@ $@
 
 common_utils.py: ../common_utils.py
 	cp ../$@ $@
 
-.PHONY: deploy test
+
+static/config.js: ../config.py
+	../config.py js > $@
+
+static/third_party/xterm-4.11.0.min.css:
+	curl -Sso $@ https://unpkg.com/xterm@4.11.0/css/xterm.css
+	echo "4cee0ccb82803888905fefc8641f0613c0a9081b  $@" | ${SHASUM} -c || rm $@
+
+static/third_party/xterm-4.11.0.min.js:
+	curl -Sso $@ https://unpkg.com/xterm@4.11.0/lib/xterm.js
+	echo "470644a5cd3e2a443a422c6ecddc85b37a85f329  $@" | ${SHASUM} -c || rm $@
+
+static/third_party/xterm-0.8.0-addon-search.min.js:
+	curl -Sso $@ https://unpkg.com/xterm-addon-search@0.8.0/lib/xterm-addon-search.js
+	echo "1eae1371cc07677c38f9d01eae4d6a3b996388f8  $@" | ${SHASUM} -c || rm $@
+
+static/third_party/xterm-0.5.0-addon-fit.min.js:
+	curl -Sso $@ https://unpkg.com/xterm-addon-fit@0.5.0/lib/xterm-addon-fit.js
+	echo "4c8942910554242336443126e349ac1e3897a64e  $@" | ${SHASUM} -c || rm $@
+
+static/third_party/mithril-1.1.6.min.js:
+	curl -Sso $@ https://cdnjs.cloudflare.com/ajax/libs/mithril/1.1.6/mithril.min.js
+	echo "a204c02ee15c347cf368c3481bdea967b443c8d0  $@" | ${SHASUM} -c || rm $@
+
+static_3p: static/third_party/mithril-1.1.6.min.js static/third_party/xterm-4.11.0.min.css static/third_party/xterm-4.11.0.min.js static/third_party/xterm-0.8.0-addon-search.min.js static/third_party/xterm-0.5.0-addon-fit.min.js
+
+.PHONY: deploy test static_3p
