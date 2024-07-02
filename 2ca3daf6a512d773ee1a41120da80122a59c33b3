@@ -16,6 +16,24 @@
       "message": "Have you audited to make sure that all of these tables are only inserted into immediately in the parse function? If any are not doing that, you\u0027ll get silently bad query results.",
       "revId": "2ca3daf6a512d773ee1a41120da80122a59c33b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ed219aa_cbbad7f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-07-02T13:02:32Z",
+      "side": 1,
+      "message": "All the insertions happen within `WinscopeModule::ParseTracePacketData()`. Is that what you mean with \"immediately\"?",
+      "parentUuid": "3f741425_7ea3afff",
+      "revId": "2ca3daf6a512d773ee1a41120da80122a59c33b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
