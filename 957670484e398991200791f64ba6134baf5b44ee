@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "390a39d2_6e7ecd55",
+        "filename": "ui/src/controller/aggregation/wattson_thread_aggregation_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-02T17:23:48Z",
+      "side": 1,
+      "message": "Tiny nit: This name had be confused, it\u0027s basically just `selectedCpu`s right?",
+      "range": {
+        "startLine": 35,
+        "startChar": 10,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "957670484e398991200791f64ba6134baf5b44ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4658bc7_c6c60a58",
+        "filename": "ui/src/controller/aggregation/wattson_thread_aggregation_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-02T17:23:48Z",
+      "side": 1,
+      "message": "You could possibly pull this out into a function and share between the controllers if you were looking to reuse code",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 5
+      },
+      "revId": "957670484e398991200791f64ba6134baf5b44ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "536a27ca_6d7ffaa8",
+        "filename": "ui/src/controller/aggregation/wattson_thread_aggregation_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-02T17:23:48Z",
+      "side": 1,
+      "message": "Nit: I noticed that the order of these columns was slightly different to their order in the other aggregation tab, could possibly make this the same for consistency",
+      "range": {
+        "startLine": 150,
+        "startChar": 6,
+        "endLine": 173,
+        "endChar": 8
+      },
+      "revId": "957670484e398991200791f64ba6134baf5b44ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
