@@ -51,6 +51,24 @@
       "message": "Did we intend this to be:\n\n```\nPERFETTO_CHECK(parent_id_it !\u003d parents.end());\n```\n\ninstead?  (Maybe a copy/paste of the above check which didn\u0027t get fully changed?)",
       "revId": "53c59eb4077924a51b99142beb2dc075686b2664",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "696f0635_b43fda1a",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-07-02T12:55:14Z",
+      "side": 1,
+      "message": "Yeah, you are right, it should be `parents.end()` here, thank you for noticing!\nCreated a CL with a fix: aosp/3155181",
+      "parentUuid": "bb46e12a_f793dfe6",
+      "revId": "53c59eb4077924a51b99142beb2dc075686b2664",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
