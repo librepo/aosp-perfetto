@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f741425_7ea3afff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-02T12:49:45Z",
+      "side": 1,
+      "message": "Have you audited to make sure that all of these tables are only inserted into immediately in the parse function? If any are not doing that, you\u0027ll get silently bad query results.",
+      "revId": "2ca3daf6a512d773ee1a41120da80122a59c33b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
