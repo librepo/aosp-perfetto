@@ -638,19 +638,10 @@ base::Status PerfettoSqlEngine::ExecuteCreateIndex(
           "CREATE PERFETTO INDEX: Column '%s' not found in table '%s'",
           index.col_names.front().c_str(), index.table_name.c_str());
     }
-    Order o;
-    o.col_idx = *opt_col;
-    obs.push_back(o);
     col_idxs.push_back(*opt_col);
   }
 
-  Query q;
-  q.orders = obs;
-  RowMap sorted_rm = t->QueryToRowMap(q);
-
-  RETURN_IF_ERROR(t->SetIndex(index.name, std::move(col_idxs),
-                              std::move(sorted_rm).TakeAsIndexVector(),
-                              index.replace));
+  RETURN_IF_ERROR(t->SetIndex(index.name, std::move(col_idxs), index.replace));
   return base::OkStatus();
 }
 
