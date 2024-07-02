@@ -26,10 +26,9 @@ import {assertFalse} from '../base/logging';
 export interface TrackCacheEntry {
   track: Track;
   desc: TrackDescriptor;
-  update(): void;
+  getError(): Optional<Error>;
   render(ctx: CanvasRenderingContext2D, size: Size): void;
   dispose(): void;
-  getError(): Error | undefined;
 }
 
 // This class is responsible for managing the lifecycle of tracks over render
@@ -166,6 +165,8 @@ export class TrackManager {
   }
 }
 
+type TrackLifecycleArgs = {running: true; trackSize: Size} | {running: false};
+
 /**
  * Wrapper that manages lifecycle hooks on behalf of a track, ensuring lifecycle
  * hooks are called synchronously and in the correct order.
@@ -177,7 +178,7 @@ class TrackFSM implements TrackCacheEntry {
   private readonly limiter = new AsyncLimiter();
   private readonly ctx: TrackContext;
   private error?: Error;
-  private generator?: AsyncGenerator<void, void, boolean>;
+  private generator?: AsyncGenerator<void, void, TrackLifecycleArgs>;
   private isDisposed = false;
 
   constructor(track: Track, desc: TrackDescriptor, ctx: TrackContext) {
@@ -193,12 +194,17 @@ class TrackFSM implements TrackCacheEntry {
   private async *runTrackLifecycle(
     track: Track,
     ctx: TrackContext,
-  ): AsyncGenerator<void, void, boolean> {
+    size: Size,
+  ): AsyncGenerator<void, void, TrackLifecycleArgs> {
     try {
       await Promise.resolve(track.onCreate?.(ctx));
-      do {
-        await Promise.resolve(track.onUpdate?.());
-      } while (yield);
+      await Promise.resolve(track.onUpdate?.(size));
+
+      while (true) {
+        const result = yield;
+        if (!result.running) break;
+        await Promise.resolve(track.onUpdate?.(result.trackSize));
+      }
     } catch (e) {
       this.error = e;
     } finally {
@@ -206,18 +212,24 @@ class TrackFSM implements TrackCacheEntry {
     }
   }
 
-  update(): void {
+  render(ctx: CanvasRenderingContext2D, size: Size): void {
     assertFalse(this.isDisposed);
 
     // The first time, just kick off a new lifecycle
     if (!this.generator) {
-      this.generator = this.runTrackLifecycle(this.track, this.ctx);
+      this.generator = this.runTrackLifecycle(this.track, this.ctx, size);
     }
 
     const generator = this.generator;
     this.limiter.schedule(async () => {
-      await generator.next(true);
+      await generator.next({running: true, trackSize: size});
     });
+
+    this.track.render(ctx, size);
+  }
+
+  getError(): Optional<Error> {
+    return this.error;
   }
 
   dispose(): void {
@@ -230,15 +242,7 @@ class TrackFSM implements TrackCacheEntry {
     // Poll the generator again, it should finish after this
     const generator = this.generator;
     this.limiter.schedule(async () => {
-      await generator.next(false);
+      await generator.next({running: false});
     });
-  }
-
-  render(ctx: CanvasRenderingContext2D, size: Size): void {
-    this.track.render(ctx, size);
-  }
-
-  getError(): Optional<Error> {
-    return this.error;
   }
 }

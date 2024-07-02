@@ -90,8 +90,8 @@ export class CpuSliceTrack implements Track {
     this.lastRowId = it.firstRow({lastRowId: NUM}).lastRowId;
   }
 
-  async onUpdate() {
-    await this.fetcher.requestDataForCurrentTime();
+  async onUpdate(size: Size) {
+    await this.fetcher.requestDataForCurrentTime(size.width);
   }
 
   async onBoundsChange(
