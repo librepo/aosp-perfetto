@@ -247,3 +247,10 @@ export const RECORDING_V2_FLAG = featureFlags.register({
   description: 'Record using V2 interface',
   defaultValue: false,
 });
+
+export const USE_NEW_FLAMEGRAPH_IMPL = featureFlags.register({
+  id: 'useNewFlamegraphImpl',
+  name: 'Use new flamegraph implementation',
+  description: 'Use new flamgraph implementation in details panels.',
+  defaultValue: false,
+});
