@@ -12,15 +12,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-runtime: python27
-service: controller
-api_version: 1
-threadsafe: yes
 
 # B4 := 2.4 GHz 1024 MB
 instance_class: B4
 manual_scaling:
   instances: 1
+
+runtime: python39
+service: controller
+entrypoint: gunicorn -b :$PORT main:app --timeout 600
 
 # Login: admin is to avoid exposing the controller to the public and directly
 # poking at its internals. These endpoints are hit only by the tasks posted
@@ -28,5 +28,12 @@ manual_scaling:
 # /_ah/start call or the Cron job calls (see cron.yaml).
 handlers:
 - url: (/controller/.*)|(/_ah/.*)
-  script: controller.app
+  script: auto
   login: admin
+
+liveness_check:
+  path: "/controller/tick"
+  check_interval_sec: 15
+  timeout_sec: 300
+  failure_threshold: 3
+  success_threshold: 2
