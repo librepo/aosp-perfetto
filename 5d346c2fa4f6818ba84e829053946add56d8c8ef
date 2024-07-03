@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2536209_396b0e03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-07-03T11:29:20Z",
+      "side": 1,
+      "message": "Some potential improvements to performance are available at [crrev.com/c/5674523](https://chromium-review.googlesource.com/c/chromium/src/+/5674523), which will help with the scroll details panel and overall query speed, and which can also be used in the EventLatency track definition SQL in the plugin.",
+      "parentUuid": "6a126bd2_7334b885",
+      "revId": "5d346c2fa4f6818ba84e829053946add56d8c8ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c8242c3_8ceb3bc8",
         "filename": "ui/src/core_plugins/chrome_scroll_jank/scroll_delta_graph.ts",
         "patchSetId": 13
