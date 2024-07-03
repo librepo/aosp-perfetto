@@ -17,6 +17,7 @@ import {Disposable} from '../base/disposable';
 import {duration, Time, time, TimeSpan} from '../base/time';
 export {Store} from '../base/store';
 import {raf} from '../core/raf_scheduler';
+import {calculateResolution} from '../core/resolution';
 import {globals} from '../frontend/globals';
 
 type FetchTimeline<Data> = (
@@ -44,10 +45,12 @@ export class TimelineFetcher<Data> implements Disposable {
     this.latestResolution = 0n;
   }
 
-  async requestDataForCurrentTime(): Promise<void> {
-    const currentTimeSpan = globals.timeline.visibleTimeSpan;
-    const currentResolution = globals.getCurResolution();
-    await this.requestData(currentTimeSpan, currentResolution);
+  async requestDataForCurrentTime(timelineWidthPx: number): Promise<void> {
+    // Calculate the resolution given the current visible window, and the time window
+    const ts = globals.timeline.visibleTimeSpan;
+    const resolution = calculateResolution(ts, timelineWidthPx);
+
+    await this.requestData(ts, resolution);
   }
 
   async requestData(timespan: TimeSpan, resolution: duration): Promise<void> {

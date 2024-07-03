@@ -180,15 +180,19 @@ export class TrackManager {
 async function* trackLifecycle(
   track: Track,
   ctx: TrackContext,
-): AsyncGenerator<void, void, void> {
+): AsyncGenerator<void, void, Size> {
   try {
-    yield;
+    // Wait for parameters to be passed in before initializing the track
+    const params = yield;
     await Promise.resolve(track.onCreate?.(ctx));
+    await Promise.resolve(track.onUpdate?.(params));
+
+    // Wait for parameters to be passed in before subsequent calls to onUpdate()
     while (true) {
-      await Promise.resolve(track.onUpdate?.());
-      yield;
+      await Promise.resolve(track.onUpdate?.(yield));
     }
   } finally {
+    // Ensure we always clean up, even on throw or early return
     await Promise.resolve(track.onDestroy?.());
   }
 }
@@ -231,7 +235,8 @@ class TrackFSM implements TrackCacheEntry {
     // avoid enqueueing more than one next().
     this.limiter
       .schedule(async () => {
-        await this.generator.next();
+        // Pass in the parameters to onUpdate() here (i.e. the track size)
+        await this.generator.next(size);
       })
       .catch((e) => {
         // Errors thrown inside lifecycle hooks will bubble up through the
