@@ -106,8 +106,8 @@ export class ProcessSummaryTrack implements Track {
                         ${this.tableName('window')});`);
   }
 
-  async onUpdate(): Promise<void> {
-    this.fetcher.requestDataForCurrentTime();
+  async onUpdate(size: Size): Promise<void> {
+    this.fetcher.requestDataForCurrentTime(size.width);
   }
 
   async onBoundsChange(

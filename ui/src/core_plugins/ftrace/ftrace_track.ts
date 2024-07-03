@@ -54,11 +54,11 @@ export class FtraceRawTrack implements Track {
     this.monitor = new Monitor([() => store.state]);
   }
 
-  async onUpdate(): Promise<void> {
+  async onUpdate(size: Size): Promise<void> {
     this.monitor.ifStateChanged(() => {
       this.fetcher.invalidate();
     });
-    await this.fetcher.requestDataForCurrentTime();
+    await this.fetcher.requestDataForCurrentTime(size.width);
   }
 
   async onDestroy?(): Promise<void> {
