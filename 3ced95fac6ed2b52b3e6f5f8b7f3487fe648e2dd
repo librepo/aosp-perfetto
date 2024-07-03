@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75b41a80_c4731aed",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_interactions.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2024-07-03T13:46:47Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by ComplianceLint: AllLicensesRecorded\n\nAnalyzer Description: Reports third party compliance warnings. go/compliancelint\nOwner: opensource-compliance-team@google.com\n\nAllLicensesRecorded\nThe license \"anyStartsWith-BSD-\" was found in 5 source files and is missing from the package\u0027s LICENSE file.\n\nThis license was found in \"protos/third_party/chromium/chrome_track_event.proto\" on line 2.\n\nThe LICENSE file \"LICENSE\" contains the licenses \"Apache-2.0\".\n\n📖 See go/compliancelint-checks#AllLicensesRecorded\n\n\n@eseckler@google.com do we need to fix this?",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f2594192_716d38d8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_interactions.sql",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "-- Copyright 2023 The Chromium Authors\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3ced95fac6ed2b52b3e6f5f8b7f3487fe648e2dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
