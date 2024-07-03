@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80e76089_b159940f",
+        "filename": "ui/src/core/feature_flags.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-03T14:51:58Z",
+      "side": 1,
+      "message": "One feature I really like about feature flags is that they can be defined close to where they are used. I think it was a mistake to put the above two feature flags in this file.\n\nCan USE_NEW_FLAMEGRAPH_IMPL be easily moved closer to where it\u0027s used?",
+      "range": {
+        "startLine": 251,
+        "startChar": 13,
+        "endLine": 251,
+        "endChar": 36
+      },
+      "revId": "90425187f9cb48299270fd3e5e37ddc0fa233a62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
