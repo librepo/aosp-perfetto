@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cf1d469_40acdb1e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/critical_path.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-07-03T19:04:54Z",
+      "side": 1,
+      "message": "There was a comment. In any case, moved the edge_weight definition to the graph_table",
+      "parentUuid": "b390589c_457e5b04",
+      "range": {
+        "startLine": 50,
+        "startChar": 12,
+        "endLine": 50,
+        "endChar": 46
+      },
+      "revId": "7e1d6593f9bf7703440d1e3283d40e1d4f489f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "356c94ce_c5311300",
@@ -99,6 +123,30 @@
           ]
         }
       ],
+      "revId": "7e1d6593f9bf7703440d1e3283d40e1d4f489f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b7ec453_ed7d1160",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/critical_path.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-07-03T19:04:54Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "356c94ce_c5311300",
+      "range": {
+        "startLine": 155,
+        "startChar": 25,
+        "endLine": 155,
+        "endChar": 46
+      },
       "revId": "7e1d6593f9bf7703440d1e3283d40e1d4f489f1c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
