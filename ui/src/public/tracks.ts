@@ -110,7 +110,7 @@ export interface Track {
    * If this function returns a Promise, this promise is awaited before another
    * onUpdate is called or onDestroy is called.
    */
-  onUpdate?(): Promise<void> | void;
+  onUpdate?(size: Size): Promise<void> | void;
 
   /**
    * Optional: Called when the track is no longer visible. Should be used to
