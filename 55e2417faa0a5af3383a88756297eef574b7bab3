@@ -16,6 +16,23 @@
       "message": "PTAL, thanks!",
       "revId": "55e2417faa0a5af3383a88756297eef574b7bab3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f57d5dd5_3afda5d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-03T11:56:06Z",
+      "side": 1,
+      "message": "Hmm probably better to speak in person about this.\nI feel the concept of resolution is quite important for anybody who needs to draw on the track, because that tells you \"how many ns there are behind a pixel\".\n\nI understand this is not a concept that many thigns need to know, and maybe there\u0027s something to improve.\n\nBUt I am not covinced about the shape of the current CL. To me feels weird to tell the track \"this is the width of the canvas, compute the resolution by yourself\"\n\nThe reality is that all the tracks and the things that draw on the canvas, must agree on the same resolution (Which in turn needs to be harmonized and quantized, it\u0027s not a simple division). I don\u0027t feel delegating each track to work out its resolution is conceptually the right thing to do",
+      "revId": "55e2417faa0a5af3383a88756297eef574b7bab3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
