@@ -154,15 +154,20 @@ base::Status OrchestratorMain(int argc, char** argv) {
       options->worker_address.empty() ? "127.0.0.1" : options->worker_address;
   uint16_t worker_port =
       options->worker_port == 0 ? 5052 : options->worker_port;
-  std::string worker_address_list = options->worker_address_list;
-  uint64_t worker_count = options->worker_count;
 
+  std::string worker_address_list = options->worker_address_list;
+
+  uint64_t worker_count = options->worker_count;
   // TODO(ivankc) Replace with DNS resolver
   std::string target_address = options->name_resolution_scheme.empty()
                                    ? "ipv4:"
                                    : options->name_resolution_scheme;
 
-  uint32_t pool_size = options->pool_size == 0 ? 5 : options->pool_size;
+  uint32_t pool_size = options->pool_size == 0
+                           ? std::thread::hardware_concurrency()
+                           : options->pool_size;
+
+  PERFETTO_DCHECK(pool_size);
 
   if (worker_address_list.empty()) {
     // Use a set of n workers incrementing from a starting port
