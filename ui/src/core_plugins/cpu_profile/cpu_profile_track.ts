@@ -48,8 +48,8 @@ export class CpuProfileTrack implements Track {
     this.utid = utid;
   }
 
-  async onUpdate(): Promise<void> {
-    await this.fetcher.requestDataForCurrentTime();
+  async onUpdate(size: Size): Promise<void> {
+    await this.fetcher.requestDataForCurrentTime(size.width);
   }
 
   async onBoundsChange(
