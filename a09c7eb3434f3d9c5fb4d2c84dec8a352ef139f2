@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e069ec3e_aa13f16b",
+        "filename": "ui/src/controller/aggregation/wattson/estimate_aggregation_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-03T18:55:27Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary as this aggregation controller will not be run unless the plugin has added it.",
+      "range": {
+        "startLine": 25,
+        "startChar": 60,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2a9ddcde_28f35be3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/controller/aggregation/wattson/estimate_aggregation_controller.ts",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a09c7eb3434f3d9c5fb4d2c84dec8a352ef139f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20260470_0b0a0172",
+        "filename": "ui/src/controller/aggregation/wattson/package_aggregation_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-03T18:55:27Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 27,
+        "startChar": 60,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fac61c31_e64980e7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/controller/aggregation/wattson/package_aggregation_controller.ts",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "    await engine.query(`DROP VIEW IF EXISTS ${this.kind};`);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a09c7eb3434f3d9c5fb4d2c84dec8a352ef139f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10c7aafc_7038af04",
+        "filename": "ui/src/controller/aggregation/wattson/process_aggregation_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-03T18:55:27Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "84b59110_885a2c32",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/controller/aggregation/wattson/process_aggregation_controller.ts",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "    // Short circuit if Wattson is not supported for this Perfetto trace.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a09c7eb3434f3d9c5fb4d2c84dec8a352ef139f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a54cfc7_7e4d23c4",
+        "filename": "ui/src/controller/aggregation/wattson/thread_aggregation_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-03T18:55:27Z",
+      "side": 1,
+      "message": "as above.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "062ca2d9_8f633a10",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/controller/aggregation/wattson/thread_aggregation_controller.ts",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "    // Short circuit if Wattson is not supported for this Perfetto trace.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a09c7eb3434f3d9c5fb4d2c84dec8a352ef139f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b4566dd_66486c81",
+        "filename": "ui/src/core_plugins/wattson/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-03T18:55:27Z",
+      "side": 1,
+      "message": "We should be able to inline this here.",
+      "range": {
+        "startLine": 31,
+        "startChar": 69,
+        "endLine": 32,
+        "endChar": 55
+      },
+      "revId": "a09c7eb3434f3d9c5fb4d2c84dec8a352ef139f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
