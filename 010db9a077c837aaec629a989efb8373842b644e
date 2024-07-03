@@ -1,0 +1,177 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "119983c7_7726f1b8",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-03T11:47:23Z",
+      "side": 1,
+      "message": "this function doesn\u0027t do what it says",
+      "range": {
+        "startLine": 263,
+        "startChar": 25,
+        "endLine": 263,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fbff37f9_20f9b5a8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 263,
+                "startChar": 0,
+                "endLine": 265,
+                "endChar": 0
+              },
+              "replacement": "void SysStatsDataSource::LogOpenFailureOnce(bool* flag, const char* path) {\n  if (*flag) {\n"
+            },
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 268,
+                "startChar": 0,
+                "endLine": 269,
+                "endChar": 0
+              },
+              "replacement": "  *flag \u003d true;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "010db9a077c837aaec629a989efb8373842b644e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e25c9b0_a074b37b",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-03T11:47:23Z",
+      "side": 1,
+      "message": "this comment wouldn\u0027t be necessary if the variable had a better name 😊\ncall it \"already logged\"? \nbut i\u0027m not sure what this coolean does really",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "476ecd73_0a62524e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 258,
+                "startChar": 0,
+                "endLine": 259,
+                "endChar": 0
+              },
+              "replacement": "    LogOpenFailureOnce(dir_path, error_flag);\n"
+            },
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 263,
+                "startChar": 0,
+                "endLine": 265,
+                "endChar": 0
+              },
+              "replacement": "void SysStatsDataSource::LogOpenFailureOnce(const char* path, bool already_logged) {\n  if (already_logged) {\n"
+            },
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 268,
+                "startChar": 0,
+                "endLine": 269,
+                "endChar": 0
+              },
+              "replacement": "  already_logged \u003d true;\n"
+            },
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 278,
+                "startChar": 0,
+                "endLine": 279,
+                "endChar": 0
+              },
+              "replacement": "    LogOpenFailureOnce(thermal_zone_temp_path.c_str(), thermal_error_logged_);\n"
+            },
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 295,
+                "startChar": 0,
+                "endLine": 296,
+                "endChar": 0
+              },
+              "replacement": "    LogOpenFailureOnce(thermal_zone_type_path.c_str(), thermal_error_logged_);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "010db9a077c837aaec629a989efb8373842b644e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77bee51_c58ce292",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-03T11:47:23Z",
+      "side": 1,
+      "message": "what does this do? it sets to true an input argument",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4bc1ec37_481bc71d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 268,
+                "startChar": 0,
+                "endLine": 269,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "010db9a077c837aaec629a989efb8373842b644e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
