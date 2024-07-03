@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f56d1d87_ff75c055",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/perf/samples.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-03T06:49:55Z",
+      "side": 1,
+      "message": "I\u0027m not sure how I feel about perf.samples. It is going back to `slices`, so very generalized modules. Everything in perf is samples. But tbf it\u0027s intrinsic so it\u0027s fine.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "6c2d04a9ec9fb9dbd0bb336aca275541c1b68c5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
