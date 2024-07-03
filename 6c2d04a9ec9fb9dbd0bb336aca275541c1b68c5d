@@ -22,6 +22,30 @@
       },
       "revId": "6c2d04a9ec9fb9dbd0bb336aca275541c1b68c5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b035106_7509c5ed",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/perf/samples.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-03T19:11:35Z",
+      "side": 1,
+      "message": "Not everything in perf is callstacks, you also have counters?",
+      "parentUuid": "f56d1d87_ff75c055",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "6c2d04a9ec9fb9dbd0bb336aca275541c1b68c5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
