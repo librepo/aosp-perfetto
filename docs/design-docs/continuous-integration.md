@@ -51,7 +51,7 @@ The frontend is an AppEngine service that hosts the CI website @
 Conversely to the Controller, it is exposed to the public via HTTP.
 
 - It's an almost fully static website based on HTML and Javascript.
-- The only backend-side code ([frontend.py](/infra/ci/frontend/frontend.py))
+- The only backend-side code ([frontend.py](/infra/ci/frontend/main.py))
   is used to proxy XHR GET requests to Gerrit, due to the lack of Gerrit
   CORS headers.
 - Such XHR requests are GET-only and anonymous.
@@ -265,7 +265,7 @@ docker run worker-N ...
 - Sets up Docker and `iptables` (for the sandboxed network).
 - Starts `N` worker containers in Docker.
 
-### [worker.py](/infra/ci/worker/worker.py)
+### [worker.py](/infra/ci/worker/main.py)
 
 - It polls the DB to retrieve a job.
 - When a job is retrieved starts a sandbox container.
