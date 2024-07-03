@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d8eb4a9_e8a1a631",
+        "filename": "ui/src/frontend/debug_tracks/add_debug_track_menu.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-03T14:26:14Z",
+      "side": 1,
+      "message": "I think I preferred the API before where we have separate functions for adding debug and pivoted debug tracks.\n\nYou could create a lot of the arguments up front to avoid duplication.",
+      "range": {
+        "startLine": 185,
+        "startChar": 14,
+        "endLine": 202,
+        "endChar": 16
+      },
+      "revId": "74a7bbef35fa33e161ddae8808a7fcd11916136c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3116b98_5bc52e9e",
         "filename": "ui/src/frontend/debug_tracks/debug_tracks.ts",
         "patchSetId": 3
@@ -19,6 +42,53 @@
         "startChar": 0,
         "endLine": 135,
         "endChar": 0
+      },
+      "revId": "74a7bbef35fa33e161ddae8808a7fcd11916136c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5825ee9f_06da55a1",
+        "filename": "ui/src/frontend/debug_tracks/debug_tracks.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-03T14:26:14Z",
+      "side": 1,
+      "message": "I agree, checking for the existence of args columns seems error prone, though I think there should just be two different functions - i.e. `addPivotSliceTracks` and `addPivotCounterTracks` or something similar.\n\nIf there is any duplicated code remaining, you could pull it into separate utility functions.",
+      "parentUuid": "d3116b98_5bc52e9e",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 0
+      },
+      "revId": "74a7bbef35fa33e161ddae8808a7fcd11916136c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "404dd4e9_9c5c23e3",
+        "filename": "ui/src/frontend/debug_tracks/debug_tracks.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-03T14:26:14Z",
+      "side": 1,
+      "message": "I\u0027m not really convinced about bundling `pivot` up with `SliceColumns` interface, I think it would be better to pull it out as a separate argument to the `addPivotXTracks` functions and call it `pivotOn` or something.",
+      "range": {
+        "startLine": 148,
+        "startChar": 19,
+        "endLine": 148,
+        "endChar": 24
       },
       "revId": "74a7bbef35fa33e161ddae8808a7fcd11916136c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
