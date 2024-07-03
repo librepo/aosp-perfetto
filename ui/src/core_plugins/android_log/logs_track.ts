@@ -54,8 +54,8 @@ export class AndroidLogTrack implements Track {
 
   constructor(private engine: Engine) {}
 
-  async onUpdate(): Promise<void> {
-    await this.fetcher.requestDataForCurrentTime();
+  async onUpdate(size: Size): Promise<void> {
+    await this.fetcher.requestDataForCurrentTime(size.width);
   }
 
   async onDestroy(): Promise<void> {

@@ -35,7 +35,7 @@ function makeMockTrack() {
 }
 
 async function settle() {
-  await new Promise((r) => setTimeout(r, 0));
+  await new Promise((r) => setTimeout(r, 100));
 }
 
 let mockTrack: ReturnType<typeof makeMockTrack>;
