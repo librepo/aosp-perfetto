@@ -34,6 +34,24 @@
       "parentUuid": "1ad68120_9a1d0821",
       "revId": "ae4a813293274c9bbf71aa8842b171717e562a55",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dc25458_bc1ae529",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-07-03T15:09:21Z",
+      "side": 1,
+      "message": "I want to mention, ETW events is a perfetto DataSource in Chrome. So while we\u0027re collecting system events, this doesn\u0027t use a system tracing backend as far as perfetto is concerned (which this CL fixes).",
+      "parentUuid": "6970d222_60f0c379",
+      "revId": "ae4a813293274c9bbf71aa8842b171717e562a55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
