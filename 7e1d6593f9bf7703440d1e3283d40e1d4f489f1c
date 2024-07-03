@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b390589c_457e5b04",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/critical_path.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-03T18:46:37Z",
+      "side": 1,
+      "message": "So I would expect when you say edge weights to see the weights on `graph_table` and it\u0027s surprising to me that we do not. Can we add a comment explaining what the weight of each edge is?",
+      "range": {
+        "startLine": 50,
+        "startChar": 12,
+        "endLine": 50,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "562bc165_ab06be5c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/graphs/critical_path.sql",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "  -- of the root node to contain edge weights. The edge weights are the absolute difference\n  -- between the node ids forming the edge.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/graphs/critical_path.sql",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 156,
+                "endChar": 0
+              },
+              "replacement": "  -- of the root node to contain edge weights. The edge weights are the absolute difference\n  -- between the node ids forming the edge.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7e1d6593f9bf7703440d1e3283d40e1d4f489f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "356c94ce_c5311300",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/critical_path.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-03T18:46:37Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 155,
+        "startChar": 25,
+        "endLine": 155,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ce9ec9a0_88ddff6f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/graphs/critical_path.sql",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "  -- of the root node to contain edge weights. The capacity is the maximum sum of edge weights\n  -- that can be reached from the root node.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/graphs/critical_path.sql",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 156,
+                "endChar": 0
+              },
+              "replacement": "  -- of the root node to contain edge weights. The capacity is the maximum sum of edge weights\n  -- that can be reached from the root node.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7e1d6593f9bf7703440d1e3283d40e1d4f489f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
