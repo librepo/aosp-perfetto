@@ -125,10 +125,13 @@ class TrackDecider {
     const cpuToSize = await this.guessCpuSizes();
 
     for (const cpu of cpus) {
-      const size = cpuToSize.get(cpu);
-      const name = size === undefined ? `Cpu ${cpu}` : `Cpu ${cpu} (${size})`;
+      // TODO(chinglinyu): support machine_id.
+      const size = cpuToSize.get(cpu.cpu);
+      const machineStr = cpu.machine !== null ? `, machine ${cpu.machine}` : '';
+      const sizeStr = size === undefined ? '' : ` (${size})`;
+      const name = `Cpu ${cpu.cpu}${sizeStr}${machineStr}`;
       this.tracksToAdd.push({
-        uri: `perfetto.CpuSlices#cpu${cpu}`,
+        uri: `perfetto.CpuSlices#cpu${cpu.ucpu}`,
         trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
         name,
         trackGroup: SCROLLING_TRACK_GROUP,
@@ -144,6 +147,10 @@ class TrackDecider {
       // cpu freq data.
       // TODO(hjd): Find a way to display cpu idle
       // events even if there are no cpu freq events.
+      const machinePredicate =
+        cpu.machine !== null
+          ? `machine_id = ${cpu.machine}`
+          : 'machine_id IS NULL';
       const cpuFreqIdleResult = await engine.query(`
         select
           id as cpuFreqId,
@@ -151,20 +158,21 @@ class TrackDecider {
             select id
             from cpu_counter_track
             where name = 'cpuidle'
-            and cpu = ${cpu}
+            and cpu = ${cpu.cpu} and ${machinePredicate}
             limit 1
           ) as cpuIdleId
         from cpu_counter_track
-        join _counter_track_summary using (id)
-        where name = 'cpufreq' and cpu = ${cpu}
+        where name = 'cpufreq' and cpu = ${cpu.cpu} and ${machinePredicate}
         limit 1;
       `);
 
       if (cpuFreqIdleResult.numRows() > 0) {
+        const machineStr =
+          cpu.machine !== null ? `, machine ${cpu.machine} ` : '';
         this.tracksToAdd.push({
-          uri: `perfetto.CpuFreq#${cpu}`,
+          uri: `perfetto.CpuFreq#${cpu.ucpu}`,
           trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
-          name: `Cpu ${cpu} Frequency`,
+          name: `Cpu ${cpu.cpu}${machineStr} Frequency`,
           trackGroup: SCROLLING_TRACK_GROUP,
         });
       }
@@ -617,14 +625,24 @@ class TrackDecider {
   }
 
   async addThreadStateTracks(engine: Engine): Promise<void> {
+    const isNotIdleTask = `utid not in (${globals.traceContext.idleUtids.join(
+      ',',
+    )})`;
+    // TODO(chinglinyu): table _sched_summary also hardcodes utid != 0 as the
+    // predicate of non-idle threads. This needs to be fixed, likely by
+    // introducing the 'idle' column to the sched/thread/process tables in TP.
+    // Here we just add |isNotIdleTask| to fix the issue as a short-term
+    // solution.
     const result = await engine.query(`
       select
         utid,
         upid,
         tid,
-        thread.name as threadName
+        thread.name as threadName,
+        machine_id
       from thread
       join _sched_summary using (utid)
+      where ${isNotIdleTask}
     `);
 
     const it = result.iter({
@@ -667,11 +685,14 @@ class TrackDecider {
   }
 
   async addThreadCpuSampleTracks(engine: Engine): Promise<void> {
+    const isNotIdleTask = `utid not in (${globals.traceContext.idleUtids.join(
+      ',',
+    )})`;
     const result = await engine.query(`
       with thread_cpu_sample as (
         select distinct utid
         from cpu_profile_stack_sample
-        where utid != 0
+        where ${isNotIdleTask}
       )
       select
         utid,
@@ -679,7 +700,8 @@ class TrackDecider {
         upid,
         thread.name as threadName
       from thread_cpu_sample
-      join thread using(utid)`);
+      join thread using(utid)
+      where ${isNotIdleTask}`);
 
     const it = result.iter({
       utid: NUM,
@@ -1186,12 +1208,14 @@ class TrackDecider {
     //  upid
     //  thread name
     //  utid
+    // TODO(chinglinyu): remove kernel threads.
     const result = await engine.query(`
       with processGroups as (
         select
           upid,
           process.pid as pid,
           process.name as processName,
+          process.machine_id as machineId,
           sum_running_dur as sumRunningDur,
           thread_slice_count + process_slice_count as sliceCount,
           perf_sample_count as perfSampleCount,
@@ -1210,7 +1234,8 @@ class TrackDecider {
             when 'Gpu' then 2
             when 'Renderer' then 1
             else 0
-          end as chromeProcessRank
+          end as chromeProcessRank,
+          process.machine_id as machineId
         from _process_available_info_summary
         join process using(upid)
       ),
@@ -1219,6 +1244,7 @@ class TrackDecider {
           utid,
           tid,
           thread.name as threadName,
+          thread.machine_id as machineId,
           sum_running_dur as sumRunningDur,
           slice_count as sliceCount,
           perf_sample_count as perfSampleCount
@@ -1238,9 +1264,11 @@ class TrackDecider {
           sumRunningDur > 0 as hasSched,
           heapProfileAllocationCount > 0
             or heapGraphObjectCount > 0 as hasHeapInfo,
-          ifnull(chromeProcessLabels, '') as chromeProcessLabels
+          ifnull(chromeProcessLabels, '') as chromeProcessLabels,
+          machineId
         from processGroups
         order by
+          machineId asc,
           chromeProcessRank desc,
           heapProfileAllocationCount desc,
           heapGraphObjectCount desc,
@@ -1262,9 +1290,11 @@ class TrackDecider {
           threadName,
           sumRunningDur > 0 as hasSched,
           0 as hasHeapInfo,
-          '' as chromeProcessLabels
+          '' as chromeProcessLabels,
+          machineId
         from threadGroups
         order by
+          machineId asc,
           perfSampleCount desc,
           sumRunningDur desc,
           sliceCount desc,
@@ -1283,6 +1313,7 @@ class TrackDecider {
       hasSched: NUM_NULL,
       hasHeapInfo: NUM_NULL,
       chromeProcessLabels: STR,
+      machineId: NUM_NULL,
     });
     for (; it.valid(); it.next()) {
       const utid = it.utid;
@@ -1295,6 +1326,7 @@ class TrackDecider {
       const hasSched = !!it.hasSched;
       // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
       const hasHeapInfo = !!it.hasHeapInfo;
+      const machineId = it.machineId;
 
       const summaryTrackKey = uuidv4();
       const type = hasSched ? 'schedule' : 'summary';
@@ -1325,6 +1357,7 @@ class TrackDecider {
         threadName,
         tid,
         upid,
+        machineId,
       });
       const addTrackGroup = Actions.addTrackGroup({
         summaryTrackKey,

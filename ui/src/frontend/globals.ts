@@ -137,6 +137,12 @@ export interface ThreadStateDetails {
   dur?: duration;
 }
 
+export interface Cpu {
+  ucpu: number;
+  cpu: number;
+  machine: number | null;
+}
+
 export interface CpuProfileDetails {
   id?: number;
   ts?: time;
@@ -198,7 +204,12 @@ export interface TraceContext {
   readonly traceTzOffset: time;
 
   // The list of CPUs in the trace
-  readonly cpus: number[];
+  readonly cpus: Cpu[];
+
+  // The list of swapper utids.
+  readonly idleUtids: number[];
+
+  readonly maxCpu: number;
 
   // The number of gpus in the trace
   readonly gpuCount: number;
@@ -213,6 +224,8 @@ export const defaultTraceContext: TraceContext = {
   utcOffset: Time.ZERO,
   traceTzOffset: Time.ZERO,
   cpus: [],
+  idleUtids: [0],
+  maxCpu: -1,
   gpuCount: 0,
 };
 
@@ -273,7 +286,6 @@ class Globals {
 
   // TODO(hjd): Remove once we no longer need to update UUID on redraw.
   private _publishRedraw?: () => void = undefined;
-
   private _currentSearchResults: CurrentSearchResults = {
     eventIds: new Float64Array(0),
     tses: new BigInt64Array(0),

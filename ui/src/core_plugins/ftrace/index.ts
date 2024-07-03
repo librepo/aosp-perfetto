@@ -14,17 +14,12 @@
 
 import m from 'mithril';
 
-import {FtraceExplorer, FtraceExplorerCache} from './ftrace_explorer';
-import {
-  Engine,
-  Plugin,
-  PluginContextTrace,
-  PluginDescriptor,
-} from '../../public';
-import {NUM} from '../../trace_processor/query_result';
+import {Plugin, PluginContextTrace, PluginDescriptor} from '../../public';
 import {DisposableStack} from '../../base/disposable';
 import {FtraceFilter, FtracePluginState} from './common';
+import {FtraceExplorer, FtraceExplorerCache} from './ftrace_explorer';
 import {FtraceRawTrack} from './ftrace_track';
+import {globals} from '../../frontend/globals';
 
 const VERSION = 1;
 
@@ -59,17 +54,18 @@ class FtraceRawPlugin implements Plugin {
     );
     this.trash.use(filterStore);
 
-    const cpus = await this.lookupCpuCores(ctx.engine);
-    for (const cpuNum of cpus) {
-      const uri = `perfetto.FtraceRaw#cpu${cpuNum}`;
+    const cpus = globals.traceContext.cpus;
+    for (const cpu of cpus) {
+      const uri = `perfetto.FtraceRaw#cpu${cpu.ucpu}`;
+      const machineStr = cpu.machine !== null ? `, machine ${cpu.machine}` : '';
 
       ctx.registerStaticTrack({
         uri,
         groupName: 'Ftrace Events',
-        displayName: `Ftrace Track for CPU ${cpuNum}`,
-        cpu: cpuNum,
+        displayName: `Ftrace Track for CPU ${cpu.ucpu}${machineStr}`,
+        cpu: cpu.cpu,
         trackFactory: () => {
-          return new FtraceRawTrack(ctx.engine, cpuNum, filterStore);
+          return new FtraceRawTrack(ctx.engine, cpu.ucpu, filterStore);
         },
       });
     }
@@ -106,21 +102,6 @@ class FtraceRawPlugin implements Plugin {
 
   async onTraceUnload(): Promise<void> {
     this.trash.dispose();
-  }
-
-  private async lookupCpuCores(engine: Engine): Promise<number[]> {
-    const query = 'select distinct cpu from ftrace_event';
-
-    const result = await engine.query(query);
-    const it = result.iter({cpu: NUM});
-
-    const cpuCores: number[] = [];
-
-    for (; it.valid(); it.next()) {
-      cpuCores.push(it.cpu);
-    }
-
-    return cpuCores;
   }
 }
 

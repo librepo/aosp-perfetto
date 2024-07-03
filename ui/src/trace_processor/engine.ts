@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import {defer, Deferred} from '../base/deferred';
+import {Disposable} from '../base/disposable';
 import {assertExists, assertTrue} from '../base/logging';
 import {
   ComputeMetricArgs,
@@ -36,7 +37,6 @@ import {
 } from './query_result';
 
 import TPM = TraceProcessorRpc.TraceProcessorMethod;
-import {Disposable} from '../base/disposable';
 import {Result} from '../base/utils';
 
 export interface LoadingTracker {

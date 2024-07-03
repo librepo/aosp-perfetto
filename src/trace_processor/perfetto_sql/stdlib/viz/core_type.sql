@@ -51,6 +51,7 @@ WINDOW win AS (ORDER BY maxfreq);
 -- are 'big' (high power & high performance). This functions attempts
 -- to map a given CPU index onto the relevant descriptor. For
 -- homogeneous systems this returns NULL.
+-- TODO(chinglinyu): support multiple machines.
 CREATE PERFETTO FUNCTION _guess_core_type(
   -- Index of the CPU whose size we will guess.
   cpu_index INT)
@@ -99,7 +100,7 @@ tasks AS (
   FROM sched
   WHERE
     cpu IN (SELECT cpu_index FROM cores)
-    AND utid != 0
+    AND utid not in (select utid from thread join process using (upid) where pid = 0)
 )
 SELECT
   ts, value as active_cpu_count

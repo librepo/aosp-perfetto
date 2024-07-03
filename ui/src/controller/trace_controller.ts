@@ -36,6 +36,7 @@ import {
 } from '../common/state';
 import {featureFlags, Flag, PERF_SAMPLE_FLAG} from '../core/feature_flags';
 import {
+  Cpu,
   defaultTraceContext,
   globals,
   QuantizedLoad,
@@ -794,17 +795,23 @@ export class TraceController extends Controller<States> {
         // between each step, slowing down significantly the overall process.
         stepPromises.push(
           (async () => {
+            const isNotIdleTask = `utid not in (${globals.traceContext.idleUtids.join(
+              ',',
+            )})`;
             const schedResult = await engine.query(
-              `select cast(sum(dur) as float)/${stepSize} as load, cpu from sched ` +
-                `where ts >= ${start} and ts < ${end} and utid != 0 ` +
-                'group by cpu order by cpu',
+              `select cast(sum(dur) as float)/${stepSize} as load, ucpu from sched ` +
+                `where ts >= ${start} and ts < ${end} and ${isNotIdleTask} ` +
+                'group by ucpu order by ucpu',
             );
             const schedData: {[key: string]: QuantizedLoad} = {};
-            const it = schedResult.iter({load: NUM, cpu: NUM});
+            const it = schedResult.iter({
+              load: NUM,
+              ucpu: NUM,
+            });
             for (; it.valid(); it.next()) {
               const load = it.load;
-              const cpu = it.cpu;
-              schedData[cpu] = {start, end, load};
+              const ucpu = it.ucpu;
+              schedData[ucpu.toString()] = {start, end, load};
             }
             publishOverviewData(schedData);
           })(),
@@ -1275,6 +1282,12 @@ async function getTraceTimeDetails(
       break;
   }
 
+  const cpus = await getCpus(engine);
+  let maxCpu = -1;
+  for (const cpu of cpus) {
+    maxCpu = Math.max(maxCpu, cpu.cpu);
+  }
+
   return {
     ...traceTime,
     traceTitle,
@@ -1282,7 +1295,9 @@ async function getTraceTimeDetails(
     realtimeOffset,
     utcOffset,
     traceTzOffset,
-    cpus: await getCpus(engine),
+    cpus: cpus,
+    maxCpu: maxCpu,
+    idleUtids: await getIdleUtids(engine),
     gpuCount: await getNumberOfGpus(engine),
   };
 }
@@ -1300,14 +1315,32 @@ async function getTraceTimeBounds(
   return new TimeSpan(Time.fromRaw(bounds.startTs), Time.fromRaw(bounds.endTs));
 }
 
-// TODO(hjd): When streaming must invalidate this somehow.
-async function getCpus(engine: Engine): Promise<number[]> {
-  const cpus = [];
+async function getIdleUtids(engine: Engine): Promise<number[]> {
+  const idleUtids = [0];
   const queryRes = await engine.query(
-    'select distinct(cpu) as cpu from sched order by cpu;',
+    'select utid from thread join process using (upid) where pid = 0',
   );
-  for (const it = queryRes.iter({cpu: NUM}); it.valid(); it.next()) {
-    cpus.push(it.cpu);
+  for (const it = queryRes.iter({utid: NUM}); it.valid(); it.next()) {
+    if (it.utid != 0) {
+      idleUtids.push(it.utid);
+    }
+  }
+  return idleUtids;
+}
+
+// TODO(hjd): When streaming must invalidate this somehow.
+async function getCpus(engine: Engine): Promise<Cpu[]> {
+  const cpus = [];
+  // The `cpu` table is populated when injesting the sched table.
+  const queryRes = await engine.query(
+    'select ucpu, machine_id, cpu from cpu order by machine_id, cpu;',
+  );
+  for (
+    const it = queryRes.iter({ucpu: NUM, machine_id: NUM_NULL, cpu: NUM});
+    it.valid();
+    it.next()
+  ) {
+    cpus.push({ucpu: it.ucpu, machine: it.machine_id, cpu: it.cpu});
   }
   return cpus;
 }

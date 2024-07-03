@@ -213,7 +213,10 @@ export class App implements m.ClassComponent {
         const window = await getTimeSpanOfSelectionOrVisibleWindow();
         const engine = this.getEngine();
 
-        if (engine !== undefined && trackUtid != 0) {
+        if (
+          engine !== undefined &&
+          !globals.traceContext.idleUtids.includes(trackUtid)
+        ) {
           await engine.query(
             `INCLUDE PERFETTO MODULE sched.thread_executing_span;`,
           );
@@ -261,7 +264,10 @@ export class App implements m.ClassComponent {
         const window = await getTimeSpanOfSelectionOrVisibleWindow();
         const engine = this.getEngine();
 
-        if (engine !== undefined && trackUtid != 0) {
+        if (
+          engine !== undefined &&
+          !globals.traceContext.idleUtids.includes(trackUtid)
+        ) {
           await engine.query(
             `INCLUDE PERFETTO MODULE sched.thread_executing_span_with_slice;`,
           );
@@ -300,7 +306,10 @@ export class App implements m.ClassComponent {
         const window = await getTimeSpanOfSelectionOrVisibleWindow();
         const engine = this.getEngine();
 
-        if (engine !== undefined && trackUtid != 0) {
+        if (
+          engine !== undefined &&
+          !globals.traceContext.idleUtids.includes(trackUtid)
+        ) {
           addQueryResultsTab({
             query: `INCLUDE PERFETTO MODULE sched.thread_executing_span_with_slice;
                    SELECT *

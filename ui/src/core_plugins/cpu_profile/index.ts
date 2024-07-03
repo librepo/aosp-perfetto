@@ -18,16 +18,20 @@ import {CpuProfileDetailsPanel} from '../../frontend/cpu_profile_panel';
 import {Plugin, PluginContextTrace, PluginDescriptor} from '../../public';
 import {NUM, NUM_NULL, STR_NULL} from '../../trace_processor/query_result';
 import {CpuProfileTrack} from './cpu_profile_track';
+import {globals} from '../../frontend/globals';
 
 export const CPU_PROFILE_TRACK_KIND = 'CpuProfileTrack';
 
 class CpuProfile implements Plugin {
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+    const isNotIdleTask = `utid not in (${globals.traceContext.idleUtids.join(
+      ',',
+    )})`;
     const result = await ctx.engine.query(`
       with thread_cpu_sample as (
         select distinct utid
         from cpu_profile_stack_sample
-        where utid != 0
+        where ${isNotIdleTask}
       )
       select
         utid,
@@ -35,7 +39,8 @@ class CpuProfile implements Plugin {
         upid,
         thread.name as threadName
       from thread_cpu_sample
-      join thread using(utid)`);
+      join thread using(utid)
+      where ${isNotIdleTask}`);
 
     const it = result.iter({
       utid: NUM,
