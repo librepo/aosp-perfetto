@@ -76,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f561559_82ed9b7d",
+        "filename": "ui/config/jest.unittest.config.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-04T14:16:25Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "6ca15ab5_23fbc6c7",
+      "range": {
+        "startLine": 22,
+        "startChar": 12,
+        "endLine": 22,
+        "endChar": 36
+      },
+      "revId": "bb4b7f78d47b24c0cbb6f5b6ead1c1ca479bddc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8b36f54_ff54cb93",
@@ -89,6 +113,24 @@
       "writtenOn": "2024-07-04T12:43:53Z",
       "side": 1,
       "message": "this file should go into /base not /core.\n(in my mind /base is the tiny subset of leaf, foundational thing that have no dependencies, have nothing to do with the business logic or perfetto UI itself.\nThink to that \"things you wished were part of ESLib, but they are not\".\nTHis falls in that category imho",
+      "revId": "bb4b7f78d47b24c0cbb6f5b6ead1c1ca479bddc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef21c2a6_9083e108",
+        "filename": "ui/src/core/disposablestack_polyfill.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-04T14:16:25Z",
+      "side": 1,
+      "message": "Agreed, moved!",
+      "parentUuid": "a8b36f54_ff54cb93",
       "revId": "bb4b7f78d47b24c0cbb6f5b6ead1c1ca479bddc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -140,6 +182,30 @@
           ]
         }
       ],
+      "revId": "bb4b7f78d47b24c0cbb6f5b6ead1c1ca479bddc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e6b4859_35d77768",
+        "filename": "ui/src/core/disposablestack_polyfill.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-04T14:16:25Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "2fa73f04_37659fbd",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
       "revId": "bb4b7f78d47b24c0cbb6f5b6ead1c1ca479bddc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
