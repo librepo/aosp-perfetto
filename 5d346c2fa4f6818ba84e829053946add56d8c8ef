@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d013503a_4ab0d1f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-07-04T15:15:33Z",
+      "side": 1,
+      "message": "Marking as resolved, as this is being addressed in Chromium.",
+      "parentUuid": "b2536209_396b0e03",
+      "revId": "5d346c2fa4f6818ba84e829053946add56d8c8ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c8242c3_8ceb3bc8",
