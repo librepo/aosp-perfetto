@@ -64,6 +64,30 @@
       },
       "revId": "93eaa7e35ca2198556b1a0de6ebf1c22b8da7973",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eabab903_c5746af6",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinBlockingCall.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-04T13:25:36Z",
+      "side": 1,
+      "message": "Fine for now.\n\nI also looked at this briefly myself and AFAIK, porting is actually quite straightforward, I really don\u0027t think it\u0027s that much effort.",
+      "parentUuid": "9e42a92e_cc057380",
+      "range": {
+        "startLine": 94,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 40
+      },
+      "revId": "93eaa7e35ca2198556b1a0de6ebf1c22b8da7973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
