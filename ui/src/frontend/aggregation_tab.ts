@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {Disposable, DisposableStack} from '../base/disposable';
+
 import {AggregationPanel} from './aggregation_panel';
 import {globals} from './globals';
 import {isEmptyData} from '../common/aggregation_data';
@@ -31,6 +31,7 @@ import {ProfileType, TrackState} from '../common/state';
 import {assertExists} from '../base/logging';
 import {Monitor} from '../base/monitor';
 import {PERF_SAMPLES_PROFILE_TRACK_KIND} from '../core/track_kinds';
+import {DisposableStack} from '../base/disposable_stack';
 
 interface View {
   key: string;
@@ -203,7 +204,7 @@ export class AggregationsTabs implements Disposable {
     this.trash.use(unregister);
   }
 
-  dispose(): void {
+  [Symbol.dispose]() {
     this.trash.dispose();
   }
 }
