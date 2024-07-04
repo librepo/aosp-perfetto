@@ -112,6 +112,30 @@
       },
       "revId": "93eaa7e35ca2198556b1a0de6ebf1c22b8da7973",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46f4a33e_df95d2a0",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinBlockingCall.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-04T14:15:10Z",
+      "side": 1,
+      "message": "Leaving this open for adding the TODO comment for b/296349525",
+      "parentUuid": "7473b835_83db7efb",
+      "range": {
+        "startLine": 94,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 40
+      },
+      "revId": "93eaa7e35ca2198556b1a0de6ebf1c22b8da7973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
