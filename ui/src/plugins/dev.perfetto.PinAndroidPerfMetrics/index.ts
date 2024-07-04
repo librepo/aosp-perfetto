@@ -82,11 +82,16 @@ class PinAndroidPerfMetrics implements Plugin {
       return [];
     }
     const capturedString = match[1];
+    let metricList: string[] = [];
     if (capturedString.includes('--')) {
-      return capturedString.split('--');
+      metricList = capturedString.split('--');
     } else {
-      return [capturedString];
+      metricList = [capturedString];
     }
+    const decodedMetrics = metricList.map((metric) =>
+      decodeURIComponent(metric),
+    );
+    return decodedMetrics;
   }
 
   private getMetricsToShow(metricList: string[]) {
