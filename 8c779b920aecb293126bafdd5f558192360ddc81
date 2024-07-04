@@ -16,6 +16,24 @@
       "message": "LGTM % the comment in crrev.com/c/5465641 — I think it\u0027s confusing that \"jank\" table contains non-janky stuff as well (and fixing it now is much easier now then it would be after landing this patch).",
       "revId": "8c779b920aecb293126bafdd5f558192360ddc81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c688c9e_c2dd94cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-07-04T10:38:28Z",
+      "side": 1,
+      "message": "Addressed here - https://chromium-review.googlesource.com/c/chromium/src/+/5677288\n\nWill make updates accordingly here once that is submitted and rolled into Perfetto.",
+      "parentUuid": "009c5a2f_a53a99c9",
+      "revId": "8c779b920aecb293126bafdd5f558192360ddc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
