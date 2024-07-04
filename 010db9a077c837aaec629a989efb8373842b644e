@@ -3,6 +3,199 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc6f69f3_bb408576",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-07-04T07:07:09Z",
+      "side": 1,
+      "message": "A general question, alternatively `/sys/kernel/tracing/events/thermal` also has thermal events like \n\n`ipf_ufd-3695    [002] ..... 260961.108655: thermal_temperature: thermal_zone\u003dTSR3 id\u003d5 temp_prev\u003d35850 temp\u003d39850`\n\nand Perfetto supports reading from this ftrace event. Does it work for you?",
+      "revId": "010db9a077c837aaec629a989efb8373842b644e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8e70912_a7854194",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-07-04T07:07:09Z",
+      "side": 1,
+      "message": "Consider `OpenDirAndMaybeLogError` or `OpenDirAndLogOnErrorOnce(const char* dir_path, bool\u0026 already_logged)`?",
+      "range": {
+        "startLine": 254,
+        "startChar": 36,
+        "endLine": 254,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d3c65105_fb10cc07",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 254,
+                "startChar": 0,
+                "endLine": 256,
+                "endChar": 0
+              },
+              "replacement": "base::ScopedDir SysStatsDataSource::OpenDirAndLogOnErrorOnce(\n    const char* dir_path, bool\u0026 already_logged) {\n"
+            },
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 258,
+                "startChar": 0,
+                "endLine": 259,
+                "endChar": 0
+              },
+              "replacement": "    LogOpenFailureOnce(already_logged, dir_path);\n"
+            },
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 306,
+                "startChar": 0,
+                "endLine": 308,
+                "endChar": 0
+              },
+              "replacement": "  base::ScopedDir thermal_dir \u003d OpenDirAndLogOnErrorOnce(\n      base_dir, thermal_error_logged_);\n"
+            },
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 466,
+                "startChar": 0,
+                "endLine": 468,
+                "endChar": 0
+              },
+              "replacement": "  base::ScopedDir devfreq_dir \u003d OpenDirAndLogOnErrorOnce(\n      base_dir, devfreq_error_logged_);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "010db9a077c837aaec629a989efb8373842b644e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27843aa8_57302155",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-07-04T07:07:09Z",
+      "side": 1,
+      "message": "Instead of log once and then retry for next poll, would it make sense that we log the failure and turn off polling for this stat, i.e. could it be that the sysfs dir doesn\u0027t exist this time we poll it and then it shows up later?",
+      "fixSuggestions": [
+        {
+          "fixId": "69e3798d_d0675294",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 254,
+                "startChar": 0,
+                "endLine": 256,
+                "endChar": 0
+              },
+              "replacement": "base::ScopedDir SysStatsDataSource::OpenDirWithErrorFlag(\n    const char* dir_path, bool* error_flag) {\n"
+            },
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 258,
+                "startChar": 0,
+                "endLine": 259,
+                "endChar": 0
+              },
+              "replacement": "    if (!*error_flag) {\n      PERFETTO_PLOG(\"Failed to open %s\", dir_path);\n      *error_flag \u003d true;\n    }\n"
+            },
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 262,
+                "startChar": 0,
+                "endLine": 271,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 278,
+                "startChar": 0,
+                "endLine": 279,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 295,
+                "startChar": 0,
+                "endLine": 296,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 308,
+                "startChar": 0,
+                "endLine": 309,
+                "endChar": 0
+              },
+              "replacement": "  if (!thermal_dir || *thermal_error_logged_) {\n"
+            },
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 468,
+                "startChar": 0,
+                "endLine": 469,
+                "endChar": 0
+              },
+              "replacement": "  if (!devfreq_dir || *devfreq_error_logged_) {\n"
+            },
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 498,
+                "startChar": 0,
+                "endLine": 501,
+                "endChar": 0
+              },
+              "replacement": "  if (!fd) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "010db9a077c837aaec629a989efb8373842b644e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "119983c7_7726f1b8",
         "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
         "patchSetId": 6
@@ -170,6 +363,30 @@
           ]
         }
       ],
+      "revId": "010db9a077c837aaec629a989efb8373842b644e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7435b495_0d50cc5a",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-07-04T07:07:09Z",
+      "side": 1,
+      "message": "As AI suggested for line 263, this is to flip the flag passed from the caller. The parameter type should be `bool\u0026` or `bool*` along the call chain to make it set the data member.",
+      "parentUuid": "e77bee51_c58ce292",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 14
+      },
       "revId": "010db9a077c837aaec629a989efb8373842b644e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
