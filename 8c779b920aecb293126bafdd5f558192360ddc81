@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e0d2f06_4c8fb2d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-07-04T13:26:45Z",
+      "side": 1,
+      "message": "Let\u0027s expand this with a description of what to look like \n\n\"After enabling the Scroll Jank Plugin and selecting a scroll frames that were presented in time (wasn\u0027t a frame drop) but had a velocity that flucated to an extent that is noticeable to the human eye is marked in Yellow\"\n\n\u003clink to screenshot\u003e\n\u003clink to trace\u003e",
+      "revId": "8c779b920aecb293126bafdd5f558192360ddc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "009c5a2f_a53a99c9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 14
@@ -32,6 +49,40 @@
       "side": 1,
       "message": "Addressed here - https://chromium-review.googlesource.com/c/chromium/src/+/5677288\n\nWill make updates accordingly here once that is submitted and rolled into Perfetto.",
       "parentUuid": "009c5a2f_a53a99c9",
+      "revId": "8c779b920aecb293126bafdd5f558192360ddc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f130c69_4831c46d",
+        "filename": "ui/src/core_plugins/chrome_scroll_jank/scroll_delta_graph.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-07-04T13:26:45Z",
+      "side": 1,
+      "message": "zero as a default seems not great, can we make this optional some how? or make zero be rendered as N/A? or will the type mismatch break things?\n\nNot blocking if this is difficult... just my preference.",
+      "revId": "8c779b920aecb293126bafdd5f558192360ddc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c27ede4_59ea3238",
+        "filename": "ui/src/core_plugins/chrome_scroll_jank/scroll_delta_graph.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-07-04T13:26:45Z",
+      "side": 1,
+      "message": "I think we need to define what this field is and also give the units? https://screenshot.googleplex.com/3oo82t58J8UGTL5\n\nIs this in pixels it exceeded the threshold by? Or is this a ratio between it and the frames around it? Is this the ratio after the threshold has been subtracted off?\n\nI think likely the most \"intuitive\" is the amount of pixels we would need to have moved to not cause a predictor jank...\n\nI think you\u0027ve told me the options for this graph is quite limited but does it support error bars?\n\nCould we add an error bar where the bottom or top bar is the position where we wouldn\u0027t have had predictor jank? Or is that to complex? https://screenshot.googleplex.com/9FQVCLJi4rKmAVn",
       "revId": "8c779b920aecb293126bafdd5f558192360ddc81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
