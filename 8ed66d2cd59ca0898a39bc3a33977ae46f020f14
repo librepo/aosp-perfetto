@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f9bda6_b6c50952",
+        "filename": "src/trace_processor/importers/common/clock_tracker.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-07-04T06:04:39Z",
+      "side": 1,
+      "message": "Extracted out ToHostTraceTime() for the logic of conversion to applying clock offset to convert to host trace time.",
+      "parentUuid": "97ce9762_c04d1cb9",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 5
+      },
+      "revId": "8ed66d2cd59ca0898a39bc3a33977ae46f020f14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dfcf2da_d32af7da",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-07-01T12:12:07Z",
       "side": 1,
       "message": "RETURN_IF_ERROR macro would do this for you",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 29
+      },
+      "revId": "8ed66d2cd59ca0898a39bc3a33977ae46f020f14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ab45737_06c7da7c",
+        "filename": "src/trace_processor/importers/common/clock_tracker.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-07-04T06:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dfcf2da_d32af7da",
       "range": {
         "startLine": 190,
         "startChar": 0,
