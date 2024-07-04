@@ -16,6 +16,132 @@
       "message": "PTAL, thanks!",
       "revId": "bb4b7f78d47b24c0cbb6f5b6ead1c1ca479bddc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db1b7b06_0f422ad6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-04T12:43:53Z",
+      "side": 1,
+      "message": "I am sympathetic with the overall direction of being able to use \"using\" syntax, but I would reduce the amount of magic here (i.e. the polyfill magically injected in the various environment) as that makes code harder to read/Debug, and makes the UI harder to port/adapt for ourselves and others.\n\nCan we keep base/disposable.ts and just make things imported properly? i.e.\n\n1. In base/disposable.ts you define const DISPOSE \u003d Symbol.dispose ?? Symbol(\u0027dispose\u0027)\n2. Instead of `[Symbol.dispose]() {`  you do `[DISPOSE]() {` (with an import of DISPOSE from base/disposable.ts on the top)\n3. You get the DisposableStack from dispose as per today, not from global context\n\nFinal result: you can still use \"using\" syntax, but without magic",
+      "revId": "bb4b7f78d47b24c0cbb6f5b6ead1c1ca479bddc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ca15ab5_23fbc6c7",
+        "filename": "ui/config/jest.unittest.config.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-04T12:43:53Z",
+      "side": 1,
+      "message": "is this polyfill only for jest? If so can we move it under the config dir?\nIf not, why does it have to be setup here ?",
+      "range": {
+        "startLine": 22,
+        "startChar": 12,
+        "endLine": 22,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8f297404_f30bb3dc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/config/jest.unittest.config.js",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "    \u0027./disposablestack_polyfill.js\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bb4b7f78d47b24c0cbb6f5b6ead1c1ca479bddc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8b36f54_ff54cb93",
+        "filename": "ui/src/core/disposablestack_polyfill.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-04T12:43:53Z",
+      "side": 1,
+      "message": "this file should go into /base not /core.\n(in my mind /base is the tiny subset of leaf, foundational thing that have no dependencies, have nothing to do with the business logic or perfetto UI itself.\nThink to that \"things you wished were part of ESLib, but they are not\".\nTHis falls in that category imho",
+      "revId": "bb4b7f78d47b24c0cbb6f5b6ead1c1ca479bddc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fa73f04_37659fbd",
+        "filename": "ui/src/core/disposablestack_polyfill.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-04T12:43:53Z",
+      "side": 1,
+      "message": "wait what does this do?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0529eb83_372fb623",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/disposablestack_polyfill.ts",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "// @ts-ignore - if it already exists as a readonly property, this is a no-op\n// anyway\n"
+            },
+            {
+              "path": "ui/src/core/disposablestack_polyfill.ts",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "// @ts-ignore - if it already exists as a readonly property, this is a no-op\n// anyway\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bb4b7f78d47b24c0cbb6f5b6ead1c1ca479bddc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
