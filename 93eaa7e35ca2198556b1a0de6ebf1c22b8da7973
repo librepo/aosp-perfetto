@@ -40,6 +40,30 @@
       ],
       "revId": "93eaa7e35ca2198556b1a0de6ebf1c22b8da7973",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e42a92e_cc057380",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinBlockingCall.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-04T13:03:08Z",
+      "side": 1,
+      "message": "Completely agree Lalit, but this refactor would require substantial effort and I would keep out from Soumyadeep intern project. \nWe would need to move the jank table defining jank/latency CUJs to the stdlib as well to have this specific table from the stdlib (tracked in b/296349525), but it\u0027s not as trivial as just moving a few scripts from one folder to the other. Would you be fine in Soumyadeep adding a todo for now?",
+      "parentUuid": "ddae65a6_922fefec",
+      "range": {
+        "startLine": 94,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 40
+      },
+      "revId": "93eaa7e35ca2198556b1a0de6ebf1c22b8da7973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
