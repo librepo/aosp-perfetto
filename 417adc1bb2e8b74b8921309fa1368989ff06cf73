@@ -16,6 +16,91 @@
       "message": "PTAL, thanks",
       "revId": "417adc1bb2e8b74b8921309fa1368989ff06cf73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "505813d1_4c3081ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-04T15:03:20Z",
+      "side": 1,
+      "message": "LG with 2 micro  comments",
+      "revId": "417adc1bb2e8b74b8921309fa1368989ff06cf73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de5301dd_33307796",
+        "filename": "ui/src/base/disposable_polyfill.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-04T15:03:20Z",
+      "side": 1,
+      "message": "maybe add a comment saying that both of these are for Firefox and safari that don\u0027t define the symbol yet",
+      "fixSuggestions": [
+        {
+          "fixId": "1049a211_a048d282",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/base/disposable_polyfill.ts",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": "// Polyfill for Firefox and Safari which don\u0027t define the symbol yet.\n"
+            },
+            {
+              "path": "ui/src/base/disposable_polyfill.ts",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "// Polyfill for Firefox and Safari which don\u0027t define the symbol yet.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "417adc1bb2e8b74b8921309fa1368989ff06cf73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b773c1_ab5a5f8b",
+        "filename": "ui/tsconfig.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-04T15:03:20Z",
+      "side": 1,
+      "message": "nit: just remove this line? Looks like you forgot after you tested commenting it out :)",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 78
+      },
+      "revId": "417adc1bb2e8b74b8921309fa1368989ff06cf73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
