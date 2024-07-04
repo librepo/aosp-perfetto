@@ -139,6 +139,24 @@
       "parentUuid": "0c27ede4_59ea3238",
       "revId": "8c779b920aecb293126bafdd5f558192360ddc81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14c8c290_ec40b511",
+        "filename": "ui/src/core_plugins/chrome_scroll_jank/scroll_delta_graph.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-07-04T16:00:44Z",
+      "side": 1,
+      "message": "Yeah can you file feature request bugs describing both and maybe leave a TODO here? While you are at it also file a request to mark slow/fast intervals might be worth it.\n\nI think we missed adding a description in the text above the graph: https://screenshot.googleplex.com/84ZRrXpTT93fsQ5",
+      "parentUuid": "f7b0bb89_6d0dd404",
+      "revId": "8c779b920aecb293126bafdd5f558192360ddc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
