@@ -30,6 +30,7 @@ AS (
     IIF($hide_stack, $impossible_stack_bits, $show_stack) AS stackBits,
     $show_frame AND NOT $hide_frame AS showFrame
   FROM $tab
+  ORDER BY id
 );
 
 CREATE PERFETTO MACRO _viz_flamegraph_filter_and_hash(
@@ -150,12 +151,14 @@ AS (
       SUM(b.cumulativeValue) OVER win AS xEnd
     FROM $acc b
     JOIN $tab s USING (id)
+    WHERE b.cumulativeValue > 0
     WINDOW win AS (
       PARTITION BY s.parentId
       ORDER BY b.cumulativeValue DESC
       ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
     )
   )
+  ORDER BY id
 );
 
 CREATE PERFETTO MACRO _viz_flamegraph_global_layout(
