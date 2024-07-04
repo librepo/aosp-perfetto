@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fd751d0_7471b1e4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-04T17:38:25Z",
+      "side": 1,
+      "message": "nit: prefer `IN`.",
+      "range": {
+        "startLine": 122,
+        "startChar": 87,
+        "endLine": 131,
+        "endChar": 109
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3b2fd556_f7404c7c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 122,
+                "startChar": 0,
+                "endLine": 123,
+                "endChar": 0
+              },
+              "replacement": "FROM (SELECT * FROM _input_message_sent WHERE thread_name IN (\u0027InputDispatcher\u0027)) dispatch\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": "JOIN (SELECT * FROM _input_message_sent WHERE thread_name NOT IN (\u0027InputDispatcher\u0027)) finish\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6f27f8f68dd5169fccf6e2270b732216bb830c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
