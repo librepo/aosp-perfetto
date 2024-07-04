@@ -34,6 +34,7 @@ import {Size} from '../../base/geom';
 import {Engine, Track} from '../../public';
 import {LONG, NUM} from '../../trace_processor/query_result';
 import {uuidv4Sql} from '../../base/uuid';
+import {TrackRenderContext} from '../../public/tracks';
 
 export interface Data extends TrackData {
   // Slices are stored in a columnar fashion. All fields have the same length.
@@ -90,8 +91,8 @@ export class CpuSliceTrack implements Track {
     this.lastRowId = it.firstRow({lastRowId: NUM}).lastRowId;
   }
 
-  async onUpdate() {
-    await this.fetcher.requestDataForCurrentTime();
+  async onUpdate({timespan, resolution}: TrackRenderContext): Promise<void> {
+    await this.fetcher.requestData(timespan, resolution);
   }
 
   async onBoundsChange(
@@ -163,7 +164,7 @@ export class CpuSliceTrack implements Track {
     return TRACK_HEIGHT;
   }
 
-  render(ctx: CanvasRenderingContext2D, size: Size): void {
+  render({ctx, size}: TrackRenderContext): void {
     // TODO: fonts and colors should come from the CSS and not hardcoded here.
     const {visibleTimeScale} = globals.timeline;
     const data = this.fetcher.data;

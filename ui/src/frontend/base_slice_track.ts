@@ -37,11 +37,12 @@ import {LONG, NUM} from '../trace_processor/query_result';
 
 import {checkerboardExcept} from './checkerboard';
 import {globals} from './globals';
-import {Size} from '../base/geom';
 import {DEFAULT_SLICE_LAYOUT, SliceLayout} from './slice_layout';
 import {NewTrackArgs} from './track';
 import {BUCKETS_PER_PIXEL, CacheKey} from '../core/timeline_cache';
 import {uuidv4Sql} from '../base/uuid';
+import {PxSpan, TimeScale} from './time_scale';
+import {TrackRenderContext} from '../public/tracks';
 
 // The common class that underpins all tracks drawing slices.
 
@@ -374,25 +375,29 @@ export abstract class BaseSliceTrack<
     });
   }
 
-  async onUpdate(): Promise<void> {
-    const {visibleTimeScale: timeScale, visibleWindowTime: vizTime} =
-      globals.timeline;
-
-    const windowSizePx = Math.max(1, timeScale.pxSpan.delta);
-    const rawStartNs = vizTime.start.toTime();
-    const rawEndNs = vizTime.end.toTime();
-    const rawSlicesKey = CacheKey.create(rawStartNs, rawEndNs, windowSizePx);
+  async onUpdate({timespan, size}: TrackRenderContext): Promise<void> {
+    const windowSizePx = Math.max(1, size.width);
+    const rawSlicesKey = CacheKey.create(
+      timespan.start,
+      timespan.end,
+      windowSizePx,
+    );
 
     // If the visible time range is outside the cached area, requests
     // asynchronously new data from the SQL engine.
     await this.maybeRequestData(rawSlicesKey);
   }
 
-  render(ctx: CanvasRenderingContext2D, size: Size): void {
+  render({ctx, size}: TrackRenderContext): void {
     // TODO(hjd): fonts and colors should come from the CSS and not hardcoded
     // here.
-    const {visibleTimeScale: timeScale, visibleWindowTime: vizTime} =
-      globals.timeline;
+    const {visibleWindowTime: vizTime} = globals.timeline;
+
+    const timeScale = new TimeScale(
+      vizTime.start,
+      vizTime.duration.nanos,
+      new PxSpan(0, size.width),
+    );
 
     // In any case, draw whatever we have (which might be stale/incomplete).
     let charWidth = this.charWidth;

@@ -22,7 +22,7 @@ import {uuidv4Sql} from '../base/uuid';
 import {drawTrackHoverTooltip} from '../common/canvas_utils';
 import {raf} from '../core/raf_scheduler';
 import {CacheKey} from '../core/timeline_cache';
-import {Track} from '../public/tracks';
+import {Track, TrackRenderContext} from '../public/tracks';
 import {Button} from '../widgets/button';
 import {MenuDivider, MenuItem, PopupMenu2} from '../widgets/menu';
 import {Engine} from '../trace_processor/engine';
@@ -30,7 +30,6 @@ import {LONG, NUM} from '../trace_processor/query_result';
 
 import {checkerboardExcept} from './checkerboard';
 import {globals} from './globals';
-import {Size} from '../base/geom';
 import {NewTrackArgs} from './track';
 
 function roundAway(n: number): number {
@@ -445,21 +444,20 @@ export abstract class BaseCounterTrack implements Track {
     this.limits = await this.createTableAndFetchLimits(false);
   }
 
-  async onUpdate(): Promise<void> {
-    const {visibleTimeScale: timeScale, visibleWindowTime: vizTime} =
-      globals.timeline;
-
-    const windowSizePx = Math.max(1, timeScale.pxSpan.delta);
-    const rawStartNs = vizTime.start.toTime();
-    const rawEndNs = vizTime.end.toTime();
-    const rawCountersKey = CacheKey.create(rawStartNs, rawEndNs, windowSizePx);
+  async onUpdate({timespan, size}: TrackRenderContext): Promise<void> {
+    const windowSizePx = Math.max(1, size.width);
+    const rawCountersKey = CacheKey.create(
+      timespan.start,
+      timespan.end,
+      windowSizePx,
+    );
 
     // If the visible time range is outside the cached area, requests
     // asynchronously new data from the SQL engine.
     await this.maybeRequestData(rawCountersKey);
   }
 
-  render(ctx: CanvasRenderingContext2D, size: Size) {
+  render({ctx, size}: TrackRenderContext): void {
     const {visibleTimeScale: timeScale} = globals.timeline;
 
     // In any case, draw whatever we have (which might be stale/incomplete).

@@ -21,6 +21,7 @@ import {
   SearchSummary,
 } from '../common/search_data';
 import {OmniboxState} from '../common/state';
+import {calculateResolution} from '../core/resolution';
 import {CPU_SLICE_TRACK_KIND} from '../core/track_kinds';
 import {globals} from '../frontend/globals';
 import {publishSearch, publishSearchResult} from '../frontend/publish';
@@ -33,6 +34,10 @@ import {Controller} from './controller';
 export interface SearchControllerArgs {
   engine: Engine;
 }
+
+// This is a hack to get the controller working - the controller doesn't know
+// how wide the timeline is, so we just assume its 1000px.
+const FIXED_SEARCH_WINDOW_WIDTH = 1000;
 
 export class SearchController extends Controller<'main'> {
   private engine: Engine;
@@ -75,7 +80,10 @@ export class SearchController extends Controller<'main'> {
     }
     const newSpan = globals.timeline.visibleTimeSpan;
     const newOmniboxState = omniboxState;
-    const newResolution = globals.getCurResolution();
+    const newResolution = calculateResolution(
+      newSpan,
+      FIXED_SEARCH_WINDOW_WIDTH,
+    );
     if (
       this.previousSpan.contains(newSpan) &&
       this.previousResolution === newResolution &&

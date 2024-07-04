@@ -19,12 +19,12 @@ import {TimelineFetcher} from '../../common/track_helper';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
 import {TrackData} from '../../common/track_data';
-import {Size} from '../../base/geom';
 import {Engine, Track} from '../../public';
 import {LONG, STR} from '../../trace_processor/query_result';
 import {FtraceFilter} from './common';
 import {Store} from '../../public';
 import {Monitor} from '../../base/monitor';
+import {TrackRenderContext} from '../../public/tracks';
 
 const MARGIN = 2;
 const RECT_HEIGHT = 18;
@@ -54,11 +54,11 @@ export class FtraceRawTrack implements Track {
     this.monitor = new Monitor([() => store.state]);
   }
 
-  async onUpdate(): Promise<void> {
+  async onUpdate({timespan, resolution}: TrackRenderContext): Promise<void> {
     this.monitor.ifStateChanged(() => {
       this.fetcher.invalidate();
     });
-    await this.fetcher.requestDataForCurrentTime();
+    await this.fetcher.requestData(timespan, resolution);
   }
 
   async onDestroy?(): Promise<void> {
@@ -107,7 +107,7 @@ export class FtraceRawTrack implements Track {
     return result;
   }
 
-  render(ctx: CanvasRenderingContext2D, size: Size): void {
+  render({ctx, size}: TrackRenderContext): void {
     const {visibleTimeScale} = globals.timeline;
 
     const data = this.fetcher.data;

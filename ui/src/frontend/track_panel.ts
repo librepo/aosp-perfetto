@@ -40,6 +40,8 @@ import {getLegacySelection} from '../common/state';
 import {CloseTrackButton} from './close_track_button';
 import {exists} from '../base/utils';
 import {Intent} from '../widgets/common';
+import {TrackRenderContext} from '../public/tracks';
+import {calculateResolution} from '../core/resolution';
 
 function getTitleSize(title: string): string | undefined {
   const length = title.length;
@@ -496,8 +498,18 @@ export class TrackPanel implements Panel {
     ctx.translate(TRACK_SHELL_WIDTH, 0);
     if (track !== undefined) {
       const trackSize = {...size, width: size.width - TRACK_SHELL_WIDTH};
+      const trackRenderCtx: TrackRenderContext = {
+        timespan: globals.timeline.visibleTimeSpan,
+        size: trackSize,
+        ctx,
+        trackKey: track.trackKey,
+        resolution: calculateResolution(
+          globals.timeline.visibleTimeSpan,
+          trackSize.width,
+        ),
+      };
       if (!track.getError()) {
-        track.render(ctx, trackSize);
+        track.render(trackRenderCtx);
       }
     } else {
       checkerboard(ctx, size.height, 0, size.width - TRACK_SHELL_WIDTH);

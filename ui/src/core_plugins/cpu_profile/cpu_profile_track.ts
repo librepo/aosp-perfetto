@@ -20,10 +20,10 @@ import {colorForSample} from '../../core/colorizer';
 import {TrackData} from '../../common/track_data';
 import {TimelineFetcher} from '../../common/track_helper';
 import {globals} from '../../frontend/globals';
-import {Size} from '../../base/geom';
 import {TimeScale} from '../../frontend/time_scale';
 import {Engine, Track} from '../../public';
 import {LONG, NUM} from '../../trace_processor/query_result';
+import {TrackRenderContext} from '../../public/tracks';
 
 const BAR_HEIGHT = 3;
 const MARGIN_TOP = 4.5;
@@ -48,8 +48,8 @@ export class CpuProfileTrack implements Track {
     this.utid = utid;
   }
 
-  async onUpdate(): Promise<void> {
-    await this.fetcher.requestDataForCurrentTime();
+  async onUpdate({timespan, resolution}: TrackRenderContext): Promise<void> {
+    await this.fetcher.requestData(timespan, resolution);
   }
 
   async onBoundsChange(
@@ -95,7 +95,7 @@ export class CpuProfileTrack implements Track {
     return MARGIN_TOP + RECT_HEIGHT - 1;
   }
 
-  render(ctx: CanvasRenderingContext2D, _size: Size): void {
+  render({ctx}: TrackRenderContext): void {
     const {visibleTimeScale: timeScale} = globals.timeline;
     const data = this.fetcher.data;
 

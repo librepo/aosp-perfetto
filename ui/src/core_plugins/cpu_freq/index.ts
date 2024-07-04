@@ -22,7 +22,6 @@ import {TrackData} from '../../common/track_data';
 import {TimelineFetcher} from '../../common/track_helper';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
-import {Size} from '../../base/geom';
 import {
   Engine,
   Plugin,
@@ -32,6 +31,7 @@ import {
 } from '../../public';
 import {LONG, NUM, NUM_NULL} from '../../trace_processor/query_result';
 import {uuidv4Sql} from '../../base/uuid';
+import {TrackRenderContext} from '../../public/tracks';
 
 export const CPU_FREQ_TRACK_KIND = 'CpuFreqTrack';
 
@@ -114,8 +114,8 @@ class CpuFreqTrack implements Track {
     `);
   }
 
-  async onUpdate() {
-    await this.fetcher.requestDataForCurrentTime();
+  async onUpdate({timespan, resolution}: TrackRenderContext): Promise<void> {
+    await this.fetcher.requestData(timespan, resolution);
   }
 
   async onDestroy(): Promise<void> {
@@ -199,7 +199,7 @@ class CpuFreqTrack implements Track {
     return MARGIN_TOP + RECT_HEIGHT;
   }
 
-  render(ctx: CanvasRenderingContext2D, size: Size): void {
+  render({ctx, size}: TrackRenderContext): void {
     // TODO: fonts and colors should come from the CSS and not hardcoded here.
     const {visibleTimeScale, visibleWindowTime} = globals.timeline;
     const data = this.fetcher.data;

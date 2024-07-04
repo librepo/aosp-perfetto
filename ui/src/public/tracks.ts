@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {duration, time} from '../base/time';
+import {TimeSpan, duration, time} from '../base/time';
 import {Optional} from '../base/utils';
 import {UntypedEventSet} from '../core/event_set';
 import {LegacySelection, Selection} from '../core/selection_manager';
@@ -21,7 +21,39 @@ import {Size} from '../base/geom';
 
 export interface TrackContext {
   // This track's key, used for making selections et al.
-  trackKey: string;
+  readonly trackKey: string;
+}
+
+export interface TrackRenderContext extends TrackContext {
+  /**
+   * The time span covered by the visible window. This is the low resolution
+   * time span which is rounded to the nearest integer.
+   *
+   * TODO(stevegolton):
+   * Provide the high resolution time span through this interface.
+   */
+  readonly timespan: TimeSpan;
+
+  /**
+   * The dimensions of the track on the canvas in pixels
+   */
+  readonly size: Size;
+
+  /**
+   * Suggested data resolution.
+   *
+   * This number is the number of time units that corresponds to 1 pixel on the
+   * track, rounded down to the nearest power of 2. The minimum value is 1.
+   *
+   * It's up to the track whether it would like to use this calculation or
+   * calculate their own based on the visible window and the track dimensions.
+   */
+  readonly resolution: duration;
+
+  /**
+   * Canvas context used for rendering.
+   */
+  readonly ctx: CanvasRenderingContext2D;
 }
 
 // A definition of a track, including a renderer implementation and metadata.
@@ -91,36 +123,45 @@ export interface SliceRect {
 
 export interface Track {
   /**
-   * Optional: Called once before onUpdate is first called.
+   * Optional lifecycle hook called on the first render cycle. Should be used to
+   * create any required resources.
    *
-   * If this function returns a Promise, this promise is awaited before onUpdate
-   * or onDestroy is called. Any calls made to these functions in the meantime
-   * will be queued up and the hook will be called later once onCreate returns.
+   * These lifecycle hooks are asynchronous, but they are run synchronously,
+   * meaning that perfetto will wait for each one to complete before calling the
+   * next one, so the user doesn't have to serialize these calls manually.
    *
    * Exactly when this hook is called is left purposely undefined. The only
-   * guarantee is that it will be called once before onUpdate is first called.
+   * guarantee is that it will be called exactly once before the first onUpdate
+   * call is made.
+   */
+  onCreate?(ctx: TrackContext): Promise<void>;
+
+  /**
+   * Optional lifecycle hook called on every render cycle.
    *
-   * @param ctx Our track context object.
+   * The track should inspect things like the visible window, track size, and
+   * resolution to work out whether any data needs to be reloaded based on these
+   * properties and perform a reload.
    */
-  onCreate?(ctx: TrackContext): Promise<void> | void;
+  onUpdate?(ctx: TrackRenderContext): Promise<void>;
 
   /**
-   * Optional: Called every render cycle while the track is visible, just before
-   * render().
-   * If this function returns a Promise, this promise is awaited before another
-   * onUpdate is called or onDestroy is called.
-   */
-  onUpdate?(): Promise<void> | void;
-
-  /**
-   * Optional: Called when the track is no longer visible. Should be used to
-   * clean up resources.
-   * This function can return nothing or a promise. The promise is currently
-   * ignored.
+   * Optional lifecycle hook called when the track is no longer visible. Should
+   * be used to clear up any resources.
    */
   onDestroy?(): Promise<void> | void;
 
-  render(ctx: CanvasRenderingContext2D, size: Size): void;
+  /**
+   * Required method used to render the track's content to the canvas, called
+   * synchronously on every render cycle.
+   *
+   * Note that this function can be called at any time during the lifecycle of
+   * the track. If no data is ready because onCreate or onUpdate has not been
+   * called yet, then this should render a placeholder to the canvas indicating
+   * that data is loading.
+   */
+  render(ctx: TrackRenderContext): void;
+
   onFullRedraw?(): void;
   getSliceRect?(tStart: time, tEnd: time, depth: number): SliceRect | undefined;
   getHeight(): number;

@@ -36,6 +36,8 @@ import {
 } from './track_panel';
 import {canvasClip} from '../common/canvas_utils';
 import {Button} from '../widgets/button';
+import {TrackRenderContext} from '../public/tracks';
+import {calculateResolution} from '../core/resolution';
 
 interface Attrs {
   groupKey: string;
@@ -205,7 +207,17 @@ export class TrackGroupPanel implements Panel {
       ctx.translate(TRACK_SHELL_WIDTH, 0);
       const trackSize = {...size, width: size.width - TRACK_SHELL_WIDTH};
       if (!track.getError()) {
-        track.render(ctx, trackSize);
+        const trackRenderCtx: TrackRenderContext = {
+          timespan: globals.timeline.visibleTimeSpan,
+          size: trackSize,
+          ctx,
+          trackKey: track.trackKey,
+          resolution: calculateResolution(
+            globals.timeline.visibleTimeSpan,
+            trackSize.width,
+          ),
+        };
+        track.render(trackRenderCtx);
       }
       ctx.restore();
     }

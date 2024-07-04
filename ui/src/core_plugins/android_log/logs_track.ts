@@ -17,8 +17,8 @@ import {LIMIT, TrackData} from '../../common/track_data';
 import {TimelineFetcher} from '../../common/track_helper';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
-import {Size} from '../../base/geom';
 import {Engine, LONG, NUM, Track} from '../../public';
+import {TrackRenderContext} from '../../public/tracks';
 
 export interface Data extends TrackData {
   // Total number of log events within [start, end], before any quantization.
@@ -54,8 +54,8 @@ export class AndroidLogTrack implements Track {
 
   constructor(private engine: Engine) {}
 
-  async onUpdate(): Promise<void> {
-    await this.fetcher.requestDataForCurrentTime();
+  async onUpdate({timespan, resolution}: TrackRenderContext): Promise<void> {
+    await this.fetcher.requestData(timespan, resolution);
   }
 
   async onDestroy(): Promise<void> {
@@ -102,7 +102,7 @@ export class AndroidLogTrack implements Track {
     return result;
   }
 
-  render(ctx: CanvasRenderingContext2D, size: Size): void {
+  render({ctx, size}: TrackRenderContext): void {
     const {visibleTimeScale} = globals.timeline;
 
     const data = this.fetcher.data;
