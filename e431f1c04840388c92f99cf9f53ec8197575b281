@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "157dc4cc_7076d0a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-07-04T07:13:59Z",
+      "side": 1,
+      "message": "Same general question as aosp/3139215: does ftrace `power/cpu_idle/` events like\n\n`\n          \u003cidle\u003e-0       [001] d..1. 261416.625714: cpu_idle: state\u003d1 cpu_id\u003d1\n          \u003cidle\u003e-0       [007] d..1. 261416.625719: cpu_idle: state\u003d2 cpu_id\u003d7\n          \u003cidle\u003e-0       [001] d..1. 261416.625725: cpu_idle: state\u003d4294967295 cpu_id\u003d1\n`\n\nwork for the need? Or is there anything missing from ftrace events and we must read the stat from sysfs?",
+      "revId": "e431f1c04840388c92f99cf9f53ec8197575b281",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
