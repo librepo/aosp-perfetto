@@ -303,6 +303,51 @@ TEST_F(ClockTrackerTest, CacheDoesntAffectResults) {
   }
 }
 
+// Test clock conversion with offset to the host.
+TEST_F(ClockTrackerTest, ClockOffset) {
+  EXPECT_FALSE(ct_.ToTraceTime(REALTIME, 0).ok());
+
+  context_.machine_tracker =
+      std::make_unique<MachineTracker>(&context_, 0x1001);
+
+  // Client-to-host BOOTTIME offset is -10000 ns.
+  ct_.SetClockOffset(BOOTTIME, -10000);
+
+  ct_.AddSnapshot({{REALTIME, 10}, {BOOTTIME, 10010}});
+  ct_.AddSnapshot({{REALTIME, 20}, {BOOTTIME, 20220}});
+  ct_.AddSnapshot({{REALTIME, 30}, {BOOTTIME, 30030}});
+  ct_.AddSnapshot({{MONOTONIC, 1000}, {BOOTTIME, 100000}});
+
+  auto seq_clock_1 = ct_.SequenceToGlobalClock(1, 64);
+  auto seq_clock_2 = ct_.SequenceToGlobalClock(2, 64);
+  ct_.AddSnapshot({{MONOTONIC, 2000}, {seq_clock_1, 1200}});
+  ct_.AddSnapshot({{seq_clock_1, 1300}, {seq_clock_2, 2000, 10, false}});
+
+  EXPECT_EQ(*ct_.ToTraceTime(REALTIME, 0), 20000);
+  EXPECT_EQ(*ct_.ToTraceTime(REALTIME, 1), 20001);
+  EXPECT_EQ(*ct_.ToTraceTime(REALTIME, 9), 20009);
+  EXPECT_EQ(*ct_.ToTraceTime(REALTIME, 10), 20010);
+  EXPECT_EQ(*ct_.ToTraceTime(REALTIME, 11), 20011);
+  EXPECT_EQ(*ct_.ToTraceTime(REALTIME, 19), 20019);
+  EXPECT_EQ(*ct_.ToTraceTime(REALTIME, 20), 30220);
+  EXPECT_EQ(*ct_.ToTraceTime(REALTIME, 21), 30221);
+  EXPECT_EQ(*ct_.ToTraceTime(REALTIME, 29), 30229);
+  EXPECT_EQ(*ct_.ToTraceTime(REALTIME, 30), 40030);
+  EXPECT_EQ(*ct_.ToTraceTime(REALTIME, 40), 40040);
+
+  EXPECT_EQ(*ct_.ToTraceTime(MONOTONIC, 0), 100000 - 1000 + 10000);
+  EXPECT_EQ(*ct_.ToTraceTime(MONOTONIC, 999), 100000 - 1 + 10000);
+  EXPECT_EQ(*ct_.ToTraceTime(MONOTONIC, 1000), 100000 + 10000);
+  EXPECT_EQ(*ct_.ToTraceTime(MONOTONIC, 1e6),
+            static_cast<int64_t>(100000 - 1000 + 1e6 + 10000));
+
+  // seq_clock_1 -> MONOTONIC -> BOOTTIME -> apply offset.
+  EXPECT_EQ(*ct_.ToTraceTime(seq_clock_1, 1100), -100 + 1000 + 100000 + 10000);
+  // seq_clock_2 -> seq_clock_1 -> MONOTONIC -> BOOTTIME -> apply offset.
+  EXPECT_EQ(*ct_.ToTraceTime(seq_clock_2, 2100),
+            100 * 10 + 100 + 1000 + 100000 + 10000);
+}
+
 }  // namespace
 }  // namespace trace_processor
 }  // namespace perfetto
