@@ -64,11 +64,12 @@ class FtraceRawPlugin implements Plugin {
     const cpus = await this.lookupCpuCores(ctx.engine);
     for (const cpu of cpus) {
       const uri = `/ftrace/cpu${cpu.ucpu}`;
+      const machineStr = cpu.machine !== null ? `, machine ${cpu.machine}` : '';
 
       ctx.registerStaticTrack({
         uri,
         groupName: 'Ftrace Events',
-        title: `Ftrace Track for CPU ${cpu.cpu}`,
+        title: `Ftrace Track for CPU ${cpu.cpu}${machineStr}`,
         tags: {
           cpu: cpu.cpu,
         },
