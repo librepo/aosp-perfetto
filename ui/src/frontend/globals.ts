@@ -206,6 +206,9 @@ export interface TraceContext {
   readonly cpus: Cpu[];
   readonly maxCpu: number;
 
+  // The list of utid of the kernel swapper task.
+  readonly idleUtids: number[];
+
   // The number of gpus in the trace
   readonly gpuCount: number;
 }
@@ -220,6 +223,7 @@ export const defaultTraceContext: TraceContext = {
   traceTzOffset: Time.ZERO,
   cpus: [],
   maxCpu: -1,
+  idleUtids: [0],
   gpuCount: 0,
 };
 

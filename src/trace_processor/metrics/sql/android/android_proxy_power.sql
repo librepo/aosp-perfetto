@@ -76,7 +76,7 @@ DROP VIEW IF EXISTS sched_real_threads;
 CREATE PERFETTO VIEW sched_real_threads AS
 SELECT *
 FROM sched
-WHERE utid != 0;
+WHERE utid not in (select utid from thread join process using (upid) where pid = 0);
 
 DROP TABLE IF EXISTS power_per_thread;
 CREATE VIRTUAL TABLE power_per_thread

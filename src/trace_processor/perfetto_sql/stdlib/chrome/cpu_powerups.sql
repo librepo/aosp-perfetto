@@ -74,7 +74,7 @@ CREATE PERFETTO VIEW chrome_cpu_power_slice(
 CREATE PERFETTO VIEW _cpu_power_valid_sched_slice AS
   SELECT *
   FROM sched_slice
-  WHERE utid != 0;
+  WHERE utid not in (select utid from thread join process using (upid) where pid = 0);
 
 -- Join scheduler slices with the spans with CPU power slices.
 --

@@ -16,6 +16,7 @@ import {uuidv4} from '../../base/uuid';
 import {THREAD_STATE_TRACK_KIND} from '../../public';
 import {asThreadStateSqlId} from '../../frontend/sql_types';
 import {ThreadStateTab} from '../../frontend/thread_state_tab';
+import {globals} from '../../frontend/globals';
 import {
   BottomTabToSCSAdapter,
   Plugin,
@@ -30,6 +31,9 @@ import {ThreadStateTrack} from './thread_state_track';
 class ThreadState implements Plugin {
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
     const {engine} = ctx;
+    const isNotIdleTask = `utid not in (${globals.traceContext.idleUtids.join(
+      ',',
+    )})`;
     const result = await engine.query(`
       select
         utid,
@@ -38,6 +42,7 @@ class ThreadState implements Plugin {
         thread.name as threadName
       from thread
       join _sched_summary using (utid)
+      where ${isNotIdleTask}
     `);
 
     const it = result.iter({

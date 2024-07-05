@@ -69,6 +69,9 @@ export class ProcessSchedulingTrack implements Track {
 
   async onCreate(): Promise<void> {
     if (this.config.upid !== null) {
+      const isNotIdleTask = `utid not in (${globals.traceContext.idleUtids.join(
+        ',',
+      )})`;
       await this.engine.query(`
         create virtual table process_scheduling_${this.trackUuid}
         using __intrinsic_slice_mipmap((
@@ -83,7 +86,7 @@ export class ProcessSchedulingTrack implements Track {
             cpu as depth
           from experimental_sched_upid
           where
-            utid != 0 and
+            ${isNotIdleTask} and
             upid = ${this.config.upid}
         ));
       `);
