@@ -64,11 +64,12 @@ class FtraceRawPlugin implements Plugin {
     const cpus = await this.lookupCpuCores(ctx.engine);
     for (const cpu of cpus) {
       const uri = `perfetto.FtraceRaw#cpu${cpu.ucpu}`;
+      const machineStr = cpu.machine !== null ? `, machine ${cpu.machine}` : '';
 
       ctx.registerStaticTrack({
         uri,
         groupName: 'Ftrace Events',
-        displayName: `Ftrace Track for CPU ${cpu.cpu}`,
+        displayName: `Ftrace Track for CPU ${cpu.ucpu}${machineStr}`,
         cpu: cpu.cpu,
         trackFactory: () => {
           return new FtraceRawTrack(ctx.engine, cpu.ucpu, filterStore);
