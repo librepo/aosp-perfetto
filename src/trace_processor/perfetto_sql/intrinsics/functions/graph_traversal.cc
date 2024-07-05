@@ -74,8 +74,7 @@ struct Dfs : public SqliteAggregateFunction<Dfs> {
     auto* start_ids =
         sqlite::value::Pointer<perfetto_sql::IntArray>(argv[1], "ARRAY<LONG>");
     if (!start_ids) {
-      return sqlite::result::Error(
-          ctx, "dfs: second argument must a non-empty array of integers");
+      return sqlite::result::UniquePointer(ctx, std::move(table), "TABLE");
     }
     PERFETTO_DCHECK(!start_ids->empty());
 
@@ -128,8 +127,7 @@ struct Bfs : public SqliteAggregateFunction<Bfs> {
     auto* start_ids =
         sqlite::value::Pointer<perfetto_sql::IntArray>(argv[1], "ARRAY<LONG>");
     if (!start_ids) {
-      return sqlite::result::Error(
-          ctx, "bfs: second argument must a non-empty array of integers");
+      return sqlite::result::UniquePointer(ctx, std::move(table), "TABLE");
     }
     PERFETTO_DCHECK(!start_ids->empty());
 
