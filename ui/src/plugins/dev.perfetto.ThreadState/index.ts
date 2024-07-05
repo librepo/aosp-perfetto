@@ -37,7 +37,9 @@ export default class implements PerfettoPlugin {
     ctx.selection.registerAreaSelectionAggregator(
       new ThreadStateSelectionAggregator(),
     );
-
+    const isNotIdleTask = `utid not in (${ctx.traceInfo.idleUtids.join(
+      ',',
+    )})`;
     const result = await engine.query(`
       include perfetto module viz.threads;
       include perfetto module viz.summary.threads;
@@ -51,6 +53,7 @@ export default class implements PerfettoPlugin {
         is_kernel_thread as isKernelThread
       from _threads_with_kernel_flag t
       join _sched_summary using (utid)
+      where ${isNotIdleTask}
     `);
 
     const it = result.iter({

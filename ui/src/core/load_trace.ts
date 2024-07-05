@@ -469,6 +469,7 @@ async function getTraceInfo(
     traceTzOffset,
     cpus: await getCpus(engine),
     importErrors: await getTraceErrors(engine),
+    idleUtids: await getIdleUtids(engine),
     source: traceSource,
     traceType,
     hasFtrace,
@@ -513,6 +514,22 @@ async function getCpus(engine: Engine): Promise<Cpu[]> {
   }
   return cpus;
 }
+
+async function getIdleUtids(engine: Engine): Promise<number[]> {
+  const idleUtids: number[] = [];
+  const queryRes = await engine.query(
+    `select utid from thread join process using (upid) where pid = 0`,
+  );
+  for (
+    const it = queryRes.iter({utid: NUM});
+    it.valid();
+    it.next()
+  ) {
+    idleUtids.push(it.utid);
+  }
+  return idleUtids;
+}
+
 
 async function getTraceErrors(engine: Engine): Promise<number> {
   const sql = `SELECT sum(value) as errs FROM stats WHERE severity != 'info'`;

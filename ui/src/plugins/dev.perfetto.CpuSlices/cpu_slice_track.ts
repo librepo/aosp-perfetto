@@ -77,6 +77,9 @@ export class CpuSliceTrack implements Track {
   ) {}
 
   async onCreate() {
+    const isNotIdleTask = `utid not in (${this.trace.traceInfo.idleUtids.join(
+      ',',
+    )})`;
     await this.trace.engine.query(`
       create virtual table cpu_slice_${this.trackUuid}
       using __intrinsic_slice_mipmap((
@@ -86,13 +89,13 @@ export class CpuSliceTrack implements Track {
           iif(dur = -1, lead(ts, 1, trace_end()) over (order by ts) - ts, dur),
           0 as depth
         from sched
-        where ucpu = ${this.cpu.ucpu} and utid != 0
+        where ucpu = ${this.cpu.ucpu} and ${isNotIdleTask}
       ));
     `);
     const it = await this.trace.engine.query(`
       select coalesce(max(id), -1) as lastRowId
       from sched
-      where ucpu = ${this.cpu.ucpu} and utid != 0
+      where ucpu = ${this.cpu.ucpu} and  ${isNotIdleTask}
     `);
     this.lastRowId = it.firstRow({lastRowId: NUM}).lastRowId;
   }

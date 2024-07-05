@@ -69,7 +69,7 @@ WITH
 tasks AS (
   SELECT ts, dur
   FROM sched
-  WHERE utid != 0
+  WHERE utid not in (select utid from thread join process using (upid) where pid = 0)
 )
 SELECT
   ts, value as active_cpu_count

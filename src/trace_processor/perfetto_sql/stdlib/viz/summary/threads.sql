@@ -22,7 +22,9 @@ SELECT
   SUM(dur) AS sum_running_dur,
   COUNT() AS running_count
 FROM sched
-WHERE utid != 0 AND dur != -1
+WHERE utid not in (
+  SELECT utid from thread join process using (upid) where pid == 0
+) AND dur != -1
 GROUP BY utid;
 
 CREATE PERFETTO TABLE _thread_track_summary AS
