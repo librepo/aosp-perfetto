@@ -32,17 +32,17 @@ export class WattsonProcessAggregationController extends AggregationController {
     `);
     if (deviceInfo.firstRow({isValid: NUM}).isValid === 0) return false;
 
-    const selectedCpus: number[] = [];
+    const estimateProcesses: number[] = [];
     for (const trackKey of area.tracks) {
       const track = globals.state.tracks[trackKey];
       if (track?.uri) {
         const trackInfo = globals.trackManager.resolveTrackInfo(track.uri);
         if (trackInfo?.kind === CPU_SLICE_TRACK_KIND) {
-          exists(trackInfo.cpu) && selectedCpus.push(trackInfo.cpu);
+          exists(trackInfo.cpu) && estimateProcesses.push(trackInfo.cpu);
         }
       }
     }
-    if (selectedCpus.length === 0) return false;
+    if (estimateProcesses.length === 0) return false;
 
     const duration = area.end - area.start;
     const queryPrefix = `
@@ -52,7 +52,7 @@ export class WattsonProcessAggregationController extends AggregationController {
         ${area.start} as ts,
         ${duration} as dur;
     `;
-    engine.query(this.getEstimateProcessQuery(queryPrefix, selectedCpus));
+    engine.query(this.getEstimateProcessQuery(queryPrefix, estimateProcesses));
 
     return true;
   }
@@ -64,11 +64,14 @@ export class WattsonProcessAggregationController extends AggregationController {
   // 1. Window and associate process with proper Wattson estimate slice
   // 2. Group all processes over time on a per CPU basis
   // 3. Group all processes over all CPUs
-  getEstimateProcessQuery(queryPrefix: string, selectedCpus: number[]): string {
+  getEstimateProcessQuery(
+    queryPrefix: string,
+    estimateProcesses: number[],
+  ): string {
     let query = queryPrefix;
 
     // Estimate and total per UPID per CPU
-    selectedCpus.forEach((cpu) => {
+    estimateProcesses.forEach((cpu) => {
       query += `
         -- Processes filtered by CPU
         DROP TABLE IF EXISTS _per_cpu_threads;
@@ -117,7 +120,7 @@ export class WattsonProcessAggregationController extends AggregationController {
       CREATE VIEW ${this.kind} AS
       WITH _unioned_per_process_per_cpu AS (
     `;
-    selectedCpus.forEach((cpu, i) => {
+    estimateProcesses.forEach((cpu, i) => {
       query += i != 0 ? `UNION ALL\n` : ``;
       query += `SELECT * from _total_per_process_cpu${cpu}\n`;
     });
