@@ -32,10 +32,12 @@ class CpuSlices implements Plugin {
 
     for (const cpu of cpus) {
       const size = cpuToClusterType.get(cpu.cpu);
-      const uri = `/sched_cpu${cpu.ucpu}`;
+      const sizeStr = size === undefined ? `` : ` (${size})`;
+      const machineStr =
+        cpu.machine !== null ? `, machine ${cpu.machine} ` : '';
+      const name = `Cpu ${cpu.cpu}${sizeStr}${machineStr}`;
 
-      const name =
-        size === undefined ? `Cpu ${cpu.cpu}` : `Cpu ${cpu.cpu} (${size})`;
+      const uri = `/sched_cpu${cpu.ucpu}`;
       ctx.registerTrack({
         uri,
         title: name,

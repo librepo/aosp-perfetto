@@ -421,6 +421,10 @@ class CpuFreq implements Plugin {
 
     for (const cpu of cpus) {
       // Only add a cpu freq track if we have cpu freq data.
+      const machineClause =
+        cpu.machine !== null
+          ? `machine_id = ${cpu.machine}`
+          : `machine_id IS NULL`;
       const cpuFreqIdleResult = await engine.query(`
         select
           id as cpuFreqId,
@@ -428,12 +432,12 @@ class CpuFreq implements Plugin {
             select id
             from cpu_counter_track
             where name = 'cpuidle'
-            and cpu = ${cpu.ucpu}
+            and cpu = ${cpu.ucpu} and ${machineClause}
             limit 1
           ) as cpuIdleId
         from cpu_counter_track
         join _counter_track_summary using (id)
-        where name = 'cpufreq' and cpu = ${cpu.ucpu}
+        where name = 'cpufreq' and cpu = ${cpu.ucpu} and ${machineClause}
         limit 1;
       `);
 
@@ -444,7 +448,10 @@ class CpuFreq implements Plugin {
         });
         const freqTrackId = row.cpuFreqId;
         const idleTrackId = row.cpuIdleId === null ? undefined : row.cpuIdleId;
+        const machineStr =
+          cpu.machine !== null ? `, machine ${cpu.machine} ` : '';
 
+        // TODO(chinginyu): check if this needs to use `ucpu`.
         const config = {
           cpu: cpu.ucpu,
           maximumValue: maxCpuFreq,
@@ -454,7 +461,7 @@ class CpuFreq implements Plugin {
 
         ctx.registerTrack({
           uri: `/cpu_freq_cpu${cpu.ucpu}`,
-          title: `Cpu ${cpu.cpu} Frequency`,
+          title: `Cpu ${cpu.cpu}${machineStr} Frequency`,
           tags: {
             kind: CPU_FREQ_TRACK_KIND,
             cpu: cpu.ucpu,
