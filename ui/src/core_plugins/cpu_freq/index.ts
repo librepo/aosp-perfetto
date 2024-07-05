@@ -428,12 +428,12 @@ class CpuFreq implements Plugin {
             select id
             from cpu_counter_track
             where name = 'cpuidle'
-            and cpu = ${cpu}
+            and cpu = ${cpu.ucpu}
             limit 1
           ) as cpuIdleId
         from cpu_counter_track
         join _counter_track_summary using (id)
-        where name = 'cpufreq' and cpu = ${cpu}
+        where name = 'cpufreq' and cpu = ${cpu.ucpu}
         limit 1;
       `);
 
@@ -446,18 +446,18 @@ class CpuFreq implements Plugin {
         const idleTrackId = row.cpuIdleId === null ? undefined : row.cpuIdleId;
 
         const config = {
-          cpu,
+          cpu: cpu.ucpu,
           maximumValue: maxCpuFreq,
           freqTrackId,
           idleTrackId,
         };
 
         ctx.registerTrack({
-          uri: `/cpu_freq_cpu${cpu}`,
-          title: `Cpu ${cpu} Frequency`,
+          uri: `/cpu_freq_cpu${cpu.ucpu}`,
+          title: `Cpu ${cpu.cpu} Frequency`,
           tags: {
             kind: CPU_FREQ_TRACK_KIND,
-            cpu,
+            cpu: cpu.ucpu,
           },
           trackFactory: () => new CpuFreqTrack(config, ctx.engine),
         });

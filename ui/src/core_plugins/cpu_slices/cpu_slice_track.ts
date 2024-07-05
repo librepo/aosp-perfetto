@@ -29,7 +29,7 @@ import {colorForThread} from '../../core/colorizer';
 import {TrackData} from '../../common/track_data';
 import {TimelineFetcher} from '../../common/track_helper';
 import {checkerboardExcept} from '../../frontend/checkerboard';
-import {globals} from '../../frontend/globals';
+import {Cpu, globals} from '../../frontend/globals';
 import {Vector} from '../../base/geom';
 import {Engine, Track} from '../../public';
 import {LONG, NUM} from '../../trace_processor/query_result';
@@ -60,11 +60,11 @@ export class CpuSliceTrack implements Track {
 
   private lastRowId = -1;
   private engine: Engine;
-  private cpu: number;
+  private cpu: Cpu;
   private trackKey: string;
   private trackUuid = uuidv4Sql();
 
-  constructor(engine: Engine, trackKey: string, cpu: number) {
+  constructor(engine: Engine, trackKey: string, cpu: Cpu) {
     this.engine = engine;
     this.trackKey = trackKey;
     this.cpu = cpu;
@@ -80,13 +80,13 @@ export class CpuSliceTrack implements Track {
           iif(dur = -1, lead(ts, 1, trace_end()) over (order by ts) - ts, dur),
           0 as depth
         from sched
-        where cpu = ${this.cpu} and utid != 0
+        where ucpu = ${this.cpu.ucpu} and utid != 0
       ));
     `);
     const it = await this.engine.query(`
       select coalesce(max(id), -1) as lastRowId
       from sched
-      where cpu = ${this.cpu} and utid != 0
+      where ucpu = ${this.cpu.ucpu} and utid != 0
     `);
     this.lastRowId = it.firstRow({lastRowId: NUM}).lastRowId;
   }
@@ -361,7 +361,7 @@ export class CpuSliceTrack implements Track {
       }
 
       // Draw diamond if the track being drawn is the cpu of the waker.
-      if (this.cpu === details.wakerCpu && details.wakeupTs) {
+      if (this.cpu.cpu === details.wakerCpu && details.wakeupTs) {
         const wakeupPos = Math.floor(timescale.timeToPx(details.wakeupTs));
         ctx.beginPath();
         ctx.moveTo(wakeupPos, MARGIN_TOP + RECT_HEIGHT / 2 + 8);

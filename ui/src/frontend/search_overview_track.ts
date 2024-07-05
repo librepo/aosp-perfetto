@@ -95,7 +95,7 @@ export async function createSearchOverviewTrack(
       utids.push(it.utid);
     }
 
-    const cpus = app.traceContext.cpus;
+    const cpus = app.traceContext.cpus.map((item) => item.cpu);
     const maxCpu = Math.max(...cpus, -1);
 
     const res = await engine.query(`

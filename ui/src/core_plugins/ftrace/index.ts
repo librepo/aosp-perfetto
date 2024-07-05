@@ -14,18 +14,19 @@
 
 import m from 'mithril';
 
-import {FtraceExplorer, FtraceExplorerCache} from './ftrace_explorer';
 import {
   Engine,
   Plugin,
   PluginContextTrace,
   PluginDescriptor,
 } from '../../public';
-import {NUM} from '../../trace_processor/query_result';
+import {NUM, NUM_NULL} from '../../trace_processor/query_result';
 
 import {FtraceFilter, FtracePluginState} from './common';
+import {FtraceExplorer, FtraceExplorerCache} from './ftrace_explorer';
 import {FtraceRawTrack} from './ftrace_track';
 import {DisposableStack} from '../../base/disposable_stack';
+import {Cpu} from '../../frontend/globals';
 
 const VERSION = 1;
 
@@ -61,18 +62,18 @@ class FtraceRawPlugin implements Plugin {
     this.trash.use(filterStore);
 
     const cpus = await this.lookupCpuCores(ctx.engine);
-    for (const cpuNum of cpus) {
-      const uri = `/ftrace/cpu${cpuNum}`;
+    for (const cpu of cpus) {
+      const uri = `/ftrace/cpu${cpu.ucpu}`;
 
       ctx.registerStaticTrack({
         uri,
         groupName: 'Ftrace Events',
-        title: `Ftrace Track for CPU ${cpuNum}`,
+        title: `Ftrace Track for CPU ${cpu.cpu}`,
         tags: {
-          cpu: cpuNum,
+          cpu: cpu.cpu,
         },
         trackFactory: () => {
-          return new FtraceRawTrack(ctx.engine, cpuNum, filterStore);
+          return new FtraceRawTrack(ctx.engine, cpu.ucpu, filterStore);
         },
       });
     }
@@ -111,16 +112,18 @@ class FtraceRawPlugin implements Plugin {
     this.trash[Symbol.dispose]();
   }
 
-  private async lookupCpuCores(engine: Engine): Promise<number[]> {
-    const query = 'select distinct cpu from ftrace_event order by cpu';
+  private async lookupCpuCores(engine: Engine): Promise<Cpu[]> {
+    const query = `select distinct(cpu.ucpu) as ucpu, cpu.machine_id, cpu.cpu
+                   from cpu inner join ftrace_event on cpu.id = ftrace_event.ucpu
+                   order by ucpu;`;
 
     const result = await engine.query(query);
-    const it = result.iter({cpu: NUM});
+    const it = result.iter({ucpu: NUM, machine_id: NUM_NULL, cpu: NUM});
 
-    const cpuCores: number[] = [];
+    const cpuCores: Cpu[] = [];
 
     for (; it.valid(); it.next()) {
-      cpuCores.push(it.cpu);
+      cpuCores.push({cpu: it.cpu, ucpu: it.ucpu, machine: it.machine_id});
     }
 
     return cpuCores;

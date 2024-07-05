@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import {time} from '../base/time';
+import {Cpu} from '../frontend/globals';
 
 export interface TraceContext {
   traceTitle: string; // File name and size of the current trace.
@@ -34,7 +35,7 @@ export interface TraceContext {
   readonly traceTzOffset: time;
 
   // The list of CPUs in the trace
-  readonly cpus: number[];
+  readonly cpus: Cpu[];
 
   // The number of gpus in the trace
   readonly gpuCount: number;

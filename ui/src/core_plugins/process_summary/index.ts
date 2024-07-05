@@ -35,7 +35,10 @@ class ProcessSummaryPlugin implements Plugin {
   }
 
   private async addProcessTrackGroups(ctx: PluginContextTrace): Promise<void> {
-    const cpuCount = Math.max(...ctx.trace.cpus, -1) + 1;
+    // FIXME(chinglinyu): `cpuCount` is not necessarily maxCpu + 1 because not
+    // every CPU will produce sched events.
+    const cpuNums = ctx.trace.cpus.map((item) => item.cpu);
+    const cpuCount = Math.max(...cpuNums, -1) + 1;
 
     const result = await ctx.engine.query(`
       INCLUDE PERFETTO MODULE android.process_metadata;
