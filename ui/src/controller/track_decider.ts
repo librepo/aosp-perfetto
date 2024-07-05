@@ -627,6 +627,14 @@ class TrackDecider {
   }
 
   async addThreadStateTracks(engine: Engine): Promise<void> {
+    const isNotIdleTask = `utid not in (${globals.traceContext.idleUtids.join(
+      ',',
+    )})`;
+    // TODO(chinglinyu): table _sched_summary also hardcodes utid != 0 as the
+    // predicate of non-idle threads. This needs to be fixed, likely by
+    // introducing the 'idle' column to the sched/thread/process tables in TP.
+    // Here we just add |isNotIdleTask| to fix the issue as a short-term
+    // solution.
     const result = await engine.query(`
       select
         utid,
@@ -636,6 +644,7 @@ class TrackDecider {
         machine_id
       from thread
       join _sched_summary using (utid)
+      where ${isNotIdleTask}
     `);
 
     const it = result.iter({
@@ -678,10 +687,14 @@ class TrackDecider {
   }
 
   async addThreadCpuSampleTracks(engine: Engine): Promise<void> {
+    const isNotIdleTask = `utid not in (${globals.traceContext.idleUtids.join(
+      ',',
+    )})`;
     const result = await engine.query(`
       with thread_cpu_sample as (
         select distinct utid
         from cpu_profile_stack_sample
+        where ${isNotIdleTask}
       )
       select
         utid,
@@ -689,7 +702,8 @@ class TrackDecider {
         upid,
         thread.name as threadName
       from thread_cpu_sample
-      join thread using(utid)`);
+      join thread using(utid)
+      where ${isNotIdleTask}`);
 
     const it = result.iter({
       utid: NUM,
