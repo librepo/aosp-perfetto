@@ -187,6 +187,7 @@ export const defaultTraceContext: TraceContext = {
   utcOffset: Time.ZERO,
   traceTzOffset: Time.ZERO,
   cpus: [],
+  idleUtids: [0],
   gpuCount: 0,
 };
 
