@@ -33,16 +33,16 @@ interface QueryFlamegraphMetric {
   // between metrics.
   readonly name: string;
 
-  // The human readable SI-style unit of `selfValue`. Values will be shown to the
-  // user suffixed with this.
+  // The human readable SI-style unit of `selfValue`. Values will be shown to
+  // the user suffixed with this.
   readonly unit: string;
 
   // SQL statement which need to be run in preparation for being able to execute
   // `statement`.
   readonly dependencySql?: string;
 
-  // A single SQL statement which returns the columns `id`, `parentId`, `name` and
-  // `selfValue`
+  // A single SQL statement which returns the columns `id`, `parentId`, `name`
+  // and`selfValue`
   readonly statement: string;
 }
 
@@ -77,8 +77,8 @@ export interface QueryFlamegraphAttrs {
   readonly metrics: ReadonlyArray<QueryFlamegraphMetric>;
 }
 
-// A Mithril component which wraps the `Flamegraph` widget and fetches the data for the
-// widget by querying an `Engine`.
+// A Mithril component which wraps the `Flamegraph` widget and fetches the data
+// for the widget by querying an `Engine`.
 export class QueryFlamegraph implements m.ClassComponent<QueryFlamegraphAttrs> {
   private selectedMetricName;
   private data?: FlamegraphQueryData;
@@ -184,16 +184,16 @@ async function computeFlamegraphTree(
         engine,
         '_flamegraph_source',
         `
-        select *
-        from _viz_flamegraph_prepare_filter!(
-          (${sql}),
-          (${showFrameFilter}),
-          (${hideFrameFilter}),
-          (${showStackFilter}),
-          (${hideStackFilter}),
-          ${1 << showStack.length}
-        )
-      `,
+          select *
+          from _viz_flamegraph_prepare_filter!(
+            (${sql}),
+            (${showFrameFilter}),
+            (${hideFrameFilter}),
+            (${showStackFilter}),
+            (${hideStackFilter}),
+            ${1 << showStack.length}
+          )
+        `,
       ),
     );
     disposable.use(
@@ -208,11 +208,11 @@ async function computeFlamegraphTree(
         engine,
         '_flamegraph_top_down',
         `
-        select * from _viz_flamegraph_merge_hashes!(
-          _flamegraph_raw_top_down,
-          _flamegraph_source
-        )
-      `,
+          select * from _viz_flamegraph_merge_hashes!(
+            _flamegraph_raw_top_down,
+            _flamegraph_source
+          )
+        `,
       ),
     );
     disposable.use(
@@ -220,9 +220,12 @@ async function computeFlamegraphTree(
         engine,
         '_flamegraph_raw_bottom_up',
         `
-        select *
-        from _viz_flamegraph_accumulate!(_flamegraph_top_down, ${allStackBits})
-      `,
+          select *
+          from _viz_flamegraph_accumulate!(
+            _flamegraph_top_down,
+            ${allStackBits}
+          )
+        `,
       ),
     );
     disposable.use(
