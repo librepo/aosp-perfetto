@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6c46bbd_bdb81cc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-05T17:01:59Z",
+      "side": 1,
+      "message": "As discussed offline:\n1) Can we split this into CLs?\n2) Can we have various people throughout the team review this?",
+      "revId": "2ac9a095ad70ec455ccf3b82b32cf460519e3ea5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
