@@ -136,6 +136,12 @@ export interface ThreadStateDetails {
   dur?: duration;
 }
 
+export interface Cpu {
+  ucpu: number;
+  cpu: number;
+  machine: number | null;
+}
+
 export interface CpuProfileDetails {
   id?: number;
   ts?: time;
@@ -197,7 +203,8 @@ export interface TraceContext {
   readonly traceTzOffset: time;
 
   // The list of CPUs in the trace
-  readonly cpus: number[];
+  readonly cpus: Cpu[];
+  readonly maxCpu: number;
 
   // The number of gpus in the trace
   readonly gpuCount: number;
@@ -212,6 +219,7 @@ export const defaultTraceContext: TraceContext = {
   utcOffset: Time.ZERO,
   traceTzOffset: Time.ZERO,
   cpus: [],
+  maxCpu: -1,
   gpuCount: 0,
 };
 

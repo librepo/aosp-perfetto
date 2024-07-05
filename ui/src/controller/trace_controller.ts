@@ -31,6 +31,7 @@ import {
 } from '../common/state';
 import {featureFlags, Flag, PERF_SAMPLE_FLAG} from '../core/feature_flags';
 import {
+  Cpu,
   globals,
   QuantizedLoad,
   ThreadDesc,
@@ -816,16 +817,19 @@ export class TraceController extends Controller<States> {
         stepPromises.push(
           (async () => {
             const schedResult = await engine.query(
-              `select cast(sum(dur) as float)/${stepSize} as load, cpu from sched ` +
+              `select cast(sum(dur) as float)/${stepSize} as load, ucpu from sched ` +
                 `where ts >= ${start} and ts < ${end} and utid != 0 ` +
-                'group by cpu order by cpu',
+                'group by ucpu order by ucpu',
             );
             const schedData: {[key: string]: QuantizedLoad} = {};
-            const it = schedResult.iter({load: NUM, cpu: NUM});
+            const it = schedResult.iter({
+              load: NUM,
+              ucpu: NUM,
+            });
             for (; it.valid(); it.next()) {
               const load = it.load;
-              const cpu = it.cpu;
-              schedData[cpu] = {start, end, load};
+              const ucpu = it.ucpu;
+              schedData[ucpu.toString()] = {start, end, load};
             }
             publishOverviewData(schedData);
           })(),
@@ -1267,6 +1271,12 @@ async function getTraceTimeDetails(
       break;
   }
 
+  const cpus = await getCpus(engine);
+  let maxCpu = -1;
+  for (const cpu of cpus) {
+    maxCpu = Math.max(maxCpu, cpu.cpu);
+  }
+
   return {
     ...traceTime,
     traceTitle,
@@ -1274,7 +1284,8 @@ async function getTraceTimeDetails(
     realtimeOffset,
     utcOffset,
     traceTzOffset,
-    cpus: await getCpus(engine),
+    cpus: cpus,
+    maxCpu: maxCpu,
     gpuCount: await getNumberOfGpus(engine),
   };
 }
@@ -1293,13 +1304,20 @@ async function getTraceTimeBounds(
 }
 
 // TODO(hjd): When streaming must invalidate this somehow.
-async function getCpus(engine: Engine): Promise<number[]> {
+async function getCpus(engine: Engine): Promise<Cpu[]> {
   const cpus = [];
+  // The `cpu` table is populated when injesting the sched table.
   const queryRes = await engine.query(
-    'select distinct(cpu) as cpu from sched order by cpu;',
+    `select distinct(cpu.ucpu) as ucpu, cpu.machine_id, cpu.cpu from cpu
+     inner join ftrace_event on cpu.id = ftrace_event.ucpu
+     order by ucpu;`,
   );
-  for (const it = queryRes.iter({cpu: NUM}); it.valid(); it.next()) {
-    cpus.push(it.cpu);
+  for (
+    const it = queryRes.iter({ucpu: NUM, machine_id: NUM_NULL, cpu: NUM});
+    it.valid();
+    it.next()
+  ) {
+    cpus.push({ucpu: it.ucpu, machine: it.machine_id, cpu: it.cpu});
   }
   return cpus;
 }
