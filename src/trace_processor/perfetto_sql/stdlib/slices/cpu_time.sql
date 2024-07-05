@@ -65,7 +65,7 @@ WITH slice_with_utid AS (
   FROM slice
   JOIN thread_track ON slice.track_id = thread_track.id
   JOIN thread USING (utid)
-  WHERE utid != 0)
+  WHERE utid not in (select utid from thread join process using (upid) where pid = 0))
 SELECT left_id AS id, SUM(dur) AS cpu_time
 FROM _interval_intersect_partition_utid!(slice_with_utid, sched)
 GROUP BY 1

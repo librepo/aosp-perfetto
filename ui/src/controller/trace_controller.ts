@@ -810,9 +810,12 @@ export class TraceController extends Controller<States> {
         // between each step, slowing down significantly the overall process.
         stepPromises.push(
           (async () => {
+            const isNotIdleTask = `utid not in (${globals.traceContext.idleUtids.join(
+              ',',
+            )})`;
             const schedResult = await engine.query(
               `select cast(sum(dur) as float)/${stepSize} as load, ucpu from sched ` +
-                `where ts >= ${start} and ts < ${end} and utid != 0 ` +
+                `where ts >= ${start} and ts < ${end} and ${isNotIdleTask} ` +
                 'group by ucpu order by ucpu',
             );
             const schedData: {[key: string]: QuantizedLoad} = {};
@@ -1273,6 +1276,7 @@ async function getTraceTimeDetails(
     utcOffset,
     traceTzOffset,
     cpus: await getCpus(engine),
+    idleUtids: await getIdleUtids(engine),
     gpuCount: await getNumberOfGpus(engine),
   };
 }
@@ -1286,6 +1290,19 @@ async function getTraceTimeBounds(engine: Engine): Promise<TimeSpan> {
     endTs: LONG,
   });
   return new TimeSpan(Time.fromRaw(bounds.startTs), Time.fromRaw(bounds.endTs));
+}
+
+async function getIdleUtids(engine: Engine): Promise<number[]> {
+  const idleUtids = [0];
+  const queryRes = await engine.query(
+    'select utid from thread join process using (upid) where pid = 0',
+  );
+  for (const it = queryRes.iter({utid: NUM}); it.valid(); it.next()) {
+    if (it.utid != 0) {
+      idleUtids.push(it.utid);
+    }
+  }
+  return idleUtids;
 }
 
 // TODO(hjd): When streaming must invalidate this somehow.
