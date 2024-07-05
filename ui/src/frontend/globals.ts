@@ -131,6 +131,12 @@ export interface ThreadStateDetails {
   dur?: duration;
 }
 
+export interface Cpu {
+  ucpu: number;
+  cpu: number;
+  machine: number | null;
+}
+
 export interface CpuProfileDetails {
   id?: number;
   ts?: time;
