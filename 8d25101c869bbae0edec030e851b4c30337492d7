@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1c54265_0102c259",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-05T11:49:06Z",
+      "side": 1,
+      "message": "Nancy did you test this code in a real environment? I see bugs that make me believe this has not actually being tested.\nPlease check that code works before sending it out for review. See comment below.",
+      "revId": "8d25101c869bbae0edec030e851b4c30337492d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1418d10_66e41390",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-05T11:49:06Z",
+      "side": 1,
+      "message": "This seems wrong, you are reading an FD into thermal_zone_type_path, which is supposed to be the name of the file.\n\nFrom the code below feels like the target here should be read_buf_ instead",
+      "range": {
+        "startLine": 289,
+        "startChar": 31,
+        "endLine": 289,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a3b4e3f2_fdc43afa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 289,
+                "startChar": 0,
+                "endLine": 290,
+                "endChar": 0
+              },
+              "replacement": "  size_t rsize \u003d ReadFile(\u0026fd, read_buf_.Get());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8d25101c869bbae0edec030e851b4c30337492d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
