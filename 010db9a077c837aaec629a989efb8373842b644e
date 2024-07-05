@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ab983e_3d12d8cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-07-05T00:56:13Z",
+      "side": 1,
+      "message": "I believe ftrace-based support only emits events for thermal zones with polling enabled - some kernel (nissa, brya, more) won’t emit the ftrace event",
+      "parentUuid": "fc6f69f3_bb408576",
+      "revId": "010db9a077c837aaec629a989efb8373842b644e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8e70912_a7854194",
@@ -85,6 +103,30 @@
           ]
         }
       ],
+      "revId": "010db9a077c837aaec629a989efb8373842b644e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a3186ae_1ba2b879",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-07-05T00:56:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8e70912_a7854194",
+      "range": {
+        "startLine": 254,
+        "startChar": 36,
+        "endLine": 254,
+        "endChar": 57
+      },
       "revId": "010db9a077c837aaec629a989efb8373842b644e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -194,6 +236,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de6a454b_7251167e",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-07-05T00:56:13Z",
+      "side": 1,
+      "message": "\"could it be that the sysfs dir doesn\u0027t exist this time we poll it and then it shows up later\"\n\nPerhaps it is possible. I can keep it as is so it will continue trying, rather than stop prematurely.",
+      "parentUuid": "27843aa8_57302155",
+      "revId": "010db9a077c837aaec629a989efb8373842b644e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "119983c7_7726f1b8",
@@ -241,6 +301,30 @@
           ]
         }
       ],
+      "revId": "010db9a077c837aaec629a989efb8373842b644e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ced3cf6b_d1b73c74",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-07-05T00:56:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "119983c7_7726f1b8",
+      "range": {
+        "startLine": 263,
+        "startChar": 25,
+        "endLine": 263,
+        "endChar": 43
+      },
       "revId": "010db9a077c837aaec629a989efb8373842b644e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -326,6 +410,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b5313fb_de564486",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-07-05T00:56:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e25c9b0_a074b37b",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 22
+      },
+      "revId": "010db9a077c837aaec629a989efb8373842b644e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e77bee51_c58ce292",
@@ -381,6 +489,30 @@
       "side": 1,
       "message": "As AI suggested for line 263, this is to flip the flag passed from the caller. The parameter type should be `bool\u0026` or `bool*` along the call chain to make it set the data member.",
       "parentUuid": "e77bee51_c58ce292",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 14
+      },
+      "revId": "010db9a077c837aaec629a989efb8373842b644e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "005e58a4_bba7d69d",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-07-05T00:56:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7435b495_0d50cc5a",
       "range": {
         "startLine": 268,
         "startChar": 0,
