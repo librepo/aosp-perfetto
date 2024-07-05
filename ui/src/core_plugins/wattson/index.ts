@@ -36,16 +36,16 @@ class Wattson implements Plugin {
     // CPUs estimate as part of CPU subsystem
     const cpus = globals.traceContext.cpus;
     for (const cpu of cpus) {
-      const queryKey = `cpu${cpu}_curve`;
+      const queryKey = `cpu${cpu.ucpu}_curve`;
       ctx.registerStaticTrack({
-        uri: `/wattson/cpu_subsystem_estimate_cpu${cpu}`,
+        uri: `/wattson/cpu_subsystem_estimate_cpu${cpu.ucpu}`,
         title: `Cpu${cpu} Estimate`,
         trackFactory: ({trackKey}) =>
           new CpuSubsystemEstimateTrack(ctx.engine, trackKey, queryKey),
         groupName: `Wattson`,
         tags: {
           kind: CPUSS_ESTIMATE_TRACK_KIND,
-          wattson: `CPU${cpu}`,
+          wattson: `CPU${cpu.ucpu}`,
         },
       });
     }
