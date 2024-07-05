@@ -31,15 +31,16 @@ class CpuSlices implements Plugin {
     const cpuToSize = await this.guessCpuSizes(ctx.engine);
 
     for (const cpu of cpus) {
-      const size = cpuToSize.get(cpu);
-      const uri = `/sched_cpu${cpu}`;
-      const name = size === undefined ? `Cpu ${cpu}` : `Cpu ${cpu} (${size})`;
+      const size = cpuToSize.get(cpu.cpu);
+      const uri = `/sched_cpu${cpu.ucpu}`;
+      const name =
+        size === undefined ? `Cpu ${cpu.cpu}` : `Cpu ${cpu.cpu} (${size})`;
       ctx.registerTrack({
         uri,
         title: name,
         tags: {
           kind: CPU_SLICE_TRACK_KIND,
-          cpu,
+          cpu: cpu.ucpu,
         },
         trackFactory: ({trackKey}) => {
           return new CpuSliceTrack(ctx.engine, trackKey, cpu);

@@ -128,10 +128,11 @@ class TrackDecider {
     const cpuToSize = await this.guessCpuSizes();
 
     for (const cpu of cpus) {
-      const size = cpuToSize.get(cpu);
-      const name = size === undefined ? `Cpu ${cpu}` : `Cpu ${cpu} (${size})`;
+      const size = cpuToSize.get(cpu.cpu);
+      const sizeStr = size === undefined ? '' : ` (${size})`;
+      const name = `Cpu ${cpu.cpu}${sizeStr}`;
       this.tracksToAdd.push({
-        uri: `/sched_cpu${cpu}`,
+        uri: `/sched_cpu${cpu.ucpu}`,
         trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
         name,
         trackGroup: SCROLLING_TRACK_GROUP,
@@ -154,20 +155,20 @@ class TrackDecider {
             select id
             from cpu_counter_track
             where name = 'cpuidle'
-            and cpu = ${cpu}
+            and cpu = ${cpu.ucpu}
             limit 1
           ) as cpuIdleId
         from cpu_counter_track
         join _counter_track_summary using (id)
-        where name = 'cpufreq' and cpu = ${cpu}
+        where name = 'cpufreq' and cpu = ${cpu.ucpu}
         limit 1;
       `);
 
       if (cpuFreqIdleResult.numRows() > 0) {
         this.tracksToAdd.push({
-          uri: `/cpu_freq_cpu${cpu}`,
+          uri: `/cpu_freq_cpu${cpu.ucpu}`,
           trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
-          name: `Cpu ${cpu} Frequency`,
+          name: `Cpu ${cpu.cpu} Frequency`,
           trackGroup: SCROLLING_TRACK_GROUP,
         });
       }
