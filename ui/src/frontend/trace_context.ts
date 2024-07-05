@@ -37,6 +37,8 @@ export interface TraceContext {
   // The list of CPUs in the trace
   readonly cpus: Cpu[];
 
+  readonly idleUtids: number[];
+
   // The number of gpus in the trace
   readonly gpuCount: number;
 }
