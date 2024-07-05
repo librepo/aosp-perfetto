@@ -48,7 +48,7 @@ WITH sched_for_upid AS (
   FROM sched
   JOIN thread USING (utid)
   JOIN process USING (upid)
-  WHERE upid = $upid AND utid != 0)
+  WHERE upid = $upid AND utid not in (select utid from thread join process using (upid) where pid = 0))
 SELECT * FROM _cpu_avg_utilization_per_period!($interval, sched_for_upid);
 
 -- Returns a table of process utilization per second.

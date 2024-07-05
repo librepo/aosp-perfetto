@@ -42,7 +42,7 @@ RETURNS TABLE (
 SELECT *
 FROM _cpu_avg_utilization_per_period!(
   $interval,
-  (SELECT * FROM sched WHERE utid != 0)
+  (SELECT * FROM sched WHERE utid not in (select utid from thread join process using (upid) where pid = 0))
 );
 
 -- Table with system utilization per second.

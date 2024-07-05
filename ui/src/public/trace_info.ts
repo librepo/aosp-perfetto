@@ -41,6 +41,8 @@ export interface TraceInfo {
   // The number of import/analysis errors present in the `stats` table.
   readonly importErrors: number;
 
+  readonly idleUtids: number[];
+
   // The trace type inferred by TraceProcessor (e.g. 'proto', 'json, ...).
   // See TraceTypeToString() in src/trace_processor/util/trace_type.cc for
   // all the available types.

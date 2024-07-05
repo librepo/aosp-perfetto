@@ -49,6 +49,7 @@ export function createFakeTraceImpl(args: FakeTraceImplArgs = {}) {
     traceTzOffset: Time.ZERO,
     cpus: [],
     importErrors: 0,
+    idleUtids: [],
     traceType: 'proto',
     hasFtrace: false,
     uuid: '',

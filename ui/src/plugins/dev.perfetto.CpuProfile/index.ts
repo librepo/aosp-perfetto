@@ -27,11 +27,14 @@ export default class implements PerfettoPlugin {
   static readonly dependencies = [ProcessThreadGroupsPlugin];
 
   async onTraceLoad(ctx: Trace): Promise<void> {
+    const isNotIdleTask = `utid not in (${ctx.traceInfo.idleUtids.join(
+      ',',
+    )})`;
     const result = await ctx.engine.query(`
       with thread_cpu_sample as (
         select distinct utid
         from cpu_profile_stack_sample
-        where utid != 0
+        where ${isNotIdleTask}
       )
       select
         utid,
@@ -40,7 +43,8 @@ export default class implements PerfettoPlugin {
         thread.name as threadName
       from thread_cpu_sample
       join thread using(utid)
-    `);
+      where ${isNotIdleTask}
+      `);
 
     const it = result.iter({
       utid: NUM,

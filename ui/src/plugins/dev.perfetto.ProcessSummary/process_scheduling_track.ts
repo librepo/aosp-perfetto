@@ -73,6 +73,9 @@ export class ProcessSchedulingTrack implements Track {
 
   async onCreate(): Promise<void> {
     const getQuery = () => {
+      const isNotIdleTask = `s.utid not in (${this.trace.traceInfo.idleUtids.join(
+        ',',
+      )})`;
       if (this.config.upid !== null) {
         // TODO(lalitm): remove the harcoding of the cross join here.
         return `
@@ -84,7 +87,7 @@ export class ProcessSchedulingTrack implements Track {
           from thread t
           cross join sched s using (utid)
           where
-            s.utid != 0 and
+            ${isNotIdleTask} and
             t.upid = ${this.config.upid}
           order by ts
         `;
