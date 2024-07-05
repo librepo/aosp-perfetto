@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f33fecb_16cebb90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-05T03:14:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac9aebae_99c25f3e",
+      "revId": "cb45f9ee5c99d19f9d954769db4ad993887fb49c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dcd1f84_365cf876",
@@ -66,6 +84,30 @@
       "writtenOn": "2024-04-29T09:09:20Z",
       "side": 1,
       "message": "Nit: No LDAP in todo (though I guess this was copied from elsewhere)",
+      "range": {
+        "startLine": 164,
+        "startChar": 7,
+        "endLine": 164,
+        "endChar": 11
+      },
+      "revId": "cb45f9ee5c99d19f9d954769db4ad993887fb49c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "198569ed_f4d295ae",
+        "filename": "ui/src/tracks/process_summary/process_summary_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-05T03:14:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dcd1f84_365cf876",
       "range": {
         "startLine": 164,
         "startChar": 7,
