@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dae69c93_1d7419d0",
+        "filename": "src/trace_processor/importers/common/clock_tracker.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-08T10:30:33Z",
+      "side": 1,
+      "message": "Why is this not base::FlatHashMap?",
+      "range": {
+        "startLine": 371,
+        "startChar": 56,
+        "endLine": 372,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d8a039e8_fc0b19c8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/clock_tracker.h",
+              "range": {
+                "startLine": 189,
+                "startChar": 0,
+                "endLine": 190,
+                "endChar": 0
+              },
+              "replacement": "    if (PERFETTO_UNLIKELY(!trace_time_clock_id_used_for_conversion_ \u0026\u0026\n                          clock_id !\u003d trace_time_clock_id_)) {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/clock_tracker.h",
+              "range": {
+                "startLine": 193,
+                "startChar": 0,
+                "endLine": 194,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "8d40cee02d42639fe89846f151669d3eb63adcf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "812264ae_ed9b869e",
+        "filename": "test/trace_processor/diff_tests/parser/parsing/tests.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-08T10:30:33Z",
+      "side": 1,
+      "message": "I think given how much complexity there is in the ParseRemoteClockSync function, this needs a bit more tests. I\u0027d either factor out that logic into somewhere you can add more unittests or we can add a few more diff tests.",
+      "range": {
+        "startLine": 1420,
+        "startChar": 0,
+        "endLine": 1421,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "72ebb830_3c613076",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/parser/parsing/tests.py",
+              "range": {
+                "startLine": 1421,
+                "startChar": 0,
+                "endLine": 1422,
+                "endChar": 0
+              },
+              "replacement": "  def test_sched_remote_clock_sync_multi_machine_trace(self):\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8d40cee02d42639fe89846f151669d3eb63adcf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
