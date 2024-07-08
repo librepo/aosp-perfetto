@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ce49976_5c220b7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-08T08:15:49Z",
+      "side": 1,
+      "message": "A hand full, there is one isolate per V8 vm instance.",
+      "parentUuid": "620a38fd_c6452529",
+      "revId": "398d5ad7d9a0eecfbce636cd542241a78fa94e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b373cc7_395cebe6",
         "filename": "src/trace_processor/importers/proto/v8_tracker.h",
         "patchSetId": 4
@@ -55,6 +73,30 @@
           ]
         }
       ],
+      "revId": "398d5ad7d9a0eecfbce636cd542241a78fa94e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8efe2ed2_cf2fc508",
+        "filename": "src/trace_processor/importers/proto/v8_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-08T08:15:49Z",
+      "side": 1,
+      "message": "It does, but they are minimal (see changes in v8_sequence_state.h ). If you look at v8_sequence_state.cc (GetOrInsertIsolate) the result of this call is placed into that map and returned. So GetOrInsertIsolate can already return a null IsolateId (e.g. in the case of packet loss and no interning data present).",
+      "parentUuid": "5b373cc7_395cebe6",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 70
+      },
       "revId": "398d5ad7d9a0eecfbce636cd542241a78fa94e63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
