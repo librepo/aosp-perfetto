@@ -74,6 +74,139 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13436ebe_7332a02f",
+        "filename": "src/trace_processor/importers/proto/proto_trace_tokenizer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-08T14:25:28Z",
+      "side": 1,
+      "message": "This error will be completely unreadable. Can you please add names of those into the string?",
+      "range": {
+        "startLine": 109,
+        "startChar": 32,
+        "endLine": 109,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "48c737c0_2dc20d93",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/proto_trace_tokenizer.h",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": "        return base::ErrStatus(\"Failed to parse TracePacket\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "57b991d19135b1b2cce3bf7bc2001aa893d17cc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5106b1b5_9b55f0a3",
+        "filename": "src/trace_processor/util/trace_blob_view_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-08T14:25:28Z",
+      "side": 1,
+      "message": "Not needed",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "709be80b_22b5dbfc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/util/trace_blob_view_reader.cc",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/util/trace_blob_view_reader.cc",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "  end_offset_ +\u003d data.size();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "57b991d19135b1b2cce3bf7bc2001aa893d17cc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebc7688f_b6ab014a",
+        "filename": "src/trace_processor/util/trace_blob_view_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-08T14:25:28Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 68,
+        "startChar": 34,
+        "endLine": 68,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2b05377c_7e01bd76",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/util/trace_blob_view_reader.cc",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "  // time when this class is used so optimize for it.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "57b991d19135b1b2cce3bf7bc2001aa893d17cc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27e46094_d83300c6",
         "filename": "src/trace_processor/util/trace_blob_view_reader.h",
         "patchSetId": 4
