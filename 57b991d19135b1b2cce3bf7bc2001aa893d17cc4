@@ -166,6 +166,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b087a959_fb4e28e9",
+        "filename": "src/trace_processor/util/trace_blob_view_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-08T14:28:46Z",
+      "side": 1,
+      "message": "Note after std::move(data) you can no longer access the data object.\n\nActually you could move this to the fist line and reuse it in the size() \u003d\u003d check.",
+      "parentUuid": "5106b1b5_9b55f0a3",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 34
+      },
+      "revId": "57b991d19135b1b2cce3bf7bc2001aa893d17cc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebc7688f_b6ab014a",
         "filename": "src/trace_processor/util/trace_blob_view_reader.cc",
         "patchSetId": 4
