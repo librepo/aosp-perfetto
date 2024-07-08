@@ -34,6 +34,24 @@
       "parentUuid": "af39aaa0_10882635",
       "revId": "52297fbda34481f03142ded9f1e686f31dc361f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d0ff7a7_d0e5871f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-08T14:03:28Z",
+      "side": 1,
+      "message": "Yeah, that is the reason I added support for central directly locally. I sometimes create zip files in a streaming way (for my automation `trace_processor_shell \u003c$(zip - perfetto.trace.pb simpleperf.data)` ). If you recall when we discussed this you said that streaming was not really a requirement if you can just zip it in a script, so I did not submit these changes.\n\nAnyway be aware that you can not really \"stream\" even in this case, as you need to read all the files in the zip to determine the order in which you parse them.\n\nHappy to revive my central directory parsing patch if you want.",
+      "parentUuid": "5db2a7fa_8615fdcc",
+      "revId": "52297fbda34481f03142ded9f1e686f31dc361f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
