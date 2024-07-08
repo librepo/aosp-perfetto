@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef7ba2d5_c144772b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-07-08T13:08:57Z",
+      "side": 1,
+      "message": "The parser code is inside `FtraceParser::MaybeOnFirstFtraceEvent`, and the tokenizer code is similarly inside a once-per-cpu codepath. So I don\u0027t think there\u0027s any real performance impact. Which part are you concerned about?",
+      "parentUuid": "48530dcc_a8ff30d2",
+      "revId": "89d66ba86456724f3fc90ca60632bddf12ba9bfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b6ee24d_73d30de0",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
         "patchSetId": 5
