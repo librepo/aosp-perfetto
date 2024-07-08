@@ -201,7 +201,8 @@ class CpuFreqTrack implements Track {
 
   render(ctx: CanvasRenderingContext2D, size: Size): void {
     // TODO: fonts and colors should come from the CSS and not hardcoded here.
-    const {visibleTimeScale, visibleWindowTime} = globals.timeline;
+    const {visibleTimeScale, visibleWindow: visibleWindowTime} =
+      globals.timeline;
     const data = this.fetcher.data;
 
     if (data === undefined || data.timestamps.length === 0) {
