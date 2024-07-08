@@ -99,6 +99,7 @@ source_set("minimal") {
     "../../types",
     "../../util:build_id",
     "../../util:gzip",
+    "../../util:trace_blob_view_reader",
     "../../util:profiler_util",
     "../common",
     "../common:parser_types",

@@ -254,10 +254,10 @@ source_set("profile_builder") {
   ]
 }
 
-source_set("file_buffer") {
+source_set("trace_blob_view_reader") {
   sources = [
-    "file_buffer.cc",
-    "file_buffer.h",
+    "trace_blob_view_reader.cc",
+    "trace_blob_view_reader.h",
   ]
   deps = [
     "../../../gn:default_deps",
@@ -281,7 +281,7 @@ source_set("unittests") {
   sources = [
     "bump_allocator_unittest.cc",
     "debug_annotation_parser_unittest.cc",
-    "file_buffer_unittest.cc",
+    "trace_blob_view_reader_unittest.cc",
     "glob_unittest.cc",
     "proto_profiler_unittest.cc",
     "proto_to_args_parser_unittest.cc",
@@ -295,7 +295,7 @@ source_set("unittests") {
   deps = [
     ":bump_allocator",
     ":descriptors",
-    ":file_buffer",
+    ":trace_blob_view_reader",
     ":glob",
     ":gzip",
     ":proto_profiler",
