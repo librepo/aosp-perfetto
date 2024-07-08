@@ -15,6 +15,8 @@
  */
 
 #include "src/trace_processor/importers/proto/system_probes_parser.h"
+#include <cstdint>
+#include <unordered_map>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_utils.h"
@@ -738,7 +740,7 @@ void SystemProbesParser::ParseSystemInfo(ConstBytes blob) {
     context_->metadata_tracker->SetMetadata(
         metadata::android_soc_model,
         Variadic::String(
-	    context_->storage->InternString(packet.android_soc_model())));
+            context_->storage->InternString(packet.android_soc_model())));
   }
 
   page_size_ = packet.page_size();
@@ -753,8 +755,28 @@ void SystemProbesParser::ParseSystemInfo(ConstBytes blob) {
 
 void SystemProbesParser::ParseCpuInfo(ConstBytes blob) {
   protos::pbzero::CpuInfo::Decoder packet(blob.data, blob.size);
-  uint32_t cluster_id = 0;
+
   uint32_t cpu_id = 0;
+  std::vector<std::pair<uint32_t, uint32_t>> cpu_capacities;
+  for (auto it = packet.cpus(); it; it++, cpu_id++) {
+    protos::pbzero::CpuInfo::Cpu::Decoder cpu(*it);
+    cpu_capacities.push_back({cpu_id, cpu.capacity()});
+  }
+  std::sort(cpu_capacities.begin(), cpu_capacities.end(),
+            [](auto a, auto b) { return a.second < b.second; });
+
+  std::vector<uint32_t> cluster_ids(cpu_id);
+  uint32_t cluster_id = 0;
+  uint32_t previous_capacity = cpu_capacities[0].second;
+  for (auto cpu_capacity : cpu_capacities) {
+    if (previous_capacity < cpu_capacity.second) {
+      previous_capacity = cpu_capacity.second;
+      cluster_id++;
+    }
+    cluster_ids[cpu_capacity.first] = cluster_id;
+  }
+
+  cpu_id = 0;
   std::vector<uint32_t> last_cpu_freqs;
   for (auto it = packet.cpus(); it; it++, cpu_id++) {
     protos::pbzero::CpuInfo::Cpu::Decoder cpu(*it);
@@ -762,16 +784,9 @@ void SystemProbesParser::ParseCpuInfo(ConstBytes blob) {
     for (auto freq_it = cpu.frequencies(); freq_it; freq_it++) {
       freqs.push_back(*freq_it);
     }
-
-    // Here we assume that cluster of CPUs are 'next' to each other.
-    if (freqs != last_cpu_freqs && !last_cpu_freqs.empty()) {
-      cluster_id++;
-    }
-
     last_cpu_freqs = freqs;
-
     tables::CpuTable::Id ucpu = context_->cpu_tracker->SetCpuInfo(
-        cpu_id, cpu.processor(), cluster_id, cpu.capacity());
+        cpu_id, cpu.processor(), cluster_ids[cpu_id], cpu.capacity());
 
     for (auto freq_it = cpu.frequencies(); freq_it; freq_it++) {
       uint32_t freq = *freq_it;
