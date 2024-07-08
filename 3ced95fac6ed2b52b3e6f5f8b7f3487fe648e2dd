@@ -40,6 +40,30 @@
       ],
       "revId": "3ced95fac6ed2b52b3e6f5f8b7f3487fe648e2dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df403b4e_a01130cf",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_interactions.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2024-07-08T09:33:34Z",
+      "side": 1,
+      "message": "Let\u0027s come back to this, don\u0027t want to block the roll",
+      "parentUuid": "75b41a80_c4731aed",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 0
+      },
+      "revId": "3ced95fac6ed2b52b3e6f5f8b7f3487fe648e2dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
