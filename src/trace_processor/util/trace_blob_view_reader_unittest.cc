@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "src/trace_processor/util/file_buffer.h"
+#include "src/trace_processor/util/trace_blob_view_reader.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -92,59 +92,59 @@ std::vector<TraceBlobView> Slice(const TraceBlobView& blob, size_t chunk_size) {
   return chunks;
 }
 
-FileBuffer CreateFileBuffer(const std::vector<TraceBlobView>& chunks) {
-  FileBuffer chunked_buffer;
+TraceBlobViewReader CreateTraceBlobViewReader(const std::vector<TraceBlobView>& chunks) {
+  TraceBlobViewReader chunked_buffer;
   for (const auto& chunk : chunks) {
     chunked_buffer.PushBack(chunk.copy());
   }
   return chunked_buffer;
 }
 
-TEST(FileBuffer, ContiguousAccessAtOffset) {
+TEST(TraceBlobViewReader, ContiguousAccessAtOffset) {
   constexpr size_t kExpectedSize = 256;
   constexpr size_t kChunkSize = kExpectedSize / 4;
   TraceBlobView expected_data = CreateExpectedData(kExpectedSize);
-  FileBuffer buffer = CreateFileBuffer(Slice(expected_data, kChunkSize));
+  TraceBlobViewReader buffer = CreateTraceBlobViewReader(Slice(expected_data, kChunkSize));
 
   for (size_t file_offset = 0; file_offset <= kExpectedSize; ++file_offset) {
     EXPECT_TRUE(buffer.PopFrontUntil(file_offset));
     for (size_t off = file_offset; off <= kExpectedSize; ++off) {
       auto expected = expected_data.slice_off(off, kExpectedSize - off);
-      std::optional<TraceBlobView> tbv = buffer.SliceOff(off, expected.size());
+      std::optional<TraceBlobView> tbv = buffer.Slice(off, expected.size());
       EXPECT_THAT(tbv, Optional(SameDataAs(expected)));
     }
   }
 }
 
-TEST(FileBuffer, NoCopyIfDataIsContiguous) {
+TEST(TraceBlobViewReader, NoCopyIfDataIsContiguous) {
   constexpr size_t kExpectedSize = 256;
   constexpr size_t kChunkSize = kExpectedSize / 4;
   std::vector<TraceBlobView> chunks =
       Slice(CreateExpectedData(kExpectedSize), kChunkSize);
-  FileBuffer buffer = CreateFileBuffer(chunks);
+  TraceBlobViewReader buffer = CreateTraceBlobViewReader(chunks);
 
   for (size_t i = 0; i < chunks.size(); ++i) {
     for (size_t off = 0; off < kChunkSize; ++off) {
       const size_t expected_size = kChunkSize - off;
       EXPECT_THAT(
-          buffer.SliceOff(i * kChunkSize + off, expected_size),
+          buffer.Slice(i * kChunkSize + off, expected_size),
           Optional(Property(&TraceBlobView::data, Eq(chunks[i].data() + off))));
     }
   }
 }
 
-TEST(FileBuffer, PopRemovesData) {
+TEST(TraceBlobViewReader, PopRemovesData) {
   size_t expected_size = 256;
   size_t expected_file_offset = 0;
   const size_t kChunkSize = expected_size / 4;
   TraceBlobView expected_data = CreateExpectedData(expected_size);
-  FileBuffer buffer = CreateFileBuffer(Slice(expected_data, kChunkSize));
+  TraceBlobViewReader buffer = CreateTraceBlobViewReader(Slice(expected_data, kChunkSize));
 
   --expected_size;
   ++expected_file_offset;
   buffer.PopFrontUntil(expected_file_offset);
   EXPECT_THAT(buffer.file_offset(), Eq(expected_file_offset));
-  EXPECT_THAT(buffer.SliceOff(expected_file_offset, expected_size),
+  EXPECT_THAT(buffer.Slice(expected_file_offset, expected_size),
               Optional(SameDataAs(expected_data.slice_off(
                   expected_data.size() - expected_size, expected_size))));
 
@@ -152,7 +152,7 @@ TEST(FileBuffer, PopRemovesData) {
   expected_file_offset += kChunkSize;
   buffer.PopFrontUntil(expected_file_offset);
   EXPECT_THAT(buffer.file_offset(), Eq(expected_file_offset));
-  EXPECT_THAT(buffer.SliceOff(expected_file_offset, expected_size),
+  EXPECT_THAT(buffer.Slice(expected_file_offset, expected_size),
               Optional(SameDataAs(expected_data.slice_off(
                   expected_data.size() - expected_size, expected_size))));
 }
