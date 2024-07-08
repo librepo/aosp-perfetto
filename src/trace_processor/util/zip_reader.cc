@@ -46,14 +46,20 @@ namespace perfetto::trace_processor::util {
 namespace {
 
 // Entry signatures.
-const uint32_t kFileHeaderSig = 0x04034b50;
-const uint32_t kCentralDirectorySig = 0x02014b50;
+constexpr uint32_t kFileHeaderSig = 0x04034b50;
+constexpr uint32_t kCentralDirectorySig = 0x02014b50;
+constexpr uint32_t kDataDescriptorSig = 0x08074b50;
+
+// 4 bytes each of: 1) signature, 2) crc, 3) compressed size 4) uncompressed
+// size.
+constexpr uint32_t kDataDescriptorSize = 4 * 4;
 
 enum GeneralPurposeBitFlag : uint32_t {
   kEncrypted = 1 << 0,
   k8kSlidingDictionary = 1u << 1,
   kShannonFaro = 1u << 2,
-  kUnknown = ~((1u << 3) - 1),
+  kDataDescriptor = 1u << 3,
+  kUnknown = ~((1u << 4) - 1),
 };
 
 // Compression flags.
@@ -117,9 +123,9 @@ base::Status ZipReader::Parse(TraceBlobView tbv) {
       }
       if (cur_.hdr.signature != kFileHeaderSig) {
         return base::ErrStatus(
-            "Invalid signature found at offset 0x%zx. Actual=%x, expected=%x",
-            reader_.file_offset() - kZipFileHdrSize, cur_.hdr.signature,
-            kFileHeaderSig);
+            "Invalid signature found at offset 0x%zx. Actual=0x%x, "
+            "expected=0x%x",
+            reader_.file_offset(), cur_.hdr.signature, kFileHeaderSig);
       }
 
       cur_.hdr.version = ReadAndAdvance<uint16_t>(&hdr_it);
@@ -173,23 +179,80 @@ base::Status ZipReader::Parse(TraceBlobView tbv) {
     }
 
     // Build up the compressed payload
-    std::optional<TraceBlobView> compressed =
-        reader_.Slice(reader_.file_offset(), cur_.hdr.compressed_size);
-    if (!compressed) {
-      return base::OkStatus();
+    if (cur_.hdr.flags & kDataDescriptor) {
+      if (!cur_.compressed) {
+        auto start = reader_.file_offset() + cur_.decompressor_bytes_fed;
+        auto end = reader_.end_offset();
+        auto slice = reader_.Slice(start, end - start);
+        PERFETTO_CHECK(slice);
+        auto res_code = cur_.decompressor.FeedAndExtract(
+            slice->data(), slice->size(), [](const uint8_t*, size_t) {
+              // Intentionally do nothing: we are only looking for the bounds of
+              // the deflate stream, we are not actually interested in the
+              // output.
+            });
+        switch (res_code) {
+          case GzipDecompressor::ResultCode::kNeedsMoreInput:
+            cur_.decompressor_bytes_fed += slice->size();
+            return base::OkStatus();
+          case GzipDecompressor::ResultCode::kError:
+            return base::ErrStatus(
+                "Failed decompressing stream in ZIP file at offset 0x%zx",
+                reader_.file_offset());
+          case GzipDecompressor::ResultCode::kOk:
+            PERFETTO_FATAL("Unexpected result code");
+          case GzipDecompressor::ResultCode::kEof:
+            break;
+        }
+        cur_.decompressor_bytes_fed +=
+            slice->size() - cur_.decompressor.AvailIn();
+        auto raw_compressed =
+            reader_.Slice(reader_.file_offset(), cur_.decompressor_bytes_fed);
+        PERFETTO_CHECK(raw_compressed);
+        cur_.compressed = *std::move(raw_compressed);
+        PERFETTO_CHECK(reader_.PopFrontBytes(cur_.decompressor_bytes_fed));
+      }
+
+      std::optional<TraceBlobView> data_descriptor =
+          reader_.Slice(reader_.file_offset(), kDataDescriptorSize);
+      if (!data_descriptor) {
+        return base::OkStatus();
+      }
+      PERFETTO_CHECK(reader_.PopFrontBytes(kDataDescriptorSize));
+
+      const auto* desc_it = data_descriptor->data();
+      auto desc_sig = ReadAndAdvance<uint32_t>(&desc_it);
+      if (desc_sig != kDataDescriptorSig) {
+        return base::ErrStatus(
+            "Invalid signature found at offset 0x%zx. Actual=0x%x, "
+            "expected=0x%x",
+            reader_.file_offset(), desc_sig, kDataDescriptorSig);
+      }
+      cur_.hdr.checksum = ReadAndAdvance<uint32_t>(&desc_it);
+      cur_.hdr.compressed_size = ReadAndAdvance<uint32_t>(&desc_it);
+      cur_.hdr.uncompressed_size = ReadAndAdvance<uint32_t>(&desc_it);
+    } else {
+      PERFETTO_CHECK(!cur_.compressed);
+      std::optional<TraceBlobView> raw_compressed =
+          reader_.Slice(reader_.file_offset(), cur_.hdr.compressed_size);
+      if (!raw_compressed) {
+        return base::OkStatus();
+      }
+      cur_.compressed = *std::move(raw_compressed);
+      PERFETTO_CHECK(reader_.PopFrontBytes(cur_.hdr.compressed_size));
     }
-    PERFETTO_CHECK(reader_.PopFrontBytes(cur_.hdr.compressed_size));
 
     // We have accumulated the whole header, file name and compressed payload.
-    PERFETTO_DCHECK(cur_.hdr.fname.size() == cur_.hdr.fname_len);
-    PERFETTO_DCHECK(compressed->size() == cur_.hdr.compressed_size);
-    PERFETTO_DCHECK(cur_.ignore_bytes_after_fname == 0);
+    PERFETTO_CHECK(cur_.compressed);
+    PERFETTO_CHECK(cur_.hdr.fname.size() == cur_.hdr.fname_len);
+    PERFETTO_CHECK(cur_.compressed->size() == cur_.hdr.compressed_size);
+    PERFETTO_CHECK(cur_.ignore_bytes_after_fname == 0);
 
     files_.emplace_back();
     files_.back().hdr_ = std::move(cur_.hdr);
-    files_.back().compressed_data_ = std::move(*compressed);
+    files_.back().compressed_data_ = *std::move(cur_.compressed);
     cur_ = FileParseState();  // Reset the parsing state for the next file.
-  }                           // while (input < input_end)
+  }  // while (input < input_end)
 }
 
 ZipFile* ZipReader::Find(const std::string& path) {
