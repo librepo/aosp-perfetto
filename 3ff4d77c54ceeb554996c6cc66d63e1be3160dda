@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e9d04cb_a731d0d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-08T07:22:15Z",
+      "side": 1,
+      "message": "Trace processor side looks great! Thanks for adding the `is_dense` handling",
+      "revId": "3ff4d77c54ceeb554996c6cc66d63e1be3160dda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
