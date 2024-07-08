@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb6272d9_af2c06cd",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-08T14:24:38Z",
+      "side": 0,
+      "message": "Instead of doing a full revert can we just add `\u0026\u0026 !is_perfetto_build_generator` instead and regenerate the Bazel files?",
+      "range": {
+        "startLine": 320,
+        "startChar": 75,
+        "endLine": 322,
+        "endChar": 66
+      },
+      "revId": "2e0c5dcc8736ecba5755b39070284d92818ee84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
