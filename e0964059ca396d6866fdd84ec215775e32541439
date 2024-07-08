@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59284b13_5b06ef18",
+        "filename": "src/trace_processor/importers/common/clock_tracker.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-07-08T10:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5004538_3c739098",
+      "range": {
+        "startLine": 174,
+        "startChar": 42,
+        "endLine": 174,
+        "endChar": 75
+      },
+      "revId": "e0964059ca396d6866fdd84ec215775e32541439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dd4fb81_0bbb19eb",
@@ -109,6 +133,30 @@
           ]
         }
       ],
+      "revId": "e0964059ca396d6866fdd84ec215775e32541439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ba8d97_c98c2d38",
+        "filename": "src/trace_processor/importers/common/clock_tracker.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-07-08T10:28:12Z",
+      "side": 1,
+      "message": "This is not necessary if the caller uses ASSIGN_OR_RETURN().",
+      "parentUuid": "1dd4fb81_0bbb19eb",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 40
+      },
       "revId": "e0964059ca396d6866fdd84ec215775e32541439",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
