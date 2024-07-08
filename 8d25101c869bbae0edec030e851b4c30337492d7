@@ -57,6 +57,30 @@
       ],
       "revId": "8d25101c869bbae0edec030e851b4c30337492d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9f95211_702403c1",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-07-08T01:23:42Z",
+      "side": 1,
+      "message": "Hi, not sure I understand correctly.\n\nIt is using the ReadFile function defined in SysDatasDataSource here https://crsrc.org/c/third_party/perfetto/src/traced/probes/sys_stats/sys_stats_data_source.cc;l\u003d558?q\u003dsys_stats_data_source.cc\n\nAnd reading from the read_buf_ in line #292\n\nThis is following similar ReadFile calls like `ReadDiskStat`, `ReadMemInfo` etc.",
+      "parentUuid": "d1418d10_66e41390",
+      "range": {
+        "startLine": 289,
+        "startChar": 31,
+        "endLine": 289,
+        "endChar": 61
+      },
+      "revId": "8d25101c869bbae0edec030e851b4c30337492d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
