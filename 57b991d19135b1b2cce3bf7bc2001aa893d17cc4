@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1927878_129e318f",
+        "filename": "src/trace_processor/importers/proto/proto_trace_tokenizer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-08T13:45:21Z",
+      "side": 1,
+      "message": "Would it make sense to add this as a method to TraceBlobViewReader?",
+      "range": {
+        "startLine": 54,
+        "startChar": 13,
+        "endLine": 54,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ba1a583a_9ca58347",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/proto_trace_tokenizer.h",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/proto/proto_trace_tokenizer.h",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "      size_t avail \u003d reader_.available();\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/proto_trace_tokenizer.h",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "          reader_.file_offset(),\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/proto_trace_tokenizer.h",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "      auto packet \u003d reader_.Slice(reader_.file_offset() + hdr_size, field_size);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "57b991d19135b1b2cce3bf7bc2001aa893d17cc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6f99259_cea71cee",
+        "filename": "src/trace_processor/util/trace_blob_view_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-08T13:45:21Z",
+      "side": 1,
+      "message": "I wonder if we need a better method for this, now that this no longer is a FileBuffer.\n\nstart_offset? (we have end_offset so probably makes sense to call it start_offset)\noffset?\nfirst_byte_offset?",
+      "range": {
+        "startLine": 63,
+        "startChar": 9,
+        "endLine": 63,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cc0ea42d_b6def4d1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/util/trace_blob_view_reader.h",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "  // NOTE: If `offset` \u003c \u0027start_offset()\u0027 this method will CHECK fail.\n"
+            },
+            {
+              "path": "src/trace_processor/util/trace_blob_view_reader.h",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "    return PopFrontUntil(start_offset() + bytes);\n"
+            },
+            {
+              "path": "src/trace_processor/util/trace_blob_view_reader.h",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "  // NOTE: If `offset` \u003c \u0027start_offset()\u0027 this method will CHECK fail.\n"
+            },
+            {
+              "path": "src/trace_processor/util/trace_blob_view_reader.h",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "  size_t start_offset() const {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "57b991d19135b1b2cce3bf7bc2001aa893d17cc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "789dd9d5_1a9d13ad",
+        "filename": "src/trace_processor/util/trace_blob_view_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-08T13:45:21Z",
+      "side": 1,
+      "message": "The \"window\" bit made sense when this class used to be a window into a file, we should remove this now.",
+      "range": {
+        "startLine": 67,
+        "startChar": 41,
+        "endLine": 67,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "690fbe3b_8f235576",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/util/trace_blob_view_reader.h",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "  // Returns the offset to the end of the buffered data.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "57b991d19135b1b2cce3bf7bc2001aa893d17cc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08cff31f_210f8043",
+        "filename": "src/trace_processor/util/trace_blob_view_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-08T13:45:21Z",
+      "side": 1,
+      "message": "Nit: Duplicate. I thought you might have copied the same twice, but it turns out this is in the original file... I wonder who wrote that.... wait... 😊",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1c2cb879_1fc6f83b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/util/trace_blob_view_reader.h",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "57b991d19135b1b2cce3bf7bc2001aa893d17cc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
