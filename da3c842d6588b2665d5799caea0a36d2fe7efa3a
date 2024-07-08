@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35225ce1_cfe7d671",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-08T16:23:54Z",
+      "side": 1,
+      "message": "this one is missing a \"cpu\". cpu_index is a stringified number, the folder is called \"cpu0\", \"cpu1\", ...",
+      "range": {
+        "startLine": 83,
+        "startChar": 44,
+        "endLine": 83,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "abdba7c8_6adb3032",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/system_info/system_info_data_source.cc",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "          ReadFile(\"/sys/devices/system/cpu/cpu\" + cpu_index + \"/cpu_capacity\"));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "da3c842d6588b2665d5799caea0a36d2fe7efa3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
