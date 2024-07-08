@@ -23,7 +23,7 @@ import {globals} from './globals';
 // Given a timestamp, if |ts| is not currently in view move the view to
 // center |ts|, keeping the same zoom level.
 export function horizontalScrollToTs(t: time) {
-  const visibleWindow = globals.timeline.visibleWindowTime;
+  const visibleWindow = globals.timeline.visibleWindow;
   if (!visibleWindow.contains(t)) {
     // TODO(hjd): This is an ugly jump, we should do a smooth pan instead.
     const halfDuration = visibleWindow.duration / 2;
@@ -53,7 +53,7 @@ export function focusHorizontalRange(
   end: time,
   viewPercentage?: number,
 ) {
-  const visible = globals.timeline.visibleWindowTime;
+  const visible = globals.timeline.visibleWindow;
   const select = HighPrecisionTimeSpan.fromTime(start, end);
 
   if (viewPercentage !== undefined) {
