@@ -74,6 +74,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27e46094_d83300c6",
+        "filename": "src/trace_processor/util/trace_blob_view_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-08T13:50:34Z",
+      "side": 1,
+      "message": "I called this SliceOff to make it similar to what TraceBlobView has:\n\nTraceBlobView slice(const uint8_t* data, size_t length) const;\nTraceBlobView slice_off(size_t off, size_t length) const;\n\nGiven that this class is now called TraceBlobViewReader keeping it similar to TraceBlobView becomes a bit more important, WDYT?\n\nActually it would be great if Gerrit would show the diff between the old and new file. I wonder why this is not happening?",
+      "range": {
+        "startLine": 60,
+        "startChar": 31,
+        "endLine": 60,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4c96cec0_8eac2b25",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/util/trace_blob_view_reader.h",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "  std::optional\u003cTraceBlobView\u003e SliceOff(size_t offset, size_t length) const;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "57b991d19135b1b2cce3bf7bc2001aa893d17cc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6f99259_cea71cee",
         "filename": "src/trace_processor/util/trace_blob_view_reader.h",
         "patchSetId": 4
