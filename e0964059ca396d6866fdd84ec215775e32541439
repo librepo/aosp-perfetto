@@ -3,6 +3,77 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5004538_3c739098",
+        "filename": "src/trace_processor/importers/common/clock_tracker.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-08T07:35:58Z",
+      "side": 1,
+      "message": "I don\u0027t think ToHostTraceTime should take status. We try to handle the sensibility of arguments before, so I think we should do \n```\nASSIGN_OR_RETURN(int64_t ts, Convert(...));\nreturn ToHostTraceTime(ts);\n```\nin ToTraceTime",
+      "range": {
+        "startLine": 174,
+        "startChar": 42,
+        "endLine": 174,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8e464e44_0d0bc8b1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/clock_tracker.h",
+              "range": {
+                "startLine": 174,
+                "startChar": 0,
+                "endLine": 175,
+                "endChar": 0
+              },
+              "replacement": "  base::StatusOr\u003cint64_t\u003e ToHostTraceTime(int64_t timestamp) {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/clock_tracker.h",
+              "range": {
+                "startLine": 179,
+                "startChar": 0,
+                "endLine": 181,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/common/clock_tracker.h",
+              "range": {
+                "startLine": 187,
+                "startChar": 0,
+                "endLine": 188,
+                "endChar": 0
+              },
+              "replacement": "    return timestamp - clock_offset;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/clock_tracker.h",
+              "range": {
+                "startLine": 200,
+                "startChar": 0,
+                "endLine": 202,
+                "endChar": 0
+              },
+              "replacement": "      return timestamp;\n    ASSIGN_OR_RETURN(int64_t converted_timestamp,\n                     Convert(clock_id, timestamp, trace_time_clock_id_));\n    return ToHostTraceTime(converted_timestamp);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e0964059ca396d6866fdd84ec215775e32541439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1dd4fb81_0bbb19eb",
         "filename": "src/trace_processor/importers/common/clock_tracker.h",
         "patchSetId": 26
