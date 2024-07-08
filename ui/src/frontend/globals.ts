@@ -25,10 +25,6 @@ import {
   ConversionJobStatus,
 } from '../common/conversion_jobs';
 import {createEmptyState} from '../common/empty_state';
-import {
-  HighPrecisionTime,
-  HighPrecisionTimeSpan,
-} from '../common/high_precision_time';
 import {MetricResult} from '../common/metric_data';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 import {
@@ -48,7 +44,6 @@ import {HttpRpcState} from '../trace_processor/http_rpc_engine';
 import {Analytics, initAnalytics} from './analytics';
 import {Timeline} from './timeline';
 import {SliceSqlId} from './sql_types';
-import {PxSpan, TimeScale} from './time_scale';
 import {SelectionManager, LegacySelection} from '../core/selection_manager';
 import {Optional, exists} from '../base/utils';
 import {OmniboxManager} from './omnibox_manager';
@@ -567,9 +562,11 @@ class Globals {
       return RESOLUTION_DEFAULT;
     }
 
-    const timePerPx = timeScale.pxDeltaToDuration(this.quantPx);
+    const timePerPx = BigInt(
+      Math.floor(timeScale.pxDeltaToDuration(this.quantPx)),
+    );
 
-    return BigintMath.bitFloor(timePerPx.toTime('floor'));
+    return BigintMath.bitFloor(timePerPx);
   }
 
   getCurrentEngine(): EngineConfig | undefined {
@@ -686,19 +683,6 @@ class Globals {
   // be cleaned up explicitly.
   shutdown() {
     raf.shutdown();
-  }
-
-  // Get a timescale that covers the entire trace
-  getTraceTimeScale(pxSpan: PxSpan): TimeScale {
-    const {start, end} = this.traceContext;
-    const traceTime = HighPrecisionTimeSpan.fromTime(start, end);
-    return TimeScale.fromHPTimeSpan(traceTime, pxSpan);
-  }
-
-  // Get the trace time bounds
-  stateTraceTime(): Span<HighPrecisionTime> {
-    const {start, end} = this.traceContext;
-    return HighPrecisionTimeSpan.fromTime(start, end);
   }
 
   stateTraceTimeTP(): Span<time, duration> {
