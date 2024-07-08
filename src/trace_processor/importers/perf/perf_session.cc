@@ -97,8 +97,7 @@ base::StatusOr<RefPtr<PerfEventAttr>> PerfSession::FindAttrForRecord(
     return first;
   }
 
-  if (header.type >= PERF_RECORD_USER_TYPE_START ||
-      (header.type != PERF_RECORD_SAMPLE && !first->sample_id_all())) {
+  if (header.type != PERF_RECORD_SAMPLE) {
     return RefPtr<PerfEventAttr>();
   }
 
