@@ -148,12 +148,12 @@ class TraceViewer implements m.ClassComponent {
             if (newTime < keepTime) {
               newTime = Time.max(
                 newTime,
-                visibleTimeScale.timeSpan.start.toTime(),
+                visibleTimeScale.timespan.start.toTime(),
               );
             } else {
               newTime = Time.min(
                 newTime,
-                visibleTimeScale.timeSpan.end.toTime(),
+                visibleTimeScale.timespan.end.toTime(),
               );
             }
             // When editing the time range we always use the saved tracks,
