@@ -1101,7 +1101,7 @@ export class TraceController extends Controller<States> {
   private zoomPendingDeeplink(visStart: string, visEnd: string) {
     const visualStart = Time.fromRaw(BigInt(visStart));
     const visualEnd = Time.fromRaw(BigInt(visEnd));
-    const traceTime = globals.stateTraceTimeTP();
+    const traceTime = globals.traceContext;
 
     if (
       !(
