@@ -30,7 +30,10 @@ CREATE PERFETTO VIEW cpu (
   -- A string describing this core.
   processor STRING,
   -- Machine identifier, non-null for CPUs on a remote machine.
-  machine_id UINT
+  machine_id UINT,
+  -- An unsigned integer representing the cpu's computational capacity
+  -- based on some benchmark
+  capacity UINT
 ) AS
 SELECT
   id,
@@ -39,7 +42,8 @@ SELECT
   type AS type,
   cluster_id,
   processor,
-  machine_id
+  machine_id,
+  capacity
 FROM
   __intrinsic_cpu
 WHERE
