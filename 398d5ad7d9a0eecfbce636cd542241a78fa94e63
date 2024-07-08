@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "620a38fd_c6452529",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-08T07:26:24Z",
+      "side": 1,
+      "message": "How many isolates are being interned? If a lot than the cost of this change might be significant and maybe it would be better to return numeric_limits of uint32_t as the result.",
+      "revId": "398d5ad7d9a0eecfbce636cd542241a78fa94e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
