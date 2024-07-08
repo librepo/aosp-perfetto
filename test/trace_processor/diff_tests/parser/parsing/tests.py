@@ -1417,3 +1417,25 @@ class Parsing(TestSuite):
         ORDER BY ts;
         """,
         out=Path('sched_waking_instants_compact_sched.out'))
+
+  def test_sched_remote_clock_sync(self):
+    return DiffTestBlueprint(
+        trace=DataPath('multi_machine_trace.pb'),
+        query="""
+          SELECT ts, cpu.cpu, thread.name, thread.tid
+          FROM sched JOIN cpu USING(ucpu) JOIN thread USING(utid)
+          WHERE cpu.machine_id IS NOT NULL LIMIT 10
+        """,
+        out=Csv("""
+        "ts","cpu","name","tid"
+        5230310112669,5,"kworker/5:7",32536
+        5230310132355,5,"swapper",0
+        5230310284063,4,"traced_probes",550
+        5230310421518,1,"swapper",0
+        5230310428373,3,"swapper",0
+        5230310587630,1,"rcuog/4",49
+        5230310590258,3,"logd.klogd",246
+        5230310592868,1,"swapper",0
+        5230310659357,3,"swapper",0
+        5230310671279,5,"traced_relay",25171
+        """))
