@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af39aaa0_10882635",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-08T13:53:17Z",
+      "side": 1,
+      "message": "I have some local code to add support for central directory to ZIP. Are you going to add that as a followup?",
+      "revId": "52297fbda34481f03142ded9f1e686f31dc361f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
