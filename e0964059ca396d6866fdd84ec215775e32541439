@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dd4fb81_0bbb19eb",
+        "filename": "src/trace_processor/importers/common/clock_tracker.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-08T07:32:36Z",
+      "side": 1,
+      "message": "RETURN_IF_ERROR(timestamp), not `timestamp.status`",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "851a7728_47ad4cf8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/clock_tracker.h",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 181,
+                "endChar": 0
+              },
+              "replacement": "    RETURN_IF_ERROR(timestamp);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e0964059ca396d6866fdd84ec215775e32541439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
