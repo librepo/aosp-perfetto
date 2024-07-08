@@ -32,17 +32,17 @@ export class WattsonThreadAggregationController extends AggregationController {
     `);
     if (deviceInfo.firstRow({isValid: NUM}).isValid === 0) return false;
 
-    const selectedCpus: number[] = [];
+    const estimateThreads: number[] = [];
     for (const trackKey of area.tracks) {
       const track = globals.state.tracks[trackKey];
       if (track?.uri) {
         const trackInfo = globals.trackManager.resolveTrackInfo(track.uri);
         if (trackInfo?.kind === CPU_SLICE_TRACK_KIND) {
-          exists(trackInfo.cpu) && selectedCpus.push(trackInfo.cpu);
+          exists(trackInfo.cpu) && estimateThreads.push(trackInfo.cpu);
         }
       }
     }
-    if (selectedCpus.length === 0) return false;
+    if (estimateThreads.length === 0) return false;
 
     const duration = area.end - area.start;
     const queryPrefix = `
@@ -52,7 +52,7 @@ export class WattsonThreadAggregationController extends AggregationController {
         ${area.start} as ts,
         ${duration} as dur;
     `;
-    engine.query(this.getEstimateThreadsQuery(queryPrefix, selectedCpus));
+    engine.query(this.getEstimateThreadsQuery(queryPrefix, estimateThreads));
 
     return true;
   }
@@ -64,11 +64,14 @@ export class WattsonThreadAggregationController extends AggregationController {
   // 1. Window and associate thread with proper Wattson estimate slice
   // 2. Group all threads over time on a per CPU basis
   // 3. Group all threads over all CPUs
-  getEstimateThreadsQuery(queryPrefix: string, selectedCpu: number[]): string {
+  getEstimateThreadsQuery(
+    queryPrefix: string,
+    estimateThread: number[],
+  ): string {
     let query = queryPrefix;
 
     // Estimate and total per UTID per CPU
-    selectedCpu.forEach((cpu) => {
+    estimateThread.forEach((cpu) => {
       query += `
         -- Threads filtered by CPU
         DROP TABLE IF EXISTS _per_cpu_threads;
@@ -114,7 +117,7 @@ export class WattsonThreadAggregationController extends AggregationController {
       CREATE PERFETTO TABLE _total_per_thread AS
       WITH _unioned_per_thread_per_cpu AS (
     `;
-    selectedCpu.forEach((cpu, i) => {
+    estimateThread.forEach((cpu, i) => {
       query += i != 0 ? `UNION ALL\n` : ``;
       query += `SELECT * from _total_per_thread_cpu${cpu}\n`;
     });
