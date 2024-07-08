@@ -159,7 +159,7 @@ base::Status PerfDataTokenizer::Parse(TraceBlobView blob) {
 
 base::StatusOr<PerfDataTokenizer::ParsingResult>
 PerfDataTokenizer::ParseHeader() {
-  auto tbv = buffer_.SliceOff(0, sizeof(header_));
+  auto tbv = buffer_.Slice(0, sizeof(header_));
   if (!tbv) {
     return ParsingResult::kMoreDataNeeded;
   }
@@ -191,7 +191,7 @@ PerfDataTokenizer::ParseHeader() {
 base::StatusOr<PerfDataTokenizer::ParsingResult>
 PerfDataTokenizer::ParseAttrs() {
   std::optional<TraceBlobView> tbv =
-      buffer_.SliceOff(header_.attrs.offset, header_.attrs.size);
+      buffer_.Slice(header_.attrs.offset, header_.attrs.size);
   if (!tbv) {
     return ParsingResult::kMoreDataNeeded;
   }
@@ -209,7 +209,7 @@ PerfDataTokenizer::ParseAttrs() {
                              entry.ids.size);
     }
 
-    tbv = buffer_.SliceOff(entry.ids.offset, entry.ids.size);
+    tbv = buffer_.Slice(entry.ids.offset, entry.ids.size);
     if (!tbv) {
       return ParsingResult::kMoreDataNeeded;
     }
@@ -258,7 +258,7 @@ base::StatusOr<PerfDataTokenizer::ParsingResult> PerfDataTokenizer::ParseRecord(
     Record& record) {
   record.session = perf_session_;
   std::optional<TraceBlobView> tbv =
-      buffer_.SliceOff(buffer_.file_offset(), sizeof(record.header));
+      buffer_.Slice(buffer_.file_offset(), sizeof(record.header));
   if (!tbv) {
     return ParsingResult::kMoreDataNeeded;
   }
@@ -268,8 +268,8 @@ base::StatusOr<PerfDataTokenizer::ParsingResult> PerfDataTokenizer::ParseRecord(
     return base::ErrStatus("Invalid record size: %" PRIu16, record.header.size);
   }
 
-  tbv = buffer_.SliceOff(buffer_.file_offset() + sizeof(record.header),
-                         record.header.size - sizeof(record.header));
+  tbv = buffer_.Slice(buffer_.file_offset() + sizeof(record.header),
+                      record.header.size - sizeof(record.header));
   if (!tbv) {
     return ParsingResult::kMoreDataNeeded;
   }
@@ -331,8 +331,8 @@ bool PerfDataTokenizer::PushRecord(Record record) {
 base::StatusOr<PerfDataTokenizer::ParsingResult>
 PerfDataTokenizer::ParseFeatureSections() {
   PERFETTO_CHECK(buffer_.file_offset() == header_.data.end());
-  auto tbv = buffer_.SliceOff(feature_headers_section_.offset,
-                              feature_headers_section_.size);
+  auto tbv = buffer_.Slice(feature_headers_section_.offset,
+                           feature_headers_section_.size);
   if (!tbv) {
     return ParsingResult::kMoreDataNeeded;
   }
@@ -362,7 +362,7 @@ PerfDataTokenizer::ParseFeatures() {
   while (!feature_sections_.empty()) {
     const auto feature_id = feature_sections_.back().first;
     const auto& section = feature_sections_.back().second;
-    auto tbv = buffer_.SliceOff(section.offset, section.size);
+    auto tbv = buffer_.Slice(section.offset, section.size);
     if (!tbv) {
       return ParsingResult::kMoreDataNeeded;
     }
