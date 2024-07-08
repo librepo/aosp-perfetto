@@ -22,6 +22,30 @@
       },
       "revId": "2e0c5dcc8736ecba5755b39070284d92818ee84a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c90f4d_ddfa2f62",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-07-08T14:47:47Z",
+      "side": 0,
+      "message": "Done (https://android-review.git.corp.google.com/c/platform/external/perfetto/+/3162307)",
+      "parentUuid": "cb6272d9_af2c06cd",
+      "range": {
+        "startLine": 320,
+        "startChar": 75,
+        "endLine": 322,
+        "endChar": 66
+      },
+      "revId": "2e0c5dcc8736ecba5755b39070284d92818ee84a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
