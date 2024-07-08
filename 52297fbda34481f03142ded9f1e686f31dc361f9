@@ -16,6 +16,24 @@
       "message": "I have some local code to add support for central directory to ZIP. Are you going to add that as a followup?",
       "revId": "52297fbda34481f03142ded9f1e686f31dc361f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5db2a7fa_8615fdcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-08T13:56:32Z",
+      "side": 1,
+      "message": "I wasn\u0027t planning on reading the central directory: as part of https://github.com/google/perfetto/issues/840, I figured out that you could actually read ZIPs in a streaming way.",
+      "parentUuid": "af39aaa0_10882635",
+      "revId": "52297fbda34481f03142ded9f1e686f31dc361f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
