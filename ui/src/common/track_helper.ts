@@ -18,6 +18,7 @@ import {duration, Time, time, TimeSpan} from '../base/time';
 export {Store} from '../base/store';
 import {raf} from '../core/raf_scheduler';
 import {globals} from '../frontend/globals';
+import {HighPrecisionTimeSpan} from '../base/high_precision_time_span';
 
 type FetchTimeline<Data> = (
   start: time,
@@ -45,16 +46,20 @@ export class TimelineFetcher<Data> implements Disposable {
   }
 
   async requestDataForCurrentTime(): Promise<void> {
-    const currentTimeSpan = globals.timeline.visibleTimeSpan;
+    const currentTimeSpan = globals.timeline.visibleWindow;
     const currentResolution = globals.getCurResolution();
     await this.requestData(currentTimeSpan, currentResolution);
   }
 
-  async requestData(timespan: TimeSpan, resolution: duration): Promise<void> {
+  async requestData(
+    timespan: HighPrecisionTimeSpan,
+    resolution: duration,
+  ): Promise<void> {
     if (this.shouldLoadNewData(timespan, resolution)) {
       // Over request data, one page worth to the left and right.
-      const start = timespan.start - timespan.duration;
-      const end = timespan.end + timespan.duration;
+      const padded = timespan.pad(timespan.duration);
+      const start = padded.start.toTime('floor');
+      const end = padded.end.toTime('ceil');
 
       // Quantize up and down to the bounds of |resolution|.
       const startQ = Time.fromRaw(BigintMath.quantFloor(start, resolution));
@@ -78,16 +83,17 @@ export class TimelineFetcher<Data> implements Disposable {
     this.data_ = undefined;
   }
 
-  private shouldLoadNewData(timespan: TimeSpan, resolution: duration): boolean {
+  private shouldLoadNewData(
+    timespan: HighPrecisionTimeSpan,
+    resolution: duration,
+  ): boolean {
     if (this.data_ === undefined) {
       return true;
     }
 
-    if (timespan.start < this.latestTimespan.start) {
-      return true;
-    }
-
-    if (timespan.end > this.latestTimespan.end) {
+    if (
+      !timespan.containsSpan(this.latestTimespan.start, this.latestTimespan.end)
+    ) {
       return true;
     }
 
