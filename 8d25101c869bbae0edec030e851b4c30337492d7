@@ -105,6 +105,30 @@
       },
       "revId": "8d25101c869bbae0edec030e851b4c30337492d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed78bd07_7c04a237",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-08T10:04:42Z",
+      "side": 1,
+      "message": "Ah I see, the name was unfortunate. This seemed ReadFile defined in file_utils.h which takes the dest buffer as 2nd argument",
+      "parentUuid": "d90b2c3b_098e47b4",
+      "range": {
+        "startLine": 289,
+        "startChar": 31,
+        "endLine": 289,
+        "endChar": 61
+      },
+      "revId": "8d25101c869bbae0edec030e851b4c30337492d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
