@@ -129,6 +129,47 @@
       },
       "revId": "8d25101c869bbae0edec030e851b4c30337492d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b229651_2602c5bb",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-07-08T10:23:39Z",
+      "side": 1,
+      "message": "From the Perfetto CI failure: https://ci.perfetto.dev/#!/logs/20240705005253--cls-3139215-7--linux-clang-x86-asan_lsan\n\n`sys_stats.thermal_zone_size()` (which should be fixed) returns 0 and the following EXPECT_EQ() will cause SIGSEGV. This should use ASSERT_EQ() to make it fatal.",
+      "range": {
+        "startLine": 502,
+        "startChar": 2,
+        "endLine": 502,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "df90f13c_4bc8e56f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source_unittest.cc",
+              "range": {
+                "startLine": 502,
+                "startChar": 0,
+                "endLine": 503,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_EQ(sys_stats.thermal_zone_size(), 1);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8d25101c869bbae0edec030e851b4c30337492d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
