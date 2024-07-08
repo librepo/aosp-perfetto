@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a2236f9_9e4137a1",
+        "filename": "protos/perfetto/trace/android/android_track_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-08T10:27:42Z",
+      "side": 1,
+      "message": "+1 this is great, exactly what I had in mind! Thanks a lot 😊",
+      "range": {
+        "startLine": 26,
+        "startChar": 21,
+        "endLine": 33,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9fc97400_0fb8834c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace/android/android_track_event.proto",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "  // Next id: 2005\n"
+            },
+            {
+              "path": "protos/perfetto/trace/android/android_track_event.proto",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "    // The name of a binder transaction code.\n    optional string binder_transaction_code_name \u003d 2004;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b418b80822405f307785b289265bff7b986d59ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
