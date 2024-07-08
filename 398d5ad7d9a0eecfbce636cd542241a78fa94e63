@@ -16,6 +16,47 @@
       "message": "How many isolates are being interned? If a lot than the cost of this change might be significant and maybe it would be better to return numeric_limits of uint32_t as the result.",
       "revId": "398d5ad7d9a0eecfbce636cd542241a78fa94e63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b373cc7_395cebe6",
+        "filename": "src/trace_processor/importers/proto/v8_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-08T07:27:38Z",
+      "side": 1,
+      "message": "This code doesn\u0027t require any change in handling this function? We don\u0027t check for optional anywhere?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 70
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ae36b69a_b296570a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/v8_tracker.h",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "  IsolateId InternIsolate(protozero::ConstBytes bytes);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "398d5ad7d9a0eecfbce636cd542241a78fa94e63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
