@@ -64,6 +64,30 @@
       },
       "revId": "3ced95fac6ed2b52b3e6f5f8b7f3487fe648e2dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c1e3cb1_4335a2ce",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_interactions.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-07-08T10:02:31Z",
+      "side": 1,
+      "message": "Sorry missed this -- yes, we should update the license file (or add another LICENSE in the chrome subdirs maybe?)",
+      "parentUuid": "df403b4e_a01130cf",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 0
+      },
+      "revId": "3ced95fac6ed2b52b3e6f5f8b7f3487fe648e2dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
