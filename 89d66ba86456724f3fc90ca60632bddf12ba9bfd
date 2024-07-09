@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac37c06d_a6655ab8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-09T07:05:36Z",
+      "side": 1,
+      "message": "If it\u0027s one per CPU then it\u0027s great. I was worried that it was once per Ftrace",
+      "parentUuid": "ef7ba2d5_c144772b",
+      "revId": "89d66ba86456724f3fc90ca60632bddf12ba9bfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b6ee24d_73d30de0",
@@ -49,6 +67,30 @@
       "writtenOn": "2024-07-08T07:42:08Z",
       "side": 1,
       "message": "If we can get metadata as StringPool::Id this operation would be easier, as we can intern \"session_with_lightweight_battery_tracing\" and compare ids.",
+      "range": {
+        "startLine": 1398,
+        "startChar": 0,
+        "endLine": 1401,
+        "endChar": 22
+      },
+      "revId": "89d66ba86456724f3fc90ca60632bddf12ba9bfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "819c1ed5_066cb200",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1401,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-09T07:05:36Z",
+      "side": 1,
+      "message": "Feel free to do it or not, it would be cleaner but it\u0027s still a NIT",
+      "parentUuid": "5b6ee24d_73d30de0",
       "range": {
         "startLine": 1398,
         "startChar": 0,
