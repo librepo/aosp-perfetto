@@ -188,6 +188,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de961746_29da6868",
+        "filename": "src/trace_processor/util/trace_blob_view_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-09T07:21:38Z",
+      "side": 1,
+      "message": "Sorry, you are right, I missed it",
+      "parentUuid": "b087a959_fb4e28e9",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 34
+      },
+      "revId": "57b991d19135b1b2cce3bf7bc2001aa893d17cc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebc7688f_b6ab014a",
