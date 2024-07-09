@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06a3021e_66eddd70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-07-09T15:23:46Z",
+      "side": 1,
+      "message": "This can be submitted once crrev.com/c/5677288 the associated COPYBARA roll into Perfetto have landed.",
+      "revId": "3a77bf83df7a9c535085166fd9e3c23c0e387096",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

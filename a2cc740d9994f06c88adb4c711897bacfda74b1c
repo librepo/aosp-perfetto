@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3158fad_798cc096",
+        "filename": "ui/src/core_plugins/chrome_scroll_jank/scroll_delta_graph.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-07-09T15:23:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fe13c70_6d884e94",
+      "range": {
+        "startLine": 309,
+        "startChar": 29,
+        "endLine": 309,
+        "endChar": 30
+      },
+      "revId": "a2cc740d9994f06c88adb4c711897bacfda74b1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93b91981_3c9a468c",
@@ -55,6 +79,30 @@
       "writtenOn": "2024-07-04T16:00:44Z",
       "side": 1,
       "message": "nit: clarity\n\n\nThe units of the values are pixels but since it is a ratio the units cancel and this is actually unitless if its a ratio.\n\nI.E. 3.17 means 3.17 times larger/smaller delta (since we use Absolute() on the ratio).\n\nI think the wording needs to change as well.\n\n`3.17 (times delta compared to the next/previous frame\u0027s delta)`\n\nOr can we put the string in front\n\n\u0027Current delta is \u003cb\u003e\u0027 + parseFloat() + \u0027\u003c/b\u003e times compared to next/previous frame\u0027s delta.\u0027",
+      "range": {
+        "startLine": 344,
+        "startChar": 23,
+        "endLine": 344,
+        "endChar": 46
+      },
+      "revId": "a2cc740d9994f06c88adb4c711897bacfda74b1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c13506f_52634e0b",
+        "filename": "ui/src/core_plugins/chrome_scroll_jank/scroll_delta_graph.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-07-09T15:23:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93b91981_3c9a468c",
       "range": {
         "startLine": 344,
         "startChar": 23,
