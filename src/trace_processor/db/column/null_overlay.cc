@@ -19,6 +19,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <iterator>
+#include <limits>
 #include <memory>
 #include <optional>
 #include <utility>
@@ -320,6 +321,18 @@ std::optional<Token> NullOverlay::ChainImpl::MinElement(
   }
 
   return inner_->MinElement(indices);
+}
+
+std::unique_ptr<DataLayer> NullOverlay::ChainImpl::GetColumn(
+    Indices& indices) const {
+  for (auto& token : indices.tokens) {
+    if (non_null_->IsSet(token.index)) {
+      token.index = non_null_->CountSetBits(token.index);
+    } else {
+      token.index = std::numeric_limits<uint32_t>::max();
+    }
+  }
+  return inner_->GetColumn(indices);
 }
 
 SqlValue NullOverlay::ChainImpl::Get_AvoidUsingBecauseSlow(

@@ -131,6 +131,11 @@ class DataLayerChain {
     Indices::State state = Indices::State::kNonmonotonic;
   };
 
+  struct FlatColumn {
+    std::unique_ptr<DataLayer> storage;
+    std::vector<uint32_t> indices;
+  };
+
   virtual ~DataLayerChain();
 
   // Start of public API.
@@ -308,6 +313,12 @@ class DataLayerChain {
   Range OrderedIndexSearchValidated(FilterOp op,
                                     SqlValue value,
                                     const OrderedIndices& indices) const;
+
+  // Returns the pointer to storage DataLayer and modifies indices so that it
+  // maps the data in the column.
+  // If |indices.tokens[i].index == std::numeric_limits<uint32_t>::max()| the
+  // index points to null value.
+  virtual std::unique_ptr<DataLayer> GetColumn(Indices& indices) const = 0;
 
   // Returns the SqlValue representing the value at a given index.
   //
