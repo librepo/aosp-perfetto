@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a3868fb_10383e6b",
+        "filename": "ui/src/core/query_flamegraph.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-09T12:48:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a0bd970_9596efc1",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "232b00a7758aef1cd10d945077ee4f2a2fca7024",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "886031e5_2b7e9a73",
@@ -55,6 +79,30 @@
       "writtenOn": "2024-07-09T09:46:49Z",
       "side": 1,
       "message": "This looks a little suspicious, why did you need to use a type assertion here?",
+      "range": {
+        "startLine": 432,
+        "startChar": 3,
+        "endLine": 432,
+        "endChar": 17
+      },
+      "revId": "232b00a7758aef1cd10d945077ee4f2a2fca7024",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ccdab51_93b4c296",
+        "filename": "ui/src/core_plugins/heap_profile/index.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-09T12:48:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "886031e5_2b7e9a73",
       "range": {
         "startLine": 432,
         "startChar": 3,
