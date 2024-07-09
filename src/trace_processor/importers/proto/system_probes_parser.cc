@@ -132,7 +132,8 @@ SystemProbesParser::SystemProbesParser(TraceProcessorContext* context)
       cpu_times_softirq_ns_id_(
           context->storage->InternString("cpu.times.softirq_ns")),
       oom_score_adj_id_(context->storage->InternString("oom_score_adj")),
-      cpu_freq_id_(context_->storage->InternString("cpufreq")) {
+      cpu_freq_id_(context_->storage->InternString("cpufreq")),
+      thermal_unit_id_(context->storage->InternString("C")) {
   for (const auto& name : BuildMeminfoCounterNames()) {
     meminfo_strs_id_.emplace_back(context->storage->InternString(name));
   }
@@ -459,6 +460,16 @@ void SystemProbesParser::ParseSysStats(int64_t ts, ConstBytes blob) {
         sys_stats_psi_resource_names_[resource], {}, ns_unit_id_);
     context_->event_tracker->PushCounter(
         ts, static_cast<double>(psi.total_ns()), track);
+  }
+
+  for (auto it = sys_stats.thermal_zone(); it; ++it) {
+    protos::pbzero::SysStats::ThermalZone::Decoder thermal(*it);
+    std::string track_name = thermal.type().ToStdString();
+    StringId string_id = context_->storage->InternString(track_name.c_str());
+    TrackId track = context_->track_tracker->InternGlobalCounterTrack(
+        TrackTracker::Group::kThermals, string_id, {}, thermal_unit_id_);
+    context_->event_tracker->PushCounter(
+        ts, static_cast<double>(thermal.temp()), track);
   }
 }
 
