@@ -1,0 +1,247 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdc8846c_f47116f4",
+        "filename": "protos/perfetto/trace/system_info/cpu_info.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-09T07:19:12Z",
+      "side": 1,
+      "message": "Please align to 80 chars if possible. It seems like there is a wrapping here.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "25e3e172_f618b9c5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace/system_info/cpu_info.proto",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "    // cpu_capacity from sys/devices/system/cpu/cpuX/cpu_capacity\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cbda001db3dfb7f5a68301e7a1bc5b96dc5c422b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57ad328f_4c6288b2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-09T07:19:12Z",
+      "side": 1,
+      "message": "This is not needed.",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b9b03669_474c42a2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "  -- An unsigned integer representing a cpu\u0027s computational capacity relative to\n  -- the device\u0027s other cpus\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cbda001db3dfb7f5a68301e7a1bc5b96dc5c422b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e1bc55c_c59c55e1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-09T07:19:12Z",
+      "side": 1,
+      "message": "As this metric is non trival please read: https://www.kernel.org/doc/Documentation/devicetree/bindings/arm/cpu-capacity.txt, write a comment based on that and add the link.",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 10
+      },
+      "revId": "cbda001db3dfb7f5a68301e7a1bc5b96dc5c422b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5471c157_801e4c4c",
+        "filename": "src/trace_processor/tables/metadata_tables.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-09T07:19:12Z",
+      "side": 1,
+      "message": "Add a link (https://www.kernel.org/doc/Documentation/devicetree/bindings/arm/cpu-capacity.txt) here for future changes.",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fc7f7cb6_81f2c128",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/tables/metadata_tables.py",
+              "range": {
+                "startLine": 225,
+                "startChar": 0,
+                "endLine": 226,
+                "endChar": 0
+              },
+              "replacement": "                  relative performance of a CPU on a device.\n                  https://www.kernel.org/doc/Documentation/devicetree/bindings/arm/cpu-capacity.txt\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cbda001db3dfb7f5a68301e7a1bc5b96dc5c422b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02260d86_eb34bfdf",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-09T07:19:12Z",
+      "side": 1,
+      "message": "Generally when writing code like this (simple fetching) it makes sense to make it as simple as possible. So spacing and comments. I would do sth like:\n```\n      PERFETTO_DCHECK(cpu_index \u003d\u003d std::to_string(next_cpu_index));\n      \n      auto* new_cpu \u003d cpu_info-\u003eadd_cpus();\n      new_cpu-\u003eset_processor(default_processor);\n      \n      std::optional\u003cuint32_t\u003e cpu_capacity \u003d base::StringToUInt32(ReadFile(\n          \"/sys/devices/system/cpu/cpu\" + cpu_index + \"/cpu_capacity\"));\n      if (cpu_capacity.has_value()) {\n        new_cpu-\u003eset_capacity(cpu_capacity.value());\n      }\n      \n      auto freqs_range \u003d cpu_freq_info_-\u003eGetFreqs(next_cpu_index);\n      for (auto it \u003d freqs_range.first; it !\u003d freqs_range.second; it++) {\n        new_cpu-\u003eadd_frequencies(*it);\n      }\n      \n      cpu_index \u003d \"\";\n      next_cpu_index++;\n      continue;\n```",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 15
+      },
+      "revId": "cbda001db3dfb7f5a68301e7a1bc5b96dc5c422b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "701dba9c_59c7a3a9",
+        "filename": "test/trace_processor/diff_tests/parser/parsing/tests.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 1447,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-09T07:19:12Z",
+      "side": 1,
+      "message": "Order by CPU to make it stable.",
+      "range": {
+        "startLine": 1442,
+        "startChar": 0,
+        "endLine": 1447,
+        "endChar": 14
+      },
+      "revId": "cbda001db3dfb7f5a68301e7a1bc5b96dc5c422b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c802862f_4311c700",
+        "filename": "test/trace_processor/diff_tests/parser/parsing/tests.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 1479,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-09T07:19:12Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 1479,
+        "startChar": 0,
+        "endLine": 1479,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "71a60f2b_9260c805",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/parser/parsing/tests.py",
+              "range": {
+                "startLine": 1447,
+                "startChar": 0,
+                "endLine": 1448,
+                "endChar": 0
+              },
+              "replacement": "      FROM cpu;\n"
+            },
+            {
+              "path": "test/trace_processor/diff_tests/parser/parsing/tests.py",
+              "range": {
+                "startLine": 1479,
+                "startChar": 0,
+                "endLine": 1480,
+                "endChar": 0
+              },
+              "replacement": "      FROM cpu;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cbda001db3dfb7f5a68301e7a1bc5b96dc5c422b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
