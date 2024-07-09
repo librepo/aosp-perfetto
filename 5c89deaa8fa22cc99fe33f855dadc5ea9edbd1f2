@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41d526e4_7d10f2e2",
+        "filename": "test/trace_processor/diff_tests/metrics/android/tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2024-07-09T20:50:22Z",
+      "side": 1,
+      "message": "Why this? Seems redundant?",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "03d0cb6e_949aea29",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/metrics/android/tests.py",
+              "range": {
+                "startLine": 381,
+                "startChar": 0,
+                "endLine": 385,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "5c89deaa8fa22cc99fe33f855dadc5ea9edbd1f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
