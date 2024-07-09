@@ -205,6 +205,17 @@ std::optional<Token> ArrangementOverlay::ChainImpl::MinElement(
   return inner_->MinElement(indices);
 }
 
+std::unique_ptr<DataLayer> ArrangementOverlay::ChainImpl::GetColumn(
+    Indices& indices) const {
+  for (auto& token : indices.tokens) {
+    token.index = (*arrangement_)[token.index];
+  }
+  indices.state = indices.state == Indices::State::kMonotonic
+                      ? arrangement_state_
+                      : Indices::State::kNonmonotonic;
+  return inner_->GetColumn(indices);
+}
+
 SqlValue ArrangementOverlay::ChainImpl::Get_AvoidUsingBecauseSlow(
     uint32_t index) const {
   return inner_->Get_AvoidUsingBecauseSlow((*arrangement_)[index]);

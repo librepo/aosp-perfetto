@@ -19,6 +19,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <iterator>
+#include <limits>
 #include <memory>
 #include <optional>
 #include <utility>
@@ -271,6 +272,16 @@ std::optional<Token> DenseNullOverlay::ChainImpl::MinElement(
 
   return (first_null_it == indices.tokens.end()) ? inner_->MinElement(indices)
                                                  : *first_null_it;
+}
+
+std::unique_ptr<DataLayer> DenseNullOverlay::ChainImpl::GetColumn(
+    Indices& indices) const {
+  for (auto& token : indices.tokens) {
+    if (!non_null_->IsSet(token.index)) {
+      token.payload = std::numeric_limits<uint32_t>::max();
+    }
+  }
+  return inner_->GetColumn(indices);
 }
 
 SqlValue DenseNullOverlay::ChainImpl::Get_AvoidUsingBecauseSlow(
