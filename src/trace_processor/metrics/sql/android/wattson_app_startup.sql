@@ -14,6 +14,7 @@
 -- limitations under the License.
 
 INCLUDE PERFETTO MODULE android.startup.startups;
+INCLUDE PERFETTO MODULE wattson.device_infos;
 INCLUDE PERFETTO MODULE wattson.curves.ungrouped;
 
 DROP VIEW IF EXISTS _app_startup_window;
@@ -50,8 +51,8 @@ SELECT
 FROM _windowed_wattson
 GROUP BY startup_id;
 
-DROP VIEW IF EXISTS _wattson_cpu_subsystem_total;
-CREATE PERFETTO VIEW _wattson_cpu_subsystem_total AS
+DROP VIEW IF EXISTS _wattson_cpu_system_total;
+CREATE PERFETTO VIEW _wattson_cpu_system_total AS
 SELECT
   startup_id,
   total_dur,
@@ -64,6 +65,112 @@ SELECT
 FROM _wattson_base_components_pws
 GROUP BY startup_id;
 
+DROP VIEW IF EXISTS _wattson_cpu_subsubsystem_grouped;
+CREATE PERFETTO VIEW _wattson_cpu_subsubsystem_grouped AS
+SELECT
+  startup_id,
+  'dsu' as name,
+  -1 as policy,
+  (static_pws + l3_pws) / total_dur as estimate_mw
+FROM _wattson_base_components_pws GROUP BY startup_id
+UNION ALL
+SELECT
+  startup_id,
+  'cpu0' as name,
+  map.policy,
+  cpu0_pws / total_dur as estimate_mw
+FROM _wattson_base_components_pws
+CROSS JOIN _dev_cpu_policy_map as map WHERE map.cpu = 0
+GROUP BY startup_id
+UNION ALL
+SELECT
+  startup_id,
+  'cpu1' as name,
+  map.policy,
+  cpu1_pws / total_dur as estimate_mw
+FROM _wattson_base_components_pws
+CROSS JOIN _dev_cpu_policy_map as map WHERE map.cpu = 1
+GROUP BY startup_id
+UNION ALL
+SELECT
+  startup_id,
+  'cpu2' as name,
+  map.policy,
+  cpu2_pws / total_dur as estimate_mw
+FROM _wattson_base_components_pws
+CROSS JOIN _dev_cpu_policy_map as map WHERE map.cpu = 2
+GROUP BY startup_id
+UNION ALL
+SELECT
+  startup_id,
+  'cpu3' as name,
+  map.policy,
+  cpu3_pws / total_dur as estimate_mw
+FROM _wattson_base_components_pws
+CROSS JOIN _dev_cpu_policy_map as map WHERE map.cpu = 3
+GROUP BY startup_id
+UNION ALL
+SELECT
+  startup_id,
+  'cpu4' as name,
+  map.policy,
+  cpu4_pws / total_dur as estimate_mw
+FROM _wattson_base_components_pws
+CROSS JOIN _dev_cpu_policy_map as map WHERE map.cpu = 4
+GROUP BY startup_id
+UNION ALL
+SELECT
+  startup_id,
+  'cpu5' as name,
+  map.policy,
+  cpu5_pws / total_dur as estimate_mw
+FROM _wattson_base_components_pws
+CROSS JOIN _dev_cpu_policy_map as map WHERE map.cpu = 5
+GROUP BY startup_id
+UNION ALL
+SELECT
+  startup_id,
+  'cpu6' as name,
+  map.policy,
+  cpu6_pws / total_dur as estimate_mw
+FROM _wattson_base_components_pws
+CROSS JOIN _dev_cpu_policy_map as map WHERE map.cpu = 6
+GROUP BY startup_id
+UNION ALL
+SELECT
+  startup_id,
+  'cpu7' as name,
+  map.policy,
+  cpu7_pws / total_dur as estimate_mw
+FROM _wattson_base_components_pws
+CROSS JOIN _dev_cpu_policy_map as map WHERE map.cpu = 7
+GROUP BY startup_id;
+
+DROP VIEW IF EXISTS _wattson_cpu_subsystem_grouped;
+CREATE PERFETTO VIEW _wattson_cpu_subsystem_grouped AS
+SELECT
+  startup_id,
+  policy,
+  IIF(policy = -1, 'DSU', CONCAT('policy', policy)) as name,
+  SUM(estimate_mw) as estimate_mw
+FROM _wattson_cpu_subsubsystem_grouped GROUP BY startup_id, policy;
+
+-- Grouped by CPUs, the smallest building block available
+DROP VIEW IF EXISTS cpu_subsubsystem_estimate_per_startup_proto;
+CREATE PERFETTO VIEW cpu_subsubsystem_estimate_per_startup_proto AS
+SELECT
+  startup_id,
+  policy,
+  RepeatedField(
+    AndroidWattsonSubsystemEstimate(
+      'name', name,
+      'estimate_mw', estimate_mw
+    )
+  ) AS proto
+FROM _wattson_cpu_subsubsystem_grouped
+GROUP BY startup_id, policy;
+
+-- Grouped by CPU policy
 DROP VIEW IF EXISTS cpu_subsystem_estimate_per_startup_proto;
 CREATE PERFETTO VIEW cpu_subsystem_estimate_per_startup_proto AS
 SELECT
@@ -71,10 +178,28 @@ SELECT
   RepeatedField(
     AndroidWattsonSubsystemEstimate(
       'name', name,
-      'estimate_mw', estimate_mw
+      'estimate_mw', estimate_mw,
+      'subsystem', cpu_subsubsystem_estimate_per_startup_proto.proto
     )
   ) AS proto
-FROM _wattson_cpu_subsystem_total
+FROM _wattson_cpu_subsystem_grouped
+JOIN cpu_subsubsystem_estimate_per_startup_proto USING (startup_id, policy)
+GROUP BY startup_id;
+
+-- Grouped into single entry for entirety of CPU system
+DROP VIEW IF EXISTS cpu_system_estimate_per_startup_proto;
+CREATE PERFETTO VIEW cpu_system_estimate_per_startup_proto AS
+SELECT
+  startup_id,
+  RepeatedField(
+    AndroidWattsonSubsystemEstimate(
+      'name', name,
+      'estimate_mw', estimate_mw,
+      'subsystem', cpu_subsystem_estimate_per_startup_proto.proto
+    )
+  ) AS proto
+FROM _wattson_cpu_system_total
+JOIN cpu_subsystem_estimate_per_startup_proto USING (startup_id)
 GROUP BY startup_id;
 
 DROP VIEW IF EXISTS wattson_app_startup_output;
@@ -85,19 +210,18 @@ SELECT AndroidWattsonTimePeriodMetric(
       AndroidWattsonEstimateInfo(
         'period_id', startup_id,
         'period_dur', dur,
-        'cpu_subsystem', cpu_subsystem_estimate_per_startup_proto.proto
+        'cpu_subsystem', cpu_system_estimate_per_startup_proto.proto
       )
     )
     FROM _app_startup_window
-    JOIN cpu_subsystem_estimate_per_startup_proto USING (startup_id)
+    JOIN cpu_system_estimate_per_startup_proto USING (startup_id)
   ),
   'avg_cpu_subsystem', (
     SELECT AndroidWattsonAverageSubsystemEstimate(
       'subsystem_name', 'cpu_subsystem',
-      'num_periods', (SELECT COUNT(startup_id) FROM _wattson_cpu_subsystem_total),
-      'avg_period_dur', (SELECT cast_int!(AVG(total_dur)) FROM _wattson_cpu_subsystem_total),
-      'avg_estimate_mw', (SELECT AVG(estimate_mw) FROM _wattson_cpu_subsystem_total)
+      'num_periods', (SELECT COUNT(startup_id) FROM _wattson_cpu_system_total),
+      'avg_period_dur', (SELECT cast_int!(AVG(total_dur)) FROM _wattson_cpu_system_total),
+      'avg_estimate_mw', (SELECT AVG(estimate_mw) FROM _wattson_cpu_system_total)
     )
   )
 );
-
