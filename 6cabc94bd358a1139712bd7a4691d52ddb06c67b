@@ -40,6 +40,30 @@
       ],
       "revId": "6cabc94bd358a1139712bd7a4691d52ddb06c67b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d21405d3_a81e87b3",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-09T12:56:00Z",
+      "side": 1,
+      "message": "No because uint64_t may not always be unsigned long: this will fail on x86 likely for example.",
+      "parentUuid": "9f3b0d63_770ad96e",
+      "range": {
+        "startLine": 179,
+        "startChar": 8,
+        "endLine": 180,
+        "endChar": 27
+      },
+      "revId": "6cabc94bd358a1139712bd7a4691d52ddb06c67b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
