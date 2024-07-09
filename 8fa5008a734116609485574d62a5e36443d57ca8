@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bbe2178_f2618104",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-07-09T02:04:04Z",
+      "side": 1,
+      "message": "nit: `const std::string\u0026` if we don\u0027t modify `dir_path` (same for the following).",
+      "range": {
+        "startLine": 70,
+        "startChar": 51,
+        "endLine": 70,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "19c91069_cb45f7a2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.h",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "  virtual base::ScopedDir OpenDirAndLogOnErrorOnce(const std::string\u0026 dir_path,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8fa5008a734116609485574d62a5e36443d57ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
