@@ -12,11 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {globals} from '../../frontend/globals';
 import {
   SimpleSliceTrack,
   SimpleSliceTrackConfig,
 } from '../../frontend/simple_slice_track';
 import {addDebugSliceTrack, PluginContextTrace} from '../../public';
+import {findCurrentSelection} from '../../frontend/keyboard_event_handler';
 
 // Common TrackType for tracks when using registerStatic or addDebug
 // TODO: b/349502258 - to be removed after single refactoring to single API
@@ -95,5 +97,59 @@ export function addAndPinSliceTrack(
     addDebugTrackOnTraceLoad(ctx, config, trackName, uri ?? '');
   } else if (type == 'debug') {
     addDebugTrackOnCommand(ctx, config, trackName);
+  }
+}
+
+/**
+ * Sets focus on a specific slice within the trace data.
+ *
+ * Takes a row object and adds desired slice to current selection
+ * Retrieves the track key and scrolls to the desired slice
+ *
+ * @param row An object detailing the slice to focus on with following properties:
+ * @param {number} row.slice_id The ID of the slice
+ * @param {number} row.track_id The ID of the track the slice belongs to
+ * @param {number} row.ts The timestamp associated with the slice
+ * @param {number} row.dur The duration of the slice
+ */
+export async function focusOnSlice(row: {
+  slice_id: number;
+  track_id: number;
+  ts: number;
+  dur: number;
+}) {
+  const trackId = Number(row.track_id);
+  // TODO: b/351998803 - update when trackKey available on traceLoad
+  const trackKey = await getTrackKey(trackId);
+  globals.setLegacySelection(
+    {
+      kind: 'SLICE',
+      id: row.slice_id,
+      trackKey: trackKey,
+      table: 'slice',
+    },
+    {
+      clearSearch: true,
+      pendingScrollId: row.slice_id,
+      switchToCurrentSelectionTab: true,
+    },
+  );
+  findCurrentSelection();
+}
+
+/**
+ * Given the trackId of the track, retrieves its trackKey
+ * TODO: b/351998803 - update when trackKey available on traceLoad
+ *
+ * @param {number} trackId track_id of the track
+ * @returns {string} trackKey given to the track with queried trackId
+ */
+export async function getTrackKey(trackId: number): Promise<string> {
+  while (true) {
+    const trackKey = globals.trackManager.trackKeyByTrackId.get(trackId);
+    if (trackKey) {
+      return trackKey;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 100));
   }
 }
