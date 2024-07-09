@@ -30,7 +30,8 @@ export function calcCachedBucketSize(numRows: number): duration | undefined {
     return undefined;
   }
 
-  const traceDuration = globals.stateTraceTimeTP().duration;
+  const trace = globals.traceContext;
+  const traceDuration = trace.end - trace.start;
 
   // For large traces, going through the raw table in the most zoomed-out
   // states can be very expensive as this can involve going through O(millions
