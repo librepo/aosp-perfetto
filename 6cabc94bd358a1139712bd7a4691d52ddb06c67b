@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f3b0d63_770ad96e",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-09T07:29:44Z",
+      "side": 1,
+      "message": "(I don\u0027t know about it). Why do you mix two types of strings? %lu wouldnt work?",
+      "range": {
+        "startLine": 179,
+        "startChar": 8,
+        "endLine": 180,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c660031e_6c0e7d62",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 181,
+                "endChar": 0
+              },
+              "replacement": "        \", found %lu\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6cabc94bd358a1139712bd7a4691d52ddb06c67b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
