@@ -157,6 +157,24 @@
       "parentUuid": "f7b0bb89_6d0dd404",
       "revId": "8c779b920aecb293126bafdd5f558192360ddc81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f782b5b_00f3ae6d",
+        "filename": "ui/src/core_plugins/chrome_scroll_jank/scroll_delta_graph.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-07-09T15:05:54Z",
+      "side": 1,
+      "message": "b/352038635 as the bug for this, I will try to update/submit this as my last bit of work once crrev.com/c/5677288 fully submits.",
+      "parentUuid": "14c8c290_ec40b511",
+      "revId": "8c779b920aecb293126bafdd5f558192360ddc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
