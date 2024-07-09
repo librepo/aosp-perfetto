@@ -16,6 +16,41 @@
       "message": "Thanks!",
       "revId": "f3624e09125ca3811597b279dd38ffb8415b8880",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09bc847a_ee48d6b8",
+        "filename": "ui/src/widgets/flamegraph.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1272573
+      },
+      "writtenOn": "2024-07-09T23:37:32Z",
+      "side": 1,
+      "message": "should this be `unit \u003d\u003d\u003d \u0027B\u0027` ?",
+      "fixSuggestions": [
+        {
+          "fixId": "c7edf96e_b36830e6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/widgets/flamegraph.ts",
+              "range": {
+                "startLine": 744,
+                "startChar": 0,
+                "endLine": 745,
+                "endChar": 0
+              },
+              "replacement": "    [unit \u003d\u003d\u003d \u0027B\u0027 ? \u0027Gi\u0027 : \u0027G\u0027, Math.pow(step, 3)],\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f3624e09125ca3811597b279dd38ffb8415b8880",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
