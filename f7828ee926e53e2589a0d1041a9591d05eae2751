@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d39b357_e495acc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-07-09T02:50:15Z",
+      "side": 1,
+      "message": "Right, it would affect the diff tests. Added the value of severity for reasons and corresponding changes for the diff tests.",
+      "parentUuid": "1a76d416_f98f54df",
+      "revId": "f7828ee926e53e2589a0d1041a9591d05eae2751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "042fcb3a_b21f2292",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-06-27T21:13:44Z",
       "side": 1,
       "message": "Why is the default here 10 instead of 0 (unspecified seems like a reasonable default)",
+      "range": {
+        "startLine": 281,
+        "startChar": 38,
+        "endLine": 281,
+        "endChar": 40
+      },
+      "revId": "f7828ee926e53e2589a0d1041a9591d05eae2751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05370d0e_5201fc9a",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-07-09T02:50:15Z",
+      "side": 1,
+      "message": "Hi Carmen, 10 is the index of \"severity\" in SlowStartReason proto, it is not a default value.",
+      "parentUuid": "042fcb3a_b21f2292",
       "range": {
         "startLine": 281,
         "startChar": 38,
