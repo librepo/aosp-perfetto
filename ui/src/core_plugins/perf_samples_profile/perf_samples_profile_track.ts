@@ -20,10 +20,10 @@ import {TrackData} from '../../common/track_data';
 import {TimelineFetcher} from '../../common/track_helper';
 import {FLAMEGRAPH_HOVERED_COLOR} from '../../frontend/legacy_flamegraph';
 import {globals} from '../../frontend/globals';
-import {Size} from '../../base/geom';
 import {TimeScale} from '../../frontend/time_scale';
 import {Engine, Track} from '../../public';
 import {LONG} from '../../trace_processor/query_result';
+import {TrackMouseEvent, TrackRenderContext} from '../../public/tracks';
 
 export interface Data extends TrackData {
   tsStarts: BigInt64Array;
@@ -48,8 +48,11 @@ export class PerfSamplesProfileTrack implements Track {
     this.engine = engine;
   }
 
-  async onUpdate(): Promise<void> {
-    await this.fetcher.requestDataForCurrentTime();
+  async onUpdate({
+    visibleWindow,
+    resolution,
+  }: TrackRenderContext): Promise<void> {
+    await this.fetcher.requestData(visibleWindow.toTimeSpan(), resolution);
   }
 
   async onDestroy(): Promise<void> {
@@ -96,8 +99,7 @@ export class PerfSamplesProfileTrack implements Track {
     return MARGIN_TOP + RECT_HEIGHT - 1;
   }
 
-  render(ctx: CanvasRenderingContext2D, _size: Size): void {
-    const {visibleTimeScale} = globals.timeline;
+  render({ctx, timescale}: TrackRenderContext): void {
     const data = this.fetcher.data;
 
     if (data === undefined) return;
@@ -114,7 +116,7 @@ export class PerfSamplesProfileTrack implements Track {
       const strokeWidth = isSelected ? 3 : 0;
       this.drawMarker(
         ctx,
-        visibleTimeScale.timeToPx(centerX),
+        timescale.timeToPx(centerX),
         this.centerY,
         isHovered,
         strokeWidth,
@@ -145,20 +147,12 @@ export class PerfSamplesProfileTrack implements Track {
     }
   }
 
-  onMouseMove({x, y}: {x: number; y: number}) {
+  onMouseMove({x, y, timescale}: TrackMouseEvent) {
     const data = this.fetcher.data;
     if (data === undefined) return;
-    const {visibleTimeScale} = globals.timeline;
-    const time = visibleTimeScale.pxToHpTime(x);
+    const time = timescale.pxToHpTime(x);
     const [left, right] = searchSegment(data.tsStarts, time.toTime());
-    const index = this.findTimestampIndex(
-      left,
-      visibleTimeScale,
-      data,
-      x,
-      y,
-      right,
-    );
+    const index = this.findTimestampIndex(left, timescale, data, x, y, right);
     this.hoveredTs =
       index === -1 ? undefined : Time.fromRaw(data.tsStarts[index]);
   }
@@ -167,22 +161,14 @@ export class PerfSamplesProfileTrack implements Track {
     this.hoveredTs = undefined;
   }
 
-  onMouseClick({x, y}: {x: number; y: number}) {
+  onMouseClick({x, y, timescale}: TrackMouseEvent) {
     const data = this.fetcher.data;
     if (data === undefined) return false;
-    const {visibleTimeScale} = globals.timeline;
 
-    const time = visibleTimeScale.pxToHpTime(x);
+    const time = timescale.pxToHpTime(x);
     const [left, right] = searchSegment(data.tsStarts, time.toTime());
 
-    const index = this.findTimestampIndex(
-      left,
-      visibleTimeScale,
-      data,
-      x,
-      y,
-      right,
-    );
+    const index = this.findTimestampIndex(left, timescale, data, x, y, right);
 
     if (index !== -1) {
       const ts = Time.fromRaw(data.tsStarts[index]);
