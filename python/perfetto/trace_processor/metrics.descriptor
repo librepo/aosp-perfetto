@@ -1407,7 +1407,7 @@ destBucket
 avg_duration (RavgDuration!
 max_duration (RmaxDuration!
 sum_duration (RsumDuration
-ï
+À
 9protos/perfetto/metrics/android/wattson_app_startup.protoperfetto.protos"Õ
 AndroidWattsonTimePeriodMetricN
 periods_info (2+.perfetto.protos.AndroidWattsonEstimateInfoRperiodsInfoc
@@ -1416,11 +1416,12 @@ destBucket
 	period_id (RperiodId
 
 period_dur (R	periodDurU
-cpu_subsystem (20.perfetto.protos.AndroidWattsonSubsystemEstimateRcpuSubsystem"V
+cpu_subsystem (20.perfetto.protos.AndroidWattsonSubsystemEstimateRcpuSubsystem"¦
 AndroidWattsonSubsystemEstimate
 name (	Rname
 estimate_mw (R
-estimateMw"¾
+estimateMwN
+	subsystem (20.perfetto.protos.AndroidWattsonSubsystemEstimateR	subsystem"¾
 &AndroidWattsonAverageSubsystemEstimate%
 subsystem_name (	RsubsystemName
 num_periods (R
