@@ -376,40 +376,56 @@ class AndroidMetrics(TestSuite):
               name: "cpu_subsystem"
               estimate_mw: 4568.159180
               subsystem {
-                name: "dsu"
+                name: "DSU"
                 estimate_mw: 1142.600708
+                subsystem {
+                  name: "dsu"
+                  estimate_mw: 1142.600708
+                }
               }
               subsystem {
-                name: "cpu0"
-                estimate_mw: 149.026062
+                name: "policy0"
+                estimate_mw: 578.353088
+                subsystem {
+                  name: "cpu0"
+                  estimate_mw: 149.026062
+                }
+                subsystem {
+                  name: "cpu1"
+                  estimate_mw: 130.140015
+                }
+                subsystem {
+                  name: "cpu2"
+                  estimate_mw: 127.601807
+                }
+                subsystem {
+                  name: "cpu3"
+                  estimate_mw: 171.585205
+                }
               }
               subsystem {
-                name: "cpu1"
-                estimate_mw: 130.140015
+                name: "policy4"
+                estimate_mw: 684.187256
+                subsystem {
+                  name: "cpu4"
+                  estimate_mw: 344.394531
+                }
+                subsystem {
+                  name: "cpu5"
+                  estimate_mw: 339.792725
+                }
               }
               subsystem {
-                name: "cpu2"
-                estimate_mw: 127.601807
-              }
-              subsystem {
-                name: "cpu3"
-                estimate_mw: 171.585205
-              }
-              subsystem {
-                name: "cpu4"
-                estimate_mw: 344.394531
-              }
-              subsystem {
-                name: "cpu5"
-                estimate_mw: 339.792725
-              }
-              subsystem {
-                name: "cpu6"
-                estimate_mw: 1080.465820
-              }
-              subsystem {
-                name: "cpu7"
-                estimate_mw: 1082.552246
+                name: "policy6"
+                estimate_mw: 2163.018066
+                subsystem {
+                  name: "cpu6"
+                  estimate_mw: 1080.465820
+                }
+                subsystem {
+                  name: "cpu7"
+                  estimate_mw: 1082.552246
+                }
               }
             }
           }
