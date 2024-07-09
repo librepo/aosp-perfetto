@@ -173,13 +173,11 @@ class Table {
   // Returns an error if index already exists and `!replace`.
   base::Status SetIndex(const std::string& name,
                         std::vector<uint32_t> col_idxs,
-                        std::vector<uint32_t> index,
                         bool replace = false) {
     for (auto& idx : indexes_) {
       if (idx.name == name) {
         if (replace) {
-          idx.columns = std::move(col_idxs);
-          idx.index = std::move(index);
+          idx = NewIndex(name, col_idxs);
           return base::OkStatus();
         }
         return base::ErrStatus(
@@ -187,11 +185,7 @@ class Table {
       }
     }
 
-    ColumnIndex idx;
-    idx.name = name;
-    idx.columns = std::move(col_idxs);
-    idx.index = std::move(index);
-    indexes_.push_back(std::move(idx));
+    indexes_.push_back(NewIndex(name, col_idxs));
     return base::OkStatus();
   }
 
@@ -282,6 +276,41 @@ class Table {
     std::vector<uint32_t> index;
   };
 
+  struct FlatColumn {
+    const column::DataLayerChain::Indices indices;
+    const std::unique_ptr<column::DataLayer> storage;
+  };
+
+  ColumnIndex NewIndex(std::string name, std::vector<uint32_t> columns) {
+    ColumnIndex new_idx;
+    new_idx.name = name;
+
+    // Sort columns.
+    Query q;
+    for (uint32_t col_idx : columns) {
+      Order o;
+      o.col_idx = col_idx;
+      q.orders.push_back(o);
+    }
+    RowMap sorted_rm = QueryToRowMap(q);
+    new_idx.index = std::move(sorted_rm).TakeAsIndexVector();
+
+    // Flatten columns.
+    for (uint32_t col_idx : columns) {
+      std::vector<uint32_t> indices_vec(row_count_);
+      std::iota(indices_vec.begin(), indices_vec.end(), 0);
+      auto indices = column::DataLayerChain::Indices::Create(
+          std::move(indices_vec),
+          column::DataLayerChain::Indices::State::kMonotonic);
+      std::unique_ptr<column::DataLayer> storage_ptr =
+          ChainForColumn(col_idx).GetColumn(indices);
+      flattened_columns[col_idx] =
+          FlatColumn{std::move(indices), std::move(storage_ptr)};
+    }
+
+    return new_idx;
+  }
+
   void CreateChains() const;
 
   Table CopyExceptOverlays() const;
@@ -299,6 +328,7 @@ class Table {
   std::vector<RefPtr<column::DataLayer>> overlay_layers_;
   mutable std::vector<std::unique_ptr<column::DataLayerChain>> chains_;
 
+  base::FlatHashMap<uint32_t, FlatColumn> flattened_columns;
   std::vector<ColumnIndex> indexes_;
 };
 
