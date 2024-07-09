@@ -14,27 +14,23 @@
 
 import {time} from '../base/time';
 import {Actions} from '../common/actions';
-import {
-  HighPrecisionTime,
-  HighPrecisionTimeSpan,
-} from '../common/high_precision_time';
+import {HighPrecisionTime} from '../common/high_precision_time';
+import {HighPrecisionTimeSpan} from '../common/high_precision_time_span';
 import {getContainingGroupKey} from '../common/state';
 import {raf} from '../core/raf_scheduler';
-
 import {globals} from './globals';
 
 // Given a timestamp, if |ts| is not currently in view move the view to
 // center |ts|, keeping the same zoom level.
-export function horizontalScrollToTs(ts: time) {
-  const time = HighPrecisionTime.fromTime(ts);
+export function horizontalScrollToTs(t: time) {
   const visibleWindow = globals.timeline.visibleWindowTime;
-  if (!visibleWindow.contains(time)) {
+  if (!visibleWindow.contains(t)) {
     // TODO(hjd): This is an ugly jump, we should do a smooth pan instead.
-    const halfDuration = visibleWindow.duration.divide(2);
-    const newStart = time.sub(halfDuration);
+    const halfDuration = visibleWindow.duration / 2;
+    const newStart = new HighPrecisionTime(t).subNumber(halfDuration);
     const newWindow = new HighPrecisionTimeSpan(
       newStart,
-      newStart.add(visibleWindow.duration),
+      visibleWindow.duration,
     );
     globals.timeline.updateVisibleTimeHP(newWindow);
   }
@@ -58,7 +54,6 @@ export function focusHorizontalRange(
   viewPercentage?: number,
 ) {
   const visible = globals.timeline.visibleWindowTime;
-  const trace = globals.stateTraceTime();
   const select = HighPrecisionTimeSpan.fromTime(start, end);
 
   if (viewPercentage !== undefined) {
@@ -71,39 +66,32 @@ export function focusHorizontalRange(
       viewPercentage = 0.5;
     }
     const paddingPercentage = 1.0 - viewPercentage;
-    const paddingTime = select.duration.multiply(paddingPercentage);
-    const halfPaddingTime = paddingTime.divide(2);
+    const halfPaddingTime = (select.duration * paddingPercentage) / 2;
     globals.timeline.updateVisibleTimeHP(select.pad(halfPaddingTime));
     return;
   }
   // If the range is too large to fit on the current zoom level, resize.
-  if (select.duration.gt(visible.duration.multiply(0.5))) {
-    const paddedRange = select.pad(select.duration.multiply(2));
+  if (select.duration > visible.duration / 2) {
+    const paddedRange = select.pad(select.duration * 2);
     globals.timeline.updateVisibleTimeHP(paddedRange);
     return;
   }
   // Calculate the new visible window preserving the zoom level.
-  let newStart = select.midpoint.sub(visible.duration.divide(2));
-  let newEnd = select.midpoint.add(visible.duration.divide(2));
+  const newStart = select.midpoint.subNumber(visible.duration / 2);
+  const newEnd = select.midpoint.addNumber(visible.duration / 2);
 
   // Adjust the new visible window if it intersects with the trace boundaries.
   // It's needed to make the "update the zoom level if visible window doesn't
   // change" logic reliable.
-  if (newEnd.gt(trace.end)) {
-    newStart = trace.end.sub(visible.duration);
-    newEnd = trace.end;
-  }
-  if (newStart.lt(trace.start)) {
-    newStart = trace.start;
-    newEnd = trace.start.add(visible.duration);
-  }
-
-  const view = new HighPrecisionTimeSpan(newStart, newEnd);
+  const view = new HighPrecisionTimeSpan(
+    newStart,
+    newEnd.sub(newStart).toNumber(),
+  ).intersect(globals.traceContext.start, globals.traceContext.end);
 
   // If preserving the zoom doesn't change the visible window, update the zoom
   // level.
-  if (view.start.eq(visible.start) && view.end.eq(visible.end)) {
-    const padded = select.pad(select.duration.multiply(2));
+  if (view.start.equals(visible.start) && view.end.equals(visible.end)) {
+    const padded = select.pad(select.duration * 2);
     globals.timeline.updateVisibleTimeHP(padded);
   } else {
     globals.timeline.updateVisibleTimeHP(view);
