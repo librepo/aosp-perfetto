@@ -88,6 +88,30 @@
       },
       "revId": "5c89deaa8fa22cc99fe33f855dadc5ea9edbd1f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa01367_1591b4ed",
+        "filename": "test/trace_processor/diff_tests/metrics/android/tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-10T18:11:20Z",
+      "side": 1,
+      "message": "Got it, understand what you are saying now and makes sense.\n\nUpdated.",
+      "parentUuid": "6c043143_ba3bbb2b",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 17
+      },
+      "revId": "5c89deaa8fa22cc99fe33f855dadc5ea9edbd1f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
