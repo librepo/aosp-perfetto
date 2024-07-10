@@ -73,6 +73,42 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "615102ff_7cb8343f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T07:37:59Z",
+      "side": 1,
+      "message": "I mean TBH the whole CL is basically a refactor, there is no functional change here. To avoid exploding patches more, I\u0027d prefer to keep as is.",
+      "parentUuid": "7d0a70ee_92bc269e",
+      "revId": "52297fbda34481f03142ded9f1e686f31dc361f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9d0a215_57fe277d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T07:37:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4d0ff7a7_d0e5871f",
+      "revId": "52297fbda34481f03142ded9f1e686f31dc361f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "17e3a565_bec5339a",
         "filename": "src/trace_processor/util/zip_reader.cc",
         "patchSetId": 1
@@ -84,6 +120,30 @@
       "writtenOn": "2024-07-09T16:06:44Z",
       "side": 1,
       "message": "If we are going to use this class all over the place now (which I think is a great idea) we might want to consider simplifying the API a bit and support direct reads (I mean you also renamed the class to ...Reader so.....)",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 64
+      },
+      "revId": "52297fbda34481f03142ded9f1e686f31dc361f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e0299a_d0af7c8f",
+        "filename": "src/trace_processor/util/zip_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T07:37:59Z",
+      "side": 1,
+      "message": "We could but it\u0027s also functionality we really don\u0027t need right now TBH.",
+      "parentUuid": "17e3a565_bec5339a",
       "range": {
         "startLine": 95,
         "startChar": 0,
@@ -107,6 +167,30 @@
       "writtenOn": "2024-07-09T16:06:44Z",
       "side": 1,
       "message": "Append works but makes this a bit harder to follow as fname.size() will always be 0 here so you are not really appending anything. I would just assign for clarity",
+      "range": {
+        "startLine": 159,
+        "startChar": 21,
+        "endLine": 159,
+        "endChar": 27
+      },
+      "revId": "52297fbda34481f03142ded9f1e686f31dc361f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93594796_5a5f86cf",
+        "filename": "src/trace_processor/util/zip_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T07:37:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16ba5cec_4ef9cb84",
       "range": {
         "startLine": 159,
         "startChar": 21,
@@ -158,6 +242,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ee10e36_67abfaf7",
+        "filename": "src/trace_processor/util/zip_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T07:37:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "139426e4_1b7e4633",
+      "range": {
+        "startLine": 165,
+        "startChar": 13,
+        "endLine": 165,
+        "endChar": 66
+      },
+      "revId": "52297fbda34481f03142ded9f1e686f31dc361f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b1f7264_212c076a",
@@ -171,6 +279,30 @@
       "writtenOn": "2024-07-09T16:06:44Z",
       "side": 1,
       "message": "In my private patch I added a new method Silces() that would return a std::vector\u003cTraceBlobView\u003e with all data for the slice to prevent the memcpy. Maybe a good idea to add it?",
+      "range": {
+        "startLine": 177,
+        "startChar": 8,
+        "endLine": 177,
+        "endChar": 71
+      },
+      "revId": "52297fbda34481f03142ded9f1e686f31dc361f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bca39ee9_2bca09dd",
+        "filename": "src/trace_processor/util/zip_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T07:37:59Z",
+      "side": 1,
+      "message": "Yes I want to potentially look into this but not in this CL. Happy to have this as a followup if you want to send it.",
+      "parentUuid": "0b1f7264_212c076a",
       "range": {
         "startLine": 177,
         "startChar": 8,
