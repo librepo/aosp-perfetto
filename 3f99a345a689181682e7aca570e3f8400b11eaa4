@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edee60b2_0ff5eeba",
+        "filename": "test/trace_processor/diff_tests/parser/simpleperf/tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T17:03:49Z",
+      "side": 1,
+      "message": "Seems leftover?",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6cbda55d_22f6e5b3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/parser/simpleperf/tests.py",
+              "range": {
+                "startLine": 162,
+                "startChar": 0,
+                "endLine": 177,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "3f99a345a689181682e7aca570e3f8400b11eaa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95fe0aa7_a6155282",
+        "filename": "test/trace_processor/diff_tests/parser/simpleperf/tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T17:03:49Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 198,
+        "startChar": 36,
+        "endLine": 198,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "85088b5b_d273c10a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/parser/simpleperf/tests.py",
+              "range": {
+                "startLine": 168,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": "        SELECT value AS sample_count\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3f99a345a689181682e7aca570e3f8400b11eaa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
