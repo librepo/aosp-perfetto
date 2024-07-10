@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5883815d_c7d7cab7",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-07-10T14:16:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38d8a729_65c3dacc",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 20
+      },
+      "revId": "36e9603fa71a60d730c9a99afd54e7d97e3398fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c7926d5_82c62a9b",
@@ -106,6 +130,48 @@
           ]
         }
       ],
+      "revId": "36e9603fa71a60d730c9a99afd54e7d97e3398fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce800ca9_4f629a43",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-07-10T14:16:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d8009903_e98ebf91",
+      "revId": "36e9603fa71a60d730c9a99afd54e7d97e3398fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11169311_a1d24ec3",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-07-10T14:16:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c7926d5_82c62a9b",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 42
+      },
       "revId": "36e9603fa71a60d730c9a99afd54e7d97e3398fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -207,6 +273,30 @@
           ]
         }
       ],
+      "revId": "36e9603fa71a60d730c9a99afd54e7d97e3398fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d93a5cc9_4b58aa5a",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-07-10T14:16:35Z",
+      "side": 1,
+      "message": "I believe it is usually an arbitrary count: https://en.wikipedia.org/wiki/Semaphore_(programming)#:~:text\u003dSemaphores%20that%20allow%20an%20arbitrary%20resource%20count%20are%20called%20counting%20semaphores",
+      "parentUuid": "3a0c85a9_b893118d",
+      "range": {
+        "startLine": 30,
+        "startChar": 38,
+        "endLine": 30,
+        "endChar": 43
+      },
       "revId": "36e9603fa71a60d730c9a99afd54e7d97e3398fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
