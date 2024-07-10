@@ -50,6 +50,30 @@
       ],
       "revId": "6b5e77c624c84aadce185cb6000ea100b8707b9d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d0c5110_39da44d0",
+        "filename": "test/trace_processor/diff_tests/parser/simpleperf/tests.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-10T12:55:59Z",
+      "side": 1,
+      "message": "Well the samples in this trace do not have a CPU field, so we can not process them (as in store them in the perf_samples table) so there is not much else we can really check here. Basically this test makes sure that we can load synthetic events and deal with no cpus.\n\nI could split it into two, but I am not sure what I would want to check in the synthetic event one. We do not currently parse COMM events (and that was the synthetic one). I could add that processing to this patch and check that the process name is populated in the process table.",
+      "parentUuid": "50a66262_dae5e2f5",
+      "range": {
+        "startLine": 168,
+        "startChar": 36,
+        "endLine": 170,
+        "endChar": 43
+      },
+      "revId": "6b5e77c624c84aadce185cb6000ea100b8707b9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
