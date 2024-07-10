@@ -16,6 +16,64 @@
       "message": "PTAL, thanks!",
       "revId": "65a6d812c1fb615d7f73c01440cf3916bee76594",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffe420c9_99cb50a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T12:18:03Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "65a6d812c1fb615d7f73c01440cf3916bee76594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf044586_a7e6294f",
+        "filename": "ui/src/controller/search_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T12:18:03Z",
+      "side": 1,
+      "message": "nit: Can this just be:\n```\nthis.previousSpan.containsSpan(newSpan.start, newSpan.end) ?? false\n```",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "19c4a006_5cd69ee9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/controller/search_controller.ts",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "    if (this.previousSpan?.containsSpan(newSpan.start, newSpan.end) ?? false) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "65a6d812c1fb615d7f73c01440cf3916bee76594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
