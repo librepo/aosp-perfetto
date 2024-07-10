@@ -64,6 +64,30 @@
       },
       "revId": "5c89deaa8fa22cc99fe33f855dadc5ea9edbd1f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c043143_ba3bbb2b",
+        "filename": "test/trace_processor/diff_tests/metrics/android/tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2024-07-10T01:47:15Z",
+      "side": 1,
+      "message": "Right, I understand what you are saying for something like policies. Where you can have a policy9 with just 1 cpu9 inside it.\n\nBut dsu_scu is the smallest element. And there\u0027s no such this as a collection of dsu_scus under one subsystem. So DSU_SCU as a parent of dsu_scu doesn\u0027t make sense to me.\n\nIf there are multiple DSUs, it\u0027ll be coupled with a group of polcies or CPUs. Not just by themselves.",
+      "parentUuid": "1a89d3f9_3d43373a",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 17
+      },
+      "revId": "5c89deaa8fa22cc99fe33f855dadc5ea9edbd1f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
