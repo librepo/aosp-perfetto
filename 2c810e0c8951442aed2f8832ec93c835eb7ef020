@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "602c87b9_4242428e",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T16:57:19Z",
+      "side": 1,
+      "message": "This doesn\u0027t change the cluster id logic. Are we planning on doing that in a followup?",
+      "range": {
+        "startLine": 757,
+        "startChar": 0,
+        "endLine": 757,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0a64c904_5b404dd2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/system_probes_parser.cc",
+              "range": {
+                "startLine": 757,
+                "startChar": 0,
+                "endLine": 758,
+                "endChar": 0
+              },
+              "replacement": "  uint32_t cluster_id \u003d 1;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/system_probes_parser.cc",
+              "range": {
+                "startLine": 767,
+                "startChar": 0,
+                "endLine": 770,
+                "endChar": 0
+              },
+              "replacement": "    // Here we assume that cluster of CPUs are \u0027next\u0027 to each other. If the\n    // frequencies are different, we assume that the next CPU is in a different\n    // cluster.\n    if (freqs !\u003d last_cpu_freqs) {\n      if (!last_cpu_freqs.empty()) {\n        cluster_id++;\n      }\n      last_cpu_freqs \u003d freqs;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/system_probes_parser.cc",
+              "range": {
+                "startLine": 771,
+                "startChar": 0,
+                "endLine": 773,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "2c810e0c8951442aed2f8832ec93c835eb7ef020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
