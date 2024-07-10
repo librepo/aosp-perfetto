@@ -1,0 +1,127 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33ed8e7a_9e4296e0",
+        "filename": "src/trace_processor/util/zip_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-10T13:21:32Z",
+      "side": 1,
+      "message": "This method has become really long and really nested. Can we break it up a bit?\n\nRandom idea would be to use a state machine instead to keep track of what we are currently parsing.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "81bcd57b_aab801f8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/util/zip_reader.cc",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "// TODO(lalitm): this method has become really long, break it up into smaller\n// methods.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "114b8368e8853126168d172091d96c1069c783f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2e673fd_c3762076",
+        "filename": "src/trace_processor/util/zip_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-10T13:21:32Z",
+      "side": 1,
+      "message": "Streaming ZIP file only supported for deflate compression?",
+      "range": {
+        "startLine": 164,
+        "startChar": 13,
+        "endLine": 165,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b338f58c_2fedce86",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/util/zip_reader.cc",
+              "range": {
+                "startLine": 164,
+                "startChar": 0,
+                "endLine": 166,
+                "endChar": 0
+              },
+              "replacement": "            \"Streaming ZIP file only supported for deflate compression at \"\n            \"offset 0x%zx. type\u003d%x.\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "114b8368e8853126168d172091d96c1069c783f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a61b585_2bcc488a",
+        "filename": "src/trace_processor/util/zip_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-10T13:21:32Z",
+      "side": 1,
+      "message": "No crc32 check?",
+      "range": {
+        "startLine": 247,
+        "startChar": 15,
+        "endLine": 247,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8d87059b_b4f1d534",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/util/zip_reader.cc",
+              "range": {
+                "startLine": 247,
+                "startChar": 0,
+                "endLine": 248,
+                "endChar": 0
+              },
+              "replacement": "      auto desc_checksum \u003d ReadAndAdvance\u003cuint32_t\u003e(\u0026desc_it);\n      if (desc_checksum !\u003d cur_.hdr.checksum) {\n        return base::ErrStatus(\n            \"Invalid checksum found at offset 0x%zx. Actual\u003d0x%x, \"\n            \"expected\u003d0x%x\",\n            reader_.file_offset(), desc_checksum, cur_.hdr.checksum);\n      }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "114b8368e8853126168d172091d96c1069c783f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
