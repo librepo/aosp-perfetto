@@ -83,6 +83,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bac330b_0327a0dd",
+        "filename": "src/trace_processor/util/zip_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T21:19:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2e673fd_c3762076",
+      "range": {
+        "startLine": 164,
+        "startChar": 13,
+        "endLine": 165,
+        "endChar": 54
+      },
+      "revId": "114b8368e8853126168d172091d96c1069c783f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a61b585_2bcc488a",
@@ -120,6 +144,30 @@
           ]
         }
       ],
+      "revId": "114b8368e8853126168d172091d96c1069c783f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2274e06b_fbd6d555",
+        "filename": "src/trace_processor/util/zip_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T21:19:12Z",
+      "side": 1,
+      "message": "This is done in ZipFile: we don\u0027t need to do this here.",
+      "parentUuid": "4a61b585_2bcc488a",
+      "range": {
+        "startLine": 247,
+        "startChar": 15,
+        "endLine": 247,
+        "endChar": 23
+      },
       "revId": "114b8368e8853126168d172091d96c1069c783f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
