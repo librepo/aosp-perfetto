@@ -158,3 +158,16 @@ class Simpleperf(TestSuite):
         "cmdline"
         "/ssd/android/aosp_master/out/host/linux-x86/bin/simpleperf record -p 26083,26090,26124,26130 sleep 0.0001"
         '''))
+
+  # Make sure we can parse perf.data files with synthetic events (perf will
+  # write those with an id = 0)
+  def test_perf_with_synthetic_events(self):
+    return DiffTestBlueprint(
+        trace=DataPath('simpleperf/perf_with_synthetic_events.data'),
+        query='''
+        SELECT COUNT(*) AS sample_count FROM perf_sample
+        ''',
+        out=Csv('''
+        "sample_count"
+        9126
+        '''))
