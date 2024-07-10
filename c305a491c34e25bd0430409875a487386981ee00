@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f2d4ce0_cd030474",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/fullTraceJankMetricHandler.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-10T13:47:01Z",
+      "side": 1,
+      "message": "Prettier removed it automatically.",
+      "parentUuid": "bf04ff42_1f1976c6",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 5
+      },
+      "revId": "c305a491c34e25bd0430409875a487386981ee00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03eee024_04e0f58f",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "c305a491c34e25bd0430409875a487386981ee00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4cb143c_097f14f6",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/fullTraceJankMetricHandler.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-10T13:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03eee024_04e0f58f",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 10
+      },
       "revId": "c305a491c34e25bd0430409875a487386981ee00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -124,6 +172,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e12b0fb_91995d51",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/fullTraceJankMetricHandler.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-10T13:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "369bb226_b7bbcc09",
+      "range": {
+        "startLine": 51,
+        "startChar": 20,
+        "endLine": 51,
+        "endChar": 26
+      },
+      "revId": "c305a491c34e25bd0430409875a487386981ee00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78aad036_13a642e1",
@@ -165,6 +237,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc58205_1cc2c836",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/fullTraceJankMetricHandler.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-10T13:47:01Z",
+      "side": 1,
+      "message": "Sure! I\u0027ll look into it.",
+      "parentUuid": "78aad036_13a642e1",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 79
+      },
+      "revId": "c305a491c34e25bd0430409875a487386981ee00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f546b618_37af1d39",
@@ -178,6 +274,30 @@
       "writtenOn": "2024-07-10T06:18:34Z",
       "side": 1,
       "message": "\u003cdiscussed offline\u003e To debug the query for the trace - https://android-build.corp.google.com/artifact/I98400010294022132/view/12060103%2Fstub%2Finv_4663583232821980016%2Fsandbox-perfetto_android.platform.test.scenario.sysui.splitscreen.UnlockKeyguardToSplitScreenGesturalNavPortraitMicrobenchmark_unlockKeyguardToSplitScreen%2421-1_1106375838619896242.perfetto-trace_14515460279864964085.perfetto-trace",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 45
+      },
+      "revId": "c305a491c34e25bd0430409875a487386981ee00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a3e2e7_12dc159b",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/fullTraceJankMetricHandler.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-10T13:47:01Z",
+      "side": 1,
+      "message": "Will take up improving the query in a seperate CL.",
+      "parentUuid": "f546b618_37af1d39",
       "range": {
         "startLine": 92,
         "startChar": 4,
@@ -225,6 +345,30 @@
           ]
         }
       ],
+      "revId": "c305a491c34e25bd0430409875a487386981ee00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "900eca47_1c1f8e63",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-10T13:47:01Z",
+      "side": 1,
+      "message": "Reduced it to keep comment below 80 characters",
+      "parentUuid": "a9a44aa7_ddb03baf",
+      "range": {
+        "startLine": 59,
+        "startChar": 38,
+        "endLine": 59,
+        "endChar": 69
+      },
       "revId": "c305a491c34e25bd0430409875a487386981ee00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
