@@ -138,6 +138,18 @@ TEST_F(SystemInfoDataSourceTest, CpuInfoAndroid) {
   auto data_source = GetSystemInfoDataSource();
   EXPECT_CALL(*data_source, ReadFile("/proc/cpuinfo"))
       .WillOnce(Return(kMockCpuInfoAndroid));
+
+  const std::vector<std::string> kMockCpuCapacityInfoAndroid{
+      "200\n", "200\n",  "200\n",  "600\n", "600\n",
+      "600\n", "1024\n", "1024\n", "1024\n"};
+
+  for (int cpu_index = 0; cpu_index < 8; cpu_index++) {
+    EXPECT_CALL(*data_source,
+                ReadFile("/sys/devices/system/cpu/cpu" +
+                         std::to_string(cpu_index) + "/cpu_capacity"))
+        .WillOnce(Return(kMockCpuCapacityInfoAndroid[0]));
+  }
+
   data_source->Start();
 
   protos::gen::TracePacket packet = writer_raw_->GetOnlyTracePacket();
@@ -154,6 +166,8 @@ TEST_F(SystemInfoDataSourceTest, CpuInfoAndroid) {
   ASSERT_THAT(cpu.frequencies(),
               ElementsAre(300000, 652800, 825600, 979200, 1132800, 1363200,
                           1536000, 1747200, 1843200, 1996800, 2803200));
+  uint32_t expected_capacity = 200;
+  ASSERT_EQ(cpu.capacity(), expected_capacity);
 }
 
 }  // namespace
