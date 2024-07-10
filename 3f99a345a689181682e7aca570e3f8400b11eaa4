@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdd7f498_ae2e0091",
+        "filename": "test/trace_processor/diff_tests/parser/simpleperf/tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-10T20:02:53Z",
+      "side": 1,
+      "message": "Where did this come form?",
+      "parentUuid": "edee60b2_0ff5eeba",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 0
+      },
+      "revId": "3f99a345a689181682e7aca570e3f8400b11eaa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95fe0aa7_a6155282",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "3f99a345a689181682e7aca570e3f8400b11eaa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9025f84_37821b29",
+        "filename": "test/trace_processor/diff_tests/parser/simpleperf/tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-10T20:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95fe0aa7_a6155282",
+      "range": {
+        "startLine": 198,
+        "startChar": 36,
+        "endLine": 198,
+        "endChar": 37
+      },
       "revId": "3f99a345a689181682e7aca570e3f8400b11eaa4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
