@@ -112,6 +112,30 @@
       },
       "revId": "5c89deaa8fa22cc99fe33f855dadc5ea9edbd1f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cdb524c_66d2472b",
+        "filename": "test/trace_processor/diff_tests/metrics/android/tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-10T22:13:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fa01367_1591b4ed",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 17
+      },
+      "revId": "5c89deaa8fa22cc99fe33f855dadc5ea9edbd1f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
