@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42744e64_f930d2b9",
+        "filename": "ui/src/controller/search_controller.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T12:25:27Z",
+      "side": 1,
+      "message": "I\u0027m quite uneasy about this but if you tell me there\u0027s no better way then so be it.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e8d24a60_ca611fee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/controller/search_controller.ts",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/controller/search_controller.ts",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "      globals.timeline.width,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a6accd25237b98512c277853c456262390cae7c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
