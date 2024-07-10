@@ -15,6 +15,8 @@
  */
 
 #include "src/trace_processor/util/gzip_utils.h"
+#include <cstddef>
+#include <memory>
 
 // For bazel build.
 #include "perfetto/base/build_config.h"
@@ -40,7 +42,8 @@ bool IsGzipSupported() {
 
 #if PERFETTO_BUILDFLAG(PERFETTO_ZLIB)  // Real Implementation
 
-GzipDecompressor::GzipDecompressor(InputMode mode) : z_stream_(new z_stream()) {
+GzipDecompressor::GzipDecompressor(InputMode mode)
+    : z_stream_(std::make_unique<z_stream>()) {
   z_stream_->zalloc = nullptr;
   z_stream_->zfree = nullptr;
   z_stream_->opaque = nullptr;
@@ -91,6 +94,10 @@ GzipDecompressor::Result GzipDecompressor::ExtractOutput(uint8_t* out,
   }
 }
 
+size_t GzipDecompressor::AvailIn() const {
+  return z_stream_->avail_in;
+}
+
 #else  // Dummy Implementation
 
 GzipDecompressor::GzipDecompressor(InputMode) {}
@@ -99,6 +106,9 @@ void GzipDecompressor::Reset() {}
 void GzipDecompressor::Feed(const uint8_t*, size_t) {}
 GzipDecompressor::Result GzipDecompressor::ExtractOutput(uint8_t*, size_t) {
   return Result{ResultCode::kError, 0};
+}
+size_t GzipDecompressor::AvailIn() const {
+  return 0;
 }
 
 #endif  // PERFETTO_BUILDFLAG(PERFETTO_ZLIB)
