@@ -30,7 +30,11 @@ CREATE PERFETTO VIEW cpu (
   -- A string describing this core.
   processor STRING,
   -- Machine identifier, non-null for CPUs on a remote machine.
-  machine_id UINT
+  machine_id UINT,
+  -- Capacity of a CPU of a device, a metric which indicates the
+  -- relative performance of a CPU on a device
+  -- https://www.kernel.org/doc/Documentation/devicetree/bindings/arm/cpu-capacity.txt
+  capacity UINT
 ) AS
 SELECT
   id,
@@ -39,7 +43,8 @@ SELECT
   type AS type,
   cluster_id,
   processor,
-  machine_id
+  machine_id,
+  capacity
 FROM
   __intrinsic_cpu
 WHERE
