@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a66262_dae5e2f5",
+        "filename": "test/trace_processor/diff_tests/parser/simpleperf/tests.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T12:27:38Z",
+      "side": 1,
+      "message": "Is this what we really wanted for this test?",
+      "range": {
+        "startLine": 168,
+        "startChar": 36,
+        "endLine": 170,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8303d12c_f70ebffc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/parser/simpleperf/tests.py",
+              "range": {
+                "startLine": 168,
+                "startChar": 0,
+                "endLine": 171,
+                "endChar": 0
+              },
+              "replacement": "        SELECT\n          name,\n          unit,\n          description,\n          cpu,\n          is_timebase\n        FROM perf_counter_track\n        ORDER BY perf_session_id, name, cpu;\n"
+            },
+            {
+              "path": "test/trace_processor/diff_tests/parser/simpleperf/tests.py",
+              "range": {
+                "startLine": 173,
+                "startChar": 0,
+                "endLine": 175,
+                "endChar": 0
+              },
+              "replacement": "        \"name\",\"unit\",\"description\",\"cpu\",\"is_timebase\"\n        \"\",\"\",\"\",2,1\n        \"\",\"\",\"\",6,1\n        \"\",\"\",\"\",7,1\n        \"\",\"\",\"\",16,1\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6b5e77c624c84aadce185cb6000ea100b8707b9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
