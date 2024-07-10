@@ -74,6 +74,30 @@
       ],
       "revId": "65a6d812c1fb615d7f73c01440cf3916bee76594",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d2a2e13_47851e91",
+        "filename": "ui/src/controller/search_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-10T14:06:10Z",
+      "side": 1,
+      "message": "Good point.\n\nEven better, it can just be `this.previousSpan?.containsSpan(newSpan.start, newSpan.end)`",
+      "parentUuid": "bf044586_a7e6294f",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 67
+      },
+      "revId": "65a6d812c1fb615d7f73c01440cf3916bee76594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
