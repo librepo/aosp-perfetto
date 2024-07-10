@@ -1,0 +1,214 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38d8a729_65c3dacc",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-10T13:34:47Z",
+      "side": 1,
+      "message": "We generally use `namespace perfetto::bigtrace{` convention.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 20
+      },
+      "revId": "36e9603fa71a60d730c9a99afd54e7d97e3398fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c7926d5_82c62a9b",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-10T13:34:47Z",
+      "side": 1,
+      "message": "Please add a new line below",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8017bdd9_57f72377",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "36e9603fa71a60d730c9a99afd54e7d97e3398fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8009903_e98ebf91",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-10T13:34:47Z",
+      "side": 1,
+      "message": "Semaphore size?",
+      "fixSuggestions": [
+        {
+          "fixId": "667796d3_914956e4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "const static uint32_t SEMAPHORE_SIZE \u003d 5;\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "  CountingSemaphore semaphore(SEMAPHORE_SIZE);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "36e9603fa71a60d730c9a99afd54e7d97e3398fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a0c85a9_b893118d",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-10T13:34:47Z",
+      "side": 1,
+      "message": "I\u0027ve never written a semaphore, so I might be very mistaken. But isn\u0027t it more like max size of concurrent processes? So size (or max_size), not count?",
+      "range": {
+        "startLine": 30,
+        "startChar": 38,
+        "endLine": 30,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a7df8a8c_a5b5f522",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "const static uint32_t SEMAPHORE_MAX_SIZE \u003d 5;\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "  explicit CountingSemaphore(uint32_t max_size) : max_size_(max_size) {}\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "    while (max_size_) {\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "    --max_size_;\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "    ++max_size_;\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "  uint32_t max_size_;\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "  CountingSemaphore semaphore(SEMAPHORE_MAX_SIZE);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "36e9603fa71a60d730c9a99afd54e7d97e3398fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
