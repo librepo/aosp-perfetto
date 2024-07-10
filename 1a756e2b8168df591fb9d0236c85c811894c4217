@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "533cb7dc_cf94dc0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T07:54:34Z",
+      "side": 1,
+      "message": "Holding off until we implement arrangement replacement as discussed.",
+      "revId": "1a756e2b8168df591fb9d0236c85c811894c4217",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
