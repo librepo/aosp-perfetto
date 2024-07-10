@@ -40,6 +40,30 @@
       ],
       "revId": "5c89deaa8fa22cc99fe33f855dadc5ea9edbd1f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a89d3f9_3d43373a",
+        "filename": "test/trace_processor/diff_tests/metrics/android/tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-10T01:19:22Z",
+      "side": 1,
+      "message": "It\u0027s because the code generically groups the superset from the smallest individual elements (e.g. dsu, cpu0, cpu1, cpu2, etc.) without regard for number of elements that make up the superset.\n\nSimilarly if the policy0 superset had 1 CPU or 10 CPUs it wouldn\u0027t matter and would still list out the component(s) of the superset.",
+      "parentUuid": "41d526e4_7d10f2e2",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 17
+      },
+      "revId": "5c89deaa8fa22cc99fe33f855dadc5ea9edbd1f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
