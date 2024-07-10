@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c469870_8060f9fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T07:16:43Z",
+      "side": 1,
+      "message": "No bug, something I just noticed.",
+      "parentUuid": "b02be568_82ce9c1e",
+      "revId": "db885c06d12458d7cd5edd65be07776a2549ff05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf20b258_08392df7",
