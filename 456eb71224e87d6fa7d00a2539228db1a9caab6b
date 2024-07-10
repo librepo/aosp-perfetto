@@ -16,6 +16,166 @@
       "message": "PTAL, thanks!",
       "revId": "456eb71224e87d6fa7d00a2539228db1a9caab6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8cc1f61_8f3f1f2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T12:15:20Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "456eb71224e87d6fa7d00a2539228db1a9caab6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca66c6f6_7b781196",
+        "filename": "ui/src/common/cache_utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T12:15:20Z",
+      "side": 1,
+      "message": "nit: name",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ea843873_f0cc8dc9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/common/cache_utils.ts",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "  const traceContext \u003d globals.traceContext;\n  const traceDuration \u003d traceContext.end - traceContext.start;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "456eb71224e87d6fa7d00a2539228db1a9caab6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "206e67be_6a81411b",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T12:15:20Z",
+      "side": 1,
+      "message": "nit: name",
+      "range": {
+        "startLine": 1102,
+        "startChar": 10,
+        "endLine": 1102,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bc2bead9_a65130e8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/controller/trace_controller.ts",
+              "range": {
+                "startLine": 1102,
+                "startChar": 0,
+                "endLine": 1103,
+                "endChar": 0
+              },
+              "replacement": "    const traceName \u003d globals.traceContext;\n"
+            },
+            {
+              "path": "ui/src/controller/trace_controller.ts",
+              "range": {
+                "startLine": 1107,
+                "startChar": 0,
+                "endLine": 1109,
+                "endChar": 0
+              },
+              "replacement": "        traceName.start \u003c\u003d visualStart \u0026\u0026\n        visualEnd \u003c\u003d traceName.end\n"
+            }
+          ]
+        }
+      ],
+      "revId": "456eb71224e87d6fa7d00a2539228db1a9caab6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6f89731_490e8955",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T12:15:20Z",
+      "side": 1,
+      "message": "nit: name",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9fecffac_03eda50d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/overview_timeline_panel.ts",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "    const traceContext \u003d globals.traceContext;\n"
+            },
+            {
+              "path": "ui/src/frontend/overview_timeline_panel.ts",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "        traceContext.start,\n        traceContext.end,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "456eb71224e87d6fa7d00a2539228db1a9caab6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
