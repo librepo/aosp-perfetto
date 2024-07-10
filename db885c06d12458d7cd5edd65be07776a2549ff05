@@ -16,6 +16,47 @@
       "message": "Lalit, do you have a bug for this issue? If so feel free to add to the description.",
       "revId": "db885c06d12458d7cd5edd65be07776a2549ff05",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf20b258_08392df7",
+        "filename": "test/trace_processor/diff_tests/parser/simpleperf/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T07:16:26Z",
+      "side": 1,
+      "message": "This doesn\u0027t look uploaded.",
+      "range": {
+        "startLine": 165,
+        "startChar": 29,
+        "endLine": 166,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3508eed7_6d8b4538",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/parser/simpleperf/tests.py",
+              "range": {
+                "startLine": 172,
+                "startChar": 0,
+                "endLine": 173,
+                "endChar": 0
+              },
+              "replacement": "        9127\n"
+            }
+          ]
+        }
+      ],
+      "revId": "db885c06d12458d7cd5edd65be07776a2549ff05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
