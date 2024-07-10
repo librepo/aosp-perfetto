@@ -19,6 +19,7 @@ import {raf} from '../core/raf_scheduler';
 
 import {globals} from './globals';
 import {taskTracker} from './task_tracker';
+import {Popup} from '../widgets/popup';
 
 export const DISMISSED_PANNING_HINT_KEY = 'dismissedPanningHint';
 
@@ -95,6 +96,14 @@ class TraceErrorIcon implements m.ClassComponent {
           title: message + ` Click for more info.`,
         },
         'announcement',
+      ),
+      m(
+        Popup,
+        {
+          trigger: m('div'),
+          isOpen: true,
+        },
+        m('div', {}, message),
       ),
     );
   }
