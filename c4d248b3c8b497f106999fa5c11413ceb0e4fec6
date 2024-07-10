@@ -16,6 +16,146 @@
       "message": "PTAL, thanks!",
       "revId": "c4d248b3c8b497f106999fa5c11413ceb0e4fec6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a20dc35_bad627c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T12:12:55Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "c4d248b3c8b497f106999fa5c11413ceb0e4fec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4919a6f9_61c83634",
+        "filename": "ui/src/common/high_precision_time.ts",
+        "patchSetId": 25
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T12:12:55Z",
+      "side": 1,
+      "message": "nit: I\u0027d make a note this is exclusive end, contains can be ambiguous.",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3cb6dc3f_cc934197",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/common/high_precision_time.ts",
+              "range": {
+                "startLine": 151,
+                "startChar": 0,
+                "endLine": 152,
+                "endChar": 0
+              },
+              "replacement": "   * Checks if this HighPrecisionTime is contained within a given time range\n   * (inclusive start, exclusive end).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c4d248b3c8b497f106999fa5c11413ceb0e4fec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eacc4fa_59b50b21",
+        "filename": "ui/src/common/high_precision_time.ts",
+        "patchSetId": 25
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T12:12:55Z",
+      "side": 1,
+      "message": "This seems inconsistent with lte definition?",
+      "range": {
+        "startLine": 157,
+        "startChar": 37,
+        "endLine": 157,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "72a74df4_fc882667",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/common/high_precision_time.ts",
+              "range": {
+                "startLine": 157,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": "    return this.integral \u003e\u003d start \u0026\u0026 this.integral \u003c\u003d end;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c4d248b3c8b497f106999fa5c11413ceb0e4fec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78f12d21_3d0df76c",
+        "filename": "ui/src/common/high_precision_time_span.ts",
+        "patchSetId": 25
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T12:12:55Z",
+      "side": 1,
+      "message": "I don\u0027t understand what this function is doing from this description. An example would help here.",
+      "range": {
+        "startLine": 123,
+        "startChar": 5,
+        "endLine": 124,
+        "endChar": 79
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "eb733cf7_093e282c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/common/high_precision_time_span.ts",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": "   * Slide span to fit within the limits, maintaining the duration if possible,\n   * otherwise the duration will be reduced to fit.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c4d248b3c8b497f106999fa5c11413ceb0e4fec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
