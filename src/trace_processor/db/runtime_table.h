@@ -71,10 +71,17 @@ class RuntimeTable : public Table {
     base::Status AddInteger(uint32_t idx, int64_t res);
     base::Status AddFloat(uint32_t idx, double res);
     base::Status AddText(uint32_t idx, const char* ptr);
+    void AddMultipleIntegerUnchecked(uint32_t idx, int64_t res, uint32_t count);
+    void AddMultipleFloatUnchecked(uint32_t idx, double res, uint32_t count);
+    void AddMultipleTextUnchecked(uint32_t idx,
+                                  const char* ptr,
+                                  uint32_t count);
+    void AddMultipleNullsUnchecked(uint32_t idx, uint32_t count);
 
     void AddNonNullIntegerUnchecked(uint32_t idx, int64_t res) {
       std::get<IntStorage>(*storage_[idx]).Append(res);
     }
+    void AddNonNullIntegersUnchecked(uint32_t idx, std::vector<int64_t> res);
 
     base::StatusOr<std::unique_ptr<RuntimeTable>> Build(uint32_t rows) &&;
 

@@ -269,6 +269,44 @@ base::Status RuntimeTable::Builder::AddText(uint32_t idx, const char* ptr) {
   return base::OkStatus();
 }
 
+void RuntimeTable::Builder::AddMultipleIntegerUnchecked(uint32_t idx,
+                                                        int64_t res,
+                                                        uint32_t count) {
+  std::get<NullIntStorage>(*storage_[idx]).AppendMultiple(res, count);
+}
+void RuntimeTable::Builder::AddMultipleFloatUnchecked(uint32_t idx,
+                                                      double res,
+                                                      uint32_t count) {
+  std::get<NullDoubleStorage>(*storage_[idx]).AppendMultiple(res, count);
+}
+void RuntimeTable::Builder::AddMultipleTextUnchecked(uint32_t idx,
+                                                     const char* ptr,
+                                                     uint32_t count) {
+  std::get<StringStorage>(*storage_[idx])
+      .AppendMultiple(string_pool_->InternString(ptr), count);
+}
+void RuntimeTable::Builder::AddMultipleNullsUnchecked(uint32_t idx,
+                                                      uint32_t count) {
+  auto* col = storage_[idx].get();
+  if (auto* leading_nulls = std::get_if<uint32_t>(col)) {
+    (*leading_nulls)++;
+  } else if (auto* ints = std::get_if<NullIntStorage>(col)) {
+    ints->AppendMultipleNulls(count);
+  } else if (auto* strings = std::get_if<StringStorage>(col)) {
+    strings->AppendMultiple(StringPool::Id::Null(), count);
+  } else if (auto* doubles = std::get_if<NullDoubleStorage>(col)) {
+    doubles->AppendMultipleNulls(count);
+  } else {
+    PERFETTO_FATAL("Unexpected column type");
+  }
+}
+
+void RuntimeTable::Builder::AddNonNullIntegersUnchecked(
+    uint32_t idx,
+    std::vector<int64_t> res) {
+  std::get<IntStorage>(*storage_[idx]).InserVector(res);
+}
+
 base::StatusOr<std::unique_ptr<RuntimeTable>> RuntimeTable::Builder::Build(
     uint32_t rows) && {
   std::vector<RefPtr<column::DataLayer>> storage_layers(col_names_.size() + 1);
