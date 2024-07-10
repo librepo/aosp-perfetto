@@ -75,6 +75,30 @@
       ],
       "revId": "db885c06d12458d7cd5edd65be07776a2549ff05",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c561d41d_da14d3f8",
+        "filename": "test/trace_processor/diff_tests/parser/simpleperf/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-10T08:35:16Z",
+      "side": 1,
+      "message": "It does, just forgot to add the .sha256 file to the patch 😊",
+      "parentUuid": "cf20b258_08392df7",
+      "range": {
+        "startLine": 165,
+        "startChar": 29,
+        "endLine": 166,
+        "endChar": 69
+      },
+      "revId": "db885c06d12458d7cd5edd65be07776a2549ff05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
