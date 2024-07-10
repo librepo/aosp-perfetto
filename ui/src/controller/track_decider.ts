@@ -24,7 +24,6 @@ import {
   UtidToTrackSortKey,
 } from '../common/state';
 import {globals} from '../frontend/globals';
-import {PERF_SAMPLE_FLAG} from '../core/feature_flags';
 import {PrimaryTrackSortKey} from '../public';
 import {getTrackName} from '../public/utils';
 import {Engine, EngineBase} from '../trace_processor/engine';
@@ -94,38 +93,38 @@ class TrackDecider {
     this.engine = engine;
   }
 
-  async guessCpuSizes(): Promise<Map<number, string>> {
-    const cpuToSize = new Map<number, string>();
+  async getAndroidCpuClusterTypes(): Promise<Map<number, string>> {
+    const cpuToClusterType = new Map<number, string>();
     await this.engine.query(`
-      include perfetto module viz.core_type;
+      include perfetto module android.cpu.cluster_type;
     `);
     const result = await this.engine.query(`
-      select cpu, _guess_core_type(cpu) as size
-      from cpu_counter_track
-      join _counter_track_summary using (id);
+      select cpu, cluster_type as clusterType
+      from android_cpu_cluster_mapping
+      join cpu using (ucpu)
     `);
 
     const it = result.iter({
       cpu: NUM,
-      size: STR_NULL,
+      clusterType: STR_NULL,
     });
 
     for (; it.valid(); it.next()) {
-      const size = it.size;
-      if (size !== null) {
-        cpuToSize.set(it.cpu, size);
+      const clusterType = it.clusterType;
+      if (clusterType !== null) {
+        cpuToClusterType.set(it.cpu, clusterType);
       }
     }
 
-    return cpuToSize;
+    return cpuToClusterType;
   }
 
   async addCpuSchedulingTracks(): Promise<void> {
     const cpus = globals.traceContext.cpus;
-    const cpuToSize = await this.guessCpuSizes();
+    const cpuToClusterType = await this.getAndroidCpuClusterTypes();
 
     for (const cpu of cpus) {
-      const size = cpuToSize.get(cpu);
+      const size = cpuToClusterType.get(cpu);
       const name = size === undefined ? `Cpu ${cpu}` : `Cpu ${cpu} (${size})`;
       this.tracksToAdd.push({
         uri: `perfetto.CpuSlices#cpu${cpu}`,
@@ -1065,19 +1064,42 @@ class TrackDecider {
 
   async addProcessPerfSamplesTracks(engine: Engine): Promise<void> {
     const result = await engine.query(`
-      select upid, pid
+      select upid
       from _process_available_info_summary
-      join process using (upid)
       where perf_sample_count > 0
   `);
-    for (const it = result.iter({upid: NUM, pid: NUM}); it.valid(); it.next()) {
+    for (const it = result.iter({upid: NUM}); it.valid(); it.next()) {
       const upid = it.upid;
-      const pid = it.pid;
       const uuid = this.getUuid(null, upid);
       this.tracksToAdd.push({
-        uri: `perfetto.PerfSamplesProfile#${upid}`,
+        uri: `perfetto.PerfSamplesProfile#Process${upid}`,
         trackSortKey: PrimaryTrackSortKey.PERF_SAMPLES_PROFILE_TRACK,
-        name: `Callstacks ${pid}`,
+        name: `Process Callstacks`,
+        trackGroup: uuid,
+      });
+    }
+  }
+
+  async addThreadPerfSamplesTracks(engine: Engine): Promise<void> {
+    const result = await engine.query(`
+      select upid, utid, tid
+      from _thread_available_info_summary
+      join thread using (utid)
+      where perf_sample_count > 0
+  `);
+    for (
+      const it = result.iter({upid: NUM_NULL, utid: NUM, tid: NUM});
+      it.valid();
+      it.next()
+    ) {
+      const upid = it.upid;
+      const utid = it.utid;
+      const tid = it.tid;
+      const uuid = this.getUuid(utid, upid);
+      this.tracksToAdd.push({
+        uri: `perfetto.PerfSamplesProfile#Thread${utid}`,
+        trackSortKey: PrimaryTrackSortKey.PERF_SAMPLES_PROFILE_TRACK,
+        name: `Thread Callstacks ${tid}`,
         trackGroup: uuid,
       });
     }
@@ -1502,11 +1524,12 @@ class TrackDecider {
     await this.addProcessHeapProfileTracks(
       this.engine.getProxy('TrackDecider::addProcessHeapProfileTracks'),
     );
-    if (PERF_SAMPLE_FLAG.get()) {
-      await this.addProcessPerfSamplesTracks(
-        this.engine.getProxy('TrackDecider::addProcessPerfSamplesTracks'),
-      );
-    }
+    await this.addProcessPerfSamplesTracks(
+      this.engine.getProxy('TrackDecider::addProcessPerfSamplesTracks'),
+    );
+    await this.addThreadPerfSamplesTracks(
+      this.engine.getProxy('TrackDecider::addThreadPerfSamplesTracks'),
+    );
     await this.addProcessCounterTracks(
       this.engine.getProxy('TrackDecider::addProcessCounterTracks'),
     );

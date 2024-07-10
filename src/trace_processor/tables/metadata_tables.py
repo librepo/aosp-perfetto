@@ -223,6 +223,7 @@ the same cluster''',
                 '''
                   Capacity of a CPU of a device, a metric which indicates the
                   relative performance of a CPU on a device
+                  https://www.kernel.org/doc/Documentation/devicetree/bindings/arm/cpu-capacity.txt
                 ''',
         }))
 

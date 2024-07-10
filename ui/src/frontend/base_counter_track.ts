@@ -59,7 +59,7 @@ function toLabel(n: number): string {
   [largestMultiplier, largestUnit] = units[0];
   const absN = Math.abs(n);
   for (const [multiplier, unit] of units) {
-    if (multiplier >= absN) {
+    if (multiplier > absN) {
       break;
     }
     [largestMultiplier, largestUnit] = [multiplier, unit];
@@ -448,7 +448,7 @@ export abstract class BaseCounterTrack implements Track {
   }
 
   async onUpdate(): Promise<void> {
-    const {visibleTimeScale: timeScale, visibleWindowTime: vizTime} =
+    const {visibleTimeScale: timeScale, visibleWindow: vizTime} =
       globals.timeline;
 
     const windowSizePx = Math.max(1, timeScale.pxSpan.delta);

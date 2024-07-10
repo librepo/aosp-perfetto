@@ -15,8 +15,7 @@
  */
 
 #include "src/trace_processor/importers/proto/system_probes_parser.h"
-#include <cstdint>
-#include <unordered_map>
+#include <optional>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_utils.h"
@@ -785,8 +784,12 @@ void SystemProbesParser::ParseCpuInfo(ConstBytes blob) {
       freqs.push_back(*freq_it);
     }
     last_cpu_freqs = freqs;
+
+    std::optional<uint32_t> capacity =
+        cpu.has_capacity() ? std::make_optional(cpu.capacity()) : std::nullopt;
+
     tables::CpuTable::Id ucpu = context_->cpu_tracker->SetCpuInfo(
-        cpu_id, cpu.processor(), cluster_ids[cpu_id], cpu.capacity());
+        cpu_id, cpu.processor(), cluster_id, capacity);
 
     for (auto freq_it = cpu.frequencies(); freq_it; freq_it++) {
       uint32_t freq = *freq_it;

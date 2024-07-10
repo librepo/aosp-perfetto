@@ -30,9 +30,8 @@ message CpuInfo {
     // where X is the index of this CPU.
     repeated uint32 frequencies = 2;
 
-    // cpu_capacity from
-    // sys/devices/system/cpu/cpuX/cpu_capacity
-    // where X is the index of this CPU.
+    // Cpu capacity from /sys/devices/system/cpu/cpuX/cpu_capacity where X is
+    // the index of this CPU.
     optional uint32 capacity = 3;
   }
 
