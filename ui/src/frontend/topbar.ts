@@ -19,6 +19,7 @@ import {raf} from '../core/raf_scheduler';
 
 import {globals} from './globals';
 import {taskTracker} from './task_tracker';
+import {Popup} from '../widgets/popup';
 
 export const DISMISSED_PANNING_HINT_KEY = 'dismissedPanningHint';
 
@@ -87,15 +88,22 @@ class TraceErrorIcon implements m.ClassComponent {
       ? `${errors} import or data loss errors detected.`
       : `Metric error detected.`;
     return m(
-      'a.error',
-      {href: '#!/info'},
-      m(
-        'i.material-icons',
-        {
-          title: message + ` Click for more info.`,
-        },
-        'announcement',
-      ),
+      Popup,
+      {
+        trigger: m(
+          'a.error',
+          {href: '#!/info'},
+          m(
+            'i.material-icons',
+            {
+              title: message + ` Click for more info.`,
+            },
+            'announcement',
+          ),
+        ),
+        isOpen: true,
+      },
+      m('div'),
     );
   }
 }
