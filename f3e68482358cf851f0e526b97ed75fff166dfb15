@@ -16,6 +16,23 @@
       "message": "The intent is to defer the metadata proto creation as late as possible in user code (instead using upid).\n\nTBH I was a bit unsure whether the proto creation should live in stdlib or metrics. I went for metrics but happy to change.",
       "revId": "f3e68482358cf851f0e526b97ed75fff166dfb15",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6090ef6_a8798dd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-10T07:53:18Z",
+      "side": 1,
+      "message": "This is causing UI crashes. PTAL.",
+      "revId": "f3e68482358cf851f0e526b97ed75fff166dfb15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
