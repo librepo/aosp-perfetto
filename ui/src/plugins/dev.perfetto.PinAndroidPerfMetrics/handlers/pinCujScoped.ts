@@ -18,7 +18,7 @@ import {
   MetricHandler,
   JankType,
 } from './metricUtils';
-import {PluginContextTrace} from '../../../public';
+import {NUM, PluginContextTrace} from '../../../public';
 import {SimpleSliceTrackConfig} from '../../../frontend/simple_slice_track';
 import {addJankCUJDebugTrack} from '../../dev.perfetto.AndroidCujs';
 import {
@@ -26,6 +26,8 @@ import {
   TrackType,
 } from '../../dev.perfetto.AndroidCujs/trackUtils';
 import {PLUGIN_ID} from '../pluginId';
+import {globals} from '../../../frontend/globals';
+import {findCurrentSelection} from '../../../frontend/keyboard_event_handler';
 
 class PinCujScopedJank implements MetricHandler {
   /**
@@ -59,18 +61,19 @@ class PinCujScopedJank implements MetricHandler {
    * @param {TrackType} type 'static' when called onTraceload and 'debug' when called through command
    * @returns {void} Adds one track for Jank CUJ slice and one for Janky CUJ frames
    */
-  public addMetricTrack(
+  public async addMetricTrack(
     metricData: CujScopedMetricData,
     ctx: PluginContextTrace,
     type: TrackType,
-  ): void {
+  ): Promise<void> {
     // TODO: b/349502258 - Refactor to single API
     const {config: cujScopedJankSlice, trackName: trackName} =
-      this.cujScopedTrackConfig(metricData);
+      await this.cujScopedTrackConfig(metricData, ctx);
     this.pinSingleCuj(ctx, metricData, type);
     const uri = `${PLUGIN_ID}#CUJScopedJankSlice#${metricData}`;
 
     addAndPinSliceTrack(ctx, cujScopedJankSlice, trackName, type, uri);
+    await this.focusOnJank(ctx);
   }
 
   private pinSingleCuj(
@@ -83,10 +86,13 @@ class PinCujScopedJank implements MetricHandler {
     addJankCUJDebugTrack(ctx, trackName, type, metricData.cujName, uri);
   }
 
-  private cujScopedTrackConfig(metricData: CujScopedMetricData): {
+  private async cujScopedTrackConfig(
+    metricData: CujScopedMetricData,
+    ctx: PluginContextTrace,
+  ): Promise<{
     config: SimpleSliceTrackConfig;
     trackName: string;
-  } {
+  }> {
     let jankTypeFilter;
     let jankTypeDisplayName = 'all';
     if (metricData.jankType?.includes('app')) {
@@ -99,7 +105,7 @@ class PinCujScopedJank implements MetricHandler {
     const cuj = metricData.cujName;
     const processName = metricData.process;
 
-    const jankyFramesDuringCujQuery = `
+    const createJankyCujFrameTable = `CREATE PERFETTO TABLE cuj_scoped_metric_debug AS
     SELECT
       f.vsync as id,
       f.ts AS ts,
@@ -107,6 +113,10 @@ class PinCujScopedJank implements MetricHandler {
     FROM android_jank_cuj_frame f LEFT JOIN android_jank_cuj cuj USING (cuj_id)
     WHERE cuj.process_name = "${processName}" AND cuj_name = "${cuj}" ${jankTypeFilter}
     `;
+
+    await ctx.engine.query(createJankyCujFrameTable);
+
+    const jankyFramesDuringCujQuery = ' select * from cuj_scoped_metric_debug';
 
     const cujScopedJankSlice: SimpleSliceTrackConfig = {
       data: {
@@ -120,6 +130,45 @@ class PinCujScopedJank implements MetricHandler {
     const trackName = jankTypeDisplayName + ' missed frames in ' + processName;
 
     return {config: cujScopedJankSlice, trackName: trackName};
+  }
+
+  private async focusOnJank(ctx: PluginContextTrace) {
+    const query =
+      'SELECT * FROM slice WHERE type = "actual_frame_timeline_slice" AND name = CAST( (SELECT id FROM cuj_scoped_metric_debug LIMIT 1) AS VARCHAR(20) );';
+    const queryResult = await ctx.engine.query(query);
+    const row = queryResult.firstRow({
+      slice_id: NUM,
+      track_id: NUM,
+      ts: NUM,
+      dur: NUM,
+    });
+    const trackId = Number(row.track_id);
+    // TODO: b/337774166 - update when trackKey available on trackLoad
+    const trackKey = await this.getTrackKey(trackId);
+    globals.setLegacySelection(
+      {
+        kind: 'SLICE',
+        id: row.slice_id,
+        trackKey: trackKey,
+        table: 'slice',
+      },
+      {
+        clearSearch: true,
+        pendingScrollId: row.slice_id,
+        switchToCurrentSelectionTab: true,
+      },
+    );
+    findCurrentSelection;
+  }
+
+  private async getTrackKey(trackId: number): Promise<string> {
+    while (true) {
+      const trackKey = globals.trackManager.trackKeyByTrackId.get(trackId);
+      if (trackKey) {
+        return trackKey;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 0)); // Yield for minimal time
+    }
   }
 }
 
