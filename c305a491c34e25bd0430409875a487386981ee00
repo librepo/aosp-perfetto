@@ -3,6 +3,88 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf04ff42_1f1976c6",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/fullTraceJankMetricHandler.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-10T09:00:23Z",
+      "side": 1,
+      "message": "very nit: new line before this",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e2c861bb_192e2416",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/fullTraceJankMetricHandler.ts",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c305a491c34e25bd0430409875a487386981ee00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03eee024_04e0f58f",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/fullTraceJankMetricHandler.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-10T09:00:23Z",
+      "side": 1,
+      "message": "nit: `Matches`",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8088f2f1_73b2b00b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/fullTraceJankMetricHandler.ts",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "   * Matches metric key \u0026 return parsed data if successful.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c305a491c34e25bd0430409875a487386981ee00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "369bb226_b7bbcc09",
         "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/fullTraceJankMetricHandler.ts",
         "patchSetId": 11
@@ -34,6 +116,47 @@
                 "endChar": 0
               },
               "replacement": "   * Adds the debug track for full trace jank metrics\n   * The track contains missed sf/app frames for the process\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c305a491c34e25bd0430409875a487386981ee00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78aad036_13a642e1",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/fullTraceJankMetricHandler.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-10T09:00:23Z",
+      "side": 1,
+      "message": "it would be great if you could do this in a follow up cl!",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 79
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "65258bb8_271d5112",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/fullTraceJankMetricHandler.ts",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "    // TODO: b/324245198 - Refactor when jank_type added to android_frame_stats.\n"
             }
           ]
         }
