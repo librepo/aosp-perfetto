@@ -50,6 +50,30 @@
       ],
       "revId": "a6accd25237b98512c277853c456262390cae7c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a714f07_7899fbe8",
+        "filename": "ui/src/controller/search_controller.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-11T08:29:50Z",
+      "side": 1,
+      "message": "Please see aosp/3166017 for a fix.",
+      "parentUuid": "42744e64_f930d2b9",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "revId": "a6accd25237b98512c277853c456262390cae7c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
