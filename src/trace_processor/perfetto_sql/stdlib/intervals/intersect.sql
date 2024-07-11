@@ -16,6 +16,12 @@
 CREATE PERFETTO MACRO _ii_df_agg(x Expr, y Expr)
 RETURNS Expr AS ,__intrinsic_stringify!($x), $y;
 
+CREATE PERFETTO MACRO _ii_df_bind(x Expr, y Expr)
+RETURNS Expr AS AND __intrinsic_table_ptr_bind($x, __intrinsic_stringify!($y));
+
+CREATE PERFETTO MACRO _ii_df_select(x Expr, y Expr)
+RETURNS Expr AS ,$x as $y;
+
 CREATE PERFETTO MACRO _interval_agg(
   tab TableOrSubquery,
   agg_columns ColumnNameList
@@ -49,6 +55,12 @@ RETURNS TableOrSubquery AS
     c1 AS dur,
     c2 AS id_0,
     c3 AS id_1
+    __intrinsic_token_zip_join!(
+      (c4, c5, c6, c7, c8, c9, c10),
+      $agg_columns,
+      _ii_df_select,
+      __intrinsic_token_comma!()
+    )
   FROM __intrinsic_table_ptr(
     __intrinsic_interval_intersect(
       _interval_agg!($t1, $agg_columns),
@@ -59,6 +71,12 @@ RETURNS TableOrSubquery AS
     AND __intrinsic_table_ptr_bind(c1, 'dur')
     AND __intrinsic_table_ptr_bind(c2, 'id_0')
     AND __intrinsic_table_ptr_bind(c3, 'id_1')
+    __intrinsic_token_zip_join!(
+        (c4, c5, c6, c7, c8, c9, c10),
+        $agg_columns,
+        _ii_df_bind,
+        AND
+      )
 );
 
 CREATE PERFETTO MACRO _interval_intersect_single(
