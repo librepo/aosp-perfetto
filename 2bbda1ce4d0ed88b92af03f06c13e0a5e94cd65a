@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3a0a552_915bcf3b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+        "patchSetId": 14
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-11T16:55:52Z",
+      "side": 1,
+      "message": "For details see: link. Here and below.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 86
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7c629695_debfd9d9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "  -- For details see: https://www.kernel.org/doc/Documentation/devicetree/bindings/arm/cpu-capacity.txt\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2bbda1ce4d0ed88b92af03f06c13e0a5e94cd65a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
