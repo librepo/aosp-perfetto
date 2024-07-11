@@ -34,6 +34,315 @@
       "parentUuid": "d159ef64_46e3b58b",
       "revId": "40492ac8c2ec377d37f58ecf06002394916a5d8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b6d26a2_d51284f2",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-11T07:19:24Z",
+      "side": 1,
+      "message": "where are those used?",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a95f7712_e6f447ff",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "40492ac8c2ec377d37f58ecf06002394916a5d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "265dc5b8_5885e16e",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-11T07:19:24Z",
+      "side": 1,
+      "message": "@stevegolton@google.com, do you have any suggestion to avoid this?\n\nIf we go with this approach, let\u0027s at least have a timeout and make the await wait for at least 100ms",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 1
+      },
+      "revId": "40492ac8c2ec377d37f58ecf06002394916a5d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82007f1a_59e9b16c",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-11T07:19:24Z",
+      "side": 1,
+      "message": "nit: I think it\u0027s fine to avoid specifying the return type when it\u0027s void",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ac26b747_bad13611",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "  ) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40492ac8c2ec377d37f58ecf06002394916a5d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4455c33c_3e423bfa",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-11T07:19:24Z",
+      "side": 1,
+      "message": "probably `_janky_frames_during_cuj_from_metric_key`?",
+      "range": {
+        "startLine": 107,
+        "startChar": 60,
+        "endLine": 107,
+        "endChar": 83
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6aaa0391_4077b7f9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "    const createJankyCujFrameTable \u003d `CREATE PERFETTO TABLE _janky_frames_during_cuj_from_metric_key AS\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 119,
+                "endChar": 0
+              },
+              "replacement": "    const jankyFramesDuringCujQuery \u003d \u0027 select * from _janky_frames_during_cuj_from_metric_key\u0027;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "      \u0027SELECT * FROM slice WHERE type \u003d \"actual_frame_timeline_slice\" AND name \u003d CAST( (SELECT id FROM _janky_frames_during_cuj_from_metric_key LIMIT 1) AS VARCHAR(20) );\u0027;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40492ac8c2ec377d37f58ecf06002394916a5d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccfdc48e_634f2367",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-11T07:19:24Z",
+      "side": 1,
+      "message": "probably \"focusOnFirstJank\"? wouldn\u0027t it be better to focus on the first CUJ instead? or focus to a range containing all the missed frarmes during the cuj?",
+      "range": {
+        "startLine": 134,
+        "startChar": 16,
+        "endLine": 134,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0eb943e9_e2f9e128",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "    await this.focusOnFirstJank(ctx);\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": "  private async focusOnFirstJank(ctx: PluginContextTrace) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40492ac8c2ec377d37f58ecf06002394916a5d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "569e3c62_f1057f66",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-11T07:19:24Z",
+      "side": 1,
+      "message": "what about a meaningful name that explains what the query is about?",
+      "range": {
+        "startLine": 135,
+        "startChar": 15,
+        "endLine": 135,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c9be5039_aeb71a15",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "    const queryForFirstJankyFrame \u003d\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": "    const queryResult \u003d await ctx.engine.query(queryForFirstJankyFrame);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40492ac8c2ec377d37f58ecf06002394916a5d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "089c16b0_3f2cf9fe",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-11T07:19:24Z",
+      "side": 1,
+      "message": "let\u0027s format better?",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 136,
+        "endChar": 151
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4ca88bfd_c8ef6076",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "      \u0027SELECT * FROM slice WHERE type \u003d \"actual_frame_timeline_slice\" AND name \u003d CAST( (SELECT id FROM cuj_scoped_metric_debug LIMIT 1) AS VARCHAR(20) );\u0027; // tslint:disable-line:no-any\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40492ac8c2ec377d37f58ecf06002394916a5d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
