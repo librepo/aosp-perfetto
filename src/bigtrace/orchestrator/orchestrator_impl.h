@@ -21,8 +21,8 @@
 #ifndef SRC_BIGTRACE_ORCHESTRATOR_ORCHESTRATOR_IMPL_H_
 #define SRC_BIGTRACE_ORCHESTRATOR_ORCHESTRATOR_IMPL_H_
 
-namespace perfetto {
-namespace bigtrace {
+namespace perfetto::bigtrace {
+
 class OrchestratorImpl final : public protos::BigtraceOrchestrator::Service {
  public:
   explicit OrchestratorImpl(std::unique_ptr<protos::BigtraceWorker::Stub> stub,
@@ -33,11 +33,36 @@ class OrchestratorImpl final : public protos::BigtraceOrchestrator::Service {
       grpc::ServerWriter<protos::BigtraceQueryResponse>* writer) override;
 
  private:
+  class Semaphore {
+   public:
+    explicit Semaphore(uint32_t count) : count_(count) {}
+
+    void acquire() {
+      std::unique_lock<std::mutex> lk(mutex_);
+      while (!count_) {
+        cv_.wait(lk);
+      }
+      --count_;
+    }
+
+    void release() {
+      std::lock_guard<std::mutex> lk(mutex_);
+      ++count_;
+      cv_.notify_one();
+    }
+
+   private:
+    std::mutex mutex_;
+    std::condition_variable cv_;
+    uint32_t count_;
+  };
   std::unique_ptr<protos::BigtraceWorker::Stub> stub_;
   std::unique_ptr<base::ThreadPool> pool_;
   std::mutex write_lock_;
+  // Used to interleave requests to the Orchestrator to distribute jobs more
+  // fairly
+  Semaphore semaphore_;
 };
-}  // namespace bigtrace
-}  // namespace perfetto
+}  // namespace perfetto::bigtrace
 
 #endif  // SRC_BIGTRACE_ORCHESTRATOR_ORCHESTRATOR_IMPL_H_

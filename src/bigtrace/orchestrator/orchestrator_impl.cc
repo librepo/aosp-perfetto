@@ -15,17 +15,22 @@
  */
 
 #include "src/bigtrace/orchestrator/orchestrator_impl.h"
+#include <memory>
+#include <mutex>
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/threading/thread_pool.h"
 #include "perfetto/ext/base/waitable_event.h"
 
-namespace perfetto {
-namespace bigtrace {
+namespace perfetto ::bigtrace {
+namespace {
+const static uint32_t kSemaphoreCount = 10;
+}  // namespace
 OrchestratorImpl::OrchestratorImpl(
     std::unique_ptr<protos::BigtraceWorker::Stub> stub,
     uint32_t pool_size)
     : stub_(std::move(stub)),
-      pool_(std::make_unique<base::ThreadPool>(pool_size)) {}
+      pool_(std::make_unique<base::ThreadPool>(pool_size)),
+      semaphore_(kSemaphoreCount) {}
 
 grpc::Status OrchestratorImpl::Query(
     grpc::ServerContext*,
@@ -35,7 +40,9 @@ grpc::Status OrchestratorImpl::Query(
   std::mutex status_lock;
   base::WaitableEvent pool_completion;
   const std::string& sql_query = args->sql_query();
+
   for (const std::string& trace : args->traces()) {
+    semaphore_.acquire();
     pool_->PostTask([&]() {
       grpc::ClientContext client_context;
       protos::BigtraceQueryTraceArgs trace_args;
@@ -61,10 +68,10 @@ grpc::Status OrchestratorImpl::Query(
         writer->Write(response);
       }
       pool_completion.Notify();
+      semaphore_.release();
     });
   }
   pool_completion.Wait(static_cast<uint64_t>(args->traces_size()));
   return query_status;
 }
-}  // namespace bigtrace
-}  // namespace perfetto
+}  // namespace perfetto::bigtrace
