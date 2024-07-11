@@ -19,23 +19,70 @@ INCLUDE PERFETTO MODULE wattson.curves.ungrouped;
 -- system state basis
 CREATE PERFETTO TABLE _system_state_mw
 AS
+  SELECT ts, dur, 0 as cpu, cpu0_curve as estimate_mw
+  FROM _system_state_curves
+  UNION ALL
+  SELECT ts, dur, 1 as cpu, cpu1_curve as estimate_mw
+  FROM _system_state_curves
+  UNION ALL
+  SELECT ts, dur, 2 as cpu, cpu2_curve as estimate_mw
+  FROM _system_state_curves
+  UNION ALL
+  SELECT ts, dur, 3 as cpu, cpu3_curve as estimate_mw
+  FROM _system_state_curves
+  UNION ALL
+  SELECT ts, dur, 4 as cpu, cpu4_curve as estimate_mw
+  FROM _system_state_curves
+  WHERE 4 IN (SELECT cpu FROM _dev_cpu_policy_map)
+  UNION ALL
+  SELECT ts, dur, 5 as cpu, cpu5_curve as estimate_mw
+  FROM _system_state_curves
+  WHERE 5 IN (SELECT cpu FROM _dev_cpu_policy_map)
+  UNION ALL
+  SELECT ts, dur, 6 as cpu, cpu6_curve as estimate_mw
+  FROM _system_state_curves
+  WHERE 6 IN (SELECT cpu FROM _dev_cpu_policy_map)
+  UNION ALL
+  SELECT ts, dur, 7 as cpu, cpu7_curve as estimate_mw
+  FROM _system_state_curves
+  WHERE 7 IN (SELECT cpu FROM _dev_cpu_policy_map)
+ORDER BY cpu;
+
+CREATE PERFETTO TABLE _continuous_system_state_mw AS
+WITH sequences AS(
+  -- Concatenate time continuous slices
+  SELECT
+    ts,
+    dur,
+    estimate_mw,
+    cpu,
+    _auto_id -
+    ROW_NUMBER() OVER (PARTITION BY cpu, estimate_mw ORDER BY _auto_id) as sequence
+  FROM _system_state_mw
+)
+SELECT ts, SUM(dur) as dur, estimate_mw, cpu
+FROM sequences
+GROUP BY estimate_mw, sequence;
+
+CREATE OR REPLACE PERFETTO TABLE _sched_thread_process AS
 SELECT
   ts,
   dur,
-  cpu0_curve as cpu0_mw,
-  cpu1_curve as cpu1_mw,
-  cpu2_curve as cpu2_mw,
-  cpu3_curve as cpu3_mw,
-  cpu4_curve as cpu4_mw,
-  cpu5_curve as cpu5_mw,
-  cpu6_curve as cpu6_mw,
-  cpu7_curve as cpu7_mw,
-  -- LUT for l3 is scaled by 10^6 to save resolution and in units of kWs. Scale
-  -- this by 10^3 so when divided by ns, result is in units of mW
-  (
-    (
-      IFNULL(l3_hit_value, 0) + IFNULL(l3_miss_value, 0)
-    ) * 1000 / dur
-  ) + static_curve as dsu_scu_mw
-FROM _system_state_curves;
+  utid,
+  upid,
+  tid,
+  pid,
+  cpu,
+  thread.name as t_name,
+  process.name as p_name
+FROM sched
+JOIN thread USING (utid)
+LEFT JOIN process USING (upid)
+WHERE dur > 0;
 
+DROP TABLE IF EXISTS _virtual_thread_process_power_joined;
+CREATE VIRTUAL TABLE _virtual_thread_process_power_joined
+  USING SPAN_JOIN(_sched_thread_process partitioned cpu, _continuous_system_state_mw partitioned cpu);
+
+CREATE OR REPLACE PERFETTO TABLE _thread_process_power_joined AS
+SELECT * FROM _virtual_thread_process_power_joined;
