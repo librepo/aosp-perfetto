@@ -500,7 +500,7 @@ export class TraceController extends Controller<States> {
     if (traceDetails.traceTitle) {
       document.title = `${traceDetails.traceTitle} - Perfetto UI`;
     }
-    globals.setTraceContext(traceDetails);
+    await globals.onTraceLoad(this.engine, traceDetails);
 
     const shownJsonWarning =
       window.localStorage.getItem(SHOWN_JSON_WARNING_KEY) !== null;
@@ -636,6 +636,7 @@ export class TraceController extends Controller<States> {
       deserializeAppStatePhase2(globals.restoreAppStateAfterTraceLoad);
       globals.restoreAppStateAfterTraceLoad = undefined;
     }
+
     return engineMode;
   }
 
