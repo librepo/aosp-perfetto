@@ -16,6 +16,24 @@
       "message": "Same general question as aosp/3139215: does ftrace `power/cpu_idle/` events like\n\n`\n          \u003cidle\u003e-0       [001] d..1. 261416.625714: cpu_idle: state\u003d1 cpu_id\u003d1\n          \u003cidle\u003e-0       [007] d..1. 261416.625719: cpu_idle: state\u003d2 cpu_id\u003d7\n          \u003cidle\u003e-0       [001] d..1. 261416.625725: cpu_idle: state\u003d4294967295 cpu_id\u003d1\n`\n\nwork for the need? Or is there anything missing from ftrace events and we must read the stat from sysfs?",
       "revId": "e431f1c04840388c92f99cf9f53ec8197575b281",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e00057cc_f9c79eb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-07-11T06:14:11Z",
+      "side": 1,
+      "message": "For this one yes, it is the same data as `power/cpu_idle`\nThe motivation is that the ftrace event can be too frequent/noisy. Adding as sys_stats we can sample perhaps every 1-10s with `cpuidle_period_ms` - similar to cpu_frequency",
+      "parentUuid": "157dc4cc_7076d0a2",
+      "revId": "e431f1c04840388c92f99cf9f53ec8197575b281",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
