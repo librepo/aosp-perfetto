@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad9be314_88dd2183",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-11T13:04:32Z",
+      "side": 1,
+      "message": "Could this query be formatted the conventional way?",
+      "range": {
+        "startLine": 1085,
+        "startChar": 6,
+        "endLine": 1088,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "edc1db88_def4cb6b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/controller/track_decider.ts",
+              "range": {
+                "startLine": 1085,
+                "startChar": 0,
+                "endLine": 1086,
+                "endChar": 0
+              },
+              "replacement": "      select\n        thread.upid,\n        thread.utid,\n        thread.tid,\n        thread.name as threadName\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0263abc771b179942ca0aa27e43903ccbf138444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c36be5c6_e6398d6a",
+        "filename": "ui/src/core_plugins/perf_samples_profile/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-11T13:04:32Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 79,
+        "startChar": 6,
+        "endLine": 82,
+        "endChar": 35
+      },
+      "revId": "0263abc771b179942ca0aa27e43903ccbf138444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
