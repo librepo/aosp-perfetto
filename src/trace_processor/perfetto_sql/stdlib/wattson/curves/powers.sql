@@ -39,3 +39,36 @@ SELECT
   ) + static_curve as dsu_scu_mw
 FROM _system_state_curves;
 
+-- CPU specific slices for power
+CREATE PERFETTO TABLE _wattson_cpu0_mw AS
+SELECT ts, dur, cpu0_mw
+FROM _system_state_mw;
+
+CREATE PERFETTO TABLE _wattson_cpu1_mw AS
+SELECT ts, dur, cpu1_mw
+FROM _system_state_mw;
+
+CREATE PERFETTO TABLE _wattson_cpu2_mw AS
+SELECT ts, dur, cpu2_mw
+FROM _system_state_mw;
+
+CREATE PERFETTO TABLE _wattson_cpu3_mw AS
+SELECT ts, dur, cpu3_mw
+FROM _system_state_mw;
+
+CREATE PERFETTO TABLE _wattson_cpu4_mw AS
+SELECT ts, dur, cpu4_mw
+FROM _system_state_mw;
+
+CREATE PERFETTO TABLE _wattson_cpu5_mw AS
+SELECT ts, dur, cpu5_mw
+FROM _system_state_mw;
+
+CREATE PERFETTO TABLE _wattson_cpu6_mw AS
+SELECT ts, dur, cpu6_mw
+FROM _system_state_mw;
+
+CREATE PERFETTO TABLE _wattson_cpu7_mw AS
+SELECT ts, dur, cpu7_mw
+FROM _system_state_mw;
+
