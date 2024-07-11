@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd72a9ac_5cf73c63",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-11T11:12:42Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this just be pool_size?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4c43541a_e0d4d3eb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "const static uint32_t kSemaphoreCount \u003d 100;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e6e35d0195d09146704cd2653f1b9cf088b833e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18849349_3763d907",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-11T11:12:42Z",
+      "side": 1,
+      "message": "nit: Acquire",
+      "range": {
+        "startLine": 40,
+        "startChar": 9,
+        "endLine": 40,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8d2ae24f_82d124e6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.h",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "    void Acquire() {\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.h",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "    void Release() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e6e35d0195d09146704cd2653f1b9cf088b833e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ba03e81_de3e48d6",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-11T11:12:42Z",
+      "side": 1,
+      "message": "nit: Release",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e0a862dd_92b74648",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.h",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "    void Release() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e6e35d0195d09146704cd2653f1b9cf088b833e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ec30149_40482f84",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-11T11:12:42Z",
+      "side": 1,
+      "message": "These implementations should probably be in the cc file since it\u0027s private anyway.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "60447ce9_357a029d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.h",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "    void acquire();\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.h",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "    void release();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e6e35d0195d09146704cd2653f1b9cf088b833e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
