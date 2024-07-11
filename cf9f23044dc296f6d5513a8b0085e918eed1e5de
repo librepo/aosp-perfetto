@@ -92,6 +92,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd2c489_07db05a9",
+        "filename": "src/trace_processor/util/zip_reader.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-11T21:04:04Z",
+      "side": 1,
+      "message": "Please, go for it.",
+      "parentUuid": "c188d195_8242b67f",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 26
+      },
+      "revId": "cf9f23044dc296f6d5513a8b0085e918eed1e5de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "379db671_b525386a",
@@ -163,6 +187,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc54b11f_aa4dbcd7",
+        "filename": "src/trace_processor/util/zip_reader.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-11T21:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "379db671_b525386a",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 54
+      },
+      "revId": "cf9f23044dc296f6d5513a8b0085e918eed1e5de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03a7a099_984404d3",
@@ -200,6 +248,30 @@
           ]
         }
       ],
+      "revId": "cf9f23044dc296f6d5513a8b0085e918eed1e5de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "518d30e4_d7b212e7",
+        "filename": "src/trace_processor/util/zip_reader.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-11T21:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03a7a099_984404d3",
+      "range": {
+        "startLine": 174,
+        "startChar": 11,
+        "endLine": 174,
+        "endChar": 33
+      },
       "revId": "cf9f23044dc296f6d5513a8b0085e918eed1e5de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
