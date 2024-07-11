@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "212d8b1c_60fc0aa7",
+        "filename": "ui/src/plugins/dev.perfetto.TraceMetadata/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-11T13:06:26Z",
+      "side": 1,
+      "message": "Nit 2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "682b89b43f1830656a3dd10dea56e30527fb2c73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
