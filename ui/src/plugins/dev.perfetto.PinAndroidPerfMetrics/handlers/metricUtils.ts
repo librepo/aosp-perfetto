@@ -16,6 +16,18 @@ import {TrackType} from '../../dev.perfetto.AndroidCujs/trackUtils';
 import {PluginContextTrace} from '../../../public';
 
 /**
+ * Represents data for a <Type of metric here>
+ * Eg.- Give an example of the metric name here
+ */
+export interface ExampleMetricData {
+  /** Describe field1 (e.g. give field1 example value) */
+  field1: string;
+
+  /** Describe field2 (e.g. give field2 example value) */
+  field2: string;
+}
+
+/**
  * Represents data for a Full trace metric
  * Eg.- perfetto_ft_launcher-missed_sf_frames-mean
  * ft here stands for full trace
@@ -65,7 +77,8 @@ export interface BlockingCallMetricData {
 export type MetricData =
   | FullTraceMetricData
   | CujScopedMetricData
-  | BlockingCallMetricData;
+  | BlockingCallMetricData
+  | ExampleMetricData;
 
 // Common JankType for cujScoped and fullTrace metrics
 export type JankType = 'sf_frames' | 'app_frames' | 'frames';
