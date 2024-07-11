@@ -44,6 +44,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b3637f7_41225781",
+        "filename": "ui/src/controller/aggregation/wattson/estimate_aggregation_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-11T23:48:15Z",
+      "side": 1,
+      "message": "Spoke with Steve and my understanding is that there is not yet a direct relationship between plugins and aggregation",
+      "parentUuid": "e069ec3e_aa13f16b",
+      "range": {
+        "startLine": 25,
+        "startChar": 60,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "a09c7eb3434f3d9c5fb4d2c84dec8a352ef139f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20260470_0b0a0172",
         "filename": "ui/src/controller/aggregation/wattson/package_aggregation_controller.ts",
         "patchSetId": 1
