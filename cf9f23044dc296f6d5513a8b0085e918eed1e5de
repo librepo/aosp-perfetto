@@ -1,0 +1,207 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c188d195_8242b67f",
+        "filename": "src/trace_processor/util/zip_reader.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-11T16:23:56Z",
+      "side": 1,
+      "message": "MMmm just realized what a poor choice I made for the API of PopFrontBytes. If there are not enough bytes it should just fail and make no changes. That way this would become, and it would be consistent with how Read works.\n```\nif (reader_.PopFrontBytes(cur_.ignore_bytes_after_fname)) {\n    cur_.parse_state \u003d FileParseState::kCompressedData;\n}\nreturn base::OkStatus();\n```\nI might send you this as a followup if you don\u0027t mind.",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d84d7421_f3503afc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/util/zip_reader.cc",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": "  PERFETTO_CHECK(reader_.PopFrontBytes(kZipFileHdrSize).has_value());\n"
+            },
+            {
+              "path": "src/trace_processor/util/zip_reader.cc",
+              "range": {
+                "startLine": 208,
+                "startChar": 0,
+                "endLine": 209,
+                "endChar": 0
+              },
+              "replacement": "  PERFETTO_CHECK(reader_.PopFrontBytes(cur_.hdr.fname_len).has_value());\n"
+            },
+            {
+              "path": "src/trace_processor/util/zip_reader.cc",
+              "range": {
+                "startLine": 223,
+                "startChar": 0,
+                "endLine": 224,
+                "endChar": 0
+              },
+              "replacement": "    PERFETTO_CHECK(reader_.PopFrontBytes(avail).has_value());\n"
+            },
+            {
+              "path": "src/trace_processor/util/zip_reader.cc",
+              "range": {
+                "startLine": 227,
+                "startChar": 0,
+                "endLine": 228,
+                "endChar": 0
+              },
+              "replacement": "  PERFETTO_CHECK(\n      reader_.PopFrontBytes(cur_.ignore_bytes_after_fname).has_value());\n"
+            },
+            {
+              "path": "src/trace_processor/util/zip_reader.cc",
+              "range": {
+                "startLine": 268,
+                "startChar": 0,
+                "endLine": 269,
+                "endChar": 0
+              },
+              "replacement": "      PERFETTO_CHECK(\n          reader_.PopFrontBytes(cur_.decompressor_bytes_fed).has_value());\n"
+            },
+            {
+              "path": "src/trace_processor/util/zip_reader.cc",
+              "range": {
+                "startLine": 297,
+                "startChar": 0,
+                "endLine": 298,
+                "endChar": 0
+              },
+              "replacement": "    PERFETTO_CHECK(reader_.PopFrontBytes(cur_.hdr.compressed_size).has_value());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cf9f23044dc296f6d5513a8b0085e918eed1e5de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "379db671_b525386a",
+        "filename": "src/trace_processor/util/zip_reader.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-11T16:23:56Z",
+      "side": 1,
+      "message": "Nit: I would move this to a \nstd::optional\u003csize_t\u003e GetLengthOfCompressedStream() method. That would make this method a lot easier to read.",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "896980db_6402e8cd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/util/zip_reader.cc",
+              "range": {
+                "startLine": 232,
+                "startChar": 0,
+                "endLine": 232,
+                "endChar": 0
+              },
+              "replacement": "\nstd::optional\u003csize_t\u003e ZipReader::GetLengthOfCompressedStream() {\n  if (cur_.hdr.flags \u0026 kDataDescriptor) {\n    PERFETTO_CHECK(cur_.hdr.compression \u003d\u003d kDeflate);\n\n    auto start \u003d reader_.start_offset() + cur_.decompressor_bytes_fed;\n    auto end \u003d reader_.end_offset();\n    auto slice \u003d reader_.SliceOff(start, end - start);\n    PERFETTO_CHECK(slice);\n    auto res_code \u003d cur_.decompressor.FeedAndExtract(\n        slice-\u003edata(), slice-\u003esize(), [](const uint8_t*, size_t) {\n          // Intentionally do nothing: we are only looking for the bounds of\n          // the deflate stream, we are not actually interested in the\n          // output.\n        });\n    switch (res_code) {\n      case GzipDecompressor::ResultCode::kNeedsMoreInput:\n        cur_.decompressor_bytes_fed +\u003d slice-\u003esize();\n        return std::nullopt;\n      case GzipDecompressor::ResultCode::kError:\n        return std::nullopt;\n      case GzipDecompressor::ResultCode::kOk:\n        PERFETTO_FATAL(\"Unexpected result code\");\n      case GzipDecompressor::ResultCode::kEof:\n        break;\n    }\n    cur_.decompressor_bytes_fed +\u003d\n        slice-\u003esize() - cur_.decompressor.AvailIn();\n    return cur_.decompressor_bytes_fed;\n  }\n  return cur_.hdr.compressed_size;\n}\n"
+            },
+            {
+              "path": "src/trace_processor/util/zip_reader.cc",
+              "range": {
+                "startLine": 237,
+                "startChar": 0,
+                "endLine": 264,
+                "endChar": 0
+              },
+              "replacement": "      auto len \u003d GetLengthOfCompressedStream();\n      if (!len)\n        return base::OkStatus();\n"
+            },
+            {
+              "path": "src/trace_processor/util/zip_reader.cc",
+              "range": {
+                "startLine": 265,
+                "startChar": 0,
+                "endLine": 266,
+                "endChar": 0
+              },
+              "replacement": "          reader_.SliceOff(reader_.start_offset(), *len);\n"
+            },
+            {
+              "path": "src/trace_processor/util/zip_reader.cc",
+              "range": {
+                "startLine": 268,
+                "startChar": 0,
+                "endLine": 269,
+                "endChar": 0
+              },
+              "replacement": "      PERFETTO_CHECK(reader_.PopFrontBytes(*len));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cf9f23044dc296f6d5513a8b0085e918eed1e5de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a7a099_984404d3",
+        "filename": "src/trace_processor/util/zip_reader.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-11T16:23:56Z",
+      "side": 1,
+      "message": "Maybe comment here why we need to track this.",
+      "range": {
+        "startLine": 174,
+        "startChar": 11,
+        "endLine": 174,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9f85fc08_17c62a99",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/util/zip_reader.h",
+              "range": {
+                "startLine": 174,
+                "startChar": 0,
+                "endLine": 174,
+                "endChar": 0
+              },
+              "replacement": "    // The decompressor needs to be fed with the whole compressed data in one\n    // go. This is the number of bytes fed so far.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cf9f23044dc296f6d5513a8b0085e918eed1e5de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
