@@ -45,102 +45,35 @@ export class WattsonProcessAggregationController extends AggregationController {
     if (selectedCpus.length === 0) return false;
 
     const duration = area.end - area.start;
-    const queryPrefix = `
+    const cpu_list = `(` + selectedCpus.join(`,`) + `)`;
+    engine.query(`
+      INCLUDE PERFETTO MODULE wattson.curves.powers;
+
       DROP TABLE IF EXISTS _ui_selection_window;
       CREATE PERFETTO TABLE _ui_selection_window AS
       SELECT
         ${area.start} as ts,
         ${duration} as dur;
-    `;
-    engine.query(
-      this.getEstimateProcessQuery(queryPrefix, selectedCpus, duration),
-    );
+
+      -- Packages filtered by CPU within the UI defined time window
+      DROP TABLE IF EXISTS _windowed_per_package_per_cpu;
+      CREATE VIRTUAL TABLE _windowed_per_package_per_cpu
+      USING
+        SPAN_JOIN(_ui_selection_window, _thread_process_power_joined);
+
+      -- Grouped by UTID and made CPU agnostic
+      CREATE VIEW ${this.kind} AS
+      SELECT
+        ROUND(SUM(estimate_mw * dur) / ${duration}, 2) as avg_mw,
+        ROUND(SUM(estimate_mw * dur) / 1000000000, 2) as total_mws,
+        pid,
+        p_name
+      FROM _windowed_per_package_per_cpu
+      WHERE cpu IN ${cpu_list}
+      GROUP BY upid;
+    `);
 
     return true;
-  }
-
-  // This function returns a query that gets the average and estimate from
-  // Wattson for the selection in the UI window based on process. The grouping
-  // by thread needs to 'remove' 2 dimensions; the threads need to be grouped
-  // over time and the processes need to be grouped over CPUs.
-  // 1. Window and associate process with proper Wattson estimate slice
-  // 2. Group all processes over time on a per CPU basis
-  // 3. Group all processes over all CPUs
-  getEstimateProcessQuery(
-    queryPrefix: string,
-    selectedCpus: number[],
-    duration: bigint,
-  ): string {
-    let query = queryPrefix;
-
-    // Estimate and total per UPID per CPU
-    selectedCpus.forEach((cpu) => {
-      query += `
-        -- Processes filtered by CPU
-        DROP TABLE IF EXISTS _per_cpu_threads;
-        CREATE PERFETTO TABLE _per_cpu_threads AS
-        SELECT ts, dur, cpu, utid
-        FROM sched WHERE cpu = ${cpu};
-
-        -- Processes filtered by CPU within the UI defined time window
-        DROP TABLE IF EXISTS _windowed_per_cpu_threads;
-        CREATE VIRTUAL TABLE _windowed_per_cpu_threads
-        USING
-          SPAN_JOIN(_ui_selection_window, _per_cpu_threads);
-
-        -- CPU specific track with slices for curves
-        DROP TABLE IF EXISTS _per_cpu_curve;
-        CREATE PERFETTO TABLE _per_cpu_curve AS
-        SELECT ts, dur, cpu${cpu}_curve
-        FROM _system_state_curves;
-
-        -- Filter out track when threads are available
-        DROP TABLE IF EXISTS _windowed_thread_curve;
-        CREATE VIRTUAL TABLE _windowed_thread_curve
-        USING SPAN_JOIN(_per_cpu_curve, _windowed_per_cpu_threads);
-
-        -- Total estimate per UPID per CPU
-        DROP TABLE IF EXISTS _total_per_process_cpu${cpu};
-        CREATE PERFETTO TABLE _total_per_process_cpu${cpu} AS
-        SELECT
-          SUM(cpu${cpu}_curve * dur) as total_pws,
-          SUM(dur) as dur,
-          COUNT(dur) as occurences,
-          process.upid,
-          process.pid,
-          process.name as p_name,
-          thread.name as t_name,
-          cpu
-        FROM _windowed_thread_curve as _thread_lvl
-        JOIN thread on _thread_lvl.utid = thread.utid
-        LEFT JOIN process on thread.upid = process.upid
-        GROUP BY thread.upid;
-      `;
-    });
-
-    // Estimate and total per UPID, removing CPU dimension
-    query += `
-      -- Grouped again by UPID, but this time to make it CPU agnostic
-      CREATE VIEW ${this.kind} AS
-      WITH _unioned_per_process_per_cpu AS (
-    `;
-    selectedCpus.forEach((cpu, i) => {
-      query += i != 0 ? `UNION ALL\n` : ``;
-      query += `SELECT * from _total_per_process_cpu${cpu}\n`;
-    });
-    query += `
-      )
-      SELECT
-        ROUND(SUM(total_pws) / ${duration}, 2) as avg_mw,
-        ROUND(SUM(total_pws) / 1000000000, 2) as total_mws,
-        pid,
-        p_name,
-        t_name
-      FROM _unioned_per_process_per_cpu
-      GROUP BY upid;
-    `;
-
-    return query;
   }
 
   getColumnDefinitions(): ColumnDef[] {

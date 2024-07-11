@@ -19,23 +19,65 @@ INCLUDE PERFETTO MODULE wattson.curves.ungrouped;
 -- system state basis
 CREATE PERFETTO TABLE _system_state_mw
 AS
+  SELECT ts, dur, 0 as cpu, cpu0_curve as estimate_mw
+  FROM _system_state_curves
+  UNION ALL
+  SELECT ts, dur, 1 as cpu, cpu1_curve as estimate_mw
+  FROM _system_state_curves
+  UNION ALL
+  SELECT ts, dur, 2 as cpu, cpu2_curve as estimate_mw
+  FROM _system_state_curves
+  UNION ALL
+  SELECT ts, dur, 3 as cpu, cpu3_curve as estimate_mw
+  FROM _system_state_curves
+  UNION ALL
+  SELECT ts, dur, 4 as cpu, cpu4_curve as estimate_mw
+  FROM _system_state_curves
+  UNION ALL
+  SELECT ts, dur, 5 as cpu, cpu5_curve as estimate_mw
+  FROM _system_state_curves
+  UNION ALL
+  SELECT ts, dur, 6 as cpu, cpu6_curve as estimate_mw
+  FROM _system_state_curves
+  UNION ALL
+  SELECT ts, dur, 7 as cpu, cpu7_curve as estimate_mw
+  FROM _system_state_curves
+ORDER BY cpu, ts;
+
+CREATE PERFETTO TABLE _continuous_system_state_mw AS
+WITH sequences AS(
+  -- Concatenate time continuous slices
+  SELECT
+    ts,
+    dur,
+    estimate_mw,
+    cpu,
+    _auto_id -
+    ROW_NUMBER() OVER (PARTITION BY cpu, estimate_mw ORDER BY cpu, ts) as sequence
+  FROM _system_state_mw
+)
+SELECT ts, SUM(dur) as dur, estimate_mw, cpu
+FROM sequences
+GROUP BY estimate_mw, sequence
+ORDER by cpu, ts;
+
+DROP TABLE IF EXISTS _sched_power_partitioned;
+CREATE VIRTUAL TABLE _sched_power_partitioned
+  USING SPAN_JOIN(sched partitioned cpu, _continuous_system_state_mw partitioned cpu);
+
+CREATE PERFETTO TABLE _thread_process_power_joined AS
 SELECT
   ts,
   dur,
-  cpu0_curve as cpu0_mw,
-  cpu1_curve as cpu1_mw,
-  cpu2_curve as cpu2_mw,
-  cpu3_curve as cpu3_mw,
-  cpu4_curve as cpu4_mw,
-  cpu5_curve as cpu5_mw,
-  cpu6_curve as cpu6_mw,
-  cpu7_curve as cpu7_mw,
-  -- LUT for l3 is scaled by 10^6 to save resolution and in units of kWs. Scale
-  -- this by 10^3 so when divided by ns, result is in units of mW
-  (
-    (
-      IFNULL(l3_hit_value, 0) + IFNULL(l3_miss_value, 0)
-    ) * 1000 / dur
-  ) + static_curve as dsu_scu_mw
-FROM _system_state_curves;
+  estimate_mw,
+  utid,
+  upid,
+  tid,
+  pid,
+  cpu,
+  thread.name as t_name,
+  process.name as p_name
+FROM _sched_power_partitioned
+JOIN thread USING (utid)
+LEFT JOIN process USING (upid);
 
