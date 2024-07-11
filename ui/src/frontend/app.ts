@@ -35,7 +35,11 @@ import {maybeRenderFullscreenModalDialog} from '../widgets/modal';
 
 import {onClickCopy} from './clipboard';
 import {CookieConsent} from './cookie_consent';
-import {getTimeSpanOfSelectionOrVisibleWindow, globals} from './globals';
+import {
+  SqlResultsMenuItem,
+  getTimeSpanOfSelectionOrVisibleWindow,
+  globals,
+} from './globals';
 import {toggleHelp} from './help_modal';
 import {Notes} from './notes';
 import {Omnibox, OmniboxOption} from './omnibox';
@@ -58,6 +62,7 @@ import {Utid} from './sql_types';
 import {getThreadInfo} from './thread_and_process_info';
 import {THREAD_STATE_TRACK_KIND} from '../core/track_kinds';
 import {DisposableStack} from '../base/disposable_stack';
+import {AddDebugTrackMenu} from './debug_tracks/add_debug_track_menu';
 
 function renderPermalink(): m.Children {
   const hash = globals.permalinkHash;
@@ -121,6 +126,21 @@ export class App implements m.ClassComponent {
   constructor() {
     this.trash.use(new Notes());
     this.trash.use(new AggregationsTabs());
+
+    const menuItem: SqlResultsMenuItem = {
+      text: 'Add Debug Track',
+      renderPopup: (engine, query, columns) =>
+        m(AddDebugTrackMenu, {
+          dataSource: {
+            sqlSource: query,
+            columns: columns,
+          },
+          engine,
+        }),
+    };
+
+    globals.sqlResultsMenuItems.add(menuItem);
+    this.trash.defer(() => globals.sqlResultsMenuItems.delete(menuItem));
   }
 
   private getEngine(): Engine | undefined {
