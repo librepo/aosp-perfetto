@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e442447_db31d124",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-11T20:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad9be314_88dd2183",
+      "range": {
+        "startLine": 1085,
+        "startChar": 6,
+        "endLine": 1088,
+        "endChar": 35
+      },
+      "revId": "0263abc771b179942ca0aa27e43903ccbf138444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c36be5c6_e6398d6a",
@@ -55,6 +79,30 @@
       "writtenOn": "2024-07-11T13:04:32Z",
       "side": 1,
       "message": "Same here",
+      "range": {
+        "startLine": 79,
+        "startChar": 6,
+        "endLine": 82,
+        "endChar": 35
+      },
+      "revId": "0263abc771b179942ca0aa27e43903ccbf138444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b58965f_f45c023b",
+        "filename": "ui/src/core_plugins/perf_samples_profile/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-11T20:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c36be5c6_e6398d6a",
       "range": {
         "startLine": 79,
         "startChar": 6,
