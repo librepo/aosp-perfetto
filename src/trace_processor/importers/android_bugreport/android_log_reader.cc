@@ -16,15 +16,22 @@
 
 #include "src/trace_processor/importers/android_bugreport/android_log_reader.h"
 
-#include <string.h>
+#include <algorithm>
+#include <cstdint>
 #include <optional>
+#include <string>
+#include <utility>
 
-#include "perfetto/base/logging.h"
-#include "perfetto/base/time.h"
-#include "perfetto/ext/base/string_utils.h"
-#include "src/trace_processor/types/trace_processor_context.h"
-
+#include "perfetto/base/status.h"
 #include "protos/perfetto/common/android_log_constants.pbzero.h"
+#include "protos/perfetto/trace/clock_snapshot.pbzero.h"
+#include "src/trace_processor/importers/android_bugreport/android_log_event.h"
+#include "src/trace_processor/importers/common/clock_tracker.h"
+#include "src/trace_processor/sorter/trace_sorter.h"
+#include "src/trace_processor/storage/stats.h"
+#include "src/trace_processor/storage/trace_storage.h"
+#include "src/trace_processor/types/trace_processor_context.h"
+#include "src/trace_processor/util/status_macros.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -84,167 +91,178 @@ std::optional<int> ReadNumAndAdvance(base::StringView* it,
   return num;
 }
 
-enum class LogcatFormat {
-  kUnknown = 0,
+int32_t GuessYear(TraceProcessorContext* context) {
+  constexpr int64_t one_second_in_ns = 1LL * 1000LL * 1000LL * 1000LL;
+  int64_t s = context->sorter->max_timestamp() / one_second_in_ns;
+  time_t time_s = static_cast<time_t>(s);
+  struct tm* time_tm = gmtime(&time_s);
+  return time_tm->tm_year + 1900;
+}
 
-  // 01-02 03:04:05.678901 1000 2000 V Tag: Message
-  kPersistentLog,
-
-  // 06-24 15:57:11.346  1000  1493  1918 D Tag: Message
-  // or also
-  // 07-28 14:25:22.181  root     0     0 I Tag : Message
-  kBugreport
-};
-
-LogcatFormat DetectFormat(base::StringView line) {
-  auto p = base::SplitString(line.ToStdString(), " ");
-  if (p.size() < 5)
-    return LogcatFormat::kUnknown;
-
-  if (p[0].size() != 5 || p[0][2] != '-')
-    return LogcatFormat::kUnknown;
-
-  if (p[1].size() < 10 || p[1][2] != ':' || p[1][5] != ':' || p[1][8] != '.')
-    return LogcatFormat::kUnknown;
-
-  if (p[4].size() == 1 && p[4][0] >= 'A' && p[4][0] <= 'Z')
-    return LogcatFormat::kPersistentLog;
-
-  if (p[5].size() == 1 && p[5][0] >= 'A' && p[5][0] <= 'Z')
-    return LogcatFormat::kBugreport;
-
-  return LogcatFormat::kUnknown;
+bool SameEvent(const AndroidLogEvent& lhs, const AndroidLogEvent& rhs) {
+  return lhs.msg == rhs.msg && lhs.tag == rhs.tag && lhs.tid == rhs.tid &&
+         lhs.pid == rhs.pid;
 }
 
 }  // namespace
+AndroidLogReader::AndroidLogReader(TraceProcessorContext* context)
+    : context_(context), year_(GuessYear(context_)) {}
 
-// Parses a bunch of logcat lines and appends broken down events into
-// `log_events`.
-void AndroidLogParser::ParseLogLines(std::vector<base::StringView> lines,
-                                     std::vector<AndroidLogEvent>* log_events,
-                                     size_t dedupe_idx) {
-  int parse_failures = 0;
-  LogcatFormat fmt = LogcatFormat::kUnknown;
-  for (auto line : lines) {
-    if (line.size() < 30 ||
-        (line.at(0) == '-' && line.at(1) == '-' && line.at(2) == '-')) {
-      // These are markers like "--------- switch to radio" which we ignore.
-      // The smallest valid logcat line has around 30 chars, as follows:
-      // "06-24 23:10:00.123  1 1 D : ..."
-      continue;
+AndroidLogReader::AndroidLogReader(TraceProcessorContext* context, int32_t year)
+    : context_(context), year_(year) {}
+
+AndroidLogReader::~AndroidLogReader() = default;
+
+util::Status AndroidLogReader::ParseLine(base::StringView line) {
+  if (line.size() < 30 ||
+      (line.at(0) == '-' && line.at(1) == '-' && line.at(2) == '-')) {
+    // These are markers like "--------- switch to radio" which we ignore.
+    // The smallest valid logcat line has around 30 chars, as follows:
+    // "06-24 23:10:00.123  1 1 D : ..."
+    return base::OkStatus();
+  }
+
+  if (!format_.has_value()) {
+    format_ = AndroidLogEvent::DetectFormat(line);
+    if (!format_.has_value()) {
+      PERFETTO_DLOG("Could not detect logcat format for: |%s|",
+                    line.ToStdString().c_str());
+      context_->storage->IncrementStats(stats::android_log_format_invalid);
+      return base::OkStatus();
     }
-    if (fmt == LogcatFormat::kUnknown) {
-      fmt = DetectFormat(line);
-      if (fmt == LogcatFormat::kUnknown) {
-        PERFETTO_DLOG("Could not detect logcat format for: |%s|",
-                      line.ToStdString().c_str());
-        storage_->IncrementStats(stats::android_log_format_invalid);
-        return;
-      }
+  }
+
+  base::StringView it = line;
+  // 06-24 16:24:23.441532 23153 23153 I wm_on_stop_called: message ...
+  // 07-28 14:25:13.506  root     0     0 I x86/fpu : Supporting XSAVE feature
+  // 0x002: 'SSE registers'
+  std::optional<int> month = ReadNumAndAdvance(&it, '-');
+  std::optional<int> day = ReadNumAndAdvance(&it, ' ');
+  std::optional<int> hour = ReadNumAndAdvance(&it, ':');
+  std::optional<int> minute = ReadNumAndAdvance(&it, ':');
+  std::optional<int> sec = ReadNumAndAdvance(&it, '.');
+  std::optional<int> ns = ReadNumAndAdvance(&it, ' ', 1000 * 1000 * 1000);
+
+  if (format_ == AndroidLogEvent::Format::kBugreport)
+    ReadNumAndAdvance(&it, ' ');  // Skip the UID column.
+
+  std::optional<int> pid = ReadNumAndAdvance(&it, ' ');
+  std::optional<int> tid = ReadNumAndAdvance(&it, ' ');
+
+  if (!month || !day || !hour || !minute || !sec || !ns || !pid || !tid) {
+    context_->storage->IncrementStats(stats::android_log_num_failed);
+    return base::OkStatus();
+  }
+
+  if (it.size() < 4 || it.at(1) != ' ') {
+    context_->storage->IncrementStats(stats::android_log_num_failed);
+    return base::OkStatus();
+  }
+
+  char prio_str = it.at(0);
+  int prio = protos::pbzero::AndroidLogPriority::PRIO_UNSPECIFIED;
+  if ('V' == prio_str) {
+    prio = protos::pbzero::AndroidLogPriority::PRIO_VERBOSE;
+  } else if ('D' == prio_str) {
+    prio = protos::pbzero::AndroidLogPriority::PRIO_DEBUG;
+  } else if ('I' == prio_str) {
+    prio = protos::pbzero::AndroidLogPriority::PRIO_INFO;
+  } else if ('W' == prio_str) {
+    prio = protos::pbzero::AndroidLogPriority::PRIO_WARN;
+  } else if ('E' == prio_str) {
+    prio = protos::pbzero::AndroidLogPriority::PRIO_ERROR;
+  } else if ('F' == prio_str) {
+    prio = protos::pbzero::AndroidLogPriority::PRIO_FATAL;
+  }
+
+  it = it.substr(2);
+
+  // Find the ': ' that defines the boundary between the tag and message.
+  // We can't just look for ':' because various HALs emit tags with a ':'.
+  base::StringView cat;
+  for (size_t i = 0; i < it.size() - 1; ++i) {
+    if (it.at(i) == ':' && it.at(i + 1) == ' ') {
+      cat = it.substr(0, i);
+      it = it.substr(i + 2);
+      break;
     }
+  }
+  // Trim trailing spaces, happens in kernel events (e.g. "init   :").
+  while (!cat.empty() && cat.at(cat.size() - 1) == ' ')
+    cat = cat.substr(0, cat.size() - 1);
 
-    base::StringView it = line;
-    // 06-24 16:24:23.441532 23153 23153 I wm_on_stop_called: message ...
-    // 07-28 14:25:13.506  root     0     0 I x86/fpu : Supporting XSAVE feature
-    // 0x002: 'SSE registers'
-    std::optional<int> month = ReadNumAndAdvance(&it, '-');
-    std::optional<int> day = ReadNumAndAdvance(&it, ' ');
-    std::optional<int> hour = ReadNumAndAdvance(&it, ':');
-    std::optional<int> minute = ReadNumAndAdvance(&it, ':');
-    std::optional<int> sec = ReadNumAndAdvance(&it, '.');
-    std::optional<int> ns = ReadNumAndAdvance(&it, ' ', 1000 * 1000 * 1000);
+  base::StringView msg = it;  // The rest is the log message.
 
-    if (fmt == LogcatFormat::kBugreport)
-      ReadNumAndAdvance(&it, ' ');  // Skip the UID column.
+  int64_t secs = base::MkTime(year_, *month, *day, *hour, *minute, *sec);
+  int64_t event_ts = secs * 1000000000ll + *ns;
 
-    std::optional<int> pid = ReadNumAndAdvance(&it, ' ');
-    std::optional<int> tid = ReadNumAndAdvance(&it, ' ');
+  AndroidLogEvent event;
+  event.pid = static_cast<uint32_t>(*pid);
+  event.tid = static_cast<uint32_t>(*tid);
+  event.prio = static_cast<uint32_t>(prio);
+  event.tag = context_->storage->InternString(cat);
+  event.msg = context_->storage->InternString(msg);
 
-    if (!month || !day || !hour || !minute || !sec || !ns || !pid || !tid) {
-      ++parse_failures;
-      continue;
+  return ProcessEvent(event_ts, std::move(event));
+}
+
+util::Status AndroidLogReader::ProcessEvent(int64_t event_ts_ns,
+                                            AndroidLogEvent event) {
+  return SendToSorter(event_ts_ns, std::move(event));
+}
+
+util::Status AndroidLogReader::SendToSorter(int64_t event_ts_ns,
+                                            AndroidLogEvent event) {
+  ASSIGN_OR_RETURN(
+      int64_t trace_ts,
+      context_->clock_tracker->ToTraceTime(
+          protos::pbzero::ClockSnapshot::Clock::REALTIME, event_ts_ns));
+  context_->sorter->PushAndroidLogEvent(trace_ts, std::move(event));
+  return base::OkStatus();
+}
+
+void AndroidLogReader::EndOfStream(base::StringView) {}
+
+BufferingAndroidLogReader::~BufferingAndroidLogReader() = default;
+
+base::Status BufferingAndroidLogReader::ProcessEvent(int64_t event_ts,
+                                                     AndroidLogEvent event) {
+  RETURN_IF_ERROR(SendToSorter(event_ts, event));
+  events_.push_back(
+      TimestampedAndroidLogEvent{event_ts / 1000000, std::move(event), false});
+  return base::OkStatus();
+}
+
+DedupingAndroidLogReader::DedupingAndroidLogReader(
+    TraceProcessorContext* context,
+    int32_t year,
+    std::vector<TimestampedAndroidLogEvent> events)
+    : AndroidLogReader(context, year), events_(std::move(events)) {
+  std::sort(events_.begin(), events_.end());
+}
+
+DedupingAndroidLogReader::~DedupingAndroidLogReader() {}
+
+base::Status DedupingAndroidLogReader::ProcessEvent(int64_t event_ts,
+                                                    AndroidLogEvent event) {
+  const auto comp = [](const TimestampedAndroidLogEvent& lhs,
+                       int64_t rhs_time_ms) {
+    return lhs.time_ms < rhs_time_ms;
+  };
+  const auto event_ms = event_ts / 1000000;
+
+  for (auto it =
+           std::lower_bound(events_.begin(), events_.end(), event_ms, comp);
+       it != events_.end() && it->time_ms == event_ms; ++it) {
+    // Duplicate found
+    if (!it->seen && SameEvent(it->event, event)) {
+      // "Remove" the entry from the list
+      it->seen = true;
+      return base::OkStatus();
     }
+  }
 
-    if (it.size() < 4 || it.at(1) != ' ') {
-      ++parse_failures;
-      continue;
-    }
-
-    char prio_str = it.at(0);
-    int prio = protos::pbzero::AndroidLogPriority::PRIO_UNSPECIFIED;
-    if ('V' == prio_str) {
-      prio = protos::pbzero::AndroidLogPriority::PRIO_VERBOSE;
-    } else if ('D' == prio_str) {
-      prio = protos::pbzero::AndroidLogPriority::PRIO_DEBUG;
-    } else if ('I' == prio_str) {
-      prio = protos::pbzero::AndroidLogPriority::PRIO_INFO;
-    } else if ('W' == prio_str) {
-      prio = protos::pbzero::AndroidLogPriority::PRIO_WARN;
-    } else if ('E' == prio_str) {
-      prio = protos::pbzero::AndroidLogPriority::PRIO_ERROR;
-    } else if ('F' == prio_str) {
-      prio = protos::pbzero::AndroidLogPriority::PRIO_FATAL;
-    }
-
-    it = it.substr(2);
-
-    // Find the ': ' that defines the boundary between the tag and message.
-    // We can't just look for ':' because various HALs emit tags with a ':'.
-    base::StringView cat;
-    for (size_t i = 0; i < it.size() - 1; ++i) {
-      if (it.at(i) == ':' && it.at(i + 1) == ' ') {
-        cat = it.substr(0, i);
-        it = it.substr(i + 2);
-        break;
-      }
-    }
-    // Trim trailing spaces, happens in kernel events (e.g. "init   :").
-    while (!cat.empty() && cat.at(cat.size() - 1) == ' ')
-      cat = cat.substr(0, cat.size() - 1);
-
-    base::StringView msg = it;  // The rest is the log message.
-
-    int64_t secs = base::MkTime(year_, *month, *day, *hour, *minute, *sec);
-    int64_t ts = secs * 1000000000ll + *ns;
-
-    AndroidLogEvent evt{ts,
-                        static_cast<uint32_t>(*pid),
-                        static_cast<uint32_t>(*tid),
-                        static_cast<uint32_t>(prio),
-                        storage_->InternString(cat),
-                        storage_->InternString(msg)};
-
-    if (dedupe_idx > 0) {
-      // Search for dupes before inserting.
-      // Events in the [0, dedupe_idx] range are sorted by timestamp with ns
-      // resolution. Here we search for dupes within the same millisecond of
-      // the event we are trying to insert. The /1000000*1000000 is to deal with
-      // the fact that events coming from the persistent log have us resolution,
-      // while events from dumpstate (which are often dupes of persistent ones)
-      // have only ms resolution. Here we consider an event a dupe if it has
-      // the same ms-truncated solution, same pid, tid and message.
-      AndroidLogEvent etrunc = evt;
-      etrunc.ts = etrunc.ts / 1000000 * 1000000;
-      auto begin = log_events->begin();
-      auto end = log_events->begin() + static_cast<ssize_t>(dedupe_idx);
-      bool dupe_found = false;
-      for (auto eit = std::lower_bound(begin, end, etrunc); eit < end; ++eit) {
-        if (eit->ts / 1000000 * 1000000 != etrunc.ts)
-          break;
-        if (eit->msg == evt.msg && eit->tag == evt.tag && eit->tid == evt.tid &&
-            eit->pid == evt.pid) {
-          dupe_found = true;
-          break;
-        }
-      }
-      if (dupe_found) {
-        continue;  // Skip the current line.
-      }
-    }  // if (dedupe_idx)
-
-    log_events->emplace_back(std::move(evt));
-  }  //  for (line : lines)
-  storage_->IncrementStats(stats::android_log_num_failed, parse_failures);
+  return SendToSorter(event_ts, std::move(event));
 }
 
 }  // namespace trace_processor

@@ -17,33 +17,20 @@
 #ifndef SRC_TRACE_PROCESSOR_IMPORTERS_ANDROID_BUGREPORT_ANDROID_LOG_READER_H_
 #define SRC_TRACE_PROCESSOR_IMPORTERS_ANDROID_BUGREPORT_ANDROID_LOG_READER_H_
 
-#include <stdint.h>
-
-#include <vector>
-
+#include <cstdint>
+#include <functional>
+#include <optional>
+#include "perfetto/base/status.h"
+#include "perfetto/ext/base/status_or.h"
 #include "perfetto/ext/base/string_view.h"
-#include "src/trace_processor/storage/trace_storage.h"
+#include "perfetto/trace_processor/trace_blob_view.h"
+#include "src/trace_processor/importers/android_bugreport/android_log_event.h"
+#include "src/trace_processor/importers/android_bugreport/chunked_line_reader.h"
 
 namespace perfetto {
 namespace trace_processor {
 
-struct AndroidLogEvent {
-  int64_t ts;  // Nanoseconds since Epoch.
-  uint32_t pid;
-  uint32_t tid;
-  uint32_t prio;  // Refer to enum ::protos::pbzero::AndroidLogPriority.
-  StringId tag;
-  StringId msg;
-
-  // For std::sort().
-  bool operator<(const AndroidLogEvent& o) const { return ts < o.ts; }
-
-  // For gtest.
-  bool operator==(const AndroidLogEvent& o) const {
-    return std::tie(ts, pid, tid, prio, tag, msg) ==
-           std::tie(o.ts, o.pid, o.tid, o.prio, o.tag, o.msg);
-  }
-};
+class TraceProcessorContext;
 
 // Parses log lines coming from persistent logcat (FS/data/misc/logd), interns
 // string in the TP string pools and populates a vector of AndroidLogEvent
@@ -54,26 +41,90 @@ struct AndroidLogEvent {
 //    This is typically found in persistent logcat (FS/data/misc/logd/)
 // 2) 06-24 15:57:11.346 <uid> <pid> <tid> D Tag: Message
 //    This is typically found in the recent logcat dump in bugreport-xxx.txt
-class AndroidLogParser {
+class AndroidLogReader : public ChunkedLineReader {
  public:
-  explicit AndroidLogParser(int year, TraceStorage* storage)
-      : storage_(storage), year_(year) {}
-  ~AndroidLogParser() = default;
+  // Log cat will not write year into the trace so the caller needs to figure it
+  // out. If not provided the reader will make a best guess.
+  explicit AndroidLogReader(TraceProcessorContext* context);
+  AndroidLogReader(TraceProcessorContext* context, int32_t year);
 
-  // Decodes logcat events for the input `lines` and appends them into
-  // `log_events`. If `dedupe_idx` is != 0, it checks for duplicate entries
-  // before inserting and skips the insertion if a dupe is found. Dupes are
-  // searched in the first `dedupe_idx` entries of `log_events`. In practice
-  // `dedupe_idx` is the log_events.size() for the last std::sort() call.
-  // The de-duping logic truncates timestamps to millisecond resolution, to
-  // handle the mismatching resolution of dumpstate (ms) vs persistent log (us).
-  void ParseLogLines(std::vector<base::StringView> lines,
-                     std::vector<AndroidLogEvent>* log_events,
-                     size_t dedupe_idx = 0);
+  ~AndroidLogReader() override;
+
+  util::Status ParseLine(base::StringView line) override;
+  void EndOfStream(base::StringView leftovers) override;
+
+  // Called for each event parsed from the stream.
+  // `event_ts_ns` is the ts of the event as read from the log.
+  // Default implementation just calls `SendToSorter`.
+  virtual base::Status ProcessEvent(int64_t event_ts, AndroidLogEvent event);
+
+ protected:
+  // Sends the given event to the sorting stage.
+  // `event_ts_ns` is the ts of the event as read from the log and will be
+  // converted to a trace_ts (with necessary clock conversions applied)
+  base::Status SendToSorter(int64_t event_ts_ns, AndroidLogEvent event);
 
  private:
-  TraceStorage* const storage_;
-  int year_ = 0;
+  TraceProcessorContext* const context_;
+  std::optional<AndroidLogEvent::Format> format_;
+  int32_t year_;
+};
+
+// Helper struct to deduplicate events.
+// When reading bug reports log data will be present in a dumpstate file and in
+// the log cat files.
+struct TimestampedAndroidLogEvent {
+  // Log timestamp. We use ms resolution because dumpstate files only write at
+  // this resolution.
+  int64_t time_ms;
+  AndroidLogEvent event;
+  // Flag to track whether a given event was already matched by the
+  // deduplication logic. When set to true we will no longer consider this event
+  // as a candidate for deduplication.
+  bool seen;
+
+  // Only sort by time to find duplicates at the same ts.
+  bool operator<(const TimestampedAndroidLogEvent& other) const {
+    return time_ms < other.time_ms;
+  }
+};
+
+// Same as AndroidLogReader (sends events to sorter), but also stores them in a
+// vector that can later be feed to a `DedupingAndroidLogReader` instance.
+class BufferingAndroidLogReader : public AndroidLogReader {
+ public:
+  BufferingAndroidLogReader(TraceProcessorContext* context, int32_t year)
+      : AndroidLogReader(context, year) {}
+  ~BufferingAndroidLogReader() override;
+
+  base::Status ProcessEvent(int64_t event_ts, AndroidLogEvent event) override;
+
+  std::vector<TimestampedAndroidLogEvent> ConsumeBufferedEvents() && {
+    return std::move(events_);
+  }
+
+ private:
+  std::vector<TimestampedAndroidLogEvent> events_;
+};
+
+// Similar to `AndroidLogReader` but this class will not forward duplicate
+// events. These are events already present in a given vector of events.
+class DedupingAndroidLogReader : public AndroidLogReader {
+ public:
+  // Creates a reader that will not forward events already present in the given
+  // vector. Note that entries in the vector will only be matched once. That is
+  // when a match is found in the vector the event is not send to the sorter,
+  // but the event is removed from the vector (seen flag is set to true) so that
+  // subsequent event will not match that entry.
+  DedupingAndroidLogReader(TraceProcessorContext* context,
+                           int32_t year,
+                           std::vector<TimestampedAndroidLogEvent> events);
+  ~DedupingAndroidLogReader() override;
+
+  base::Status ProcessEvent(int64_t event_ts, AndroidLogEvent event) override;
+
+ private:
+  std::vector<TimestampedAndroidLogEvent> events_;
 };
 
 }  // namespace trace_processor
