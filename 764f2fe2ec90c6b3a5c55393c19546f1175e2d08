@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc105c32_7c31859e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-07-12T03:20:32Z",
+      "side": 1,
+      "message": "Hi @ddiproietto, please take a look as code owner, thank you.",
+      "revId": "764f2fe2ec90c6b3a5c55393c19546f1175e2d08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
