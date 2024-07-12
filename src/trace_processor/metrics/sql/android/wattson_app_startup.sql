@@ -22,7 +22,7 @@ CREATE PERFETTO VIEW _app_startup_window AS
 SELECT
   ts,
   dur,
-  startup_id
+  startup_id as period_id
 FROM android_startups;
 
 DROP TABLE IF EXISTS _windowed_wattson;
@@ -53,7 +53,7 @@ SELECT * FROM _wattson_cpu_subrail_grouped!(
 DROP VIEW IF EXISTS _cpu_subsubrail_estimate_per_startup_proto;
 CREATE PERFETTO VIEW _cpu_subsubrail_estimate_per_startup_proto AS
 SELECT
-  startup_id,
+  period_id,
   policy,
   RepeatedField(
     AndroidWattsonRailEstimate(
@@ -62,13 +62,13 @@ SELECT
     )
   ) AS proto
 FROM _wattson_cpu_subsubrail_grouped
-GROUP BY startup_id, policy;
+GROUP BY period_id, policy;
 
 -- Grouped by CPU policy
 DROP VIEW IF EXISTS _cpu_subrail_estimate_per_startup_proto;
 CREATE PERFETTO VIEW _cpu_subrail_estimate_per_startup_proto AS
 SELECT
-  startup_id,
+  period_id,
   RepeatedField(
     AndroidWattsonRailEstimate(
       'name', name,
@@ -78,14 +78,14 @@ SELECT
   ) AS proto
 FROM _wattson_cpu_subrail_grouped
 -- Some subrails will not have any subsubrails, so LEFT JOIN
-LEFT JOIN _cpu_subsubrail_estimate_per_startup_proto USING (startup_id, policy)
-GROUP BY startup_id;
+LEFT JOIN _cpu_subsubrail_estimate_per_startup_proto USING (period_id, policy)
+GROUP BY period_id;
 
 -- Grouped into single entry for entirety of CPU system
 DROP VIEW IF EXISTS _cpu_rail_estimate_per_startup_proto;
 CREATE PERFETTO VIEW _cpu_rail_estimate_per_startup_proto AS
 SELECT
-  startup_id,
+  period_id,
   RepeatedField(
     AndroidWattsonRailEstimate(
       'name', name,
@@ -94,8 +94,8 @@ SELECT
     )
   ) AS proto
 FROM _wattson_cpu_rail_total
-JOIN _cpu_subrail_estimate_per_startup_proto USING (startup_id)
-GROUP BY startup_id;
+JOIN _cpu_subrail_estimate_per_startup_proto USING (period_id)
+GROUP BY period_id;
 
 DROP VIEW IF EXISTS wattson_app_startup_output;
 CREATE PERFETTO VIEW wattson_app_startup_output AS
@@ -104,13 +104,13 @@ SELECT AndroidWattsonTimePeriodMetric(
   'period_info', (
     SELECT RepeatedField(
       AndroidWattsonEstimateInfo(
-        'period_id', startup_id,
+        'period_id', period_id,
         'period_dur', dur,
         'rail', _cpu_rail_estimate_per_startup_proto.proto
       )
     )
     FROM _app_startup_window
-    JOIN _cpu_rail_estimate_per_startup_proto USING (startup_id)
+    JOIN _cpu_rail_estimate_per_startup_proto USING (period_id)
   )
 );
 

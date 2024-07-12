@@ -36,9 +36,9 @@ RETURNS TableOrSubquery AS
   -- converting to pWs need to scale by 10^3
   SUM(l3_hit_value + l3_miss_value) * 1000 as l3_pws,
   SUM(dur) as total_dur,
-  startup_id
+  period_id
   FROM $_windowed_wattson
-  GROUP BY startup_id
+  GROUP BY period_id
 );
 
 CREATE PERFETTO MACRO _wattson_cpu_rail_total(
@@ -47,7 +47,7 @@ CREATE PERFETTO MACRO _wattson_cpu_rail_total(
 RETURNS TableOrSubquery AS
 (
   SELECT
-    startup_id,
+    period_id,
     total_dur,
     'cpu_subsystem' as name,
     (
@@ -56,7 +56,7 @@ RETURNS TableOrSubquery AS
       static_pws + l3_pws
     ) / total_dur as estimate_mw
   FROM $_wattson_base_components_pws
-  GROUP BY startup_id
+  GROUP BY period_id
 );
 
 CREATE PERFETTO MACRO _wattson_cpu_subsubrail_grouped(
@@ -65,76 +65,76 @@ CREATE PERFETTO MACRO _wattson_cpu_subsubrail_grouped(
 RETURNS TableOrSubquery AS
 (
   SELECT
-    startup_id,
+    period_id,
     'cpu0' as name,
     map.policy,
     cpu0_pws / total_dur as estimate_mw
   FROM $_wattson_base_components_pws
   CROSS JOIN _dev_cpu_policy_map as map WHERE map.cpu = 0
-  GROUP BY startup_id
+  GROUP BY period_id
   UNION ALL
   SELECT
-    startup_id,
+    period_id,
     'cpu1' as name,
     map.policy,
     cpu1_pws / total_dur as estimate_mw
   FROM $_wattson_base_components_pws
   CROSS JOIN _dev_cpu_policy_map as map WHERE map.cpu = 1
-  GROUP BY startup_id
+  GROUP BY period_id
   UNION ALL
   SELECT
-    startup_id,
+    period_id,
     'cpu2' as name,
     map.policy,
     cpu2_pws / total_dur as estimate_mw
   FROM $_wattson_base_components_pws
   CROSS JOIN _dev_cpu_policy_map as map WHERE map.cpu = 2
-  GROUP BY startup_id
+  GROUP BY period_id
   UNION ALL
   SELECT
-    startup_id,
+    period_id,
     'cpu3' as name,
     map.policy,
     cpu3_pws / total_dur as estimate_mw
   FROM $_wattson_base_components_pws
   CROSS JOIN _dev_cpu_policy_map as map WHERE map.cpu = 3
-  GROUP BY startup_id
+  GROUP BY period_id
   UNION ALL
   SELECT
-    startup_id,
+    period_id,
     'cpu4' as name,
     map.policy,
     cpu4_pws / total_dur as estimate_mw
   FROM $_wattson_base_components_pws
   CROSS JOIN _dev_cpu_policy_map as map WHERE map.cpu = 4
-  GROUP BY startup_id
+  GROUP BY period_id
   UNION ALL
   SELECT
-    startup_id,
+    period_id,
     'cpu5' as name,
     map.policy,
     cpu5_pws / total_dur as estimate_mw
   FROM $_wattson_base_components_pws
   CROSS JOIN _dev_cpu_policy_map as map WHERE map.cpu = 5
-  GROUP BY startup_id
+  GROUP BY period_id
   UNION ALL
   SELECT
-    startup_id,
+    period_id,
     'cpu6' as name,
     map.policy,
     cpu6_pws / total_dur as estimate_mw
   FROM $_wattson_base_components_pws
   CROSS JOIN _dev_cpu_policy_map as map WHERE map.cpu = 6
-  GROUP BY startup_id
+  GROUP BY period_id
   UNION ALL
   SELECT
-    startup_id,
+    period_id,
     'cpu7' as name,
     map.policy,
     cpu7_pws / total_dur as estimate_mw
   FROM $_wattson_base_components_pws
   CROSS JOIN _dev_cpu_policy_map as map WHERE map.cpu = 7
-  GROUP BY startup_id
+  GROUP BY period_id
 );
 
 CREATE PERFETTO MACRO _wattson_cpu_subrail_grouped(
@@ -144,16 +144,16 @@ CREATE PERFETTO MACRO _wattson_cpu_subrail_grouped(
 RETURNS TableOrSubquery AS
 (
   SELECT
-    startup_id,
+    period_id,
     NULL as policy,
     'DSU_SCU' as name,
     (static_pws + l3_pws) / total_dur as estimate_mw
-  FROM $_wattson_base_components_pws GROUP BY startup_id
+  FROM $_wattson_base_components_pws GROUP BY period_id
   UNION ALL
   SELECT
-    startup_id,
+    period_id,
     policy,
     CONCAT('policy', policy) as name,
     SUM(estimate_mw) as estimate_mw
-  FROM $_wattson_cpu_subsubrail_grouped GROUP BY startup_id, policy
+  FROM $_wattson_cpu_subsubrail_grouped GROUP BY period_id, policy
 );
