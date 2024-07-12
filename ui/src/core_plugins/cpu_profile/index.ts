@@ -45,9 +45,10 @@ class CpuProfile implements Plugin {
     });
     for (; it.valid(); it.next()) {
       const utid = it.utid;
+      const upid = it.upid;
       const threadName = it.threadName;
       ctx.registerTrack({
-        uri: `perfetto.CpuProfile#${utid}`,
+        uri: `/process_${upid}/thread_${utid}`,
         displayName: `${threadName} (CPU Stack Samples)`,
         kind: CPU_PROFILE_TRACK_KIND,
         utid,

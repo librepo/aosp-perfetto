@@ -61,7 +61,7 @@ class PerfSamplesProfilePlugin implements Plugin {
     for (const it = pResult.iter({upid: NUM}); it.valid(); it.next()) {
       const upid = it.upid;
       ctx.registerTrack({
-        uri: `perfetto.PerfSamplesProfile#Process${upid}`,
+        uri: `/process_${upid}/perf_samples_profile`,
         displayName: `Process Callstacks`,
         kind: PERF_SAMPLES_PROFILE_TRACK_KIND,
         upid,
@@ -76,20 +76,21 @@ class PerfSamplesProfilePlugin implements Plugin {
       });
     }
     const tResult = await ctx.engine.query(`
-      select distinct utid, tid
+      select distinct utid, tid, upid
       from perf_sample
       join thread using (utid)
       where callsite_id is not null
     `);
     for (
-      const it = tResult.iter({utid: NUM, tid: NUM});
+      const it = tResult.iter({utid: NUM, tid: NUM, upid: NUM});
       it.valid();
       it.next()
     ) {
       const utid = it.utid;
+      const upid = it.upid;
       const tid = it.tid;
       ctx.registerTrack({
-        uri: `perfetto.PerfSamplesProfile#Thread${utid}`,
+        uri: `/process_${upid}/thread_${utid}/perf_samples_profile`,
         displayName: `Thread Callstacks ${tid}`,
         kind: PERF_SAMPLES_PROFILE_TRACK_KIND,
         utid,

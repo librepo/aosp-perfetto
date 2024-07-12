@@ -57,6 +57,7 @@ class ThreadSlicesPlugin implements Plugin {
     });
 
     for (; it.valid(); it.next()) {
+      const upid = it.upid;
       const utid = it.utid;
       const trackId = it.trackId;
       const trackName = it.trackName;
@@ -73,7 +74,7 @@ class ThreadSlicesPlugin implements Plugin {
       });
 
       ctx.registerTrack({
-        uri: `perfetto.ThreadSlices#${trackId}`,
+        uri: `/process_${upid}/thread_slice_${utid}`,
         displayName,
         trackIds: [trackId],
         kind: THREAD_SLICE_TRACK_KIND,
