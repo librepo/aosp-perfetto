@@ -143,10 +143,7 @@ SELECT
 CREATE PERFETTO TABLE _critical_path_thread_state_slice_raw
 AS
 SELECT
-  id_0 AS cr_id,
-  id_1 AS th_id,
-  ts,
-  dur
+  *
 FROM _interval_intersect!(_critical_path_all, _span_thread_state_slice, (utid));
 
 CREATE PERFETTO TABLE _critical_path_thread_state_slice
