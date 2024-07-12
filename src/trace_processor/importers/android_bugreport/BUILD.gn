@@ -19,8 +19,8 @@ source_set("android_bugreport") {
   sources = [
     "android_bugreport_parser.cc",
     "android_bugreport_parser.h",
-    "android_log_parser.cc",
-    "android_log_parser.h",
+    "android_log_reader.cc",
+    "android_log_reader.h",
   ]
   deps = [
     "../../../../gn:default_deps",
@@ -37,7 +37,7 @@ source_set("android_bugreport") {
 }
 
 perfetto_unittest_source_set("unittests") {
-  sources = [ "android_log_parser_unittest.cc" ]
+  sources = [ "android_log_reader_unittest.cc" ]
   testonly = true
   deps = [
     ":android_bugreport",

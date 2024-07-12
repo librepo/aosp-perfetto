@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "src/trace_processor/importers/android_bugreport/android_log_parser.h"
+#include "src/trace_processor/importers/android_bugreport/android_log_reader.h"
 
 #include "perfetto/base/time.h"
 #include "perfetto/ext/base/string_utils.h"
