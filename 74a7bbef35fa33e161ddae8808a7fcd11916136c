@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb8b53a7_63ab6c53",
+        "filename": "ui/src/frontend/debug_tracks/add_debug_track_menu.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-07-12T20:44:25Z",
+      "side": 1,
+      "message": "Sounds good!",
+      "parentUuid": "6d8eb4a9_e8a1a631",
+      "range": {
+        "startLine": 185,
+        "startChar": 14,
+        "endLine": 202,
+        "endChar": 16
+      },
+      "revId": "74a7bbef35fa33e161ddae8808a7fcd11916136c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3116b98_5bc52e9e",
@@ -71,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8416d6c7_f7bb3f93",
+        "filename": "ui/src/frontend/debug_tracks/debug_tracks.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-07-12T20:44:25Z",
+      "side": 1,
+      "message": "Ah gotcha -- added the separate pivot functions + helpers.",
+      "parentUuid": "5825ee9f_06da55a1",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 0
+      },
+      "revId": "74a7bbef35fa33e161ddae8808a7fcd11916136c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "404dd4e9_9c5c23e3",
@@ -94,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5fcaf64_a3ee6b40",
+        "filename": "ui/src/frontend/debug_tracks/debug_tracks.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-07-12T20:44:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "404dd4e9_9c5c23e3",
+      "range": {
+        "startLine": 148,
+        "startChar": 19,
+        "endLine": 148,
+        "endChar": 24
+      },
+      "revId": "74a7bbef35fa33e161ddae8808a7fcd11916136c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2b61778_37c8997b",
@@ -107,6 +179,30 @@
       "writtenOn": "2024-06-18T17:26:35Z",
       "side": 1,
       "message": "Could we pass `undefined` here to indicate absence of the data rather than an empty string?",
+      "range": {
+        "startLine": 247,
+        "startChar": 24,
+        "endLine": 247,
+        "endChar": 27
+      },
+      "revId": "74a7bbef35fa33e161ddae8808a7fcd11916136c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff93bd77_64539044",
+        "filename": "ui/src/frontend/debug_tracks/debug_tracks.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-07-12T20:44:25Z",
+      "side": 1,
+      "message": "No longer needed now with the separate pivot functions.",
+      "parentUuid": "d2b61778_37c8997b",
       "range": {
         "startLine": 247,
         "startChar": 24,
