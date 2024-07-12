@@ -92,6 +92,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f96b9325_e8e15bac",
+        "filename": "ui/src/controller/aggregation/wattson/estimate_aggregation_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-12T12:59:43Z",
+      "side": 1,
+      "message": "Correct, this is the correct approach given the current state of aggregations/plugins",
+      "parentUuid": "5b3637f7_41225781",
+      "range": {
+        "startLine": 25,
+        "startChar": 60,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "a09c7eb3434f3d9c5fb4d2c84dec8a352ef139f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20260470_0b0a0172",
         "filename": "ui/src/controller/aggregation/wattson/package_aggregation_controller.ts",
         "patchSetId": 1
