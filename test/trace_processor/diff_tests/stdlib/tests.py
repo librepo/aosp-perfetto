@@ -34,3 +34,29 @@ class StdlibSmoke(TestSuite):
         "result"
         1
         """))
+
+  def test_android_example(self):
+    return DiffTestBlueprint(
+        trace=DataPath('example_android_trace_30s.pb.gz'),
+        query="""
+        INCLUDE PERFETTO MODULE *;
+
+        SELECT 1 as result;
+        """,
+        out=Csv("""
+        "result"
+        1
+        """))
+
+  def test_chrome_example(self):
+    return DiffTestBlueprint(
+        trace=DataPath('chrome_example_wikipedia.perfetto_trace.gz'),
+        query="""
+        INCLUDE PERFETTO MODULE *;
+
+        SELECT 1 as result;
+        """,
+        out=Csv("""
+        "result"
+        1
+        """))
