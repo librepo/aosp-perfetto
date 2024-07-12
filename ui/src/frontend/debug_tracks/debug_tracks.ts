@@ -25,6 +25,7 @@ import {
 import {Engine} from '../../trace_processor/engine';
 import {DebugCounterTrack} from './counter_track';
 import {ARG_PREFIX} from './details_tab';
+import {RowIteratorBase, SqlValue} from '../../trace_processor/query_result';
 
 // We need to add debug tracks from the core and from plugins. In order to add a
 // debug track we need to pass a context through with we can add the track. This
@@ -47,7 +48,6 @@ export interface SliceColumns {
   ts: string;
   dur: string;
   name: string;
-  pivot?: string;
 }
 
 let debugTrackCount = 0;
@@ -89,38 +89,75 @@ function createAddDebugTrackActions(
   return actions;
 }
 
-export async function addPivotDebugSliceTracks(
+async function getPivotValuesIter(
+  ctx: Context,
+  sqlSource: string,
+  pivotColumn: string,
+): Promise<RowIteratorBase> {
+  // Get distinct pivot values to group by
+  const pivotValues = await ctx.engine.query(`
+    with all_vals as (${sqlSource})
+    select DISTINCT ${pivotColumn} from all_vals
+    order by ${pivotColumn};`);
+
+  return pivotValues.iter({});
+}
+
+function getPivotValueSqlSource(
+  dataSqlSource: string,
+  pivotColumn: string,
+  pivotValue: SqlValue,
+): SqlDataSource {
+  return {
+    sqlSource: `select * from
+    (${dataSqlSource})
+    where ${pivotColumn} ${matchesSqlValue(pivotValue)}`,
+  };
+}
+
+function getPivotTrackName(trackName: string, pivotValue: SqlValue) {
+  return `${trackName.trim() || 'Pivot Track'}: ${pivotValue}`;
+}
+
+export async function addPivotSliceTracks(
   ctx: Context,
   data: SqlDataSource,
   trackName: string,
-  sliceColumns: SliceColumns,
+  columns: SliceColumns,
   argColumns: string[],
+  pivotColumn: string,
 ) {
-  if (sliceColumns.pivot) {
-    // Get distinct values to group by
-    const pivotValues = await ctx.engine.query(`
-      with all_vals as (${data.sqlSource})
-      select DISTINCT ${sliceColumns.pivot} from all_vals;`);
+  const iter = await getPivotValuesIter(ctx, data.sqlSource, pivotColumn);
 
-    const iter = pivotValues.iter({});
+  for (; iter.valid(); iter.next()) {
+    const pivotValue = iter.get(pivotColumn);
+    await createDebugSliceTrack(
+      ctx,
+      getPivotValueSqlSource(data.sqlSource, pivotColumn, pivotValue),
+      getPivotTrackName(trackName, pivotValue),
+      columns,
+      argColumns,
+    );
+  }
+}
 
-    for (; iter.valid(); iter.next()) {
-      const pivotDataSource: SqlDataSource = {
-        sqlSource: `select * from
-        (${data.sqlSource})
-        where ${sliceColumns.pivot} ${matchesSqlValue(
-          iter.get(sliceColumns.pivot),
-        )}`,
-      };
+export async function addPivotCounterTracks(
+  ctx: Context,
+  data: SqlDataSource,
+  trackName: string,
+  columns: CounterColumns,
+  pivotColumn: string,
+) {
+  const iter = await getPivotValuesIter(ctx, data.sqlSource, pivotColumn);
 
-      await addDebugSliceTrack(
-        ctx,
-        pivotDataSource,
-        `${trackName.trim() || 'Pivot Track'}: ${iter.get(sliceColumns.pivot)}`,
-        sliceColumns,
-        argColumns,
-      );
-    }
+  for (; iter.valid(); iter.next()) {
+    const pivotValue = iter.get(pivotColumn);
+    await createDebugCounterTrack(
+      ctx,
+      getPivotValueSqlSource(data.sqlSource, pivotColumn, pivotValue),
+      getPivotTrackName(trackName, pivotValue),
+      columns,
+    );
   }
 }
 
@@ -133,6 +170,16 @@ export async function addDebugSliceTrack(
   sliceColumns: SliceColumns,
   argColumns: string[],
 ): Promise<void> {
+  await createDebugSliceTrack(ctx, data, trackName, sliceColumns, argColumns);
+}
+
+async function createDebugSliceTrack(
+  ctx: Context,
+  data: SqlDataSource,
+  trackName: string,
+  sliceColumns: SliceColumns,
+  argColumns: string[],
+) {
   // Create a new table from the debug track definition. This will be used as
   // the backing data source for our track and its details panel.
   const tableName = `__debug_slice_${uuidv4Sql()}`;
@@ -217,6 +264,15 @@ export async function addDebugCounterTrack(
   trackName: string,
   columns: CounterColumns,
 ): Promise<void> {
+  await createDebugCounterTrack(ctx, data, trackName, columns);
+}
+
+async function createDebugCounterTrack(
+  ctx: Context,
+  data: SqlDataSource,
+  trackName: string,
+  columns: CounterColumns,
+) {
   // Create a new table from the debug track definition. This will be used as
   // the backing data source for our track and its details panel.
   const tableName = `__debug_counter_${uuidv4Sql()}`;
