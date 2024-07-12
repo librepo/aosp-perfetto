@@ -46,6 +46,30 @@
       },
       "revId": "b8f6fdb2e7383540e5edcd485e098e2a4ba3d5d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2cce490_72bbd77b",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-12T12:08:03Z",
+      "side": 1,
+      "message": "It\u0027s usually cleaner to split on a different level: first is importing/decoding, then parsing, then feeding the table.",
+      "parentUuid": "001f0f68_2dc1f148",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 42
+      },
+      "revId": "b8f6fdb2e7383540e5edcd485e098e2a4ba3d5d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
