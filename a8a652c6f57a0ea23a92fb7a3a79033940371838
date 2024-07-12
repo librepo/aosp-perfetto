@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38faee3f_11baee8a",
+        "filename": "ui/src/controller/aggregation/wattson/package_aggregation_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-12T10:24:53Z",
+      "side": 1,
+      "message": "If you migrate to _interval_intersect! it can be simplified to using subqueries. It is slightly different way of writing queries but it very much is the direction we are going to and you would help us a lot if you would write queries with this is mind. New _interval_intersect! doesn\u0027t need the intervals to be non overlapping and can be easily partitioned by multiple tables.\n\nI\u0027m thinking of code similar to this.\n```\nCREATE PERFETTO TABLE _total_per_package_cpu${cpu} AS\nSELECT\n  SUM(mw * dur) as total_pws,\n  SUM(dur) as dur,\n  package.uid,\n  package.package_name as p_name,\n  cpu\nFROM _interval_intersect!(\n(SELECT id, ts, dur FROM _system_state_mw WHERE cpu \u003d {cpu}),\n_windowed_per_cpu_threads) _thread_lvl\nJOIN _system_state s ON _thread_lvl.id_0 \u003d s.id\nJOIN _windowed_per_cpu w ON _thread_lvl.id_1 \u003d w.id\nJOIN thread ON _thread_lvl.utid \u003d thread.utid\nLEFT JOIN android_process_metadata package USING (upid)\nGROUP BY uid;\n```\n\nMaybe it could be even easier if you would prepare the table that would do this for all cpus first and then just filter them.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 74
+      },
+      "revId": "a8a652c6f57a0ea23a92fb7a3a79033940371838",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
