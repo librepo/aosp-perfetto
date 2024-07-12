@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87e1f8a8_139c202a",
+        "filename": "protos/perfetto/trace/android/privacy.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-07-12T08:47:09Z",
+      "side": 1,
+      "message": "I wouldn\u0027t expect perfetto to respect the flags in an automated way. However, I thought it\u0027d be useful to keep the original annotations to remind us which fields should be denylisted for field uploads. Note that all these new fields are eligible for bugreport uploads, so totally fine for now. However some of them are flagged as `DESTINATION_EXPLICIT` and should be filtered out in field uploads. Wdyt?",
+      "parentUuid": "eeaaa766_d091f95d",
+      "revId": "30717f6f0841cb6a4d6c84d2717e59fbeebc8fa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21bee60f_9ba005f4",
         "filename": "protos/perfetto/trace/android/windowmanager.proto",
         "patchSetId": 7
@@ -31,6 +49,30 @@
       "writtenOn": "2024-07-04T13:59:04Z",
       "side": 1,
       "message": "Is this used? Do we need it?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 1
+      },
+      "revId": "30717f6f0841cb6a4d6c84d2717e59fbeebc8fa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "691ab26e_324e6693",
+        "filename": "protos/perfetto/trace/android/windowmanager.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-07-12T08:47:09Z",
+      "side": 1,
+      "message": "It\u0027s needed for the legacy (non-perfetto) tracing, if we want the `external/perfetto/protos` to be the single source of truth.\n\nHere is my plan:\n1. Add all WindowManager protos to external/perfetto\n2. Use external/perfetto/protos as single source of truth, i.e. make the platform\u0027s legacy + perfetto tracing point to the perfetto protos. And here we need `WindowManagerTraceFileProto` to keep supporting the legacy tracing.\n3. Once the flag is fully advanced, remove the legacy tracing and `WindowManagerTraceFileProto`.\n\nDoes that work for you?",
+      "parentUuid": "21bee60f_9ba005f4",
       "range": {
         "startLine": 23,
         "startChar": 0,
