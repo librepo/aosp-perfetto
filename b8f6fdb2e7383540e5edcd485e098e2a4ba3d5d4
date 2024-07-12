@@ -22,6 +22,30 @@
       },
       "revId": "b8f6fdb2e7383540e5edcd485e098e2a4ba3d5d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "001f0f68_2dc1f148",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-07-12T11:29:14Z",
+      "side": 1,
+      "message": "The ParseCpuInfo logic sequentially updates the cluster information without knowledge of all the required capacities/frequencies to calculate the clusters and so thought it would be easier to do preprocessing step, given that number of CPUs would not be large.",
+      "parentUuid": "51a33b14_2751be97",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 42
+      },
+      "revId": "b8f6fdb2e7383540e5edcd485e098e2a4ba3d5d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
