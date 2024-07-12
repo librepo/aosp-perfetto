@@ -30,6 +30,7 @@ class SchedPlugin implements Plugin {
   async onTraceLoad(ctx: PluginContextTrace) {
     ctx.registerTrack({
       uri: RunnableThreadCountTrack.kind,
+      displayName: 'Runnable thread count',
       trackFactory: (trackCtx) =>
         new RunnableThreadCountTrack({
           engine: ctx.engine,
