@@ -76,9 +76,9 @@ class SchedPlugin implements Plugin {
 }
 
 function uriForActiveCPUCountTrack(cpuType?: CPUType): string {
-  const prefix = `perfetto.sched#ActiveCPUCount`;
+  const prefix = `/active_cpus`;
   if (cpuType !== undefined) {
-    return `${prefix}.${cpuType}`;
+    return `${prefix}_${cpuType}`;
   } else {
     return prefix;
   }

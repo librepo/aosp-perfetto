@@ -48,6 +48,7 @@ class ThreadState implements Plugin {
     });
     for (; it.valid(); it.next()) {
       const utid = it.utid;
+      const upid = it.upid;
       const tid = it.tid;
       const threadName = it.threadName;
       const displayName = getTrackName({
@@ -58,7 +59,7 @@ class ThreadState implements Plugin {
       });
 
       ctx.registerTrack({
-        uri: `perfetto.ThreadState#${utid}`,
+        uri: `/process_${upid}/thread_${utid}_state`,
         displayName,
         kind: THREAD_STATE_TRACK_KIND,
         utid,
