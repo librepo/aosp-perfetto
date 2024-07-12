@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51a33b14_2751be97",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-12T10:08:41Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be easier if CpuClusterInfo would be calculated in the ParseCpuInfo? This way you wouldn\u0027t have to decode twice.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 42
+      },
+      "revId": "b8f6fdb2e7383540e5edcd485e098e2a4ba3d5d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
