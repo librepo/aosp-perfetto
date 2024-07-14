@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "323f2569_f0a3e440",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3531487
+      },
+      "writtenOn": "2024-07-14T22:21:09Z",
+      "side": 1,
+      "message": "Hello, this is a half-hobby-half-work CL. PTAL when you have time. Thanks!",
+      "revId": "dbb29b8cfbb05a7c8cc7b44f07d54a6ae8fd7734",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
