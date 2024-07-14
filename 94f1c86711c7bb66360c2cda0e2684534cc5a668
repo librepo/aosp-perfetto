@@ -16,6 +16,47 @@
       "message": "PTAL, thanks!",
       "revId": "94f1c86711c7bb66360c2cda0e2684534cc5a668",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31ff750a_99e15d4c",
+        "filename": "ui/src/public/tracks.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-14T15:01:19Z",
+      "side": 1,
+      "message": "nit: this needs to be change to reflect the type change.",
+      "range": {
+        "startLine": 107,
+        "startChar": 67,
+        "endLine": 109,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b924ad76_e1fe6591",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/tracks.ts",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "  // If this track is used as the summary track for a track group, this label\n  // is printed in the track shell as a subtitle when the track is collapsed,\n  // or on the track area when the track is expanded.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "94f1c86711c7bb66360c2cda0e2684534cc5a668",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
