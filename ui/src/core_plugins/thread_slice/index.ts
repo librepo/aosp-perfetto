@@ -54,6 +54,7 @@ class ThreadSlicesPlugin implements Plugin {
       threadName: STR_NULL,
       maxDepth: NUM,
       upid: NUM_NULL,
+      isMainThread: NUM_NULL,
     });
 
     for (; it.valid(); it.next()) {
@@ -66,6 +67,8 @@ class ThreadSlicesPlugin implements Plugin {
         kind: 'Slices',
       });
 
+      const chips = it.isMainThread === 1 ? ['main thread'] : [];
+
       ctx.registerTrack({
         uri: `${getThreadUriPrefix(upid, utid)}_slice_${trackId}`,
         title: displayName,
@@ -73,6 +76,7 @@ class ThreadSlicesPlugin implements Plugin {
           trackIds: [trackId],
           kind: THREAD_SLICE_TRACK_KIND,
         },
+        chips,
         trackFactory: ({trackKey}) => {
           const newTrackArgs = {
             engine: ctx.engine,
