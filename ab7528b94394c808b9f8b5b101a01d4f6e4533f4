@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2a60918_ae0d2dcb",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-15T16:41:38Z",
+      "side": 1,
+      "message": "Why do we need this change?",
+      "range": {
+        "startLine": 237,
+        "startChar": 31,
+        "endLine": 241,
+        "endChar": 22
+      },
+      "revId": "ab7528b94394c808b9f8b5b101a01d4f6e4533f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
