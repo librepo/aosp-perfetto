@@ -16,6 +16,24 @@
       "message": "We need to fix this at the runtime table level not hack this like this.",
       "revId": "076c557bf85b1814b3eb5034d998387176c6ff47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7adb494_26ead19c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-07-15T13:27:06Z",
+      "side": 1,
+      "message": "Hm, WDYM?\n\nWe compute the type [here](https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/src/trace_processor/db/runtime_table.cc;l\u003d472;drc\u003d9dece11205bfcc91d463835aa53607d6dda5d5f6).\n\nI can move the computation of type there and stop exposing `SqlValue::Type` from column, if you prefer.",
+      "parentUuid": "e389285c_bfade9e1",
+      "revId": "076c557bf85b1814b3eb5034d998387176c6ff47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
