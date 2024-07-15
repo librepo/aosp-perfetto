@@ -19,6 +19,7 @@
 
 #include <array>
 #include <vector>
+#include <map>
 
 #include "perfetto/protozero/field.h"
 #include "protos/perfetto/trace/sys_stats/sys_stats.pbzero.h"
@@ -46,6 +47,9 @@ class SystemProbesParser {
   void ParseThreadStats(int64_t timestamp, uint32_t pid, ConstBytes);
   void ParseDiskStats(int64_t ts, ConstBytes blob);
   void ParseProcessFds(int64_t ts, uint32_t pid, ConstBytes);
+
+  void ParseCpuIdleStats(int64_t ts, ConstBytes);
+  std::map<uint32_t, std::map<std::string, uint64_t>> last_cpuidle_states_;
 
   TraceProcessorContext* const context_;
 
