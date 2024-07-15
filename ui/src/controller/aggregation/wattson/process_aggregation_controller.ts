@@ -48,6 +48,8 @@ export class WattsonProcessAggregationController extends AggregationController {
 
     const duration = area.end - area.start;
     const queryPrefix = `
+      INCLUDE PERFETTO MODULE wattson.curves.ungrouped;
+
       DROP TABLE IF EXISTS _ui_selection_window;
       CREATE PERFETTO TABLE _ui_selection_window AS
       SELECT
