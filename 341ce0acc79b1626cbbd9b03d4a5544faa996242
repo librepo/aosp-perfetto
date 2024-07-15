@@ -57,6 +57,30 @@
       ],
       "revId": "341ce0acc79b1626cbbd9b03d4a5544faa996242",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8902e663_6cab8a2a",
+        "filename": "ui/src/plugins/dev.perfetto.PinSysUITracks/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-15T09:11:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3e5a72b_8f365b8e",
+      "range": {
+        "startLine": 35,
+        "startChar": 12,
+        "endLine": 35,
+        "endChar": 13
+      },
+      "revId": "341ce0acc79b1626cbbd9b03d4a5544faa996242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
