@@ -12,11 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {globals} from '../../frontend/globals';
 import {
   SimpleSliceTrack,
   SimpleSliceTrackConfig,
 } from '../../frontend/simple_slice_track';
 import {addDebugSliceTrack, PluginContextTrace} from '../../public';
+import {findCurrentSelection} from '../../frontend/keyboard_event_handler';
+import {Time} from '../../base/time';
+import {BigintMath} from '../../base/bigint_math';
+import {reveal} from '../../frontend/scroll_helper';
 
 // Common TrackType for tracks when using registerStatic or addDebug
 // TODO: b/349502258 - to be removed after single refactoring to single API
@@ -96,4 +101,79 @@ export function addAndPinSliceTrack(
   } else if (type == 'debug') {
     addDebugTrackOnCommand(ctx, config, trackName);
   }
+}
+
+/**
+ * Sets focus on a specific slice within the trace data.
+ *
+ * Takes a row object and adds desired slice to current selection
+ * Retrieves the track key and scrolls to the desired slice
+ *
+ * @param row An object detailing the slice to focus on:
+ * @param {number} row.slice_id The ID of the slice
+ * @param {number} row.track_id The ID of the track the slice belongs to
+ */
+
+export async function focusOnSlice(row: {slice_id: number; track_id: number}) {
+  const trackId = Number(row.track_id);
+  // TODO: b/337774166 - update when trackKey available on trackLoad
+  const trackKey = await getTrackKey(trackId);
+  globals.setLegacySelection(
+    {
+      kind: 'SLICE',
+      id: row.slice_id,
+      trackKey: trackKey,
+      table: 'slice',
+    },
+    {
+      clearSearch: true,
+      pendingScrollId: row.slice_id,
+      switchToCurrentSelectionTab: true,
+    },
+  );
+  findCurrentSelection;
+}
+
+/**
+ * Given the trackId of the track, retrieves its trackKey
+ * TODO: b/351998803 - update when trackKey available on traceLoad
+ *
+ * @param {number} trackId track_id of the track
+ * @returns {string} trackKey given to the track with queried trackId
+ */
+export async function getTrackKey(trackId: number): Promise<string> {
+  while (true) {
+    const trackKey = globals.trackManager.trackKeyByTrackId.get(trackId);
+    if (trackKey) {
+      return trackKey;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+}
+
+/**
+ * Sets focus on a specific time span and a track
+ *
+ * Takes a row object pans the view to that time span
+ * Retrieves the track key and scrolls to the desired track
+ *
+ * @param row An object detailing the time and track to focus on:
+ * @param {number} row.track_id The ID of the track the slice belongs to
+ * @param {number} row.ts The timestamp associated with the slice
+ * @param {number} row.dur The duration of the slice
+ */
+
+export async function focusOnTimeAndTrack(row: {
+  track_id: number;
+  ts: number;
+  dur: number;
+}) {
+  const trackId = Number(row.track_id);
+  const sliceStart = Time.fromRaw(BigInt(row.ts));
+  // row.dur can be negative. Clamp to 1ns.
+  const sliceDur = BigintMath.max(BigInt(row.dur), 1n);
+  // TODO: b/337774166 - update when trackKey available on trackLoad
+  const trackKey = await getTrackKey(trackId);
+  reveal(trackKey, sliceStart, Time.add(sliceStart, sliceDur), true);
+  findCurrentSelection;
 }
