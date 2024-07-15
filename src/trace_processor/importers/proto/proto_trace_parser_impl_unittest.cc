@@ -648,6 +648,46 @@ TEST_F(ProtoTraceParserTest, LoadCpuFreqKHz) {
   EXPECT_EQ(row->cpu(), 1u);
 }
 
+TEST_F(ProtoTraceParserTest, LoadCpuIdleStats) {
+  uint64_t d0 = 200;
+  uint64_t d1 = 250;
+  uint64_t ts0 = 100000;
+  uint64_t ts1 = 200000;
+
+  auto* first_packet = trace_->add_packet();
+  first_packet->set_timestamp(ts0);
+  auto* first_bundle = first_packet->set_sys_stats();
+  auto* first_cpuidle_state = first_bundle->add_cpuidle_state();
+  first_cpuidle_state->set_cpu_id(0);
+  auto* first_entry = first_cpuidle_state->add_cpuidle_state_entry();
+  first_entry->set_state("mock_state0");
+  first_entry->set_duration_us(d0);
+
+  auto* second_packet = trace_->add_packet();
+  second_packet->set_timestamp(ts1);
+  auto* second_bundle = second_packet->set_sys_stats();
+  auto* second_cpuidle_state = second_bundle->add_cpuidle_state();
+  second_cpuidle_state->set_cpu_id(0);
+  auto* second_entry = second_cpuidle_state->add_cpuidle_state_entry();
+  second_entry->set_state("mock_state0");
+  second_entry->set_duration_us(d1);
+
+  uint64_t diff = d1 - d0;
+  uint64_t time_slice = (ts1 - ts0) / 1000;
+  double state_percentage = ((double(diff) / double(time_slice)) * 100);
+  double c0_percentage =
+      ((double(time_slice - diff) / double(time_slice)) * 100);
+
+  EXPECT_CALL(*event_, PushCounter(static_cast<int64_t>(ts1), state_percentage,
+                                   TrackId{1u}));
+  EXPECT_CALL(*event_, PushCounter(static_cast<int64_t>(ts1), c0_percentage,
+                                   TrackId{2u}));
+  Tokenize();
+  context_.sorter->ExtractEventsForced();
+
+  EXPECT_EQ(context_.storage->track_table().row_count(), 3u);
+}
+
 TEST_F(ProtoTraceParserTest, LoadMemInfo) {
   auto* packet = trace_->add_packet();
   uint64_t ts = 1000;

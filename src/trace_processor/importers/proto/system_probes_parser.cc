@@ -103,6 +103,7 @@ std::optional<int> FingerprintToSdkVersion(const std::string& fingerprint) {
   std::string version = fingerprint.substr(colon + 1, slash - (colon + 1));
   return VersionStringToSdkVersion(version);
 }
+
 }  // namespace
 
 SystemProbesParser::SystemProbesParser(TraceProcessorContext* context)
@@ -112,6 +113,7 @@ SystemProbesParser::SystemProbesParser(TraceProcessorContext* context)
       bytes_unit_id_(context->storage->InternString("bytes")),
       available_chunks_unit_id_(
           context->storage->InternString("available chunks")),
+      cpuidle_unit_id_(context->storage->InternString("percent")),
       num_forks_name_id_(context->storage->InternString("num_forks")),
       num_irq_total_name_id_(context->storage->InternString("num_irq_total")),
       num_softirq_total_name_id_(
@@ -132,7 +134,8 @@ SystemProbesParser::SystemProbesParser(TraceProcessorContext* context)
       cpu_times_softirq_ns_id_(
           context->storage->InternString("cpu.times.softirq_ns")),
       oom_score_adj_id_(context->storage->InternString("oom_score_adj")),
-      cpu_freq_id_(context_->storage->InternString("cpufreq")) {
+      cpu_freq_id_(context_->storage->InternString("cpufreq")),
+      cpuidle_c0_name_id_(context->storage->InternString("cpuidle.C0")) {
   for (const auto& name : BuildMeminfoCounterNames()) {
     meminfo_strs_id_.emplace_back(context->storage->InternString(name));
   }
@@ -460,6 +463,98 @@ void SystemProbesParser::ParseSysStats(int64_t ts, ConstBytes blob) {
     context_->event_tracker->PushCounter(
         ts, static_cast<double>(psi.total_ns()), track);
   }
+
+  for (auto it = sys_stats.cpuidle_state(); it; ++it) {
+    ParseCpuIdleStats(ts, *it);
+  }
+}
+
+void SystemProbesParser::ParseCpuIdleStats(int64_t ts, ConstBytes blob) {
+    protos::pbzero::SysStats::CpuIdleState::Decoder cpuidle_state(blob);
+    uint32_t cpu_id = cpuidle_state.cpu_id();
+    total_cpu_ids_.insert(cpu_id);
+
+    for (auto cpuidle_field = cpuidle_state.cpuidle_state_entry();
+         cpuidle_field; ++cpuidle_field) {
+    protos::pbzero::SysStats::CpuIdleStateEntry::Decoder idle(*cpuidle_field);
+    std::string state = idle.state().ToStdString();
+    uint64_t time = idle.duration_us();
+
+    if (last_cpuidle_state_ts_ == ts || last_cpuidle_state_ts_ == 0) {
+      prev_cpuidle_states_[cpu_id][state] = time;
+    } else {
+      curr_cpuidle_states_[cpu_id][state] = time;
+    }
+    }
+
+    if (last_cpuidle_state_ts_ == 0) {
+    last_cpuidle_state_ts_ = ts;
+    return;
+    }
+
+    if (last_cpuidle_state_ts_ == ts ||
+        (curr_cpuidle_states_.size() != total_cpu_ids_.size())) {
+    return;
+    }
+
+    // Calculate duration differences.
+    size_t cpu_N = curr_cpuidle_states_.size();
+    std::map<uint32_t, std::map<std::string, uint64_t>> diffs;
+    for (const auto& [i, _] : curr_cpuidle_states_) {
+    for (const auto& [j, _] : curr_cpuidle_states_[i]) {
+      diffs[i][j] = curr_cpuidle_states_[i][j] - prev_cpuidle_states_[i][j];
+    }
+    }
+    // Convert nanoseconds timestamp to microseconds.
+    uint64_t time_slice = uint64_t(ts - last_cpuidle_state_ts_) / 1000;
+
+    uint64_t total = time_slice * uint64_t(cpu_N);
+    uint64_t c0_residency = total;
+
+    // Calculate total state residencies and C0.
+    std::map<std::string, uint64_t> total_residency;
+    for (const auto& [cpu_key, per_cpu_diff] : diffs) {
+    uint64_t per_cpu_total_residency = 0;
+    uint64_t adjust_rate = 0;
+
+    for (const auto& [_, diff] : per_cpu_diff) {
+      per_cpu_total_residency += diff;
+    }
+    if (per_cpu_total_residency > time_slice) {
+      // This could happen if the values read from system CPU files are not the
+      // realtime ones.
+      adjust_rate = uint64_t(time_slice) / per_cpu_total_residency;
+    }
+    for (const auto& [per_cpu_state_key, diff] : per_cpu_diff) {
+      uint64_t adjusted_diff = diff;
+      if (adjust_rate > 0) {
+        adjusted_diff = diff * adjust_rate;
+      }
+      c0_residency -= adjusted_diff;
+      total_residency[per_cpu_state_key] += adjusted_diff;
+    }
+    }
+
+    for (const auto& [state_key, total_res] : total_residency) {
+    double percentage = (double(total_res) / double(total)) * 100;
+
+    std::string track_name = "cpuidle." + state_key;
+    StringId string_id = context_->storage->InternString(track_name.c_str());
+    TrackId state_track = context_->track_tracker->InternGlobalCounterTrack(
+        TrackTracker::Group::kPower, string_id, {}, cpuidle_unit_id_);
+    context_->event_tracker->PushCounter(ts, static_cast<double>(percentage),
+                                         state_track);
+    }
+    double c0_percentage = (double(c0_residency) / double(total)) * 100;
+
+    TrackId state_track = context_->track_tracker->InternGlobalCounterTrack(
+        TrackTracker::Group::kPower, cpuidle_c0_name_id_, {}, cpuidle_unit_id_);
+    context_->event_tracker->PushCounter(ts, static_cast<double>(c0_percentage),
+                                         state_track);
+    // Reset
+    last_cpuidle_state_ts_ = ts;
+    prev_cpuidle_states_ = curr_cpuidle_states_;
+    curr_cpuidle_states_.clear();
 }
 
 void SystemProbesParser::ParseProcessTree(ConstBytes blob) {
