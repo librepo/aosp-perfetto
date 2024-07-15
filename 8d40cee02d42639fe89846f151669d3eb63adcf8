@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebae59a4_3ba4a350",
+        "filename": "src/trace_processor/importers/common/clock_tracker.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-07-15T03:15:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dae69c93_1d7419d0",
+      "range": {
+        "startLine": 371,
+        "startChar": 56,
+        "endLine": 372,
+        "endChar": 44
+      },
+      "revId": "8d40cee02d42639fe89846f151669d3eb63adcf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "812264ae_ed9b869e",
@@ -89,6 +113,30 @@
           ]
         }
       ],
+      "revId": "8d40cee02d42639fe89846f151669d3eb63adcf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a9935fc_c3ac8aa8",
+        "filename": "test/trace_processor/diff_tests/parser/parsing/tests.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-07-15T03:15:00Z",
+      "side": 1,
+      "message": "Added unit tests to exercise ParseRemoteClockSync more and another diff_test for querying real vcpu data. PTAL.",
+      "parentUuid": "812264ae_ed9b869e",
+      "range": {
+        "startLine": 1420,
+        "startChar": 0,
+        "endLine": 1421,
+        "endChar": 41
+      },
       "revId": "8d40cee02d42639fe89846f151669d3eb63adcf8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
