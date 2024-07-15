@@ -279,7 +279,14 @@ class ColumnLegacy {
   const char* name() const { return name_; }
 
   // Returns the type of this Column in terms of SqlValue::Type.
-  SqlValue::Type type() const { return ToSqlValueType(type_); }
+  SqlValue::Type type() const {
+    // If we don't have any non-null data, the storage type is irrelevant.
+    // The exception is kId, which is not backed by storage.
+    if (type_ != ColumnType::kId && storage_->non_null_size() == 0) {
+      return SqlValue::Type::kNull;
+    }
+    return ToSqlValueType(type_);
+  }
 
   // Returns the type of this Column in terms of ColumnType.
   ColumnType col_type() const { return type_; }

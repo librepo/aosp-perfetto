@@ -235,7 +235,8 @@ inline std::string SqlValueTypeToString(SqlValue::Type type) {
     case SqlValue::Type::kBytes:
       return "BLOB";
     case SqlValue::Type::kNull:
-      PERFETTO_FATAL("Cannot map unknown column type");
+      // If we don't have any data, default to int.
+      return "BIGINT";
   }
   PERFETTO_FATAL("Not reached");  // For gcc
 }
