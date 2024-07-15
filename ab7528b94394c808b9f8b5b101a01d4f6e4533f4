@@ -22,6 +22,30 @@
       },
       "revId": "ab7528b94394c808b9f8b5b101a01d4f6e4533f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f88fa7d_ac0b4e8a",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-07-15T16:44:17Z",
+      "side": 1,
+      "message": "Because we need to declare a type when creating a sqlite table, e.g. [here](https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/src/trace_processor/sqlite/db_sqlite_table.cc;l\u003d118;drc\u003dbe7021de469a8eb467e075247664e85062bf3dd9).\n\nBefore, it was implicit (LegacyColumn defaulted to int storage for nulls and the int type has propagated more widely), with this patch it\u0027s now more explicit.",
+      "parentUuid": "f2a60918_ae0d2dcb",
+      "range": {
+        "startLine": 237,
+        "startChar": 31,
+        "endLine": 241,
+        "endChar": 22
+      },
+      "revId": "ab7528b94394c808b9f8b5b101a01d4f6e4533f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
