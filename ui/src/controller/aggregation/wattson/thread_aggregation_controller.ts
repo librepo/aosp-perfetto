@@ -44,8 +44,7 @@ export class WattsonThreadAggregationController extends AggregationController {
     const queryPrefix = `
       INCLUDE PERFETTO MODULE wattson.curves.ungrouped;
 
-      DROP TABLE IF EXISTS _ui_selection_window;
-      CREATE PERFETTO TABLE _ui_selection_window AS
+      CREATE OR REPLACE PERFETTO TABLE _ui_selection_window AS
       SELECT
         ${area.start} as ts,
         ${duration} as dur;
@@ -75,8 +74,7 @@ export class WattsonThreadAggregationController extends AggregationController {
     selectedCpu.forEach((cpu) => {
       query += `
         -- Threads filtered by CPU
-        DROP TABLE IF EXISTS _per_cpu_threads;
-        CREATE PERFETTO TABLE _per_cpu_threads AS
+        CREATE OR REPLACE PERFETTO TABLE _per_cpu_threads AS
         SELECT ts, dur, cpu, utid
         FROM sched WHERE cpu = ${cpu};
 
@@ -95,11 +93,11 @@ export class WattsonThreadAggregationController extends AggregationController {
         -- Filter out track when threads are available
         DROP TABLE IF EXISTS _windowed_thread_curve;
         CREATE VIRTUAL TABLE _windowed_thread_curve
-        USING SPAN_JOIN(_per_cpu_curve, _windowed_per_cpu_threads);
+        USING
+          SPAN_JOIN(_per_cpu_curve, _windowed_per_cpu_threads);
 
         -- Total estimate per UTID per CPU
-        DROP TABLE IF EXISTS _total_per_thread_cpu${cpu};
-        CREATE PERFETTO TABLE _total_per_thread_cpu${cpu} AS
+        CREATE OR REPLACE PERFETTO TABLE _total_per_thread_cpu${cpu} AS
         SELECT
           SUM(cpu${cpu}_curve * dur) as total_pws,
           SUM(dur) as dur,
@@ -114,8 +112,7 @@ export class WattsonThreadAggregationController extends AggregationController {
     // Estimate and total per UTID, removing CPU dimension
     query += `
       -- Grouped again by UTID, but this time to make it CPU agnostic
-      DROP TABLE IF EXISTS _total_per_thread;
-      CREATE PERFETTO TABLE _total_per_thread AS
+      CREATE OR REPLACE PERFETTO TABLE _total_per_thread AS
       WITH _unioned_per_thread_per_cpu AS (
     `;
     selectedCpu.forEach((cpu, i) => {

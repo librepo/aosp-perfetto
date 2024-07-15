@@ -62,8 +62,7 @@ export class WattsonEstimateAggregationController extends AggregationController 
           + static_curve as dsu_scu_curve
       FROM _system_state_curves;
 
-      DROP TABLE IF EXISTS _ui_selection_window;
-      CREATE PERFETTO TABLE _ui_selection_window AS
+      CREATE OR REPLACE PERFETTO TABLE _ui_selection_window AS
       SELECT
         ${area.start} as ts,
         ${duration} as dur;
