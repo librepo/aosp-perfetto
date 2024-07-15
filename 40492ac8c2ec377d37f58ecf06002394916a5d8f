@@ -77,6 +77,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a17a0a52_945a719f",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-15T10:41:22Z",
+      "side": 1,
+      "message": "Was using a seperate function for focusing, needed it there. Removed it now",
+      "parentUuid": "7b6d26a2_d51284f2",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 14
+      },
+      "revId": "40492ac8c2ec377d37f58ecf06002394916a5d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "265dc5b8_5885e16e",
@@ -90,6 +114,30 @@
       "writtenOn": "2024-07-11T07:19:24Z",
       "side": 1,
       "message": "@stevegolton@google.com, do you have any suggestion to avoid this?\n\nIf we go with this approach, let\u0027s at least have a timeout and make the await wait for at least 100ms",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 1
+      },
+      "revId": "40492ac8c2ec377d37f58ecf06002394916a5d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "906fa019_f5023a3c",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-15T10:41:22Z",
+      "side": 1,
+      "message": "Done. Made the wait 100ms.",
+      "parentUuid": "265dc5b8_5885e16e",
       "range": {
         "startLine": 148,
         "startChar": 0,
@@ -137,6 +185,30 @@
           ]
         }
       ],
+      "revId": "40492ac8c2ec377d37f58ecf06002394916a5d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9994b2a6_5207589e",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-15T10:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82007f1a_59e9b16c",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 19
+      },
       "revId": "40492ac8c2ec377d37f58ecf06002394916a5d8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -202,6 +274,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6b777a4_115d0b54",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-15T10:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4455c33c_3e423bfa",
+      "range": {
+        "startLine": 107,
+        "startChar": 60,
+        "endLine": 107,
+        "endChar": 83
+      },
+      "revId": "40492ac8c2ec377d37f58ecf06002394916a5d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccfdc48e_634f2367",
@@ -249,6 +345,30 @@
           ]
         }
       ],
+      "revId": "40492ac8c2ec377d37f58ecf06002394916a5d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57c9f48b_5c769ca2",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-15T10:41:22Z",
+      "side": 1,
+      "message": "Not really sure about that. Right now I have focused it on the first Janky frame because, there is an actual frame there in the actual timeline slice, for the jank, we won\u0027t have any actual frame selected and only the time view will probably move. To focus on the time range of the cuj, we would need to repeat the query from Android CUJ plugin and if we focus on the time range containing all the missed frames, there may be multiple Occurences of the CUJ and that way the range would be scattered and there won\u0027t be any effective zoom effect.",
+      "parentUuid": "ccfdc48e_634f2367",
+      "range": {
+        "startLine": 134,
+        "startChar": 16,
+        "endLine": 134,
+        "endChar": 27
+      },
       "revId": "40492ac8c2ec377d37f58ecf06002394916a5d8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -304,6 +424,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20e93eaf_cbc58f3f",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-15T10:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "569e3c62_f1057f66",
+      "range": {
+        "startLine": 135,
+        "startChar": 15,
+        "endLine": 135,
+        "endChar": 16
+      },
+      "revId": "40492ac8c2ec377d37f58ecf06002394916a5d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "089c16b0_3f2cf9fe",
@@ -341,6 +485,30 @@
           ]
         }
       ],
+      "revId": "40492ac8c2ec377d37f58ecf06002394916a5d8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3057ceb5_fd26dee2",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-15T10:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "089c16b0_3f2cf9fe",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 136,
+        "endChar": 151
+      },
       "revId": "40492ac8c2ec377d37f58ecf06002394916a5d8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
