@@ -12,16 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {SliceDetails, getSlice, sliceRef} from '../../../sql/slice';
-import {asSliceSqlId, asUpid, asUtid} from '../../../sql_types';
-import {
-  getProcessInfo,
-  getThreadInfo,
-  ProcessInfo,
-  renderProcessRef,
-  renderThreadRef,
-  ThreadInfo,
-} from '../../../thread_and_process_info';
+import {ProcessInfo, getProcessInfo} from '../../../../sql_utils/process';
+import {SliceDetails, getSlice} from '../../../../sql_utils/slice';
+import {asSliceSqlId, asUpid, asUtid} from '../../../../sql_utils/sql_types';
+import {ThreadInfo, getThreadInfo} from '../../../../sql_utils/thread';
+import {renderProcessRef} from '../../process';
+import {sliceRef} from '../../slice';
+import {renderThreadRef} from '../../thread';
 import {createSqlIdRefRenderer, SqlIdRefRenderer} from './details';
 
 export const wellKnownTypes: {[key: string]: SqlIdRefRenderer} = {

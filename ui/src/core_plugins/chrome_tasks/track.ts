@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Utid} from '../../frontend/sql_types';
+import {Utid} from '../../sql_utils/sql_types';
 import {
   CustomSqlDetailsPanelConfig,
   CustomSqlTableDefConfig,
