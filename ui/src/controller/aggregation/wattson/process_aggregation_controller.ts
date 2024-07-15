@@ -48,8 +48,7 @@ export class WattsonProcessAggregationController extends AggregationController {
     const queryPrefix = `
       INCLUDE PERFETTO MODULE wattson.curves.powers;
 
-      DROP TABLE IF EXISTS _ui_selection_window;
-      CREATE PERFETTO TABLE _ui_selection_window AS
+      CREATE OR REPLACE PERFETTO TABLE _ui_selection_window AS
       SELECT
         ${area.start} as ts,
         ${duration} as dur;
@@ -79,8 +78,7 @@ export class WattsonProcessAggregationController extends AggregationController {
     selectedCpus.forEach((cpu) => {
       query += `
         -- Processes filtered by CPU
-        DROP TABLE IF EXISTS _per_cpu_threads;
-        CREATE PERFETTO TABLE _per_cpu_threads AS
+        CREATE OR REPLACE PERFETTO TABLE _per_cpu_threads AS
         SELECT ts, dur, cpu, utid
         FROM sched WHERE cpu = ${cpu};
 
@@ -93,11 +91,11 @@ export class WattsonProcessAggregationController extends AggregationController {
         -- Filter out track when threads are available
         DROP TABLE IF EXISTS _windowed_thread_curve;
         CREATE VIRTUAL TABLE _windowed_thread_curve
-        USING SPAN_JOIN(_wattson_cpu${cpu}_mw, _windowed_per_cpu_threads);
+        USING
+          SPAN_JOIN(_wattson_cpu${cpu}_mw, _windowed_per_cpu_threads);
 
         -- Total estimate per UPID per CPU
-        DROP TABLE IF EXISTS _total_per_process_cpu${cpu};
-        CREATE PERFETTO TABLE _total_per_process_cpu${cpu} AS
+        CREATE OR REPLACE PERFETTO TABLE _total_per_process_cpu${cpu} AS
         SELECT
           SUM(cpu${cpu}_mw * dur) as total_pws,
           SUM(dur) as dur,
