@@ -126,6 +126,7 @@ SystemProbesParser::SystemProbesParser(TraceProcessorContext* context)
       bytes_unit_id_(context->storage->InternString("bytes")),
       available_chunks_unit_id_(
           context->storage->InternString("available chunks")),
+      cpuidle_unit_id_(context->storage->InternString("percent")),
       num_forks_name_id_(context->storage->InternString("num_forks")),
       num_irq_total_name_id_(context->storage->InternString("num_irq_total")),
       num_softirq_total_name_id_(
@@ -147,7 +148,8 @@ SystemProbesParser::SystemProbesParser(TraceProcessorContext* context)
           context->storage->InternString("cpu.times.softirq_ns")),
       oom_score_adj_id_(context->storage->InternString("oom_score_adj")),
       cpu_freq_id_(context_->storage->InternString("cpufreq")),
-      thermal_unit_id_(context->storage->InternString("C")) {
+      thermal_unit_id_(context->storage->InternString("C")),
+      cpuidle_c0_name_id_(context->storage->InternString("cpuidle.C0")) {
   for (const auto& name : BuildMeminfoCounterNames()) {
     meminfo_strs_id_.emplace_back(context->storage->InternString(name));
   }
@@ -483,6 +485,34 @@ void SystemProbesParser::ParseSysStats(int64_t ts, ConstBytes blob) {
         TrackTracker::Group::kThermals, track_name, {}, thermal_unit_id_);
     context_->event_tracker->PushCounter(
         ts, static_cast<double>(thermal.temp()), track);
+  }
+
+  for (auto it = sys_stats.cpuidle_state(); it; ++it) {
+    ParseCpuIdleStats(ts, *it);
+  }
+}
+
+void SystemProbesParser::ParseCpuIdleStats(int64_t ts, ConstBytes blob) {
+  protos::pbzero::SysStats::CpuIdleState::Decoder cpuidle_state(blob);
+  uint32_t cpu_id = cpuidle_state.cpu_id();
+  for (auto cpuidle_field = cpuidle_state.cpuidle_state_entry(); cpuidle_field;
+       ++cpuidle_field) {
+    protos::pbzero::SysStats::CpuIdleStateEntry::Decoder idle(*cpuidle_field);
+    std::string state = idle.state().ToStdString();
+    uint64_t time = idle.duration_us();
+
+    if (last_cpuidle_states_.find(cpu_id) != last_cpuidle_states_.end() &&
+        last_cpuidle_states_[cpu_id].find(state) !=
+            last_cpuidle_states_[cpu_id].end()) {
+      std::string track_name = "cpuidle." + state;
+      StringId string_id = context_->storage->InternString(track_name.c_str());
+      double diff =
+          static_cast<double>(time - last_cpuidle_states_[cpu_id][state]);
+      TrackId track =
+          context_->track_tracker->InternCpuCounterTrack(string_id, cpu_id);
+      context_->event_tracker->PushCounter(ts, diff, track);
+    }
+    last_cpuidle_states_[cpu_id][state] = time;
   }
 }
 
