@@ -126,6 +126,22 @@ inline std::optional<std::string> SqlValueToString(SqlValue value) {
   PERFETTO_FATAL("For GCC");
 }
 
+inline const char* SqlTypeToString(SqlValue::Type type) {
+  switch (type) {
+    case SqlValue::Type::kString:
+      return "STRING";
+    case SqlValue::Type::kDouble:
+      return "DOUBLE";
+    case SqlValue::Type::kLong:
+      return "LONG";
+    case SqlValue::Type::kBytes:
+      return "BYTES";
+    case SqlValue::Type::kNull:
+      return "NULL";
+  }
+  PERFETTO_FATAL("For GCC");
+}
+
 inline void ReportSqlValue(
     sqlite3_context* ctx,
     const SqlValue& value,
