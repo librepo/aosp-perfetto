@@ -27,7 +27,7 @@ namespace {
 class PerfettoSqlEngineTest : public ::testing::Test {
  protected:
   StringPool pool_;
-  PerfettoSqlEngine engine_{&pool_};
+  PerfettoSqlEngine engine_{&pool_, true};
 };
 
 sql_modules::RegisteredModule CreateTestModule(
