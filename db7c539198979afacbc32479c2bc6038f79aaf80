@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d99afba0_74a24133",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-15T13:45:25Z",
+      "side": 1,
+      "message": "This is of course valid, but maybe it\u0027s slightly too messy? Why can\u0027t you calculate the max_frequency later and use this loop purely for decoding? std::max_element is cheap enough to do later. Same with valid capacities.\n\nI\u0027m personally a big fan of modifying the struct inline. So rather then declaring all of those vectors you can just create an empty struct and modify it. Plus you wouldn\u0027t have to use tenary operator for capacity, as it is nullopt by default.",
+      "range": {
+        "startLine": 777,
+        "startChar": 0,
+        "endLine": 779,
+        "endChar": 7
+      },
+      "revId": "db7c539198979afacbc32479c2bc6038f79aaf80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
