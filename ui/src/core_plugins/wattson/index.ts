@@ -31,12 +31,12 @@ class Wattson implements Plugin {
     // Short circuit if Wattson is not supported for this Perfetto trace
     if (!(await hasWattsonSupport(ctx.engine))) return;
 
-    ctx.engine.query(`INCLUDE PERFETTO MODULE wattson.curves.ungrouped;`);
+    ctx.engine.query(`INCLUDE PERFETTO MODULE wattson.curves.powers;`);
 
     // CPUs estimate as part of CPU subsystem
     const cpus = globals.traceContext.cpus;
     for (const cpu of cpus) {
-      const queryKey = `cpu${cpu}_curve`;
+      const queryKey = `cpu${cpu}`;
       ctx.registerStaticTrack({
         uri: `/wattson/cpu_subsystem_estimate_cpu${cpu}`,
         title: `Cpu${cpu} Estimate`,
@@ -85,19 +85,10 @@ class CpuSubsystemEstimateTrack extends BaseCounterTrack {
   }
 
   getSqlSource() {
-    if (this.queryKey.startsWith(`cpu`)) {
-      return `select ts, ${this.queryKey} as value from _system_state_curves`;
-    } else {
-      return `
-        select
-          ts,
-          -- L3 values are scaled by 1000 because it's divided by ns and L3 LUTs
-          -- are scaled by 10^6. This brings to same units as static_curve (mW)
-          ((IFNULL(l3_hit_value, 0) + IFNULL(l3_miss_value, 0)) * 1000 / dur)
-            + static_curve  as value
-        from _system_state_curves
-      `;
-    }
+    return `
+      select ts, ${this.queryKey}_mw as value
+      from _wattson_${this.queryKey}_mw
+    `;
   }
 }
 
