@@ -754,34 +754,78 @@ void SystemProbesParser::ParseSystemInfo(ConstBytes blob) {
 
 void SystemProbesParser::ParseCpuInfo(ConstBytes blob) {
   protos::pbzero::CpuInfo::Decoder packet(blob.data, blob.size);
-  uint32_t cluster_id = 0;
+
+  struct CpuClusterInfo {
+    uint32_t cpu = 0;
+    std::optional<uint32_t> capacity = 0;
+    uint32_t max_frequency = 0;
+  };
+
+  bool valid_capacities = true;
+  std::vector<CpuClusterInfo> cpu_cluster_infos;
+  std::vector<std::vector<uint32_t>> frequencies;
+  std::vector<std::optional<uint32_t>> capacities;
+  std::vector<ConstChars> processors;
+
   uint32_t cpu_id = 0;
-  std::vector<uint32_t> last_cpu_freqs;
   for (auto it = packet.cpus(); it; it++, cpu_id++) {
     protos::pbzero::CpuInfo::Cpu::Decoder cpu(*it);
-    std::vector<uint32_t> freqs;
+    uint32_t max_frequency = 0;
+    std::vector<uint32_t> current_cpu_frequencies;
     for (auto freq_it = cpu.frequencies(); freq_it; freq_it++) {
-      freqs.push_back(*freq_it);
+      auto current_cpu_frequency = *freq_it;
+      current_cpu_frequencies.push_back(current_cpu_frequency);
+      if (current_cpu_frequency > max_frequency) {
+        max_frequency = current_cpu_frequency;
+      }
     }
-
-    // Here we assume that cluster of CPUs are 'next' to each other.
-    if (freqs != last_cpu_freqs && !last_cpu_freqs.empty()) {
-      cluster_id++;
+    frequencies.push_back(current_cpu_frequencies);
+    // Capacities are defined as existing on all CPUs if present and so we set
+    // them as invalid if not found
+    if (!cpu.has_capacity()) {
+      valid_capacities = false;
     }
-
-    last_cpu_freqs = freqs;
-
     std::optional<uint32_t> capacity =
         cpu.has_capacity() ? std::make_optional(cpu.capacity()) : std::nullopt;
+    capacities.push_back(capacity);
+    processors.push_back(cpu.processor());
+    cpu_cluster_infos.push_back({cpu_id, capacity, max_frequency});
+  }
 
+  // Calculate cluster ids
+  if (valid_capacities) {
+    std::sort(cpu_cluster_infos.begin(), cpu_cluster_infos.end(),
+              [](auto a, auto b) { return a.capacity < b.capacity; });
+  } else {  // Use max frequency if capacities are invalid
+    std::sort(cpu_cluster_infos.begin(), cpu_cluster_infos.end(),
+              [](auto a, auto b) { return a.max_frequency < b.max_frequency; });
+  }
+
+  std::vector<uint32_t> cluster_ids(cpu_id);
+  uint32_t cluster_id = 0;
+  uint32_t previous_value = valid_capacities
+                                ? *cpu_cluster_infos[0].capacity
+                                : cpu_cluster_infos[0].max_frequency;
+
+  for (auto cpu_cluster_info : cpu_cluster_infos) {
+    auto current_cpu_info = valid_capacities ? *cpu_cluster_info.capacity
+                                             : cpu_cluster_info.max_frequency;
+    if (previous_value < current_cpu_info) {
+      previous_value = current_cpu_info;
+      cluster_id++;
+    }
+    cluster_ids[cpu_cluster_info.cpu] = cluster_id;
+  }
+
+  // Add values to tables
+  for (uint32_t id = 0; id < cpu_id; ++id) {
     tables::CpuTable::Id ucpu = context_->cpu_tracker->SetCpuInfo(
-        cpu_id, cpu.processor(), cluster_id, capacity);
+        id, processors[id], cluster_ids[id], capacities[id]);
 
-    for (auto freq_it = cpu.frequencies(); freq_it; freq_it++) {
-      uint32_t freq = *freq_it;
+    for (uint32_t frequency : frequencies[id]) {
       tables::CpuFreqTable::Row cpu_freq_row;
       cpu_freq_row.ucpu = ucpu;
-      cpu_freq_row.freq = freq;
+      cpu_freq_row.freq = frequency;
       context_->storage->mutable_cpu_freq_table()->Insert(cpu_freq_row);
     }
   }
