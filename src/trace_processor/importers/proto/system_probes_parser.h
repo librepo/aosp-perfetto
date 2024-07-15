@@ -19,6 +19,7 @@
 
 #include <array>
 #include <vector>
+#include <map>
 
 #include "perfetto/protozero/field.h"
 #include "protos/perfetto/trace/sys_stats/sys_stats.pbzero.h"
@@ -47,12 +48,19 @@ class SystemProbesParser {
   void ParseDiskStats(int64_t ts, ConstBytes blob);
   void ParseProcessFds(int64_t ts, uint32_t pid, ConstBytes);
 
+  void ParseCpuIdleStats(int64_t ts, ConstBytes);
+  std::map<uint32_t, std::map<std::string, uint64_t>> prev_cpuidle_states_;
+  std::map<uint32_t, std::map<std::string, uint64_t>> curr_cpuidle_states_;
+  int64_t last_cpuidle_state_ts_ = 0;
+  std::set<uint32_t> total_cpu_ids_;
+
   TraceProcessorContext* const context_;
 
   const StringId utid_name_id_;
   const StringId ns_unit_id_;
   const StringId bytes_unit_id_;
   const StringId available_chunks_unit_id_;
+  const StringId cpuidle_unit_id_;
 
   const StringId num_forks_name_id_;
   const StringId num_irq_total_name_id_;
@@ -69,6 +77,7 @@ class SystemProbesParser {
   const StringId oom_score_adj_id_;
   const StringId cpu_freq_id_;
   const StringId thermal_unit_id_;
+  const StringId cpuidle_c0_name_id_;
   std::vector<StringId> meminfo_strs_id_;
   std::vector<StringId> vmstat_strs_id_;
 
