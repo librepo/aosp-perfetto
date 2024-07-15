@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f160154b_cc55b7b6",
+        "filename": "ui/src/frontend/debug_tracks/debug_tracks.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-07-15T11:45:10Z",
+      "side": 1,
+      "message": "`sqlValueToReadableString(pivotValue)`?",
+      "range": {
+        "startLine": 119,
+        "startChar": 50,
+        "endLine": 119,
+        "endChar": 60
+      },
+      "revId": "108932de6a2c581b40108ce21198774a7ff9b07b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb707cc_66b1e878",
+        "filename": "ui/src/frontend/debug_tracks/debug_tracks.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-07-15T11:45:10Z",
+      "side": 1,
+      "message": "WDYT about the following:\n\nIt feels that it would remove a bunch of boilerplate here.\n\n```\nasync function createPivotedTracks(\n  ctx: Context,\n  data: SqlDataSource,\n  trackName: string,\n  createTrack: async (ctx: Context, data: SqlDataSource, trackName: string) \u003d\u003e void,\n) {\n  const it \u003d ctx.engine.query(`\n    with all_vals as (${sqlSource})\n    select DISTINCT ${pivotColumn} from all_vals\n    order by ${pivotColumn}\n  `).iter({});\n  \n  for (; it.valid(); it.next()) {\n    await createTrack(\n      ctx, \n      {\n        sqlSource: `\n          select * from (${sqlSource})\n          where ${pivotColumn} ...\n        `,\n      },\n      `${trackName.trim() || \u0027Pivot Track\u0027}: ${pivotValue}`,\n    );\n  }\n}\n```",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 44
+      },
+      "revId": "108932de6a2c581b40108ce21198774a7ff9b07b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cdea47f_e714e39f",
+        "filename": "ui/src/frontend/debug_tracks/debug_tracks.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-07-15T11:45:10Z",
+      "side": 1,
+      "message": "Do we really need two similar functions which do exactly the same? :)",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 0
+      },
+      "revId": "108932de6a2c581b40108ce21198774a7ff9b07b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
