@@ -19,6 +19,7 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <limits>
 #include <memory>
 #include <optional>
 #include <string>
@@ -56,9 +57,9 @@ OrderedIndices OrderedIndicesFromIndex(const std::vector<uint32_t>& index) {
 class Table {
  public:
   // Iterator over the rows of the table.
-  class Iterator {
+  class LegacyIterator {
    public:
-    explicit Iterator(const Table* table) : table_(table) {
+    explicit LegacyIterator(const Table* table) : table_(table) {
       its_.reserve(table->overlays().size());
       for (const auto& rm : table->overlays()) {
         its_.emplace_back(rm.IterateRows());
@@ -68,7 +69,7 @@ class Table {
     // Creates an iterator which iterates over |table| by first creating
     // overlays by Applying |apply| to the existing overlays and using the
     // indices there for iteration.
-    explicit Iterator(const Table* table, RowMap apply) : table_(table) {
+    explicit LegacyIterator(const Table* table, RowMap apply) : table_(table) {
       overlays_.reserve(table->overlays().size());
       its_.reserve(table->overlays().size());
       for (const auto& rm : table->overlays()) {
@@ -77,14 +78,14 @@ class Table {
       }
     }
 
-    Iterator(Iterator&&) noexcept = default;
-    Iterator& operator=(Iterator&&) = default;
+    LegacyIterator(LegacyIterator&&) noexcept = default;
+    LegacyIterator& operator=(LegacyIterator&&) = default;
 
-    Iterator(const Iterator&) = delete;
-    Iterator& operator=(const Iterator&) = delete;
+    LegacyIterator(const LegacyIterator&) = delete;
+    LegacyIterator& operator=(const LegacyIterator&) = delete;
 
     // Advances the iterator to the next row of the table.
-    Iterator& operator++() {
+    LegacyIterator& operator++() {
       for (auto& it : its_) {
         it.Next();
       }
@@ -113,6 +114,93 @@ class Table {
     const Table* table_ = nullptr;
     std::vector<ColumnStorageOverlay> overlays_;
     std::vector<ColumnStorageOverlay::Iterator> its_;
+  };
+
+  class Iterator {
+   public:
+    explicit Iterator(const Table* table) : rowc_(table->row_count()) {
+      if (table->columns_.size() != table->chains_.size()) {
+        table->CreateChains();
+      }
+      for (const auto& c : table->columns()) {
+        uint32_t i = c.index_in_table();
+        FlatColumn f;
+        f.indices.resize(rowc_);
+        std::iota(f.indices.begin(), f.indices.end(), 0);
+        auto layer = table->ChainForColumn(i).Flatten(f.indices);
+        f.chain = layer->MakeChain();
+        columns_[i] = std::move(f);
+      }
+    }
+
+    // Creates an iterator which iterates over |table| by first creating
+    // overlays by Applying |apply| to the existing overlays and using the
+    // indices there for iteration.
+    // explicit Iterator(const Table* table, std::vector<uint32_t> columns)
+    //     : rowc_(table->row_count()) {
+    //   for (const uint32_t& i : columns) {
+    //     indices_[i].resize(rowc_);
+    //     std::iota(indices_[i].begin(), indices_[i].end(), 0);
+    //     auto f = table->chains_[i]->Flatten(indices_[i]);
+    //     chains_[i] = std::move(f)->MakeChain();
+    //   }
+    // }
+
+    void ApplyRowMap(RowMap rm) {
+      cur_i = 0;
+      for (auto it = columns_.GetIterator(); it; ++it) {
+        RowMap rm_from_indices(std::move(it.value().indices));
+        rm_from_indices.SelectRows(rm);
+        it.value().indices = std::move(rm_from_indices).TakeAsIndexVector();
+      }
+    }
+
+    Iterator(Iterator&&) noexcept = default;
+    Iterator& operator=(Iterator&&) = default;
+
+    Iterator(const Iterator&) = delete;
+    Iterator& operator=(const Iterator&) = delete;
+
+    // Advances the iterator to the next row of the table.
+    Iterator& operator++() {
+      ++cur_i;
+      return *this;
+    }
+
+    // Returns whether the row the iterator is pointing at is valid.
+    explicit operator bool() const { return cur_i < rowc_; }
+
+    // Returns the value at the current row for column |col_idx|.
+    SqlValue Get(uint32_t col_idx) const {
+      auto it = columns_.Find(col_idx);
+      if (!it) {
+        return SqlValue();
+      }
+      uint32_t x = it->indices[cur_i];
+      if (x == std::numeric_limits<uint32_t>::max()) {
+        return SqlValue();
+      }
+      return it->chain->Get_AvoidUsingBecauseSlow(x);
+    }
+
+    // Returns the storage index for the current row for column |col_idx|.
+    uint32_t StorageIndexForColumn(uint32_t col_idx) const {
+      auto it = columns_.Find(col_idx);
+      PERFETTO_CHECK(it);
+      return it->indices[cur_i];
+    }
+
+    uint32_t StorageIndexForLastOverlay() const { return cur_i; }
+
+   private:
+    struct FlatColumn {
+      std::unique_ptr<column::DataLayerChain> chain;
+      std::vector<uint32_t> indices;
+    };
+    base::FlatHashMap<uint32_t, FlatColumn> columns_;
+
+    uint32_t cur_i = 0;
+    uint32_t rowc_;
   };
 
   // Helper class storing the schema of the table. This allows decisions to be
@@ -152,7 +240,9 @@ class Table {
   // Applies the RowMap |rm| onto this table and returns an iterator over the
   // resulting rows.
   Iterator ApplyAndIterateRows(RowMap rm) const {
-    return Iterator(this, std::move(rm));
+    Iterator it(this);
+    it.ApplyRowMap(std::move(rm));
+    return it;
   }
 
   std::optional<OrderedIndices> GetIndex(

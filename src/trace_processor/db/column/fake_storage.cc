@@ -19,6 +19,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <iterator>
+#include <memory>
 #include <optional>
 #include <utility>
 
@@ -132,7 +133,7 @@ void FakeStorageChain::StableSort(Token*, Token*, SortDirection) const {
 
 std::unique_ptr<DataLayer> FakeStorageChain::Flatten(
     std::vector<uint32_t>&) const {
-  PERFETTO_FATAL("Not implemented");
+  return std::unique_ptr<DataLayer>();
 }
 
 SqlValue FakeStorageChain::Get_AvoidUsingBecauseSlow(uint32_t) const {
