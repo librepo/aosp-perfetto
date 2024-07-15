@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "817570d2_d195caeb",
+        "filename": "ui/src/controller/aggregation/wattson/estimate_aggregation_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-15T23:25:23Z",
+      "side": 1,
+      "message": "Created a subsequent patch for this. aosp/3174362",
+      "parentUuid": "2f61bcf0_3ea8c5c3",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 21
+      },
+      "revId": "ab7ee2fa112d07e5256167b267074dbbf87ffea8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf4a43d5_9500de0d",
         "filename": "ui/src/controller/aggregation/wattson/estimate_aggregation_controller.ts",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-12T10:11:51Z",
       "side": 1,
       "message": "Can you please try to use _interval_intersect! macro? Feel free to say no, it\u0027s just that we are now in the migration process and span_join will be very soon considered obsolete.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 58
+      },
+      "revId": "ab7ee2fa112d07e5256167b267074dbbf87ffea8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e89547b2_3c4d7e40",
+        "filename": "ui/src/controller/aggregation/wattson/estimate_aggregation_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-15T23:25:23Z",
+      "side": 1,
+      "message": "I tried this and got the similar results as before. I can achieve same output, but it seems like adding the new `id` column and doing the `JOIN` to get back COLUMN info makes things much slower- at least 10x slower.",
+      "parentUuid": "cf4a43d5_9500de0d",
       "range": {
         "startLine": 62,
         "startChar": 0,
