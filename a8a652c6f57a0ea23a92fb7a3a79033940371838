@@ -22,6 +22,30 @@
       },
       "revId": "a8a652c6f57a0ea23a92fb7a3a79033940371838",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4df562b0_1e97cbb6",
+        "filename": "ui/src/controller/aggregation/wattson/package_aggregation_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-15T23:44:56Z",
+      "side": 1,
+      "message": "```\nCREATE OR REPLACE PERFETTO TABLE _total_per_package_cpu${cpu} AS\nSELECT\n  SUM(s.cpu${cpu}_mw * _thread_lvl.dur) as total_pws,\n  SUM(_thread_lvl.dur) as dur,\n  package.uid,\n  package.package_name as p_name\nFROM _interval_intersect!(\n  (SELECT id, ts, dur FROM _wattson_cpu${cpu}_mw),\n   _windowed_per_cpu_threads,\n  ()\n) _thread_lvl\nJOIN _wattson_cpu${cpu}_mw s ON _thread_lvl.id_0 \u003d s.id\nJOIN _windowed_per_cpu_threads w ON _thread_lvl.id_1 \u003d w.id\nJOIN thread ON w.utid \u003d thread.utid\nLEFT JOIN android_process_metadata package USING (upid)\nGROUP BY uid;\n```\n\nI used the template above and made some syntax modifications. This is the version I made that gave the same output, but it was at least 10x slower. This is similar to last time I tried `interval_intersect()`, it was also much slower to add `id`s to tables that didn\u0027t have them and then do the additional `JOIN`.\n\nDo you see anything fundamentally wrong with how I used `interval_intersect()` here that could cause the performance delta?",
+      "parentUuid": "38faee3f_11baee8a",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 74
+      },
+      "revId": "a8a652c6f57a0ea23a92fb7a3a79033940371838",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
