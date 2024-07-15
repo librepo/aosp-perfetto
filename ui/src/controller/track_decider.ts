@@ -1358,9 +1358,12 @@ class TrackDecider {
         tid,
         upid,
       });
+
+      const strippedName = stripPathFromExecutable(name);
+
       const addTrackGroup = Actions.addTrackGroup({
         summaryTrackKey,
-        name,
+        name: strippedName,
         key: this.getOrCreateUuid(utid, upid),
         // Perf profiling tracks remain collapsed, otherwise we would have too
         // many expanded process tracks for some perf traces, leading to
@@ -1664,4 +1667,8 @@ class TrackDecider {
         return PrimaryTrackSortKey.ORDINARY_THREAD;
     }
   }
+}
+
+function stripPathFromExecutable(path: string) {
+  return path.split('/').slice(-1)[0];
 }
