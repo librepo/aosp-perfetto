@@ -1,0 +1,88 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdb7fdd8_91ddfe1e",
+        "filename": "src/trace_processor/importers/perf/record_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-15T14:53:53Z",
+      "side": 1,
+      "message": "Are we sure we don\u0027t want to save the skip reason?",
+      "range": {
+        "startLine": 294,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 67
+      },
+      "revId": "c5f71eaec97d5b79a214cbfee2de4cba46903e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74f6d2ab_3af6a052",
+        "filename": "test/trace_processor/diff_tests/parser/simpleperf/tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-15T14:53:53Z",
+      "side": 1,
+      "message": "Can you please test the trace where the CPU is sometimes null?",
+      "range": {
+        "startLine": 180,
+        "startChar": 4,
+        "endLine": 180,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "986f04ca_e6df0d63",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/parser/simpleperf/tests.py",
+              "range": {
+                "startLine": 178,
+                "startChar": 0,
+                "endLine": 180,
+                "endChar": 0
+              },
+              "replacement": "  # Counters are not updated for samples with no CPU (b/352257666).\n  # This trace file has some samples with no CPU.\n  def test_perf_with_no_cpu_in_samples(self):\n"
+            },
+            {
+              "path": "test/trace_processor/diff_tests/parser/simpleperf/tests.py",
+              "range": {
+                "startLine": 181,
+                "startChar": 0,
+                "endLine": 182,
+                "endChar": 0
+              },
+              "replacement": "        trace\u003dDataPath(\u0027simpleperf/perf_with_no_cpu_in_samples.data\u0027),\n"
+            },
+            {
+              "path": "test/trace_processor/diff_tests/parser/simpleperf/tests.py",
+              "range": {
+                "startLine": 193,
+                "startChar": 0,
+                "endLine": 194,
+                "endChar": 0
+              },
+              "replacement": "        10000,10000\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c5f71eaec97d5b79a214cbfee2de4cba46903e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
