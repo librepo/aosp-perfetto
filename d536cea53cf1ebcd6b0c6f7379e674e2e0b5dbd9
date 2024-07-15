@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e591e76c_ffcbe263",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-15T12:45:10Z",
+      "side": 1,
+      "message": "All of those can be pushed into the CpuClusterInfo in the decoding state and then you can have a separate pass when you calculate stuff based on the data. As you already mentioned - there are not a lot of cpus so the cost of going even n^2 if needed is low. \n\n```\n  for (auto it \u003d packet.cpus(); it; it++, cpu_id++) {\n    protos::pbzero::CpuInfo::Cpu::Decoder cpu(*it);\n    CpuClusterInfo new_cpu;\n    // Get num\n    // Get freq\n    // Get processors\n    // Get capacities (if available)\n}\n```\n\nfor (CpuClusterInfo c : cpus_){\n // Do calculations\n}",
+      "range": {
+        "startLine": 764,
+        "startChar": 0,
+        "endLine": 768,
+        "endChar": 37
+      },
+      "revId": "d536cea53cf1ebcd6b0c6f7379e674e2e0b5dbd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
