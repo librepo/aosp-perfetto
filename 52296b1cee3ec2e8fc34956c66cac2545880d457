@@ -1,0 +1,224 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b320f0c8_0516cd36",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-16T10:00:52Z",
+      "side": 1,
+      "message": "if any is missing",
+      "range": {
+        "startLine": 795,
+        "startChar": 21,
+        "endLine": 795,
+        "endChar": 33
+      },
+      "revId": "52296b1cee3ec2e8fc34956c66cac2545880d457",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2f467c6_0b1f630b",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-16T10:00:52Z",
+      "side": 1,
+      "message": "cpus_info.size. Less brittle.",
+      "range": {
+        "startLine": 797,
+        "startChar": 36,
+        "endLine": 797,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "15a548e5_dec9417e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/system_probes_parser.cc",
+              "range": {
+                "startLine": 797,
+                "startChar": 0,
+                "endLine": 798,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cuint32_t\u003e cluster_ids(cpu_infos.size());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "52296b1cee3ec2e8fc34956c66cac2545880d457",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "868815db_65a9ca72",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-16T10:00:52Z",
+      "side": 1,
+      "message": "I would comment that if two clusters have the same capacity they should have the same cluster id.",
+      "range": {
+        "startLine": 806,
+        "startChar": 0,
+        "endLine": 809,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5d970e07_2d913c9e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/system_probes_parser.cc",
+              "range": {
+                "startLine": 806,
+                "startChar": 0,
+                "endLine": 806,
+                "endChar": 0
+              },
+              "replacement": "      // If two clusters have the same capacity they should have the same\n      // cluster id\n"
+            }
+          ]
+        }
+      ],
+      "revId": "52296b1cee3ec2e8fc34956c66cac2545880d457",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0051d2b7_a1ff79f7",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-16T10:00:52Z",
+      "side": 1,
+      "message": "Move lower - we usually don\u0027t inline comments.",
+      "range": {
+        "startLine": 812,
+        "startChar": 12,
+        "endLine": 812,
+        "endChar": 58
+      },
+      "revId": "52296b1cee3ec2e8fc34956c66cac2545880d457",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46c2b8e6_1eb30e12",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-16T10:00:52Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 825,
+        "startChar": 0,
+        "endLine": 828,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0d92cabe_78324a3b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/system_probes_parser.cc",
+              "range": {
+                "startLine": 806,
+                "startChar": 0,
+                "endLine": 807,
+                "endChar": 0
+              },
+              "replacement": "      if (previous_capacity !\u003d capacity) {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/system_probes_parser.cc",
+              "range": {
+                "startLine": 825,
+                "startChar": 0,
+                "endLine": 826,
+                "endChar": 0
+              },
+              "replacement": "      if (previous_max_freq !\u003d max_freq) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "52296b1cee3ec2e8fc34956c66cac2545880d457",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe33ec51_1b2be9f7",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-16T10:00:52Z",
+      "side": 1,
+      "message": "Do they have to be in a sorted order? And also you can just sort them again by cpu.",
+      "range": {
+        "startLine": 835,
+        "startChar": 0,
+        "endLine": 837,
+        "endChar": 73
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f526e992_75918b31",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/system_probes_parser.cc",
+              "range": {
+                "startLine": 835,
+                "startChar": 0,
+                "endLine": 840,
+                "endChar": 0
+              },
+              "replacement": "    CpuInfo cpu_info \u003d cpu_infos[cpu];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "52296b1cee3ec2e8fc34956c66cac2545880d457",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
