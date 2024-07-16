@@ -139,6 +139,9 @@ std::string GetCurExecutableDir();
 void* AlignedAlloc(size_t alignment, size_t size);
 void AlignedFree(void*);
 
+// Detects MTE (currently being tested in some Android builds).
+bool IsMemoryTaggingEnabled();
+
 // A RAII version of the above, which takes care of pairing Aligned{Alloc,Free}.
 template <typename T>
 struct AlignedDeleter {
