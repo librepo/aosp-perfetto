@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c5e3d74_20406983",
+        "filename": "ui/src/controller/aggregation/wattson/estimate_aggregation_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-16T17:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "817570d2_d195caeb",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 21
+      },
+      "revId": "ab7ee2fa112d07e5256167b267074dbbf87ffea8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf4a43d5_9500de0d",
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "All perfetto tables have a hidden `_auto_id` column. You can use this in place of ROW_NUMBER().",
       "parentUuid": "e89547b2_3c4d7e40",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 58
+      },
+      "revId": "ab7ee2fa112d07e5256167b267074dbbf87ffea8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82dc0355_80c98587",
+        "filename": "ui/src/controller/aggregation/wattson/estimate_aggregation_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-16T17:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f444d15b_a4487d5d",
       "range": {
         "startLine": 62,
         "startChar": 0,
