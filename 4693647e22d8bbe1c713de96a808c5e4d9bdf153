@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6747046_70bf58ee",
+        "filename": "src/trace_processor/importers/perf/perf_session.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-16T11:25:23Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be cleaner to have `bool is_simpleperf_` and then function `needs_pc_adjustment()` would decide based on `is_simpleperf_`? Logic would be put where it should be.",
+      "range": {
+        "startLine": 90,
+        "startChar": 27,
+        "endLine": 90,
+        "endChar": 56
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e3a78f86_7ce3effe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/perf/perf_session.h",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "  bool needs_pc_adjustment() const { return !is_simpleperf_; }\n"
+            },
+            {
+              "path": "src/trace_processor/importers/perf/perf_session.h",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "  void SetIsSimpleperf() { is_simpleperf_ \u003d true; }\n"
+            },
+            {
+              "path": "src/trace_processor/importers/perf/perf_session.h",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": "  bool is_simpleperf_ \u003d false;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4693647e22d8bbe1c713de96a808c5e4d9bdf153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
