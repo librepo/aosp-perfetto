@@ -1,0 +1,443 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c199e295_fb2ca716",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T13:34:04Z",
+      "side": 1,
+      "message": "This can cause UB read as AFAIK you have not validated that the string will be correctly null-terminated.",
+      "range": {
+        "startLine": 90,
+        "startChar": 44,
+        "endLine": 91,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2c1e5e0a_c7790fc2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "      const char* str \u003d reinterpret_cast\u003cconst char*\u003e(bytes.data + string_ix);\n      const char* str_end \u003d\n          static_cast\u003cconst char*\u003e(memchr(str, \u0027\\0\u0027, bytes.size - string_ix));\n      if (str_end \u003d\u003d nullptr) {\n        return base::ErrStatus(\n            \"Truncated Pigweed database (string table not terminated)\");\n      }\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "    string_ix \u003d static_cast\u003csize_t\u003e(str_end - bytes.data) + 1;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f92420307a9d320023a0620f69645b42afdbe9a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a4e0af5_aeca3b39",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T13:34:04Z",
+      "side": 1,
+      "message": "nit: inline?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1d0fd97b_f38e777d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "      tokens[token] \u003d FormatString(str);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f92420307a9d320023a0620f69645b42afdbe9a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bb52097_e02fc2b1",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T13:34:04Z",
+      "side": 1,
+      "message": "I think this validation needs to happen before any sort of read of bytes.data above.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8d5d3075_dc59ca55",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": "  }\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "  size_t string_ix \u003d sizeof(Header) + entry_count * sizeof(Entry);\n\n  if (string_ix \u003e bytes.size) {\n    return base::ErrStatus(\"Truncated Pigweed database (no string table)\");\n  }\n\n  string_ix \u003d static_cast\u003csize_t\u003e(\n                  static_cast\u003cconst uint8_t*\u003e(memchr(\n                      bytes.data + string_ix, \u0027\\0\u0027, bytes.size - string_ix)) -\n                  bytes.data) +\n              1;\n  if (string_ix \u003e bytes.size) {\n    return base::ErrStatus(\n        \"Truncated Pigweed database (string table not terminated)\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f92420307a9d320023a0620f69645b42afdbe9a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "825a1eaa_bed8791a",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T13:34:04Z",
+      "side": 1,
+      "message": "no std::",
+      "range": {
+        "startLine": 143,
+        "startChar": 6,
+        "endLine": 143,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5bfdf412_338a3ca5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 143,
+                "startChar": 0,
+                "endLine": 144,
+                "endChar": 0
+              },
+              "replacement": "      memcpy(\u0026value_float, ptr, sizeof(value_float));\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 156,
+                "endChar": 0
+              },
+              "replacement": "        memcpy(\u0026value_signed, \u0026value, sizeof(value_signed));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f92420307a9d320023a0620f69645b42afdbe9a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b13b99a_694e8474",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T13:34:04Z",
+      "side": 1,
+      "message": "AFAIK we need to verify that we have sizeof(value_float) bytes remaining in ptr before we do this.",
+      "range": {
+        "startLine": 141,
+        "startChar": 29,
+        "endLine": 145,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3f8b50d8_ef0a3049",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 142,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "      if (ptr + sizeof(float) \u003e bytes.data + bytes.size) {\n        return base::ErrStatus(\"Truncated Pigweed payload\");\n      }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f92420307a9d320023a0620f69645b42afdbe9a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb84d68a_04669aac",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T13:34:04Z",
+      "side": 1,
+      "message": "You need to verify that the return is greater than the input ptr because otherwise that will indicate an error.",
+      "range": {
+        "startLine": 150,
+        "startChar": 21,
+        "endLine": 152,
+        "endChar": 56
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "66538bd9_e59dc48a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 151,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "      ptr \u003d protozero::proto_utils::ParseVarInt(\n          ptr, bytes.data + bytes.size, \u0026value);\n      if (ptr \u003d\u003d nullptr) {\n        return base::ErrStatus(\"Truncated Pigweed payload\");\n      }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f92420307a9d320023a0620f69645b42afdbe9a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b96a9c_fc8f853d",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T13:34:04Z",
+      "side": 1,
+      "message": "no std::",
+      "range": {
+        "startLine": 276,
+        "startChar": 17,
+        "endLine": 276,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "911aeb10_2e77a153",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 243,
+                "startChar": 0,
+                "endLine": 244,
+                "endChar": 0
+              },
+              "replacement": "  if (strchr(\"hljztL\", fmt[ix]) !\u003d nullptr) {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 276,
+                "startChar": 0,
+                "endLine": 277,
+                "endChar": 0
+              },
+              "replacement": "      } else if (strchr(\"oxXup\", spec) !\u003d nullptr) {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 283,
+                "startChar": 0,
+                "endLine": 284,
+                "endChar": 0
+              },
+              "replacement": "      } else if (strchr(\"fFeEaAgG\", spec) !\u003d nullptr) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f92420307a9d320023a0620f69645b42afdbe9a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99e4c88e_98824117",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T13:34:04Z",
+      "side": 1,
+      "message": "nit: can we put this in a new pigweed namespace?",
+      "range": {
+        "startLine": 27,
+        "startChar": 20,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b268df5c_412f2f8c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "namespace pigweed {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": "}  // namespace pigweed\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f92420307a9d320023a0620f69645b42afdbe9a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d52d1eca_cac052fe",
+        "filename": "src/trace_processor/importers/proto/pixel_modem_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T13:34:04Z",
+      "side": 1,
+      "message": "ASSIGN_OR_RETURN.",
+      "range": {
+        "startLine": 75,
+        "startChar": 71,
+        "endLine": 79,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e92f42c6_21261790",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pixel_modem_parser.cc",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "  ASSIGN_OR_RETURN(DetokenizedString detokenized_str,\n                   detokenizer_-\u003eDetokenize(blob));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f92420307a9d320023a0620f69645b42afdbe9a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
