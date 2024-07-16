@@ -18,8 +18,8 @@
 #define SRC_TRACE_PROCESSOR_IMPORTERS_COMMON_ADDRESS_RANGE_H_
 
 #include <algorithm>
-
 #include <cstdint>
+#include <iterator>
 #include <map>
 #include <set>
 #include <tuple>
@@ -273,6 +273,146 @@ class AddressRangeMap {
   iterator end() { return ranges_.end(); }
   const_iterator end() const { return ranges_.end(); }
   iterator erase(const_iterator pos) { return ranges_.erase(pos); }
+
+  // Emplaces a new value into the map by first trimming all overlapping
+  // intervals, deleting them if the overlap is fully contained in the new
+  // range, and splitting into two entries pointing to the same value if a
+  // single entry fully contains the new range. It takes an optional (set to
+  // nullptr to ignore) callback `cb` that will be called for each deleted map
+  // entry. Returns true on success, fails if the new range is empty (as there
+  // is effectively no key to map from).
+  template <typename Callback, typename... Args>
+  bool TrimOverlapsAndEmplace(Callback cb, AddressRange range, Args&&... args) {
+    if (range.empty()) {
+      return false;
+    }
+    auto it = ranges_.upper_bound(range.start());
+
+    if (it == ranges_.end()) {
+      // No risk of overlap, just emplace.
+      ranges_.emplace_hint(it, std::piecewise_construct,
+                           std::forward_as_tuple(range),
+                           std::forward_as_tuple(std::forward<Args>(args)...));
+      return true;
+    }
+
+    PERFETTO_DCHECK(range.start() < it->first.end());
+
+    if (range.end() <= it->first.start()) {
+      // No overlap, just emplace.
+      //   it->first:          |-----------|
+      //       range:   |----|
+      PERFETTO_DCHECK(!range.Overlaps(it->first));
+      ranges_.emplace_hint(it, std::piecewise_construct,
+                           std::forward_as_tuple(range),
+                           std::forward_as_tuple(std::forward<Args>(args)...));
+      return true;
+    }
+
+    // Otherwise, we'll need to handle overlaps with the new range.
+    PERFETTO_DCHECK(it->first.Overlaps(range));
+
+    // First check if we need to trim the first overlapping range.
+    if (it->first.start() < range.start()) {
+      // Range starts after `it->first`:
+      //   it->first:   |-----------?
+      //       range:        |------?
+      //
+      // Cache it->first since we'll be mutating it.
+      AddressRange existing_range = it->first;
+
+      //  Trim the first overlap to end at the start of the range.
+      //    it->first:   |----|
+      //        range:        |------?
+      //
+      //  We have to extract the existing range to update its range key.
+      auto after_it = std::next(it, 1);
+      auto extracted = ranges_.extract(it);
+      extracted.key() = AddressRange(extracted.key().start(), range.start());
+      // Now insert it back in the same location (using the after_it hint),
+      // since the trimming doesn't affect the ordering. Update `it` after
+      // insertion, since extracting invalidates it.
+      it = ranges_.insert(after_it, std::move(extracted));
+
+      if (range.end() < existing_range.end()) {
+        // Range also ends before existing_range, thus strictly containing it.
+        //   existing_range:   |-----------|    (previously it->first)
+        //            range:        |----|
+        PERFETTO_DCHECK(existing_range.Contains(range));
+
+        // In this special case, we need to split existing_range into two
+        // ranges, with the same value, and insert the new range between them:
+        //        it->first:   |----|
+        //            range:        |----|
+        //             tail:             |-|
+        // We've already trimmed existing_range (as it->first), so just add
+        // the tail now.
+
+        AddressRange tail(range.end(), existing_range.end());
+        ranges_.emplace_hint(std::next(it, 1), tail, Value(it->second));
+      }
+
+      // There's no overlap with this range anymore, and the range starts
+      // after it, so advance the iterator to the next potential overlap.
+      PERFETTO_DCHECK(!range.Overlaps(it->first));
+      ++it;
+    }
+
+    // Now, check for any ranges which are _fully_ contained inside
+    // the existing range.
+    while (it != ranges_.end() && it->first.end() <= range.end()) {
+      // Range fully contains `it->first`:
+      //   it->first:     |----|
+      //       range:   |-----------|
+      //
+      // We're testing for whether it ends after it->first, and we know it
+      // starts before it->first (because we've already handled the first
+      // overlap), so this existing range is fully contained inside the new
+      // range
+      PERFETTO_DCHECK(range.Contains(it->first));
+      cb(*it);
+      it = ranges_.erase(it);
+    }
+
+    // Finally, check if we need to trim the last range. We know that it
+    // ends after the new range, but it might also start after the new
+    // range, or we might have reached the end, so this is really a check for
+    // overlap.
+    if (it != ranges_.end() && it->first.start() < range.end()) {
+      // Range overlaps with it->first, and ends before `it->first`:
+      //   it->first:     |----------|
+      //       range:   |-----|
+      PERFETTO_DCHECK(range.Overlaps(it->first));
+
+      // Trim this overlap to end after the end of the range, and insert it
+      // after where the range will be inserted.
+      //       range:   |-----|
+      //   it->first:         |-----|
+      auto after_it = std::next(it, 1);
+      auto extracted = ranges_.extract(it);
+      extracted.key() = AddressRange(range.end(), extracted.key().end());
+      it = ranges_.insert(after_it, std::move(extracted));
+
+      // `it` now points to the newly trimmed range, which is after where
+      // we want to insert the new range. This is what we want as an insertion
+      // hint, so keep it as is.
+    }
+
+    ranges_.emplace_hint(it, std::piecewise_construct,
+                         std::forward_as_tuple(range),
+                         std::forward_as_tuple(std::forward<Args>(args)...));
+
+    return true;
+  }
+
+  // Same as above but without a callback.
+  template <typename... Args>
+  bool TrimOverlapsAndEmplace(AddressRange range, Args&&... args) {
+    struct NoOp {
+      void operator()(std::pair<const AddressRange, Value>&) {}
+    };
+    return TrimOverlapsAndEmplace(NoOp(), range, std::forward<Args>(args)...);
+  }
 
   // Emplaces a new value into the map by first deleting all overlapping
   // intervals. It takes an optional (set to nullptr to ignore) callback `cb`

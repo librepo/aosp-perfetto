@@ -239,6 +239,100 @@ TEST(AddressRangeMap, FindRangeThatContains) {
   EXPECT_THAT(map.FindRangeThatContains({14, 27}), Eq(map.end()));
 }
 
+TEST(AddressRangeMap, TrimOverlapsAndEmplace) {
+  const AddressRangeMap<int> entries = []() {
+    AddressRangeMap<int> map;
+    map.Emplace(AddressRange(0, 10), 0);
+    map.Emplace(AddressRange(10, 20), 1);
+    map.Emplace(AddressRange(25, 30), 2);
+    return map;
+  }();
+  auto entry = [](uint64_t start, uint64_t end, int value) {
+    return std::make_pair(AddressRange(start, end), value);
+  };
+
+  {
+    AddressRangeMap<int> map = entries;
+    std::vector<AddressRange> deleted;
+    map.TrimOverlapsAndEmplace(AppendRangesTo(deleted), {30, 100}, 5);
+    EXPECT_THAT(deleted, ElementsAre());
+    EXPECT_THAT(map, ElementsAre(entry(0, 10, 0), entry(10, 20, 1),
+                                 entry(25, 30, 2), entry(30, 100, 5)));
+  }
+
+  {
+    AddressRangeMap<int> map = entries;
+    std::vector<AddressRange> deleted;
+    map.TrimOverlapsAndEmplace(AppendRangesTo(deleted), {9, 10}, 5);
+    EXPECT_THAT(deleted, ElementsAre());
+    EXPECT_THAT(map, ElementsAre(entry(0, 9, 0), entry(9, 10, 5),
+                                 entry(10, 20, 1), entry(25, 30, 2)));
+  }
+
+  {
+    AddressRangeMap<int> map = entries;
+    std::vector<AddressRange> deleted;
+    map.TrimOverlapsAndEmplace(AppendRangesTo(deleted), {5, 11}, 5);
+    EXPECT_THAT(deleted, ElementsAre());
+    EXPECT_THAT(map, ElementsAre(entry(0, 5, 0), entry(5, 11, 5),
+                                 entry(11, 20, 1), entry(25, 30, 2)));
+  }
+
+  {
+    AddressRangeMap<int> map = entries;
+    std::vector<AddressRange> deleted;
+    map.TrimOverlapsAndEmplace(AppendRangesTo(deleted), {5, 25}, 5);
+    EXPECT_THAT(deleted, ElementsAre(AddressRange(10, 20)));
+    EXPECT_THAT(map,
+                ElementsAre(entry(0, 5, 0), entry(5, 25, 5), entry(25, 30, 2)));
+  }
+
+  {
+    AddressRangeMap<int> map = entries;
+    std::vector<AddressRange> deleted;
+    map.TrimOverlapsAndEmplace(AppendRangesTo(deleted), {5, 31}, 5);
+    EXPECT_THAT(deleted,
+                ElementsAre(AddressRange(10, 20), AddressRange(25, 30)));
+    EXPECT_THAT(map, ElementsAre(entry(0, 5, 0), entry(5, 31, 5)));
+  }
+
+  {
+    AddressRangeMap<int> map = entries;
+    std::vector<AddressRange> deleted;
+    map.TrimOverlapsAndEmplace(AppendRangesTo(deleted), {0, 100}, 5);
+    EXPECT_THAT(deleted, ElementsAre(AddressRange(0, 10), AddressRange(10, 20),
+                                     AddressRange(25, 30)));
+    EXPECT_THAT(map, ElementsAre(entry(0, 100, 5)));
+  }
+
+  {
+    AddressRangeMap<int> map = entries;
+    std::vector<AddressRange> deleted;
+    map.TrimOverlapsAndEmplace(AppendRangesTo(deleted), {3, 7}, 5);
+    EXPECT_THAT(deleted, ElementsAre());
+    EXPECT_THAT(map,
+                ElementsAre(entry(0, 3, 0), entry(3, 7, 5), entry(7, 10, 0),
+                            entry(10, 20, 1), entry(25, 30, 2)));
+  }
+}
+
+// No need to test all cases as the impl calls the one with callback underneath
+// and this has already been tested. This test is more about making sure the
+// template code is correct and it can be instantiated.
+TEST(AddressRangeMap, TrimOverlapsAndEmplaceWithoutCallback) {
+  auto entry = [](uint64_t start, uint64_t end, int value) {
+    return std::make_pair(AddressRange(start, end), value);
+  };
+  AddressRangeMap<int> map;
+  map.Emplace(AddressRange(0, 10), 0);
+  map.Emplace(AddressRange(10, 20), 1);
+  map.Emplace(AddressRange(25, 30), 2);
+
+  map.TrimOverlapsAndEmplace({5, 11}, 5);
+  EXPECT_THAT(map, ElementsAre(entry(0, 5, 0), entry(5, 11, 5),
+                               entry(11, 20, 1), entry(25, 30, 2)));
+}
+
 TEST(AddressRangeMap, DeleteOverlapsAndEmplace) {
   const AddressRangeMap<int> entries = []() {
     AddressRangeMap<int> map;
@@ -318,9 +412,7 @@ TEST(AddressRangeMap, DeleteOverlapsAndEmplaceWithoutCallback) {
   map.Emplace(AddressRange(10, 20), 1);
   map.Emplace(AddressRange(25, 30), 2);
 
-  std::vector<AddressRange> deleted;
-  map.DeleteOverlapsAndEmplace(AppendRangesTo(deleted), {5, 11}, 5);
-  EXPECT_THAT(deleted, ElementsAre(AddressRange(0, 10), AddressRange(10, 20)));
+  map.DeleteOverlapsAndEmplace({5, 11}, 5);
   EXPECT_THAT(map, ElementsAre(entry(5, 11, 5), entry(25, 30, 2)));
 }
 
