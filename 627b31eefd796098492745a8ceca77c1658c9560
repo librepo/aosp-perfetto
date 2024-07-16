@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e95d0b5_e62a5329",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-16T11:19:42Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Build Warnings: format specifies type \u0027unsigned long\u0027 but the argument has type \u0027size_type\u0027 (aka \u0027unsigned int\u0027) [-Wformat]\n\nAnalyzer Description: Reports warnings that originate from build.log in the build artifacts.\nOwner: farivar@google.com\n\n    format specifies type \u0027unsigned long\u0027 but the argument has type \u0027size_type\u0027 (aka \u0027unsigned int\u0027) [-Wformat]\n      549 |     return base::ErrStatus(\"%s(%s): %lu errors\\n%s\", tag, name.c_str(),\n          |                                     ~~~\n          |                                     %zu\n      550 |                            errors.size(), base::Join(errors, \"\\n\").c_str());\n          |                            ^~~~~~~~~~~~~\n\nThis finding was found on https://android-build.googleplex.com/builds/build-details/P77578559/targets/aosp_cf_x86_64_phone-trunk_staging-userdebug, but may also be present on other builds.\n\nThis is a different branch than your cl originated on (it was automerged), and thus might better reflect the state of the code in the aosp-main branch.",
+      "range": {
+        "startLine": 550,
+        "startChar": 27,
+        "endLine": 550,
+        "endChar": 76
+      },
+      "revId": "627b31eefd796098492745a8ceca77c1658c9560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
