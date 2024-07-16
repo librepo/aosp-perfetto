@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "669367b7_f0b76c91",
+        "filename": "src/trace_processor/tables/profiler_tables.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-16T11:21:46Z",
+      "side": 1,
+      "message": "Is this can now be optional, it would be useful to see a test where those are nulls.",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7b3b8434_48c47067",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/tables/profiler_tables.py",
+              "range": {
+                "startLine": 272,
+                "startChar": 0,
+                "endLine": 273,
+                "endChar": 0
+              },
+              "replacement": "        C(\u0027cpu\u0027, CppUint32()),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1c3abf693fe666a6d4c7cf113230b6d874472e40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
