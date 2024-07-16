@@ -282,7 +282,7 @@ SpanJoinOperatorModule::TableDefinition::CreateVtabCreateTableSection() const {
       cols += col.second + ",";
     } else {
       cols += col.second + " " +
-              sqlite::utils::SqlValueTypeToString(col.first) + ",";
+              sqlite::utils::SqlValueTypeToSqliteTypeName(col.first) + ",";
     }
   }
   return cols;
