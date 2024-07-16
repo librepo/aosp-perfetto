@@ -80,6 +80,10 @@ class PerfSession : public RefCounted {
   std::optional<BuildId> LookupBuildId(uint32_t pid,
                                        const std::string& filename) const;
 
+  bool needs_pc_adjustment() const { return needs_pc_adjustment_; }
+
+  void SetIsSimpleperf() { needs_pc_adjustment_ = false; }
+
  private:
   struct BuildIdMapKey {
     int32_t pid;
@@ -117,6 +121,8 @@ class PerfSession : public RefCounted {
   // associated). This makes the attr lookup given a record trivial and not
   // dependant no having any id field in the records.
   bool has_single_perf_event_attr_;
+
+  bool needs_pc_adjustment_ = true;
 
   base::FlatHashMap<BuildIdMapKey, BuildId, BuildIdMapKey::Hasher> build_ids_;
 };

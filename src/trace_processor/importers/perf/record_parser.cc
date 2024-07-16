@@ -92,7 +92,7 @@ using FramesTable = tables::StackProfileFrameTable;
 using CallsitesTable = tables::StackProfileCallsiteTable;
 
 RecordParser::RecordParser(TraceProcessorContext* context)
-    : context_(context) {}
+    : context_(context), mapping_tracker_(context->mapping_tracker.get()) {}
 
 RecordParser::~RecordParser() = default;
 
@@ -170,8 +170,8 @@ base::Status RecordParser::InternSample(Sample sample) {
   if (sample.callchain.empty() && sample.ip.has_value()) {
     sample.callchain.push_back(Sample::Frame{sample.cpu_mode, *sample.ip});
   }
-  std::optional<CallsiteId> callsite_id =
-      InternCallchain(upid, sample.callchain);
+  std::optional<CallsiteId> callsite_id = InternCallchain(
+      upid, sample.callchain, sample.perf_session->needs_pc_adjustment());
 
   context_->storage->mutable_perf_sample_table()->Insert(
       {sample.trace_ts, utid, sample.cpu,
@@ -184,7 +184,8 @@ base::Status RecordParser::InternSample(Sample sample) {
 
 std::optional<CallsiteId> RecordParser::InternCallchain(
     UniquePid upid,
-    const std::vector<Sample::Frame>& callchain) {
+    const std::vector<Sample::Frame>& callchain,
+    bool adjust_pc) {
   if (callchain.empty()) {
     return std::nullopt;
   }
@@ -195,11 +196,16 @@ std::optional<CallsiteId> RecordParser::InternCallchain(
   std::optional<CallsiteId> parent;
   uint32_t depth = 0;
   for (auto it = callchain.rbegin(); it != callchain.rend(); ++it) {
+    // Subtract one so we point to the call instruction instead of the return
+    // address.
+    uint64_t ip = it->ip == 0 || it == --callchain.rend() ? it->ip
+                  : adjust_pc                             ? it->ip - 1
+                                                          : it->ip;
     VirtualMemoryMapping* mapping;
     if (IsInKernel(it->cpu_mode)) {
-      mapping = mapping_tracker.FindKernelMappingForAddress(it->ip);
+      mapping = mapping_tracker.FindKernelMappingForAddress(ip);
     } else {
-      mapping = mapping_tracker.FindUserMappingForAddress(upid, it->ip);
+      mapping = mapping_tracker.FindUserMappingForAddress(upid, ip);
     }
 
     if (!mapping) {
@@ -210,7 +216,7 @@ std::optional<CallsiteId> RecordParser::InternCallchain(
     }
 
     const FrameId frame_id =
-        mapping->InternFrame(mapping->ToRelativePc(it->ip), "");
+        mapping->InternFrame(mapping->ToRelativePc(ip), "");
 
     parent = stack_profile_tracker.InternCallsite(parent, frame_id, depth);
     depth++;
