@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60c93b08_5e5d5ef3",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-16T11:14:28Z",
+      "side": 1,
+      "message": "user defined strings should be in quotes. Here and below",
+      "range": {
+        "startLine": 531,
+        "startChar": 43,
+        "endLine": 531,
+        "endChar": 45
+      },
+      "revId": "72c20a3a34a2012ddbe64b0463fc7ceae8c75f94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
