@@ -1,0 +1,137 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc9a9901_6ea29f48",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T17:04:22Z",
+      "side": 1,
+      "message": "perfetto::trace_processor::pigweed",
+      "range": {
+        "startLine": 54,
+        "startChar": 20,
+        "endLine": 54,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1e7e26ef_35da5e47",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "namespace perfetto::trace_processor::pigweed {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 302,
+                "startChar": 0,
+                "endLine": 303,
+                "endChar": 0
+              },
+              "replacement": "}  // namespace perfetto::trace_processor::pigweed\n"
+            }
+          ]
+        }
+      ],
+      "revId": "87e151992dd3a894a37c4dc19b4dc6f8817efae5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5d6d6dd_56202418",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T17:04:22Z",
+      "side": 1,
+      "message": "Splitting this up into multiple variables would really help readability",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b8d71e47_083ec02a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "    const uint8_t* next_string_ptr \u003d\n        static_cast\u003cconst uint8_t*\u003e(\n            memchr(bytes.data + string_ix, \u0027\\0\u0027, bytes.size - string_ix));\n    auto next_string_ix \u003d static_cast\u003csize_t\u003e(next_string_ptr - bytes.data) + 1;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "87e151992dd3a894a37c4dc19b4dc6f8817efae5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c44e34c_2580b725",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T17:04:22Z",
+      "side": 1,
+      "message": "This should be \u003e\u003d",
+      "range": {
+        "startLine": 181,
+        "startChar": 12,
+        "endLine": 181,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ae0b579d_44c7edbf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 181,
+                "startChar": 0,
+                "endLine": 182,
+                "endChar": 0
+              },
+              "replacement": "    if (ptr \u003e\u003d bytes.data + bytes.size) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "87e151992dd3a894a37c4dc19b4dc6f8817efae5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
