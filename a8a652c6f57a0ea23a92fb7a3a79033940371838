@@ -46,6 +46,30 @@
       },
       "revId": "a8a652c6f57a0ea23a92fb7a3a79033940371838",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9d376cb_dfc4d563",
+        "filename": "ui/src/controller/aggregation/wattson/package_aggregation_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-16T11:06:50Z",
+      "side": 1,
+      "message": "In terms of how you used it - why don\u0027t you use partition by cpu? It would be cleaner and joins would by much cheaper.\n\nApart from this, you can use `_auto_id` column as mentioned in another CL.",
+      "parentUuid": "4df562b0_1e97cbb6",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 74
+      },
+      "revId": "a8a652c6f57a0ea23a92fb7a3a79033940371838",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
