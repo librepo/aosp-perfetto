@@ -65,7 +65,7 @@ ON cis.upid = lts.upid
 -- long-task based tables instead of chrome_tasks.
 SELECT RUN_METRIC(
   'chrome/chrome_tasks_delaying_input_processing_base.sql',
-  'duration_causing_jank_ms', '4',
+  'duration_causing_jank_ms', '2',
   'task_table_name', 'chrome_long_tasks',
   'input_browser_interval_table_name', 'chrome_input_to_browser_intervals_long_tasks',
   'function_prefix', ''
