@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "809d7cb4_cb420c65",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-16T13:08:55Z",
+      "side": 1,
+      "message": "let\u0027s add a comment on why we\u0027re using `waitForValue` here (and remove it from the doc above, as it\u0027s just an impelemntation detail).\n\nI think it would be a bit more clear to have an `await waitForTraceLoaded()`.\nI see there is a `isTraceLoaded()` [here](http://google3/third_party/perfetto/ui/src/frontend/sidebar.ts;l\u003d388;rcl\u003d647630359) would it work in th is case?",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "406830b7_799e2c31",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": "  // TODO: b/351998803 - update when trackKey available on traceLoad\n  // waitForValue is used to wait for the trackKey to be available\n"
+            }
+          ]
+        }
+      ],
+      "revId": "65d0da83979008da8fef21baea9f66e9acf2a56f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce9dc35e_3db16b13",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-16T13:08:55Z",
+      "side": 1,
+      "message": "nit: is this comment accurate?",
+      "range": {
+        "startLine": 191,
+        "startChar": 3,
+        "endLine": 191,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "59dc337a_76a9f6cb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 192,
+                "endChar": 0
+              },
+              "replacement": " * Call wherever object required is available after the trace loads\n * TODO: b/353466921 - update when waiForTraceLoad function added\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts",
+              "range": {
+                "startLine": 197,
+                "startChar": 0,
+                "endLine": 198,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "65d0da83979008da8fef21baea9f66e9acf2a56f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
