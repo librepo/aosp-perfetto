@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55411831_c38cb744",
+        "filename": "include/perfetto/ext/base/utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1005967
+      },
+      "writtenOn": "2024-07-16T22:39:56Z",
+      "side": 1,
+      "message": "Rename it some something like IsSyncMemoryTaggingEnabled() - the condition specifically looks for SYNC mode. The extra memory is used not by memory tagging itself, but by the stack history buffer, which is used in SYNC mode to improve report quality.",
+      "fixSuggestions": [
+        {
+          "fixId": "bff2b7d0_aae4924e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/ext/base/utils.h",
+              "range": {
+                "startLine": 143,
+                "startChar": 0,
+                "endLine": 144,
+                "endChar": 0
+              },
+              "replacement": "bool IsSyncMemoryTaggingEnabled();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d4b76a84fea6df20bc2cdbcfc8cc1170c56e8945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
