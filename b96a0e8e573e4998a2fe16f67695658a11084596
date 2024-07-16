@@ -1,0 +1,748 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55378a2c_2a627670",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T09:56:09Z",
+      "side": 1,
+      "message": "This is not necessary, default initialization of classes happens automatically.",
+      "range": {
+        "startLine": 55,
+        "startChar": 76,
+        "endLine": 56,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ae275430_e4331d0b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "PigweedDetokenizer::PigweedDetokenizer(const protozero::ConstBytes\u0026 bytes)\n    : tokens_() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b96a0e8e573e4998a2fe16f67695658a11084596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20e65b50_c826f1cf",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T09:56:09Z",
+      "side": 1,
+      "message": "Should this throw an error? If you need that, you need a static fatory function returning base::StatusOr.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ff49b60a_cf9b1b2a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "    PERFETTO_ELOG(\"Pigweed detokenizer: too small\");\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "      PERFETTO_ELOG(\"Pigweed detokenizer: bad magic\");\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "    PERFETTO_ELOG(\"Pigweed detokenizer: bad string offset\");\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "        PERFETTO_ELOG(\"Pigweed detokenizer: bad string\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b96a0e8e573e4998a2fe16f67695658a11084596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74066d7e_52abecf6",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T09:56:09Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ed3a6011_4937dd22",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "    PERFETTO_ELOG(\"Invalid pigweed token database\");\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "      PERFETTO_ELOG(\"Invalid pigweed token database\");\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "    PERFETTO_ELOG(\"Invalid pigweed token database\");\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "        PERFETTO_ELOG(\"Invalid pigweed token database\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b96a0e8e573e4998a2fe16f67695658a11084596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d04d4ff_d7b77d29",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T09:56:09Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8a44e9ea_4174584b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "    PERFETTO_ELOG(\"Pigweed detokenizer: too small\");\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "      PERFETTO_ELOG(\"Pigweed detokenizer: bad magic\");\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "    PERFETTO_ELOG(\"Pigweed detokenizer: bad string index\");\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "        PERFETTO_ELOG(\"Pigweed detokenizer: bad string index\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b96a0e8e573e4998a2fe16f67695658a11084596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0542e735_b6b5883e",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T09:56:09Z",
+      "side": 1,
+      "message": "This feels like you just need memchr with a check if you reached the end pointer.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1db7537f_020d5da8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "    const char* str \u003d reinterpret_cast\u003cconst char*\u003e(bytes.data + string_ix);\n    if (const char* end \u003d memchr(str, \u0027\\0\u0027, bytes.size - string_ix);\n        end \u003d\u003d nullptr) {\n      return;\n    } else {\n      string_ix \u003d end - bytes.data + 1;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b96a0e8e573e4998a2fe16f67695658a11084596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5d648cc_f2d1581e",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T09:56:09Z",
+      "side": 1,
+      "message": "As in [1] this needs to be wrapped in a is clang or GCC ifdef\n\n[1] https://source.corp.google.com/h/android/platform/superproject/main/+/main:external/perfetto/test/gtest_and_gmock.h;l\u003d30?q\u003d%22%23pragma%20GCC%20diagnostic%20ignored%22%20f:perfetto\u0026sq\u003drepo:android%2Fplatform%2Fsuperproject%2Fmain%20b:main",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "67669418_d5095f72",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "#pragma GCC diagnostic push\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 160,
+                "startChar": 0,
+                "endLine": 160,
+                "endChar": 0
+              },
+              "replacement": "\n#pragma GCC diagnostic pop\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b96a0e8e573e4998a2fe16f67695658a11084596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09765dcb_45c68ec1",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T09:56:09Z",
+      "side": 1,
+      "message": "I feel like this is more accurately a base::StatusOr\u003cDetoknizedString\u003e: that way we can also get rid of the ok() method as well.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a1c40c70_5c0f0210",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "base::StatusOr\u003cDetokenizedString\u003e PigweedDetokenizer::Detokenize(\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "    return base::ErrStatus(\"Invalid token\");\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 176,
+                "startChar": 0,
+                "endLine": 180,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "b96a0e8e573e4998a2fe16f67695658a11084596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5214ac19_ec246576",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T09:56:09Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we be returning an error if the formatted string doesn\u0027t fit in the buffer?",
+      "range": {
+        "startLine": 130,
+        "startChar": 28,
+        "endLine": 132,
+        "endChar": 78
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f83af868_bd7ed7f7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 131,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "      formatted_size \u003d perfetto::base::SprintfTrunc(buffer, kFormatBufferSize,\n                                                    fmt, value);\n      if (formatted_size \u003d\u003d 0) {\n        return DetokenizedString();\n      }\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "        formatted_size \u003d perfetto::base::SprintfTrunc(\n            buffer, kFormatBufferSize, fmt, value_signed);\n        if (formatted_size \u003d\u003d 0) {\n          return DetokenizedString();\n        }\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "        formatted_size \u003d perfetto::base::SprintfTrunc(buffer, kFormatBufferSize,\n                                                      fmt, value);\n        if (formatted_size \u003d\u003d 0) {\n          return DetokenizedString();\n        }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b96a0e8e573e4998a2fe16f67695658a11084596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "547a5b1e_ea27ccdf",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T09:56:09Z",
+      "side": 1,
+      "message": "This should be done in the field initializers and you are missing some std::moves here.",
+      "range": {
+        "startLine": 170,
+        "startChar": 46,
+        "endLine": 175,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "eeea81b0_1c93b530",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 167,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": "    const uint32_t token, FormatString format_string,\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 176,
+                "endChar": 0
+              },
+              "replacement": "    std::vector\u003cstd::string\u003e args_formatted)\n    : token_(token),\n      format_string_(format_string),\n      args_(std::move(args)),\n      args_formatted_(std::move(args_formatted)) {}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b96a0e8e573e4998a2fe16f67695658a11084596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0532782f_a8277207",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T09:56:09Z",
+      "side": 1,
+      "message": "Please put in field initalizer.",
+      "range": {
+        "startLine": 236,
+        "startChar": 48,
+        "endLine": 237,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f3c253af_a0dd4608",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 236,
+                "startChar": 0,
+                "endLine": 239,
+                "endChar": 0
+              },
+              "replacement": "FormatString::FormatString(std::string format) : template_(format) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b96a0e8e573e4998a2fe16f67695658a11084596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a85788f_a3d7c4b4",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T09:56:09Z",
+      "side": 1,
+      "message": "Feels to me like this should be again returning base::StatusOr.",
+      "range": {
+        "startLine": 275,
+        "startChar": 14,
+        "endLine": 278,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f11cba33_c94b86da",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 275,
+                "startChar": 0,
+                "endLine": 276,
+                "endChar": 0
+              },
+              "replacement": "      } else if (spec !\u003d \u0027%\u0027) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b96a0e8e573e4998a2fe16f67695658a11084596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "358c0c15_e2a02c8d",
+        "filename": "src/trace_processor/importers/proto/pixel_modem_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T09:56:09Z",
+      "side": 1,
+      "message": "If you just need an instant event, can you just have a Scoped event with a zero duration: that\u0027s how we normally add instants.",
+      "range": {
+        "startLine": 93,
+        "startChar": 79,
+        "endLine": 95,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "951b69d4_ae16a7fe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pixel_modem_parser.cc",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "#include \"src/trace_processor/importers/common/event_tracker.h\"\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pixel_modem_parser.cc",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "  auto maybe_slice_id \u003d context_-\u003eevent_tracker-\u003eAddInstantEvent(\n      ts, id, kNullStringId, slice_name_id);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b96a0e8e573e4998a2fe16f67695658a11084596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ee4f4f1_226bd36c",
+        "filename": "src/trace_processor/importers/proto/pixel_modem_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T09:56:09Z",
+      "side": 1,
+      "message": "prefer std::get_if",
+      "range": {
+        "startLine": 107,
+        "startChar": 28,
+        "endLine": 109,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "00c12a6e_0641285f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pixel_modem_parser.cc",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": "      auto arg \u003d std::get_if\u003cint64_t\u003e(\u0026pw_args[i]);\n      if (arg !\u003d nullptr) {\n        inserter.AddArg(arg_name, Variadic::Integer(*arg));\n      } else {\n        arg \u003d std::get_if\u003cuint64_t\u003e(\u0026pw_args[i]);\n        if (arg !\u003d nullptr) {\n          inserter.AddArg(arg_name, Variadic::UnsignedInteger(*arg));\n        } else {\n          inserter.AddArg(arg_name, Variadic::Real(std::get\u003cdouble\u003e(pw_args[i])));\n        }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b96a0e8e573e4998a2fe16f67695658a11084596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6168ef1_c834debb",
+        "filename": "src/trace_processor/importers/proto/pixel_modem_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T09:56:09Z",
+      "side": 1,
+      "message": "Same here: please use a scoped event.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cd3b3eba_e8be5b23",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pixel_modem_parser.cc",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "  auto maybe_slice_id \u003d context_-\u003eslice_tracker-\u003eScoped(\n      ts, track_name_id, kNullStringId,\n      context_-\u003estorage-\u003eInternString(slice_name.c_str()));\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pixel_modem_parser.cc",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "b96a0e8e573e4998a2fe16f67695658a11084596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
