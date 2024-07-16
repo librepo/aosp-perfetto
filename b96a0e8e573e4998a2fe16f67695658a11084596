@@ -868,6 +868,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c542b114_77bd4726",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T12:32:34Z",
+      "side": 1,
+      "message": "If this is an expected case right now, I would not DLOG here, just silently return. DLOGs in trace processor (because it is a library) can cause catastrophic log spam in embedders if they are not used very very carefully.",
+      "parentUuid": "a0b75c10_11b22825",
+      "range": {
+        "startLine": 275,
+        "startChar": 14,
+        "endLine": 278,
+        "endChar": 38
+      },
+      "revId": "b96a0e8e573e4998a2fe16f67695658a11084596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "358c0c15_e2a02c8d",
         "filename": "src/trace_processor/importers/proto/pixel_modem_parser.cc",
         "patchSetId": 4

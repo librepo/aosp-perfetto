@@ -1,0 +1,809 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65be632d_0c23c8f0",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T12:32:34Z",
+      "side": 1,
+      "message": "Can we scope these tighter to only the calls to snprintftrunc? You also need the corresponding pops.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "961dfadf_993afa89",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "#if defined(__GNUC__) || defined(__clang__)\n#pragma GCC diagnostic push\n#pragma GCC diagnostic ignored \"-Wformat-nonliteral\"\n#endif  // defined(__GNUC__) || defined(__clang__)\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 148,
+                "endChar": 0
+              },
+              "replacement": "#if defined(__GNUC__) || defined(__clang__)\n#pragma GCC diagnostic pop\n#endif  // defined(__GNUC__) || defined(__clang__)\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 156,
+                "endChar": 0
+              },
+              "replacement": "#if defined(__GNUC__) || defined(__clang__)\n#pragma GCC diagnostic push\n#pragma GCC diagnostic ignored \"-Wformat-nonliteral\"\n#endif  // defined(__GNUC__) || defined(__clang__)\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 158,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": "#if defined(__GNUC__) || defined(__clang__)\n#pragma GCC diagnostic pop\n#endif  // defined(__GNUC__) || defined(__clang__)\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 163,
+                "startChar": 0,
+                "endLine": 163,
+                "endChar": 0
+              },
+              "replacement": "#if defined(__GNUC__) || defined(__clang__)\n#pragma GCC diagnostic push\n#pragma GCC diagnostic ignored \"-Wformat-nonliteral\"\n#endif  // defined(__GNUC__) || defined(__clang__)\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 165,
+                "startChar": 0,
+                "endLine": 165,
+                "endChar": 0
+              },
+              "replacement": "#if defined(__GNUC__) || defined(__clang__)\n#pragma GCC diagnostic pop\n#endif  // defined(__GNUC__) || defined(__clang__)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d2d8dd43e94cd5ca3233669b1e61b2ed0c72f9f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c42889_722d898b",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T12:32:34Z",
+      "side": 1,
+      "message": "If you are unconditionally ++ing, then this should just be a for loop not a while loop.",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9e718bae_bf67b831",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 245,
+                "startChar": 0,
+                "endLine": 246,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 247,
+                "startChar": 0,
+                "endLine": 248,
+                "endChar": 0
+              },
+              "replacement": "  for (size_t i \u003d 0; i \u003c format.size(); i++) {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 287,
+                "startChar": 0,
+                "endLine": 289,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "d2d8dd43e94cd5ca3233669b1e61b2ed0c72f9f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f5c95ce_bf9b529c",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T12:32:34Z",
+      "side": 1,
+      "message": "nit: template",
+      "range": {
+        "startLine": 50,
+        "startChar": 14,
+        "endLine": 50,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9cb0eed9_1e86f9ca",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "  std::string template() const { return template_; }\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "  std::string template() const { return format_string_.template(); }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d2d8dd43e94cd5ca3233669b1e61b2ed0c72f9f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07405250_5a556e95",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T12:32:34Z",
+      "side": 1,
+      "message": "nit: args",
+      "range": {
+        "startLine": 52,
+        "startChar": 19,
+        "endLine": 52,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a5d0bf49_e3b89b8a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cArg\u003e args() const { return args_; }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d2d8dd43e94cd5ca3233669b1e61b2ed0c72f9f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20bbcc92_154583f0",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T12:32:34Z",
+      "side": 1,
+      "message": "Why are these not const references: right now, you will make a deep copy every time you call these methods.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b755c200_0a6efd74",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "  const std::string\u0026 Template() const { return template_; }\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "  const std::vector\u003cArg\u003e\u0026 Args() const { return args_; }\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "  const std::string\u0026 Template() const { return format_string_.Template(); }\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "  const std::vector\u003cstd::variant\u003cint64_t, uint64_t, double\u003e\u003e\u0026 Args() const {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d2d8dd43e94cd5ca3233669b1e61b2ed0c72f9f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45bdf15c_7f00813c",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T12:32:34Z",
+      "side": 1,
+      "message": "This method name does not indicate to me that it will do any real work: prefer Format instead.",
+      "range": {
+        "startLine": 69,
+        "startChar": 32,
+        "endLine": 70,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "79554693_ff2c7649",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "  std::string Format() const;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d2d8dd43e94cd5ca3233669b1e61b2ed0c72f9f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7d57c30_5ca2ef3e",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T12:32:34Z",
+      "side": 1,
+      "message": "nit: template.",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d9fdfe2e_812c387e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "  std::string template() const { return template_; }\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "  std::string template() const { return format_string_.template(); }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d2d8dd43e94cd5ca3233669b1e61b2ed0c72f9f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b06203a5_6f5b028d",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T12:32:34Z",
+      "side": 1,
+      "message": "nit: token",
+      "range": {
+        "startLine": 76,
+        "startChar": 11,
+        "endLine": 76,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5ce165a8_b111d8ce",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "  uint32_t token() const { return token_; }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d2d8dd43e94cd5ca3233669b1e61b2ed0c72f9f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf66524a_c5e393a3",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T12:32:34Z",
+      "side": 1,
+      "message": "nit: args",
+      "range": {
+        "startLine": 79,
+        "startChar": 55,
+        "endLine": 79,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3026f949_ab8af1a8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cstd::variant\u003cint64_t, uint64_t, double\u003e\u003e args() const {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d2d8dd43e94cd5ca3233669b1e61b2ed0c72f9f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dbf5d2c_eddd4b56",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T12:32:34Z",
+      "side": 1,
+      "message": "Const reference.",
+      "range": {
+        "startLine": 78,
+        "startChar": 44,
+        "endLine": 79,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5094bf43_b9db960c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "  const std::vector\u003cstd::variant\u003cint64_t, uint64_t, double\u003e\u003e\u0026 Args() const {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d2d8dd43e94cd5ca3233669b1e61b2ed0c72f9f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bb3b7f5_7b61dda5",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T12:32:34Z",
+      "side": 1,
+      "message": "Prefer base::FlatHashMap instead of std::unordered_map.",
+      "range": {
+        "startLine": 98,
+        "startChar": 9,
+        "endLine": 99,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "53bdc560_e4bb99b0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "  explicit FormatString(std::string str_template);\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "      base::FlatHashMap\u003cuint32_t, FormatString\u003e tokens);\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.h",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "  base::FlatHashMap\u003cuint32_t, FormatString\u003e tokens_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d2d8dd43e94cd5ca3233669b1e61b2ed0c72f9f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b03e7f59_94c19b4d",
+        "filename": "src/trace_processor/importers/proto/pixel_modem_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T12:32:34Z",
+      "side": 1,
+      "message": "ASSIGN_OR_RETURN",
+      "range": {
+        "startLine": 68,
+        "startChar": 72,
+        "endLine": 72,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f64725d9_1082f108",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pixel_modem_parser.cc",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "  ASSIGN_OR_RETURN(detokenizer_, CreateDetokenizer(blob));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d2d8dd43e94cd5ca3233669b1e61b2ed0c72f9f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47a1ad43_16bfecf4",
+        "filename": "src/trace_processor/importers/proto/pixel_modem_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T12:32:34Z",
+      "side": 1,
+      "message": "This should be base::Status",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 4
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6200a719_5a48823b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pixel_modem_parser.cc",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "base::Status PixelModemParser::ParseEvent(int64_t ts,\n                                          protozero::ConstBytes blob) {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pixel_modem_parser.cc",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "    return result.status();\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pixel_modem_parser.cc",
+              "range": {
+                "startLine": 126,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "\n  return base::OkStatus();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d2d8dd43e94cd5ca3233669b1e61b2ed0c72f9f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc9a1d3b_8c7e6e6c",
+        "filename": "src/trace_processor/importers/proto/pixel_modem_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T12:32:34Z",
+      "side": 1,
+      "message": "This error should be returned.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "94420d8c_49774b4c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pixel_modem_parser.cc",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "    context_-\u003estorage-\u003eIncrementStats(\n        Stats::kErrorParsingPixelModemEventCount);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d2d8dd43e94cd5ca3233669b1e61b2ed0c72f9f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c96d6fda_fff45a7e",
+        "filename": "src/trace_processor/importers/proto/pixel_modem_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-16T12:32:34Z",
+      "side": 1,
+      "message": "This can be Scoped",
+      "range": {
+        "startLine": 98,
+        "startChar": 77,
+        "endLine": 99,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "da797ca6_095ac3c9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pixel_modem_parser.cc",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "  TrackId id \u003d context_-\u003easync_track_set_tracker-\u003eScoped(\n      track_name_id, 0, [this, \u0026detokenized_str](ArgsTracker::BoundInserter* inserter) {\n        inserter-\u003eAddArg(template_id_,\n                         Variadic::String(context_-\u003estorage-\u003eInternString(\n                             detokenized_str.Template().c_str())));\n        inserter-\u003eAddArg(token_id_, Variadic::Integer(detokenized_str.Token()));\n        auto pw_args \u003d detokenized_str.Args();\n        for (size_t i \u003d 0; i \u003c pw_args.size(); i++) {\n          StringId arg_name \u003d context_-\u003estorage-\u003eInternString(\n              (\"pw_token_\" + std::to_string(detokenized_str.Token()) + \".arg_\" +\n               std::to_string(i))\n                  .c_str());\n          auto arg \u003d pw_args[i];\n          if (int64_t* int_arg \u003d std::get_if\u003cint64_t\u003e(\u0026arg)) {\n            inserter-\u003eAddArg(arg_name, Variadic::Integer(*int_arg));\n          } else if (uint64_t* uint_arg \u003d std::get_if\u003cuint64_t\u003e(\u0026arg)) {\n            inserter-\u003eAddArg(arg_name, Variadic::UnsignedInteger(*uint_arg));\n          } else {\n            inserter-\u003eAddArg(arg_name, Variadic::Real(std::get\u003cdouble\u003e(arg)));\n          }\n        }\n      });\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/pixel_modem_parser.cc",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "d2d8dd43e94cd5ca3233669b1e61b2ed0c72f9f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
