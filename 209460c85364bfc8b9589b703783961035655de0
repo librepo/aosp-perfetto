@@ -62,6 +62,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48ea6198_a5eab47e",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-16T11:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95f93b6c_1a9ed4dc",
+      "range": {
+        "startLine": 117,
+        "startChar": 35,
+        "endLine": 117,
+        "endChar": 38
+      },
+      "revId": "209460c85364bfc8b9589b703783961035655de0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a9f75df_4d7ca55b",
@@ -113,6 +137,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae52e254_a6eb69dc",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-16T11:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a9f75df_4d7ca55b",
+      "range": {
+        "startLine": 118,
+        "startChar": 18,
+        "endLine": 118,
+        "endChar": 24
+      },
+      "revId": "209460c85364bfc8b9589b703783961035655de0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ce49d4d_b5ca29d2",
@@ -160,6 +208,30 @@
           ]
         }
       ],
+      "revId": "209460c85364bfc8b9589b703783961035655de0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71a19cb9_246feba9",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-16T11:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ce49d4d_b5ca29d2",
+      "range": {
+        "startLine": 139,
+        "startChar": 3,
+        "endLine": 139,
+        "endChar": 66
+      },
       "revId": "209460c85364bfc8b9589b703783961035655de0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -235,6 +307,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58d3c172_b21bdc32",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-16T11:25:24Z",
+      "side": 1,
+      "message": "I am not sure how exactly to add a waitForTraceload function. I have for now added a waitFor object function which in general can be used to keep checking in intervals if the object is available or not.",
+      "parentUuid": "7b9e9824_5ee41a71",
+      "range": {
+        "startLine": 145,
+        "startChar": 1,
+        "endLine": 151,
+        "endChar": 3
+      },
+      "revId": "209460c85364bfc8b9589b703783961035655de0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69ab92db_635c1cdc",
@@ -286,6 +382,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1db54b43_06ee5519",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-16T11:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69ab92db_635c1cdc",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 68
+      },
+      "revId": "209460c85364bfc8b9589b703783961035655de0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe28b84c_d4ecec03",
@@ -299,6 +419,30 @@
       "writtenOn": "2024-07-15T12:09:40Z",
       "side": 1,
       "message": "let\u0027s add inline params otherwise it is not clear what this true is for",
+      "range": {
+        "startLine": 177,
+        "startChar": 63,
+        "endLine": 177,
+        "endChar": 67
+      },
+      "revId": "209460c85364bfc8b9589b703783961035655de0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ec9127d_cda9b4f2",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-16T11:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe28b84c_d4ecec03",
       "range": {
         "startLine": 177,
         "startChar": 63,
@@ -390,6 +534,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df7e87a0_700d07d2",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-16T11:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6f01639_d8fa7905",
+      "range": {
+        "startLine": 178,
+        "startChar": 2,
+        "endLine": 178,
+        "endChar": 22
+      },
+      "revId": "209460c85364bfc8b9589b703783961035655de0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12b966c0_590be41c",
@@ -427,6 +595,30 @@
           ]
         }
       ],
+      "revId": "209460c85364bfc8b9589b703783961035655de0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f8ba89_0d364511",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-16T11:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12b966c0_590be41c",
+      "range": {
+        "startLine": 138,
+        "startChar": 16,
+        "endLine": 138,
+        "endChar": 17
+      },
       "revId": "209460c85364bfc8b9589b703783961035655de0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
