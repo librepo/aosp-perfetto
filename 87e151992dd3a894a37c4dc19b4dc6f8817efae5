@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be226ea_1fc3fcd4",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2024-07-16T17:39:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc9a9901_6ea29f48",
+      "range": {
+        "startLine": 54,
+        "startChar": 20,
+        "endLine": 54,
+        "endChar": 27
+      },
+      "revId": "87e151992dd3a894a37c4dc19b4dc6f8817efae5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5d6d6dd_56202418",
@@ -93,6 +117,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e46db45_49aad4ea",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2024-07-16T17:39:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5d6d6dd_56202418",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 10
+      },
+      "revId": "87e151992dd3a894a37c4dc19b4dc6f8817efae5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c44e34c_2580b725",
@@ -130,6 +178,30 @@
           ]
         }
       ],
+      "revId": "87e151992dd3a894a37c4dc19b4dc6f8817efae5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bc0dc33_388e09f7",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2024-07-16T17:39:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c44e34c_2580b725",
+      "range": {
+        "startLine": 181,
+        "startChar": 12,
+        "endLine": 181,
+        "endChar": 13
+      },
       "revId": "87e151992dd3a894a37c4dc19b4dc6f8817efae5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
