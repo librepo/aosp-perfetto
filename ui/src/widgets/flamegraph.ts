@@ -35,6 +35,8 @@ const FILTER_COMMON_TEXT = `
 - "Hide Stack: foo" or "HS: foo" to hide all stacks containing "foo"
 - "Show From Frame: foo" or "SFF: foo" to show frames containing "foo" and all descendants
 - "Hide Frame: foo" or "HF: foo" to hide all frames containing "foo"
+- "Pivot: foo" or "P: foo" to pivot on frames containing "foo".
+Note: Pivot applies after all other filters and only one pivot can be active at a time.
 `;
 const FILTER_EMPTY_TEXT = `
 Available filters:${FILTER_COMMON_TEXT}
@@ -96,6 +98,7 @@ export interface FlamegraphFilters {
   readonly hideStack: ReadonlyArray<string>;
   readonly showFromFrame: ReadonlyArray<string>;
   readonly hideFrame: ReadonlyArray<string>;
+  readonly pivot: string | undefined;
 }
 
 export interface FlamegraphAttrs {
@@ -477,7 +480,10 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
               scheduleFullRedraw();
             },
             onTagAdd: (tag: string) => {
-              self.rawFilters = [...self.rawFilters, normalizeFilter(tag)];
+              self.rawFilters = addFilter(
+                self.rawFilters,
+                normalizeFilter(tag),
+              );
               self.rawFilterText = '';
               self.attrs.onFiltersChanged(computeFilters(self.rawFilters));
               scheduleFullRedraw();
@@ -532,6 +538,12 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
     }
     const {queryIdx} = node.source;
     const {name, cumulativeValue, selfValue} = nodes[queryIdx];
+    const filterButtonClick = (filter: string) => {
+      this.rawFilters = addFilter(this.rawFilters, filter);
+      this.attrs.onFiltersChanged(computeFilters(this.rawFilters));
+      this.tooltipPos = undefined;
+      scheduleFullRedraw();
+    };
     return m(
       'div',
       m('.tooltip-bold-text', name),
@@ -558,37 +570,31 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
         m(Button, {
           label: 'Show Stack',
           onclick: () => {
-            this.rawFilters = [...this.rawFilters, `Show Stack: ${name}`];
-            this.attrs.onFiltersChanged(computeFilters(this.rawFilters));
-            this.tooltipPos = undefined;
-            scheduleFullRedraw();
+            filterButtonClick(`Show Stack: ${name}`);
           },
         }),
         m(Button, {
           label: 'Hide Stack',
           onclick: () => {
-            this.rawFilters = [...this.rawFilters, `Hide Stack: ${name}`];
-            this.attrs.onFiltersChanged(computeFilters(this.rawFilters));
-            this.tooltipPos = undefined;
-            scheduleFullRedraw();
+            filterButtonClick(`Hide Stack: ${name}`);
           },
         }),
         m(Button, {
           label: 'Hide Frame',
           onclick: () => {
-            this.rawFilters = [...this.rawFilters, `Hide Frame: ${name}`];
-            this.attrs.onFiltersChanged(computeFilters(this.rawFilters));
-            this.tooltipPos = undefined;
-            scheduleFullRedraw();
+            filterButtonClick(`Hide Frame: ${name}`);
           },
         }),
         m(Button, {
           label: 'Show From Frame',
           onclick: () => {
-            this.rawFilters = [...this.rawFilters, `Show From Frame: ${name}`];
-            this.attrs.onFiltersChanged(computeFilters(this.rawFilters));
-            this.tooltipPos = undefined;
-            scheduleFullRedraw();
+            filterButtonClick(`Show From Frame: ${name}`);
+          },
+        }),
+        m(Button, {
+          label: 'Pivot',
+          onclick: () => {
+            filterButtonClick(`Pivot: ${name}`);
           },
         }),
       ),
@@ -743,8 +749,17 @@ function normalizeFilter(filter: string): string {
     return 'Show From Frame: ' + filter.split(': ', 2)[1];
   } else if (lwr.startsWith('hf: ') || lwr.startsWith('hide frame: ')) {
     return 'Hide Frame: ' + filter.split(': ', 2)[1];
+  } else if (lwr.startsWith('p:') || lwr.startsWith('pivot: ')) {
+    return 'Pivot: ' + filter.split(': ', 2)[1];
   }
   return 'Show Stack: ' + filter;
+}
+
+function addFilter(filters: ReadonlyArray<string>, filter: string): string[] {
+  if (filter.startsWith('Pivot: ')) {
+    return [...filters.filter((x) => !x.startsWith('Pivot: ')), filter];
+  }
+  return [...filters, filter];
 }
 
 function computeFilters(rawFilters: readonly string[]): FlamegraphFilters {
@@ -764,6 +779,9 @@ function computeFilters(rawFilters: readonly string[]): FlamegraphFilters {
     'More than 32 show from frame filters is not supported',
   );
 
+  const pivot = rawFilters.filter((x) => x.startsWith('Pivot: '));
+  assertTrue(pivot.length <= 1, 'Only one pivot can be active');
+
   return {
     showStack,
     hideStack: rawFilters
@@ -773,6 +791,7 @@ function computeFilters(rawFilters: readonly string[]): FlamegraphFilters {
     hideFrame: rawFilters
       .filter((x) => x.startsWith('Hide Frame: '))
       .map((x) => x.split(': ', 2)[1]),
+    pivot: pivot.length === 0 ? undefined : pivot[0].split(': ', 2)[1],
   };
 }
 
