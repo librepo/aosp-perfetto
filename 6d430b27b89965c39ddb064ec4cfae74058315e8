@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df8ed8ee_6c180b1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-07-17T07:53:24Z",
+      "side": 1,
+      "message": "Anna, PTAL -- I hit this FATAL when importing a large perf trace (of the entirety of Speedometer), I guess perf just hiccoughed during collection a few times.",
+      "revId": "6d430b27b89965c39ddb064ec4cfae74058315e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
