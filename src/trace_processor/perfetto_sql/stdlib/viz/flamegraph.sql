@@ -21,6 +21,7 @@ CREATE PERFETTO MACRO _viz_flamegraph_prepare_filter(
   hide_stack Expr,
   show_from_frame Expr,
   hide_frame Expr,
+  pivot Expr,
   impossible_stack_bits Expr
 )
 RETURNS TableOrSubquery
@@ -29,7 +30,8 @@ AS (
     *,
     IIF($hide_stack, $impossible_stack_bits, $show_stack) AS stackBits,
     $show_from_frame As showFromFrameBits,
-    $hide_frame = 0 AS showFrame
+    $hide_frame = 0 AS showFrame,
+    $pivot AS isPivot
   FROM $tab
   ORDER BY id
 );
@@ -84,7 +86,7 @@ AS (
         ) AS filteredId,
         IIF(
           x.showFrame AND (t.showFromFrameBits | x.showFromFrameBits) = $show_from_frame_bits,
-          t.filteredId,
+          IIF(x.isPivot, NULL, t.filteredId),
           t.filteredParentId
         ) AS filteredParentId,
         IIF(
