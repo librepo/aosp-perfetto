@@ -40,6 +40,30 @@
       ],
       "revId": "44131d295c65d02b5d761ebeee3ca288d42676ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7aeffaf_4649914c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/callstacks/stack_profile.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-17T15:14:05Z",
+      "side": 1,
+      "message": "That\u0027s not necessarily true once you deal with inlined symbolization: you might end up with many \"functions\" all looking like leaf frames.",
+      "parentUuid": "f56e7ecf_7ca05c8a",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 48
+      },
+      "revId": "44131d295c65d02b5d761ebeee3ca288d42676ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
