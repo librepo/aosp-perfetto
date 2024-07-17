@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "485ccc02_62c9a5fa",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-17T05:25:27Z",
+      "side": 1,
+      "message": "This isTraceLoaded() function does not seem to be working here. I think in the sidebar file, it is checking for the getCurrentEngine prop of globals as only that is being used there. Not all props are available at the same time so not working in this case.",
+      "parentUuid": "809d7cb4_cb420c65",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 43
+      },
+      "revId": "65d0da83979008da8fef21baea9f66e9acf2a56f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce9dc35e_3db16b13",
@@ -99,6 +123,30 @@
           ]
         }
       ],
+      "revId": "65d0da83979008da8fef21baea9f66e9acf2a56f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "232e6025_c098425c",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-17T05:25:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce9dc35e_3db16b13",
+      "range": {
+        "startLine": 191,
+        "startChar": 3,
+        "endLine": 191,
+        "endChar": 67
+      },
       "revId": "65d0da83979008da8fef21baea9f66e9acf2a56f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
