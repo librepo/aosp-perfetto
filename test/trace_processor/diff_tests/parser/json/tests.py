@@ -93,6 +93,8 @@ class JsonParser(TestSuite):
           ]'''),
         query='''
           SELECT
+            slice.id AS slice_id,
+            args.id AS args_id,
             slice.name,
             args.key,
             args.int_value
@@ -101,8 +103,8 @@ class JsonParser(TestSuite):
           ORDER BY slice.id, args.id
         ''',
         out=Csv("""
-          "name","key","int_value"
-          "Event1","args.02.step2",2
-          "Event2","args.01.step1",1
-          "Event2","args.02.step2",2
+            "slice_id","args_id","name","key","int_value"
+            0,6,"Event1","args.02.step2",2
+            1,4,"Event2","args.02.step2",2
+            1,5,"Event2","args.01.step1",1
         """))
