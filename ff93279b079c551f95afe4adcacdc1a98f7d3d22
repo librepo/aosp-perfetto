@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be244f7_82368f29",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/viz/flamegraph.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-07-17T16:27:00Z",
+      "side": 1,
+      "message": "These might be more readable in named CTEs if possible. Ditto others in this file",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d52f066c_9c345492",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/flamegraph.sql",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO MACRO _viz_flamegraph_filter_frames_source_edges(\n  source TableOrSubquery\n)\nRETURNS TableOrSubquery\nAS (\n  SELECT parentId AS source_node_id, id AS dest_node_id\n  FROM $source\n  WHERE parentId IS NOT NULL\n);\n\nCREATE PERFETTO MACRO _viz_flamegraph_filter_frames_source_nodes(\n  source TableOrSubquery\n)\nRETURNS TableOrSubquery\nAS (\n  SELECT\n    id,\n    IIF(\n      showFrame AND showFromFrameBits \u003d $show_from_frame_bits,\n      id,\n      NULL\n    ) AS filteredId,\n    NULL AS filteredParentId,\n    IIF(\n      showFrame,\n      showFromFrameBits,\n      0\n    ) AS showFromFrameBits,\n    IIF(\n      showFrame AND showFromFrameBits \u003d $show_from_frame_bits,\n      stackBits,\n      0\n    ) AS stackBits\n  FROM $source\n  WHERE parentId IS NULL\n);\n\nCREATE PERFETTO MACRO _viz_flamegraph_filter_frames_source_nodes_with_filtered(\n  source TableOrSubquery,\n  filtered TableOrSubquery\n)\nRETURNS TableOrSubquery\nAS (\n  SELECT\n    t.id,\n    IIF(\n      x.showFrame AND (t.showFromFrameBits | x.showFromFrameBits) \u003d $show_from_frame_bits,\n      t.id,\n      t.filteredId\n    ) AS filteredId,\n    IIF(\n      x.showFrame AND (t.showFromFrameBits | x.showFromFrameBits) \u003d $show_from_frame_bits,\n      t.filteredId,\n      t.filteredParentId\n    ) AS filteredParentId,\n    IIF(\n      x.showFrame,\n      (t.showFromFrameBits | x.showFromFrameBits),\n      t.showFromFrameBits\n    ) AS showFromFrameBits,\n    IIF(\n      x.showFrame AND (t.showFromFrameBits | x.showFromFrameBits) \u003d $show_from_frame_bits,\n      (t.stackBits | x.stackBits),\n      t.stackBits\n    ) AS stackBits\n  FROM $source t\n  JOIN $filtered x USING (id)\n);\n\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/flamegraph.sql",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "    $_viz_flamegraph_filter_frames_source_edges($source),\n    $_viz_flamegraph_filter_frames_source_nodes($source),\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/flamegraph.sql",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "    $_viz_flamegraph_filter_frames_source_nodes_with_filtered($source, $source)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff93279b079c551f95afe4adcacdc1a98f7d3d22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
