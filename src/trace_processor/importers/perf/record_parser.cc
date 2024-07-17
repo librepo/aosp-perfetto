@@ -73,14 +73,15 @@ CreateMappingParams BuildCreateMappingParams(
 
 bool IsInKernel(protos::pbzero::Profiling::CpuMode cpu_mode) {
   switch (cpu_mode) {
-    case protos::pbzero::Profiling::MODE_UNKNOWN:
-      PERFETTO_FATAL("Unknown CPU mode");
     case protos::pbzero::Profiling::MODE_GUEST_KERNEL:
     case protos::pbzero::Profiling::MODE_KERNEL:
       return true;
     case protos::pbzero::Profiling::MODE_USER:
     case protos::pbzero::Profiling::MODE_HYPERVISOR:
     case protos::pbzero::Profiling::MODE_GUEST_USER:
+      return false;
+    case protos::pbzero::Profiling::MODE_UNKNOWN:
+      PERFETTO_ELOG("WARNING: Unknown CPU mode");
       return false;
   }
   PERFETTO_FATAL("For GCC.");
