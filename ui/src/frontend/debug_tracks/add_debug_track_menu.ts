@@ -22,10 +22,13 @@ import {Select} from '../../widgets/select';
 import {TextInput} from '../../widgets/text_input';
 
 import {
+  CounterColumns,
+  SliceColumns,
   SqlDataSource,
   addDebugCounterTrack,
   addDebugSliceTrack,
-  addPivotDebugSliceTracks,
+  addPivotCounterTracks,
+  addPivotSliceTracks,
 } from './debug_tracks';
 import {globals} from '../globals';
 
@@ -183,9 +186,26 @@ export class AddDebugTrackMenu
         onSubmit: () => {
           switch (this.trackType) {
             case 'slice':
-              if (this.renderParams.pivot === '') {
+              const sliceColumns: SliceColumns = {
+                ts: this.renderParams.ts,
+                dur: this.renderParams.dur,
+                name: this.renderParams.name,
+              };
+              if (this.renderParams.pivot) {
+                addPivotSliceTracks(
+                  {
+                    engine: vnode.attrs.engine,
+                    registerTrack: (x) => globals.trackManager.registerTrack(x),
+                  },
+                  vnode.attrs.dataSource,
+                  this.name,
+                  sliceColumns,
+                  this.columns,
+                  this.renderParams.pivot,
+                );
+              } else {
                 addDebugSliceTrack(
-                  // NOTE(stevegolton): This is a temporary patch, this menu
+                  // TODO(stevegolton): This is a temporary patch, this menu
                   // should become part of the debug tracks plugin, at which
                   // point we can just use the plugin's context object.
                   {
@@ -194,47 +214,42 @@ export class AddDebugTrackMenu
                   },
                   vnode.attrs.dataSource,
                   this.name,
-                  {
-                    ts: this.renderParams.ts,
-                    dur: this.renderParams.dur,
-                    name: this.renderParams.name,
-                  },
+                  sliceColumns,
                   this.columns,
                 );
-              } else {
-                addPivotDebugSliceTracks(
+              }
+              break;
+            case 'counter':
+              const counterColumns: CounterColumns = {
+                ts: this.renderParams.ts,
+                value: this.renderParams.value,
+              };
+
+              if (this.renderParams.pivot) {
+                addPivotCounterTracks(
                   {
                     engine: vnode.attrs.engine,
                     registerTrack: (x) => globals.trackManager.registerTrack(x),
                   },
                   vnode.attrs.dataSource,
                   this.name,
+                  counterColumns,
+                  this.renderParams.pivot,
+                );
+              } else {
+                addDebugCounterTrack(
+                  // TODO(stevegolton): This is a temporary patch, this menu
+                  // should become part of the debug tracks plugin, at which
+                  // point we can just use the plugin's context object.
                   {
-                    ts: this.renderParams.ts,
-                    dur: this.renderParams.dur,
-                    name: this.renderParams.name,
-                    pivot: this.renderParams.pivot,
+                    engine: vnode.attrs.engine,
+                    registerTrack: (x) => globals.trackManager.registerTrack(x),
                   },
-                  this.columns,
+                  vnode.attrs.dataSource,
+                  this.name,
+                  counterColumns,
                 );
               }
-              break;
-            case 'counter':
-              addDebugCounterTrack(
-                // TODO(stevegolton): This is a temporary patch, this menu
-                // should become part of the debug tracks plugin, at which
-                // point we can just use the plugin's context object.
-                {
-                  engine: vnode.attrs.engine,
-                  registerTrack: (x) => globals.trackManager.registerTrack(x),
-                },
-                vnode.attrs.dataSource,
-                this.name,
-                {
-                  ts: this.renderParams.ts,
-                  value: this.renderParams.value,
-                },
-              );
               break;
           }
         },
@@ -258,8 +273,8 @@ export class AddDebugTrackMenu
       renderSelect('ts'),
       this.trackType === 'slice' && renderSelect('dur'),
       this.trackType === 'slice' && renderSelect('name'),
-      this.trackType === 'slice' && renderSelect('pivot'),
       this.trackType === 'counter' && renderSelect('value'),
+      renderSelect('pivot'),
     );
   }
 }

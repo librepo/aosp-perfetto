@@ -21,10 +21,12 @@ import {DebugSliceTrack} from './slice_track';
 import {
   createPerfettoTable,
   matchesSqlValue,
+  sqlValueToReadableString,
 } from '../../trace_processor/sql_utils';
 import {Engine} from '../../trace_processor/engine';
 import {DebugCounterTrack} from './counter_track';
 import {ARG_PREFIX} from './details_tab';
+// import {RowIteratorBase, SqlValue} from '../../trace_processor/query_result';
 
 // We need to add debug tracks from the core and from plugins. In order to add a
 // debug track we need to pass a context through with we can add the track. This
@@ -47,7 +49,6 @@ export interface SliceColumns {
   ts: string;
   dur: string;
   name: string;
-  pivot?: string;
 }
 
 let debugTrackCount = 0;
@@ -89,39 +90,71 @@ function createAddDebugTrackActions(
   return actions;
 }
 
-export async function addPivotDebugSliceTracks(
+export async function addPivotSliceTracks(
   ctx: Context,
   data: SqlDataSource,
   trackName: string,
-  sliceColumns: SliceColumns,
+  columns: SliceColumns,
   argColumns: string[],
+  pivotColumn: string,
 ) {
-  if (sliceColumns.pivot) {
-    // Get distinct values to group by
-    const pivotValues = await ctx.engine.query(`
-      with all_vals as (${data.sqlSource})
-      select DISTINCT ${sliceColumns.pivot} from all_vals;`);
+  await createPivotTrack(
+    ctx,
+    data,
+    trackName,
+    pivotColumn,
+    (ctx, data, trackName) =>
+      addDebugSliceTrack(ctx, data, trackName, columns, argColumns),
+  );
+}
 
-    const iter = pivotValues.iter({});
+async function createPivotTrack(
+  ctx: Context,
+  data: SqlDataSource,
+  trackName: string,
+  pivotColumn: string,
+  createTrack: (
+    ctx: Context,
+    data: SqlDataSource,
+    trackName: string,
+  ) => Promise<void>,
+) {
+  const iter = (
+    await ctx.engine.query(`
+    with all_vals as (${data.sqlSource})
+    select DISTINCT ${pivotColumn} from all_vals
+    order by ${pivotColumn}
+  `)
+  ).iter({});
 
-    for (; iter.valid(); iter.next()) {
-      const pivotDataSource: SqlDataSource = {
+  for (; iter.valid(); iter.next()) {
+    await createTrack(
+      ctx,
+      {
         sqlSource: `select * from
         (${data.sqlSource})
-        where ${sliceColumns.pivot} ${matchesSqlValue(
-          iter.get(sliceColumns.pivot),
-        )}`,
-      };
-
-      await addDebugSliceTrack(
-        ctx,
-        pivotDataSource,
-        `${trackName.trim() || 'Pivot Track'}: ${iter.get(sliceColumns.pivot)}`,
-        sliceColumns,
-        argColumns,
-      );
-    }
+        where ${pivotColumn} ${matchesSqlValue(iter.get(pivotColumn))}`,
+      },
+      `${trackName.trim() || 'Pivot Track'}: ${sqlValueToReadableString(iter.get(pivotColumn))}`,
+    );
   }
+}
+
+export async function addPivotCounterTracks(
+  ctx: Context,
+  data: SqlDataSource,
+  trackName: string,
+  columns: CounterColumns,
+  pivotColumn: string,
+) {
+  await createPivotTrack(
+    ctx,
+    data,
+    trackName,
+    pivotColumn,
+    async (ctx: Context, data: SqlDataSource, trackName: string) =>
+      addDebugCounterTrack(ctx, data, trackName, columns),
+  );
 }
 
 // Adds a debug track immediately. Use createDebugSliceTrackActions() if you
