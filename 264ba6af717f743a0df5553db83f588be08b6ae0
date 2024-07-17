@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "535354bf_e60dea31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-07-17T12:53:47Z",
+      "side": 1,
+      "message": "I have tested that this works by building patchset 10 with the android_cpu_cluster_mapping and running the ui dev server, however I removed the usage of this in the latest patchset as thought it would be cleaner to implement this alongside the UI CL.",
+      "revId": "264ba6af717f743a0df5553db83f588be08b6ae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
