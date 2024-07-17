@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35b1b29c_19e9d8b7",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-17T11:21:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75af3f44_801f16f1",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 37
+      },
+      "revId": "ead2aed86e0fddc7430f531f63e2b0275473cf36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1135a954_518a281e",
@@ -89,6 +113,30 @@
           ]
         }
       ],
+      "revId": "ead2aed86e0fddc7430f531f63e2b0275473cf36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bde0e1ba_47d5afce",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-17T11:21:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1135a954_518a281e",
+      "range": {
+        "startLine": 141,
+        "startChar": 13,
+        "endLine": 141,
+        "endChar": 14
+      },
       "revId": "ead2aed86e0fddc7430f531f63e2b0275473cf36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -150,6 +198,30 @@
           ]
         }
       ],
+      "revId": "ead2aed86e0fddc7430f531f63e2b0275473cf36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d7780fa_5f50d90a",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-17T11:21:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4a093d5_93a2caa4",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 6
+      },
       "revId": "ead2aed86e0fddc7430f531f63e2b0275473cf36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
