@@ -1,0 +1,105 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac74e588_9e651251",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/scan.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-07-17T15:55:54Z",
+      "side": 1,
+      "message": "These seem a bit magical, can they be passed in as args. Same with \u0027result\u0027 below",
+      "range": {
+        "startLine": 17,
+        "startChar": 44,
+        "endLine": 17,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "11dc811a_e7621433",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/graphs/scan.sql",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "RETURNS Expr AS __intrinsic_stringify!($x), $y.$y;\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/graphs/scan.sql",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "RETURNS Expr AS __intrinsic_table_ptr_bind($x.$x, __intrinsic_stringify!($y));\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/graphs/scan.sql",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "RETURNS Expr AS $x.$x as $y;\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/graphs/scan.sql",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "  step_query TableOrSubquery,\n  -- The name of the table which will be used to read the data for each step.\n  -- Should be a variable name.\n  step_table_name String\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/graphs/scan.sql",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "    __intrinsic_stringify!($step_query, $step_table_name),\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/graphs/scan.sql",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "  agg_query TableOrSubquery,\n  -- The name of the table which will be used to read the data for each step.\n  -- Should be a variable name.\n  agg_table_name String\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/graphs/scan.sql",
+              "range": {
+                "startLine": 139,
+                "startChar": 0,
+                "endLine": 140,
+                "endChar": 0
+              },
+              "replacement": "    __intrinsic_stringify!($agg_query, $agg_table_name),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ee1822d4fc91100785c5e7a606327ac5929ba0ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
