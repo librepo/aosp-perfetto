@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f56e7ecf_7ca05c8a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/callstacks/stack_profile.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-07-17T15:11:14Z",
+      "side": 1,
+      "message": "Maybe I\u0027m misunderstanding something about callsites and perf samples but I thought all perf sample callsites will be leaf_functions?",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b0393318_cef63a43",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/callstacks/stack_profile.sql",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "      -- TODO(lalitm): this is a hack to avoid including the leaf function\n      -- in the callstack. This is because the leaf function is not\n      -- actually a function and so we don\u0027t want to include it in the\n      -- callstack.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "44131d295c65d02b5d761ebeee3ca288d42676ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
