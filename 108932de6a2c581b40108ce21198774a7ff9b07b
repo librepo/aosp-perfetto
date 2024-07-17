@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ab5d4b5_411363fc",
+        "filename": "ui/src/frontend/debug_tracks/debug_tracks.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-07-17T18:00:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f160154b_cc55b7b6",
+      "range": {
+        "startLine": 119,
+        "startChar": 50,
+        "endLine": 119,
+        "endChar": 60
+      },
+      "revId": "108932de6a2c581b40108ce21198774a7ff9b07b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccb707cc_66b1e878",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84c03d55_2fe56366",
+        "filename": "ui/src/frontend/debug_tracks/debug_tracks.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-07-17T18:00:37Z",
+      "side": 1,
+      "message": "Done. Thank you for your help on this!",
+      "parentUuid": "ccb707cc_66b1e878",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 44
+      },
+      "revId": "108932de6a2c581b40108ce21198774a7ff9b07b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cdea47f_e714e39f",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-07-15T11:45:10Z",
       "side": 1,
       "message": "Do we really need two similar functions which do exactly the same? :)",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 0
+      },
+      "revId": "108932de6a2c581b40108ce21198774a7ff9b07b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c1efd6f_d6168f85",
+        "filename": "ui/src/frontend/debug_tracks/debug_tracks.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-07-17T18:00:37Z",
+      "side": 1,
+      "message": "Ah, I must\u0027ve done something strange when rebasing. Updated.",
+      "parentUuid": "7cdea47f_e714e39f",
       "range": {
         "startLine": 166,
         "startChar": 0,
