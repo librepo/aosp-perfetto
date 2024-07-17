@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1e41066_848aa1b5",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-07-17T00:52:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "488696ee_db805e71",
+      "range": {
+        "startLine": 467,
+        "startChar": 4,
+        "endLine": 467,
+        "endChar": 26
+      },
+      "revId": "c69ec9455bd765e2c29e0075877aa3a5456c457b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7edc0aec_72f34ae8",
@@ -55,6 +79,30 @@
       "writtenOn": "2024-07-16T14:13:46Z",
       "side": 1,
       "message": "Nit: I would call this `track_name`",
+      "range": {
+        "startLine": 468,
+        "startChar": 13,
+        "endLine": 468,
+        "endChar": 22
+      },
+      "revId": "c69ec9455bd765e2c29e0075877aa3a5456c457b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a32e27_7045c6ab",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-07-17T00:52:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7edc0aec_72f34ae8",
       "range": {
         "startLine": 468,
         "startChar": 13,
