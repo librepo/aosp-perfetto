@@ -100,6 +100,30 @@
       ],
       "revId": "ee1822d4fc91100785c5e7a606327ac5929ba0ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb33d7a2_e688a653",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/scan.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-17T17:53:40Z",
+      "side": 1,
+      "message": "Unfortunately they cannot be passed as args and fixing that is very very difficult (requires something like macro currying). I would really like to avoid fixing this if possible.",
+      "parentUuid": "ac74e588_9e651251",
+      "range": {
+        "startLine": 17,
+        "startChar": 44,
+        "endLine": 17,
+        "endChar": 54
+      },
+      "revId": "ee1822d4fc91100785c5e7a606327ac5929ba0ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
