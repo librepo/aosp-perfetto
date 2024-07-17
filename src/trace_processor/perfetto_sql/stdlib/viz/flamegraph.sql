@@ -21,6 +21,7 @@ CREATE PERFETTO MACRO _viz_flamegraph_prepare_filter(
   hide_stack Expr,
   show_from_frame Expr,
   hide_frame Expr,
+  pivot Expr,
   impossible_stack_bits Expr
 )
 RETURNS TableOrSubquery
@@ -29,7 +30,8 @@ AS (
     *,
     IIF($hide_stack, $impossible_stack_bits, $show_stack) AS stackBits,
     $show_from_frame As showFromFrameBits,
-    $hide_frame = 0 AS showFrame
+    $hide_frame = 0 AS showFrame,
+    $pivot AS isPivot
   FROM $tab
   ORDER BY id
 );
@@ -54,6 +56,7 @@ AS (
         NULL
       ) AS filteredId,
       NULL AS filteredParentId,
+      NULL AS filteredUnpivotedParentId,
       IIF(
         showFrame,
         showFromFrameBits,
@@ -70,12 +73,13 @@ AS (
   SELECT
     g.filteredId AS id,
     g.filteredParentId AS parentId,
+    g.filteredUnpivotedParentId AS unpivotedParentId,
     g.stackBits,
     SUM(t.value) AS value
   FROM _graph_scan!(
     edges,
     inits,
-    (filteredId, filteredParentId, showFromFrameBits, stackBits),
+    (filteredId, filteredParentId, filteredUnpivotedParentId, showFromFrameBits, stackBits),
     (
       SELECT
         t.id,
@@ -86,9 +90,14 @@ AS (
         ) AS filteredId,
         IIF(
           x.showFrame AND (t.showFromFrameBits | x.showFromFrameBits) = $show_from_frame_bits,
-          t.filteredId,
+          IIF(x.isPivot, NULL, t.filteredId),
           t.filteredParentId
         ) AS filteredParentId,
+        IIF(
+          x.showFrame AND (t.showFromFrameBits | x.showFromFrameBits) = $show_from_frame_bits,
+          t.filteredId,
+          t.filteredParentId
+        ) AS filteredUnpivotedParentId,
         IIF(
           x.showFrame,
           (t.showFromFrameBits | x.showFromFrameBits),
@@ -149,14 +158,81 @@ AS (
   ORDER BY id
 );
 
-CREATE PERFETTO MACRO _viz_flamegraph_hash(
+CREATE PERFETTO MACRO _viz_flamegraph_upwards_hash(
   source TableOrSubquery,
   filtered TableOrSubquery,
-  accumulated TableOrSubquery,
-  show_from_frame_bits Expr
+  accumulated TableOrSubquery
 )
 RETURNS TableOrSubquery
 AS (
+  WITH edges AS (
+    SELECT id AS source_node_id, unpivotedParentId AS dest_node_id
+    FROM $filtered
+    WHERE unpivotedParentId IS NOT NULL
+  ),
+  inits AS (
+    SELECT
+      f.id,
+      HASH(-1, s.name) AS hash,
+      NULL AS parentHash,
+      -1 AS depth,
+      a.cumulativeValue
+    FROM $filtered f
+    JOIN $source s USING (id)
+    JOIN $accumulated a USING (id)
+    WHERE f.parentId IS NULL
+      AND f.unpivotedParentId IS NOT NULL
+      AND a.cumulativeValue > 0
+  )
+  SELECT
+    g.id,
+    g.hash,
+    g.parentHash,
+    g.depth,
+    s.name,
+    f.value,
+    g.cumulativeValue
+  FROM _graph_scan!(
+    edges,
+    inits,
+    (hash, parentHash, depth, cumulativeValue),
+    (
+      SELECT
+        t.id,
+        HASH(t.hash, x.name) AS hash,
+        t.hash AS parentHash,
+        t.depth - 1 AS depth,
+        t.cumulativeValue
+      FROM $table t
+      JOIN $source x USING (id)
+    )
+  ) g
+  JOIN $source s USING (id)
+  JOIN $filtered f USING (id)
+);
+
+CREATE PERFETTO MACRO _viz_flamegraph_downwards_hash(
+  source TableOrSubquery,
+  filtered TableOrSubquery,
+  accumulated TableOrSubquery
+)
+RETURNS TableOrSubquery
+AS (
+  WITH edges AS (
+    SELECT parentId AS source_node_id, id AS dest_node_id
+    FROM $filtered
+    WHERE parentId IS NOT NULL
+  ),
+  inits AS (
+    SELECT
+      f.id,
+      HASH(1, s.name) AS hash,
+      NULL AS parentHash,
+      1 AS depth
+    FROM $filtered f
+    JOIN $source s USING (id)
+    WHERE f.parentId IS NULL
+  )
   SELECT
     g.id,
     g.hash,
@@ -166,17 +242,8 @@ AS (
     f.value,
     a.cumulativeValue
   FROM _graph_scan!(
-    (
-      SELECT parentId AS source_node_id, id AS dest_node_id
-      FROM $filtered
-      WHERE parentId IS NOT NULL
-    ),
-    (
-      SELECT f.id, HASH(s.name) AS hash, NULL AS parentHash, 0 AS depth
-      FROM $filtered f
-      JOIN $source s USING (id)
-      WHERE f.parentId IS NULL
-    ),
+    edges,
+    inits,
     (hash, parentHash, depth),
     (
       SELECT
@@ -228,7 +295,7 @@ AS (
     FROM $merged
     WHERE cumulativeValue > 0
     WINDOW win AS (
-      PARTITION BY parentId
+      PARTITION BY parentId, depth
       ORDER BY cumulativeValue DESC
       ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
     )
