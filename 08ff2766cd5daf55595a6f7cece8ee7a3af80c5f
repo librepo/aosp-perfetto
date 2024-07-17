@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb6df5bb_1b9c51b6",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-17T09:36:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e2fa52a_d30a3071",
+      "range": {
+        "startLine": 155,
+        "startChar": 47,
+        "endLine": 155,
+        "endChar": 55
+      },
+      "revId": "08ff2766cd5daf55595a6f7cece8ee7a3af80c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22132de4_261f2afa",
@@ -55,6 +79,30 @@
       "writtenOn": "2024-07-17T07:48:23Z",
       "side": 1,
       "message": "I suspect casting back and forth between numbers and bigint could make us lose precision and behave unexpectedly,\n\nWhat about following the example [here](https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:external/perfetto/ui/src/core_plugins/chrome_scroll_jank/scroll_details_panel.ts;l\u003d121-126;drc\u003d3a77bf83df7a9c535085166fd9e3c23c0e387096), use `LONG` (in the query in the other file), and then directly creating `Time`? (so `SliceIdentifier` would have a `Time` type for ts.",
+      "range": {
+        "startLine": 180,
+        "startChar": 34,
+        "endLine": 180,
+        "endChar": 50
+      },
+      "revId": "08ff2766cd5daf55595a6f7cece8ee7a3af80c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecf6a634_4c929fdf",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-17T09:36:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22132de4_261f2afa",
       "range": {
         "startLine": 180,
         "startChar": 34,
@@ -106,6 +154,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d25e27b_4fbce15a",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-17T09:36:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ae3d1fb_7d9c4d8a",
+      "range": {
+        "startLine": 107,
+        "startChar": 101,
+        "endLine": 107,
+        "endChar": 103
+      },
+      "revId": "08ff2766cd5daf55595a6f7cece8ee7a3af80c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ac42a28_c080df98",
@@ -147,6 +219,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb1c5db4_3f30068d",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-17T09:36:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ac42a28_c080df98",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 14
+      },
+      "revId": "08ff2766cd5daf55595a6f7cece8ee7a3af80c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a862d56d_3af1940b",
@@ -184,6 +280,30 @@
           ]
         }
       ],
+      "revId": "08ff2766cd5daf55595a6f7cece8ee7a3af80c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71a2fe3d_9b362b16",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 3452783
+      },
+      "writtenOn": "2024-07-17T09:36:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a862d56d_3af1940b",
+      "range": {
+        "startLine": 136,
+        "startChar": 37,
+        "endLine": 141,
+        "endChar": 25
+      },
       "revId": "08ff2766cd5daf55595a6f7cece8ee7a3af80c5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
