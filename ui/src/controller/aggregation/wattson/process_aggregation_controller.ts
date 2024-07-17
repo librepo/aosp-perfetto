@@ -59,29 +59,16 @@ export class WattsonProcessAggregationController extends AggregationController {
       DROP TABLE IF EXISTS _windowed_per_package_per_cpu;
       CREATE VIRTUAL TABLE _windowed_per_package_per_cpu
       USING
-        SPAN_JOIN(_ui_selection_window, _thread_power_joined);
+        SPAN_JOIN(_ui_selection_window, _thread_process_power_joined);
 
-      CREATE OR REPLACE PERFETTO TABLE _stats_per_process_per_cpu AS
-      SELECT
-        SUM(estimate_mw * dur) as total_pws,
-        SUM(dur) as dur,
-        process.upid,
-        process.pid,
-        process.name as p_name,
-        cpu
-      FROM _windowed_per_package_per_cpu as _thread_lvl
-      JOIN thread on _thread_lvl.utid = thread.utid
-      LEFT JOIN process on thread.upid = process.upid
-      GROUP BY thread.upid;
-
-      -- Grouped again by UPID, but this time to make it CPU agnostic
+      -- Grouped by UTID and made CPU agnostic
       CREATE VIEW ${this.kind} AS
       SELECT
-        ROUND(SUM(total_pws) / ${duration}, 2) as avg_mw,
-        ROUND(SUM(total_pws) / 1000000000, 2) as total_mws,
+        ROUND(SUM(estimate_mw * dur) / ${duration}, 2) as avg_mw,
+        ROUND(SUM(estimate_mw * dur) / 1000000000, 2) as total_mws,
         pid,
         p_name
-      FROM _stats_per_process_per_cpu
+      FROM _windowed_per_package_per_cpu
       WHERE cpu IN ${cpu_list}
       GROUP BY upid;
     `);

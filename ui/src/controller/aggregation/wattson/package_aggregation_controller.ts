@@ -66,29 +66,19 @@ export class WattsonPackageAggregationController extends AggregationController {
       DROP TABLE IF EXISTS _windowed_per_package_per_cpu;
       CREATE VIRTUAL TABLE _windowed_per_package_per_cpu
       USING
-        SPAN_JOIN(_ui_selection_window, _thread_power_joined);
+        SPAN_JOIN(_ui_selection_window, _thread_process_power_joined);
 
-      CREATE OR REPLACE PERFETTO TABLE _stats_per_package_per_cpu AS
+      -- Grouped by UID and made CPU agnostic
+      CREATE VIEW ${this.kind} AS
       SELECT
-        SUM(estimate_mw * dur) as total_pws,
-        SUM(dur) as dur,
+        ROUND(SUM(estimate_mw * dur) / ${duration}, 2) as avg_mw,
+        ROUND(SUM(estimate_mw * dur) / 1000000000, 2) as total_mws,
+        ROUND(SUM(dur) / 1000000.0, 2) as dur_ms,
         package.uid,
-        package.package_name as p_name,
-        cpu
+        package.package_name as p_name
       FROM _windowed_per_package_per_cpu as _thread_lvl
       JOIN thread on _thread_lvl.utid = thread.utid
       LEFT JOIN android_process_metadata as package on thread.upid = package.upid
-      GROUP BY uid;
-
-      -- Grouped again by UID, but this time to make it CPU agnostic
-      CREATE VIEW ${this.kind} AS
-      SELECT
-        ROUND(SUM(total_pws) / ${duration}, 2) as avg_mw,
-        ROUND(SUM(total_pws) / 1000000000, 2) as total_mws,
-        ROUND(SUM(dur) / 1000000.0, 2) as dur_ms,
-        uid,
-        p_name
-      FROM _stats_per_package_per_cpu
       WHERE cpu in ${cpu_list}
       GROUP BY uid;
     `);
