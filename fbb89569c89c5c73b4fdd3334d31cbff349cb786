@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f132eb1_16dfa480",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-17T21:43:17Z",
+      "side": 1,
+      "message": "If we create new folders, we should follow the structure we planned (see output of tools/check_imports plan-dot, pasted also below) NOT come up with arbitrary other top level folders.\n\nIf you really want to group this into sql_utils, this should go into either core/ or public/ depending on who should be able to use this.\n\nA new top level folder creates a new question: who can depend on this?\n\nIf the answer is NOT different than core/ or public/ than reuse one of them and create a subfolder in it\n\n\nhttps://dreampuf.github.io/GraphvizOnline/?compressed\u003dFAEwlg5gTghgDgCwAQSQb2ErSC2YAuCUYANkgNoDOC8ApgLxS0DG%2BMAdhCbQDRIkwARrRL0ARHkLESYgLoBuTNjhQA9vlWUK1OoxZtO3PgOGixAenMr1mq7SgAzWvg1zFSrAH0ItdtppwDCIkYHCUvPxCIuLmPuxuHkiegjDh-rrBoeHGUWbmKeEJ2EnMqkzpgfSZYREm0RalTEXYnr4QYOy0FUEkITU5pjFtHbQJiZ4Oauz4viDdVb1Ztbkxk6rTs2JIpSRleiAK46U4OOvz1dmRgw2qJ%2BtbO3tMB4rFnqXTar3254v9V-VzB98F9uFAHqpdlB9oc3iCYMwANZaKgBHp9S51PLwpGUCFQmHuN4AdzAIB8%2BBROkqF2W13MpPJzjxh3GcAAroIQsxfhi6YCOVywMxml44CR2e12FS0Qs%2BQMBRKpSzXi1mERbrRWgAPGbSsBnVEZP6YlYNDU4LW0XW%2BSgG%2BKwlo4rXWZi0SiUMq8pYK7GwN2eV3uz3g7aQvZiaC0XyipLWDQy43ygF5eOaWPDTqeYllRH2ZLs9ggbjzZggSi%2B8QAUU4IyQOageagSEEheLo0dWDWGyLBaLJaNlTLFZT4gAYlM9XNW-2O0TsJmtQ2m3320gALQAPiSi9VXcns1XJa3JTKXXIj2hUd8naQ3anR66J4mB6LFEvhOARzPG%2B3gc53J7nGSodFoz6CoBX4kmSFJgX%2BBS0EB7w-s%2BCFIY0T5-oysHuOM2HMr%2BuAEEQpBIeKkqgYRkgkSQ6Eodu1HSFBLTkcqhHZjBzLzl4GHseqaiWjqep2us3FJPeszsfhlLvuG0LPLeyF3H4z68Recmfm8ElvqpP7qQSCl0Z8kJgnxekfoZzFeNpcy6cZ3zNvpTy0C84w2WZymyQZLmKcCoI-M%2B7lec5rlvH5JkBX%2BxynH4TnyT5dGeXZIIRY5FkJd%2BSV-u5cWaU6-rIuxQW5ZZcIFXBp72aZwXxaFaq3DFfEWlaNr6oa6Wud%2B5TPs6gZqG6Hperl17sKybyLuxvVBoNaUaSNikTbpnklRl421p07FoVZSRxIRaaUHR3V-rtK2dWF9FxmoCZkVdmjsXESFTf1wZeuBt0oh%2B81iZ4T2qANIbsRBwo1fQX3bewcA4D9-ous9M2luWlZiBDOBIL9-1lPiEYjbGKPQwisN-S9zYnou2a5vmM5rrlkZMDGt54%2BjxOTTDfVE-DNM44cAC%2BQA",
+      "revId": "fbb89569c89c5c73b4fdd3334d31cbff349cb786",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
