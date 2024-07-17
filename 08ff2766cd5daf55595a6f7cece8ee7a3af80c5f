@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e2fa52a_d30a3071",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-17T07:48:23Z",
+      "side": 1,
+      "message": "`.. as we need to wait for the trace to load first.`",
+      "range": {
+        "startLine": 155,
+        "startChar": 47,
+        "endLine": 155,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0c08813d_186f5a5c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 156,
+                "endChar": 0
+              },
+              "replacement": "  // waitForValue used to return trackKey when available as we need to wait for\n  // the trace to load first\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08ff2766cd5daf55595a6f7cece8ee7a3af80c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22132de4_261f2afa",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-17T07:48:23Z",
+      "side": 1,
+      "message": "I suspect casting back and forth between numbers and bigint could make us lose precision and behave unexpectedly,\n\nWhat about following the example [here](https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:external/perfetto/ui/src/core_plugins/chrome_scroll_jank/scroll_details_panel.ts;l\u003d121-126;drc\u003d3a77bf83df7a9c535085166fd9e3c23c0e387096), use `LONG` (in the query in the other file), and then directly creating `Time`? (so `SliceIdentifier` would have a `Time` type for ts.",
+      "range": {
+        "startLine": 180,
+        "startChar": 34,
+        "endLine": 180,
+        "endChar": 50
+      },
+      "revId": "08ff2766cd5daf55595a6f7cece8ee7a3af80c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ae3d1fb_7d9c4d8a",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-17T07:48:23Z",
+      "side": 1,
+      "message": "is this over 80 chars?",
+      "range": {
+        "startLine": 107,
+        "startChar": 101,
+        "endLine": 107,
+        "endChar": 103
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5f9a7920_bbf9d2fd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "    const createJankyCujFrameTable \u003d\n      `CREATE PERFETTO TABLE _janky_frames_during_cuj_from_metric_key AS\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08ff2766cd5daf55595a6f7cece8ee7a3af80c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ac42a28_c080df98",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-17T07:48:23Z",
+      "side": 1,
+      "message": "let\u0027s be consistent and use upper case here",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fa2d69b7_edabff8c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+              "range": {
+                "startLine": 119,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "      \u0027 SELECT * FROM _janky_frames_during_cuj_from_metric_key\u0027;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08ff2766cd5daf55595a6f7cece8ee7a3af80c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a862d56d_3af1940b",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-07-17T07:48:23Z",
+      "side": 1,
+      "message": "can we format this well?",
+      "range": {
+        "startLine": 136,
+        "startChar": 37,
+        "endLine": 141,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bdbef352_ef87aa2f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "    const queryForFirstJankyFrame \u003d\n      `SELECT * FROM slice\n        WHERE type \u003d \"actual_frame_timeline_slice\"\n        AND name \u003d\n        CAST(\n        (SELECT id FROM _janky_frames_during_cuj_from_metric_key LIMIT 1)\n        AS VARCHAR(20) );`;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08ff2766cd5daf55595a6f7cece8ee7a3af80c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
