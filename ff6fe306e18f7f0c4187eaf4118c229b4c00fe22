@@ -1,0 +1,127 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "460a665f_b2131038",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-18T12:20:32Z",
+      "side": 1,
+      "message": "Just {}, you don\u0027t need to separate variable.",
+      "range": {
+        "startLine": 58,
+        "startChar": 28,
+        "endLine": 58,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1c9b5b19_60def681",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "  return PigweedDetokenizer({});\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff6fe306e18f7f0c4187eaf4118c229b4c00fe22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32bdcc04_1307c20d",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-18T12:20:32Z",
+      "side": 1,
+      "message": "!format",
+      "range": {
+        "startLine": 135,
+        "startChar": 5,
+        "endLine": 135,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fc92d3aa_b6e652de",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "  if (!format) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff6fe306e18f7f0c4187eaf4118c229b4c00fe22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a0fa2d_b19d2c17",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-18T12:20:32Z",
+      "side": 1,
+      "message": "std::move missing here",
+      "range": {
+        "startLine": 202,
+        "startChar": 6,
+        "endLine": 202,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "446020dd_0f879062",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 202,
+                "startChar": 0,
+                "endLine": 203,
+                "endChar": 0
+              },
+              "replacement": "    : token_(token), format_string_(std::move(format_string)) {}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff6fe306e18f7f0c4187eaf4118c229b4c00fe22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
