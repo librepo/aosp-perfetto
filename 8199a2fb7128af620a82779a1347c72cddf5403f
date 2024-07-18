@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69d19ddf_979ce9f8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-07-18T10:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bd2ac2c_0a6394a9",
+      "range": {
+        "startLine": 27,
+        "startChar": 31,
+        "endLine": 27,
+        "endChar": 37
+      },
+      "revId": "8199a2fb7128af620a82779a1347c72cddf5403f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d29942ce_4ee61ce0",
@@ -65,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c23c900_76b216ee",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-07-18T10:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d29942ce_4ee61ce0",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 88
+      },
+      "revId": "8199a2fb7128af620a82779a1347c72cddf5403f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e988d1d_2ca91b99",
@@ -102,6 +150,30 @@
           ]
         }
       ],
+      "revId": "8199a2fb7128af620a82779a1347c72cddf5403f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e924a3bf_f465ac5e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-07-18T10:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e988d1d_2ca91b99",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 21
+      },
       "revId": "8199a2fb7128af620a82779a1347c72cddf5403f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
