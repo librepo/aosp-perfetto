@@ -1,0 +1,105 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4eba4b1_4af6e71b",
+        "filename": "src/trace_processor/util/gzip_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-18T12:14:50Z",
+      "side": 0,
+      "message": "I think you actually just need this line: the rest of this CL is not necessary.",
+      "range": {
+        "startLine": 104,
+        "startChar": 48,
+        "endLine": 105,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "63f47606_213870ac",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/util/gzip_utils.cc",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/util/gzip_utils.cc",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/util/gzip_utils.cc",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/util/gzip_utils.cc",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/util/gzip_utils.cc",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/util/gzip_utils.cc",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "  z_stream_-\u003enext_in \u003d data;\n"
+            },
+            {
+              "path": "src/trace_processor/util/gzip_utils.cc",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a7be298c88dd7e93ff6f28cb90ae52b08870338d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

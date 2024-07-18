@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50024211_405bb1ba",
+        "filename": "src/trace_processor/util/gzip_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-18T12:14:50Z",
+      "side": 1,
+      "message": "Please revert",
+      "range": {
+        "startLine": 82,
+        "startChar": 58,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1cd850f2_fd764c99",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/util/gzip_utils.h",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "  explicit GzipDecompressor(InputMode mode \u003d InputMode::kGzip);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bfd569b61aec6b00f4797447769c44446b8a9a67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
