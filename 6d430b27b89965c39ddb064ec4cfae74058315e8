@@ -39,6 +39,30 @@
       },
       "revId": "6d430b27b89965c39ddb064ec4cfae74058315e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2409c367_16adaf45",
+        "filename": "src/trace_processor/importers/perf/record_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-07-18T12:07:56Z",
+      "side": 1,
+      "message": "Done (and got rid of this printed error)",
+      "parentUuid": "98f3186d_6f2380db",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 49
+      },
+      "revId": "6d430b27b89965c39ddb064ec4cfae74058315e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
