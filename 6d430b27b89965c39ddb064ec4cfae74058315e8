@@ -16,6 +16,29 @@
       "message": "Anna, PTAL -- I hit this FATAL when importing a large perf trace (of the entirety of Speedometer), I guess perf just hiccoughed during collection a few times.",
       "revId": "6d430b27b89965c39ddb064ec4cfae74058315e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98f3186d_6f2380db",
+        "filename": "src/trace_processor/importers/perf/record_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-18T09:50:00Z",
+      "side": 1,
+      "message": "We should also add this to a perf error counter.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 49
+      },
+      "revId": "6d430b27b89965c39ddb064ec4cfae74058315e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
