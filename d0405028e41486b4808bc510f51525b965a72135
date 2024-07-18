@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8dc2419_fbf18341",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/viz/flamegraph.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-18T09:51:37Z",
+      "side": 1,
+      "message": "Can you please add short comments to those macros?",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9ce9f94b_6bc6cec1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/flamegraph.sql",
+              "range": {
+                "startLine": 161,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "-- Computes the hash of each node in the flamegraph.\n--\n-- The hash is computed by taking the hash of the name of the node and the hash of the parent\n-- node. The hash of the root node is always 1.\n--\n-- @param source The table containing the flamegraph.\n-- @param filtered The table containing the filtered flamegraph.\n-- @param accumulated The table containing the accumulated flamegraph.\n-- @return A table containing the flamegraph with the hash of each node.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/flamegraph.sql",
+              "range": {
+                "startLine": 214,
+                "startChar": 0,
+                "endLine": 214,
+                "endChar": 0
+              },
+              "replacement": "-- Computes the hash of each node in the flamegraph.\n--\n-- The hash is computed by taking the hash of the name of the node and the hash of the parent\n-- node. The hash of the root node is always 1.\n--\n-- @param source The table containing the flamegraph.\n-- @param filtered The table containing the filtered flamegraph.\n-- @param accumulated The table containing the accumulated flamegraph.\n-- @return A table containing the flamegraph with the hash of each node.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/flamegraph.sql",
+              "range": {
+                "startLine": 264,
+                "startChar": 0,
+                "endLine": 264,
+                "endChar": 0
+              },
+              "replacement": "-- Merges the upwards and downwards hashes into a single table.\n--\n-- @param hashed The table containing the flamegraph with the hashes.\n-- @return A table containing the flamegraph with the merged hashes.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/flamegraph.sql",
+              "range": {
+                "startLine": 285,
+                "startChar": 0,
+                "endLine": 285,
+                "endChar": 0
+              },
+              "replacement": "-- Computes the local layout of the flamegraph.\n--\n-- The local layout is computed by taking the cumulative value of each node and computing the\n-- x-coordinate of each node as the cumulative value of the parent node.\n--\n-- @param merged The table containing the flamegraph with the merged hashes.\n-- @return A table containing the flamegraph with the local layout.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/flamegraph.sql",
+              "range": {
+                "startLine": 308,
+                "startChar": 0,
+                "endLine": 308,
+                "endChar": 0
+              },
+              "replacement": "-- Computes the global layout of the flamegraph.\n--\n-- The global layout is computed by taking the local layout and computing the x-coordinate of each\n-- node as the cumulative value of the parent node.\n--\n-- @param merged The table containing the flamegraph with the merged hashes.\n-- @param layout The table containing the flamegraph with the local layout.\n-- @return A table containing the flamegraph with the global layout.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d0405028e41486b4808bc510f51525b965a72135",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
