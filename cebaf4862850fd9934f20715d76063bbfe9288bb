@@ -22,6 +22,30 @@
       },
       "revId": "cebaf4862850fd9934f20715d76063bbfe9288bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4902be3_97a02985",
+        "filename": "src/trace_processor/importers/common/address_range.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-07-18T10:09:33Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s a good fit right now, it seems to be more about having collections of overlaps rather than a set of non-overlapping ranges. Maybe long term these could be merged though.",
+      "parentUuid": "00457a49_728d215e",
+      "range": {
+        "startLine": 283,
+        "startChar": 7,
+        "endLine": 283,
+        "endChar": 29
+      },
+      "revId": "cebaf4862850fd9934f20715d76063bbfe9288bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
