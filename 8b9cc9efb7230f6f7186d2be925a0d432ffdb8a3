@@ -1,0 +1,270 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c091f2d1_4c28a30f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+        "patchSetId": 16
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-18T14:10:05Z",
+      "side": 1,
+      "message": "medium",
+      "range": {
+        "startLine": 29,
+        "startChar": 29,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d6fd8b4b_b3b78b38",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "  VALUES (0, \u0027little\u0027), (1, \u0027medium\u0027), (2, \u0027big\u0027)\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "  VALUES (0, \u0027little\u0027), (1, \u0027medium\u0027), (2, \u0027medium\u0027), (3, \u0027big\u0027)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8b9cc9efb7230f6f7186d2be925a0d432ffdb8a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f7abf18_660c16bf",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+        "patchSetId": 16
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-18T14:10:05Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 35,
+        "startChar": 24,
+        "endLine": 35,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "965c4d66_a2314706",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "  VALUES (0, \u0027little\u0027), (1, \u0027mid\u0027), (2, \u0027big\u0027), (3, \u0027big\u0027)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8b9cc9efb7230f6f7186d2be925a0d432ffdb8a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3930a4aa_8af210db",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+        "patchSetId": 16
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-18T14:10:05Z",
+      "side": 1,
+      "message": "If nothing is available, NULL is returned.",
+      "range": {
+        "startLine": 41,
+        "startChar": 68,
+        "endLine": 42,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d2ed401f_0238aeb9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "-- In the case that capacities are not present, NULL is returned.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8b9cc9efb7230f6f7186d2be925a0d432ffdb8a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12547b1a_2aafafca",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+        "patchSetId": 16
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-18T14:10:05Z",
+      "side": 1,
+      "message": "Can we add a test for this?",
+      "range": {
+        "startLine": 42,
+        "startChar": 77,
+        "endLine": 43,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d4959374_d030f236",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "-- In the case that capacities are not present, max frequency is used instead.\n-- If neither are present, the cluster type is set to \u0027unknown\u0027\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "  COALESCE(_two_core.cluster_type, _three_core.cluster_type, \u0027unknown\u0027) AS cluster_type\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8b9cc9efb7230f6f7186d2be925a0d432ffdb8a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "360aad5b_133f0b60",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+        "patchSetId": 16
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-18T14:10:05Z",
+      "side": 1,
+      "message": "This can just be reduced to one line.",
+      "range": {
+        "startLine": 52,
+        "startChar": 20,
+        "endLine": 56,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4f6bdbf1_67aabadb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "  cluster_count AS (SELECT COUNT(DISTINCT cluster_id) as cnt FROM cpu)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8b9cc9efb7230f6f7186d2be925a0d432ffdb8a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3f52723_3a61c795",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+        "patchSetId": 16
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-18T14:10:05Z",
+      "side": 1,
+      "message": "nit: four core is missing.",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 76
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fe372f7d_73d76c0e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "  COALESCE(_two_core.cluster_type, _three_core.cluster_type, _four_core.cluster_type) AS cluster_type\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8b9cc9efb7230f6f7186d2be925a0d432ffdb8a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
