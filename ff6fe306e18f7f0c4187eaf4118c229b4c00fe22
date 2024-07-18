@@ -83,6 +83,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f435ed9b_564bbdb1",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2024-07-18T13:00:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32bdcc04_1307c20d",
+      "range": {
+        "startLine": 135,
+        "startChar": 5,
+        "endLine": 135,
+        "endChar": 23
+      },
+      "revId": "ff6fe306e18f7f0c4187eaf4118c229b4c00fe22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38a0fa2d_b19d2c17",
@@ -120,6 +144,30 @@
           ]
         }
       ],
+      "revId": "ff6fe306e18f7f0c4187eaf4118c229b4c00fe22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab55cb88_51c2a4cf",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2024-07-18T13:00:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38a0fa2d_b19d2c17",
+      "range": {
+        "startLine": 202,
+        "startChar": 6,
+        "endLine": 202,
+        "endChar": 53
+      },
       "revId": "ff6fe306e18f7f0c4187eaf4118c229b4c00fe22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
