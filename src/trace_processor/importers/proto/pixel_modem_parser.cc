@@ -62,7 +62,9 @@ std::map<std::string, std::string> SplitUpModemString(std::string input) {
 PixelModemParser::PixelModemParser(TraceProcessorContext* context)
     : context_(context),
       template_id_(context->storage->InternString("raw_template")),
-      token_id_(context->storage->InternString("token_id")) {}
+      token_id_(context->storage->InternString("token_id")) {
+  detokenizer_ = pigweed::CreateNullDetokenizer();
+}
 
 PixelModemParser::~PixelModemParser() = default;
 
