@@ -69,6 +69,24 @@
       "parentUuid": "d5b167d0_ab96fb35",
       "revId": "fbb89569c89c5c73b4fdd3334d31cbff349cb786",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7993fb8_be6e6401",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-18T20:39:58Z",
+      "side": 1,
+      "message": "\u003e Thanks for taking a look, Primiano! I was meaning to bring it up in the UI weekly, but we had skipped it for the last couple of weeks.\n\u003e \n\u003e The larger context here is that I\u0027ve been talking with Steve a bit about the `widgets` directory, prompted by the existence of both `widgets` and `frontend/widgets` directory — it turns out that we\u0027ll have higher-level widgets as well (e.g. table / histogram / details), which plugins need to be able to use, but which will need to depend at least on Engine to be able to fetch the necessary data internally.\n\u003e \n\u003e This directory in my mind is the counterpart to `widgets`: if \"widgets\" is the set of visual building blocks for plugins to use to build the experience, this is a set of building blocks for working with the SQL / trace-procesor-related concepts — at least `slice` or `args`, but also key concepts like `process` or `thread` (because it feels like a substantially core part of the trace processor).\n\u003e \n\u003e The layering here is: it can depend on `base` and `trace_processor`, `widgets` and `plugins` can both depend on it.\n\u003e - You can ask whether `widgets` and this new one and be folded in `public`, but in my mind it\u0027s clearer to have them separately (they fill like lower-level building blocks). \n\nThat\u0027s precisely my question. Every new top-level directory introduces a new question \"who can depend on this? What can this one depend on? what are the rules?\"\n\nI don\u0027t want to proliferate top-level dirs just because feels nice.\nAnd yes the current state is wildly inconsistent, but I want to start changing trend.\n\nlet\u0027s discuss this once steve comes back.\nAlso please this is the sort of discussion that warrants either an email to perfetto-dev or a short doc. Let\u0027s not leave this stuff to oral only, or it becomes yet another discussion that we start and then leave hanging.  \n\n\u003e - It might be reasonable to combine `trace_processor` and this new directory together somehow.    \n\u003e \n\u003e Does that make sense?\n\u003e \n\u003e P. S. `sql_utils` is not necessarily the best name for this, I agree — open to alternative suggestions (including subfolders of the `trace_processor` directory).\n\nI\u0027m personally fine with both names. I\u0027m less bothered by the name, more by rationalizing the directories.",
+      "parentUuid": "17501970_06c6ff4d",
+      "revId": "fbb89569c89c5c73b4fdd3334d31cbff349cb786",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
