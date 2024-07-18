@@ -79,5 +79,7 @@ SELECT
   process.name as p_name
 FROM _sched_power_partitioned
 JOIN thread USING (utid)
-LEFT JOIN process USING (upid);
+LEFT JOIN process USING (upid)
+WHERE dur > 0
+ORDER by ts;
 

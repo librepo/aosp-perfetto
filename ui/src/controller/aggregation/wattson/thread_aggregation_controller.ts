@@ -47,29 +47,23 @@ export class WattsonThreadAggregationController extends AggregationController {
     const duration = area.end - area.start;
     const cpu_list = `(` + selectedCpus.join(`,`) + `)`;
     engine.query(`
+      INCLUDE PERFETTO MODULE intervals.intersect;
       INCLUDE PERFETTO MODULE wattson.curves.powers;
-
-      DROP TABLE IF EXISTS _ui_selection_window;
-      CREATE PERFETTO TABLE _ui_selection_window AS
-      SELECT
-        ${area.start} as ts,
-        ${duration} as dur;
-
-      -- Packages filtered by CPU within the UI defined time window
-      DROP TABLE IF EXISTS _windowed_per_package_per_cpu;
-      CREATE VIRTUAL TABLE _windowed_per_package_per_cpu
-      USING
-        SPAN_JOIN(_ui_selection_window, _thread_process_power_joined);
 
       -- Grouped by UTID and made CPU agnostic
       CREATE VIEW ${this.kind} AS
       SELECT
-        ROUND(SUM(estimate_mw * dur) / ${duration}, 2) as avg_mw,
-        ROUND(SUM(estimate_mw * dur) / 1000000000, 2) as total_mws,
+        ROUND(SUM(estimate_mw * p.dur) / ${duration}, 2) as avg_mw,
+        ROUND(SUM(estimate_mw * p.dur) / 1000000000, 2) as total_mws,
         tid,
         pid,
         t_name
-      FROM _windowed_per_package_per_cpu
+      FROM _interval_intersect!(
+        (SELECT _auto_id as id, ts, dur FROM _thread_process_power_joined),
+        (SELECT 0 as id, ${area.start} as ts, ${duration} as dur),
+        ()
+      ) i
+      JOIN _thread_process_power_joined p ON i.id_0 = p._auto_id
       WHERE cpu IN ${cpu_list}
       GROUP BY utid;
     `);
