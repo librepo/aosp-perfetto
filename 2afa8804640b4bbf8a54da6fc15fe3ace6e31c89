@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "555d4a7b_2d9dff9c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2024-07-18T19:57:31Z",
+      "side": 1,
+      "message": "This should cover b/324252488",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "2afa8804640b4bbf8a54da6fc15fe3ace6e31c89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f04a405_6085735a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/metasql/column_list.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2024-07-18T19:57:31Z",
+      "side": 1,
+      "message": "Is \"result\" in the name too specific? This could be used for group by, or a partition in a window as well. I could see having separate macros for things like the window clause to better handle the empty case, but I don\u0027t think this would handle the empty case well either.",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 60
+      },
+      "revId": "2afa8804640b4bbf8a54da6fc15fe3ace6e31c89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fa2991f_d96f9950",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/metasql/column_list.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2024-07-18T19:57:31Z",
+      "side": 1,
+      "message": "Interesting, it would be nice if __intrinsic_token_apply worked here, but that expects a list of lists. Could/should I make it automatically handle this type of case?\n\nE.g. \n`__intrinsic_token_apply(((1), (2)), fn, sep)` works\n`__intrinsic_token_apply((1, 2), fn, sep)` doesn\u0027t, but could",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 2
+      },
+      "revId": "2afa8804640b4bbf8a54da6fc15fe3ace6e31c89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
