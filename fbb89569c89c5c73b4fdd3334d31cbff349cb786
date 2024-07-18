@@ -33,6 +33,42 @@
       "message": "On top of what I wrote above, it\u0027s unclear to me why sql_utils ends up having things about Processes and Threads. What\u0027s the big picture here? what\u0027s the intended purpose of sql_utils. \nIf it\u0027s not clear, it\u0027s fine but DO NOT create a new subfolder if there is no clear separation of responsibilities. it\u0027s just placebo refactoring otherwise.",
       "revId": "fbb89569c89c5c73b4fdd3334d31cbff349cb786",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17501970_06c6ff4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-07-18T19:44:28Z",
+      "side": 1,
+      "message": "Thanks for taking a look, Primiano! I was meaning to bring it up in the UI weekly, but we had skipped it for the last couple of weeks.\n\nThe larger context here is that I\u0027ve been talking with Steve a bit about the `widgets` directory, prompted by the existence of both `widgets` and `frontend/widgets` directory — it turns out that we\u0027ll have higher-level widgets as well (e.g. table / histogram / details), which plugins need to be able to use, but which will need to depend at least on Engine to be able to fetch the necessary data internally.\n\nThis directory in my mind is the counterpart to `widgets`: if \"widgets\" is the set of visual building blocks for plugins to use to build the experience, this is a set of building blocks for working with the SQL / trace-procesor-related concepts — at least `slice` or `args`, but also key concepts like `process` or `thread` (because it feels like a substantially core part of the trace processor).\n\nThe layering here is: it can depend on `base` and `trace_processor`, `widgets` and `plugins` can both depend on it.\n- You can ask whether `widgets` and this new one and be folded in `public`, but in my mind it\u0027s clearer to have them separately (they fill like lower-level building blocks). \n- It might be reasonable to combine `trace_processor` and this new directory together somehow.    \n\nDoes that make sense?\n\nP. S. `sql_utils` is not necessarily the best name for this, I agree — open to alternative suggestions (including subfolders of the `trace_processor` directory).",
+      "parentUuid": "3f132eb1_16dfa480",
+      "revId": "fbb89569c89c5c73b4fdd3334d31cbff349cb786",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a3b9593_42d08bbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-07-18T19:44:28Z",
+      "side": 1,
+      "message": "The goal here is to create a set of utilities for working with the key concepts present in the trace processor. It would be good to discuss an explicit boundary (\u003d\u003d which directories in prelude / stdlib it should correspond to), but `process` and `thread` IMO is a sufficiently core concept for everyone to be able to use.",
+      "parentUuid": "d5b167d0_ab96fb35",
+      "revId": "fbb89569c89c5c73b4fdd3334d31cbff349cb786",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
