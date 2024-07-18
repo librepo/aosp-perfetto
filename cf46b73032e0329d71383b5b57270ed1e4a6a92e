@@ -1,0 +1,187 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a50cdc8_c0f2842b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-18T12:20:03Z",
+      "side": 1,
+      "message": "This can be written more succinctly:\n```\nWITH data(cluster_id, cluster_type) AS (\n  VALUES (0, \u0027little\u0027), (1, \u0027medium\u0027), (2, \u0027big\u0027)\n)\nSELECT * FROM data\n```",
+      "range": {
+        "startLine": 29,
+        "startChar": 36,
+        "endLine": 40,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ab9a17f1_c277ac31",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "WITH\n  two_core AS (\n    SELECT\n      0 AS cluster_id,\n      \u0027little\u0027 AS cluster_type\n    UNION\n    SELECT\n      1 AS cluster_id,\n      \u0027big\u0027 AS cluster_type\n  ),\n  three_core AS (\n    SELECT\n      0 AS cluster_id,\n      \u0027little\u0027 AS cluster_type\n    UNION\n    SELECT\n      1 AS cluster_id,\n      \u0027mid\u0027 AS cluster_type\n    UNION\n    SELECT\n      2 AS cluster_id,\n      \u0027big\u0027 AS cluster_type\n  )\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "  COALESCE(two_core.cluster_type, three_core.cluster_type) AS cluster_type\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "  LEFT JOIN two_core ON two_core.cluster_id \u003d cpu.cluster_id\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "  LEFT JOIN three_core ON three_core.cluster_id \u003d cpu.cluster_id\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cf46b73032e0329d71383b5b57270ed1e4a6a92e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "036d0eaa_1183a807",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-18T12:20:03Z",
+      "side": 1,
+      "message": "I\u0027ve been told there exist devices with 4 clusters with both the middle two cores being called medium. Can we add support for that as well?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6a850fc5_e05045b4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO TABLE _four_core AS\nSELECT\n  0 AS cluster_id,\n  \u0027little\u0027 AS cluster_type\nUNION\nSELECT\n  1 AS cluster_id,\n  \u0027mid\u0027 AS cluster_type\nUNION\nSELECT\n  2 AS cluster_id,\n  \u0027mid\u0027 AS cluster_type\nUNION\nSELECT\n  3 AS cluster_id,\n  \u0027big\u0027 AS cluster_type;\n\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "  COALESCE(_two_core.cluster_type, _three_core.cluster_type, _four_core.cluster_type) AS cluster_type\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "  AND cluster_count.cnt \u003d 3\n  LEFT JOIN _four_core ON _four_core.cluster_id \u003d cpu.cluster_id\n  AND cluster_count.cnt \u003d 4;"
+            }
+          ]
+        }
+      ],
+      "revId": "cf46b73032e0329d71383b5b57270ed1e4a6a92e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8864766d_03470c56",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-18T12:20:03Z",
+      "side": 1,
+      "message": "We should also expose the cpu column here for simplicity.",
+      "range": {
+        "startLine": 46,
+        "startChar": 51,
+        "endLine": 48,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7c498742_c1a04125",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "  -- The CPU\n  cpu,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "  cpu,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cf46b73032e0329d71383b5b57270ed1e4a6a92e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
