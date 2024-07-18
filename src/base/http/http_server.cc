@@ -407,11 +407,6 @@ size_t HttpServer::ParseOneWebsocketFrame(HttpServerConnection* conn) {
   memcpy(mask, rd, sizeof(mask));
   rd += sizeof(mask);
 
-  PERFETTO_DLOG(
-      "[HTTP] Websocket fin=%d opcode=%u, payload_len=%zu (avail=%zu), "
-      "mask=%02x%02x%02x%02x",
-      fin, opcode, payload_len, avail(), mask[0], mask[1], mask[2], mask[3]);
-
   if (avail() < payload_len)
     return 0;  // Not enouh data to read the payload.
   uint8_t* const payload_start = rd;
