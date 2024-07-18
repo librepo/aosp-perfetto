@@ -18,7 +18,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <memory>
 #include <vector>
 
 #include "perfetto/base/build_config.h"
@@ -39,6 +38,11 @@ bool IsGzipSupported() {
   return false;
 #endif
 }
+
+GzipDecompressor::~GzipDecompressor() = default;
+
+GzipDecompressor::GzipDecompressor(GzipDecompressor&&) = default;
+GzipDecompressor& GzipDecompressor::operator=(GzipDecompressor&&) = default;
 
 #if PERFETTO_BUILDFLAG(PERFETTO_ZLIB)  // Real Implementation
 
@@ -102,7 +106,6 @@ void GzipDecompressor::Deleter::operator()(z_stream_s* stream) const {
 #else  // Dummy Implementation
 
 GzipDecompressor::GzipDecompressor(InputMode) {}
-GzipDecompressor::~GzipDecompressor() = default;
 void GzipDecompressor::Reset() {}
 void GzipDecompressor::Feed(const uint8_t*, size_t) {}
 GzipDecompressor::Result GzipDecompressor::ExtractOutput(uint8_t*, size_t) {

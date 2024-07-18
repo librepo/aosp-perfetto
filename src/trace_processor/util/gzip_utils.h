@@ -80,6 +80,10 @@ class GzipDecompressor {
   };
 
   explicit GzipDecompressor(InputMode = InputMode::kGzip);
+  ~GzipDecompressor();
+
+  GzipDecompressor(GzipDecompressor&&);
+  GzipDecompressor& operator=(GzipDecompressor&&);
 
   // Feed the next mem-block.
   void Feed(const uint8_t* data, size_t size);
