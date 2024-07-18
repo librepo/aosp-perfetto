@@ -40,6 +40,30 @@
       ],
       "revId": "d72d61ebbcce28dd523654c23bc39c1c2d4824c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80e93cff_8849544a",
+        "filename": "src/trace_processor/importers/proto/pixel_modem_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-07-18T11:29:02Z",
+      "side": 1,
+      "message": "Also ignore the AI \u0027fix\u0027",
+      "parentUuid": "f994fa73_2d575f38",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 50
+      },
+      "revId": "d72d61ebbcce28dd523654c23bc39c1c2d4824c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
