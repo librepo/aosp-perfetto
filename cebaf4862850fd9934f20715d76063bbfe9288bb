@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00457a49_728d215e",
+        "filename": "src/trace_processor/importers/common/address_range.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-18T09:48:21Z",
+      "side": 1,
+      "message": "We have implemented `conteiners/interval_tree.h`, maybe it could be useful here?",
+      "range": {
+        "startLine": 283,
+        "startChar": 7,
+        "endLine": 283,
+        "endChar": 29
+      },
+      "revId": "cebaf4862850fd9934f20715d76063bbfe9288bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
