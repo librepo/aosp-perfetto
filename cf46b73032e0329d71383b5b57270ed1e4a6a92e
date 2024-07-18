@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bde6554_5016c8d6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-07-18T14:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a50cdc8_c0f2842b",
+      "range": {
+        "startLine": 29,
+        "startChar": 36,
+        "endLine": 40,
+        "endChar": 24
+      },
+      "revId": "cf46b73032e0329d71383b5b57270ed1e4a6a92e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "036d0eaa_1183a807",
@@ -133,6 +157,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e6ccfb_8c6ccd66",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-07-18T14:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "036d0eaa_1183a807",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "revId": "cf46b73032e0329d71383b5b57270ed1e4a6a92e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8864766d_03470c56",
@@ -180,6 +228,30 @@
           ]
         }
       ],
+      "revId": "cf46b73032e0329d71383b5b57270ed1e4a6a92e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04104eaf_2194f420",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-07-18T14:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8864766d_03470c56",
+      "range": {
+        "startLine": 46,
+        "startChar": 51,
+        "endLine": 48,
+        "endChar": 11
+      },
       "revId": "cf46b73032e0329d71383b5b57270ed1e4a6a92e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
