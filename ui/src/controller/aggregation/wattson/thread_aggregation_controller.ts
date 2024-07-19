@@ -43,6 +43,7 @@ export class WattsonThreadAggregationController extends AggregationController {
     const duration = area.end - area.start;
     engine.query(`
       INCLUDE PERFETTO MODULE android.process_metadata;
+      INCLUDE PERFETTO MODULE wattson.curves.ungrouped;
 
       CREATE OR REPLACE PERFETTO TABLE _ui_selection_window AS
       SELECT
