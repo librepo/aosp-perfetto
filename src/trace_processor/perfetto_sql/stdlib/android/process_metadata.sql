@@ -105,3 +105,34 @@ LEFT JOIN _android_package_for_process(
   process.android_appid, _uid_package_count.cnt, process.name
 ) AS plist
 ORDER BY upid;
+
+-- Establish relationships between thread/process/package
+CREATE PERFETTO TABLE _thread_process_package_metadata AS
+SELECT
+  thread.utid,
+  thread.upid,
+  thread.tid,
+  process.pid,
+  package.uid,
+  thread.name as thread_name,
+  process.name as process_name,
+  package.package_name as package_name
+FROM thread
+LEFT JOIN process USING (upid)
+LEFT JOIN android_process_metadata as package USING(upid);
+
+-- Add thread_state info to thread/process/package
+CREATE PERFETTO TABLE _state_w_thread_process_package_metadata AS
+SELECT
+  thread_state.ts,
+  thread_state.dur,
+  thread_state.cpu,
+  thread_state.state,
+  m.utid,
+  m.upid,
+  m.tid,
+  m.pid,
+  m.thread_name,
+  m.process_name
+FROM _thread_process_package_metadata as m
+JOIN thread_state USING (utid);
