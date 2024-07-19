@@ -136,3 +136,21 @@ SELECT
   m.process_name
 FROM _thread_process_package_metadata as m
 JOIN thread_state USING (utid);
+
+-- Add scheduling slices info to thread/process/package
+CREATE PERFETTO TABLE _sched_w_thread_process_package_metadata AS
+SELECT
+  sched.ts,
+  sched.dur,
+  sched.cpu,
+  m.utid,
+  m.upid,
+  m.tid,
+  m.pid,
+  m.uid,
+  m.thread_name,
+  m.process_name,
+  m.package_name
+FROM _thread_process_package_metadata as m
+JOIN sched USING (utid)
+WHERE dur > 0;
