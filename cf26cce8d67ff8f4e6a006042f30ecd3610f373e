@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca41c92f_3b20c0f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-19T21:31:39Z",
+      "side": 1,
+      "message": "Ioannis: please check if the UX of this change makes sense to you: I see it as a win but ultimately you are the decider here 😊",
+      "revId": "cf26cce8d67ff8f4e6a006042f30ecd3610f373e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
