@@ -14,17 +14,25 @@
 -- limitations under the License.
 
 CREATE PERFETTO MACRO _col_list_id(a ColumnName, b ColumnName)
-RETURNS SqlFragment AS $a;
+RETURNS _SqlFragment AS $a;
+
+-- Given a list of column names, applies an arbitrary macro to each column
+-- and joins the result with a comma.
+CREATE PERFETTO MACRO _metasql_map_join_column_list(
+  columns _ColumnNameList,
+  mapping_macro _Macro
+)
+RETURNS _SqlFragment
+AS __intrinsic_token_map_join!(
+  $columns,
+  $mapping_macro,
+  __intrinsic_token_comma!()
+);
 
 -- Given a list of column names, removes the parentheses allowing the usage
 -- of these in a select statement, window function etc.
 CREATE PERFETTO MACRO _metasql_unparenthesize_column_list(
-  columns ColumnNameList
+  columns _ColumnNameList
 )
-RETURNS SqlFragment
-AS __intrinsic_token_zip_join!(
-  $columns,
-  $columns,
-  _col_list_id,
-  __intrinsic_token_comma!()
-);
+RETURNS _SqlFragment
+AS _metasql_map_join_column_list!($columns, _col_list_id);
