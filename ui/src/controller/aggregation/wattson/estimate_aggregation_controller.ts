@@ -55,15 +55,13 @@ export class WattsonEstimateAggregationController extends AggregationController 
   ): string {
     const duration = area.end - area.start;
     let query = `
-      DROP TABLE IF EXISTS _ss_converted_to_mw;
-      CREATE PERFETTO TABLE _ss_converted_to_mw AS
+      CREATE OR REPLACE PERFETTO TABLE _ss_converted_to_mw AS
       SELECT *,
         ((IFNULL(l3_hit_value, 0) + IFNULL(l3_miss_value, 0)) * 1000 / dur)
           + static_curve as dsu_scu_curve
       FROM _system_state_curves;
 
-      DROP TABLE IF EXISTS _ui_selection_window;
-      CREATE PERFETTO TABLE _ui_selection_window AS
+      CREATE OR REPLACE PERFETTO TABLE _ui_selection_window AS
       SELECT
         ${area.start} as ts,
         ${duration} as dur;
