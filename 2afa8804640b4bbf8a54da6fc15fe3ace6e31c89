@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5caa83b_2afd5e4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-19T17:45:27Z",
+      "side": 1,
+      "message": "Ahhhh thanks! I forgot you filed that 😊",
+      "parentUuid": "555d4a7b_2d9dff9c",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "2afa8804640b4bbf8a54da6fc15fe3ace6e31c89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f04a405_6085735a",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0097b00b_559486c2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/metasql/column_list.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-19T17:45:27Z",
+      "side": 1,
+      "message": "Changed to _metasql_unparenthesize_column_list which allows the more generic usage you are talking about.",
+      "parentUuid": "5f04a405_6085735a",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 60
+      },
+      "revId": "2afa8804640b4bbf8a54da6fc15fe3ace6e31c89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fa2991f_d96f9950",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-07-18T19:57:31Z",
       "side": 1,
       "message": "Interesting, it would be nice if __intrinsic_token_apply worked here, but that expects a list of lists. Could/should I make it automatically handle this type of case?\n\nE.g. \n`__intrinsic_token_apply(((1), (2)), fn, sep)` works\n`__intrinsic_token_apply((1, 2), fn, sep)` doesn\u0027t, but could",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 2
+      },
+      "revId": "2afa8804640b4bbf8a54da6fc15fe3ace6e31c89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12a08279_9c64d200",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/metasql/column_list.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-19T17:45:27Z",
+      "side": 1,
+      "message": "Yeah exactly: your implementation of __intrinsic_token_apply spurred me to add this but then I realized it didn\u0027t work as I expected. Even adding a list wrapping didn\u0027t do what we wanted because as you point out, you need the list to be separated.\n\nI think it makes sense to add a \"__intrinsic_token_map\" operator which does that (because it\u0027s more a map than an apply operation at that point).\n\nDo you want to do that in a followup?",
+      "parentUuid": "6fa2991f_d96f9950",
       "range": {
         "startLine": 25,
         "startChar": 2,
