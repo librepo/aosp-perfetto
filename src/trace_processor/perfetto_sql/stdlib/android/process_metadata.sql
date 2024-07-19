@@ -12,7 +12,8 @@
 -- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
---
+
+INCLUDE PERFETTO MODULE sched.thread_w_process;
 
 -- Count packages by package UID.
 CREATE PERFETTO TABLE _uid_package_count AS
@@ -105,3 +106,22 @@ LEFT JOIN _android_package_for_process(
   process.android_appid, _uid_package_count.cnt, process.name
 ) AS plist
 ORDER BY upid;
+
+-- Add scheduling slices info to thread/process/package
+CREATE PERFETTO TABLE _sched_w_thread_process_package_metadata AS
+SELECT
+  sched.ts,
+  sched.dur,
+  sched.cpu,
+  m.utid,
+  m.upid,
+  m.tid,
+  m.pid,
+  package.uid,
+  m.thread_name,
+  m.process_name,
+  package.package_name
+FROM _thread_process_metadata as m
+JOIN sched USING (utid)
+LEFT JOIN android_process_metadata as package USING(upid)
+WHERE dur > 0;
