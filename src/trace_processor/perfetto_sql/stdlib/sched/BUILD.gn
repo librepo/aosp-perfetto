@@ -22,6 +22,7 @@ perfetto_sql_source_set("sched") {
     "thread_executing_span_with_slice.sql",
     "thread_level_parallelism.sql",
     "thread_state_flattened.sql",
+    "thread_w_process.sql",
     "time_in_state.sql",
   ]
 }

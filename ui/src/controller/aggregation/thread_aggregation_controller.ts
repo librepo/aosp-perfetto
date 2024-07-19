@@ -46,22 +46,21 @@ export class ThreadAggregationController extends AggregationController {
     if (this.utids === undefined || this.utids.length === 0) return false;
 
     const query = `
+      INCLUDE PERFETTO MODULE sched.thread_w_process;
+
       create view ${this.kind} as
       SELECT
-        process.name as process_name,
+        process_name,
         pid,
-        thread.name as thread_name,
+        thread_name,
         tid,
         state || ',' || IFNULL(io_wait, 'NULL') as concat_state,
         sum(dur) AS total_dur,
         sum(dur)/count(1) as avg_dur,
         count(1) as occurrences
-      FROM thread
-      JOIN thread_state USING(utid)
-      LEFT JOIN process USING(upid)
+      FROM _state_w_thread_process_metadata
       WHERE utid IN (${this.utids}) AND
-      thread_state.ts + thread_state.dur > ${area.start} AND
-      thread_state.ts < ${area.end}
+      ts + dur > ${area.start} AND ts < ${area.end}
       GROUP BY utid, concat_state
     `;
 
