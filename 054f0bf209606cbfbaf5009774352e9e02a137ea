@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5d05f64_eacca3d0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-19T11:11:32Z",
+      "side": 1,
+      "message": "Please mention same as above",
+      "range": {
+        "startLine": 359,
+        "startChar": 21,
+        "endLine": 360,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a9b39df6_b0def91d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+              "range": {
+                "startLine": 359,
+                "startChar": 0,
+                "endLine": 359,
+                "endChar": 0
+              },
+              "replacement": "  -- This column is rarely filled.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "054f0bf209606cbfbaf5009774352e9e02a137ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
