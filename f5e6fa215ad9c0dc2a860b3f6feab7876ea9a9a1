@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a933b42_f137f3bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-19T23:37:29Z",
+      "side": 1,
+      "message": "I am not sure how robust this is, but it brought non-negligible runtime savings and as far as I can tell, currently is deterministic in theory and in practice.\n\nBasically, I am re-using tables already calculated in `thread.ts`, making the assumption that `process.ts` and `package.ts` will run after `thread.ts`.\n\nBased on how the aggregation modules are pushed onto the initialization array, it is a FIFO, so the sequence of events will always be `thread.ts`, `process.ts`, then `package.ts`, and so the assumption holds. Without this patch, we are repeating the same work multiple times.",
+      "revId": "f5e6fa215ad9c0dc2a860b3f6feab7876ea9a9a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
