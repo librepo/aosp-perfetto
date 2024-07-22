@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6988a5ad_3e0cd275",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-22T11:50:33Z",
+      "side": 1,
+      "message": "LGTM! Note: we should address the formatting within this table, the horizontal justification of text in the columns vs cells is making me uncomfortable 😄",
+      "revId": "6c0a543f1d76b0831ccdabbf0f93d75cea20bedb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
