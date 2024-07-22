@@ -1,0 +1,109 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d630ab08_13bc6b2b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-22T11:42:17Z",
+      "side": 1,
+      "message": "`medium`",
+      "range": {
+        "startLine": 72,
+        "startChar": 92,
+        "endLine": 72,
+        "endChar": 95
+      },
+      "revId": "0a3c88b93f493853f2ae9ec412e590f08a360272",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5336d44_8a13c96c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-22T11:42:17Z",
+      "side": 1,
+      "message": "Have you measured the effects of adding materialized? I don\u0027t see how this would be called multiple times. When creating tasks sqlite should be smart enough to know that this value would not change, and `intervals_overlap_count!` should only be called once.",
+      "range": {
+        "startLine": 83,
+        "startChar": 11,
+        "endLine": 83,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3069a74f_8dc4668e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "cluster AS (\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0a3c88b93f493853f2ae9ec412e590f08a360272",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07cfa3eb_3ef3231e",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-22T11:42:17Z",
+      "side": 1,
+      "message": "Please use upper case. We are using lower case because nobody cared before, but now, when adding new code, it\u0027s better to use proper SQL",
+      "range": {
+        "startLine": 103,
+        "startChar": 6,
+        "endLine": 103,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f1a08fa5_daaa80fa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/controller/track_decider.ts",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "      INCLUDE perfetto module android.cpu.cluster_type;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0a3c88b93f493853f2ae9ec412e590f08a360272",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
