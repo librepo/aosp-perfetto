@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d4bab5f_a8934906",
+        "filename": "ui/src/core/query_flamegraph.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-22T12:32:30Z",
+      "side": 1,
+      "message": "Nit: readonly",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "df5a01a15eb7fa521a5d0d90a9a6c06b981a7520",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
