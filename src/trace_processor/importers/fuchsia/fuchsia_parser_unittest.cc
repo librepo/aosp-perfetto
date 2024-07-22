@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+#include <memory>
+#include "src/trace_processor/importers/common/chunked_trace_reader.h"
 #include "src/trace_processor/importers/fuchsia/fuchsia_trace_parser.h"
 
 #include "perfetto/base/logging.h"
@@ -286,8 +288,9 @@ class FuchsiaTraceParserTest : public ::testing::Test {
     const size_t num_bytes = trace_bytes_.size() * sizeof(uint64_t);
     std::unique_ptr<uint8_t[]> raw_trace(new uint8_t[num_bytes]);
     memcpy(raw_trace.get(), trace_bytes_.data(), num_bytes);
-    context_.chunk_reader.reset(new FuchsiaTraceTokenizer(&context_));
-    auto status = context_.chunk_reader->Parse(TraceBlobView(
+    context_.chunk_readers.push_back(
+        std::make_unique<FuchsiaTraceTokenizer>(&context_));
+    auto status = context_.chunk_readers.back()->Parse(TraceBlobView(
         TraceBlob::TakeOwnership(std::move(raw_trace), num_bytes)));
 
     ResetTraceBuffers();
