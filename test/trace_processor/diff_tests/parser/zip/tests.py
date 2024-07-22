@@ -58,3 +58,18 @@ class Zip(TestSuite):
         "main,D,E"
         "main,E"
         '''))
+
+  def test_tokenization_order(self):
+    return DiffTestBlueprint(
+        trace=DataPath('zip/perf_track_sym.zip'),
+        query='''
+        SELECT *
+        FROM trace_file
+        ORDER BY id
+        ''',
+        out=Csv('''
+        0,"trace_file","[NULL]","[NULL]",94651,"zip"
+        1,"trace_file",0,"c.trace.pb",379760,"proto"
+        2,"trace_file",0,"b.simpleperf.data",554911,"perf"
+        3,"trace_file",0,"a.symbols.pb",186149,"symbols"
+        '''))
