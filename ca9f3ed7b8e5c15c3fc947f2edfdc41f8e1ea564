@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31861ae8_0746d59d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-22T20:09:34Z",
+      "side": 1,
+      "message": "PTAL. The rebase killed your +2 :S",
+      "revId": "ca9f3ed7b8e5c15c3fc947f2edfdc41f8e1ea564",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
