@@ -16,6 +16,24 @@
       "message": "Wops, symbol files are proto files (For now, see chained cl) so the logic was not quite working. Sorry I missed this while breaking up the follwup cl.",
       "revId": "e4f5596aca17295066064d1c70169d18fc338f8a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "446097d9_7f533e7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-22T19:59:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8d1455d_ed31f9f5",
+      "revId": "e4f5596aca17295066064d1c70169d18fc338f8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
