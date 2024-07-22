@@ -16,6 +16,23 @@
       "message": "Hello Stephen,\n\nCould you please take a look?\n\nThanks!",
       "revId": "be980ddb746752c2309596b68fdcadfb7cf06856",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1109712b_42d1cf53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2024-07-22T15:17:21Z",
+      "side": 1,
+      "message": "Hello Stephen, friendly ping!",
+      "revId": "be980ddb746752c2309596b68fdcadfb7cf06856",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
