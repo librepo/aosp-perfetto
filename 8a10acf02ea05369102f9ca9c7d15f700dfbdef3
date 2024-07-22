@@ -22,6 +22,30 @@
       },
       "revId": "8a10acf02ea05369102f9ca9c7d15f700dfbdef3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c897d76_dd53200c",
+        "filename": "src/trace_processor/importers/common/scoped_active_trace_file.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-22T13:29:59Z",
+      "side": 1,
+      "message": "It we want to populate the table we need this. This is the bit that tracks the parent relationship between files.",
+      "parentUuid": "a070a37a_7044f715",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "8a10acf02ea05369102f9ca9c7d15f700dfbdef3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
