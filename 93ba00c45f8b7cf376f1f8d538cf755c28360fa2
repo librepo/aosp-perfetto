@@ -110,6 +110,30 @@
       },
       "revId": "93ba00c45f8b7cf376f1f8d538cf755c28360fa2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd8a6bc1_5fd1da06",
+        "filename": "src/tracing/service/tracing_service_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3490,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-22T21:11:05Z",
+      "side": 1,
+      "message": "ignore the WaitableCond suggestion,  I didn\u0027t realize that we actually want to write packets while the server scrapes.\nIt\u0027s a bit of a weird test tbh the more i look at it but not worth questioning too much tbh.",
+      "parentUuid": "e51da00a_8d8519d9",
+      "range": {
+        "startLine": 3490,
+        "startChar": 0,
+        "endLine": 3490,
+        "endChar": 32
+      },
+      "revId": "93ba00c45f8b7cf376f1f8d538cf755c28360fa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
