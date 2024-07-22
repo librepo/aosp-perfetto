@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2831ce5e_b8f9edc1",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_preprocessor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-22T11:08:13Z",
+      "side": 1,
+      "message": "nit: change",
+      "range": {
+        "startLine": 465,
+        "startChar": 25,
+        "endLine": 465,
+        "endChar": 36
+      },
+      "revId": "67e22a3e7019294ed4064239562a0c7c062ed243",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
