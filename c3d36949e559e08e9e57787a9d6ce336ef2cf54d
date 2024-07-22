@@ -16,6 +16,24 @@
       "message": "Thanks. out of curiosity how did you find this out? by writing osme new test that hit this?\u003d",
       "revId": "c3d36949e559e08e9e57787a9d6ce336ef2cf54d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c777a2d_aa57276b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-07-22T18:10:41Z",
+      "side": 1,
+      "message": "Yes, the race happened with the next CL in the chain https://r.android.com/3186783",
+      "parentUuid": "ce845cea_f4bbccfb",
+      "revId": "c3d36949e559e08e9e57787a9d6ce336ef2cf54d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
