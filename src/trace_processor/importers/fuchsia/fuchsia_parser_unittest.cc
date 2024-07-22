@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+#include <memory>
+#include "src/trace_processor/importers/common/chunked_trace_reader.h"
 #include "src/trace_processor/importers/fuchsia/fuchsia_trace_parser.h"
 
 #include <memory>

@@ -38,7 +38,6 @@ ScopedActiveTraceFile TraceFileTracker::StartNewFile() {
   row.size = 0;
   row.trace_type =
       context_->storage->InternString(TraceTypeToString(kUnknownTraceType));
-
   auto ref =
       context_->storage->mutable_trace_file_table()->Insert(row).row_reference;
 
@@ -64,8 +63,6 @@ void TraceFileTracker::EndFile(
   // First file (root)
   if (row.id().value == 0) {
     context_->metadata_tracker->SetMetadata(metadata::trace_size_bytes,
-                                            Variadic::Integer(row.size()));
-    context_->metadata_tracker->SetMetadata(metadata::trace_type,
                                             Variadic::String(row.trace_type()));
   }
   ancestors_.pop_back();
