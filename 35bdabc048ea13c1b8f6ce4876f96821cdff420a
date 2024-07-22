@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e15aff_9d149844",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/thread_w_process.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-22T10:54:55Z",
+      "side": 1,
+      "message": "Why do you separate those into two tables? Also, please move those to the viz package.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 31
+      },
+      "revId": "35bdabc048ea13c1b8f6ce4876f96821cdff420a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe6b04c_64094873",
+        "filename": "ui/src/controller/aggregation/cpu_by_process_aggregation_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-22T10:54:55Z",
+      "side": 1,
+      "message": "When formatting and should be the first word, not the last",
+      "range": {
+        "startLine": 49,
+        "startChar": 39,
+        "endLine": 49,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "040128b6_019a9a3f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/controller/aggregation/cpu_by_process_aggregation_controller.ts",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "        WHERE\n        cpu IN (${selectedCpus}) AND\n"
+            }
+          ]
+        }
+      ],
+      "revId": "35bdabc048ea13c1b8f6ce4876f96821cdff420a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6020dab_e743f9c1",
+        "filename": "ui/src/controller/aggregation/cpu_by_process_aggregation_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-22T10:54:55Z",
+      "side": 1,
+      "message": "New line",
+      "range": {
+        "startLine": 53,
+        "startChar": 25,
+        "endLine": 53,
+        "endChar": 40
+      },
+      "revId": "35bdabc048ea13c1b8f6ce4876f96821cdff420a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
