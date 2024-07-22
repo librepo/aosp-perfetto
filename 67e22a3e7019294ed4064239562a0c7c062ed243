@@ -22,6 +22,47 @@
       },
       "revId": "67e22a3e7019294ed4064239562a0c7c062ed243",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fdc33af_b73bb9c4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/metasql/column_list.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-22T12:07:52Z",
+      "side": 1,
+      "message": "Please add a diff test.",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "091defd5_2d099e56",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/metasql/column_list.sql",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO MACRO _col_list_id(a ColumnName) RETURNS _SqlFragment AS $a;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "67e22a3e7019294ed4064239562a0c7c062ed243",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
