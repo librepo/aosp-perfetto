@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a070a37a_7044f715",
+        "filename": "src/trace_processor/importers/common/scoped_active_trace_file.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-22T12:31:37Z",
+      "side": 1,
+      "message": "Can this logic live in a different CL? Do adding this table require handling `scopeed_active_trace_file`?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "8a10acf02ea05369102f9ca9c7d15f700dfbdef3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
