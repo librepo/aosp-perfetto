@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31a4361c_73a0909f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-22T16:23:01Z",
+      "side": 1,
+      "message": "The dependency of the controller run order does make be a little uncomfortable, as this could be quite surprising to folks coming along and changing this later. However, the crash will be pretty self explanatory if it does go wrong, so I guess it\u0027s not that bad. Considering the performance uplift, this looks like a net positive overall.",
+      "revId": "1e59c80532bb0b7eab03a864db0c8b845d675627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
