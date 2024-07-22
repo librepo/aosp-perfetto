@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2821d0d_bcbcd7cd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-07-22T16:19:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d630ab08_13bc6b2b",
+      "range": {
+        "startLine": 72,
+        "startChar": 92,
+        "endLine": 72,
+        "endChar": 95
+      },
+      "revId": "0a3c88b93f493853f2ae9ec412e590f08a360272",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5336d44_8a13c96c",
@@ -78,6 +102,30 @@
           ]
         }
       ],
+      "revId": "0a3c88b93f493853f2ae9ec412e590f08a360272",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9a54cf7_3d50d1e2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-07-22T16:19:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5336d44_8a13c96c",
+      "range": {
+        "startLine": 83,
+        "startChar": 11,
+        "endLine": 83,
+        "endChar": 23
+      },
       "revId": "0a3c88b93f493853f2ae9ec412e590f08a360272",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
