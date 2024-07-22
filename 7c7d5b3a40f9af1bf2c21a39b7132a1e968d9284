@@ -16,6 +16,29 @@
       "message": "PTAL, thanks!",
       "revId": "7c7d5b3a40f9af1bf2c21a39b7132a1e968d9284",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dde361e_99e4f374",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-07-22T13:48:51Z",
+      "side": 1,
+      "message": "Yeah, mithril doesn\u0027t really work that well for that types of schema.\n\nI wonder if we should add a `renderBasicTable` function instead?",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 26
+      },
+      "revId": "7c7d5b3a40f9af1bf2c21a39b7132a1e968d9284",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
