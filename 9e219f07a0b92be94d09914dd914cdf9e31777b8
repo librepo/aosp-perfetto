@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92557327_37dfd8ec",
+        "filename": "ui/src/widgets/flamegraph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-22T12:35:09Z",
+      "side": 1,
+      "message": "Nit: I don\u0027t think you actually need the spread operator here, mithril will do this for you.",
+      "range": {
+        "startLine": 566,
+        "startChar": 6,
+        "endLine": 566,
+        "endChar": 9
+      },
+      "revId": "9e219f07a0b92be94d09914dd914cdf9e31777b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
