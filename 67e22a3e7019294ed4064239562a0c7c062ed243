@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aa78f7d_d446cc61",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_preprocessor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-22T13:03:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2831ce5e_b8f9edc1",
+      "range": {
+        "startLine": 465,
+        "startChar": 25,
+        "endLine": 465,
+        "endChar": 36
+      },
+      "revId": "67e22a3e7019294ed4064239562a0c7c062ed243",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fdc33af_b73bb9c4",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "67e22a3e7019294ed4064239562a0c7c062ed243",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67b9e590_f08b39b7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/metasql/column_list.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-22T13:03:14Z",
+      "side": 1,
+      "message": "IMO overkill, we have tests for the intrinsic and the _metasql_unparenthesize_column_list. Classic case of tradeoff of velocity vs stability, we should not overprioritise stability.",
+      "parentUuid": "4fdc33af_b73bb9c4",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 52
+      },
       "revId": "67e22a3e7019294ed4064239562a0c7c062ed243",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
