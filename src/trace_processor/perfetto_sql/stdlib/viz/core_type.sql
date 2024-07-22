@@ -87,7 +87,7 @@ CREATE PERFETTO FUNCTION _active_cpu_count_for_core_type(
 ) AS
 WITH
 -- Materialise the relevant cores to avoid calling a function for each row of the sched table.
-cores AS MATERIALIZED (
+cores AS (
   SELECT cpu_index
   FROM _guessed_core_types
   WHERE size = $core_type
