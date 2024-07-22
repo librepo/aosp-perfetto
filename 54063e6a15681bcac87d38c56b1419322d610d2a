@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fac0cc1d_8c4703c9",
+        "filename": "src/trace_processor/importers/common/scoped_active_trace_file.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-22T15:06:08Z",
+      "side": 1,
+      "message": "This is in the wrong file.",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "be009ef3_292d8804",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/scoped_active_trace_file.cc",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "54063e6a15681bcac87d38c56b1419322d610d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c113fc4_f6ec4611",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_parser_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-22T15:06:08Z",
+      "side": 1,
+      "message": "nit: this is not in the right place",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 70
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1cd8f46b_e4222aa0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/fuchsia/fuchsia_parser_unittest.cc",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "#include \"src/trace_processor/importers/fuchsia/fuchsia_trace_parser.h\"\n\n"
+            },
+            {
+              "path": "src/trace_processor/importers/fuchsia/fuchsia_parser_unittest.cc",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "src/trace_processor/importers/fuchsia/fuchsia_parser_unittest.cc",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "54063e6a15681bcac87d38c56b1419322d610d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
