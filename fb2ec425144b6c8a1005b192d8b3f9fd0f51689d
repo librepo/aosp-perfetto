@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6177bf6b_60262882",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-22T11:29:18Z",
+      "side": 1,
+      "message": "I believe this would be much cleaner.\n\n```\nCREATE PERFETTO TABLE _cores AS\nWITH data(cluster_id, cluster_type, cores_count) AS (\n  VALUES \n    (0, \u0027little\u0027, 2), (1, \u0027big\u0027, 2)\n    (0, \u0027little\u0027, 3), (1, \u0027medium\u0027, 3), (2, \u0027big\u0027, 3)\n    (0, \u0027little\u0027, 4), (1, \u0027medium\u0027, 4), (2, \u0027medium\u0027, 4), (3, \u0027big\u0027, 4)\n)\nSELECT * FROM data;\n\n...\nSELECT\n  ucpu,\n  cpu,\n  _cores.cluster_type AS cluster_type\nFROM\n  cpu\n  LEFT JOIN _cores USING (cluster_id)\n  WHERE _cores.cluster_count \u003d (SELECT COUNT(DISTINCT cluster_id) FROM cpu);\n```",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "fb2ec425144b6c8a1005b192d8b3f9fd0f51689d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "180606d0_f73f7089",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-22T11:29:18Z",
+      "side": 1,
+      "message": "Period at the end",
+      "range": {
+        "startLine": 39,
+        "startChar": 74,
+        "endLine": 39,
+        "endChar": 77
+      },
+      "revId": "fb2ec425144b6c8a1005b192d8b3f9fd0f51689d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc58ea7_6ee11f86",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpu/cluster_type.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-22T11:29:18Z",
+      "side": 1,
+      "message": "Please use `` when referring to other tables/columns",
+      "range": {
+        "startLine": 45,
+        "startChar": 14,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "fb2ec425144b6c8a1005b192d8b3f9fd0f51689d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a28b21bf_62d1a530",
+        "filename": "test/trace_processor/diff_tests/stdlib/android/cpu_cluster_tests.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-22T11:29:18Z",
+      "side": 1,
+      "message": "Please don\u0027t use * in tests as it makes them very brittle.",
+      "range": {
+        "startLine": 41,
+        "startChar": 16,
+        "endLine": 41,
+        "endChar": 18
+      },
+      "revId": "fb2ec425144b6c8a1005b192d8b3f9fd0f51689d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
