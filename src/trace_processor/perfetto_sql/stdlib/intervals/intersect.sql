@@ -13,6 +13,8 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
+INCLUDE PERFETTO MODULE metasql.table_list;
+
 CREATE PERFETTO MACRO _ii_df_agg(x Expr, y Expr)
 RETURNS Expr AS __intrinsic_stringify!($x), $y;
 
@@ -45,8 +47,7 @@ RETURNS TableOrSubquery AS
 );
 
 CREATE PERFETTO MACRO _interval_intersect(
-  t1 TableOrSubquery,
-  t2 TableOrSubquery,
+  tables _TableNameList,
   agg_columns _ColumnNameList
 )
 RETURNS TableOrSubquery AS
@@ -64,8 +65,7 @@ RETURNS TableOrSubquery AS
     )
   FROM __intrinsic_table_ptr(
     __intrinsic_interval_intersect(
-      _interval_agg!($t1, $agg_columns),
-      _interval_agg!($t2, $agg_columns),
+      _metasql_map_join_table_list!($tables, _interval_agg),
       __intrinsic_stringify!($agg_columns)
     )
   )
@@ -93,8 +93,10 @@ RETURNS TableOrSubquery AS
   ts,
   dur
   FROM _interval_intersect!(
-    $t,
-    (SELECT 0 AS id, $ts AS ts, $dur AS dur),
+    (
+      $t,
+      (SELECT 0 AS id, $ts AS ts, $dur AS dur)
+    ),
     ()
   )
 );
