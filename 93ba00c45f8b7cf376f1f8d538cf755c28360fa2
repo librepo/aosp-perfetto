@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec540336_c17ee8d2",
+        "filename": "src/tracing/service/tracing_service_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3487,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-22T17:58:03Z",
+      "side": 1,
+      "message": "why writing a limited number of packet is not enough?",
+      "range": {
+        "startLine": 3486,
+        "startChar": 33,
+        "endLine": 3487,
+        "endChar": 12
+      },
+      "revId": "93ba00c45f8b7cf376f1f8d538cf755c28360fa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1da76218_8bd9faa4",
+        "filename": "src/tracing/service/tracing_service_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3490,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-22T17:58:03Z",
+      "side": 1,
+      "message": "can this be a base::WaitableCOndition? This pattern historically caused issues on the arm emulator",
+      "range": {
+        "startLine": 3490,
+        "startChar": 0,
+        "endLine": 3490,
+        "endChar": 32
+      },
+      "revId": "93ba00c45f8b7cf376f1f8d538cf755c28360fa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
