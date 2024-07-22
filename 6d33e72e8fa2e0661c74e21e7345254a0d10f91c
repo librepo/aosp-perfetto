@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe6ab87f_3b330413",
+        "filename": "ui/src/frontend/debug_tracks/debug_tracks.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-07-22T16:21:14Z",
+      "side": 1,
+      "message": "TBH, I\u0027m not sure it\u0027s worth creating a separate function for this, given that it\u0027s just passes most parameters to an inner call as-is.\n\nCould we just call `createPivotTrack` directly from the necessary places?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 0
+      },
+      "revId": "6d33e72e8fa2e0661c74e21e7345254a0d10f91c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d48ae1a_2dc470c0",
+        "filename": "ui/src/frontend/debug_tracks/debug_tracks.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-07-22T16:21:14Z",
+      "side": 1,
+      "message": "nit: `addPivotedTracks` for consistency with the rest and to highlight that we are creating multiple ones here?",
+      "range": {
+        "startLine": 110,
+        "startChar": 15,
+        "endLine": 110,
+        "endChar": 31
+      },
+      "revId": "6d33e72e8fa2e0661c74e21e7345254a0d10f91c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
