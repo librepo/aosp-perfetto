@@ -331,6 +331,8 @@ base::StatusOr<SqlSource> PerfettoSqlPreprocessor::ExecuteMacroInvocation(
                         "Macros cannot be recursive or mutually recursive");
   }
   if (token_list.size() < macro->args.size()) {
+    PERFETTO_ELOG("Expected %zu, got %zu", macro->args.size(),
+                  token_list.size());
     // TODO(lalitm): add a link to macro documentation.
     return ErrorAtToken(tokenizer, name_token,
                         "Macro invoked with too few args");
