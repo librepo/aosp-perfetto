@@ -62,6 +62,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b78d363_f245402a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/heap_graph_class_aggregation.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-07-22T11:58:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff6283c6_66a52c24",
+      "range": {
+        "startLine": 74,
+        "startChar": 25,
+        "endLine": 74,
+        "endChar": 32
+      },
+      "revId": "84e25bc0ab74d82133654ce3276fca0c3db69e6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f005a487_543cfdc0",
@@ -139,6 +163,30 @@
           ]
         }
       ],
+      "revId": "84e25bc0ab74d82133654ce3276fca0c3db69e6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "909560d3_173a83d3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/heap_graph_class_aggregation.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-07-22T11:58:09Z",
+      "side": 1,
+      "message": "In my defence this was an O(1) idx-based lookup :) But yeah I see your point, done",
+      "parentUuid": "f005a487_543cfdc0",
+      "range": {
+        "startLine": 117,
+        "startChar": 26,
+        "endLine": 121,
+        "endChar": 45
+      },
       "revId": "84e25bc0ab74d82133654ce3276fca0c3db69e6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
