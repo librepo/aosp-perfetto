@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "140aa368_c97ca7f9",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/thread_w_process.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-22T17:44:11Z",
+      "side": 1,
+      "message": "In the next patch, I create the `_sched_w_thread_process_package_metadata` table from `_thread_process_metadata`, so it looks something like this\n\n`_thread_process_metadata`\n├── JOIN with `thread_state` ────\u003e `_state_w_thread_process_metadata`\n└── JOIN with        `sched` ────\u003e `_sched_w_thread_process_package_metadata`",
+      "parentUuid": "49e15aff_9d149844",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 31
+      },
+      "revId": "35bdabc048ea13c1b8f6ce4876f96821cdff420a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4fe6b04c_64094873",
         "filename": "ui/src/controller/aggregation/cpu_by_process_aggregation_controller.ts",
         "patchSetId": 2
@@ -65,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cba2ec46_a4f87c49",
+        "filename": "ui/src/controller/aggregation/cpu_by_process_aggregation_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-22T17:44:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fe6b04c_64094873",
+      "range": {
+        "startLine": 49,
+        "startChar": 39,
+        "endLine": 49,
+        "endChar": 42
+      },
+      "revId": "35bdabc048ea13c1b8f6ce4876f96821cdff420a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6020dab_e743f9c1",
@@ -78,6 +126,30 @@
       "writtenOn": "2024-07-22T10:54:55Z",
       "side": 1,
       "message": "New line",
+      "range": {
+        "startLine": 53,
+        "startChar": 25,
+        "endLine": 53,
+        "endChar": 40
+      },
+      "revId": "35bdabc048ea13c1b8f6ce4876f96821cdff420a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0349fb30_f9f1885f",
+        "filename": "ui/src/controller/aggregation/cpu_by_process_aggregation_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-22T17:44:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6020dab_e743f9c1",
       "range": {
         "startLine": 53,
         "startChar": 25,
