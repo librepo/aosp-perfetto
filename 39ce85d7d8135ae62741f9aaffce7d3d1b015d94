@@ -375,6 +375,30 @@
       },
       "revId": "39ce85d7d8135ae62741f9aaffce7d3d1b015d94",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61a11019_7ce8f6f3",
+        "filename": "test/trace_processor/diff_tests/parser/zip/tests.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-22T11:23:49Z",
+      "side": 1,
+      "message": "That would be quite some new tests with little added value. I could see how one for android bug reports would make sense, as this is a different code path. But I don\u0027t think we are getting anything from the others TBH.",
+      "parentUuid": "e7a2c40c_029b9861",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 36
+      },
+      "revId": "39ce85d7d8135ae62741f9aaffce7d3d1b015d94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
