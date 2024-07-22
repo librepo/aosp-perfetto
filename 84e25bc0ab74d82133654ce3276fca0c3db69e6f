@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff6283c6_66a52c24",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/heap_graph_class_aggregation.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-22T10:03:38Z",
+      "side": 1,
+      "message": "I feel runtime is overloaded here. I could also easily imagine interpreting this as a ART object instead. Maybe it would be better to call it java_lib_or_primitive instead to make it very explicit?",
+      "range": {
+        "startLine": 74,
+        "startChar": 25,
+        "endLine": 74,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8e372342_b1407d8e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/heap_graph_class_aggregation.sql",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO FUNCTION _is_java_lib_or_primitive(obj_name STRING)\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/heap_graph_class_aggregation.sql",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "  -- Is an instance of a java.* or primitive object that is a heap root\n  is_java_lib_or_primitive_heap_root BOOL,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/heap_graph_class_aggregation.sql",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "    AND _is_java_lib_or_primitive(IFNULL(cls.deobfuscated_name, cls.name))\n  ) AS is_java_lib_or_primitive_heap_root,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "84e25bc0ab74d82133654ce3276fca0c3db69e6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f005a487_543cfdc0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/heap_graph_class_aggregation.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-22T10:03:38Z",
+      "side": 1,
+      "message": "This is going to be *super* inefficient (because you are doing joins-per object). Would be lot more efficient to aggregate by class first before doing this but if you think efficiency is not a concern, please feel free to ignore.",
+      "range": {
+        "startLine": 117,
+        "startChar": 26,
+        "endLine": 121,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "330d5bc1_5f5d30a3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/heap_graph_class_aggregation.sql",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO TABLE _heap_graph_dominator_tree_for_partition_by_class AS\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/heap_graph_class_aggregation.sql",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO TABLE _heap_object_marked_for_dominated_stats_by_class AS\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/heap_graph_class_aggregation.sql",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "FROM tree_structural_partition_by_group!(_heap_graph_dominator_tree_for_partition_by_class)\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/heap_graph_class_aggregation.sql",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "FROM (\n  SELECT\n    obj.upid,\n    obj.graph_sample_ts,\n    obj.type_id,\n    COUNT(1) AS obj_count,\n    SUM(self_size) AS size_bytes,\n    SUM(native_size) AS native_size_bytes,\n    SUM(IIF(obj.reachable, 1, 0)) AS reachable_obj_count,\n    SUM(IIF(obj.reachable, self_size, 0)) AS reachable_size_bytes,\n    SUM(IIF(obj.reachable, native_size, 0)) AS reachable_native_size_bytes\n  FROM heap_graph_object obj\n  GROUP BY 1, 2, 3\n) obj\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/memory/heap_graph/heap_graph_class_aggregation.sql",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 122,
+                "endChar": 0
+              },
+              "replacement": "LEFT JOIN _heap_object_marked_for_dominated_stats_by_class USING(id)\nLEFT JOIN heap_graph_dominator_tree_for_partition_by_class USING(id)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "84e25bc0ab74d82133654ce3276fca0c3db69e6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
