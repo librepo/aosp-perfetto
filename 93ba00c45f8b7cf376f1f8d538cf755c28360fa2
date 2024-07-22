@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd9323c7_40b61fbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-07-22T18:08:56Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "93ba00c45f8b7cf376f1f8d538cf755c28360fa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec540336_c17ee8d2",
@@ -24,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83f87c0d_73b6336d",
+        "filename": "src/tracing/service/tracing_service_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3487,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-07-22T18:08:56Z",
+      "side": 1,
+      "message": "With a limited number of packets this thread will likely exit too early, it will not execute concurrently with DisableTracing() and it will not cover the BENIGN_RACE.",
+      "parentUuid": "ec540336_c17ee8d2",
+      "range": {
+        "startLine": 3486,
+        "startChar": 33,
+        "endLine": 3487,
+        "endChar": 12
+      },
+      "revId": "93ba00c45f8b7cf376f1f8d538cf755c28360fa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1da76218_8bd9faa4",
@@ -37,6 +78,30 @@
       "writtenOn": "2024-07-22T17:58:03Z",
       "side": 1,
       "message": "can this be a base::WaitableCOndition? This pattern historically caused issues on the arm emulator",
+      "range": {
+        "startLine": 3490,
+        "startChar": 0,
+        "endLine": 3490,
+        "endChar": 32
+      },
+      "revId": "93ba00c45f8b7cf376f1f8d538cf755c28360fa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e51da00a_8d8519d9",
+        "filename": "src/tracing/service/tracing_service_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3490,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-07-22T18:08:56Z",
+      "side": 1,
+      "message": "IIRC, busy waiting without `std::this_thread::yield()` caused slowdowns on the arm emulator.\n\nWe use `std::this_thread::yield()` in the codebase already.\n\n`std::this_thread::yield()` is just an optimization, the test should work without it (but it would be slow on the single threaded arm emulator).\n\nHow do you suggest we use a `base::WaitableCndition` here?",
+      "parentUuid": "1da76218_8bd9faa4",
       "range": {
         "startLine": 3490,
         "startChar": 0,
