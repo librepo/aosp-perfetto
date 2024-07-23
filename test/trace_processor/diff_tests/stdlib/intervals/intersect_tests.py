@@ -48,7 +48,7 @@ class IntervalsIntersect(TestSuite):
           SELECT * FROM data;
 
         SELECT ts, dur, id_0, id_1
-        FROM _interval_intersect!(A, B, ())
+        FROM _interval_intersect!((A, B), ())
         ORDER BY ts;
         """,
         out=Csv("""
@@ -85,7 +85,7 @@ class IntervalsIntersect(TestSuite):
           SELECT * FROM data;
 
         SELECT ts, dur, id_0, id_1
-        FROM _interval_intersect!(B, A, ())
+        FROM _interval_intersect!((B, A), ())
         ORDER BY ts;
         """,
         out=Csv("""
@@ -119,7 +119,7 @@ class IntervalsIntersect(TestSuite):
           SELECT * FROM data;
 
         SELECT ts, dur, id_0, id_1
-        FROM _interval_intersect!(A, B, ())
+        FROM _interval_intersect!((A, B), ())
         ORDER BY ts;
         """,
         out=Csv("""
@@ -150,7 +150,7 @@ class IntervalsIntersect(TestSuite):
           SELECT * FROM data;
 
         SELECT ts, dur, id_0, id_1
-        FROM _interval_intersect!(B, A, ())
+        FROM _interval_intersect!((B, A), ())
         ORDER BY ts;
         """,
         out=Csv("""
@@ -177,7 +177,7 @@ class IntervalsIntersect(TestSuite):
         SELECT * FROM A LIMIT 0;
 
         SELECT ts, dur, id_0, id_1
-        FROM _interval_intersect!(A, B, ())
+        FROM _interval_intersect!((A, B), ())
         ORDER BY ts;
         """,
         out=Csv("""
@@ -204,7 +204,7 @@ class IntervalsIntersect(TestSuite):
         SELECT * FROM A LIMIT 0;
 
         SELECT ts, dur, id_0, id_1
-        FROM _interval_intersect!(B, A, ())
+        FROM _interval_intersect!((B, A), ())
         ORDER BY ts;
         """,
         out=Csv("""
@@ -235,7 +235,7 @@ class IntervalsIntersect(TestSuite):
           SELECT * FROM data;
 
         SELECT ts, dur, id_0, id_1
-        FROM _interval_intersect!(A, B, ())
+        FROM _interval_intersect!((A, B), ())
         ORDER BY ts;
         """,
         out=Csv("""
@@ -266,7 +266,7 @@ class IntervalsIntersect(TestSuite):
           SELECT * FROM data;
 
         SELECT ts, dur, id_0, id_1
-        FROM _interval_intersect!(B, A, ())
+        FROM _interval_intersect!((B, A), ())
         ORDER BY ts;
         """,
         out=Csv("""
@@ -330,7 +330,7 @@ class IntervalsIntersect(TestSuite):
 
         WITH ii AS (
           SELECT *
-          FROM _interval_intersect!(trace_interval, non_overlapping, ())
+          FROM _interval_intersect!((trace_interval, non_overlapping), ())
         )
         SELECT
           (SELECT count(*) FROM ii) AS ii_count,
@@ -380,8 +380,8 @@ class IntervalsIntersect(TestSuite):
         INCLUDE PERFETTO MODULE intervals.intersect;
 
         SELECT * FROM _interval_intersect!(
-          (SELECT id, ts, dur, utid, cpu FROM sched WHERE dur > 0 LIMIT 10),
-          (SELECT id, ts, dur, utid, cpu FROM sched WHERE dur > 0 LIMIT 10),
+          ((SELECT id, ts, dur, utid, cpu FROM sched WHERE dur > 0 LIMIT 10),
+          (SELECT id, ts, dur, utid, cpu FROM sched WHERE dur > 0 LIMIT 10)),
           (utid, cpu)
         );
         """,
@@ -406,8 +406,8 @@ class IntervalsIntersect(TestSuite):
         INCLUDE PERFETTO MODULE intervals.intersect;
 
         SELECT * FROM _interval_intersect!(
-          (SELECT id, ts, dur, utid, cpu FROM sched WHERE dur > 0 LIMIT 10),
-          (SELECT id, ts, dur, utid, cpu FROM sched WHERE dur > 0 LIMIT 10),
+          ((SELECT id, ts, dur, utid, cpu FROM sched WHERE dur > 0 LIMIT 10),
+          (SELECT id, ts, dur, utid, cpu FROM sched WHERE dur > 0 LIMIT 10)),
           (utid)
         );
         """,

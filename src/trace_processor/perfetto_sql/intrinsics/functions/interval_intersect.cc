@@ -55,6 +55,9 @@ namespace perfetto::trace_processor::perfetto_sql {
 namespace {
 
 static const uint32_t kArgCols = 2;
+static const uint32_t kIdCols = 5;
+static const uint32_t kPartitionColsOffset = kArgCols + kIdCols;
+
 using Intervals = std::vector<IntervalTree::Interval>;
 using BuilderColType = RuntimeTable::BuilderColumnType;
 
@@ -185,28 +188,23 @@ static base::StatusOr<uint32_t> PushPartition(
     builder.AddNonNullIntegersUnchecked(i + kArgCols, ids[i]);
   }
 
-  uint32_t res_size = static_cast<uint32_t>(res.size());
   for (uint32_t i = 0; i < partition_values.size(); i++) {
     const SqlValue& part_val = partition_values[i];
     switch (part_val.type) {
       case SqlValue::kLong:
-        RETURN_IF_ERROR(builder.AddIntegers(
-            i + kArgCols + static_cast<uint32_t>(tables_count),
-            part_val.AsLong(), res_size));
+        RETURN_IF_ERROR(builder.AddIntegers(i + kPartitionColsOffset,
+                                            part_val.AsLong(), rows_count));
         continue;
       case SqlValue::kDouble:
-        RETURN_IF_ERROR(builder.AddFloats(
-            i + kArgCols + static_cast<uint32_t>(tables_count),
-            part_val.AsDouble(), res_size));
+        RETURN_IF_ERROR(builder.AddFloats(i + kPartitionColsOffset,
+                                          part_val.AsDouble(), rows_count));
         continue;
       case SqlValue::kString:
-        RETURN_IF_ERROR(
-            builder.AddTexts(i + kArgCols + static_cast<uint32_t>(tables_count),
-                             part_val.AsString(), res_size));
+        RETURN_IF_ERROR(builder.AddTexts(i + kPartitionColsOffset,
+                                         part_val.AsString(), rows_count));
         continue;
       case SqlValue::kNull:
-        RETURN_IF_ERROR(builder.AddNulls(
-            i + kArgCols + static_cast<uint32_t>(tables_count), res_size));
+        RETURN_IF_ERROR(builder.AddNulls(i + kPartitionColsOffset, rows_count));
         continue;
       case SqlValue::kBytes:
         PERFETTO_FATAL("Invalid partition type");
@@ -238,10 +236,9 @@ struct IntervalIntersect : public SqliteFunction<IntervalIntersect> {
 
     // Get column names of return columns.
     std::vector<std::string> ret_col_names{"ts", "dur"};
-    for (uint32_t i = 0; i < tabc; i++) {
+    for (uint32_t i = 0; i < kIdCols; i++) {
       ret_col_names.push_back(base::StackString<32>("id_%u", i).ToStdString());
     }
-
     for (const auto& c :
          base::SplitString(base::StripChars(partition_list, "()", ' '), ",")) {
       std::string p_col_name = base::TrimWhitespace(c).c_str();
@@ -273,6 +270,9 @@ struct IntervalIntersect : public SqliteFunction<IntervalIntersect> {
 
     std::vector<BuilderColType> col_types(kArgCols + tabc,
                                           BuilderColType::kInt);
+    // Add dummy id cols.
+    col_types.resize(kArgCols + kIdCols, BuilderColType::kNullInt);
+
     PartitionToValuesMap* p_values = &tables[0]->partition_values;
     SQLITE_ASSIGN_OR_RETURN(ctx, std::vector<BuilderColType> p_types,
                             GetPartitionsSqlType(*p_values));
@@ -320,6 +320,11 @@ struct IntervalIntersect : public SqliteFunction<IntervalIntersect> {
                                               (*p_values)[p_it.key()]));
         rows += pushed_rows;
       }
+    }
+
+    // Fill the dummy id columns with nulls.
+    for (uint32_t i = static_cast<uint32_t>(tabc); i < kIdCols; i++) {
+      SQLITE_RETURN_IF_ERROR(ctx, builder.AddNulls(i + kArgCols, rows));
     }
 
     SQLITE_ASSIGN_OR_RETURN(ctx, std::unique_ptr<RuntimeTable> ret_tab,
