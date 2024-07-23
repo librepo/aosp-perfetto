@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fddbed72_23ffbbfa",
+        "filename": "test/trace_processor/diff_tests/stdlib/android/cpu_cluster_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-23T07:19:32Z",
+      "side": 1,
+      "message": "Please remove ws.",
+      "range": {
+        "startLine": 253,
+        "startChar": 20,
+        "endLine": 253,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "47115357_a026284c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/stdlib/android/cpu_cluster_tests.py",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "        SELECT\n          ucpu,\n          cpu,\n          cluster_type\n        FROM\n"
+            },
+            {
+              "path": "test/trace_processor/diff_tests/stdlib/android/cpu_cluster_tests.py",
+              "range": {
+                "startLine": 208,
+                "startChar": 0,
+                "endLine": 213,
+                "endChar": 0
+              },
+              "replacement": "        SELECT\n          ucpu,\n          cpu,\n          cluster_type\n        FROM\n"
+            },
+            {
+              "path": "test/trace_processor/diff_tests/stdlib/android/cpu_cluster_tests.py",
+              "range": {
+                "startLine": 250,
+                "startChar": 0,
+                "endLine": 255,
+                "endChar": 0
+              },
+              "replacement": "        SELECT\n          ucpu,\n          cpu,\n          cluster_type\n        FROM\n"
+            },
+            {
+              "path": "test/trace_processor/diff_tests/stdlib/android/cpu_cluster_tests.py",
+              "range": {
+                "startLine": 287,
+                "startChar": 0,
+                "endLine": 292,
+                "endChar": 0
+              },
+              "replacement": "        SELECT\n          ucpu,\n          cpu,\n          cluster_type\n        FROM\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f9880773cb7e1970cdb58acd3157c268e42d3857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
