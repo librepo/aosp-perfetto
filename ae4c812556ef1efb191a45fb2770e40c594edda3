@@ -152,6 +152,47 @@
       ],
       "revId": "ae4c812556ef1efb191a45fb2770e40c594edda3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d161b29d_e843f029",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/metrics_helper.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-23T20:27:16Z",
+      "side": 1,
+      "message": "Metric proto builders *cannot* live in stdlib. They *must* remain in the metrics folder.",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2eeccb0d_f142c0a8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/wattson/metrics_helper.sql",
+              "range": {
+                "startLine": 151,
+                "startChar": 0,
+                "endLine": 198,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ae4c812556ef1efb191a45fb2770e40c594edda3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
