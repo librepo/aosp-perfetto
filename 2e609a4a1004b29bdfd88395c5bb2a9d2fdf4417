@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca5e45b0_b4c3623d",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/interval_intersect.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-23T15:54:30Z",
+      "side": 1,
+      "message": "Nope, we support up to 5 tables.",
+      "parentUuid": "1804d631_f85493bb",
+      "range": {
+        "startLine": 231,
+        "startChar": 13,
+        "endLine": 231,
+        "endChar": 14
+      },
+      "revId": "2e609a4a1004b29bdfd88395c5bb2a9d2fdf4417",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a60aff0c_6b809cbf",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "2e609a4a1004b29bdfd88395c5bb2a9d2fdf4417",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22556cbf_dbe7dcf7",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/interval_intersect.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-23T15:54:30Z",
+      "side": 1,
+      "message": "No, we support up to 4 partitions.",
+      "parentUuid": "a60aff0c_6b809cbf",
+      "range": {
+        "startLine": 248,
+        "startChar": 32,
+        "endLine": 248,
+        "endChar": 34
+      },
       "revId": "2e609a4a1004b29bdfd88395c5bb2a9d2fdf4417",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -211,6 +259,30 @@
           ]
         }
       ],
+      "revId": "2e609a4a1004b29bdfd88395c5bb2a9d2fdf4417",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff663150_f4e07b72",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-23T15:54:30Z",
+      "side": 1,
+      "message": "Because I need columns to be dense and the partitions columns start from c7.",
+      "parentUuid": "2bbd20ae_500f4936",
+      "range": {
+        "startLine": 86,
+        "startChar": 45,
+        "endLine": 93,
+        "endChar": 0
+      },
       "revId": "2e609a4a1004b29bdfd88395c5bb2a9d2fdf4417",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
