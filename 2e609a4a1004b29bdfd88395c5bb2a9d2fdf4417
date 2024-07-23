@@ -1,0 +1,218 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1804d631_f85493bb",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/interval_intersect.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-23T15:45:51Z",
+      "side": 1,
+      "message": "\u003e\u003d ?",
+      "range": {
+        "startLine": 231,
+        "startChar": 13,
+        "endLine": 231,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1920c114_be42749d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/functions/interval_intersect.cc",
+              "range": {
+                "startLine": 231,
+                "startChar": 0,
+                "endLine": 232,
+                "endChar": 0
+              },
+              "replacement": "    if (tabc \u003e\u003d kIdCols) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2e609a4a1004b29bdfd88395c5bb2a9d2fdf4417",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a60aff0c_6b809cbf",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/interval_intersect.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-23T15:45:51Z",
+      "side": 1,
+      "message": "\u003e\u003d ?",
+      "range": {
+        "startLine": 248,
+        "startChar": 32,
+        "endLine": 248,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "038882bf_dfba87b2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/functions/interval_intersect.cc",
+              "range": {
+                "startLine": 248,
+                "startChar": 0,
+                "endLine": 249,
+                "endChar": 0
+              },
+              "replacement": "    if (partition_columns.size() \u003e\u003d 4) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2e609a4a1004b29bdfd88395c5bb2a9d2fdf4417",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8296a569_1bdfd903",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-23T15:45:51Z",
+      "side": 1,
+      "message": "Just __first_arg. print makes me wonder how you are logging from SQL 😊",
+      "range": {
+        "startLine": 27,
+        "startChar": 22,
+        "endLine": 27,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6d2bdfaf_58b96539",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO MACRO _ii_first_arg(x Expr, y Expr)\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "      _ii_first_arg,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2e609a4a1004b29bdfd88395c5bb2a9d2fdf4417",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bbd20ae_500f4936",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-23T15:45:51Z",
+      "side": 1,
+      "message": "Instead of hacking around with ids, why not zip_join here so you don\u0027t have dummy columns?",
+      "range": {
+        "startLine": 86,
+        "startChar": 45,
+        "endLine": 93,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "38d63f6b_f2dd2dfe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "      (c2, c3, c4, c5, c6),\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": "        (c2, c3, c4, c5, c6),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2e609a4a1004b29bdfd88395c5bb2a9d2fdf4417",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
