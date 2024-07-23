@@ -1,0 +1,3838 @@
+wattson_markers_threads {
+  metric_version: 1
+  task_info {
+    estimate_mws: 34.340271
+    estimate_mw: 3.970257
+    thread_name: "swapper"
+    thread_id: 0
+    package_id: 0
+  }
+  task_info {
+    estimate_mws: 19.853722
+    estimate_mw: 2.295392
+    thread_name: "RenderThread"
+    process_name: "com.google.android.wearable.sysui"
+    thread_id: 1986
+    package_id: 1926
+  }
+  task_info {
+    estimate_mws: 17.530441
+    estimate_mw: 2.026786
+    thread_name: "Jit thread pool"
+    process_name: "system_server"
+    thread_id: 1344
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 16.980276
+    estimate_mw: 1.963178
+    thread_name: "surfaceflinger"
+    process_name: "/system/bin/surfaceflinger"
+    thread_id: 755
+    package_id: 755
+  }
+  task_info {
+    estimate_mws: 14.908094
+    estimate_mw: 1.723602
+    thread_name: ".wearable.sysui"
+    process_name: "com.google.android.wearable.sysui"
+    thread_id: 1926
+    package_id: 1926
+  }
+  task_info {
+    estimate_mws: 13.373357
+    estimate_mw: 1.546163
+    thread_name: "binder:685_3"
+    process_name: "/vendor/bin/hw/vendor.qti.hardware.display.composer-service"
+    thread_id: 804
+    package_id: 685
+  }
+  task_info {
+    estimate_mws: 6.747261
+    estimate_mw: 0.780086
+    thread_name: "binder:1302_7"
+    process_name: "system_server"
+    thread_id: 1671
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 6.504194
+    estimate_mw: 0.751984
+    thread_name: "binder:1302_A"
+    process_name: "system_server"
+    thread_id: 2015
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 4.858775
+    estimate_mw: 0.561748
+    thread_name: "android.anim"
+    process_name: "system_server"
+    thread_id: 1419
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 4.769787
+    estimate_mw: 0.551460
+    thread_name: "RenderEngine"
+    process_name: "/system/bin/surfaceflinger"
+    thread_id: 788
+    package_id: 755
+  }
+  task_info {
+    estimate_mws: 4.672233
+    estimate_mw: 0.540181
+    thread_name: "kswapd0"
+    process_name: "kswapd0"
+    thread_id: 63
+    package_id: 63
+  }
+  task_info {
+    estimate_mws: 4.314495
+    estimate_mw: 0.498821
+    thread_name: "lowpool[2]"
+    process_name: "com.google.android.gms"
+    thread_id: 3525
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 4.117814
+    estimate_mw: 0.476082
+    thread_name: "logd.writer"
+    process_name: "/system/bin/logd"
+    thread_id: 221
+    package_id: 211
+  }
+  task_info {
+    estimate_mws: 4.108276
+    estimate_mw: 0.474979
+    thread_name: "binder:1302_17"
+    process_name: "system_server"
+    thread_id: 5202
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 3.723955
+    estimate_mw: 0.430546
+    thread_name: "binder:1302_6"
+    process_name: "system_server"
+    thread_id: 1662
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 3.666289
+    estimate_mw: 0.423879
+    thread_name: "e.watchface.rwf"
+    process_name: "com.google.android.wearable.watchface.rwf"
+    thread_id: 1999
+    package_id: 1999
+  }
+  task_info {
+    estimate_mws: 3.524869
+    estimate_mw: 0.407528
+    thread_name: "killall"
+    process_name: "/system/bin/sh"
+    thread_id: 5620
+    package_id: 5620
+  }
+  task_info {
+    estimate_mws: 3.495762
+    estimate_mw: 0.404163
+    thread_name: "CachedAppOptimi"
+    process_name: "system_server"
+    thread_id: 1773
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 3.459922
+    estimate_mw: 0.400020
+    thread_name: "logcat"
+    process_name: "logcat"
+    thread_id: 1230
+    package_id: 1230
+  }
+  task_info {
+    estimate_mws: 3.429554
+    estimate_mw: 0.396509
+    thread_name: "system_server"
+    process_name: "system_server"
+    thread_id: 1302
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 3.300661
+    estimate_mw: 0.381607
+    thread_name: "crtc_commit:80"
+    process_name: "crtc_commit:80"
+    thread_id: 244
+    package_id: 244
+  }
+  task_info {
+    estimate_mws: 3.194881
+    estimate_mw: 0.369377
+    thread_name: "InputDispatcher"
+    process_name: "system_server"
+    thread_id: 1783
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 3.011913
+    estimate_mw: 0.348223
+    thread_name: "binder:755_1"
+    process_name: "/system/bin/surfaceflinger"
+    thread_id: 782
+    package_id: 755
+  }
+  task_info {
+    estimate_mws: 3.006022
+    estimate_mw: 0.347542
+    thread_name: "android.display"
+    process_name: "system_server"
+    thread_id: 1418
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 2.856301
+    estimate_mw: 0.330232
+    thread_name: "binder:524_2"
+    process_name: "/vendor/bin/mcu_mgmtd"
+    thread_id: 524
+    package_id: 524
+  }
+  task_info {
+    estimate_mws: 2.712443
+    estimate_mw: 0.313600
+    thread_name: "traced_probes"
+    process_name: "/system/bin/traced_probes"
+    thread_id: 904
+    package_id: 904
+  }
+  task_info {
+    estimate_mws: 2.553167
+    estimate_mw: 0.295185
+    thread_name: "kworker/u8:0"
+    process_name: "kworker/u8:0"
+    thread_id: 8
+    package_id: 8
+  }
+  task_info {
+    estimate_mws: 2.487099
+    estimate_mw: 0.287546
+    thread_name: "surfaceflinger"
+    process_name: "/system/bin/surfaceflinger"
+    thread_id: 883
+    package_id: 755
+  }
+  task_info {
+    estimate_mws: 2.386123
+    estimate_mw: 0.275872
+    thread_name: "binder:1302_15"
+    process_name: "system_server"
+    thread_id: 3754
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 2.258779
+    estimate_mw: 0.261149
+    thread_name: "logd.reader.per"
+    process_name: "/system/bin/logd"
+    thread_id: 1274
+    package_id: 211
+  }
+  task_info {
+    estimate_mws: 2.171289
+    estimate_mw: 0.251034
+    thread_name: "RenderThread"
+    process_name: "com.google.android.wearable.watchface.rwf"
+    thread_id: 2301
+    package_id: 1999
+  }
+  task_info {
+    estimate_mws: 2.143151
+    estimate_mw: 0.247781
+    thread_name: "InputReader"
+    process_name: "system_server"
+    thread_id: 1784
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 2.091428
+    estimate_mw: 0.241801
+    thread_name: "rcu_preempt"
+    process_name: "rcu_preempt"
+    thread_id: 14
+    package_id: 14
+  }
+  task_info {
+    estimate_mws: 2.048920
+    estimate_mw: 0.236886
+    thread_name: "binder:1926_4"
+    process_name: "com.google.android.wearable.sysui"
+    thread_id: 2262
+    package_id: 1926
+  }
+  task_info {
+    estimate_mws: 1.914560
+    estimate_mw: 0.221352
+    thread_name: "arable.systemui"
+    process_name: "com.google.android.apps.wearable.systemui"
+    thread_id: 2171
+    package_id: 2171
+  }
+  task_info {
+    estimate_mws: 1.854433
+    estimate_mw: 0.214401
+    thread_name: "android.ui"
+    process_name: "system_server"
+    thread_id: 1416
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 1.777087
+    estimate_mw: 0.205458
+    thread_name: "kworker/u8:4"
+    process_name: "kworker/u8:4"
+    thread_id: 431
+    package_id: 431
+  }
+  task_info {
+    estimate_mws: 1.773777
+    estimate_mw: 0.205076
+    thread_name: "TimerDispatch"
+    process_name: "/system/bin/surfaceflinger"
+    thread_id: 865
+    package_id: 755
+  }
+  task_info {
+    estimate_mws: 1.760400
+    estimate_mw: 0.203529
+    thread_name: "ActivityManager"
+    process_name: "system_server"
+    thread_id: 1431
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 1.733169
+    estimate_mw: 0.200381
+    thread_name: "PowerManagerSer"
+    process_name: "system_server"
+    thread_id: 1506
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 1.639501
+    estimate_mw: 0.189551
+    thread_name: "WifiHandlerThre"
+    process_name: "system_server"
+    thread_id: 1818
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 1.631037
+    estimate_mw: 0.188573
+    thread_name: "binder:755_5"
+    process_name: "/system/bin/surfaceflinger"
+    thread_id: 1987
+    package_id: 755
+  }
+  task_info {
+    estimate_mws: 1.605931
+    estimate_mw: 0.185670
+    thread_name: "kgsl_dispatcher"
+    process_name: "kgsl_dispatcher"
+    thread_id: 111
+    package_id: 111
+  }
+  task_info {
+    estimate_mws: 1.564964
+    estimate_mw: 0.180934
+    thread_name: "binder:1302_8"
+    process_name: "system_server"
+    thread_id: 1679
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 1.476619
+    estimate_mw: 0.170720
+    thread_name: "lowpool[5]"
+    process_name: "com.google.android.gms.persistent"
+    thread_id: 3489
+    package_id: 1949
+  }
+  task_info {
+    estimate_mws: 1.470155
+    estimate_mw: 0.169972
+    thread_name: "-Executor] idle"
+    process_name: "com.google.android.gms"
+    thread_id: 5591
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 1.469958
+    estimate_mw: 0.169950
+    thread_name: "binder:1302_B"
+    process_name: "system_server"
+    thread_id: 2033
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 1.390635
+    estimate_mw: 0.160779
+    thread_name: "binder:755_4"
+    process_name: "/system/bin/surfaceflinger"
+    thread_id: 1125
+    package_id: 755
+  }
+  task_info {
+    estimate_mws: 1.327049
+    estimate_mw: 0.153427
+    thread_name: "batterystats-ha"
+    process_name: "system_server"
+    thread_id: 1484
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 1.312721
+    estimate_mw: 0.151771
+    thread_name: "statsd.writer"
+    process_name: "/apex/com.android.os.statsd/bin/statsd"
+    thread_id: 980
+    package_id: 545
+  }
+  task_info {
+    estimate_mws: 1.252738
+    estimate_mw: 0.144835
+    thread_name: "kworker/u8:2"
+    process_name: "kworker/u8:2"
+    thread_id: 62
+    package_id: 62
+  }
+  task_info {
+    estimate_mws: 1.251944
+    estimate_mw: 0.144744
+    thread_name: "app"
+    process_name: "/system/bin/surfaceflinger"
+    thread_id: 867
+    package_id: 755
+  }
+  task_info {
+    estimate_mws: 1.233674
+    estimate_mw: 0.142631
+    thread_name: "system_server"
+    process_name: "system_server"
+    thread_id: 1343
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 1.228813
+    estimate_mw: 0.142069
+    thread_name: "irq/33-4520300."
+    process_name: "irq/33-4520300.qcom,bwmon-ddr"
+    thread_id: 95
+    package_id: 95
+  }
+  task_info {
+    estimate_mws: 1.068197
+    estimate_mw: 0.123500
+    thread_name: "logd.klogd"
+    process_name: "/system/bin/logd"
+    thread_id: 234
+    package_id: 211
+  }
+  task_info {
+    estimate_mws: 1.007066
+    estimate_mw: 0.116432
+    thread_name: "android.fg"
+    process_name: "system_server"
+    thread_id: 1415
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.969983
+    estimate_mw: 0.112145
+    thread_name: "rcuog/0"
+    process_name: "rcuog/0"
+    thread_id: 15
+    package_id: 15
+  }
+  task_info {
+    estimate_mws: 0.952084
+    estimate_mw: 0.110075
+    thread_name: "binder:1926_3"
+    process_name: "com.google.android.wearable.sysui"
+    thread_id: 1940
+    package_id: 1926
+  }
+  task_info {
+    estimate_mws: 0.946746
+    estimate_mw: 0.109458
+    thread_name: "gle.android.gms"
+    process_name: "com.google.android.gms"
+    thread_id: 2856
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.930774
+    estimate_mw: 0.107612
+    thread_name: "crtc_event:80"
+    process_name: "crtc_event:80"
+    thread_id: 245
+    package_id: 245
+  }
+  task_info {
+    estimate_mws: 0.907425
+    estimate_mw: 0.104912
+    thread_name: "binder:755_3"
+    process_name: "/system/bin/surfaceflinger"
+    thread_id: 1124
+    package_id: 755
+  }
+  task_info {
+    estimate_mws: 0.897620
+    estimate_mw: 0.103779
+    thread_name: "init"
+    process_name: "/system/bin/init"
+    thread_id: 143
+    package_id: 1
+  }
+  task_info {
+    estimate_mws: 0.880853
+    estimate_mw: 0.101840
+    thread_name: "wmshell.main"
+    process_name: "com.google.android.apps.wearable.systemui"
+    thread_id: 2260
+    package_id: 2171
+  }
+  task_info {
+    estimate_mws: 0.870598
+    estimate_mw: 0.100654
+    thread_name: "Primes-1"
+    process_name: "com.google.android.wearable.sysui"
+    thread_id: 1944
+    package_id: 1926
+  }
+  task_info {
+    estimate_mws: 0.847641
+    estimate_mw: 0.098000
+    thread_name: "init"
+    process_name: "/system/bin/init"
+    thread_id: 1
+    package_id: 1
+  }
+  task_info {
+    estimate_mws: 0.846054
+    estimate_mw: 0.097817
+    thread_name: "binder:1302_D"
+    process_name: "system_server"
+    thread_id: 2043
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.844958
+    estimate_mw: 0.097690
+    thread_name: "surfaceflinger"
+    process_name: "/system/bin/surfaceflinger"
+    thread_id: 786
+    package_id: 755
+  }
+  task_info {
+    estimate_mws: 0.833920
+    estimate_mw: 0.096414
+    thread_name: "kworker/u8:5"
+    process_name: "kworker/u8:5"
+    thread_id: 5304
+    package_id: 5304
+  }
+  task_info {
+    estimate_mws: 0.780835
+    estimate_mw: 0.090276
+    thread_name: "kworker/2:4"
+    process_name: "kworker/2:4"
+    thread_id: 4995
+    package_id: 4995
+  }
+  task_info {
+    estimate_mws: 0.747755
+    estimate_mw: 0.086452
+    thread_name: "binder:2171_4"
+    process_name: "com.google.android.apps.wearable.systemui"
+    thread_id: 2374
+    package_id: 2171
+  }
+  task_info {
+    estimate_mws: 0.746488
+    estimate_mw: 0.086305
+    thread_name: "binder:1999_5"
+    process_name: "com.google.android.wearable.watchface.rwf"
+    thread_id: 3678
+    package_id: 1999
+  }
+  task_info {
+    estimate_mws: 0.744167
+    estimate_mw: 0.086037
+    thread_name: "servicemanager"
+    process_name: "/system/bin/servicemanager"
+    thread_id: 213
+    package_id: 213
+  }
+  task_info {
+    estimate_mws: 0.717520
+    estimate_mw: 0.082956
+    thread_name: "wmshell.anim"
+    process_name: "com.google.android.apps.wearable.systemui"
+    thread_id: 2269
+    package_id: 2171
+  }
+  task_info {
+    estimate_mws: 0.699681
+    estimate_mw: 0.080894
+    thread_name: "GoogleApiHandle"
+    process_name: "com.google.android.gms"
+    thread_id: 3208
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.675997
+    estimate_mw: 0.078156
+    thread_name: "binder:1302_4"
+    process_name: "system_server"
+    thread_id: 1592
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.647999
+    estimate_mw: 0.074919
+    thread_name: "batterystats-wo"
+    process_name: "system_server"
+    thread_id: 1487
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.640576
+    estimate_mw: 0.074060
+    thread_name: ".gms.persistent"
+    process_name: "com.google.android.gms.persistent"
+    thread_id: 1949
+    package_id: 1949
+  }
+  task_info {
+    estimate_mws: 0.631830
+    estimate_mw: 0.073049
+    thread_name: "binder:1926_6"
+    process_name: "com.google.android.wearable.sysui"
+    thread_id: 5211
+    package_id: 1926
+  }
+  task_info {
+    estimate_mws: 0.627672
+    estimate_mw: 0.072568
+    thread_name: "DisplayOffloadB"
+    process_name: "system_server"
+    thread_id: 1512
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.627487
+    estimate_mw: 0.072547
+    thread_name: "binder:682_2"
+    process_name: "/vendor/bin/hw/vendor.qti.hardware.display.allocator-service"
+    thread_id: 682
+    package_id: 682
+  }
+  task_info {
+    estimate_mws: 0.624294
+    estimate_mw: 0.072178
+    thread_name: "rcuog/2"
+    process_name: "rcuog/2"
+    thread_id: 37
+    package_id: 37
+  }
+  task_info {
+    estimate_mws: 0.623909
+    estimate_mw: 0.072133
+    thread_name: "kworker/0:6"
+    process_name: "kworker/0:6"
+    thread_id: 586
+    package_id: 586
+  }
+  task_info {
+    estimate_mws: 0.597177
+    estimate_mw: 0.069043
+    thread_name: "diag-router"
+    process_name: "/vendor/bin/diag-router"
+    thread_id: 634
+    package_id: 634
+  }
+  task_info {
+    estimate_mws: 0.582498
+    estimate_mw: 0.067346
+    thread_name: "HeapTaskDaemon"
+    process_name: "com.google.android.gms"
+    thread_id: 2882
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.579675
+    estimate_mw: 0.067019
+    thread_name: "FileWatcherThre"
+    process_name: "/vendor/bin/hw/android.hardware.thermal-service.pixel"
+    thread_id: 1411
+    package_id: 1404
+  }
+  task_info {
+    estimate_mws: 0.568415
+    estimate_mw: 0.065717
+    thread_name: "TaskSnapshotPer"
+    process_name: "system_server"
+    thread_id: 1913
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.565566
+    estimate_mw: 0.065388
+    thread_name: "lmkd"
+    process_name: "/system/bin/lmkd"
+    thread_id: 212
+    package_id: 212
+  }
+  task_info {
+    estimate_mws: 0.554734
+    estimate_mw: 0.064136
+    thread_name: "binder:1949_8"
+    process_name: "com.google.android.gms.persistent"
+    thread_id: 3269
+    package_id: 1949
+  }
+  task_info {
+    estimate_mws: 0.517529
+    estimate_mw: 0.059834
+    thread_name: "appSf"
+    process_name: "/system/bin/surfaceflinger"
+    thread_id: 868
+    package_id: 755
+  }
+  task_info {
+    estimate_mws: 0.514221
+    estimate_mw: 0.059452
+    thread_name: "kworker/1:1"
+    process_name: "kworker/1:1"
+    thread_id: 47
+    package_id: 47
+  }
+  task_info {
+    estimate_mws: 0.507581
+    estimate_mw: 0.058684
+    thread_name: "android.hardwar"
+    process_name: "/vendor/bin/hw/android.hardware.usb-service.qti"
+    thread_id: 1861
+    package_id: 665
+  }
+  task_info {
+    estimate_mws: 0.504068
+    estimate_mw: 0.058278
+    thread_name: "Primes-Jank"
+    process_name: "com.google.android.wearable.sysui"
+    thread_id: 2389
+    package_id: 1926
+  }
+  task_info {
+    estimate_mws: 0.493578
+    estimate_mw: 0.057065
+    thread_name: "binder:2171_3"
+    process_name: "com.google.android.apps.wearable.systemui"
+    thread_id: 2235
+    package_id: 2171
+  }
+  task_info {
+    estimate_mws: 0.490345
+    estimate_mw: 0.056691
+    thread_name: "traced"
+    process_name: "/system/bin/traced"
+    thread_id: 905
+    package_id: 905
+  }
+  task_info {
+    estimate_mws: 0.468415
+    estimate_mw: 0.054156
+    thread_name: "eduling.default"
+    process_name: "system_server"
+    thread_id: 1761
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.462913
+    estimate_mw: 0.053520
+    thread_name: "binder:545_2"
+    process_name: "/apex/com.android.os.statsd/bin/statsd"
+    thread_id: 553
+    package_id: 545
+  }
+  task_info {
+    estimate_mws: 0.462537
+    estimate_mw: 0.053476
+    thread_name: "User"
+    process_name: "com.google.android.wearable.sysui"
+    thread_id: 2234
+    package_id: 1926
+  }
+  task_info {
+    estimate_mws: 0.454063
+    estimate_mw: 0.052497
+    thread_name: "putmethod.latin"
+    process_name: "com.google.android.inputmethod.latin"
+    thread_id: 4997
+    package_id: 4997
+  }
+  task_info {
+    estimate_mws: 0.450612
+    estimate_mw: 0.052098
+    thread_name: "ueventd"
+    process_name: "/system/bin/ueventd"
+    thread_id: 145
+    package_id: 145
+  }
+  task_info {
+    estimate_mws: 0.448044
+    estimate_mw: 0.051801
+    thread_name: "wpa_supplicant"
+    process_name: "/vendor/bin/hw/wpa_supplicant"
+    thread_id: 5214
+    package_id: 5214
+  }
+  task_info {
+    estimate_mws: 0.431304
+    estimate_mw: 0.049865
+    thread_name: "rcuop/0"
+    process_name: "rcuop/0"
+    thread_id: 16
+    package_id: 16
+  }
+  task_info {
+    estimate_mws: 0.416635
+    estimate_mw: 0.048169
+    thread_name: "Jit thread pool"
+    process_name: "com.google.android.wearable.sysui"
+    thread_id: 1933
+    package_id: 1926
+  }
+  task_info {
+    estimate_mws: 0.404592
+    estimate_mw: 0.046777
+    thread_name: "pixelstats-vend"
+    process_name: "/vendor/bin/pixelstats-vendor"
+    thread_id: 267
+    package_id: 255
+  }
+  task_info {
+    estimate_mws: 0.396838
+    estimate_mw: 0.045880
+    thread_name: "irq/236-NVT-ts"
+    process_name: "irq/236-NVT-ts"
+    thread_id: 505
+    package_id: 505
+  }
+  task_info {
+    estimate_mws: 0.393249
+    estimate_mw: 0.045466
+    thread_name: "nanohub"
+    process_name: "nanohub"
+    thread_id: 297
+    package_id: 297
+  }
+  task_info {
+    estimate_mws: 0.376686
+    estimate_mw: 0.043551
+    thread_name: "android.bg"
+    process_name: "system_server"
+    thread_id: 1430
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.375869
+    estimate_mw: 0.043456
+    thread_name: "chre"
+    process_name: "/vendor/bin/chre"
+    thread_id: 1041
+    package_id: 1041
+  }
+  task_info {
+    estimate_mws: 0.373520
+    estimate_mw: 0.043185
+    thread_name: "lowpool[1]"
+    process_name: "com.google.android.gms.persistent"
+    thread_id: 2279
+    package_id: 1949
+  }
+  task_info {
+    estimate_mws: 0.366001
+    estimate_mw: 0.042315
+    thread_name: "TracingMuxer"
+    process_name: "/system/bin/surfaceflinger"
+    thread_id: 783
+    package_id: 755
+  }
+  task_info {
+    estimate_mws: 0.359494
+    estimate_mw: 0.041563
+    thread_name: "kgsl-events"
+    process_name: "kgsl-events"
+    thread_id: 109
+    package_id: 109
+  }
+  task_info {
+    estimate_mws: 0.359130
+    estimate_mw: 0.041521
+    thread_name: "IpClient.wlan0"
+    process_name: "com.android.networkstack.process"
+    thread_id: 5216
+    package_id: 2049
+  }
+  task_info {
+    estimate_mws: 0.346517
+    estimate_mw: 0.040063
+    thread_name: "binder:257_5"
+    process_name: "/system/bin/hw/android.system.suspend-service"
+    thread_id: 1491
+    package_id: 257
+  }
+  task_info {
+    estimate_mws: 0.341200
+    estimate_mw: 0.039448
+    thread_name: "binder:1901_3"
+    process_name: "/vendor/bin/hw/android.hardware.wifi-service-lazy"
+    thread_id: 1905
+    package_id: 1901
+  }
+  task_info {
+    estimate_mws: 0.335534
+    estimate_mw: 0.038793
+    thread_name: "binder:740_1"
+    process_name: "/system/bin/audioserver"
+    thread_id: 821
+    package_id: 740
+  }
+  task_info {
+    estimate_mws: 0.331405
+    estimate_mw: 0.038316
+    thread_name: "BG"
+    process_name: "com.google.wear.services"
+    thread_id: 2023
+    package_id: 1948
+  }
+  task_info {
+    estimate_mws: 0.326344
+    estimate_mw: 0.037730
+    thread_name: "kworker/0:5H"
+    process_name: "kworker/0:5H"
+    thread_id: 1337
+    package_id: 1337
+  }
+  task_info {
+    estimate_mws: 0.322384
+    estimate_mw: 0.037272
+    thread_name: "binder:755_2"
+    process_name: "/system/bin/surfaceflinger"
+    thread_id: 784
+    package_id: 755
+  }
+  task_info {
+    estimate_mws: 0.319511
+    estimate_mw: 0.036940
+    thread_name: "audioserver"
+    process_name: "/system/bin/audioserver"
+    thread_id: 740
+    package_id: 740
+  }
+  task_info {
+    estimate_mws: 0.310996
+    estimate_mw: 0.035956
+    thread_name: "binder:1949_2"
+    process_name: "com.google.android.gms.persistent"
+    thread_id: 1978
+    package_id: 1949
+  }
+  task_info {
+    estimate_mws: 0.302115
+    estimate_mw: 0.034929
+    thread_name: "-Executor] idle"
+    process_name: "com.google.android.gms.persistent"
+    thread_id: 5602
+    package_id: 1949
+  }
+  task_info {
+    estimate_mws: 0.301578
+    estimate_mw: 0.034867
+    thread_name: "pool-11-thread-"
+    process_name: "com.google.android.wearable.healthservices"
+    thread_id: 3329
+    package_id: 3028
+  }
+  task_info {
+    estimate_mws: 0.299169
+    estimate_mw: 0.034589
+    thread_name: "android.io"
+    process_name: "system_server"
+    thread_id: 1417
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.296825
+    estimate_mw: 0.034318
+    thread_name: "binder:1901_3"
+    process_name: "/vendor/bin/hw/android.hardware.wifi-service-lazy"
+    thread_id: 5205
+    package_id: 1901
+  }
+  task_info {
+    estimate_mws: 0.294242
+    estimate_mw: 0.034019
+    thread_name: "rcuop/1"
+    process_name: "rcuop/1"
+    thread_id: 30
+    package_id: 30
+  }
+  task_info {
+    estimate_mws: 0.286642
+    estimate_mw: 0.033140
+    thread_name: "binder:1948_6"
+    process_name: "com.google.wear.services"
+    thread_id: 5315
+    package_id: 1948
+  }
+  task_info {
+    estimate_mws: 0.285983
+    estimate_mw: 0.033064
+    thread_name: "AssistantHandle"
+    process_name: "com.google.android.wearable.assistant"
+    thread_id: 4081
+    package_id: 4038
+  }
+  task_info {
+    estimate_mws: 0.283378
+    estimate_mw: 0.032763
+    thread_name: "binder:1999_1"
+    process_name: "com.google.android.wearable.watchface.rwf"
+    thread_id: 2016
+    package_id: 1999
+  }
+  task_info {
+    estimate_mws: 0.279959
+    estimate_mw: 0.032367
+    thread_name: "binder:2182_7"
+    process_name: "com.android.phone"
+    thread_id: 2694
+    package_id: 2182
+  }
+  task_info {
+    estimate_mws: 0.279816
+    estimate_mw: 0.032351
+    thread_name: "kworker/3:2H"
+    process_name: "kworker/3:2H"
+    thread_id: 226
+    package_id: 226
+  }
+  task_info {
+    estimate_mws: 0.277230
+    estimate_mw: 0.032052
+    thread_name: "BG"
+    process_name: "com.google.android.wearable.sysui"
+    thread_id: 3005
+    package_id: 1926
+  }
+  task_info {
+    estimate_mws: 0.274735
+    estimate_mw: 0.031764
+    thread_name: "lowpool[3]"
+    process_name: "com.google.android.gms"
+    thread_id: 3527
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.267749
+    estimate_mw: 0.030956
+    thread_name: "hvdcp_opti"
+    process_name: "/vendor/bin/hvdcp_opti"
+    thread_id: 1276
+    package_id: 1270
+  }
+  task_info {
+    estimate_mws: 0.262081
+    estimate_mw: 0.030300
+    thread_name: "binder:1926_3"
+    process_name: "com.google.android.wearable.sysui"
+    thread_id: 2022
+    package_id: 1926
+  }
+  task_info {
+    estimate_mws: 0.259248
+    estimate_mw: 0.029973
+    thread_name: "kworker/3:5"
+    process_name: "kworker/3:5"
+    thread_id: 104
+    package_id: 104
+  }
+  task_info {
+    estimate_mws: 0.256714
+    estimate_mw: 0.029680
+    thread_name: "binder:257_2"
+    process_name: "/system/bin/hw/android.system.suspend-service"
+    thread_id: 264
+    package_id: 257
+  }
+  task_info {
+    estimate_mws: 0.247046
+    estimate_mw: 0.028562
+    thread_name: "SDM_EventThread"
+    process_name: "/vendor/bin/hw/vendor.qti.hardware.display.composer-service"
+    thread_id: 727
+    package_id: 685
+  }
+  task_info {
+    estimate_mws: 0.244112
+    estimate_mw: 0.028223
+    thread_name: "POSIX timer 2"
+    process_name: "/vendor/bin/hw/android.hardware.sensors-service.multihal"
+    thread_id: 1600
+    package_id: 664
+  }
+  task_info {
+    estimate_mws: 0.242754
+    estimate_mw: 0.028066
+    thread_name: "binder:2856_4"
+    process_name: "com.google.android.gms"
+    thread_id: 3679
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.241348
+    estimate_mw: 0.027904
+    thread_name: "pool-2-thread-1"
+    process_name: "com.android.networkstack.process"
+    thread_id: 2416
+    package_id: 2049
+  }
+  task_info {
+    estimate_mws: 0.231145
+    estimate_mw: 0.026724
+    thread_name: "rcuop/3"
+    process_name: "rcuop/3"
+    thread_id: 45
+    package_id: 45
+  }
+  task_info {
+    estimate_mws: 0.230341
+    estimate_mw: 0.026631
+    thread_name: "f2fs_ckpt-254:4"
+    process_name: "f2fs_ckpt-254:43"
+    thread_id: 347
+    package_id: 347
+  }
+  task_info {
+    estimate_mws: 0.229722
+    estimate_mw: 0.026559
+    thread_name: "OomAdjuster"
+    process_name: "system_server"
+    thread_id: 1482
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.226417
+    estimate_mw: 0.026177
+    thread_name: "binder:740_6"
+    process_name: "/system/bin/audioserver"
+    thread_id: 2639
+    package_id: 740
+  }
+  task_info {
+    estimate_mws: 0.226007
+    estimate_mw: 0.026130
+    thread_name: "rcuop/2"
+    process_name: "rcuop/2"
+    thread_id: 38
+    package_id: 38
+  }
+  task_info {
+    estimate_mws: 0.225133
+    estimate_mw: 0.026029
+    thread_name: "kworker/0:7"
+    process_name: "kworker/0:7"
+    thread_id: 598
+    package_id: 598
+  }
+  task_info {
+    estimate_mws: 0.212788
+    estimate_mw: 0.024602
+    thread_name: "queued-work-loo"
+    process_name: "system_server"
+    thread_id: 1886
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.202562
+    estimate_mw: 0.023419
+    thread_name: "pool-13-thread-"
+    process_name: "com.google.android.wearable.healthservices"
+    thread_id: 3327
+    package_id: 3028
+  }
+  task_info {
+    estimate_mws: 0.201687
+    estimate_mw: 0.023318
+    thread_name: "WearSdkThread"
+    process_name: "com.google.android.wearable.sysui"
+    thread_id: 2207
+    package_id: 1926
+  }
+  task_info {
+    estimate_mws: 0.201119
+    estimate_mw: 0.023252
+    thread_name: "qrtr_ns"
+    process_name: "qrtr_ns"
+    thread_id: 88
+    package_id: 88
+  }
+  task_info {
+    estimate_mws: 0.200639
+    estimate_mw: 0.023197
+    thread_name: "binder:740_7"
+    process_name: "/system/bin/audioserver"
+    thread_id: 5206
+    package_id: 740
+  }
+  task_info {
+    estimate_mws: 0.196587
+    estimate_mw: 0.022728
+    thread_name: "binder:4997_4"
+    process_name: "com.google.android.inputmethod.latin"
+    thread_id: 5122
+    package_id: 4997
+  }
+  task_info {
+    estimate_mws: 0.194754
+    estimate_mw: 0.022517
+    thread_name: "m.android.phone"
+    process_name: "com.android.phone"
+    thread_id: 2182
+    package_id: 2182
+  }
+  task_info {
+    estimate_mws: 0.192336
+    estimate_mw: 0.022237
+    thread_name: "HwcAsyncWorker"
+    process_name: "/system/bin/surfaceflinger"
+    thread_id: 835
+    package_id: 755
+  }
+  task_info {
+    estimate_mws: 0.190522
+    estimate_mw: 0.022027
+    thread_name: "binder:636_2"
+    process_name: "/vendor/bin/hw/android.hardware.audio.service"
+    thread_id: 636
+    package_id: 636
+  }
+  task_info {
+    estimate_mws: 0.188908
+    estimate_mw: 0.021841
+    thread_name: "SettingsProvide"
+    process_name: "system_server"
+    thread_id: 1771
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.181172
+    estimate_mw: 0.020946
+    thread_name: "binder:1302_2"
+    process_name: "system_server"
+    thread_id: 1350
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.177579
+    estimate_mw: 0.020531
+    thread_name: "RegSampIdle"
+    process_name: "/system/bin/surfaceflinger"
+    thread_id: 872
+    package_id: 755
+  }
+  task_info {
+    estimate_mws: 0.168738
+    estimate_mw: 0.019509
+    thread_name: "ice] processing"
+    process_name: "com.google.android.gms"
+    thread_id: 3238
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.162808
+    estimate_mw: 0.018823
+    thread_name: "binder:682_3"
+    process_name: "/vendor/bin/hw/vendor.qti.hardware.display.allocator-service"
+    thread_id: 2308
+    package_id: 682
+  }
+  task_info {
+    estimate_mws: 0.158857
+    estimate_mw: 0.018366
+    thread_name: "binder:678_3"
+    process_name: "/apex/com.google.wearable.wac.whshal/bin/hw/vendor.google.wearable.wac.whshal@2.0-service"
+    thread_id: 1884
+    package_id: 678
+  }
+  task_info {
+    estimate_mws: 0.158685
+    estimate_mw: 0.018346
+    thread_name: "binder:650_4"
+    process_name: "/vendor/bin/hw/android.hardware.gnss-aidl-service-qti"
+    thread_id: 5498
+    package_id: 650
+  }
+  task_info {
+    estimate_mws: 0.157956
+    estimate_mw: 0.018262
+    thread_name: "vndservicemanag"
+    process_name: "/vendor/bin/vndservicemanager"
+    thread_id: 215
+    package_id: 215
+  }
+  task_info {
+    estimate_mws: 0.153600
+    estimate_mw: 0.017759
+    thread_name: "GoogleLocationS"
+    process_name: "com.google.android.gms.persistent"
+    thread_id: 3355
+    package_id: 1949
+  }
+  task_info {
+    estimate_mws: 0.153038
+    estimate_mw: 0.017694
+    thread_name: "TransportThread"
+    process_name: "/vendor/bin/chre"
+    thread_id: 1078
+    package_id: 1041
+  }
+  task_info {
+    estimate_mws: 0.152058
+    estimate_mw: 0.017580
+    thread_name: "kworker/2:1H"
+    process_name: "kworker/2:1H"
+    thread_id: 123
+    package_id: 123
+  }
+  task_info {
+    estimate_mws: 0.148559
+    estimate_mw: 0.017176
+    thread_name: "BG"
+    process_name: "com.google.android.wearable.sysui"
+    thread_id: 2120
+    package_id: 1926
+  }
+  task_info {
+    estimate_mws: 0.148352
+    estimate_mw: 0.017152
+    thread_name: "vendor.google.w"
+    process_name: "/apex/com.google.wearable.wac.whshal/bin/hw/vendor.google.wearable.wac.whshal@2.0-service"
+    thread_id: 1881
+    package_id: 678
+  }
+  task_info {
+    estimate_mws: 0.140864
+    estimate_mw: 0.016286
+    thread_name: "NetworkStats"
+    process_name: "system_server"
+    thread_id: 1814
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.138579
+    estimate_mw: 0.016022
+    thread_name: "binder:969_2"
+    process_name: "/system/vendor/bin/cnd"
+    thread_id: 1011
+    package_id: 969
+  }
+  task_info {
+    estimate_mws: 0.134607
+    estimate_mw: 0.015563
+    thread_name: "dmabuf-deferred"
+    process_name: "dmabuf-deferred-free-worker"
+    thread_id: 69
+    package_id: 69
+  }
+  task_info {
+    estimate_mws: 0.129449
+    estimate_mw: 0.014966
+    thread_name: "highpool[5]"
+    process_name: "com.google.android.gms.persistent"
+    thread_id: 3354
+    package_id: 1949
+  }
+  task_info {
+    estimate_mws: 0.126973
+    estimate_mw: 0.014680
+    thread_name: "ice] processing"
+    process_name: "com.google.android.gms.persistent"
+    thread_id: 2363
+    package_id: 1949
+  }
+  task_info {
+    estimate_mws: 0.126830
+    estimate_mw: 0.014663
+    thread_name: "ediator.Toggler"
+    process_name: "system_server"
+    thread_id: 1910
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.125742
+    estimate_mw: 0.014538
+    thread_name: "surfaceflinger"
+    process_name: "/system/bin/surfaceflinger"
+    thread_id: 875
+    package_id: 755
+  }
+  task_info {
+    estimate_mws: 0.123833
+    estimate_mw: 0.014317
+    thread_name: "wificond"
+    process_name: "/system/bin/wificond"
+    thread_id: 964
+    package_id: 964
+  }
+  task_info {
+    estimate_mws: 0.123248
+    estimate_mw: 0.014249
+    thread_name: "MobileDataStats"
+    process_name: "system_server"
+    thread_id: 1912
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.119885
+    estimate_mw: 0.013860
+    thread_name: "GlobalScheduler"
+    process_name: "com.google.android.gms"
+    thread_id: 3156
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.119479
+    estimate_mw: 0.013814
+    thread_name: "RenderThread"
+    thread_id: 5599
+  }
+  task_info {
+    estimate_mws: 0.119243
+    estimate_mw: 0.013786
+    thread_name: "TouchTimer"
+    process_name: "/system/bin/surfaceflinger"
+    thread_id: 866
+    package_id: 755
+  }
+  task_info {
+    estimate_mws: 0.114249
+    estimate_mw: 0.013209
+    thread_name: "binder:4038_1"
+    process_name: "com.google.android.wearable.assistant"
+    thread_id: 4050
+    package_id: 4038
+  }
+  task_info {
+    estimate_mws: 0.112705
+    estimate_mw: 0.013030
+    thread_name: "displayoffload@"
+    process_name: "/vendor/bin/hw/vendor.google_clockwork.displayoffload@2.0-service.1p"
+    thread_id: 937
+    package_id: 937
+  }
+  task_info {
+    estimate_mws: 0.111279
+    estimate_mw: 0.012866
+    thread_name: "adbd"
+    process_name: "/apex/com.android.adbd/bin/adbd"
+    thread_id: 5544
+    package_id: 5544
+  }
+  task_info {
+    estimate_mws: 0.108114
+    estimate_mw: 0.012500
+    thread_name: "kworker/1:2H"
+    process_name: "kworker/1:2H"
+    thread_id: 300
+    package_id: 300
+  }
+  task_info {
+    estimate_mws: 0.107442
+    estimate_mw: 0.012422
+    thread_name: "RenderThread"
+    thread_id: 5584
+  }
+  task_info {
+    estimate_mws: 0.105863
+    estimate_mw: 0.012239
+    thread_name: "Primes-2"
+    process_name: "com.google.android.wearable.sysui"
+    thread_id: 1946
+    package_id: 1926
+  }
+  task_info {
+    estimate_mws: 0.104306
+    estimate_mw: 0.012059
+    thread_name: "iptables-restor"
+    process_name: "/system/bin/iptables-restore"
+    thread_id: 558
+    package_id: 558
+  }
+  task_info {
+    estimate_mws: 0.104093
+    estimate_mw: 0.012035
+    thread_name: "RenderThread"
+    process_name: "system_server"
+    thread_id: 5223
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.102912
+    estimate_mw: 0.011898
+    thread_name: "irq/168-nanohub"
+    process_name: "irq/168-nanohub-irq1"
+    thread_id: 296
+    package_id: 296
+  }
+  task_info {
+    estimate_mws: 0.102167
+    estimate_mw: 0.011812
+    thread_name: "RenderThread"
+    thread_id: 5604
+  }
+  task_info {
+    estimate_mws: 0.101945
+    estimate_mw: 0.011786
+    thread_name: "ksoftirqd/2"
+    process_name: "ksoftirqd/2"
+    thread_id: 34
+    package_id: 34
+  }
+  task_info {
+    estimate_mws: 0.101282
+    estimate_mw: 0.011710
+    thread_name: "PhotonicModulat"
+    process_name: "system_server"
+    thread_id: 1899
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.100285
+    estimate_mw: 0.011595
+    thread_name: "ip6tables-resto"
+    process_name: "/system/bin/ip6tables-restore"
+    thread_id: 559
+    package_id: 559
+  }
+  task_info {
+    estimate_mws: 0.099432
+    estimate_mw: 0.011496
+    thread_name: "init"
+    process_name: "/system/bin/init"
+    thread_id: 144
+    package_id: 144
+  }
+  task_info {
+    estimate_mws: 0.096314
+    estimate_mw: 0.011135
+    thread_name: "FrameworkReceiv"
+    process_name: ".qtidataservices"
+    thread_id: 2793
+    package_id: 2118
+  }
+  task_info {
+    estimate_mws: 0.095442
+    estimate_mw: 0.011035
+    thread_name: "Jit thread pool"
+    process_name: "com.google.android.gms.persistent"
+    thread_id: 1969
+    package_id: 1949
+  }
+  task_info {
+    estimate_mws: 0.094448
+    estimate_mw: 0.010920
+    thread_name: "pool-14-thread-"
+    process_name: "com.google.android.wearable.healthservices"
+    thread_id: 3314
+    package_id: 3028
+  }
+  task_info {
+    estimate_mws: 0.093937
+    estimate_mw: 0.010861
+    thread_name: "binder:1926_2"
+    process_name: "com.google.android.wearable.sysui"
+    thread_id: 1939
+    package_id: 1926
+  }
+  task_info {
+    estimate_mws: 0.093621
+    estimate_mw: 0.010824
+    thread_name: "ChreMsgHandler"
+    process_name: "/vendor/bin/chre"
+    thread_id: 1080
+    package_id: 1041
+  }
+  task_info {
+    estimate_mws: 0.091738
+    estimate_mw: 0.010606
+    thread_name: "DispatcherModul"
+    process_name: "/vendor/bin/hw/qcrilNrd"
+    thread_id: 1673
+    package_id: 1062
+  }
+  task_info {
+    estimate_mws: 0.091698
+    estimate_mw: 0.010602
+    thread_name: "irq/234-pixart_"
+    process_name: "irq/234-pixart_pat9126_irq"
+    thread_id: 500
+    package_id: 500
+  }
+  task_info {
+    estimate_mws: 0.090883
+    estimate_mw: 0.010507
+    thread_name: "scheduler_threa"
+    process_name: "scheduler_thread"
+    thread_id: 5198
+    package_id: 5198
+  }
+  task_info {
+    estimate_mws: 0.089001
+    estimate_mw: 0.010290
+    thread_name: "binder:2085_4"
+    process_name: "com.google.android.bluetooth"
+    thread_id: 2713
+    package_id: 2085
+  }
+  task_info {
+    estimate_mws: 0.086934
+    estimate_mw: 0.010051
+    thread_name: "binder:3028_5"
+    process_name: "com.google.android.wearable.healthservices"
+    thread_id: 5434
+    package_id: 3028
+  }
+  task_info {
+    estimate_mws: 0.085941
+    estimate_mw: 0.009936
+    thread_name: "binder:2670_6"
+    process_name: "com.android.nfc"
+    thread_id: 3159
+    package_id: 2670
+  }
+  task_info {
+    estimate_mws: 0.083859
+    estimate_mw: 0.009695
+    thread_name: "psimon"
+    process_name: "psimon"
+    thread_id: 1480
+    package_id: 1480
+  }
+  task_info {
+    estimate_mws: 0.083773
+    estimate_mw: 0.009685
+    thread_name: "binder:233_2"
+    process_name: "/system/bin/vold"
+    thread_id: 252
+    package_id: 233
+  }
+  task_info {
+    estimate_mws: 0.080959
+    estimate_mw: 0.009360
+    thread_name: "binder:2049_2"
+    process_name: "com.android.networkstack.process"
+    thread_id: 2068
+    package_id: 2049
+  }
+  task_info {
+    estimate_mws: 0.080298
+    estimate_mw: 0.009284
+    thread_name: "netd"
+    process_name: "/system/bin/netd"
+    thread_id: 568
+    package_id: 546
+  }
+  task_info {
+    estimate_mws: 0.080265
+    estimate_mw: 0.009280
+    thread_name: "UEventObserver"
+    process_name: "system_server"
+    thread_id: 1857
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.079337
+    estimate_mw: 0.009173
+    thread_name: "RenderThread"
+    thread_id: 5619
+  }
+  task_info {
+    estimate_mws: 0.078696
+    estimate_mw: 0.009098
+    thread_name: "pool-8-thread-1"
+    process_name: "com.google.android.gms"
+    thread_id: 3102
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.077362
+    estimate_mw: 0.008944
+    thread_name: "mcu_mgmtd"
+    process_name: "/vendor/bin/mcu_mgmtd"
+    thread_id: 594
+    package_id: 524
+  }
+  task_info {
+    estimate_mws: 0.074501
+    estimate_mw: 0.008613
+    thread_name: "spi0"
+    process_name: "spi0"
+    thread_id: 295
+    package_id: 295
+  }
+  task_info {
+    estimate_mws: 0.073914
+    estimate_mw: 0.008546
+    thread_name: "com.android.nfc"
+    process_name: "com.android.nfc"
+    thread_id: 2670
+    package_id: 2670
+  }
+  task_info {
+    estimate_mws: 0.072671
+    estimate_mw: 0.008402
+    thread_name: "rcu_exp_gp_kthr"
+    process_name: "rcu_exp_gp_kthread_worker"
+    thread_id: 19
+    package_id: 19
+  }
+  task_info {
+    estimate_mws: 0.070587
+    estimate_mw: 0.008161
+    thread_name: "adbd"
+    process_name: "/apex/com.android.adbd/bin/adbd"
+    thread_id: 5546
+    package_id: 5544
+  }
+  task_info {
+    estimate_mws: 0.070105
+    estimate_mw: 0.008105
+    thread_name: "servicemanager"
+    thread_id: 5598
+  }
+  task_info {
+    estimate_mws: 0.069214
+    estimate_mw: 0.008002
+    thread_name: "android.imms"
+    process_name: "system_server"
+    thread_id: 1791
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.068600
+    estimate_mw: 0.007931
+    thread_name: "lowpool[2]"
+    process_name: "com.google.android.gms.persistent"
+    thread_id: 2321
+    package_id: 1949
+  }
+  task_info {
+    estimate_mws: 0.068467
+    estimate_mw: 0.007916
+    thread_name: "FileObserver"
+    process_name: "com.google.android.gms"
+    thread_id: 3035
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.068316
+    estimate_mw: 0.007898
+    thread_name: "binder:546_3"
+    process_name: "/system/bin/netd"
+    thread_id: 546
+    package_id: 546
+  }
+  task_info {
+    estimate_mws: 0.066410
+    estimate_mw: 0.007678
+    thread_name: "pool-51-thread-"
+    process_name: "com.google.android.gms"
+    thread_id: 4215
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.064761
+    estimate_mw: 0.007487
+    thread_name: "AudioService"
+    process_name: "system_server"
+    thread_id: 1844
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.064339
+    estimate_mw: 0.007439
+    thread_name: "adbd"
+    process_name: "/apex/com.android.adbd/bin/adbd"
+    thread_id: 5545
+    package_id: 5544
+  }
+  task_info {
+    estimate_mws: 0.063188
+    estimate_mw: 0.007305
+    thread_name: "droid.bluetooth"
+    process_name: "com.google.android.bluetooth"
+    thread_id: 2085
+    package_id: 2085
+  }
+  task_info {
+    estimate_mws: 0.061069
+    estimate_mw: 0.007061
+    thread_name: "msm_irqbalance"
+    process_name: "/vendor/bin/msm_irqbalance"
+    thread_id: 2466
+    package_id: 2466
+  }
+  task_info {
+    estimate_mws: 0.060920
+    estimate_mw: 0.007043
+    thread_name: "BackgroundInsta"
+    process_name: "system_server"
+    thread_id: 1875
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.059901
+    estimate_mw: 0.006925
+    thread_name: "ConnectivitySer"
+    process_name: "system_server"
+    thread_id: 1827
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.059295
+    estimate_mw: 0.006855
+    thread_name: "pool-1-thread-1"
+    process_name: "system_server"
+    thread_id: 1873
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.059196
+    estimate_mw: 0.006844
+    thread_name: "binder:3028_1"
+    process_name: "com.google.android.wearable.healthservices"
+    thread_id: 3049
+    package_id: 3028
+  }
+  task_info {
+    estimate_mws: 0.058807
+    estimate_mw: 0.006799
+    thread_name: "roid.apps.scone"
+    process_name: "com.google.android.apps.scone"
+    thread_id: 5245
+    package_id: 5245
+  }
+  task_info {
+    estimate_mws: 0.058053
+    estimate_mw: 0.006712
+    thread_name: "UsbFfs-worker"
+    process_name: "/apex/com.android.adbd/bin/adbd"
+    thread_id: 5560
+    package_id: 5544
+  }
+  task_info {
+    estimate_mws: 0.057400
+    estimate_mw: 0.006636
+    thread_name: "android.hardwar"
+    process_name: "/vendor/bin/hw/android.hardware.health-service.eos"
+    thread_id: 1271
+    package_id: 1271
+  }
+  task_info {
+    estimate_mws: 0.056947
+    estimate_mw: 0.006584
+    thread_name: "bgres-controlle"
+    process_name: "system_server"
+    thread_id: 1495
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.056879
+    estimate_mw: 0.006576
+    thread_name: "netd"
+    process_name: "/system/bin/netd"
+    thread_id: 569
+    package_id: 546
+  }
+  task_info {
+    estimate_mws: 0.055642
+    estimate_mw: 0.006433
+    thread_name: "system_server"
+    thread_id: 5590
+  }
+  task_info {
+    estimate_mws: 0.054764
+    estimate_mw: 0.006332
+    thread_name: "binder:2049_4"
+    process_name: "com.android.networkstack.process"
+    thread_id: 2083
+    package_id: 2049
+  }
+  task_info {
+    estimate_mws: 0.053127
+    estimate_mw: 0.006142
+    thread_name: "binder:1949_4"
+    process_name: "com.google.android.gms.persistent"
+    thread_id: 2302
+    package_id: 1949
+  }
+  task_info {
+    estimate_mws: 0.052984
+    estimate_mw: 0.006126
+    thread_name: "oid.grilservice"
+    process_name: "com.google.android.grilservice"
+    thread_id: 2129
+    package_id: 2129
+  }
+  task_info {
+    estimate_mws: 0.052980
+    estimate_mw: 0.006125
+    thread_name: "binder:2856_9"
+    process_name: "com.google.android.gms"
+    thread_id: 5585
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.052715
+    estimate_mw: 0.006095
+    thread_name: "StateService"
+    process_name: "com.google.android.apps.scone"
+    thread_id: 5269
+    package_id: 5245
+  }
+  task_info {
+    estimate_mws: 0.052232
+    estimate_mw: 0.006039
+    thread_name: "vndservicemanag"
+    thread_id: 5597
+  }
+  task_info {
+    estimate_mws: 0.052027
+    estimate_mw: 0.006015
+    thread_name: "binder:1949_9"
+    process_name: "com.google.android.gms.persistent"
+    thread_id: 3359
+    package_id: 1949
+  }
+  task_info {
+    estimate_mws: 0.051717
+    estimate_mw: 0.005979
+    thread_name: "Ipc-5004:1"
+    process_name: "/vendor/bin/hw/android.hardware.gnss-aidl-service-qti"
+    thread_id: 5483
+    package_id: 650
+  }
+  task_info {
+    estimate_mws: 0.049546
+    estimate_mw: 0.005728
+    thread_name: "PackageManager"
+    process_name: "system_server"
+    thread_id: 1530
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.048227
+    estimate_mw: 0.005576
+    thread_name: "android.hardwar"
+    process_name: "/vendor/bin/hw/android.hardware.power-service"
+    thread_id: 660
+    package_id: 660
+  }
+  task_info {
+    estimate_mws: 0.047454
+    estimate_mw: 0.005486
+    thread_name: "BluetoothScanMa"
+    process_name: "com.google.android.bluetooth"
+    thread_id: 2609
+    package_id: 2085
+  }
+  task_info {
+    estimate_mws: 0.046472
+    estimate_mw: 0.005373
+    thread_name: "subsystem_ramdu"
+    process_name: "/system/vendor/bin/subsystem_ramdump"
+    thread_id: 816
+    package_id: 799
+  }
+  task_info {
+    estimate_mws: 0.046295
+    estimate_mw: 0.005352
+    thread_name: "Ipc-5004:2"
+    process_name: "/vendor/bin/hw/android.hardware.gnss-aidl-service-qti"
+    thread_id: 5484
+    package_id: 650
+  }
+  task_info {
+    estimate_mws: 0.045805
+    estimate_mw: 0.005296
+    thread_name: "binder:975_2"
+    process_name: "/vendor/bin/imsdaemon"
+    thread_id: 1047
+    package_id: 975
+  }
+  task_info {
+    estimate_mws: 0.045282
+    estimate_mw: 0.005235
+    thread_name: ".healthservices"
+    process_name: "com.google.android.wearable.healthservices"
+    thread_id: 3028
+    package_id: 3028
+  }
+  task_info {
+    estimate_mws: 0.045087
+    estimate_mw: 0.005213
+    thread_name: "queued-work-loo"
+    process_name: "com.google.android.gms"
+    thread_id: 3236
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.043921
+    estimate_mw: 0.005078
+    thread_name: "powerstateservi"
+    process_name: "/vendor/bin/hw/vendor.qti.hardware.powerstateservice@1.0-service"
+    thread_id: 276
+    package_id: 269
+  }
+  task_info {
+    estimate_mws: 0.043653
+    estimate_mw: 0.005047
+    thread_name: "wlan_logging_th"
+    process_name: "wlan_logging_thread"
+    thread_id: 368
+    package_id: 368
+  }
+  task_info {
+    estimate_mws: 0.043574
+    estimate_mw: 0.005038
+    thread_name: "FlpThread"
+    process_name: "com.google.android.gms.persistent"
+    thread_id: 3279
+    package_id: 1949
+  }
+  task_info {
+    estimate_mws: 0.043436
+    estimate_mw: 0.005022
+    thread_name: "Light-P0-2"
+    process_name: "com.google.android.inputmethod.latin"
+    thread_id: 5071
+    package_id: 4997
+  }
+  task_info {
+    estimate_mws: 0.042985
+    estimate_mw: 0.004970
+    thread_name: "binder:5245_4"
+    process_name: "com.google.android.apps.scone"
+    thread_id: 5270
+    package_id: 5245
+  }
+  task_info {
+    estimate_mws: 0.042946
+    estimate_mw: 0.004965
+    thread_name: "HWC_UeventThrea"
+    process_name: "/vendor/bin/hw/vendor.qti.hardware.display.composer-service"
+    thread_id: 717
+    package_id: 685
+  }
+  task_info {
+    estimate_mws: 0.042762
+    estimate_mw: 0.004944
+    thread_name: "pool-12-thread-"
+    process_name: "com.google.android.wearable.sysui"
+    thread_id: 2371
+    package_id: 1926
+  }
+  task_info {
+    estimate_mws: 0.042752
+    estimate_mw: 0.004943
+    thread_name: "android.hardwar"
+    process_name: "/vendor/bin/hw/android.hardware.contexthub-service.wac"
+    thread_id: 668
+    package_id: 644
+  }
+  task_info {
+    estimate_mws: 0.042468
+    estimate_mw: 0.004910
+    thread_name: "binder:1948_3"
+    process_name: "com.google.wear.services"
+    thread_id: 1976
+    package_id: 1948
+  }
+  task_info {
+    estimate_mws: 0.042220
+    estimate_mw: 0.004881
+    thread_name: "netlink socket"
+    process_name: "/system/vendor/bin/ipacm"
+    thread_id: 538
+    package_id: 523
+  }
+  task_info {
+    estimate_mws: 0.040507
+    estimate_mw: 0.004683
+    thread_name: "RegionSampling"
+    process_name: "/system/bin/surfaceflinger"
+    thread_id: 871
+    package_id: 755
+  }
+  task_info {
+    estimate_mws: 0.040385
+    estimate_mw: 0.004669
+    thread_name: "TransportThread"
+    process_name: "/vendor/bin/hw/android.hardware.sensors-service.multihal"
+    thread_id: 794
+    package_id: 664
+  }
+  task_info {
+    estimate_mws: 0.040349
+    estimate_mw: 0.004665
+    thread_name: "binder:2856_1"
+    process_name: "com.google.android.gms"
+    thread_id: 2898
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.040180
+    estimate_mw: 0.004645
+    thread_name: "servicemanager"
+    thread_id: 5595
+  }
+  task_info {
+    estimate_mws: 0.039525
+    estimate_mw: 0.004570
+    thread_name: "pd-mapper"
+    process_name: "/vendor/bin/pd-mapper"
+    thread_id: 752
+    package_id: 725
+  }
+  task_info {
+    estimate_mws: 0.039196
+    estimate_mw: 0.004532
+    thread_name: "vndservicemanag"
+    thread_id: 5618
+  }
+  task_info {
+    estimate_mws: 0.039101
+    estimate_mw: 0.004521
+    thread_name: "vndservicemanag"
+    thread_id: 5605
+  }
+  task_info {
+    estimate_mws: 0.038960
+    estimate_mw: 0.004504
+    thread_name: "WifiScanningSer"
+    process_name: "system_server"
+    thread_id: 1823
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.038580
+    estimate_mw: 0.004460
+    thread_name: "cnss-daemon"
+    process_name: "/system/vendor/bin/cnss-daemon"
+    thread_id: 5204
+    package_id: 1009
+  }
+  task_info {
+    estimate_mws: 0.038053
+    estimate_mw: 0.004399
+    thread_name: "shell svc 5620"
+    process_name: "/apex/com.android.adbd/bin/adbd"
+    thread_id: 5622
+    package_id: 5544
+  }
+  task_info {
+    estimate_mws: 0.037116
+    estimate_mw: 0.004291
+    thread_name: "rmt_storage"
+    process_name: "/vendor/bin/rmt_storage"
+    thread_id: 758
+    package_id: 758
+  }
+  task_info {
+    estimate_mws: 0.036357
+    estimate_mw: 0.004203
+    thread_name: "halt_drain_rqs"
+    process_name: "halt_drain_rqs"
+    thread_id: 105
+    package_id: 105
+  }
+  task_info {
+    estimate_mws: 0.035907
+    estimate_mw: 0.004151
+    thread_name: "BG Thread #2"
+    process_name: "com.google.android.wearable.assistant"
+    thread_id: 4106
+    package_id: 4038
+  }
+  task_info {
+    estimate_mws: 0.035876
+    estimate_mw: 0.004148
+    thread_name: "-Executor] idle"
+    process_name: "com.google.android.gms"
+    thread_id: 5592
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.035444
+    estimate_mw: 0.004098
+    thread_name: "tftp_server"
+    process_name: "/vendor/bin/tftp_server"
+    thread_id: 759
+    package_id: 759
+  }
+  task_info {
+    estimate_mws: 0.035386
+    estimate_mw: 0.004091
+    thread_name: "FinalizerWatchd"
+    process_name: "com.google.android.gms"
+    thread_id: 2887
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.035171
+    estimate_mw: 0.004066
+    thread_name: "servicemanager"
+    thread_id: 5606
+  }
+  task_info {
+    estimate_mws: 0.035157
+    estimate_mw: 0.004065
+    thread_name: "Blocking Thread"
+    process_name: "com.google.android.wearable.assistant"
+    thread_id: 5587
+    package_id: 4038
+  }
+  task_info {
+    estimate_mws: 0.035034
+    estimate_mw: 0.004050
+    thread_name: "vndservicemanag"
+    thread_id: 5611
+  }
+  task_info {
+    estimate_mws: 0.034307
+    estimate_mw: 0.003966
+    thread_name: "vndservicemanag"
+    thread_id: 5593
+  }
+  task_info {
+    estimate_mws: 0.034030
+    estimate_mw: 0.003934
+    thread_name: "servicemanager"
+    thread_id: 5621
+  }
+  task_info {
+    estimate_mws: 0.032631
+    estimate_mw: 0.003773
+    thread_name: "binder:685_3"
+    thread_id: 5586
+  }
+  task_info {
+    estimate_mws: 0.031847
+    estimate_mw: 0.003682
+    thread_name: "radioext@1.0-se"
+    process_name: "/vendor/bin/hw/vendor.google.radioext@1.0-service"
+    thread_id: 676
+    package_id: 676
+  }
+  task_info {
+    estimate_mws: 0.031818
+    estimate_mw: 0.003679
+    thread_name: "BgBroadcastRegi"
+    process_name: "com.google.wear.services"
+    thread_id: 2017
+    package_id: 1948
+  }
+  task_info {
+    estimate_mws: 0.031204
+    estimate_mw: 0.003608
+    thread_name: "DefaultExecutor"
+    process_name: "com.google.android.wearable.watchface.rwf"
+    thread_id: 5600
+    package_id: 1999
+  }
+  task_info {
+    estimate_mws: 0.030138
+    estimate_mw: 0.003484
+    thread_name: "Light-P0-1"
+    process_name: "com.google.android.inputmethod.latin"
+    thread_id: 5064
+    package_id: 4997
+  }
+  task_info {
+    estimate_mws: 0.029778
+    estimate_mw: 0.003443
+    thread_name: "binder:978_2"
+    process_name: "/system/vendor/bin/nicmd"
+    thread_id: 1368
+    package_id: 978
+  }
+  task_info {
+    estimate_mws: 0.029627
+    estimate_mw: 0.003425
+    thread_name: "atchdog.monitor"
+    process_name: "system_server"
+    thread_id: 1414
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.029590
+    estimate_mw: 0.003421
+    thread_name: "UsfHalWorker"
+    process_name: "/vendor/bin/hw/android.hardware.sensors-service.multihal"
+    thread_id: 792
+    package_id: 664
+  }
+  task_info {
+    estimate_mws: 0.028316
+    estimate_mw: 0.003274
+    thread_name: "binder:1999_5"
+    process_name: "com.google.android.wearable.watchface.rwf"
+    thread_id: 4985
+    package_id: 1999
+  }
+  task_info {
+    estimate_mws: 0.028097
+    estimate_mw: 0.003248
+    thread_name: "SatelliteContro"
+    process_name: "com.android.phone"
+    thread_id: 2382
+    package_id: 2182
+  }
+  task_info {
+    estimate_mws: 0.027888
+    estimate_mw: 0.003224
+    thread_name: "irq/199-dwc3"
+    process_name: "irq/199-dwc3"
+    thread_id: 5559
+    package_id: 5559
+  }
+  task_info {
+    estimate_mws: 0.027797
+    estimate_mw: 0.003214
+    thread_name: "pm-service"
+    process_name: "/vendor/bin/pm-service"
+    thread_id: 745
+    package_id: 730
+  }
+  task_info {
+    estimate_mws: 0.027301
+    estimate_mw: 0.003156
+    thread_name: "-Executor] idle"
+    process_name: "com.google.android.gms.persistent"
+    thread_id: 5603
+    package_id: 1949
+  }
+  task_info {
+    estimate_mws: 0.027287
+    estimate_mw: 0.003155
+    thread_name: "perfetto"
+    process_name: "perfetto"
+    thread_id: 5581
+    package_id: 5581
+  }
+  task_info {
+    estimate_mws: 0.026942
+    estimate_mw: 0.003115
+    thread_name: "ExeSeq-P10-1"
+    process_name: "com.google.android.inputmethod.latin"
+    thread_id: 5074
+    package_id: 4997
+  }
+  task_info {
+    estimate_mws: 0.026776
+    estimate_mw: 0.003096
+    thread_name: "binder:978_2"
+    process_name: "/system/vendor/bin/nicmd"
+    thread_id: 1364
+    package_id: 978
+  }
+  task_info {
+    estimate_mws: 0.026328
+    estimate_mw: 0.003044
+    thread_name: "HwBinder:2129_1"
+    process_name: "com.google.android.grilservice"
+    thread_id: 3649
+    package_id: 2129
+  }
+  task_info {
+    estimate_mws: 0.026013
+    estimate_mw: 0.003008
+    thread_name: "DefaultExecutor"
+    process_name: "com.google.android.wearable.watchface.rwf"
+    thread_id: 5588
+    package_id: 1999
+  }
+  task_info {
+    estimate_mws: 0.025701
+    estimate_mw: 0.002971
+    thread_name: "rkstack.process"
+    process_name: "com.android.networkstack.process"
+    thread_id: 2049
+    package_id: 2049
+  }
+  task_info {
+    estimate_mws: 0.024843
+    estimate_mw: 0.002872
+    thread_name: "hwuiTask1"
+    process_name: "com.google.android.wearable.sysui"
+    thread_id: 1997
+    package_id: 1926
+  }
+  task_info {
+    estimate_mws: 0.024811
+    estimate_mw: 0.002868
+    thread_name: "pool-1-thread-1"
+    process_name: "com.google.android.apps.scone"
+    thread_id: 5271
+    package_id: 5245
+  }
+  task_info {
+    estimate_mws: 0.024633
+    estimate_mw: 0.002848
+    thread_name: "binder:978_2"
+    process_name: "/system/vendor/bin/nicmd"
+    thread_id: 1360
+    package_id: 978
+  }
+  task_info {
+    estimate_mws: 0.023564
+    estimate_mw: 0.002724
+    thread_name: "binder:978_2"
+    process_name: "/system/vendor/bin/nicmd"
+    thread_id: 1366
+    package_id: 978
+  }
+  task_info {
+    estimate_mws: 0.023405
+    estimate_mw: 0.002706
+    thread_name: "cnss-daemon"
+    process_name: "/system/vendor/bin/cnss-daemon"
+    thread_id: 5613
+    package_id: 1009
+  }
+  task_info {
+    estimate_mws: 0.023393
+    estimate_mw: 0.002705
+    thread_name: "servicemanager"
+    thread_id: 5608
+  }
+  task_info {
+    estimate_mws: 0.022813
+    estimate_mw: 0.002638
+    thread_name: "android.hardwar"
+    process_name: "/vendor/bin/hw/android.hardware.contexthub-service.wac"
+    thread_id: 644
+    package_id: 644
+  }
+  task_info {
+    estimate_mws: 0.022774
+    estimate_mw: 0.002633
+    thread_name: "binder:978_2"
+    process_name: "/system/vendor/bin/nicmd"
+    thread_id: 1362
+    package_id: 978
+  }
+  task_info {
+    estimate_mws: 0.022714
+    estimate_mw: 0.002626
+    thread_name: "binder:685_3"
+    thread_id: 5594
+  }
+  task_info {
+    estimate_mws: 0.022642
+    estimate_mw: 0.002618
+    thread_name: "binder:978_2"
+    process_name: "/system/vendor/bin/nicmd"
+    thread_id: 1358
+    package_id: 978
+  }
+  task_info {
+    estimate_mws: 0.022617
+    estimate_mw: 0.002615
+    thread_name: "vndservicemanag"
+    thread_id: 5607
+  }
+  task_info {
+    estimate_mws: 0.021814
+    estimate_mw: 0.002522
+    thread_name: "it.FitbitMobile"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5377
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.021307
+    estimate_mw: 0.002463
+    thread_name: "SysUiBg"
+    process_name: "com.google.android.apps.wearable.systemui"
+    thread_id: 2294
+    package_id: 2171
+  }
+  task_info {
+    estimate_mws: 0.020941
+    estimate_mw: 0.002421
+    thread_name: "-Executor] idle"
+    process_name: "com.google.android.gms.persistent"
+    thread_id: 5623
+    package_id: 1949
+  }
+  task_info {
+    estimate_mws: 0.020393
+    estimate_mw: 0.002358
+    thread_name: "vndservicemanag"
+    thread_id: 5582
+  }
+  task_info {
+    estimate_mws: 0.019946
+    estimate_mw: 0.002306
+    thread_name: "qcom,system-poo"
+    process_name: "qcom,system-pool-refill-thread"
+    thread_id: 81
+    package_id: 81
+  }
+  task_info {
+    estimate_mws: 0.019901
+    estimate_mw: 0.002301
+    thread_name: "binder:2129_9"
+    process_name: "com.google.android.grilservice"
+    thread_id: 5203
+    package_id: 2129
+  }
+  task_info {
+    estimate_mws: 0.019723
+    estimate_mw: 0.002280
+    thread_name: "servicemanager"
+    thread_id: 5610
+  }
+  task_info {
+    estimate_mws: 0.019537
+    estimate_mw: 0.002259
+    thread_name: "cnss-daemon"
+    process_name: "/system/vendor/bin/cnss-daemon"
+    thread_id: 1009
+    package_id: 1009
+  }
+  task_info {
+    estimate_mws: 0.019390
+    estimate_mw: 0.002242
+    thread_name: "pool-9-thread-1"
+    process_name: "com.google.android.wearable.watchface.rwf"
+    thread_id: 2073
+    package_id: 1999
+  }
+  task_info {
+    estimate_mws: 0.019219
+    estimate_mw: 0.002222
+    thread_name: "binder:1302_3"
+    process_name: "system_server"
+    thread_id: 1433
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.019059
+    estimate_mw: 0.002204
+    thread_name: "mcu_mgmtd"
+    process_name: "/vendor/bin/mcu_mgmtd"
+    thread_id: 587
+    package_id: 524
+  }
+  task_info {
+    estimate_mws: 0.018619
+    estimate_mw: 0.002153
+    thread_name: "WCMTelemetryLog"
+    process_name: "system_server"
+    thread_id: 1906
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.018508
+    estimate_mw: 0.002140
+    thread_name: "droid.tethering"
+    process_name: "com.android.networkstack.process"
+    thread_id: 2158
+    package_id: 2049
+  }
+  task_info {
+    estimate_mws: 0.018055
+    estimate_mw: 0.002087
+    thread_name: "DefaultWallpape"
+    process_name: "com.google.android.wearable.watchface.rwf"
+    thread_id: 2082
+    package_id: 1999
+  }
+  task_info {
+    estimate_mws: 0.017725
+    estimate_mw: 0.002049
+    thread_name: "HeapTaskDaemon"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5386
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.017125
+    estimate_mw: 0.001980
+    thread_name: "WearConnectionT"
+    process_name: "com.google.android.wearable.sysui"
+    thread_id: 2172
+    package_id: 1926
+  }
+  task_info {
+    estimate_mws: 0.016887
+    estimate_mw: 0.001952
+    thread_name: "wear-services-w"
+    process_name: "com.google.wear.services"
+    thread_id: 2029
+    package_id: 1948
+  }
+  task_info {
+    estimate_mws: 0.016252
+    estimate_mw: 0.001879
+    thread_name: "BG Thread #1"
+    process_name: "com.google.android.wearable.assistant"
+    thread_id: 4080
+    package_id: 4038
+  }
+  task_info {
+    estimate_mws: 0.016215
+    estimate_mw: 0.001875
+    thread_name: "GlobalScheduler"
+    process_name: "com.google.android.gms.persistent"
+    thread_id: 2276
+    package_id: 1949
+  }
+  task_info {
+    estimate_mws: 0.016141
+    estimate_mw: 0.001866
+    thread_name: "pool-31-thread-"
+    process_name: "com.google.android.wearable.sysui"
+    thread_id: 5617
+    package_id: 1926
+  }
+  task_info {
+    estimate_mws: 0.016069
+    estimate_mw: 0.001858
+    thread_name: "servicemanager"
+    thread_id: 5583
+  }
+  task_info {
+    estimate_mws: 0.015376
+    estimate_mw: 0.001778
+    thread_name: "RenderEngine"
+    process_name: "/system/bin/surfaceflinger"
+    thread_id: 5601
+    package_id: 755
+  }
+  task_info {
+    estimate_mws: 0.015374
+    estimate_mw: 0.001777
+    thread_name: "pool-11-thread-"
+    process_name: "com.google.android.wearable.healthservices"
+    thread_id: 5596
+    package_id: 3028
+  }
+  task_info {
+    estimate_mws: 0.015097
+    estimate_mw: 0.001745
+    thread_name: "dsi_err_workq"
+    process_name: "dsi_err_workq"
+    thread_id: 5589
+    package_id: 5589
+  }
+  task_info {
+    estimate_mws: 0.015062
+    estimate_mw: 0.001741
+    thread_name: "InteractionJank"
+    process_name: "com.google.android.apps.wearable.systemui"
+    thread_id: 2300
+    package_id: 2171
+  }
+  task_info {
+    estimate_mws: 0.015034
+    estimate_mw: 0.001738
+    thread_name: "vndservicemanag"
+    thread_id: 5609
+  }
+  task_info {
+    estimate_mws: 0.014592
+    estimate_mw: 0.001687
+    thread_name: "hwuiTask0"
+    process_name: "com.google.android.wearable.sysui"
+    thread_id: 1996
+    package_id: 1926
+  }
+  task_info {
+    estimate_mws: 0.014520
+    estimate_mw: 0.001679
+    thread_name: "tworkPolicy.uid"
+    process_name: "system_server"
+    thread_id: 1817
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.014278
+    estimate_mw: 0.001651
+    thread_name: "highpool[10]"
+    process_name: "com.google.android.gms.persistent"
+    thread_id: 3417
+    package_id: 1949
+  }
+  task_info {
+    estimate_mws: 0.014123
+    estimate_mw: 0.001633
+    thread_name: "LowMemThread"
+    process_name: "system_server"
+    thread_id: 1481
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.014026
+    estimate_mw: 0.001622
+    thread_name: "pixelstats-vend"
+    process_name: "/vendor/bin/pixelstats-vendor"
+    thread_id: 266
+    package_id: 255
+  }
+  task_info {
+    estimate_mws: 0.013579
+    estimate_mw: 0.001570
+    thread_name: "kworker/u9:0"
+    process_name: "kworker/u9:0"
+    thread_id: 64
+    package_id: 64
+  }
+  task_info {
+    estimate_mws: 0.013322
+    estimate_mw: 0.001540
+    thread_name: "migration/1"
+    process_name: "migration/1"
+    thread_id: 25
+    package_id: 25
+  }
+  task_info {
+    estimate_mws: 0.013321
+    estimate_mw: 0.001540
+    thread_name: "GlobalDispatchi"
+    process_name: "com.google.android.gms.persistent"
+    thread_id: 2290
+    package_id: 1949
+  }
+  task_info {
+    estimate_mws: 0.013127
+    estimate_mw: 0.001518
+    thread_name: "main"
+    process_name: "/vendor/bin/hw/qcrilNrd"
+    thread_id: 1568
+    package_id: 1062
+  }
+  task_info {
+    estimate_mws: 0.012863
+    estimate_mw: 0.001487
+    thread_name: "servicemanager"
+    thread_id: 5612
+  }
+  task_info {
+    estimate_mws: 0.012835
+    estimate_mw: 0.001484
+    thread_name: "qtidataservices"
+    process_name: ".qtidataservices"
+    thread_id: 2846
+    package_id: 2118
+  }
+  task_info {
+    estimate_mws: 0.012734
+    estimate_mw: 0.001472
+    thread_name: "shortcut"
+    process_name: "system_server"
+    thread_id: 1874
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.012433
+    estimate_mw: 0.001437
+    thread_name: "irq/25-mmc0"
+    process_name: "irq/25-mmc0"
+    thread_id: 120
+    package_id: 120
+  }
+  task_info {
+    estimate_mws: 0.012244
+    estimate_mw: 0.001416
+    thread_name: "GlobalDispatchi"
+    process_name: "com.google.android.gms"
+    thread_id: 3155
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.012130
+    estimate_mw: 0.001402
+    thread_name: "ConnectivityThr"
+    process_name: "com.google.android.gms"
+    thread_id: 4172
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.011932
+    estimate_mw: 0.001379
+    thread_name: "RenderThread"
+    thread_id: 5616
+  }
+  task_info {
+    estimate_mws: 0.011783
+    estimate_mw: 0.001362
+    thread_name: "AGMIPC@1.0-serv"
+    process_name: "/vendor/bin/hw/vendor.qti.hardware.AGMIPC@1.0-service"
+    thread_id: 1454
+    package_id: 1446
+  }
+  task_info {
+    estimate_mws: 0.011706
+    estimate_mw: 0.001353
+    thread_name: "binder:2171_2"
+    process_name: "com.google.android.apps.wearable.systemui"
+    thread_id: 2209
+    package_id: 2171
+  }
+  task_info {
+    estimate_mws: 0.011675
+    estimate_mw: 0.001350
+    thread_name: "radioext@1.0-se"
+    process_name: "/vendor/bin/hw/vendor.google.radioext@1.0-service"
+    thread_id: 714
+    package_id: 676
+  }
+  task_info {
+    estimate_mws: 0.011615
+    estimate_mw: 0.001343
+    thread_name: "servicemanager"
+    thread_id: 5615
+  }
+  task_info {
+    estimate_mws: 0.011467
+    estimate_mw: 0.001326
+    thread_name: "LocApiMsgTask"
+    process_name: "/vendor/bin/hw/android.hardware.gnss-aidl-service-qti"
+    thread_id: 694
+    package_id: 650
+  }
+  task_info {
+    estimate_mws: 0.011318
+    estimate_mw: 0.001309
+    thread_name: "LocApiMsgTask"
+    process_name: "xtra-daemon"
+    thread_id: 1090
+    package_id: 1031
+  }
+  task_info {
+    estimate_mws: 0.011273
+    estimate_mw: 0.001303
+    thread_name: "vndservicemanag"
+    thread_id: 5614
+  }
+  task_info {
+    estimate_mws: 0.011024
+    estimate_mw: 0.001275
+    thread_name: "TimerThread"
+    process_name: "/system/bin/audioserver"
+    thread_id: 1486
+    package_id: 740
+  }
+  task_info {
+    estimate_mws: 0.010869
+    estimate_mw: 0.001257
+    thread_name: "irq/26-4744000."
+    process_name: "irq/26-4744000.sdhci"
+    thread_id: 117
+    package_id: 117
+  }
+  task_info {
+    estimate_mws: 0.010764
+    estimate_mw: 0.001245
+    thread_name: "SurfaceSyncGrou"
+    process_name: "com.google.android.wearable.sysui"
+    thread_id: 1994
+    package_id: 1926
+  }
+  task_info {
+    estimate_mws: 0.010731
+    estimate_mw: 0.001241
+    thread_name: "migration/3"
+    process_name: "migration/3"
+    thread_id: 40
+    package_id: 40
+  }
+  task_info {
+    estimate_mws: 0.010156
+    estimate_mw: 0.001174
+    thread_name: "id.wearable.app"
+    process_name: "com.google.android.wearable.app"
+    thread_id: 3857
+    package_id: 3857
+  }
+  task_info {
+    estimate_mws: 0.009691
+    estimate_mw: 0.001120
+    thread_name: "ksoftirqd/0"
+    process_name: "ksoftirqd/0"
+    thread_id: 13
+    package_id: 13
+  }
+  task_info {
+    estimate_mws: 0.009668
+    estimate_mw: 0.001118
+    thread_name: "cnss-daemon"
+    process_name: "/system/vendor/bin/cnss-daemon"
+    thread_id: 1052
+    package_id: 1009
+  }
+  task_info {
+    estimate_mws: 0.009639
+    estimate_mw: 0.001114
+    thread_name: "kworker/u9:2"
+    process_name: "kworker/u9:2"
+    thread_id: 338
+    package_id: 338
+  }
+  task_info {
+    estimate_mws: 0.009404
+    estimate_mw: 0.001087
+    thread_name: "binder:2856_3"
+    process_name: "com.google.android.gms"
+    thread_id: 3157
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.009364
+    estimate_mw: 0.001083
+    thread_name: "binder:969_3"
+    process_name: "/system/vendor/bin/cnd"
+    thread_id: 1013
+    package_id: 969
+  }
+  task_info {
+    estimate_mws: 0.008837
+    estimate_mw: 0.001022
+    thread_name: "binder:2118_2"
+    process_name: ".qtidataservices"
+    thread_id: 2142
+    package_id: 2118
+  }
+  task_info {
+    estimate_mws: 0.008775
+    estimate_mw: 0.001015
+    thread_name: "thermal-engine-"
+    process_name: "/vendor/bin/thermal-engine-v2"
+    thread_id: 2520
+    package_id: 2493
+  }
+  task_info {
+    estimate_mws: 0.008724
+    estimate_mw: 0.001009
+    thread_name: "binder:2856_7"
+    process_name: "com.google.android.gms"
+    thread_id: 4825
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.008275
+    estimate_mw: 0.000957
+    thread_name: "binder:2856_6"
+    process_name: "com.google.android.gms"
+    thread_id: 4824
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.008136
+    estimate_mw: 0.000941
+    thread_name: "binder:3857_3"
+    process_name: "com.google.android.wearable.app"
+    thread_id: 3872
+    package_id: 3857
+  }
+  task_info {
+    estimate_mws: 0.007913
+    estimate_mw: 0.000915
+    thread_name: "binder:975_3"
+    process_name: "/vendor/bin/imsdaemon"
+    thread_id: 1630
+    package_id: 975
+  }
+  task_info {
+    estimate_mws: 0.007892
+    estimate_mw: 0.000912
+    thread_name: "time_daemon"
+    process_name: "/vendor/bin/time_daemon"
+    thread_id: 525
+    package_id: 522
+  }
+  task_info {
+    estimate_mws: 0.007750
+    estimate_mw: 0.000896
+    thread_name: "binder:978_2"
+    process_name: "/system/vendor/bin/nicmd"
+    thread_id: 1044
+    package_id: 978
+  }
+  task_info {
+    estimate_mws: 0.007591
+    estimate_mw: 0.000878
+    thread_name: "binder:2856_5"
+    process_name: "com.google.android.gms"
+    thread_id: 3681
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.007392
+    estimate_mw: 0.000855
+    thread_name: "binder:2182_1"
+    process_name: "com.android.phone"
+    thread_id: 2231
+    package_id: 2182
+  }
+  task_info {
+    estimate_mws: 0.007384
+    estimate_mw: 0.000854
+    thread_name: "binder:2171_5"
+    process_name: "com.google.android.apps.wearable.systemui"
+    thread_id: 2638
+    package_id: 2171
+  }
+  task_info {
+    estimate_mws: 0.007245
+    estimate_mw: 0.000838
+    thread_name: "qrtr_rx"
+    process_name: "qrtr_rx"
+    thread_id: 1556
+    package_id: 1556
+  }
+  task_info {
+    estimate_mws: 0.007086
+    estimate_mw: 0.000819
+    thread_name: "radioext@1.0-se"
+    process_name: "/vendor/bin/hw/vendor.google.radioext@1.0-service"
+    thread_id: 1605
+    package_id: 676
+  }
+  task_info {
+    estimate_mws: 0.006850
+    estimate_mw: 0.000792
+    thread_name: "hwservicemanage"
+    process_name: "/system/system_ext/bin/hwservicemanager"
+    thread_id: 214
+    package_id: 214
+  }
+  task_info {
+    estimate_mws: 0.006731
+    estimate_mw: 0.000778
+    thread_name: "rcub/0"
+    process_name: "rcub/0"
+    thread_id: 17
+    package_id: 17
+  }
+  task_info {
+    estimate_mws: 0.006663
+    estimate_mw: 0.000770
+    thread_name: "binder:2856_8"
+    process_name: "com.google.android.gms"
+    thread_id: 4826
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.006650
+    estimate_mw: 0.000769
+    thread_name: "kthreadd"
+    process_name: "kthreadd"
+    thread_id: 2
+    package_id: 2
+  }
+  task_info {
+    estimate_mws: 0.006574
+    estimate_mw: 0.000760
+    thread_name: "binder:233_2"
+    process_name: "/system/bin/vold"
+    thread_id: 233
+    package_id: 233
+  }
+  task_info {
+    estimate_mws: 0.006115
+    estimate_mw: 0.000707
+    thread_name: "cds_ol_rx_threa"
+    process_name: "cds_ol_rx_thread"
+    thread_id: 5199
+    package_id: 5199
+  }
+  task_info {
+    estimate_mws: 0.005829
+    estimate_mw: 0.000674
+    thread_name: "NsdService"
+    process_name: "system_server"
+    thread_id: 1831
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.005734
+    estimate_mw: 0.000663
+    thread_name: "binder:978_2"
+    process_name: "/system/vendor/bin/nicmd"
+    thread_id: 1367
+    package_id: 978
+  }
+  task_info {
+    estimate_mws: 0.005699
+    estimate_mw: 0.000659
+    thread_name: "Scheduled BG"
+    process_name: "com.google.android.wearable.sysui"
+    thread_id: 2895
+    package_id: 1926
+  }
+  task_info {
+    estimate_mws: 0.005530
+    estimate_mw: 0.000639
+    thread_name: "binder:2856_2"
+    process_name: "com.google.android.gms"
+    thread_id: 2903
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.005484
+    estimate_mw: 0.000634
+    thread_name: "binder:978_2"
+    process_name: "/system/vendor/bin/nicmd"
+    thread_id: 1361
+    package_id: 978
+  }
+  task_info {
+    estimate_mws: 0.005366
+    estimate_mw: 0.000620
+    thread_name: "binder:978_2"
+    process_name: "/system/vendor/bin/nicmd"
+    thread_id: 1357
+    package_id: 978
+  }
+  task_info {
+    estimate_mws: 0.005364
+    estimate_mw: 0.000620
+    thread_name: "FileObserver"
+    process_name: "system_server"
+    thread_id: 1498
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.005278
+    estimate_mw: 0.000610
+    thread_name: "binder:978_2"
+    process_name: "/system/vendor/bin/nicmd"
+    thread_id: 1359
+    package_id: 978
+  }
+  task_info {
+    estimate_mws: 0.005261
+    estimate_mw: 0.000608
+    thread_name: "Lite Thread #0"
+    process_name: "com.google.android.wearable.assistant"
+    thread_id: 4109
+    package_id: 4038
+  }
+  task_info {
+    estimate_mws: 0.005011
+    estimate_mw: 0.000579
+    thread_name: "kworker/3:1H"
+    process_name: "kworker/3:1H"
+    thread_id: 122
+    package_id: 122
+  }
+  task_info {
+    estimate_mws: 0.004996
+    estimate_mw: 0.000578
+    thread_name: "binder:978_2"
+    process_name: "/system/vendor/bin/nicmd"
+    thread_id: 1365
+    package_id: 978
+  }
+  task_info {
+    estimate_mws: 0.004986
+    estimate_mw: 0.000576
+    thread_name: "Scheduled BG"
+    process_name: "com.google.android.wearable.sysui"
+    thread_id: 2890
+    package_id: 1926
+  }
+  task_info {
+    estimate_mws: 0.004877
+    estimate_mw: 0.000564
+    thread_name: "perfetto_hprof_"
+    process_name: "com.google.android.gms"
+    thread_id: 2880
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.004761
+    estimate_mw: 0.000550
+    thread_name: "backup-0"
+    process_name: "system_server"
+    thread_id: 2660
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.004757
+    estimate_mw: 0.000550
+    thread_name: "tts-player-0"
+    process_name: "com.google.android.wearable.assistant"
+    thread_id: 4209
+    package_id: 4038
+  }
+  task_info {
+    estimate_mws: 0.004444
+    estimate_mw: 0.000514
+    thread_name: "Signal Catcher"
+    process_name: "com.google.android.gms"
+    thread_id: 2878
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.004331
+    estimate_mw: 0.000501
+    thread_name: "binder:978_2"
+    process_name: "/system/vendor/bin/nicmd"
+    thread_id: 1363
+    package_id: 978
+  }
+  task_info {
+    estimate_mws: 0.004292
+    estimate_mw: 0.000496
+    thread_name: "f2fs_discard-25"
+    process_name: "f2fs_discard-254:43"
+    thread_id: 349
+    package_id: 349
+  }
+  task_info {
+    estimate_mws: 0.004283
+    estimate_mw: 0.000495
+    thread_name: "irq/24-glink-na"
+    process_name: "irq/24-glink-native-rpm-glink"
+    thread_id: 86
+    package_id: 86
+  }
+  task_info {
+    estimate_mws: 0.004252
+    estimate_mw: 0.000492
+    thread_name: "pool-4-thread-1"
+    process_name: "system_server"
+    thread_id: 1774
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.004010
+    estimate_mw: 0.000464
+    thread_name: "PasspointProvis"
+    process_name: "system_server"
+    thread_id: 1821
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.003934
+    estimate_mw: 0.000455
+    thread_name: "binder:5377_5"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5573
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.003880
+    estimate_mw: 0.000449
+    thread_name: "BG Thread #3"
+    process_name: "com.google.android.wearable.assistant"
+    thread_id: 4107
+    package_id: 4038
+  }
+  task_info {
+    estimate_mws: 0.003872
+    estimate_mw: 0.000448
+    thread_name: "TransportThread"
+    process_name: "/vendor/bin/mcu_mgmtd"
+    thread_id: 3540
+    package_id: 524
+  }
+  task_info {
+    estimate_mws: 0.003835
+    estimate_mw: 0.000443
+    thread_name: "kworker/1:1H"
+    process_name: "kworker/1:1H"
+    thread_id: 127
+    package_id: 127
+  }
+  task_info {
+    estimate_mws: 0.003754
+    estimate_mw: 0.000434
+    thread_name: "watchdog"
+    process_name: "system_server"
+    thread_id: 1421
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.003628
+    estimate_mw: 0.000419
+    thread_name: "PackageInstalle"
+    process_name: "system_server"
+    thread_id: 1744
+    package_id: 1302
+  }
+  task_info {
+    estimate_mws: 0.003469
+    estimate_mw: 0.000401
+    thread_name: "Lite Thread #1"
+    process_name: "com.google.android.wearable.assistant"
+    thread_id: 4118
+    package_id: 4038
+  }
+  task_info {
+    estimate_mws: 0.003393
+    estimate_mw: 0.000392
+    thread_name: "FinalizerWatchd"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5389
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.003365
+    estimate_mw: 0.000389
+    thread_name: "DFacilitator-1"
+    process_name: "com.google.android.inputmethod.latin"
+    thread_id: 5128
+    package_id: 4997
+  }
+  task_info {
+    estimate_mws: 0.003243
+    estimate_mw: 0.000375
+    thread_name: "pool-8-thread-1"
+    process_name: "com.google.android.wearable.healthservices"
+    thread_id: 3308
+    package_id: 3028
+  }
+  task_info {
+    estimate_mws: 0.002873
+    estimate_mw: 0.000332
+    thread_name: "lowpool[1]"
+    process_name: "com.google.android.gms"
+    thread_id: 3503
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.002842
+    estimate_mw: 0.000329
+    thread_name: "ReferenceQueueD"
+    process_name: "com.google.android.gms"
+    thread_id: 2883
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.002778
+    estimate_mw: 0.000321
+    thread_name: "ipacm-diag"
+    process_name: "/system/vendor/bin/ipacm-diag"
+    thread_id: 976
+    package_id: 976
+  }
+  task_info {
+    estimate_mws: 0.002739
+    estimate_mw: 0.000317
+    thread_name: "migration/2"
+    process_name: "migration/2"
+    thread_id: 32
+    package_id: 32
+  }
+  task_info {
+    estimate_mws: 0.002654
+    estimate_mw: 0.000307
+    thread_name: "qrtr_rx"
+    process_name: "qrtr_rx"
+    thread_id: 564
+    package_id: 564
+  }
+  task_info {
+    estimate_mws: 0.002601
+    estimate_mw: 0.000301
+    thread_name: "card0-crtc0"
+    process_name: "card0-crtc0"
+    thread_id: 247
+    package_id: 247
+  }
+  task_info {
+    estimate_mws: 0.002574
+    estimate_mw: 0.000298
+    thread_name: "pool-7-thread-3"
+    process_name: "com.google.android.wearable.healthservices"
+    thread_id: 5435
+    package_id: 3028
+  }
+  task_info {
+    estimate_mws: 0.002458
+    estimate_mw: 0.000284
+    thread_name: "RenderThread"
+    process_name: "com.google.android.apps.wearable.systemui"
+    thread_id: 2319
+    package_id: 2171
+  }
+  task_info {
+    estimate_mws: 0.002443
+    estimate_mw: 0.000282
+    thread_name: "highpool[0]"
+    process_name: "com.google.android.gms"
+    thread_id: 3154
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.002437
+    estimate_mw: 0.000282
+    thread_name: "lowpool[0]"
+    process_name: "com.google.android.gms"
+    thread_id: 3478
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.002241
+    estimate_mw: 0.000259
+    thread_name: "queued-work-loo"
+    process_name: "com.google.android.gms.persistent"
+    thread_id: 3533
+    package_id: 1949
+  }
+  task_info {
+    estimate_mws: 0.002222
+    estimate_mw: 0.000257
+    thread_name: "arch_disk_io_2"
+    process_name: "com.google.android.gms"
+    thread_id: 4174
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.002160
+    estimate_mw: 0.000250
+    thread_name: "binder:523_2"
+    process_name: "/system/vendor/bin/ipacm"
+    thread_id: 537
+    package_id: 523
+  }
+  task_info {
+    estimate_mws: 0.002129
+    estimate_mw: 0.000246
+    thread_name: "Jit thread pool"
+    process_name: "com.google.android.gms"
+    thread_id: 2881
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.002082
+    estimate_mw: 0.000241
+    thread_name: "pool-48-thread-"
+    process_name: "com.google.android.gms"
+    thread_id: 4110
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.002071
+    estimate_mw: 0.000239
+    thread_name: "RenderThread"
+    process_name: "com.google.android.inputmethod.latin"
+    thread_id: 5120
+    package_id: 4997
+  }
+  task_info {
+    estimate_mws: 0.002020
+    estimate_mw: 0.000233
+    thread_name: "arch_disk_io_0"
+    process_name: "com.google.android.gms"
+    thread_id: 4031
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.001985
+    estimate_mw: 0.000229
+    thread_name: "arch_disk_io_1"
+    process_name: "com.google.android.gms"
+    thread_id: 4034
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.001856
+    estimate_mw: 0.000215
+    thread_name: "BG Thread #0"
+    process_name: "com.google.android.wearable.assistant"
+    thread_id: 4061
+    package_id: 4038
+  }
+  task_info {
+    estimate_mws: 0.001782
+    estimate_mw: 0.000206
+    thread_name: "binder:1926_1"
+    process_name: "com.google.android.wearable.sysui"
+    thread_id: 1938
+    package_id: 1926
+  }
+  task_info {
+    estimate_mws: 0.001776
+    estimate_mw: 0.000205
+    thread_name: "highpool[3]"
+    process_name: "com.google.android.gms"
+    thread_id: 3470
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.001776
+    estimate_mw: 0.000205
+    thread_name: "migration/0"
+    process_name: "migration/0"
+    thread_id: 21
+    package_id: 21
+  }
+  task_info {
+    estimate_mws: 0.001772
+    estimate_mw: 0.000205
+    thread_name: "AsyncTask #2"
+    process_name: "com.google.android.gms"
+    thread_id: 4164
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.001720
+    estimate_mw: 0.000199
+    thread_name: "arch_disk_io_3"
+    process_name: "com.google.android.gms"
+    thread_id: 4175
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.001562
+    estimate_mw: 0.000181
+    thread_name: "POSIX timer 0"
+    process_name: "/vendor/bin/hw/android.hardware.sensors-service.multihal"
+    thread_id: 850
+    package_id: 664
+  }
+  task_info {
+    estimate_mws: 0.001520
+    estimate_mw: 0.000176
+    thread_name: "ksoftirqd/3"
+    process_name: "ksoftirqd/3"
+    thread_id: 42
+    package_id: 42
+  }
+  task_info {
+    estimate_mws: 0.001401
+    estimate_mw: 0.000162
+    thread_name: "Primes-1"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5394
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.001320
+    estimate_mw: 0.000153
+    thread_name: "binder:5377_3"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5392
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.001316
+    estimate_mw: 0.000152
+    thread_name: "msm-watchdog"
+    process_name: "msm-watchdog"
+    thread_id: 76
+    package_id: 76
+  }
+  task_info {
+    estimate_mws: 0.001222
+    estimate_mw: 0.000141
+    thread_name: "Lite Thread #1"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5421
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.001220
+    estimate_mw: 0.000141
+    thread_name: "Signal Catcher"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5382
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.001179
+    estimate_mw: 0.000136
+    thread_name: "GoogleApiHandle"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5398
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.001127
+    estimate_mw: 0.000130
+    thread_name: "binder:2171_6"
+    process_name: "com.google.android.apps.wearable.systemui"
+    thread_id: 2678
+    package_id: 2171
+  }
+  task_info {
+    estimate_mws: 0.001103
+    estimate_mw: 0.000128
+    thread_name: "Blocking Thread"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5574
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.001055
+    estimate_mw: 0.000122
+    thread_name: "WM.task-3"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5430
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.000990
+    estimate_mw: 0.000114
+    thread_name: "highpool[1]"
+    process_name: "com.google.android.gms"
+    thread_id: 3373
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.000984
+    estimate_mw: 0.000114
+    thread_name: "Primes-nativecr"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5397
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.000961
+    estimate_mw: 0.000111
+    thread_name: "binder:740_4"
+    process_name: "/system/bin/audioserver"
+    thread_id: 2183
+    package_id: 740
+  }
+  task_info {
+    estimate_mws: 0.000954
+    estimate_mw: 0.000110
+    thread_name: "Lite Thread #0"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5404
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.000927
+    estimate_mw: 0.000107
+    thread_name: "BG Thread #0"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5395
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.000926
+    estimate_mw: 0.000107
+    thread_name: "FinalizerDaemon"
+    process_name: "com.google.android.gms"
+    thread_id: 2885
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.000887
+    estimate_mw: 0.000103
+    thread_name: "BG Thread #1"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5396
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.000865
+    estimate_mw: 0.000100
+    thread_name: "Jit thread pool"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5385
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.000858
+    estimate_mw: 0.000099
+    thread_name: "highpool[2]"
+    process_name: "com.google.android.gms"
+    thread_id: 3375
+    package_id: 2856
+  }
+  task_info {
+    estimate_mws: 0.000855
+    estimate_mw: 0.000099
+    thread_name: "ConnectivityThr"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5423
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.000828
+    estimate_mw: 0.000096
+    thread_name: "Profile Saver"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5393
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.000808
+    estimate_mw: 0.000093
+    thread_name: "ReferenceQueueD"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5387
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.000803
+    estimate_mw: 0.000093
+    thread_name: "binder:5377_4"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5433
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.000783
+    estimate_mw: 0.000091
+    thread_name: "ksoftirqd/1"
+    process_name: "ksoftirqd/1"
+    thread_id: 27
+    package_id: 27
+  }
+  task_info {
+    estimate_mws: 0.000782
+    estimate_mw: 0.000090
+    thread_name: "HsConnectionMan"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5422
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.000769
+    estimate_mw: 0.000089
+    thread_name: "ADB-JDWP Connec"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5384
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.000742
+    estimate_mw: 0.000086
+    thread_name: "Scheduler Threa"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5428
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.000733
+    estimate_mw: 0.000085
+    thread_name: "WM.task-2"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5429
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.000730
+    estimate_mw: 0.000084
+    thread_name: "Scheduled BG"
+    process_name: "com.google.android.wearable.sysui"
+    thread_id: 2896
+    package_id: 1926
+  }
+  task_info {
+    estimate_mws: 0.000727
+    estimate_mw: 0.000084
+    thread_name: "DefaultDispatch"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5431
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.000726
+    estimate_mw: 0.000084
+    thread_name: "BG Thread #3"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5400
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.000724
+    estimate_mw: 0.000084
+    thread_name: "WM.task-1"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5427
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.000718
+    estimate_mw: 0.000083
+    thread_name: "binder:5377_1"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5390
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.000689
+    estimate_mw: 0.000080
+    thread_name: "DefaultDispatch"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5432
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.000669
+    estimate_mw: 0.000077
+    thread_name: "BG Thread #2"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5399
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.000630
+    estimate_mw: 0.000073
+    thread_name: "binder:5377_2"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5391
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.000583
+    estimate_mw: 0.000067
+    thread_name: "perfetto_hprof_"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5383
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.000507
+    estimate_mw: 0.000059
+    thread_name: "Primes-2"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5444
+    package_id: 5377
+  }
+  task_info {
+    estimate_mws: 0.000403
+    estimate_mw: 0.000047
+    thread_name: "FinalizerDaemon"
+    process_name: "com.fitbit.FitbitMobile"
+    thread_id: 5388
+    package_id: 5377
+  }
+}
