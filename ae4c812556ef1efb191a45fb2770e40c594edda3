@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91063c25_ed43df19",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-23T19:02:51Z",
+      "side": 1,
+      "message": "I\u0027m sorry, I don\u0027t understand why you are doing this.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4ee11641_f6220f06",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "DROP VIEW IF EXISTS _wattson_app_startup_period_windows;\nCREATE PERFETTO VIEW _wattson_app_startup_period_windows AS\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "DROP VIEW IF EXISTS _wattson_app_startup_output;\nCREATE PERFETTO VIEW _wattson_app_startup_output AS\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "    FROM _wattson_app_startup_period_windows\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ae4c812556ef1efb191a45fb2770e40c594edda3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc37c5fb_26822516",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-23T19:02:51Z",
+      "side": 1,
+      "message": "Includes should be at the top",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "25cb95ce_a09b7d37",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "INCLUDE PERFETTO MODULE wattson.metrics_helper;\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ae4c812556ef1efb191a45fb2770e40c594edda3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23eee524_a2bbba2e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/metrics_helper.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-23T19:02:51Z",
+      "side": 1,
+      "message": "This is not how stdlib works. There can\u0027t be any dependencies between modules and it\u0027s a very important rule.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "51f5619b_b2de784f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/wattson/metrics_helper.sql",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO VIEW _wattson_period_windows AS\nSELECT\n  period_id,\n  dur,\n  start_ts,\n  end_ts,\n  start_ts + dur as end_ts_exclusive,\n  start_ts - 1 as start_ts_inclusive,\n  start_ts + dur - 1 as end_ts_inclusive\nFROM _period_windows;\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ae4c812556ef1efb191a45fb2770e40c594edda3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
