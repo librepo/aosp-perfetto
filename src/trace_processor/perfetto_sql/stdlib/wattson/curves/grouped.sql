@@ -64,3 +64,39 @@ SELECT
   ROUND(total_l3 + total_little_cpus + total_mid_cpus + total_big_cpus, 2) as total
 FROM _individual_totals;
 
+CREATE PERFETTO TABLE _unioned_system_state_mw AS
+  SELECT ts, dur, 0 as cpu, cpu0_mw as estimate_mw
+  FROM _system_state_mw
+  WHERE EXISTS (SELECT cpu FROM _dev_cpu_policy_map WHERE 0 = cpu)
+  UNION ALL
+  SELECT ts, dur, 1 as cpu, cpu1_mw as estimate_mw
+  FROM _system_state_mw
+  WHERE EXISTS (SELECT cpu FROM _dev_cpu_policy_map WHERE 1 = cpu)
+  UNION ALL
+  SELECT ts, dur, 2 as cpu, cpu2_mw as estimate_mw
+  FROM _system_state_mw
+  WHERE EXISTS (SELECT cpu FROM _dev_cpu_policy_map WHERE 2 = cpu)
+  UNION ALL
+  SELECT ts, dur, 3 as cpu, cpu3_mw as estimate_mw
+  FROM _system_state_mw
+  WHERE EXISTS (SELECT cpu FROM _dev_cpu_policy_map WHERE 3 = cpu)
+  UNION ALL
+  SELECT ts, dur, 4 as cpu, cpu4_mw as estimate_mw
+  FROM _system_state_mw
+  WHERE EXISTS (SELECT cpu FROM _dev_cpu_policy_map WHERE 4 = cpu)
+  UNION ALL
+  SELECT ts, dur, 5 as cpu, cpu5_mw as estimate_mw
+  FROM _system_state_mw
+  WHERE EXISTS (SELECT cpu FROM _dev_cpu_policy_map WHERE 5 = cpu)
+  UNION ALL
+  SELECT ts, dur, 6 as cpu, cpu6_mw as estimate_mw
+  FROM _system_state_mw
+  WHERE EXISTS (SELECT cpu FROM _dev_cpu_policy_map WHERE 6 = cpu)
+  UNION ALL
+  SELECT ts, dur, 7 as cpu, cpu7_mw as estimate_mw
+  FROM _system_state_mw
+  WHERE EXISTS (SELECT cpu FROM _dev_cpu_policy_map WHERE 7 = cpu)
+  UNION ALL
+  SELECT ts, dur, -1 as cpu, dsu_scu_mw as estimate_mw
+  FROM _system_state_mw;
+
