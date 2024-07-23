@@ -141,7 +141,7 @@ base::StatusOr<DetokenizedString> PigweedDetokenizer::Detokenize(
 
   std::vector<std::variant<int64_t, uint64_t, double>> args;
   std::vector<std::string> args_formatted;
-  for (Arg arg : format->args()) {
+  for (const Arg& arg : format->args()) {
     char buffer[kFormatBufferSize];
     const char* fmt = arg.format.c_str();
     size_t formatted_size;
