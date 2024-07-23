@@ -38,6 +38,19 @@
         flex-grow: 1;
       }
     }
+
+    .switch-container {
+      font-weight: 400;
+      display: flex;
+
+      .spacer {
+        width: 4px;
+      }
+      .disabled {
+        cursor: not-allowed;
+        color: $pf-minimal-foreground-disabled;
+      }
+    }
   }
 
   .popup-anchor {

@@ -19,13 +19,14 @@ import {assertExists, assertTrue} from '../base/logging';
 import {Monitor} from '../base/monitor';
 import {cropText} from '../base/string_utils';
 
+import {Button, ButtonBar} from './button';
 import {EmptyState} from './empty_state';
 import {Popup, PopupPosition} from './popup';
+import {scheduleFullRedraw} from './raf';
 import {Select} from './select';
 import {Spinner} from './spinner';
+import {Switch} from './switch';
 import {TagInput} from './tag_input';
-import {scheduleFullRedraw} from './raf';
-import {Button, ButtonBar} from './button';
 
 const LABEL_FONT_STYLE = '12px Roboto Mono';
 const NODE_HEIGHT = 20;
@@ -97,12 +98,30 @@ export interface FlamegraphQueryData {
   readonly maxDepth: number;
 }
 
+export interface FlamegraphTopDown {
+  readonly kind: 'TOP_DOWN';
+}
+
+export interface FlamegraphBottomUp {
+  readonly kind: 'BOTTOM_UP';
+}
+
+export interface FlamegraphPivot {
+  readonly kind: 'PIVOT';
+  readonly pivot: string;
+}
+
+export type FlamegraphView =
+  | FlamegraphTopDown
+  | FlamegraphBottomUp
+  | FlamegraphPivot;
+
 export interface FlamegraphFilters {
   readonly showStack: ReadonlyArray<string>;
   readonly hideStack: ReadonlyArray<string>;
   readonly showFromFrame: ReadonlyArray<string>;
   readonly hideFrame: ReadonlyArray<string>;
-  readonly pivot: string | undefined;
+  readonly view: FlamegraphView;
 }
 
 export interface FlamegraphAttrs {
@@ -159,6 +178,7 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
   private rawFilterText: string = '';
   private rawFilters: ReadonlyArray<string> = [];
   private filterFocus: boolean = false;
+  private switchState: 'TOP_DOWN' | 'BOTTOM_UP' = 'TOP_DOWN';
 
   private dataChangeMonitor = new Monitor([() => this.attrs.data]);
   private zoomRegion?: ZoomRegion;
@@ -459,6 +479,7 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
 
   private renderFilterBar(attrs: FlamegraphAttrs) {
     const self = this;
+    const hasPivotInFilter = hasPivot(this.rawFilters);
     return m(
       '.filter-bar',
       m(
@@ -491,14 +512,18 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
                 normalizeFilter(tag),
               );
               self.rawFilterText = '';
-              self.attrs.onFiltersChanged(computeFilters(self.rawFilters));
+              self.attrs.onFiltersChanged(
+                computeFilters(self.switchState, self.rawFilters),
+              );
               scheduleFullRedraw();
             },
             onTagRemove(index: number) {
               const filters = Array.from(self.rawFilters);
               filters.splice(index, 1);
               self.rawFilters = filters;
-              self.attrs.onFiltersChanged(computeFilters(self.rawFilters));
+              self.attrs.onFiltersChanged(
+                computeFilters(self.switchState, self.rawFilters),
+              );
               scheduleFullRedraw();
             },
             onfocus() {
@@ -513,6 +538,26 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
           position: PopupPosition.Bottom,
         },
         m('.pf-flamegraph-filter-bar-popup-content', FILTER_EMPTY_TEXT.trim()),
+      ),
+      m(
+        '.switch-container',
+        m('.spacer'),
+        m('label' + (hasPivotInFilter ? '.disabled' : ''), 'Top Down'),
+        m('.spacer'),
+        m(Switch, {
+          label: 'Bottom Up',
+          checked: this.switchState === 'BOTTOM_UP',
+          disabled: hasPivotInFilter,
+          onchange: (e) => {
+            this.switchState = (e.target as HTMLInputElement).checked
+              ? 'BOTTOM_UP'
+              : 'TOP_DOWN';
+            self.attrs.onFiltersChanged(
+              computeFilters(self.switchState, self.rawFilters),
+            );
+            scheduleFullRedraw();
+          },
+        }),
       ),
     );
   }
@@ -546,7 +591,9 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
     const {name, cumulativeValue, selfValue, properties} = nodes[queryIdx];
     const filterButtonClick = (filter: string) => {
       this.rawFilters = addFilter(this.rawFilters, filter);
-      this.attrs.onFiltersChanged(computeFilters(this.rawFilters));
+      this.attrs.onFiltersChanged(
+        computeFilters(this.switchState, this.rawFilters),
+      );
       this.tooltipPos = undefined;
       scheduleFullRedraw();
     };
@@ -818,7 +865,10 @@ function addFilter(filters: ReadonlyArray<string>, filter: string): string[] {
   return [...filters, filter];
 }
 
-function computeFilters(rawFilters: readonly string[]): FlamegraphFilters {
+function computeFilters(
+  switchState: 'TOP_DOWN' | 'BOTTOM_UP',
+  rawFilters: readonly string[],
+): FlamegraphFilters {
   const showStack = rawFilters
     .filter((x) => x.startsWith('Show Stack: '))
     .map((x) => x.split(': ', 2)[1]);
@@ -838,6 +888,10 @@ function computeFilters(rawFilters: readonly string[]): FlamegraphFilters {
   const pivot = rawFilters.filter((x) => x.startsWith('Pivot: '));
   assertTrue(pivot.length <= 1, 'Only one pivot can be active');
 
+  const view: FlamegraphView =
+    pivot.length === 0
+      ? {kind: switchState}
+      : {kind: 'PIVOT', pivot: pivot[0].split(': ', 2)[1]};
   return {
     showStack,
     hideStack: rawFilters
@@ -847,8 +901,14 @@ function computeFilters(rawFilters: readonly string[]): FlamegraphFilters {
     hideFrame: rawFilters
       .filter((x) => x.startsWith('Hide Frame: '))
       .map((x) => x.split(': ', 2)[1]),
-    pivot: pivot.length === 0 ? undefined : pivot[0].split(': ', 2)[1],
+    view,
   };
+}
+
+function hasPivot(rawFilters: readonly string[]) {
+  const pivot = rawFilters.filter((x) => x.startsWith('Pivot: '));
+  assertTrue(pivot.length <= 1, 'Only one pivot can be active');
+  return pivot.length === 1;
 }
 
 function generateColor(name: string, greyed: boolean, hovered: boolean) {
