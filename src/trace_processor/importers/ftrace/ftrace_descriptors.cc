@@ -24,7 +24,7 @@ namespace perfetto {
 namespace trace_processor {
 namespace {
 
-std::array<FtraceMessageDescriptor, 541> descriptors{{
+std::array<FtraceMessageDescriptor, 544> descriptors{{
     {nullptr, 0, {}},
     {nullptr, 0, {}},
     {nullptr, 0, {}},
@@ -5985,9 +5985,33 @@ std::array<FtraceMessageDescriptor, 541> descriptors{{
             {"vruntime", ProtoSchemaType::kUint64},
         },
     },
+    {
+        "kprobe_slice_begin",
+        1,
+        {
+            {},
+            {"name", ProtoSchemaType::kString},
+        },
+    },
+    {
+        "kprobe_slice_end",
+        1,
+        {
+            {},
+            {"name", ProtoSchemaType::kString},
+        },
+    },
+    {
+        "kprobe_instant",
+        1,
+        {
+            {},
+            {"name", ProtoSchemaType::kString},
+        },
+    },
 }};
 
-}  // namespace
+} // namespace
 
 FtraceMessageDescriptor* GetMessageDescriptorForId(size_t id) {
   PERFETTO_CHECK(id < descriptors.size());
@@ -6005,5 +6029,5 @@ FtraceMessageDescriptor* GetMessageDescriptorForName(base::StringView name) {
 size_t GetDescriptorsSize() {
   return descriptors.size();
 }
-}  // namespace trace_processor
-}  // namespace perfetto
+  } // namespace trace_processor
+} // namespace perfetto

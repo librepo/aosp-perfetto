@@ -48,7 +48,7 @@ class FtraceEventBundle;
 // ftrace event.
 class GroupAndName {
  public:
-  GroupAndName(const std::string& group, const std::string& name)
+  GroupAndName(std::string_view group, std::string_view name)
       : group_(group), name_(name) {}
 
   bool operator==(const GroupAndName& other) const {
