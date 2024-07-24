@@ -931,6 +931,21 @@ message EtwConfig {
 message FtraceConfig {
   // Ftrace events to record, example: "sched/sched_switch".
   repeated string ftrace_events = 1;
+
+  message KprobeEvent {
+    enum KprobeType {
+      KPROBE_TYPE_KPROBE = 0;
+      KPROBE_TYPE_KRETPROBE = 1;
+      KPROBE_TYPE_BOTH = 2;
+    }
+    optional string probe = 1;
+    optional KprobeType type = 2;
+  }
+
+  // Ftrace events to record, specific for kprobes and kretprobes, example:
+  // "kprobes/fuse_file_write_iter".
+  repeated KprobeEvent kprobe_events = 29;
+
   // Android-specific event categories:
   repeated string atrace_categories = 2;
   repeated string atrace_apps = 3;
@@ -8588,6 +8603,18 @@ message GenericFtraceEvent {
   repeated Field field = 2;
 }
 
+message KprobeEvent {
+  enum KprobeType {
+    KPROBE_TYPE_UNKNOWN = 0;
+    KPROBE_TYPE_BEGIN = 1;
+    KPROBE_TYPE_END = 2;
+    KPROBE_TYPE_INSTANT = 3;
+  }
+  optional string name = 1;
+  optional KprobeType type = 2;
+}
+
+
 // End of protos/perfetto/trace/ftrace/generic.proto
 
 // Begin of protos/perfetto/trace/ftrace/google_icc_trace.proto
@@ -8644,8 +8671,10 @@ message DrmSchedProcessJobFtraceEvent {
 
 // Begin of protos/perfetto/trace/ftrace/hyp.proto
 
-message HypEnterFtraceEvent {}
-message HypExitFtraceEvent {}
+message HypEnterFtraceEvent {
+}
+message HypExitFtraceEvent {
+}
 message HostHcallFtraceEvent {
   optional uint32 id = 1;
   optional uint32 invalid = 2;
@@ -9985,7 +10014,8 @@ message ScmCallStartFtraceEvent {
   optional uint64 x0 = 2;
   optional uint64 x5 = 3;
 }
-message ScmCallEndFtraceEvent {}
+message ScmCallEndFtraceEvent {
+}
 
 // End of protos/perfetto/trace/ftrace/scm.proto
 
@@ -11144,6 +11174,7 @@ message FtraceEvent {
     PixelMmKswapdWakeFtraceEvent pixel_mm_kswapd_wake = 538;
     PixelMmKswapdDoneFtraceEvent pixel_mm_kswapd_done = 539;
     SchedWakeupTaskAttrFtraceEvent sched_wakeup_task_attr = 540;
+    KprobeEvent kprobe_event = 541;
   }
 }
 

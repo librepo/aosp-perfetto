@@ -678,5 +678,6 @@ message FtraceEvent {
     PixelMmKswapdWakeFtraceEvent pixel_mm_kswapd_wake = 538;
     PixelMmKswapdDoneFtraceEvent pixel_mm_kswapd_done = 539;
     SchedWakeupTaskAttrFtraceEvent sched_wakeup_task_attr = 540;
+    KprobeEvent kprobe_event = 541;
   }
 }
