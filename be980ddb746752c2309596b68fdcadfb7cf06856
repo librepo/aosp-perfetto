@@ -50,6 +50,57 @@
       "message": "Hello Alexander,\n\nWould you mind taking a look?\n\nThanks!",
       "revId": "be980ddb746752c2309596b68fdcadfb7cf06856",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a662a9_e3d1eee4",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals_base.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-07-24T15:20:08Z",
+      "side": 1,
+      "message": "We have https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/perfetto_sql/stdlib/deprecated/v42/common/slices.sql;l\u003d34;drc\u003dc92752c6b4024e6159ffcdddba3f478d490d8c8a\n\nperhaps we should move it somewhere?\n\nPerhaps here: https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/perfetto_sql/stdlib/slices/hierarchy.sql",
+      "range": {
+        "startLine": 59,
+        "startChar": 36,
+        "endLine": 59,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9c6fdc10_750d6a45",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals_base.sql",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals_base.sql",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "  AND has_descendant_slice_with_name(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "be980ddb746752c2309596b68fdcadfb7cf06856",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
