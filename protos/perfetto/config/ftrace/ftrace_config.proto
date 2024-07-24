@@ -18,10 +18,25 @@ syntax = "proto2";
 
 package perfetto.protos;
 
-// Next id: 30
+// Next id: 31
 message FtraceConfig {
   // Ftrace events to record, example: "sched/sched_switch".
   repeated string ftrace_events = 1;
+
+  message KprobeEvent {
+    enum KprobeType {
+      KPROBE_TYPE_KPROBE = 0;
+      KPROBE_TYPE_KRETPROBE = 1;
+      KPROBE_TYPE_BOTH = 2;
+    }
+    optional string probe = 1;
+    optional KprobeType type = 2;
+  }
+
+  // Ftrace events to record, specific for kprobes and kretprobes, example:
+  // "kprobes/fuse_file_write_iter".
+  repeated KprobeEvent kprobe_events = 30;
+
   // Android-specific event categories:
   repeated string atrace_categories = 2;
   repeated string atrace_apps = 3;
