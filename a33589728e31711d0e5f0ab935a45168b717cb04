@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6d7d541_6271fa4d",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_estimate.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-24T23:52:21Z",
+      "side": 1,
+      "message": "Right, this will definitely have multiple time windows in the future.",
+      "parentUuid": "b33fb33c_b471c96a",
+      "range": {
+        "startLine": 19,
+        "startChar": 20,
+        "endLine": 19,
+        "endChar": 43
+      },
+      "revId": "a33589728e31711d0e5f0ab935a45168b717cb04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25e1f64d_874a739c",
         "filename": "src/trace_processor/metrics/sql/android/wattson_estimate.sql",
         "patchSetId": 3
@@ -97,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20a3d2b2_eaa146b8",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_estimate.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-24T23:52:21Z",
+      "side": 1,
+      "message": "Added some comments for each table.\n\nSaravana is right, I only want the duration in which Wattson is defined, which is a subset of the total trace. I can only calculate energy/power for the regions where Wattson is defined (the region where CPUfreq/idle are defined), so need to use the equivalent time region for all calculations.",
+      "parentUuid": "a4859448_f070636e",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "a33589728e31711d0e5f0ab935a45168b717cb04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a02d686b_26656732",
         "filename": "src/trace_processor/metrics/sql/android/wattson_estimate.sql",
         "patchSetId": 3
@@ -108,6 +156,30 @@
       "writtenOn": "2024-07-24T06:45:57Z",
       "side": 1,
       "message": "Why not just:\n```\nSELECT\n  MIN(ts) AS ts,\n  MAX(ts) - MIN(ts) AS dur,\n  0 AS period_id\nFROM _system_state_curves;\n```",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 35
+      },
+      "revId": "a33589728e31711d0e5f0ab935a45168b717cb04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c24dd2_be960de4",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_estimate.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-24T23:52:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a02d686b_26656732",
       "range": {
         "startLine": 21,
         "startChar": 0,
