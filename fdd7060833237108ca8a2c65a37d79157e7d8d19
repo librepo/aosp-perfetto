@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "919b33c5_85ad40a3",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-24T23:52:06Z",
+      "side": 1,
+      "message": "Switching to using `RUN_METRIC`, which I didn\u0027t know about before but is much cleaner and provides the functionality I was looking for.",
+      "parentUuid": "eca7a03c_0bbc02bd",
+      "range": {
+        "startLine": 18,
+        "startChar": 32,
+        "endLine": 18,
+        "endChar": 46
+      },
+      "revId": "fdd7060833237108ca8a2c65a37d79157e7d8d19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d00ea54c_36471e6f",
         "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/metrics_helper.sql",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-24T06:39:03Z",
       "side": 1,
       "message": "If this is only metrics_helper why doesn\u0027t it live in metrics? You wouldn\u0027t have to use macros there.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 2
+      },
+      "revId": "fdd7060833237108ca8a2c65a37d79157e7d8d19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65fd67d9_72484c13",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/metrics_helper.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-24T23:52:06Z",
+      "side": 1,
+      "message": "OK this is exactly what I was looking for. I think you are referring to `RUN_METRIC`, which was a portion of the documentation I missed.\n\nAll the weird things I was doing before were just attempts to _not_ have duplicate code, and `RUN_METRIC` provides the composability I need without being awkward.",
+      "parentUuid": "d00ea54c_36471e6f",
       "range": {
         "startLine": 2,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c19fb0_8aa0f8b4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/metrics_helper.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-24T23:52:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c86bebda_5a1bd116",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "fdd7060833237108ca8a2c65a37d79157e7d8d19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efd1ad76_6d8404c4",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-07-24T06:39:03Z",
       "side": 1,
       "message": "It is very weird approach. You provide any table but you group by a very specific column? Either change it to `id` (you can use interval intersect then) or provide column name as the macro argument.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 21
+      },
+      "revId": "fdd7060833237108ca8a2c65a37d79157e7d8d19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7645300_fedd0032",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/metrics_helper.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-24T23:52:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efd1ad76_6d8404c4",
       "range": {
         "startLine": 40,
         "startChar": 0,
