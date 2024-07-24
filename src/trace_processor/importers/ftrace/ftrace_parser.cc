@@ -106,6 +106,8 @@ namespace {
 using protozero::ConstBytes;
 using protozero::ProtoDecoder;
 
+typedef protos::pbzero::perfetto_pbzero_enum_KprobeEvent::KprobeType KprobeType;
+
 struct FtraceEventAndFieldId {
   uint32_t event_id;
   uint32_t field_id;
@@ -725,6 +727,7 @@ base::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
   }
   uint32_t pid = static_cast<uint32_t>(raw_pid);
 
+
   for (auto fld = decoder.ReadField(); fld.valid(); fld = decoder.ReadField()) {
     bool is_metadata_field = fld.id() == FtraceEvent::kPidFieldNumber ||
                              fld.id() == FtraceEvent::kTimestampFieldNumber;
@@ -762,6 +765,10 @@ base::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
     switch (fld.id()) {
       case FtraceEvent::kSchedSwitchFieldNumber: {
         ParseSchedSwitch(cpu, ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kKprobeEventFieldNumber: {
+        ParseKprobe(ts, pid, fld_bytes);
         break;
       }
       case FtraceEvent::kSchedWakingFieldNumber: {
@@ -1583,6 +1590,34 @@ void FtraceParser::ParseSchedSwitch(uint32_t cpu,
   FtraceSchedEventTracker::GetOrCreate(context_)->PushSchedSwitch(
       cpu, timestamp, prev_pid, ss.prev_comm(), ss.prev_prio(), ss.prev_state(),
       next_pid, ss.next_comm(), ss.next_prio());
+}
+
+PERFETTO_ALWAYS_INLINE
+void FtraceParser::ParseKprobe(int64_t timestamp,
+                               uint32_t pid,
+                               ConstBytes blob) {
+  protos::pbzero::KprobeEvent::Decoder kp(blob.data, blob.size);
+
+  auto kprobe_type = static_cast<KprobeType>(kp.type());
+  StringId name_id = context_->storage->InternString(kp.name());
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  switch (kprobe_type) {
+    case KprobeType::KPROBE_TYPE_BEGIN:
+      context_->slice_tracker->Begin(timestamp, track_id,
+                                     kNullStringId /* cat */, name_id);
+      break;
+    case KprobeType::KPROBE_TYPE_END:
+      context_->slice_tracker->End(timestamp, track_id, kNullStringId /* cat */,
+                                   name_id);
+      break;
+    case KprobeType::KPROBE_TYPE_INSTANT:
+      context_->slice_tracker->Scoped(timestamp, track_id, kNullStringId,
+                                      name_id, 0);
+      break;
+    case KprobeType::KPROBE_TYPE_UNKNOWN:
+      break;
+  }
 }
 
 void FtraceParser::ParseSchedWaking(int64_t timestamp,
