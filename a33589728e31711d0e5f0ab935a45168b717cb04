@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ecb6b7d_8b04aa0a",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_estimate.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-24T06:45:57Z",
+      "side": 1,
+      "message": "singular window",
+      "range": {
+        "startLine": 19,
+        "startChar": 20,
+        "endLine": 19,
+        "endChar": 43
+      },
+      "revId": "a33589728e31711d0e5f0ab935a45168b717cb04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25e1f64d_874a739c",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_estimate.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-24T06:45:57Z",
+      "side": 1,
+      "message": "Can you please explain why are you doing this for the start and end of curves and not for whole trace or something more meaningful?",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "a33589728e31711d0e5f0ab935a45168b717cb04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a02d686b_26656732",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_estimate.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-24T06:45:57Z",
+      "side": 1,
+      "message": "Why not just:\n```\nSELECT\n  MIN(ts) AS ts,\n  MAX(ts) - MIN(ts) AS dur,\n  0 AS period_id\nFROM _system_state_curves;\n```",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 35
+      },
+      "revId": "a33589728e31711d0e5f0ab935a45168b717cb04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
