@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6601e28c_f1ff3f06",
+        "filename": "protos/perfetto/metrics/android/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-24T06:41:57Z",
+      "side": 1,
+      "message": "wattson_in_time_period?",
+      "range": {
+        "startLine": 84,
+        "startChar": 13,
+        "endLine": 84,
+        "endChar": 24
+      },
+      "revId": "72a691df1066b660e191dc50f44c2e346b334d4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
