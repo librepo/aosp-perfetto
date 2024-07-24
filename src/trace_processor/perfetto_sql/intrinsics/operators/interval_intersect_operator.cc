@@ -35,7 +35,7 @@
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/status.h"
-#include "src/trace_processor/containers/interval_tree.h"
+#include "src/trace_processor/containers/interval_operator.h"
 #include "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h"
 #include "src/trace_processor/sqlite/bindings/sqlite_result.h"
 #include "src/trace_processor/sqlite/module_lifecycle_manager.h"
@@ -132,10 +132,10 @@ base::StatusOr<Cursor::TreesMap> CreateIntervalTrees(
     }
   }
 
-  base::FlatHashMap<Cursor::TreesKey, std::vector<IntervalTree::Interval>>
+  base::FlatHashMap<Cursor::TreesKey, std::vector<IntervalsOperator::Interval>>
       sorted_intervals;
   for (Table::Iterator it = t->IterateRows(); it; ++it) {
-    IntervalTree::Interval i;
+    IntervalsOperator::Interval i;
     i.start = static_cast<uint64_t>(it.Get(ts_col_idx).AsLong());
     i.end = static_cast<uint64_t>(it.Get(ts_end_col_idx).AsLong());
     i.id = static_cast<uint32_t>(it.Get(id_col_idx).AsLong());
@@ -150,8 +150,8 @@ base::StatusOr<Cursor::TreesMap> CreateIntervalTrees(
 
   Cursor::TreesMap ret;
   for (auto it = sorted_intervals.GetIterator(); it; ++it) {
-    IntervalTree x(it.value());
-    ret[it.key()] = std::make_unique<IntervalTree>(std::move(x));
+    IntervalsOperator x(it.value());
+    ret[it.key()] = std::make_unique<IntervalsOperator>(std::move(x));
   }
   return std::move(ret);
 }
