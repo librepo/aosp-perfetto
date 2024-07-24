@@ -26,7 +26,7 @@
 #include "perfetto/ext/base/hash.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/bit_vector.h"
-#include "src/trace_processor/containers/interval_tree.h"
+#include "src/trace_processor/containers/interval_operator.h"
 #include "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h"
 #include "src/trace_processor/sqlite/bindings/sqlite_module.h"
 #include "src/trace_processor/sqlite/module_lifecycle_manager.h"
@@ -58,7 +58,7 @@ struct IntervalIntersectOperator : sqlite::Module<IntervalIntersectOperator> {
   struct Cursor : sqlite::Module<IntervalIntersectOperator>::Cursor {
     using TreesKey = uint64_t;
     using TreesMap = base::FlatHashMap<TreesKey,
-                                       std::unique_ptr<IntervalTree>,
+                                       std::unique_ptr<IntervalIntersecter>,
                                        base::AlreadyHashed<TreesKey>>;
 
     struct InnerData {

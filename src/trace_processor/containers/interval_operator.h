@@ -14,13 +14,14 @@
  * limitations under the License.
  */
 
-#ifndef SRC_TRACE_PROCESSOR_CONTAINERS_INTERVAL_TREE_H_
-#define SRC_TRACE_PROCESSOR_CONTAINERS_INTERVAL_TREE_H_
+#ifndef SRC_TRACE_PROCESSOR_CONTAINERS_INTERVAL_OPERATOR_H_
+#define SRC_TRACE_PROCESSOR_CONTAINERS_INTERVAL_OPERATOR_H_
 
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
 #include <limits>
+#include <memory>
 #include <utility>
 #include <vector>
 
@@ -32,20 +33,20 @@ namespace perfetto::trace_processor {
 using Ts = uint64_t;
 using Id = uint32_t;
 
+struct Interval {
+  Ts start;
+  Ts end;
+  Id id;
+};
+
 // An implementation of a centered interval tree data structure, designed to
 // efficiently find all overlap queries on a set of intervals. Centered interval
 // tree has a build complexity of O(N*logN) and a query time of O(logN + k),
 // where k is the number of overlaps in the dataset.
 class IntervalTree {
  public:
-  // Maps to one trace processor slice.
-  struct Interval {
-    Ts start;
-    Ts end;
-    Id id;
-  };
-
-  // Creates an interval tree from the vector of intervals.
+  // Creates an interval tree from the vector of intervals if needed. Otherwise
+  // copies the vector of intervals.
   explicit IntervalTree(const std::vector<Interval>& sorted_intervals) {
     nodes_.reserve(sorted_intervals.size());
     Node root_node(sorted_intervals.data(), sorted_intervals.size(), nodes_);
@@ -178,6 +179,87 @@ class IntervalTree {
   std::vector<Node> nodes_;
 };
 
+// Use for intersecti
+class IntervalIntersecter {
+ public:
+  // Creates an interval tree from the vector of intervals if needed. Otherwise
+  // copies the vector of intervals.
+  explicit IntervalIntersecter(const std::vector<Interval>& sorted_intervals,
+                               bool use_interval_tree = true,
+                               bool nonoverlapping = false)
+      : use_interval_tree_(use_interval_tree),
+        nonoverlapping_(nonoverlapping),
+        intervals_(sorted_intervals) {
+    if (use_interval_tree_) {
+      tree = std::make_unique<IntervalTree>(intervals_);
+    }
+  }
+
+  // Modifies |res| to contain Interval::Id of all intervals that overlap
+  // interval (s, e).
+  void FindOverlaps(uint64_t s, uint64_t e, std::vector<Id>& res) const {
+    if (use_interval_tree_) {
+      tree->FindOverlaps(s, e, res);
+      return;
+    }
+
+    if (nonoverlapping_) {
+      // Find the first interval that starts after |s|.
+      auto overlap =
+          std::lower_bound(intervals_.begin(), intervals_.end(), s,
+                           [](const Interval& interval, uint64_t start) {
+                             return interval.end <= start;
+                           });
+
+      for (; overlap != intervals_.end() && overlap->start < e; ++overlap) {
+        res.push_back(overlap->id);
+      }
+      return;
+    }
+
+    PERFETTO_FATAL("Not implemented");
+  }
+
+  // Modifies |res| to contain all overlaps (as Intervals) that overlap interval
+  // (s, e).
+  void FindOverlaps(Ts s, Ts e, std::vector<Interval>& res) const {
+    if (use_interval_tree_) {
+      tree->FindOverlaps(s, e, res);
+      return;
+    }
+
+    if (nonoverlapping_) {
+      // Find the first interval that starts after |s|.
+      auto overlap =
+          std::lower_bound(intervals_.begin(), intervals_.end(), s,
+                           [](const Interval& interval, uint64_t start) {
+                             return interval.end <= start;
+                           });
+
+      for (; overlap != intervals_.end() && overlap->start < e; ++overlap) {
+        Interval new_int;
+        new_int.start = std::max(s, overlap->start);
+        new_int.end = std::min(e, overlap->end);
+        new_int.id = overlap->id;
+        res.push_back(new_int);
+      }
+      return;
+    }
+
+    PERFETTO_FATAL("Not implemented");
+  }
+
+ private:
+  bool use_interval_tree_ = true;
+  bool nonoverlapping_ = false;
+
+  // If |use_interval_tree_|.
+  std::unique_ptr<IntervalTree> tree;
+
+  // For other cases.
+  const std::vector<Interval>& intervals_;
+};
+
 }  // namespace perfetto::trace_processor
 
-#endif  // SRC_TRACE_PROCESSOR_CONTAINERS_INTERVAL_TREE_H_
+#endif  // SRC_TRACE_PROCESSOR_CONTAINERS_INTERVAL_OPERATOR_H_
