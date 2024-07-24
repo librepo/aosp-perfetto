@@ -26,7 +26,7 @@ LIMIT 1;
 
 CREATE PERFETTO FUNCTION _is_libcore_or_primitive(obj_name STRING)
 RETURNS BOOL AS
-SELECT $obj_name GLOB 'java.*'
+SELECT ($obj_name GLOB 'java.*' AND NOT $obj_name GLOB 'java.lang.Class<*>')
   OR $obj_name GLOB 'int[*'
   OR $obj_name GLOB 'long[*'
   OR $obj_name GLOB 'byte[*'
@@ -71,9 +71,8 @@ CREATE PERFETTO TABLE android_heap_graph_class_aggregation (
   type_id INT,
   -- Class name (deobfuscated if available)
   type_name STRING,
-  -- Type breakdown: is an instance of a libcore object (java.*) or primitive)
-  -- that is a heap root
-  is_libcore_or_primitive_heap_root BOOL,
+  -- Is type an instance of a libcore object (java.*) or primitive
+  is_libcore_or_primitive BOOL,
   -- Count of class instances
   obj_count INT,
   -- Size of class instances
@@ -102,7 +101,6 @@ WITH base AS (
     obj.upid,
     obj.graph_sample_ts,
     obj.type_id,
-    obj.root_type IS NOT NULL AS is_heap_root,
     COUNT(1) AS obj_count,
     SUM(self_size) AS size_bytes,
     SUM(native_size) AS native_size_bytes,
@@ -124,10 +122,8 @@ SELECT
   graph_sample_ts,
   type_id,
   IFNULL(cls.deobfuscated_name, cls.name) AS type_name,
-  (
-    is_heap_root AND
-    _is_libcore_or_primitive(IFNULL(cls.deobfuscated_name, cls.name))
-  ) AS is_libcore_or_primitive_heap_root,
+  _is_libcore_or_primitive(IFNULL(cls.deobfuscated_name, cls.name))
+    AS is_libcore_or_primitive,
   SUM(obj_count) AS obj_count,
   SUM(size_bytes) AS size_bytes,
   SUM(native_size_bytes) AS native_size_bytes,
