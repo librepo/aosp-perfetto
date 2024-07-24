@@ -49,6 +49,9 @@ class FtraceProcfs {
   // Enable the event under with the given |group| and |name|.
   bool EnableEvent(const std::string& group, const std::string& name);
 
+  // Create the kprobe event for |name|.
+  bool CreateKprobeEvent(const std::string& group, const std::string& name);
+
   // Disable the event under with the given |group| and |name|.
   bool DisableEvent(const std::string& group, const std::string& name);
 
@@ -188,6 +191,9 @@ class FtraceProcfs {
   static bool CheckRootPath(const std::string& root);
 
   bool WriteNumberToFile(const std::string& path, size_t value);
+
+  // Remove kprobe event from the system
+  bool RemoveKprobeEvent(const std::string& group, const std::string& name);
 
   const std::string root_;
 };
