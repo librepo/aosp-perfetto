@@ -12,6 +12,9 @@
 -- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
+
+INCLUDE PERFETTO MODULE slices.hierarchy;
+
 --
 -- WARNING: This metric should not be used as a source of truth. It is under
 --          active development and the values & meaning might change without
@@ -55,7 +58,7 @@ SELECT
           ELSE "unknown" END)
   ELSE "regular" END AS delay_type;
 
--- Get all InputLatency::GestureScrollUpdate events, to use their
+-- Get all EventLatency events for scroll updates to use their
 -- flows later on to decide how much time we waited from queueing the event
 -- until we started processing it.
 DROP VIEW IF EXISTS chrome_valid_gesture_updates;
@@ -63,18 +66,18 @@ CREATE PERFETTO VIEW chrome_valid_gesture_updates
 AS
 SELECT
   name,
-  EXTRACT_ARG(
-    arg_set_id, 'chrome_latency_info.trace_id') AS trace_id,
+  EXTRACT_arg(arg_set_id, "event_latency.event_latency_id") AS trace_id,
   ts,
-  id,
+  s.id,
   dur
 FROM
-  {{slice_table_name}}
+  {{slice_table_name}} AS s JOIN args USING(arg_set_id)
 WHERE
-  name = 'InputLatency::GestureScrollUpdate'
-  AND EXTRACT_ARG(
-    arg_set_id, "chrome_latency_info.is_coalesced")
-  = 0
+  NAME = "EventLatency"
+  AND (args.string_value GLOB "*GESTURE_SCROLL_UPDATE"
+  OR args.string_value = "GESTURE_SCROLL_END")
+  AND _slice_has_descendant_slice_with_name(
+    s.id, "SubmitCompositorFrameToPresentationCompositorFrame")
 ORDER BY trace_id;
 
 -- Get all chrome_latency_info_for_gesture_slices where trace_ids are not -1,
