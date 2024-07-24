@@ -220,6 +220,11 @@ class FtraceConfigMuxer {
   // atrace category -> Will add events in that category.
   std::set<GroupAndName> GetFtraceEvents(const FtraceConfig& request,
                                          const ProtoTranslationTable*);
+  void EnableFtraceEvent(const FtraceConfig& request,
+                         const GroupAndName& group_and_name,
+                         Event::EventType type,
+                         EventFilter* filter,
+                         FtraceSetupErrors* errors);
 
   // Returns true if the event filter has at least one event from group.
   bool FilterHasGroup(const EventFilter& filter, const std::string& group);

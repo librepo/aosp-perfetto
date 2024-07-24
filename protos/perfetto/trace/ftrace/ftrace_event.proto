@@ -53,6 +53,8 @@ import "protos/perfetto/trace/ftrace/ipi.proto";
 import "protos/perfetto/trace/ftrace/irq.proto";
 import "protos/perfetto/trace/ftrace/kgsl.proto";
 import "protos/perfetto/trace/ftrace/kmem.proto";
+import "protos/perfetto/trace/ftrace/kprobe.proto";
+import "protos/perfetto/trace/ftrace/kretprobe.proto";
 import "protos/perfetto/trace/ftrace/kvm.proto";
 import "protos/perfetto/trace/ftrace/lowmemorykiller.proto";
 import "protos/perfetto/trace/ftrace/lwis.proto";
@@ -674,5 +676,8 @@ message FtraceEvent {
     KgslAdrenoCmdbatchSubmittedFtraceEvent kgsl_adreno_cmdbatch_submitted = 535;
     KgslAdrenoCmdbatchSyncFtraceEvent kgsl_adreno_cmdbatch_sync = 536;
     KgslAdrenoCmdbatchRetiredFtraceEvent kgsl_adreno_cmdbatch_retired = 537;
+    KprobeGenericFtraceEvent kprobe_generic = 538;
+    KretprobeGenericFtraceEvent kretprobe_generic = 539;
+    KprobeCompactEvent compact_kprobe = 540;
   }
 }

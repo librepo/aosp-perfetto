@@ -563,7 +563,14 @@ const Event* ProtoTranslationTable::GetOrCreateEvent(
   // Set known event variables
   Event* e = &events_.at(ftrace_event.id);
   e->ftrace_event_id = ftrace_event.id;
-  e->proto_field_id = protos::pbzero::FtraceEvent::kGenericFieldNumber;
+  if ("kprobe" == group_and_name.group()) {
+    e->proto_field_id = protos::pbzero::FtraceEvent::kKprobeGenericFieldNumber;
+  } else if ("kretprobe" == group_and_name.group()) {
+    e->proto_field_id =
+        protos::pbzero::FtraceEvent::kKretprobeGenericFieldNumber;
+  } else {
+    e->proto_field_id = protos::pbzero::FtraceEvent::kGenericFieldNumber;
+  }
   e->name = InternString(group_and_name.name());
   e->group = InternString(group_and_name.group());
 

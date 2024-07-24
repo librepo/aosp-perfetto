@@ -18,15 +18,19 @@ syntax = "proto2";
 
 import "protos/perfetto/trace/ftrace/ftrace_event.proto";
 import "protos/perfetto/trace/ftrace/ftrace_stats.proto";
+import "protos/perfetto/trace/ftrace/generic.proto";
 
 package perfetto.protos;
 
 // The result of tracing one or more ftrace data pages from a single per-cpu
 // kernel ring buffer. If collating multiple pages' worth of events, all of
 // them come from contiguous pages, with no kernel data loss in between.
+// next 11
 message FtraceEventBundle {
   optional uint32 cpu = 1;
   repeated FtraceEvent event = 2;
+
+  repeated KprobeCompactEvent kprobe_event = 10;
 
   // Set to true if there was data loss between the last time we've read from
   // the corresponding per-cpu kernel buffer, and the earliest event recorded

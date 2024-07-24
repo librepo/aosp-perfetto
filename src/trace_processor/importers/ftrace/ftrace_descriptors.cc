@@ -24,7 +24,7 @@ namespace perfetto {
 namespace trace_processor {
 namespace {
 
-std::array<FtraceMessageDescriptor, 538> descriptors{{
+std::array<FtraceMessageDescriptor, 541> descriptors{{
     {nullptr, 0, {}},
     {nullptr, 0, {}},
     {nullptr, 0, {}},
@@ -5948,6 +5948,32 @@ std::array<FtraceMessageDescriptor, 538> descriptors{{
             {"submitted_to_rb", ProtoSchemaType::kUint64},
             {"retired_on_gmu", ProtoSchemaType::kUint64},
             {"active", ProtoSchemaType::kUint64},
+        },
+    },
+    {
+        "kprobe_generic",
+        1,
+        {
+            {},
+            {"__probe_ip", ProtoSchemaType::kUint64},
+        },
+    },
+    {
+        "kretprobe_generic",
+        2,
+        {
+            {},
+            {"__probe_func", ProtoSchemaType::kUint64},
+            {"__probe_ret_ip", ProtoSchemaType::kUint64},
+        },
+    },
+    {
+        "compact_kprobe",
+        2,
+        {
+            {},
+            {"name", ProtoSchemaType::kString},
+            {"type", ProtoSchemaType::kInt32},
         },
     },
 }};

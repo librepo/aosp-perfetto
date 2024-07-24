@@ -53,6 +53,8 @@ ftrace_proto_names = [
   "irq.proto",
   "kgsl.proto",
   "kmem.proto",
+  "kprobe.proto",
+  "kretprobe.proto",
   "kvm.proto",
   "lowmemorykiller.proto",
   "lwis.proto",
