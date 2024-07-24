@@ -16,6 +16,24 @@
       "message": "Looks like the screenshots are partially misaligned. Did you rebaseline on a mac?",
       "revId": "875ac2d869334bd6d0aa9d516c176ccb6ffc3f36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "449bc757_fb01f83d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-07-24T13:58:59Z",
+      "side": 1,
+      "message": "Yep, I use mac as my primary development platform. Is it a known problem?",
+      "parentUuid": "9cd75b39_21024af0",
+      "revId": "875ac2d869334bd6d0aa9d516c176ccb6ffc3f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
