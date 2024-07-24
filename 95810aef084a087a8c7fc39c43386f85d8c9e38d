@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88f6875c_c552bac4",
+        "filename": "ui/src/widgets/flamegraph.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-24T14:03:15Z",
+      "side": 1,
+      "message": "I think the same could be acheived by adding a left/right margin to the left label.",
+      "range": {
+        "startLine": 544,
+        "startChar": 8,
+        "endLine": 544,
+        "endChar": 21
+      },
+      "revId": "95810aef084a087a8c7fc39c43386f85d8c9e38d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "731835e2_053b2dd9",
+        "filename": "ui/src/widgets/flamegraph.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-24T14:03:15Z",
+      "side": 1,
+      "message": "The \u003clabel\u003e element is typically used to link an input element with some text, so that you can click the label to toggle the state of the input. It doesn\u0027t look like it\u0027s working as intended here and I\u0027m not convinced we can apply multiple labels to a single switch (could be wrong)",
+      "range": {
+        "startLine": 545,
+        "startChar": 11,
+        "endLine": 545,
+        "endChar": 16
+      },
+      "revId": "95810aef084a087a8c7fc39c43386f85d8c9e38d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47b65d20_4ba8b47c",
+        "filename": "ui/src/widgets/flamegraph.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-24T14:03:15Z",
+      "side": 1,
+      "message": "I\u0027m not convinced a switch is the right tool for the job here: see https://m3.material.io/components/switch/guidelines#59aa5700-2061-4f12-ad17-3afeb6b1c805\n\nhaving said that we don\u0027t have a widget for segmented buttons...",
+      "range": {
+        "startLine": 547,
+        "startChar": 8,
+        "endLine": 547,
+        "endChar": 19
+      },
+      "revId": "95810aef084a087a8c7fc39c43386f85d8c9e38d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
