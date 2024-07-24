@@ -144,6 +144,40 @@ bool FtraceProcfs::EnableEvent(const std::string& group,
   return AppendToFile(path, group + ":" + name);
 }
 
+bool FtraceProcfs::CreateKprobeEvent(const std::string& group,
+                                     const std::string& name) {
+  bool is_retprobe = std::string("kretprobe") == group;
+
+  std::string path = root_ + "kprobe_events";
+  std::string probe =
+      (is_retprobe ? "r:" : "p:") + group + "/" + name + " " + name;
+
+  PERFETTO_DLOG("Writing \"%s >> %s\"", probe.c_str(), path.c_str());
+
+  bool ret = AppendToFile(path, probe);
+  if (!ret) {
+    PERFETTO_PLOG("Failed writing '%s' to '%s'", probe.c_str(), path.c_str());
+    if (errno == EEXIST) {
+      // The kprobe event defined by group/name already exists.
+      // TODO maybe because the /sys/kernel/tracing/kprobe_events file has not
+      // been properly cleaned up after tracing
+      return true;
+    }
+  }
+
+  return ret;
+}
+
+/*
+ * Utility function to remove kprobe event from the system
+ */
+bool FtraceProcfs::RemoveKprobeEvent(const std::string& group,
+                                     const std::string& name) {
+  PERFETTO_DLOG("RemoveKprobeEvent %s::%s", group.c_str(), name.c_str());
+  std::string path = root_ + "kprobe_events";
+  return AppendToFile(path, "-:" + group + "/" + name);
+}
+
 bool FtraceProcfs::DisableEvent(const std::string& group,
                                 const std::string& name) {
   std::string path = root_ + "events/" + group + "/" + name + "/enable";
@@ -152,6 +186,10 @@ bool FtraceProcfs::DisableEvent(const std::string& group,
   if (!ret) {
     path = root_ + "set_event";
     ret = AppendToFile(path, "!" + group + ":" + name);
+  }
+
+  if (ret && (group == kprobe_group || group == kretprobe_group)) {
+    ret = RemoveKprobeEvent(group, name);
   }
 
   // Remove any associated event triggers after disabling the event
@@ -168,8 +206,17 @@ bool FtraceProcfs::IsEventAccessible(const std::string& group,
 }
 
 bool FtraceProcfs::DisableAllEvents() {
+  std::string path_kprobes = root_ + "kprobe_events";
   std::string path = root_ + "events/enable";
-  return WriteToFile(path, "0");
+  bool success = true;
+
+  if (!WriteToFile(path, "0"))
+    success = false;
+
+  if (!WriteToFile(path_kprobes, ""))
+    success = false;
+
+  return success;
 }
 
 std::string FtraceProcfs::ReadEventFormat(const std::string& group,

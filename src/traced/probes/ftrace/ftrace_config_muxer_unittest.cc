@@ -469,6 +469,7 @@ TEST_F(FtraceConfigMuxerFakeTableTest, TurnFtraceOnOff) {
   EXPECT_CALL(ftrace_, WriteToFile("/root/trace_clock", "boot"));
   EXPECT_CALL(ftrace_,
               WriteToFile("/root/events/sched/sched_switch/enable", "1"));
+  EXPECT_CALL(ftrace_, WriteToFile("/root/kprobe_events", ""));
 
   FtraceConfigId id = 97;
   ASSERT_TRUE(model_.SetupConfig(id, config));
@@ -498,6 +499,7 @@ TEST_F(FtraceConfigMuxerFakeTableTest, TurnFtraceOnOff) {
   EXPECT_CALL(ftrace_, ClearFile("/root/trace"));
   EXPECT_CALL(ftrace_, ClearFile(MatchesRegex("/root/per_cpu/cpu[0-9]/trace")));
   EXPECT_CALL(ftrace_, WriteToFile("/root/tracing_on", "1"));
+  EXPECT_CALL(ftrace_, WriteToFile("/root/kprobe_events", ""));
 
   ASSERT_TRUE(model_.RemoveConfig(id));
 }
@@ -1034,6 +1036,7 @@ TEST_F(FtraceConfigMuxerFakeTableTest, FallbackOnSetEvent) {
       .WillOnce(Return(false));
   EXPECT_CALL(ftrace_, AppendToFile("/root/set_event", "cgroup:cgroup_mkdir"))
       .WillOnce(Return(true));
+  EXPECT_CALL(ftrace_, WriteToFile("/root/kprobe_events", ""));
   FtraceConfigId id = 97;
   ASSERT_TRUE(model_.SetupConfig(id, config));
 
@@ -1066,6 +1069,7 @@ TEST_F(FtraceConfigMuxerFakeTableTest, FallbackOnSetEvent) {
   EXPECT_CALL(ftrace_, ClearFile("/root/trace"));
   EXPECT_CALL(ftrace_, ClearFile(MatchesRegex("/root/per_cpu/cpu[0-9]/trace")));
   EXPECT_CALL(ftrace_, WriteToFile("/root/tracing_on", "1"));
+  EXPECT_CALL(ftrace_, WriteToFile("/root/kprobe_events", ""));
   ASSERT_TRUE(model_.RemoveConfig(id));
 }
 
@@ -1235,6 +1239,7 @@ TEST_F(FtraceConfigMuxerMockTableTest, AddGenericEvent) {
   EXPECT_CALL(ftrace_, WriteToFile("/root/trace_clock", "boot"));
   EXPECT_CALL(ftrace_,
               WriteToFile("/root/events/power/cpu_frequency/enable", "1"));
+  EXPECT_CALL(ftrace_, WriteToFile("/root/kprobe_events", ""));
   EXPECT_CALL(*mock_table_, GetEvent(GroupAndName("power", "cpu_frequency")))
       .Times(AnyNumber());
 
@@ -1286,6 +1291,7 @@ TEST_F(FtraceConfigMuxerMockTableTest, AddAllEvents) {
               WriteToFile("/root/events/sched/sched_switch/enable", "1"));
   EXPECT_CALL(ftrace_,
               WriteToFile("/root/events/sched/sched_new_event/enable", "1"));
+  EXPECT_CALL(ftrace_, WriteToFile("/root/kprobe_events", ""));
 
   std::set<std::string> n = {"sched_switch", "sched_new_event"};
   ON_CALL(ftrace_, GetEventNamesForGroup("events/sched"))
