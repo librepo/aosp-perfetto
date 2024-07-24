@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eca7a03c_0bbc02bd",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-24T06:39:03Z",
+      "side": 1,
+      "message": "So, this is your package so I will not be very pushing hard, but I strongly believe this is not a way to go. This code is messy as it is, with how the code is structured. Creating modules like `metrics_helpers` will likely create high amount of tech debt. Modules should be focused on what is being achieved when including, not why do they exist or who is the current user.",
+      "range": {
+        "startLine": 18,
+        "startChar": 32,
+        "endLine": 18,
+        "endChar": 46
+      },
+      "revId": "fdd7060833237108ca8a2c65a37d79157e7d8d19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d00ea54c_36471e6f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/metrics_helper.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-24T06:39:03Z",
+      "side": 1,
+      "message": "If this is only metrics_helper why doesn\u0027t it live in metrics? You wouldn\u0027t have to use macros there.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 2
+      },
+      "revId": "fdd7060833237108ca8a2c65a37d79157e7d8d19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c86bebda_5a1bd116",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/metrics_helper.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-24T06:39:03Z",
+      "side": 1,
+      "message": "Please use standard names for macros, for example $windowed_table? $slices_table?\nHere and below.",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "fdd7060833237108ca8a2c65a37d79157e7d8d19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efd1ad76_6d8404c4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/metrics_helper.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-24T06:39:03Z",
+      "side": 1,
+      "message": "It is very weird approach. You provide any table but you group by a very specific column? Either change it to `id` (you can use interval intersect then) or provide column name as the macro argument.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 21
+      },
+      "revId": "fdd7060833237108ca8a2c65a37d79157e7d8d19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
