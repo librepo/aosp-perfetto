@@ -47,6 +47,7 @@ namespace perfetto {
 namespace {
 
 using FtraceParseStatus = protos::pbzero::FtraceParseStatus;
+using KprobeType = protos::pbzero::perfetto_pbzero_enum_KprobeEvent::KprobeType;
 
 // If the compact_sched buffer accumulates more unique strings, the reader will
 // flush it to reset the interning state (and make it cheap again).
@@ -724,8 +725,18 @@ bool CpuReader::ParseEvent(uint16_t ftrace_event_id,
     success &=
         ParseField(*common_pid_field, start, end, table, message, metadata);
 
-  protozero::Message* nested =
-      message->BeginNestedMessage<protozero::Message>(info.proto_field_id);
+  protozero::Message* nested;
+  if (PERFETTO_UNLIKELY(
+          info.proto_field_id ==
+              protos::pbzero::FtraceEvent::kKprobeGenericFieldNumber ||
+          info.proto_field_id ==
+              protos::pbzero::FtraceEvent::kKretprobeGenericFieldNumber)) {
+    nested = message->BeginNestedMessage<protozero::Message>(
+        protos::pbzero::FtraceEvent::kCompactKprobeFieldNumber);
+  } else {
+    nested =
+        message->BeginNestedMessage<protozero::Message>(info.proto_field_id);
+  }
 
   // Parse generic (not known at compile time) event.
   if (PERFETTO_UNLIKELY(info.proto_field_id ==
@@ -746,6 +757,34 @@ bool CpuReader::ParseEvent(uint16_t ftrace_event_id,
                  info.proto_field_id ==
                  protos::pbzero::FtraceEvent::kSysExitFieldNumber)) {
     success &= ParseSysExit(info, start, end, ds_config, nested, metadata);
+  } else if (PERFETTO_UNLIKELY(
+                 info.proto_field_id ==
+                     protos::pbzero::FtraceEvent::kKprobeGenericFieldNumber ||
+                 info.proto_field_id == protos::pbzero::FtraceEvent::
+                                            kKretprobeGenericFieldNumber)) {
+    nested->AppendString(1, info.name);
+    switch (info.type) {
+      case Event::kKprobe:
+      case Event::kKretprobe:
+        nested->AppendVarInt(2, KprobeType::KPROBE_TYPE_INSTANT);
+        break;
+      case Event::kKprobeBegin:
+        nested->AppendVarInt(2, KprobeType::KPROBE_TYPE_BEGIN);
+        break;
+      case Event::kKprobeEnd:
+        nested->AppendVarInt(2, KprobeType::KPROBE_TYPE_END);
+        break;
+      case Event::kEvent:
+        PERFETTO_ELOG(
+            "ParseEvent:: found unexpected kprobes event with field type "
+            "kEvent.");
+        break;
+      case Event::kUnknown:
+        PERFETTO_ELOG(
+            "ParseEvent:: found unexpected kprobes event with field type "
+            "kUnknown");
+        break;
+    }
   } else {  // Parse all other events.
     for (const Field& field : info.fields) {
       success &= ParseField(field, start, end, table, nested, metadata);

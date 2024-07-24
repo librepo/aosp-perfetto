@@ -169,6 +169,10 @@ void GenerateFtraceEventProto(const std::vector<FtraceEventName>& raw_eventlist,
       *fout << "    GenericFtraceEvent generic = " << i << ";\n";
       ++i;
     }
+    if (i == 540) {
+      *fout << "    KprobeEvent compact_kprobe = " << i << ";\n";
+      ++i;
+    }
   }
   *fout << "  }\n";
   *fout << "}\n";

@@ -534,3 +534,5 @@ kgsl/adreno_cmdbatch_sync
 kgsl/adreno_cmdbatch_retired
 pixel_mm/pixel_mm_kswapd_wake
 pixel_mm/pixel_mm_kswapd_done
+kprobe/kprobe_generic
+kretprobe/kretprobe_generic
