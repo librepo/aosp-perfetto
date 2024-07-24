@@ -22,7 +22,6 @@
 #include "src/trace_processor/importers/common/track_tracker.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state.h"
 #include "src/trace_processor/importers/proto/proto_trace_reader.h"
-#include "src/trace_processor/importers/proto/track_event_tracker.h"
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/trace_blob_view.h"
@@ -45,10 +44,8 @@ namespace {
 using protos::pbzero::CounterDescriptor;
 }
 
-TrackEventTokenizer::TrackEventTokenizer(TraceProcessorContext* context,
-                                         TrackEventTracker* track_event_tracker)
+TrackEventTokenizer::TrackEventTokenizer(TraceProcessorContext* context)
     : context_(context),
-      track_event_tracker_(track_event_tracker),
       counter_name_thread_time_id_(
           context_->storage->InternString("thread_time")),
       counter_name_thread_instruction_count_id_(
@@ -87,7 +84,7 @@ ModuleResult TrackEventTokenizer::TokenizeTrackDescriptorPacket(
       TokenizeThreadDescriptor(state, thread);
     }
 
-    track_event_tracker_->ReserveDescriptorThreadTrack(
+    context_->track_tracker->ReserveDescriptorThreadTrack(
         track.uuid(), track.parent_uuid(), name_id,
         static_cast<uint32_t>(thread.pid()),
         static_cast<uint32_t>(thread.tid()), packet_timestamp);
@@ -101,7 +98,7 @@ ModuleResult TrackEventTokenizer::TokenizeTrackDescriptorPacket(
       return ModuleResult::Handled();
     }
 
-    track_event_tracker_->ReserveDescriptorProcessTrack(
+    context_->track_tracker->ReserveDescriptorProcessTrack(
         track.uuid(), name_id, static_cast<uint32_t>(process.pid()),
         packet_timestamp);
   } else if (track.has_counter()) {
@@ -128,7 +125,7 @@ ModuleResult TrackEventTokenizer::TokenizeTrackDescriptorPacket(
     // threads, in which case it has to use absolute values on a different
     // track_uuid. Right now these absolute values are imported onto a separate
     // counter track than the other thread's regular thread time values.)
-    if (name_id.is_null()) {
+    if (name_id == kNullStringId) {
       switch (counter.type()) {
         case CounterDescriptor::COUNTER_UNSPECIFIED:
           break;
@@ -141,12 +138,12 @@ ModuleResult TrackEventTokenizer::TokenizeTrackDescriptorPacket(
       }
     }
 
-    track_event_tracker_->ReserveDescriptorCounterTrack(
+    context_->track_tracker->ReserveDescriptorCounterTrack(
         track.uuid(), track.parent_uuid(), name_id, category_id,
         counter.unit_multiplier(), counter.is_incremental(),
         packet.trusted_packet_sequence_id());
   } else {
-    track_event_tracker_->ReserveDescriptorChildTrack(
+    context_->track_tracker->ReserveDescriptorChildTrack(
         track.uuid(), track.parent_uuid(), name_id);
   }
 
@@ -305,7 +302,7 @@ void TrackEventTokenizer::TokenizeTrackEventPacket(
     }
 
     base::Optional<int64_t> value =
-        track_event_tracker_->ConvertToAbsoluteCounterValue(
+        context_->track_tracker->ConvertToAbsoluteCounterValue(
             track_uuid, packet.trusted_packet_sequence_id(),
             event.counter_value());
 
@@ -353,7 +350,7 @@ void TrackEventTokenizer::TokenizeTrackEventPacket(
         return;
       }
       base::Optional<int64_t> value =
-          track_event_tracker_->ConvertToAbsoluteCounterValue(
+          context_->track_tracker->ConvertToAbsoluteCounterValue(
               *track_uuid_it, packet.trusted_packet_sequence_id(), *value_it);
       if (!value) {
         PERFETTO_DLOG("Ignoring TrackEvent with invalid extra counter track");

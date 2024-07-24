@@ -20,15 +20,23 @@
 
 #include <inttypes.h>
 
-#include <unwindstack/Unwinder.h>
-
 #include "perfetto/ext/base/metatrace.h"
 #include "perfetto/ext/base/thread_utils.h"
-#include "perfetto/ext/base/utils.h"
 
 namespace {
 constexpr size_t kUnwindingMaxFrames = 1000;
 constexpr uint32_t kDataSourceShutdownRetryDelayMs = 400;
+
+void MaybeReleaseAllocatorMemToOS() {
+#if defined(__BIONIC__)
+  // TODO(b/152414415): libunwindstack's volume of small allocations is
+  // adverarial to scudo, which doesn't automatically release small
+  // allocation regions back to the OS. Forceful purge does reclaim all size
+  // classes.
+  mallopt(M_PURGE, 0);
+#endif
+}
+
 }  // namespace
 
 namespace perfetto {
@@ -42,24 +50,18 @@ Unwinder::Unwinder(Delegate* delegate, base::UnixTaskRunner* task_runner)
   base::MaybeSetThreadName("stack-unwinding");
 }
 
-void Unwinder::PostStartDataSource(DataSourceInstanceID ds_id,
-                                   bool kernel_frames) {
+void Unwinder::PostStartDataSource(DataSourceInstanceID ds_id) {
   // No need for a weak pointer as the associated task runner quits (stops
   // running tasks) strictly before the Unwinder's destruction.
-  task_runner_->PostTask(
-      [this, ds_id, kernel_frames] { StartDataSource(ds_id, kernel_frames); });
+  task_runner_->PostTask([this, ds_id] { StartDataSource(ds_id); });
 }
 
-void Unwinder::StartDataSource(DataSourceInstanceID ds_id, bool kernel_frames) {
+void Unwinder::StartDataSource(DataSourceInstanceID ds_id) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   PERFETTO_DLOG("Unwinder::StartDataSource(%zu)", static_cast<size_t>(ds_id));
 
   auto it_and_inserted = data_sources_.emplace(ds_id, DataSourceState{});
   PERFETTO_DCHECK(it_and_inserted.second);
-
-  if (kernel_frames) {
-    kernel_symbolizer_.GetOrCreateKernelSymbolMap();
-  }
 }
 
 // c++11: use shared_ptr to transfer resource handles, so that the resources get
@@ -100,8 +102,7 @@ void Unwinder::AdoptProcDescriptors(DataSourceInstanceID ds_id,
                 maps_fd.get(), mem_fd.get());
 
   auto it = data_sources_.find(ds_id);
-  if (it == data_sources_.end())
-    return;
+  PERFETTO_CHECK(it != data_sources_.end());
   DataSourceState& ds = it->second;
 
   ProcessState& proc_state = ds.process_states[pid];  // insert if new
@@ -128,8 +129,7 @@ void Unwinder::RecordTimedOutProcDescriptors(DataSourceInstanceID ds_id,
                 static_cast<size_t>(ds_id), static_cast<int>(pid));
 
   auto it = data_sources_.find(ds_id);
-  if (it == data_sources_.end())
-    return;
+  PERFETTO_CHECK(it != data_sources_.end());
   DataSourceState& ds = it->second;
 
   ProcessState& proc_state = ds.process_states[pid];  // insert if new
@@ -212,12 +212,8 @@ base::FlatSet<DataSourceInstanceID> Unwinder::ConsumeAndUnwindReadySamples() {
     if (!entry.valid)
       continue;  // already processed
 
-    // Data source might be gone due to an abrupt stop.
     auto it = data_sources_.find(entry.data_source_id);
-    if (it == data_sources_.end()) {
-      entry = UnwindEntry::Invalid();
-      continue;
-    }
+    PERFETTO_CHECK(it != data_sources_.end());
     DataSourceState& ds = it->second;
 
     pid_t pid = entry.sample.pid;
@@ -372,26 +368,10 @@ CompletedSample Unwinder::UnwindSample(const ParsedSample& sample,
     unwind = attempt_unwind();
   }
 
-  // Symbolize kernel-unwound kernel frames (if any).
-  std::vector<unwindstack::FrameData> kernel_frames =
-      SymbolizeKernelCallchain(sample);
-
-  // Concatenate the kernel and userspace frames.
-  auto kernel_frames_size = kernel_frames.size();
-
-  ret.frames = std::move(kernel_frames);
-
-  ret.build_ids.reserve(kernel_frames_size + unwind.frames.size());
-  ret.frames.reserve(kernel_frames_size + unwind.frames.size());
-
-  ret.build_ids.resize(kernel_frames_size, "");
-
+  ret.frames.reserve(unwind.frames.size());
   for (unwindstack::FrameData& frame : unwind.frames) {
-    ret.build_ids.emplace_back(unwind_state->GetBuildId(frame));
-    ret.frames.emplace_back(std::move(frame));
+    ret.frames.emplace_back(unwind_state->AnnotateFrame(std::move(frame)));
   }
-
-  PERFETTO_CHECK(ret.build_ids.size() == ret.frames.size());
 
   // In case of an unwinding error, add a synthetic error frame (which will
   // appear as a caller of the partially-unwound fragment), for easier
@@ -402,44 +382,10 @@ CompletedSample Unwinder::UnwindSample(const ParsedSample& sample,
     frame_data.function_name =
         "ERROR " + StringifyLibUnwindstackError(unwind.error_code);
     frame_data.map_name = "ERROR";
-    ret.frames.emplace_back(std::move(frame_data));
-    ret.build_ids.emplace_back("");
+    ret.frames.emplace_back(std::move(frame_data), /*build_id=*/"");
     ret.unwind_error = unwind.error_code;
   }
 
-  return ret;
-}
-
-std::vector<unwindstack::FrameData> Unwinder::SymbolizeKernelCallchain(
-    const ParsedSample& sample) {
-  std::vector<unwindstack::FrameData> ret;
-  if (sample.kernel_ips.empty())
-    return ret;
-
-  // The list of addresses contains special context marker values (inserted by
-  // the kernel's unwinding) to indicate which section of the callchain belongs
-  // to the kernel/user mode (if the kernel can successfully unwind user
-  // stacks). In our case, we request only the kernel frames.
-  if (sample.kernel_ips[0] != PERF_CONTEXT_KERNEL) {
-    PERFETTO_DFATAL_OR_ELOG(
-        "Unexpected: 0th frame of callchain is not PERF_CONTEXT_KERNEL.");
-    return ret;
-  }
-
-  auto* kernel_map = kernel_symbolizer_.GetOrCreateKernelSymbolMap();
-  PERFETTO_DCHECK(kernel_map);
-  ret.reserve(sample.kernel_ips.size());
-  for (size_t i = 1; i < sample.kernel_ips.size(); i++) {
-    std::string function_name = kernel_map->Lookup(sample.kernel_ips[i]);
-
-    // Synthesise a partially-valid libunwindstack frame struct for the kernel
-    // frame. We reuse the type for convenience. The kernel frames are marked by
-    // a magical "kernel" string as their containing mapping.
-    unwindstack::FrameData frame{};
-    frame.function_name = std::move(function_name);
-    frame.map_name = "kernel";
-    ret.emplace_back(std::move(frame));
-  }
   return ret;
 }
 
@@ -453,8 +399,7 @@ void Unwinder::InitiateDataSourceStop(DataSourceInstanceID ds_id) {
                 static_cast<size_t>(ds_id));
 
   auto it = data_sources_.find(ds_id);
-  if (it == data_sources_.end())
-    return;
+  PERFETTO_CHECK(it != data_sources_.end());
   DataSourceState& ds = it->second;
 
   PERFETTO_CHECK(ds.status == DataSourceState::Status::kActive);
@@ -471,8 +416,7 @@ void Unwinder::FinishDataSourceStop(DataSourceInstanceID ds_id) {
                 static_cast<size_t>(ds_id));
 
   auto it = data_sources_.find(ds_id);
-  if (it == data_sources_.end())
-    return;
+  PERFETTO_CHECK(it != data_sources_.end());
   DataSourceState& ds = it->second;
 
   // Drop unwinder's state tied to the source.
@@ -480,38 +424,11 @@ void Unwinder::FinishDataSourceStop(DataSourceInstanceID ds_id) {
   data_sources_.erase(it);
 
   // Clean up state if there are no more active sources.
-  if (data_sources_.empty()) {
-    kernel_symbolizer_.Destroy();
+  if (data_sources_.empty())
     ResetAndEnableUnwindstackCache();
-  }
 
   // Inform service thread that the unwinder is done with the source.
   delegate_->PostFinishDataSourceStop(ds_id);
-}
-
-void Unwinder::PostPurgeDataSource(DataSourceInstanceID ds_id) {
-  task_runner_->PostTask([this, ds_id] { PurgeDataSource(ds_id); });
-}
-
-void Unwinder::PurgeDataSource(DataSourceInstanceID ds_id) {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  PERFETTO_DLOG("Unwinder::PurgeDataSource(%zu)", static_cast<size_t>(ds_id));
-
-  auto it = data_sources_.find(ds_id);
-  if (it == data_sources_.end())
-    return;
-
-  data_sources_.erase(it);
-
-  // Clean up state if there are no more active sources.
-  if (data_sources_.empty()) {
-    kernel_symbolizer_.Destroy();
-    ResetAndEnableUnwindstackCache();
-    // Also purge scudo on Android, which would normally be done by the service
-    // thread in |FinishDataSourceStop|. This is important as most of the scudo
-    // overhead comes from libunwindstack.
-    base::MaybeReleaseAllocatorMemToOS();
-  }
 }
 
 void Unwinder::PostClearCachedStatePeriodic(DataSourceInstanceID ds_id,
@@ -539,7 +456,7 @@ void Unwinder::ClearCachedStatePeriodic(DataSourceInstanceID ds_id,
     pid_and_process.second.unwind_state->fd_maps.Reset();
   }
   ResetAndEnableUnwindstackCache();
-  base::MaybeReleaseAllocatorMemToOS();
+  MaybeReleaseAllocatorMemToOS();
 
   PostClearCachedStatePeriodic(ds_id, period_ms);  // repost
 }

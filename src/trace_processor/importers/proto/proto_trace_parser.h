@@ -57,8 +57,8 @@ class ProtoTraceParser : public TraceParser {
                          TimestampedTracePiece) override;
 
   void ParseTracePacketImpl(int64_t ts,
-                            const TimestampedTracePiece&,
-                            PacketSequenceStateGeneration*,
+                            TimestampedTracePiece,
+                            const TracePacketData*,
                             const protos::pbzero::TracePacket_Decoder&);
 
   void ParseTraceStats(ConstBytes);

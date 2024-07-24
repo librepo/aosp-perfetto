@@ -49,7 +49,6 @@ struct ParsedSample {
   std::unique_ptr<unwindstack::Regs> regs;
   std::vector<char> stack;
   bool stack_maxed = false;
-  std::vector<uint64_t> kernel_ips;
 };
 
 // Entry in an unwinding queue. Either a sample that requires unwinding, or a
@@ -83,8 +82,7 @@ struct CompletedSample {
   pid_t pid = 0;
   pid_t tid = 0;
   uint64_t timestamp = 0;
-  std::vector<unwindstack::FrameData> frames;
-  std::vector<std::string> build_ids;
+  std::vector<FrameData> frames;
   unwindstack::ErrorCode unwind_error = unwindstack::ERROR_NONE;
 };
 

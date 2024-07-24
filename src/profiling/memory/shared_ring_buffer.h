@@ -95,17 +95,11 @@ class SharedRingBuffer {
   SharedRingBuffer() = default;
 
   SharedRingBuffer(SharedRingBuffer&&) noexcept;
-  SharedRingBuffer& operator=(SharedRingBuffer&&) noexcept;
+  SharedRingBuffer& operator=(SharedRingBuffer&&);
 
   bool is_valid() const { return !!mem_; }
   size_t size() const { return size_; }
   int fd() const { return *mem_fd_; }
-  size_t write_avail() {
-    auto pos = GetPointerPositions();
-    if (!pos)
-      return 0;
-    return write_avail(*pos);
-  }
 
   Buffer BeginWrite(const ScopedSpinlock& spinlock, size_t size);
   void EndWrite(Buffer buf);
@@ -144,22 +138,6 @@ class SharedRingBuffer {
     return meta_->client_spinlock_blocked_us;
   }
 
-  void SetShuttingDown() {
-    meta_->shutting_down.store(true, std::memory_order_relaxed);
-  }
-
-  bool shutting_down() {
-    return meta_->shutting_down.load(std::memory_order_relaxed);
-  }
-
-  void SetReaderPaused() {
-    meta_->reader_paused.store(true, std::memory_order_relaxed);
-  }
-
-  bool GetAndResetReaderPaused() {
-    return meta_->reader_paused.exchange(false, std::memory_order_relaxed);
-  }
-
   // Exposed for fuzzers.
   struct MetadataPage {
     alignas(uint64_t) std::atomic<bool> spinlock;
@@ -169,8 +147,6 @@ class SharedRingBuffer {
     std::atomic<uint64_t> client_spinlock_blocked_us;
     std::atomic<uint64_t> failed_spinlocks;
     alignas(uint64_t) std::atomic<bool> hit_timeout;
-    alignas(uint64_t) std::atomic<bool> shutting_down;
-    alignas(uint64_t) std::atomic<bool> reader_paused;
     // For stats that are only accessed by a single thread or under the
     // spinlock, members of this struct are directly modified. Other stats use
     // the atomics above this struct.

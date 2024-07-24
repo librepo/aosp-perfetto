@@ -391,8 +391,7 @@ void ProcessTracker::ResolvePendingAssociations(UniqueTid utid_arg,
       pending_parent_assocs_.pop_back();
     }
 
-    auto end = pending_assocs_.end();
-    for (auto it = pending_assocs_.begin(); it != end;) {
+    for (auto it = pending_assocs_.begin(); it != pending_assocs_.end();) {
       UniqueTid other_utid;
       if (it->first == utid) {
         other_utid = it->second;
@@ -410,20 +409,15 @@ void ProcessTracker::ResolvePendingAssociations(UniqueTid utid_arg,
                       tt->upid()[other_utid] == upid);
       AssociateThreadToProcess(other_utid, upid);
 
-      // Swap the current element to the end of the list and move the end
-      // iterator back. This works because |pending_assocs_| is not sorted. We
-      // do it this way rather than modifying |pending_assocs_| directly to
-      // prevent undefined behaviour caused by modifying a vector while
-      // iterating through it.
-      std::swap(*it, *(--end));
+      // Erase the pair. The |pending_assocs_| vector is not sorted and swapping
+      // a std::pair<uint32_t, uint32_t> is cheap.
+      std::swap(*it, pending_assocs_.back());
+      pending_assocs_.pop_back();
 
       // Recurse into the newly resolved thread. Some other threads might have
       // been bound to that.
       resolved_utids.emplace_back(other_utid);
     }
-
-    // Make sure to actually erase the utids which have been resolved.
-    pending_assocs_.erase(end, pending_assocs_.end());
   }  // while (!resolved_utids.empty())
 }
 

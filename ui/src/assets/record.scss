@@ -152,9 +152,9 @@
   }
 
   .note {
-    border-radius: 3px;
-    margin-bottom: 5px;
+    border: 1px dashed #ddd;
     background: #f9eeba;
+    margin: var(--record-section-padding);
     padding: 10px;
     font-family: 'Roboto', sans-serif;
     font-size: 14px;
