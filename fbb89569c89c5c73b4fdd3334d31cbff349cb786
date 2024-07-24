@@ -87,6 +87,24 @@
       "parentUuid": "17501970_06c6ff4d",
       "revId": "fbb89569c89c5c73b4fdd3334d31cbff349cb786",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dacbd137_de4efb04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-07-24T18:15:44Z",
+      "side": 1,
+      "message": "Done: moved to trace_processor/sql_utils per conversation with Steve and Lalit.",
+      "parentUuid": "f7993fb8_be6e6401",
+      "revId": "fbb89569c89c5c73b4fdd3334d31cbff349cb786",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
