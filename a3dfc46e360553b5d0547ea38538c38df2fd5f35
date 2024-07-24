@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "489ccaa2_4876b520",
+        "filename": "ui/src/plugins/GoogleCamera/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1884002
+      },
+      "writtenOn": "2024-07-24T19:04:01Z",
+      "side": 1,
+      "message": "I guess we can drop this argument too? Looking at the Perfetto side, it\u0027s not clear to me how this can be passed.",
+      "range": {
+        "startLine": 41,
+        "startChar": 23,
+        "endLine": 41,
+        "endChar": 33
+      },
+      "revId": "a3dfc46e360553b5d0547ea38538c38df2fd5f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
