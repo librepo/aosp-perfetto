@@ -16,8 +16,9 @@ import m from 'mithril';
 
 import {isString} from '../../../../base/object_utils';
 import {Icons} from '../../../../base/semantic_icons';
+import {sqliteString} from '../../../../base/string_utils';
 import {Engine} from '../../../../trace_processor/engine';
-import {Row} from '../../../../trace_processor/query_result';
+import {ColumnType, Row} from '../../../../trace_processor/query_result';
 import {Anchor} from '../../../../widgets/anchor';
 import {BasicTable} from '../../../../widgets/basic_table';
 import {Button} from '../../../../widgets/button';
@@ -31,6 +32,9 @@ import {SqlTableState} from './state';
 import {isArgSetIdColumn, SqlTableDescription} from './table_description';
 import {Intent} from '../../../../widgets/common';
 import {addHistogramTab} from '../../../charts/histogram/tab';
+import {Form} from '../../../../widgets/form';
+import {TextInput} from '../../../../widgets/text_input';
+import {Select} from '../../../../widgets/select';
 
 export interface SqlTableConfig {
   readonly state: SqlTableState;
@@ -113,7 +117,87 @@ export class SqlTable implements m.ClassComponent<SqlTableConfig> {
     return result;
   }
 
-  renderColumnHeader(column: Column, index: number) {
+  renderColumnFilterOptions(
+    c: Column,
+    value: string,
+    state: SqlTableState,
+    columnType: ColumnType,
+  ): m.Child {
+    const filterOptionTypes = new Map([
+      ['glob', 'glob'],
+      ['equals to', '='],
+      ['not equals to', '!='],
+      ['greater than', '>'],
+      ['greater or equals than', '>='],
+      ['less than', '<'],
+      ['less or equals than', '<='],
+    ]);
+
+    const filterOptions = [];
+    let selectedFilterOp = 'glob';
+    for (const [label, op] of filterOptionTypes.entries()) {
+      filterOptions.push(
+        m(
+          'option',
+          {
+            value: op,
+            selected: selectedFilterOp === op ? true : undefined,
+          },
+          label,
+        ),
+      );
+    }
+
+    return m(
+      Form,
+      {
+        onSubmit: () => {
+          let filterValue;
+
+          switch (columnType) {
+            case 'string':
+              filterValue = sqliteString(value);
+              break;
+            case 'bigint':
+              filterValue = BigInt(value);
+              break;
+            case 'number':
+              filterValue = Number(value);
+              break;
+            default:
+              filterValue = value;
+          }
+          state.addFilter(`${c.expression} ${selectedFilterOp} ${filterValue}`);
+        },
+        submitLabel: 'Filter',
+      },
+      m(
+        Select,
+        {
+          id: 'column_filter',
+          oninput: (e: Event) => {
+            if (!e.target) return;
+            selectedFilterOp = (e.target as HTMLSelectElement).value;
+          },
+        },
+        filterOptions,
+      ),
+      m(TextInput, {
+        id: 'column_filter_value',
+        ref: 'COLUMN_FILTER_VALUE',
+        onkeydown: (e: KeyboardEvent) => {
+          // Allow Esc to close popup.
+          if (e.key === 'Escape') return;
+        },
+        oninput: (e: KeyboardEvent) => {
+          if (!e.target) return;
+          value = (e.target as HTMLInputElement).value;
+        },
+      }),
+    );
+  }
+
+  renderColumnHeader(column: Column, index: number, columnType: ColumnType) {
     const sorted = this.state.isSortedBy(column);
     const icon =
       sorted === 'ASC'
@@ -121,6 +205,8 @@ export class SqlTable implements m.ClassComponent<SqlTableConfig> {
         : sorted === 'DESC'
           ? Icons.SortedDesc
           : Icons.ContextMenu;
+
+    const filterValue = '';
     return m(
       PopupMenu2,
       {
@@ -180,6 +266,16 @@ export class SqlTable implements m.ClassComponent<SqlTableConfig> {
           this.state.addColumn(column, index);
         }),
       ),
+      m(
+        MenuItem,
+        {label: 'Add filter', icon: Icons.Filter},
+        this.renderColumnFilterOptions(
+          column,
+          filterValue,
+          this.state,
+          columnType,
+        ),
+      ),
     );
   }
 
@@ -191,7 +287,11 @@ export class SqlTable implements m.ClassComponent<SqlTableConfig> {
       m(BasicTable, {
         data: rows,
         columns: this.state.getSelectedColumns().map((column, i) => ({
-          title: this.renderColumnHeader(column, i),
+          title: this.renderColumnHeader(
+            column,
+            i,
+            rows.length > 0 ? typeof rows[i][column.alias] : 'string',
+          ),
           render: (row: Row) => renderCell(column, row, this.state),
         })),
       }),
