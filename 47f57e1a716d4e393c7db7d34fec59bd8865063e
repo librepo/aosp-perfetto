@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c83203b_c5c52b94",
+        "filename": "src/trace_processor/containers/interval_operator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-24T15:32:55Z",
+      "side": 1,
+      "message": "Strong disagree on making this changing the IntervalTree class: this makes testing, reasoning and bugfixing way harder. It also makes comparing with literature harder.\n\nPlease wrap this in another class if you want to do this.",
+      "range": {
+        "startLine": 38,
+        "startChar": 51,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "47f57e1a716d4e393c7db7d34fec59bd8865063e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ef17664_52062aa8",
+        "filename": "src/trace_processor/containers/interval_operator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-24T15:32:55Z",
+      "side": 1,
+      "message": "I really don\u0027t like this name. Can we call it EnhancedIntervalTree or IntelligentIntervalTree or IntervalIntersecter or similar?",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "af5d5d73_5600d451",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/containers/interval_operator.h",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "class IntervalIntersecter {\n"
+            },
+            {
+              "path": "src/trace_processor/containers/interval_operator.h",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "  explicit IntervalIntersecter(const std::vector\u003cInterval\u003e\u0026 sorted_intervals,\n                               bool use_interval_tree \u003d true,\n                               bool nonoverlapping \u003d false)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "99a0c8ff52974a568fb22e5da7dc5ca0d6a1b280",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
