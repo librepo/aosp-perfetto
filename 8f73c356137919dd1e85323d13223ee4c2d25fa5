@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f9f7986_8c5d900c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/viz/slices.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-24T06:26:30Z",
+      "side": 1,
+      "message": "Please use upper case",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aac74d89_10880cda",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/slices.sql",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "include perfetto module graphs.SCAN;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f73c356137919dd1e85323d13223ee4c2d25fa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ad0ed15_77035ea6",
+        "filename": "ui/src/frontend/aggregation_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-24T06:26:30Z",
+      "side": 1,
+      "message": "Please remove",
+      "range": {
+        "startLine": 269,
+        "startChar": 4,
+        "endLine": 269,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e664e788_da870cf7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/aggregation_tab.ts",
+              "range": {
+                "startLine": 269,
+                "startChar": 0,
+                "endLine": 270,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "8f73c356137919dd1e85323d13223ee4c2d25fa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
