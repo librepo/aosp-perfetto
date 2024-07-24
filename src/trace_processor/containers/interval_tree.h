@@ -24,7 +24,6 @@
 #include <utility>
 #include <vector>
 
-#include "perfetto/base/logging.h"
 #include "perfetto/ext/base/small_vector.h"
 
 namespace perfetto::trace_processor {
@@ -32,11 +31,7 @@ namespace perfetto::trace_processor {
 using Ts = uint64_t;
 using Id = uint32_t;
 
-// An implementation of a centered interval tree data structure, designed to
-// efficiently find all overlap queries on a set of intervals. Centered interval
-// tree has a build complexity of O(N*logN) and a query time of O(logN + k),
-// where k is the number of overlaps in the dataset.
-class IntervalTree {
+class IntervalHandler {
  public:
   // Maps to one trace processor slice.
   struct Interval {
@@ -44,7 +39,18 @@ class IntervalTree {
     Ts end;
     Id id;
   };
+  virtual ~IntervalHandler();
 
+  virtual void FindOverlaps(uint64_t s, uint64_t e, std::vector<Id>& res) const;
+  virtual void FindOverlaps(Ts s, Ts e, std::vector<Interval>& res) const;
+};
+
+// An implementation of a centered interval tree data structure, designed to
+// efficiently find all overlap queries on a set of intervals. Centered interval
+// tree has a build complexity of O(N*logN) and a query time of O(logN + k),
+// where k is the number of overlaps in the dataset.
+class IntervalTree : IntervalHandler {
+ public:
   // Creates an interval tree from the vector of intervals.
   explicit IntervalTree(const std::vector<Interval>& sorted_intervals) {
     nodes_.reserve(sorted_intervals.size());
@@ -56,71 +62,14 @@ class IntervalTree {
   // Modifies |res| to contain Interval::Id of all intervals that overlap
   // interval (s, e). Has a complexity of O(log(size of tree) + (number of
   // overlaps)).
-  void FindOverlaps(uint64_t s, uint64_t e, std::vector<Id>& res) const {
-    std::vector<const Node*> stack{nodes_.data() + root_};
-    while (!stack.empty()) {
-      const Node* n = stack.back();
-      stack.pop_back();
-
-      for (const Interval& i : n->intervals_) {
-        // As we know that each interval overlaps the center, if the interval
-        // starts after the |end| we know [start,end] can't intersect the
-        // center.
-        if (i.start > e) {
-          break;
-        }
-
-        if (e > i.start && s < i.end) {
-          res.push_back(i.id);
-        }
-      }
-
-      if (e > n->center_ &&
-          n->right_node_ != std::numeric_limits<size_t>::max()) {
-        stack.push_back(&nodes_[n->right_node_]);
-      }
-      if (s < n->center_ &&
-          n->left_node_ != std::numeric_limits<size_t>::max()) {
-        stack.push_back(&nodes_[n->left_node_]);
-      }
-    }
-  }
+  void FindOverlaps(uint64_t s,
+                    uint64_t e,
+                    std::vector<Id>& res) const override;
 
   // Modifies |res| to contain all overlaps (as Intervals) that overlap interval
   // (s, e). Has a complexity of O(log(size of tree) + (number of overlaps)).
-  void FindOverlaps(Ts s, Ts e, std::vector<Interval>& res) const {
-    std::vector<const Node*> stack{nodes_.data() + root_};
-    while (!stack.empty()) {
-      const Node* n = stack.back();
-      stack.pop_back();
-
-      for (const Interval& i : n->intervals_) {
-        // As we know that each interval overlaps the center, if the interval
-        // starts after the |end| we know [start,end] can't intersect the
-        // center.
-        if (i.start > e) {
-          break;
-        }
-
-        if (e > i.start && s < i.end) {
-          Interval new_int;
-          new_int.start = std::max(s, i.start);
-          new_int.end = std::min(e, i.end);
-          new_int.id = i.id;
-          res.push_back(new_int);
-        }
-      }
-
-      if (e > n->center_ &&
-          n->right_node_ != std::numeric_limits<size_t>::max()) {
-        stack.push_back(&nodes_[n->right_node_]);
-      }
-      if (s < n->center_ &&
-          n->left_node_ != std::numeric_limits<size_t>::max()) {
-        stack.push_back(&nodes_[n->left_node_]);
-      }
-    }
-  }
+  void FindOverlaps(Ts s, Ts e, std::vector<Interval>& res) const override;
+  ~IntervalTree() override;
 
  private:
   struct Node {
