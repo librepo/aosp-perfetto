@@ -101,6 +101,30 @@
       ],
       "revId": "be980ddb746752c2309596b68fdcadfb7cf06856",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "368b9d86_414b636b",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals_base.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2024-07-24T17:32:02Z",
+      "side": 1,
+      "message": "Added `_slice_has_descendant_slice_with_name` to hierarchy.sql and used it here.\n\nWill send out a separate CL to update the rest of the callsites to the new name:\n\nhttps://cs.android.com/search?q\u003d%20has_descendant_slice_with_name\u0026ss\u003dandroid%2Fplatform%2Fsuperproject%2Fmain",
+      "parentUuid": "31a662a9_e3d1eee4",
+      "range": {
+        "startLine": 59,
+        "startChar": 36,
+        "endLine": 59,
+        "endChar": 67
+      },
+      "revId": "be980ddb746752c2309596b68fdcadfb7cf06856",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
