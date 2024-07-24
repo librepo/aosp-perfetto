@@ -91,6 +91,9 @@ TEST(DiscoverVendorTracepointsTest, DiscoverVendorTracepointsWithHal) {
   EXPECT_CALL(ftrace, WriteToFile("/root/events/enable", "0"))
       .InSequence(s)
       .WillOnce(Return(true));
+  EXPECT_CALL(ftrace, WriteToFile("/root/kprobe_events", ""))
+      .InSequence(s)
+      .WillOnce(Return(true));
   EXPECT_CALL(hal, EnableCategories(ElementsAre("gfx")))
       .InSequence(s)
       .WillOnce(Return(true));
@@ -99,6 +102,9 @@ TEST(DiscoverVendorTracepointsTest, DiscoverVendorTracepointsWithHal) {
       .WillOnce(Return(std::vector<std::string>({"foo/bar", "a/b"})));
   EXPECT_CALL(hal, DisableAllCategories()).InSequence(s).WillOnce(Return(true));
   EXPECT_CALL(ftrace, WriteToFile("/root/events/enable", "0"))
+      .InSequence(s)
+      .WillOnce(Return(true));
+  EXPECT_CALL(ftrace, WriteToFile("/root/kprobe_events", ""))
       .InSequence(s)
       .WillOnce(Return(true));
 

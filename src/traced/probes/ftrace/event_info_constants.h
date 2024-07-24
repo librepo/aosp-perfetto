@@ -164,6 +164,15 @@ struct Event {
   // terminated string of unknown size. This size doesn't include the length of
   // that string.
   uint16_t size;
+
+  enum EventType {
+     kUnknown,
+     kEvent,
+     kKprobe,
+     kKretprobe,
+     kKprobeBegin,
+     kKprobeEnd
+  };
 };
 
 // The compile time information needed to read the common fields from

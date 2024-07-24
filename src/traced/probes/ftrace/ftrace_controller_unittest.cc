@@ -349,6 +349,7 @@ TEST(FtraceControllerTest, OneSink) {
       .WillRepeatedly(Return(true));
   EXPECT_CALL(*controller->procfs(), WriteToFile("/root/buffer_size_kb", _));
   EXPECT_CALL(*controller->procfs(), WriteToFile(kFooEnablePath, "1"));
+  EXPECT_CALL(*controller->procfs(), WriteToFile("/root/kprobe_events", ""));
 
   auto data_source = controller->AddFakeDataSource(config);
   ASSERT_TRUE(data_source);
@@ -379,6 +380,7 @@ TEST(FtraceControllerTest, OneSink) {
               ClearFile(MatchesRegex("/root/per_cpu/cpu[0-9]/trace")))
       .WillRepeatedly(Return(true));
   EXPECT_CALL(*controller->procfs(), WriteToFile("/root/tracing_on", "1"));
+  EXPECT_CALL(*controller->procfs(), WriteToFile("/root/kprobe_events", ""));
 
   data_source.reset();
   EXPECT_TRUE(controller->procfs()->is_tracing_on());
@@ -402,6 +404,7 @@ TEST(FtraceControllerTest, MultipleSinks) {
       .WillRepeatedly(Return(true));
   EXPECT_CALL(*controller->procfs(), WriteToFile("/root/buffer_size_kb", _));
   EXPECT_CALL(*controller->procfs(), WriteToFile(kFooEnablePath, "1"));
+  EXPECT_CALL(*controller->procfs(), WriteToFile("/root/kprobe_events", ""));
   auto data_sourceA = controller->AddFakeDataSource(configA);
   EXPECT_CALL(*controller->procfs(), WriteToFile(kBarEnablePath, "1"));
   auto data_sourceB = controller->AddFakeDataSource(configB);
@@ -437,6 +440,7 @@ TEST(FtraceControllerTest, MultipleSinks) {
               ClearFile(MatchesRegex("/root/per_cpu/cpu[0-9]/trace")))
       .WillRepeatedly(Return(true));
   EXPECT_CALL(*controller->procfs(), WriteToFile("/root/tracing_on", "1"));
+  EXPECT_CALL(*controller->procfs(), WriteToFile("/root/kprobe_events", ""));
   data_sourceB.reset();
   EXPECT_TRUE(controller->procfs()->is_tracing_on());
 }
@@ -457,6 +461,7 @@ TEST(FtraceControllerTest, ControllerMayDieFirst) {
   EXPECT_CALL(*controller->procfs(), WriteToFile(kFooEnablePath, "1"));
   EXPECT_CALL(*controller->procfs(), WriteToFile("/root/buffer_percent", _))
       .WillRepeatedly(Return(true));
+  EXPECT_CALL(*controller->procfs(), WriteToFile("/root/kprobe_events", ""));
   auto data_source = controller->AddFakeDataSource(config);
 
   EXPECT_CALL(*controller->procfs(), WriteToFile("/root/tracing_on", "1"));
@@ -474,6 +479,7 @@ TEST(FtraceControllerTest, ControllerMayDieFirst) {
               ClearFile(MatchesRegex("/root/per_cpu/cpu[0-9]/trace")))
       .WillRepeatedly(Return(true));
   EXPECT_CALL(*controller->procfs(), WriteToFile("/root/tracing_on", "1"));
+  EXPECT_CALL(*controller->procfs(), WriteToFile("/root/kprobe_events", ""));
   controller.reset();
   data_source.reset();
 }

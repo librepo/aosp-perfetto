@@ -134,6 +134,31 @@ void PERFETTO_NO_INLINE InsertEvent(const char* group,
 
 }  // namespace
 
+static std::map<GroupAndName, Event::EventType> GetFtraceKprobeEvents(
+    const FtraceConfig& request) {
+  std::map<GroupAndName, Event::EventType> events;
+  for (const auto& config_value : request.kprobe_events()) {
+    switch (config_value.type()) {
+      case protos::gen::FtraceConfig::KprobeEvent::KPROBE_TYPE_KPROBE:
+        events[GroupAndName(kprobe_group, config_value.probe().c_str())] =
+            Event::EventType::kKprobe;
+        break;
+      case protos::gen::FtraceConfig::KprobeEvent::KPROBE_TYPE_KRETPROBE:
+        events[GroupAndName(kretprobe_group, config_value.probe().c_str())] =
+            Event::EventType::kKretprobe;
+        break;
+      case protos::gen::FtraceConfig::KprobeEvent::KPROBE_TYPE_BOTH:
+        events[GroupAndName(kprobe_group, config_value.probe().c_str())] =
+            Event::EventType::kKprobeBegin;
+        events[GroupAndName(kretprobe_group, config_value.probe().c_str())] =
+            Event::EventType::kKprobeEnd;
+        break;
+    }
+    PERFETTO_DLOG("Added kprobe event: %s", config_value.probe().c_str());
+  }
+  return events;
+}
+
 std::set<GroupAndName> FtraceConfigMuxer::GetFtraceEvents(
     const FtraceConfig& request,
     const ProtoTranslationTable* table) {
@@ -588,6 +613,74 @@ bool FtraceConfigMuxer::SetSyscallEventFilter(
   return true;
 }
 
+void FtraceConfigMuxer::EnableFtraceEvent(const FtraceConfig& request,
+                                          const GroupAndName& group_and_name,
+                                          Event::EventType type,
+                                          EventFilter* filter,
+                                          FtraceSetupErrors* errors) {
+  Event* event = const_cast<Event*>(table_->GetOrCreateEvent(group_and_name));
+  if (!event) {
+    PERFETTO_ELOG("Can't enable %s, event not known",
+                  group_and_name.ToString().c_str());
+    if (errors)
+      errors->unknown_ftrace_events.push_back(group_and_name.ToString());
+    return;
+  }
+
+  // Niche option to skip events that are in the config, but don't have a
+  // dedicated proto for the event in perfetto. Otherwise such events will be
+  // encoded as GenericFtraceEvent.
+  if (Event::kEvent == type && request.disable_generic_events() &&
+      event->proto_field_id ==
+          protos::pbzero::FtraceEvent::kGenericFieldNumber) {
+    if (errors)
+      errors->failed_ftrace_events.push_back(group_and_name.ToString());
+    return;
+  }
+
+  switch (type) {
+    case Event::EventType::kKprobe:
+      event->proto_field_id =
+          protos::pbzero::FtraceEvent::kKprobeInstantFieldNumber;
+      break;
+    case Event::EventType::kKretprobe:
+      event->proto_field_id =
+          protos::pbzero::FtraceEvent::kKprobeInstantFieldNumber;
+      break;
+    case Event::EventType::kKprobeBegin:
+      event->proto_field_id =
+          protos::pbzero::FtraceEvent::kKprobeSliceBeginFieldNumber;
+      break;
+    case Event::EventType::kKprobeEnd:
+      event->proto_field_id =
+          protos::pbzero::FtraceEvent::kKprobeSliceEndFieldNumber;
+      break;
+    case Event::EventType::kEvent:
+      break;
+    case Event::EventType::kUnknown:
+      break;
+  }
+
+  // Note: ftrace events are always implicitly enabled (and don't have an
+  // "enable" file). So they aren't tracked by the central event filter (but
+  // still need to be added to the per data source event filter to retain
+  // the events during parsing).
+  if (current_state_.ftrace_events.IsEventEnabled(event->ftrace_event_id) ||
+      std::string("ftrace") == event->group) {
+    PERFETTO_ELOG("Ftrace already enabled: %s/%s", event->group, event->name);
+    filter->AddEnabledEvent(event->ftrace_event_id);
+    return;
+  }
+  if (ftrace_->EnableEvent(event->group, event->name)) {
+    current_state_.ftrace_events.AddEnabledEvent(event->ftrace_event_id);
+    filter->AddEnabledEvent(event->ftrace_event_id);
+  } else {
+    PERFETTO_DPLOG("Failed to enable %s.", group_and_name.ToString().c_str());
+    if (errors)
+      errors->failed_ftrace_events.push_back(group_and_name.ToString());
+  }
+}
+
 FtraceConfigMuxer::FtraceConfigMuxer(
     FtraceProcfs* ftrace,
     AtraceWrapper* atrace_wrapper,
@@ -646,6 +739,8 @@ bool FtraceConfigMuxer::SetupConfig(FtraceConfigId id,
   }
 
   std::set<GroupAndName> events = GetFtraceEvents(request, table_);
+  std::map<GroupAndName, Event::EventType> events_kprobes =
+      GetFtraceKprobeEvents(request);
 
   // Vendors can provide a set of extra ftrace categories to be enabled when a
   // specific atrace category is used (e.g. "gfx" -> ["my_hw/my_custom_event",
@@ -675,42 +770,21 @@ bool FtraceConfigMuxer::SetupConfig(FtraceConfigId id,
     UpdateAtrace(request, errors ? &errors->atrace_errors : nullptr);
   }
 
+  for (const auto& [group_and_name, type] : events_kprobes) {
+    // Kprobes events are created after their definition is written in the
+    // kprobe_events file
+    if (!ftrace_->CreateKprobeEvent(group_and_name.group(),
+                                    group_and_name.name())) {
+      PERFETTO_ELOG("Failed creation of kprobes event %s",
+                    group_and_name.name().c_str());
+      return false;
+    }
+
+    EnableFtraceEvent(request, group_and_name, type, &filter, errors);
+  }
+
   for (const auto& group_and_name : events) {
-    const Event* event = table_->GetOrCreateEvent(group_and_name);
-    if (!event) {
-      PERFETTO_DLOG("Can't enable %s, event not known",
-                    group_and_name.ToString().c_str());
-      if (errors)
-        errors->unknown_ftrace_events.push_back(group_and_name.ToString());
-      continue;
-    }
-    // Niche option to skip events that are in the config, but don't have a
-    // dedicated proto for the event in perfetto. Otherwise such events will be
-    // encoded as GenericFtraceEvent.
-    if (request.disable_generic_events() &&
-        event->proto_field_id ==
-            protos::pbzero::FtraceEvent::kGenericFieldNumber) {
-      if (errors)
-        errors->failed_ftrace_events.push_back(group_and_name.ToString());
-      continue;
-    }
-    // Note: ftrace events are always implicitly enabled (and don't have an
-    // "enable" file). So they aren't tracked by the central event filter (but
-    // still need to be added to the per data source event filter to retain
-    // the events during parsing).
-    if (current_state_.ftrace_events.IsEventEnabled(event->ftrace_event_id) ||
-        std::string("ftrace") == event->group) {
-      filter.AddEnabledEvent(event->ftrace_event_id);
-      continue;
-    }
-    if (ftrace_->EnableEvent(event->group, event->name)) {
-      current_state_.ftrace_events.AddEnabledEvent(event->ftrace_event_id);
-      filter.AddEnabledEvent(event->ftrace_event_id);
-    } else {
-      PERFETTO_DPLOG("Failed to enable %s.", group_and_name.ToString().c_str());
-      if (errors)
-        errors->failed_ftrace_events.push_back(group_and_name.ToString());
-    }
+    EnableFtraceEvent(request, group_and_name, Event::kEvent, &filter, errors);
   }
 
   EventFilter syscall_filter = BuildSyscallFilter(filter, request);
