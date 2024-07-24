@@ -1,0 +1,108 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da337d0a_d3169d83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-07-24T09:09:37Z",
+      "side": 1,
+      "message": "Looks good with nits.",
+      "revId": "c2699fdb3e79668ec2cc23eb99aa421c81148f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ab6369b_dac16123",
+        "filename": "protos/perfetto/trace/sys_stats/sys_stats.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-07-24T09:09:37Z",
+      "side": 1,
+      "message": "nit: it\u0027s typically called `duration_ms`, as in other proto definitions.",
+      "range": {
+        "startLine": 175,
+        "startChar": 20,
+        "endLine": 175,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3001a571_4bb790d9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace/sys_stats/sys_stats.proto",
+              "range": {
+                "startLine": 175,
+                "startChar": 0,
+                "endLine": 176,
+                "endChar": 0
+              },
+              "replacement": "    optional uint64 duration_us \u003d 2;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c2699fdb3e79668ec2cc23eb99aa421c81148f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2688329a_d21c2f4f",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-07-24T09:09:37Z",
+      "side": 1,
+      "message": "Since we are here, do we consider using `base::ReadFile()` https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/include/perfetto/ext/base/file_utils.h;l\u003d49?q\u003dfile_utils.h%20ReadFile%20AND%20perfetto and `base::StringToUint()` for this? For mocks",
+      "range": {
+        "startLine": 282,
+        "startChar": 44,
+        "endLine": 282,
+        "endChar": 60
+      },
+      "revId": "c2699fdb3e79668ec2cc23eb99aa421c81148f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d97a956_dddc5074",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-07-24T09:09:37Z",
+      "side": 1,
+      "message": "`base::ReadFile()` should fulfill this purpose.",
+      "range": {
+        "startLine": 321,
+        "startChar": 16,
+        "endLine": 321,
+        "endChar": 32
+      },
+      "revId": "c2699fdb3e79668ec2cc23eb99aa421c81148f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
