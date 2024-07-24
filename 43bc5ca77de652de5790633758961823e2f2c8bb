@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b754876_1692352f",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_input_to_browser_intervals_base.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-07-24T17:45:20Z",
+      "side": 1,
+      "message": "This powers the go/scroll-jank-dashboard\u0027s ability to determine the input blocking input.\n\nIdeally we\u0027d eventually move this into the Chrome STDlib, but no one has done so.\n\nI believe clank-performance still uses this occassionaly.",
+      "parentUuid": "999cbb61_079586d1",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "43bc5ca77de652de5790633758961823e2f2c8bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72ff8a80_049ebfe8",
         "filename": "src/trace_processor/perfetto_sql/stdlib/slices/hierarchy.sql",
         "patchSetId": 7
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-24T17:41:08Z",
       "side": 1,
       "message": "We should not add this function to stdlib/slices per latest guidelines — Lalit and Anna told me that they think that this function is too specific for `slices` module of the stdlib.",
+      "range": {
+        "startLine": 97,
+        "startChar": 25,
+        "endLine": 97,
+        "endChar": 62
+      },
+      "revId": "43bc5ca77de652de5790633758961823e2f2c8bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35f29a47_64dedbca",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/slices/hierarchy.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-07-24T17:45:20Z",
+      "side": 1,
+      "message": "Ah my bad, then I guess in our own is the spot. Sorry for the churn Oksana.",
+      "parentUuid": "72ff8a80_049ebfe8",
       "range": {
         "startLine": 97,
         "startChar": 25,
