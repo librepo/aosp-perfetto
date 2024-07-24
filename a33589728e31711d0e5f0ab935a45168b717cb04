@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b33fb33c_b471c96a",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_estimate.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2024-07-24T17:23:02Z",
+      "side": 1,
+      "message": "IIUC, this table is going to have more than one window. And we\u0027ll generate the metric for each window separately. I think that\u0027s why Sam used plural.",
+      "parentUuid": "7ecb6b7d_8b04aa0a",
+      "range": {
+        "startLine": 19,
+        "startChar": 20,
+        "endLine": 19,
+        "endChar": 43
+      },
+      "revId": "a33589728e31711d0e5f0ab935a45168b717cb04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25e1f64d_874a739c",
         "filename": "src/trace_processor/metrics/sql/android/wattson_estimate.sql",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-24T06:45:57Z",
       "side": 1,
       "message": "Can you please explain why are you doing this for the start and end of curves and not for whole trace or something more meaningful?",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "a33589728e31711d0e5f0ab935a45168b717cb04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4859448_f070636e",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_estimate.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2024-07-24T17:23:02Z",
+      "side": 1,
+      "message": "IIUC he\u0027s trying to not estimate for the initial period where the CPUfreq or CPU idle information might not be known. But I agree that the intent isn\u0027t clear and we should add comments on \"whys\" for all these steps/tables.",
+      "parentUuid": "25e1f64d_874a739c",
       "range": {
         "startLine": 24,
         "startChar": 7,
