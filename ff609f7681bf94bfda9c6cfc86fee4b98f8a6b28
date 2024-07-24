@@ -1,0 +1,301 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39891338_82daf00b",
+        "filename": "src/trace_processor/containers/interval_operator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-24T19:26:06Z",
+      "side": 1,
+      "message": "Please keep this file named interval tree.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 53
+      },
+      "revId": "ff609f7681bf94bfda9c6cfc86fee4b98f8a6b28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aad567f8_c555114c",
+        "filename": "src/trace_processor/containers/interval_operator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-24T19:26:06Z",
+      "side": 1,
+      "message": "Documentation missing?",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1ec4b7c2_fac1c29f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/containers/interval_operator.h",
+              "range": {
+                "startLine": 182,
+                "startChar": 0,
+                "endLine": 183,
+                "endChar": 0
+              },
+              "replacement": "// Use for intersecting intervals.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff609f7681bf94bfda9c6cfc86fee4b98f8a6b28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ba6c088_38477e7f",
+        "filename": "src/trace_processor/containers/interval_operator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-24T19:26:06Z",
+      "side": 1,
+      "message": "Should be a separate file.",
+      "range": {
+        "startLine": 183,
+        "startChar": 6,
+        "endLine": 183,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f59507d6_21f148cd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/containers/interval_operator.h",
+              "range": {
+                "startLine": 182,
+                "startChar": 0,
+                "endLine": 263,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ff609f7681bf94bfda9c6cfc86fee4b98f8a6b28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d8f7ea2_1e5b68cd",
+        "filename": "src/trace_processor/containers/interval_operator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-24T19:26:06Z",
+      "side": 1,
+      "message": "Why do you need both here? Surely this is an enum not a flag situation?",
+      "range": {
+        "startLine": 252,
+        "startChar": 9,
+        "endLine": 254,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "88b16f98_572c27bc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/containers/interval_operator.h",
+              "range": {
+                "startLine": 188,
+                "startChar": 0,
+                "endLine": 194,
+                "endChar": 0
+              },
+              "replacement": "                               IntervalIntersecterType type \u003d\n                                   IntervalIntersecterType::kIntervalTree)\n      : type_(type), intervals_(sorted_intervals) {\n    if (type_ \u003d\u003d IntervalIntersecterType::kIntervalTree) {\n"
+            },
+            {
+              "path": "src/trace_processor/containers/interval_operator.h",
+              "range": {
+                "startLine": 201,
+                "startChar": 0,
+                "endLine": 202,
+                "endChar": 0
+              },
+              "replacement": "    if (type_ \u003d\u003d IntervalIntersecterType::kIntervalTree) {\n"
+            },
+            {
+              "path": "src/trace_processor/containers/interval_operator.h",
+              "range": {
+                "startLine": 206,
+                "startChar": 0,
+                "endLine": 207,
+                "endChar": 0
+              },
+              "replacement": "    if (type_ \u003d\u003d IntervalIntersecterType::kNonOverlapping) {\n"
+            },
+            {
+              "path": "src/trace_processor/containers/interval_operator.h",
+              "range": {
+                "startLine": 226,
+                "startChar": 0,
+                "endLine": 227,
+                "endChar": 0
+              },
+              "replacement": "    if (type_ \u003d\u003d IntervalIntersecterType::kIntervalTree) {\n"
+            },
+            {
+              "path": "src/trace_processor/containers/interval_operator.h",
+              "range": {
+                "startLine": 231,
+                "startChar": 0,
+                "endLine": 232,
+                "endChar": 0
+              },
+              "replacement": "    if (type_ \u003d\u003d IntervalIntersecterType::kNonOverlapping) {\n"
+            },
+            {
+              "path": "src/trace_processor/containers/interval_operator.h",
+              "range": {
+                "startLine": 253,
+                "startChar": 0,
+                "endLine": 255,
+                "endChar": 0
+              },
+              "replacement": "  enum class IntervalIntersecterType {\n    kIntervalTree,\n    kNonOverlapping,\n  };\n\n  IntervalIntersecterType type_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff609f7681bf94bfda9c6cfc86fee4b98f8a6b28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73e38bd5_7b4bb23d",
+        "filename": "src/trace_processor/containers/interval_operator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-24T19:26:06Z",
+      "side": 1,
+      "message": "Surely this should be std::optional or const* if it\u0027s optional (references *must* be present which doesn\u0027t seem to be the case here)",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1dab29ee_7421450c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/containers/interval_operator.h",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "#include \u003coptional\u003e\n"
+            },
+            {
+              "path": "src/trace_processor/containers/interval_operator.h",
+              "range": {
+                "startLine": 192,
+                "startChar": 0,
+                "endLine": 193,
+                "endChar": 0
+              },
+              "replacement": "        intervals_(std::make_optional(sorted_intervals)) {\n"
+            },
+            {
+              "path": "src/trace_processor/containers/interval_operator.h",
+              "range": {
+                "startLine": 209,
+                "startChar": 0,
+                "endLine": 210,
+                "endChar": 0
+              },
+              "replacement": "          std::lower_bound(intervals_-\u003ebegin(), intervals_-\u003eend(), s,\n"
+            },
+            {
+              "path": "src/trace_processor/containers/interval_operator.h",
+              "range": {
+                "startLine": 214,
+                "startChar": 0,
+                "endLine": 215,
+                "endChar": 0
+              },
+              "replacement": "      for (; overlap !\u003d intervals_-\u003eend() \u0026\u0026 overlap-\u003estart \u003c e; ++overlap) {\n"
+            },
+            {
+              "path": "src/trace_processor/containers/interval_operator.h",
+              "range": {
+                "startLine": 234,
+                "startChar": 0,
+                "endLine": 235,
+                "endChar": 0
+              },
+              "replacement": "          std::lower_bound(intervals_-\u003ebegin(), intervals_-\u003eend(), s,\n"
+            },
+            {
+              "path": "src/trace_processor/containers/interval_operator.h",
+              "range": {
+                "startLine": 239,
+                "startChar": 0,
+                "endLine": 240,
+                "endChar": 0
+              },
+              "replacement": "      for (; overlap !\u003d intervals_-\u003eend() \u0026\u0026 overlap-\u003estart \u003c e; ++overlap) {\n"
+            },
+            {
+              "path": "src/trace_processor/containers/interval_operator.h",
+              "range": {
+                "startLine": 260,
+                "startChar": 0,
+                "endLine": 261,
+                "endChar": 0
+              },
+              "replacement": "  std::optional\u003cstd::vector\u003cInterval\u003e\u003e intervals_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff609f7681bf94bfda9c6cfc86fee4b98f8a6b28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
