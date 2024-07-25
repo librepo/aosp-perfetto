@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e701f2ae_ad2541ff",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-07-25T19:19:51Z",
+      "side": 1,
+      "message": "std::regex is known to have some problems in libc++ (we\u0027re forced to use it elsewhere unfortunately). Can we avoid it here?\n\nWe could use something like base::StringView::StartsWith() and CStringToUInt32",
+      "range": {
+        "startLine": 339,
+        "startChar": 4,
+        "endLine": 339,
+        "endChar": 14
+      },
+      "revId": "2f920b233dc46daa794533f16232531612954781",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

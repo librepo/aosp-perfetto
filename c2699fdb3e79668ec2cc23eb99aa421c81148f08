@@ -130,6 +130,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "346de7b8_fe1b9bde",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-07-25T19:19:51Z",
+      "side": 1,
+      "message": "I\u0027m fine with keeping it as it is, thanks!",
+      "parentUuid": "92661402_b47faa16",
+      "range": {
+        "startLine": 282,
+        "startChar": 44,
+        "endLine": 282,
+        "endChar": 60
+      },
+      "revId": "c2699fdb3e79668ec2cc23eb99aa421c81148f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d97a956_dddc5074",
@@ -143,6 +167,30 @@
       "writtenOn": "2024-07-24T09:09:37Z",
       "side": 1,
       "message": "`base::ReadFile()` should fulfill this purpose.",
+      "range": {
+        "startLine": 321,
+        "startChar": 16,
+        "endLine": 321,
+        "endChar": 32
+      },
+      "revId": "c2699fdb3e79668ec2cc23eb99aa421c81148f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c1a776_09276098",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-07-25T19:19:51Z",
+      "side": 1,
+      "message": "I think we need to call ReadFileToString, since in the test we want to use the mock, right?\n\n(It would be nice to change all the tests to use a fake \"/sys\" path constructed using base::TmpDirTree, but I wouldn\u0027t do it here and now).",
+      "parentUuid": "2d97a956_dddc5074",
       "range": {
         "startLine": 321,
         "startChar": 16,
