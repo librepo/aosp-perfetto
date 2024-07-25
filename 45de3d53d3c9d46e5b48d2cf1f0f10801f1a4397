@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f5d99f8_4d7c4416",
+        "filename": "src/trace_processor/importers/common/scoped_active_trace_file.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-25T11:48:13Z",
+      "side": 1,
+      "message": "Sorry but I *categorically* do *not* want random WeakPtr to sneak into trace processor. Using WeakPtr everywhere is IMO the biggest mistake Chrome ever made as it makes it totally impossible to reason about the lifetime of anything.\n\nEven without that, I don\u0027t understand how we can ever be in a situation where we have a ScopedActiveTraceFile with the context destroyed. That strikes me as a bug which we should fix not silently workaround like this.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "514f492f_30fa4e8a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/scoped_active_trace_file.h",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/common/scoped_active_trace_file.h",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "  ScopedActiveTraceFile(TraceFileTracker* tracker,\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/scoped_active_trace_file.h",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "  TraceFileTracker* tracker_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "45de3d53d3c9d46e5b48d2cf1f0f10801f1a4397",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
