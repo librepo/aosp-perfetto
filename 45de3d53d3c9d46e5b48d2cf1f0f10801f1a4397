@@ -60,6 +60,30 @@
       ],
       "revId": "45de3d53d3c9d46e5b48d2cf1f0f10801f1a4397",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "114542e9_ba9e7a11",
+        "filename": "src/trace_processor/importers/common/scoped_active_trace_file.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-25T13:31:35Z",
+      "side": 1,
+      "message": "Sounds good I\u0027ll rework the error handling in TraceProcessorStorageImpl a bit instead.",
+      "parentUuid": "6f5d99f8_4d7c4416",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 43
+      },
+      "revId": "45de3d53d3c9d46e5b48d2cf1f0f10801f1a4397",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
