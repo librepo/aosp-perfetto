@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eab036c_e7f03da2",
+        "filename": "ui/src/controller/aggregation/frame_aggregation_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-25T22:05:24Z",
+      "side": 1,
+      "message": "Should this one also be `perfetto table`?\n```suggestion\n      create or replace perfetto table ${this.kind} as\n```",
+      "range": {
+        "startLine": 40,
+        "startChar": 24,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "4f8cf53705bc633673104dc1e0070ac384378796",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
