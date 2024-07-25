@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "709dea8c_75c97c88",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-25T12:56:57Z",
+      "side": 1,
+      "message": "This comment needs updating",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 60
+      },
+      "revId": "650ea82bfb113690af1906a12ce9b813bf9cbcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d52b827b_e445d7dd",
@@ -14,6 +37,23 @@
       "writtenOn": "2024-07-25T01:02:49Z",
       "side": 1,
       "message": "Thanks, much better! i\u0027ll leave to Steve to look at this, but so far feels better",
+      "revId": "650ea82bfb113690af1906a12ce9b813bf9cbcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c418c295_1ff776d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-25T12:56:57Z",
+      "side": 1,
+      "message": "LGTM!",
       "revId": "650ea82bfb113690af1906a12ce9b813bf9cbcd5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
