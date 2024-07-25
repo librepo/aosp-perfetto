@@ -51,7 +51,7 @@ export class SliceAggregationController extends AggregationController {
 
     if (selectedTrackKeys.length === 0) return false;
 
-    const query = `create view ${this.kind} as
+    const query = `create perfetto table ${this.kind} as
         SELECT
         name,
         sum(dur) AS total_dur,
