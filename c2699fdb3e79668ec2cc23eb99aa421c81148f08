@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba39776d_5668ef3e",
+        "filename": "protos/perfetto/trace/sys_stats/sys_stats.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-07-25T02:12:34Z",
+      "side": 1,
+      "message": "Ok. I have left it as us (microseconds) as ms implies milliseconds.",
+      "parentUuid": "8ab6369b_dac16123",
+      "range": {
+        "startLine": 175,
+        "startChar": 20,
+        "endLine": 175,
+        "endChar": 36
+      },
+      "revId": "c2699fdb3e79668ec2cc23eb99aa421c81148f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2688329a_d21c2f4f",
@@ -72,6 +96,30 @@
       "writtenOn": "2024-07-24T09:09:37Z",
       "side": 1,
       "message": "Since we are here, do we consider using `base::ReadFile()` https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/include/perfetto/ext/base/file_utils.h;l\u003d49?q\u003dfile_utils.h%20ReadFile%20AND%20perfetto and `base::StringToUint()` for this? For mocks",
+      "range": {
+        "startLine": 282,
+        "startChar": 44,
+        "endLine": 282,
+        "endChar": 60
+      },
+      "revId": "c2699fdb3e79668ec2cc23eb99aa421c81148f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92661402_b47faa16",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-07-25T02:12:34Z",
+      "side": 1,
+      "message": "Is it confusing to use this too as there is a `SysStatsDataSource::ReadFile` method too? It is already in use in the class. \n\nI would like to ask the perfetto team reviewer.",
+      "parentUuid": "2688329a_d21c2f4f",
       "range": {
         "startLine": 282,
         "startChar": 44,
