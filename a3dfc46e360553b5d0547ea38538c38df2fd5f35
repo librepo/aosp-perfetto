@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "555fd12f_a24d8812",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1967025
+      },
+      "writtenOn": "2024-07-25T20:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1de53fbb_41a7af9f",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "a3dfc46e360553b5d0547ea38538c38df2fd5f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d2f9efc_8cac61c1",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-25T18:51:56Z",
       "side": 1,
       "message": "Please remove these additional lines.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 45
+      },
+      "revId": "a3dfc46e360553b5d0547ea38538c38df2fd5f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d15e6aa_6126940a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1967025
+      },
+      "writtenOn": "2024-07-25T20:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d2f9efc_8cac61c1",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -100,6 +148,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5fd35bf3_2f22e22a",
+        "filename": "ui/src/plugins/GoogleCamera/googleCameraConstants.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1967025
+      },
+      "writtenOn": "2024-07-25T20:14:45Z",
+      "side": 1,
+      "message": "There will be different categories in which different tracks will be used. Extracting this from the main file which contains the logic would be easier for us. @morrita@google.com",
+      "parentUuid": "abda746d_fa82158d",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "a3dfc46e360553b5d0547ea38538c38df2fd5f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8711e6de_f2de1644",
         "filename": "ui/src/plugins/GoogleCamera/index.ts",
         "patchSetId": 4
@@ -111,6 +183,30 @@
       "writtenOn": "2024-07-25T18:51:56Z",
       "side": 1,
       "message": "Please rename the folder to match the package name.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 53
+      },
+      "revId": "a3dfc46e360553b5d0547ea38538c38df2fd5f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e932a566_2fdfc175",
+        "filename": "ui/src/plugins/GoogleCamera/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1967025
+      },
+      "writtenOn": "2024-07-25T20:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8711e6de_f2de1644",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -158,6 +254,30 @@
           ]
         }
       ],
+      "revId": "a3dfc46e360553b5d0547ea38538c38df2fd5f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eebbfad0_9b4facdd",
+        "filename": "ui/src/plugins/GoogleCamera/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1967025
+      },
+      "writtenOn": "2024-07-25T20:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b57baac_6bc461a7",
+      "range": {
+        "startLine": 31,
+        "startChar": 11,
+        "endLine": 31,
+        "endChar": 23
+      },
       "revId": "a3dfc46e360553b5d0547ea38538c38df2fd5f35",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -274,6 +394,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76791b8d_ad49d5bb",
+        "filename": "ui/src/plugins/GoogleCamera/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1967025
+      },
+      "writtenOn": "2024-07-25T20:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b273bbb9_410c5a10",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 69,
+        "endChar": 7
+      },
+      "revId": "a3dfc46e360553b5d0547ea38538c38df2fd5f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04cd4ef1_162273d3",
@@ -311,6 +455,30 @@
           ]
         }
       ],
+      "revId": "a3dfc46e360553b5d0547ea38538c38df2fd5f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58157436_965be86e",
+        "filename": "ui/src/plugins/GoogleCamera/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1967025
+      },
+      "writtenOn": "2024-07-25T20:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04cd4ef1_162273d3",
+      "range": {
+        "startLine": 78,
+        "startChar": 13,
+        "endLine": 78,
+        "endChar": 25
+      },
       "revId": "a3dfc46e360553b5d0547ea38538c38df2fd5f35",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
