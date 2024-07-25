@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "779980ba_86eda303",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_app_startup.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-25T07:14:29Z",
+      "side": 1,
+      "message": "Switching to metric is good if you only care about metrics 😊",
+      "parentUuid": "919b33c5_85ad40a3",
+      "range": {
+        "startLine": 18,
+        "startChar": 32,
+        "endLine": 18,
+        "endChar": 46
+      },
+      "revId": "fdd7060833237108ca8a2c65a37d79157e7d8d19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d00ea54c_36471e6f",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "OK this is exactly what I was looking for. I think you are referring to `RUN_METRIC`, which was a portion of the documentation I missed.\n\nAll the weird things I was doing before were just attempts to _not_ have duplicate code, and `RUN_METRIC` provides the composability I need without being awkward.",
       "parentUuid": "d00ea54c_36471e6f",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 2
+      },
+      "revId": "fdd7060833237108ca8a2c65a37d79157e7d8d19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66cb9482_3246207d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/metrics_helper.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-25T07:14:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "65fd67d9_72484c13",
       "range": {
         "startLine": 2,
         "startChar": 0,
