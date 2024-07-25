@@ -47,10 +47,11 @@ export class WattsonProcessAggregationController extends AggregationController {
     if (selectedCpus.length === 0) return false;
 
     const duration = area.end - area.start;
-    engine.query(`
+    const queryPrefix = `
       INCLUDE PERFETTO MODULE viz.summary.threads_w_processes;
 
-      CREATE OR REPLACE PERFETTO TABLE _ui_selection_window AS
+      DROP TABLE IF EXISTS _ui_selection_window;
+      CREATE PERFETTO TABLE _ui_selection_window AS
       SELECT
         ${area.start} as ts,
         ${duration} as dur;
@@ -60,8 +61,10 @@ export class WattsonProcessAggregationController extends AggregationController {
       CREATE VIRTUAL TABLE _windowed_summary
       USING
         SPAN_JOIN(_ui_selection_window, _sched_w_thread_process_package_summary);
-    `);
-    this.runEstimateProcessQuery(engine, selectedCpus, duration);
+    `;
+    engine.query(
+      this.getEstimateProcessQuery(queryPrefix, selectedCpus, duration),
+    );
 
     return true;
   }
@@ -73,45 +76,50 @@ export class WattsonProcessAggregationController extends AggregationController {
   // 1. Window and associate process with proper Wattson estimate slice
   // 2. Group all processes over time on a per CPU basis
   // 3. Group all processes over all CPUs
-  runEstimateProcessQuery(
-    engine: Engine,
+  getEstimateProcessQuery(
+    queryPrefix: string,
     selectedCpus: number[],
     duration: bigint,
-  ){
+  ): string {
+    let query = queryPrefix;
+
     // Estimate and total per UPID per CPU
     selectedCpus.forEach((cpu) => {
-      engine.query(`
+      query += `
         -- Packages filtered by CPU
-        CREATE OR REPLACE PERFETTO VIEW _windowed_summary_per_cpu${cpu} AS
+        DROP TABLE IF EXISTS _windowed_summary_per_cpu;
+        CREATE PERFETTO TABLE _windowed_summary_per_cpu AS
         SELECT ts, dur, cpu, utid, upid, pid, thread_name, process_name
         FROM _windowed_summary WHERE cpu = ${cpu};
 
         -- CPU specific track with slices for curves
-        CREATE OR REPLACE PERFETTO VIEW _per_cpu_curve${cpu} AS
+        DROP TABLE IF EXISTS _per_cpu_curve;
+        CREATE PERFETTO TABLE _per_cpu_curve AS
         SELECT ts, dur, cpu${cpu}_curve
         FROM _system_state_curves;
 
         -- Filter out track when threads are available
-        DROP TABLE IF EXISTS _windowed_process_curve${cpu};
-        CREATE VIRTUAL TABLE _windowed_process_curve${cpu}
+        DROP TABLE IF EXISTS _windowed_process_curve;
+        CREATE VIRTUAL TABLE _windowed_process_curve
         USING
-          SPAN_JOIN(_per_cpu${cpu}_curve, _windowed_summary_per_cpu${cpu});
+          SPAN_JOIN(_per_cpu_curve, _windowed_summary_per_cpu);
 
         -- Total estimate per UPID per CPU
-        CREATE OR REPLACE PERFETTO TABLE _total_per_process_cpu${cpu} AS
+        DROP TABLE IF EXISTS _total_per_process_cpu${cpu};
+        CREATE PERFETTO TABLE _total_per_process_cpu${cpu} AS
         SELECT
           SUM(cpu${cpu}_curve * dur) as total_pws,
           SUM(dur) as dur,
           upid,
           pid,
           process_name
-        FROM _windowed_process_curve${cpu}
+        FROM _windowed_process_curve
         GROUP BY upid;
-      `);
+      `;
     });
 
     // Estimate and total per UPID, removing CPU dimension
-    let query = `
+    query += `
       -- Grouped again by UPID, but this time to make it CPU agnostic
       CREATE VIEW ${this.kind} AS
       WITH _unioned_per_process_per_cpu AS (
@@ -131,9 +139,7 @@ export class WattsonProcessAggregationController extends AggregationController {
       GROUP BY upid;
     `;
 
-    engine.query(query);
-
-    return;
+    return query;
   }
 
   getColumnDefinitions(): ColumnDef[] {
