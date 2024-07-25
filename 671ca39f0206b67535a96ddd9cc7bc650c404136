@@ -175,6 +175,30 @@
       },
       "revId": "671ca39f0206b67535a96ddd9cc7bc650c404136",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "040735b6_1a1115fc",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 8
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2024-07-25T22:43:06Z",
+      "side": 1,
+      "message": "Ah! Yeah should be a little bit more robust now too (handling potential future cases where individual .cc files get excluded).",
+      "parentUuid": "192334d1_c610684c",
+      "range": {
+        "startLine": 362,
+        "startChar": 9,
+        "endLine": 362,
+        "endChar": 21
+      },
+      "revId": "671ca39f0206b67535a96ddd9cc7bc650c404136",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
