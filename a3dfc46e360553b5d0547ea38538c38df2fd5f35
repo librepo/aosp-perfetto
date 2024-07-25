@@ -3,6 +3,167 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1de53fbb_41a7af9f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-25T18:51:56Z",
+      "side": 1,
+      "message": "Please reformat to match the general style of UI commits.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "a3dfc46e360553b5d0547ea38538c38df2fd5f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d2f9efc_8cac61c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-25T18:51:56Z",
+      "side": 1,
+      "message": "Please remove these additional lines.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 45
+      },
+      "revId": "a3dfc46e360553b5d0547ea38538c38df2fd5f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abda746d_fa82158d",
+        "filename": "ui/src/plugins/GoogleCamera/googleCameraConstants.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-25T18:51:56Z",
+      "side": 1,
+      "message": "Why separate this out into its own file? feels a bit overkill given it\u0027s used in one file TBH.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8acf0396_f4e75cc8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/GoogleCamera/googleCameraConstants.ts",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "export const STARTUP_RELATED_TRACKS \u003d [\u0027id.GoogleCamera \u0027, [\n"
+            },
+            {
+              "path": "ui/src/plugins/GoogleCamera/googleCameraConstants.ts",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "]];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a3dfc46e360553b5d0547ea38538c38df2fd5f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8711e6de_f2de1644",
+        "filename": "ui/src/plugins/GoogleCamera/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-25T18:51:56Z",
+      "side": 1,
+      "message": "Please rename the folder to match the package name.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 53
+      },
+      "revId": "a3dfc46e360553b5d0547ea38538c38df2fd5f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b57baac_6bc461a7",
+        "filename": "ui/src/plugins/GoogleCamera/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-25T18:51:56Z",
+      "side": 1,
+      "message": "Please make this match the package name",
+      "range": {
+        "startLine": 31,
+        "startChar": 11,
+        "endLine": 31,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3426686a_da3a44f8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/GoogleCamera/index.ts",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "      id: \u0027GoogleCamera#loadStartupView\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a3dfc46e360553b5d0547ea38538c38df2fd5f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "489ccaa2_4876b520",
         "filename": "ui/src/plugins/GoogleCamera/index.ts",
         "patchSetId": 4
@@ -68,6 +229,88 @@
         "endLine": 41,
         "endChar": 33
       },
+      "revId": "a3dfc46e360553b5d0547ea38538c38df2fd5f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b273bbb9_410c5a10",
+        "filename": "ui/src/plugins/GoogleCamera/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-25T18:51:56Z",
+      "side": 1,
+      "message": "Please don\u0027t log things in the UI. We don\u0027t really do that.",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 69,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b98ec0bb_bb8fa1ea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/GoogleCamera/index.ts",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a3dfc46e360553b5d0547ea38538c38df2fd5f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04cd4ef1_162273d3",
+        "filename": "ui/src/plugins/GoogleCamera/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-25T18:51:56Z",
+      "side": 1,
+      "message": "Please provide a full package name. com.google.GoogleCamera",
+      "range": {
+        "startLine": 78,
+        "startChar": 13,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8311ac37_75f8e9dd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/GoogleCamera/index.ts",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "  pluginId: \u0027com.google.GoogleCamera\u0027,\n"
+            }
+          ]
+        }
+      ],
       "revId": "a3dfc46e360553b5d0547ea38538c38df2fd5f35",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
