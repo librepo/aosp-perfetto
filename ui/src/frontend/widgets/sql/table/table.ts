@@ -16,8 +16,9 @@ import m from 'mithril';
 
 import {isString} from '../../../../base/object_utils';
 import {Icons} from '../../../../base/semantic_icons';
+import {sqliteString} from '../../../../base/string_utils';
 import {Engine} from '../../../../trace_processor/engine';
-import {Row} from '../../../../trace_processor/query_result';
+import {ColumnType, Row} from '../../../../trace_processor/query_result';
 import {Anchor} from '../../../../widgets/anchor';
 import {BasicTable} from '../../../../widgets/basic_table';
 import {Button} from '../../../../widgets/button';
@@ -26,14 +27,28 @@ import {Spinner} from '../../../../widgets/spinner';
 
 import {ArgumentSelector} from './argument_selector';
 import {argColumn, Column, columnFromSqlTableColumn} from './column';
-import {renderCell} from './render_cell';
+import {
+  FILTER_OPTION_TO_OP,
+  FilterOptions,
+  NUMERIC_FILTER_OPTIONS,
+  renderCell,
+  STRING_FILTER_OPTIONS,
+} from './render_cell';
 import {SqlTableState} from './state';
 import {isArgSetIdColumn, SqlTableDescription} from './table_description';
 import {Intent} from '../../../../widgets/common';
 import {addHistogramTab} from '../../../charts/histogram/tab';
+import {Form} from '../../../../widgets/form';
+import {TextInput} from '../../../../widgets/text_input';
+import {Select} from '../../../../widgets/select';
 
 export interface SqlTableConfig {
   readonly state: SqlTableState;
+}
+
+interface FilterConfig {
+  readonly filterValueConverter: (input: string) => ColumnType;
+  readonly filterOptions: Array<FilterOptions>;
 }
 
 export class SqlTable implements m.ClassComponent<SqlTableConfig> {
@@ -113,7 +128,68 @@ export class SqlTable implements m.ClassComponent<SqlTableConfig> {
     return result;
   }
 
-  renderColumnHeader(column: Column, index: number) {
+  renderColumnFilterOptions(
+    c: Column,
+    value: string,
+    state: SqlTableState,
+    filterConfig: FilterConfig,
+  ): m.Child {
+    let selectedFilterOp = FILTER_OPTION_TO_OP.get(FilterOptions.GLOB);
+    const selectOptionItems = filterConfig.filterOptions.map((label) =>
+      m(
+        'option',
+        {
+          value: FILTER_OPTION_TO_OP.get(label),
+          selected:
+            selectedFilterOp === FILTER_OPTION_TO_OP.get(label)
+              ? true
+              : undefined,
+        },
+        label,
+      ),
+    );
+
+    return m(
+      Form,
+      {
+        onSubmit: () => {
+          state.addFilter(
+            `${c.expression} ${selectedFilterOp} ${filterConfig.filterValueConverter(value)}`,
+          );
+        },
+        submitLabel: 'Filter',
+      },
+      m(
+        Select,
+        {
+          id: 'column_filter',
+          oninput: (e: Event) => {
+            if (!e.target) return;
+            selectedFilterOp = (e.target as HTMLSelectElement).value;
+          },
+        },
+        selectOptionItems,
+      ),
+      m(TextInput, {
+        id: 'column_filter_value',
+        ref: 'COLUMN_FILTER_VALUE',
+        onkeydown: (e: KeyboardEvent) => {
+          // Allow Esc to close popup.
+          if (e.key === 'Escape') return;
+        },
+        oninput: (e: KeyboardEvent) => {
+          if (!e.target) return;
+          value = (e.target as HTMLInputElement).value;
+        },
+      }),
+    );
+  }
+
+  renderColumnHeader(
+    column: Column,
+    index: number,
+    filterConfig: FilterConfig,
+  ) {
     const sorted = this.state.isSortedBy(column);
     const icon =
       sorted === 'ASC'
@@ -121,6 +197,8 @@ export class SqlTable implements m.ClassComponent<SqlTableConfig> {
         : sorted === 'DESC'
           ? Icons.SortedDesc
           : Icons.ContextMenu;
+
+    const filterValue = '';
     return m(
       PopupMenu2,
       {
@@ -180,7 +258,40 @@ export class SqlTable implements m.ClassComponent<SqlTableConfig> {
           this.state.addColumn(column, index);
         }),
       ),
+      m(
+        MenuItem,
+        {label: 'Add filter', icon: Icons.Filter},
+        this.renderColumnFilterOptions(
+          column,
+          filterValue,
+          this.state,
+          filterConfig,
+        ),
+      ),
     );
+  }
+
+  getFilterConfig(columnType: ColumnType): FilterConfig {
+    let filterValueConverter: (input: string) => ColumnType;
+    let filterOptions: Array<FilterOptions> = [FilterOptions.GLOB].concat(
+      NUMERIC_FILTER_OPTIONS,
+    );
+
+    switch (columnType) {
+      case 'string':
+        filterValueConverter = (input: string) => sqliteString(input);
+        filterOptions = [FilterOptions.GLOB].concat(STRING_FILTER_OPTIONS);
+        break;
+      case 'bigint':
+        filterValueConverter = (input: string) => BigInt(input);
+        break;
+      case 'number':
+        filterValueConverter = (input: string) => Number(input);
+        break;
+      default:
+        filterValueConverter = (input: string) => input;
+    }
+    return {filterValueConverter, filterOptions};
   }
 
   view() {
@@ -188,16 +299,27 @@ export class SqlTable implements m.ClassComponent<SqlTableConfig> {
 
     return [
       m('div', this.renderFilters()),
-      m(BasicTable, {
-        data: rows,
-        columns: this.state.getSelectedColumns().map((column, i) => ({
-          title: this.renderColumnHeader(column, i),
-          render: (row: Row) => renderCell(column, row, this.state),
-        })),
-      }),
-      this.state.isLoading() && m(Spinner),
-      this.state.getQueryError() !== undefined &&
-        m('.query-error', this.state.getQueryError()),
+      m(
+        BasicTable,
+        {
+          data: rows,
+          columns: this.state.getSelectedColumns().map((column, i) => {
+            return {
+              title: this.renderColumnHeader(
+                column,
+                i,
+                this.getFilterConfig(
+                  rows.length > 0 ? typeof rows[0][column.alias] : 'string',
+                ),
+              ),
+              render: (row: Row) => renderCell(column, row, this.state),
+            };
+          }),
+        },
+        this.state.isLoading() && m(Spinner),
+        this.state.getQueryError() !== undefined &&
+          m('.query-error', this.state.getQueryError()),
+      ),
     ];
   }
 }
