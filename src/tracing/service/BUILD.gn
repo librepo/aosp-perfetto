@@ -46,6 +46,13 @@ source_set("service") {
     "trace_buffer.h",
     "tracing_service_impl.cc",
     "tracing_service_impl.h",
+    "async_messages.h",
+    "async_producer.cc",
+    "async_producer.h",
+    "async_tracing_session.cc",
+    "async_tracing_session.h",
+    "tracing_service_impl_v2.cc",
+    "tracing_service_impl_v2.h",
   ]
   if (is_android && perfetto_build_with_android) {
     deps += [
