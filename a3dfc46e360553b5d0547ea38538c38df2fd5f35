@@ -46,6 +46,30 @@
       },
       "revId": "a3dfc46e360553b5d0547ea38538c38df2fd5f35",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae4f4791_fe82c282",
+        "filename": "ui/src/plugins/GoogleCamera/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1884002
+      },
+      "writtenOn": "2024-07-25T17:04:23Z",
+      "side": 1,
+      "message": "Interesting but got it.",
+      "parentUuid": "3f676427_f8dd4342",
+      "range": {
+        "startLine": 41,
+        "startChar": 23,
+        "endLine": 41,
+        "endChar": 33
+      },
+      "revId": "a3dfc46e360553b5d0547ea38538c38df2fd5f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
