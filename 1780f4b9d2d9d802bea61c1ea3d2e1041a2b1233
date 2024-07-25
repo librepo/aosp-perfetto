@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58c447bb_75ee4fa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-25T12:58:10Z",
+      "side": 1,
+      "message": "You might need to rebase and rebaseline again",
+      "revId": "1780f4b9d2d9d802bea61c1ea3d2e1041a2b1233",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
