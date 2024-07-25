@@ -18,14 +18,50 @@ INCLUDE PERFETTO MODULE wattson.cpu_idle;
 INCLUDE PERFETTO MODULE wattson.curves.utils;
 INCLUDE PERFETTO MODULE wattson.device_infos;
 
+-- Get first ever CPU transition, regardless of if a freq or idle transition
+CREATE PERFETTO TABLE _first_cpu_timestamp AS
+WITH
+  first_cpu_freq_timestamp AS (
+    SELECT ts
+    FROM cpu_frequency_counters
+    LIMIT 1
+  ),
+  first_cpu_idle_timestamp AS (
+    SELECT ts
+    FROM cpu_idle_counters
+    LIMIT 1
+  )
+SELECT
+  min(ci.ts, cf.ts) as min_ts
+FROM first_cpu_freq_timestamp as cf, first_cpu_idle_timestamp as ci;
+
+-- CPU frequency transitions prepended with NULL states to the nominal table
 CREATE PERFETTO TABLE _cpu_freq
 AS
+WITH
+  -- Get first freq transition per CPU
+  first_cpu_freq_slices AS (
+    SELECT ts, cpu FROM cpu_frequency_counters
+    GROUP BY cpu
+    ORDER by ts ASC
+  )
+SELECT
+  -- Construct slices from first cpu ts up to first freq event for each cpu
+  cpu_ts.min_ts as ts,
+  first_slices.ts - cpu_ts.min_ts as dur,
+  first_slices.cpu,
+  d_map.policy,
+  NULL as freq
+FROM first_cpu_freq_slices as first_slices, _first_cpu_timestamp as cpu_ts
+JOIN _dev_cpu_policy_map as d_map
+ON first_slices.cpu = d_map.cpu
+UNION ALL
 SELECT
   ts,
   dur,
-  freq,
   cf.cpu,
-  d_map.policy
+  d_map.policy,
+  freq
 FROM cpu_frequency_counters as cf
 JOIN _dev_cpu_policy_map as d_map
 ON cf.cpu = d_map.cpu;
