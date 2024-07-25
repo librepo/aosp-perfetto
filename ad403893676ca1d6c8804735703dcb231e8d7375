@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "420fb4dc_a4affaf3",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-25T14:36:22Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we also check if query_status is set here?",
+      "range": {
+        "startLine": 73,
+        "startChar": 51,
+        "endLine": 74,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2ca0851d_400a3c72",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "    std::lock_guard\u003cstd::mutex\u003e status_guard(status_lock);\n    if (!query_status.ok()) {\n      break;\n    }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ad403893676ca1d6c8804735703dcb231e8d7375",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
