@@ -414,11 +414,9 @@ export class PluginManager {
       .sort((a, b) => a.sort - b.sort);
 
     for (const {pluginId} of pluginsShuffled) {
-      const flagId = `plugin_${pluginId}`;
-      const name = `Plugin: ${pluginId}`;
       const flag = featureFlags.register({
-        id: flagId,
-        name,
+        id: getFlagIdForPlugin(pluginId),
+        name: `Plugin: ${pluginId}`,
         description: `Overrides '${pluginId}' plugin.`,
         defaultValue: defaultPlugins.includes(pluginId),
       });
@@ -611,6 +609,10 @@ async function doPluginTraceUnload(
     traceContext[Symbol.dispose]();
     pluginDetails.traceContext = undefined;
   }
+}
+
+export function getFlagIdForPlugin(pluginId: string): string {
+  return `plugin_${pluginId}`;
 }
 
 // TODO(hjd): Sort out the story for global singletons like these:

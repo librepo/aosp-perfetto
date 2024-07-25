@@ -82,6 +82,10 @@ class Flags {
     return flag;
   }
 
+  findById(findId: string): Flag | undefined {
+    return this.flags.get(findId);
+  }
+
   allFlags(): Flag[] {
     const includeDevFlags = ['127.0.0.1', '::1', 'localhost'].includes(
       window.location.hostname,
