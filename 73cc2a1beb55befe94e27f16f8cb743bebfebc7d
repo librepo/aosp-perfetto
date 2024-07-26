@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bbe11bb_73f033d2",
+        "filename": "ui/src/plugins/com.google.android.GoogleCamera/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1967025
+      },
+      "writtenOn": "2024-07-26T16:49:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d302cf40_cdb7880e",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "73cc2a1beb55befe94e27f16f8cb743bebfebc7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95276d54_3ebf0f5b",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-26T10:46:29Z",
       "side": 1,
       "message": "Suggestion: I would avoid storing this on the object, just capture `ctx` in the callbacks and pass as args to `pinTracks()` \u0026 friends.\n\nThough, I do have a particular objection to mutable member variables so maybe I\u0027m just pushing my personal preferences onto you. Feel free to ignore.",
+      "range": {
+        "startLine": 25,
+        "startChar": 10,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "73cc2a1beb55befe94e27f16f8cb743bebfebc7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0bee348_65d4f7d2",
+        "filename": "ui/src/plugins/com.google.android.GoogleCamera/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1967025
+      },
+      "writtenOn": "2024-07-26T16:49:57Z",
+      "side": 1,
+      "message": "For readability it might be easier to keep it as is?",
+      "parentUuid": "95276d54_3ebf0f5b",
       "range": {
         "startLine": 25,
         "startChar": 10,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b630ebbd_2ad444ba",
+        "filename": "ui/src/plugins/com.google.android.GoogleCamera/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1967025
+      },
+      "writtenOn": "2024-07-26T16:49:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71505e1b_c4e95701",
+      "range": {
+        "startLine": 33,
+        "startChar": 16,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "73cc2a1beb55befe94e27f16f8cb743bebfebc7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74ac1c78_a86ad58d",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b819c45_f65a6199",
+        "filename": "ui/src/plugins/com.google.android.GoogleCamera/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1967025
+      },
+      "writtenOn": "2024-07-26T16:49:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74ac1c78_a86ad58d",
+      "range": {
+        "startLine": 40,
+        "startChar": 13,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "73cc2a1beb55befe94e27f16f8cb743bebfebc7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab1609bc_cedbfb62",
@@ -106,6 +202,30 @@
       "writtenOn": "2024-07-26T10:46:29Z",
       "side": 1,
       "message": "Nit: same",
+      "range": {
+        "startLine": 41,
+        "startChar": 16,
+        "endLine": 41,
+        "endChar": 21
+      },
+      "revId": "73cc2a1beb55befe94e27f16f8cb743bebfebc7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6abb092b_90c22197",
+        "filename": "ui/src/plugins/com.google.android.GoogleCamera/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1967025
+      },
+      "writtenOn": "2024-07-26T16:49:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab1609bc_cedbfb62",
       "range": {
         "startLine": 41,
         "startChar": 16,
