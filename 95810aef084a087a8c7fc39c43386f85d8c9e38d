@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d14575d_70baa2d1",
+        "filename": "ui/src/widgets/flamegraph.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-26T21:15:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88f6875c_c552bac4",
+      "range": {
+        "startLine": 544,
+        "startChar": 8,
+        "endLine": 544,
+        "endChar": 21
+      },
+      "revId": "95810aef084a087a8c7fc39c43386f85d8c9e38d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "731835e2_053b2dd9",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f55047e_87125ae0",
+        "filename": "ui/src/widgets/flamegraph.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-26T21:15:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "731835e2_053b2dd9",
+      "range": {
+        "startLine": 545,
+        "startChar": 11,
+        "endLine": 545,
+        "endChar": 16
+      },
+      "revId": "95810aef084a087a8c7fc39c43386f85d8c9e38d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47b65d20_4ba8b47c",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-07-24T14:03:15Z",
       "side": 1,
       "message": "I\u0027m not convinced a switch is the right tool for the job here: see https://m3.material.io/components/switch/guidelines#59aa5700-2061-4f12-ad17-3afeb6b1c805\n\nhaving said that we don\u0027t have a widget for segmented buttons...",
+      "range": {
+        "startLine": 547,
+        "startChar": 8,
+        "endLine": 547,
+        "endChar": 19
+      },
+      "revId": "95810aef084a087a8c7fc39c43386f85d8c9e38d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1618be4_de667f3c",
+        "filename": "ui/src/widgets/flamegraph.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-26T21:15:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47b65d20_4ba8b47c",
       "range": {
         "startLine": 547,
         "startChar": 8,
