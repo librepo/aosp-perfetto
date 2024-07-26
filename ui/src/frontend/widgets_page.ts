@@ -56,6 +56,7 @@ import {
   VirtualTableRow,
 } from '../widgets/virtual_table';
 import {TagInput} from '../widgets/tag_input';
+import {SegmentedButtons} from '../widgets/segmented_buttons';
 
 const DATA_ENGLISH_LETTER_FREQUENCY = {
   table: [
@@ -621,6 +622,22 @@ function TagInputDemo() {
         },
         onTagRemove: (index) => {
           tags.splice(index, 1);
+          raf.scheduleFullRedraw();
+        },
+      });
+    },
+  };
+}
+
+function SegmentedButtonsDemo() {
+  let selectedIdx = 0;
+  return {
+    view: () => {
+      return m(SegmentedButtons, {
+        options: [{label: 'Yes'}, {label: 'No'}],
+        selectedOption: selectedIdx,
+        onOptionSelected: (num) => {
+          selectedIdx = num;
           raf.scheduleFullRedraw();
         },
       });
@@ -1251,6 +1268,14 @@ export const WidgetsPage = createPage({
           TextInput, but the actual editable element appears after the last tag.
           Clicking anywhere on the container will focus the text input.`,
         renderWidget: () => m(TagInputDemo),
+      }),
+      m(WidgetShowcase, {
+        label: 'Segmented Buttons',
+        description: `
+          Segmented buttons are a group of buttons where one of them is
+          'selected'; they act similar to a set of radio buttons.
+        `,
+        renderWidget: () => m(SegmentedButtonsDemo),
       }),
     );
   },
