@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccae720c_0ba86e13",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-26T09:05:51Z",
+      "side": 1,
+      "message": "nit: remove?",
+      "range": {
+        "startLine": 78,
+        "startChar": 14,
+        "endLine": 79,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7071dd45_562982b0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "        break;  // break out of the for loop\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c5189dce550db8076ea25b5cf0c22cf9bee0c921",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
