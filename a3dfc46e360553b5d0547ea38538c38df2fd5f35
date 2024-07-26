@@ -170,6 +170,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24936c28_aecbc636",
+        "filename": "ui/src/plugins/GoogleCamera/googleCameraConstants.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-26T09:04:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fd35bf3_2f22e22a",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "a3dfc46e360553b5d0547ea38538c38df2fd5f35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8711e6de_f2de1644",
