@@ -1,0 +1,132 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90791238_1ce5273d",
+        "filename": "CHANGELOG",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-26T11:14:37Z",
+      "side": 1,
+      "message": "In ``",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 28
+      },
+      "revId": "b0553b61db397fac5dff08c7a4b0e6d9289138be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "807b63d8_76b0b9f3",
+        "filename": "src/trace_processor/forwarding_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-26T11:14:37Z",
+      "side": 1,
+      "message": "ternary?",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "90ecdb37_7b58ab0b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/forwarding_trace_parser.cc",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "  return reader_ ? reader_-\u003eNotifyEndOfFile() : base::OkStatus();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b0553b61db397fac5dff08c7a4b0e6d9289138be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68262607_c1614f49",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-26T11:14:37Z",
+      "side": 1,
+      "message": "ternary?",
+      "range": {
+        "startLine": 671,
+        "startChar": 0,
+        "endLine": 674,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7c185cdf_fce3915a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+              "range": {
+                "startLine": 671,
+                "startChar": 0,
+                "endLine": 675,
+                "endChar": 0
+              },
+              "replacement": "  return position_ \u003d\u003d TracePosition::kEof ? base::OkStatus()\n                                          : base::ErrStatus(\n                                                \"JSON trace file is incomplete\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b0553b61db397fac5dff08c7a4b0e6d9289138be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c05d8597_f20c3cec",
+        "filename": "src/traceconv/symbolize_profile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-26T11:14:37Z",
+      "side": 1,
+      "message": ":). FATAL_IF_ERROR would be so cool",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 3
+      },
+      "revId": "b0553b61db397fac5dff08c7a4b0e6d9289138be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
