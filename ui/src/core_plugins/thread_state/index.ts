@@ -33,12 +33,17 @@ class ThreadState implements Plugin {
     const result = await engine.query(`
       select
         utid,
-        upid,
+        thread.upid,
         tid,
         thread.name as threadName,
-        is_main_thread as isMainThread
+        is_main_thread as isMainThread,
+        case 
+          when k.upid is not NULL then 1 
+          else 0
+        end as isKernelThread
       from thread
       join _sched_summary using (utid)
+      left join _kernel_thread k using(utid)
     `);
 
     const it = result.iter({
@@ -47,6 +52,7 @@ class ThreadState implements Plugin {
       tid: NUM_NULL,
       threadName: STR_NULL,
       isMainThread: NUM_NULL,
+      isKernelThread: NUM,
     });
     for (; it.valid(); it.next()) {
       const utid = it.utid;
@@ -60,7 +66,9 @@ class ThreadState implements Plugin {
         kind: THREAD_STATE_TRACK_KIND,
       });
 
-      const chips = it.isMainThread === 1 ? ['main thread'] : [];
+      const chips = [
+        it.isKernelThread === 0 && it.isMainThread === 1 && 'main thread',
+      ];
 
       ctx.registerTrack({
         uri: `${getThreadUriPrefix(upid, utid)}_state`,
@@ -69,7 +77,7 @@ class ThreadState implements Plugin {
           kind: THREAD_STATE_TRACK_KIND,
           utid,
         },
-        chips,
+        chips: chips.filter((x): x is string => Boolean(x)),
         trackFactory: ({trackKey}) => {
           return new ThreadStateTrack(
             {
