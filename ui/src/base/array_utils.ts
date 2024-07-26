@@ -47,3 +47,8 @@ export function isArrayOf<P, Q>(
 ): xs is P[] {
   return xs.every(predicate);
 }
+
+// Filter out all falsy values, leaving the truthy ones only
+export function filterTruthy<T>(array: (T | false | null | undefined)[]): T[] {
+  return array.filter((item): item is T => Boolean(item));
+}
