@@ -1,0 +1,114 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c5cd11_620d282e",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1054878
+      },
+      "writtenOn": "2024-07-26T18:13:25Z",
+      "side": 1,
+      "message": "Style question: does for each loop work for this?",
+      "range": {
+        "startLine": 500,
+        "startChar": 3,
+        "endLine": 501,
+        "endChar": 42
+      },
+      "revId": "5eb2697a3d786aedddb634d5ed63ccbd3fee0d80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38eda571_b98ee783",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1054878
+      },
+      "writtenOn": "2024-07-26T18:13:25Z",
+      "side": 1,
+      "message": "you didn\u0027t indent in for loop",
+      "range": {
+        "startLine": 502,
+        "startChar": 0,
+        "endLine": 502,
+        "endChar": 78
+      },
+      "revId": "5eb2697a3d786aedddb634d5ed63ccbd3fee0d80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20baed87_f3a9cab6",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1054878
+      },
+      "writtenOn": "2024-07-26T18:13:25Z",
+      "side": 1,
+      "message": "probably not in the scope of this CL but it would be great if we also have total for each cluster too. Like P-core / E-Core for Intel",
+      "range": {
+        "startLine": 536,
+        "startChar": 17,
+        "endLine": 536,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "080877c1_fa16db23",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/system_probes_parser.cc",
+              "range": {
+                "startLine": 537,
+                "startChar": 0,
+                "endLine": 537,
+                "endChar": 0
+              },
+              "replacement": "    // TODO(b/202931111): Add total residency for each cluster.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5eb2697a3d786aedddb634d5ed63ccbd3fee0d80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20078f78_c93e1fb9",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1054878
+      },
+      "writtenOn": "2024-07-26T18:13:25Z",
+      "side": 1,
+      "message": "there is no sum() in the library?",
+      "range": {
+        "startLine": 543,
+        "startChar": 6,
+        "endLine": 543,
+        "endChar": 38
+      },
+      "revId": "5eb2697a3d786aedddb634d5ed63ccbd3fee0d80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
