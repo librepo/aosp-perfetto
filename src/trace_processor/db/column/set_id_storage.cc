@@ -75,6 +75,12 @@ SingleSearchResult SetIdStorage::ChainImpl::SingleSearch(FilterOp op,
   return utils::SingleSearchNumeric(op, (*values_)[i], sql_val);
 }
 
+UniqueSearchResult SetIdStorage::ChainImpl::UniqueSearch(FilterOp,
+                                                         SqlValue,
+                                                         uint32_t*) const {
+  return UniqueSearchResult::kNeedsFullSearch;
+}
+
 SearchValidationResult SetIdStorage::ChainImpl::ValidateSearchConstraints(
     FilterOp op,
     SqlValue val) const {
