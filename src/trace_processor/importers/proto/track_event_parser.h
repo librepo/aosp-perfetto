@@ -67,7 +67,7 @@ class TrackEventParser {
                        protozero::ConstBytes,
                        uint32_t packet_sequence_id);
 
-  void NotifyEndOfFile();
+  base::Status NotifyEndOfFile();
 
  private:
   class EventImporter;
