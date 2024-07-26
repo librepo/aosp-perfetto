@@ -113,6 +113,7 @@ LEFT JOIN _filtered_curves_1d lut ON
 CREATE PERFETTO TABLE _stats_cpu0
 AS
 SELECT
+  _auto_id as id,
   ts,
   dur,
   curve_value as cpu0_curve,
@@ -124,6 +125,7 @@ WHERE cpu = 0;
 CREATE PERFETTO TABLE _stats_cpu1
 AS
 SELECT
+  _auto_id as id,
   ts,
   dur,
   curve_value as cpu1_curve,
@@ -135,6 +137,7 @@ WHERE cpu = 1;
 CREATE PERFETTO TABLE _stats_cpu2
 AS
 SELECT
+  _auto_id as id,
   ts,
   dur,
   curve_value as cpu2_curve,
@@ -146,6 +149,7 @@ WHERE cpu = 2;
 CREATE PERFETTO TABLE _stats_cpu3
 AS
 SELECT
+  _auto_id as id,
   ts,
   dur,
   curve_value as cpu3_curve,
@@ -157,6 +161,7 @@ WHERE cpu = 3;
 CREATE PERFETTO TABLE _stats_cpu4
 AS
 SELECT
+  _auto_id as id,
   ts,
   dur,
   policy as policy_4,
@@ -169,6 +174,7 @@ WHERE cpu = 4;
 CREATE PERFETTO TABLE _stats_cpu5
 AS
 SELECT
+  _auto_id as id,
   ts,
   dur,
   policy as policy_5,
@@ -181,6 +187,7 @@ WHERE cpu = 5;
 CREATE PERFETTO TABLE _stats_cpu6
 AS
 SELECT
+  _auto_id as id,
   ts,
   dur,
   policy as policy_6,
@@ -193,6 +200,7 @@ WHERE cpu = 6;
 CREATE PERFETTO TABLE _stats_cpu7
 AS
 SELECT
+  _auto_id as id,
   ts,
   dur,
   policy as policy_7,
