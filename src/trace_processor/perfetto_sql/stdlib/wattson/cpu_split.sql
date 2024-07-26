@@ -13,39 +13,51 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
+INCLUDE PERFETTO MODULE intervals.intersect;
 INCLUDE PERFETTO MODULE time.conversion;
 INCLUDE PERFETTO MODULE wattson.arm_dsu;
 INCLUDE PERFETTO MODULE wattson.cpu_freq_idle;
 INCLUDE PERFETTO MODULE wattson.curves.utils;
 INCLUDE PERFETTO MODULE wattson.device_infos;
 
-CREATE VIRTUAL TABLE _stats_cpu01
-USING
-  SPAN_OUTER_JOIN(_stats_cpu1, _stats_cpu0);
+CREATE PERFETTO TABLE _stats_cpu0123 AS
+SELECT
+  ii.ts,
+  ii.dur,
+  cpu0_curve, freq_0, idle_0,
+  cpu1_curve, freq_1, idle_1,
+  cpu2_curve, freq_2, idle_2,
+  cpu3_curve, freq_3, idle_3
+FROM _interval_intersect!(
+  (_stats_cpu0, _stats_cpu1, _stats_cpu2, _stats_cpu3), ()
+) as ii
+JOIN _stats_cpu0 ON _stats_cpu0.id = id_0
+JOIN _stats_cpu1 ON _stats_cpu1.id = id_1
+JOIN _stats_cpu2 ON _stats_cpu2.id = id_2
+JOIN _stats_cpu3 ON _stats_cpu3.id = id_3;
 
-CREATE VIRTUAL TABLE _stats_cpu012
-USING
-  SPAN_OUTER_JOIN(_stats_cpu2, _stats_cpu01);
+CREATE PERFETTO TABLE _stats_cpu4567 AS
+SELECT
+  ii.ts,
+  ii.dur,
+  cpu4_curve, freq_4, idle_4, policy_4,
+  cpu5_curve, freq_5, idle_5, policy_5,
+  cpu6_curve, freq_6, idle_6, policy_6,
+  cpu7_curve, freq_7, idle_7, policy_7
+FROM _interval_intersect!(
+  (_stats_cpu4, _stats_cpu5, _stats_cpu6, _stats_cpu7), ()
+) as ii
+JOIN _stats_cpu4 ON _stats_cpu4.id = id_0
+JOIN _stats_cpu5 ON _stats_cpu5.id = id_1
+JOIN _stats_cpu6 ON _stats_cpu6.id = id_2
+JOIN _stats_cpu7 ON _stats_cpu7.id = id_3;
 
-CREATE VIRTUAL TABLE _stats_cpu0123
-USING
-  SPAN_OUTER_JOIN(_stats_cpu3, _stats_cpu012);
-
-CREATE VIRTUAL TABLE _stats_cpu01234
-USING
-  SPAN_OUTER_JOIN(_stats_cpu4, _stats_cpu0123);
-
-CREATE VIRTUAL TABLE _stats_cpu012345
-USING
-  SPAN_OUTER_JOIN(_stats_cpu5, _stats_cpu01234);
-
-CREATE VIRTUAL TABLE _stats_cpu0123456
-USING
-  SPAN_OUTER_JOIN(_stats_cpu6, _stats_cpu012345);
-
+-- Doing interval_intersect here is slower
+-- SPAN OUTER JOIN because sometimes CPU4/5/6/7 are empty tables
+DROP TABLE IF EXISTS _stats_cpu01234567;
 CREATE VIRTUAL TABLE _stats_cpu01234567
 USING
-  SPAN_OUTER_JOIN(_stats_cpu7, _stats_cpu0123456);
+  SPAN_OUTER_JOIN(_stats_cpu0123, _stats_cpu4567);
 
 -- get suspend resume state as logged by ftrace.
 CREATE PERFETTO TABLE _suspend_slice
