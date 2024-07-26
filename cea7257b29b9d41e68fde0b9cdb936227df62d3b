@@ -16,6 +16,23 @@
       "message": "PTAL, thanks",
       "revId": "cea7257b29b9d41e68fde0b9cdb936227df62d3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a4baf7b_da79bb11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-26T18:22:02Z",
+      "side": 1,
+      "message": "Should we also remove the hack in b/351998803 as well and migrate it to this?",
+      "revId": "cea7257b29b9d41e68fde0b9cdb936227df62d3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
