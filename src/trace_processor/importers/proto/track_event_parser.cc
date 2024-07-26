@@ -21,6 +21,7 @@
 #include <string>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/base/status.h"
 #include "perfetto/ext/base/base64.h"
 #include "perfetto/ext/base/string_writer.h"
 #include "perfetto/trace_processor/status.h"
@@ -1701,8 +1702,9 @@ void TrackEventParser::AddActiveProcess(int64_t packet_timestamp, int32_t pid) {
                                                             upid);
 }
 
-void TrackEventParser::NotifyEndOfFile() {
+base::Status TrackEventParser::NotifyEndOfFile() {
   active_chrome_processes_tracker_.NotifyEndOfFile();
+  return base::OkStatus();
 }
 
 }  // namespace trace_processor
