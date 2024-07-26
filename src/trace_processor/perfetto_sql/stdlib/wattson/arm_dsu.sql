@@ -13,6 +13,8 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
+INCLUDE PERFETTO MODULE wattson.cpu_idle;
+
 -- Converts event counter from count to rate (num of accesses per ns).
 CREATE PERFETTO FUNCTION _get_rate(event STRING)
 RETURNS TABLE(ts LONG, dur INT, access_rate INT)
@@ -31,19 +33,47 @@ WHERE t.name = $event;
 -- bus_access event. Units will be in number of L3 misses per ns. The number of
 -- accesses in a given duration can be calculated by multiplying the appropriate
 -- rate with the time in the window of interest.
-CREATE PERFETTO TABLE _arm_l3_miss_rate
-AS
+CREATE PERFETTO TABLE _arm_l3_miss_rate AS
+WITH _nominal_table AS (
+  SELECT
+    ts, dur, access_rate AS l3_miss_rate
+  FROM _get_rate("arm_dsu_0/bus_access/_cpu0")
+),
+_first_slice AS (
+  SELECT
+    MIN(ts) as first_ts
+  FROM _nominal_table
+)
 SELECT
-  ts, dur, access_rate AS l3_miss_rate
-FROM _get_rate("arm_dsu_0/bus_access/_cpu0");
+  min_ts as ts,
+  first_ts - min_ts as dur,
+  0 as l3_miss_rate
+FROM _first_slice, _first_cpu_timestamp
+UNION ALL
+  SELECT *
+FROM _nominal_table;
 
 -- The rate of L3 accesses for each time slice based on the ARM DSU PMU
 -- counter's l3d_cache event. Units will be in number of DDR accesses per ns.
 -- The number of accesses in a given duration can be calculated by multiplying
 -- the appropriate rate with the time in the window of interest.
-CREATE PERFETTO TABLE _arm_l3_hit_rate
-AS
+CREATE PERFETTO TABLE _arm_l3_hit_rate AS
+WITH _nominal_table AS (
+  SELECT
+    ts, dur, access_rate AS l3_hit_rate
+  FROM _get_rate("arm_dsu_0/l3d_cache/_cpu0")
+),
+_first_slice AS (
+  SELECT
+    MIN(ts) as first_ts
+  FROM _nominal_table
+)
 SELECT
-  ts, dur, access_rate AS l3_hit_rate
-FROM _get_rate("arm_dsu_0/l3d_cache/_cpu0");
+  min_ts as ts,
+  first_ts - min_ts as dur,
+  0 as l3_hit_rate
+FROM _first_slice, _first_cpu_timestamp
+UNION ALL
+  SELECT *
+FROM _nominal_table;
 
