@@ -75,3 +75,21 @@ WHERE
   )
   OR utid IN (SELECT utid FROM cpu_profile_stack_sample)
   OR utid IN (SELECT utid FROM thread_counter_track);
+
+CREATE PERFETTO TABLE _kernel_thread AS
+SELECT
+  t.utid,
+  p.upid,
+  (case p.pid when 2 then 1 else 0 end) is_kthreadd
+FROM
+  thread t
+  JOIN process p using (upid)
+  LEFT JOIN process parent on (p.parent_upid = parent.upid)
+  JOIN
+    (SELECT true FROM metadata m
+        WHERE (m.name = 'system_name' AND m.str_value = 'Linux')
+      UNION
+      SELECT 1 FROM (SELECT true FROM sched LIMIT 1))
+WHERE
+  p.pid = 2 or parent.pid = 2
+ORDER By is_kthreadd DESC;
