@@ -50,6 +50,10 @@ class Skeleton implements Plugin {
     }
   }
 
+  async onTraceLoaded(_ctx: PluginContextTrace): Promise<void> {
+    //
+  }
+
   async onTraceUnload(_: PluginContextTrace): Promise<void> {
     this.store[Symbol.dispose]();
   }

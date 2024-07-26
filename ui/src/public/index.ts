@@ -313,7 +313,14 @@ export interface PluginContextTrace extends PluginContext {
 export interface Plugin {
   // Lifecycle methods.
   onActivate?(ctx: PluginContext): void;
+
+  // Called while the trace is loading. From here, plugins can inspect the trace
+  // and add more information to the UI such as tracks and commands.
   onTraceLoad?(ctx: PluginContextTrace): Promise<void>;
+
+  // Called once the trace has finished loading, and all tracks have been added
+  // and sorted.
+  onTraceLoaded?(ctx: PluginContextTrace): Promise<void>;
   onTraceUnload?(ctx: PluginContextTrace): Promise<void>;
   onDeactivate?(ctx: PluginContext): void;
 
