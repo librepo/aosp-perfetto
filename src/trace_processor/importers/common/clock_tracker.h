@@ -20,6 +20,7 @@
 #include <stdint.h>
 
 #include <array>
+#include <chrono>
 #include <cinttypes>
 #include <map>
 #include <optional>
@@ -155,6 +156,14 @@ class ClockTracker {
   static ClockId SequenceToGlobalClock(uint32_t seq_id, uint32_t clock_id) {
     PERFETTO_DCHECK(IsSequenceClock(clock_id));
     return (static_cast<int64_t>(seq_id) << 32) | clock_id;
+  }
+
+  void set_timezone_offset(std::chrono::nanoseconds offset) {
+    timezone_offset_ = offset;
+  }
+
+  std::optional<std::chrono::nanoseconds> timezone_offset() const {
+    return timezone_offset_;
   }
 
   // Appends a new snapshot for the given clock domains.
@@ -372,6 +381,7 @@ class ClockTracker {
   uint32_t cur_snapshot_id_ = 0;
   bool trace_time_clock_id_used_for_conversion_ = false;
   base::FlatHashMap<ClockId, int64_t> clock_offsets_;
+  std::optional<std::chrono::nanoseconds> timezone_offset_;
 };
 
 }  // namespace trace_processor

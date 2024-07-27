@@ -15,6 +15,8 @@
  */
 
 #include "src/trace_processor/importers/proto/system_probes_parser.h"
+
+#include <chrono>
 #include <optional>
 
 #include "perfetto/base/logging.h"
@@ -734,6 +736,8 @@ void SystemProbesParser::ParseSystemInfo(ConstBytes blob) {
     context_->metadata_tracker->SetMetadata(
         metadata::timezone_off_mins,
         Variadic::Integer(packet.timezone_off_mins()));
+    context_->clock_tracker->set_timezone_offset(
+        std::chrono::minutes(packet.timezone_off_mins()));
   }
 
   if (packet.has_android_build_fingerprint()) {
@@ -768,9 +772,8 @@ void SystemProbesParser::ParseSystemInfo(ConstBytes blob) {
   if (packet.has_android_hardware_revision()) {
     context_->metadata_tracker->SetMetadata(
         metadata::android_hardware_revision,
-        Variadic::String(
-            context_->storage->InternString(
-                packet.android_hardware_revision())));
+        Variadic::String(context_->storage->InternString(
+            packet.android_hardware_revision())));
   }
 
   page_size_ = packet.page_size();
