@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0b9b64b_9966d232",
+        "filename": "ui/src/widgets/segmented_buttons.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-27T10:28:33Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d9a00232_b3df0d9e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/widgets/segmented_buttons.ts",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "// Copyright (C) 2024 The Android Open Source Project\n"
+            }
+          ]
+        }
+      ],
+      "revId": "12404ee81b6c367f6a9e6f83ac02384507006926",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5003c14f_db76d60e",
+        "filename": "ui/src/widgets/segmented_buttons.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-27T10:28:33Z",
+      "side": 1,
+      "message": "Nit: Consistent use of readonly.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "12404ee81b6c367f6a9e6f83ac02384507006926",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a41a1606_4aa861c4",
+        "filename": "ui/src/widgets/segmented_buttons.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-27T10:28:33Z",
+      "side": 1,
+      "message": "Hang on, this will apply additional attrs to the buttons, I think we want to apply them to the containing div?\n\nSomething like:\n\n```\nconst {\n  options,\n  selectedOption,\n  onOptionSelected,\n  ...htmlAttrs\n} \u003d attrs;\n\nreturn m(\u0027.pf-segmented-buttons\u0027, htmlAttrs, ...);\n```",
+      "range": {
+        "startLine": 58,
+        "startChar": 10,
+        "endLine": 58,
+        "endChar": 19
+      },
+      "revId": "12404ee81b6c367f6a9e6f83ac02384507006926",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
