@@ -60,24 +60,54 @@ USING
   SPAN_OUTER_JOIN(_stats_cpu0123, _stats_cpu4567);
 
 -- get suspend resume state as logged by ftrace.
-CREATE PERFETTO TABLE _suspend_slice
-AS
+CREATE PERFETTO TABLE _suspend_slice AS
+WITH _nominal_table AS (
+  SELECT
+    ROW_NUMBER() OVER () as id, ts, dur, TRUE AS suspended
+  FROM slice
+  WHERE name GLOB "timekeeping_freeze(0)"
+),
+WITH _first_suspend_ts AS (
+  SELECT MIN(ts) as ts
+  FROM _nominal_table
+),
+WITH _last_suspend_slice AS (
+  SELECT MAX(ts) as ts, dur
+  FROM _nominal_table
+),
+WITH _last_trace_ts AS (
+  SELECT int_value as ts
+  FROM metadata
+  WHERE name = 'tracing_disabled_ns'
+),
 SELECT
-  ts, dur, TRUE AS suspended
-FROM slice
-WHERE name GLOB "timekeeping_freeze(0)";
+  -1 as id,
+  min_ts as ts,
+  ft.ts - min_ts as dur,
+  FALSE as suspended
+FROM _first_suspend_ts as ft, _first_cpu_timestamp
+UNION ALL
+SELECT
+  id, ts, dur, suspended
+FROM _nominal_table
+UNION ALL
+SELECT
+  (SELECT COUNT(*) FROM _nominal_table) + 1 as id,
+  lss.ts + lss.dur as ts
+  lt.ts - lss.ts - lss.dur as dur,
+  FALSE as suspended
+FROM _last_suspend_slice as lss, last_trace_ts as lt;
 
--- Combine suspend information with CPU idle and frequency system states.
-CREATE VIRTUAL TABLE _idle_freq_suspend_slice
-USING
-  SPAN_OUTER_JOIN(_stats_cpu01234567, _suspend_slice);
 
--- Combine system state so that it has idle, freq, and L3 hit info.
-CREATE VIRTUAL TABLE _idle_freq_l3_hit_slice
-USING
-  SPAN_OUTER_JOIN(_idle_freq_suspend_slice, _arm_l3_hit_rate);
-
--- Combine system state so that it has idle, freq, L3 hit, and L3 miss info.
-CREATE VIRTUAL TABLE _idle_freq_l3_hit_l3_miss_slice
-USING
-  SPAN_OUTER_JOIN(_idle_freq_l3_hit_slice, _arm_l3_miss_rate);
+CREATE PERFETTO TABLE _idle_freq_l3_hit_l3_miss_slice AS
+SELECT
+  ii.ts,
+  ii.dur,
+  l3_hit_rate,
+  l3_miss_rate
+FROM _interval_intersect!(
+  (_arm_l3_hit_rate, _arm_l3_miss_rate, _suspend_slice), ()
+) as ii
+JOIN _arm_l3_hit_rate ON _arm_l3_hit_rate.id = id_0
+JOIN _arm_l3_miss_rate ON _arm_l3_miss_rate.id = id_1
+JOIN _suspend_slice ON _suspend_slice.id = id_2;

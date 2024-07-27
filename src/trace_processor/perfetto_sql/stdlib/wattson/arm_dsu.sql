@@ -13,7 +13,7 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
-INCLUDE PERFETTO MODULE wattson.cpu_idle;
+INCLUDE PERFETTO MODULE wattson.cpu_freq_idle;
 
 -- Converts event counter from count to rate (num of accesses per ns).
 CREATE PERFETTO FUNCTION _get_rate(event STRING)
@@ -36,7 +36,7 @@ WHERE t.name = $event;
 CREATE PERFETTO TABLE _arm_l3_miss_rate AS
 WITH _nominal_table AS (
   SELECT
-    ts, dur, access_rate AS l3_miss_rate
+    ROW_NUMBER() OVER () as id, ts, dur, access_rate AS l3_miss_rate
   FROM _get_rate("arm_dsu_0/bus_access/_cpu0")
 ),
 _first_slice AS (
@@ -47,7 +47,8 @@ _first_slice AS (
 SELECT
   min_ts as ts,
   first_ts - min_ts as dur,
-  0 as l3_miss_rate
+  0 as l3_miss_rate,
+  -1 as id
 FROM _first_slice, _first_cpu_timestamp
 UNION ALL
   SELECT *
@@ -60,7 +61,7 @@ FROM _nominal_table;
 CREATE PERFETTO TABLE _arm_l3_hit_rate AS
 WITH _nominal_table AS (
   SELECT
-    ts, dur, access_rate AS l3_hit_rate
+    ROW_NUMBER() OVER () as id, ts, dur, access_rate AS l3_hit_rate
   FROM _get_rate("arm_dsu_0/l3d_cache/_cpu0")
 ),
 _first_slice AS (
@@ -71,7 +72,8 @@ _first_slice AS (
 SELECT
   min_ts as ts,
   first_ts - min_ts as dur,
-  0 as l3_hit_rate
+  0 as l3_hit_rate,
+  -1 as id
 FROM _first_slice, _first_cpu_timestamp
 UNION ALL
   SELECT *
