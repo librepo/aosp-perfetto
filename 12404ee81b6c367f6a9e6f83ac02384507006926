@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a521ffc_625d7376",
+        "filename": "ui/src/widgets/segmented_buttons.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-27T11:47:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0b9b64b_9966d232",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "12404ee81b6c367f6a9e6f83ac02384507006926",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5003c14f_db76d60e",
@@ -65,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64535892_0e7c422f",
+        "filename": "ui/src/widgets/segmented_buttons.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-27T11:47:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5003c14f_db76d60e",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "12404ee81b6c367f6a9e6f83ac02384507006926",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a41a1606_4aa861c4",
@@ -78,6 +126,30 @@
       "writtenOn": "2024-07-27T10:28:33Z",
       "side": 1,
       "message": "Hang on, this will apply additional attrs to the buttons, I think we want to apply them to the containing div?\n\nSomething like:\n\n```\nconst {\n  options,\n  selectedOption,\n  onOptionSelected,\n  ...htmlAttrs\n} \u003d attrs;\n\nreturn m(\u0027.pf-segmented-buttons\u0027, htmlAttrs, ...);\n```",
+      "range": {
+        "startLine": 58,
+        "startChar": 10,
+        "endLine": 58,
+        "endChar": 19
+      },
+      "revId": "12404ee81b6c367f6a9e6f83ac02384507006926",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edbc4f18_86f96f64",
+        "filename": "ui/src/widgets/segmented_buttons.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-27T11:47:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a41a1606_4aa861c4",
       "range": {
         "startLine": 58,
         "startChar": 10,
