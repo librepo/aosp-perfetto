@@ -16,7 +16,7 @@ import m from 'mithril';
 
 import {AsyncDisposableStack} from '../base/disposable_stack';
 import {Engine} from '../trace_processor/engine';
-import {NUM, STR, STR_NULL} from '../trace_processor/query_result';
+import {NUM, NUM_NULL, STR, STR_NULL} from '../trace_processor/query_result';
 import {createPerfettoTable} from '../trace_processor/sql_utils';
 import {
   Flamegraph,
@@ -389,7 +389,18 @@ async function computeFlamegraphTree(
     minDepth = Math.min(minDepth, it.depth);
     maxDepth = Math.max(maxDepth, it.depth);
   }
-  return {nodes, allRootsCumulativeValue, minDepth, maxDepth};
+
+  const sumQuery = await engine.query(
+    `select sum(value) v from _flamegraph_source_${uuid}`,
+  );
+  const unfilteredCumulativeValue = sumQuery.firstRow({v: NUM_NULL}).v ?? 0;
+  return {
+    nodes,
+    allRootsCumulativeValue,
+    unfilteredCumulativeValue,
+    minDepth,
+    maxDepth,
+  };
 }
 
 export const USE_NEW_FLAMEGRAPH_IMPL = featureFlags.register({
