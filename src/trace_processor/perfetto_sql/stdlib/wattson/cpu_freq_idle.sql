@@ -110,103 +110,59 @@ LEFT JOIN _filtered_curves_1d lut ON
   iff.freq = lut.freq_khz AND
   iff.idle = lut.idle;
 
-CREATE PERFETTO TABLE _stats_cpu0
-AS
-SELECT
-  _auto_id as id,
-  ts,
-  dur,
-  curve_value as cpu0_curve,
-  freq as freq_0,
-  idle as idle_0
-FROM _idle_freq_materialized
-WHERE cpu = 0;
+CREATE PERFETTO MACRO _stats03_table_subquery(
+  cpu Expr, curve_col ColumnName, freq_col ColumnName, idle_col ColumnName
+)
+RETURNS TableOrSubquery AS (
+  SELECT
+    ts,
+    dur,
+    curve_value as $curve_col,
+    freq as $freq_col,
+    idle as $idle_col
+  FROM _idle_freq_materialized
+  WHERE cpu = $cpu
+);
 
-CREATE PERFETTO TABLE _stats_cpu1
-AS
-SELECT
-  _auto_id as id,
-  ts,
-  dur,
-  curve_value as cpu1_curve,
-  freq as freq_1,
-  idle as idle_1
-FROM _idle_freq_materialized
-WHERE cpu = 1;
+CREATE PERFETTO MACRO _stats47_table_subquery(
+  cpu Expr,
+  policy_col ColumnName,
+  curve_col ColumnName,
+  freq_col ColumnName,
+  idle_col ColumnName
+)
+RETURNS TableOrSubquery AS (
+  SELECT
+    ts,
+    dur,
+    policy AS $policy_col,
+    curve_value as $curve_col,
+    freq as $freq_col,
+    idle as $idle_col
+  FROM _idle_freq_materialized
+  WHERE cpu = $cpu
+);
 
-CREATE PERFETTO TABLE _stats_cpu2
-AS
-SELECT
-  _auto_id as id,
-  ts,
-  dur,
-  curve_value as cpu2_curve,
-  freq as freq_2,
-  idle as idle_2
-FROM _idle_freq_materialized
-WHERE cpu = 2;
+CREATE PERFETTO TABLE _stats_cpu0 AS
+SELECT * FROM _stats03_table_subquery!(0, cpu0_curve, freq_0, idle_0);
 
-CREATE PERFETTO TABLE _stats_cpu3
-AS
-SELECT
-  _auto_id as id,
-  ts,
-  dur,
-  curve_value as cpu3_curve,
-  freq as freq_3,
-  idle as idle_3
-FROM _idle_freq_materialized
-WHERE cpu = 3;
+CREATE PERFETTO TABLE _stats_cpu1 AS
+SELECT * FROM _stats03_table_subquery!(1, cpu1_curve, freq_1, idle_1);
 
-CREATE PERFETTO TABLE _stats_cpu4
-AS
-SELECT
-  _auto_id as id,
-  ts,
-  dur,
-  policy as policy_4,
-  curve_value as cpu4_curve,
-  freq as freq_4,
-  idle as idle_4
-FROM _idle_freq_materialized
-WHERE cpu = 4;
+CREATE PERFETTO TABLE _stats_cpu2 AS
+SELECT * FROM _stats03_table_subquery!(2, cpu2_curve, freq_2, idle_2);
 
-CREATE PERFETTO TABLE _stats_cpu5
-AS
-SELECT
-  _auto_id as id,
-  ts,
-  dur,
-  policy as policy_5,
-  curve_value as cpu5_curve,
-  freq as freq_5,
-  idle as idle_5
-FROM _idle_freq_materialized
-WHERE cpu = 5;
+CREATE PERFETTO TABLE _stats_cpu3 AS
+SELECT * FROM _stats03_table_subquery!(3, cpu3_curve, freq_3, idle_3);
 
-CREATE PERFETTO TABLE _stats_cpu6
-AS
-SELECT
-  _auto_id as id,
-  ts,
-  dur,
-  policy as policy_6,
-  curve_value as cpu6_curve,
-  freq as freq_6,
-  idle as idle_6
-FROM _idle_freq_materialized
-WHERE cpu = 6;
+CREATE PERFETTO TABLE _stats_cpu4 AS
+SELECT * FROM _stats47_table_subquery!(4, policy_4, cpu4_curve, freq_4, idle_4);
 
-CREATE PERFETTO TABLE _stats_cpu7
-AS
-SELECT
-  _auto_id as id,
-  ts,
-  dur,
-  policy as policy_7,
-  curve_value as cpu7_curve,
-  freq as freq_7,
-  idle as idle_7
-FROM _idle_freq_materialized
-WHERE cpu = 7;
+CREATE PERFETTO TABLE _stats_cpu5 AS
+SELECT * FROM _stats47_table_subquery!(5, policy_5, cpu5_curve, freq_5, idle_5);
 
+CREATE PERFETTO TABLE _stats_cpu6 AS
+SELECT * FROM _stats47_table_subquery!(6, policy_6, cpu6_curve, freq_6, idle_6);
+
+CREATE PERFETTO TABLE _stats_cpu7 AS
+SELECT * FROM _stats47_table_subquery!(7, policy_7, cpu7_curve, freq_7, idle_7);
