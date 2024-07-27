@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d760200_f9bea5fc",
+        "filename": "ui/src/assets/widgets/segmented_buttons.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-27T10:06:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12cff446_7fc44303",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 1
+      },
+      "revId": "fbd81c93961dbb985b6906b637281bddefe4820e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5136a38_71afd5dc",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-07-27T09:39:27Z",
       "side": 1,
       "message": "Nit: I think this could be nearer the top of the widgets page - perhaps near the select/button widgets",
+      "range": {
+        "startLine": 1272,
+        "startChar": 6,
+        "endLine": 1279,
+        "endChar": 9
+      },
+      "revId": "fbd81c93961dbb985b6906b637281bddefe4820e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77b1a4fd_6bb00edc",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-27T10:06:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5136a38_71afd5dc",
       "range": {
         "startLine": 1272,
         "startChar": 6,
@@ -111,6 +159,30 @@
           ]
         }
       ],
+      "revId": "fbd81c93961dbb985b6906b637281bddefe4820e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b38d1f21_001f6432",
+        "filename": "ui/src/widgets/segmented_buttons.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-27T10:06:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b7e9a2d_8aa328cc",
+      "range": {
+        "startLine": 33,
+        "startChar": 17,
+        "endLine": 33,
+        "endChar": 38
+      },
       "revId": "fbd81c93961dbb985b6906b637281bddefe4820e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
