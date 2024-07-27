@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "334d0941_f0630cf2",
+        "filename": "ui/src/assets/widgets/flamegraph.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-27T10:30:43Z",
+      "side": 1,
+      "message": "Are these rules still relevant?",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "bae83cae321da958c77bb717d38b02222cfdecbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
