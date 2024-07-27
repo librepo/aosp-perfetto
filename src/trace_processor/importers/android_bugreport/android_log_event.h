@@ -20,6 +20,7 @@
 #include <cstdint>
 #include <cstring>
 #include <optional>
+#include <vector>
 
 #include "perfetto/ext/base/string_view.h"
 #include "src/trace_processor/containers/string_pool.h"
@@ -33,10 +34,7 @@ struct alignas(8) AndroidLogEvent {
   };
 
   static std::optional<Format> DetectFormat(base::StringView line);
-
-  inline static bool IsAndroidLogEvent(base::StringView line) {
-    return DetectFormat(line).has_value();
-  }
+  static bool IsAndroidLogEvent(const std::vector<base::StringView>& lines);
 
   bool operator==(const AndroidLogEvent& o) const {
     return pid == o.pid && tid == o.tid && prio == o.prio && tag == o.tag &&

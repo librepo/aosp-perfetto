@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/importers/android_bugreport/android_log_event.h"
 
+#include <algorithm>
 #include <optional>
 
 #include "perfetto/ext/base/string_utils.h"
@@ -42,6 +43,18 @@ std::optional<AndroidLogEvent::Format> AndroidLogEvent::DetectFormat(
     return Format::kBugreport;
 
   return std::nullopt;
+}
+
+// static
+bool AndroidLogEvent::IsAndroidLogEvent(
+    const std::vector<base::StringView>& lines) {
+  auto is_marker = [](base::StringView line) {
+    return line.StartsWith("--------");
+  };
+
+  auto it = std::find_if_not(lines.begin(), lines.end(), is_marker);
+
+  return it != lines.end() && DetectFormat(*it).has_value();
 }
 
 }  // namespace perfetto::trace_processor
