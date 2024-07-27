@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "848ad8c1_3ae46874",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-27T09:39:27Z",
+      "side": 1,
+      "message": "Looks great! A few suggestions",
+      "revId": "fbd81c93961dbb985b6906b637281bddefe4820e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12cff446_7fc44303",
+        "filename": "ui/src/assets/widgets/segmented_buttons.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-27T09:39:27Z",
+      "side": 1,
+      "message": "Perhaps we could remove the border radius from the middle edges?\n\n```suggestion\n@import \"theme\";\n\n.pf-segmented-buttons {\n  display: flex;\n  flex-direction: row;\n\n  .pf-button {\n    border-radius: 0;\n\n    \u0026:first-child {\n      border-radius: $pf-border-radius 0 0 $pf-border-radius;\n    }\n\n    \u0026:last-child {\n      border-radius: 0 $pf-border-radius $pf-border-radius 0;\n    }\n  }\n}\n```",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 1
+      },
+      "revId": "fbd81c93961dbb985b6906b637281bddefe4820e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5136a38_71afd5dc",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-27T09:39:27Z",
+      "side": 1,
+      "message": "Nit: I think this could be nearer the top of the widgets page - perhaps near the select/button widgets",
+      "range": {
+        "startLine": 1272,
+        "startChar": 6,
+        "endLine": 1279,
+        "endChar": 9
+      },
+      "revId": "fbd81c93961dbb985b6906b637281bddefe4820e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b7e9a2d_8aa328cc",
+        "filename": "ui/src/widgets/segmented_buttons.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-27T09:39:27Z",
+      "side": 1,
+      "message": "If you wanted, this could extend `HTMLAttrs` and all non segmented button related args could be forwarded to the containing div `.pf-segmented-buttons`. This would allow arbitrary classes, callbacks, etc to be defined on the container itself.",
+      "range": {
+        "startLine": 33,
+        "startChar": 17,
+        "endLine": 33,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2bda7cfc_6a89a448",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/widgets/segmented_buttons.ts",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "import {HTMLAttrs} from \u0027./html_attrs\u0027;\n"
+            },
+            {
+              "path": "ui/src/widgets/segmented_buttons.ts",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "export interface SegmentedButtonsAttrs extends HTMLAttrs {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fbd81c93961dbb985b6906b637281bddefe4820e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
