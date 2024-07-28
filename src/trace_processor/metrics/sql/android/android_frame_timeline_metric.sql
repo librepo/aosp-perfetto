@@ -13,6 +13,7 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
+INCLUDE PERFETTO MODULE android.frames.jank_breakdown;
 SELECT RUN_METRIC('android/process_metadata.sql');
 
 DROP VIEW IF EXISTS splitted_jank_type_timeline;
@@ -126,6 +127,19 @@ SELECT
     'total_frames', SUM(total_frames),
     'missed_app_frames', SUM(missed_app_frames),
     'dropped_frames', SUM(dropped_frames),
+    'jank_breakdown', (
+      SELECT
+        AndroidFrameTimelineMetric_AppJankBreakdown(
+          'jank_start_latency_ms_avg', AVG(jank_start_latency/1e6),
+          'jank_cpu_draw_ms_avg', AVG(jank_cpu_draw_time)/1e6,
+          'jank_gpu_draw_ms_avg', AVG(jank_gpu_draw_time)/1e6,
+          'jank_total_draw_ms_avg', AVG(jank_total_time)/1e6,
+          'jank_overtime_ms_avg', AVG(jank_overtime)/1e6,
+          'jank_missed_vsync_avg', AVG(jank_missed_vsync),
+          'jank_missed_vsync_max', MAX(jank_missed_vsync)
+        )
+      FROM android_frame_jank_breakdown
+    ),
     'process', (
       SELECT
         RepeatedField(
@@ -146,6 +160,20 @@ SELECT
             'frame_dur_ms_p95', frame_dur_ms_p95,
             'frame_dur_ms_p99', frame_dur_ms_p99,
             'dropped_frames', dropped_frames,
+            'jank_breakdown', (
+              SELECT
+                AndroidFrameTimelineMetric_AppJankBreakdown(
+                  'jank_start_latency_ms_avg', AVG(jank_start_latency/1e6),
+                  'jank_cpu_draw_ms_avg', AVG(jank_cpu_draw_time)/1e6,
+                  'jank_gpu_draw_ms_avg', AVG(jank_gpu_draw_time)/1e6,
+                  'jank_total_draw_ms_avg', AVG(jank_total_time)/1e6,
+                  'jank_overtime_ms_avg', AVG(jank_overtime)/1e6,
+                  'jank_missed_vsync_avg', AVG(jank_missed_vsync),
+                  'jank_missed_vsync_max', MAX(jank_missed_vsync)
+                )
+              FROM android_frame_jank_breakdown
+              WHERE upid = process.upid
+            ),
             'jank_types', (
               SELECT
                 RepeatedField(
@@ -184,4 +212,5 @@ SELECT
       FROM per_jank_type_metric
     )
   )
-FROM android_frame_timeline_metric_per_process;
+FROM android_frame_timeline_metric_per_process
+JOIN android_frame_jank_breakdown USING (upid);
