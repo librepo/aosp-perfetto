@@ -43,6 +43,7 @@ export const defaultPlugins = [
   'perfetto.Annotation',
   'perfetto.AsyncSlices',
   'perfetto.ChromeScrollJank',
+  'perfetto.CoreCommands',
   'perfetto.Counter',
   'perfetto.CpuFreq',
   'perfetto.CpuProfile',
