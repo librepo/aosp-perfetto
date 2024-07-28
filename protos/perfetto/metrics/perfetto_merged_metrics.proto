@@ -433,6 +433,16 @@ message AndroidFrameTimelineMetric {
     optional int64 present_unknown_count = 8;
   }
 
+  message AppJankBreakdown {
+    optional double jank_start_latency_ms_avg = 1;
+    optional double jank_cpu_draw_ms_avg = 2;
+    optional double jank_gpu_draw_ms_avg = 3;
+    optional double jank_total_draw_ms_avg = 4;
+    optional double jank_overtime_ms_avg = 5;
+    optional double jank_missed_vsync_avg = 6;
+    optional int64 jank_missed_vsync_max = 7;
+  }
+
   message ProcessBreakdown {
     optional AndroidProcessMetadata process = 3;
 
@@ -453,6 +463,7 @@ message AndroidFrameTimelineMetric {
     optional double frame_dur_ms_p99 = 17;
     optional int64 dropped_frames = 18;
 
+    optional AppJankBreakdown jank_breakdown = 20;
     // Metrics for each jank type in this process
     repeated JankTypeMetric jank_types = 19;
 
@@ -462,6 +473,7 @@ message AndroidFrameTimelineMetric {
   optional int64 total_frames = 4;
   optional int64 missed_app_frames = 5;
   optional int64 dropped_frames = 6;
+  optional AppJankBreakdown jank_breakdown = 8;
 
   repeated ProcessBreakdown process = 2;
 
