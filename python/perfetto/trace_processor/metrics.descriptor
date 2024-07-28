@@ -207,12 +207,13 @@ Rprotos/perfetto/metrics/android/sysui_update_notif_on_ui_mode_changed_metric.pr
 
 debuggable (R
 debuggableJJJJJ	
-Ÿ
-Cprotos/perfetto/metrics/android/android_frame_timeline_metric.protoperfetto.protos6protos/perfetto/metrics/android/process_metadata.proto"»
+ù
+Cprotos/perfetto/metrics/android/android_frame_timeline_metric.protoperfetto.protos6protos/perfetto/metrics/android/process_metadata.proto"å
 AndroidFrameTimelineMetric!
 total_frames (RtotalFrames*
 missed_app_frames (RmissedAppFrames%
-dropped_frames (RdroppedFramesV
+dropped_frames (RdroppedFramesc
+jank_breakdown (2<.perfetto.protos.AndroidFrameTimelineMetric.AppJankBreakdownRjankBreakdownV
 process (2<.perfetto.protos.AndroidFrameTimelineMetric.ProcessBreakdownRprocessY
 
 jank_types (2:.perfetto.protos.AndroidFrameTimelineMetric.JankTypeMetricR	jankTypes˙
@@ -225,7 +226,15 @@ totalCount:
 present_late_count (RpresentLateCount.
 present_early_count (RpresentEarlyCount2
 present_dropped_count (RpresentDroppedCount2
-present_unknown_count (RpresentUnknownCount˝
+present_unknown_count (RpresentUnknownCount˜
+AppJankBreakdown8
+jank_start_latency_ms_avg (RjankStartLatencyMsAvg.
+jank_cpu_draw_ms_avg (RjankCpuDrawMsAvg.
+jank_gpu_draw_ms_avg (RjankGpuDrawMsAvg2
+jank_total_draw_ms_avg (RjankTotalDrawMsAvg/
+jank_overtime_ms_avg (RjankOvertimeMsAvg1
+jank_missed_vsync_avg (RjankMissedVsyncAvg1
+jank_missed_vsync_max (RjankMissedVsyncMax‚
 ProcessBreakdownA
 process (2'.perfetto.protos.AndroidProcessMetadataRprocess!
 total_frames (RtotalFrames#
@@ -243,7 +252,8 @@ totalCount:
 frame_dur_ms_p90 (RframeDurMsP90'
 frame_dur_ms_p95 (RframeDurMsP95'
 frame_dur_ms_p99 (RframeDurMsP99%
-dropped_frames (RdroppedFramesY
+dropped_frames (RdroppedFramesc
+jank_breakdown (2<.perfetto.protos.AndroidFrameTimelineMetric.AppJankBreakdownRjankBreakdownY
 
 jank_types (2:.perfetto.protos.AndroidFrameTimelineMetric.JankTypeMetricR	jankTypesJJJ
 í
