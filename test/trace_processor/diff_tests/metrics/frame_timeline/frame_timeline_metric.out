@@ -2,7 +2,15 @@ android_frame_timeline_metric {
   total_frames: 11
   missed_app_frames: 3
   dropped_frames: 1
-
+  jank_breakdown {
+    jank_start_latency_ms_avg: 2.636604
+    jank_cpu_draw_ms_avg: 9.144701
+    jank_gpu_draw_ms_avg: 4.223854
+    jank_total_draw_ms_avg: 18.378349
+    jank_overtime_ms_avg: 10.045016
+    jank_missed_vsync_avg: 1.833333
+    jank_missed_vsync_max: 3
+  }
   process {
     process {
       name: "process1"
@@ -23,6 +31,15 @@ android_frame_timeline_metric {
     frame_dur_ms_p95: 33.95
     frame_dur_ms_p99: 33.99
     dropped_frames: 0
+     jank_breakdown {
+       jank_start_latency_ms_avg: 0.831316
+       jank_cpu_draw_ms_avg: 7.384010
+       jank_gpu_draw_ms_avg: 7.670573
+       jank_total_draw_ms_avg: 18.602670
+       jank_overtime_ms_avg: 10.269337
+       jank_missed_vsync_avg: 1.750000
+       jank_missed_vsync_max: 2
+     }
     jank_types {
       type: "App Deadline Missed"
       total_count: 2
@@ -65,6 +82,7 @@ android_frame_timeline_metric {
     frame_dur_ms_p95: 16.0
     frame_dur_ms_p99: 16.0
     dropped_frames: 0
+    jank_breakdown {}
     jank_types {
       type: "App Deadline Missed"
       total_count: 1
@@ -107,6 +125,16 @@ android_frame_timeline_metric {
     frame_dur_ms_p95: 14.0
     frame_dur_ms_p99: 14.0
     dropped_frames: 1
+
+    jank_breakdown {
+      jank_start_latency_ms_avg: 6.247180
+      jank_cpu_draw_ms_avg: 10.905391
+      jank_gpu_draw_ms_avg: 0.777135
+      jank_total_draw_ms_avg: 17.929706
+      jank_overtime_ms_avg: 9.596373
+      jank_missed_vsync_avg: 2.000000
+      jank_missed_vsync_max: 3
+    }
     jank_types {
       type: "Dropped Frame"
       total_count: 1
@@ -149,6 +177,7 @@ android_frame_timeline_metric {
     frame_dur_ms_p95: 1.9000000000000001
     frame_dur_ms_p99: 1.980000
     dropped_frames: 0
+    jank_breakdown {}
     jank_types {
       type: "SurfaceFlinger CPU Deadline Missed"
       total_count: 1
