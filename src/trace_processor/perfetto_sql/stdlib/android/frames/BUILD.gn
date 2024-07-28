@@ -20,5 +20,6 @@ perfetto_sql_source_set("frames") {
     "per_frame_metrics.sql",
     "timeline.sql",
     "timeline_maxsdk28.sql",
+    "jank_breakdown.sql",
   ]
 }
