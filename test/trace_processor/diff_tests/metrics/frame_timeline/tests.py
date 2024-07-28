@@ -26,3 +26,10 @@ class FrameTimeline(TestSuite):
         trace=Path('frame_timeline_metric.py'),
         query=Metric('android_frame_timeline_metric'),
         out=Path('frame_timeline_metric.out'))
+
+  # Test
+  def test_frame_timeline_metric_with_jank_breakdown(self):
+    return DiffTestBlueprint(
+        trace=Path('android_jank_breakdown.py'),
+        query=Metric('android_frame_timeline_metric'),
+        out=Path('android_jank_breakdown.out'))
