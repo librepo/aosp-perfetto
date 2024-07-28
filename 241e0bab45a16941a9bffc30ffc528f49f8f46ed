@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c39c90c_be634cea",
+        "filename": "ui/src/core/default_plugins.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-28T14:30:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97b10fc3_62311d42",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 30
+      },
+      "revId": "241e0bab45a16941a9bffc30ffc528f49f8f46ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b30ca999_fc4b5ee1",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-07-28T14:05:26Z",
       "side": 1,
       "message": "You\u0027ll also need to update this ID where it\u0027s used (sidebar.ts)",
+      "range": {
+        "startLine": 103,
+        "startChar": 11,
+        "endLine": 103,
+        "endChar": 50
+      },
+      "revId": "241e0bab45a16941a9bffc30ffc528f49f8f46ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec301f62_53656a63",
+        "filename": "ui/src/core_plugins/commands/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-28T14:30:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b30ca999_fc4b5ee1",
       "range": {
         "startLine": 103,
         "startChar": 11,
@@ -105,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9c4a344_f968bade",
+        "filename": "ui/src/core_plugins/commands/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-28T14:30:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd4348f3_98debc0d",
+      "range": {
+        "startLine": 137,
+        "startChar": 6,
+        "endLine": 137,
+        "endChar": 30
+      },
+      "revId": "241e0bab45a16941a9bffc30ffc528f49f8f46ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e6f605b_e8ccf588",
@@ -118,6 +190,30 @@
       "writtenOn": "2024-07-28T14:05:26Z",
       "side": 1,
       "message": "You\u0027ll also need to update this ID where it\u0027s used (notes_panel.ts)",
+      "range": {
+        "startLine": 219,
+        "startChar": 11,
+        "endLine": 219,
+        "endChar": 48
+      },
+      "revId": "241e0bab45a16941a9bffc30ffc528f49f8f46ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de9663cc_6a1f0fea",
+        "filename": "ui/src/core_plugins/commands/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-28T14:30:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e6f605b_e8ccf588",
       "range": {
         "startLine": 219,
         "startChar": 11,
@@ -151,6 +247,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "603f56cc_f14f8ab0",
+        "filename": "ui/src/core_plugins/commands/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-28T14:30:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5de84ed_25df3fd1",
+      "range": {
+        "startLine": 229,
+        "startChar": 11,
+        "endLine": 229,
+        "endChar": 50
+      },
+      "revId": "241e0bab45a16941a9bffc30ffc528f49f8f46ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "523d391a_7fa2fd58",
@@ -164,6 +284,30 @@
       "writtenOn": "2024-07-28T14:05:26Z",
       "side": 1,
       "message": "Suggestion: You could consider using a disposable + DisposableStack here. But I\u0027m not going to block you on this.",
+      "range": {
+        "startLine": 267,
+        "startChar": 4,
+        "endLine": 269,
+        "endChar": 5
+      },
+      "revId": "241e0bab45a16941a9bffc30ffc528f49f8f46ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f98865d2_895bfad9",
+        "filename": "ui/src/core_plugins/commands/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-28T14:30:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "523d391a_7fa2fd58",
       "range": {
         "startLine": 267,
         "startChar": 4,
