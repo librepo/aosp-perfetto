@@ -1,0 +1,177 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a557ee0b_37309a5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-28T14:05:26Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "241e0bab45a16941a9bffc30ffc528f49f8f46ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97b10fc3_62311d42",
+        "filename": "ui/src/core/default_plugins.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-28T14:05:26Z",
+      "side": 1,
+      "message": "This one should be removed",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 30
+      },
+      "revId": "241e0bab45a16941a9bffc30ffc528f49f8f46ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b30ca999_fc4b5ee1",
+        "filename": "ui/src/core_plugins/commands/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-28T14:05:26Z",
+      "side": 1,
+      "message": "You\u0027ll also need to update this ID where it\u0027s used (sidebar.ts)",
+      "range": {
+        "startLine": 103,
+        "startChar": 11,
+        "endLine": 103,
+        "endChar": 50
+      },
+      "revId": "241e0bab45a16941a9bffc30ffc528f49f8f46ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd4348f3_98debc0d",
+        "filename": "ui/src/core_plugins/commands/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-28T14:05:26Z",
+      "side": 1,
+      "message": "You probably want `Mod+O` here (`Mod` resolves to Cmd on Mac, ctrl on Win/Linux), though this hotkey is already used for RunQuery (see app.ts).\n\nIt makes a lot more sense that Mod+O opens a new trace however, and I\u0027m not sure how many folks use Mod+O to run queries, so maybe just remove it from RunQuery and call it a day.",
+      "range": {
+        "startLine": 137,
+        "startChar": 6,
+        "endLine": 137,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0d339d30_4fae7cf2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/commands/index.ts",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": "      defaultHotkey: \u0027Mod+O\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "241e0bab45a16941a9bffc30ffc528f49f8f46ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e6f605b_e8ccf588",
+        "filename": "ui/src/core_plugins/commands/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-28T14:05:26Z",
+      "side": 1,
+      "message": "You\u0027ll also need to update this ID where it\u0027s used (notes_panel.ts)",
+      "range": {
+        "startLine": 219,
+        "startChar": 11,
+        "endLine": 219,
+        "endChar": 48
+      },
+      "revId": "241e0bab45a16941a9bffc30ffc528f49f8f46ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5de84ed_25df3fd1",
+        "filename": "ui/src/core_plugins/commands/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-28T14:05:26Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 229,
+        "startChar": 11,
+        "endLine": 229,
+        "endChar": 50
+      },
+      "revId": "241e0bab45a16941a9bffc30ffc528f49f8f46ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "523d391a_7fa2fd58",
+        "filename": "ui/src/core_plugins/commands/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-28T14:05:26Z",
+      "side": 1,
+      "message": "Suggestion: You could consider using a disposable + DisposableStack here. But I\u0027m not going to block you on this.",
+      "range": {
+        "startLine": 267,
+        "startChar": 4,
+        "endLine": 269,
+        "endChar": 5
+      },
+      "revId": "241e0bab45a16941a9bffc30ffc528f49f8f46ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
