@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "851bf910_37094928",
+        "filename": "src/trace_processor/db/column/types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-29T12:55:55Z",
+      "side": 1,
+      "message": "Please add comments here.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e6a78cc3_fe14b43a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/db/column/types.h",
+              "range": {
+                "startLine": 128,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": "  // Returns true if the query is a min/max query.\n"
+            },
+            {
+              "path": "src/trace_processor/db/column/types.h",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "  // Returns true if the query requires sorting.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5d54da44312e7b85538db54ad112ff400f830fea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b9765e6_b19fa682",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-29T12:55:55Z",
+      "side": 1,
+      "message": "ApplyMinMaxConstraint to stay consistent with Apply* functions you have elsewhere.",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2322facc_3be2f108",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/db/table.cc",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "void ApplyMinMaxConstraint(RowMap\u0026 rm_after_constraints,\n                           Order o,\n                           const column::DataLayerChain\u0026 chain) {\n"
+            },
+            {
+              "path": "src/trace_processor/db/table.cc",
+              "range": {
+                "startLine": 229,
+                "startChar": 0,
+                "endLine": 230,
+                "endChar": 0
+              },
+              "replacement": "    ApplyMinMaxConstraint(rm, q.orders.front(),\n                          ChainForColumn(q.orders.front().col_idx));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5d54da44312e7b85538db54ad112ff400f830fea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
