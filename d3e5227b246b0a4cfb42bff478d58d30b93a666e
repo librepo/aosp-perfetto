@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "679da32c_1dd21094",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/threads.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-29T10:59:31Z",
+      "side": 1,
+      "message": "I think we need to check whether this trace is a linux trace before creating this table. IIUC this query doesn\u0027t check this, right?\n\nI.e. https://android-review.git.corp.google.com/c/platform/external/perfetto/+/3197410/3/src/trace_processor/perfetto_sql/stdlib/viz/summary/threads.sql#89",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 27
+      },
+      "revId": "d3e5227b246b0a4cfb42bff478d58d30b93a666e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
