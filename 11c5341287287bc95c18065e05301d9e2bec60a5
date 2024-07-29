@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c43eda4c_57d96b1c",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 32
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-29T12:34:17Z",
+      "side": 1,
+      "message": "a) distinct does not work the way it is written. distinct applies to *all* rows in the select statement; putting brackets does nothing, it\u0027s just a red-herring.\nb) the cpu table is not going to be populated except in special cases afaik on old and single machine cases.\n\nIMO we should a) look at *just* the cpu table if available. b) if the cpu table is not available then do the previous query as a fallback. Does that make sense?",
+      "parentUuid": "7dfb39a1_463d4d6f",
+      "range": {
+        "startLine": 1295,
+        "startChar": 2,
+        "endLine": 1299,
+        "endChar": 4
+      },
+      "revId": "11c5341287287bc95c18065e05301d9e2bec60a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "643e644f_6f4fa58d",
         "filename": "ui/src/core_plugins/ftrace/index.ts",
         "patchSetId": 32
@@ -106,6 +130,30 @@
       "writtenOn": "2024-07-29T10:34:26Z",
       "side": 1,
       "message": "As above, this query is slower than the previous one. Let\u0027s just forego the frace_events join?\n\n```suggestion\n    const query \u003d `\n      select\n        ucpu,\n        machine_id as machine,\n        cpu\n      from cpu\n      order by ucpu\n    `;\n```",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 35
+      },
+      "revId": "11c5341287287bc95c18065e05301d9e2bec60a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5dbbc92_1d29c021",
+        "filename": "ui/src/core_plugins/ftrace/index.ts",
+        "patchSetId": 32
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-29T12:34:17Z",
+      "side": 1,
+      "message": "Please do again here what I was suggesting before in trace_controller.",
+      "parentUuid": "07f75886_28686d40",
       "range": {
         "startLine": 116,
         "startChar": 0,
