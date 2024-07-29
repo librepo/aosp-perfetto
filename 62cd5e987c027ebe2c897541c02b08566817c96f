@@ -51,6 +51,317 @@
       "parentUuid": "61037f7d_f85f8009",
       "revId": "62cd5e987c027ebe2c897541c02b08566817c96f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ad74241_9d51979b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-07-29T03:36:10Z",
+      "side": 1,
+      "message": "And even bigger apologies for the further delay. I should have proper bandwidth for reasonable iteration times going forward.",
+      "parentUuid": "fd7325bb_a88851af",
+      "revId": "62cd5e987c027ebe2c897541c02b08566817c96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "108aea07_cbe82288",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-07-29T03:36:10Z",
+      "side": 1,
+      "message": "First pass: focused on the profiler side. The feature is good and the overall design is uncontroversial. In terms of landing it, I\u0027d like to iterate on the naming first. To clarify, no need to change the patchset, just looking for your opinion on the alternative names at this point.\n\nWill look at the trace_processor code after we\u0027ve iterated on the profiler side (I\u0027ll probably ask you to split it into a separate patch closer to submission).",
+      "revId": "62cd5e987c027ebe2c897541c02b08566817c96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2bf7df8_c76b1e02",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-07-29T03:36:10Z",
+      "side": 1,
+      "message": "Naming bikeshed: do any other profilers or perf_event documentation use this term? I\u0027ve personally seen the manpages talk about event groups and leader sampling, and would slightly prefer to be closer to that terminology. With the caveat that we\u0027ll have to stick to \"timebase\" to refer to the leader event.\n\nDo you think any of these are more intuitive, or just different?\n* `repeated AdditionalEvent additional_events`\n* `repeated FollowerEvent follower_events`\n* `repeated GroupedEvent grouped_events`\n* `repeated FollowerEvent followers`\n* `repeated GroupedEvent events`",
+      "range": {
+        "startLine": 46,
+        "startChar": 22,
+        "endLine": 46,
+        "endChar": 41
+      },
+      "revId": "62cd5e987c027ebe2c897541c02b08566817c96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfd35f8a_4ac96271",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-07-29T03:36:10Z",
+      "side": 1,
+      "message": "This should use field id 7, which is available and saves a byte per serialised value. The rare fields like errors are id \u003e\u003d 16 since the efficiency of their encoding is not as important.",
+      "range": {
+        "startLine": 307,
+        "startChar": 38,
+        "endLine": 307,
+        "endChar": 40
+      },
+      "revId": "62cd5e987c027ebe2c897541c02b08566817c96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "155b307e_f1dc18dc",
+        "filename": "src/profiling/perf/common_types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-07-29T03:36:10Z",
+      "side": 1,
+      "message": "Please use the vector codepath for all platforms. This is a maintenance burden and risks having bugs or bitrot on one of the sides. In fact, this patch appears to have a memory correctness issue in the vector codepath (see below). \n\nOn the topic of overhead: did you measure the cost? You\u0027ll note that we haven\u0027t yet gotten to optimising away heap usage from other structs in this file, and I am unconvinced that the heap churn for this struct (even in counter-only mode) will be impactful given that the profiler is written to operate at \u003c1khz sampling rates.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "62cd5e987c027ebe2c897541c02b08566817c96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f311c4b4_7712f45a",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-07-29T03:36:10Z",
+      "side": 1,
+      "message": "Nit: at this point I\u0027d lift this into a separate static function above this one for readability.",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 4
+      },
+      "revId": "62cd5e987c027ebe2c897541c02b08566817c96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4462ddcf_d655f9c6",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-07-29T03:36:10Z",
+      "side": 1,
+      "message": "How much of this is necessary? I haven\u0027t experimented with groups in a while, but I do recall the syscall expecting some parts of perf_event_attr to be shared across all grouped events, is it exactly sample_type and clockid? The comment could be more helpful here.\n\nAlso, I\u0027d slightly prefer `.freq \u003d 0;`, `.sample_period \u003d 0;` to match the desktop perftool\u0027s behaviour for follower events, with a short comment saying that we want follower events to not cause samples themselves.",
+      "range": {
+        "startLine": 521,
+        "startChar": 0,
+        "endLine": 527,
+        "endChar": 36
+      },
+      "revId": "62cd5e987c027ebe2c897541c02b08566817c96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "401c3d90_5200f31f",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-07-29T03:36:10Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem like the logical place for follower events. `EventConfig` describes one recording group, so I\u0027d expect to see the followers described there (as a vector of `PerfCounter`s).",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 44
+      },
+      "revId": "62cd5e987c027ebe2c897541c02b08566817c96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "098132de_6bf2d446",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-07-29T03:36:10Z",
+      "side": 1,
+      "message": "I\u0027d recommend keeping the use of \"timebase\" thoughout the implementation. We\u0027re stuck with the name for the better or for worse since it\u0027s part of the protos, so let\u0027s keep using the name consistently.",
+      "range": {
+        "startLine": 186,
+        "startChar": 20,
+        "endLine": 186,
+        "endChar": 33
+      },
+      "revId": "62cd5e987c027ebe2c897541c02b08566817c96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ed3af2a_93397b1b",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-07-29T03:36:10Z",
+      "side": 1,
+      "message": "Nit: drop the comment, it distracts more than it helps imo.",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 53
+      },
+      "revId": "62cd5e987c027ebe2c897541c02b08566817c96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "986c5acc_29522049",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-07-29T03:36:10Z",
+      "side": 1,
+      "message": "General question: have you tested how the syscall responds to groups beyond the PMU\u0027s capacity (or other possible intra-group incompatibilities)? Does the Nth `perf_event_open()` call fail, or do all syscalls succeed, but the counters never get activated even when the leader gets enabled via ioctl (-\u003e the perf counters never increment)?",
+      "range": {
+        "startLine": 242,
+        "startChar": 24,
+        "endLine": 242,
+        "endChar": 37
+      },
+      "revId": "62cd5e987c027ebe2c897541c02b08566817c96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbaf3c77_33b90cf7",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-07-29T03:36:10Z",
+      "side": 1,
+      "message": "I don\u0027t think `nr \u003d\u003d 0` is possible? I wonder if we should `PERFETTO_CHECK(nr !\u003d 0)` to make the assumed invariant clearer.",
+      "range": {
+        "startLine": 366,
+        "startChar": 10,
+        "endLine": 366,
+        "endChar": 17
+      },
+      "revId": "62cd5e987c027ebe2c897541c02b08566817c96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ff29d79_317cb20a",
+        "filename": "src/profiling/perf/event_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-07-29T03:36:10Z",
+      "side": 1,
+      "message": "This should be a `resize()`.",
+      "range": {
+        "startLine": 372,
+        "startChar": 39,
+        "endLine": 372,
+        "endChar": 46
+      },
+      "revId": "62cd5e987c027ebe2c897541c02b08566817c96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "082d7ab3_ba69bf97",
+        "filename": "src/profiling/perf/event_reader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-07-29T03:36:10Z",
+      "side": 1,
+      "message": "Nit: I\u0027d expect this to be pluralised as \"associate_fds_\" (regardless of the naming discussion in the proto).",
+      "range": {
+        "startLine": 111,
+        "startChar": 32,
+        "endLine": 111,
+        "endChar": 46
+      },
+      "revId": "62cd5e987c027ebe2c897541c02b08566817c96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
