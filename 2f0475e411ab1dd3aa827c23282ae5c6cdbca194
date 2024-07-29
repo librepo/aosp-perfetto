@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79280672_14616e8b",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-29T17:12:03Z",
+      "side": 1,
+      "message": "RUN_METRIC is not allowed in the UI, doubly so since you are adding new tables. Please add this table and relevant implementation to the standard library instead: see https://perfetto.dev/docs/contributing/common-tasks#contribute-to-sql-standard-library",
+      "range": {
+        "startLine": 169,
+        "startChar": 11,
+        "endLine": 170,
+        "endChar": 73
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "da5f78a5_78586ffd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 171,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "2f0475e411ab1dd3aa827c23282ae5c6cdbca194",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
