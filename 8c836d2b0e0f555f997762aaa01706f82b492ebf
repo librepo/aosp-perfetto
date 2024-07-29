@@ -67,6 +67,30 @@
       ],
       "revId": "8c836d2b0e0f555f997762aaa01706f82b492ebf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19ea33fe_41578e45",
+        "filename": "src/tracebox/tracebox.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-29T18:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39e8aefd_fad3f81b",
+      "range": {
+        "startLine": 172,
+        "startChar": 11,
+        "endLine": 172,
+        "endChar": 12
+      },
+      "revId": "8c836d2b0e0f555f997762aaa01706f82b492ebf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
