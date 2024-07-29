@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e6220ce_a6af15f9",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 32
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-29T10:34:26Z",
+      "side": 1,
+      "message": "I know this isn\u0027t your mess but could you do me a favour and format this query like so:\n\n```suggestion\nconst schedResult \u003d await engine.query(```\n  select\n    cast(sum(dur) as float)/${stepSize} as load,\n    ucpu from sched\n  where\n    ts \u003e\u003d ${start} and ts \u003c ${end} and\n    utid !\u003d 0\n  group by ucpu\n  order by ucpu\n```);\n```",
+      "range": {
+        "startLine": 814,
+        "startChar": 14,
+        "endLine": 816,
+        "endChar": 46
+      },
+      "revId": "11c5341287287bc95c18065e05301d9e2bec60a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dfb39a1_463d4d6f",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 32
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-29T10:34:26Z",
+      "side": 1,
+      "message": "This is slower than the previous query, I\u0027d worry about the impact on large traces. Perhaps we just use the cpu table directly now that it exists and just ignore the sched table.\n\n@lalitm@google.com, @mayzner@google.com what do you think?\n\n```suggestion\n  const queryRes \u003d await engine.query(```\n    select\n      ucpu,\n      cpu,\n      machine_id as machine,\n    order by ucpu\n  ```);\n```",
+      "range": {
+        "startLine": 1295,
+        "startChar": 2,
+        "endLine": 1299,
+        "endChar": 4
+      },
+      "revId": "11c5341287287bc95c18065e05301d9e2bec60a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "643e644f_6f4fa58d",
+        "filename": "ui/src/core_plugins/ftrace/index.ts",
+        "patchSetId": 32
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-29T10:34:26Z",
+      "side": 1,
+      "message": "Include machine id in title",
+      "range": {
+        "startLine": 71,
+        "startChar": 43,
+        "endLine": 71,
+        "endChar": 46
+      },
+      "revId": "11c5341287287bc95c18065e05301d9e2bec60a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61379724_ce475e03",
+        "filename": "ui/src/core_plugins/ftrace/index.ts",
+        "patchSetId": 32
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-29T10:34:26Z",
+      "side": 1,
+      "message": "ucpu?\n\n```suggestion\n          ucpu: cpu.ucpu,\n```",
+      "range": {
+        "startLine": 73,
+        "startChar": 10,
+        "endLine": 73,
+        "endChar": 23
+      },
+      "revId": "11c5341287287bc95c18065e05301d9e2bec60a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07f75886_28686d40",
+        "filename": "ui/src/core_plugins/ftrace/index.ts",
+        "patchSetId": 32
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-29T10:34:26Z",
+      "side": 1,
+      "message": "As above, this query is slower than the previous one. Let\u0027s just forego the frace_events join?\n\n```suggestion\n    const query \u003d `\n      select\n        ucpu,\n        machine_id as machine,\n        cpu\n      from cpu\n      order by ucpu\n    `;\n```",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 35
+      },
+      "revId": "11c5341287287bc95c18065e05301d9e2bec60a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bf2fb43_7d0e1010",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 32
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-29T10:34:26Z",
+      "side": 1,
+      "message": "The convention is usually to use optional params here.\n\n```suggestion\nmachine?: number;\n```\n\nIt means you need to convert from `number | null` to `number | undefined` in the query. You can do this simply with the nullish operator `machine: it.machine ?? undefined`.",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 137,
+        "endChar": 25
+      },
+      "revId": "11c5341287287bc95c18065e05301d9e2bec60a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

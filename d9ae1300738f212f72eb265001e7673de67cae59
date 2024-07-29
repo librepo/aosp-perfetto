@@ -1,0 +1,137 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45b7ce24_f1fafecc",
+        "filename": "ui/src/core_plugins/cpu_freq/index.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-29T10:34:26Z",
+      "side": 1,
+      "message": "ucpu?",
+      "range": {
+        "startLine": 431,
+        "startChar": 16,
+        "endLine": 431,
+        "endChar": 19
+      },
+      "revId": "d9ae1300738f212f72eb265001e7673de67cae59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c32fc52a_4f37dba7",
+        "filename": "ui/src/core_plugins/cpu_freq/index.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-29T10:34:26Z",
+      "side": 1,
+      "message": "ucpu?",
+      "range": {
+        "startLine": 436,
+        "startChar": 35,
+        "endLine": 436,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4d86b436_c3d60e51",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/cpu_freq/index.ts",
+              "range": {
+                "startLine": 436,
+                "startChar": 0,
+                "endLine": 437,
+                "endChar": 0
+              },
+              "replacement": "        where name \u003d \u0027cpufreq\u0027 and ucpu \u003d ${cpu.ucpu}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d9ae1300738f212f72eb265001e7673de67cae59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23863cdb_6cae4c74",
+        "filename": "ui/src/core_plugins/cpu_freq/index.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-29T10:34:26Z",
+      "side": 1,
+      "message": "Perhaps this title should include the machine ID if cpu isn\u0027t guaranteed to be unique. We need to work out how grouping will work in the future but this is good enough for now.",
+      "range": {
+        "startLine": 457,
+        "startChar": 18,
+        "endLine": 457,
+        "endChar": 42
+      },
+      "revId": "d9ae1300738f212f72eb265001e7673de67cae59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd5b390b_fa7f333e",
+        "filename": "ui/src/core_plugins/cpu_slices/index.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-29T10:34:26Z",
+      "side": 1,
+      "message": "Might need to include the machine ID somewhere in this title",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 75
+      },
+      "revId": "d9ae1300738f212f72eb265001e7673de67cae59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a26c2c70_0ac7f172",
+        "filename": "ui/src/core_plugins/ftrace/index.ts",
+        "patchSetId": 33
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-29T10:34:26Z",
+      "side": 1,
+      "message": "We usually rename SQL column names in `snake_case` to `camelCase` to comply with our our typescript coding standards.\n\nI think clang_format used to warn us about this, but since switching to prettier this requirement seems to have disappeared. Note to self to re-introduce this.",
+      "range": {
+        "startLine": 121,
+        "startChar": 39,
+        "endLine": 121,
+        "endChar": 49
+      },
+      "revId": "d9ae1300738f212f72eb265001e7673de67cae59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
