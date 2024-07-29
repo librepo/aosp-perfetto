@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0d08872_cad84808",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-29T12:46:09Z",
+      "side": 1,
+      "message": "LG with some comments",
+      "revId": "8c836d2b0e0f555f997762aaa01706f82b492ebf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39e8aefd_fad3f81b",
+        "filename": "src/tracebox/tracebox.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-29T12:46:09Z",
+      "side": 1,
+      "message": "1. I\u0027d not remove the .has_value because otherwise the code is trickier to read. with the auto it\u0027s not obvious that the return value is an otpional\u003cint\u003e\n\n2.  why not `return *opt_res`?\n\n3. Why this whole block is not just\n```\nif (opt_res.has_value()) {\n  if (*opt_res !\u003d 0)\n     PrintTraceboxUsage()\n   return *opt_res;\n}\n```",
+      "range": {
+        "startLine": 172,
+        "startChar": 11,
+        "endLine": 172,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7f73d4f6_a0266d36",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tracebox/tracebox.cc",
+              "range": {
+                "startLine": 167,
+                "startChar": 0,
+                "endLine": 170,
+                "endChar": 0
+              },
+              "replacement": "  if (opt_res.has_value()) {\n    if (opt_res.value() \u003d\u003d 0) {\n      return opt_res.value();\n"
+            },
+            {
+              "path": "src/tracebox/tracebox.cc",
+              "range": {
+                "startLine": 171,
+                "startChar": 0,
+                "endLine": 171,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8c836d2b0e0f555f997762aaa01706f82b492ebf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
