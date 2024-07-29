@@ -16,6 +16,24 @@
       "message": "Given the fact that we don\u0027t use std::chrono anywhere else, can we please *not* randomly introduce it in this patch for this one constant. Just looking at clock_converter, my immediate question is \"why is this different from everything else\" and AFAIK, there is no good reason.",
       "revId": "eefded6f359ec7fc69b7277f53bb70624d6fc681",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54c4a97e_99a11352",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-29T13:40:47Z",
+      "side": 1,
+      "message": "I came across \nhttps://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/include/perfetto/base/time.h;l\u003d51;drc\u003d7dc5036d091589cbb9942bb9d55daa1ff3531fdd\nwhen looking at the current system time for guessing the year and it seems to be used in some places.\n\nHappy to take it out from the clock tracker and keep ns? as the trackers API, but for the android_log_reader I like the type safety chrono adds, because there are various different units all over the place (ns, ms, s).\n\nWDYT?",
+      "parentUuid": "c83e7879_a3d871de",
+      "revId": "eefded6f359ec7fc69b7277f53bb70624d6fc681",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
