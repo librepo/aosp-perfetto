@@ -124,6 +124,15 @@ struct Query {
 
   // OFFSET value. Can be "!= 0" only if `limit` has value.
   uint32_t offset = 0;
+
+  inline bool IsMinMaxQuery() const {
+    return order_type == Query::OrderType::kSort && orders.size() == 1 &&
+           limit.has_value() && *limit == 1;
+  }
+
+  inline bool RequireSort() const {
+    return order_type != Query::OrderType::kDistinct && !orders.empty();
+  }
 };
 
 // The enum type of the column.
