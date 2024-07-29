@@ -335,17 +335,6 @@ sql_modules::NameToModule GetStdlibModules() {
   return modules;
 }
 
-void InitializePreludeTablesViews(sqlite3* db) {
-  for (const auto& file_to_sql : prelude::tables_views::kFileToSql) {
-    char* errmsg_raw = nullptr;
-    int err = sqlite3_exec(db, file_to_sql.sql, nullptr, nullptr, &errmsg_raw);
-    ScopedSqliteString errmsg(errmsg_raw);
-    if (err != SQLITE_OK) {
-      PERFETTO_FATAL("Failed to initialize prelude %s", errmsg_raw);
-    }
-  }
-}
-
 }  // namespace
 
 TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
@@ -806,9 +795,6 @@ void TraceProcessorImpl::InitPerfettoSqlEngine() {
       ->RegisterVirtualTableModule<IntervalIntersectOperator>(
           "__intrinsic_ii_with_interval_tree",
           std::make_unique<IntervalIntersectOperator::Context>(engine_.get()));
-
-  // Initalize the tables and views in the prelude.
-  InitializePreludeTablesViews(db);
 
   // Register stdlib modules.
   auto stdlib_modules = GetStdlibModules();
