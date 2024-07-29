@@ -162,6 +162,23 @@ class AndroidPerf implements Plugin {
     });
 
     ctx.registerCommand({
+      id: 'dev.perfetto.AndroidPerf#AppMissedFrameBreakdown',
+      name: 'Run query: list the breakdown for each jank frame',
+      callback: () =>
+        ctx.tabs.openQuery(
+          `
+          SELECT RUN_METRIC('android/android_frame_timeline_metric.sql');
+          SELECT *
+            , AVG(jank_overtime_dur) over () AS jank_overtime_dur_avg
+            , AVG(jank_missed_vsync) over () AS jank_missed_vsync_avg
+            , MAX(jank_missed_vsync) over () AS jank_missed_vsync_max
+          FROM app_jank_breakdown
+          `,
+          `List the breakdown for each jank frame`,
+        )
+    });
+
+    ctx.registerCommand({
       id: 'dev.perfetto.AndroidPerf#AppProcessStarts',
       name: 'Add tracks: app process starts',
       callback: async () => {
