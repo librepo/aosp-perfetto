@@ -18,13 +18,13 @@ CREATE PERFETTO VIEW android_battery_charge(
   -- Timestamp.
   ts INT,
   -- Current average micro ampers.
-  current_avg_ua DOUBLE,
+  current_avg_ua INT,
   -- Current capacity percentage.
-  capacity_percent DOUBLE,
+  capacity_percent INT,
   -- Current charge in micro ampers.
-  charge_uah DOUBLE,
+  charge_uah INT,
   -- Current micro ampers.
-  current_ua DOUBLE
+  current_ua INT
 )  AS
 SELECT
   all_ts.ts,
