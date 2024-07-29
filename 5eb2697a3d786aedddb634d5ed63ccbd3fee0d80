@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7a22888_999a1c37",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1054878
+      },
+      "writtenOn": "2024-07-29T17:31:04Z",
+      "side": 1,
+      "message": "Isn\u0027t it because you indent 4 space in line 496? But the func should be 2 space.\nSo clang format correctly indent to 4 but still wrong",
+      "parentUuid": "bc5b5983_ec653d61",
+      "range": {
+        "startLine": 502,
+        "startChar": 0,
+        "endLine": 502,
+        "endChar": 78
+      },
+      "revId": "5eb2697a3d786aedddb634d5ed63ccbd3fee0d80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20baed87_f3a9cab6",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
         "patchSetId": 3
