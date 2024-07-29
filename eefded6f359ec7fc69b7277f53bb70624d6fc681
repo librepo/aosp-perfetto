@@ -52,6 +52,24 @@
       "parentUuid": "54c4a97e_99a11352",
       "revId": "eefded6f359ec7fc69b7277f53bb70624d6fc681",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c190209_f6ae1274",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-07-29T14:13:23Z",
+      "side": 1,
+      "message": "As discussed, kept the android_log_reader.* changes, removed chromo from the other files",
+      "parentUuid": "34a9507c_f29a55c7",
+      "revId": "eefded6f359ec7fc69b7277f53bb70624d6fc681",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
