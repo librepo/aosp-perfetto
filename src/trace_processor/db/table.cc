@@ -40,7 +40,52 @@ namespace perfetto::trace_processor {
 
 namespace {
 using Indices = column::DataLayerChain::Indices;
+
+static constexpr uint32_t kIndexVectorThreshold = 1024;
+
+// Returns if |op| is an operation that can use the fact that the data is
+// sorted.
+bool IsSortingOp(FilterOp op) {
+  switch (op) {
+    case FilterOp::kEq:
+    case FilterOp::kLe:
+    case FilterOp::kLt:
+    case FilterOp::kGe:
+    case FilterOp::kGt:
+    case FilterOp::kIsNotNull:
+    case FilterOp::kIsNull:
+      return true;
+    case FilterOp::kGlob:
+    case FilterOp::kRegex:
+    case FilterOp::kNe:
+      return false;
+  }
+  PERFETTO_FATAL("For GCC");
 }
+
+void MinMaxQuery(RowMap& rm_after_constraints,
+                 Order o,
+                 const column::DataLayerChain& chain) {
+  std::vector<uint32_t> table_indices =
+      std::move(rm_after_constraints).TakeAsIndexVector();
+  auto indices = Indices::Create(table_indices, Indices::State::kMonotonic);
+  std::optional<Token> ret_tok =
+      (o.desc) ? chain.MaxElement(indices) : chain.MinElement(indices);
+  rm_after_constraints = (ret_tok.has_value())
+                             ? RowMap(std::vector<uint32_t>{ret_tok->payload})
+                             : RowMap();
+}
+
+void ApplyLimitAndOffset(RowMap& rm, const Query& q) {
+  uint32_t end = rm.size();
+  uint32_t start = std::min(q.offset, end);
+  if (q.limit) {
+    end = std::min(end, *q.limit + q.offset);
+  }
+  rm = rm.SelectRows(RowMap(start, end));
+}
+
+}  // namespace
 
 Table::Table(StringPool* pool,
              uint32_t row_count,
@@ -92,6 +137,75 @@ Table Table::CopyExceptOverlays() const {
   return {string_pool_, row_count_, std::move(cols), {}};
 }
 
+RowMap Table::TryApplyIndex(std::vector<Constraint>& c_vec) const {
+  RowMap rm(0, row_count());
+
+  // Prework - use indexes if possible and decide which one.
+  std::vector<uint32_t> maybe_idx_cols;
+  for (uint32_t i = 0; i < c_vec.size(); i++) {
+    const Constraint& c = c_vec[i];
+    // Id columns shouldn't use index.
+    if (columns()[c.col_idx].IsId()) {
+      break;
+    }
+    // The operation has to support sorting.
+    if (!IsSortingOp(c.op)) {
+      break;
+    }
+
+    maybe_idx_cols.push_back(c.col_idx);
+
+    // For the next col to be able to use index, all previous constraints have
+    // to be equality.
+    if (c.op != FilterOp::kEq) {
+      break;
+    }
+  }
+
+  OrderedIndices o_idxs;
+  while (!maybe_idx_cols.empty()) {
+    if (auto maybe_idx = GetIndex(maybe_idx_cols)) {
+      o_idxs = std::move(*maybe_idx);
+      break;
+    }
+    maybe_idx_cols.pop_back();
+  }
+
+  // If we can't use the index just apply constraints in a standard way.
+  if (maybe_idx_cols.empty()) {
+    return rm;
+  }
+
+  for (uint32_t i = 0; i < maybe_idx_cols.size(); i++) {
+    const Constraint& c = c_vec[i];
+
+    Range r =
+        ChainForColumn(c.col_idx).OrderedIndexSearch(c.op, c.value, o_idxs);
+    o_idxs.data += r.start;
+    o_idxs.size = r.size();
+  }
+
+  std::vector<uint32_t> res_vec(o_idxs.data, o_idxs.data + o_idxs.size);
+  if (res_vec.size() < kIndexVectorThreshold) {
+    std::sort(res_vec.begin(), res_vec.end());
+    rm = RowMap(std::move(res_vec));
+  } else {
+    rm = RowMap(BitVector::FromUnsortedIndexVector(std::move(res_vec)));
+  }
+
+  c_vec.erase(c_vec.begin(),
+              c_vec.begin() + static_cast<uint32_t>(maybe_idx_cols.size()));
+  return rm;
+}
+
+RowMap Table::ApplyConstraints(std::vector<Constraint>& c_vec) const {
+  RowMap rm = TryApplyIndex(c_vec);
+  for (const auto& c : c_vec) {
+    QueryExecutor::ApplyConstraint(c, ChainForColumn(c.col_idx), &rm);
+  }
+  return rm;
+}
+
 RowMap Table::QueryToRowMap(const Query& q) const {
   // We need to delay creation of the chains to this point because of Chrome
   // does not want the binary size overhead of including the chain
@@ -105,8 +219,8 @@ RowMap Table::QueryToRowMap(const Query& q) const {
     CreateChains();
   }
 
-  // Apply the query constraints.
-  RowMap rm = QueryExecutor::FilterLegacy(this, q.constraints);
+  auto cs_copy = q.constraints;
+  RowMap rm = ApplyConstraints(cs_copy);
 
   if (q.order_type != Query::OrderType::kSort) {
     ApplyDistinct(q, &rm);
@@ -114,27 +228,12 @@ RowMap Table::QueryToRowMap(const Query& q) const {
 
   // Fastpath for one sort, no distinct and limit 1. This type of query means we
   // need to run Max/Min on orderby column and there is no need for sorting.
-  if (q.order_type == Query::OrderType::kSort && q.orders.size() == 1 &&
-      q.limit.has_value() && *q.limit == 1) {
-    Order o = q.orders.front();
-    std::vector<uint32_t> table_indices = std::move(rm).TakeAsIndexVector();
-    auto indices = Indices::Create(table_indices, Indices::State::kMonotonic);
-    std::optional<Token> ret_tok;
-
-    if (o.desc) {
-      ret_tok = ChainForColumn(o.col_idx).MaxElement(indices);
-    } else {
-      ret_tok = ChainForColumn(o.col_idx).MinElement(indices);
-    }
-
-    if (!ret_tok.has_value()) {
-      return RowMap();
-    }
-
-    return RowMap(std::vector<uint32_t>{ret_tok->payload});
+  if (q.IsMinMaxQuery()) {
+    MinMaxQuery(rm, q.orders.front(), ChainForColumn(q.orders.front().col_idx));
+    return rm;
   }
 
-  if (q.order_type != Query::OrderType::kDistinct && !q.orders.empty()) {
+  if (q.RequireSort()) {
     ApplySort(q, &rm);
   }
 
@@ -142,14 +241,8 @@ RowMap Table::QueryToRowMap(const Query& q) const {
     return rm;
   }
 
-  uint32_t end = rm.size();
-  uint32_t start = std::min(q.offset, end);
-
-  if (q.limit) {
-    end = std::min(end, *q.limit + q.offset);
-  }
-
-  return rm.SelectRows(RowMap(start, end));
+  ApplyLimitAndOffset(rm, q);
+  return rm;
 }
 
 Table Table::Sort(const std::vector<Order>& ob) const {
