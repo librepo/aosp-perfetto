@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1dc2678_0624e3a1",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-29T18:18:20Z",
+      "side": 1,
+      "message": "I\u0027m just going to comment here without being officially cc-ed because I want to save you some time here:\n\nI strongly think this function is doing too much computation at the trace processor level when really we should be putting the raw data into the tables and then computing the residency at the SQL level in the standard library and added as a track at the UI level in a plugin.\n\nComputing the statistics like this at the trace processor level is something we *never* do. Please rework the code as suggested above.",
+      "range": {
+        "startLine": 494,
+        "startChar": 0,
+        "endLine": 495,
+        "endChar": 73
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3298fff8_e566da25",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/system_probes_parser.cc",
+              "range": {
+                "startLine": 495,
+                "startChar": 0,
+                "endLine": 495,
+                "endChar": 0
+              },
+              "replacement": "// TODO(b/202931111): Move this function to a separate file.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "397cb26a232285f80b04f7dde63ac95cd29e8134",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
