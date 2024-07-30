@@ -22,6 +22,30 @@
       },
       "revId": "33c4ad6342deb91a97f1dc4786cb1d0feaa24b43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e228ee_b5051b7d",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-07-30T19:45:59Z",
+      "side": 1,
+      "message": "This is fixed in aosp/3200310",
+      "parentUuid": "07476304_acc44cd0",
+      "range": {
+        "startLine": 821,
+        "startChar": 21,
+        "endLine": 821,
+        "endChar": 38
+      },
+      "revId": "33c4ad6342deb91a97f1dc4786cb1d0feaa24b43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
