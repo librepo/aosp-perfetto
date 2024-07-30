@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a68964d_9112e757",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_split.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-30T01:45:32Z",
+      "side": 1,
+      "message": "What does this JOIN do? I can\u0027t figure out the intent, and performance seems fine even with the line removed",
+      "fixSuggestions": [
+        {
+          "fixId": "28565545_d65f08a3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_split.sql",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": ") as ii;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "85f1b838e4916d1313a902c5980f26bc594332e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
