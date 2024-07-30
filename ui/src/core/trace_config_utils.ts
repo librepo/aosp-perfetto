@@ -76,6 +76,7 @@ export async function hasWattsonSupport(engine: Engine): Promise<boolean> {
     `
     INCLUDE PERFETTO MODULE wattson.device_infos;
     SELECT COUNT(*) as numRows FROM _wattson_device
+    WHERE name is not NULL
     `,
     `
     INCLUDE PERFETTO MODULE linux.cpu.frequency;

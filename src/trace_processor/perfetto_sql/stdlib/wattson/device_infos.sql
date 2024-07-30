@@ -47,19 +47,17 @@ WITH data(device, wattson_device) AS (
 )
 select * from data;
 
-CREATE PERFETTO TABLE _wattson_device
-AS
-WITH soc AS (
-  SELECT str_value as model
-  FROM metadata
-  WHERE name = 'android_soc_model'
-)
-SELECT
-  COALESCE(soc.model, map.wattson_device) as name
-FROM _wattson_device_map as map
-CROSS JOIN android_device_name as ad
-LEFT JOIN soc ON TRUE
-WHERE ad.name = map.device;
+CREATE PERFETTO TABLE _wattson_device AS
+SELECT COALESCE(
+  -- Get model from metadata
+  (SELECT str_value FROM metadata WHERE name = 'android_soc_model'),
+  -- Get device name from metadata and map it to model
+  (
+    SELECT wattson_device
+    FROM _wattson_device_map map
+    JOIN android_device_name ad ON ad.name = map.device
+  )
+) as name;
 
 -- Device specific mapping from CPU to policy
 CREATE PERFETTO TABLE _cpu_to_policy_map
