@@ -33,6 +33,511 @@
       "message": "Per Luke\u0027s suggestion, move the the ui-plugin `ui/src/plugins/dev.perfetto.AndroidPerf/index.ts` to another patch.",
       "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c45e255f_e7bafd0e",
+        "filename": "src/trace_processor/metrics/sql/android/android_frame_timeline_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-30T14:39:05Z",
+      "side": 1,
+      "message": "Please format SQL the same way as all other metrics are formatted for consistency.",
+      "range": {
+        "startLine": 134,
+        "startChar": 10,
+        "endLine": 134,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7e0bd428_62292bd2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_frame_timeline_metric.sql",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 140,
+                "endChar": 0
+              },
+              "replacement": "          \u0027jank_start_latency_ms_avg\u0027, AVG(jank_start_latency),\n          \u0027jank_cpu_draw_ms_avg\u0027, AVG(jank_cpu_draw_dur),\n          \u0027jank_gpu_draw_ms_avg\u0027, AVG(jank_gpu_draw_dur),\n          \u0027jank_total_draw_ms_avg\u0027, AVG(jank_total_draw_dur),\n          \u0027jank_overtime_ms_avg\u0027, AVG(jank_overtime_dur),\n          \u0027jank_missed_vsync_avg\u0027, AVG(jank_missed_vsync),\n          \u0027jank_missed_vsync_max\u0027, MAX(jank_missed_vsync)\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_frame_timeline_metric.sql",
+              "range": {
+                "startLine": 166,
+                "startChar": 0,
+                "endLine": 173,
+                "endChar": 0
+              },
+              "replacement": "                  \u0027jank_start_latency_ms_avg\u0027, AVG(jank_start_latency),\n                  \u0027jank_cpu_draw_ms_avg\u0027, AVG(jank_cpu_draw_dur),\n                  \u0027jank_gpu_draw_ms_avg\u0027, AVG(jank_gpu_draw_dur),\n                  \u0027jank_total_draw_ms_avg\u0027, AVG(jank_total_draw_dur),\n                  \u0027jank_overtime_ms_avg\u0027, AVG(jank_overtime_dur),\n                  \u0027jank_missed_vsync_avg\u0027, AVG(jank_missed_vsync),\n                  \u0027jank_missed_vsync_max\u0027, MAX(jank_missed_vsync)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1782e474_0b963469",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-30T14:39:05Z",
+      "side": 1,
+      "message": "Remove line",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e35ce85d_02c18b20",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6a3f712_7d148573",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-30T14:39:05Z",
+      "side": 1,
+      "message": "This is forbidden in stdlib and should have failed in the presubmit. Are you using depot tools?",
+      "range": {
+        "startLine": 20,
+        "startChar": 7,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d841ca11_7712f82a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "CREATE OR REPLACE PERFETTO FUNCTION _vsync_dur_pct50(vsync_name STRING) RETURNS FLOAT\nAS\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "CREATE OR REPLACE PERFETTO FUNCTION _expected_dur_pct50() RETURNS FLOAT\nAS\nWITH\n  expected_timeline_tb AS (\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "    , upid\n    , ROUND((dur / 1e6), 1) AS dur_ms\n    , NTILE(100) OVER (\n        ORDER BY (dur)) AS percentile\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "  )\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO TABLE android_frames_app_jank_breakdown\n(\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+              "range": {
+                "startLine": 182,
+                "startChar": 0,
+                "endLine": 183,
+                "endChar": 0
+              },
+              "replacement": "  ),\n  all_metrics_tb AS (\n"
+            }
+          ]
+        }
+      ],
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "401c8ece_64264a57",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-30T14:39:05Z",
+      "side": 1,
+      "message": "DOUBLE",
+      "range": {
+        "startLine": 20,
+        "startChar": 80,
+        "endLine": 20,
+        "endChar": 85
+      },
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "114f6a00_a4ae5219",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-30T14:39:05Z",
+      "side": 1,
+      "message": "As counter already has unique ids, there is no reason to do `ORDER BY id, ts`, as this would give you exactly the same result as `ORDER BY id`.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 16
+      },
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bdca618_1c606275",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-30T14:39:05Z",
+      "side": 1,
+      "message": "You can use equality here if there is only one result.",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 17
+      },
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b1bae85_324f8a32",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-30T14:39:05Z",
+      "side": 1,
+      "message": "Join would be cleaner.",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed633f43_0a478536",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-30T14:39:05Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 55,
+        "startChar": 13,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bb4f5034_ef29f140",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "--           Create a function to get the current expected duration.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5df0ff10_797dea8d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-30T14:39:05Z",
+      "side": 1,
+      "message": "Please add commas after the column name, not at the beginning of the next column.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6bdbe312_c7791cd0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "    SELECT\n      name AS frame_id,\n      upid,\n      ROUND((dur / 1e6), 1) AS dur_ms,\n      NTILE(100) OVER (\n"
+            }
+          ]
+        }
+      ],
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d11a5a9_8b1a8cf6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-30T14:39:05Z",
+      "side": 1,
+      "message": "This is not the standard way we format comments in stdlib. Please take a look at other tables and use this as guideline.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 23
+      },
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bec40fc2_097fb7ad",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-30T14:39:05Z",
+      "side": 1,
+      "message": "Also forbidden and also should have been caught by presubmit.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "86106e92_9e3fa4a2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a93058c6_3253ca38",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-30T14:39:05Z",
+      "side": 1,
+      "message": "Also not supported. Please take a look at other tables.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "71d27e9b_78c470aa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+              "range": {
+                "startLine": 186,
+                "startChar": 0,
+                "endLine": 187,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+              "range": {
+                "startLine": 202,
+                "startChar": 0,
+                "endLine": 203,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78141542_1bcd6678",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-30T14:39:05Z",
+      "side": 1,
+      "message": "is this in ns or ms?",
+      "range": {
+        "startLine": 78,
+        "startChar": 26,
+        "endLine": 78,
+        "endChar": 30
+      },
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
