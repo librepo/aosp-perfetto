@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89164009_63078bf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-30T03:58:13Z",
+      "side": 1,
+      "message": "@mayzner@google.com: is the better solution for display name vs track name ready? Seems like a good use for it here.",
+      "revId": "ecc81b0c2cea7ea94d3059d9ea7c0943bd79b94e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b35faff2_33a0b2eb",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-30T03:58:13Z",
+      "side": 1,
+      "message": "I really don\u0027t think you need this map if you do as I suggest.",
+      "range": {
+        "startLine": 51,
+        "startChar": 49,
+        "endLine": 53,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "993be986_8a3d4a8c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/system_probes_parser.h",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "  void ParseCpuIdleStats(int64_t ts, ConstBytes blob);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ecc81b0c2cea7ea94d3059d9ea7c0943bd79b94e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
