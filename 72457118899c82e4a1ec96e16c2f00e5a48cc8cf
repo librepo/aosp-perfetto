@@ -16,6 +16,23 @@
       "message": "Leaving to Anna on stdlib, I\u0027d suggest not making the table public though unless we are convinced this is the right shape.",
       "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b11acef4_12e1dc20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-07-30T13:28:07Z",
+      "side": 1,
+      "message": "Per Luke\u0027s suggestion, move the the ui-plugin `ui/src/plugins/dev.perfetto.AndroidPerf/index.ts` to another patch.",
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
