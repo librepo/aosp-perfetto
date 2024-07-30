@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "630a2331_812fbd77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-30T04:57:12Z",
+      "side": 1,
+      "message": "LG % question for Anna which I\u0027d like answered before this lands.",
+      "revId": "86e6faf1bc6e7eae4a2f6eac834421deab7ab392",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0af140b_cebd5ba6",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-30T04:57:12Z",
+      "side": 1,
+      "message": "nit: remove space above, add space below.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f166ead4_a5711215",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/system_probes_parser.h",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "86e6faf1bc6e7eae4a2f6eac834421deab7ab392",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
