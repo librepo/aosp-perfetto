@@ -16,6 +16,24 @@
       "message": "LGTM % integration tests",
       "revId": "20869b082bc0ed5f8fa6c39c8aa34a70f7cccf1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77190dbd_e01dd4d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-30T18:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d013552_16c999d8",
+      "revId": "20869b082bc0ed5f8fa6c39c8aa34a70f7cccf1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
