@@ -1,0 +1,103 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "489fa163_47322200",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-07-30T12:48:53Z",
+      "side": 1,
+      "message": "With those two comments, LGTM, thanks a lot for your work!",
+      "revId": "c2b7b546746d04f71c82e7e49e38aacd2beebaff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f020caf2_2251001d",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-07-30T12:48:53Z",
+      "side": 1,
+      "message": "This seems to happen all the times, because in that folder, other than cpu0, cpu1, ... there\u0027s also cpuidle and cpufreq.\n\nLet\u0027s remove the log message, maybe",
+      "range": {
+        "startLine": 343,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2d383bda_540dc7c1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 343,
+                "startChar": 0,
+                "endLine": 344,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "c2b7b546746d04f71c82e7e49e38aacd2beebaff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9b6686a_3fd928a3",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-07-30T12:48:53Z",
+      "side": 1,
+      "message": "I\u0027m worried about log spam, if the permissions change or something outside of perfetto\u0027s control happens. I\u0027d just remove this log message as well.",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 374,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a5cdffcc_a22cbe8a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 372,
+                "startChar": 0,
+                "endLine": 374,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "c2b7b546746d04f71c82e7e49e38aacd2beebaff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
