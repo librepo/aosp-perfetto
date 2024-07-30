@@ -86,6 +86,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "998e41ae_db00be89",
+        "filename": "src/trace_processor/metrics/sql/android/android_frame_timeline_metric.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-07-30T15:58:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c45e255f_e7bafd0e",
+      "range": {
+        "startLine": 134,
+        "startChar": 10,
+        "endLine": 134,
+        "endChar": 11
+      },
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1782e474_0b963469",
@@ -123,6 +147,30 @@
           ]
         }
       ],
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f82cd5ad_7e08a16f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-07-30T15:58:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1782e474_0b963469",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 0
+      },
       "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -243,6 +291,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7dc98c2c_08600fb9",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-07-30T15:58:19Z",
+      "side": 1,
+      "message": "I haven\u0027t used the depot tools. Will try to use it.",
+      "parentUuid": "c6a3f712_7d148573",
+      "range": {
+        "startLine": 20,
+        "startChar": 7,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94eface2_1e1a0472",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-07-30T15:58:19Z",
+      "side": 1,
+      "message": "Could you share how to look up the actual return type?\n\nI always don\u0027t know which one is correct (\u0027FLOAT\u0027 or \u0027DOUBLE\u0027)?",
+      "parentUuid": "401c8ece_64264a57",
+      "range": {
+        "startLine": 20,
+        "startChar": 80,
+        "endLine": 20,
+        "endChar": 85
+      },
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "114f6a00_a4ae5219",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
         "patchSetId": 7
@@ -254,6 +350,30 @@
       "writtenOn": "2024-07-30T14:39:05Z",
       "side": 1,
       "message": "As counter already has unique ids, there is no reason to do `ORDER BY id, ts`, as this would give you exactly the same result as `ORDER BY id`.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 16
+      },
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76470e4c_3bd72737",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-07-30T15:58:19Z",
+      "side": 1,
+      "message": "Make sense. Thanks",
+      "parentUuid": "114f6a00_a4ae5219",
       "range": {
         "startLine": 26,
         "startChar": 0,
@@ -287,6 +407,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5823f94_21e1ad0f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-07-30T15:58:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bdca618_1c606275",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 17
+      },
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b1bae85_324f8a32",
@@ -300,6 +444,30 @@
       "writtenOn": "2024-07-30T14:39:05Z",
       "side": 1,
       "message": "Join would be cleaner.",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "358c08d1_33a74390",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-07-30T15:58:19Z",
+      "side": 1,
+      "message": "I would like to use WHERE instead of JOIN.\nBecause, to me, WHERE is to filter out uninteresting data and JOIN is more likely to merge tables.",
+      "parentUuid": "9b1bae85_324f8a32",
       "range": {
         "startLine": 27,
         "startChar": 2,
@@ -351,6 +519,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3006ae1b_b25d5329",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-07-30T15:58:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed633f43_0a478536",
+      "range": {
+        "startLine": 55,
+        "startChar": 13,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5df0ff10_797dea8d",
@@ -392,6 +584,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4abc1d3e_8379baf1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-07-30T15:58:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5df0ff10_797dea8d",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 7
+      },
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d11a5a9_8b1a8cf6",
@@ -405,6 +621,30 @@
       "writtenOn": "2024-07-30T14:39:05Z",
       "side": 1,
       "message": "This is not the standard way we format comments in stdlib. Please take a look at other tables and use this as guideline.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 23
+      },
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e6a1989_9e0c4f97",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-07-30T15:58:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d11a5a9_8b1a8cf6",
       "range": {
         "startLine": 67,
         "startChar": 0,
@@ -452,6 +692,30 @@
           ]
         }
       ],
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcd6c1ed_4b4b569d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-07-30T15:58:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bec40fc2_097fb7ad",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 55
+      },
       "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -517,6 +781,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36797744_79c5b7e7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-07-30T15:58:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a93058c6_3253ca38",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 11
+      },
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78141542_1bcd6678",
@@ -530,6 +818,30 @@
       "writtenOn": "2024-07-30T14:39:05Z",
       "side": 1,
       "message": "is this in ns or ms?",
+      "range": {
+        "startLine": 78,
+        "startChar": 26,
+        "endLine": 78,
+        "endChar": 30
+      },
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf21493c_e130db71",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-07-30T15:58:19Z",
+      "side": 1,
+      "message": "`ts` and `dur` are `ns`",
+      "parentUuid": "78141542_1bcd6678",
       "range": {
         "startLine": 78,
         "startChar": 26,
