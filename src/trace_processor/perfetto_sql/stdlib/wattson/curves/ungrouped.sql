@@ -155,12 +155,12 @@ SELECT
   IIF(
     all_cpu_deep_idle = 1,
     0,
-    base.l3_hit_count * l3_hit_lut.curve_value
+    base.l3_hit_count * l3_lut.l3_hit
   ) as l3_hit_value,
   IIF(
     all_cpu_deep_idle = 1,
     0,
-    base.l3_miss_count * l3_miss_lut.curve_value
+    base.l3_miss_count * l3_lut.l3_miss
   ) as l3_miss_value
 FROM _get_max_vote as base
 -- LUT for 2D dependencies
@@ -192,16 +192,10 @@ LEFT JOIN _filtered_curves_2d_255_idle static_2d ON
 LEFT JOIN _filtered_curves_1d_zero_policy_255_idle static_1d ON
   static_1d.freq_khz = base.freq_0
 -- LUT joins for L3 cache
-LEFT JOIN _filtered_curves_l3 l3_hit_lut ON
-  l3_hit_lut.freq_khz = base.freq_0 AND
-  l3_hit_lut.other_policy = base.max_policy_vote AND
-  l3_hit_lut.other_freq_khz = base.max_freq_vote AND
-  l3_hit_lut.action = 'hit'
-LEFT JOIN _filtered_curves_l3 l3_miss_lut ON
-  l3_miss_lut.freq_khz = base.freq_0 AND
-  l3_miss_lut.other_policy = base.max_policy_vote AND
-  l3_miss_lut.other_freq_khz = base.max_freq_vote AND
-  l3_miss_lut.action = 'miss';
+LEFT JOIN _filtered_curves_l3 l3_lut ON
+  l3_lut.freq_khz = base.freq_0 AND
+  l3_lut.other_policy = base.max_policy_vote AND
+  l3_lut.other_freq_khz = base.max_freq_vote;
 
 -- The most basic components of Wattson, all normalized to be in mW on a per
 -- system state basis
