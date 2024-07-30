@@ -218,12 +218,4 @@ SqlValue ArrangementOverlay::ChainImpl::Get_AvoidUsingBecauseSlow(
   return inner_->Get_AvoidUsingBecauseSlow((*arrangement_)[index]);
 }
 
-void ArrangementOverlay::ChainImpl::Serialize(StorageProto* storage) const {
-  auto* arrangement_overlay = storage->set_arrangement_overlay();
-  arrangement_overlay->set_values(
-      reinterpret_cast<const uint8_t*>(arrangement_->data()),
-      sizeof(uint32_t) * arrangement_->size());
-  inner_->Serialize(arrangement_overlay->set_storage());
-}
-
 }  // namespace perfetto::trace_processor::column

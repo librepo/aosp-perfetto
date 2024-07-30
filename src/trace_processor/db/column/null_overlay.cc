@@ -342,10 +342,4 @@ SqlValue NullOverlay::ChainImpl::Get_AvoidUsingBecauseSlow(
              : SqlValue();
 }
 
-void NullOverlay::ChainImpl::Serialize(StorageProto* storage) const {
-  auto* null_storage = storage->set_null_overlay();
-  non_null_->Serialize(null_storage->set_bit_vector());
-  inner_->Serialize(null_storage->set_storage());
-}
-
 }  // namespace perfetto::trace_processor::column
