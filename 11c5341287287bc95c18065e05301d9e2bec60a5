@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9198d7be_856a66ef",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 32
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-30T13:18:14Z",
+      "side": 1,
+      "message": "\u003e Regarding performance: I got improvement from 53 ms to 2.6 ms from trace_processor_shell\u0027s query execution timing, but output of the query result is slower. Is that because of distinct?\n\nThat\u0027s odd, I got very much the opposite result when testing from the UI (about a 10x slowdown in the opposite direction). I\u0027m not sure what you mean by \u0027output of the query result is slower\u0027?\n\nAs lalitm mentioned, the distinct operation operates over all columns after the join, which will probably have the same number of rows as the sched table, so I can\u0027t imagine how second query could be any faster.\n\nGiven that the cpu table may not exist, we need some conditional logic. It probably makes sense to do this in javascript.\n\n\u003e Here I need to join the sched table because this function needs to list CPUs with sched slices. Otherwise we can avoid joining the sched table.\n\n\u003e I think the point Steve is making is that we just assume that if a CPU is in the cpu table, it will very likely have a scheduling row for it. I think that\u0027s a fine assumption to make.\n\nThat\u0027s right. If the cpu table exists, just use that, otherwise we need to infer the list of unique cpus from the sched table.\n\nLalit said it best:\n\n\u003e IMO we should a) look at just the cpu table if available. b) if the cpu table is not available then do the previous query as a fallback. Does that make sense?",
+      "parentUuid": "aa67a3cb_172fbab5",
+      "range": {
+        "startLine": 1295,
+        "startChar": 2,
+        "endLine": 1299,
+        "endChar": 4
+      },
+      "revId": "11c5341287287bc95c18065e05301d9e2bec60a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "643e644f_6f4fa58d",
         "filename": "ui/src/core_plugins/ftrace/index.ts",
         "patchSetId": 32
