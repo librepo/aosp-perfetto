@@ -16,6 +16,75 @@
       "message": "PTAL, thanks!",
       "revId": "b51d7b27186dc0b17ccfb68475bf43996573ad1d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae20b0d9_4fb49319",
+        "filename": "ui/src/base/array_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-30T11:32:02Z",
+      "side": 1,
+      "message": "Isn\u0027t this wrapper unnecessary? It seems to not be significantly shorter now but it adds a new complexity",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 1
+      },
+      "revId": "b51d7b27186dc0b17ccfb68475bf43996573ad1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43721d54_926b4f3d",
+        "filename": "ui/src/core_plugins/thread_slice/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-30T11:32:02Z",
+      "side": 1,
+      "message": "ws. Tip: there is \"trim trailing whitespace\" command in wscode",
+      "range": {
+        "startLine": 54,
+        "startChar": 28,
+        "endLine": 54,
+        "endChar": 30
+      },
+      "revId": "b51d7b27186dc0b17ccfb68475bf43996573ad1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54049f1b_c24b5c10",
+        "filename": "ui/src/trace_processor/sql_utils/kernel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-30T11:32:02Z",
+      "side": 1,
+      "message": "Either here or you can also add this table to viz stdlib. It might be cleaner, but it\u0027s very much a matter of aesthetics.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 55
+      },
+      "revId": "b51d7b27186dc0b17ccfb68475bf43996573ad1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
