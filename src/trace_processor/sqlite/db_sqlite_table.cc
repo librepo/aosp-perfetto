@@ -757,36 +757,14 @@ int DbSqliteModule::Filter(sqlite3_vtab_cursor* cursor,
   const auto* source_table =
       c->sorted_cache_table ? &*c->sorted_cache_table : c->upstream_table;
   RowMap filter_map = source_table->QueryToRowMap(c->query);
-  if (filter_map.IsRange() && filter_map.size() <= 1) {
-    // Currently, our criteria where we have a special fast path is if it's
-    // a single ranged row. We have this fast path for joins on id columns
-    // where we get repeated queries filtering down to a single row. The
-    // other path performs allocations when creating the new table as well
-    // as the iterator on the new table whereas this path only uses a single
-    // number and lives entirely on the stack.
-
-    // TODO(lalitm): investigate some other criteria where it is beneficial
-    // to have a fast path and expand to them.
-    c->mode = Cursor::Mode::kSingleRow;
-    c->single_row = filter_map.size() == 1
-                        ? std::make_optional(filter_map.Get(0))
-                        : std::nullopt;
-    c->eof = !c->single_row.has_value();
-  } else {
-    c->mode = Cursor::Mode::kTable;
-    c->iterator = source_table->ApplyAndIterateRows(std::move(filter_map));
-    c->eof = !*c->iterator;
-  }
+  c->iterator = source_table->ApplyAndIterateRows(std::move(filter_map));
+  c->eof = !*c->iterator;
   return SQLITE_OK;
 }
 
 int DbSqliteModule::Next(sqlite3_vtab_cursor* cursor) {
   auto* c = GetCursor(cursor);
-  if (c->mode == Cursor::Mode::kSingleRow) {
-    c->eof = true;
-  } else {
-    c->eof = !++*c->iterator;
-  }
+  c->eof = !++*c->iterator;
   return SQLITE_OK;
 }
 
@@ -797,13 +775,7 @@ int DbSqliteModule::Eof(sqlite3_vtab_cursor* cursor) {
 int DbSqliteModule::Column(sqlite3_vtab_cursor* cursor,
                            sqlite3_context* ctx,
                            int N) {
-  Cursor* c = GetCursor(cursor);
-  auto idx = static_cast<uint32_t>(N);
-  const auto* source_table =
-      c->sorted_cache_table ? &*c->sorted_cache_table : c->upstream_table;
-  SqlValue value = c->mode == Cursor::Mode::kSingleRow
-                       ? source_table->columns()[idx].Get(*c->single_row)
-                       : c->iterator->Get(idx);
+  SqlValue value = GetCursor(cursor)->iterator->Get(static_cast<uint32_t>(N));
   // We can say kSqliteStatic for strings because all strings are expected
   // to come from the string pool. Thus they will be valid for the lifetime
   // of trace processor. Similarily, for bytes, we can also use
