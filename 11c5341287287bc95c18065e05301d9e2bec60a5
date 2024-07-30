@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa67a3cb_172fbab5",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 32
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-30T10:24:16Z",
+      "side": 1,
+      "message": "I think the point Steve is making is that we just assume that if a CPU is in the cpu table, it will very likely have a scheduling row for it. I think that\u0027s a fine assumption to make.",
+      "parentUuid": "5134eed8_59518eec",
+      "range": {
+        "startLine": 1295,
+        "startChar": 2,
+        "endLine": 1299,
+        "endChar": 4
+      },
+      "revId": "11c5341287287bc95c18065e05301d9e2bec60a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "643e644f_6f4fa58d",
         "filename": "ui/src/core_plugins/ftrace/index.ts",
         "patchSetId": 32
