@@ -1,0 +1,182 @@
+android_anomaly {
+  binder_serial_process_breakdown {
+    type: "incoming"
+    process_name: "/system/bin/servicemanager"
+    pid: 243
+    max_count_per_second: 257
+  }
+  binder_serial_process_breakdown {
+    type: "incoming"
+    process_name: "/system/bin/hwservicemanager"
+    pid: 247
+    max_count_per_second: 6
+  }
+  binder_serial_process_breakdown {
+    type: "incoming"
+    process_name: "/system/bin/vold"
+    pid: 255
+    max_count_per_second: 2
+  }
+  binder_serial_process_breakdown {
+    type: "incoming"
+    process_name: "/system/bin/apexd"
+    pid: 317
+    max_count_per_second: 1
+  }
+  binder_serial_process_breakdown {
+    type: "incoming"
+    process_name: "/apex/com.android.os.statsd/bin/statsd"
+    pid: 415
+    max_count_per_second: 2
+  }
+  binder_serial_process_breakdown {
+    type: "incoming"
+    process_name: "/vendor/bin/hw/android.hardware.health-service.cuttlefish"
+    pid: 431
+    max_count_per_second: 2
+  }
+  binder_serial_process_breakdown {
+    type: "incoming"
+    process_name: "/vendor/bin/hw/android.hardware.graphics.composer3-service.ranchu"
+    pid: 446
+    max_count_per_second: 46
+  }
+  binder_serial_process_breakdown {
+    type: "incoming"
+    process_name: "/vendor/bin/hw/android.hardware.input.processor-service.example"
+    pid: 447
+    max_count_per_second: 9
+  }
+  binder_serial_process_breakdown {
+    type: "incoming"
+    process_name: "/vendor/bin/hw/android.hardware.lights-service.example"
+    pid: 448
+    max_count_per_second: 1
+  }
+  binder_serial_process_breakdown {
+    type: "incoming"
+    process_name: "/vendor/bin/hw/android.hardware.sensors-service.example"
+    pid: 458
+    max_count_per_second: 4
+  }
+  binder_serial_process_breakdown {
+    type: "incoming"
+    process_name: "/apex/com.android.hardware.vibrator/bin/hw/android.hardware.vibrator-service.example"
+    pid: 481
+    max_count_per_second: 29
+  }
+  binder_serial_process_breakdown {
+    type: "incoming"
+    process_name: "/system/bin/surfaceflinger"
+    pid: 496
+    max_count_per_second: 122
+  }
+  binder_serial_process_breakdown {
+    type: "incoming"
+    process_name: "/system/bin/cameraserver"
+    pid: 537
+    max_count_per_second: 3
+  }
+  binder_serial_process_breakdown {
+    type: "incoming"
+    process_name: "/system/bin/idmap2d"
+    pid: 541
+    max_count_per_second: 53
+  }
+  binder_serial_process_breakdown {
+    type: "incoming"
+    process_name: "/system/bin/installd"
+    pid: 548
+    max_count_per_second: 107
+  }
+  binder_serial_process_breakdown {
+    type: "incoming"
+    process_name: "media.metrics"
+    pid: 550
+    max_count_per_second: 2
+  }
+  binder_serial_process_breakdown {
+    type: "incoming"
+    process_name: "/system/bin/storaged"
+    pid: 555
+    max_count_per_second: 1
+  }
+  binder_serial_process_breakdown {
+    type: "incoming"
+    process_name: "/system/bin/bootanimation"
+    pid: 581
+    max_count_per_second: 13
+  }
+  binder_serial_process_breakdown {
+    type: "incoming"
+    process_name: "system_server"
+    pid: 641
+    max_count_per_second: 18
+  }
+  binder_serial_process_breakdown {
+    type: "outgoing"
+    process_name: "/system/bin/servicemanager"
+    pid: 243
+    max_count_per_second: 1
+  }
+  binder_serial_process_breakdown {
+    type: "outgoing"
+    process_name: "/apex/com.android.os.statsd/bin/statsd"
+    pid: 415
+    max_count_per_second: 7
+  }
+  binder_serial_process_breakdown {
+    type: "outgoing"
+    process_name: "/vendor/bin/hw/android.hardware.health-service.cuttlefish"
+    pid: 431
+    max_count_per_second: 4
+  }
+  binder_serial_process_breakdown {
+    type: "outgoing"
+    process_name: "/vendor/bin/hw/android.hardware.graphics.composer3-service.ranchu"
+    pid: 446
+    max_count_per_second: 43
+  }
+  binder_serial_process_breakdown {
+    type: "outgoing"
+    process_name: "/vendor/bin/hw/android.hardware.sensors-service.example"
+    pid: 458
+    max_count_per_second: 1
+  }
+  binder_serial_process_breakdown {
+    type: "outgoing"
+    process_name: "/system/bin/audioserver"
+    pid: 492
+    max_count_per_second: 47
+  }
+  binder_serial_process_breakdown {
+    type: "outgoing"
+    process_name: "/system/bin/surfaceflinger"
+    pid: 496
+    max_count_per_second: 60
+  }
+  binder_serial_process_breakdown {
+    type: "outgoing"
+    process_name: "/system/bin/cameraserver"
+    pid: 537
+    max_count_per_second: 52
+  }
+  binder_serial_process_breakdown {
+    type: "outgoing"
+    process_name: "/system/bin/storaged"
+    pid: 555
+    max_count_per_second: 11
+  }
+  binder_serial_process_breakdown {
+    type: "outgoing"
+    process_name: "/system/bin/bootanimation"
+    pid: 581
+    max_count_per_second: 12
+  }
+  binder_serial_process_breakdown {
+    type: "outgoing"
+    process_name: "system_server"
+    pid: 641
+    max_count_per_second: 417
+  }
+}
