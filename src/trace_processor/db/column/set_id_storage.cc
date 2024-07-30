@@ -350,10 +350,4 @@ SqlValue SetIdStorage::ChainImpl::Get_AvoidUsingBecauseSlow(
   return SqlValue::Long((*values_)[index]);
 }
 
-void SetIdStorage::ChainImpl::Serialize(StorageProto* msg) const {
-  auto* vec_msg = msg->set_set_id_storage();
-  vec_msg->set_values(reinterpret_cast<const uint8_t*>(values_->data()),
-                      sizeof(SetId) * size());
-}
-
 }  // namespace perfetto::trace_processor::column

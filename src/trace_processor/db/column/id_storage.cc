@@ -320,8 +320,4 @@ SqlValue IdStorage::ChainImpl::Get_AvoidUsingBecauseSlow(uint32_t index) const {
   return SqlValue::Long(index);
 }
 
-void IdStorage::ChainImpl::Serialize(StorageProto* storage) const {
-  storage->set_id_storage();
-}
-
 }  // namespace perfetto::trace_processor::column

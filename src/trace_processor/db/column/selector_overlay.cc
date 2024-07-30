@@ -148,12 +148,6 @@ SqlValue SelectorOverlay::ChainImpl::Get_AvoidUsingBecauseSlow(
   return inner_->Get_AvoidUsingBecauseSlow(selector_->IndexOfNthSet(index));
 }
 
-void SelectorOverlay::ChainImpl::Serialize(StorageProto* storage) const {
-  auto* selector_overlay = storage->set_selector_overlay();
-  inner_->Serialize(selector_overlay->set_storage());
-  selector_->Serialize(selector_overlay->set_bit_vector());
-}
-
 void SelectorOverlay::ChainImpl::TranslateToInnerIndices(
     Indices& indices) const {
   if (selector_->size() == selector_->CountSetBits()) {
