@@ -13,7 +13,9 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
+INCLUDE PERFETTO MODULE linux.threads;
 INCLUDE PERFETTO MODULE viz.summary.slices;
+INCLUDE PERFETTO MODULE viz.summary.trace;
 
 CREATE PERFETTO TABLE _sched_summary AS
 SELECT
@@ -75,3 +77,12 @@ WHERE
   )
   OR utid IN (SELECT utid FROM cpu_profile_stack_sample)
   OR utid IN (SELECT utid FROM thread_counter_track);
+
+-- Create a new table containing a list of kernel threads in the trace.
+-- Right now this function only supports linux traces. On all other traces the
+-- resultant table will be empty.
+CREATE PERFETTO TABLE _kernel_threads AS
+SELECT
+  *
+FROM linux_kernel_threads
+WHERE _is_linux_trace() = 1
