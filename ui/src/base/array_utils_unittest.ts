@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {allUnique, arrayEquals, range} from './array_utils';
+import {allUnique, arrayEquals, filterFalsy, range} from './array_utils';
 
 describe('range', () => {
   it('returns array of elements in range [0; n)', () => {
@@ -62,4 +62,20 @@ describe('arrayEquals', () => {
   it('returns false when arrays have differing lengths', () => {
     expect(arrayEquals(['a', 'b', 'c'], ['a'])).toBeFalsy();
   });
+});
+
+test('filterTruthy', () => {
+  const input = [
+    'a',
+    false,
+    undefined,
+    null,
+    '',
+    123,
+    123n,
+    true,
+    {foo: 'bar'},
+  ];
+  const expected = ['a', 123, 123n, true, {foo: 'bar'}];
+  expect(filterFalsy(input)).toEqual(expected);
 });
