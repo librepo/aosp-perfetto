@@ -22,6 +22,30 @@
       },
       "revId": "7ef4191ea008307a5d5315fc59837755f9c12fbb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cea99130_131d2110",
+        "filename": "src/trace_processor/db/column/range_overlay.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-30T14:21:40Z",
+      "side": 1,
+      "message": "It allows us to be consistent with the other functions which all take Token.",
+      "parentUuid": "c0904e61_39b40701",
+      "range": {
+        "startLine": 46,
+        "startChar": 27,
+        "endLine": 46,
+        "endChar": 53
+      },
+      "revId": "7ef4191ea008307a5d5315fc59837755f9c12fbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
