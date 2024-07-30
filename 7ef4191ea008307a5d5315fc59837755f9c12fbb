@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0904e61_39b40701",
+        "filename": "src/trace_processor/db/column/range_overlay.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-30T14:18:31Z",
+      "side": 1,
+      "message": "Why tokens and not std::vector\u003cuint32_t\u003e\u0026?",
+      "range": {
+        "startLine": 46,
+        "startChar": 27,
+        "endLine": 46,
+        "endChar": 53
+      },
+      "revId": "7ef4191ea008307a5d5315fc59837755f9c12fbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
