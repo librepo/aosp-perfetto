@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd5dbe17_f525b1db",
+        "filename": "ui/src/base/array_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-30T12:57:59Z",
+      "side": 1,
+      "message": "I personally think it makes things easier to read. It\u0027s a very common pattern in mithril, so I don\u0027t think it\u0027s out of place in this codebase.",
+      "parentUuid": "ae20b0d9_4fb49319",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 1
+      },
+      "revId": "b51d7b27186dc0b17ccfb68475bf43996573ad1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43721d54_926b4f3d",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c2c8a91_1f0b5c48",
+        "filename": "ui/src/core_plugins/thread_slice/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-30T12:57:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43721d54_926b4f3d",
+      "range": {
+        "startLine": 54,
+        "startChar": 28,
+        "endLine": 54,
+        "endChar": 30
+      },
+      "revId": "b51d7b27186dc0b17ccfb68475bf43996573ad1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54049f1b_c24b5c10",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-07-30T11:32:02Z",
       "side": 1,
       "message": "Either here or you can also add this table to viz stdlib. It might be cleaner, but it\u0027s very much a matter of aesthetics.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 55
+      },
+      "revId": "b51d7b27186dc0b17ccfb68475bf43996573ad1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d804ae1_c5526757",
+        "filename": "ui/src/trace_processor/sql_utils/kernel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-30T12:57:59Z",
+      "side": 1,
+      "message": "Moved to stdlib",
+      "parentUuid": "54049f1b_c24b5c10",
       "range": {
         "startLine": 41,
         "startChar": 0,
