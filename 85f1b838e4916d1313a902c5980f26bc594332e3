@@ -34,6 +34,24 @@
       ],
       "revId": "85f1b838e4916d1313a902c5980f26bc594332e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a191bd7_ef6c15f5",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_split.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-30T01:47:48Z",
+      "side": 1,
+      "message": "It\u0027s not necessary, leftover from some other experiment I was doing. It should be removed.",
+      "parentUuid": "6a68964d_9112e757",
+      "revId": "85f1b838e4916d1313a902c5980f26bc594332e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
