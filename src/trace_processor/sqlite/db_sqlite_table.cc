@@ -237,7 +237,7 @@ PERFETTO_ALWAYS_INLINE void TryCacheCreateSortedTable(
   // Only try and create the cached table on exactly the third time we see
   // this constraint set.
   constexpr uint32_t kRepeatedThreshold = 3;
-  if (cursor->sorted_cache_table ||
+  if (cursor->query.external_index ||
       cursor->repeated_cache_count++ != kRepeatedThreshold) {
     return;
   }
@@ -261,8 +261,8 @@ PERFETTO_ALWAYS_INLINE void TryCacheCreateSortedTable(
   }
 
   // Try again to get the result or start caching it.
-  cursor->sorted_cache_table =
-      cursor->upstream_table->Sort({Order{c.col_idx, false}});
+  cursor->query.external_index =
+      cursor->upstream_table->CreateExternalIndex(c.col_idx);
 }
 
 void FilterAndSortMetatrace(const std::string& table_name,
@@ -508,8 +508,8 @@ int DbSqliteModule::BestIndex(sqlite3_vtab* vtab, sqlite3_index_info* info) {
           // Extrinsically sorted column is more efficient to sort than unsorted
           // column.
           if (table) {
-            auto a_has_idx = table->GetIndex({a_idx});
-            auto b_has_idx = table->GetIndex({b_idx});
+            auto a_has_idx = table->HasIndex({a_idx});
+            auto b_has_idx = table->HasIndex({b_idx});
             if (a_has_idx || b_has_idx)
               return a_has_idx && !b_has_idx;
           }
@@ -754,10 +754,8 @@ int DbSqliteModule::Filter(sqlite3_vtab_cursor* cursor,
                       FilterAndSortMetatrace(t->table_name, s->schema, c, r);
                     });
 
-  const auto* source_table =
-      c->sorted_cache_table ? &*c->sorted_cache_table : c->upstream_table;
-  RowMap filter_map = source_table->QueryToRowMap(c->query);
-  c->iterator = source_table->ApplyAndIterateRows(std::move(filter_map));
+  RowMap filter_map = c->upstream_table->QueryToRowMap(c->query);
+  c->iterator = c->upstream_table->ApplyAndIterateRows(std::move(filter_map));
   c->eof = !*c->iterator;
   return SQLITE_OK;
 }
@@ -775,7 +773,7 @@ int DbSqliteModule::Eof(sqlite3_vtab_cursor* cursor) {
 int DbSqliteModule::Column(sqlite3_vtab_cursor* cursor,
                            sqlite3_context* ctx,
                            int N) {
-  SqlValue value = GetCursor(cursor)->iterator->Get( static_cast<uint32_t>(N));
+  SqlValue value = GetCursor(cursor)->iterator->Get(static_cast<uint32_t>(N));
   // We can say kSqliteStatic for strings because all strings are expected
   // to come from the string pool. Thus they will be valid for the lifetime
   // of trace processor. Similarily, for bytes, we can also use
