@@ -40,6 +40,30 @@
       ],
       "revId": "397cb26a232285f80b04f7dde63ac95cd29e8134",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b8a1e25_1048e05a",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-07-30T03:55:11Z",
+      "side": 1,
+      "message": "Hi, I have modified it to report simple differences instead, and work on adding the previous calculations in SQL instead (in a follow up CL).\n\nLet me know if this is okay.",
+      "parentUuid": "b1dc2678_0624e3a1",
+      "range": {
+        "startLine": 494,
+        "startChar": 0,
+        "endLine": 495,
+        "endChar": 73
+      },
+      "revId": "397cb26a232285f80b04f7dde63ac95cd29e8134",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
