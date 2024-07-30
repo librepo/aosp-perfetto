@@ -46,6 +46,7 @@
 // these keys.
 
 import {elementIsEditable} from './dom_utils';
+import {Optional} from './utils';
 
 type Alphabet =
   | 'A'
@@ -141,12 +142,12 @@ export interface HotkeyParts {
 
 // Deconstruct a hotkey from its string representation into its constituent
 // parts.
-export function parseHotkey(hotkey: Hotkey): HotkeyParts | null {
+export function parseHotkey(hotkey: Hotkey): Optional<HotkeyParts> {
   const regex = /^(!?)((?:Mod\+|Shift\+|Alt\+|Ctrl\+)*)(.*)$/;
   const result = hotkey.match(regex);
 
   if (!result) {
-    return null;
+    return undefined;
   }
 
   return {
@@ -154,6 +155,16 @@ export function parseHotkey(hotkey: Hotkey): HotkeyParts | null {
     modifier: result[2] as Modifier,
     key: result[3] as Key,
   };
+}
+
+// Print the hotkey in a human readable format.
+export function formatHotkey(hotkey: Hotkey): Optional<string> {
+  const parsed = parseHotkey(hotkey);
+  return parsed && formatHotkeyParts(parsed);
+}
+
+export function formatHotkeyParts({modifier, key}: HotkeyParts): string {
+  return `${modifier}${key}`;
 }
 
 // Like |KeyboardEvent| but all fields apart from |key| are optional.
