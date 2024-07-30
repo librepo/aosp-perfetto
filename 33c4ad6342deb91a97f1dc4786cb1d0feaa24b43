@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07476304_acc44cd0",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-07-30T18:41:35Z",
+      "side": 1,
+      "message": "This assumes that frequencies is non empty?\nThis causes a crash for a locally generated etw trace.",
+      "range": {
+        "startLine": 821,
+        "startChar": 21,
+        "endLine": 821,
+        "endChar": 38
+      },
+      "revId": "33c4ad6342deb91a97f1dc4786cb1d0feaa24b43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
