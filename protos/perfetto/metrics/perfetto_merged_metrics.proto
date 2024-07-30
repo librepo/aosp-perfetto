@@ -53,6 +53,23 @@ message AdServicesMetric {
 }
 // End of protos/perfetto/metrics/android/ad_services_metric.proto
 
+// Begin of protos/perfetto/metrics/android/android_anomaly_metric.proto
+
+// This metric provides the following:
+// 1. Max incoming and outgoing binder transaction from each process over a sliding window
+message AndroidAnomalyMetric {
+  message BinderSerial {
+    optional string type = 1; // Whether incoming or outgoing
+    optional string process_name = 2;
+    optional uint32 pid = 3;
+    optional uint32 max_count_per_second = 4;
+  }
+
+  repeated BinderSerial binder_serial_process_breakdown = 1;
+}
+
+// End of protos/perfetto/metrics/android/android_anomaly_metric.proto
+
 // Begin of protos/perfetto/metrics/android/android_blocking_call.proto
 
 // Blocking call on the main thread.
@@ -3109,6 +3126,9 @@ message TraceMetrics {
 
   // Android Wattson estimate for markers metrics.
   optional AndroidWattsonTimePeriodMetric wattson_estimate = 70;
+
+  // Android Anomaly metric
+  optional AndroidAnomalyMetric android_anomaly_metric = 71;
 
   // Android
   // Demo extensions.
