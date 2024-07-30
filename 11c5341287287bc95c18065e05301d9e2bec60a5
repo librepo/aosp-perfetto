@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5134eed8_59518eec",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 32
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-07-30T10:21:21Z",
+      "side": 1,
+      "message": "Regarding performance: I got improvement from 53 ms to 2.6 ms from trace_processor_shell\u0027s query execution timing, but output of the query result is slower. Is that because of `distinct`?\n\nWe actually populate the cpu table for single machine cases. It\u0027s populated whenever we are requesting a ucpu for the given cpu number.\n\nHere I need to join the `sched` table because this function needs to list CPUs with sched slices. Otherwise we can avoid joining the `sched` table.\n\nOr maybe can track which event type the cpu table is populated so that we can join the `args` table to avoid joining the sched table. WDYT?",
+      "parentUuid": "c43eda4c_57d96b1c",
+      "range": {
+        "startLine": 1295,
+        "startChar": 2,
+        "endLine": 1299,
+        "endChar": 4
+      },
+      "revId": "11c5341287287bc95c18065e05301d9e2bec60a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "643e644f_6f4fa58d",
         "filename": "ui/src/core_plugins/ftrace/index.ts",
         "patchSetId": 32
