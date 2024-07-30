@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef50b9e3_44a1785e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/views.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-30T06:31:38Z",
+      "side": 1,
+      "message": "cast_text!",
+      "range": {
+        "startLine": 258,
+        "startChar": 20,
+        "endLine": 258,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "682fe831_f21d0953",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/views.sql",
+              "range": {
+                "startLine": 258,
+                "startChar": 0,
+                "endLine": 260,
+                "endChar": 0
+              },
+              "replacement": "    WHEN \u0027int\u0027 THEN cast_text(int_value)\n    WHEN \u0027uint\u0027 THEN cast_text(int_value)\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/views.sql",
+              "range": {
+                "startLine": 261,
+                "startChar": 0,
+                "endLine": 262,
+                "endChar": 0
+              },
+              "replacement": "    WHEN \u0027real\u0027 THEN cast_text(real_value)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6e339bed80d059377029df8e5de700c9b02519d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
