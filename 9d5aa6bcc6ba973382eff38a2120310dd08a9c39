@@ -16,6 +16,75 @@
       "message": "PTAnL, thanks!",
       "revId": "9d5aa6bcc6ba973382eff38a2120310dd08a9c39",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77b1e296_02a25ac1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/viz/summary/threads.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-30T14:29:39Z",
+      "side": 1,
+      "message": "Please list the columns you need to make this less brittle.",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 3
+      },
+      "revId": "9d5aa6bcc6ba973382eff38a2120310dd08a9c39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc9f7e5_84a7964c",
+        "filename": "ui/src/core_plugins/thread_slice/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-30T14:29:39Z",
+      "side": 1,
+      "message": "I believe this would be cleaner:\n```\nSELECT \n  {...}, \n  thread.utid IN (SELECT utid FROM _kernel_threads) AS isKernelThread\nFROM {...}\n```",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 27
+      },
+      "revId": "9d5aa6bcc6ba973382eff38a2120310dd08a9c39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fa495de_0600d1f3",
+        "filename": "ui/src/core_plugins/thread_state/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-30T14:29:39Z",
+      "side": 1,
+      "message": "As above. It might be even easier to materialize this table in stdlib for all thread tracks and in here only filter (join) on the ones you are interested?",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 10
+      },
+      "revId": "9d5aa6bcc6ba973382eff38a2120310dd08a9c39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
