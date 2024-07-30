@@ -71,26 +71,22 @@ SELECT
   IIF(idle_6 = -1, lut6.curve_value, -1) as static_6,
   IIF(idle_7 = -1, lut7.curve_value, -1) as static_7
 FROM _idle_freq_l3_hit_l3_miss_slice as base
-LEFT JOIN _filtered_curves_2d lut4 ON
+LEFT JOIN _filtered_curves_2d_255_idle lut4 ON
   base.freq_0 = lut4.freq_khz AND
   base.policy_4 = lut4.other_policy AND
-  base.freq_4 = lut4.other_freq_khz AND
-  lut4.idle = 255
-LEFT JOIN _filtered_curves_2d lut5 ON
+  base.freq_4 = lut4.other_freq_khz
+LEFT JOIN _filtered_curves_2d_255_idle lut5 ON
   base.freq_0 = lut5.freq_khz AND
   base.policy_5 = lut5.other_policy AND
-  base.freq_5 = lut5.other_freq_khz AND
-  lut5.idle = 255
-LEFT JOIN _filtered_curves_2d lut6 ON
+  base.freq_5 = lut5.other_freq_khz
+LEFT JOIN _filtered_curves_2d_255_idle lut6 ON
   base.freq_0 = lut6.freq_khz AND
   base.policy_6 = lut6.other_policy AND
-  base.freq_6 = lut6.other_freq_khz AND
-  lut6.idle = 255
-LEFT JOIN _filtered_curves_2d lut7 ON
+  base.freq_6 = lut6.other_freq_khz
+LEFT JOIN _filtered_curves_2d_255_idle lut7 ON
   base.freq_0 = lut7.freq_khz AND
   base.policy_7 = lut7.other_policy AND
-  base.freq_7 = lut7.other_freq_khz AND
-  lut7.idle = 255
+  base.freq_7 = lut7.other_freq_khz
 -- Needs to be at least 1us to reduce inconsequential rows.
 WHERE dur > time_from_us(1);
 
@@ -189,15 +185,12 @@ LEFT JOIN _filtered_curves_2d lut3 ON
   lut3.other_freq_khz = base.max_freq_vote AND
   lut3.idle = base.idle_3
 -- LUT for static curve lookup
-LEFT JOIN _filtered_curves_2d static_2d ON
+LEFT JOIN _filtered_curves_2d_255_idle static_2d ON
   static_2d.freq_khz = base.freq_0 AND
   static_2d.other_policy = base.max_policy_vote AND
-  static_2d.other_freq_khz = base.max_freq_vote AND
-  static_2d.idle = 255
-LEFT JOIN _filtered_curves_1d static_1d ON
-  static_1d.policy = 0 AND
-  static_1d.freq_khz = base.freq_0 AND
-  static_1d.idle = 255
+  static_2d.other_freq_khz = base.max_freq_vote
+LEFT JOIN _filtered_curves_1d_zero_policy_255_idle static_1d ON
+  static_1d.freq_khz = base.freq_0
 -- LUT joins for L3 cache
 LEFT JOIN _filtered_curves_l3 l3_hit_lut ON
   l3_hit_lut.freq_khz = base.freq_0 AND

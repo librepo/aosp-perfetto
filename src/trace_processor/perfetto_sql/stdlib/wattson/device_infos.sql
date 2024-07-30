@@ -91,6 +91,12 @@ JOIN _wattson_device as device
 ON cp_map.device = device.name
 ORDER by cpu;
 
+-- Prefilter table based on device
+CREATE PERFETTO TABLE _dev_unique_policies AS
+SELECT DISTINCT policy
+FROM _dev_cpu_policy_map
+ORDER BY policy;
+
 -- Policy and freq that will give minimum volt vote
 CREATE PERFETTO TABLE _device_min_volt_vote
 AS

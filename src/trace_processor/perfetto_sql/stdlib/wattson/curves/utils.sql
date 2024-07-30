@@ -38,6 +38,12 @@ FROM _filtered_curves_1d_raw;
 
 CREATE PERFETTO INDEX freq_1d ON _filtered_curves_1d(policy, freq_khz, idle);
 
+CREATE PERFETTO TABLE _filtered_curves_1d_zero_policy_255_idle AS
+SELECT freq_khz, curve_value
+FROM _filtered_curves_1d
+WHERE idle = 255 AND policy = 0
+ORDER BY freq_khz;
+
 -- 2D LUT; with dependency on another CPU
 CREATE PERFETTO TABLE _filtered_curves_2d_raw AS
 SELECT
@@ -67,6 +73,14 @@ FROM _filtered_curves_2d_raw;
 
 CREATE PERFETTO INDEX freq_2d
 ON _filtered_curves_2d(freq_khz, other_policy, other_freq_khz, idle);
+
+CREATE PERFETTO TABLE _filtered_curves_2d_255_idle AS
+SELECT freq_khz, other_policy, other_freq_khz, curve_value
+FROM _filtered_curves_2d
+WHERE idle = 255;
+
+CREATE PERFETTO INDEX _filtered_2d_255_idle
+ON _filtered_curves_2d_255_idle(freq_khz, other_policy, other_freq_khz);
 
 -- L3 cache LUT
 CREATE PERFETTO TABLE _filtered_curves_l3_raw AS
