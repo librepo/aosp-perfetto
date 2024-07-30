@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62c28f3e_14637cd2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/viz/summary/trace.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-30T08:47:23Z",
+      "side": 1,
+      "message": "This is just a coalesce",
+      "range": {
+        "startLine": 18,
+        "startChar": 7,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "21abc5d9_7cbf2441",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/trace.sql",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "SELECT COALESCE(val, 0) FROM \n"
+            }
+          ]
+        }
+      ],
+      "revId": "6d98283eac30c4be2e10f7ed7e718c07aaf56b0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03fe0d4e_ae11dfa5",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/viz/summary/trace.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-30T08:47:23Z",
+      "side": 1,
+      "message": "Any modern trace will have the above, we shouldn\u0027t use this as a marker of a Linux trace anymore.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2cb367a4_13c12978",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/trace.sql",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "WHERE (m.name \u003d \u0027system_name\u0027 AND m.str_value \u003d \u0027Linux\u0027));"
+            }
+          ]
+        }
+      ],
+      "revId": "6d98283eac30c4be2e10f7ed7e718c07aaf56b0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
