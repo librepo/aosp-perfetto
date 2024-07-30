@@ -16,6 +16,104 @@
       "message": "PTAL, thanks!",
       "revId": "a69b4c918dc5c053a73b133895bb194e6cc198af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1781bf32_b0515ba6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-30T15:07:15Z",
+      "side": 1,
+      "message": "maybe onTraceReady or onPostTraceLoad, onTraceLoadComplete (kudos AI).\nOnTraceLoaded sounds too similar to OnTraceLoad and I can see people accidentally getting this wrong.",
+      "revId": "a69b4c918dc5c053a73b133895bb194e6cc198af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efb51d79_05347262",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-30T15:07:15Z",
+      "side": 1,
+      "message": "maybe onTraceReady or onPostTraceLoad, onTraceLoadComplete (kudos AI).\nOnTraceLoaded sounds too similar to OnTraceLoad and I can see people accidentally getting this wrong.",
+      "range": {
+        "startLine": 567,
+        "startChar": 8,
+        "endLine": 567,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "425c0ee7_6410d5ab",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/common/plugins.ts",
+              "range": {
+                "startLine": 483,
+                "startChar": 0,
+                "endLine": 484,
+                "endChar": 0
+              },
+              "replacement": "      await doPluginTraceReady(pluginDetails);\n"
+            },
+            {
+              "path": "ui/src/common/plugins.ts",
+              "range": {
+                "startLine": 567,
+                "startChar": 0,
+                "endLine": 568,
+                "endChar": 0
+              },
+              "replacement": "  async onTraceReady(): Promise\u003cvoid\u003e {\n"
+            },
+            {
+              "path": "ui/src/common/plugins.ts",
+              "range": {
+                "startLine": 573,
+                "startChar": 0,
+                "endLine": 574,
+                "endChar": 0
+              },
+              "replacement": "      await doPluginTraceReady(plugin);\n"
+            },
+            {
+              "path": "ui/src/common/plugins.ts",
+              "range": {
+                "startLine": 596,
+                "startChar": 0,
+                "endLine": 597,
+                "endChar": 0
+              },
+              "replacement": "async function doPluginTraceReady(\n"
+            },
+            {
+              "path": "ui/src/common/plugins.ts",
+              "range": {
+                "startLine": 600,
+                "startChar": 0,
+                "endLine": 601,
+                "endChar": 0
+              },
+              "replacement": "  await Promise.resolve(plugin.onTraceReady?.(assertExists(traceContext)));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a69b4c918dc5c053a73b133895bb194e6cc198af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
