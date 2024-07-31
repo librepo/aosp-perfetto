@@ -18,7 +18,6 @@ import {Icons} from '../base/semantic_icons';
 import {Actions} from '../common/actions';
 import {getContainingGroupKey} from '../common/state';
 import {TrackCacheEntry} from '../common/track_cache';
-import {TrackTags} from '../public';
 
 import {TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
@@ -40,13 +39,14 @@ import {TrackRenderContext} from '../public/tracks';
 import {calculateResolution} from '../common/resolution';
 import {PxSpan, TimeScale} from './time_scale';
 import {exists} from '../base/utils';
+import {classNames} from '../base/classnames';
 
 interface Attrs {
   readonly groupKey: string;
   readonly title: string;
   readonly collapsed: boolean;
+  readonly collapsable: boolean;
   readonly trackFSM?: TrackCacheEntry;
-  readonly tags?: TrackTags;
   readonly subtitle?: string;
   readonly chips?: ReadonlyArray<string>;
 }
@@ -105,21 +105,30 @@ export class TrackGroupPanel implements Panel {
       m(
         `.shell`,
         {
+          className: classNames(
+            this.attrs.collapsable && 'pf-clickable',
+            highlightClass,
+          ),
           onclick: (e: MouseEvent) => {
             if (e.defaultPrevented) return;
-            globals.dispatch(
-              Actions.toggleTrackGroupCollapsed({
-                groupKey,
-              }),
-            ),
-              e.stopPropagation();
+            if (this.attrs.collapsable) {
+              globals.dispatch(
+                Actions.toggleTrackGroupCollapsed({
+                  groupKey,
+                }),
+              );
+            }
+            e.stopPropagation();
           },
-          class: `${highlightClass}`,
         },
-        m(
-          '.fold-button',
-          m('i.material-icons', collapsed ? Icons.ExpandDown : Icons.ExpandUp),
-        ),
+        this.attrs.collapsable &&
+          m(
+            '.fold-button',
+            m(
+              'i.material-icons',
+              collapsed ? Icons.ExpandDown : Icons.ExpandUp,
+            ),
+          ),
         m(
           '.title-wrapper',
           m('h1.track-title', {title}, title, chips && renderChips(chips)),
