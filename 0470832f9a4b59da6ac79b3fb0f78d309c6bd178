@@ -1,0 +1,114 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dde68f5_e7867b23",
+        "filename": "protos/perfetto/metrics/android/android_anomaly_metric.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-31T10:31:29Z",
+      "side": 1,
+      "message": "You only list one object.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 6
+      },
+      "revId": "0470832f9a4b59da6ac79b3fb0f78d309c6bd178",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd924aa3_ff282a7c",
+        "filename": "protos/perfetto/metrics/android/android_anomaly_metric.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-31T10:31:29Z",
+      "side": 1,
+      "message": "Please use enum",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bec72b51_ef9d672c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/metrics/android/android_anomaly_metric.proto",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "    enum Type {\n      INCOMING \u003d 0;\n      OUTGOING \u003d 1;\n    }\n    optional Type type \u003d 1;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0470832f9a4b59da6ac79b3fb0f78d309c6bd178",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96075879_e09bb898",
+        "filename": "src/trace_processor/metrics/sql/android/android_anomaly.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-31T10:31:29Z",
+      "side": 1,
+      "message": "In metrics we customarily use DROP, not create or replace. Here and below",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 26
+      },
+      "revId": "0470832f9a4b59da6ac79b3fb0f78d309c6bd178",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfba6343_238b57af",
+        "filename": "src/trace_processor/metrics/sql/android/android_anomaly.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-31T10:31:29Z",
+      "side": 1,
+      "message": "cast_int!. Here and below",
+      "range": {
+        "startLine": 31,
+        "startChar": 22,
+        "endLine": 31,
+        "endChar": 40
+      },
+      "revId": "0470832f9a4b59da6ac79b3fb0f78d309c6bd178",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
