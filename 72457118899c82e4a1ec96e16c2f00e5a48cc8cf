@@ -339,6 +339,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a730652_46de9478",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-31T10:45:57Z",
+      "side": 1,
+      "message": "We need to fix documentation, as the current state is very lacking. Double is preferred in stdlib.",
+      "parentUuid": "94eface2_1e1a0472",
+      "range": {
+        "startLine": 20,
+        "startChar": 80,
+        "endLine": 20,
+        "endChar": 85
+      },
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "114f6a00_a4ae5219",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
         "patchSetId": 7
