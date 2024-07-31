@@ -80,6 +80,29 @@
       ],
       "revId": "6b493d94bdeeffee2e54076a41fb8fc59d0056fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faeb8c7f_36c3a0b0",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-31T10:19:54Z",
+      "side": 1,
+      "message": "I believe the notion of external index should be defined somewhere. What is the difference between this index and any other? Is this dynamic one? Or temporary one? Not user defined one?",
+      "range": {
+        "startLine": 224,
+        "startChar": 29,
+        "endLine": 224,
+        "endChar": 48
+      },
+      "revId": "6b493d94bdeeffee2e54076a41fb8fc59d0056fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
