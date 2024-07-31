@@ -1,0 +1,116 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a74f74f_2c8a48f0",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-31T09:23:53Z",
+      "side": 1,
+      "message": "nit: MakePerfCounter for consistency.",
+      "range": {
+        "startLine": 248,
+        "startChar": 27,
+        "endLine": 248,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8977384e_f8e3f7e8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/event_config.cc",
+              "range": {
+                "startLine": 248,
+                "startChar": 0,
+                "endLine": 249,
+                "endChar": 0
+              },
+              "replacement": "std::optional\u003cPerfCounter\u003e MakePerfCounter(\n"
+            },
+            {
+              "path": "src/profiling/perf/event_config.cc",
+              "range": {
+                "startLine": 354,
+                "startChar": 0,
+                "endLine": 355,
+                "endChar": 0
+              },
+              "replacement": "  auto maybe_perf_counter \u003d MakePerfCounter(\n"
+            },
+            {
+              "path": "src/profiling/perf/event_config.cc",
+              "range": {
+                "startLine": 366,
+                "startChar": 0,
+                "endLine": 367,
+                "endChar": 0
+              },
+              "replacement": "        MakePerfCounter(tracepoint_id_lookup, name, event);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "019916cf49d30b629279bfcd990b29f1cb2ed154",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2820b86b_96a77ad6",
+        "filename": "src/profiling/perf/event_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-31T09:23:53Z",
+      "side": 1,
+      "message": "nit: follower_fds",
+      "range": {
+        "startLine": 111,
+        "startChar": 32,
+        "endLine": 111,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cb40c6a3_2bf90a38",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/event_reader.h",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "              std::vector\u003cbase::ScopedFile\u003e follower_fds,\n"
+            },
+            {
+              "path": "src/profiling/perf/event_reader.h",
+              "range": {
+                "startLine": 111,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cbase::ScopedFile\u003e follower_fds_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "019916cf49d30b629279bfcd990b29f1cb2ed154",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

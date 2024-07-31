@@ -248,6 +248,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "987e5492_b2b29891",
+        "filename": "src/profiling/perf/common_types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-31T09:23:53Z",
+      "side": 1,
+      "message": "Could we maybe use base::SmallVector which stack allocates a small amount of space and, if necessary, expands to heap allocation? Happy to have that in a follow-up or even in this CL, it\u0027s relatively source-compatible to vector.",
+      "parentUuid": "c29f06b8_6ffc7b5a",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "62cd5e987c027ebe2c897541c02b08566817c96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f311c4b4_7712f45a",
         "filename": "src/profiling/perf/event_config.cc",
         "patchSetId": 1
@@ -259,6 +283,30 @@
       "writtenOn": "2024-07-29T03:36:10Z",
       "side": 1,
       "message": "Nit: at this point I\u0027d lift this into a separate static function above this one for readability.",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 4
+      },
+      "revId": "62cd5e987c027ebe2c897541c02b08566817c96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b95d1596_3929ec29",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-31T09:23:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f311c4b4_7712f45a",
       "range": {
         "startLine": 317,
         "startChar": 0,
