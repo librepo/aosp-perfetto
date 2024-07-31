@@ -41,7 +41,7 @@ import {TrackPanel, getTitleFontSize} from './track_panel';
 import {assertExists} from '../base/logging';
 import {PxSpan, TimeScale} from './time_scale';
 import {TrackGroupState} from '../common/state';
-import {FuzzyFinder, FuzzySegment} from '../base/fuzzy';
+import {FuzzyFinder, fuzzyMatch, FuzzySegment} from '../base/fuzzy';
 import {exists} from '../base/utils';
 import {EmptyState} from '../widgets/empty_state';
 import {removeFalsyValues} from '../base/array_utils';
@@ -320,6 +320,13 @@ function filterTermIsValid(
   return filterTerm !== undefined && filterTerm !== '';
 }
 
+function filterTermToTerms(filterTerm: string): ReadonlyArray<string> {
+  return filterTerm
+    .split(',')
+    .map((term) => term.trim())
+    .filter((term) => term.length > 0);
+}
+
 // Render the toplevel "scrolling" tracks and track groups
 function renderToplevelPanels(filterTerm: string | undefined): PanelOrGroup[] {
   const scrollingPanels: PanelOrGroup[] = renderTrackPanels(
@@ -329,16 +336,29 @@ function renderToplevelPanels(filterTerm: string | undefined): PanelOrGroup[] {
 
   for (const group of Object.values(globals.state.trackGroups)) {
     if (filterTermIsValid(filterTerm)) {
-      // If we are filtering, render the group header only if it contains
-      // matching tracks
-      const childPanels = renderTrackPanels(group.tracks, filterTerm);
-      if (childPanels.length === 0) continue;
-      scrollingPanels.push({
-        kind: 'group',
-        collapsed: false,
-        childPanels,
-        header: renderTrackGroupPanel(group, false, false),
-      });
+      const terms = filterTermToTerms(filterTerm);
+      const result = fuzzyMatch(group.name, ...terms);
+      if (result.matches) {
+        // If the group name matches, render the entire group as normal
+        const title = renderFuzzyMatchedTrackTitle(result.segments);
+        scrollingPanels.push({
+          kind: 'group',
+          collapsed: group.collapsed,
+          childPanels: group.collapsed ? [] : renderTrackPanels(group.tracks),
+          header: renderTrackGroupPanel(group, true, group.collapsed, title),
+        });
+      } else {
+        // If we are filtering, render the group header only if it contains
+        // matching tracks
+        const childPanels = renderTrackPanels(group.tracks, filterTerm);
+        if (childPanels.length === 0) continue;
+        scrollingPanels.push({
+          kind: 'group',
+          collapsed: false,
+          childPanels,
+          header: renderTrackGroupPanel(group, false, false),
+        });
+      }
     } else {
       // Always render the group header, but only render child tracks if not
       // collapsed
@@ -403,6 +423,7 @@ function renderTrackGroupPanel(
   group: TrackGroupState,
   collapsable: boolean,
   collapsed: boolean,
+  title?: m.Children,
 ): TrackGroupPanel {
   const summaryTrackKey = group.summaryTrack;
 
@@ -415,14 +436,16 @@ function renderTrackGroupPanel(
       tags: trackBundle.tags,
       chips: trackBundle.chips,
       collapsed,
-      title: group.name,
+      title: exists(title) ? title : group.name,
+      tooltip: group.name,
       collapsable,
     });
   } else {
     return new TrackGroupPanel({
       groupKey: group.key,
       collapsed,
-      title: group.name,
+      title: exists(title) ? title : group.name,
+      tooltip: group.name,
       collapsable,
     });
   }
