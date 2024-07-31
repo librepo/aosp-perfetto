@@ -68,6 +68,24 @@
       "parentUuid": "279d744b_45a67983",
       "revId": "3d50dca2eacde40316372eee011814db8c447f56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c6b3a12_7d805f5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-07-31T10:23:12Z",
+      "side": 1,
+      "message": "Agreed, I\u0027ll address this in the another CL.",
+      "parentUuid": "81b05f8c_f5dd613f",
+      "revId": "3d50dca2eacde40316372eee011814db8c447f56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
