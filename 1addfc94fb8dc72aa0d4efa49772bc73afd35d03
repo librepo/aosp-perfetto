@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32c557a3_c68267bc",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/device_infos.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-31T10:37:57Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this be cleaner?\n```\nSELECT COALESCE(\n  (SELECT str_value FROM metadata WHERE name \u003d \u0027android_soc_model\u0027),\n  (SELECT wattson_device\n    FROM _wattson_device_map map\n    JOIN android_device_name ad ON ad.name \u003d map.device)\n))\n```",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 30
+      },
+      "revId": "1addfc94fb8dc72aa0d4efa49772bc73afd35d03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
