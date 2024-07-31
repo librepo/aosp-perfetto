@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f4c499a_1948ab57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-31T10:15:20Z",
+      "side": 1,
+      "message": "Please write the list of things you do in CL description. It\u0027s not a trivial CL.",
+      "revId": "6b493d94bdeeffee2e54076a41fb8fc59d0056fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d655e09_9494d196",
+        "filename": "src/trace_processor/db/column/types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-31T10:15:20Z",
+      "side": 1,
+      "message": "All constraints. Is your assumption that it\u0027s not going to be a common situation to use external index on some constraints?",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 54
+      },
+      "revId": "6b493d94bdeeffee2e54076a41fb8fc59d0056fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "942fc97c_e0c036cf",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-31T10:15:20Z",
+      "side": 1,
+      "message": "Add a comment for why is there a split into all and not all. Also, is this split necessary?",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "39c998b5_d09ff2d0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/db/table.cc",
+              "range": {
+                "startLine": 165,
+                "startChar": 0,
+                "endLine": 165,
+                "endChar": 0
+              },
+              "replacement": "  // If the query has an external index, we can use it to filter out rows\n  // before applying the constraints.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6b493d94bdeeffee2e54076a41fb8fc59d0056fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
