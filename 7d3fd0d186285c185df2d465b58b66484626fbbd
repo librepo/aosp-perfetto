@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8238017_9c5c6a40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-07-31T19:03:03Z",
+      "side": 1,
+      "message": "Thanks for the info.\nI can use `android_frames_overrun` as the base table.\nBut some of the details are different.\n\ngo/pixel-perf-metrics-missed-vsync Here are the metrics I\u0027m interested in. \n\nThe doc go/android-performance-metrics-glossary seems to be the same with mine. \nBut I found (my) start_latency is different with (their) app_vsync_delay. \napp_vsync_delay \u003d\n```\n    act.ts - do_frame.ts AS app_vsync_delay\n```\nBut\nstart_latency \u003d\n```\n    act.ts - exp.ts AS start_latency\n```",
+      "parentUuid": "0856aa27_06ae0b99",
+      "revId": "7d3fd0d186285c185df2d465b58b66484626fbbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aad53db8_dc73e6b6",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-07-31T10:45:57Z",
       "side": 1,
       "message": "p50 is the common way of naming 50th percentile",
+      "range": {
+        "startLine": 17,
+        "startChar": 25,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "7d3fd0d186285c185df2d465b58b66484626fbbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e28802d_3aabca40",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-07-31T19:03:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aad53db8_dc73e6b6",
       "range": {
         "startLine": 17,
         "startChar": 25,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20fb94ef_862eefcf",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-07-31T19:03:03Z",
+      "side": 1,
+      "message": "I thought start_latency is equivalent to app_vsync_delay. \nBut it seems they are different.\napp_vsync_delay \u003d\n```\n    act.ts - do_frame.ts AS app_vsync_delay\n```\nBut\nstart_latency \u003d\n```\n    act.ts - exp.ts AS start_latency\n```",
+      "parentUuid": "074e0646_feb4fe6a",
+      "range": {
+        "startLine": 67,
+        "startChar": 22,
+        "endLine": 67,
+        "endChar": 55
+      },
+      "revId": "7d3fd0d186285c185df2d465b58b66484626fbbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc3347a9_80fa8c95",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-07-31T10:48:37Z",
       "side": 1,
       "message": "Those for sure can use the `per_frame_metrics` module.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 23
+      },
+      "revId": "7d3fd0d186285c185df2d465b58b66484626fbbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "119dc007_84a0980f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-07-31T19:03:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc3347a9_80fa8c95",
       "range": {
         "startLine": 84,
         "startChar": 0,
@@ -124,6 +214,30 @@
           ]
         }
       ],
+      "revId": "7d3fd0d186285c185df2d465b58b66484626fbbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b83c27_cd160378",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-07-31T19:03:03Z",
+      "side": 1,
+      "message": "Thanks. I can try to use it.",
+      "parentUuid": "9cc47853_28962d57",
+      "range": {
+        "startLine": 204,
+        "startChar": 1,
+        "endLine": 204,
+        "endChar": 3
+      },
       "revId": "7d3fd0d186285c185df2d465b58b66484626fbbd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

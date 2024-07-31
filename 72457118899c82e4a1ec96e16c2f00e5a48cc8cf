@@ -361,6 +361,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08ee958c_4e5f21ee",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-07-31T19:03:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7dc98c2c_08600fb9",
+      "range": {
+        "startLine": 20,
+        "startChar": 7,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0397640_cbc6cc93",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-07-31T19:03:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7a730652_46de9478",
+      "range": {
+        "startLine": 20,
+        "startChar": 80,
+        "endLine": 20,
+        "endChar": 85
+      },
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "114f6a00_a4ae5219",
@@ -866,6 +914,30 @@
       "side": 1,
       "message": "`ts` and `dur` are `ns`",
       "parentUuid": "78141542_1bcd6678",
+      "range": {
+        "startLine": 78,
+        "startChar": 26,
+        "endLine": 78,
+        "endChar": 30
+      },
+      "revId": "72457118899c82e4a1ec96e16c2f00e5a48cc8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23acaa4e_76e72c9b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-07-31T19:03:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf21493c_e130db71",
       "range": {
         "startLine": 78,
         "startChar": 26,
