@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e388e877_8c48c92f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-07-31T11:43:50Z",
+      "side": 1,
+      "message": "PTAL - Fixed unittests and added an additional one for linux.system_info",
+      "revId": "c74c59c8b555dd95db6be4d132375199f4fee4e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
