@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65b2efd1_cd1c0b00",
+        "filename": "protos/perfetto/metrics/android/android_anomaly_metric.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-07-31T14:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dde68f5_e7867b23",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 6
+      },
+      "revId": "0470832f9a4b59da6ac79b3fb0f78d309c6bd178",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd924aa3_ff282a7c",
@@ -65,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10d4a1ac_3dcc9d58",
+        "filename": "protos/perfetto/metrics/android/android_anomaly_metric.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-07-31T14:25:02Z",
+      "side": 1,
+      "message": "Rewrote the metric and used an enum for unit instead",
+      "parentUuid": "fd924aa3_ff282a7c",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 29
+      },
+      "revId": "0470832f9a4b59da6ac79b3fb0f78d309c6bd178",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96075879_e09bb898",
@@ -88,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d141c9c_e816dd51",
+        "filename": "src/trace_processor/metrics/sql/android/android_anomaly.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-07-31T14:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96075879_e09bb898",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 26
+      },
+      "revId": "0470832f9a4b59da6ac79b3fb0f78d309c6bd178",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfba6343_238b57af",
@@ -101,6 +173,30 @@
       "writtenOn": "2024-07-31T10:31:29Z",
       "side": 1,
       "message": "cast_int!. Here and below",
+      "range": {
+        "startLine": 31,
+        "startChar": 22,
+        "endLine": 31,
+        "endChar": 40
+      },
+      "revId": "0470832f9a4b59da6ac79b3fb0f78d309c6bd178",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ccc38a9_05a3cce7",
+        "filename": "src/trace_processor/metrics/sql/android/android_anomaly.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-07-31T14:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfba6343_238b57af",
       "range": {
         "startLine": 31,
         "startChar": 22,
