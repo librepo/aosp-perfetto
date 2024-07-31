@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c774ad0_f9921b58",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-07-31T15:33:01Z",
+      "side": 1,
+      "message": "ehm can you add a comment on what does this do? feels like tokenize based on \u0027,\u0027 but it\u0027s not fully clear to me why.",
+      "range": {
+        "startLine": 323,
+        "startChar": 9,
+        "endLine": 323,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ea63d4ad_5eb22a8a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/viewer_page.ts",
+              "range": {
+                "startLine": 323,
+                "startChar": 0,
+                "endLine": 323,
+                "endChar": 0
+              },
+              "replacement": "// Split the filter term on commas and trim the results\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6cd342cd6d8eea7c930ecd9e5849281aeea58b8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
