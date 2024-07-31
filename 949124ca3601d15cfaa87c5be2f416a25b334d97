@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a14932_03bca316",
+        "filename": "ui/src/common/recordingV2/recording_config_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-07-31T07:47:51Z",
+      "side": 1,
+      "message": "This should go in buffer 1 (as that\u0027s the slow buffer).",
+      "range": {
+        "startLine": 169,
+        "startChar": 29,
+        "endLine": 169,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9029ad85_94bd669a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/common/recordingV2/recording_config_utils.ts",
+              "range": {
+                "startLine": 169,
+                "startChar": 0,
+                "endLine": 170,
+                "endChar": 0
+              },
+              "replacement": "    ds.config.targetBuffer \u003d 1;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "949124ca3601d15cfaa87c5be2f416a25b334d97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
