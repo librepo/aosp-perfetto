@@ -22,6 +22,54 @@
       },
       "revId": "1addfc94fb8dc72aa0d4efa49772bc73afd35d03",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22dd2740_73a15f7e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/device_infos.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-31T16:39:05Z",
+      "side": 1,
+      "message": "Yes, you are right, this is much cleaner",
+      "parentUuid": "32c557a3_c68267bc",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 30
+      },
+      "revId": "1addfc94fb8dc72aa0d4efa49772bc73afd35d03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6db02a4_9a80929b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/device_infos.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-07-31T16:39:05Z",
+      "side": 1,
+      "message": "Yes, you are right, this is much cleaner and more concise.\n\nThis change means the output is slightly different in the case where both these values aren\u0027t present, as it returns NULL instead of an empty cell. Just need to adjust one file in UI to check for NULL instead of empty cell/table.",
+      "parentUuid": "32c557a3_c68267bc",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 30
+      },
+      "revId": "1addfc94fb8dc72aa0d4efa49772bc73afd35d03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
