@@ -39,6 +39,93 @@
       },
       "revId": "7d3fd0d186285c185df2d465b58b66484626fbbd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "074e0646_feb4fe6a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-31T10:48:37Z",
+      "side": 1,
+      "message": "Are you sure you can\u0027t use the table `android_vsync_delay` for this calculation?",
+      "range": {
+        "startLine": 67,
+        "startChar": 22,
+        "endLine": 67,
+        "endChar": 55
+      },
+      "revId": "7d3fd0d186285c185df2d465b58b66484626fbbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc3347a9_80fa8c95",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-31T10:48:37Z",
+      "side": 1,
+      "message": "Those for sure can use the `per_frame_metrics` module.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 23
+      },
+      "revId": "7d3fd0d186285c185df2d465b58b66484626fbbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cc47853_28962d57",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-07-31T10:48:37Z",
+      "side": 1,
+      "message": "You didn\u0027t format the commas correctly",
+      "range": {
+        "startLine": 204,
+        "startChar": 1,
+        "endLine": 204,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b83e54c6_c42ab5f1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+              "range": {
+                "startLine": 203,
+                "startChar": 0,
+                "endLine": 212,
+                "endChar": 0
+              },
+              "replacement": "  EXPECTED_DUR_MS,\n  STD_VSYNC_APP_MS,\n  track_id,\n  ts,\n  dur,\n  upid,\n  proc,\n  frame_id,\n  jank_type,\n  jank_start_latency,\n  jank_cpu_draw_dur,\n  jank_gpu_draw_dur,\n  jank_total_draw_dur,\n  jank_overtime_dur,\n  jank_missed_vsync\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7d3fd0d186285c185df2d465b58b66484626fbbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
