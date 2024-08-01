@@ -34,6 +34,24 @@
       "parentUuid": "b57d0ba0_d2487232",
       "revId": "ee7a345804055ed5470412201634ffc97421dd06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b2a495f_11494f67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-01T15:46:28Z",
+      "side": 1,
+      "message": "Please don\u0027t fail for empty files. We are depending on handling them in multiple places in our testing and development infra.",
+      "parentUuid": "3c0cebe1_98c05fb3",
+      "revId": "ee7a345804055ed5470412201634ffc97421dd06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
