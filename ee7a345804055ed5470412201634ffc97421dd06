@@ -88,6 +88,24 @@
       "parentUuid": "a8a71f63_897c4e0b",
       "revId": "ee7a345804055ed5470412201634ffc97421dd06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7383049a_8bb63451",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-08-01T16:04:56Z",
+      "side": 1,
+      "message": "Thanks Anna for confirming. So Oksana I think we should fix the test instead. Actually I believe we could just delete it or change the test expectation to just make sure we can load the trace and run a query without error.",
+      "parentUuid": "b8871e1e_f266557a",
+      "revId": "ee7a345804055ed5470412201634ffc97421dd06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
