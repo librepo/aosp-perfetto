@@ -16,6 +16,24 @@
       "message": "I don\u0027t think that there is an issue with this cl. I believe this test might just be too brittle.",
       "revId": "ee7a345804055ed5470412201634ffc97421dd06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c0cebe1_98c05fb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-08-01T15:30:33Z",
+      "side": 1,
+      "message": "It seems that the test is loading an empty and then checks that no metadata is written. That seems wrong. Why assume that?\n\nActually we write metadata saying that the trace type is unknown. Before this cl we were not writing the trace type to the metadata table BUT we were treating the trace as unknown. So I believe writing the metadata is the right thing to do here. In case you wonder why your UI is not showing anything you would see in the metadata that the trace format is unknown. \n\nNote that this is a very special case of trace is unknown because we have no data, if we had data but we could not determine the type TP would fail to load the trace completely (note this behavior hasn\u0027t changed). Actually this makes me wonder if we should not also completely fail for empty files?",
+      "parentUuid": "b57d0ba0_d2487232",
+      "revId": "ee7a345804055ed5470412201634ffc97421dd06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
