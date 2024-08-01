@@ -52,6 +52,24 @@
       "parentUuid": "3c0cebe1_98c05fb3",
       "revId": "ee7a345804055ed5470412201634ffc97421dd06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8a71f63_897c4e0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-08-01T15:48:55Z",
+      "side": 1,
+      "message": "Was not really suggesting we do, was just wondering why we did not. And you answered that 😊\n\nThe real question here is whether writing a metadata entry identifying the file as having unknown type is ok or not. Anna, what are your thought here?",
+      "parentUuid": "8b2a495f_11494f67",
+      "revId": "ee7a345804055ed5470412201634ffc97421dd06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
