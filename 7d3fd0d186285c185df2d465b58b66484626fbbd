@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07cf9ed3_1e728daf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-01T10:12:32Z",
+      "side": 1,
+      "message": "We need to stay consistent. app_vsync_delay is a different metric than start_latency. Please add start_latency to per_frame_metrics tables, as it seems to be an important metric for you. The goal on `per_frame_metrics` is to contain all unopinionated metrics regarding a frame and the goal of jank module is to tell about a jank based on those metrics. If you need additional metric to be able to determine jank feel free to add one.",
+      "parentUuid": "c8238017_9c5c6a40",
+      "revId": "7d3fd0d186285c185df2d465b58b66484626fbbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aad53db8_dc73e6b6",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
         "patchSetId": 15
