@@ -70,6 +70,30 @@
       },
       "revId": "1addfc94fb8dc72aa0d4efa49772bc73afd35d03",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bfa308d_aac29481",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/device_infos.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-01T09:43:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b6db02a4_9a80929b",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 30
+      },
+      "revId": "1addfc94fb8dc72aa0d4efa49772bc73afd35d03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
