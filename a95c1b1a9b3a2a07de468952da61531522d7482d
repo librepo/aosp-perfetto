@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9ed19b4_c327b853",
+        "filename": "src/trace_processor/db/column/types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-01T18:22:44Z",
+      "side": 1,
+      "message": "why 64? do we intend to have 64 columns?",
+      "range": {
+        "startLine": 125,
+        "startChar": 43,
+        "endLine": 125,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c7036270_364e13a5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/db/column/types.h",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "  uint32_t cols_used \u003d std::numeric_limits\u003cuint32_t\u003e::max();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a95c1b1a9b3a2a07de468952da61531522d7482d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "168d54ba_a3cae808",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-01T18:22:44Z",
+      "side": 1,
+      "message": "rm",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 582,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ee6f6a16_d63ef872",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/sqlite/db_sqlite_table.cc",
+              "range": {
+                "startLine": 582,
+                "startChar": 0,
+                "endLine": 583,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a95c1b1a9b3a2a07de468952da61531522d7482d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
