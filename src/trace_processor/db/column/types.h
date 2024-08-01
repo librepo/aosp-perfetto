@@ -113,11 +113,16 @@ struct Query {
     kDistinct = 2
   };
   OrderType order_type = OrderType::kSort;
+
   // Query constraints.
   std::vector<Constraint> constraints;
+
   // Query order bys. Check distinct to know whether they should be used for
   // sorting.
   std::vector<Order> orders;
+
+  // Bitflags indicating whether column is used.
+  uint64_t cols_used = std::numeric_limits<uint64_t>::max();
 
   // LIMIT value.
   std::optional<uint32_t> limit;
