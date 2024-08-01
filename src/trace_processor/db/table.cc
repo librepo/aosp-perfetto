@@ -17,24 +17,26 @@
 #include "src/trace_processor/db/table.h"
 
 #include <algorithm>
+#include <cstddef>
 #include <cstdint>
+#include <limits>
 #include <memory>
 #include <optional>
+#include <string>
 #include <utility>
 #include <vector>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/base/status.h"
 #include "perfetto/public/compiler.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/ref_counted.h"
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/db/column.h"
-#include "src/trace_processor/db/column/arrangement_overlay.h"
 #include "src/trace_processor/db/column/data_layer.h"
 #include "src/trace_processor/db/column/overlay_layer.h"
-#include "src/trace_processor/db/column/range_overlay.h"
-#include "src/trace_processor/db/column/selector_overlay.h"
 #include "src/trace_processor/db/column/storage_layer.h"
 #include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/db/column_storage_overlay.h"
@@ -43,7 +45,9 @@
 namespace perfetto::trace_processor {
 
 namespace {
+
 using Indices = column::DataLayerChain::Indices;
+using OrderedIndices = column::DataLayerChain::OrderedIndices;
 
 constexpr uint32_t kIndexVectorThreshold = 1024;
 
@@ -85,6 +89,13 @@ void ApplyLimitAndOffset(RowMap& rm, const Query& q) {
     end = std::min(end, *q.limit + q.offset);
   }
   rm = rm.SelectRows(RowMap(start, end));
+}
+
+OrderedIndices OrderedIndicesFromIndex(const std::vector<uint32_t>& index) {
+  OrderedIndices o;
+  o.data = index.data();
+  o.size = static_cast<uint32_t>(index.size());
+  return o;
 }
 
 }  // namespace
@@ -139,61 +150,6 @@ Table Table::CopyExceptOverlays() const {
   return {string_pool_, row_count_, std::move(cols), {}};
 }
 
-RowMap Table::TryApplyIndex(std::vector<Constraint>& c_vec) const {
-  RowMap rm(0, row_count());
-
-  // Prework - use indexes if possible and decide which one.
-  std::vector<uint32_t> maybe_idx_cols;
-  for (const auto& c : c_vec) {
-    // Id columns shouldn't use index.
-    if (columns()[c.col_idx].IsId()) {
-      break;
-    }
-    // The operation has to support sorting.
-    if (!IsSortingOp(c.op)) {
-      break;
-    }
-    maybe_idx_cols.push_back(c.col_idx);
-
-    // For the next col to be able to use index, all previous constraints have
-    // to be equality.
-    if (c.op != FilterOp::kEq) {
-      break;
-    }
-  }
-
-  OrderedIndices o_idxs;
-  while (!maybe_idx_cols.empty()) {
-    if (auto maybe_idx = GetIndex(maybe_idx_cols)) {
-      o_idxs = *maybe_idx;
-      break;
-    }
-    maybe_idx_cols.pop_back();
-  }
-
-  // If we can't use the index just apply constraints in a standard way.
-  if (maybe_idx_cols.empty()) {
-    return rm;
-  }
-
-  for (uint32_t i = 0; i < maybe_idx_cols.size(); i++) {
-    const Constraint& c = c_vec[i];
-    Range r =
-        ChainForColumn(c.col_idx).OrderedIndexSearch(c.op, c.value, o_idxs);
-    o_idxs.data += r.start;
-    o_idxs.size = r.size();
-  }
-  c_vec.erase(c_vec.begin(),
-              c_vec.begin() + static_cast<uint32_t>(maybe_idx_cols.size()));
-
-  std::vector<uint32_t> res_vec(o_idxs.data, o_idxs.data + o_idxs.size);
-  if (res_vec.size() < kIndexVectorThreshold) {
-    std::sort(res_vec.begin(), res_vec.end());
-    return RowMap(std::move(res_vec));
-  }
-  return RowMap(BitVector::FromUnsortedIndexVector(res_vec));
-}
-
 RowMap Table::QueryToRowMap(const Query& q) const {
   // We need to delay creation of the chains to this point because of Chrome
   // does not want the binary size overhead of including the chain
@@ -207,18 +163,31 @@ RowMap Table::QueryToRowMap(const Query& q) const {
     CreateChains();
   }
 
-  auto cs_copy = q.constraints;
-  RowMap rm = TryApplyIndex(cs_copy);
-
-  // Filter out constraints that are not using index.
-  for (const auto& c : cs_copy) {
-    QueryExecutor::ApplyConstraint(c, ChainForColumn(c.col_idx), &rm);
+  // Fast path for joining on id.
+  RowMap rm;
+  uint32_t start_cs = 0;
+  if (!q.constraints.empty() && q.constraints.front().op == FilterOp::kEq &&
+      q.constraints.front().value.type == SqlValue::kLong &&
+      columns_[q.constraints.front().col_idx].IsId() &&
+      IsSimpleColumn(q.constraints.front().col_idx)) {
+    rm = ApplyIdJoinConstraints(q.constraints, start_cs);
+  } else if (q.external_index) {
+    OrderedIndices indices{q.external_index->data(),
+                           static_cast<uint32_t>(q.external_index->size())};
+    rm = SearchUsingIndex(indices, q.constraints,
+                          static_cast<uint32_t>(q.constraints.size()));
+  } else {
+    rm = TryApplyIndex(q.constraints, start_cs);
   }
 
+  // Filter out constraints that are not using index.
+  for (uint32_t i = start_cs; i < q.constraints.size(); ++i) {
+    const auto& c = q.constraints[i];
+    QueryExecutor::ApplyConstraint(c, ChainForColumn(c.col_idx), &rm);
+  }
   if (q.order_type != Query::OrderType::kSort) {
     ApplyDistinct(q, &rm);
   }
-
   // Fastpath for one sort, no distinct and limit 1. This type of query means we
   // need to run Max/Min on orderby column and there is no need for sorting.
   if (q.IsMinMaxQuery()) {
@@ -226,64 +195,54 @@ RowMap Table::QueryToRowMap(const Query& q) const {
                      ChainForColumn(q.orders.front().col_idx));
     return rm;
   }
-
   if (q.RequireSort()) {
     ApplySort(q, &rm);
   }
-
   if (q.limit.has_value() || q.offset != 0) {
     ApplyLimitAndOffset(rm, q);
   }
-
   return rm;
 }
 
-Table Table::Sort(const std::vector<Order>& ob) const {
-  if (ob.empty()) {
-    return Copy();
-  }
-
-  // Return a copy of this table with the RowMaps using the computed ordered
-  // RowMap.
-  Table table = CopyExceptOverlays();
+base::Status Table::CreateIndex(const std::string& name,
+                                std::vector<uint32_t> col_idxs,
+                                bool replace) {
   Query q;
-  q.orders = ob;
-  RowMap rm = QueryToRowMap(q);
-  for (const ColumnStorageOverlay& overlay : overlays_) {
-    table.overlays_.emplace_back(overlay.SelectRows(rm));
-    PERFETTO_DCHECK(table.overlays_.back().size() == table.row_count());
+  for (const auto& c : col_idxs) {
+    q.orders.push_back({c});
   }
+  std::vector<uint32_t> index = QueryToRowMap(q).TakeAsIndexVector();
 
-  // Remove the sorted and row set flags from all the columns.
-  for (auto& col : table.columns_) {
-    col.flags_ &= ~ColumnLegacy::Flag::kSorted;
-    col.flags_ &= ~ColumnLegacy::Flag::kSetId;
+  auto it = std::find_if(
+      indexes_.begin(), indexes_.end(),
+      [&name](const ColumnIndex& idx) { return idx.name == name; });
+  if (it == indexes_.end()) {
+    indexes_.push_back({name, std::move(col_idxs), std::move(index)});
+    return base::OkStatus();
   }
+  if (replace) {
+    it->columns = std::move(col_idxs);
+    it->index = std::move(index);
+    return base::OkStatus();
+  }
+  return base::ErrStatus("Index of this name already exists on this table.");
+}
 
-  // For the first order by, make the column flag itself as sorted but
-  // only if the sort was in ascending order.
-  if (!ob.front().desc) {
-    table.columns_[ob.front().col_idx].flags_ |= ColumnLegacy::Flag::kSorted;
-  }
+std::vector<uint32_t> Table::CreateExternalIndex(uint32_t col) const {
+  Query q;
+  q.orders.push_back({col});
+  return QueryToRowMap(q).TakeAsIndexVector();
+}
 
-  std::vector<RefPtr<column::OverlayLayer>> overlay_layers(
-      table.overlays_.size());
-  for (uint32_t i = 0; i < table.overlays_.size(); ++i) {
-    if (table.overlays_[i].row_map().IsIndexVector()) {
-      overlay_layers[i].reset(new column::ArrangementOverlay(
-          table.overlays_[i].row_map().GetIfIndexVector(),
-          column::DataLayerChain::Indices::State::kNonmonotonic));
-    } else if (table.overlays_[i].row_map().IsBitVector()) {
-      overlay_layers[i].reset(new column::SelectorOverlay(
-          table.overlays_[i].row_map().GetIfBitVector()));
-    } else if (table.overlays_[i].row_map().IsRange()) {
-      overlay_layers[i].reset(
-          new column::RangeOverlay(table.overlays_[i].row_map().GetIfIRange()));
-    }
+base::Status Table::DropIndex(const std::string& name) {
+  auto it = std::find_if(
+      indexes_.begin(), indexes_.end(),
+      [&name](const ColumnIndex& idx) { return idx.name == name; });
+  if (it == indexes_.end()) {
+    return base::ErrStatus("Index '%s' not found.", name.c_str());
   }
-  table.OnConstructionCompleted(storage_layers_, null_layers_,
-                                std::move(overlay_layers));
-  return table;
+  indexes_.erase(it);
+  return base::OkStatus();
 }
 
 void Table::OnConstructionCompleted(
@@ -301,6 +260,15 @@ void Table::OnConstructionCompleted(
   overlay_layers_ = std::move(overlay_layers);
 }
 
+bool Table::IsSimpleColumn(uint32_t col_idx) const {
+  if (null_layers_[col_idx].get()) {
+    return false;
+  }
+  const auto& oly_idx = columns_[col_idx].overlay_index();
+  const auto& overlay = overlay_layers_[oly_idx];
+  return !overlay.get();
+}
+
 void Table::CreateChains() const {
   chains_.resize(columns_.size());
   for (uint32_t i = 0; i < columns_.size(); ++i) {
@@ -315,6 +283,19 @@ void Table::CreateChains() const {
           column::DataLayer::ChainCreationArgs{columns_[i].IsSorted()});
     }
   }
+}
+
+std::optional<OrderedIndices> Table::GetIndex(
+    const std::vector<uint32_t>& cols) const {
+  for (const auto& idx : indexes_) {
+    if (cols.size() >= idx.index.size()) {
+      continue;
+    }
+    if (std::equal(cols.begin(), cols.end(), idx.columns.begin())) {
+      return OrderedIndicesFromIndex(idx.index);
+    }
+  }
+  return std::nullopt;
 }
 
 void Table::ApplyDistinct(const Query& q, RowMap* rm) const {
@@ -369,6 +350,87 @@ void Table::ApplySort(const Query& q, RowMap* rm) const {
   }
 
   *rm = RowMap(std::move(idx));
+}
+
+RowMap Table::TryApplyIndex(const std::vector<Constraint>& c_vec,
+                            uint32_t& cs_start) const {
+  RowMap rm(0, row_count());
+
+  // Prework - use indexes if possible and decide which one.
+  std::vector<uint32_t> maybe_idx_cols;
+  for (const auto& c : c_vec) {
+    // Id columns shouldn't use index.
+    if (columns()[c.col_idx].IsId()) {
+      break;
+    }
+    // The operation has to support sorting.
+    if (!IsSortingOp(c.op)) {
+      break;
+    }
+    maybe_idx_cols.push_back(c.col_idx);
+
+    // For the next col to be able to use index, all previous constraints have
+    // to be equality.
+    if (c.op != FilterOp::kEq) {
+      break;
+    }
+  }
+
+  OrderedIndices o_idxs;
+  while (!maybe_idx_cols.empty()) {
+    if (auto maybe_idx = GetIndex(maybe_idx_cols)) {
+      o_idxs = *maybe_idx;
+      break;
+    }
+    maybe_idx_cols.pop_back();
+  }
+
+  // If we can't use the index just apply constraints in a standard way.
+  if (maybe_idx_cols.empty()) {
+    return rm;
+  }
+  cs_start = static_cast<uint32_t>(maybe_idx_cols.size());
+  return SearchUsingIndex(o_idxs, c_vec, cs_start);
+}
+
+RowMap Table::SearchUsingIndex(OrderedIndices& o_idxs,
+                               const std::vector<Constraint>& cs,
+                               uint32_t index_column_count) const {
+  for (uint32_t i = 0; i < index_column_count; i++) {
+    const Constraint& c = cs[i];
+    const auto& chain = ChainForColumn(c.col_idx);
+    Range r = chain.OrderedIndexSearch(c.op, c.value, o_idxs);
+    o_idxs.data += r.start;
+    o_idxs.size = r.size();
+  }
+  std::vector<uint32_t> res_vec(o_idxs.data, o_idxs.data + o_idxs.size);
+  if (res_vec.size() < kIndexVectorThreshold) {
+    std::sort(res_vec.begin(), res_vec.end());
+    return RowMap(std::move(res_vec));
+  }
+  return RowMap(BitVector::FromUnsortedIndexVector(res_vec));
+}
+
+RowMap Table::ApplyIdJoinConstraints(const std::vector<Constraint>& cs,
+                                     uint32_t& cs_start) const {
+  auto row = static_cast<uint32_t>(cs.front().value.AsLong());
+  if (row >= row_count()) {
+    return {};
+  }
+  for (uint32_t i = 1; i < cs.size(); i++) {
+    const Constraint& c = cs[i];
+    switch (ChainForColumn(c.col_idx).SingleSearch(c.op, c.value, row)) {
+      case SingleSearchResult::kNoMatch:
+        return {};
+      case SingleSearchResult::kMatch:
+        continue;
+      case SingleSearchResult::kNeedsFullSearch:
+        cs_start = i;
+        return {row, row + 1};
+    }
+  }
+  cs_start = static_cast<uint32_t>(cs.size());
+  return {row, row + 1};
 }
 
 }  // namespace perfetto::trace_processor

@@ -19,6 +19,7 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <limits>
 #include <memory>
 #include <optional>
 #include <string>
@@ -27,6 +28,7 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
+#include "perfetto/public/compiler.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/ref_counted.h"
 #include "src/trace_processor/containers/row_map.h"
@@ -39,19 +41,6 @@
 #include "src/trace_processor/db/column_storage_overlay.h"
 
 namespace perfetto::trace_processor {
-
-namespace {
-
-using OrderedIndices = column::DataLayerChain::OrderedIndices;
-
-OrderedIndices OrderedIndicesFromIndex(const std::vector<uint32_t>& index) {
-  OrderedIndices o;
-  o.data = index.data();
-  o.size = static_cast<uint32_t>(index.size());
-  return o;
-}
-
-}  // namespace
 
 // Represents a table of data with named, strongly typed columns.
 class Table {
@@ -146,65 +135,39 @@ class Table {
     return *chains_[col_idx];
   }
 
-  // Filters and sorts the tables with the arguments specified, returning the
-  // result as a RowMap.
-  RowMap QueryToRowMap(const Query&) const;
-
   // Applies the RowMap |rm| onto this table and returns an iterator over the
   // resulting rows.
+  Iterator QueryToIterator(const Query& q) const {
+    return ApplyAndIterateRows(QueryToRowMap(q));
+  }
+
+  // Do not add any further uses.
+  // TODO(lalitm): make this private.
   Iterator ApplyAndIterateRows(RowMap rm) const {
     return Iterator(this, std::move(rm));
   }
 
-  std::optional<OrderedIndices> GetIndex(
-      const std::vector<uint32_t>& cols) const {
-    for (const auto& idx : indexes_) {
-      if (cols.size() >= idx.index.size()) {
-        continue;
-      }
-      if (std::equal(cols.begin(), cols.end(), idx.columns.begin())) {
-        return OrderedIndicesFromIndex(idx.index);
-      }
-    }
-    return std::nullopt;
-  }
+  // Do not add any further uses.
+  // TODO(lalitm): make this private.
+  RowMap QueryToRowMap(const Query&) const;
 
   // Adds an index onto column.
   // Returns an error if index already exists and `!replace`.
-  base::Status SetIndex(const std::string& name,
-                        std::vector<uint32_t> col_idxs,
-                        std::vector<uint32_t> index,
-                        bool replace = false) {
-    auto it = std::find_if(
-        indexes_.begin(), indexes_.end(),
-        [&name](const ColumnIndex& idx) { return idx.name == name; });
-    if (it == indexes_.end()) {
-      indexes_.push_back({name, std::move(col_idxs), std::move(index)});
-      return base::OkStatus();
-    }
-    if (replace) {
-      it->columns = std::move(col_idxs);
-      it->index = std::move(index);
-      return base::OkStatus();
-    }
-    return base::ErrStatus("Index of this name already exists on this table.");
+  base::Status CreateIndex(const std::string& name,
+                           std::vector<uint32_t> col_idxs,
+                           bool replace);
+
+  // TODO(lalitm): do not use anywhere, this needs to be migrated to become
+  // an implementation detail.
+  std::vector<uint32_t> CreateExternalIndex(uint32_t col) const;
+
+  bool HasIndex(const std::vector<uint32_t>& cols) const {
+    return GetIndex(cols).has_value();
   }
 
   // Removes index from the table.
   // Returns an error if index doesn't exist.
-  base::Status DropIndex(const std::string& name) {
-    auto it = std::find_if(
-        indexes_.begin(), indexes_.end(),
-        [&name](const ColumnIndex& idx) { return idx.name == name; });
-    if (it == indexes_.end()) {
-      return base::ErrStatus("Index '%s' not found.", name.c_str());
-    }
-    indexes_.erase(it);
-    return base::OkStatus();
-  }
-
-  // Sorts the table using the specified order by constraints.
-  Table Sort(const std::vector<Order>&) const;
+  base::Status DropIndex(const std::string& name);
 
   // Returns an iterator over the rows in this table.
   Iterator IterateRows() const { return Iterator(this); }
@@ -232,6 +195,8 @@ class Table {
   const std::vector<RefPtr<column::OverlayLayer>>& null_layers() const {
     return null_layers_;
   }
+
+  bool IsSimpleColumn(uint32_t col_idx) const;
 
  protected:
   Table(StringPool*,
@@ -268,22 +233,51 @@ class Table {
   }
 
  private:
-  friend class ColumnLegacy;
-
   struct ColumnIndex {
     std::string name;
     std::vector<uint32_t> columns;
     std::vector<uint32_t> index;
   };
+  friend class ColumnLegacy;
+  friend class Cursor;
 
   void CreateChains() const;
-
   Table CopyExceptOverlays() const;
+
+  PERFETTO_ALWAYS_INLINE uint32_t
+  QueryToSingleRow(const std::vector<Constraint>& cs) const {
+    auto row = static_cast<uint32_t>(cs.front().value.AsLong());
+    if (row >= row_count()) {
+      return std::numeric_limits<uint32_t>::max();
+    }
+    for (uint32_t i = 1; i < cs.size(); i++) {
+      const Constraint& c = cs[i];
+      switch (ChainForColumn(c.col_idx).SingleSearch(c.op, c.value, row)) {
+        case SingleSearchResult::kNoMatch:
+          return {};
+        case SingleSearchResult::kMatch:
+          continue;
+        case SingleSearchResult::kNeedsFullSearch:
+          return row;
+      }
+    }
+    return row;
+  }
+
+  std::optional<column::DataLayerChain::OrderedIndices> GetIndex(
+      const std::vector<uint32_t>& cols) const;
 
   void ApplyDistinct(const Query&, RowMap*) const;
   void ApplySort(const Query&, RowMap*) const;
 
-  RowMap TryApplyIndex(std::vector<Constraint>&) const;
+  RowMap TryApplyIndex(const std::vector<Constraint>&,
+                       uint32_t& cs_start) const;
+  RowMap ApplyIdJoinConstraints(const std::vector<Constraint>&,
+                                uint32_t& cs_start) const;
+
+  RowMap SearchUsingIndex(column::DataLayerChain::OrderedIndices&,
+                          const std::vector<Constraint>&,
+                          uint32_t index_column_count) const;
 
   StringPool* string_pool_ = nullptr;
   uint32_t row_count_ = 0;

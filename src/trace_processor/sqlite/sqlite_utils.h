@@ -31,6 +31,7 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/status_or.h"
+#include "perfetto/public/compiler.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/sqlite/bindings/sqlite_result.h"
 
@@ -86,7 +87,8 @@ inline SqlValue::Type SqliteTypeToSqlValueType(int sqlite_type) {
   PERFETTO_FATAL("Unknown SQLite type %d", sqlite_type);
 }
 
-inline SqlValue SqliteValueToSqlValue(sqlite3_value* value) {
+PERFETTO_ALWAYS_INLINE inline SqlValue SqliteValueToSqlValue(
+    sqlite3_value* value) {
   SqlValue sql_value;
   switch (sqlite3_value_type(value)) {
     case SQLITE_INTEGER:
