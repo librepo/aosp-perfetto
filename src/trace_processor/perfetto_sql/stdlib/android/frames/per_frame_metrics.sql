@@ -74,17 +74,17 @@ WITH distinct_frames AS (
     SELECT
         frame_id,
         do_frame_id,
-        actual_frame_timeline_id
+        actual_frame_timeline_id,
+        expected_frame_timeline_id
     FROM android_frames
     GROUP BY 1
 )
 SELECT
     frame_id,
-    act.ts - do_frame.ts AS app_vsync_delay
+    act.ts - exp.ts AS app_vsync_delay
 FROM distinct_frames f
-JOIN slice act ON (f.actual_frame_timeline_id = act.id)
-JOIN slice do_frame ON (f.do_frame_id = do_frame.id)
-WHERE act.ts >= do_frame.ts;
+JOIN slice exp ON (f.expected_frame_timeline_id = exp.id)
+JOIN slice act ON (f.actual_frame_timeline_id = act.id);
 
 -- How much time did the frame take across the UI Thread + RenderThread.
 -- Calculated as sum of `app VSYNC delay` `Choreographer#doFrame` slice
