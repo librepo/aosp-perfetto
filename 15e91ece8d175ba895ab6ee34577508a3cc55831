@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1a2cae5_dac9deaf",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-01T11:25:00Z",
+      "side": 1,
+      "message": "Wow, it is a lot more beautiful.\nTo be honest, I spend lots of time in refining this. \nThanks for sharing.",
+      "parentUuid": "f979f0a4_334c7461",
+      "range": {
+        "startLine": 20,
+        "startChar": 52,
+        "endLine": 20,
+        "endChar": 70
+      },
+      "revId": "15e91ece8d175ba895ab6ee34577508a3cc55831",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0c7a399_2f1e7969",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
         "patchSetId": 18
@@ -95,6 +119,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e70a4b53_35fb65ab",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-01T11:25:00Z",
+      "side": 1,
+      "message": "Oh, I made a change before, and forgot to modify accordingly.",
+      "parentUuid": "d67c8e75_ef84fb34",
+      "range": {
+        "startLine": 74,
+        "startChar": 46,
+        "endLine": 74,
+        "endChar": 59
+      },
+      "revId": "15e91ece8d175ba895ab6ee34577508a3cc55831",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1624f7c3_365be95b",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
         "patchSetId": 18
@@ -106,6 +154,30 @@
       "writtenOn": "2024-08-01T10:12:32Z",
       "side": 1,
       "message": "Please use android_frames as a base table, as it already has ids of all slices you might be interested in. This way you don\u0027t have to do cast_int!(name) and join on frame_id. If you need help I can craft some query, I just want to be sure that all metrics are available in `per_frame_metrics`.",
+      "range": {
+        "startLine": 119,
+        "startChar": 5,
+        "endLine": 119,
+        "endChar": 83
+      },
+      "revId": "15e91ece8d175ba895ab6ee34577508a3cc55831",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66b99e37_e049a8f8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-01T11:25:00Z",
+      "side": 1,
+      "message": "I wasn\u0027t aware that I can simply add the change in `per_frame_metrics`.\nThanks a lot. I learn a lot from you.\nLet me try to do it by myself first.",
+      "parentUuid": "1624f7c3_365be95b",
       "range": {
         "startLine": 119,
         "startChar": 5,
