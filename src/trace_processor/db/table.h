@@ -233,6 +233,8 @@ class Table {
     return null_layers_;
   }
 
+  bool IsSimpleColumn(uint32_t col_idx) const;
+
  protected:
   Table(StringPool*,
         uint32_t row_count,
@@ -284,6 +286,7 @@ class Table {
   void ApplySort(const Query&, RowMap*) const;
 
   RowMap TryApplyIndex(std::vector<Constraint>&) const;
+  RowMap ApplyIdJoinConstraints(std::vector<Constraint>&) const;
 
   StringPool* string_pool_ = nullptr;
   uint32_t row_count_ = 0;
