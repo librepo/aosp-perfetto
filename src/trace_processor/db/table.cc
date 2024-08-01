@@ -25,6 +25,7 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/public/compiler.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/ref_counted.h"
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/containers/row_map.h"
@@ -194,6 +195,27 @@ RowMap Table::TryApplyIndex(std::vector<Constraint>& c_vec) const {
   return RowMap(BitVector::FromUnsortedIndexVector(res_vec));
 }
 
+RowMap Table::ApplyIdJoinConstraints(std::vector<Constraint>& cs) const {
+  uint32_t i = 1;
+  uint32_t row = static_cast<uint32_t>(cs.front().value.AsLong());
+  if (row >= row_count()) {
+    return RowMap();
+  }
+  for (; i < cs.size(); i++) {
+    const Constraint& c = cs[i];
+    switch (ChainForColumn(c.col_idx).SingleSearch(c.op, c.value, row)) {
+      case SingleSearchResult::kNoMatch:
+        return RowMap();
+      case SingleSearchResult::kMatch:
+        continue;
+      case SingleSearchResult::kNeedsFullSearch:
+        cs.erase(cs.begin(), cs.begin() + i);
+        return RowMap(row, row + 1);
+    }
+  }
+  return RowMap(row, row + 1);
+}
+
 RowMap Table::QueryToRowMap(const Query& q) const {
   // We need to delay creation of the chains to this point because of Chrome
   // does not want the binary size overhead of including the chain
@@ -207,11 +229,20 @@ RowMap Table::QueryToRowMap(const Query& q) const {
     CreateChains();
   }
 
-  auto cs_copy = q.constraints;
-  RowMap rm = TryApplyIndex(cs_copy);
+  // Fast path for joining on id.
+  auto cs = q.constraints;
+  RowMap rm;
+  if (!cs.empty() && cs.front().op == FilterOp::kEq &&
+      cs.front().value.type == SqlValue::kLong &&
+      columns_[cs.front().col_idx].IsId() &&
+      IsSimpleColumn(cs.front().col_idx)) {
+    rm = ApplyIdJoinConstraints(cs);
+  } else {
+    rm = TryApplyIndex(cs);
+  }
 
   // Filter out constraints that are not using index.
-  for (const auto& c : cs_copy) {
+  for (const auto& c : cs) {
     QueryExecutor::ApplyConstraint(c, ChainForColumn(c.col_idx), &rm);
   }
 
@@ -299,6 +330,15 @@ void Table::OnConstructionCompleted(
   storage_layers_ = std::move(storage_layers);
   null_layers_ = std::move(null_layers);
   overlay_layers_ = std::move(overlay_layers);
+}
+
+bool Table::IsSimpleColumn(uint32_t col_idx) const {
+  if (null_layers_[col_idx].get()) {
+    return false;
+  }
+  const auto& oly_idx = columns_[col_idx].overlay_index();
+  const auto& overlay = overlay_layers_[oly_idx];
+  return !overlay.get();
 }
 
 void Table::CreateChains() const {
