@@ -70,6 +70,24 @@
       "parentUuid": "8b2a495f_11494f67",
       "revId": "ee7a345804055ed5470412201634ffc97421dd06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8871e1e_f266557a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-01T15:53:41Z",
+      "side": 1,
+      "message": "I believe is ok and expected. Especially when we start to update the metadata table more.",
+      "parentUuid": "a8a71f63_897c4e0b",
+      "revId": "ee7a345804055ed5470412201634ffc97421dd06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
