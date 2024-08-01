@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6c7c3dd_6c9452fd",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-01T10:14:19Z",
+      "side": 1,
+      "message": "This is not for each jank frame, this is an average/max/min of all frames",
+      "range": {
+        "startLine": 166,
+        "startChar": 43,
+        "endLine": 166,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c82c972e_f7487f14",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
+              "range": {
+                "startLine": 166,
+                "startChar": 0,
+                "endLine": 167,
+                "endChar": 0
+              },
+              "replacement": "      name: \u0027Run query: list the breakdown for all jank frames\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "01deadac41e86d67af168e0e75419334fe7a1967",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d7d3fa3_14328a75",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-01T10:14:19Z",
+      "side": 1,
+      "message": "Please don\u0027t format sql this way.",
+      "range": {
+        "startLine": 172,
+        "startChar": 12,
+        "endLine": 172,
+        "endChar": 13
+      },
+      "revId": "01deadac41e86d67af168e0e75419334fe7a1967",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de5332bb_9833f4ec",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-01T10:14:19Z",
+      "side": 1,
+      "message": "Over is not needed here",
+      "range": {
+        "startLine": 172,
+        "startChar": 37,
+        "endLine": 172,
+        "endChar": 45
+      },
+      "revId": "01deadac41e86d67af168e0e75419334fe7a1967",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
