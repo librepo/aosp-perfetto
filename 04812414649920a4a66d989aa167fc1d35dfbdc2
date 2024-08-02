@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "113835e2_d1304177",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-02T11:03:59Z",
+      "side": 1,
+      "message": "Please change.",
+      "range": {
+        "startLine": 657,
+        "startChar": 0,
+        "endLine": 657,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "205b3f7f_ad3be41a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/sqlite/db_sqlite_table.cc",
+              "range": {
+                "startLine": 657,
+                "startChar": 0,
+                "endLine": 658,
+                "endChar": 0
+              },
+              "replacement": "  // OFFSET. Save as \"F1\" if offset is present and \"F0\" if not.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "04812414649920a4a66d989aa167fc1d35dfbdc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
