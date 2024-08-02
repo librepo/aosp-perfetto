@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "351f684f_43853aba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-02T04:53:39Z",
+      "side": 1,
+      "message": "The tests LGTM.",
+      "revId": "85cb883ece9244d18e93c6b9940a56dd8f10ef73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49ff3614_380b74e3",
@@ -32,6 +49,24 @@
           ]
         }
       ],
+      "revId": "85cb883ece9244d18e93c6b9940a56dd8f10ef73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49f55eb8_3427cf00",
+        "filename": "test/trace_processor/diff_tests/parser/parsing/tests_sys_stats.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-02T04:53:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "49ff3614_380b74e3",
       "revId": "85cb883ece9244d18e93c6b9940a56dd8f10ef73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
