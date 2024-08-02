@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf0201d_ba9f9568",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-02T11:15:41Z",
+      "side": 1,
+      "message": "It\u0027s significantly more readable now, without inlining.",
+      "parentUuid": "cd895b4d_de2e3cf5",
+      "range": {
+        "startLine": 234,
+        "startChar": 33,
+        "endLine": 235,
+        "endChar": 33
+      },
+      "revId": "d108b3663d81ce60e8a5a69999f2db5945a13ac3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18680f9d_7fbd8fad",
@@ -89,6 +113,30 @@
           ]
         }
       ],
+      "revId": "d108b3663d81ce60e8a5a69999f2db5945a13ac3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "861331e1_98ad412b",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-02T11:15:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18680f9d_7fbd8fad",
+      "range": {
+        "startLine": 339,
+        "startChar": 12,
+        "endLine": 339,
+        "endChar": 22
+      },
       "revId": "d108b3663d81ce60e8a5a69999f2db5945a13ac3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
