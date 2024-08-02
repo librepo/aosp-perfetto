@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7c741d0_317b725d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-02T17:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f4c499a_1948ab57",
+      "revId": "6b493d94bdeeffee2e54076a41fb8fc59d0056fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d655e09_9494d196",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-07-31T10:15:20Z",
       "side": 1,
       "message": "All constraints. Is your assumption that it\u0027s not going to be a common situation to use external index on some constraints?",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 54
+      },
+      "revId": "6b493d94bdeeffee2e54076a41fb8fc59d0056fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc24e468_943eac28",
+        "filename": "src/trace_processor/db/column/types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-02T17:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d655e09_9494d196",
       "range": {
         "startLine": 118,
         "startChar": 0,
@@ -82,6 +124,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83170723_3fbe4027",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-02T17:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "942fc97c_e0c036cf",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 3
+      },
+      "revId": "6b493d94bdeeffee2e54076a41fb8fc59d0056fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faeb8c7f_36c3a0b0",
@@ -95,6 +161,30 @@
       "writtenOn": "2024-07-31T10:19:54Z",
       "side": 1,
       "message": "I believe the notion of external index should be defined somewhere. What is the difference between this index and any other? Is this dynamic one? Or temporary one? Not user defined one?",
+      "range": {
+        "startLine": 224,
+        "startChar": 29,
+        "endLine": 224,
+        "endChar": 48
+      },
+      "revId": "6b493d94bdeeffee2e54076a41fb8fc59d0056fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68564d54_f395b958",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-02T17:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faeb8c7f_36c3a0b0",
       "range": {
         "startLine": 224,
         "startChar": 29,
