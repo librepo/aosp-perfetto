@@ -17,10 +17,9 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_COLUMN_OVERLAY_LAYER_H_
 #define SRC_TRACE_PROCESSOR_DB_COLUMN_OVERLAY_LAYER_H_
 
-#include <vector>
+#include <cstdint>
 
 #include "src/trace_processor/db/column/data_layer.h"
-#include "src/trace_processor/db/column/types.h"
 
 namespace perfetto::trace_processor::column {
 
@@ -28,7 +27,9 @@ class OverlayLayer : public DataLayer {
  public:
   ~OverlayLayer() override;
 
-  virtual void Flatten(std::vector<Token>&) = 0;
+  virtual void Flatten(uint32_t* start,
+                       const uint32_t* end,
+                       uint32_t stride) = 0;
 
  protected:
   explicit OverlayLayer(Impl impl);
