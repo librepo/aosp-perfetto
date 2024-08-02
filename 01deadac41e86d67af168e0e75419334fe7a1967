@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0eb96dd_ff5f5e07",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-02T17:53:40Z",
+      "side": 1,
+      "message": "Not only avg/max, but also breakdown for each jank as the screenshot below. The info would be helpful in perf regression analysis.\nhttps://screenshot.googleplex.com/5Z9WzhqgH5aqeHx",
+      "parentUuid": "c6c7c3dd_6c9452fd",
+      "range": {
+        "startLine": 166,
+        "startChar": 43,
+        "endLine": 166,
+        "endChar": 62
+      },
+      "revId": "01deadac41e86d67af168e0e75419334fe7a1967",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d7d3fa3_14328a75",
@@ -100,6 +124,54 @@
         "startChar": 37,
         "endLine": 172,
         "endChar": 45
+      },
+      "revId": "01deadac41e86d67af168e0e75419334fe7a1967",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d93764e_50d6e0f0",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-02T17:53:40Z",
+      "side": 1,
+      "message": "I tried to remove `over ()`.\nTurn out the query only shows 1 row which should list all rows.\nhttps://screenshot.googleplex.com/Ase7c8U7ASwsdT9\nhttps://screenshot.googleplex.com/9fAC2Dxh49bpnSW",
+      "parentUuid": "de5332bb_9833f4ec",
+      "range": {
+        "startLine": 172,
+        "startChar": 37,
+        "endLine": 172,
+        "endChar": 45
+      },
+      "revId": "01deadac41e86d67af168e0e75419334fe7a1967",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51ca30ba_29ba726f",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-02T17:53:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d7d3fa3_14328a75",
+      "range": {
+        "startLine": 172,
+        "startChar": 12,
+        "endLine": 172,
+        "endChar": 13
       },
       "revId": "01deadac41e86d67af168e0e75419334fe7a1967",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
