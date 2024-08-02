@@ -19,6 +19,7 @@
 
 #include <stddef.h>
 #include <type_traits>
+#include <variant>
 
 #include "perfetto/public/compiler.h"
 
@@ -140,6 +141,20 @@ namespace base {
 
 template <typename... T>
 inline void ignore_result(const T&...) {}
+
+template <typename VariantType, typename T, size_t index = 0>
+constexpr size_t variant_index() {
+  static_assert(std::variant_size_v<VariantType> > index,
+                "Type not found in variant");
+  if constexpr (index == std::variant_size_v<VariantType>) {
+    return index;
+  } else if constexpr (std::is_same_v<
+                           std::variant_alternative_t<index, VariantType>, T>) {
+    return index;
+  } else {
+    return variant_index<VariantType, T, index + 1>();
+  }
+}
 
 }  // namespace base
 }  // namespace perfetto

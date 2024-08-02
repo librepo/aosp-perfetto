@@ -582,7 +582,7 @@ class TableSerializer(object):
             overlays()[i].row_map().GetIfBitVector()));
       }} else if (overlays()[i].row_map().IsRange()) {{
         overlay_layers[i].reset(new column::RangeOverlay(
-            overlays()[i].row_map().GetIfIRange()));
+            overlays()[i].row_map().GetIfRange()));
       }}
     }}
 

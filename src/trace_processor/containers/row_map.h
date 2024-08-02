@@ -408,7 +408,7 @@ class RowMap {
 
   // Returns the data in RowMap Range, nullptr if RowMap is in a different
   // mode.
-  const Range* GetIfIRange() const { return std::get_if<Range>(&data_); }
+  const Range* GetIfRange() const { return std::get_if<Range>(&data_); }
 
   // Returns the iterator over the rows in this RowMap.
   Iterator IterateRows() const { return Iterator(this); }

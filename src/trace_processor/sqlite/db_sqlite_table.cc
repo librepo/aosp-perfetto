@@ -39,8 +39,8 @@
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/public/compiler.h"
 #include "perfetto/trace_processor/basic_types.h"
-#include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/column/types.h"
+#include "src/trace_processor/db/cursor.h"
 #include "src/trace_processor/db/runtime_table.h"
 #include "src/trace_processor/db/table.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/table_functions/static_table_function.h"
@@ -91,6 +91,17 @@ std::optional<FilterOp> SqliteOpToFilterOp(int sqlite_op) {
   }
 }
 
+struct Callback : Cursor::Callback {
+  explicit Callback(sqlite3_context* _ctx) : ctx(_ctx) {}
+  void On(const char* ptr) const { sqlite3_result_text(ctx, ptr, -1, nullptr); }
+  void On(double res) const { sqlite3_result_double(ctx, res); }
+  void On(int32_t res) const { sqlite3_result_int64(ctx, res); }
+  void On(uint32_t res) const { sqlite3_result_int64(ctx, res); }
+  void On(int64_t res) const { sqlite3_result_int64(ctx, res); }
+  void OnNull() const { sqlite3_result_null(ctx); }
+  sqlite3_context* ctx;
+};
+
 class SafeStringWriter {
  public:
   void AppendString(const char* s) {
@@ -138,10 +149,10 @@ std::string CreateTableStatementFromSchema(const Table::Schema& schema,
   return stmt;
 }
 
-int SqliteValueToSqlValueChecked(SqlValue* sql_val,
-                                 sqlite3_value* value,
-                                 const Constraint& cs,
-                                 sqlite3_vtab* vtab) {
+PERFETTO_ALWAYS_INLINE int SqliteValueToSqlValueChecked(SqlValue* sql_val,
+                                                        sqlite3_value* value,
+                                                        const Constraint& cs,
+                                                        sqlite3_vtab* vtab) {
   *sql_val = sqlite::utils::SqliteValueToSqlValue(value);
   if constexpr (regex::IsRegexSupported()) {
     if (cs.op == FilterOp::kRegex) {
@@ -170,7 +181,7 @@ inline uint64_t ReadLetterAndLong(char letter, base::StringSplitter* splitter) {
   return *base::CStringToUInt64(splitter->cur_token() + 1);
 }
 
-int ReadIdxStrAndUpdateCursor(DbSqliteModule::Cursor* cursor,
+int ReadIdxStrAndUpdateCursor(DbSqliteModule::Cursor* c,
                               const char* idx_str,
                               sqlite3_value** argv) {
   base::StringSplitter splitter(idx_str, ',');
@@ -188,7 +199,7 @@ int ReadIdxStrAndUpdateCursor(DbSqliteModule::Cursor* cursor,
     cs.op = static_cast<FilterOp>(*base::CStringToUInt32(splitter.cur_token()));
 
     if (int ret = SqliteValueToSqlValueChecked(&cs.value, argv[c_offset++], cs,
-                                               cursor->pVtab);
+                                               c->pVtab);
         ret != SQLITE_OK) {
       return ret;
     }
@@ -215,8 +226,7 @@ int ReadIdxStrAndUpdateCursor(DbSqliteModule::Cursor* cursor,
   if (ReadLetterAndInt('L', &splitter)) {
     auto val_op = sqlite::utils::SqliteValueToSqlValue(argv[c_offset++]);
     if (val_op.type != SqlValue::kLong) {
-      return sqlite::utils::SetError(cursor->pVtab,
-                                     "LIMIT value has to be an INT");
+      return sqlite::utils::SetError(c->pVtab, "LIMIT value has to be an INT");
     }
     q.limit = val_op.AsLong();
   }
@@ -225,22 +235,22 @@ int ReadIdxStrAndUpdateCursor(DbSqliteModule::Cursor* cursor,
   if (ReadLetterAndInt('F', &splitter)) {
     auto val_op = sqlite::utils::SqliteValueToSqlValue(argv[c_offset++]);
     if (val_op.type != SqlValue::kLong) {
-      return sqlite::utils::SetError(cursor->pVtab,
-                                     "OFFSET value has to be an INT");
+      return sqlite::utils::SetError(c->pVtab, "OFFSET value has to be an INT");
     }
     q.offset = static_cast<uint32_t>(val_op.AsLong());
   }
 
-  cursor->query = std::move(q);
+  c->cursor = trace_processor::Cursor::MakeCursor<Callback>(*c->upstream_table,
+                                                            std::move(q));
   return SQLITE_OK;
 }
 
 void FilterAndSortMetatrace(const std::string& table_name,
                             const Table::Schema& schema,
-                            DbSqliteModule::Cursor* cursor,
+                            const Cursor& cursor,
                             metatrace::Record* r) {
   r->AddArg("Table", table_name);
-  for (const Constraint& c : cursor->query.constraints) {
+  for (const Constraint& c : cursor.query().constraints) {
     SafeStringWriter writer;
     writer.AppendString(schema.columns[c.col_idx].name);
 
@@ -301,7 +311,7 @@ void FilterAndSortMetatrace(const std::string& table_name,
     r->AddArg("Constraint", writer.GetStringView());
   }
 
-  for (const auto& o : cursor->query.orders) {
+  for (const auto& o : cursor.query().orders) {
     SafeStringWriter writer;
     writer.AppendString(schema.columns[o.col_idx].name);
     if (o.desc)
@@ -675,14 +685,30 @@ int DbSqliteModule::Filter(sqlite3_vtab_cursor* cursor,
   auto* t = GetVtab(cursor->pVtab);
   auto* s = sqlite::ModuleStateManager<DbSqliteModule>::GetState(t->state);
 
-  // Clear out the iterator before filtering to ensure the destructor is run
-  // before the table's destructor.
-  c->iterator = std::nullopt;
+  bool is_same_idx = idx_num == c->last_idx_num;
+  if (PERFETTO_UNLIKELY(s->computation == TableComputation::kTableFunction)) {
+    PERFETTO_TP_TRACE(
+        metatrace::Category::QUERY_DETAILED, "TABLE_FUNCTION_CALL",
+        [t](metatrace::Record* r) { r->AddArg("Name", t->table_name); });
+    for (uint32_t i = 0; i < c->table_function_arguments.size(); ++i) {
+      c->table_function_arguments[i] =
+          sqlite::utils::SqliteValueToSqlValue(argv[i]);
+    }
+    SQLITE_ASSIGN_OR_RETURN(
+        t, std::unique_ptr<Table> table,
+        s->static_table_function->ComputeTable(c->table_function_arguments));
+    c->dynamic_table = std::move(table);
+    c->upstream_table = c->dynamic_table.get();
+
+    if (is_same_idx) {
+      c->cursor = trace_processor::Cursor::MakeCursor<Callback>(
+          *c->upstream_table, std::move(*c->cursor).TakeQuery());
+    }
+  }
 
   size_t offset = c->table_function_arguments.size();
-  bool is_same_idx = idx_num == c->last_idx_num;
   if (PERFETTO_LIKELY(is_same_idx)) {
-    for (auto& cs : c->query.constraints) {
+    for (auto& cs : c->cursor->Constraints_OnlyChangeValues()) {
       if (int ret = SqliteValueToSqlValueChecked(&cs.value, argv[offset++], cs,
                                                  c->pVtab);
           ret != SQLITE_OK) {
@@ -697,57 +723,28 @@ int DbSqliteModule::Filter(sqlite3_vtab_cursor* cursor,
     c->last_idx_num = idx_num;
   }
 
-  // Compute the dynamic table if it's a table function.
-  if (s->computation == TableComputation::kTableFunction) {
-    PERFETTO_TP_TRACE(
-        metatrace::Category::QUERY_DETAILED, "TABLE_FUNCTION_CALL",
-        [t](metatrace::Record* r) { r->AddArg("Name", t->table_name); });
-    for (uint32_t i = 0; i < c->table_function_arguments.size(); ++i) {
-      c->table_function_arguments[i] =
-          sqlite::utils::SqliteValueToSqlValue(argv[i]);
-    }
-    SQLITE_ASSIGN_OR_RETURN(
-        t, std::unique_ptr<Table> table,
-        s->static_table_function->ComputeTable(c->table_function_arguments));
-    c->dynamic_table = std::move(table);
-    c->upstream_table = c->dynamic_table.get();
-  }
-
-  PERFETTO_TP_TRACE(metatrace::Category::QUERY_DETAILED,
-                    "DB_TABLE_FILTER_AND_SORT",
-                    [s, t, c](metatrace::Record* r) {
-                      FilterAndSortMetatrace(t->table_name, s->schema, c, r);
-                    });
-
-  RowMap filter_map = c->upstream_table->QueryToRowMap(c->query);
-  c->iterator = c->upstream_table->ApplyAndIterateRows(std::move(filter_map));
-  c->eof = !*c->iterator;
+  PERFETTO_TP_TRACE(
+      metatrace::Category::QUERY_DETAILED, "DB_TABLE_FILTER_AND_SORT",
+      [s, t, c](metatrace::Record* r) {
+        FilterAndSortMetatrace(t->table_name, s->schema, *c->cursor, r);
+      });
+  c->cursor->Filter();
   return SQLITE_OK;
 }
 
 int DbSqliteModule::Next(sqlite3_vtab_cursor* cursor) {
-  auto* c = GetCursor(cursor);
-  c->eof = !++*c->iterator;
+  GetCursor(cursor)->cursor->Next();
   return SQLITE_OK;
 }
 
 int DbSqliteModule::Eof(sqlite3_vtab_cursor* cursor) {
-  return GetCursor(cursor)->eof;
+  return GetCursor(cursor)->cursor->IsEof();
 }
 
 int DbSqliteModule::Column(sqlite3_vtab_cursor* cursor,
                            sqlite3_context* ctx,
                            int N) {
-  SqlValue value = GetCursor(cursor)->iterator->Get(static_cast<uint32_t>(N));
-  // We can say kSqliteStatic for strings because all strings are expected
-  // to come from the string pool. Thus they will be valid for the lifetime
-  // of trace processor. Similarily, for bytes, we can also use
-  // kSqliteStatic because for our iterator will hold onto the pointer as
-  // long as we don't call Next(). However, that only happens when Next() is
-  // called on the Cursor itself, at which point SQLite no longer cares
-  // about the bytes pointer.
-  sqlite::utils::ReportSqlValue(ctx, value, sqlite::utils::kSqliteStatic,
-                                sqlite::utils::kSqliteStatic);
+  GetCursor(cursor)->cursor->Column(static_cast<uint32_t>(N), Callback(ctx));
   return SQLITE_OK;
 }
 

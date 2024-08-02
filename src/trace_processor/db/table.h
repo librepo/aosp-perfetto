@@ -155,6 +155,7 @@ class Table {
                            std::vector<uint32_t> col_idxs,
                            bool replace);
 
+  // Returns whether an index on all columns in |cols| exists.
   bool HasIndex(const std::vector<uint32_t>& cols) const {
     return GetIndex(cols).has_value();
   }
@@ -189,8 +190,6 @@ class Table {
   const std::vector<RefPtr<column::OverlayLayer>>& null_layers() const {
     return null_layers_;
   }
-
-  bool HasNullOrOverlayLayer(uint32_t col_idx) const;
 
  protected:
   Table(StringPool*,
@@ -228,6 +227,7 @@ class Table {
 
  private:
   friend class ColumnLegacy;
+  friend class Cursor;
 
   struct ColumnIndex {
     std::string name;
@@ -248,6 +248,8 @@ class Table {
                        uint32_t& cs_offset) const;
   RowMap ApplyIdJoinConstraints(const std::vector<Constraint>&,
                                 uint32_t& cs_offset) const;
+
+  bool HasNullOrOverlayLayer(uint32_t col_idx) const;
 
   StringPool* string_pool_ = nullptr;
   uint32_t row_count_ = 0;
