@@ -17,6 +17,7 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_CURSOR_H_
 #define SRC_TRACE_PROCESSOR_DB_CURSOR_H_
 
+#include <algorithm>
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -66,47 +67,57 @@ class Cursor {
               : std::numeric_limits<uint32_t>::max();
 
       size_t type_index = c.column_states_[i].ptr.index();
-
       c.column_states_[i].callback_options =
           table.null_layers_[i] ? GetCallback<C, true>(type_index)
                                 : GetCallback<C, false>(type_index);
     }
+    c.try_id_search_ = table.ShouldTryIdSearch(c.query_);
     return c;
   }
 
   // Reexecutes the query held by this cursor.
   PERFETTO_ALWAYS_INLINE void Filter() {
-    RowMap rm = table_->QueryToRowMap(query_);
-    bool is_range = rm.IsRange();
+    bool is_range = false;
+    if (PERFETTO_LIKELY(try_id_search_)) {
+      is_range = table_->TryIdSearch(query_.constraints, row_, row_end_);
+    }
     if (PERFETTO_LIKELY(is_range)) {
-      const Range* range = rm.GetIfRange();
-      row_ = range->start;
-      row_count_ = range->end;
-
       offset_count_ = raw_offset_count_;
-      indexes_.resize(range->size() * offset_count_);
+      indexes_.resize(row_end_ == row_ ? 0 : offset_count_);
       indexes_ptr_ = indexes_.data();
-      for (uint32_t i = 0; i < indexes_.size(); ++i) {
-        indexes_[i] = range->start + (i / offset_count_);
-      }
+      std::fill(indexes_.begin(), indexes_.end(), row_);
     } else {
-      std::vector<uint32_t> res = std::move(rm).TakeAsIndexVector();
-      row_ = 0;
-      row_count_ = static_cast<uint32_t>(res.size());
+      RowMap rm = table_->QueryToRowMap(query_);
+      is_range = rm.IsRange();
+      if (PERFETTO_LIKELY(is_range)) {
+        const Range* range = rm.GetIfRange();
+        row_ = range->start;
+        row_end_ = range->end;
 
-      offset_count_ = raw_offset_count_ + 1;
-      indexes_.resize(res.size() * offset_count_);
-      indexes_ptr_ = indexes_.data();
-      for (uint32_t i = 0; i < indexes_.size(); ++i) {
-        indexes_[i] = res[i / offset_count_];
+        offset_count_ = raw_offset_count_;
+        indexes_.resize(range->size() * offset_count_);
+        indexes_ptr_ = indexes_.data();
+        for (uint32_t i = 0; i < indexes_.size(); ++i) {
+          indexes_[i] = range->start + (i / offset_count_);
+        }
+      } else {
+        std::vector<uint32_t> res = std::move(rm).TakeAsIndexVector();
+        row_ = 0;
+        row_end_ = static_cast<uint32_t>(res.size());
+
+        offset_count_ = raw_offset_count_ + 1;
+        indexes_.resize(res.size() * offset_count_);
+        indexes_ptr_ = indexes_.data();
+        for (uint32_t i = 0; i < indexes_.size(); ++i) {
+          indexes_[i] = res[i / offset_count_];
+        }
       }
     }
     for (uint32_t i = 0; i < table_->columns_.size(); ++i) {
       uint32_t offset = column_states_[i].offset;
-      if (offset == std::numeric_limits<uint32_t>::max()) {
+      if (PERFETTO_LIKELY(offset == std::numeric_limits<uint32_t>::max())) {
         column_states_[i].callback =
-            is_range ? column_states_[i].callback_options[kRowNumber]
-                     : column_states_[i].callback_options[kIndexNumber];
+            column_states_[i].callback_options[!is_range];
         continue;
       }
       uint32_t* s = indexes_.data() + offset;
@@ -128,7 +139,7 @@ class Cursor {
     row_++;
   }
 
-  bool IsEof() const { return row_ >= row_count_; }
+  bool IsEof() const { return row_ >= row_end_; }
 
   template <typename C>
   void Column(uint32_t i, const C& callback) {
@@ -238,6 +249,7 @@ class Cursor {
   const StringPool* pool_ = nullptr;
   const Table* table_ = nullptr;
   Query query_;
+  bool try_id_search_ = false;
 
   std::vector<ColumnState> column_states_;
   uint32_t raw_offset_count_ = 0;
@@ -246,7 +258,7 @@ class Cursor {
   uint32_t* indexes_ptr_ = nullptr;
 
   uint32_t row_ = 0;
-  uint32_t row_count_ = 0;
+  uint32_t row_end_ = 0;
   uint32_t offset_count_ = 0;
 };
 

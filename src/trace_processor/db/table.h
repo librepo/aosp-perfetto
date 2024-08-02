@@ -27,6 +27,7 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
+#include "perfetto/public/compiler.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/ref_counted.h"
 #include "src/trace_processor/containers/row_map.h"
@@ -246,10 +247,37 @@ class Table {
 
   RowMap TryApplyIndex(const std::vector<Constraint>&,
                        uint32_t& cs_offset) const;
-  RowMap ApplyIdJoinConstraints(const std::vector<Constraint>&,
-                                uint32_t& cs_offset) const;
 
-  bool HasNullOrOverlayLayer(uint32_t col_idx) const;
+  bool ShouldTryIdSearch(const Query&) const;
+  PERFETTO_ALWAYS_INLINE bool TryIdSearch(const std::vector<Constraint>& cs,
+                                          uint32_t& start,
+                                          uint32_t& end) const {
+    if (cs.front().value.type != SqlValue::Type::kLong) {
+      return false;
+    }
+    auto row = static_cast<uint32_t>(cs.front().value.AsLong());
+    if (row >= row_count()) {
+      start = 0;
+      end = 0;
+      return true;
+    }
+    for (uint32_t i = 1; i < cs.size(); i++) {
+      const Constraint& c = cs[i];
+      switch (ChainForColumn(c.col_idx).SingleSearch(c.op, c.value, row)) {
+        case SingleSearchResult::kNoMatch:
+          start = 0;
+          end = 0;
+          return true;
+        case SingleSearchResult::kMatch:
+          continue;
+        case SingleSearchResult::kNeedsFullSearch:
+          return false;
+      }
+    }
+    start = row;
+    end = row + 1;
+    return true;
+  }
 
   StringPool* string_pool_ = nullptr;
   uint32_t row_count_ = 0;
