@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5ff614f_e28c3b9b",
+        "filename": "src/trace_processor/db/column/types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-02T07:33:38Z",
+      "side": 1,
+      "message": "It\u0027s a uint64_t because that\u0027s what SQLite gives us. There\u0027s no point truncating to something less than what is available to us.",
+      "parentUuid": "a9ed19b4_c327b853",
+      "range": {
+        "startLine": 125,
+        "startChar": 43,
+        "endLine": 125,
+        "endChar": 51
+      },
+      "revId": "a95c1b1a9b3a2a07de468952da61531522d7482d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "168d54ba_a3cae808",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "a95c1b1a9b3a2a07de468952da61531522d7482d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a8ceb7_7763b556",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-02T07:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "168d54ba_a3cae808",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 582,
+        "endChar": 50
+      },
       "revId": "a95c1b1a9b3a2a07de468952da61531522d7482d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
