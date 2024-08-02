@@ -252,8 +252,10 @@ void BenchmarkSliceTableFilter(benchmark::State& state,
 void BenchmarkSliceTableSort(benchmark::State& state,
                              SliceTableForBenchmark& table,
                              std::initializer_list<Order> ob) {
+  Query q;
+  q.orders = ob;
   for (auto _ : state) {
-    benchmark::DoNotOptimize(table.table_.Sort(ob));
+    benchmark::DoNotOptimize(table.table_.QueryToIterator(q));
   }
   state.counters["s/row"] =
       benchmark::Counter(static_cast<double>(table.table_.row_count()),
@@ -264,7 +266,7 @@ void BenchmarkSliceTableSort(benchmark::State& state,
 void BenchmarkExpectedFrameTableQuery(
     benchmark::State& state,
     ExpectedFrameTimelineTableForBenchmark& table,
-    Query q) {
+    const Query& q) {
   for (auto _ : state) {
     benchmark::DoNotOptimize(table.table_.QueryToRowMap(q));
   }
@@ -280,7 +282,7 @@ void BenchmarkExpectedFrameTableQuery(
 
 void BenchmarkFtraceEventTableQuery(benchmark::State& state,
                                     FtraceEventTableForBenchmark& table,
-                                    Query q) {
+                                    const Query& q) {
   for (auto _ : state) {
     benchmark::DoNotOptimize(table.table_.QueryToRowMap(q));
   }
@@ -297,8 +299,10 @@ void BenchmarkFtraceEventTableQuery(benchmark::State& state,
 void BenchmarkFtraceEventTableSort(benchmark::State& state,
                                    FtraceEventTableForBenchmark& table,
                                    std::initializer_list<Order> ob) {
+  Query q;
+  q.orders = ob;
   for (auto _ : state) {
-    benchmark::DoNotOptimize(table.table_.Sort(ob));
+    benchmark::DoNotOptimize(table.table_.QueryToIterator(q));
   }
   state.counters["s/row"] =
       benchmark::Counter(static_cast<double>(table.table_.row_count()),
@@ -411,29 +415,6 @@ void BM_QEFilterOneElement(benchmark::State& state) {
 }
 BENCHMARK(BM_QEFilterOneElement);
 
-void BM_QEFilterWithArrangement(benchmark::State& state) {
-  SliceTableForBenchmark table(state);
-  Order order{table.table_.dur().index_in_table(), false};
-  Table slice_sorted_with_duration = table.table_.Sort({order});
-
-  Constraint c{table.table_.track_id().index_in_table(), FilterOp::kGt,
-               SqlValue::Long(10)};
-  Query q;
-  q.constraints = {c};
-  for (auto _ : state) {
-    benchmark::DoNotOptimize(slice_sorted_with_duration.QueryToRowMap(q));
-  }
-  state.counters["s/row"] = benchmark::Counter(
-      static_cast<double>(slice_sorted_with_duration.row_count()),
-      benchmark::Counter::kIsIterationInvariantRate |
-          benchmark::Counter::kInvert);
-  state.counters["s/out"] = benchmark::Counter(
-      static_cast<double>(table.table_.QueryToRowMap(q).size()),
-      benchmark::Counter::kIsIterationInvariantRate |
-          benchmark::Counter::kInvert);
-}
-BENCHMARK(BM_QEFilterWithArrangement);
-
 void BM_QEDenseNullFilter(benchmark::State& state) {
   HeapGraphObjectTableForBenchmark table(state);
   Constraint c{table.table_.reference_set_id().index_in_table(), FilterOp::kGt,
@@ -489,52 +470,6 @@ void BM_QEIdColumnWithDouble(benchmark::State& state) {
   BenchmarkSliceTableFilter(state, table, {c});
 }
 BENCHMARK(BM_QEIdColumnWithDouble);
-
-void BM_QEFilterOrderedArrangement(benchmark::State& state) {
-  SliceTableForBenchmark table(state);
-  Order order{table.table_.dur().index_in_table(), false};
-  Table slice_sorted_with_duration = table.table_.Sort({order});
-
-  Constraint c{table.table_.dur().index_in_table(), FilterOp::kGt,
-               SqlValue::Long(10)};
-  Query q;
-  q.constraints = {c};
-  for (auto _ : state) {
-    benchmark::DoNotOptimize(slice_sorted_with_duration.QueryToRowMap(q));
-  }
-  state.counters["s/row"] = benchmark::Counter(
-      static_cast<double>(slice_sorted_with_duration.row_count()),
-      benchmark::Counter::kIsIterationInvariantRate |
-          benchmark::Counter::kInvert);
-  state.counters["s/out"] = benchmark::Counter(
-      static_cast<double>(table.table_.QueryToRowMap(q).size()),
-      benchmark::Counter::kIsIterationInvariantRate |
-          benchmark::Counter::kInvert);
-}
-BENCHMARK(BM_QEFilterOrderedArrangement);
-
-void BM_QEFilterNullOrderedArrangement(benchmark::State& state) {
-  SliceTableForBenchmark table(state);
-  Order order{table.table_.parent_id().index_in_table(), false};
-  Table slice_sorted_with_parent_id = table.table_.Sort({order});
-
-  Constraint c{table.table_.parent_id().index_in_table(), FilterOp::kGt,
-               SqlValue::Long(26091)};
-  Query q;
-  q.constraints = {c};
-  for (auto _ : state) {
-    benchmark::DoNotOptimize(slice_sorted_with_parent_id.QueryToRowMap(q));
-  }
-  state.counters["s/row"] = benchmark::Counter(
-      static_cast<double>(slice_sorted_with_parent_id.row_count()),
-      benchmark::Counter::kIsIterationInvariantRate |
-          benchmark::Counter::kInvert);
-  state.counters["s/out"] = benchmark::Counter(
-      static_cast<double>(table.table_.QueryToRowMap(q).size()),
-      benchmark::Counter::kIsIterationInvariantRate |
-          benchmark::Counter::kInvert);
-}
-BENCHMARK(BM_QEFilterNullOrderedArrangement);
 
 void BM_QESliceFilterIndexSearchOneElement(benchmark::State& state) {
   SliceTableForBenchmark table(state);
@@ -613,52 +548,6 @@ void BM_QEDistinctSortedWithDenseSelector(benchmark::State& state) {
   BenchmarkFtraceEventTableQuery(state, table, q);
 }
 BENCHMARK(BM_QEDistinctSortedWithDenseSelector);
-
-void BM_QEDistinctWithArrangement(benchmark::State& state) {
-  SliceTableForBenchmark table(state);
-  Order order{table.table_.dur().index_in_table(), false};
-  Table slice_sorted_with_duration = table.table_.Sort({order});
-
-  Query q;
-  q.order_type = Query::OrderType::kDistinct;
-  q.orders = {table.table_.track_id().descending()};
-
-  for (auto _ : state) {
-    benchmark::DoNotOptimize(slice_sorted_with_duration.QueryToRowMap(q));
-  }
-  state.counters["s/row"] = benchmark::Counter(
-      static_cast<double>(slice_sorted_with_duration.row_count()),
-      benchmark::Counter::kIsIterationInvariantRate |
-          benchmark::Counter::kInvert);
-  state.counters["s/out"] = benchmark::Counter(
-      static_cast<double>(table.table_.QueryToRowMap(q).size()),
-      benchmark::Counter::kIsIterationInvariantRate |
-          benchmark::Counter::kInvert);
-}
-BENCHMARK(BM_QEDistinctWithArrangement);
-
-void BM_QEDistinctSortedWithArrangement(benchmark::State& state) {
-  SliceTableForBenchmark table(state);
-  Order order{table.table_.dur().index_in_table(), false};
-  Table slice_sorted_with_duration = table.table_.Sort({order});
-
-  Query q;
-  q.order_type = Query::OrderType::kDistinctAndSort;
-  q.orders = {table.table_.track_id().descending()};
-
-  for (auto _ : state) {
-    benchmark::DoNotOptimize(slice_sorted_with_duration.QueryToRowMap(q));
-  }
-  state.counters["s/row"] = benchmark::Counter(
-      static_cast<double>(slice_sorted_with_duration.row_count()),
-      benchmark::Counter::kIsIterationInvariantRate |
-          benchmark::Counter::kInvert);
-  state.counters["s/out"] = benchmark::Counter(
-      static_cast<double>(table.table_.QueryToRowMap(q).size()),
-      benchmark::Counter::kIsIterationInvariantRate |
-          benchmark::Counter::kInvert);
-}
-BENCHMARK(BM_QEDistinctSortedWithArrangement);
 
 void BM_QEOffsetLimit(benchmark::State& state) {
   FtraceEventTableForBenchmark table(state);
