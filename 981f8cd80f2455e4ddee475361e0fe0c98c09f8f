@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92907c29_2a2f8bca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-02T13:23:43Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "a1817129_9172eca2",
+      "revId": "981f8cd80f2455e4ddee475361e0fe0c98c09f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1c19310_d7156c38",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-08-02T13:10:19Z",
       "side": 1,
       "message": "Please add a comment description",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 39
+      },
+      "revId": "981f8cd80f2455e4ddee475361e0fe0c98c09f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e995936a_2d9b1012",
+        "filename": "src/trace_processor/db/column/overlay_layer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-02T13:23:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1c19310_d7156c38",
       "range": {
         "startLine": 30,
         "startChar": 2,
