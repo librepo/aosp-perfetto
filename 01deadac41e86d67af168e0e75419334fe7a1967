@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41aaed01_79b9f076",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-02T08:55:18Z",
+      "side": 1,
+      "message": "LGTM % Anna\u0027s comments",
+      "revId": "01deadac41e86d67af168e0e75419334fe7a1967",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6c7c3dd_6c9452fd",
