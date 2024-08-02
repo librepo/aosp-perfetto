@@ -191,7 +191,8 @@ std::optional<TrackId> TrackEventTracker::GetDescriptorTrack(
   // track of a process/thread or a counter track.
   auto* tracks = context_->storage->mutable_track_table();
   uint32_t row = *tracks->id().IndexOf(*track_id);
-  if (!tracks->name()[row].is_null())
+  auto track_name_id = tracks->name()[row];
+  if (!track_name_id || (*track_name_id).is_null())
     return track_id;
 
   // Check reservation for track type.

@@ -90,8 +90,10 @@ TEST_F(PerfSampleTrackerTest, TimebaseTrackName_Counter) {
   EXPECT_TRUE(track_table.is_timebase()[*row_id]);
 
   // Name derived from the timebase.
+  auto track_name_id = track_table.name()[*row_id];
+  ASSERT_TRUE(track_name_id.has_value());
   std::string track_name =
-      context.storage->GetString(track_table.name()[*row_id]).ToStdString();
+      context.storage->GetString(*track_name_id).ToStdString();
   ASSERT_EQ(track_name, "page-faults");
 }
 
@@ -121,8 +123,10 @@ TEST_F(PerfSampleTrackerTest, TimebaseTrackName_Tracepoint) {
   EXPECT_TRUE(track_table.is_timebase()[*row_id]);
 
   // Name derived from the timebase.
+  auto track_name_id = track_table.name()[*row_id];
+  ASSERT_TRUE(track_name_id.has_value());
   std::string track_name =
-      context.storage->GetString(track_table.name()[*row_id]).ToStdString();
+      context.storage->GetString(*track_name_id).ToStdString();
   ASSERT_EQ(track_name, "sched:sched_switch");
 }
 
@@ -145,8 +149,10 @@ TEST_F(PerfSampleTrackerTest, UnknownCounterTreatedAsCpuClock) {
 
   // If the trace doesn't have a PerfSampleDefaults describing the timebase
   // counter, we assume cpu-clock.
+  auto track_name_id = track_table.name()[*row_id];
+  ASSERT_TRUE(track_name_id.has_value());
   std::string track_name =
-      context.storage->GetString(track_table.name()[*row_id]).ToStdString();
+      context.storage->GetString(*track_name_id).ToStdString();
   ASSERT_EQ(track_name, "cpu-clock");
 }
 
@@ -179,8 +185,10 @@ TEST_F(PerfSampleTrackerTest, TimebaseTrackName_ConfigSuppliedName) {
   EXPECT_TRUE(track_table.is_timebase()[*row_id]);
 
   // Using the config-supplied name for the track.
+  auto track_name_id = track_table.name()[*row_id];
+  ASSERT_TRUE(track_name_id.has_value());
   std::string track_name =
-      context.storage->GetString(track_table.name()[*row_id]).ToStdString();
+      context.storage->GetString(*track_name_id).ToStdString();
   ASSERT_EQ(track_name, "test-name");
 }
 

@@ -394,8 +394,8 @@ class TrackEventParser::EventImporter {
           auto* tracks = context_->storage->mutable_track_table();
           auto track_index = tracks->id().IndexOf(track_id_);
           if (track_index) {
-            const StringPool::Id& id = tracks->name()[*track_index];
-            if (id.is_null())
+            auto cur_name_id = tracks->name()[*track_index];
+            if (!cur_name_id || (*cur_name_id).is_null())
               tracks->mutable_name()->Set(*track_index, name_id_);
           }
 
@@ -638,8 +638,7 @@ class TrackEventParser::EventImporter {
 
     // Also import thread_time and thread_instruction_count counters into
     // slice columns to simplify JSON export.
-    StringId counter_name =
-        storage_->counter_track_table().name()[*counter_row];
+    auto counter_name = storage_->counter_track_table().name()[*counter_row];
     if (counter_name == parser_->counter_name_thread_time_id_) {
       thread_timestamp_ = static_cast<int64_t>(value);
     } else if (counter_name ==

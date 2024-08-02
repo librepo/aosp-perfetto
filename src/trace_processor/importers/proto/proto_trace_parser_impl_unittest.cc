@@ -642,7 +642,8 @@ TEST_F(ProtoTraceParserTest, LoadCpuFreqKHz) {
   EXPECT_EQ(context_.storage->cpu_counter_track_table().row_count(), 2u);
 
   auto row = context_.storage->cpu_counter_track_table().FindById(TrackId(0));
-  EXPECT_EQ(context_.storage->GetString(row->name()), "cpufreq");
+  ASSERT_TRUE(row->name());
+  EXPECT_EQ(context_.storage->GetString(*row->name()), "cpufreq");
   EXPECT_EQ(row->ucpu().value, 0u);
 
   row = context_.storage->cpu_counter_track_table().FindById(TrackId(1));

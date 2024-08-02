@@ -118,7 +118,8 @@ TrackId TrackTracker::InternCpuTrack(StringId name, uint32_t cpu) {
 }
 
 TrackId TrackTracker::InternGpuTrack(const tables::GpuTrackTable::Row& row) {
-  GpuTrackTuple tuple{row.name, row.scope, row.context_id.value_or(0)};
+  PERFETTO_CHECK(row.name.has_value());
+  GpuTrackTuple tuple{*row.name, row.scope, row.context_id.value_or(0)};
 
   auto it = gpu_tracks_.find(tuple);
   if (it != gpu_tracks_.end())
@@ -133,7 +134,8 @@ TrackId TrackTracker::InternGpuTrack(const tables::GpuTrackTable::Row& row) {
 
 TrackId TrackTracker::InternGpuWorkPeriodTrack(
     const tables::GpuWorkPeriodTrackTable::Row& row) {
-  GpuWorkPeriodTrackTuple tuple{row.name, row.gpu_id, row.uid};
+  PERFETTO_CHECK(row.name.has_value());
+  GpuWorkPeriodTrackTuple tuple{*row.name, row.gpu_id, row.uid};
 
   auto it = gpu_work_period_tracks_.find(tuple);
   if (it != gpu_work_period_tracks_.end())

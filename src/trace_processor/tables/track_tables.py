@@ -32,10 +32,13 @@ TRACK_TABLE = Table(
     class_name="TrackTable",
     sql_name="track",
     columns=[
-        C("name", CppString()),
+        C("group", CppOptional(CppString())),
         C("parent_id", CppOptional(CppSelfTableId())),
         C("source_arg_set_id", CppOptional(CppUint32())),
         C('machine_id', CppOptional(CppTableId(MACHINE_TABLE))),
+        C("tags", CppOptional(CppString())),
+        C("display_name", CppOptional(CppString())),
+        C("name", CppOptional(CppString())),
     ],
     tabledoc=TableDoc(
         doc='''
@@ -46,10 +49,9 @@ TRACK_TABLE = Table(
         ''',
         group='Tracks',
         columns={
-            'name':
+            'group':
                 '''
-                  Name of the track; can be null for some types of tracks (e.g.
-                  thread tracks).
+                  What is the group the track belongs too.
                 ''',
             'parent_id':
                 '''
@@ -67,6 +69,21 @@ TRACK_TABLE = Table(
             'machine_id':
                 '''
                   Machine identifier, non-null for tracks on a remote machine.
+                ''',
+            'tags':
+                '''
+                  Comma separated values used for defining details of the track
+                  that can't be fetched by joining the track table with another table.
+                ''',
+            'display_name':
+                '''
+                  Forced name of the track. 'Group' and 'tags' will be ignored and
+                  'display names' would be used instead.
+                ''',
+            'name':
+                '''
+                  Name of the track; can be null for some types of tracks (e.g.
+                  thread tracks). 
                 ''',
         }))
 
