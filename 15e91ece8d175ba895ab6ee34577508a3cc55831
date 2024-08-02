@@ -71,6 +71,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b8d54aa_0a325a83",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-02T18:28:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1a2cae5_dac9deaf",
+      "range": {
+        "startLine": 20,
+        "startChar": 52,
+        "endLine": 20,
+        "endChar": 70
+      },
+      "revId": "15e91ece8d175ba895ab6ee34577508a3cc55831",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca800c5c_b8d1f083",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-02T18:28:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c6deb39_d1aacb53",
+      "range": {
+        "startLine": 20,
+        "startChar": 7,
+        "endLine": 20,
+        "endChar": 11
+      },
+      "revId": "15e91ece8d175ba895ab6ee34577508a3cc55831",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0c7a399_2f1e7969",
@@ -84,6 +132,30 @@
       "writtenOn": "2024-08-01T10:12:32Z",
       "side": 1,
       "message": "Those are listed as column, so there is no need to add them here. This should be a detailed description of what is the goal of this table and usage.",
+      "range": {
+        "startLine": 70,
+        "startChar": 10,
+        "endLine": 71,
+        "endChar": 53
+      },
+      "revId": "15e91ece8d175ba895ab6ee34577508a3cc55831",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f27215f_f164b3b8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-02T18:28:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0c7a399_2f1e7969",
       "range": {
         "startLine": 70,
         "startChar": 10,
@@ -141,6 +213,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ca2b45c_8e03a1af",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-02T18:28:19Z",
+      "side": 1,
+      "message": "For EXPECT Timeline \u0026 VSYNC Period, as a user, I think millisecond precision is good enough instead of long digit nanosecond.",
+      "parentUuid": "e70a4b53_35fb65ab",
+      "range": {
+        "startLine": 74,
+        "startChar": 46,
+        "endLine": 74,
+        "endChar": 59
+      },
+      "revId": "15e91ece8d175ba895ab6ee34577508a3cc55831",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1624f7c3_365be95b",
@@ -178,6 +274,30 @@
       "side": 1,
       "message": "I wasn\u0027t aware that I can simply add the change in `per_frame_metrics`.\nThanks a lot. I learn a lot from you.\nLet me try to do it by myself first.",
       "parentUuid": "1624f7c3_365be95b",
+      "range": {
+        "startLine": 119,
+        "startChar": 5,
+        "endLine": 119,
+        "endChar": 83
+      },
+      "revId": "15e91ece8d175ba895ab6ee34577508a3cc55831",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d9e43a_e2e70955",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-02T18:28:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66b99e37_e049a8f8",
       "range": {
         "startLine": 119,
         "startChar": 5,
