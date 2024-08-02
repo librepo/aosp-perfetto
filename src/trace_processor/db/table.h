@@ -40,19 +40,6 @@
 
 namespace perfetto::trace_processor {
 
-namespace {
-
-using OrderedIndices = column::DataLayerChain::OrderedIndices;
-
-OrderedIndices OrderedIndicesFromIndex(const std::vector<uint32_t>& index) {
-  OrderedIndices o;
-  o.data = index.data();
-  o.size = static_cast<uint32_t>(index.size());
-  return o;
-}
-
-}  // namespace
-
 // Represents a table of data with named, strongly typed columns.
 class Table {
  public:
@@ -162,31 +149,23 @@ class Table {
   // TODO(lalitm): make this private.
   RowMap QueryToRowMap(const Query&) const;
 
-  std::optional<OrderedIndices> GetIndex(
-      const std::vector<uint32_t>& cols) const {
-    for (const auto& idx : indexes_) {
-      if (cols.size() >= idx.index.size()) {
-        continue;
-      }
-      if (std::equal(cols.begin(), cols.end(), idx.columns.begin())) {
-        return OrderedIndicesFromIndex(idx.index);
-      }
-    }
-    return std::nullopt;
-  }
-
   // Adds an index onto column.
   // Returns an error if index already exists and `!replace`.
   base::Status CreateIndex(const std::string& name,
                            std::vector<uint32_t> col_idxs,
                            bool replace);
 
+  // TODO(lalitm): do not use anywhere, this needs to be migrated to become
+  // an implementation detail.
+  std::vector<uint32_t> CreateExternalIndex(uint32_t col) const;
+
+  bool HasIndex(const std::vector<uint32_t>& cols) const {
+    return GetIndex(cols).has_value();
+  }
+
   // Removes index from the table.
   // Returns an error if index doesn't exist.
   base::Status DropIndex(const std::string& name);
-
-  // Sorts the table using the specified order by constraints.
-  Table Sort(const std::vector<Order>&) const;
 
   // Returns an iterator over the rows in this table.
   Iterator IterateRows() const { return Iterator(this); }
@@ -261,8 +240,10 @@ class Table {
   };
 
   void CreateChains() const;
-
   Table CopyExceptOverlays() const;
+
+  std::optional<column::DataLayerChain::OrderedIndices> GetIndex(
+      const std::vector<uint32_t>& cols) const;
 
   void ApplyDistinct(const Query&, RowMap*) const;
   void ApplySort(const Query&, RowMap*) const;
