@@ -270,3 +270,21 @@ class Frames(TestSuite):
         160,1,270000000,-268000000,284000000,286000000,266000000,2,132,26
         1000,1,0,200000000,300000000,500000000,480000000,2,138,5
         """))
+
+  def test_android_frame_jank_breakdown(self):
+    return DiffTestBlueprint(
+        trace=Path('../../metrics/graphics/android_jank_cuj.py'),
+        query="""
+        INCLUDE PERFETTO MODULE android.frames.jank_breakdown;
+
+        SELECT * FROM _android_frame_jank_breakdown;
+        """,
+        out=Csv("""
+        "frame_id","frame_count","process_name","upid","track_id","ts","dur","jank_type","jank_total_time","jank_start_latency","jank_cpu_time","jank_gpu_time","jank_overtime","jank_missed_vsync","app_work_duration","major_vsync_dur"
+        20,1,"com.android.systemui",2,9,8000000,28000000,"SurfaceFlinger Scheduling, App Deadline Missed",28000000,0,18000000,10000000,8000000,"[NULL]",20000000,"[NULL]"
+        30,1,"com.android.systemui",2,5,30000000,25000000,"App Deadline Missed",25000000,0,20000000,5000000,5000000,"[NULL]",20000000,"[NULL]"
+        40,1,"com.android.systemui",2,9,40000000,40000000,"App Deadline Missed",40000000,0,19000000,21000000,20000000,"[NULL]",20000000,"[NULL]"
+        60,2,"com.android.systemui",2,5,70000000,20000000,"App Deadline Missed",20000000,0,17000000,3000000,0,"[NULL]",20000000,"[NULL]"
+        90,1,"com.android.systemui",2,5,100000000,23000000,"App Deadline Missed",23000000,0,14000000,9000000,3000000,"[NULL]",20000000,"[NULL]"
+        1000,1,"com.android.systemui",2,5,1100000000,500000000,"App Deadline Missed",500000000,0,200000000,300000000,480000000,"[NULL]",20000000,"[NULL]"
+        """))
