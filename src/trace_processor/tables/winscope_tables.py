@@ -194,6 +194,7 @@ PROTOLOG_TABLE = Table(
         C('tag', CppString()),
         C('message', CppString()),
         C('stacktrace', CppString()),
+        C('at', CppString()),
     ],
     tabledoc=TableDoc(
         doc='Protolog',
@@ -204,6 +205,7 @@ PROTOLOG_TABLE = Table(
             'tag': 'The log tag of the protolog message',
             'message': 'The protolog message',
             'stacktrace': 'Stacktrace captured at the message\'s logpoint',
+            'at': 'The location of the logpoint',
         }))
 
 # Keep this list sorted.
