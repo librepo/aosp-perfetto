@@ -21,6 +21,25 @@ from python.generators.diff_tests.testing import TestSuite
 
 class Frames(TestSuite):
 
+  def test_android_frames_get_frame_table_with_id(self):
+    return DiffTestBlueprint(
+        trace=Path('../../metrics/graphics/android_doframe_depth.py'),
+        query="""
+        INCLUDE PERFETTO MODULE android.frames.timeline;
+
+        SELECT name AS slice, depth, doframe.frame_id
+        FROM (SELECT name, cast_int!(STR_SPLIT(name, ' ', 1)) AS frame_id, depth
+              FROM thread_slice WHERE name GLOB 'Choreographer#doFrame*')
+        LEFT JOIN _get_frame_table_with_id('Choreographer#doFrame*') doframe USING (frame_id) ;
+        """,
+        out=Csv("""
+        "slice","depth","frame_id"
+        "Choreographer#doFrame 10",0,10
+        "Choreographer#doFrame 11",1,11
+        "Choreographer#doFrame 12",2,"[NULL]"
+        "Choreographer#doFrame 13",3,"[NULL]"
+        """))
+
   def test_android_frames_choreographer_do_frame(self):
     return DiffTestBlueprint(
         trace=Path('../../metrics/graphics/android_jank_cuj.py'),
