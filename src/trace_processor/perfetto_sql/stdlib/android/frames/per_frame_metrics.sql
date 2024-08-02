@@ -195,3 +195,93 @@ JOIN android_frames_ui_time USING (frame_id)
 -- `_cpu_time_per_frame_fallback`.
 JOIN _estimated_cpu_time_per_frame USING (frame_id);
 
+-- Break down the frame timeline into several parts which are helpful for performance analysis. Also
+-- to support Click-and-Jump-to-Slice function in ui-plugin query. Need to list columns: `track_id`,
+-- `ts` and `dur`.
+-- For Googlers: more details in go/pixel-perf-metrics-missed-vsync
+CREATE PERFETTO TABLE android_frame_timeline_breakdown(
+    -- Track id from actual_frame_timeline_slice.
+    track_id INT,
+    -- Timestamp of the frame from actual_frame_timeline_slice.
+    ts INT,
+    -- Duration of the frame from actual_frame_timeline_slice.
+    dur INT,
+    -- upid of the frame.
+    upid INT,
+    -- process name of the frame.
+    process STRING,
+    -- Jank type
+    jank_type STRING,
+    -- Frame id
+    frame_id INT,
+    -- Frame total time is the duration between expect.start and actual.end.
+    frame_total_time INT,
+    -- Frame start latency is the duration between expect.start and actual.start.
+    frame_start_latency INT,
+    -- Frame CPU time is the duration across do_frame and draw_frame.
+    -- The value is basically equivalent to actual.end - draw_frame.end.
+    frame_cpu_time INT,
+    -- Frame GPU time is the duration between draw_frame.end and actual.end.
+    -- *Notice that the accounting ignores the overlapped time with CPU since we only care the time
+    -- that blocked by GPU.
+    frame_gpu_time INT,
+    -- Frame overtime is the time that over the deadline.
+    frame_overtime INT
+) AS
+WITH all_draw_frames AS (
+-- For the all_draw_frames table, for multiple draw_frame with the same frame_id, merge them by
+-- MIN(ts), SUM(dur).
+SELECT
+    frame_id,
+    -- ts takes the first slice of the same frame_id.
+    MIN(ts) as draw_frame_ts,
+    -- dur takes the sum of slices those having the same frame_id.
+    SUM(dur) as draw_frame_dur
+FROM android_frames_draw_frame
+JOIN slice USING (id)
+GROUP BY frame_id
+),
+distinct_frames AS (
+    SELECT
+        frame_id,
+        do_frame_id,
+        actual_frame_timeline_id,
+        expected_frame_timeline_id
+    FROM android_frames
+    GROUP BY 1
+),
+frame_process AS (
+    SELECT
+        frame_id,
+        upid,
+        process
+    FROM android_frames_choreographer_do_frame
+    JOIN (SELECT upid, name AS process FROM process) USING (upid)
+),
+frame_jank_types AS (
+    SELECT
+        cast_int!(name) AS frame_id,
+        jank_type
+    FROM actual_frame_timeline_slice
+)
+SELECT
+    frame_id,
+    act.track_id AS track_id,
+    act.ts AS ts,
+    act.dur AS dur,
+    upid,
+    process,
+    jank_type,
+    (act.ts + act.dur) - exp.ts AS frame_total_time,
+    app_vsync_delay AS frame_start_latency,
+    draw_frame_ts + draw_frame_dur - act.ts AS frame_cpu_time,
+    (act.ts + act.dur) - (draw_frame_ts + draw_frame_dur) AS frame_gpu_time,
+    (act.ts + act.dur) - (exp.ts + exp.dur) AS frame_overtime
+FROM android_app_vsync_delay_per_frame
+JOIN all_draw_frames USING (frame_id)
+JOIN distinct_frames f USING (frame_id)
+JOIN slice do_frame ON (f.do_frame_id = do_frame.id)
+JOIN slice act ON (f.actual_frame_timeline_id = act.id)
+JOIN slice exp ON (f.expected_frame_timeline_id = exp.id)
+JOIN frame_process USING (frame_id)
+JOIN frame_jank_types USING(frame_id)
