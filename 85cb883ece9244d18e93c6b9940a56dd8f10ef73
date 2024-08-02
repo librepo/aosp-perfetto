@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49ff3614_380b74e3",
+        "filename": "test/trace_processor/diff_tests/parser/parsing/tests_sys_stats.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-02T01:10:54Z",
+      "side": 1,
+      "message": "Let me know if this is a good place to put these tests, as there is a comment in parsing/tests.py not to add new tests there.\n\nI\u0027ve added the thermal zone diff test as well.",
+      "fixSuggestions": [
+        {
+          "fixId": "d8ef1241_4fdcc8a7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/parser/parsing/tests_sys_stats.py",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "  def test_thermal_zone(self):\n"
+            }
+          ]
+        }
+      ],
+      "revId": "85cb883ece9244d18e93c6b9940a56dd8f10ef73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
