@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd895b4d_de2e3cf5",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-02T08:01:33Z",
+      "side": 1,
+      "message": "Can we just inline this?",
+      "range": {
+        "startLine": 234,
+        "startChar": 33,
+        "endLine": 235,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "89d87567_8c88e799",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/db/table.cc",
+              "range": {
+                "startLine": 234,
+                "startChar": 0,
+                "endLine": 245,
+                "endChar": 0
+              },
+              "replacement": "  RowMap rm \u003d TryApplyIndex(q.constraints, cs_offset);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d108b3663d81ce60e8a5a69999f2db5945a13ac3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18680f9d_7fbd8fad",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-02T08:01:33Z",
+      "side": 1,
+      "message": "HasNullOrOverlayLayer? Overlay is overloaded here.",
+      "range": {
+        "startLine": 339,
+        "startChar": 12,
+        "endLine": 339,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "619bd779_2ef59bcc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/db/table.cc",
+              "range": {
+                "startLine": 240,
+                "startChar": 0,
+                "endLine": 241,
+                "endChar": 0
+              },
+              "replacement": "      columns_[cs.front().col_idx].IsId() \u0026\u0026\n      !HasNullOrOverlayLayer(cs.front().col_idx)) {\n"
+            },
+            {
+              "path": "src/trace_processor/db/table.cc",
+              "range": {
+                "startLine": 339,
+                "startChar": 0,
+                "endLine": 340,
+                "endChar": 0
+              },
+              "replacement": "bool Table::HasNullOrOverlayLayer(uint32_t col_idx) const {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d108b3663d81ce60e8a5a69999f2db5945a13ac3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
