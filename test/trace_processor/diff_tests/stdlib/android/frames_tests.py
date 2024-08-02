@@ -228,3 +228,30 @@ class Frames(TestSuite):
         160,-266000000,273000000,2000000,1,1,1,1
         1000,-480000000,250000000,100000000,1,1,1,1
         """))
+
+  def test_android_frame_timeline_breakdown(self):
+    return DiffTestBlueprint(
+        trace=Path('../../metrics/graphics/android_jank_cuj.py'),
+        query="""
+        INCLUDE PERFETTO MODULE android.frames.per_frame_metrics;
+
+        SELECT * FROM android_frame_timeline_breakdown;
+        """,
+        out=Csv("""
+        "frame_id","track_id","ts","dur","upid","process","frame_start_latency","frame_total_time","frame_gpu_time","frame_cpu_time","frame_overtime"
+        10,5,0,16000000,2,"com.android.systemui",0,16000000,11000000,5000000,0
+        20,9,8000000,28000000,2,"com.android.systemui",0,28000000,10000000,18000000,8000000
+        30,5,30000000,25000000,2,"com.android.systemui",0,25000000,5000000,20000000,5000000
+        40,9,40000000,40000000,2,"com.android.systemui",0,40000000,21000000,19000000,20000000
+        60,5,70000000,10000000,2,"com.android.systemui",0,10000000,-7000000,17000000,-10000000
+        90,5,100000000,23000000,2,"com.android.systemui",0,23000000,13000000,10000000,3000000
+        100,5,200000000,22000000,2,"com.android.systemui",0,22000000,12000000,10000000,2000000
+        110,5,300000000,61000000,2,"com.android.systemui",0,61000000,57000000,4000000,41000000
+        120,5,400000000,61000000,2,"com.android.systemui",0,61000000,57000000,4000000,41000000
+        130,5,500000000,2000000,2,"com.android.systemui",0,2000000,-54000000,56000000,-18000000
+        140,5,608600000,17000000,2,"com.android.systemui",8600000,25600000,-400000,17400000,5600000
+        145,5,650000000,20000000,2,"com.android.systemui",0,20000000,10000000,10000000,0
+        150,5,700500000,14500000,2,"com.android.systemui",500000,15000000,0,14500000,-5000000
+        160,26,1070000000,16000000,2,"com.android.systemui",270000000,286000000,284000000,-268000000,266000000
+        1000,5,1100000000,500000000,2,"com.android.systemui",0,500000000,300000000,200000000,480000000
+        """))
