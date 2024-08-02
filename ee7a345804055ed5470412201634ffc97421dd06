@@ -142,6 +142,24 @@
       "parentUuid": "7165b6cf_b5ddd458",
       "revId": "ee7a345804055ed5470412201634ffc97421dd06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19828f61_7deef9e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-02T07:18:53Z",
+      "side": 1,
+      "message": "I agree with carlos. Loading with `SELECT 1;` would be perfect.",
+      "parentUuid": "7383049a_8bb63451",
+      "revId": "ee7a345804055ed5470412201634ffc97421dd06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
