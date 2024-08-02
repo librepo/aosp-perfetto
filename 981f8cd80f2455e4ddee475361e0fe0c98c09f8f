@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1817129_9172eca2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-02T13:10:19Z",
+      "side": 1,
+      "message": "Based on this CL I don\u0027t understand the purpose of `stride`",
+      "revId": "981f8cd80f2455e4ddee475361e0fe0c98c09f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1c19310_d7156c38",
+        "filename": "src/trace_processor/db/column/overlay_layer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-02T13:10:19Z",
+      "side": 1,
+      "message": "Please add a comment description",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 39
+      },
+      "revId": "981f8cd80f2455e4ddee475361e0fe0c98c09f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
