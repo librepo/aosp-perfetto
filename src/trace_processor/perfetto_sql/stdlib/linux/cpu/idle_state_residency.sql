@@ -1,0 +1,64 @@
+--
+-- Copyright 2024 The Android Open Source Project
+--
+-- Licensed under the Apache License, Version 2.0 (the "License");
+-- you may not use this file except in compliance with the License.
+-- You may obtain a copy of the License at
+--
+--     https://www.apache.org/licenses/LICENSE-2.0
+--
+-- Unless required by applicable law or agreed to in writing, software
+-- distributed under the License is distributed on an "AS IS" BASIS,
+-- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-- See the License for the specific language governing permissions and
+-- limitations under the License.
+
+INCLUDE PERFETTO MODULE counters.intervals;
+
+-- Counter information for percentage of time spent in each idle state across
+-- all CPUs.
+DROP TABLE IF EXISTS cpu_idle_state_residency_counters;
+CREATE PERFETTO TABLE cpu_idle_state_residency_counters(
+  -- Starting timestamp of the counter
+  ts LONG,
+  -- Name of cpuidle state.
+  name STRING,
+  -- percentage of time all cpus spend in one state.
+  idle_percentage DOUBLE
+) AS
+WITH residency_deltas AS (
+  SELECT
+  c.track_id as id,
+  ts,
+  value,
+  c.name,
+  cct.cpu,
+  value - (LAG(value) OVER (PARTITION BY c.name, cct.cpu ORDER BY ts)) as delta
+  FROM counters c
+  JOIN cpu_counter_track cct on c.track_id=cct.id
+  WHERE c.name GLOB "cpuidle.*"
+),
+total_residency_calc AS (
+SELECT
+  ts,
+  name,
+  sum(delta) as total_residency,
+  ((SELECT count(distinct cpu) from cpu_counter_track) * ((ts - LAG(ts,1) over (partition by name order by ts))/cast(1000 as float)))  as time_slice
+FROM residency_deltas
+GROUP BY ts, name
+)
+SELECT
+  ts,
+  name,
+  MIN(100, (total_residency / time_slice) * 100) as idle_percentage
+FROM total_residency_calc
+WHERE time_slice IS NOT NULL
+UNION ALL
+-- Add c0 state residency calculations.
+SELECT
+  ts,
+  "cpuidle.C0" as name,
+  (MAX(0,time_slice - SUM(total_residency)) / time_slice) * 100 AS idle_percentage
+FROM total_residency_calc
+WHERE time_slice IS NOT NULL
+GROUP BY ts, time_slice;
