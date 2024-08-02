@@ -39,7 +39,7 @@ WITH all_found AS (
         utid,
         upid
     FROM thread_slice
-    WHERE name GLOB $glob_str AND depth = 0
+    WHERE name GLOB $glob_str AND depth IN (0, 1)
 )
 SELECT *
 FROM all_found
