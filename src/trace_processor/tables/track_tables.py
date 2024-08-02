@@ -36,6 +36,9 @@ TRACK_TABLE = Table(
         C("parent_id", CppOptional(CppSelfTableId())),
         C("source_arg_set_id", CppOptional(CppUint32())),
         C('machine_id', CppOptional(CppTableId(MACHINE_TABLE))),
+        C("classification", CppOptional(CppString())),
+        C("tags", CppOptional(CppString())),
+        C("display_name", CppOptional(CppString())),
     ],
     tabledoc=TableDoc(
         doc='''
@@ -67,6 +70,22 @@ TRACK_TABLE = Table(
             'machine_id':
                 '''
                   Machine identifier, non-null for tracks on a remote machine.
+                ''',
+            'classification':
+                '''
+                  Classification of this track. Responsible for grouping
+                  similar tracks together.
+                ''',
+            'tags':
+                '''
+                  Comma separated values used for defining details of the
+                  track that can't be fetched by joining the track table with
+                  another table.
+                ''',
+            'display_name':
+                '''
+                  Forced name of the track. 'Classification' and 'tags' will be
+                  ignored and 'display names' would be used instead.
                 ''',
         }))
 
