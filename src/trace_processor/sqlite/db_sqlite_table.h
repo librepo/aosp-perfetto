@@ -78,19 +78,11 @@ struct DbSqliteModule : public sqlite::Module<DbSqliteModule> {
     std::string table_name;
   };
   struct Cursor : public sqlite::Module<DbSqliteModule>::Cursor {
-    enum class Mode {
-      kSingleRow,
-      kTable,
-    };
-
     const Table* upstream_table = nullptr;
 
     // Only valid for |db_sqlite_table_->computation_| ==
     // TableComputation::kDynamic.
     std::unique_ptr<Table> dynamic_table;
-
-    // Only valid for Mode::kSingleRow.
-    std::optional<uint32_t> single_row;
 
     // Only valid for Mode::kTable.
     std::optional<Table::Iterator> iterator;
@@ -105,8 +97,6 @@ struct DbSqliteModule : public sqlite::Module<DbSqliteModule> {
     // Stores the count of repeated equality queries to decide whether it is
     // wortwhile to sort |db_table| to create |sorted_cache_table|.
     uint32_t repeated_cache_count = 0;
-
-    Mode mode = Mode::kSingleRow;
 
     int last_idx_num = -1;
     Query query;
