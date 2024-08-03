@@ -17,6 +17,7 @@ import("../../../../gn/perfetto.gni")
 source_set("base") {
   sources = [
     "android_utils.h",
+    "async.h",
     "base64.h",
     "circular_queue.h",
     "container_annotations.h",
@@ -36,6 +37,7 @@ source_set("base") {
     "periodic_task.h",
     "pipe.h",
     "platform.h",
+    "promise.h",
     "scoped_file.h",
     "scoped_mmap.h",
     "small_set.h",
