@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d7bce5f_a41e6e34",
+        "filename": "src/trace_processor/tables/track_tables.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-03T14:43:23Z",
+      "side": 1,
+      "message": "Consider making this an intrinsic and adding a view in SQL to allow easier documentation.",
+      "range": {
+        "startLine": 33,
+        "startChar": 14,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "be368a07_96bfe2a8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/tables/track_tables.py",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "    sql_name\u003d\"__intrinsic_track\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4e16443fcf9a2e60c441b6c1dc132cb1ed3ebb61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d2e05c_a92bfe90",
+        "filename": "src/trace_processor/tables/track_tables.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-03T14:43:23Z",
+      "side": 1,
+      "message": "Let\u0027s keep these columns hidden until we have confidence in the behaviour.",
+      "range": {
+        "startLine": 38,
+        "startChar": 64,
+        "endLine": 41,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "04642491_abe751e3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/tables/track_tables.py",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "        C(\"machine_id\", CppOptional(CppTableId(MACHINE_TABLE))),\n"
+            },
+            {
+              "path": "src/trace_processor/tables/track_tables.py",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "        },\n        hidden_columns\u003d[\u0027machine_id\u0027]))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4e16443fcf9a2e60c441b6c1dc132cb1ed3ebb61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99a74584_1c301771",
+        "filename": "src/trace_processor/tables/track_tables.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-03T14:43:23Z",
+      "side": 1,
+      "message": "Here and below: some examples would help a lot.",
+      "range": {
+        "startLine": 74,
+        "startChar": 29,
+        "endLine": 77,
+        "endChar": 42
+      },
+      "revId": "4e16443fcf9a2e60c441b6c1dc132cb1ed3ebb61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddde41f5_d532e266",
+        "filename": "src/trace_processor/tables/track_tables.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-03T14:43:23Z",
+      "side": 1,
+      "message": "Why are these not values in the args table? That would make them both more easily searchable and is more in the \"spirit\" of SQL.",
+      "range": {
+        "startLine": 78,
+        "startChar": 20,
+        "endLine": 84,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "34dd4f79_4938d551",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/tables/track_tables.py",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/tables/track_tables.py",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "4e16443fcf9a2e60c441b6c1dc132cb1ed3ebb61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "560da98b_b08411df",
+        "filename": "src/trace_processor/tables/track_tables.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-03T14:43:23Z",
+      "side": 1,
+      "message": "How does this interact with name? Should we not just use name as the display name given the state of affairs today?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dffc7034_f0c80e58",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/tables/track_tables.py",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "                  Forced name of the track. \u0027Classification\u0027 and \u0027tags\u0027 will\n                  be ignored and \u0027display names\u0027 would be used instead.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4e16443fcf9a2e60c441b6c1dc132cb1ed3ebb61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
