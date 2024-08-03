@@ -129,27 +129,6 @@ class Table {
   Table(Table&& other) noexcept { *this = std::move(other); }
   Table& operator=(Table&& other) noexcept;
 
-  // Return a chain corresponding to a given column.
-  const column::DataLayerChain& ChainForColumn(uint32_t col_idx) const {
-    return *chains_[col_idx];
-  }
-
-  // Applies the RowMap |rm| onto this table and returns an iterator over the
-  // resulting rows.
-  Iterator QueryToIterator(const Query& q) const {
-    return ApplyAndIterateRows(QueryToRowMap(q));
-  }
-
-  // Do not add any further uses.
-  // TODO(lalitm): make this private.
-  Iterator ApplyAndIterateRows(RowMap rm) const {
-    return Iterator(this, std::move(rm));
-  }
-
-  // Do not add any further uses.
-  // TODO(lalitm): make this private.
-  RowMap QueryToRowMap(const Query&) const;
-
   // Adds an index onto column.
   // Returns an error if index already exists and `!replace`.
   base::Status CreateIndex(const std::string& name,
@@ -183,8 +162,9 @@ class Table {
   }
 
   uint32_t row_count() const { return row_count_; }
-  StringPool* string_pool() const { return string_pool_; }
   const std::vector<ColumnLegacy>& columns() const { return columns_; }
+  StringPool* string_pool() const { return string_pool_; }
+
   const std::vector<RefPtr<column::StorageLayer>>& storage_layers() const {
     return storage_layers_;
   }
@@ -197,6 +177,10 @@ class Table {
         uint32_t row_count,
         std::vector<ColumnLegacy>,
         std::vector<ColumnStorageOverlay>);
+
+  Iterator QueryToIterator(const Query& q) const {
+    return Iterator(this, QueryToRowMap(q));
+  }
 
   void CopyLastInsertFrom(const std::vector<ColumnStorageOverlay>& overlays) {
     PERFETTO_DCHECK(overlays.size() <= overlays_.size());
@@ -231,6 +215,7 @@ class Table {
   friend class CursorBase;
   template <typename C>
   friend class Cursor;
+  friend class QueryExecutor;
 
   struct ColumnIndex {
     std::string name;
@@ -244,11 +229,17 @@ class Table {
   std::optional<column::DataLayerChain::OrderedIndices> GetIndex(
       const std::vector<uint32_t>& cols) const;
 
+  RowMap QueryToRowMap(const Query&) const;
+
   void ApplyDistinct(const Query&, RowMap*) const;
   void ApplySort(const Query&, RowMap*) const;
 
   RowMap TryApplyIndex(const std::vector<Constraint>&,
                        uint32_t& cs_offset) const;
+
+  const column::DataLayerChain& ChainForColumn(uint32_t col_idx) const {
+    return *chains_[col_idx];
+  }
 
   bool ShouldTryIdSearch(const Query&) const;
   PERFETTO_ALWAYS_INLINE bool TryIdSearch(const std::vector<Constraint>& cs,
