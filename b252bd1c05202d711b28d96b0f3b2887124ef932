@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad2d331f_e324f657",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-03T13:22:29Z",
+      "side": 1,
+      "message": "LGTM, but I\u0027d like Anna to approve the SQL",
+      "revId": "b252bd1c05202d711b28d96b0f3b2887124ef932",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
