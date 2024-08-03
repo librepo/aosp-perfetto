@@ -1446,6 +1446,9 @@ perfetto_filegroup(
 perfetto_filegroup(
     name = "src_trace_processor_db_db",
     srcs = [
+        "src/trace_processor/db/cursor.h",
+        "src/trace_processor/db/cursor_base.cc",
+        "src/trace_processor/db/cursor_base.h",
         "src/trace_processor/db/runtime_table.cc",
         "src/trace_processor/db/runtime_table.h",
     ],
