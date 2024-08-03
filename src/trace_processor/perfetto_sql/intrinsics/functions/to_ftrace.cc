@@ -15,17 +15,25 @@
  */
 
 #include "src/trace_processor/perfetto_sql/intrinsics/functions/to_ftrace.h"
+#include <cstdint>
+#include <functional>
+#include <optional>
+#include <vector>
 
-#include "perfetto/base/compiler.h"
 #include "perfetto/base/status.h"
-#include "perfetto/ext/base/string_utils.h"
+#include "perfetto/ext/base/string_view.h"
+#include "perfetto/ext/base/string_writer.h"
 #include "perfetto/trace_processor/basic_types.h"
+#include "src/trace_processor/containers/null_term_string_view.h"
+#include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/importers/common/system_info_tracker.h"
 #include "src/trace_processor/importers/ftrace/ftrace_descriptors.h"
-#include "src/trace_processor/sqlite/sqlite_utils.h"
+#include "src/trace_processor/storage/trace_storage.h"
+#include "src/trace_processor/tables/metadata_tables_py.h"
 #include "src/trace_processor/types/gfp_flags.h"
 #include "src/trace_processor/types/softirq_action.h"
 #include "src/trace_processor/types/task_state.h"
+#include "src/trace_processor/types/trace_processor_context.h"
 #include "src/trace_processor/types/variadic.h"
 
 #include "protos/perfetto/trace/ftrace/binder.pbzero.h"
@@ -56,6 +64,12 @@ struct FtraceTime {
   const int64_t secs;
   const int64_t micros;
 };
+
+Query GetArgQuery(const tables::ArgTable& table, uint32_t arg_set_id) {
+  Query q;
+  q.constraints = {table.arg_set_id().eq(arg_set_id)};
+  return q;
+}
 
 class ArgsSerializer {
  public:
@@ -130,11 +144,10 @@ class ArgsSerializer {
 
   const TraceStorage* storage_ = nullptr;
   TraceProcessorContext* context_ = nullptr;
-  ArgSetId arg_set_id_ = kInvalidArgSetId;
   NullTermStringView event_name_;
   std::vector<std::optional<uint32_t>>* field_id_to_arg_index_;
 
-  RowMap row_map_;
+  tables::ArgTable::ConstIterator it_;
   uint32_t start_row_ = 0;
 
   base::StringWriter* writer_ = nullptr;
@@ -146,21 +159,16 @@ ArgsSerializer::ArgsSerializer(
     NullTermStringView event_name,
     std::vector<std::optional<uint32_t>>* field_id_to_arg_index,
     base::StringWriter* writer)
-    : context_(context),
-      arg_set_id_(arg_set_id),
+    : storage_(context->storage.get()),
+      context_(context),
       event_name_(event_name),
       field_id_to_arg_index_(field_id_to_arg_index),
+      it_(context->storage->arg_table().FilterToIterator(
+          GetArgQuery(context->storage->arg_table(), arg_set_id))),
       writer_(writer) {
-  storage_ = context_->storage.get();
-  const auto& args = storage_->arg_table();
-  const auto& set_ids = args.arg_set_id();
-
   // We assume that the row map is a contiguous range (which is always the case
   // because arg_set_ids are contiguous by definition).
-  Query q;
-  q.constraints = {set_ids.eq(arg_set_id_)};
-  row_map_ = args.QueryToRowMap(q);
-  start_row_ = row_map_.empty() ? 0 : row_map_.Get(0);
+  start_row_ = it_ ? it_.row_number().row_number() : 0;
 
   // If the vector already has entries, we've previously cached the mapping
   // from field id to arg index.
@@ -185,11 +193,13 @@ ArgsSerializer::ArgsSerializer(
   field_id_to_arg_index_->resize(max + 1);
 
   // Go through each field id and find the entry in the args table for that
-  for (uint32_t i = 1; i <= max; ++i) {
-    for (auto it = row_map_.IterateRows(); it; it.Next()) {
-      base::StringView key = args.key().GetString(it.index());
+  auto it = storage_->arg_table().FilterToIterator(
+      GetArgQuery(context->storage->arg_table(), arg_set_id));
+  for (; it; ++it) {
+    for (uint32_t i = 1; i <= max; ++i) {
+      base::StringView key = context->storage->GetString(it.key());
       if (key == descriptor->fields[i].name) {
-        (*field_id_to_arg_index)[i] = it.row();
+        (*field_id_to_arg_index)[i] = it.row_number().row_number();
         break;
       }
     }
@@ -197,7 +207,7 @@ ArgsSerializer::ArgsSerializer(
 }
 
 void ArgsSerializer::SerializeArgs() {
-  if (row_map_.empty())
+  if (!it_)
     return;
 
   if (event_name_ == "sched_switch") {
@@ -513,8 +523,8 @@ void ArgsSerializer::SerializeArgs() {
     WriteArgForField(CAT::kCommFieldNumber, DVW());
     return;
   }
-  for (auto it = row_map_.IterateRows(); it; it.Next()) {
-    WriteArgAtRow(it.index(), DVW());
+  for (; it_; ++it_) {
+    WriteArgAtRow(it_.row_number().row_number(), DVW());
   }
 }
 

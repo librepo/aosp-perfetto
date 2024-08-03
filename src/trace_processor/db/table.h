@@ -129,26 +129,11 @@ class Table {
   Table(Table&& other) noexcept { *this = std::move(other); }
   Table& operator=(Table&& other) noexcept;
 
-  // Return a chain corresponding to a given column.
-  const column::DataLayerChain& ChainForColumn(uint32_t col_idx) const {
-    return *chains_[col_idx];
-  }
-
   // Applies the RowMap |rm| onto this table and returns an iterator over the
   // resulting rows.
   Iterator QueryToIterator(const Query& q) const {
-    return ApplyAndIterateRows(QueryToRowMap(q));
+    return Iterator(this, QueryToRowMap(q));
   }
-
-  // Do not add any further uses.
-  // TODO(lalitm): make this private.
-  Iterator ApplyAndIterateRows(RowMap rm) const {
-    return Iterator(this, std::move(rm));
-  }
-
-  // Do not add any further uses.
-  // TODO(lalitm): make this private.
-  RowMap QueryToRowMap(const Query&) const;
 
   // Adds an index onto column.
   // Returns an error if index already exists and `!replace`.
@@ -231,6 +216,7 @@ class Table {
   friend class CursorBase;
   template <typename C>
   friend class Cursor;
+  friend class QueryExecutor;
 
   struct ColumnIndex {
     std::string name;
@@ -244,11 +230,17 @@ class Table {
   std::optional<column::DataLayerChain::OrderedIndices> GetIndex(
       const std::vector<uint32_t>& cols) const;
 
+  RowMap QueryToRowMap(const Query&) const;
+
   void ApplyDistinct(const Query&, RowMap*) const;
   void ApplySort(const Query&, RowMap*) const;
 
   RowMap TryApplyIndex(const std::vector<Constraint>&,
                        uint32_t& cs_offset) const;
+
+  const column::DataLayerChain& ChainForColumn(uint32_t col_idx) const {
+    return *chains_[col_idx];
+  }
 
   bool ShouldTryIdSearch(const Query&) const;
   PERFETTO_ALWAYS_INLINE bool TryIdSearch(const std::vector<Constraint>& cs,

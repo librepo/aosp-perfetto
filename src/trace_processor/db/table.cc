@@ -247,7 +247,6 @@ base::Status Table::CreateIndex(const std::string& name,
     q.orders.push_back({c});
   }
   std::vector<uint32_t> index = QueryToRowMap(q).TakeAsIndexVector();
-
   auto it = std::find_if(
       indexes_.begin(), indexes_.end(),
       [&name](const ColumnIndex& idx) { return idx.name == name; });
