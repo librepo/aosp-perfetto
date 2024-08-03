@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9409da95_ddf2968d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-03T14:25:35Z",
+      "side": 1,
+      "message": "With this change the tests are failing. It is an issue, as those tests were made to be identical to macrobenchmark tests, which means that the change you want to make would redefine the vsync_delay metric. I don\u0027t really know what to do about it. Maybe it\u0027s worth discussing with someone from macrobenchmark (@ccraik?) this change?",
+      "revId": "58e8a17e0a78afdb1b3f7d4ca0a97c4db85555d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
