@@ -30,6 +30,7 @@ CursorBase::CursorBase(const Table& table, Query query)
     : pool_(table.string_pool()),
       table_(&table),
       query_(std::move(query)),
+      try_id_search_(table.ShouldTryIdSearch(query_)),
       column_states_(table.columns().size()) {
   PERFETTO_CHECK(table.columns().size() < 64);
 
