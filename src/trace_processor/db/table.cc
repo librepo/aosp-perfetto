@@ -247,7 +247,6 @@ base::Status Table::CreateIndex(const std::string& name,
     q.orders.push_back({c});
   }
   std::vector<uint32_t> index = QueryToRowMap(q).TakeAsIndexVector();
-
   auto it = std::find_if(
       indexes_.begin(), indexes_.end(),
       [&name](const ColumnIndex& idx) { return idx.name == name; });
@@ -336,7 +335,7 @@ RowMap Table::TryApplyIndex(const std::vector<Constraint>& c_vec,
   std::vector<uint32_t> maybe_idx_cols;
   for (const auto& c : c_vec) {
     // Id columns shouldn't use index.
-    if (columns()[c.col_idx].IsId()) {
+    if (columns_[c.col_idx].IsId()) {
       break;
     }
     // The operation has to support sorting.
