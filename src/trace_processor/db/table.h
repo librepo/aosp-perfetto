@@ -44,66 +44,6 @@ namespace perfetto::trace_processor {
 // Represents a table of data with named, strongly typed columns.
 class Table {
  public:
-  // Iterator over the rows of the table.
-  class Iterator {
-   public:
-    explicit Iterator(const Table* table) : table_(table) {
-      its_.reserve(table->overlays().size());
-      for (const auto& rm : table->overlays()) {
-        its_.emplace_back(rm.IterateRows());
-      }
-    }
-
-    // Creates an iterator which iterates over |table| by first creating
-    // overlays by Applying |apply| to the existing overlays and using the
-    // indices there for iteration.
-    explicit Iterator(const Table* table, RowMap apply) : table_(table) {
-      overlays_.reserve(table->overlays().size());
-      its_.reserve(table->overlays().size());
-      for (const auto& rm : table->overlays()) {
-        overlays_.emplace_back(rm.SelectRows(apply));
-        its_.emplace_back(overlays_.back().IterateRows());
-      }
-    }
-
-    Iterator(Iterator&&) noexcept = default;
-    Iterator& operator=(Iterator&&) = default;
-
-    Iterator(const Iterator&) = delete;
-    Iterator& operator=(const Iterator&) = delete;
-
-    // Advances the iterator to the next row of the table.
-    Iterator& operator++() {
-      for (auto& it : its_) {
-        it.Next();
-      }
-      return *this;
-    }
-
-    // Returns whether the row the iterator is pointing at is valid.
-    explicit operator bool() const { return bool(its_[0]); }
-
-    // Returns the value at the current row for column |col_idx|.
-    SqlValue Get(uint32_t col_idx) const {
-      const auto& col = table_->columns_[col_idx];
-      return col.GetAtIdx(its_[col.overlay_index()].index());
-    }
-
-    // Returns the storage index for the current row for column |col_idx|.
-    uint32_t StorageIndexForColumn(uint32_t col_idx) const {
-      const auto& col = table_->columns_[col_idx];
-      return its_[col.overlay_index()].index();
-    }
-
-    // Returns the storage index for the last overlay.
-    uint32_t StorageIndexForLastOverlay() const { return its_.back().index(); }
-
-   private:
-    const Table* table_ = nullptr;
-    std::vector<ColumnStorageOverlay> overlays_;
-    std::vector<ColumnStorageOverlay::Iterator> its_;
-  };
-
   // Helper class storing the schema of the table. This allows decisions to be
   // made about operations on the table without materializing the table - this
   // may be expensive for dynamically computed tables.
@@ -144,9 +84,6 @@ class Table {
   // Returns an error if index doesn't exist.
   base::Status DropIndex(const std::string& name);
 
-  // Returns an iterator over the rows in this table.
-  Iterator IterateRows() const { return Iterator(this); }
-
   // Creates a copy of this table.
   Table Copy() const;
 
@@ -177,10 +114,6 @@ class Table {
         uint32_t row_count,
         std::vector<ColumnLegacy>,
         std::vector<ColumnStorageOverlay>);
-
-  Iterator QueryToIterator(const Query& q) const {
-    return Iterator(this, QueryToRowMap(q));
-  }
 
   void CopyLastInsertFrom(const std::vector<ColumnStorageOverlay>& overlays) {
     PERFETTO_DCHECK(overlays.size() <= overlays_.size());

@@ -20,6 +20,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <initializer_list>
+#include <optional>
 #include <type_traits>
 #include <utility>
 #include <vector>
@@ -32,9 +33,12 @@
 #include "src/trace_processor/db/column.h"
 #include "src/trace_processor/db/column/overlay_layer.h"
 #include "src/trace_processor/db/column/storage_layer.h"
+#include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/db/column_storage.h"
 #include "src/trace_processor/db/column_storage_overlay.h"
 #include "src/trace_processor/db/table.h"
+#include "src/trace_processor/db/table_cursor.h"
+#include "src/trace_processor/db/typed_column_internal.h"
 
 namespace perfetto::trace_processor::macros_internal {
 
@@ -151,15 +155,78 @@ class MacroTable : public Table {
   const MacroTable* parent_ = nullptr;
 };
 
+// Helper to check if a type is of std::optional<T>.
+template <typename T>
+struct is_optional : public std::false_type {
+  using non_optional_type = T;
+};
+template <typename T>
+struct is_optional<std::optional<T>> : public std::true_type {
+  using non_optional_type = T;
+};
+
+struct SavingVisitor : TableCursor<SavingVisitor>::Visitor {
+  void Visit(StringPool::Id _s, const char*) { s = _s; }
+  void Visit(double _d) { d = _d; }
+  void Visit(int32_t _i32) { i32 = _i32; }
+  void Visit(uint32_t _u32) { u32 = _u32; }
+  void Visit(int64_t _i64) { i64 = _i64; }
+  void Visit(std::nullopt_t) { is_null = true; }
+
+  bool is_null;
+  union {
+    StringPool::Id s;
+    double d;
+    int32_t i32;
+    uint32_t u32;
+    int64_t i64;
+  };
+};
+
 class BaseConstIterator {
  public:
-  explicit operator bool() const;
-  BaseConstIterator& operator++();
+  BaseConstIterator(BaseConstIterator&&) = delete;
+  BaseConstIterator& operator=(BaseConstIterator&&) = delete;
+
+  explicit operator bool() const { return !cursor_.IsEof(); }
+  BaseConstIterator& operator++() {
+    cursor_.Next();
+    return *this;
+  }
 
  protected:
-  explicit BaseConstIterator(const MacroTable* table, Table::Iterator iterator);
+  explicit BaseConstIterator(const MacroTable*, Query);
 
-  Table::Iterator iterator_;
+  template <typename T>
+  T Column(uint32_t col) const {
+    if constexpr (is_optional<T>::value) {
+      visitor_.is_null = false;
+      cursor_.Column(col);
+      if (visitor_.is_null) {
+        return std::nullopt;
+      }
+    } else {
+      cursor_.Column(col);
+    }
+    using non_opt = typename is_optional<T>::non_optional_type;
+    if constexpr (std::is_base_of_v<BaseId, non_opt>) {
+      return T(visitor_.u32);
+    } else if constexpr (std::is_same_v<non_opt, StringPool::Id>) {
+      return visitor_.s;
+    } else if constexpr (std::is_same_v<non_opt, double>) {
+      return visitor_.d;
+    } else if constexpr (std::is_same_v<non_opt, int32_t>) {
+      return visitor_.i32;
+    } else if constexpr (std::is_same_v<non_opt, uint32_t>) {
+      return visitor_.u32;
+    } else {
+      static_assert(std::is_same_v<non_opt, int64_t>);
+      return visitor_.i64;
+    }
+  }
+
+  mutable SavingVisitor visitor_;
+  TableCursor<SavingVisitor> cursor_;
   const MacroTable* table_;
 };
 
@@ -186,9 +253,8 @@ class AbstractConstIterator : public BaseConstIterator {
   }
 
  protected:
-  explicit AbstractConstIterator(const MacroTable* table,
-                                 Table::Iterator iterator)
-      : BaseConstIterator(table, std::move(iterator)) {}
+  explicit AbstractConstIterator(const MacroTable* table, Query query)
+      : BaseConstIterator(table, std::move(query)) {}
 
   const MacroTable* table() const {
     return static_cast<const MacroTable*>(table_);

@@ -32,6 +32,7 @@
 #include "src/trace_processor/db/column/overlay_layer.h"
 #include "src/trace_processor/db/column/selector_overlay.h"
 #include "src/trace_processor/db/column/storage_layer.h"
+#include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/db/column_storage_overlay.h"
 
 namespace perfetto::trace_processor::macros_internal {
@@ -115,20 +116,11 @@ MacroTable::SelectedOverlaysFromParent(
   return overlays;
 }
 
-BaseConstIterator::BaseConstIterator(const MacroTable* table,
-                                     Table::Iterator iterator)
-    : iterator_(std::move(iterator)), table_(table) {
+BaseConstIterator::BaseConstIterator(const MacroTable* table, Query query)
+    : cursor_(*table, visitor_, std::move(query)), table_(table) {
   static_assert(std::is_base_of<Table, MacroTable>::value,
                 "Template param should be a subclass of Table.");
-}
-
-BaseConstIterator::operator bool() const {
-  return bool(iterator_);
-}
-
-BaseConstIterator& BaseConstIterator::operator++() {
-  ++iterator_;
-  return *this;
+  cursor_.Execute();
 }
 
 BaseRowReference::BaseRowReference(const MacroTable* table, uint32_t row_number)

@@ -169,9 +169,7 @@ class ColumnSerializer:
     name = self.name
     return f'''
     ColumnType::{self.name}::type {name}() const {{
-      const auto& col = table()->{name}();
-      return col.GetAtIdx(
-        iterator_.StorageIndexForColumn(col.index_in_table()));
+      return Column<ColumnType::{self.name}::type>(ColumnIndex::{self.name});
     }}
     '''
 
@@ -476,11 +474,11 @@ class TableSerializer(object):
 
    protected:
     explicit ConstIterator(const {self.table_name}* table,
-                           Table::Iterator iterator)
-        : AbstractConstIterator(table, std::move(iterator)) {{}}
+                           Query query)
+        : AbstractConstIterator(table, std::move(query)) {{}}
 
     uint32_t CurrentRowNumber() const {{
-      return iterator_.StorageIndexForLastOverlay();
+      return cursor_.RowNumber();
     }}
 
    private:
@@ -501,8 +499,8 @@ class TableSerializer(object):
     private:
      friend class {self.table_name};
 
-     explicit Iterator({self.table_name}* table, Table::Iterator iterator)
-        : ConstIterator(table, std::move(iterator)) {{}}
+     explicit Iterator({self.table_name}* table, Query query)
+        : ConstIterator(table, std::move(query)) {{}}
   }};
       '''
 
@@ -650,19 +648,15 @@ class {self.table_name} : public macros_internal::MacroTable {{
     return schema;
   }}
 
-  ConstIterator IterateRows() const {{
-    return ConstIterator(this, Table::IterateRows());
+  ConstIterator IterateRows() const {{ return ConstIterator(this, {{}}); }}
+
+  Iterator IterateRows() {{ return Iterator(this, {{}}); }}
+
+  ConstIterator FilterToIterator(Query q) const {{
+    return ConstIterator(this, std::move(q));
   }}
 
-  Iterator IterateRows() {{ return Iterator(this, Table::IterateRows()); }}
-
-  ConstIterator FilterToIterator(const Query& q) const {{
-    return ConstIterator(this, QueryToIterator(q));
-  }}
-
-  Iterator FilterToIterator(const Query& q) {{
-    return Iterator(this, QueryToIterator(q));
-  }}
+  Iterator FilterToIterator(Query q) {{ return Iterator(this, std::move(q)); }}
 
   void ShrinkToFit() {{
     {self.foreach_col(ColumnSerializer.shrink_to_fit)}

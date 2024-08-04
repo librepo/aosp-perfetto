@@ -51,7 +51,7 @@ class TableCursorBase {
     // Note: implementations MUST define all functions below; these function
     // is declared but *not* defined so linker errors will be thrown if not
     // defined.
-    void Visit(const char*);
+    void Visit(StringPool::Id, const char*);
     void Visit(double);
     void Visit(int32_t);
     void Visit(uint32_t);
@@ -70,17 +70,16 @@ class TableCursorBase {
     } else {
       id_search = false;
     }
-    bool is_range;
     if (PERFETTO_LIKELY(id_search)) {
       indices_per_row_ = raw_indices_per_row_;
-      is_range = true;
+      is_range_ = true;
 
       indices_.resize(indices_per_row_);
       std::fill(indices_.begin(), indices_.end(), row_start_);
     } else {
       RowMap rm = table_->QueryToRowMap(query_);
-      is_range = rm.IsRange();
-      if (PERFETTO_LIKELY(is_range)) {
+      is_range_ = rm.IsRange();
+      if (PERFETTO_LIKELY(is_range_)) {
         const Range* range = rm.GetIfRange();
         row_start_ = range->start;
         row_end_ = range->end;
@@ -108,7 +107,7 @@ class TableCursorBase {
     const auto* indices_end = indices_.data() + indices_.size();
     for (const auto& c : column_visitor_fns_) {
       column_states_[c.column_index].visitor_fn =
-          is_range ? c.range_visitor_fn : c.index_visitor_fn;
+          is_range_ ? c.range_visitor_fn : c.index_visitor_fn;
     }
     for (const auto& o : overlays_) {
       table_->overlay_layers_[o.overlay_index]->Flatten(
@@ -137,9 +136,14 @@ class TableCursorBase {
   // For the column at index `i`, calls the appropriate `Visit` function on
   // `visitor` (based on the type of the column) with the value of that column
   // at the current row.
-  PERFETTO_ALWAYS_INLINE void Column(uint32_t i) {
-    ColumnState& state = column_states_[i];
+  PERFETTO_ALWAYS_INLINE void Column(uint32_t i) const {
+    const ColumnState& state = column_states_[i];
     state.visitor_fn(*this, *visitor_, state);
+  }
+
+  // Returns the row number of the current row the cursor points to.
+  PERFETTO_ALWAYS_INLINE uint32_t RowNumber() const {
+    return is_range_ ? row_ : indices_ptr_[raw_indices_per_row_];
   }
 
   // Returns the query passed in the constructor.
@@ -169,9 +173,7 @@ class TableCursorBase {
     std::optional<uint32_t> final_idx;
   };
   struct ColumnState;
-  using VisitorFn = void(const TableCursorBase&,
-                         const Visitor&,
-                         const ColumnState&);
+  using VisitorFn = void(const TableCursorBase&, Visitor&, const ColumnState&);
 
   TableCursorBase(const Table& table, Visitor&, Query query);
 
@@ -241,6 +243,9 @@ class TableCursorBase {
   // result was an index vector in Filter or just `raw_indices_per_row_` if we
   // the query result was a range.
   uint32_t indices_per_row_ = 0;
+
+  // Whether the query result is a range or an index.
+  bool is_range_ = false;
 
   // * If query result is a range, the start row/current row and end row
   //   respctively.

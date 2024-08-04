@@ -17,19 +17,23 @@
 #ifndef SRC_TRACE_PROCESSOR_PERFETTO_SQL_INTRINSICS_OPERATORS_INTERVAL_INTERSECT_OPERATOR_H_
 #define SRC_TRACE_PROCESSOR_PERFETTO_SQL_INTRINSICS_OPERATORS_INTERVAL_INTERSECT_OPERATOR_H_
 
-#include <sqlite3.h>
 #include <array>
+#include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <optional>
+#include <string>
 #include <vector>
 
+#include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/hash.h"
-#include "perfetto/trace_processor/basic_types.h"
-#include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/containers/interval_tree.h"
+#include "src/trace_processor/db/table.h"
 #include "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h"
 #include "src/trace_processor/sqlite/bindings/sqlite_module.h"
 #include "src/trace_processor/sqlite/module_lifecycle_manager.h"
+#include "src/trace_processor/sqlite/sqlite_table_cursor.h"
+#include "src/trace_processor/sqlite/sqlite_utils.h"
 
 namespace perfetto::trace_processor {
 
@@ -83,12 +87,9 @@ struct IntervalIntersectOperator : sqlite::Module<IntervalIntersectOperator> {
     };
 
     struct OuterData {
-      std::unique_ptr<Table::Iterator> it;
+      sqlite::TableCursorVisitor visitor;
+      std::optional<sqlite::TableCursor> cursor;
       SchemaToTableColumnMap additional_cols;
-
-      inline SqlValue Get(int col) {
-        return it->Get(*additional_cols[static_cast<size_t>(col)]);
-      }
     };
 
     OperatorType type;
