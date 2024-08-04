@@ -281,16 +281,5 @@ void RowMap::Intersect(const RowMap& second) {
       data_, second.data_);
 }
 
-RowMap::Iterator::Iterator(const RowMap* rm) : rm_(rm) {
-  if (const auto* range = std::get_if<Range>(&rm_->data_)) {
-    ordinal_ = range->start;
-    return;
-  }
-  if (const auto* bv = std::get_if<BitVector>(&rm_->data_)) {
-    results_ = bv->GetSetBitIndices();
-    return;
-  }
-}
-
 }  // namespace trace_processor
 }  // namespace perfetto

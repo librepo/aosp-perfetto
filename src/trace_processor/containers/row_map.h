@@ -28,10 +28,10 @@
 
 #include "perfetto/base/compiler.h"
 #include "perfetto/base/logging.h"
+#include "perfetto/public/compiler.h"
 #include "src/trace_processor/containers/bit_vector.h"
 
-namespace perfetto {
-namespace trace_processor {
+namespace perfetto::trace_processor {
 
 // Stores a list of row indicies in a space efficient manner. One or more
 // columns can refer to the same RowMap. The RowMap defines the access pattern
@@ -98,73 +98,6 @@ class RowMap {
     }
   };
 
-  // Allows efficient iteration over the rows of a RowMap.
-  //
-  // Note: you should usually prefer to use the methods on RowMap directly (if
-  // they exist for the task being attempted) to avoid the lookup for the mode
-  // of the RowMap on every method call.
-  class Iterator {
-   public:
-    explicit Iterator(const RowMap* rm);
-
-    Iterator(const Iterator&) = delete;
-    Iterator& operator=(const Iterator&) = delete;
-
-    Iterator(Iterator&&) noexcept = default;
-    Iterator& operator=(Iterator&&) = default;
-
-    // Forwards the iterator to the next row of the RowMap.
-    void Next() { ++ordinal_; }
-
-    // Returns if the iterator is still valid.
-    explicit operator bool() const {
-      if (const auto* range = std::get_if<Range>(&rm_->data_)) {
-        return ordinal_ < range->end;
-      }
-      if (std::get_if<BitVector>(&rm_->data_)) {
-        return ordinal_ < results_.size();
-      }
-      if (const auto* vec = std::get_if<IndexVector>(&rm_->data_)) {
-        return ordinal_ < vec->size();
-      }
-      PERFETTO_FATAL("Didn't match any variant type.");
-    }
-
-    // Returns the index pointed to by this iterator.
-    OutputIndex index() const {
-      if (std::get_if<Range>(&rm_->data_)) {
-        return ordinal_;
-      }
-      if (std::get_if<BitVector>(&rm_->data_)) {
-        return results_[ordinal_];
-      }
-      if (const auto* vec = std::get_if<IndexVector>(&rm_->data_)) {
-        return (*vec)[ordinal_];
-      }
-      PERFETTO_FATAL("Didn't match any variant type.");
-    }
-
-    // Returns the row of the index the iterator points to.
-    InputRow row() const {
-      if (const auto* range = std::get_if<Range>(&rm_->data_)) {
-        return ordinal_ - range->start;
-      }
-      if (std::get_if<BitVector>(&rm_->data_) ||
-          std::get_if<IndexVector>(&rm_->data_)) {
-        return ordinal_;
-      }
-      PERFETTO_FATAL("Didn't match any variant type.");
-    }
-
-   private:
-    // Ordinal will not be used for BitVector based RowMap.
-    uint32_t ordinal_ = 0;
-    // Not empty for BitVector based RowMap.
-    std::vector<uint32_t> results_;
-
-    const RowMap* rm_ = nullptr;
-  };
-
   // Creates an empty RowMap.
   // By default this will be implemented using a range.
   RowMap();
@@ -187,9 +120,7 @@ class RowMap {
 
   // Creates a RowMap containing just |index|.
   // By default this will be implemented using a range.
-  static RowMap SingleRow(OutputIndex index) {
-    return RowMap(index, index + 1);
-  }
+  static RowMap SingleRow(OutputIndex index) { return {index, index + 1}; }
 
   // Creates a copy of the RowMap.
   // We have an explicit copy function because RowMap can hold onto large chunks
@@ -410,9 +341,6 @@ class RowMap {
   // mode.
   const Range* GetIfRange() const { return std::get_if<Range>(&data_); }
 
-  // Returns the iterator over the rows in this RowMap.
-  Iterator IterateRows() const { return Iterator(this); }
-
   // Returns if the RowMap is internally represented using a range.
   bool IsRange() const { return std::holds_alternative<Range>(data_); }
 
@@ -463,7 +391,6 @@ class RowMap {
   Variant data_;
 };
 
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor
 
 #endif  // SRC_TRACE_PROCESSOR_CONTAINERS_ROW_MAP_H_
