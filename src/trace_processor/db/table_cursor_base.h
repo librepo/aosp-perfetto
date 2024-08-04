@@ -17,6 +17,7 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_TABLE_CURSOR_BASE_H_
 #define SRC_TRACE_PROCESSOR_DB_TABLE_CURSOR_BASE_H_
 
+#include <algorithm>
 #include <cstddef>
 #include <cstdint>
 #include <optional>
@@ -63,27 +64,42 @@ class TableCursorBase {
   //
   // See documentation of TableVisitor<V> for usage of this function.
   PERFETTO_ALWAYS_INLINE void Execute() {
-    RowMap rm = table_->QueryToRowMap(query_);
-    bool is_range = rm.IsRange();
-    if (PERFETTO_LIKELY(is_range)) {
-      const Range& range = *rm.GetIfRange();
-      row_start_ = range.start;
-      row_end_ = range.end;
-      indices_per_row_ = raw_indices_per_row_;
-
-      indices_.resize(static_cast<size_t>(range.size()) * indices_per_row_);
-      for (uint32_t i = 0; i < indices_.size(); ++i) {
-        indices_[i] = row_start_ + (i / indices_per_row_);
-      }
+    bool id_search;
+    if (PERFETTO_LIKELY(try_id_search_)) {
+      id_search = table_->TryIdSearch(query_.constraints, row_start_, row_end_);
     } else {
-      std::vector<uint32_t> res = std::move(rm).TakeAsIndexVector();
-      row_start_ = 0;
-      row_end_ = static_cast<uint32_t>(res.size());
-      indices_per_row_ = raw_indices_per_row_ + 1;
+      id_search = false;
+    }
+    bool is_range;
+    if (PERFETTO_LIKELY(id_search)) {
+      indices_per_row_ = raw_indices_per_row_;
+      is_range = true;
 
-      indices_.resize(res.size() * indices_per_row_);
-      for (uint32_t i = 0; i < indices_.size(); ++i) {
-        indices_[i] = res[i / indices_per_row_];
+      indices_.resize(indices_per_row_);
+      std::fill(indices_.begin(), indices_.end(), row_start_);
+    } else {
+      RowMap rm = table_->QueryToRowMap(query_);
+      is_range = rm.IsRange();
+      if (PERFETTO_LIKELY(is_range)) {
+        const Range* range = rm.GetIfRange();
+        row_start_ = range->start;
+        row_end_ = range->end;
+        indices_per_row_ = raw_indices_per_row_;
+
+        indices_.resize(range->size() * indices_per_row_);
+        for (uint32_t i = 0; i < indices_.size(); ++i) {
+          indices_[i] = row_start_ + (i / indices_per_row_);
+        }
+      } else {
+        std::vector<uint32_t> res = std::move(rm).TakeAsIndexVector();
+        row_start_ = 0;
+        row_end_ = static_cast<uint32_t>(res.size());
+        indices_per_row_ = raw_indices_per_row_ + 1;
+
+        indices_.resize(res.size() * indices_per_row_);
+        for (uint32_t i = 0; i < indices_.size(); ++i) {
+          indices_[i] = res[i / indices_per_row_];
+        }
       }
     }
     row_ = row_start_;
@@ -163,6 +179,7 @@ class TableCursorBase {
   const Table* table_ = nullptr;
   Visitor* visitor_ = nullptr;
   Query query_;
+  bool try_id_search_ = false;
 
   // Computed in the construator and `Filter` to be used by `Column` to call
   // the correct `Visitor::Visit` method with the right value.
