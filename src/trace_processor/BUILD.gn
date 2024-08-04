@@ -238,6 +238,14 @@ if (enable_perfetto_trace_processor_sqlite) {
       ]
     }
   }
+
+  executable("trace_processor_minimal_shell") {
+    deps = [
+      ":lib",
+      "../../gn:default_deps",
+    ]
+    sources = [ "minimal_shell.cc" ]
+  }
 }  # if (enable_perfetto_trace_processor_sqlite)
 
 perfetto_unittest_source_set("top_level_unittests") {
