@@ -163,25 +163,13 @@ RowMap Table::QueryToRowMap(const Query& q) const {
 
   // Fast path for joining on id.
   const auto& cs = q.constraints;
-  RowMap rm;
   uint32_t cs_offset = 0;
-  if (!cs.empty() && cs.front().op == FilterOp::kEq &&
-      cs.front().value.type == SqlValue::kLong &&
-      columns_[cs.front().col_idx].IsId() &&
-      !HasNullOrOverlayLayer(cs.front().col_idx)) {
-    rm = ApplyIdJoinConstraints(cs, cs_offset);
-  } else {
-    rm = TryApplyIndex(cs, cs_offset);
-  }
+  RowMap rm = TryApplyIndex(cs, cs_offset);
 
   // Filter on constraints that are not using index.
   for (; cs_offset < cs.size(); cs_offset++) {
     const Constraint& c = cs[cs_offset];
     QueryExecutor::ApplyConstraint(c, ChainForColumn(c.col_idx), &rm);
-  }
-
-  if (q.order_type != Query::OrderType::kSort) {
-    ApplyDistinct(q, &rm);
   }
 
   // Fastpath for one sort, no distinct and limit 1. This type of query means we
@@ -190,6 +178,10 @@ RowMap Table::QueryToRowMap(const Query& q) const {
     ApplyMinMaxQuery(rm, q.orders.front(),
                      ChainForColumn(q.orders.front().col_idx));
     return rm;
+  }
+
+  if (q.order_type != Query::OrderType::kSort) {
+    ApplyDistinct(q, &rm);
   }
 
   if (q.RequireSort()) {
@@ -216,15 +208,6 @@ void Table::OnConstructionCompleted(
   storage_layers_ = std::move(storage_layers);
   null_layers_ = std::move(null_layers);
   overlay_layers_ = std::move(overlay_layers);
-}
-
-bool Table::HasNullOrOverlayLayer(uint32_t col_idx) const {
-  if (null_layers_[col_idx].get()) {
-    return true;
-  }
-  const auto& oly_idx = columns_[col_idx].overlay_index();
-  const auto& overlay = overlay_layers_[oly_idx];
-  return overlay.get() != nullptr;
 }
 
 void Table::CreateChains() const {
@@ -400,27 +383,24 @@ RowMap Table::TryApplyIndex(const std::vector<Constraint>& c_vec,
   return RowMap(BitVector::FromUnsortedIndexVector(res_vec));
 }
 
-RowMap Table::ApplyIdJoinConstraints(const std::vector<Constraint>& cs,
-                                     uint32_t& cs_offset) const {
-  uint32_t i = 1;
-  uint32_t row = static_cast<uint32_t>(cs.front().value.AsLong());
-  if (row >= row_count()) {
-    return RowMap();
+bool Table::ShouldTryIdSearch(const Query& q) const {
+  if (!q.IsOnlySearch()) {
+    return false;
   }
-  for (; i < cs.size(); i++) {
-    const Constraint& c = cs[i];
-    switch (ChainForColumn(c.col_idx).SingleSearch(c.op, c.value, row)) {
-      case SingleSearchResult::kNoMatch:
-        return RowMap();
-      case SingleSearchResult::kMatch:
-        continue;
-      case SingleSearchResult::kNeedsFullSearch:
-        cs_offset = i;
-        return RowMap(row, row + 1);
-    }
+  const auto& cs = q.constraints;
+  if (cs.empty()) {
+    return false;
   }
-  cs_offset = static_cast<uint32_t>(cs.size());
-  return RowMap(row, row + 1);
+  const auto& c = cs.front();
+  if (c.op != FilterOp::kEq || !columns_[c.col_idx].IsId()) {
+    return false;
+  }
+  if (null_layers_[c.col_idx].get()) {
+    return false;
+  }
+  const auto& oly_idx = columns_[c.col_idx].overlay_index();
+  const auto& overlay = overlay_layers_[oly_idx];
+  return overlay.get() == nullptr;
 }
 
 }  // namespace perfetto::trace_processor

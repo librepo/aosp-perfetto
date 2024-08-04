@@ -152,6 +152,11 @@ struct Query {
   inline bool IsColumnUsed(uint32_t col) const {
     return (cols_used >> std::min(col, 63u)) & 1;
   }
+
+  // Returns whether the only thing this query is doing is searching.
+  inline bool IsOnlySearch() const {
+    return orders.empty() && !limit.has_value();
+  }
 };
 
 // The enum type of the column.
