@@ -1448,6 +1448,9 @@ perfetto_filegroup(
     srcs = [
         "src/trace_processor/db/runtime_table.cc",
         "src/trace_processor/db/runtime_table.h",
+        "src/trace_processor/db/table_cursor.h",
+        "src/trace_processor/db/table_cursor_base.cc",
+        "src/trace_processor/db/table_cursor_base.h",
     ],
 )
 
