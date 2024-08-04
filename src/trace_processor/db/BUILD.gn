@@ -47,6 +47,9 @@ source_set("db") {
   sources = [
     "runtime_table.cc",
     "runtime_table.h",
+    "table_cursor.h",
+    "table_cursor_base.cc",
+    "table_cursor_base.h",
   ]
   deps = [
     "../../../gn:default_deps",
