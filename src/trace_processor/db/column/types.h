@@ -16,6 +16,7 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_COLUMN_TYPES_H_
 #define SRC_TRACE_PROCESSOR_DB_COLUMN_TYPES_H_
 
+#include <algorithm>
 #include <cstdint>
 #include <limits>
 #include <optional>
@@ -145,6 +146,11 @@ struct Query {
   // Returns true if query should be used for sorting.
   inline bool RequireSort() const {
     return order_type != Query::OrderType::kDistinct && !orders.empty();
+  }
+
+  // Returns whether the column at index `col` is used in this query.
+  inline bool IsColumnUsed(uint32_t col) const {
+    return (cols_used >> std::min(col, 63u)) & 1;
   }
 };
 
