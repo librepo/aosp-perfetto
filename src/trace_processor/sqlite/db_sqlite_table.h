@@ -25,7 +25,7 @@
 #include <vector>
 
 #include "perfetto/trace_processor/basic_types.h"
-#include "src/trace_processor/db/column/types.h"
+#include "src/trace_processor/db/cursor.h"
 #include "src/trace_processor/db/runtime_table.h"
 #include "src/trace_processor/db/table.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/table_functions/static_table_function.h"
@@ -77,24 +77,32 @@ struct DbSqliteModule : public sqlite::Module<DbSqliteModule> {
     int best_index_num = 0;
     std::string table_name;
   };
+  struct Visitor : trace_processor::Cursor<Visitor>::Visitor {
+    explicit Visitor(sqlite3_context* _ctx) : ctx(_ctx) {}
+    void Visit(const char* ptr) const {
+      sqlite3_result_text(ctx, ptr, -1, nullptr);
+    }
+    void Visit(double res) const { sqlite3_result_double(ctx, res); }
+    void Visit(int32_t res) const { sqlite3_result_int64(ctx, res); }
+    void Visit(uint32_t res) const { sqlite3_result_int64(ctx, res); }
+    void Visit(int64_t res) const { sqlite3_result_int64(ctx, res); }
+    void Visit(std::nullopt_t) const { sqlite3_result_null(ctx); }
+    sqlite3_context* ctx;
+  };
   struct Cursor : public sqlite::Module<DbSqliteModule>::Cursor {
     const Table* upstream_table = nullptr;
+
+    std::optional<trace_processor::Cursor<Visitor>> cursor;
 
     // Only valid for |db_sqlite_table_->computation_| ==
     // TableComputation::kDynamic.
     std::unique_ptr<Table> dynamic_table;
-
-    // Only valid for Mode::kTable.
-    std::optional<Table::Iterator> iterator;
-
-    bool eof = true;
 
     // Stores the count of repeated equality queries to decide whether it is
     // wortwhile to sort |db_table| to create |sorted_cache_table|.
     uint32_t repeated_cache_count = 0;
 
     int last_idx_num = -1;
-    Query query;
 
     std::vector<SqlValue> table_function_arguments;
   };
