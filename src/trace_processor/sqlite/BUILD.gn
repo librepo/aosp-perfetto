@@ -28,6 +28,8 @@ source_set("sqlite") {
     "sql_stats_table.h",
     "sqlite_engine.cc",
     "sqlite_engine.h",
+    "sqlite_table_cursor.cc",
+    "sqlite_table_cursor.h",
     "sqlite_tokenizer.cc",
     "sqlite_tokenizer.h",
     "sqlite_utils.cc",

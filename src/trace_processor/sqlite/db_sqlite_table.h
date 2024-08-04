@@ -25,12 +25,12 @@
 #include <vector>
 
 #include "perfetto/trace_processor/basic_types.h"
-#include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/db/runtime_table.h"
 #include "src/trace_processor/db/table.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/table_functions/static_table_function.h"
 #include "src/trace_processor/sqlite/bindings/sqlite_module.h"
 #include "src/trace_processor/sqlite/module_lifecycle_manager.h"
+#include "src/trace_processor/sqlite/sqlite_table_cursor.h"
 
 namespace perfetto::trace_processor {
 
@@ -80,17 +80,13 @@ struct DbSqliteModule : public sqlite::Module<DbSqliteModule> {
   struct Cursor : public sqlite::Module<DbSqliteModule>::Cursor {
     const Table* upstream_table = nullptr;
 
+    sqlite::TableCursorVisitor visitor;
+    std::optional<sqlite::TableCursor> cursor;
+    int last_idx_num = -1;
+
     // Only valid for |db_sqlite_table_->computation_| ==
     // TableComputation::kDynamic.
     std::unique_ptr<Table> dynamic_table;
-
-    // Only valid for Mode::kTable.
-    std::optional<Table::Iterator> iterator;
-
-    bool eof = true;
-
-    int last_idx_num = -1;
-    Query query;
 
     std::vector<SqlValue> table_function_arguments;
   };
