@@ -45,6 +45,9 @@ source_set("minimal") {
 
 source_set("db") {
   sources = [
+    "cursor.h",
+    "cursor_base.cc",
+    "cursor_base.h",
     "runtime_table.cc",
     "runtime_table.h",
   ]
