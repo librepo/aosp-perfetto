@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7c60dae_777d67b5",
+        "filename": "src/trace_processor/db/column/types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:20:03Z",
+      "side": 1,
+      "message": "Is searching operation the same as filter operation?",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 3
+      },
+      "revId": "bf4fa598ca4fa6245235cbf2caee920d4dd1c4ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c0b8eb2_5255400b",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:20:03Z",
+      "side": 1,
+      "message": "This comment is no longer applicable",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 33
+      },
+      "revId": "bf4fa598ca4fa6245235cbf2caee920d4dd1c4ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f3501d6_f6309bf7",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:20:03Z",
+      "side": 1,
+      "message": "New line after",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 45
+      },
+      "revId": "bf4fa598ca4fa6245235cbf2caee920d4dd1c4ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "122ec636_dd0e5e34",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:20:03Z",
+      "side": 1,
+      "message": "Can you explain what `true` and `false` mean as a result of `TryIdSearch`?",
+      "range": {
+        "startLine": 254,
+        "startChar": 25,
+        "endLine": 254,
+        "endChar": 29
+      },
+      "revId": "bf4fa598ca4fa6245235cbf2caee920d4dd1c4ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eacee22_41fc073c",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:20:03Z",
+      "side": 1,
+      "message": "It is not modifying the `cs` nor adding the `offset`. I don\u0027t really understand how can this be the case.",
+      "range": {
+        "startLine": 270,
+        "startChar": 29,
+        "endLine": 270,
+        "endChar": 31
+      },
+      "revId": "bf4fa598ca4fa6245235cbf2caee920d4dd1c4ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
