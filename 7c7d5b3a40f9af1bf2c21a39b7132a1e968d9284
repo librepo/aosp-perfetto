@@ -39,6 +39,30 @@
       },
       "revId": "7c7d5b3a40f9af1bf2c21a39b7132a1e968d9284",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea8dd3a3_0fac32cf",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-05T18:27:03Z",
+      "side": 1,
+      "message": "Good idea, though one for a future CL.",
+      "parentUuid": "8dde361e_99e4f374",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 26
+      },
+      "revId": "7c7d5b3a40f9af1bf2c21a39b7132a1e968d9284",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
