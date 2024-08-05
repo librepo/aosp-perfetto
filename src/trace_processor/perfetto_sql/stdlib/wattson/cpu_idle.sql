@@ -53,7 +53,7 @@ WITH
     SELECT
       IIF(
         idle_prev = 4294967295 AND idle = 1,
-        IIF(dur > offset_ns, ts + offset_ns, ts + dur),
+        MIN(ts + offset_ns, ts + dur),
         ts
       ) as ts,
       -- ts_next is the starting timestamp of the next slice (i.e. end ts of
