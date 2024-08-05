@@ -28,6 +28,9 @@ source_set("minimal") {
     "query_executor.h",
     "table.cc",
     "table.h",
+    "table_cursor.h",
+    "table_cursor_base.cc",
+    "table_cursor_base.h",
     "typed_column.h",
     "typed_column_internal.h",
   ]
@@ -47,9 +50,6 @@ source_set("db") {
   sources = [
     "runtime_table.cc",
     "runtime_table.h",
-    "table_cursor.h",
-    "table_cursor_base.cc",
-    "table_cursor_base.h",
   ]
   deps = [
     "../../../gn:default_deps",

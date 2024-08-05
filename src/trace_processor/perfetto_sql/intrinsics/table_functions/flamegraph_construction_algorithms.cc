@@ -216,13 +216,19 @@ static FlamegraphTableAndMergedCallsites BuildFlamegraphTableTreeStructure(
 
 static std::unique_ptr<tables::ExperimentalFlamegraphTable>
 BuildFlamegraphTableHeapSizeAndCount(
+    const tables::HeapProfileAllocationTable& allocation_tbl,
     std::unique_ptr<tables::ExperimentalFlamegraphTable> tbl,
     const std::vector<uint32_t>& callsite_to_merged_callsite,
-    tables::HeapProfileAllocationTable::ConstIterator it) {
+    Query q) {
+  auto it = allocation_tbl.FilterToIterator(std::move(q));
+  if (!it) {
+    return nullptr;
+  }
   for (; it; ++it) {
     int64_t size = it.size();
     int64_t count = it.count();
     tables::StackProfileCallsiteTable::Id callsite_id = it.callsite_id();
+    PERFETTO_ELOG("%u", callsite_id.value);
 
     PERFETTO_CHECK((size <= 0 && count <= 0) || (size >= 0 && count >= 0));
     uint32_t merged_idx = callsite_to_merged_callsite[callsite_id.value];
@@ -339,17 +345,13 @@ std::unique_ptr<tables::ExperimentalFlamegraphTable> BuildHeapProfileFlamegraph(
   Query q;
   q.constraints = {allocation_tbl.ts().le(timestamp),
                    allocation_tbl.upid().eq(upid)};
-  auto it = allocation_tbl.FilterToIterator(q);
-  if (!it) {
-    return nullptr;
-  }
   StringId profile_type = storage->InternString("native");
   FlamegraphTableAndMergedCallsites table_and_callsites =
       BuildFlamegraphTableTreeStructure(storage, upid, std::nullopt, timestamp,
                                         profile_type);
   return BuildFlamegraphTableHeapSizeAndCount(
-      std::move(table_and_callsites.tbl),
-      table_and_callsites.callsite_to_merged_callsite, std::move(it));
+      allocation_tbl, std::move(table_and_callsites.tbl),
+      table_and_callsites.callsite_to_merged_callsite, std::move(q));
 }
 
 std::unique_ptr<tables::ExperimentalFlamegraphTable>

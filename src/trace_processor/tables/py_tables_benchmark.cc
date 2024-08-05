@@ -75,28 +75,6 @@ static void BM_TableInsert(benchmark::State& state) {
 }
 BENCHMARK(BM_TableInsert);
 
-static void BM_TableIteratorChild(benchmark::State& state) {
-  StringPool pool;
-  RootTestTable root(&pool);
-  ChildTestTable child(&pool, &root);
-
-  uint32_t size = static_cast<uint32_t>(state.range(0));
-  for (uint32_t i = 0; i < size; ++i) {
-    child.Insert({});
-    root.Insert({});
-  }
-
-  auto it = static_cast<Table&>(child).IterateRows();
-  for (auto _ : state) {
-    for (uint32_t i = 0; i < child.columns().size(); ++i) {
-      benchmark::DoNotOptimize(it.Get(i));
-    }
-    if (!++it)
-      it = static_cast<Table&>(child).IterateRows();
-  }
-}
-BENCHMARK(BM_TableIteratorChild)->Apply(TableFilterArgs);
-
 static void BM_TableFilterRootId(benchmark::State& state) {
   StringPool pool;
   RootTestTable root(&pool);

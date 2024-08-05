@@ -23,6 +23,8 @@
 
 #include "src/trace_processor/db/table.h"
 #include "src/trace_processor/sqlite/bindings/sqlite_module.h"
+#include "src/trace_processor/sqlite/sqlite_table_cursor.h"
+#include "src/trace_processor/sqlite/sqlite_utils.h"
 
 namespace perfetto::trace_processor {
 
@@ -69,7 +71,8 @@ struct TablePointerModule : sqlite::Module<TablePointerModule> {
     const Table* table = nullptr;
     std::array<uint32_t, kBindableColumnCount> bound_col_to_table_index{};
     uint32_t col_count = 0;
-    std::optional<Table::Iterator> iterator;
+    sqlite::TableCursorVisitor visitor;
+    std::optional<sqlite::TableCursor> cursor;
   };
 
   static constexpr auto kType = kEponymousOnly;

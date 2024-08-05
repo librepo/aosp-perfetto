@@ -17,15 +17,15 @@
 #include "src/trace_processor/perfetto_sql/intrinsics/operators/interval_intersect_operator.h"
 
 #include <sqlite3.h>
-#include <algorithm>
 #include <cerrno>
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
-#include <iterator>
 #include <memory>
 #include <optional>
 #include <string>
 #include <utility>
+#include <vector>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
@@ -34,11 +34,15 @@
 #include "perfetto/ext/base/status_or.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/trace_processor/basic_types.h"
-#include "perfetto/trace_processor/status.h"
 #include "src/trace_processor/containers/interval_tree.h"
+#include "src/trace_processor/containers/string_pool.h"
+#include "src/trace_processor/db/table.h"
 #include "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h"
 #include "src/trace_processor/sqlite/bindings/sqlite_result.h"
+#include "src/trace_processor/sqlite/bindings/sqlite_type.h"
+#include "src/trace_processor/sqlite/bindings/sqlite_value.h"
 #include "src/trace_processor/sqlite/module_lifecycle_manager.h"
+#include "src/trace_processor/sqlite/sqlite_table_cursor.h"
 #include "src/trace_processor/sqlite/sqlite_utils.h"
 #include "src/trace_processor/util/status_macros.h"
 
@@ -82,27 +86,6 @@ enum SchemaColumnIds {
 
 constexpr uint32_t kArgsCount = 2;
 
-inline void HashSqlValue(base::Hasher& h, const SqlValue& v) {
-  switch (v.type) {
-    case SqlValue::Type::kString:
-      h.Update(v.AsString());
-      break;
-    case SqlValue::Type::kDouble:
-      h.Update(v.AsDouble());
-      break;
-    case SqlValue::Type::kLong:
-      h.Update(v.AsLong());
-      break;
-    case SqlValue::Type::kBytes:
-      PERFETTO_FATAL("Wrong type");
-      break;
-    case SqlValue::Type::kNull:
-      h.Update(nullptr);
-      break;
-  }
-  return;
-}
-
 base::StatusOr<uint32_t> ColIdForName(const Table* t,
                                       const std::string& col_name,
                                       const std::string& table_name) {
@@ -113,6 +96,45 @@ base::StatusOr<uint32_t> ColIdForName(const Table* t,
   }
   return *x;
 }
+
+struct Visitor : TableCursor<Visitor>::Visitor {
+  void Visit(StringPool::Id, const char* str) {
+    PERFETTO_DCHECK(hash);
+    hasher.Update(str);
+  }
+  void Visit(double res) {
+    PERFETTO_DCHECK(hash);
+    hasher.Update(static_cast<int64_t>(res));
+  }
+  void Visit(int32_t res) {
+    if (hash) {
+      hasher.Update(static_cast<int64_t>(res));
+    } else {
+      integer = res;
+    }
+  }
+  void Visit(uint32_t res) {
+    if (hash) {
+      hasher.Update(static_cast<int64_t>(res));
+    } else {
+      integer = res;
+    }
+  }
+  void Visit(int64_t res) {
+    if (hash) {
+      hasher.Update(res);
+    } else {
+      integer = res;
+    }
+  }
+  void Visit(std::nullopt_t) {
+    PERFETTO_DCHECK(hash);
+    hasher.Update(nullptr, 0);
+  }
+  bool hash;
+  base::Hasher hasher;
+  int64_t integer;
+};
 
 base::StatusOr<Cursor::TreesMap> CreateIntervalTrees(
     const Table* t,
@@ -133,18 +155,26 @@ base::StatusOr<Cursor::TreesMap> CreateIntervalTrees(
   }
 
   base::FlatHashMap<Cursor::TreesKey, std::vector<Interval>> sorted_intervals;
-  for (Table::Iterator it = t->IterateRows(); it; ++it) {
-    Interval i;
-    i.start = static_cast<uint64_t>(it.Get(ts_col_idx).AsLong());
-    i.end = static_cast<uint64_t>(it.Get(ts_end_col_idx).AsLong());
-    i.id = static_cast<uint32_t>(it.Get(id_col_idx).AsLong());
+  Visitor v;
+  TableCursor<Visitor> cursor(*t, v, {});
+  cursor.Execute();
+  for (; !cursor.IsEof(); cursor.Next()) {
+    v.hash = false;
 
-    base::Hasher h;
+    Interval i;
+    cursor.Column(ts_col_idx);
+    i.start = static_cast<uint64_t>(v.integer);
+    cursor.Column(ts_end_col_idx);
+    i.end = static_cast<uint64_t>(v.integer);
+    cursor.Column(id_col_idx);
+    i.id = static_cast<uint32_t>(v.integer);
+
+    v.hash = true;
+    v.hasher = {};
     for (const auto& c : cols_for_tree) {
-      SqlValue v = it.Get(c);
-      HashSqlValue(h, v);
+      cursor.Column(c);
     }
-    sorted_intervals[h.digest()].push_back(i);
+    sorted_intervals[v.hasher.digest()].push_back(i);
   }
 
   Cursor::TreesMap ret;
@@ -168,7 +198,6 @@ base::StatusOr<SqlValue> GetRhsValue(sqlite3_index_info* info,
   if (ret != SQLITE_OK) {
     return base::ErrStatus("Invalid RHS value.");
   }
-
   return sqlite::utils::SqliteValueToSqlValue(val);
 }
 
@@ -222,7 +251,8 @@ base::Status CreateCursorInnerData(Cursor::InnerData* inner,
 base::Status CreateCursorOuterData(const Table* t,
                                    Cursor::OuterData* outer,
                                    const std::string& table_name) {
-  outer->it = std::make_unique<Table::Iterator>(t->IterateRows());
+  outer->cursor = sqlite::TableCursor(*t, outer->visitor, {});
+  outer->cursor->Execute();
 
   ASSIGN_OR_RETURN(outer->additional_cols[kId],
                    ColIdForName(t, "id", table_name));
@@ -230,7 +260,6 @@ base::Status CreateCursorOuterData(const Table* t,
                    ColIdForName(t, "ts", table_name));
   ASSIGN_OR_RETURN(outer->additional_cols[kTsEnd],
                    ColIdForName(t, "ts_end", table_name));
-
   return base::OkStatus();
 }
 
@@ -248,7 +277,7 @@ int IntervalIntersectOperator::Connect(sqlite3* db,
   }
 
   // Create the state to access the engine in Filter.
-  auto ctx = GetContext(raw_ctx);
+  auto* ctx = GetContext(raw_ctx);
   auto state = std::make_unique<State>();
   state->engine = ctx->engine;
 
@@ -428,7 +457,7 @@ int IntervalIntersectOperator::Filter(sqlite3_vtab_cursor* cursor,
   // cursor.
   if (c->table_name != table_name || exposed_cols_str != c->exposed_cols_str) {
     c->inner.trees.Clear();
-    c->outer.it.reset();
+    c->outer.cursor = std::nullopt;
   }
   c->exposed_cols_str = exposed_cols_str;
 
@@ -445,7 +474,7 @@ int IntervalIntersectOperator::Filter(sqlite3_vtab_cursor* cursor,
   }
 
   PERFETTO_DCHECK(c->type == kInner);
-  const auto argv_map = Manager::GetState(GetVtab(t)->state)->argv_to_col_map;
+  const auto& argv_map = Manager::GetState(GetVtab(t)->state)->argv_to_col_map;
 
   // Create inner cursor if tree doesn't exist.
   if (c->inner.trees.size() == 0) {
@@ -460,7 +489,6 @@ int IntervalIntersectOperator::Filter(sqlite3_vtab_cursor* cursor,
         new_map[i] = exposed_cols_map[i];
       }
     }
-
     SQLITE_RETURN_IF_ERROR(
         c->pVtab,
         CreateCursorInnerData(&c->inner, engine, table_name, new_map));
@@ -480,45 +508,57 @@ int IntervalIntersectOperator::Filter(sqlite3_vtab_cursor* cursor,
         "interval_intersect operator: `ts_end` constraint has to be a number");
   }
 
-  uint64_t end = static_cast<uint64_t>(ts_constraint.AsLong());
-  uint64_t start = static_cast<uint64_t>(ts_end_constraint.AsLong());
-
+  auto end = static_cast<uint64_t>(ts_constraint.AsLong());
+  auto start = static_cast<uint64_t>(ts_end_constraint.AsLong());
   base::Hasher h;
-  for (uint32_t i = 0; i < argv_map.size(); i++) {
-    if (argv_map[i]) {
-      uint32_t x = *argv_map[i];
-      HashSqlValue(h, sqlite::utils::SqliteValueToSqlValue(argv[x - 1]));
+  for (const std::optional<uint16_t>& i : argv_map) {
+    if (!i) {
+      continue;
+    }
+    uint32_t x = *i;
+    auto* v = argv[x - 1];
+    switch (sqlite::value::Type(v)) {
+      case sqlite::Type::kInteger:
+        h.Update(sqlite::value::Int64(v));
+        break;
+      case sqlite::Type::kNull:
+        h.Update(nullptr, 0);
+        break;
+      case sqlite::Type::kText:
+        h.Update(sqlite::value::Text(v));
+        break;
+      case sqlite::Type::kFloat:
+        h.Update(sqlite::value::Double(v));
+        break;
+      case sqlite::Type::kBlob:
+        return sqlite::utils::SetError(
+            t, "interval_intersect operator: blob not supported");
     }
   }
-
   c->inner.Query(start, end, h.digest());
-
   return SQLITE_OK;
 }
 
 int IntervalIntersectOperator::Next(sqlite3_vtab_cursor* cursor) {
   auto* c = GetCursor(cursor);
-
   switch (c->type) {
     case kInner:
       c->inner.index++;
       break;
     case kOuter:
-      ++(*c->outer.it);
+      c->outer.cursor->Next();
       break;
   }
-
   return SQLITE_OK;
 }
 
 int IntervalIntersectOperator::Eof(sqlite3_vtab_cursor* cursor) {
   auto* c = GetCursor(cursor);
-
   switch (c->type) {
     case kInner:
       return c->inner.index >= c->inner.query_results.size();
     case kOuter:
-      return !(*c->outer.it);
+      return c->outer.cursor->IsEof();
   }
   PERFETTO_FATAL("For GCC");
 }
@@ -527,7 +567,6 @@ int IntervalIntersectOperator::Column(sqlite3_vtab_cursor* cursor,
                                       sqlite3_context* ctx,
                                       int N) {
   auto* c = GetCursor(cursor);
-
   if (c->type == kInner) {
     PERFETTO_DCHECK(N == kId);
     sqlite::result::Long(ctx, c->inner.GetResultId());
@@ -535,28 +574,18 @@ int IntervalIntersectOperator::Column(sqlite3_vtab_cursor* cursor,
   }
 
   PERFETTO_CHECK(c->type == kOuter);
-
   switch (N) {
-    case kTs:
-      sqlite::result::Long(ctx, c->outer.Get(kTs).AsLong());
-      break;
-    case kTsEnd:
-      sqlite::result::Long(ctx, c->outer.Get(kTsEnd).AsLong());
-      break;
-    case kId:
-      sqlite::result::Long(ctx, c->outer.Get(kId).AsLong());
-      break;
     case kExposedCols:
     case kTableName:
       return sqlite::utils::SetError(
           GetVtab(cursor->pVtab),
           "interval_intersect operator: invalid column");
     default:
-      PERFETTO_DCHECK(N >= kAdditional && N <= kMaxCol);
-      sqlite::utils::ReportSqlValue(ctx, c->outer.Get(N));
+      c->outer.visitor.ctx = ctx;
+      c->outer.cursor->Column(
+          *c->outer.additional_cols[static_cast<size_t>(N)]);
       break;
   }
-
   return SQLITE_OK;
 }
 

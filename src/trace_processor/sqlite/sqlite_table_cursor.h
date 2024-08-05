@@ -20,6 +20,7 @@
 #include <cstdint>
 #include <optional>
 
+#include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/db/table_cursor.h"
 #include "src/trace_processor/sqlite/bindings/sqlite_result.h"
 
@@ -27,7 +28,9 @@ namespace perfetto::trace_processor {
 namespace sqlite {
 
 struct TableCursorVisitor : TableCursor<TableCursorVisitor>::Visitor {
-  void Visit(const char* ptr) const { sqlite::result::StaticString(ctx, ptr); }
+  void Visit(StringPool::Id, const char* ptr) const {
+    sqlite::result::StaticString(ctx, ptr);
+  }
   void Visit(double res) const { sqlite::result::Double(ctx, res); }
   void Visit(int32_t res) const { sqlite::result::Long(ctx, res); }
   void Visit(uint32_t res) const { sqlite::result::Long(ctx, res); }

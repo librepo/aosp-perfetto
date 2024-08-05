@@ -29,6 +29,7 @@
 #include "src/base/test/status_matchers.h"
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/db/column.h"
+#include "src/trace_processor/db/table_cursor.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/table_functions/tables_py.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/tables/slice_tables_py.h"
@@ -38,14 +39,32 @@
 namespace perfetto::trace_processor {
 namespace {
 
+struct Visitor : public TableCursor<Visitor>::Visitor {
+  void Visit(StringPool::Id, const char* _str) { str = _str; }
+  void Visit(double) {}
+  void Visit(int32_t) {}
+  void Visit(uint32_t) {}
+  void Visit(int64_t _i64) { i64 = _i64; }
+  void Visit(std::nullopt_t) {}
+
+  const char* str;
+  int64_t i64;
+};
+
 std::string ToVis(const Table& table) {
   using CI = tables::ExperimentalSliceLayoutTable::ColumnIndex;
   std::vector<std::string> lines;
-  for (auto it = table.IterateRows(); it; ++it) {
-    int64_t layout_depth = it.Get(CI::layout_depth).AsLong();
-    int64_t ts = it.Get(CI::ts).AsLong();
-    int64_t dur = it.Get(CI::dur).AsLong();
-    const char* filter_track_ids = it.Get(CI::filter_track_ids).AsString();
+  Visitor v;
+  TableCursor<Visitor> c(table, v, {});
+  for (; !c.IsEof(); c.Next()) {
+    c.Column(CI::layout_depth);
+    int64_t layout_depth = v.i64;
+    c.Column(CI::ts);
+    int64_t ts = v.i64;
+    c.Column(CI::dur);
+    int64_t dur = v.i64;
+    c.Column(CI::filter_track_ids);
+    const char* filter_track_ids = v.str;
     if (std::string("") == filter_track_ids) {
       continue;
     }

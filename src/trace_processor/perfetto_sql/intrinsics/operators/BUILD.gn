@@ -37,6 +37,7 @@ source_set("operators") {
     "../../../../../protos/perfetto/trace_processor:zero",
     "../../../../base",
     "../../../containers",
+    "../../../db",
     "../../../sqlite",
     "../../../util",
     "../../engine",

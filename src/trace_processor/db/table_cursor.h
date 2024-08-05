@@ -27,6 +27,7 @@
 
 #include "perfetto/base/compiler.h"
 #include "perfetto/base/logging.h"
+#include "perfetto/public/compiler.h"
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/db/column/storage_layer.h"
 #include "src/trace_processor/db/column/types.h"
@@ -65,7 +66,7 @@ template <typename V>
 class TableCursor : public TableCursorBase {
  public:
   // Creates the Cursor on `table` to execute the given `query`.
-  TableCursor(const Table& table, V& visitor, Query query)
+  PERFETTO_NO_INLINE TableCursor(const Table& table, V& visitor, Query query)
       : TableCursorBase(table, visitor, std::move(query)) {
     // The below code sets up the "bytecode" for executing queries to minimise
     // any decision making which needs to be done in `Filter`. Instead we try to
@@ -122,10 +123,10 @@ class TableCursor : public TableCursorBase {
 
   template <ColumnOffsetType type, typename T>
   static void OnVisit(const TableCursorBase& raw_cursor,
-                      const Visitor& raw_visitor,
+                      Visitor& raw_visitor,
                       const ColumnState& state) {
     const auto& cursor = static_cast<const TableCursor<V>&>(raw_cursor);
-    const auto& visitor = static_cast<const V&>(raw_visitor);
+    auto& visitor = static_cast<V&>(raw_visitor);
     uint32_t idx;
     if constexpr (type == kRow) {
       idx = cursor.row_;
@@ -145,7 +146,7 @@ class TableCursor : public TableCursorBase {
       if (id == StringPool::Id::Null()) {
         visitor.Visit(std::nullopt);
       } else {
-        visitor.Visit(cursor.pool_->Get(id).c_str());
+        visitor.Visit(id, cursor.pool_->Get(id).c_str());
       }
     } else {
       if constexpr (std::is_same_v<T, column::StorageLayer::Id>) {

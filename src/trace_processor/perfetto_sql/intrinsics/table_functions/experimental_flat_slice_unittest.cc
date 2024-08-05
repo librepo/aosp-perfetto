@@ -22,6 +22,7 @@
 #include <vector>
 
 #include "src/trace_processor/containers/string_pool.h"
+#include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/db/table.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/tables/slice_tables_py.h"
@@ -57,8 +58,9 @@ class TableInseter {
 
 class TableAsserter {
  public:
-  explicit TableAsserter(tables::ExperimentalFlatSliceTable::Iterator it)
-      : iterator_(std::move(it)) {}
+  explicit TableAsserter(const tables::ExperimentalFlatSliceTable& table,
+                         Query query)
+      : iterator_(table.FilterToIterator(std::move(query))) {}
 
   void NextSlice(int64_t ts, int64_t dur) {
     ASSERT_TRUE(HasMoreSlices());
@@ -70,7 +72,7 @@ class TableAsserter {
   bool HasMoreSlices() { return bool(iterator_); }
 
  private:
-  tables::ExperimentalFlatSliceTable::Iterator iterator_;
+  tables::ExperimentalFlatSliceTable::ConstIterator iterator_;
 };
 
 TEST(ExperimentalFlatSlice, Smoke) {
@@ -102,9 +104,7 @@ TEST(ExperimentalFlatSlice, Smoke) {
   auto out = ExperimentalFlatSlice::ComputeFlatSliceTable(table, &pool, 0, 400);
   Query q;
   q.orders = {out->track_id().ascending(), out->ts().ascending()};
-  auto it = out->FilterToIterator(q);
-
-  TableAsserter asserter(std::move(it));
+  TableAsserter asserter(*out, std::move(q));
 
   // Track 1's slices.
   ASSERT_NO_FATAL_FAILURE(asserter.NextSlice(0, 100));
@@ -186,9 +186,7 @@ TEST(ExperimentalFlatSlice, Bounds) {
       ExperimentalFlatSlice::ComputeFlatSliceTable(table, &pool, start, end);
   Query q;
   q.orders = {out->track_id().ascending(), out->ts().ascending()};
-  auto it = out->FilterToIterator(q);
-
-  TableAsserter asserter(std::move(it));
+  TableAsserter asserter(*out, std::move(q));
 
   // Track 1's slices.
   ASSERT_NO_FATAL_FAILURE(asserter.NextSlice(200, 0));

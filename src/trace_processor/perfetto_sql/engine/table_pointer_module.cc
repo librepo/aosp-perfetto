@@ -31,6 +31,7 @@
 #include "src/trace_processor/db/column.h"
 #include "src/trace_processor/db/table.h"
 #include "src/trace_processor/sqlite/bindings/sqlite_result.h"
+#include "src/trace_processor/sqlite/sqlite_table_cursor.h"
 #include "src/trace_processor/sqlite/sqlite_utils.h"
 
 namespace perfetto::trace_processor {
@@ -185,18 +186,19 @@ int TablePointerModule::Filter(sqlite3_vtab_cursor* cur,
     c->bound_col_to_table_index[c->col_count++] =
         static_cast<uint32_t>(std::distance(c->table->columns().begin(), it));
   }
-  c->iterator = c->table->IterateRows();
+  c->cursor = sqlite::TableCursor(*c->table, c->visitor, {});
+  c->cursor->Execute();
   return SQLITE_OK;
 }
 
 int TablePointerModule::Next(sqlite3_vtab_cursor* cur) {
   auto* c = GetCursor(cur);
-  ++(*c->iterator);
+  c->cursor->Next();
   return SQLITE_OK;
 }
 
 int TablePointerModule::Eof(sqlite3_vtab_cursor* cur) {
-  return !*GetCursor(cur)->iterator;
+  return GetCursor(cur)->cursor->IsEof();
 }
 
 int TablePointerModule::Column(sqlite3_vtab_cursor* cur,
@@ -209,7 +211,8 @@ int TablePointerModule::Column(sqlite3_vtab_cursor* cur,
                                    "Asking for value of non bound column");
   }
   uint32_t table_index = c->bound_col_to_table_index[N];
-  sqlite::utils::ReportSqlValue(ctx, c->iterator->Get(table_index));
+  c->visitor.ctx = ctx;
+  c->cursor->Column(table_index);
   return SQLITE_OK;
 }
 
