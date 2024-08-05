@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adbdff81_e3bbf745",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/flamegraph_construction_algorithms.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:26:55Z",
+      "side": 1,
+      "message": "Is `value()` for `value_or` still needed? Also, it seems like a big deal that if the callsite_id is not found we just do 0. I think it should be documented somewhere, or at least commented.",
+      "range": {
+        "startLine": 298,
+        "startChar": 68,
+        "endLine": 298,
+        "endChar": 74
+      },
+      "revId": "06133e6e9f2be579775ba21ecc5a7f759f02d358",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
