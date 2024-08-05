@@ -52,6 +52,7 @@ class AnnotationPlugin implements Plugin {
         title: name,
         tags: {
           kind: THREAD_SLICE_TRACK_KIND,
+          scope: 'annotation',
         },
         chips: ['metric'],
         trackFactory: ({trackKey}) => {
@@ -95,6 +96,7 @@ class AnnotationPlugin implements Plugin {
         title: name,
         tags: {
           kind: COUNTER_TRACK_KIND,
+          scope: 'annotation',
         },
         chips: ['metric'],
         trackFactory: (trackCtx) => {
