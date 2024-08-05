@@ -1,0 +1,536 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a05e44fb_fdbff92e",
+        "filename": "include/perfetto/base/compiler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:08:23Z",
+      "side": 1,
+      "message": "This code is not trivial and should have some implementation comments.",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 3
+      },
+      "revId": "03b5c0b68acde3420f4084496d953648a7f68025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "081371e8_72c88360",
+        "filename": "src/trace_processor/db/table_cursor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:08:23Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "edbf0ba7_10b71a7d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/db/table_cursor.h",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": " * Copyright (C) 2024 The Android Open Source Project\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03b5c0b68acde3420f4084496d953648a7f68025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e13c78f_fd4d1eef",
+        "filename": "src/trace_processor/db/table_cursor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:08:23Z",
+      "side": 1,
+      "message": "I\u0027m sorry, this is difficult for me to parse. \"its common with tables to query a table\"?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 41
+      },
+      "revId": "03b5c0b68acde3420f4084496d953648a7f68025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6a822cc_361a0f6a",
+        "filename": "src/trace_processor/db/table_cursor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:08:23Z",
+      "side": 1,
+      "message": "I feel like it\u0027s more of a QueryCursor rather then TableCursor.",
+      "range": {
+        "startLine": 52,
+        "startChar": 3,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "03b5c0b68acde3420f4084496d953648a7f68025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b342a22_9f97053f",
+        "filename": "src/trace_processor/db/table_cursor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:08:23Z",
+      "side": 1,
+      "message": "Can you expand this comment and mention why would I want to do this?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 44
+      },
+      "revId": "03b5c0b68acde3420f4084496d953648a7f68025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdc2dce5_554ef8c8",
+        "filename": "src/trace_processor/db/table_cursor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:08:23Z",
+      "side": 1,
+      "message": "Is sorting also done here? If yes then it\u0027s more of a QueryApply",
+      "range": {
+        "startLine": 58,
+        "startChar": 3,
+        "endLine": 58,
+        "endChar": 14
+      },
+      "revId": "03b5c0b68acde3420f4084496d953648a7f68025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddccc140_44e93aca",
+        "filename": "src/trace_processor/db/table_cursor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:08:23Z",
+      "side": 1,
+      "message": "What are the possible types?",
+      "range": {
+        "startLine": 64,
+        "startChar": 10,
+        "endLine": 64,
+        "endChar": 20
+      },
+      "revId": "03b5c0b68acde3420f4084496d953648a7f68025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f62d7aa_3f6ebcfa",
+        "filename": "src/trace_processor/db/table_cursor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:08:23Z",
+      "side": 1,
+      "message": "I thought we are using |arg| for arguments and `function/class name`. I can be wrong, but that is how I was using it.",
+      "range": {
+        "startLine": 67,
+        "startChar": 27,
+        "endLine": 67,
+        "endChar": 34
+      },
+      "revId": "03b5c0b68acde3420f4084496d953648a7f68025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda91cd6_51cbbdef",
+        "filename": "src/trace_processor/db/table_cursor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:08:23Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be better if it would be an enum?",
+      "range": {
+        "startLine": 80,
+        "startChar": 13,
+        "endLine": 80,
+        "endChar": 21
+      },
+      "revId": "03b5c0b68acde3420f4084496d953648a7f68025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81295cd1_19f66d14",
+        "filename": "src/trace_processor/db/table_cursor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:08:23Z",
+      "side": 1,
+      "message": "Are those supposed to be exclusive? We ignore overlay_layers if there are null_layers?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 64
+      },
+      "revId": "03b5c0b68acde3420f4084496d953648a7f68025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcaf0886_bdb3f239",
+        "filename": "src/trace_processor/db/table_cursor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:08:23Z",
+      "side": 1,
+      "message": "VisitorFn doesn\u0027t sound like it provides much value.",
+      "range": {
+        "startLine": 105,
+        "startChar": 9,
+        "endLine": 105,
+        "endChar": 18
+      },
+      "revId": "03b5c0b68acde3420f4084496d953648a7f68025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5412e04f_465e13f2",
+        "filename": "src/trace_processor/db/table_cursor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:08:23Z",
+      "side": 1,
+      "message": "Please add comment",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3f329639_9756d91c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/db/table_cursor.h",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "  // Returns the correct visitor function for the given type and index.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03b5c0b68acde3420f4084496d953648a7f68025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50943165_013b4787",
+        "filename": "src/trace_processor/db/table_cursor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:08:23Z",
+      "side": 1,
+      "message": "Please add comment",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 21
+      },
+      "revId": "03b5c0b68acde3420f4084496d953648a7f68025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4c823eb_d2894585",
+        "filename": "src/trace_processor/db/table_cursor_base.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:08:23Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2e023f24_7a153e27",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/db/table_cursor_base.cc",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": " * Copyright (C) 2024 The Android Open Source Project\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03b5c0b68acde3420f4084496d953648a7f68025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "221c5922_89d3cf8b",
+        "filename": "src/trace_processor/db/table_cursor_base.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:08:23Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aa42e83f_1118678c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/db/table_cursor_base.h",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": " * Copyright (C) 2024 The Android Open Source Project\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03b5c0b68acde3420f4084496d953648a7f68025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85455a48_4d530277",
+        "filename": "src/trace_processor/db/table_cursor_base.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:08:23Z",
+      "side": 1,
+      "message": "Is this comment useful? Isn\u0027t this standard C++ way?",
+      "range": {
+        "startLine": 50,
+        "startChar": 62,
+        "endLine": 52,
+        "endChar": 15
+      },
+      "revId": "03b5c0b68acde3420f4084496d953648a7f68025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a89854ed_49b87c1d",
+        "filename": "src/trace_processor/db/table_cursor_base.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:08:23Z",
+      "side": 1,
+      "message": "cursor.Execute is not verbose enough for me. I believe it should be `cursor.Execute(Apply?)Query`",
+      "range": {
+        "startLine": 65,
+        "startChar": 30,
+        "endLine": 65,
+        "endChar": 37
+      },
+      "revId": "03b5c0b68acde3420f4084496d953648a7f68025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c4f0b8c_d134d398",
+        "filename": "src/trace_processor/db/table_cursor_base.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:08:23Z",
+      "side": 1,
+      "message": "Please add examples of why someone would use it.",
+      "range": {
+        "startLine": 132,
+        "startChar": 52,
+        "endLine": 133,
+        "endChar": 66
+      },
+      "revId": "03b5c0b68acde3420f4084496d953648a7f68025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d822529_38f7a7df",
+        "filename": "src/trace_processor/db/table_cursor_base.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:08:23Z",
+      "side": 1,
+      "message": "Those require comments. Both the enum and each value.",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 4
+      },
+      "revId": "03b5c0b68acde3420f4084496d953648a7f68025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3407ce6c_fd110e91",
+        "filename": "src/trace_processor/db/table_cursor_base.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-05T14:08:23Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 167,
+        "startChar": 21,
+        "endLine": 167,
+        "endChar": 32
+      },
+      "revId": "03b5c0b68acde3420f4084496d953648a7f68025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
