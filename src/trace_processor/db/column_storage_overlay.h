@@ -39,30 +39,6 @@ class ColumnStorageOverlay {
   using InputRow = uint32_t;
   using OutputIndex = uint32_t;
 
-  // Allows efficient iteration over the rows of a ColumnStorageOverlay.
-  class Iterator {
-   public:
-    explicit Iterator(RowMap::Iterator it) : it_(std::move(it)) {}
-
-    Iterator(Iterator&&) noexcept = default;
-    Iterator& operator=(Iterator&&) = default;
-
-    // Forwards the iterator to the next row of the ColumnStorageOverlay.
-    void Next() { return it_.Next(); }
-
-    // Returns if the iterator is still valid.
-    explicit operator bool() const { return bool(it_); }
-
-    // Returns the index pointed to by this iterator.
-    OutputIndex index() const { return it_.index(); }
-
-    // Returns the row of the index the iterator points to.
-    InputRow row() const { return it_.row(); }
-
-   private:
-    RowMap::Iterator it_;
-  };
-
   // Creates an empty ColumnStorageOverlay.
   // By default this will be implemented using a range.
   ColumnStorageOverlay() : ColumnStorageOverlay(0) {}
@@ -132,9 +108,6 @@ class ColumnStorageOverlay {
   // Clears this ColumnStorageOverlay by resetting it to a newly constructed
   // state.
   void Clear() { *this = ColumnStorageOverlay(); }
-
-  // Returns the iterator over the rows in this ColumnStorageOverlay.
-  Iterator IterateRows() const { return Iterator(row_map_.IterateRows()); }
 
   const RowMap& row_map() const { return row_map_; }
 

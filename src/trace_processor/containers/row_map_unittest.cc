@@ -16,22 +16,16 @@
 
 #include "src/trace_processor/containers/row_map.h"
 
-#include <memory>
+#include <cstdint>
+#include <optional>
+#include <vector>
 
-#include "src/base/test/gtest_test_suite.h"
+#include "src/trace_processor/containers/bit_vector.h"
 #include "test/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace trace_processor {
 namespace {
-
-TEST(RowMapUnittest, SingleRow) {
-  RowMap rm(10, 20);
-  RowMap rm_row = rm.SingleRow(15u);
-  ASSERT_EQ(rm_row.size(), 1u);
-  ASSERT_TRUE(rm_row.Contains(15));
-  ASSERT_FALSE(rm_row.Contains(11));
-}
 
 TEST(RowMapUnittest, CopyRange) {
   RowMap rm(10, 20);

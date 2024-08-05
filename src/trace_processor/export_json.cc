@@ -1852,9 +1852,6 @@ class JsonExporter {
     auto end = counter_table.ts().end();
     PERFETTO_DCHECK(counter_table.ts().IsSorted() &&
                     counter_table.ts().IsColumnType<int64_t>());
-    // The timestamp column is sorted, so we can binary search for a matching
-    // timestamp. Note that we don't use RowMap operations like FilterInto()
-    // here because they bloat trace processor's binary size in Chrome too much.
     auto it = std::lower_bound(begin, end, ts,
                                [](const SqlValue& value, int64_t expected_ts) {
                                  return value.AsLong() < expected_ts;
