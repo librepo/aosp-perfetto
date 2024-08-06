@@ -13,17 +13,67 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
+-- When started, each CUJ outputs an instant event with its name on its UI
+-- thread (only on recent Android versions) e.g. J<CUJ_NAME>#UIThread
+-- Assumes that a CUJ in a single process is always in the same tid.
+DROP TABLE IF EXISTS android_jank_cuj_ui_thread_from_instant;
+CREATE PERFETTO TABLE android_jank_cuj_ui_thread_from_instant AS
+SELECT
+    cuj.cuj_id,
+    cuj.upid,
+    -- Max in case there are multiple, but it should be always the same tid
+    -- inside a process.
+    MAX(thread.utid) AS utid
+FROM slice
+  JOIN thread_track ON slice.track_id = thread_track.id
+  JOIN thread ON thread_track.utid = thread.utid
+  JOIN process ON thread.upid = process.upid
+  JOIN android_jank_cuj cuj
+      ON slice.name = (cuj.cuj_slice_name || "#UIThread")
+      AND process.upid = cuj.upid
+WHERE slice.dur = 0
+GROUP BY cuj.cuj_id, cuj.upid;
+
+-- From the table with main thread name override, generates a table containing
+-- the utid.
+DROP TABLE IF EXISTS android_jank_cuj_hardcoded_thread_names;
+CREATE PERFETTO TABLE android_jank_cuj_hardcoded_thread_names AS
+SELECT
+    cuj.cuj_id,
+    cuj.upid,
+    MAX(thread.utid) as utid
+FROM thread
+   JOIN android_jank_cuj cuj USING (upid)
+   JOIN thread_track USING (utid)
+JOIN android_jank_cuj_param p USING (cuj_id)
+WHERE p.main_thread_override = thread.name
+GROUP BY cuj.cuj_id, cuj.upid;
+
+-- Uses both the deprecated android_jank_cuj_param (that has hardcoded ui
+-- threads for some CUJs) and the instant events.
+-- Instant events for the UI thread always take precendence.
+DROP TABLE IF EXISTS android_jank_cuj_main_thread_overrides;
+CREATE PERFETTO TABLE android_jank_cuj_main_thread_overrides AS
+SELECT
+    cuj.cuj_id,
+    cuj.upid,
+    COALESCE(i.utid, p.utid) AS main_thread_override
+FROM android_jank_cuj cuj
+    LEFT JOIN android_jank_cuj_hardcoded_thread_names p USING (cuj_id, upid)
+    LEFT JOIN android_jank_cuj_ui_thread_from_instant i USING (cuj_id, upid);
+
+
 DROP TABLE IF EXISTS android_jank_cuj_main_thread;
 CREATE PERFETTO TABLE android_jank_cuj_main_thread AS
 SELECT cuj_id, cuj.upid, utid, thread.name, thread_track.id AS track_id
 FROM thread
 JOIN android_jank_cuj cuj USING (upid)
 JOIN thread_track USING (utid)
-JOIN android_jank_cuj_param p USING (cuj_id)
+JOIN android_jank_cuj_main_thread_overrides p USING (cuj_id, upid)
 WHERE
   (p.main_thread_override IS NULL AND thread.is_main_thread)
   -- Some CUJs use a dedicated thread for Choreographer callbacks
-  OR (p.main_thread_override = thread.name);
+  OR (p.main_thread_override = thread.utid);
 
 CREATE OR REPLACE PERFETTO FUNCTION android_jank_cuj_app_thread(thread_name STRING)
 RETURNS TABLE(cuj_id INT, upid INT, utid INT, name STRING, track_id INT) AS

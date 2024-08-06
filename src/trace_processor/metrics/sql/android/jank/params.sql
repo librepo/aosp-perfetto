@@ -1,4 +1,10 @@
 -- Table to store parameters that will be matched with CUJs using the CUJ name.
+-- Note that this list should not be used anymore: in recent android versions
+-- each CUJ reports an instant event on their ui thread that can be used to
+-- automatically find the thread id.
+-- This is kept for compatibility with old android versions, as a fallback only.
+--
+-- Deprecated.
 DROP TABLE IF EXISTS android_jank_cuj_param_set;
 CREATE TABLE android_jank_cuj_param_set (cuj_name_glob STRING, main_thread_override STRING);
 INSERT INTO android_jank_cuj_param_set (cuj_name_glob, main_thread_override)
