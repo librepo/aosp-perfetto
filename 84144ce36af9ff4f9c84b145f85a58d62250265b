@@ -22,6 +22,30 @@
       },
       "revId": "84144ce36af9ff4f9c84b145f85a58d62250265b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80ebb344_032e2688",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-06T06:36:44Z",
+      "side": 1,
+      "message": "If it doesn\u0027t affect tests please add a new one that would test this change.",
+      "parentUuid": "3b467d04_bed4ac7c",
+      "range": {
+        "startLine": 42,
+        "startChar": 34,
+        "endLine": 42,
+        "endChar": 49
+      },
+      "revId": "84144ce36af9ff4f9c84b145f85a58d62250265b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
