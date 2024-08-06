@@ -91,6 +91,8 @@ class ThreadSlicesPlugin implements Plugin {
         tags: {
           trackIds: [trackId],
           kind: THREAD_SLICE_TRACK_KIND,
+          utid,
+          upid: upid ?? undefined,
         },
         chips: removeFalsyValues([
           isKernelThread === 0 && isMainThread === 1 && 'main thread',
