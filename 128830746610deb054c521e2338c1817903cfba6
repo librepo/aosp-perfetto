@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5febf842_413dd5ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-06T06:35:46Z",
+      "side": 1,
+      "message": "Jimmy, if this is blocking you you can create an internal table that would be like per_frame_metric table but with good app_vsync_delay and you can use it in the rest of your code. After we decide what to do we can migrate everything to use new app_vsync_delay or create a new metric.",
+      "revId": "128830746610deb054c521e2338c1817903cfba6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
