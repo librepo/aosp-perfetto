@@ -159,6 +159,7 @@ class Frames(TestSuite):
         out=Csv("""
         "frame_id","app_vsync_delay"
         10,0
+        20,0
         30,0
         40,0
         60,0
@@ -166,7 +167,9 @@ class Frames(TestSuite):
         100,0
         110,0
         120,0
-        140,100000
+        130,0
+        140,8600000
+        145,0
         150,500000
         160,270000000
         1000,0
@@ -183,6 +186,7 @@ class Frames(TestSuite):
         out=Csv("""
         "frame_id","app_vsync_delay","do_frame_dur","draw_frame_dur","cpu_time"
         10,0,5000000,1000000,6000000
+        20,0,3000000,4000000,7000000
         30,0,3000000,19000000,22000000
         40,0,13000000,7000000,20000000
         60,0,10000000,9000000,19000000
@@ -190,7 +194,9 @@ class Frames(TestSuite):
         100,0,15000000,8000000,23000000
         110,0,15000000,2000000,17000000
         120,0,15000000,2000000,17000000
-        140,100000,1500000,17000000,18600000
+        130,0,5000000,4000000,9000000
+        140,8600000,1500000,17000000,27100000
+        145,0,20000000,3000000,23000000
         150,500000,2000000,13800000,16300000
         160,270000000,2000000,1000000,273000000
         1000,0,100000000,150000000,250000000
@@ -207,7 +213,7 @@ class Frames(TestSuite):
         out=Csv("""
         "frame_id","overrun","cpu_time","ui_time","was_jank","was_slow_frame","was_big_jank","was_huge_jank"
         10,0,6000000,5000000,"[NULL]","[NULL]","[NULL]","[NULL]"
-        20,-8000000,8000000,3000000,1,"[NULL]","[NULL]","[NULL]"
+        20,-8000000,7000000,3000000,1,"[NULL]","[NULL]","[NULL]"
         30,-5000000,22000000,3000000,1,1,"[NULL]","[NULL]"
         40,-20000000,20000000,13000000,1,"[NULL]","[NULL]","[NULL]"
         60,10000000,19000000,10000000,"[NULL]","[NULL]","[NULL]","[NULL]"
@@ -215,10 +221,44 @@ class Frames(TestSuite):
         100,-2000000,23000000,15000000,1,1,"[NULL]","[NULL]"
         110,-41000000,17000000,15000000,1,"[NULL]","[NULL]","[NULL]"
         120,-41000000,17000000,15000000,1,"[NULL]","[NULL]","[NULL]"
-        130,18000000,10000000,5000000,"[NULL]","[NULL]","[NULL]","[NULL]"
-        140,-5600000,18600000,1500000,1,"[NULL]","[NULL]","[NULL]"
-        145,0,25000000,20000000,"[NULL]",1,"[NULL]","[NULL]"
+        130,18000000,9000000,5000000,"[NULL]","[NULL]","[NULL]","[NULL]"
+        140,-5600000,27100000,1500000,1,1,"[NULL]","[NULL]"
+        145,0,23000000,20000000,"[NULL]",1,"[NULL]","[NULL]"
         150,5000000,16300000,2000000,"[NULL]","[NULL]","[NULL]","[NULL]"
         160,-266000000,273000000,2000000,1,1,1,1
         1000,-480000000,250000000,100000000,1,1,1,1
+        """))
+
+  def test_android_frame_timeline_breakdown(self):
+    return DiffTestBlueprint(
+        trace=Path('../../metrics/graphics/android_jank_cuj.py'),
+        query="""
+        INCLUDE PERFETTO MODULE android.frames.per_frame_metrics;
+
+        SELECT * FROM android_frame_timeline_breakdown;
+        """,
+        out=Csv("""
+        "frame_id","track_id","ts","dur","upid","process","jank_type","frame_total_time","frame_start_latency","frame_cpu_time","frame_gpu_time","frame_overtime"
+        10,5,0,16000000,2,"com.android.systemui","None",16000000,0,5000000,11000000,0
+        20,9,8000000,28000000,2,"com.android.systemui","SurfaceFlinger Scheduling, App Deadline Missed",28000000,0,18000000,10000000,8000000
+        30,5,30000000,25000000,2,"com.android.systemui","App Deadline Missed",25000000,0,20000000,5000000,5000000
+        40,9,40000000,40000000,2,"com.android.systemui","App Deadline Missed",40000000,0,19000000,21000000,20000000
+        60,5,70000000,10000000,2,"com.android.systemui","App Deadline Missed",10000000,0,17000000,-7000000,-10000000
+        60,5,70000000,10000000,2,"com.android.systemui","App Deadline Missed",10000000,0,17000000,-7000000,-10000000
+        90,5,100000000,23000000,2,"com.android.systemui","App Deadline Missed",23000000,0,10000000,13000000,3000000
+        100,5,200000000,22000000,2,"com.android.systemui","SurfaceFlinger Scheduling, SurfaceFlinger GPU Deadline Missed",22000000,0,10000000,12000000,2000000
+        110,5,300000000,61000000,2,"com.android.systemui","None",61000000,0,4000000,57000000,41000000
+        110,5,300000000,61000000,2,"com.android.systemui","App Deadline Missed",61000000,0,4000000,57000000,41000000
+        110,5,300000000,61000000,2,"com.android.systemui","None",61000000,0,4000000,57000000,41000000
+        120,5,400000000,61000000,2,"com.android.systemui","Buffer Stuffing",61000000,0,4000000,57000000,41000000
+        120,5,400000000,61000000,2,"com.android.systemui","None",61000000,0,4000000,57000000,41000000
+        130,5,500000000,2000000,2,"com.android.systemui","None",2000000,0,56000000,-54000000,-18000000
+        130,5,500000000,2000000,2,"com.android.systemui","App Deadline Missed",2000000,0,56000000,-54000000,-18000000
+        130,5,500000000,2000000,2,"com.android.systemui","None",2000000,0,56000000,-54000000,-18000000
+        140,5,608600000,17000000,2,"com.android.systemui","App Deadline Missed",25600000,8600000,17400000,-400000,5600000
+        140,5,608600000,17000000,2,"com.android.systemui","None",25600000,8600000,17400000,-400000,5600000
+        145,5,650000000,20000000,2,"com.android.systemui","SurfaceFlinger Stuffing",20000000,0,10000000,10000000,0
+        150,5,700500000,14500000,2,"com.android.systemui","None",15000000,500000,14500000,0,-5000000
+        160,26,1070000000,16000000,2,"com.android.systemui","None",286000000,270000000,-268000000,284000000,266000000
+        1000,5,1100000000,500000000,2,"com.android.systemui","App Deadline Missed",500000000,0,200000000,300000000,480000000
         """))
