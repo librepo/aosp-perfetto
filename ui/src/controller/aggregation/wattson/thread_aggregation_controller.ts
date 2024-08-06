@@ -55,6 +55,15 @@ export class WattsonThreadAggregationController extends AggregationController {
       CREATE VIRTUAL TABLE _windowed_summary
       USING
         SPAN_JOIN(_ui_selection_window, _sched_w_thread_process_package_summary);
+
+      -- Associate CPU idle states with threads
+      DROP TABLE IF EXISTS _thread_w_cpu_state;
+      CREATE VIRTUAL TABLE _thread_w_cpu_state
+        USING
+        SPAN_JOIN(
+          _sched_w_thread_process_package_summary partitioned cpu,
+          _adjusted_deep_idle partitioned cpu
+        );
     `);
     this.runEstimateThreadsQuery(engine, selectedCpus, duration);
 
