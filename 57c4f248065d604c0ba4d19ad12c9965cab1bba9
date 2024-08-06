@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "475c0e41_0dba4269",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
+        "patchSetId": 24
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-06T12:40:43Z",
+      "side": 1,
+      "message": "I don\u0027t understand the point of this query. As there is no grouping, you would just get all columns of android_frame_jank_breakdown and all of the avgs and max would just be repeated values for all rows, as in jank_overtime_dur_avg, jank_missed_vsync_avg and jank_missed_vsync_max would just be the same value over and over again.",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 37
+      },
+      "revId": "57c4f248065d604c0ba4d19ad12c9965cab1bba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
