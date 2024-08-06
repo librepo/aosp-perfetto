@@ -354,3 +354,41 @@ class WattsonStdlib(TestSuite):
             "total_l3","total_little_cpus","total_mid_cpus","total_big_cpus","total"
             0.000000,2602.930000,0.000000,0.000000,2602.930000
             """))
+
+  # Tests that total calculations are correct
+  def test_wattson_idle_attribution(self):
+    return DiffTestBlueprint(
+        trace=DataPath('wattson_eos_suspend.pb'),
+        query=("""
+            INCLUDE PERFETTO MODULE wattson.curves.idle_attribution;
+            SELECT
+              SUM(estimate_mw * dur) / 1000000000 as idle_transition_cost_mws,
+              attributing_utid
+            FROM _idle_transition_cost
+            GROUP BY attributing_utid
+            ORDER BY idle_transition_cost_mws DESC
+            LIMIT 20
+            """),
+        out=Csv("""
+            "idle_transition_cost_mws","attributing_utid"
+            32.508129,10
+            10.269061,73
+            9.442367,483
+            9.439265,146
+            8.288516,1262
+            7.838541,457
+            7.555124,11
+            7.039702,515
+            6.771116,694
+            6.660553,147
+            6.356476,169
+            5.789921,29
+            5.588678,464
+            5.280818,1270
+            5.183293,727
+            5.093083,494
+            4.960347,606
+            4.842967,486
+            4.799673,396
+            4.777919,414
+            """))
