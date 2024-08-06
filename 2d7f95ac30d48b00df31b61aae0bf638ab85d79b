@@ -63,6 +63,30 @@
       },
       "revId": "2d7f95ac30d48b00df31b61aae0bf638ab85d79b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1e77a88_ca8ca35f",
+        "filename": "protos/perfetto/trace/track_event/chrome_latency_info.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2024-08-06T13:13:23Z",
+      "side": 1,
+      "message": "Good point -- there is no strong need to have a string here; I\u0027ll update this to be a proto instead.\n\n\u003e this enum already exists for a different type: https://source.chromium.org/chromium/chromium/src/+/main:base/tracing/protos/chrome_track_event.proto;l\u003d793;drc\u003d877821b66b6fb774dcade32b59b93cc07845ee2b\n\nThat\u0027s a good pointer -- we do not really need all the events captured there, and only need a limited subset of events which are relevant to fast path scrolling (TouchMove, GestureTapCancel, GestureScrollBegin, TouchScrollStarted, GestureScrollUpdate, GestureScrollEnd, InertialGestureScrollUpdate). I\u0027m therefore thinking of creating a dedicated/new enum submessage here, rather than reusing the EventLatency message. Wdyt :)?\n\n\u003e How will this be used that is different then just joining with an InputLatency\n\nThis is an incremental change towards having LatencyInfo.Flow be \"self-sufficient\" and both include all the relevant information in itself as well as reasonably capture input work. This should also make the queries for analysis marginally simpler.\n\n\u003e we want to add this to each LatencyInfoFlow? Or will this only be logged for the first one?\n\nThis information is only logged for the first LatencyInfo.Flow event in the input pipeline.\n\n\u003e this is an old style Chrome event, should we move this to a new style (extension based) that lives inside Chrome instead?\n\nYes, although to keep this cleanup work separate, I would prefer to do it in a separate CL :).",
+      "parentUuid": "9655b632_045f9e92",
+      "range": {
+        "startLine": 90,
+        "startChar": 11,
+        "endLine": 90,
+        "endChar": 17
+      },
+      "revId": "2d7f95ac30d48b00df31b61aae0bf638ab85d79b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
