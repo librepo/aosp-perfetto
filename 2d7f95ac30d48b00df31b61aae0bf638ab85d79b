@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecfe2f98_aa9aaf60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-08-06T11:21:41Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "2d7f95ac30d48b00df31b61aae0bf638ab85d79b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c415b4c7_3ca8b7d3",
+        "filename": "protos/perfetto/trace/track_event/chrome_latency_info.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-08-06T11:21:41Z",
+      "side": 1,
+      "message": "Do you have a good reason to use a string here? Otherwise I\u0027d prefer an enum because:\n\n* It producer smaller traces.\n* An improperly used string can leak PII.\n\nBut if you have a good reason to use a string that\u0027s fine as well.",
+      "range": {
+        "startLine": 90,
+        "startChar": 11,
+        "endLine": 90,
+        "endChar": 17
+      },
+      "revId": "2d7f95ac30d48b00df31b61aae0bf638ab85d79b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
