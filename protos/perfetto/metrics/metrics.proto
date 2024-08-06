@@ -123,7 +123,7 @@ message TraceAnalysisStats {
 
 // Root message for all Perfetto-based metrics.
 //
-// Next id: 72
+// Next id: 73
 message TraceMetrics {
   reserved 4, 10, 13, 14, 16, 19;
 
@@ -326,6 +326,9 @@ message TraceMetrics {
 
   // Android Anomaly metric
   optional AndroidAnomalyMetric android_anomaly = 71;
+
+  // Android Wattson estimate for markers metrics.
+  optional AndroidWattsonTimePeriodMetric wattson_markers_estimate = 72;
 
   // Android
   // Demo extensions.
