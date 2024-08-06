@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {time} from '../base/time';
-import {exists} from '../base/utils';
+import {escapeCSSSelector, exists} from '../base/utils';
 import {Actions} from '../common/actions';
 import {HighPrecisionTime} from '../common/high_precision_time';
 import {HighPrecisionTimeSpan} from '../common/high_precision_time_span';
@@ -64,11 +64,8 @@ export function focusHorizontalRange(
 // Given a track id, find a track with that id and scroll it into view. If the
 // track is nested inside a track group, scroll to that track group instead.
 // If |openGroup| then open the track group and scroll to the track.
-export function verticalScrollToTrack(
-  trackKey: string | number,
-  openGroup = false,
-) {
-  const trackKeyString = `${trackKey}`;
+export function verticalScrollToTrack(trackKey: string, openGroup = false) {
+  const trackKeyString = escapeCSSSelector(trackKey);
   const track = document.querySelector('#track_' + trackKeyString);
 
   if (track) {
@@ -103,7 +100,7 @@ export function verticalScrollToTrack(
 
 // Scroll vertically and horizontally to reach track (|trackKey|) at |ts|.
 export function scrollToTrackAndTs(
-  trackKey: string | number | undefined,
+  trackKey: string | undefined,
   ts: time,
   openGroup = false,
 ) {
@@ -115,7 +112,7 @@ export function scrollToTrackAndTs(
 
 // Scroll vertically and horizontally to a track and time range
 export function reveal(
-  trackKey: string | number,
+  trackKey: string,
   start: time,
   end: time,
   openGroup = false,
