@@ -85,4 +85,7 @@ message ChromeLatencyInfo {
   optional bool is_coalesced = 5;
   optional int64 gesture_scroll_id = 6;
   optional int64 touch_id = 7;
+  // The type of input corresponding to this `ChromeLatencyInfo`.
+  // For example, "TouchMove" or "GestureScrollUpdate".
+  optional string input_type = 8;
 }
