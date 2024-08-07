@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1275aa13_c3502577",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-08-07T12:49:05Z",
+      "side": 1,
+      "message": "Adding @stevegolton@google.com for ownership, as the rest of the team seems OOO and \nMarcin doesn\u0027t seem to be owner?",
+      "revId": "38f41137c7ca8be6203927862a6335b389a5de98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "474eab2f_bab00b47",
         "filename": "src/trace_processor/metrics/sql/android/jank/relevant_threads.sql",
         "patchSetId": 3
