@@ -165,6 +165,8 @@ SELECT
 
 -- Server side binder breakdowns per transactions per txn.
 CREATE PERFETTO TABLE android_binder_server_breakdown(
+  -- Client side id of the binder txn.
+  binder_txn_id INT,
   -- Server side id of the binder txn.
   binder_reply_id INT,
   -- Timestamp of an exclusive interval during the binder reply with a single reason.
@@ -175,7 +177,8 @@ CREATE PERFETTO TABLE android_binder_server_breakdown(
   reason STRING
 )
 AS
-SELECT
+  SELECT
+  binder_txn_id,
   binder_reply_id,
   ts,
   dur,
@@ -186,7 +189,9 @@ FROM _binder_server_flat_descendants_with_thread_state;
 CREATE PERFETTO TABLE android_binder_client_breakdown(
   -- Client side id of the binder txn.
   binder_txn_id INT,
-  -- Timestamp of an exclusive interval during the binder txn with a single latency reason.
+  -- Server side id of the binder txn.
+  binder_reply_id INT,
+  -- Timestamp of an exclusive interval during the binder txn with a single reason.
   ts INT,
   -- Duration of an exclusive interval during the binder txn with a single latency reason.
   dur INT,
@@ -196,6 +201,7 @@ CREATE PERFETTO TABLE android_binder_client_breakdown(
 AS
 SELECT
   binder_txn_id,
+  binder_reply_id,
   ts,
   dur,
   _binder_reason(name, state, io_wait, binder_txn_id, binder_reply_id, flat_id) AS reason
