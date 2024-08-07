@@ -94,6 +94,30 @@
       },
       "revId": "07d45d348bb550c69bb53b5b1a7ad3e0bdfb104b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fcca137_da14cbe9",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-07T15:27:56Z",
+      "side": 0,
+      "message": "I think it\u0027s OK how it is for now. One can always wrap it if needed.",
+      "parentUuid": "82a6df9d_5ed0da7a",
+      "range": {
+        "startLine": 602,
+        "startChar": 29,
+        "endLine": 614,
+        "endChar": 10
+      },
+      "revId": "07d45d348bb550c69bb53b5b1a7ad3e0bdfb104b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
