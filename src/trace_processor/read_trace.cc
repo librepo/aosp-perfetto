@@ -77,7 +77,10 @@ base::Status ReadTrace(
     TraceProcessor* tp,
     const char* filename,
     const std::function<void(uint64_t parsed_size)>& progress_callback) {
-  ReadTraceUnfinalized(tp, filename, progress_callback);
+  base::Status status = ReadTraceUnfinalized(tp, filename, progress_callback);
+  if (!status.ok()) {
+    return status;
+  }
   return tp->NotifyEndOfFile();
 }
 
