@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88e59f63_f5d2b618",
+        "filename": "src/trace_processor/read_trace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-07T12:37:31Z",
+      "side": 1,
+      "message": "Use RETURN_IF_ERROR macro",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9a3b4e56_3908c154",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/read_trace.cc",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "  RETURN_IF_ERROR(ReadTraceUnfinalized(tp, filename, progress_callback));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e7c5fe05d2fbfc9b44a365cfa9313f8f85a77f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
