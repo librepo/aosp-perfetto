@@ -55,7 +55,7 @@ Technical Information:
       const TIMEOUT_MS = 120000;
       let errTimerId = undefined;
 
-      function errHandler(err) {
+      function errHandler(err, source, lineno, colno) {
         // Note: we deliberately don't clearTimeout(), which means that this
         // handler is called also in the happy case when the UI loads. In that
         // case, though, the onCssLoaded() in frontend/index.ts will empty the
@@ -66,8 +66,9 @@ Technical Information:
         div.style.opacity ='1';
         const errDom = document.getElementById('app_load_failure_err');
         if (!errDom) return;
-        console.error(err);
-        errDom.innerText += `${err}\n`;
+        const errMsg = `${source}:${lineno}:${colno}: ${err}`;
+        console.error(errMsg);
+        errDom.innerText += `${errMsg}\n`;
         const storageJson = JSON.stringify(window.localStorage);
         const dbg = document.getElementById('app_load_failure_dbg');
         if (!dbg) return;
