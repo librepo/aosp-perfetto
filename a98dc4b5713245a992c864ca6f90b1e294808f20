@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "585cc660_f3d33254",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-07T19:17:59Z",
+      "side": 1,
+      "message": "PTAL!\nThe most interesting bits here are `column.ts` and `query_builder.ts`, which are the new bits. Would appreciate your thoughts here: Anna, from the query generation perspective, and Steve, from eventual convergence with the EventSet.\n\n`render_cell_utils.ts`, `state.ts` have seen small-to-moderate changes vs their versions in the v1, focusing on the compat with the new APIs.\n\n`table_ts` is has just received minimal updates vs v1 to keep it working.",
+      "revId": "a98dc4b5713245a992c864ca6f90b1e294808f20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
