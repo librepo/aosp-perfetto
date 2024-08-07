@@ -16,6 +16,23 @@
       "message": "Hi Daniele! Any chance you could help finish up the review for this (I think I addressed Primiano\u0027s comment), or find someone else? There\u0027s some internal pressure to get rid of our Perfetto fork and this is a missing piece for that.\n\nThanks!",
       "revId": "b766b566ca31661f94b0ed9c19ac191ddc2b3398",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bd49613_98c03aba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-08-07T15:54:24Z",
+      "side": 1,
+      "message": "It looks like in ci.perfetto.dev the bazel build still fails:\n\n```\n[00:01:12] [1 / 1] checking cached actions\n[00:01:12] ERROR: /ci/ramdisk/src/BUILD:447:20: //:os_windows is not a valid select() condition for //:libperfetto.\n[00:01:12] To inspect the select(), run: bazel query --output\u003dbuild //:libperfetto.\n[00:01:12] For more help, see https://bazel.build/reference/be/functions#select.\n```",
+      "revId": "b766b566ca31661f94b0ed9c19ac191ddc2b3398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
