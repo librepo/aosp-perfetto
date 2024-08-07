@@ -1278,14 +1278,14 @@ class AndroidStdlib(TestSuite):
         "android.intent.action.PACKAGE_ADDED","system",2519,0,91360396877398,107502
         """))
 
-  def test_binder_breakdown_txns(self):
+  def test_logical_binder_breakdown(self):
     return DiffTestBlueprint(
         trace=DataPath('sched_wakeup_trace.atr'),
         query="""
         INCLUDE PERFETTO MODULE android.binder_breakdown;
-        SELECT reason, SUM(dur) FROM binder_client_breakdown GROUP BY reason
+        SELECT reason, SUM(dur) FROM android_binder_breakdown_server GROUP BY reason
         UNION ALL
-        SELECT reason, SUM(dur) FROM binder_server_breakdown GROUP BY reason
+        SELECT reason, SUM(dur) FROM android_binder_breakdown_client GROUP BY reason
       """,
         out=Csv("""
         "reason","SUM(dur)"
@@ -1298,4 +1298,10 @@ class AndroidStdlib(TestSuite):
         "binder",2106016239
         "io",705773
         "monitor_contention",76505897
+        "D",10027
+        "R",128234898
+        "R+",102413536
+        "Running",23758038
+        "S",3021762071
+        "binder",2068589208
         """))

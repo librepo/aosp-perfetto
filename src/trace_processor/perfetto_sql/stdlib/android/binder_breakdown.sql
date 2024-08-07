@@ -74,7 +74,7 @@ FROM flat_slices
 JOIN thread_slice
   USING (id)
 JOIN android_binder_txns root_slice
-  ON root_slice.binder_reply_id = root_id
+  ON root_slice.$id = root_id
 WHERE flat_slices.dur > 0
 );
 
@@ -163,9 +163,10 @@ SELECT
     ELSE $state
     END name;
 
--- Breakdown binder transactions per txn.
--- It returns data about the client and server ends of every binder transaction async.
-CREATE PERFETTO TABLE binder_server_breakdown(
+-- Client side binder breakdowns per transactions per txn.
+CREATE PERFETTO TABLE android_binder_breakdown_server(
+  -- Client side id of the binder txn.
+  binder_txn_id INT,
   -- Server side id of the binder txn.
   binder_reply_id INT,
   -- Timestamp of an exclusive interval during the binder reply with a single reason.
@@ -176,17 +177,20 @@ CREATE PERFETTO TABLE binder_server_breakdown(
   reason STRING
 )
 AS
-SELECT
+  SELECT
+  binder_txn_id,
   binder_reply_id,
   ts,
   dur,
   _binder_reason(name, state, io_wait, binder_txn_id, binder_reply_id, flat_id) AS reason
 FROM _binder_server_flat_descendants_with_thread_state;
 
-CREATE PERFETTO TABLE binder_client_breakdown(
+-- Server side binder breakdowns per transactions per txn.
+CREATE PERFETTO TABLE android_binder_breakdown_client(
   -- Client side id of the binder txn.
   binder_txn_id INT,
-  -- Timestamp of an exclusive interval during the binder txn with a single latency reason.
+  -- Server side id of the binder txn.
+  binder_reply_id INT,
   ts INT,
   -- Duration of an exclusive interval during the binder txn with a single latency reason.
   dur INT,
@@ -196,52 +200,8 @@ CREATE PERFETTO TABLE binder_client_breakdown(
 AS
 SELECT
   binder_txn_id,
+  binder_reply_id,
   ts,
   dur,
   _binder_reason(name, state, io_wait, binder_txn_id, binder_reply_id, flat_id) AS reason
 FROM _binder_client_flat_descendants_with_thread_state;
-
--- Aggregates all binder latency reasons within a single binder txn.
-CREATE PERFETTO MACRO _binder_breakdown(_table TableOrSubQuery, _agg_id Expr)
-RETURNS TableOrSubQuery
-AS (
-SELECT
-  $_agg_id,
-  SUM(IIF(reason = 'kernel_memory_reclaim', dur, 0)) AS kernel_memory_reclaim_dur,
-  SUM(IIF(reason = 'userspace_memory_reclaim', dur, 0)) AS userspace_memory_reclaim_dur,
-  SUM(IIF(reason = 'monitor_contention', dur, 0)) AS monitor_contention_dur,
-  SUM(IIF(reason = 'art_lock_contention', dur, 0)) AS art_lock_contention_dur,
-  SUM(IIF(reason = 'mutex_contention', dur, 0)) AS mutex_contention_dur,
-  SUM(IIF(reason = 'binder', dur, 0)) AS binder_dur,
-  SUM(IIF(reason = 'io', dur, 0)) AS io_dur,
-  SUM(IIF(reason = 'Running', dur, 0)) AS running_dur,
-  SUM(IIF(reason = 'R' OR reason = 'R+', dur, 0)) AS runnable_dur,
-  SUM(IIF(reason = 'S', dur, 0)) AS sleep_dur,
-  SUM(IIF(reason = 'D', dur, 0)) AS kernel_lock_contention_dur,
-  SUM(
-    IIF(
-      reason != 'D'
-        AND reason != 'S'
-        AND reason != 'R'
-        AND reason != 'R+'
-        AND reason != 'Running'
-        AND reason != 'io'
-        AND reason != 'binder'
-        AND reason != 'mutex_contention'
-        AND reason != 'art_lock_contention'
-        AND reason != 'monitor_contention'
-        AND reason != 'kernel_memory_reclaim'
-        AND reason != 'userspace_memory_reclaim',
-      dur,
-      0)) AS other_dur
-FROM $_table
-GROUP BY $_agg_id
-);
-
--- Pivoted view of |binder_server_breakdown|.
-CREATE PERFETTO TABLE _binder_server_breakdown_pivoted
-AS SELECT * FROM _binder_breakdown!(binder_server_breakdown, binder_reply_id);
-
--- Pivoted view of |binder_client_breakdown|.
-CREATE PERFETTO TABLE _binder_client_breakdown_pivoted
-AS SELECT * FROM _binder_breakdown!(binder_client_breakdown, binder_txn_id);
