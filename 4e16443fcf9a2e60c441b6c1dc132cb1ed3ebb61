@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c898ffe0_7bfefae6",
+        "filename": "src/trace_processor/tables/track_tables.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-07T14:25:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d7bce5f_a41e6e34",
+      "range": {
+        "startLine": 33,
+        "startChar": 14,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "4e16443fcf9a2e60c441b6c1dc132cb1ed3ebb61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2d2e05c_a92bfe90",
@@ -93,6 +117,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d5dae0_7df29979",
+        "filename": "src/trace_processor/tables/track_tables.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-07T14:25:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2d2e05c_a92bfe90",
+      "range": {
+        "startLine": 38,
+        "startChar": 64,
+        "endLine": 41,
+        "endChar": 52
+      },
+      "revId": "4e16443fcf9a2e60c441b6c1dc132cb1ed3ebb61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99a74584_1c301771",
@@ -106,6 +154,30 @@
       "writtenOn": "2024-08-03T14:43:23Z",
       "side": 1,
       "message": "Here and below: some examples would help a lot.",
+      "range": {
+        "startLine": 74,
+        "startChar": 29,
+        "endLine": 77,
+        "endChar": 42
+      },
+      "revId": "4e16443fcf9a2e60c441b6c1dc132cb1ed3ebb61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1d76804_7c8c7ec8",
+        "filename": "src/trace_processor/tables/track_tables.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-07T14:25:15Z",
+      "side": 1,
+      "message": "I will do this in the next CLs when I will work out the final look.",
+      "parentUuid": "99a74584_1c301771",
       "range": {
         "startLine": 74,
         "startChar": 29,
@@ -246,6 +318,30 @@
       "side": 1,
       "message": "We want to keep the API stable, so we need to populate name as we do now. Display name should only be populated in very rare cases and then it would override anything that might otherwise be derived from classification and/or args.",
       "parentUuid": "560da98b_b08411df",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 20
+      },
+      "revId": "4e16443fcf9a2e60c441b6c1dc132cb1ed3ebb61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a59ce802_ca8ee23d",
+        "filename": "src/trace_processor/tables/track_tables.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-07T14:25:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5901fcfa_2af26858",
       "range": {
         "startLine": 85,
         "startChar": 0,
