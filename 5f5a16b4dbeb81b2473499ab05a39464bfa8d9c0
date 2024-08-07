@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0fda7e3_49afadde",
+        "filename": "src/trace_processor/metrics/sql/android/jank/params.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-08-07T10:59:42Z",
+      "side": 1,
+      "message": "I would say it\u0027s safe to remove this in a few months, as all traces we receive will be from new builds having the instant event. But if we remove this right now all data from the cujs below will be wrong..\n\nAlso, we\u0027re sometimes investigating regressions from weeks back, and it would be confusing to not keep compatibility.\n\nI\u0027ll prepare a cl to clean it up, and submit it in 6 months from now (Tracking in b/358038927)",
+      "parentUuid": "4e702990_77271a82",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 80
+      },
+      "revId": "5f5a16b4dbeb81b2473499ab05a39464bfa8d9c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b17d1d03_1c1ae408",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-07T09:01:08Z",
       "side": 1,
       "message": "Can we put this in cuj_state_marker in cujs.sql together with reading of the other instants?",
+      "range": {
+        "startLine": 21,
+        "startChar": 21,
+        "endLine": 21,
+        "endChar": 60
+      },
+      "revId": "5f5a16b4dbeb81b2473499ab05a39464bfa8d9c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6fb35ca_31da3c5d",
+        "filename": "src/trace_processor/metrics/sql/android/jank/relevant_threads.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-08-07T10:59:42Z",
+      "side": 1,
+      "message": "Yes, much better now.",
+      "parentUuid": "b17d1d03_1c1ae408",
       "range": {
         "startLine": 21,
         "startChar": 21,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c55cac0_e0727acb",
+        "filename": "src/trace_processor/metrics/sql/android/jank/relevant_threads.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-08-07T10:59:42Z",
+      "side": 1,
+      "message": "ops, leftovers. The upid is not needed as the cuj_id already represents a cuj happening in a single process",
+      "parentUuid": "f57682cd_f99ee1e2",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 13
+      },
+      "revId": "5f5a16b4dbeb81b2473499ab05a39464bfa8d9c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21a1a265_804a11cb",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-08-07T09:01:08Z",
       "side": 1,
       "message": "when would that happen?\n(put that in the comment too, android_jank_cuj code is hard to follow already so best to document any edge cases)",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "5f5a16b4dbeb81b2473499ab05a39464bfa8d9c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b046702e_69420dde",
+        "filename": "src/trace_processor/metrics/sql/android/jank/relevant_threads.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-08-07T10:59:42Z",
+      "side": 1,
+      "message": "Actually never, I think the group by here is useless. I think I had it at first because I was looking at cuj name instead, but now that I\u0027m using cuj_id it\u0027s not needed",
+      "parentUuid": "21a1a265_804a11cb",
       "range": {
         "startLine": 28,
         "startChar": 9,
