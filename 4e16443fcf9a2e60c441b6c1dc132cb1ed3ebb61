@@ -167,6 +167,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5d68fa6_a4803013",
+        "filename": "src/trace_processor/tables/track_tables.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-07T14:24:32Z",
+      "side": 1,
+      "message": "Hmm, I was sure that there were a reason, I remember you saying that it should be comma separated values in string. Maybe for readability? I would be happy to use arg set id though.",
+      "parentUuid": "ddde41f5_d532e266",
+      "range": {
+        "startLine": 78,
+        "startChar": 20,
+        "endLine": 84,
+        "endChar": 20
+      },
+      "revId": "4e16443fcf9a2e60c441b6c1dc132cb1ed3ebb61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "560da98b_b08411df",
@@ -204,6 +228,30 @@
           ]
         }
       ],
+      "revId": "4e16443fcf9a2e60c441b6c1dc132cb1ed3ebb61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5901fcfa_2af26858",
+        "filename": "src/trace_processor/tables/track_tables.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-07T14:24:32Z",
+      "side": 1,
+      "message": "We want to keep the API stable, so we need to populate name as we do now. Display name should only be populated in very rare cases and then it would override anything that might otherwise be derived from classification and/or args.",
+      "parentUuid": "560da98b_b08411df",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 20
+      },
       "revId": "4e16443fcf9a2e60c441b6c1dc132cb1ed3ebb61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
