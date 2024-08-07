@@ -19,6 +19,7 @@ import {
   binaryDecode,
   binaryEncode,
   cropText,
+  formatString,
   sqliteString,
   utf8Decode,
   utf8Encode,
@@ -93,4 +94,14 @@ test('cropHelper regular text', () => {
   );
   expect(cropText(emoji + 'abc', 5, 2 * 5)).toBe(emoji);
   expect(cropText(emoji + 'abc', 5, 5 * 5)).toBe(emoji + 'a' + tripleDot);
+});
+
+test('formatString', () => {
+  expect(formatString('Hello {0}!', 'world')).toBe('Hello world!');
+  expect(
+    formatString('Hello {0}, {1} and {2}', 'Alice', 'Bob', 'Charlie'),
+  ).toBe('Hello Alice, Bob and Charlie');
+  expect(formatString('Hello {1}, {0}', 'Alice', 'Bob')).toBe(
+    'Hello Bob, Alice',
+  );
 });
