@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e702990_77271a82",
+        "filename": "src/trace_processor/metrics/sql/android/jank/params.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2024-08-07T09:01:08Z",
+      "side": 1,
+      "message": "Do we need to keep it? It\u0027s just a few CUJs - do we have any active workstreams for them on older versions?\n\nConsider removing it altogether to simplify the code, or adding a comment saying when it can be removed",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 80
+      },
+      "revId": "5f5a16b4dbeb81b2473499ab05a39464bfa8d9c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b17d1d03_1c1ae408",
+        "filename": "src/trace_processor/metrics/sql/android/jank/relevant_threads.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2024-08-07T09:01:08Z",
+      "side": 1,
+      "message": "Can we put this in cuj_state_marker in cujs.sql together with reading of the other instants?",
+      "range": {
+        "startLine": 21,
+        "startChar": 21,
+        "endLine": 21,
+        "endChar": 60
+      },
+      "revId": "5f5a16b4dbeb81b2473499ab05a39464bfa8d9c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f57682cd_f99ee1e2",
+        "filename": "src/trace_processor/metrics/sql/android/jank/relevant_threads.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2024-08-07T09:01:08Z",
+      "side": 1,
+      "message": "keep the field or remove this",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 13
+      },
+      "revId": "5f5a16b4dbeb81b2473499ab05a39464bfa8d9c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21a1a265_804a11cb",
+        "filename": "src/trace_processor/metrics/sql/android/jank/relevant_threads.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2024-08-07T09:01:08Z",
+      "side": 1,
+      "message": "when would that happen?\n(put that in the comment too, android_jank_cuj code is hard to follow already so best to document any edge cases)",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "5f5a16b4dbeb81b2473499ab05a39464bfa8d9c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
