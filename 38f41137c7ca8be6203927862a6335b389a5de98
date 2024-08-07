@@ -18,6 +18,47 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ee5a2da_1e262245",
+        "filename": "src/trace_processor/metrics/sql/android/jank/params.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-07T13:10:11Z",
+      "side": 1,
+      "message": "Please add a open source header from any other sql file above this comment.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "eab3c66c_99972195",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/jank/params.sql",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "-- Copyright 2023 The Chromium Authors\n-- Use of this source code is governed by a BSD-style license that can be\n-- found in the LICENSE file.\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "38f41137c7ca8be6203927862a6335b389a5de98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "474eab2f_bab00b47",
