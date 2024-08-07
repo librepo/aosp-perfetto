@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "474eab2f_bab00b47",
+        "filename": "src/trace_processor/metrics/sql/android/jank/relevant_threads.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2024-08-07T12:34:05Z",
+      "side": 1,
+      "message": "One difference that is introduced in this change, that if the legacy ui thread doesn\u0027t exist in the trace, the override will set to null and it will default to the process main thread. but maybe that is fine ?",
+      "revId": "38f41137c7ca8be6203927862a6335b389a5de98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
