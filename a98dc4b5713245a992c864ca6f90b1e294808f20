@@ -16,6 +16,24 @@
       "message": "PTAL!\nThe most interesting bits here are `column.ts` and `query_builder.ts`, which are the new bits. Would appreciate your thoughts here: Anna, from the query generation perspective, and Steve, from eventual convergence with the EventSet.\n\n`render_cell_utils.ts`, `state.ts` have seen small-to-moderate changes vs their versions in the v1, focusing on the compat with the new APIs.\n\n`table_ts` is has just received minimal updates vs v1 to keep it working.",
       "revId": "a98dc4b5713245a992c864ca6f90b1e294808f20",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1ca5693_f0365062",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-07T19:21:03Z",
+      "side": 1,
+      "message": "I know that 2k LOC is a lot, but I\u0027ve tried to document the non-trivial bits.\n\nThis patch also migrates all of the existing usage of the old version, so `widgets/sql/table` can be removed / replaced in-line with the new patch. Not sure if it would make it more readable, but can do that, if you prefer.\n\nLMK if you would prefer a live walkthrough through this code. \n\nAlso help with testing all of the different workflows here are welcome.",
+      "parentUuid": "585cc660_f3d33254",
+      "revId": "a98dc4b5713245a992c864ca6f90b1e294808f20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
