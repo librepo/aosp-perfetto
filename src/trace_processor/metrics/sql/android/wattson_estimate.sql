@@ -38,11 +38,11 @@ SELECT AndroidWattsonTimePeriodMetric(
   'period_info', (
     SELECT RepeatedField(
       AndroidWattsonEstimateInfo(
-        'period_dur', dur,
-        'rail', _cpu_rail_estimate_per_startup_proto.proto
+        'period_id', period_id,
+        'period_dur', period_dur,
+        'cpu_subsystem', proto
       )
     )
-    FROM _wattson_period_windows
-    JOIN _cpu_rail_estimate_per_startup_proto USING (period_id)
+    FROM _estimate_cpu_subsystem_sum
   )
 );
