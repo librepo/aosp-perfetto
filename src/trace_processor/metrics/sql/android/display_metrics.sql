@@ -42,7 +42,7 @@ FROM (
     value,
     track_id,
     LAG(value, 1, 0) OVER (PARTITION BY track_id ORDER BY ts) AS prev_value
-  FROM counter c JOIN track t ON c.track_id = t.id
+  FROM counter c JOIN track t USING (track_id)
   WHERE t.name = 'panel_fps'
   ORDER BY ts
 )
