@@ -87,6 +87,30 @@
       },
       "revId": "2d7f95ac30d48b00df31b61aae0bf638ab85d79b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac08ac5_fe852f43",
+        "filename": "protos/perfetto/trace/track_event/chrome_latency_info.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2024-08-08T09:48:59Z",
+      "side": 1,
+      "message": "Resolving; if there are any new comments I\u0027m happy to address then after the fact 😊.",
+      "parentUuid": "c1e77a88_ca8ca35f",
+      "range": {
+        "startLine": 90,
+        "startChar": 11,
+        "endLine": 90,
+        "endChar": 17
+      },
+      "revId": "2d7f95ac30d48b00df31b61aae0bf638ab85d79b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
