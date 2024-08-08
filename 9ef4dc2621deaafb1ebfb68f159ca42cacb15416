@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "843c25ff_cf78bbb2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/binder_breakdown.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-08T11:06:15Z",
+      "side": 1,
+      "message": "ColName, here and the next ones. You are listing columns here, not Expr",
+      "range": {
+        "startLine": 46,
+        "startChar": 53,
+        "endLine": 46,
+        "endChar": 57
+      },
+      "revId": "9ef4dc2621deaafb1ebfb68f159ca42cacb15416",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7cbc92a_e8ae5e6a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/binder_breakdown.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-08T11:06:15Z",
+      "side": 1,
+      "message": "Is this id joinable with any other table id? If yes please use (example of slice) \"Alias of `slice.id`.\"",
+      "range": {
+        "startLine": 191,
+        "startChar": 2,
+        "endLine": 191,
+        "endChar": 15
+      },
+      "revId": "9ef4dc2621deaafb1ebfb68f159ca42cacb15416",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
