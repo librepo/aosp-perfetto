@@ -22,6 +22,30 @@
       },
       "revId": "57c4f248065d604c0ba4d19ad12c9965cab1bba9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4badedc2_62e2928f",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
+        "patchSetId": 24
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-08T01:32:15Z",
+      "side": 1,
+      "message": "\u003e just be the same value over and over again.\nYes, that\u0027s what I want. To show the overall and detailed info at the same time.\nAs you can see in the following screenshot, it shows \n(1) app_missed_frames (overall info)\n(2) start_latency, cpu_time, gpu_time, missed_vsync, ...(the breakdown of each jank)\n(3*) aggregated stats data (repeatedly)\n(4*) System Expected Timeline Duration \u0026 VSYNC period (repeatedly)\n\nhttps://screenshot.googleplex.com/9tA9YQCLhy6eMx2\n\nAgreed that it seems to be not necessary. But it can save lots of time for us.\n\nLots of our jobs are doing regression analysis and A/B tests for patch verification which typically have numerous iterations.  \nWe use BatchTraceProcessor to do the overall estimation.\nAnd then must open several traces to verify the estimation. (at least 4 traces for ONE CUJ test, usually have more than one test in patch verification)\nWith the ui-plugin, we can quickly check the root cause of the most severe janks and know where it is compared to the overall status.\n\nWithout the aggregated info, we just need to do \u0027copy as CSV\u0027 to the sheet and do the same flow every time.",
+      "parentUuid": "475c0e41_0dba4269",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 37
+      },
+      "revId": "57c4f248065d604c0ba4d19ad12c9965cab1bba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
