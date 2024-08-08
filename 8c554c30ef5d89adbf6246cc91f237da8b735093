@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf5cf58_134236cb",
+        "filename": "src/trace_processor/metrics/sql/android/android_binder.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1061011
+      },
+      "writtenOn": "2024-08-08T10:46:14Z",
+      "side": 1,
+      "message": "Nit: long line",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 101
+      },
+      "revId": "8c554c30ef5d89adbf6246cc91f237da8b735093",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
