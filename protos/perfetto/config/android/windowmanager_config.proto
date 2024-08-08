@@ -45,4 +45,10 @@ message WindowManagerConfig {
     LOG_LEVEL_CRITICAL = 3;
   }
   optional LogLevel log_level = 2;
+
+  enum Mode {
+    MODE_TRACING = 0;
+    MODE_DUMP = 1;
+  }
+  optional Mode mode = 3;
 }
