@@ -375,8 +375,7 @@ class AndroidMetrics(TestSuite):
         query=Metric("wattson_app_startup"),
         out=Csv("""
         wattson_app_startup {
-          metric_version: 1
-          period_type: "app_startup"
+          metric_version: 2
           period_info {
             period_id: 1
             period_dur: 384847394
@@ -429,8 +428,7 @@ class AndroidMetrics(TestSuite):
         query=Metric("wattson_estimate"),
         out=Csv("""
         wattson_estimate {
-          metric_version: 1
-          period_type: "full_trace"
+          metric_version: 2
           period_info {
             period_id: 0
             period_dur: 61792614416
