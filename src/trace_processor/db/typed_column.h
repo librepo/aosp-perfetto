@@ -17,7 +17,17 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_TYPED_COLUMN_H_
 #define SRC_TRACE_PROCESSOR_DB_TYPED_COLUMN_H_
 
+#include <cstdint>
+#include <optional>
+#include <type_traits>
+#include <vector>
+
+#include "perfetto/base/logging.h"
+#include "perfetto/trace_processor/basic_types.h"
+#include "src/trace_processor/containers/null_term_string_view.h"
 #include "src/trace_processor/db/column.h"
+#include "src/trace_processor/db/column/types.h"
+#include "src/trace_processor/db/column_storage.h"
 #include "src/trace_processor/db/typed_column_internal.h"
 
 namespace perfetto {
@@ -81,21 +91,17 @@ class TypedColumn : public ColumnLegacy {
   template <bool is_string = TH::is_string>
   typename std::enable_if<is_string, NullTermStringView>::type GetString(
       uint32_t row) const {
-    return GetStringAtIdx(overlay().Get(row));
+    return string_pool().Get(storage().Get((overlay().Get(row))));
   }
 
   // Sets the data in the column at index |row|.
   void Set(uint32_t row, non_optional_type v) {
-    SetAtIdx(overlay().Get(row), v);
+    auto serialized = Serializer::Serialize(v);
+    mutable_storage()->Set(overlay().Get(row), serialized);
   }
 
   // Inserts the value at the end of the column.
   void Append(T v) { mutable_storage()->Append(Serializer::Serialize(v)); }
-
-  // Returns the row containing the given value in the Column.
-  std::optional<uint32_t> IndexOf(sql_value_type v) const {
-    return ColumnLegacy::IndexOf(ToSqlValue(v));
-  }
 
   std::vector<T> ToVectorForTesting() const {
     std::vector<T> result(overlay().size());
@@ -140,20 +146,8 @@ class TypedColumn : public ColumnLegacy {
   }
 
   // Public for use by macro tables.
-  void SetAtIdx(uint32_t idx, non_optional_type v) {
-    auto serialized = Serializer::Serialize(v);
-    mutable_storage()->Set(idx, serialized);
-  }
-
-  // Public for use by macro tables.
   T GetAtIdx(uint32_t idx) const {
     return Serializer::Deserialize(TH::Get(storage(), idx));
-  }
-
-  template <bool is_string = TH::is_string>
-  typename std::enable_if<is_string, NullTermStringView>::type GetStringAtIdx(
-      uint32_t idx) const {
-    return string_pool().Get(storage().Get(idx));
   }
 
  private:
