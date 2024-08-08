@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57c4ad83_4b66fbf2",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-08T01:09:58Z",
+      "side": 1,
+      "message": "Question: I see there is also `InternGpuCounterTrack` available. \nHowever there isn\u0027t an exact gpu_id associated with gpu frequency.\nI could pass something like 0 perhaps, if it is more suitable.",
+      "revId": "c112d023c5d73eaca241e312da65e1ce5c326ff3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
