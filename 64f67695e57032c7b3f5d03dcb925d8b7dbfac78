@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab1e4e32_6b2c25d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-08-08T09:13:26Z",
+      "side": 1,
+      "message": "PTAL, I hacked together a simple (incomplete) JSON parser that works well enough for our needs here.",
+      "revId": "64f67695e57032c7b3f5d03dcb925d8b7dbfac78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
