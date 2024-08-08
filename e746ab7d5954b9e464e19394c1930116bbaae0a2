@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3916aad_96492b23",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 29
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-08T16:26:13Z",
+      "side": 1,
+      "message": "Fixed in aosp/3206075",
+      "parentUuid": "dcfce9a5_6ec1adca",
+      "range": {
+        "startLine": 62,
+        "startChar": 31,
+        "endLine": 62,
+        "endChar": 37
+      },
+      "revId": "e746ab7d5954b9e464e19394c1930116bbaae0a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6363e705_a8c996ac",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-06T06:44:50Z",
       "side": 1,
       "message": "More often then not, LIMIT 1 where there is no sorting is scary. There if no ordering of |expected_timeline_tb|, so which row you get as the first one is undefined behaviour.",
+      "range": {
+        "startLine": 67,
+        "startChar": 59,
+        "endLine": 67,
+        "endChar": 66
+      },
+      "revId": "e746ab7d5954b9e464e19394c1930116bbaae0a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7fa8069_386086e3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 29
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-08T16:26:13Z",
+      "side": 1,
+      "message": "Fixed in aosp/3206075",
+      "parentUuid": "6363e705_a8c996ac",
       "range": {
         "startLine": 67,
         "startChar": 59,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "737a223e_0440635f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 29
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-08T16:26:13Z",
+      "side": 1,
+      "message": "Fixed in aosp/3206075",
+      "parentUuid": "e6fb216c_c4d7a8bb",
+      "range": {
+        "startLine": 71,
+        "startChar": 22,
+        "endLine": 71,
+        "endChar": 50
+      },
+      "revId": "e746ab7d5954b9e464e19394c1930116bbaae0a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ed398c5_04e351ac",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-08-06T06:44:50Z",
       "side": 1,
       "message": "Is there a reason you are going to ms space here? And below?",
+      "range": {
+        "startLine": 72,
+        "startChar": 46,
+        "endLine": 72,
+        "endChar": 58
+      },
+      "revId": "e746ab7d5954b9e464e19394c1930116bbaae0a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e379438d_502bc09a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 29
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-08T16:26:13Z",
+      "side": 1,
+      "message": "Fixed in aosp/3206075",
+      "parentUuid": "3ed398c5_04e351ac",
       "range": {
         "startLine": 72,
         "startChar": 46,
@@ -154,6 +250,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f24f9f4_cdbedfdd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 29
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-08T16:26:13Z",
+      "side": 1,
+      "message": "Fixed in aosp/3206075",
+      "parentUuid": "f50817f6_b861cd5e",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 17
+      },
+      "revId": "e746ab7d5954b9e464e19394c1930116bbaae0a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dac70c5c_2923d2da",
@@ -167,6 +287,30 @@
       "writtenOn": "2024-08-06T06:44:50Z",
       "side": 1,
       "message": "It\u0027s customary to add primary key (which is the frame_id here I think) as the first column in a table.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 15
+      },
+      "revId": "e746ab7d5954b9e464e19394c1930116bbaae0a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1678da9_d0f81c86",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 29
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-08T16:26:13Z",
+      "side": 1,
+      "message": "Fixed in aosp/3206075",
+      "parentUuid": "dac70c5c_2923d2da",
       "range": {
         "startLine": 76,
         "startChar": 0,
@@ -228,6 +372,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dff864c_b4f37d6c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 29
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-08T16:26:13Z",
+      "side": 1,
+      "message": "Fixed in aosp/3206075",
+      "parentUuid": "baac3d32_21448539",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 9
+      },
+      "revId": "e746ab7d5954b9e464e19394c1930116bbaae0a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8a75230_4358ae14",
@@ -241,6 +409,30 @@
       "writtenOn": "2024-08-06T06:44:50Z",
       "side": 1,
       "message": "There should be a test that changes with this change.",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 21
+      },
+      "revId": "e746ab7d5954b9e464e19394c1930116bbaae0a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f4754b_a9e0b88e",
+        "filename": "test/trace_processor/diff_tests/metrics/frame_timeline/frame_timeline_metric.out",
+        "patchSetId": 29
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-08T16:26:13Z",
+      "side": 1,
+      "message": "Add the test in another function:\nSee\ntest/trace_processor/diff_tests/metrics/frame_timeline/tests.py\ntest/trace_processor/diff_tests/metrics/frame_timeline/android_jank_breakdown.out",
+      "parentUuid": "b8a75230_4358ae14",
       "range": {
         "startLine": 152,
         "startChar": 0,
