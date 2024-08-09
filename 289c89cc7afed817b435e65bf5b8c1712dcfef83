@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c386897b_3237ec1c",
+        "filename": "persistent_cfg.pbtxt",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1436778
+      },
+      "writtenOn": "2024-08-09T16:39:40Z",
+      "side": 1,
+      "message": "missing word `buffers`?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "289c89cc7afed817b435e65bf5b8c1712dcfef83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
