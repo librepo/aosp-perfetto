@@ -331,6 +331,8 @@ class TraceStorage {
     sched_slice_table_.ShrinkToFit();
     thread_state_table_.ShrinkToFit();
     arg_table_.ShrinkToFit();
+    heap_graph_object_table_.ShrinkToFit();
+    heap_graph_reference_table_.ShrinkToFit();
   }
 
   const tables::ThreadTable& thread_table() const { return thread_table_; }
@@ -960,10 +962,6 @@ class TraceStorage {
 
   // Number of interned strings in the pool. Includes the empty string w/ ID=0.
   size_t string_count() const { return string_pool_.size(); }
-
-  // Start / end ts (in nanoseconds) across the parsed trace events.
-  // Returns (0, 0) if the trace is empty.
-  std::pair<int64_t, int64_t> GetTraceTimestampBoundsNs() const;
 
   base::Status ExtractArg(uint32_t arg_set_id,
                           const char* key,
