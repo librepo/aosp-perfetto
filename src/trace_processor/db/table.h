@@ -141,11 +141,6 @@ class Table {
   Table(Table&& other) noexcept { *this = std::move(other); }
   Table& operator=(Table&& other) noexcept;
 
-  // Return a chain corresponding to a given column.
-  const column::DataLayerChain& ChainForColumn(uint32_t col_idx) const {
-    return *chains_[col_idx];
-  }
-
   // Filters and sorts the tables with the arguments specified, returning the
   // result as a RowMap.
   RowMap QueryToRowMap(const Query&) const;
@@ -224,8 +219,9 @@ class Table {
   }
 
   uint32_t row_count() const { return row_count_; }
-  StringPool* string_pool() const { return string_pool_; }
   const std::vector<ColumnLegacy>& columns() const { return columns_; }
+  StringPool* string_pool() const { return string_pool_; }
+
   const std::vector<RefPtr<column::StorageLayer>>& storage_layers() const {
     return storage_layers_;
   }
@@ -240,6 +236,10 @@ class Table {
         uint32_t row_count,
         std::vector<ColumnLegacy>,
         std::vector<ColumnStorageOverlay>);
+
+  Iterator QueryToIterator(const Query& q) const {
+    return Iterator(this, QueryToRowMap(q));
+  }
 
   void CopyLastInsertFrom(const std::vector<ColumnStorageOverlay>& overlays) {
     PERFETTO_DCHECK(overlays.size() <= overlays_.size());
@@ -271,6 +271,7 @@ class Table {
 
  private:
   friend class ColumnLegacy;
+  friend class QueryExecutor;
 
   struct ColumnIndex {
     std::string name;
@@ -289,6 +290,10 @@ class Table {
                        uint32_t& cs_offset) const;
   RowMap ApplyIdJoinConstraints(const std::vector<Constraint>&,
                                 uint32_t& cs_offset) const;
+
+  const column::DataLayerChain& ChainForColumn(uint32_t col_idx) const {
+    return *chains_[col_idx];
+  }
 
   StringPool* string_pool_ = nullptr;
   uint32_t row_count_ = 0;
