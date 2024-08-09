@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a16ff22_c32e2913",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser_impl_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-09T13:17:36Z",
+      "side": 1,
+      "message": "Hmm... Hm.",
+      "range": {
+        "startLine": 338,
+        "startChar": 34,
+        "endLine": 338,
+        "endChar": 62
+      },
+      "revId": "3c9396eb1c3f01c3062de234b4d683013001bd49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
