@@ -22,6 +22,30 @@
       },
       "revId": "289c89cc7afed817b435e65bf5b8c1712dcfef83",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd571458_859c302e",
+        "filename": "persistent_cfg.pbtxt",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2024-08-09T17:03:58Z",
+      "side": 1,
+      "message": "woopsies",
+      "parentUuid": "c386897b_3237ec1c",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "289c89cc7afed817b435e65bf5b8c1712dcfef83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
