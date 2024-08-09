@@ -22,6 +22,30 @@
       },
       "revId": "238b45a77df1248cacd129c1d426f86f91f616d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43eafff7_7e66f3d4",
+        "filename": "test/trace_processor/diff_tests/stdlib/android/frames_tests.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-09T09:10:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22970d4c_906682b8",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 95
+      },
+      "revId": "238b45a77df1248cacd129c1d426f86f91f616d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
