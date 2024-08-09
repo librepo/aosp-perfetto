@@ -148,7 +148,7 @@ RowMap Table::TryApplyIndex(const std::vector<Constraint>& c_vec,
   std::vector<uint32_t> maybe_idx_cols;
   for (const auto& c : c_vec) {
     // Id columns shouldn't use index.
-    if (columns()[c.col_idx].IsId()) {
+    if (columns_[c.col_idx].IsId()) {
       break;
     }
     // The operation has to support sorting.
