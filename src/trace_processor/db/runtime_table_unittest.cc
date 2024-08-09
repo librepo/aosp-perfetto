@@ -41,9 +41,11 @@ TEST_F(RuntimeTableTest, DoubleThenIntValid) {
   ASSERT_OK(builder_.AddInteger(0, 1ll << 53));
   ASSERT_OK_AND_ASSIGN(auto table, std::move(builder_).Build(2));
 
-  const auto& col = table->columns()[0];
-  ASSERT_EQ(col.Get(0).AsDouble(), 1024.3);
-  ASSERT_EQ(col.Get(1).AsDouble(), static_cast<double>(1ll << 53));
+  auto it = table->IterateRows();
+  ASSERT_EQ(it.Get(0).AsDouble(), 1024.3);
+  ASSERT_TRUE(++it);
+  ASSERT_EQ(it.Get(0).AsDouble(), static_cast<double>(1ll << 53));
+  ASSERT_FALSE(++it);
 }
 
 TEST_F(RuntimeTableTest, DoubleThenIntInvalid) {
@@ -57,9 +59,11 @@ TEST_F(RuntimeTableTest, IntThenDouble) {
   ASSERT_TRUE(builder_.AddFloat(0, 1.3).ok());
   ASSERT_OK_AND_ASSIGN(auto table, std::move(builder_).Build(2));
 
-  const auto& col = table->columns()[0];
-  ASSERT_EQ(col.Get(0).AsDouble(), 1024.0);
-  ASSERT_EQ(col.Get(1).AsDouble(), 1.3);
+  auto it = table->IterateRows();
+  ASSERT_EQ(it.Get(0).AsDouble(), 1024.0);
+  ASSERT_TRUE(++it);
+  ASSERT_EQ(it.Get(0).AsDouble(), 1.3);
+  ASSERT_FALSE(++it);
 }
 
 }  // namespace

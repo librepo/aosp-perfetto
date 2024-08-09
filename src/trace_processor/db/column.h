@@ -123,53 +123,6 @@ class ColumnLegacy {
     kSetId = 1 << 4,
   };
 
-  // Iterator over a column which conforms to std iterator interface
-  // to allow using std algorithms (e.g. upper_bound, lower_bound etc.).
-  class Iterator {
-   public:
-    using iterator_category = std::random_access_iterator_tag;
-    using value_type = SqlValue;
-    using difference_type = uint32_t;
-    using pointer = uint32_t*;
-    using reference = uint32_t&;
-
-    Iterator(const ColumnLegacy* col, uint32_t row) : col_(col), row_(row) {}
-
-    Iterator(const Iterator&) = default;
-    Iterator& operator=(const Iterator&) = default;
-
-    bool operator==(const Iterator& other) const { return other.row_ == row_; }
-    bool operator!=(const Iterator& other) const { return !(*this == other); }
-    bool operator<(const Iterator& other) const { return row_ < other.row_; }
-    bool operator>(const Iterator& other) const { return other < *this; }
-    bool operator<=(const Iterator& other) const { return !(other < *this); }
-    bool operator>=(const Iterator& other) const { return !(*this < other); }
-
-    SqlValue operator*() const { return col_->Get(row_); }
-    Iterator& operator++() {
-      row_++;
-      return *this;
-    }
-    Iterator& operator--() {
-      row_--;
-      return *this;
-    }
-
-    Iterator& operator+=(uint32_t diff) {
-      row_ += diff;
-      return *this;
-    }
-    uint32_t operator-(const Iterator& other) const {
-      return row_ - other.row_;
-    }
-
-    uint32_t row() const { return row_; }
-
-   private:
-    const ColumnLegacy* col_ = nullptr;
-    uint32_t row_ = 0;
-  };
-
   // Flags specified for an id column.
   static constexpr uint32_t kIdFlags = Flag::kSorted | Flag::kNonNull;
 
@@ -210,42 +163,6 @@ class ColumnLegacy {
                                uint32_t overlay_idx,
                                const char* name = "id",
                                uint32_t flags = kIdFlags);
-
-  // Gets the value of the Column at the given |row|.
-  SqlValue Get(uint32_t row) const { return GetAtIdx(overlay().Get(row)); }
-
-  // Returns the minimum value in this column. Returns std::nullopt if this
-  // column is empty.
-  std::optional<SqlValue> Min() const {
-    if (overlay().empty())
-      return std::nullopt;
-
-    if (IsSorted())
-      return Get(0);
-
-    Iterator b(this, 0);
-    Iterator e(this, overlay().size());
-    return *std::min_element(b, e, &compare::SqlValueComparator);
-  }
-
-  // Returns the minimum value in this column. Returns std::nullopt if this
-  // column is empty.
-  std::optional<SqlValue> Max() const {
-    if (overlay().empty())
-      return std::nullopt;
-
-    if (IsSorted())
-      return Get(overlay().size() - 1);
-
-    Iterator b(this, 0);
-    Iterator e(this, overlay().size());
-    return *std::max_element(b, e, &compare::SqlValueComparator);
-  }
-
-  // Returns the backing RowMap for this Column.
-  // This function is defined out of line because of a circular dependency
-  // between |Table| and |Column|.
-  const ColumnStorageOverlay& overlay() const;
 
   // Returns the name of the column.
   const char* name() const { return name_; }
@@ -325,12 +242,6 @@ class ColumnLegacy {
   Order ascending() const { return Order{index_in_table_, false}; }
   Order descending() const { return Order{index_in_table_, true}; }
 
-  // Returns an iterator to the first entry in this column.
-  Iterator begin() const { return Iterator(this, 0); }
-
-  // Returns an iterator pointing beyond the last entry in this column.
-  Iterator end() const { return Iterator(this, overlay().size()); }
-
   // Returns whether the given combination of flags when the column has the
   // given type is valid.
   template <typename T>
@@ -394,6 +305,11 @@ class ColumnLegacy {
   static SqlValue ToSqlValue(NullTermStringView value) {
     return SqlValue::String(value.c_str());
   }
+
+  // Returns the backing RowMap for this Column.
+  // This function is defined out of line because of a circular dependency
+  // between |Table| and |Column|.
+  const ColumnStorageOverlay& overlay() const;
 
  private:
   friend class Table;

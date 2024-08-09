@@ -15,6 +15,7 @@
  */
 
 #include "src/trace_processor/importers/common/metadata_tracker.h"
+
 #include <cstddef>
 #include <cstdint>
 #include <optional>
@@ -55,7 +56,8 @@ MetadataId MetadataTracker::SetMetadata(metadata::KeyId key, Variadic value) {
   }
 
   auto& metadata_table = *storage_->mutable_metadata_table();
-  auto key_idx = static_cast<uint32_t>(key);
+  uint32_t key_idx = static_cast<uint32_t>(key);
+
   auto name_id = storage_->string_pool().GetId(metadata::kNames[key_idx]);
   if (name_id) {
     for (auto it = metadata_table.IterateRows(); it; ++it) {
@@ -79,42 +81,38 @@ std::optional<SqlValue> MetadataTracker::GetMetadata(metadata::KeyId key) {
   // KeyType::kMulti not yet supported by this method:
   PERFETTO_CHECK(metadata::kKeyTypes[key] == metadata::KeyType::kSingle);
 
-  auto& metadata_table = *storage_->mutable_metadata_table();
-  auto key_idx = static_cast<uint32_t>(key);
-
-  auto key_id = storage_->string_pool().GetId(metadata::kNames[key_idx]);
-  if (!key_id) {
+  auto* metadata_table = storage_->mutable_metadata_table();
+  uint32_t key_idx = static_cast<uint32_t>(key);
+  auto name_id = storage_->string_pool().GetId(metadata::kNames[key_idx]);
+  if (!name_id) {
     return std::nullopt;
   }
-
-  std::optional<tables::MetadataTable::RowReference> row;
-  for (auto it = metadata_table.IterateRows(); it; ++it) {
-    if (key_id == it.name()) {
-      row = it.row_reference();
-      break;
+  for (auto it = metadata_table->IterateRows(); it; ++it) {
+    if (it.name() != *name_id) {
+      continue;
+    }
+    auto value_type = metadata::kValueTypes[key];
+    switch (value_type) {
+      case Variadic::kInt: {
+        auto v = it.int_value();
+        return v ? SqlValue() : SqlValue::Long(*v);
+      }
+      case Variadic::kString: {
+        auto v = it.str_value();
+        return v ? SqlValue()
+                 : SqlValue::String(storage_->GetString(*v).c_str());
+      }
+      case Variadic::kNull:
+        return SqlValue();
+      case Variadic::kJson:
+      case Variadic::kUint:
+      case Variadic::kPointer:
+      case Variadic::kReal:
+      case Variadic::kBool:
+        PERFETTO_FATAL("Invalid metadata value type %zu", value_type);
     }
   }
-  if (!row.has_value()) {
-    return {};
-  }
-
-  auto value_type = metadata::kValueTypes[key];
-  switch (value_type) {
-    case Variadic::kInt: {
-      return SqlValue::Long(*row->int_value());
-    }
-    case Variadic::kString:
-      return SqlValue::String(storage_->GetString(*row->str_value()).c_str());
-    case Variadic::kNull:
-      return SqlValue();
-    case Variadic::kJson:
-    case Variadic::kUint:
-    case Variadic::kPointer:
-    case Variadic::kReal:
-    case Variadic::kBool:
-      PERFETTO_FATAL("Invalid metadata value type %zu", value_type);
-  }
-  PERFETTO_FATAL("For GCC");
+  return std::nullopt;
 }
 
 MetadataId MetadataTracker::AppendMetadata(metadata::KeyId key,

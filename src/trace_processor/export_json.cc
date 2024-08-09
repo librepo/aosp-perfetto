@@ -22,6 +22,7 @@
 #include <cstdio>
 #include <cstring>
 #include <deque>
+#include <iterator>
 #include <limits>
 #include <map>
 #include <memory>
@@ -39,13 +40,11 @@
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/public/compiler.h"
-#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/null_term_string_view.h"
 #include "src/trace_processor/export_json.h"
 #include "src/trace_processor/storage/metadata.h"
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/storage/trace_storage.h"
-#include "src/trace_processor/tables/metadata_tables_py.h"
 #include "src/trace_processor/tables/profiler_tables_py.h"
 #include "src/trace_processor/trace_processor_storage_impl.h"
 #include "src/trace_processor/types/trace_processor_context.h"
@@ -60,7 +59,6 @@
 #endif
 
 namespace perfetto::trace_processor::json {
-
 namespace {
 
 class FileWriter : public OutputWriter {
@@ -106,6 +104,40 @@ const char* GetNonNullString(const TraceStorage* storage,
              ? ""
              : storage->GetString(*id).c_str();
 }
+
+// Iterator over rows for performing binary searches on tables without relying
+// on the C++ query engine.
+class RowIterator {
+ public:
+  using iterator_category = std::random_access_iterator_tag;
+  using value_type = uint32_t;
+  using difference_type = uint32_t;
+  using pointer = uint32_t*;
+  using reference = uint32_t&;
+
+  explicit RowIterator(uint32_t row) : row_(row) {}
+
+  RowIterator(const RowIterator&) = default;
+  RowIterator& operator=(const RowIterator&) = default;
+
+  bool operator<(const RowIterator& other) const { return row_ < other.row_; }
+
+  uint32_t operator*() const { return row_; }
+  RowIterator& operator++() {
+    row_++;
+    return *this;
+  }
+  RowIterator& operator+=(uint32_t diff) {
+    row_ += diff;
+    return *this;
+  }
+  uint32_t operator-(const RowIterator& other) const {
+    return row_ - other.row_;
+  }
+
+ private:
+  uint32_t row_ = 0;
+};
 
 class JsonExporter {
  public:
@@ -1330,6 +1362,7 @@ class JsonExporter {
       uint64_t event_id() const { return event_id_; }
       CallsiteId callsite_id() const { return callsite_id_; }
 
+     private:
       TraceFormatWriter& writer_;
       CallsiteId callsite_id_;
       int64_t begin_ts_;
@@ -1790,23 +1823,24 @@ class JsonExporter {
 
   uint64_t GetCounterValue(TrackId track_id, int64_t ts) {
     const auto& counter_table = storage_->counter_table();
-    auto begin = counter_table.ts().begin();
-    auto end = counter_table.ts().end();
     PERFETTO_DCHECK(counter_table.ts().IsSorted() &&
                     counter_table.ts().IsColumnType<int64_t>());
+
     // The timestamp column is sorted, so we can binary search for a matching
     // timestamp. Note that we don't use RowMap operations like FilterInto()
     // here because they bloat trace processor's binary size in Chrome too much.
-    auto it = std::lower_bound(begin, end, ts,
-                               [](const SqlValue& value, int64_t expected_ts) {
-                                 return value.AsLong() < expected_ts;
+    auto start = RowIterator(0);
+    auto end = RowIterator(counter_table.row_count());
+    auto it = std::lower_bound(start, end, ts,
+                               [&](uint32_t idx, int64_t expected_ts) {
+                                 return counter_table[idx].ts() < expected_ts;
                                });
     for (; it < end; ++it) {
-      if ((*it).AsLong() != ts)
+      auto rr = counter_table[*it];
+      if (rr.ts() != ts)
         break;
-      if (auto rr = counter_table[it.row()]; rr.track_id() == track_id) {
+      if (rr.track_id() == track_id)
         return static_cast<uint64_t>(rr.value());
-      }
     }
     return 0;
   }

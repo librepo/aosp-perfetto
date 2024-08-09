@@ -23,7 +23,6 @@
 #include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/db/column_storage.h"
 #include "src/trace_processor/tables/py_tables_unittest_py.h"
-
 #include "test/gtest_and_gmock.h"
 
 namespace perfetto::trace_processor::tables {
@@ -183,24 +182,18 @@ TEST_F(PyTablesUnittest, Extend) {
 
   auto slice_ext = TestSliceTable::ExtendParent(event_, std::move(dur));
   ASSERT_EQ(slice_ext->row_count(), 3u);
-  ASSERT_EQ(
-      slice_ext->columns()[TestSliceTable::ColumnIndex::ts].Get(0).AsLong(),
-      50);
-  ASSERT_EQ(
-      slice_ext->columns()[TestSliceTable::ColumnIndex::dur].Get(0).AsLong(),
-      512);
-  ASSERT_EQ(
-      slice_ext->columns()[TestSliceTable::ColumnIndex::ts].Get(1).AsLong(),
-      100);
-  ASSERT_EQ(
-      slice_ext->columns()[TestSliceTable::ColumnIndex::dur].Get(1).AsLong(),
-      1024);
-  ASSERT_EQ(
-      slice_ext->columns()[TestSliceTable::ColumnIndex::ts].Get(2).AsLong(),
-      150);
-  ASSERT_EQ(
-      slice_ext->columns()[TestSliceTable::ColumnIndex::dur].Get(2).AsLong(),
-      2048);
+
+  auto it = slice_ext->IterateRows();
+  ASSERT_TRUE(it);
+  ASSERT_EQ(it.ts(), 50);
+  ASSERT_EQ(it.dur(), 512);
+  ASSERT_TRUE(++it);
+  ASSERT_EQ(it.ts(), 100);
+  ASSERT_EQ(it.dur(), 1024);
+  ASSERT_TRUE(++it);
+  ASSERT_EQ(it.ts(), 150);
+  ASSERT_EQ(it.dur(), 2048);
+  ASSERT_FALSE(++it);
 }
 
 TEST_F(PyTablesUnittest, SelectAndExtend) {
@@ -216,12 +209,12 @@ TEST_F(PyTablesUnittest, SelectAndExtend) {
   auto slice_ext = TestSliceTable::SelectAndExtendParent(
       event_, std::move(rows), std::move(dur));
   ASSERT_EQ(slice_ext->row_count(), 1u);
-  ASSERT_EQ(
-      slice_ext->columns()[TestSliceTable::ColumnIndex::ts].Get(0).AsLong(),
-      100);
-  ASSERT_EQ(
-      slice_ext->columns()[TestSliceTable::ColumnIndex::dur].Get(0).AsLong(),
-      1024);
+
+  auto it = slice_ext->IterateRows();
+  ASSERT_TRUE(it);
+  ASSERT_EQ(it.ts(), 100);
+  ASSERT_EQ(it.dur(), 1024);
+  ASSERT_FALSE(++it);
 }
 
 TEST_F(PyTablesUnittest, SetIdColumns) {
