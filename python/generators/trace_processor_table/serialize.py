@@ -83,7 +83,7 @@ class ColumnSerializer:
       return table()->{self.name}()[row_number_];
     }}'''
 
-  def row_ref_getter(self) -> Optional[str]:
+  def row_ref_setter(self) -> Optional[str]:
     if self.is_implicit_id or self.is_implicit_type:
       return None
     return f'''void set_{self.name}(
@@ -373,15 +373,15 @@ class TableSerializer(object):
     '''
 
   def row_reference_struct(self) -> str:
-    row_ref_getters = self.foreach_col(
-        ColumnSerializer.row_ref_getter, delimiter='\n    ')
+    row_ref_setters = self.foreach_col(
+        ColumnSerializer.row_ref_setter, delimiter='\n    ')
     return f'''
   class RowReference : public ConstRowReference {{
    public:
     RowReference(const {self.table_name}* table, uint32_t row_number)
         : ConstRowReference(table, row_number) {{}}
 
-    {row_ref_getters}
+    {row_ref_setters}
 
    private:
     {self.table_name}* mutable_table() const {{
@@ -515,15 +515,15 @@ class TableSerializer(object):
         ColumnSerializer.extend_parent_param_arg, delimiter=', ')
     delim = ',' if params else ''
     return f'''
-  static std::unique_ptr<Table> ExtendParent(
+  static std::unique_ptr<{self.table_name}> ExtendParent(
       const {self.parent_class_name}& parent{delim}
       {params}) {{
-    return std::unique_ptr<Table>(new {self.table_name}(
+    return std::unique_ptr<{self.table_name}>(new {self.table_name}(
         parent.string_pool(), parent, RowMap(0, parent.row_count()){delim}
         {args}));
   }}
 
-  static std::unique_ptr<Table> SelectAndExtendParent(
+  static std::unique_ptr<{self.table_name}> SelectAndExtendParent(
       const {self.parent_class_name}& parent,
       std::vector<{self.parent_class_name}::RowNumber> parent_overlay{delim}
       {params}) {{
@@ -531,7 +531,7 @@ class TableSerializer(object):
     for (uint32_t i = 0; i < parent_overlay.size(); ++i) {{
       prs_untyped[i] = parent_overlay[i].row_number();
     }}
-    return std::unique_ptr<Table>(new {self.table_name}(
+    return std::unique_ptr<{self.table_name}>(new {self.table_name}(
         parent.string_pool(), parent, RowMap(std::move(prs_untyped)){delim}
         {args}));
   }}

@@ -209,7 +209,8 @@ base::StatusOr<std::unique_ptr<Table>> ConnectedFlow::ComputeTable(
 
   if (arguments[0].type == SqlValue::Type::kNull) {
     // Nothing matches a null id so return an empty table.
-    return tables::ConnectedFlowTable::SelectAndExtendParent(flow, {}, {});
+    return std::unique_ptr<Table>(
+        tables::ConnectedFlowTable::SelectAndExtendParent(flow, {}, {}));
   }
   if (arguments[0].type != SqlValue::Type::kLong) {
     return base::ErrStatus("start id should be an integer.");
@@ -243,8 +244,9 @@ base::StatusOr<std::unique_ptr<Table>> ConnectedFlow::ComputeTable(
   for (size_t i = 0; i < result_rows.size(); i++) {
     start_ids.Append(start_id.value);
   }
-  return tables::ConnectedFlowTable::SelectAndExtendParent(
-      flow, result_rows, std::move(start_ids));
+  return std::unique_ptr<Table>(
+      tables::ConnectedFlowTable::SelectAndExtendParent(flow, result_rows,
+                                                        std::move(start_ids)));
 }
 
 Table::Schema ConnectedFlow::CreateSchema() {

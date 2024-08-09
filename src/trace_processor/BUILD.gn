@@ -56,9 +56,12 @@ source_set("export_json") {
     "../../gn:default_deps",
     "../../include/perfetto/ext/trace_processor:export_json",
     "../base",
+    "containers",
     "importers/json:minimal",
     "storage",
+    "tables",
     "types",
+    "util",
   ]
   public_deps = [ "../../include/perfetto/ext/trace_processor:export_json" ]
 }

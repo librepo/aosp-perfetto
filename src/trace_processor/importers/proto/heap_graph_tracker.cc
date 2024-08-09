@@ -589,10 +589,11 @@ void HeapGraphTracker::FinalizeProfile(uint32_t seq_id) {
       auto app_id = storage_->process_table()
                         .android_appid()[sequence_state.current_upid];
       if (app_id) {
-        auto pkg_row = storage_->package_list_table().uid().IndexOf(*app_id);
-        if (pkg_row) {
-          class_package =
-              storage_->package_list_table().package_name()[*pkg_row];
+        auto it = storage_->package_list_table().IterateRows();
+        for (; it; ++it) {
+          if (it.uid() == *app_id) {
+            class_package = it.package_name();
+          }
         }
       }
     }
@@ -611,7 +612,7 @@ void HeapGraphTracker::FinalizeProfile(uint32_t seq_id) {
 
   for (const SourceRoot& root : sequence_state.current_roots) {
     for (uint64_t obj_id : root.object_ids) {
-      auto ptr = sequence_state.object_id_to_db_row.Find(obj_id);
+      auto* ptr = sequence_state.object_id_to_db_row.Find(obj_id);
       // This can only happen for an invalid type string id, which is already
       // reported as an error. Silently continue here.
       if (!ptr)

@@ -15,50 +15,63 @@
  */
 
 #include "perfetto/ext/trace_processor/export_json.h"
-#include "src/trace_processor/export_json.h"
-
-#include <stdio.h>
-#include <sstream>
 
 #include <algorithm>
-#include <cinttypes>
 #include <cmath>
+#include <cstdint>
+#include <cstdio>
 #include <cstring>
 #include <deque>
+#include <iterator>
 #include <limits>
+#include <map>
 #include <memory>
+#include <optional>
+#include <sstream>
+#include <string>
+#include <tuple>
+#include <unordered_map>
+#include <utility>
+#include <vector>
 
 #include "perfetto/base/build_config.h"
+#include "perfetto/base/logging.h"
+#include "perfetto/base/status.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
-#include "src/trace_processor/importers/json/json_utils.h"
+#include "perfetto/public/compiler.h"
+#include "src/trace_processor/containers/null_term_string_view.h"
+#include "src/trace_processor/export_json.h"
 #include "src/trace_processor/storage/metadata.h"
+#include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/storage/trace_storage.h"
+#include "src/trace_processor/tables/profiler_tables_py.h"
 #include "src/trace_processor/trace_processor_storage_impl.h"
 #include "src/trace_processor/types/trace_processor_context.h"
+#include "src/trace_processor/types/variadic.h"
+#include "src/trace_processor/util/status_macros.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_JSON)
+#include <json/config.h>
 #include <json/reader.h>
+#include <json/value.h>
 #include <json/writer.h>
 #endif
 
-namespace perfetto {
-namespace trace_processor {
-namespace json {
-
+namespace perfetto::trace_processor::json {
 namespace {
 
 class FileWriter : public OutputWriter {
  public:
-  FileWriter(FILE* file) : file_(file) {}
+  explicit FileWriter(FILE* file) : file_(file) {}
   ~FileWriter() override { fflush(file_); }
 
-  util::Status AppendString(const std::string& s) override {
+  base::Status AppendString(const std::string& s) override {
     size_t written =
         fwrite(s.data(), sizeof(std::string::value_type), s.size(), file_);
     if (written != s.size())
-      return util::ErrStatus("Error writing to file: %d", ferror(file_));
-    return util::OkStatus();
+      return base::ErrStatus("Error writing to file: %d", ferror(file_));
+    return base::OkStatus();
   }
 
  private:
@@ -92,6 +105,40 @@ const char* GetNonNullString(const TraceStorage* storage,
              : storage->GetString(*id).c_str();
 }
 
+// Iterator over rows for performing binary searches on tables without relying
+// on the C++ query engine.
+class RowIterator {
+ public:
+  using iterator_category = std::random_access_iterator_tag;
+  using value_type = uint32_t;
+  using difference_type = uint32_t;
+  using pointer = uint32_t*;
+  using reference = uint32_t&;
+
+  explicit RowIterator(uint32_t row) : row_(row) {}
+
+  RowIterator(const RowIterator&) = default;
+  RowIterator& operator=(const RowIterator&) = default;
+
+  bool operator<(const RowIterator& other) const { return row_ < other.row_; }
+
+  uint32_t operator*() const { return row_; }
+  RowIterator& operator++() {
+    row_++;
+    return *this;
+  }
+  RowIterator& operator+=(uint32_t diff) {
+    row_ += diff;
+    return *this;
+  }
+  uint32_t operator-(const RowIterator& other) const {
+    return row_ - other.row_;
+  }
+
+ private:
+  uint32_t row_ = 0;
+};
+
 class JsonExporter {
  public:
   JsonExporter(const TraceStorage* storage,
@@ -101,54 +148,24 @@ class JsonExporter {
                LabelFilterPredicate label_filter)
       : storage_(storage),
         args_builder_(storage_),
-        writer_(output, argument_filter, metadata_filter, label_filter) {}
+        writer_(output,
+                std::move(argument_filter),
+                std::move(metadata_filter),
+                std::move(label_filter)) {}
 
-  util::Status Export() {
-    util::Status status = MapUniquePidsAndTids();
-    if (!status.ok())
-      return status;
-
-    status = ExportThreadNames();
-    if (!status.ok())
-      return status;
-
-    status = ExportProcessNames();
-    if (!status.ok())
-      return status;
-
-    status = ExportProcessUptimes();
-    if (!status.ok())
-      return status;
-
-    status = ExportSlices();
-    if (!status.ok())
-      return status;
-
-    status = ExportFlows();
-    if (!status.ok())
-      return status;
-
-    status = ExportRawEvents();
-    if (!status.ok())
-      return status;
-
-    status = ExportCpuProfileSamples();
-    if (!status.ok())
-      return status;
-
-    status = ExportMetadata();
-    if (!status.ok())
-      return status;
-
-    status = ExportStats();
-    if (!status.ok())
-      return status;
-
-    status = ExportMemorySnapshots();
-    if (!status.ok())
-      return status;
-
-    return util::OkStatus();
+  base::Status Export() {
+    RETURN_IF_ERROR(MapUniquePidsAndTids());
+    RETURN_IF_ERROR(ExportThreadNames());
+    RETURN_IF_ERROR(ExportProcessNames());
+    RETURN_IF_ERROR(ExportProcessUptimes());
+    RETURN_IF_ERROR(ExportSlices());
+    RETURN_IF_ERROR(ExportFlows());
+    RETURN_IF_ERROR(ExportRawEvents());
+    RETURN_IF_ERROR(ExportCpuProfileSamples());
+    RETURN_IF_ERROR(ExportMetadata());
+    RETURN_IF_ERROR(ExportStats());
+    RETURN_IF_ERROR(ExportMemorySnapshots());
+    return base::OkStatus();
   }
 
  private:
@@ -159,9 +176,9 @@ class JsonExporter {
                       MetadataFilterPredicate metadata_filter,
                       LabelFilterPredicate label_filter)
         : output_(output),
-          argument_filter_(argument_filter),
-          metadata_filter_(metadata_filter),
-          label_filter_(label_filter),
+          argument_filter_(std::move(argument_filter)),
+          metadata_filter_(std::move(metadata_filter)),
+          label_filter_(std::move(label_filter)),
           first_event_(true) {
       Json::StreamWriterBuilder b;
       b.settings_["indentation"] = "";
@@ -591,11 +608,11 @@ class JsonExporter {
         }
         std::string key_part = parts.cur_token();
         size_t bracketpos = key_part.find('[');
-        if (bracketpos == key_part.npos) {  // A single item
+        if (bracketpos == std::string::npos) {  // A single item
           target = &(*target)[key_part];
         } else {  // A list item
           target = &(*target)[key_part.substr(0, bracketpos)];
-          while (bracketpos != key_part.npos) {
+          while (bracketpos != std::string::npos) {
             // We constructed this string from an int earlier in trace_processor
             // so it shouldn't be possible for this (or the StringToUInt32
             // below) to fail.
@@ -667,7 +684,7 @@ class JsonExporter {
     const Json::Value neg_inf_value_;
   };
 
-  util::Status MapUniquePidsAndTids() {
+  base::Status MapUniquePidsAndTids() {
     const auto& process_table = storage_->process_table();
     for (UniquePid upid = 0; upid < process_table.row_count(); upid++) {
       uint32_t exported_pid = process_table.pid()[upid];
@@ -702,10 +719,10 @@ class JsonExporter {
           utid, std::make_pair(exported_pid, exported_tid));
     }
 
-    return util::OkStatus();
+    return base::OkStatus();
   }
 
-  util::Status ExportThreadNames() {
+  base::Status ExportThreadNames() {
     const auto& thread_table = storage_->thread_table();
     for (UniqueTid utid = 0; utid < thread_table.row_count(); ++utid) {
       auto opt_name = thread_table.name()[utid];
@@ -716,10 +733,10 @@ class JsonExporter {
                                    pid_and_tid.first, pid_and_tid.second);
       }
     }
-    return util::OkStatus();
+    return base::OkStatus();
   }
 
-  util::Status ExportProcessNames() {
+  base::Status ExportProcessNames() {
     const auto& process_table = storage_->process_table();
     for (UniquePid upid = 0; upid < process_table.row_count(); ++upid) {
       auto opt_name = process_table.name()[upid];
@@ -729,16 +746,16 @@ class JsonExporter {
                                    UpidToPid(upid), /*tid=*/0);
       }
     }
-    return util::OkStatus();
+    return base::OkStatus();
   }
 
   // For each process it writes an approximate uptime, based on the process'
   // start time and the last slice in the entire trace. This same last slice is
   // used with all processes, so the process could have ended earlier.
-  util::Status ExportProcessUptimes() {
+  base::Status ExportProcessUptimes() {
     int64_t last_timestamp_ns = FindLastSliceTimestamp();
     if (last_timestamp_ns <= 0)
-      return util::OkStatus();
+      return base::OkStatus();
 
     const auto& process_table = storage_->process_table();
     for (UniquePid upid = 0; upid < process_table.row_count(); ++upid) {
@@ -749,14 +766,14 @@ class JsonExporter {
 
       int64_t process_uptime_seconds =
           (last_timestamp_ns - start_timestamp_ns.value()) /
-          (1000 * 1000 * 1000);
+          (1000l * 1000 * 1000);
 
       writer_.WriteMetadataEvent("process_uptime_seconds", "uptime",
                                  std::to_string(process_uptime_seconds).c_str(),
                                  UpidToPid(upid), /*tid=*/0);
     }
 
-    return util::OkStatus();
+    return base::OkStatus();
   }
 
   // Returns the last slice's end timestamp for the entire trace. If no slices
@@ -775,7 +792,7 @@ class JsonExporter {
     return last_ts;
   }
 
-  util::Status ExportSlices() {
+  base::Status ExportSlices() {
     const auto& slices = storage_->slice_table();
     for (auto it = slices.IterateRows(); it; ++it) {
       // Skip slices with empty category - these are ftrace/system slices that
@@ -1051,13 +1068,13 @@ class JsonExporter {
         }
       }
     }
-    return util::OkStatus();
+    return base::OkStatus();
   }
 
   std::optional<Json::Value> CreateFlowEventV1(uint32_t flow_id,
                                                SliceId slice_id,
-                                               std::string name,
-                                               std::string cat,
+                                               const std::string& name,
+                                               const std::string& cat,
                                                Json::Value args,
                                                bool flow_begin) {
     const auto& slices = storage_->slice_table();
@@ -1091,7 +1108,7 @@ class JsonExporter {
     return std::move(event);
   }
 
-  util::Status ExportFlows() {
+  base::Status ExportFlows() {
     const auto& flow_table = storage_->flow_table();
     const auto& slice_table = storage_->slice_table();
     for (uint32_t i = 0; i < flow_table.row_count(); i++) {
@@ -1130,7 +1147,7 @@ class JsonExporter {
         writer_.WriteCommonEvent(in_event.value());
       }
     }
-    return util::OkStatus();
+    return base::OkStatus();
   }
 
   Json::Value ConvertLegacyRawEventToJson(uint32_t index) {
@@ -1210,7 +1227,7 @@ class JsonExporter {
     return event;
   }
 
-  util::Status ExportRawEvents() {
+  base::Status ExportRawEvents() {
     std::optional<StringId> raw_legacy_event_key_id =
         storage_->string_pool().GetId("track_event.legacy_event");
     std::optional<StringId> raw_legacy_system_trace_event_id =
@@ -1242,13 +1259,20 @@ class JsonExporter {
         writer_.MergeMetadata(args);
       }
     }
-    return util::OkStatus();
+    return base::OkStatus();
   }
 
   class MergedProfileSamplesEmitter {
    public:
     // The TraceFormatWriter must outlive this instance.
-    MergedProfileSamplesEmitter(TraceFormatWriter& writer) : writer_(writer) {}
+    explicit MergedProfileSamplesEmitter(TraceFormatWriter& writer)
+        : writer_(writer) {}
+
+    MergedProfileSamplesEmitter(const MergedProfileSamplesEmitter&) = delete;
+    MergedProfileSamplesEmitter& operator=(const MergedProfileSamplesEmitter&) =
+        delete;
+    MergedProfileSamplesEmitter& operator=(
+        MergedProfileSamplesEmitter&& value) = delete;
 
     uint64_t AddEventForUtid(UniqueTid utid,
                              int64_t ts,
@@ -1299,6 +1323,10 @@ class JsonExporter {
             event_id_(MergedProfileSamplesEmitter::GenerateNewEventId()),
             sample_count_(1) {}
 
+      Sample(const Sample&) = delete;
+      Sample& operator=(const Sample&) = delete;
+      Sample& operator=(Sample&& value) = delete;
+
       ~Sample() {
         // No point writing a merged event if we only got a single sample
         // as ExportCpuProfileSamples will already be writing the instant event.
@@ -1341,11 +1369,7 @@ class JsonExporter {
       uint64_t event_id() const { return event_id_; }
       CallsiteId callsite_id() const { return callsite_id_; }
 
-     public:
-      Sample(const Sample&) = delete;
-      Sample& operator=(const Sample&) = delete;
-      Sample& operator=(Sample&& value) = delete;
-
+     private:
       TraceFormatWriter& writer_;
       CallsiteId callsite_id_;
       int64_t begin_ts_;
@@ -1355,17 +1379,11 @@ class JsonExporter {
       size_t sample_count_;
     };
 
-    MergedProfileSamplesEmitter(const MergedProfileSamplesEmitter&) = delete;
-    MergedProfileSamplesEmitter& operator=(const MergedProfileSamplesEmitter&) =
-        delete;
-    MergedProfileSamplesEmitter& operator=(
-        MergedProfileSamplesEmitter&& value) = delete;
-
     std::unordered_map<UniqueTid, Sample> current_events_;
     TraceFormatWriter& writer_;
   };
 
-  util::Status ExportCpuProfileSamples() {
+  base::Status ExportCpuProfileSamples() {
     MergedProfileSamplesEmitter merged_sample_emitter(writer_);
 
     const tables::CpuProfileStackSampleTable& samples =
@@ -1461,10 +1479,10 @@ class JsonExporter {
       writer_.WriteCommonEvent(event);
     }
 
-    return util::OkStatus();
+    return base::OkStatus();
   }
 
-  util::Status ExportMetadata() {
+  base::Status ExportMetadata() {
     const auto& trace_metadata = storage_->metadata_table();
     const auto& keys = trace_metadata.name();
     const auto& int_values = trace_metadata.int_value();
@@ -1537,10 +1555,10 @@ class JsonExporter {
           break;
       }
     }
-    return util::OkStatus();
+    return base::OkStatus();
   }
 
-  util::Status ExportStats() {
+  base::Status ExportStats() {
     const auto& stats = storage_->stats();
 
     for (size_t idx = 0; idx < stats::kNumKeys; idx++) {
@@ -1552,10 +1570,10 @@ class JsonExporter {
       }
     }
 
-    return util::OkStatus();
+    return base::OkStatus();
   }
 
-  util::Status ExportMemorySnapshots() {
+  base::Status ExportMemorySnapshots() {
     const auto& memory_snapshots = storage_->memory_snapshot_table();
     std::optional<StringId> private_footprint_id =
         storage_->string_pool().GetId("chrome.private_footprint_kb");
@@ -1773,7 +1791,7 @@ class JsonExporter {
         writer_.WriteCommonEvent(event);
       }
     }
-    return util::OkStatus();
+    return base::OkStatus();
   }
 
   uint32_t UpidToPid(UniquePid upid) {
@@ -1812,19 +1830,19 @@ class JsonExporter {
     return false;
   }
 
-  Json::Value FillInProcessEventDetails(const Json::Value& event,
-                                        uint32_t pid) {
+  static Json::Value FillInProcessEventDetails(const Json::Value& event,
+                                               uint32_t pid) {
     Json::Value output = event;
     output["pid"] = Json::Int(pid);
     output["tid"] = Json::Int(-1);
     return output;
   }
 
-  void AddAttributeToMemoryNode(Json::Value* event,
-                                const std::string& path,
-                                const std::string& key,
-                                int64_t value,
-                                const std::string& units) {
+  static void AddAttributeToMemoryNode(Json::Value* event,
+                                       const std::string& path,
+                                       const std::string& key,
+                                       int64_t value,
+                                       const std::string& units) {
     (*event)["args"]["dumps"]["allocators"][path]["attrs"][key]["value"] =
         base::Uint64ToHexStringNoPrefix(static_cast<uint64_t>(value));
     (*event)["args"]["dumps"]["allocators"][path]["attrs"][key]["type"] =
@@ -1833,11 +1851,11 @@ class JsonExporter {
         units;
   }
 
-  void AddAttributeToMemoryNode(Json::Value* event,
-                                const std::string& path,
-                                const std::string& key,
-                                const std::string& value,
-                                const std::string& units = "") {
+  static void AddAttributeToMemoryNode(Json::Value* event,
+                                       const std::string& path,
+                                       const std::string& key,
+                                       const std::string& value,
+                                       const std::string& units = "") {
     (*event)["args"]["dumps"]["allocators"][path]["attrs"][key]["value"] =
         value;
     (*event)["args"]["dumps"]["allocators"][path]["attrs"][key]["type"] =
@@ -1848,22 +1866,23 @@ class JsonExporter {
 
   uint64_t GetCounterValue(TrackId track_id, int64_t ts) {
     const auto& counter_table = storage_->counter_table();
-    auto begin = counter_table.ts().begin();
-    auto end = counter_table.ts().end();
     PERFETTO_DCHECK(counter_table.ts().IsSorted() &&
                     counter_table.ts().IsColumnType<int64_t>());
+
     // The timestamp column is sorted, so we can binary search for a matching
     // timestamp. Note that we don't use RowMap operations like FilterInto()
     // here because they bloat trace processor's binary size in Chrome too much.
-    auto it = std::lower_bound(begin, end, ts,
-                               [](const SqlValue& value, int64_t expected_ts) {
-                                 return value.AsLong() < expected_ts;
+    auto start = RowIterator(0);
+    auto end = RowIterator(counter_table.row_count());
+    auto it = std::lower_bound(start, end, ts,
+                               [&](uint32_t idx, int64_t expected_ts) {
+                                 return counter_table.ts()[idx] < expected_ts;
                                });
     for (; it < end; ++it) {
-      if ((*it).AsLong() != ts)
+      if (counter_table.ts()[*it] != ts)
         break;
-      if (counter_table.track_id()[it.row()].value == track_id.value)
-        return static_cast<uint64_t>(counter_table.value()[it.row()]);
+      if (counter_table.track_id()[*it].value == track_id.value)
+        return static_cast<uint64_t>(counter_table.value()[*it]);
     }
     return 0;
   }
@@ -1894,7 +1913,7 @@ class JsonExporter {
 OutputWriter::OutputWriter() = default;
 OutputWriter::~OutputWriter() = default;
 
-util::Status ExportJson(const TraceStorage* storage,
+base::Status ExportJson(const TraceStorage* storage,
                         OutputWriter* output,
                         ArgumentFilterPredicate argument_filter,
                         MetadataFilterPredicate metadata_filter,
@@ -1909,11 +1928,11 @@ util::Status ExportJson(const TraceStorage* storage,
   perfetto::base::ignore_result(argument_filter);
   perfetto::base::ignore_result(metadata_filter);
   perfetto::base::ignore_result(label_filter);
-  return util::ErrStatus("JSON support is not compiled in this build");
+  return base::ErrStatus("JSON support is not compiled in this build");
 #endif  // PERFETTO_BUILDFLAG(PERFETTO_TP_JSON)
 }
 
-util::Status ExportJson(TraceProcessorStorage* tp,
+base::Status ExportJson(TraceProcessorStorage* tp,
                         OutputWriter* output,
                         ArgumentFilterPredicate argument_filter,
                         MetadataFilterPredicate metadata_filter,
@@ -1921,15 +1940,13 @@ util::Status ExportJson(TraceProcessorStorage* tp,
   const TraceStorage* storage = reinterpret_cast<TraceProcessorStorageImpl*>(tp)
                                     ->context()
                                     ->storage.get();
-  return ExportJson(storage, output, argument_filter, metadata_filter,
-                    label_filter);
+  return ExportJson(storage, output, std::move(argument_filter),
+                    std::move(metadata_filter), std::move(label_filter));
 }
 
-util::Status ExportJson(const TraceStorage* storage, FILE* output) {
+base::Status ExportJson(const TraceStorage* storage, FILE* output) {
   FileWriter writer(output);
   return ExportJson(storage, &writer, nullptr, nullptr, nullptr);
 }
 
-}  // namespace json
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor::json

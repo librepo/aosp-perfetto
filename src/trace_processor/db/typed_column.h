@@ -92,11 +92,6 @@ class TypedColumn : public ColumnLegacy {
   // Inserts the value at the end of the column.
   void Append(T v) { mutable_storage()->Append(Serializer::Serialize(v)); }
 
-  // Returns the row containing the given value in the Column.
-  std::optional<uint32_t> IndexOf(sql_value_type v) const {
-    return ColumnLegacy::IndexOf(ToSqlValue(v));
-  }
-
   std::vector<T> ToVectorForTesting() const {
     std::vector<T> result(overlay().size());
     for (uint32_t i = 0; i < overlay().size(); ++i)
