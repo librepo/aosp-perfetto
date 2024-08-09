@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31fa93b5_8bb9b14a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-08-09T10:19:10Z",
+      "side": 1,
+      "message": "Can you please run `tools/gen_merged_protos`?\n\nThanks!",
+      "revId": "945f4c324f5161ce1b5f4b2c877b80dc84bc6b7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
