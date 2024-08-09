@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0da80af3_324eb714",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-09T13:24:38Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t understand what it means. It will be for each startup or for the time of all startups?",
+      "range": {
+        "startLine": 321,
+        "startChar": 35,
+        "endLine": 321,
+        "endChar": 66
+      },
+      "revId": "e73c19752d7ad4ff52e9569c181762b5f1eec3bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
