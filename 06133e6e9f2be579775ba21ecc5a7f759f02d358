@@ -22,6 +22,30 @@
       },
       "revId": "06133e6e9f2be579775ba21ecc5a7f759f02d358",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86c9cb0b_338403d0",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/flamegraph_construction_algorithms.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-09T10:25:36Z",
+      "side": 1,
+      "message": "Yes it\u0027s intentional. Not worth documenting this code will be removed.",
+      "parentUuid": "adbdff81_e3bbf745",
+      "range": {
+        "startLine": 298,
+        "startChar": 68,
+        "endLine": 298,
+        "endChar": 74
+      },
+      "revId": "06133e6e9f2be579775ba21ecc5a7f759f02d358",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
