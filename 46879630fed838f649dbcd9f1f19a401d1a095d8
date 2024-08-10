@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bee7b0e_a55e4349",
+        "filename": "protos/perfetto/metrics/android/wattson_tasks_attribution.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-10T13:41:52Z",
+      "side": 1,
+      "message": "As discussed before, comment should make it sure what is the unit. mW or MW",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5bda4e62_e32bf555",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/metrics/android/wattson_tasks_attribution.proto",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "  // Average estimated power for wall duration in milliwatts\n"
+            },
+            {
+              "path": "protos/perfetto/metrics/android/wattson_tasks_attribution.proto",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "  // Total energy over wall duration across CPUs in milliwatt-seconds\n"
+            }
+          ]
+        }
+      ],
+      "revId": "46879630fed838f649dbcd9f1f19a401d1a095d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
