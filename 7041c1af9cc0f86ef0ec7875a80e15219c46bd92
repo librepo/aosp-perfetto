@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0c9e564_10cc7ca5",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_markers_rails.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-12T12:43:48Z",
+      "side": 1,
+      "message": "Not sure about having only one slice, as mentioned in other CL.",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6fe98865_acb38137",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/wattson_markers_rails.sql",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "  (SELECT ts FROM slice WHERE name \u003d\u003d \"wattson_start\" ORDER BY ts LIMIT 1) as ts,\n  (SELECT ts FROM slice WHERE name \u003d\u003d \"wattson_stop\" ORDER BY ts DESC LIMIT 1)\n  - (SELECT ts FROM slice WHERE name \u003d\u003d \"wattson_start\" ORDER BY ts LIMIT 1) as dur,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7041c1af9cc0f86ef0ec7875a80e15219c46bd92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "573c1aab_67bf11ae",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_markers_rails.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-12T12:43:48Z",
+      "side": 1,
+      "message": "It was 1 in other cls, why is it 0 here?",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 3
+      },
+      "revId": "7041c1af9cc0f86ef0ec7875a80e15219c46bd92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
