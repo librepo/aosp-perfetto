@@ -68,6 +68,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "055bc4dd_6aa1cd06",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-12T14:35:35Z",
+      "side": 1,
+      "message": "Per discussed with Anna, this should move to jank_breakdown.sql.\n\nI will update the patch ASAP.\nThanks a lot.",
+      "range": {
+        "startLine": 207,
+        "startChar": 22,
+        "endLine": 207,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e316364c_dd8a4e9b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+              "range": {
+                "startLine": 202,
+                "startChar": 0,
+                "endLine": 293,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "2f90d8ce02976535845bae6d5bd608d4b365b6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02f343e4_d67a9875",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
         "patchSetId": 15
