@@ -22,6 +22,10 @@ import {Anchor} from '../../widgets/anchor';
 import {exists} from '../../base/utils';
 import {Icons} from '../../base/semantic_icons';
 import {copyToClipboard} from '../../base/clipboard';
+import {addEphemeralTab} from '../../common/addEphemeralTab';
+import {ProcessDetailsTab} from '../process_details_tab';
+import {getEngine} from '../get_engine';
+import {uuidv4} from '../../base/uuid';
 
 export function renderProcessRef(info: ProcessInfo): m.Children {
   const name = info.name;
@@ -46,6 +50,22 @@ export function renderProcessRef(info: ProcessInfo): m.Children {
       icon: Icons.Copy,
       label: 'Copy upid',
       onclick: () => copyToClipboard(`${info.upid}`),
+    }),
+    m(MenuItem, {
+      icon: Icons.ExternalLink,
+      label: 'Show process details',
+      onclick: () =>
+        addEphemeralTab(
+          new ProcessDetailsTab({
+            config: {
+              upid: info.upid,
+              pid: info.pid,
+            },
+            engine: getEngine('processDetails'),
+            uuid: uuidv4(),
+          }),
+          'processDetails',
+        ),
     }),
   );
 }

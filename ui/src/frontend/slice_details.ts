@@ -31,9 +31,9 @@ import {
 import {DurationWidget} from './widgets/duration';
 import {Timestamp} from './widgets/timestamp';
 import {addSqlTableTab} from './sql_table_tab';
-import {getThreadName} from '../trace_processor/sql_utils/thread';
-import {getProcessName} from '../trace_processor/sql_utils/process';
 import {SqlTables} from './widgets/sql/table2/well_known_sql_tables';
+import {renderThreadRef} from './widgets/thread';
+import {renderProcessRef} from './widgets/process';
 
 // Renders a widget storing all of the generic details for a slice from the
 // slice table.
@@ -96,12 +96,12 @@ export function renderDetails(
       slice.thread &&
         m(TreeNode, {
           left: 'Thread',
-          right: getThreadName(slice.thread),
+          right: renderThreadRef(slice.thread),
         }),
       slice.process &&
         m(TreeNode, {
           left: 'Process',
-          right: getProcessName(slice.process),
+          right: renderProcessRef(slice.process),
         }),
       slice.process &&
         exists(slice.process.uid) &&
