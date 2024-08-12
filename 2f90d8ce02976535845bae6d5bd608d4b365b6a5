@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8e89b88_c738c930",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2024-08-12T07:33:08Z",
+      "side": 1,
+      "message": "How about explaining it more clearly here",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 68
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "406dafb0_882c2be2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "-- For Googlers: more details in go/pixel-perf-metrics-missed-vsync. The table is used to\n-- calculate the jank breakdown metrics.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2f90d8ce02976535845bae6d5bd608d4b365b6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
