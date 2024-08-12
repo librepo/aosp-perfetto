@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "397757e4_f3f62bfb",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1010334
+      },
+      "writtenOn": "2024-08-12T20:04:00Z",
+      "side": 1,
+      "message": "is this essentially always 0?\n\nsorry for the confusion in the doc, what I was trying to define in the doc is essentially start latency",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 43
+      },
+      "revId": "2b679c785c01635d2c1cfab65d3470f00fa2c024",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
