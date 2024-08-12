@@ -20,16 +20,14 @@ import {exists} from '../base/utils';
 import {Button} from '../widgets/button';
 import {DetailsShell} from '../widgets/details_shell';
 import {Popup, PopupPosition} from '../widgets/popup';
-import {Engine} from '../public';
-import {assertExists} from '../base/logging';
 import {uuidv4} from '../base/uuid';
 import {addEphemeralTab} from '../common/addEphemeralTab';
 import {BottomTab, NewBottomTabArgs} from './bottom_tab';
-import {globals} from './globals';
 import {AddDebugTrackMenu} from './debug_tracks/add_debug_track_menu';
 import {SqlTableDescription, SqlTableState} from './widgets/sql/table2/state';
 import {Filter} from './widgets/sql/table2/column';
 import {SqlTable} from './widgets/sql/table2/table';
+import {getEngine} from './get_engine';
 
 interface SqlTableTabConfig {
   table: SqlTableDescription;
@@ -40,18 +38,11 @@ interface SqlTableTabConfig {
 export function addSqlTableTab(config: SqlTableTabConfig): void {
   const queryResultsTab = new SqlTableTab({
     config,
-    engine: getEngine(),
+    engine: getEngine('QueryResult'),
     uuid: uuidv4(),
   });
 
   addEphemeralTab(queryResultsTab, 'sqlTable');
-}
-
-// TODO(stevegolton): Find a way to make this more elegant.
-function getEngine(): Engine {
-  const engConfig = globals.getCurrentEngine();
-  const engineId = assertExists(engConfig).id;
-  return assertExists(globals.engines.get(engineId)).getProxy('QueryResult');
 }
 
 export class SqlTableTab extends BottomTab<SqlTableTabConfig> {

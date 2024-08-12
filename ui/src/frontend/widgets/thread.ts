@@ -23,6 +23,10 @@ import {Anchor} from '../../widgets/anchor';
 import {exists} from '../../base/utils';
 import {Icons} from '../../base/semantic_icons';
 import {copyToClipboard} from '../../base/clipboard';
+import {addEphemeralTab} from '../../common/addEphemeralTab';
+import {ThreadDetailsTab} from '../thread_details_tab';
+import {uuidv4} from '../../base/uuid';
+import {getEngine} from '../get_engine';
 
 export function renderThreadRef(info: ThreadInfo): m.Children {
   const name = info.name;
@@ -47,6 +51,22 @@ export function renderThreadRef(info: ThreadInfo): m.Children {
       icon: Icons.Copy,
       label: 'Copy utid',
       onclick: () => copyToClipboard(`${info.utid}`),
+    }),
+    m(MenuItem, {
+      icon: Icons.ExternalLink,
+      label: 'Show thread details',
+      onclick: () =>
+        addEphemeralTab(
+          new ThreadDetailsTab({
+            config: {
+              utid: info.utid,
+              tid: info.tid,
+            },
+            engine: getEngine('ThreadDetails'),
+            uuid: uuidv4(),
+          }),
+          'threadDetails',
+        ),
     }),
   );
 }

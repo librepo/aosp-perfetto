@@ -11,14 +11,13 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-import {uuidv4} from '../base/uuid';
 import {BottomTab} from '../frontend/bottom_tab';
 import {globals} from '../frontend/globals';
 import {BottomTabToTabAdapter} from '../public/utils';
 import {Actions} from './actions';
 
 export function addEphemeralTab(tab: BottomTab, uriPrefix: string): void {
-  const uri = `${uriPrefix}#${uuidv4()}`;
+  const uri = `${uriPrefix}#${tab.uuid}`;
 
   globals.tabManager.registerTab({
     uri,
