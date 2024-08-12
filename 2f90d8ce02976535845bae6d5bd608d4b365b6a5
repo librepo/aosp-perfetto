@@ -68,6 +68,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02f343e4_d67a9875",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-12T12:36:11Z",
+      "side": 1,
+      "message": "I don\u0027t understand the point of doing a join here, when you can do it as one of the joins later.",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 2
+      },
+      "revId": "2f90d8ce02976535845bae6d5bd608d4b365b6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0e6d1d7_505ac3db",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-12T12:36:11Z",
+      "side": 1,
+      "message": "In android_frames you have id of actual_frame_timeline_slice id associated with this frame. You can get it from joining on actual_frame_timeline_slice, without casting to frame id.",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 1
+      },
+      "revId": "2f90d8ce02976535845bae6d5bd608d4b365b6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62fdf631_ad2a6c6a",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
         "patchSetId": 15
