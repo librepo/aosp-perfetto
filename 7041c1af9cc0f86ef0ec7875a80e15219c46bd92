@@ -44,6 +44,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "699bd106_8a088df5",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_markers_rails.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-08-12T23:35:15Z",
+      "side": 1,
+      "message": "Same comment as previous CL",
+      "parentUuid": "b0c9e564_10cc7ca5",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 54
+      },
+      "revId": "7041c1af9cc0f86ef0ec7875a80e15219c46bd92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "573c1aab_67bf11ae",
         "filename": "src/trace_processor/metrics/sql/android/wattson_markers_rails.sql",
         "patchSetId": 11
@@ -55,6 +79,30 @@
       "writtenOn": "2024-08-12T12:43:48Z",
       "side": 1,
       "message": "It was 1 in other cls, why is it 0 here?",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 3
+      },
+      "revId": "7041c1af9cc0f86ef0ec7875a80e15219c46bd92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ada2f67_2e23276a",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_markers_rails.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-08-12T23:35:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "573c1aab_67bf11ae",
       "range": {
         "startLine": 24,
         "startChar": 2,
