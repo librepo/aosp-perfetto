@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d52ee150_1d435ebb",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-08-12T12:36:43Z",
+      "side": 1,
+      "message": "seems like the order might be non-guaranteed here in stringified json, if this is a flat dictinionary maybe we could do something like this https://stackoverflow.com/a/64565203/1745433",
+      "fixSuggestions": [
+        {
+          "fixId": "55c45c86_ddd27dbb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "        if (metricData \u0026\u0026 !alreadyMatchedMetricData.has(metric)) {\n          alreadyMatchedMetricData.add(metric);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7b43f44446253d5bfc2c43687ec92ffc34901097",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
