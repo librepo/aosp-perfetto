@@ -40,6 +40,47 @@
       ],
       "revId": "2f90d8ce02976535845bae6d5bd608d4b365b6a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62fdf631_ad2a6c6a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2024-08-12T07:34:30Z",
+      "side": 1,
+      "message": "How long it take after adding this, there are too many joins.",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6174fbf3_eabd214d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+              "range": {
+                "startLine": 207,
+                "startChar": 0,
+                "endLine": 208,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO TABLE android_frame_timeline_breakdown(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2f90d8ce02976535845bae6d5bd608d4b365b6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
