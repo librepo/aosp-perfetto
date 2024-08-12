@@ -91,28 +91,24 @@ class PinAndroidPerfMetrics implements Plugin {
     return metricList.map((metric) => decodeURIComponent(metric));
   }
 
-  private getMetricsToShow(metricList: string[]) {
+  private getMetricsToShow(metricList: string[]): MetricHandlerMatch[] {
+    const sortedMetricList = [...metricList].sort();
     const validMetrics: MetricHandlerMatch[] = [];
-    metricList.forEach((metric) => {
-      const matchedHandler = this.matchMetricToHandler(metric);
-      if (matchedHandler) {
-        validMetrics.push(matchedHandler);
-      }
-    });
-    return validMetrics;
-  }
-
-  private matchMetricToHandler(metric: string): MetricHandlerMatch | null {
-    for (const metricHandler of METRIC_HANDLERS) {
-      const match = metricHandler.match(metric);
-      if (match) {
-        return {
-          metricData: match,
-          metricHandler: metricHandler,
-        };
+    const alreadyMatchedMetricData: Set<string> = new Set();
+    for (const metric of sortedMetricList) {
+      for (const metricHandler of METRIC_HANDLERS) {
+        const metricData = metricHandler.match(metric);
+        const jsonMetricData = JSON.stringify(metricData);
+        if (metricData && !alreadyMatchedMetricData.has(jsonMetricData)) {
+          alreadyMatchedMetricData.add(jsonMetricData);
+          validMetrics.push({
+            metricData: metricData,
+            metricHandler: metricHandler,
+          });
+        }
       }
     }
-    return null;
+    return validMetrics;
   }
 }
 
