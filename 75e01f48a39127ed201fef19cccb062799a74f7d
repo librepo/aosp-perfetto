@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51de8863_1b562ccb",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_markers_threads.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-12T12:42:27Z",
+      "side": 1,
+      "message": "Do you assume there is only one \"wattson_start\" always? What for the case of multiple machines? Same with \"wattson_stop\".",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 54
+      },
+      "revId": "75e01f48a39127ed201fef19cccb062799a74f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42aaef81_304a5cfa",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_markers_threads.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-12T12:42:27Z",
+      "side": 1,
+      "message": "strings should be created with single quotes",
+      "range": {
+        "startLine": 22,
+        "startChar": 38,
+        "endLine": 22,
+        "endChar": 53
+      },
+      "revId": "75e01f48a39127ed201fef19cccb062799a74f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd3232d5_92bc3c55",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_markers_threads.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-12T12:42:27Z",
+      "side": 1,
+      "message": "There is a function TRACE_DUR() which gives total time of the trace.",
+      "range": {
+        "startLine": 38,
+        "startChar": 44,
+        "endLine": 38,
+        "endChar": 57
+      },
+      "revId": "75e01f48a39127ed201fef19cccb062799a74f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
