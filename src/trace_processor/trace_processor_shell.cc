@@ -41,6 +41,7 @@
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/getopt.h"
 #include "perfetto/ext/base/scoped_file.h"
+#include "perfetto/ext/base/status_or.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/version.h"
@@ -496,20 +497,43 @@ void PrintQueryResultInteractively(Iterator* it,
          static_cast<double>((t_end - t_start).count()) / 1E6);
 }
 
-base::Status PrintQueryResultAsCsv(Iterator* it, bool has_more, FILE* output) {
+struct QueryResult {
+  std::vector<std::string> column_names;
+  std::vector<std::vector<SqlValue>> rows;
+};
+
+base::StatusOr<QueryResult> ExtractQueryResult(Iterator* it, bool has_more) {
+  QueryResult result;
+
   for (uint32_t c = 0; c < it->ColumnCount(); c++) {
+    result.column_names.push_back(it->GetColumnName(c));
+  }
+
+  for (; has_more; has_more = it->Next()) {
+    std::vector<SqlValue> row;
+    for (uint32_t c = 0; c < it->ColumnCount(); c++) {
+      row.push_back(it->Get(c));
+    }
+    result.rows.push_back(std::move(row));
+  }
+  RETURN_IF_ERROR(it->Status());
+  return result;
+}
+
+void PrintQueryResultAsCsv(const QueryResult& result, FILE* output) {
+  for (uint32_t c = 0; c < result.column_names.size(); c++) {
     if (c > 0)
       fprintf(output, ",");
-    fprintf(output, "\"%s\"", it->GetColumnName(c).c_str());
+    fprintf(output, "\"%s\"", result.column_names[c].c_str());
   }
   fprintf(output, "\n");
 
-  for (; has_more; has_more = it->Next()) {
-    for (uint32_t c = 0; c < it->ColumnCount(); c++) {
+  for (const auto& row : result.rows) {
+    for (uint32_t c = 0; c < result.column_names.size(); c++) {
       if (c > 0)
         fprintf(output, ",");
 
-      auto value = it->Get(c);
+      auto value = row[c];
       switch (value.type) {
         case SqlValue::Type::kNull:
           fprintf(output, "\"%s\"", "[NULL]");
@@ -530,7 +554,6 @@ base::Status PrintQueryResultAsCsv(Iterator* it, bool has_more, FILE* output) {
     }
     fprintf(output, "\n");
   }
-  return it->Status();
 }
 
 base::Status RunQueriesWithoutOutput(const std::string& sql_query) {
@@ -575,8 +598,16 @@ base::Status RunQueriesAndPrintResult(const std::string& sql_query,
     return base::OkStatus();
   }
 
+  auto query_result = ExtractQueryResult(&it, has_more);
+  RETURN_IF_ERROR(query_result.status());
+
+  // We want to include the query iteration time (as it's a part of executing
+  // SQL and can be non-trivial), and we want to exclude the time spent printing
+  // the result (which can be significant for large results), so we materialise
+  // the results first, then take the measurement, then print them.
   auto query_end = std::chrono::steady_clock::now();
-  RETURN_IF_ERROR(PrintQueryResultAsCsv(&it, has_more, output));
+
+  PrintQueryResultAsCsv(query_result.value(), output);
 
   auto dur = query_end - query_start;
   PERFETTO_ILOG(
