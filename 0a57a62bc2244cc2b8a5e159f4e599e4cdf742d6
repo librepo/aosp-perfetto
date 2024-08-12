@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cad0c301_343dd9ce",
+        "filename": "src/trace_processor/storage/trace_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-12T12:45:05Z",
+      "side": 1,
+      "message": "Do we want to shrinktofit all tables? If yes than maybe there is another way to do it more consistently, like having a list of all tables and calling shrink to fit on all of them?",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 46
+      },
+      "revId": "0a57a62bc2244cc2b8a5e159f4e599e4cdf742d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
