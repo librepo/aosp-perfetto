@@ -199,6 +199,30 @@
       },
       "revId": "2f90d8ce02976535845bae6d5bd608d4b365b6a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f438923e_16959938",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-12T12:36:23Z",
+      "side": 1,
+      "message": "I ran this single SQL query manually and got the execution time 38ms.  \nDo you have any specific tests to do the time measurement to do the comparison?",
+      "parentUuid": "35ed33bd_292c7c02",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 37
+      },
+      "revId": "2f90d8ce02976535845bae6d5bd608d4b365b6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
