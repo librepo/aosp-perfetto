@@ -46,6 +46,30 @@
       },
       "revId": "e73c19752d7ad4ff52e9569c181762b5f1eec3bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9529e918_b86c591a",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-08-12T17:00:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acf8224c_4294b029",
+      "range": {
+        "startLine": 321,
+        "startChar": 35,
+        "endLine": 321,
+        "endChar": 66
+      },
+      "revId": "e73c19752d7ad4ff52e9569c181762b5f1eec3bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
