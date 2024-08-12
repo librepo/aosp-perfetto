@@ -122,3 +122,11 @@ export function cropText(str: string, charWidth: number, rectWidth: number) {
   }
   return displayText;
 }
+
+// Python-style string formatting:
+// formatString('Hello {0}!', 'world') -> 'Hello world!'
+export function formatString(pattern: string, ...args: string[]) {
+  return pattern.replace(/{(\d+)}/g, (match, number) => {
+    return args[number] !== undefined ? args[number] : match;
+  });
+}
