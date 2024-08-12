@@ -50,6 +50,30 @@
       ],
       "revId": "46879630fed838f649dbcd9f1f19a401d1a095d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab65e343_19d4c5a7",
+        "filename": "protos/perfetto/metrics/android/wattson_tasks_attribution.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-08-12T01:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bee7b0e_a55e4349",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 46
+      },
+      "revId": "46879630fed838f649dbcd9f1f19a401d1a095d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
