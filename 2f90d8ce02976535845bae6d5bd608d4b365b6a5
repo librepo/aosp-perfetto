@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96680cfe_e341f8ba",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-12T13:24:19Z",
+      "side": 1,
+      "message": "What I want, in the part, is the `jank_type`.\nThe table android_frames mainly collects the info from slices associated with a frame.  \nAnd android_frames doesn\u0027t include the `jank_type` info.\nI\u0027m not sure if I should modify the android_frames query to get `jank_type`.",
+      "parentUuid": "c0e6d1d7_505ac3db",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 1
+      },
+      "revId": "2f90d8ce02976535845bae6d5bd608d4b365b6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62fdf631_ad2a6c6a",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
         "patchSetId": 15
