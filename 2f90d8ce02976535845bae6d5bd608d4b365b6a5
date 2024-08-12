@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49262953_8c073cfd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-12T09:03:55Z",
+      "side": 1,
+      "message": "Below columns explain how it break down the jank frame.\nI followed how perfetto/src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql do.",
+      "parentUuid": "f8e89b88_c738c930",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 68
+      },
+      "revId": "2f90d8ce02976535845bae6d5bd608d4b365b6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62fdf631_ad2a6c6a",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "2f90d8ce02976535845bae6d5bd608d4b365b6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d97a470e_6822ec41",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-12T09:03:55Z",
+      "side": 1,
+      "message": "https://screenshot.googleplex.com/6ZUn7paV7aPNbJA\nThe query took about 38ms.\nWould that be OK?",
+      "parentUuid": "62fdf631_ad2a6c6a",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 37
+      },
       "revId": "2f90d8ce02976535845bae6d5bd608d4b365b6a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
