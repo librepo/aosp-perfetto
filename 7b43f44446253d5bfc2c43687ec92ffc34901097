@@ -34,6 +34,24 @@
       ],
       "revId": "7b43f44446253d5bfc2c43687ec92ffc34901097",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6481eff6_d1873a31",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-08-12T13:04:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d52ee150_1d435ebb",
+      "revId": "7b43f44446253d5bfc2c43687ec92ffc34901097",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
