@@ -49,6 +49,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c24761f7_15398150",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_markers_threads.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-08-12T23:34:43Z",
+      "side": 1,
+      "message": "We are requiring exactly one pair of \"wattson_start\"/\"wattson_stop\", otherwise undefined behavior. Sent more details in chat",
+      "parentUuid": "51de8863_1b562ccb",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 54
+      },
+      "revId": "75e01f48a39127ed201fef19cccb062799a74f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ed1b80a_e667aeab",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_markers_threads.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-08-12T23:34:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42aaef81_304a5cfa",
+      "range": {
+        "startLine": 22,
+        "startChar": 38,
+        "endLine": 22,
+        "endChar": 53
+      },
+      "revId": "75e01f48a39127ed201fef19cccb062799a74f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd3232d5_92bc3c55",
         "filename": "src/trace_processor/metrics/sql/android/wattson_markers_threads.sql",
         "patchSetId": 7
@@ -60,6 +108,30 @@
       "writtenOn": "2024-08-12T12:42:27Z",
       "side": 1,
       "message": "There is a function TRACE_DUR() which gives total time of the trace.",
+      "range": {
+        "startLine": 38,
+        "startChar": 44,
+        "endLine": 38,
+        "endChar": 57
+      },
+      "revId": "75e01f48a39127ed201fef19cccb062799a74f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bf2db6b_c2822810",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_markers_threads.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-08-12T23:34:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd3232d5_92bc3c55",
       "range": {
         "startLine": 38,
         "startChar": 44,
