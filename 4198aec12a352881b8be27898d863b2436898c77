@@ -94,6 +94,30 @@
       },
       "revId": "4198aec12a352881b8be27898d863b2436898c77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdc17d41_71fd478c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-13T17:11:08Z",
+      "side": 1,
+      "message": "I guess that\u0027s because of our testcase has the same vsync id(frame_id) on both app and sf sides which would not happen in the real trace.\nIn the real trace, the frame_id on app and sf are always different.\nhttps://screenshot.googleplex.com/7YxLNJ3HAQvFdYP\n\nBTW, Are there any tools that can assist us in writing test cases?",
+      "parentUuid": "65bded34_11923ae2",
+      "range": {
+        "startLine": 183,
+        "startChar": 4,
+        "endLine": 183,
+        "endChar": 46
+      },
+      "revId": "4198aec12a352881b8be27898d863b2436898c77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
