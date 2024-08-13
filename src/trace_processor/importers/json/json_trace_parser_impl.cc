@@ -291,8 +291,8 @@ void JsonTraceParserImpl::ParseJsonPacket(int64_t timestamp,
 
       TrackId track_id;
       if (scope == "g") {
-        track_id = context_->track_tracker
-                       ->GetOrCreateLegacyChromeGlobalInstantTrack();
+        track_id = context_->track_tracker->InternUniqueTrack(
+            TrackTracker::kChromeLegacyGlobalInstant);
       } else if (scope == "p") {
         if (!opt_pid) {
           context_->storage->IncrementStats(stats::json_parser_failure);
