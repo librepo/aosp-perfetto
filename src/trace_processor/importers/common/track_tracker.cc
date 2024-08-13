@@ -102,21 +102,6 @@ TrackId TrackTracker::InternFuchsiaAsyncTrack(StringId name,
                                       StringId());
 }
 
-TrackId TrackTracker::InternCpuTrack(StringId name, uint32_t cpu) {
-  auto it = cpu_tracks_.find(std::make_pair(name, cpu));
-  if (it != cpu_tracks_.end()) {
-    return it->second;
-  }
-
-  tables::CpuTrackTable::Row row(name);
-  row.ucpu = context_->cpu_tracker->GetOrCreateCpu(cpu);
-  row.machine_id = context_->machine_id();
-  auto id = context_->storage->mutable_cpu_track_table()->Insert(row).id;
-  cpu_tracks_[std::make_pair(name, cpu)] = id;
-
-  return id;
-}
-
 TrackId TrackTracker::InternGpuTrack(const tables::GpuTrackTable::Row& row) {
   GpuTrackTuple tuple{row.name, row.scope, row.context_id.value_or(0)};
 
@@ -233,42 +218,6 @@ TrackId TrackTracker::InternLegacyChromeProcessInstantTrack(UniquePid upid) {
       source_key_, Variadic::String(chrome_source_));
 
   return id;
-}
-
-TrackId TrackTracker::GetOrCreateLegacyChromeGlobalInstantTrack() {
-  if (!chrome_global_instant_track_id_) {
-    tables::TrackTable::Row row;
-    row.machine_id = context_->machine_id();
-    chrome_global_instant_track_id_ =
-        context_->storage->mutable_track_table()->Insert(row).id;
-
-    context_->args_tracker->AddArgsTo(*chrome_global_instant_track_id_)
-        .AddArg(source_key_, Variadic::String(chrome_source_));
-  }
-  return *chrome_global_instant_track_id_;
-}
-
-TrackId TrackTracker::GetOrCreateTriggerTrack() {
-  if (trigger_track_id_) {
-    return *trigger_track_id_;
-  }
-  tables::TrackTable::Row row;
-  row.name = context_->storage->InternString("Trace Triggers");
-  row.machine_id = context_->machine_id();
-  trigger_track_id_ = context_->storage->mutable_track_table()->Insert(row).id;
-  return *trigger_track_id_;
-}
-
-TrackId TrackTracker::GetOrCreateInterconnectTrack() {
-  if (interconnect_events_track_id_) {
-    return *interconnect_events_track_id_;
-  }
-  tables::TrackTable::Row row;
-  row.name = context_->storage->InternString("Interconnect Events");
-  row.machine_id = context_->machine_id();
-  interconnect_events_track_id_ =
-      context_->storage->mutable_track_table()->Insert(row).id;
-  return *interconnect_events_track_id_;
 }
 
 TrackId TrackTracker::InternGlobalCounterTrack(TrackTracker::Group group,

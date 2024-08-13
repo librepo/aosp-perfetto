@@ -18,8 +18,12 @@
 #define SRC_TRACE_PROCESSOR_IMPORTERS_COMMON_TRACK_TRACKER_H_
 
 #include <optional>
+#include <string>
 
+#include "perfetto/ext/base/string_utils.h"
+#include "perfetto/ext/base/string_view.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
+#include "src/trace_processor/importers/common/cpu_tracker.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/tables/profiler_tables_py.h"
 #include "src/trace_processor/types/trace_processor_context.h"
@@ -48,9 +52,143 @@ class TrackTracker {
     // Keep this last.
     kSizeSentinel,
   };
+
+  enum TrackType {
+    kTrigger,
+    kInterconnect,
+    kChromeLegacyGlobalInstant,
+
+    // CPU tracks
+    kIrqCpu,
+    kSortIrqCpu,
+    kNapiGroCpu,
+    kMaliIrqCpu,
+    kMinFreqCpu,
+    kMaxFreqCpu,
+    kFuncgraphCpu,
+    kPkvmHypervisor,
+  };
+
+  enum TraceSource { kFtrace, kSystrace, kSystemProbes, kUnspecified };
+
+  StringId GetUniqueTrackName(TrackType type) {
+    switch (type) {
+      case kTrigger:
+        return context_->storage->InternString("Trace Triggers");
+      case kInterconnect:
+        return context_->storage->InternString("Interconnect Events");
+      case kChromeLegacyGlobalInstant:
+        return StringId::Null();
+      case kIrqCpu:
+      case kSortIrqCpu:
+      case kNapiGroCpu:
+      case kMaxFreqCpu:
+      case kMinFreqCpu:
+      case kFuncgraphCpu:
+      case kMaliIrqCpu:
+      case kPkvmHypervisor:
+        PERFETTO_FATAL("Cpu track");
+    }
+    PERFETTO_FATAL("For gcc");
+  }
+
+  StringId GetCpuTrackName(TrackType type, uint32_t cpu) {
+    base::StringView name;
+    switch (type) {
+      case kIrqCpu:
+        name = base::StackString<255>("Irq Cpu %d", cpu).string_view();
+        break;
+      case kSortIrqCpu:
+        name = base::StackString<255>("SoftIrq Cpu %d", cpu).string_view();
+        break;
+      case kNapiGroCpu:
+        name = base::StackString<255>("Napi Gro Cpu %d", cpu).string_view();
+        break;
+      case kMaxFreqCpu:
+        name =
+            base::StackString<255>("Cpu %d Max Freq Limit", cpu).string_view();
+        break;
+      case kMinFreqCpu:
+        name =
+            base::StackString<255>("Cpu %d Min Freq Limit", cpu).string_view();
+        break;
+      case kFuncgraphCpu:
+        name =
+            base::StackString<255>("swapper%d -funcgraph", cpu).string_view();
+        break;
+      case kMaliIrqCpu:
+        name = base::StackString<255>("Mali Irq Cpu %d", cpu).string_view();
+        break;
+      case kPkvmHypervisor:
+        name =
+            base::StackString<255>("pkVM Hypervisor CPU %d", cpu).string_view();
+        break;
+      case kTrigger:
+      case kChromeLegacyGlobalInstant:
+      case kInterconnect:
+        PERFETTO_FATAL("Not a CPU track");
+    }
+    return context_->storage->InternString(name);
+  }
+
+  std::optional<TrackId>* TryGetUniqueTrack(TrackType type) {
+    switch (type) {
+      case kTrigger:
+        return &trigger_track_id_;
+      case kInterconnect:
+        return &interconnect_events_track_id_;
+      case kChromeLegacyGlobalInstant:
+        return &chrome_global_instant_track_id_;
+      case kIrqCpu:
+      case kSortIrqCpu:
+      case kNapiGroCpu:
+      case kMaxFreqCpu:
+      case kMinFreqCpu:
+      case kFuncgraphCpu:
+      case kMaliIrqCpu:
+      case kPkvmHypervisor:
+        PERFETTO_FATAL("Not unique track");
+    }
+    PERFETTO_FATAL("For gcc");
+  }
+
   using SetArgsCallback = std::function<void(ArgsTracker::BoundInserter&)>;
 
   explicit TrackTracker(TraceProcessorContext*);
+
+  TrackId InternUniqueTrack(TrackType type) {
+    auto* track_id = TryGetUniqueTrack(type);
+    if (track_id->has_value()) {
+      return track_id->value();
+    }
+    tables::TrackTable::Row row;
+    row.name = GetUniqueTrackName(type);
+    row.machine_id = context_->machine_id();
+    *track_id = context_->storage->mutable_track_table()->Insert(row).id;
+
+    if (type == kChromeLegacyGlobalInstant) {
+      context_->args_tracker->AddArgsTo(track_id->value())
+          .AddArg(source_key_, Variadic::String(chrome_source_));
+    }
+
+    return track_id->value();
+  }
+
+  // Interns a global track keyed by CPU + name into the storage.
+  TrackId InternCpuTrack(TrackType type, uint32_t cpu) {
+    StringId name = GetCpuTrackName(type, cpu);
+    auto it = cpu_tracks_.find(std::make_pair(name, cpu));
+    if (it != cpu_tracks_.end()) {
+      return it->second;
+    }
+
+    tables::CpuTrackTable::Row row(name);
+    row.ucpu = context_->cpu_tracker->GetOrCreateCpu(cpu);
+    row.machine_id = context_->machine_id();
+    auto id = context_->storage->mutable_cpu_track_table()->Insert(row).id;
+    cpu_tracks_[std::make_pair(name, cpu)] = id;
+    return id;
+  }
 
   // Interns a thread track into the storage.
   TrackId InternThreadTrack(UniqueTid utid);
@@ -62,9 +200,6 @@ class TrackTracker {
   TrackId InternFuchsiaAsyncTrack(StringId name,
                                   uint32_t upid,
                                   int64_t correlation_id);
-
-  // Interns a global track keyed by CPU + name into the storage.
-  TrackId InternCpuTrack(StringId name, uint32_t cpu);
 
   // Interns a given GPU track into the storage.
   TrackId InternGpuTrack(const tables::GpuTrackTable::Row& row);
@@ -83,16 +218,6 @@ class TrackTracker {
   // Interns a track for legacy Chrome process-scoped instant events into the
   // storage.
   TrackId InternLegacyChromeProcessInstantTrack(UniquePid upid);
-
-  // Lazily creates the track for legacy Chrome global instant events.
-  TrackId GetOrCreateLegacyChromeGlobalInstantTrack();
-
-  // Returns the ID of the implicit trace-global default track for triggers
-  // received by the service.
-  TrackId GetOrCreateTriggerTrack();
-
-  // Returns the ID of the track for Google Interconnect events
-  TrackId GetOrCreateInterconnectTrack();
 
   // Interns a global counter track into the storage.
   TrackId InternGlobalCounterTrack(Group group,

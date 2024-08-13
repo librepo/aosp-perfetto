@@ -1780,7 +1780,8 @@ void FtraceParser::ParseLwisTracingMarkWrite(int64_t timestamp,
 
 void FtraceParser::ParseGoogleIccEvent(int64_t timestamp, ConstBytes blob) {
   protos::pbzero::GoogleIccEventFtraceEvent::Decoder evt(blob.data, blob.size);
-  TrackId track_id = context_->track_tracker->GetOrCreateInterconnectTrack();
+  TrackId track_id =
+      context_->track_tracker->InternUniqueTrack(TrackTracker::kInterconnect);
   StringId slice_name_id =
       context_->storage->InternString(base::StringView(evt.event()));
   context_->slice_tracker->Scoped(timestamp, track_id, google_icc_event_id_,
@@ -1789,7 +1790,8 @@ void FtraceParser::ParseGoogleIccEvent(int64_t timestamp, ConstBytes blob) {
 
 void FtraceParser::ParseGoogleIrmEvent(int64_t timestamp, ConstBytes blob) {
   protos::pbzero::GoogleIrmEventFtraceEvent::Decoder evt(blob.data, blob.size);
-  TrackId track_id = context_->track_tracker->GetOrCreateInterconnectTrack();
+  TrackId track_id =
+      context_->track_tracker->InternUniqueTrack(TrackTracker::kInterconnect);
   StringId slice_name_id =
       context_->storage->InternString(base::StringView(evt.event()));
   context_->slice_tracker->Scoped(timestamp, track_id, google_irm_event_id_,
@@ -1895,9 +1897,7 @@ void FtraceParser::ParseBclIrq(int64_t ts, protozero::ConstBytes data) {
   // id
   TrackId track = context_->track_tracker->InternGlobalCounterTrack(
       TrackTracker::Group::kBatteryMitigation, bcl_irq_id_);
-  context_->event_tracker->PushCounter(ts,
-                                       throttle ? bcl.id() : -1,
-                                       track);
+  context_->event_tracker->PushCounter(ts, throttle ? bcl.id() : -1, track);
   // throttle
   track = context_->track_tracker->InternGlobalCounterTrack(
       TrackTracker::Group::kBatteryMitigation, bcl_irq_throttle_);
@@ -1905,32 +1905,27 @@ void FtraceParser::ParseBclIrq(int64_t ts, protozero::ConstBytes data) {
   // cpu0_limit
   track = context_->track_tracker->InternGlobalCounterTrack(
       TrackTracker::Group::kBatteryMitigation, bcl_irq_cpu0_);
-  context_->event_tracker->PushCounter(ts,
-                                       throttle ? bcl.cpu0_limit() : 0,
+  context_->event_tracker->PushCounter(ts, throttle ? bcl.cpu0_limit() : 0,
                                        track);
   // cpu1_limit
   track = context_->track_tracker->InternGlobalCounterTrack(
       TrackTracker::Group::kBatteryMitigation, bcl_irq_cpu1_);
-  context_->event_tracker->PushCounter(ts,
-                                       throttle ? bcl.cpu1_limit() : 0,
+  context_->event_tracker->PushCounter(ts, throttle ? bcl.cpu1_limit() : 0,
                                        track);
   // cpu2_limit
   track = context_->track_tracker->InternGlobalCounterTrack(
       TrackTracker::Group::kBatteryMitigation, bcl_irq_cpu2_);
-  context_->event_tracker->PushCounter(ts,
-                                       throttle ? bcl.cpu2_limit() : 0,
+  context_->event_tracker->PushCounter(ts, throttle ? bcl.cpu2_limit() : 0,
                                        track);
   // tpu_limit
   track = context_->track_tracker->InternGlobalCounterTrack(
       TrackTracker::Group::kBatteryMitigation, bcl_irq_tpu_);
-  context_->event_tracker->PushCounter(ts,
-                                       throttle ? bcl.tpu_limit(): 0,
+  context_->event_tracker->PushCounter(ts, throttle ? bcl.tpu_limit() : 0,
                                        track);
   // gpu_limit
   track = context_->track_tracker->InternGlobalCounterTrack(
       TrackTracker::Group::kBatteryMitigation, bcl_irq_gpu_);
-  context_->event_tracker->PushCounter(ts,
-                                       throttle ? bcl.gpu_limit() : 0,
+  context_->event_tracker->PushCounter(ts, throttle ? bcl.gpu_limit() : 0,
                                        track);
   // voltage
   track = context_->track_tracker->InternGlobalCounterTrack(
@@ -2490,16 +2485,14 @@ void FtraceParser::ParseIrqHandlerEntry(uint32_t cpu,
                                         int64_t timestamp,
                                         protozero::ConstBytes blob) {
   protos::pbzero::IrqHandlerEntryFtraceEvent::Decoder evt(blob.data, blob.size);
-  base::StackString<255> track_name("Irq Cpu %d", cpu);
-  StringId track_name_id =
-      context_->storage->InternString(track_name.string_view());
 
   base::StringView irq_name = evt.name();
   base::StackString<255> slice_name("IRQ (%.*s)", int(irq_name.size()),
                                     irq_name.data());
   StringId slice_name_id =
       context_->storage->InternString(slice_name.string_view());
-  TrackId track = context_->track_tracker->InternCpuTrack(track_name_id, cpu);
+  TrackId track =
+      context_->track_tracker->InternCpuTrack(TrackTracker::kIrqCpu, cpu);
   context_->slice_tracker->Begin(timestamp, track, irq_id_, slice_name_id);
 }
 
@@ -2507,10 +2500,8 @@ void FtraceParser::ParseIrqHandlerExit(uint32_t cpu,
                                        int64_t timestamp,
                                        protozero::ConstBytes blob) {
   protos::pbzero::IrqHandlerExitFtraceEvent::Decoder evt(blob.data, blob.size);
-  base::StackString<255> track_name("Irq Cpu %d", cpu);
-  StringId track_name_id =
-      context_->storage->InternString(track_name.string_view());
-  TrackId track = context_->track_tracker->InternCpuTrack(track_name_id, cpu);
+  TrackId track =
+      context_->track_tracker->InternCpuTrack(TrackTracker::kIrqCpu, cpu);
 
   base::StackString<255> status("%s", evt.ret() == 1 ? "handled" : "unhandled");
   StringId status_id = context_->storage->InternString(status.string_view());
@@ -2525,9 +2516,6 @@ void FtraceParser::ParseSoftIrqEntry(uint32_t cpu,
                                      int64_t timestamp,
                                      protozero::ConstBytes blob) {
   protos::pbzero::SoftirqEntryFtraceEvent::Decoder evt(blob.data, blob.size);
-  base::StackString<255> track_name("SoftIrq Cpu %d", cpu);
-  StringId track_name_id =
-      context_->storage->InternString(track_name.string_view());
   auto num_actions = sizeof(kActionNames) / sizeof(*kActionNames);
   if (evt.vec() >= num_actions) {
     PERFETTO_DFATAL("No action name at index %d for softirq event.", evt.vec());
@@ -2535,7 +2523,8 @@ void FtraceParser::ParseSoftIrqEntry(uint32_t cpu,
   }
   base::StringView slice_name = kActionNames[evt.vec()];
   StringId slice_name_id = context_->storage->InternString(slice_name);
-  TrackId track = context_->track_tracker->InternCpuTrack(track_name_id, cpu);
+  TrackId track =
+      context_->track_tracker->InternCpuTrack(TrackTracker::kSortIrqCpu, cpu);
   context_->slice_tracker->Begin(timestamp, track, irq_id_, slice_name_id);
 }
 
@@ -2543,10 +2532,8 @@ void FtraceParser::ParseSoftIrqExit(uint32_t cpu,
                                     int64_t timestamp,
                                     protozero::ConstBytes blob) {
   protos::pbzero::SoftirqExitFtraceEvent::Decoder evt(blob.data, blob.size);
-  base::StackString<255> track_name("SoftIrq Cpu %d", cpu);
-  StringId track_name_id =
-      context_->storage->InternString(track_name.string_view());
-  TrackId track = context_->track_tracker->InternCpuTrack(track_name_id, cpu);
+  TrackId track =
+      context_->track_tracker->InternCpuTrack(TrackTracker::kSortIrqCpu, cpu);
   auto vec = evt.vec();
   auto args_inserter = [this, vec](ArgsTracker::BoundInserter* inserter) {
     inserter->AddArg(vec_arg_id_, Variadic::Integer(vec));
@@ -2803,12 +2790,10 @@ void FtraceParser::ParseNapiGroReceiveEntry(uint32_t cpu,
                                             protozero::ConstBytes blob) {
   protos::pbzero::NapiGroReceiveEntryFtraceEvent::Decoder evt(blob.data,
                                                               blob.size);
-  base::StackString<255> track_name("Napi Gro Cpu %d", cpu);
-  StringId track_name_id =
-      context_->storage->InternString(track_name.string_view());
   base::StringView net_device = evt.name();
   StringId slice_name_id = context_->storage->InternString(net_device);
-  TrackId track = context_->track_tracker->InternCpuTrack(track_name_id, cpu);
+  TrackId track =
+      context_->track_tracker->InternCpuTrack(TrackTracker::kNapiGroCpu, cpu);
   auto len = evt.len();
   auto args_inserter = [this, len](ArgsTracker::BoundInserter* inserter) {
     inserter->AddArg(len_arg_id_, Variadic::Integer(len));
@@ -2822,10 +2807,8 @@ void FtraceParser::ParseNapiGroReceiveExit(uint32_t cpu,
                                            protozero::ConstBytes blob) {
   protos::pbzero::NapiGroReceiveExitFtraceEvent::Decoder evt(blob.data,
                                                              blob.size);
-  base::StackString<255> track_name("Napi Gro Cpu %d", cpu);
-  StringId track_name_id =
-      context_->storage->InternString(track_name.string_view());
-  TrackId track = context_->track_tracker->InternCpuTrack(track_name_id, cpu);
+  TrackId track =
+      context_->track_tracker->InternCpuTrack(TrackTracker::kNapiGroCpu, cpu);
   auto ret = evt.ret();
   auto args_inserter = [this, ret](ArgsTracker::BoundInserter* inserter) {
     inserter->AddArg(ret_arg_id_, Variadic::Integer(ret));
@@ -2838,21 +2821,19 @@ void FtraceParser::ParseCpuFrequencyLimits(int64_t timestamp,
                                            protozero::ConstBytes blob) {
   protos::pbzero::CpuFrequencyLimitsFtraceEvent::Decoder evt(blob.data,
                                                              blob.size);
-  base::StackString<255> max_counter_name("Cpu %" PRIu32 " Max Freq Limit",
-                                          evt.cpu_id());
-  base::StackString<255> min_counter_name("Cpu %" PRIu32 " Min Freq Limit",
-                                          evt.cpu_id());
   // Push max freq to global counter.
-  StringId max_name = context_->storage->InternString(max_counter_name.c_str());
-  TrackId max_track =
-      context_->track_tracker->InternCpuCounterTrack(max_name, evt.cpu_id());
+  TrackId max_track = context_->track_tracker->InternCpuCounterTrack(
+      context_->track_tracker->GetCpuTrackName(TrackTracker::kMaxFreqCpu,
+                                               evt.cpu_id()),
+      evt.cpu_id());
   context_->event_tracker->PushCounter(
       timestamp, static_cast<double>(evt.max_freq()), max_track);
 
   // Push min freq to global counter.
-  StringId min_name = context_->storage->InternString(min_counter_name.c_str());
-  TrackId min_track =
-      context_->track_tracker->InternCpuCounterTrack(min_name, evt.cpu_id());
+  TrackId min_track = context_->track_tracker->InternCpuCounterTrack(
+      context_->track_tracker->GetCpuTrackName(TrackTracker::kMinFreqCpu,
+                                               evt.cpu_id()),
+      evt.cpu_id());
   context_->event_tracker->PushCounter(
       timestamp, static_cast<double>(evt.min_freq()), min_track);
 }
@@ -3443,10 +3424,8 @@ void FtraceParser::ParseFuncgraphEntry(
     // Therefore we cannot use a thread-scoped track because many instances
     // of swapper might be running concurrently. Fall back onto global tracks
     // (one per cpu).
-    base::StackString<255> track_name("swapper%" PRIu32 "-funcgraph", cpu);
-    StringId track_name_id =
-        context_->storage->InternString(track_name.string_view());
-    track = context_->track_tracker->InternCpuTrack(track_name_id, cpu);
+    track = context_->track_tracker->InternCpuTrack(TrackTracker::kFuncgraphCpu,
+                                                    cpu);
   }
 
   context_->slice_tracker->Begin(timestamp, track, kNullStringId, name_id);
@@ -3468,10 +3447,8 @@ void FtraceParser::ParseFuncgraphExit(
     track = context_->track_tracker->InternThreadTrack(utid);
   } else {
     // special case: see |ParseFuncgraphEntry|
-    base::StackString<255> track_name("swapper%" PRIu32 "-funcgraph", cpu);
-    StringId track_name_id =
-        context_->storage->InternString(track_name.string_view());
-    track = context_->track_tracker->InternCpuTrack(track_name_id, cpu);
+    track = context_->track_tracker->InternCpuTrack(TrackTracker::kFuncgraphCpu,
+                                                    cpu);
   }
 
   context_->slice_tracker->End(timestamp, track, kNullStringId, name_id);
