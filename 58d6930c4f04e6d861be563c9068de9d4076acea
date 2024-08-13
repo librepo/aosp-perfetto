@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a9a2414_10493454",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-13T14:21:05Z",
+      "side": 1,
+      "message": "Just a small note - you don\u0027t have to do this breakdown for internal tables. It\u0027s nice to have but very much not enforced.",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 18
+      },
+      "revId": "58d6930c4f04e6d861be563c9068de9d4076acea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e71be9_b3e44db6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-13T14:21:05Z",
+      "side": 1,
+      "message": "Please modify the `android_frame_stats` table to contain those columns in possible. There is no reason for this table to be separate.",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 47
+      },
+      "revId": "58d6930c4f04e6d861be563c9068de9d4076acea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
