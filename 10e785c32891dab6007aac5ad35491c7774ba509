@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8521b066_c2947fba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-08-13T16:04:03Z",
+      "side": 1,
+      "message": "Thanks for this!\n\nIt is really unfortunate that we have to resort to custom per-driver code, but I suppose there isn\u0027t a better interface, right?",
+      "revId": "10e785c32891dab6007aac5ad35491c7774ba509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cc26243_77292e05",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-08-13T16:04:03Z",
+      "side": 1,
+      "message": "This relies on debugfs being accessible, which will not be the case in android anymore (https://source.android.com/docs/core/architecture/kernel/using-debugfs-12)\n\nCan we instead use something like `/sys/class/drm/card0/gt_cur_freq_mhz`, which is also easier to read? (https://cs.android.com/android/kernel/superproject/+/common-android-mainline:common/drivers/gpu/drm/i915/gt/intel_gt_sysfs_pm.c;l\u003d377;drc\u003d68b89e23c2282877b0d411e07a3ef90490d6fe30)\n\nIt should contain the same info",
+      "range": {
+        "startLine": 386,
+        "startChar": 24,
+        "endLine": 386,
+        "endChar": 41
+      },
+      "revId": "10e785c32891dab6007aac5ad35491c7774ba509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b08a88f1_577bee3a",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-08-13T16:04:03Z",
+      "side": 1,
+      "message": "Same, instead of reading a file from debugfs, can we read something from sysfs?\n\nIIUC [this](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:common/drivers/gpu/drm/amd/pm/amdgpu_pm.c;l\u003d4482;drc\u003db84bc948528e6474ba48596144e9c17466a98448) is where the text that this code is reading is generated, there should be something else that exposes it to sysfs (maybe [this](https://cs.android.com/android/kernel/superproject/+/common-android-mainline:common/drivers/gpu/drm/amd/pm/amdgpu_pm.c;l\u003d3242;drc\u003db84bc948528e6474ba48596144e9c17466a98448), I\u0027m not sure).",
+      "revId": "10e785c32891dab6007aac5ad35491c7774ba509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "622b673b_842990e4",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-08-13T16:04:03Z",
+      "side": 1,
+      "message": "Is this for all qualcomm GPUs or for a specific SoC? If it\u0027s for a specific SoC, can you please add a comment? Thanks!",
+      "revId": "10e785c32891dab6007aac5ad35491c7774ba509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
