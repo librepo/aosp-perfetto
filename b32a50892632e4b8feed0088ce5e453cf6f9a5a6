@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c80a61_ee220b03",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-13T14:29:01Z",
+      "side": 1,
+      "message": "It\u0027s worth mentioning how is it decided if a frame is in this table. And if the frame is not here, does it mean it was not a jank frame?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 48
+      },
+      "revId": "b32a50892632e4b8feed0088ce5e453cf6f9a5a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b8f187a_0b9941e7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-13T14:29:01Z",
+      "side": 1,
+      "message": "What process? The one responsible for rendering or the app process?",
+      "range": {
+        "startLine": 67,
+        "startChar": 17,
+        "endLine": 67,
+        "endChar": 25
+      },
+      "revId": "b32a50892632e4b8feed0088ce5e453cf6f9a5a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b1e3f95_25040c46",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-13T14:29:01Z",
+      "side": 1,
+      "message": "This should be an implementation detail. At this aggregation level this is a `ts` of the frame. All of those can be mentioned, but as a second sentence. \"Start of the frame. Timestamp for the ActualTimeline slice\". Mentioning jank frame is no needed here and anywhere else, we are already in the context of jank frames.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 62
+      },
+      "revId": "b32a50892632e4b8feed0088ce5e453cf6f9a5a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28373089_7869fe98",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-13T14:29:01Z",
+      "side": 1,
+      "message": "The math should not be mentioned here, only the meaning behind the math. What is the meaning behind this metric? Here and below.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 89
+      },
+      "revId": "b32a50892632e4b8feed0088ce5e453cf6f9a5a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9808f98_7e043ff8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-13T14:29:01Z",
+      "side": 1,
+      "message": "This join is very messy. Please just join `actual_frame_timeline_slice` and then do `act.{col}`. This has the same exact performance if you are doing this for performance reasons.",
+      "range": {
+        "startLine": 109,
+        "startChar": 5,
+        "endLine": 109,
+        "endChar": 79
+      },
+      "revId": "b32a50892632e4b8feed0088ce5e453cf6f9a5a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6bf665c_e1ddba89",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/jank_breakdown.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-13T14:29:01Z",
+      "side": 1,
+      "message": "Distinct is not needed `upid` is unique in process table. Just do `JOIN process p USING upid`",
+      "range": {
+        "startLine": 110,
+        "startChar": 5,
+        "endLine": 110,
+        "endChar": 62
+      },
+      "revId": "b32a50892632e4b8feed0088ce5e453cf6f9a5a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
