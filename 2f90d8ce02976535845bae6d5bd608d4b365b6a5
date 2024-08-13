@@ -107,6 +107,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b832ac7_75d262b2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-13T14:15:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "055bc4dd_6aa1cd06",
+      "range": {
+        "startLine": 207,
+        "startChar": 22,
+        "endLine": 207,
+        "endChar": 55
+      },
+      "revId": "2f90d8ce02976535845bae6d5bd608d4b365b6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02f343e4_d67a9875",
@@ -120,6 +144,30 @@
       "writtenOn": "2024-08-12T12:36:11Z",
       "side": 1,
       "message": "I don\u0027t understand the point of doing a join here, when you can do it as one of the joins later.",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 2
+      },
+      "revId": "2f90d8ce02976535845bae6d5bd608d4b365b6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aaf5241_668ba826",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-13T14:15:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02f343e4_d67a9875",
       "range": {
         "startLine": 258,
         "startChar": 0,
@@ -167,6 +215,30 @@
       "side": 1,
       "message": "What I want, in the part, is the `jank_type`.\nThe table android_frames mainly collects the info from slices associated with a frame.  \nAnd android_frames doesn\u0027t include the `jank_type` info.\nI\u0027m not sure if I should modify the android_frames query to get `jank_type`.",
       "parentUuid": "c0e6d1d7_505ac3db",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 1
+      },
+      "revId": "2f90d8ce02976535845bae6d5bd608d4b365b6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ad2e38f_06eb1aba",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-13T14:15:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96680cfe_e341f8ba",
       "range": {
         "startLine": 266,
         "startChar": 0,
@@ -280,6 +352,30 @@
       "side": 1,
       "message": "I ran this single SQL query manually and got the execution time 38ms.  \nDo you have any specific tests to do the time measurement to do the comparison?",
       "parentUuid": "35ed33bd_292c7c02",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 37
+      },
+      "revId": "2f90d8ce02976535845bae6d5bd608d4b365b6a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5c8ba13_1dbaf6a5",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-13T14:15:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f438923e_16959938",
       "range": {
         "startLine": 207,
         "startChar": 0,
