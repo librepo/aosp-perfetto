@@ -193,3 +193,79 @@ JOIN android_frames_ui_time USING (frame_id)
 -- `_cpu_time_per_frame_fallback`.
 JOIN _estimated_cpu_time_per_frame USING (frame_id);
 
+
+-- Merge actual_frame_timeline_slice while there are duplicated frames.
+CREATE PERFETTO TABLE _android_merged_actual_timeline(
+  -- Frame Id.
+  frame_id INT,
+  -- Frame count that has the same frame Id.
+  frame_count INT,
+  -- The timestamp of the first actual frame slice.
+  first_act_ts INT,
+  -- The timestamp of the last slice.
+  last_act_end INT,
+  -- The track_id of the first slice.
+  act_track_id INT,
+  -- The last slice id.
+  act_slice_id INT
+) AS
+SELECT
+  cast_int!(name) AS frame_id,
+  COUNT(id) AS frame_count,
+  MIN(ts) AS first_act_ts,
+  MAX(ts+dur) AS last_act_end,
+  MIN(track_id) AS act_track_id,
+  MAX(id) AS act_slice_id
+FROM actual_frame_timeline_slice
+GROUP BY 1;
+
+-- The breakdown of frame drawing time.
+CREATE PERFETTO TABLE _android_frame_breakdown(
+    -- Frame id
+    frame_id INT,
+    -- Total drawing time for a frame.
+    total_time INT,
+    -- The start latency of a frame task being scheduled.
+    app_vsync_delay INT,
+    -- CPU time across UI Thread and RenderThread.
+    cpu_time INT,
+    -- GPU time that blocks UI pipeline.
+    gpu_time INT,
+    -- Overtime is the time a frame takes beyond its deadline.
+    overtime INT,
+    -- The upid of a frame.
+    upid INT,
+    -- Frame count with the same frame_id.
+    frame_count INT,
+    -- The `slide.id` of the actual_frame_timeline.
+    act_slice_id INT,
+    -- The `slide.track_id` of the actual_frame_timeline.
+    act_track_id INT
+) AS
+WITH merge_draws_per_frame AS(
+-- The merge rule is to take first `ts` and last `ts+dur`.
+SELECT
+  frame_id,
+  MIN(ts) AS first_draw_ts,
+  MAX(ts+dur) AS last_draw_end,
+  upid
+FROM android_frames_draw_frame
+JOIN slice USING (id)
+GROUP BY frame_id
+)
+SELECT
+  frame_id,
+  frame_count,
+  app_vsync_delay,
+  last_draw_end - first_act_ts AS cpu_time,
+  last_act_end - last_draw_end AS gpu_time,
+  last_act_end - exp_slice.ts AS total_time,
+  last_act_end - (exp_slice.ts + exp_slice.dur) AS overtime,
+  upid,
+  act_slice_id,
+  act_track_id
+FROM android_app_vsync_delay_per_frame
+JOIN _android_merged_actual_timeline USING (frame_id)
+JOIN merge_draws_per_frame USING (frame_id)
+JOIN _distinct_from_expected_timeline_slice exp USING (frame_id)
+JOIN slice exp_slice ON (exp.id = exp_slice.id);
