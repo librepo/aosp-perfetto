@@ -50,6 +50,30 @@
       ],
       "revId": "258b51ee1970bd7ce6368b6f24360b88b1c53a9d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8df61ac4_56a4d726",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_markers_threads.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-08-13T18:21:06Z",
+      "side": 1,
+      "message": "I tried `time_to_s()`, but unfortunately, it casts my value to INT, so I lose a lot of precision. Going to leave as is for now.",
+      "parentUuid": "0950a1a2_20c3fd91",
+      "range": {
+        "startLine": 39,
+        "startChar": 27,
+        "endLine": 39,
+        "endChar": 37
+      },
+      "revId": "258b51ee1970bd7ce6368b6f24360b88b1c53a9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
