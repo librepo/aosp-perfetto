@@ -93,6 +93,30 @@
       },
       "revId": "58d6930c4f04e6d861be563c9068de9d4076acea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ed7c1f9_f0bab4e4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-13T14:45:22Z",
+      "side": 1,
+      "message": "No. What I want is the duration across `doframe` and `DrawFrame` as the diagram shown.\n\nhttps://screenshot.googleplex.com/5goAvaspoPUT2hv.png\n\nAnother screenshot from real trace.\n\nhttps://g3doc.corp.google.com/experimental/users/jimmyshiu/g3doc/perf_metrics/trace_app_jank_breakdown.png?cl\u003dhead\n\nI have a feeling this might also be what microbenchmark team want.\nBut I\u0027m not sure.",
+      "parentUuid": "af769d3a_20a3adfd",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 47
+      },
+      "revId": "58d6930c4f04e6d861be563c9068de9d4076acea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
