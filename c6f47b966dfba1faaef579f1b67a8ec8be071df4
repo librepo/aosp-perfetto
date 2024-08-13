@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d89971c_fda80cfb",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-13T10:39:30Z",
+      "side": 1,
+      "message": "Please use depot tools. There are multiple issues that should have been automatically found by presubmit.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "c6f47b966dfba1faaef579f1b67a8ec8be071df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67aa4571_f40fc087",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-13T10:39:30Z",
+      "side": 1,
+      "message": "Please take a look at cpu_idle_stats table (https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_stats.sql;l\u003d19?q\u003df:external%2Fperfetto%20f:trace_processor%20idle_stats\u0026sq\u003d) and make sure if this shouldn\u0027t just be the modification of this, or other table from that file. If not, can you please explain why?",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 55
+      },
+      "revId": "c6f47b966dfba1faaef579f1b67a8ec8be071df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6502a4fe_bf0fb823",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-13T10:39:30Z",
+      "side": 1,
+      "message": "\"... spent in this state\"",
+      "range": {
+        "startLine": 26,
+        "startChar": 33,
+        "endLine": 26,
+        "endChar": 52
+      },
+      "revId": "c6f47b966dfba1faaef579f1b67a8ec8be071df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b60e3055_631a17f2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-13T10:39:30Z",
+      "side": 1,
+      "message": "Please use upper case.",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 6
+      },
+      "revId": "c6f47b966dfba1faaef579f1b67a8ec8be071df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afbce0c4_126cf4c8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-13T10:39:30Z",
+      "side": 1,
+      "message": "Please take a look at counter_leading_intervals macro (https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/perfetto_sql/stdlib/counters/intervals.sql;l\u003d43?q\u003df:external%2Fperfetto%20f:trace_processor%20leading_intervals) and make sure this wouldn\u0027t be easier/cleaner/more accurate than operations you are doing here.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "c6f47b966dfba1faaef579f1b67a8ec8be071df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
