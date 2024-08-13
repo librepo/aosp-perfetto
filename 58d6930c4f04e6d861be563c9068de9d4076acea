@@ -69,6 +69,30 @@
       },
       "revId": "58d6930c4f04e6d861be563c9068de9d4076acea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af769d3a_20a3adfd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-13T14:31:19Z",
+      "side": 1,
+      "message": "So what you want is draw time? If yes then this can just be another metric. cpu time and draw time.",
+      "parentUuid": "f1463809_9a76cbbf",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 47
+      },
+      "revId": "58d6930c4f04e6d861be563c9068de9d4076acea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
