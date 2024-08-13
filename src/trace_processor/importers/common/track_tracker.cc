@@ -60,6 +60,41 @@ const char* GetNameForGroup(TrackTracker::Group group) {
   PERFETTO_FATAL("For GCC");
 }
 
+const char* GetCpuTrackName(TrackTracker::CpuTrack type, uint32_t cpu) {
+  base::StringView name;
+  switch (type) {
+    case TrackTracker::kIrqCpu:
+      return base::StackString<255>("Irq Cpu %d", cpu).c_str();
+    case TrackTracker::kSortIrqCpu:
+      return base::StackString<255>("SoftIrq Cpu %d", cpu).c_str();
+    case TrackTracker::kNapiGroCpu:
+      return base::StackString<255>("Napi Gro Cpu %d", cpu).c_str();
+    case TrackTracker::kMaxFreqCpu:
+      return base::StackString<255>("Cpu %d Max Freq Limit", cpu).c_str();
+    case TrackTracker::kMinFreqCpu:
+      return base::StackString<255>("Cpu %d Min Freq Limit", cpu).c_str();
+    case TrackTracker::kFuncgraphCpu:
+      return base::StackString<255>("swapper%d -funcgraph", cpu).c_str();
+    case TrackTracker::kMaliIrqCpu:
+      return base::StackString<255>("Mali Irq Cpu %d", cpu).c_str();
+    case TrackTracker::kPkvmHypervisor:
+      return base::StackString<255>("pkVM Hypervisor CPU %d", cpu).c_str();
+  }
+  PERFETTO_FATAL("For gcc");
+}
+
+const char* GetUniqueTrackName(TrackTracker::UniqueTrack type) {
+  switch (type) {
+    case TrackTracker::kTrigger:
+      return "Trace Triggers";
+    case TrackTracker::kInterconnect:
+      return "Interconnect Events";
+    case TrackTracker::kChromeLegacyGlobalInstant:
+      return "";
+  }
+  PERFETTO_FATAL("For gcc");
+}
+
 }  // namespace
 
 TrackTracker::TrackTracker(TraceProcessorContext* context)
@@ -99,14 +134,8 @@ TrackId TrackTracker::InternProcessTrack(UniquePid upid) {
   return id;
 }
 
-TrackId TrackTracker::InternFuchsiaAsyncTrack(StringId name,
-                                              uint32_t upid,
-                                              int64_t correlation_id) {
-  return InternLegacyChromeAsyncTrack(name, upid, correlation_id, false,
-                                      StringId());
-}
-
-TrackId TrackTracker::InternCpuTrack(StringId name, uint32_t cpu) {
+TrackId TrackTracker::InternCpuTrack(CpuTrack type, uint32_t cpu) {
+  StringId name = context_->storage->InternString(GetCpuTrackName(type, cpu));
   auto it = cpu_tracks_.find(std::make_pair(name, cpu));
   if (it != cpu_tracks_.end()) {
     return it->second;
@@ -117,8 +146,32 @@ TrackId TrackTracker::InternCpuTrack(StringId name, uint32_t cpu) {
   row.machine_id = context_->machine_id();
   auto id = context_->storage->mutable_cpu_track_table()->Insert(row).id;
   cpu_tracks_[std::make_pair(name, cpu)] = id;
-
   return id;
+}
+
+TrackId TrackTracker::InternUniqueTrack(UniqueTrack type) {
+  auto* track_id = TryGetUniqueTrack(type);
+  if (track_id->has_value()) {
+    return track_id->value();
+  }
+  tables::TrackTable::Row row;
+  row.name = context_->storage->InternString(GetUniqueTrackName(type));
+  row.machine_id = context_->machine_id();
+  *track_id = context_->storage->mutable_track_table()->Insert(row).id;
+
+  if (type == kChromeLegacyGlobalInstant) {
+    context_->args_tracker->AddArgsTo(track_id->value())
+        .AddArg(source_key_, Variadic::String(chrome_source_));
+  }
+
+  return track_id->value();
+}
+
+TrackId TrackTracker::InternFuchsiaAsyncTrack(StringId name,
+                                              uint32_t upid,
+                                              int64_t correlation_id) {
+  return InternLegacyChromeAsyncTrack(name, upid, correlation_id, false,
+                                      StringId());
 }
 
 TrackId TrackTracker::InternGpuTrack(const tables::GpuTrackTable::Row& row) {
@@ -238,42 +291,6 @@ TrackId TrackTracker::InternLegacyChromeProcessInstantTrack(UniquePid upid) {
       source_key_, Variadic::String(chrome_source_));
 
   return id;
-}
-
-TrackId TrackTracker::GetOrCreateLegacyChromeGlobalInstantTrack() {
-  if (!chrome_global_instant_track_id_) {
-    tables::TrackTable::Row row;
-    row.machine_id = context_->machine_id();
-    chrome_global_instant_track_id_ =
-        context_->storage->mutable_track_table()->Insert(row).id;
-
-    context_->args_tracker->AddArgsTo(*chrome_global_instant_track_id_)
-        .AddArg(source_key_, Variadic::String(chrome_source_));
-  }
-  return *chrome_global_instant_track_id_;
-}
-
-TrackId TrackTracker::GetOrCreateTriggerTrack() {
-  if (trigger_track_id_) {
-    return *trigger_track_id_;
-  }
-  tables::TrackTable::Row row;
-  row.name = context_->storage->InternString("Trace Triggers");
-  row.machine_id = context_->machine_id();
-  trigger_track_id_ = context_->storage->mutable_track_table()->Insert(row).id;
-  return *trigger_track_id_;
-}
-
-TrackId TrackTracker::GetOrCreateInterconnectTrack() {
-  if (interconnect_events_track_id_) {
-    return *interconnect_events_track_id_;
-  }
-  tables::TrackTable::Row row;
-  row.name = context_->storage->InternString("Interconnect Events");
-  row.machine_id = context_->machine_id();
-  interconnect_events_track_id_ =
-      context_->storage->mutable_track_table()->Insert(row).id;
-  return *interconnect_events_track_id_;
 }
 
 TrackId TrackTracker::InternGlobalCounterTrack(TrackTracker::Group group,
