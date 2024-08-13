@@ -45,6 +45,30 @@
       },
       "revId": "58d6930c4f04e6d861be563c9068de9d4076acea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1463809_9a76cbbf",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-13T14:26:34Z",
+      "side": 1,
+      "message": "The cpu_time defined in `android_cpu_time_per_frame` is very different from what I want.\n\nI made a description in https://screenshot.googleplex.com/A3jHza3GTbXmCYg",
+      "parentUuid": "61e71be9_b3e44db6",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 47
+      },
+      "revId": "58d6930c4f04e6d861be563c9068de9d4076acea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
