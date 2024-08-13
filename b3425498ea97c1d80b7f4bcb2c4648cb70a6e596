@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f4659e0_4e51ca52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-13T10:40:46Z",
+      "side": 1,
+      "message": "LGTM, but I would like to also get +2 from Chris",
+      "revId": "b3425498ea97c1d80b7f4bcb2c4648cb70a6e596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
