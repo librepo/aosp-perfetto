@@ -117,6 +117,30 @@
       },
       "revId": "58d6930c4f04e6d861be563c9068de9d4076acea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58af5321_5588a7a3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1010334
+      },
+      "writtenOn": "2024-08-13T18:30:47Z",
+      "side": 1,
+      "message": "Yes, DrawFrame.endTs-doFrame.ts is what we want. Consider naming like \"frame duration cpu\", we call it `frameDurationCpuNs` in macrobenchmark:\n\nhttps://developer.android.com/reference/kotlin/androidx/benchmark/macro/FrameTimingMetric\n\nas well as in the JankStats library:\n\nhttps://developer.android.com/reference/androidx/metrics/performance/FrameDataApi24#getFrameDurationCpuNanos()\n\n\nYou can also check the FrameTimingMetric and https://developer.android.com/reference/androidx/metrics/performance/FrameDataApi31#inherited-methods for other frame naming terms we use (note that you\u0027ll need to expand inherited methods on the latter to see all of them)",
+      "parentUuid": "5ed7c1f9_f0bab4e4",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 47
+      },
+      "revId": "58d6930c4f04e6d861be563c9068de9d4076acea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
