@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0950a1a2_20c3fd91",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_markers_threads.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-13T10:32:25Z",
+      "side": 1,
+      "message": "Please use time_to_s from time.conversion.",
+      "range": {
+        "startLine": 39,
+        "startChar": 27,
+        "endLine": 39,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ba3d64a6_ab591bd0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/wattson_markers_threads.sql",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "INCLUDE PERFETTO MODULE time.conversion;\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/wattson_markers_threads.sql",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "  SUM(estimate_mw * dur) / time_to_s(SUM(dur)) as estimate_mws,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "258b51ee1970bd7ce6368b6f24360b88b1c53a9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
