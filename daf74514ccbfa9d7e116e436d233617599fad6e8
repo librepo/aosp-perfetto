@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d733dfa_7437a159",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-14T14:08:09Z",
+      "side": 1,
+      "message": "Right but the mistake we\u0027ve made in the past is not having this flexibility. I want to avoid that again.",
+      "parentUuid": "f6e9fb3a_68728ece",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 0
+      },
+      "revId": "daf74514ccbfa9d7e116e436d233617599fad6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09052d80_18774caf",
         "filename": "src/trace_processor/importers/common/track_tracker.h",
         "patchSetId": 5
@@ -158,6 +182,30 @@
       "side": 1,
       "message": "I like exposing it, although maybe in a nicer form? This increases the flexibility of adding tracks. The alternative to it is to create a lot of \"InternX\" functions.",
       "parentUuid": "09052d80_18774caf",
+      "range": {
+        "startLine": 162,
+        "startChar": 73,
+        "endLine": 169,
+        "endChar": 0
+      },
+      "revId": "daf74514ccbfa9d7e116e436d233617599fad6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f72d19d1_24425b25",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-14T14:08:09Z",
+      "side": 1,
+      "message": "Right but it also makes refactoring in the future harder.",
+      "parentUuid": "80af10b8_1001d2cf",
       "range": {
         "startLine": 162,
         "startChar": 73,
