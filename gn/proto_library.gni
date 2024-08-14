@@ -181,11 +181,7 @@ template("ipc_library") {
       # the client-side code in the generated .ipc.cc effectively depends on the
       # client-side IPC library. Perhaps we just should do this unconditionally
       # on all platforms?
-      if (perfetto_component_type == "static_library") {
-        deps += [ "$perfetto_root_path/src/ipc:perfetto_ipc" ]
-      } else {
-        deps += [ "$perfetto_root_path/src/ipc:client" ]
-      }
+      deps += [ "$perfetto_root_path/src/ipc:client" ]
     }
 
     if (defined(invoker.deps)) {
