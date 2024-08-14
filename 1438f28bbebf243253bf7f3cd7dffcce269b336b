@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a004659e_5ab0d765",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-14T11:17:11Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "1438f28bbebf243253bf7f3cd7dffcce269b336b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "209ebf5c_cc8176b0",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-14T11:17:11Z",
+      "side": 1,
+      "message": "Miniscule nit + outside the scope of this CL: I probably wouldn\u0027t bother with these types in the docs, just seems like arbitrary redundancy to me.",
+      "range": {
+        "startLine": 25,
+        "startChar": 10,
+        "endLine": 25,
+        "endChar": 29
+      },
+      "revId": "1438f28bbebf243253bf7f3cd7dffcce269b336b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
