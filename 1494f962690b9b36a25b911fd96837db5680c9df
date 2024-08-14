@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb8c419c_f521768b",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-14T10:58:51Z",
+      "side": 1,
+      "message": "enum class",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cf9d7540_02e98fc2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "  enum class UniqueTrack { kTrigger, kInterconnect, kChromeLegacyGlobalInstant };\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "  enum class CpuTrack {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1494f962690b9b36a25b911fd96837db5680c9df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cf31322_5d333b40",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-14T10:58:51Z",
+      "side": 1,
+      "message": "UniqueTrackType",
+      "range": {
+        "startLine": 57,
+        "startChar": 7,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1c505e31_66c4a894",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "  enum UniqueTrackType { kTrigger, kInterconnect, kChromeLegacyGlobalInstant };\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "  TrackId InternUniqueTrack(UniqueTrackType);\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 217,
+                "startChar": 0,
+                "endLine": 218,
+                "endChar": 0
+              },
+              "replacement": "  std::optional\u003cTrackId\u003e* TryGetUniqueTrack(UniqueTrackType type) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1494f962690b9b36a25b911fd96837db5680c9df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "944e86a2_796ade3c",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-14T10:58:51Z",
+      "side": 1,
+      "message": "CpuTrackType",
+      "range": {
+        "startLine": 60,
+        "startChar": 7,
+        "endLine": 60,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c2c4897b_d096979d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "  enum CpuTrackType {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "  TrackId InternCpuTrack(CpuTrackType, uint32_t cpu);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1494f962690b9b36a25b911fd96837db5680c9df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a295d81_a27f862c",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-14T10:58:51Z",
+      "side": 1,
+      "message": "enum class",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4df41bf4_dff8bc10",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "  enum class CpuTrack {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1494f962690b9b36a25b911fd96837db5680c9df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
