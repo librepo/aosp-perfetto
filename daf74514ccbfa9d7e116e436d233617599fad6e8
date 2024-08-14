@@ -61,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6e9fb3a_68728ece",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-14T14:06:49Z",
+      "side": 1,
+      "message": "I would like to go there when we have to go there. I\u0027d like to not expect too much from the callers of those functions if I don\u0027t have to.",
+      "parentUuid": "5495cd69_a063b1fe",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 0
+      },
+      "revId": "daf74514ccbfa9d7e116e436d233617599fad6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09052d80_18774caf",
         "filename": "src/trace_processor/importers/common/track_tracker.h",
         "patchSetId": 5
@@ -116,6 +140,30 @@
           ]
         }
       ],
+      "revId": "daf74514ccbfa9d7e116e436d233617599fad6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80af10b8_1001d2cf",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-14T14:06:49Z",
+      "side": 1,
+      "message": "I like exposing it, although maybe in a nicer form? This increases the flexibility of adding tracks. The alternative to it is to create a lot of \"InternX\" functions.",
+      "parentUuid": "09052d80_18774caf",
+      "range": {
+        "startLine": 162,
+        "startChar": 73,
+        "endLine": 169,
+        "endChar": 0
+      },
       "revId": "daf74514ccbfa9d7e116e436d233617599fad6e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
