@@ -22,6 +22,30 @@
       },
       "revId": "0a57a62bc2244cc2b8a5e159f4e599e4cdf742d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "addb8fc6_0de9cbfb",
+        "filename": "src/trace_processor/storage/trace_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-14T10:59:25Z",
+      "side": 1,
+      "message": "Let\u0027s wait to do this until after the dataframe changes.",
+      "parentUuid": "cad0c301_343dd9ce",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 46
+      },
+      "revId": "0a57a62bc2244cc2b8a5e159f4e599e4cdf742d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
