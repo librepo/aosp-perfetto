@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d478a3e8_417f6455",
+        "filename": "ui/src/frontend/process_details_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-14T15:25:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7342e192_998bfcc8",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 67
+      },
+      "revId": "07d11f0c9ab1ce0d3c42fe5bb4d7d07cbbde4064",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12b60c47_a033db05",
@@ -55,6 +79,30 @@
       "writtenOn": "2024-08-14T08:03:59Z",
       "side": 1,
       "message": "Please avoid using `BottomTab` for new code. Implement `Tab` instead",
+      "range": {
+        "startLine": 35,
+        "startChar": 39,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "07d11f0c9ab1ce0d3c42fe5bb4d7d07cbbde4064",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54fa3baf_ec490fc9",
+        "filename": "ui/src/frontend/process_details_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-14T15:25:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12b60c47_a033db05",
       "range": {
         "startLine": 35,
         "startChar": 39,
@@ -88,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf1ec140_606385aa",
+        "filename": "ui/src/frontend/thread_details_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-14T15:25:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c98dda1b_e2455cb3",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 65
+      },
+      "revId": "07d11f0c9ab1ce0d3c42fe5bb4d7d07cbbde4064",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d1b7595_3cacebd0",
@@ -101,6 +173,30 @@
       "writtenOn": "2024-08-14T08:03:59Z",
       "side": 1,
       "message": "Please avoid using `BottomTab` in new code, implement `Tab` instead.",
+      "range": {
+        "startLine": 35,
+        "startChar": 38,
+        "endLine": 35,
+        "endChar": 47
+      },
+      "revId": "07d11f0c9ab1ce0d3c42fe5bb4d7d07cbbde4064",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a90a2890_75ade0c9",
+        "filename": "ui/src/frontend/thread_details_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-14T15:25:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d1b7595_3cacebd0",
       "range": {
         "startLine": 35,
         "startChar": 38,
