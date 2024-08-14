@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1526eab1_73f23ee3",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-14T17:55:43Z",
+      "side": 1,
+      "message": "Why is this hashing not done by the caller?",
+      "range": {
+        "startLine": 156,
+        "startChar": 48,
+        "endLine": 156,
+        "endChar": 72
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "959b7671_a6a36b04",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "  TrackId InternCpuIdleStateTrack(uint32_t cpu, StringId state);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a23a8d3ac886e000cb30a55f65dac248b66da74c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
