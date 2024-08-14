@@ -141,6 +141,30 @@
       },
       "revId": "58d6930c4f04e6d861be563c9068de9d4076acea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a8c5b99_1e84b166",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-14T01:29:19Z",
+      "side": 1,
+      "message": "Sounds great. Looks like we should correct the cpu_time `android_frame_stats` table.",
+      "parentUuid": "58af5321_5588a7a3",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 47
+      },
+      "revId": "58d6930c4f04e6d861be563c9068de9d4076acea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
