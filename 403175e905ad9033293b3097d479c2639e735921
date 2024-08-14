@@ -16,6 +16,24 @@
       "message": "Thanks!\n\nShould we also change [this](https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/protos/perfetto/trace/android/pixel_modem_events.proto;l\u003d29;drc\u003d1071596d251d18dd4e3f3578073362244dc83f70) to signed int64 then? (A separate CL is fine)",
       "revId": "403175e905ad9033293b3097d479c2639e735921",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7031db4_3246ff6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2024-08-14T12:07:45Z",
+      "side": 1,
+      "message": "Isn\u0027t it awkward to change types in the deployed trace proto?\n\nDefinitely I\u0027ll have a look at why this is getting added to the trace though.",
+      "parentUuid": "ddc7a353_9651de47",
+      "revId": "403175e905ad9033293b3097d479c2639e735921",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
