@@ -3,6 +3,67 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7bf6a32a_08575e07",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-14T10:16:05Z",
+      "side": 1,
+      "message": "Having separate tables here feels total overkill.",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "136d062c_0bd699fb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "FROM (\n    SELECT\n        cast_int!(name) AS frame_id,\n        *\n    FROM actual_frame_timeline_slice\n)\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": "FROM (\n    SELECT\n        cast_int!(name) AS frame_id,\n        *\n    FROM expected_frame_timeline_slice\n)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4198aec12a352881b8be27898d863b2436898c77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2bb704e_5030e30e",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
         "patchSetId": 3
