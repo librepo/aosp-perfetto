@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6550e335_31ca5764",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-14T10:29:50Z",
+      "side": 1,
+      "message": "I think that when test data is out of sync no other errors are caught. Can you I\u0027m sure there is something wrong, as there are obvious things that should have been caught.",
+      "parentUuid": "e7657908_54c550c0",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "c6f47b966dfba1faaef579f1b67a8ec8be071df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67aa4571_f40fc087",
         "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
         "patchSetId": 1
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Hi, as I understand ftrace events are emitted instantaneously/when changes occur, whereas the SysStatsDatasource cpuidle is sampled regularly every cpuidle_period_ms milliseconds.\n\nFtrace-based idle_stat calculation is: \n- For each CPU, measure the duration of time it reports the same state\n- For each CPU, sum the durations spent in each state\nThen for each CPU, calculate the overall percentage (over the entire trace) spent in each state.\n\nWith the SysStatsDatasource, we first collect the total time spent in each state.\n- Given the raw data, first calculate the incremental difference (delta) for each CPU in each state. i.e. the increased value between two timestamps.\n- At each timestamp, sum the amount of time spent by all CPUS in a certain state. \nThen for each state, calculate the percentage of time spent in the state between two timestamps. The advantage of this method is that you can see the changes in percentage spent in each state over time.",
       "parentUuid": "67aa4571_f40fc087",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 55
+      },
+      "revId": "c6f47b966dfba1faaef579f1b67a8ec8be071df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc55623e_4423d0fc",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-14T10:29:50Z",
+      "side": 1,
+      "message": "Ack, thanks for the explanation! I\u0027m trying to clean up the tracks now so I hope it would be cleaner (for me :)) in the future that we are talking about different tracks here.",
+      "parentUuid": "13d7e1fc_4e715b60",
       "range": {
         "startLine": 21,
         "startChar": 22,
