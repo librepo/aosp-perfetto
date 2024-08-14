@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7657908_54c550c0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-14T05:11:54Z",
+      "side": 1,
+      "message": "I have run `git cl presubmit`, aside from test data out of sync there are no errors?",
+      "parentUuid": "9d89971c_fda80cfb",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "c6f47b966dfba1faaef579f1b67a8ec8be071df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67aa4571_f40fc087",
         "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-13T10:39:30Z",
       "side": 1,
       "message": "Please take a look at cpu_idle_stats table (https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_stats.sql;l\u003d19?q\u003df:external%2Fperfetto%20f:trace_processor%20idle_stats\u0026sq\u003d) and make sure if this shouldn\u0027t just be the modification of this, or other table from that file. If not, can you please explain why?",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 55
+      },
+      "revId": "c6f47b966dfba1faaef579f1b67a8ec8be071df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13d7e1fc_4e715b60",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-14T05:11:54Z",
+      "side": 1,
+      "message": "Hi, as I understand ftrace events are emitted instantaneously/when changes occur, whereas the SysStatsDatasource cpuidle is sampled regularly every cpuidle_period_ms milliseconds.\n\nFtrace-based idle_stat calculation is: \n- For each CPU, measure the duration of time it reports the same state\n- For each CPU, sum the durations spent in each state\nThen for each CPU, calculate the overall percentage (over the entire trace) spent in each state.\n\nWith the SysStatsDatasource, we first collect the total time spent in each state.\n- Given the raw data, first calculate the incremental difference (delta) for each CPU in each state. i.e. the increased value between two timestamps.\n- At each timestamp, sum the amount of time spent by all CPUS in a certain state. \nThen for each state, calculate the percentage of time spent in the state between two timestamps. The advantage of this method is that you can see the changes in percentage spent in each state over time.",
+      "parentUuid": "67aa4571_f40fc087",
       "range": {
         "startLine": 21,
         "startChar": 22,
@@ -88,6 +136,54 @@
         "startChar": 5,
         "endLine": 26,
         "endChar": 6
+      },
+      "revId": "c6f47b966dfba1faaef579f1b67a8ec8be071df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13eefb5c_8f608081",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-14T05:11:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b60e3055_631a17f2",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 6
+      },
+      "revId": "c6f47b966dfba1faaef579f1b67a8ec8be071df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3382acb0_10adc8fa",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-14T05:11:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6502a4fe_bf0fb823",
+      "range": {
+        "startLine": 26,
+        "startChar": 33,
+        "endLine": 26,
+        "endChar": 52
       },
       "revId": "c6f47b966dfba1faaef579f1b67a8ec8be071df4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
