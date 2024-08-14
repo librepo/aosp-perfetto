@@ -107,6 +107,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7852df67_8119b076",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-14T16:43:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d733dfa_7437a159",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 0
+      },
+      "revId": "daf74514ccbfa9d7e116e436d233617599fad6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09052d80_18774caf",
@@ -206,6 +230,30 @@
       "side": 1,
       "message": "Right but it also makes refactoring in the future harder.",
       "parentUuid": "80af10b8_1001d2cf",
+      "range": {
+        "startLine": 162,
+        "startChar": 73,
+        "endLine": 169,
+        "endChar": 0
+      },
+      "revId": "daf74514ccbfa9d7e116e436d233617599fad6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0da62bd_2a14817b",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-14T16:43:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f72d19d1_24425b25",
       "range": {
         "startLine": 162,
         "startChar": 73,
