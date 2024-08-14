@@ -259,6 +259,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd381f3b_af2db3c5",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-14T13:04:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "43417fb9_22e49c76",
+      "revId": "4a36e2b71cdd7fc2cc7f8ffd89dd7332970cc91f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eabf2372_12f734f0",
