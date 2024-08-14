@@ -142,6 +142,30 @@
       },
       "revId": "4198aec12a352881b8be27898d863b2436898c77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f17cb113_38088151",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-14T10:06:09Z",
+      "side": 1,
+      "message": "Now that I checked it\u0027s not true even on real traces. test/data/api31_startup_warm.perfetto-trace has multiple expected slices per frame.",
+      "parentUuid": "db438103_00959f0e",
+      "range": {
+        "startLine": 183,
+        "startChar": 4,
+        "endLine": 183,
+        "endChar": 46
+      },
+      "revId": "4198aec12a352881b8be27898d863b2436898c77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
