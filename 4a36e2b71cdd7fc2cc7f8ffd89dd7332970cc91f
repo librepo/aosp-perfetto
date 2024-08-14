@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a3912b4_b85c2fa2",
+        "filename": "ui/src/assets/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-14T13:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f3e1e1e_f8af7771",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 69,
+        "endChar": 62
+      },
+      "revId": "4a36e2b71cdd7fc2cc7f8ffd89dd7332970cc91f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e6b0419_c982c305",
@@ -82,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee0b569_8440a070",
+        "filename": "ui/src/base/string_utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-14T13:01:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3e6b0419_c982c305",
+      "range": {
+        "startLine": 129,
+        "startChar": 45,
+        "endLine": 129,
+        "endChar": 51
+      },
+      "revId": "4a36e2b71cdd7fc2cc7f8ffd89dd7332970cc91f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66033f03_daaea11e",
@@ -95,6 +143,30 @@
       "writtenOn": "2024-08-14T07:41:20Z",
       "side": 1,
       "message": "Nit: I\u0027d like to see some unhappy path testing here too",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 3
+      },
+      "revId": "4a36e2b71cdd7fc2cc7f8ffd89dd7332970cc91f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10589afb_d4a65a1f",
+        "filename": "ui/src/base/string_utils_unittest.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-14T13:01:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "66033f03_daaea11e",
       "range": {
         "startLine": 99,
         "startChar": 0,
@@ -128,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a18996f8_c79f8124",
+        "filename": "ui/src/frontend/app.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-14T13:01:03Z",
+      "side": 1,
+      "message": "SG, changed to `Open table: slice` — I think that \"new\" is superfluous here.",
+      "parentUuid": "02b594eb_900639e5",
+      "range": {
+        "startLine": 321,
+        "startChar": 12,
+        "endLine": 321,
+        "endChar": 31
+      },
+      "revId": "4a36e2b71cdd7fc2cc7f8ffd89dd7332970cc91f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64741cc6_f9f8d7bd",
@@ -141,6 +237,24 @@
       "writtenOn": "2024-08-14T07:41:20Z",
       "side": 1,
       "message": "I haven\u0027t checked, but is the old table still used anywhere? Can it be removed?",
+      "revId": "4a36e2b71cdd7fc2cc7f8ffd89dd7332970cc91f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43417fb9_22e49c76",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-14T13:01:03Z",
+      "side": 1,
+      "message": "It shouldn\u0027t be, I\u0027m planning to remove it in a follow-up (and rename table2 to table).",
+      "parentUuid": "64741cc6_f9f8d7bd",
       "revId": "4a36e2b71cdd7fc2cc7f8ffd89dd7332970cc91f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -168,6 +282,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d05ec71_e3a1c93b",
+        "filename": "ui/src/frontend/widgets/sql/table2/column.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-14T13:01:03Z",
+      "side": 1,
+      "message": "Formatting is the main use case I have in mind, e.g. bolding / italicising part of the text (e.g. it\u0027s the simplest way to differentiate between \"NULL\" as a string and \"NULL\" as a special value).",
+      "parentUuid": "eabf2372_12f734f0",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 152
+      },
+      "revId": "4a36e2b71cdd7fc2cc7f8ffd89dd7332970cc91f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ac27be8_55c2f933",
@@ -181,6 +319,30 @@
       "writtenOn": "2024-08-14T07:41:20Z",
       "side": 1,
       "message": "Nit: Do we really need a new string formatting standard? Can\u0027t this just be a function that takes the various column names as an array and returns the string op?",
+      "range": {
+        "startLine": 165,
+        "startChar": 2,
+        "endLine": 165,
+        "endChar": 4
+      },
+      "revId": "4a36e2b71cdd7fc2cc7f8ffd89dd7332970cc91f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc041880_3fc00663",
+        "filename": "ui/src/frontend/widgets/sql/table2/column.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-14T13:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ac27be8_55c2f933",
       "range": {
         "startLine": 165,
         "startChar": 2,
