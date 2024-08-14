@@ -39,6 +39,30 @@
       },
       "revId": "1438f28bbebf243253bf7f3cd7dffcce269b336b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a56715da_bbe444a5",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-08-14T11:19:35Z",
+      "side": 1,
+      "message": "Acknowledged, as they\u0027re used in most docs here for now, I\u0027ll keep them, but I agree they don\u0027t provide any value",
+      "parentUuid": "209ebf5c_cc8176b0",
+      "range": {
+        "startLine": 25,
+        "startChar": 10,
+        "endLine": 25,
+        "endChar": 29
+      },
+      "revId": "1438f28bbebf243253bf7f3cd7dffcce269b336b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
