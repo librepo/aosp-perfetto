@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0320119_dd6fbcfd",
+        "filename": "src/bigtrace/orchestrator/orchestrator_main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-14T09:57:21Z",
+      "side": 1,
+      "message": "Please use format like uint32_t, not int.",
+      "range": {
+        "startLine": 187,
+        "startChar": 52,
+        "endLine": 187,
+        "endChar": 55
+      },
+      "revId": "51fb742e30fc2b2c7e5a7f3831fc96f89c7aac87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
