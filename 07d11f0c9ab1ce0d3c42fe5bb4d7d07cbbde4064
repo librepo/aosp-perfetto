@@ -1,0 +1,114 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7342e192_998bfcc8",
+        "filename": "ui/src/frontend/process_details_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-14T08:03:59Z",
+      "side": 1,
+      "message": "I can\u0027t make sense of this comment. It looks like `pid` is used in the tab title, which isn\u0027t what the comment says.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4986f9b7_d5fa3f30",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/process_details_tab.ts",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "  // TODO(altimin): Ideally, we would not require the pid to be passed in, but\n  // fetch it from the underlying data instead. However, currently we can\u0027t\n  // easily extract this data from SqlDetails, and the only place that is using\n  // it is `renderProcessRef`, which already has `ProcessInfo` available.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "07d11f0c9ab1ce0d3c42fe5bb4d7d07cbbde4064",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12b60c47_a033db05",
+        "filename": "ui/src/frontend/process_details_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-14T08:03:59Z",
+      "side": 1,
+      "message": "Please avoid using `BottomTab` for new code. Implement `Tab` instead",
+      "range": {
+        "startLine": 35,
+        "startChar": 39,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "07d11f0c9ab1ce0d3c42fe5bb4d7d07cbbde4064",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c98dda1b_e2455cb3",
+        "filename": "ui/src/frontend/thread_details_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-14T08:03:59Z",
+      "side": 1,
+      "message": "I can\u0027t make sense of this comment. It looks like `tid` is used in the tab title, which isn\u0027t what the comment says.",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 65
+      },
+      "revId": "07d11f0c9ab1ce0d3c42fe5bb4d7d07cbbde4064",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d1b7595_3cacebd0",
+        "filename": "ui/src/frontend/thread_details_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-14T08:03:59Z",
+      "side": 1,
+      "message": "Please avoid using `BottomTab` in new code, implement `Tab` instead.",
+      "range": {
+        "startLine": 35,
+        "startChar": 38,
+        "endLine": 35,
+        "endChar": 47
+      },
+      "revId": "07d11f0c9ab1ce0d3c42fe5bb4d7d07cbbde4064",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
