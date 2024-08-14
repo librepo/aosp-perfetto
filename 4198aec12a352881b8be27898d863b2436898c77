@@ -299,6 +299,30 @@
       },
       "revId": "4198aec12a352881b8be27898d863b2436898c77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d78564bf_58b345f0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1296663
+      },
+      "writtenOn": "2024-08-14T13:31:19Z",
+      "side": 1,
+      "message": "I found the phenomenon unusual. I filed a bug b/359842470 to consult SF owner.\n\nBut I think it\u0027s OK to have a column to show the count.\nFeel free to resolve the comment if you would like this patch to be submitted.",
+      "parentUuid": "f17cb113_38088151",
+      "range": {
+        "startLine": 183,
+        "startChar": 4,
+        "endLine": 183,
+        "endChar": 46
+      },
+      "revId": "4198aec12a352881b8be27898d863b2436898c77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
