@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06f504fe_3d0a3711",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-14T14:02:44Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "daf74514ccbfa9d7e116e436d233617599fad6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5495cd69_a063b1fe",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-14T14:02:44Z",
+      "side": 1,
+      "message": "Is there a reason why this could not just be an opaque \"hash\" field with the caller required to fill this on their side?",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "03bbc467_7727f027",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "    // Optional properties of the track. These are used to generate the track\n    // name.\n    StringId cpu_idle_state;\n    StringId display_name;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "daf74514ccbfa9d7e116e436d233617599fad6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09052d80_18774caf",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-14T14:02:44Z",
+      "side": 1,
+      "message": "I would keep this the tuple as an internal detail. Exposing that feels wrong.",
+      "range": {
+        "startLine": 162,
+        "startChar": 73,
+        "endLine": 169,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b436ac32_0fd11389",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 168,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": "  TrackId InternCpuCounterTrack(CpuCounterTrackType,\n                                uint32_t cpu,\n                                StringId cpu_idle_state \u003d kNullStringId,\n                                StringId display_name \u003d kNullStringId);\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 294,
+                "startChar": 0,
+                "endLine": 295,
+                "endChar": 0
+              },
+              "replacement": "  std::map\u003cstd::tuple\u003cCpuCounterTrackType, uint32_t, StringId, StringId\u003e,\n           TrackId\u003e\n      cpu_counter_tracks_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "daf74514ccbfa9d7e116e436d233617599fad6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
