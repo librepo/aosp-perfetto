@@ -118,6 +118,30 @@
       },
       "revId": "4198aec12a352881b8be27898d863b2436898c77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db438103_00959f0e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-14T09:59:05Z",
+      "side": 1,
+      "message": "I usually try to use a realistic trace for data like this. I will change the trace to a real, not synthetic one.",
+      "parentUuid": "fdc17d41_71fd478c",
+      "range": {
+        "startLine": 183,
+        "startChar": 4,
+        "endLine": 183,
+        "endChar": 46
+      },
+      "revId": "4198aec12a352881b8be27898d863b2436898c77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
