@@ -1,0 +1,194 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57fb91c0_b1a18ae0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-14T07:41:20Z",
+      "side": 1,
+      "message": "LGTM, % comments",
+      "revId": "4a36e2b71cdd7fc2cc7f8ffd89dd7332970cc91f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f3e1e1e_f8af7771",
+        "filename": "ui/src/assets/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-14T07:41:20Z",
+      "side": 1,
+      "message": "Nit: Can you move this to another CL?",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 69,
+        "endChar": 62
+      },
+      "revId": "4a36e2b71cdd7fc2cc7f8ffd89dd7332970cc91f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e6b0419_c982c305",
+        "filename": "ui/src/base/string_utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-14T07:41:20Z",
+      "side": 1,
+      "message": "Nit: Can you avoid using `number` as a variable name - how about `index`?",
+      "range": {
+        "startLine": 129,
+        "startChar": 45,
+        "endLine": 129,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e1e2526a_aff43f37",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/base/string_utils.ts",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": "  return pattern.replace(/{(\\d+)}/g, (match, index) \u003d\u003e {\n    return args[index] !\u003d\u003d undefined ? args[index] : match;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4a36e2b71cdd7fc2cc7f8ffd89dd7332970cc91f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66033f03_daaea11e",
+        "filename": "ui/src/base/string_utils_unittest.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-14T07:41:20Z",
+      "side": 1,
+      "message": "Nit: I\u0027d like to see some unhappy path testing here too",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 3
+      },
+      "revId": "4a36e2b71cdd7fc2cc7f8ffd89dd7332970cc91f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02b594eb_900639e5",
+        "filename": "ui/src/frontend/app.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-14T07:41:20Z",
+      "side": 1,
+      "message": "I don\u0027t think this accurately describes what this command does. `Show table: slice` suggests that there is one slice table tab and we reveal it if it\u0027s not showing already, whereas `Open new slice table tab` does exactly what it says on the tin.\n\nHow about `Open new table: slice`, or similar?",
+      "range": {
+        "startLine": 321,
+        "startChar": 12,
+        "endLine": 321,
+        "endChar": 31
+      },
+      "revId": "4a36e2b71cdd7fc2cc7f8ffd89dd7332970cc91f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64741cc6_f9f8d7bd",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-14T07:41:20Z",
+      "side": 1,
+      "message": "I haven\u0027t checked, but is the old table still used anywhere? Can it be removed?",
+      "revId": "4a36e2b71cdd7fc2cc7f8ffd89dd7332970cc91f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eabf2372_12f734f0",
+        "filename": "ui/src/frontend/widgets/sql/table2/column.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-14T07:41:20Z",
+      "side": 1,
+      "message": "Out of curiosity, what\u0027s the usecase for putting `m.Children` in various widget labels?",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 152
+      },
+      "revId": "4a36e2b71cdd7fc2cc7f8ffd89dd7332970cc91f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ac27be8_55c2f933",
+        "filename": "ui/src/frontend/widgets/sql/table2/column.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-14T07:41:20Z",
+      "side": 1,
+      "message": "Nit: Do we really need a new string formatting standard? Can\u0027t this just be a function that takes the various column names as an array and returns the string op?",
+      "range": {
+        "startLine": 165,
+        "startChar": 2,
+        "endLine": 165,
+        "endChar": 4
+      },
+      "revId": "4a36e2b71cdd7fc2cc7f8ffd89dd7332970cc91f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
