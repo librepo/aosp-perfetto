@@ -20,6 +20,7 @@
 #include <optional>
 #include <utility>
 
+#include "perfetto/base/compiler.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/cpu_tracker.h"
 #include "src/trace_processor/importers/common/process_track_translation_table.h"
@@ -79,6 +80,31 @@ const char* GetCpuTrackName(TrackTracker::CpuTrack type, uint32_t cpu) {
       return base::StackString<255>("Mali Irq Cpu %d", cpu).c_str();
     case TrackTracker::kPkvmHypervisor:
       return base::StackString<255>("pkVM Hypervisor CPU %d", cpu).c_str();
+  }
+  PERFETTO_FATAL("For gcc");
+}
+
+const char* GetCpuCounterTrackName(TrackTracker::CpuCounterTrack type,
+                                   uint32_t cpu) {
+  switch (type) {
+    case TrackTracker::kFreq:
+      return "cpufreq";
+    case TrackTracker::kFreqThrottle:
+      return "cpufreq_throttle";
+    case TrackTracker::kCpuIdle:
+      return "cpuidle";
+    case TrackTracker::kCpuUtil:
+      return base::StackString<255>("Cpu %u Util", cpu).c_str();
+    case TrackTracker::kCap:
+      return base::StackString<255>("Cpu %u Cap", cpu).c_str();
+    case TrackTracker::kNrRunning:
+      return base::StackString<255>("Cpu %u Nr Running", cpu).c_str();
+    case TrackTracker::kMaxFreqLimit:
+      return base::StackString<255>("Cpu %u Max Freq Limit", cpu).c_str();
+    case TrackTracker::kMinFreqLimit:
+      return base::StackString<255>("Cpu %u Min Freq Limit", cpu).c_str();
+    case TrackTracker::kUserTime:
+      return "cpu.times.user_ns";
   }
   PERFETTO_FATAL("For gcc");
 }
@@ -319,6 +345,25 @@ TrackId TrackTracker::InternGlobalCounterTrack(TrackTracker::Group group,
 }
 
 TrackId TrackTracker::InternCpuCounterTrack(StringId name, uint32_t cpu) {
+  auto it = cpu_counter_tracks_.find(std::make_pair(name, cpu));
+  if (it != cpu_counter_tracks_.end()) {
+    return it->second;
+  }
+
+  tables::CpuCounterTrackTable::Row row(name);
+  row.ucpu = context_->cpu_tracker->GetOrCreateCpu(cpu);
+  row.machine_id = context_->machine_id();
+
+  TrackId track =
+      context_->storage->mutable_cpu_counter_track_table()->Insert(row).id;
+  cpu_counter_tracks_[std::make_pair(name, cpu)] = track;
+  return track;
+}
+
+TrackId TrackTracker::InternCpuCounterTrack(CpuCounterTrack track_type,
+                                            uint32_t cpu) {
+  StringPool::Id name =
+      context_->storage->InternString(GetCpuCounterTrackName(track_type, cpu));
   auto it = cpu_counter_tracks_.find(std::make_pair(name, cpu));
   if (it != cpu_counter_tracks_.end()) {
     return it->second;

@@ -68,6 +68,18 @@ class TrackTracker {
     kPkvmHypervisor,
   };
 
+  enum CpuCounterTrack {
+    kFreq,
+    kFreqThrottle,
+    kCpuIdle,
+    kCpuUtil,
+    kCap,
+    kNrRunning,
+    kMaxFreqLimit,
+    kMinFreqLimit,
+    kUserTime,
+  };
+
   using SetArgsCallback = std::function<void(ArgsTracker::BoundInserter&)>;
 
   explicit TrackTracker(TraceProcessorContext*);
@@ -113,6 +125,8 @@ class TrackTracker {
                                    SetArgsCallback = {},
                                    StringId unit = kNullStringId,
                                    StringId description = kNullStringId);
+
+  TrackId InternCpuCounterTrack(CpuCounterTrack, uint32_t cpu);
 
   // Interns a counter track associated with a cpu into the storage.
   TrackId InternCpuCounterTrack(StringId name, uint32_t cpu);
