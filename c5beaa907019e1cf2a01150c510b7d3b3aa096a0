@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc74e701_f9a31db8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-14T10:57:27Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 71,
+        "startChar": 21,
+        "endLine": 71,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fe8b02cb_49959030",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "  -- For details see:\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c5beaa907019e1cf2a01150c510b7d3b3aa096a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c694571c_b9d2b124",
+        "filename": "src/trace_processor/tables/track_tables.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-14T10:57:27Z",
+      "side": 1,
+      "message": "Didn\u0027t we agree we would do this outside of tp?",
+      "range": {
+        "startLine": 41,
+        "startChar": 69,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b243a2d0_19e7f271",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/tables/track_tables.py",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/tables/track_tables.py",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "c5beaa907019e1cf2a01150c510b7d3b3aa096a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
