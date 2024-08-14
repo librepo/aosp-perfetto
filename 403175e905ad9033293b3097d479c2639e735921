@@ -34,6 +34,24 @@
       "parentUuid": "ddc7a353_9651de47",
       "revId": "403175e905ad9033293b3097d479c2639e735921",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed996410_17021c10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-08-14T13:40:55Z",
+      "side": 1,
+      "message": "\u003e Isn\u0027t it awkward to change types in the deployed trace proto?\n\nFrom\n\nhttps://protobuf.dev/programming-guides/proto2/#updating\n\n```\nint32, uint32, int64, uint64, and bool are all compatible – this means you can change a field from one of these types to another without breaking forwards- or backwards-compatibility. If a number is parsed from the wire which doesn’t fit in the corresponding type, you will get the same effect as if you had cast the number to that type in C++ (for example, if a 64-bit number is read as an int32, it will be truncated to 32 bits).\n```\n\nI think the change is doable",
+      "parentUuid": "c7031db4_3246ff6c",
+      "revId": "403175e905ad9033293b3097d479c2639e735921",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
