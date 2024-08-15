@@ -13,49 +13,53 @@
 // limitations under the License.
 
 import {
-  ProcessInfo,
-  getProcessInfo,
-} from '../../../../trace_processor/sql_utils/process';
-import {
-  SliceDetails,
-  getSlice,
-} from '../../../../trace_processor/sql_utils/slice';
-import {
   asSliceSqlId,
   asUpid,
   asUtid,
 } from '../../../../trace_processor/sql_utils/core_types';
 import {
-  ThreadInfo,
+  getProcessInfo,
+  ProcessInfo,
+} from '../../../../trace_processor/sql_utils/process';
+import {
+  getSlice,
+  SliceDetails,
+} from '../../../../trace_processor/sql_utils/slice';
+import {
   getThreadInfo,
+  ThreadInfo,
 } from '../../../../trace_processor/sql_utils/thread';
 import {renderProcessRef} from '../../process';
 import {sliceRef} from '../../slice';
 import {renderThreadRef} from '../../thread';
-import {createSqlIdRefRenderer, SqlIdRefRenderer} from './details';
 
-export const wellKnownTypes: {[key: string]: SqlIdRefRenderer} = {
-  process: createSqlIdRefRenderer<ProcessInfo>(
-    async (engine, id) => await getProcessInfo(engine, asUpid(Number(id))),
-    (data: ProcessInfo) => ({
-      value: renderProcessRef(data),
-    }),
-  ),
-  thread: createSqlIdRefRenderer<ThreadInfo>(
-    async (engine, id) => await getThreadInfo(engine, asUtid(Number(id))),
-    (data: ThreadInfo) => ({
-      value: renderThreadRef(data),
-    }),
-  ),
-  slice: createSqlIdRefRenderer<{slice: SliceDetails | undefined; id: bigint}>(
-    async (engine, id) => {
-      return {
-        id,
-        slice: await getSlice(engine, asSliceSqlId(Number(id))),
-      };
-    },
-    ({id, slice}) => ({
-      value: slice !== undefined ? sliceRef(slice) : `Unknown slice ${id}`,
-    }),
-  ),
-};
+import {createSqlIdRefRenderer, sqlIdRegistry} from './registry';
+
+sqlIdRegistry['process'] = createSqlIdRefRenderer<ProcessInfo>(
+  async (engine, id) => await getProcessInfo(engine, asUpid(Number(id))),
+  (data: ProcessInfo) => ({
+    value: renderProcessRef(data),
+  }),
+);
+
+sqlIdRegistry['thread'] = createSqlIdRefRenderer<ThreadInfo>(
+  async (engine, id) => await getThreadInfo(engine, asUtid(Number(id))),
+  (data: ThreadInfo) => ({
+    value: renderThreadRef(data),
+  }),
+);
+
+sqlIdRegistry['slice'] = createSqlIdRefRenderer<{
+  slice: SliceDetails | undefined;
+  id: bigint;
+}>(
+  async (engine, id) => {
+    return {
+      id,
+      slice: await getSlice(engine, asSliceSqlId(Number(id))),
+    };
+  },
+  ({id, slice}) => ({
+    value: slice !== undefined ? sliceRef(slice) : `Unknown slice ${id}`,
+  }),
+);
