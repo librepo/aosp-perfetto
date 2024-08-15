@@ -200,21 +200,22 @@ TrackId TrackTracker::InternCpuTrack(CpuTrackType type, uint32_t cpu) {
 }
 
 TrackId TrackTracker::InternUniqueTrack(UniqueTrackType type) {
-  auto* track_id = TryGetUniqueTrack(type);
-  if (track_id->has_value()) {
-    return track_id->value();
-  }
+  auto it = unique_tracks_.find(type);
+  if (it != unique_tracks_.end())
+    return it->second;
+
   tables::TrackTable::Row row;
   row.name = context_->storage->InternString(GetUniqueTrackName(type));
   row.machine_id = context_->machine_id();
-  *track_id = context_->storage->mutable_track_table()->Insert(row).id;
+  TrackId id = context_->storage->mutable_track_table()->Insert(row).id;
+  unique_tracks_[type] = id;
 
   if (type == UniqueTrackType::kChromeLegacyGlobalInstant) {
-    context_->args_tracker->AddArgsTo(track_id->value())
-        .AddArg(source_key_, Variadic::String(chrome_source_));
+    context_->args_tracker->AddArgsTo(id).AddArg(
+        source_key_, Variadic::String(chrome_source_));
   }
 
-  return track_id->value();
+  return id;
 }
 
 TrackId TrackTracker::InternFuchsiaAsyncTrack(StringId name,
@@ -480,12 +481,12 @@ TrackId TrackTracker::InternSoftirqCounterTrack(StringId name,
 TrackId TrackTracker::InternGpuCounterTrack(GpuCounterTrackType type,
                                             uint32_t gpu_id) {
   StringId name = context_->storage->InternString(GetGpuCounterTrackName(type));
-  auto it = gpu_counter_tracks_.find(std::make_pair(name, gpu_id));
+  auto it = gpu_counter_tracks_.find(std::make_pair(type, gpu_id));
   if (it != gpu_counter_tracks_.end()) {
     return it->second;
   }
   TrackId track = CreateGpuCounterTrack(name, gpu_id);
-  gpu_counter_tracks_[std::make_pair(name, gpu_id)] = track;
+  gpu_counter_tracks_[std::make_pair(type, gpu_id)] = track;
   return track;
 }
 
