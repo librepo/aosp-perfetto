@@ -63,16 +63,75 @@ const char* GetNameForGroup(TrackTracker::Group group) {
   PERFETTO_FATAL("For GCC");
 }
 
-const char* GetUniqueTrackName(TrackTracker::UniqueTrackType type) {
+const char* GetUniqueTrackName(TrackTracker::GlobalTrackType type) {
   switch (type) {
-    case TrackTracker::UniqueTrackType::kTrigger:
+    case TrackTracker::GlobalTrackType::kTrigger:
       return "Trace Triggers";
-    case TrackTracker::UniqueTrackType::kInterconnect:
+    case TrackTracker::GlobalTrackType::kInterconnect:
       return "Interconnect Events";
-    case TrackTracker::UniqueTrackType::kChromeLegacyGlobalInstant:
+    case TrackTracker::GlobalTrackType::kChromeLegacyGlobalInstant:
       return "";
   }
   PERFETTO_FATAL("For gcc");
+}
+
+const char* GetGlobalCounterTrackName(TrackTracker::GlobalCounterTrack type) {
+  switch (type) {
+    case TrackTracker::GlobalCounterTrack::kIoUfsCommandCount:
+      return "io.ufs.command.count";
+    case TrackTracker::GlobalCounterTrack::kIoUfsClkGating:
+      return "io.ufs.clkgating (OFF:0/REQ_OFF/REQ_ON/ON:3)";
+    case TrackTracker::GlobalCounterTrack::kFreeSkb:
+      return "Kfree Skb IP Prot";
+    case TrackTracker::GlobalCounterTrack::kGpuMemory:
+      return "GPU Memory";
+    case TrackTracker::GlobalCounterTrack::kDmaHeap:
+      return "mem.dma_heap";
+    case TrackTracker::GlobalCounterTrack::kBclIrqId:
+      return "bcl_irq_id";
+    case TrackTracker::GlobalCounterTrack::kBclIrqThrottle:
+      return "bcl_irq_throttle";
+    case TrackTracker::GlobalCounterTrack::kBclIrqCapacity:
+      return "bcl_irq_capacity";
+    case TrackTracker::GlobalCounterTrack::kBclIrqVoltage:
+      return "bcl_irq_voltage";
+    case TrackTracker::GlobalCounterTrack::kBclIrqCpu0:
+      return "bcl_irq_cpu0";
+    case TrackTracker::GlobalCounterTrack::kBclIrqCpu1:
+      return "bcl_irq_cpu1";
+    case TrackTracker::GlobalCounterTrack::kBclIrqCpu2:
+      return "bcl_irq_cpu2";
+    case TrackTracker::GlobalCounterTrack::kBclIrqGpu:
+      return "bcl_irq_gpu";
+    case TrackTracker::GlobalCounterTrack::kBclIrqTpu:
+      return "bcl_irq_tpu";
+  }
+  PERFETTO_FATAL("For GCC");
+}
+
+TrackTracker::Group GetGroupFromGlobalCounterTrackType(
+    TrackTracker::GlobalCounterTrack type) {
+  switch (type) {
+    case TrackTracker::GlobalCounterTrack::kIoUfsCommandCount:
+      return TrackTracker::Group::kIo;
+    case TrackTracker::GlobalCounterTrack::kIoUfsClkGating:
+    case TrackTracker::GlobalCounterTrack::kFreeSkb:
+      return TrackTracker::Group::kNetwork;
+    case TrackTracker::GlobalCounterTrack::kGpuMemory:
+    case TrackTracker::GlobalCounterTrack::kDmaHeap:
+      return TrackTracker::Group::kMemory;
+    case TrackTracker::GlobalCounterTrack::kBclIrqId:
+    case TrackTracker::GlobalCounterTrack::kBclIrqThrottle:
+    case TrackTracker::GlobalCounterTrack::kBclIrqCapacity:
+    case TrackTracker::GlobalCounterTrack::kBclIrqVoltage:
+    case TrackTracker::GlobalCounterTrack::kBclIrqCpu0:
+    case TrackTracker::GlobalCounterTrack::kBclIrqCpu1:
+    case TrackTracker::GlobalCounterTrack::kBclIrqCpu2:
+    case TrackTracker::GlobalCounterTrack::kBclIrqGpu:
+    case TrackTracker::GlobalCounterTrack::kBclIrqTpu:
+      return TrackTracker::Group::kBatteryMitigation;
+  }
+  PERFETTO_FATAL("For GCC");
 }
 
 std::string GetCpuTrackName(TrackTracker::CpuTrackType type, uint32_t cpu) {
@@ -203,7 +262,7 @@ TrackId TrackTracker::InternProcessTrack(UniquePid upid) {
 TrackId TrackTracker::InternCpuTrack(CpuTrackType type, uint32_t cpu) {
   std::string track_name = GetCpuTrackName(type, cpu);
   StringId name = context_->storage->InternString(track_name.c_str());
-  auto it = cpu_tracks_.find(std::make_pair(name, cpu));
+  auto it = cpu_tracks_.find(std::make_pair(type, cpu));
   if (it != cpu_tracks_.end()) {
     return it->second;
   }
@@ -212,11 +271,11 @@ TrackId TrackTracker::InternCpuTrack(CpuTrackType type, uint32_t cpu) {
   row.ucpu = context_->cpu_tracker->GetOrCreateCpu(cpu);
   row.machine_id = context_->machine_id();
   auto id = context_->storage->mutable_cpu_track_table()->Insert(row).id;
-  cpu_tracks_[std::make_pair(name, cpu)] = id;
+  cpu_tracks_[std::make_pair(type, cpu)] = id;
   return id;
 }
 
-TrackId TrackTracker::InternUniqueTrack(UniqueTrackType type) {
+TrackId TrackTracker::InternGlobalTrack(GlobalTrackType type) {
   auto it = unique_tracks_.find(type);
   if (it != unique_tracks_.end())
     return it->second;
@@ -227,7 +286,7 @@ TrackId TrackTracker::InternUniqueTrack(UniqueTrackType type) {
   TrackId id = context_->storage->mutable_track_table()->Insert(row).id;
   unique_tracks_[type] = id;
 
-  if (type == UniqueTrackType::kChromeLegacyGlobalInstant) {
+  if (type == GlobalTrackType::kChromeLegacyGlobalInstant) {
     context_->args_tracker->AddArgsTo(id).AddArg(
         source_key_, Variadic::String(chrome_source_));
   }
@@ -359,6 +418,16 @@ TrackId TrackTracker::InternLegacyChromeProcessInstantTrack(UniquePid upid) {
       source_key_, Variadic::String(chrome_source_));
 
   return id;
+}
+
+TrackId TrackTracker::InternGlobalCounterTrack(GlobalCounterTrack type,
+                                               std::optional<StringId> name) {
+  StringId track_name =
+      name.has_value()
+          ? name.value()
+          : context_->storage->InternString(GetGlobalCounterTrackName(type));
+  return InternGlobalCounterTrack(GetGroupFromGlobalCounterTrackType(type),
+                                  track_name);
 }
 
 TrackId TrackTracker::InternGlobalCounterTrack(TrackTracker::Group group,

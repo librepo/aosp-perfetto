@@ -327,11 +327,9 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
           context->storage->InternString("Suspend/Resume Minimal")),
       suspend_resume_minimal_slice_name_id_(
           context->storage->InternString("Suspended")),
-      kfree_skb_name_id_(context->storage->InternString("Kfree Skb IP Prot")),
       ion_total_id_(context->storage->InternString("mem.ion")),
       ion_change_id_(context->storage->InternString("mem.ion_change")),
       ion_buffer_id_(context->storage->InternString("mem.ion_buffer")),
-      dma_heap_total_id_(context->storage->InternString("mem.dma_heap")),
       dma_heap_change_id_(
           context->storage->InternString("mem.dma_heap_change")),
       dma_buffer_id_(context->storage->InternString("mem.dma_buffer")),
@@ -339,15 +337,6 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
       ion_total_unknown_id_(context->storage->InternString("mem.ion.unknown")),
       ion_change_unknown_id_(
           context->storage->InternString("mem.ion_change.unknown")),
-      bcl_irq_id_(context_->storage->InternString("bcl_irq_id")),
-      bcl_irq_throttle_(context_->storage->InternString("bcl_irq_throttle")),
-      bcl_irq_cpu0_(context_->storage->InternString("bcl_irq_cpu0")),
-      bcl_irq_cpu1_(context_->storage->InternString("bcl_irq_cpu1")),
-      bcl_irq_cpu2_(context_->storage->InternString("bcl_irq_cpu2")),
-      bcl_irq_tpu_(context_->storage->InternString("bcl_irq_tpu")),
-      bcl_irq_gpu_(context_->storage->InternString("bcl_irq_gpu")),
-      bcl_irq_voltage_(context_->storage->InternString("bcl_irq_voltage")),
-      bcl_irq_capacity_(context_->storage->InternString("bcl_irq_capacity")),
       signal_generate_id_(context->storage->InternString("signal_generate")),
       signal_deliver_id_(context->storage->InternString("signal_deliver")),
       oom_score_adj_id_(context->storage->InternString("oom_score_adj")),
@@ -387,10 +376,6 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
       cros_ec_arg_num_id_(context->storage->InternString("ec_num")),
       cros_ec_arg_ec_id_(context->storage->InternString("ec_delta")),
       cros_ec_arg_sample_ts_id_(context->storage->InternString("sample_ts")),
-      ufs_clkgating_id_(context->storage->InternString(
-          "io.ufs.clkgating (OFF:0/REQ_OFF/REQ_ON/ON:3)")),
-      ufs_command_count_id_(
-          context->storage->InternString("io.ufs.command.count")),
       shrink_slab_id_(context_->storage->InternString("mm_vmscan_shrink_slab")),
       shrink_name_id_(context->storage->InternString("shrink_name")),
       shrink_total_scan_id_(context->storage->InternString("total_scan")),
@@ -1776,8 +1761,8 @@ void FtraceParser::ParseLwisTracingMarkWrite(int64_t timestamp,
 
 void FtraceParser::ParseGoogleIccEvent(int64_t timestamp, ConstBytes blob) {
   protos::pbzero::GoogleIccEventFtraceEvent::Decoder evt(blob.data, blob.size);
-  TrackId track_id = context_->track_tracker->InternUniqueTrack(
-      TrackTracker::UniqueTrackType::kInterconnect);
+  TrackId track_id = context_->track_tracker->InternGlobalTrack(
+      TrackTracker::GlobalTrackType::kInterconnect);
   StringId slice_name_id =
       context_->storage->InternString(base::StringView(evt.event()));
   context_->slice_tracker->Scoped(timestamp, track_id, google_icc_event_id_,
@@ -1786,8 +1771,8 @@ void FtraceParser::ParseGoogleIccEvent(int64_t timestamp, ConstBytes blob) {
 
 void FtraceParser::ParseGoogleIrmEvent(int64_t timestamp, ConstBytes blob) {
   protos::pbzero::GoogleIrmEventFtraceEvent::Decoder evt(blob.data, blob.size);
-  TrackId track_id = context_->track_tracker->InternUniqueTrack(
-      TrackTracker::UniqueTrackType::kInterconnect);
+  TrackId track_id = context_->track_tracker->InternGlobalTrack(
+      TrackTracker::GlobalTrackType::kInterconnect);
   StringId slice_name_id =
       context_->storage->InternString(base::StringView(evt.event()));
   context_->slice_tracker->Scoped(timestamp, track_id, google_irm_event_id_,
@@ -1892,44 +1877,44 @@ void FtraceParser::ParseBclIrq(int64_t ts, protozero::ConstBytes data) {
   int throttle = bcl.throttle();
   // id
   TrackId track = context_->track_tracker->InternGlobalCounterTrack(
-      TrackTracker::Group::kBatteryMitigation, bcl_irq_id_);
+      TrackTracker::GlobalCounterTrack::kBclIrqId);
   context_->event_tracker->PushCounter(ts, throttle ? bcl.id() : -1, track);
   // throttle
   track = context_->track_tracker->InternGlobalCounterTrack(
-      TrackTracker::Group::kBatteryMitigation, bcl_irq_throttle_);
+      TrackTracker::GlobalCounterTrack::kBclIrqThrottle);
   context_->event_tracker->PushCounter(ts, throttle, track);
   // cpu0_limit
   track = context_->track_tracker->InternGlobalCounterTrack(
-      TrackTracker::Group::kBatteryMitigation, bcl_irq_cpu0_);
+      TrackTracker::GlobalCounterTrack::kBclIrqCpu0);
   context_->event_tracker->PushCounter(ts, throttle ? bcl.cpu0_limit() : 0,
                                        track);
   // cpu1_limit
   track = context_->track_tracker->InternGlobalCounterTrack(
-      TrackTracker::Group::kBatteryMitigation, bcl_irq_cpu1_);
+      TrackTracker::GlobalCounterTrack::kBclIrqCpu1);
   context_->event_tracker->PushCounter(ts, throttle ? bcl.cpu1_limit() : 0,
                                        track);
   // cpu2_limit
   track = context_->track_tracker->InternGlobalCounterTrack(
-      TrackTracker::Group::kBatteryMitigation, bcl_irq_cpu2_);
+      TrackTracker::GlobalCounterTrack::kBclIrqCpu2);
   context_->event_tracker->PushCounter(ts, throttle ? bcl.cpu2_limit() : 0,
                                        track);
   // tpu_limit
   track = context_->track_tracker->InternGlobalCounterTrack(
-      TrackTracker::Group::kBatteryMitigation, bcl_irq_tpu_);
+      TrackTracker::GlobalCounterTrack::kBclIrqTpu);
   context_->event_tracker->PushCounter(ts, throttle ? bcl.tpu_limit() : 0,
                                        track);
   // gpu_limit
   track = context_->track_tracker->InternGlobalCounterTrack(
-      TrackTracker::Group::kBatteryMitigation, bcl_irq_gpu_);
+      TrackTracker::GlobalCounterTrack::kBclIrqGpu);
   context_->event_tracker->PushCounter(ts, throttle ? bcl.gpu_limit() : 0,
                                        track);
   // voltage
   track = context_->track_tracker->InternGlobalCounterTrack(
-      TrackTracker::Group::kBatteryMitigation, bcl_irq_voltage_);
+      TrackTracker::GlobalCounterTrack::kBclIrqVoltage);
   context_->event_tracker->PushCounter(ts, bcl.voltage(), track);
   // capacity
   track = context_->track_tracker->InternGlobalCounterTrack(
-      TrackTracker::Group::kBatteryMitigation, bcl_irq_capacity_);
+      TrackTracker::GlobalCounterTrack::kBclIrqCapacity);
   context_->event_tracker->PushCounter(ts, bcl.capacity(), track);
 }
 
@@ -1940,7 +1925,7 @@ void FtraceParser::ParseDmaHeapStat(int64_t timestamp,
                                                            data.size);
   // Push the global counter.
   TrackId track = context_->track_tracker->InternGlobalCounterTrack(
-      TrackTracker::Group::kMemory, dma_heap_total_id_);
+      TrackTracker::GlobalCounterTrack::kDmaHeap);
   context_->event_tracker->PushCounter(
       timestamp, static_cast<double>(dma_heap.total_allocated()), track);
 
@@ -2840,7 +2825,7 @@ void FtraceParser::ParseKfreeSkb(int64_t timestamp,
   num_of_kfree_skb_ip_prot += 1;
 
   TrackId track = context_->track_tracker->InternGlobalCounterTrack(
-      TrackTracker::Group::kNetwork, kfree_skb_name_id_);
+      TrackTracker::GlobalCounterTrack::kFreeSkb);
   std::optional<CounterId> id = context_->event_tracker->PushCounter(
       timestamp, static_cast<double>(num_of_kfree_skb_ip_prot), track);
   if (!id) {
@@ -2901,7 +2886,7 @@ void FtraceParser::ParseUfshcdClkGating(int64_t timestamp,
       break;
   }
   TrackId track = context_->track_tracker->InternGlobalCounterTrack(
-      TrackTracker::Group::kNetwork, ufs_clkgating_id_);
+      TrackTracker::GlobalCounterTrack::kIoUfsClkGating);
   context_->event_tracker->PushCounter(timestamp,
                                        static_cast<double>(clk_state), track);
 }
@@ -3223,7 +3208,7 @@ void FtraceParser::ParseUfshcdCommand(int64_t timestamp,
                      ? static_cast<uint32_t>(PERFETTO_POPCOUNT(evt.doorbell()))
                      : (evt.str_t() == 1 ? 0 : 1);
   TrackId track = context_->track_tracker->InternGlobalCounterTrack(
-      TrackTracker::Group::kIo, ufs_command_count_id_);
+      TrackTracker::GlobalCounterTrack::kIoUfsCommandCount);
   context_->event_tracker->PushCounter(timestamp, static_cast<double>(num),
                                        track);
 
