@@ -54,6 +54,7 @@ class AsyncSlicePlugin implements Plugin {
       maxDepth: NUM,
     });
 
+    let trackId = 0;
     for (; it.valid(); it.next()) {
       const rawName = it.name === null ? undefined : it.name;
       const displayName = getTrackName({
@@ -65,7 +66,7 @@ class AsyncSlicePlugin implements Plugin {
       const maxDepth = it.maxDepth;
 
       ctx.registerTrack({
-        uri: `/async_slices_${rawName}_${it.parentId}`,
+        uri: `/async_slices_${trackId++}`,
         title: displayName,
         tags: {
           trackIds,
@@ -101,6 +102,8 @@ class AsyncSlicePlugin implements Plugin {
       pid: NUM_NULL,
       maxDepth: NUM,
     });
+
+    let trackId = 0;
     for (; it.valid(); it.next()) {
       const upid = it.upid;
       const trackName = it.trackName;
@@ -120,7 +123,7 @@ class AsyncSlicePlugin implements Plugin {
       });
 
       ctx.registerTrack({
-        uri: `/process_${upid}/async_slices_${rawTrackIds}`,
+        uri: `/process_${upid}/async_slices_${trackId++}`,
         title: displayName,
         tags: {
           trackIds,
@@ -168,6 +171,7 @@ class AsyncSlicePlugin implements Plugin {
       maxDepth: NUM_NULL,
     });
 
+    let trackId = 0;
     for (; it.valid(); it.next()) {
       const kind = ASYNC_SLICE_TRACK_KIND;
       const rawName = it.name === null ? undefined : it.name;
@@ -191,7 +195,7 @@ class AsyncSlicePlugin implements Plugin {
       });
 
       ctx.registerTrack({
-        uri: `/async_slices_${rawName}_${uid}`,
+        uri: `/user_async_slices/${trackId++}`,
         title: displayName,
         tags: {
           trackIds,
