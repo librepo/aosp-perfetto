@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15d3aa96_ca626c69",
+        "filename": "src/bigtrace_clickhouse/clickhouse-config.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-15T17:15:11Z",
+      "side": 1,
+      "message": "Can we put this in the infra/ folder instead? This is more configuration for hosting rather than source code which is what /src is for.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 1
+      },
+      "revId": "48beec713faa16c68a30119b0f9f14bf03b2ee73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
