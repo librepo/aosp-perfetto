@@ -13,15 +13,17 @@
 # limitations under the License.
 
 apiVersion: v1
-kind: Service
+kind: PersistentVolume
 metadata:
-  name: orchestrator
+  name: clickhouse-pv
+  labels:
+    type: local
 spec:
-  type: NodePort
-  ports:
-  - protocol: TCP
-    nodePort: 30051
-    port: 5051
-    targetPort: 5051
-  selector:
-    app: orchestrator-deployment
+  capacity:
+    storage: 6Gi
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: standard-rwo
+  hostPath:
+    path: /mnt/clickhouse
+  persistentVolumeReclaimPolicy: Retain
