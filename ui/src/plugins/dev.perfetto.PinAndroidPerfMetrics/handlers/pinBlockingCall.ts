@@ -18,9 +18,13 @@ import {
   MetricHandler,
 } from './metricUtils';
 import {PluginContextTrace} from '../../../public';
+import {PLUGIN_ID} from '../pluginId';
 import {SimpleSliceTrackConfig} from '../../../frontend/simple_slice_track';
 import {addJankCUJDebugTrack} from '../../dev.perfetto.AndroidCujs';
-import {addAndPinSliceTrack} from '../../dev.perfetto.AndroidCujs/trackUtils';
+import {
+  addAndPinSliceTrack,
+  TrackType,
+} from '../../dev.perfetto.AndroidCujs/trackUtils';
 
 class BlockingCallMetricHandler implements MetricHandler {
   /**
@@ -47,27 +51,35 @@ class BlockingCallMetricHandler implements MetricHandler {
 
   /**
    * Adds the debug tracks for Blocking Call metrics
+   * registerStaticTrack used when plugin adds tracks onTraceload()
+   * addDebugSliceTrack used for adding tracks using the command
    *
    * @param {BlockingCallMetricData} metricData Parsed metric data for the cuj scoped jank
    * @param {PluginContextTrace} ctx PluginContextTrace for trace related properties and methods
+   * @param {TrackType} type 'static' when called onTraceload and 'debug' when called through command
    * @returns {void} Adds one track for Jank CUJ slice and one for Janky CUJ frames
    */
   public addMetricTrack(
     metricData: BlockingCallMetricData,
     ctx: PluginContextTrace,
+    type: TrackType,
   ): void {
-    this.pinSingleCuj(ctx, metricData);
+    this.pinSingleCuj(ctx, metricData, type);
+    const uri = `${PLUGIN_ID}#BlockingCallSlices#${metricData}`;
+    // TODO: b/349502258 - Refactor to single API
     const {config: blockingCallMetricConfig, trackName: trackName} =
       this.blockingCallTrackConfig(metricData);
-    addAndPinSliceTrack(ctx, blockingCallMetricConfig, trackName);
+    addAndPinSliceTrack(ctx, blockingCallMetricConfig, trackName, type, uri);
   }
 
   private pinSingleCuj(
     ctx: PluginContextTrace,
     metricData: BlockingCallMetricData,
+    type: TrackType,
   ) {
+    const uri = `${PLUGIN_ID}#BlockingCallCUJ#${metricData}`;
     const trackName = `Jank CUJ: ${metricData.cujName}`;
-    addJankCUJDebugTrack(ctx, trackName, metricData.cujName);
+    addJankCUJDebugTrack(ctx, trackName, type, metricData.cujName, uri);
   }
 
   private blockingCallTrackConfig(metricData: BlockingCallMetricData): {
