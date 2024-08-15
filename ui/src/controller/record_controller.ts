@@ -24,7 +24,6 @@ import {
   AdbRecordingTarget,
   isAdbTarget,
   isChromeTarget,
-  isWindowsTarget,
   RecordingTarget,
 } from '../common/state';
 import {globals} from '../frontend/globals';
@@ -399,7 +398,7 @@ export class RecordController extends Controller<'main'> implements Consumer {
     const controllerPromise = new Promise<RpcConsumerPort>(
       async (resolve, _) => {
         let controller: RpcConsumerPort | undefined = undefined;
-        if (isChromeTarget(target) || isWindowsTarget(target)) {
+        if (isChromeTarget(target)) {
           controller = new ChromeExtensionConsumerPort(
             this.extensionPort,
             this,

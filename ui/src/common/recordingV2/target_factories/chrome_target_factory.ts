@@ -89,6 +89,6 @@ export class ChromeTargetFactory implements TargetFactory {
 
 // We only instantiate the factory if Perfetto UI is open in the Chrome browser.
 // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
-if (globalThis.chrome && chrome.runtime) {
+if (window.chrome && chrome.runtime) {
   targetFactoryRegistry.register(new ChromeTargetFactory());
 }
