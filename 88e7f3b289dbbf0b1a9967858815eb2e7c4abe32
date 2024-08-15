@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "004d03e4_67a52be6",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 1
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-15T11:14:55Z",
+      "side": 1,
+      "message": "I thing you should also change the name of this variable",
+      "range": {
+        "startLine": 716,
+        "startChar": 10,
+        "endLine": 716,
+        "endChar": 14
+      },
+      "revId": "88e7f3b289dbbf0b1a9967858815eb2e7c4abe32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
