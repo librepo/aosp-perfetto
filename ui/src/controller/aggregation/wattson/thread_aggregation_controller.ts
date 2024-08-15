@@ -43,6 +43,7 @@ export class WattsonThreadAggregationController extends AggregationController {
     const duration = area.end - area.start;
     engine.query(`
       INCLUDE PERFETTO MODULE viz.summary.threads_w_processes;
+      INCLUDE PERFETTO MODULE wattson.curves.idle_attribution;
       INCLUDE PERFETTO MODULE wattson.curves.ungrouped;
 
       CREATE OR REPLACE PERFETTO TABLE _ui_selection_window AS
@@ -120,15 +121,43 @@ export class WattsonThreadAggregationController extends AggregationController {
       ;
 
       -- Grouped again by UTID, but this time to make it CPU agnostic
-      CREATE VIEW ${this.kind} AS
+      CREATE OR REPLACE PERFETTO TABLE _per_thread_stats AS
       SELECT
         ROUND(SUM(total_pws) / ${duration}, 2) as avg_mw,
         ROUND(SUM(total_pws) / 1000000000, 2) as total_mws,
         thread_name,
+        utid,
         tid,
         pid
       FROM _unioned_per_cpu_total
       GROUP BY utid;
+
+      CREATE OR REPLACE PERFETTO TABLE _per_thread_idle_attribution AS
+      SELECT
+        ROUND(
+          SUM(cost.estimate_mw * cost.dur) / 1000000000, 2
+        ) as idle_cost_mws,
+        cost.attributing_utid as utid
+      FROM _interval_intersect!(
+        (
+          _ii_table!(_idle_transition_cost),
+          _ii_table!(_ui_selection_window)
+        ),
+        ()
+      ) ii
+      JOIN _idle_transition_cost as cost ON cost._auto_id = id_0
+      GROUP BY attributing_utid;
+
+      CREATE PERFETTO VIEW ${this.kind} AS
+      SELECT
+        avg_mw,
+        total_mws,
+        COALESCE(idle_cost_mws, 0) as idle_cost_mws,
+        thread_name,
+        tid,
+        pid
+      FROM _per_thread_stats
+      LEFT JOIN _per_thread_idle_attribution USING (utid);
     `;
 
     engine.query(query);
@@ -168,6 +197,13 @@ export class WattsonThreadAggregationController extends AggregationController {
         kind: 'NUMBER',
         columnConstructor: Float64Array,
         columnId: 'total_mws',
+        sum: true,
+      },
+      {
+        title: 'Estimated idle transition cost (mWs)',
+        kind: 'NUMBER',
+        columnConstructor: Float64Array,
+        columnId: 'idle_cost_mws',
         sum: true,
       },
     ];
