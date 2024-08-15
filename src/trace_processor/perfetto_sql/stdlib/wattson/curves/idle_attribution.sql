@@ -133,3 +133,23 @@ FROM _interval_intersect!(
 JOIN _idle_w_threads as threads ON threads._auto_id = id_0
 JOIN _system_state_mw as power ON power._auto_id = id_1;
 
+-- Macro for easily filtering idle attribution to a specified time window. This
+-- information can then further be filtered by specific CPU and GROUP BY on
+-- either utid or upid
+CREATE PERFETTO MACRO _filter_idle_attribution(ts Expr, dur Expr)
+RETURNS TableOrSubquery AS
+(
+  SELECT
+    cost.estimate_mw * cost.dur / 1000000000 as idle_cost_mws,
+    cost.utid,
+    cost.upid,
+    cost.cpu
+  FROM _interval_intersect!(
+    (
+      _ii_table!(_idle_transition_cost),
+      (SELECT $ts as ts, $dur as dur, 0 as id)
+    ),
+    ()
+  ) ii
+  JOIN _idle_transition_cost as cost ON cost._auto_id = id_0
+);
