@@ -265,18 +265,6 @@ class TrackTracker {
   TrackId InternTrackForGroup(Group);
   TrackId InternCpuCounterTrack(CpuCounterTrackTuple);
 
-  std::optional<TrackId>* TryGetUniqueTrack(UniqueTrackType type) {
-    switch (type) {
-      case UniqueTrackType::kTrigger:
-        return &trigger_track_id_;
-      case UniqueTrackType::kInterconnect:
-        return &interconnect_events_track_id_;
-      case UniqueTrackType::kChromeLegacyGlobalInstant:
-        return &chrome_global_instant_track_id_;
-    }
-    PERFETTO_FATAL("For gcc");
-  }
-
   std::array<std::optional<TrackId>, kGroupCount> group_track_ids_;
 
   std::map<UniqueTid, TrackId> thread_tracks_;
@@ -293,20 +281,19 @@ class TrackTracker {
 
   std::map<StringId, TrackId> global_counter_tracks_by_name_;
   std::map<CpuCounterTrackTuple, TrackId> cpu_counter_tracks_;
+  std::map<std::pair<GpuCounterTrackType, uint32_t>, TrackId>
+      gpu_counter_tracks_;
   std::map<std::pair<StringId, UniqueTid>, TrackId> utid_counter_tracks_;
   std::map<std::pair<StringId, UniquePid>, TrackId> upid_counter_tracks_;
   std::map<std::pair<StringId, int32_t>, TrackId> irq_counter_tracks_;
   std::map<std::pair<StringId, int32_t>, TrackId> softirq_counter_tracks_;
-  std::map<std::pair<StringId, uint32_t>, TrackId> gpu_counter_tracks_;
   std::map<std::pair<StringId, int32_t>, TrackId> energy_counter_tracks_;
   std::map<std::pair<StringId, int32_t>, TrackId> uid_counter_tracks_;
   std::map<std::pair<StringId, int32_t>, TrackId>
       energy_per_uid_counter_tracks_;
   std::map<StringId, TrackId> linux_device_tracks_;
 
-  std::optional<TrackId> chrome_global_instant_track_id_;
-  std::optional<TrackId> trigger_track_id_;
-  std::optional<TrackId> interconnect_events_track_id_;
+  std::map<UniqueTrackType, TrackId> unique_tracks_;
 
   const StringId source_key_ = kNullStringId;
   const StringId trace_id_key_ = kNullStringId;
