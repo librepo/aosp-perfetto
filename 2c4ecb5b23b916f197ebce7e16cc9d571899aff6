@@ -16,6 +16,24 @@
       "message": "nit: Could both the undefined and !\u003d \u0027bigint\u0027 checks be placed into a separate function?",
       "revId": "2c4ecb5b23b916f197ebce7e16cc9d571899aff6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5744ebf5_ea1e3ff8",
+        "filename": "ui/src/frontend/widgets/sql/table2/well_known_columns.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-15T10:12:58Z",
+      "side": 1,
+      "message": "Unfortunately, not easily — the reason is that they also serve as typescript type guards (the compiler knows that the ts is bigint after this branch), which doesn\u0027t work if the check is in the other function.",
+      "parentUuid": "e8de247a_d0619c3b",
+      "revId": "2c4ecb5b23b916f197ebce7e16cc9d571899aff6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
