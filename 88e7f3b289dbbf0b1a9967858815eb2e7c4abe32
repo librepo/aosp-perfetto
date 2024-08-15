@@ -22,6 +22,30 @@
       },
       "revId": "88e7f3b289dbbf0b1a9967858815eb2e7c4abe32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da454f9b_ea1cec71",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 1
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-08-15T12:39:12Z",
+      "side": 1,
+      "message": "Added TODO as discussed offline",
+      "parentUuid": "004d03e4_67a52be6",
+      "range": {
+        "startLine": 716,
+        "startChar": 10,
+        "endLine": 716,
+        "endChar": 14
+      },
+      "revId": "88e7f3b289dbbf0b1a9967858815eb2e7c4abe32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
