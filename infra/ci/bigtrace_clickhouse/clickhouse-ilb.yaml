@@ -12,23 +12,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-apiVersion: apps/v1
-kind: Deployment
+apiVersion: v1
+kind: Service
 metadata:
-  name: worker
+  name: clickhouse-ilb
+  annotations:
+    networking.gke.io/load-balancer-type: "Internal"
 spec:
-  replicas: 3
+  type: LoadBalancer
+  externalTrafficPolicy: Cluster
   selector:
-    matchLabels:
-      app: worker
-  template:
-    metadata:
-      labels:
-        app: worker
-    spec:
-      containers:
-      - name: worker
-        image: docker.io/library/worker_image:latest
-        imagePullPolicy: Never
-        ports:
-        - containerPort: 5052
+    app: clickhouse
+  ports:
+  - name: tcp-port
+    protocol: TCP
+    port: 80 
+    targetPort: 9000

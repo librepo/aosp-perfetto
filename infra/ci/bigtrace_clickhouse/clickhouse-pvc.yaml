@@ -12,24 +12,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-apiVersion: apps/v1
-kind: Deployment
+apiVersion: v1
+kind: PersistentVolumeClaim
 metadata:
-  name: orchestrator-deployment
+  name: clickhouse
 spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: orchestrator-deployment
-  template:
-    metadata:
-      labels:
-        app: orchestrator-deployment
-    spec:
-      containers:
-      - image: docker.io/library/orchestrator_image:latest
-        imagePullPolicy: Never
-        name: orchestrator
-        ports:
-        - containerPort: 5051
-          protocol: TCP
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 64Gi

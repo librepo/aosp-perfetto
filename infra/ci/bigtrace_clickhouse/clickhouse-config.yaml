@@ -13,14 +13,20 @@
 # limitations under the License.
 
 apiVersion: v1
-kind: Service
+kind: ConfigMap
 metadata:
-  name: worker
-spec:
-  clusterIP: None
-  ports:
-  - protocol: TCP
-    port: 5052
-    targetPort: 5052
-  selector:
-    app: worker
+  name: clickhouse-configmap
+data:
+  config.xml: |
+    <clickhouse>
+      <listen_host>0.0.0.0</listen_host>
+      <path>/data/clickhouse</path>
+      <user_directories>
+        <local_directory>
+          <path>/data/</path>
+        </local_directory>
+      </user_directories>
+      <user_defined_executable_functions_config>
+        /data/clickhouse/*_function.xml
+      </user_defined_executable_functions_config>
+    </clickhouse>
