@@ -129,7 +129,6 @@ SystemProbesParser::SystemProbesParser(TraceProcessorContext* context)
       bytes_unit_id_(context->storage->InternString("bytes")),
       available_chunks_unit_id_(
           context->storage->InternString("available chunks")),
-      num_forks_name_id_(context->storage->InternString("num_forks")),
       num_irq_total_name_id_(context->storage->InternString("num_irq_total")),
       num_softirq_total_name_id_(
           context->storage->InternString("num_softirq_total")),
@@ -395,7 +394,7 @@ void SystemProbesParser::ParseSysStats(int64_t ts, ConstBytes blob) {
 
   if (sys_stats.has_num_forks()) {
     TrackId track = context_->track_tracker->InternGlobalCounterTrack(
-        TrackTracker::Group::kDeviceState, num_forks_name_id_);
+        TrackTracker::GlobalCounterTrackType::kForksCount);
     context_->event_tracker->PushCounter(
         ts, static_cast<double>(sys_stats.num_forks()), track);
   }

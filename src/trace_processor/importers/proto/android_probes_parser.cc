@@ -26,6 +26,7 @@
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/metadata_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
+#include "src/trace_processor/importers/common/track_tracker.h"
 #include "src/trace_processor/importers/syscalls/syscall_tracker.h"
 #include "src/trace_processor/types/tcp_state.h"
 #include "src/trace_processor/types/trace_processor_context.h"
@@ -414,7 +415,7 @@ void AndroidProbesParser::ParseInitialDisplayState(int64_t ts,
   protos::pbzero::InitialDisplayState::Decoder state(blob.data, blob.size);
 
   TrackId track = context_->track_tracker->InternGlobalCounterTrack(
-      TrackTracker::Group::kDeviceState, screen_state_id_);
+      TrackTracker::GlobalCounterTrackType::kScreenState);
   context_->event_tracker->PushCounter(ts, state.display_state(), track);
 }
 

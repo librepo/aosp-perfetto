@@ -55,7 +55,6 @@ class SystemProbesParser {
   const StringId bytes_unit_id_;
   const StringId available_chunks_unit_id_;
 
-  const StringId num_forks_name_id_;
   const StringId num_irq_total_name_id_;
   const StringId num_softirq_total_name_id_;
   const StringId oom_score_adj_id_;
