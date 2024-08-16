@@ -40,6 +40,30 @@
       ],
       "revId": "530643fc9c8594d9379a9c9288fdcd37568efe78",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec6d69c_bf0ea30d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/curves/idle_attribution.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-08-16T23:35:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d8ae5c4c_82c12a96",
+      "range": {
+        "startLine": 17,
+        "startChar": 47,
+        "endLine": 18,
+        "endChar": 56
+      },
+      "revId": "530643fc9c8594d9379a9c9288fdcd37568efe78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
