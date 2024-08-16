@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6cc1e16_01d1aca9",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-16T15:56:12Z",
+      "side": 1,
+      "message": "nit: else is not necessary if you are returning in if.",
+      "range": {
+        "startLine": 165,
+        "startChar": 41,
+        "endLine": 166,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "70e46c05_b8c74ffa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/trace_processor_impl.cc",
+              "range": {
+                "startLine": 166,
+                "startChar": 0,
+                "endLine": 172,
+                "endChar": 0
+              },
+              "replacement": "      return base::ErrStatus(\"Attempt to create new metric function \u0027%s\u0027 for \"\n                             \"different descriptor \u0027%s\u0027 that conflicts with \"\n                             \"\u0027%s\u0027\",\n                             fn_name.c_str(), desc.full_name().c_str(),\n                             registered_fn-\u003esecond.c_str());\n"
+            },
+            {
+              "path": "src/trace_processor/trace_processor_impl.cc",
+              "range": {
+                "startLine": 173,
+                "startChar": 0,
+                "endLine": 173,
+                "endChar": 0
+              },
+              "replacement": "    RegisterFunction\u003cmetrics::BuildProto\u003e(\n        engine, fn_name.c_str(), -1,\n        std::make_unique\u003cmetrics::BuildProto::Context\u003e(\n            metrics::BuildProto::Context{tp, pool, i}));\n    proto_fn_name_to_path-\u003eemplace(fn_name, desc.full_name());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e7cbdae8cc52f54e5481435bcf9f862604c8a39a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
