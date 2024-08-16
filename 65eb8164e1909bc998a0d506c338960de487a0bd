@@ -1,0 +1,203 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d97912bc_d147f3cc",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-16T12:49:05Z",
+      "side": 1,
+      "message": "There is no need to drop a table/view in stdlib as we are making sure that everything is run at most once.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 4
+      },
+      "revId": "65eb8164e1909bc998a0d506c338960de487a0bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9fdaafd_8cf93bd5",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-16T12:49:05Z",
+      "side": 1,
+      "message": "I would not care that much about the source of the data. cpu_idle_time_in_state?",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 55
+      },
+      "revId": "65eb8164e1909bc998a0d506c338960de487a0bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03bb0938_46d851a6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-16T12:49:05Z",
+      "side": 1,
+      "message": "Not needed",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6397caf1_2437fadc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "65eb8164e1909bc998a0d506c338960de487a0bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1dca584_81e53691",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-16T12:49:05Z",
+      "side": 1,
+      "message": "State name.",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4f8a6495_dd8087b0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "  -- State name.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "65eb8164e1909bc998a0d506c338960de487a0bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fec3cd0_52323f7e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-16T12:49:05Z",
+      "side": 1,
+      "message": "Maybe it would be better to return time in state and duration so far and then allow people (or write another function) to calculate the percentages. It feels weird to lose this data.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4ca820b8_7b0170e3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "-- Tracks the time spent in each state, over time.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "  -- Time spent in this state.\n  time_in_state LONG\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "  total_residency as time_in_state\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "  (MAX(0,time_slice - SUM(total_residency))) AS time_in_state\n"
+            }
+          ]
+        }
+      ],
+      "revId": "65eb8164e1909bc998a0d506c338960de487a0bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
