@@ -22,6 +22,30 @@
       },
       "revId": "97cb54d93fed505533310288320dfe5352cb6eec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e8a7b7a_d0a0e8bb",
+        "filename": "infra/bigtrace_clickhouse/clickhouse-config.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-08-16T10:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6118cd7_eef38bee",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 52
+      },
+      "revId": "97cb54d93fed505533310288320dfe5352cb6eec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
