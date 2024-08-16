@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58d5fc94_8daa0487",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-16T16:28:13Z",
+      "side": 1,
+      "message": "There is one tip I recommend for writing long documentation - put it into google docs to find all of the typos and missing commas.",
+      "revId": "3ca19961e3027da209225e12caf41eb02877f4ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86de0ac3_0e4140cf",
         "filename": "docs/deployment/bigtrace.md",
         "patchSetId": 1
@@ -34,6 +51,47 @@
                 "endChar": 0
               },
               "replacement": "### **NOTE: This doc is designed for administrators of Bigtrace services NOT Bigtrace users. Googlers should look at go/bigtrace instead**\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3ca19961e3027da209225e12caf41eb02877f4ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f28fa269_5a2b26b5",
+        "filename": "docs/deployment/bigtrace.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-16T16:28:13Z",
+      "side": 1,
+      "message": "ws",
+      "range": {
+        "startLine": 15,
+        "startChar": 129,
+        "endLine": 15,
+        "endChar": 130
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ca3babcf_3a60e702",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/deployment/bigtrace.md",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "- The Python API exists in the Perfetto python library and can be used similar to the TraceProcessor and BatchTraceProcessor APIs\n"
             }
           ]
         }
