@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6118cd7_eef38bee",
+        "filename": "infra/bigtrace_clickhouse/clickhouse-config.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-16T09:54:37Z",
+      "side": 1,
+      "message": "Is there a reason these files should not be in infra/bigtrace/clickhouse?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 52
+      },
+      "revId": "97cb54d93fed505533310288320dfe5352cb6eec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
