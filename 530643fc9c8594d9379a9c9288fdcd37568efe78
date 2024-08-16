@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8ae5c4c_82c12a96",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/curves/idle_attribution.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-16T09:44:33Z",
+      "side": 1,
+      "message": "The viz module cannot be depended upon by other modules. Please don\u0027t do this.",
+      "range": {
+        "startLine": 17,
+        "startChar": 47,
+        "endLine": 18,
+        "endChar": 56
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "32366326_a89418e1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/wattson/curves/idle_attribution.sql",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "530643fc9c8594d9379a9c9288fdcd37568efe78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
