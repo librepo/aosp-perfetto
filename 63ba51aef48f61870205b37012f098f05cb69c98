@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44cb319a_439b7e05",
+        "filename": "src/bigtrace/worker/worker_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-16T11:08:08Z",
+      "side": 1,
+      "message": "Writing the file to disk is absolutely not the right approach (for example, what happens if two threads with two TPs do this?\n\nInstead, the bytes of the data should be streamed into trace processor using the ParseTrace and NotifyEndOfFile functions.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b1a5ac21_ec02aab1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/worker/worker_impl.cc",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "#include \"perfetto/ext/base/string_utils.h\"\n"
+            },
+            {
+              "path": "src/bigtrace/worker/worker_impl.cc",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "grpc::Status GetFromGcsBucket(const std::string\u0026 bucket_name, const std::string\u0026 bucket_trace_path,\n                              std::string\u0026 trace) {\n"
+            },
+            {
+              "path": "src/bigtrace/worker/worker_impl.cc",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "  trace \u003d trace_response-\u003ebody;\n"
+            },
+            {
+              "path": "src/bigtrace/worker/worker_impl.cc",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/bigtrace/worker/worker_impl.cc",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "    std::string trace;\n    grpc::Status status \u003d GetFromGcsBucket(bucket_name, bucket_trace_path, trace);\n"
+            },
+            {
+              "path": "src/bigtrace/worker/worker_impl.cc",
+              "range": {
+                "startLine": 111,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": "    file_name \u003d base::StringFromMemBlock(\n        reinterpret_cast\u003cconst char*\u003e(trace.data()), trace.size());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "63ba51aef48f61870205b37012f098f05cb69c98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32d467f9_215fce2a",
+        "filename": "src/bigtrace/worker/worker_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-16T11:08:08Z",
+      "side": 1,
+      "message": "ALl of this should live in a different file.",
+      "range": {
+        "startLine": 28,
+        "startChar": 11,
+        "endLine": 76,
+        "endChar": 1
+      },
+      "revId": "63ba51aef48f61870205b37012f098f05cb69c98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93707bcf_94d7126d",
+        "filename": "src/bigtrace/worker/worker_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-16T11:08:08Z",
+      "side": 1,
+      "message": "Really this should be handled by having a /gcs prefix to the path. Files locally should have a /local prefix. We should have a proper registry (which lives in the ServerContext) to keep track of these. All of this should be registered in the constructor.\n\nThis needs some significant rework.",
+      "range": {
+        "startLine": 89,
+        "startChar": 3,
+        "endLine": 101,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8d3c8d46_e7442c36",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/worker/worker_impl.cc",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/bigtrace/worker/worker_impl.cc",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "  std::string file_name \u003d args-\u003etrace();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "63ba51aef48f61870205b37012f098f05cb69c98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
