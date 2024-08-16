@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c48cb6_4044d359",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-16T09:47:06Z",
+      "side": 1,
+      "message": "As before, please don\u0027t put in the CI folder: this should have a separate folder.",
+      "revId": "31df06b1dec670e508b7fcc2d30fb6b2eed597a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
