@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68a4d16f_052b4df6",
+        "filename": "infra/ci/bigtrace_clickhouse/clickhouse-config.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-16T09:45:11Z",
+      "side": 1,
+      "message": "This should definitely not be in the CI folder. Please add a new top level folder",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 52
+      },
+      "revId": "070d1df0879b99386fcd29b1407c845af83c00e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
