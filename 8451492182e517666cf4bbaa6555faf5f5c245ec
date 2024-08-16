@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b0bce70_4008d061",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-08-16T01:09:13Z",
+      "side": 1,
+      "message": "I need to disable presubmit tests on git_main that are dependent on this in order for presubmit here to pass",
+      "revId": "8451492182e517666cf4bbaa6555faf5f5c245ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
