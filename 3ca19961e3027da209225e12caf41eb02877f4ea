@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86de0ac3_0e4140cf",
+        "filename": "docs/deployment/bigtrace.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-16T09:46:37Z",
+      "side": 1,
+      "message": "Please also add a note that this is only for non-Googlers. Googlers should look at go/bigtrace instead.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 93
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "939cb1bb_5e1af654",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/deployment/bigtrace.md",
+              "range": {
+                "startLine": 3,
+                "startChar": 0,
+                "endLine": 4,
+                "endChar": 0
+              },
+              "replacement": "### **NOTE: This doc is designed for administrators of Bigtrace services NOT Bigtrace users. Googlers should look at go/bigtrace instead**\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3ca19961e3027da209225e12caf41eb02877f4ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27ce54b8_aa4480b6",
+        "filename": "docs/deployment/bigtrace.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-16T09:46:37Z",
+      "side": 1,
+      "message": "Having some screenshots here would really help.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b5e9f08a_63225765",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/deployment/bigtrace.md",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "![Create a cluster](/docs/images/bigtrace/create-cluster.png)\n\n"
+            },
+            {
+              "path": "docs/deployment/bigtrace.md",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "![Create a cluster](/docs/images/bigtrace/create-cluster-2.png)\n\n"
+            },
+            {
+              "path": "docs/deployment/bigtrace.md",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "gcloud container clusters get-credentials [CLUSTER_NAME] --zone [ZONE] --project [PROJECT_NAME]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3ca19961e3027da209225e12caf41eb02877f4ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
