@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68681919_f6899ae7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-16T05:17:02Z",
+      "side": 1,
+      "message": "After syncing the test data, from `git cl presubmit -v -v`, it ran `perfetto/PRESUBMIT.py` and `test/trace_processor/PRESUBMIT.py` there were no errors.\n\nShould there have been other presubmit scripts that should have run?",
+      "parentUuid": "6550e335_31ca5764",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "c6f47b966dfba1faaef579f1b67a8ec8be071df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67aa4571_f40fc087",
         "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
         "patchSetId": 1
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "Ack, thanks for the explanation! I\u0027m trying to clean up the tracks now so I hope it would be cleaner (for me :)) in the future that we are talking about different tracks here.",
       "parentUuid": "13d7e1fc_4e715b60",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 55
+      },
+      "revId": "c6f47b966dfba1faaef579f1b67a8ec8be071df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e694d4e_7c1e5109",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-16T05:17:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cc55623e_4423d0fc",
       "range": {
         "startLine": 21,
         "startChar": 22,
@@ -250,6 +298,30 @@
       "writtenOn": "2024-08-13T10:39:30Z",
       "side": 1,
       "message": "Please take a look at counter_leading_intervals macro (https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/perfetto_sql/stdlib/counters/intervals.sql;l\u003d43?q\u003df:external%2Fperfetto%20f:trace_processor%20leading_intervals) and make sure this wouldn\u0027t be easier/cleaner/more accurate than operations you are doing here.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "c6f47b966dfba1faaef579f1b67a8ec8be071df4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d6d8654_6befc1a3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-16T05:17:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "afbce0c4_126cf4c8",
       "range": {
         "startLine": 37,
         "startChar": 0,

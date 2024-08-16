@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdcfcd7c_1879f30b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-16T05:17:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a04432bd_cde1cd0c",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 43
+      },
+      "revId": "a01e35821bb9910bafceaed1d550882158383fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3390b3e3_66638920",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-14T10:29:50Z",
       "side": 1,
       "message": "WS. If you use vscode there is a \"trim whitespace\" command",
+      "range": {
+        "startLine": 20,
+        "startChar": 73,
+        "endLine": 20,
+        "endChar": 74
+      },
+      "revId": "a01e35821bb9910bafceaed1d550882158383fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a280a11d_c14a1b0b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-16T05:17:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3390b3e3_66638920",
       "range": {
         "startLine": 20,
         "startChar": 73,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72822837_4f7bbb57",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-16T05:17:02Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "16bae68d_edf1199e",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "a01e35821bb9910bafceaed1d550882158383fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46c29ae6_326f20b3",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-08-14T10:29:50Z",
       "side": 1,
       "message": "Why do you fetch this column?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 10
+      },
+      "revId": "a01e35821bb9910bafceaed1d550882158383fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76458048_30654be1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-16T05:17:02Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "46c29ae6_326f20b3",
       "range": {
         "startLine": 36,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ccf3ff_b0545019",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-16T05:17:02Z",
+      "side": 1,
+      "message": "Added a comment",
+      "parentUuid": "67d33fbf_3cafcd96",
+      "range": {
+        "startLine": 47,
+        "startChar": 58,
+        "endLine": 47,
+        "endChar": 132
+      },
+      "revId": "a01e35821bb9910bafceaed1d550882158383fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9b875f5_317b1e59",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e082e022_8838c365",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-16T05:17:02Z",
+      "side": 1,
+      "message": "Since the LAG offset is 1, the first row will have NULL value.",
+      "parentUuid": "a9b875f5_317b1e59",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 28
+      },
+      "revId": "a01e35821bb9910bafceaed1d550882158383fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0139f28f_7d9d9413",
@@ -152,6 +296,30 @@
       "writtenOn": "2024-08-14T10:29:50Z",
       "side": 1,
       "message": "Why do you group by duration?",
+      "range": {
+        "startLine": 65,
+        "startChar": 12,
+        "endLine": 65,
+        "endChar": 24
+      },
+      "revId": "a01e35821bb9910bafceaed1d550882158383fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b096a507_00ebc2b0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-16T05:17:02Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "0139f28f_7d9d9413",
       "range": {
         "startLine": 65,
         "startChar": 12,
