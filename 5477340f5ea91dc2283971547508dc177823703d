@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "518aa2fd_6433d3d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-16T18:16:24Z",
+      "side": 1,
+      "message": "Looks great!",
+      "revId": "5477340f5ea91dc2283971547508dc177823703d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45c523c3_e230e506",
+        "filename": "ui/src/frontend/widgets/sql/table/render_cell.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-16T18:16:24Z",
+      "side": 1,
+      "message": "A cool trick I found: typescript wont warn you if you add a new filter option but forget to update this map, but if you use a `Record` it will:\n\n```suggestion\nexport const FILTER_OPTION_TO_OP: Record\u003cFilterOptions, string\u003e \u003d {\n  [FilterOptions.GLOB]: \u0027glob\u0027,\n  [FilterOptions.EQUALS_TO]: \u0027\u003d\u0027,\n  [FilterOptions.NOT_EQUALS_TO]: \u0027!\u003d\u0027,\n  [FilterOptions.GREATER_THAN]: \u0027\u003e\u0027,\n  [FilterOptions.GREATER_OR_EQUALS_THAN]: \u0027\u003e\u003d\u0027,\n  [FilterOptions.LESS_THAN]: \u0027\u003c\u0027,\n  [FilterOptions.LESS_OR_EQUALS_THAN]: \u0027\u003c\u003d\u0027,\n  [FilterOptions.IS_NULL]: \u0027IS NULL\u0027,\n  [FilterOptions.IS_NOT_NULL]: \u0027IS NOT NULL\u0027,\n};\n```",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 3
+      },
+      "revId": "5477340f5ea91dc2283971547508dc177823703d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
