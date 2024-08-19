@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ff65307_3cb9aa0c",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-19T03:52:54Z",
+      "side": 1,
+      "message": "The whitespace is also part of the original output I sampled from. Is it okay to leave it in?",
+      "fixSuggestions": [
+        {
+          "fixId": "01dd8279_8c9711b8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source_unittest.cc",
+              "range": {
+                "startLine": 217,
+                "startChar": 0,
+                "endLine": 218,
+                "endChar": 0
+              },
+              "replacement": "0: 200Mhz\n"
+            },
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source_unittest.cc",
+              "range": {
+                "startLine": 219,
+                "startChar": 0,
+                "endLine": 220,
+                "endChar": 0
+              },
+              "replacement": "2: 2000Mhz\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9540d5288e28a4528c0ca558357ea1559fcf60bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

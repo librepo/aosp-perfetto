@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e9941d4_f50050c2",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-19T03:52:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cc26243_77292e05",
+      "range": {
+        "startLine": 386,
+        "startChar": 24,
+        "endLine": 386,
+        "endChar": 41
+      },
+      "revId": "10e785c32891dab6007aac5ad35491c7774ba509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b08a88f1_577bee3a",
@@ -58,6 +82,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8d70f04_86497db1",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-19T03:52:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b08a88f1_577bee3a",
+      "revId": "10e785c32891dab6007aac5ad35491c7774ba509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "622b673b_842990e4",
@@ -71,6 +113,24 @@
       "writtenOn": "2024-08-13T16:04:03Z",
       "side": 1,
       "message": "Is this for all qualcomm GPUs or for a specific SoC? If it\u0027s for a specific SoC, can you please add a comment? Thanks!",
+      "revId": "10e785c32891dab6007aac5ad35491c7774ba509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bc67bc0_3f50188f",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-19T03:52:54Z",
+      "side": 1,
+      "message": "I wasn\u0027t able to get this confirmed explicitly but it was suggested that generally the paths are consistent across SoCs. Hope that is sufficient, and I can add more documentation if it is discovered.",
+      "parentUuid": "622b673b_842990e4",
       "revId": "10e785c32891dab6007aac5ad35491c7774ba509",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
