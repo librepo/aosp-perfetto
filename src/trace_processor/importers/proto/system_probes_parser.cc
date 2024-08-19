@@ -777,8 +777,14 @@ void SystemProbesParser::ParseSystemInfo(ConstBytes blob) {
   if (packet.has_android_hardware_revision()) {
     context_->metadata_tracker->SetMetadata(
         metadata::android_hardware_revision,
+<<<<<<< HEAD
         Variadic::String(context_->storage->InternString(
             packet.android_hardware_revision())));
+=======
+        Variadic::String(
+            context_->storage->InternString(
+                packet.android_hardware_revision())));
+>>>>>>> eb59ed45c1 (tp: Add hardware revision to TraceProcessor)
   }
 
   page_size_ = packet.page_size();
