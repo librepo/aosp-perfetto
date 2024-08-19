@@ -212,6 +212,30 @@
       ],
       "revId": "63ba51aef48f61870205b37012f098f05cb69c98",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3071f253_b105f3ef",
+        "filename": "src/bigtrace/worker/worker_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-19T19:16:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "93707bcf_94d7126d",
+      "range": {
+        "startLine": 89,
+        "startChar": 3,
+        "endLine": 101,
+        "endChar": 0
+      },
+      "revId": "63ba51aef48f61870205b37012f098f05cb69c98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

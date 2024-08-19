@@ -1,0 +1,561 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94d5b5d7_2ecd9559",
+        "filename": "src/bigtrace/worker/repository_policies/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-19T19:16:10Z",
+      "side": 1,
+      "message": "Would be cleaner if we assert this, this won\u0027t be included unless included.",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "02e44f67cf038a38fb49121d3dca2945461c956f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "892820de_aa4646da",
+        "filename": "src/bigtrace/worker/repository_policies/gcs_trace_processor_loader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-19T19:16:10Z",
+      "side": 1,
+      "message": "Please extract all the constants here as constexprs in the anonymous namespace.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "32ed03bf_872e78e4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/worker/repository_policies/gcs_trace_processor_loader.cc",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "namespace {\nconstexpr char kServiceAccount[] \u003d \"default\";\nconstexpr char kMetadataDomain[] \u003d \"http://metadata.google.internal\";\nconstexpr char kMetadataPath[] \u003d\n    \"/computeMetadata/v1/instance/\"\n    \"service-accounts/\" +\n    kServiceAccount + \"/token\";\nconstexpr char kTraceDomain[] \u003d \"https://storage.googleapis.com\";\n}  // namespace\n"
+            },
+            {
+              "path": "src/bigtrace/worker/repository_policies/gcs_trace_processor_loader.cc",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/bigtrace/worker/repository_policies/gcs_trace_processor_loader.cc",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "  httplib::Client metadata_client(kMetadataDomain);\n"
+            },
+            {
+              "path": "src/bigtrace/worker/repository_policies/gcs_trace_processor_loader.cc",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "      metadata_client.Get(kMetadataPath, metadata_headers);\n"
+            },
+            {
+              "path": "src/bigtrace/worker/repository_policies/gcs_trace_processor_loader.cc",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/bigtrace/worker/repository_policies/gcs_trace_processor_loader.cc",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "  httplib::Client trace_client(kTraceDomain);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "02e44f67cf038a38fb49121d3dca2945461c956f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa0ea097_53140934",
+        "filename": "src/bigtrace/worker/repository_policies/gcs_trace_processor_loader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-19T19:16:10Z",
+      "side": 1,
+      "message": "nit remove?",
+      "range": {
+        "startLine": 73,
+        "startChar": 49,
+        "endLine": 74,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ec53f033_fa1d54d8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/worker/repository_policies/gcs_trace_processor_loader.cc",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "      [](const char* data, size_t data_length) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "02e44f67cf038a38fb49121d3dca2945461c956f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49f66a47_46195634",
+        "filename": "src/bigtrace/worker/repository_policies/gcs_trace_processor_loader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-19T19:16:10Z",
+      "side": 1,
+      "message": "RETURN_IF_ERROR",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "72b04ea0_edfd8d3b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/worker/repository_policies/gcs_trace_processor_loader.cc",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": "  RETURN_IF_ERROR(response_status);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "02e44f67cf038a38fb49121d3dca2945461c956f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cac0c48e_66da66a1",
+        "filename": "src/bigtrace/worker/repository_policies/gcs_trace_processor_loader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-19T19:16:10Z",
+      "side": 1,
+      "message": "This should be in cc file",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7fc57e20_c86de14c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/worker/repository_policies/gcs_trace_processor_loader.h",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "02e44f67cf038a38fb49121d3dca2945461c956f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54291643_23503515",
+        "filename": "src/bigtrace/worker/repository_policies/local_trace_processor_loader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-19T19:16:10Z",
+      "side": 1,
+      "message": "RETURN_IF_ERROR",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 3
+      },
+      "revId": "02e44f67cf038a38fb49121d3dca2945461c956f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c274b756_41eadfae",
+        "filename": "src/bigtrace/worker/repository_policies/trace_processor_loader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-19T19:16:10Z",
+      "side": 1,
+      "message": "Please add a comment explaining what the purpose of this interface is.",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "671dec8f_1ff7ad62",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/worker/repository_policies/trace_processor_loader.h",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "// This interface is used to load a trace processor from a trace file.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "02e44f67cf038a38fb49121d3dca2945461c956f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b6a6702_485d47a5",
+        "filename": "src/bigtrace/worker/repository_policies/trace_processor_loader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-19T19:16:10Z",
+      "side": 1,
+      "message": "This is not necessary.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e06d7859_73ba45c7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/worker/repository_policies/trace_processor_loader.h",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "  TraceProcessorLoader() \u003d default;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "02e44f67cf038a38fb49121d3dca2945461c956f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac6ed9a_ff345fcd",
+        "filename": "src/bigtrace/worker/repository_policies/trace_processor_loader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-19T19:16:10Z",
+      "side": 1,
+      "message": "This is not necessary.",
+      "range": {
+        "startLine": 27,
+        "startChar": 44,
+        "endLine": 30,
+        "endChar": 73
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1a145e3b_7290dff5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/worker/repository_policies/trace_processor_loader.h",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "  TraceProcessorLoader() \u003d default;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "02e44f67cf038a38fb49121d3dca2945461c956f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "585fac6f_cb761d3f",
+        "filename": "src/bigtrace/worker/repository_policies/trace_processor_loader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-19T19:16:10Z",
+      "side": 1,
+      "message": "Please add a comment.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c4de2409_89c774c5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/worker/repository_policies/trace_processor_loader.h",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "  // Loads a trace processor from the given path.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "02e44f67cf038a38fb49121d3dca2945461c956f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9e982b2_48bb012b",
+        "filename": "src/bigtrace/worker/repository_policies/trace_processor_loader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-19T19:16:10Z",
+      "side": 1,
+      "message": "Please put this at the top",
+      "range": {
+        "startLine": 33,
+        "startChar": 50,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8af36ae1_6dfa31a4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/worker/repository_policies/trace_processor_loader.h",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "  virtual base::StatusOr\u003cstd::unique_ptr\u003ctrace_processor::TraceProcessor\u003e\u003e\n  LoadTraceProcessor(const std::string\u0026 path) \u003d 0;\n\n"
+            },
+            {
+              "path": "src/bigtrace/worker/repository_policies/trace_processor_loader.h",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "02e44f67cf038a38fb49121d3dca2945461c956f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bba5d951_61727ee3",
+        "filename": "src/bigtrace/worker/repository_policies/trace_processor_loader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-19T19:16:10Z",
+      "side": 1,
+      "message": "Please add some comments here.",
+      "range": {
+        "startLine": 23,
+        "startChar": 30,
+        "endLine": 37,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8aadebad_53f2c2c4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/worker/repository_policies/trace_processor_loader.h",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "// This class is used to load a trace processor from a file.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "02e44f67cf038a38fb49121d3dca2945461c956f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3238c06_64955396",
+        "filename": "src/bigtrace/worker/worker_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-19T19:16:10Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 50,
+        "startChar": 60,
+        "endLine": 53,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a30b41e7_7f9445ef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/worker/worker_impl.cc",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "  std::string path \u003d args_trace.substr(prefix.length() + 1,\n                                       args_trace.length() - prefix.length() - 1);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "02e44f67cf038a38fb49121d3dca2945461c956f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
