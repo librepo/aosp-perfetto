@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8a56f01_9b30bc4c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-19T04:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d97912bc_d147f3cc",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 4
+      },
+      "revId": "65eb8164e1909bc998a0d506c338960de487a0bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9fdaafd_8cf93bd5",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-16T12:49:05Z",
       "side": 1,
       "message": "I would not care that much about the source of the data. cpu_idle_time_in_state?",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 55
+      },
+      "revId": "65eb8164e1909bc998a0d506c338960de487a0bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1585c223_1166ac06",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-19T04:14:44Z",
+      "side": 1,
+      "message": "Time in state seem like it refers more to the raw numbers, I\u0027d prefer to keep it differentiated in this case.",
+      "parentUuid": "a9fdaafd_8cf93bd5",
       "range": {
         "startLine": 21,
         "startChar": 22,
@@ -88,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d009ebc_573f0af0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-19T04:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03bb0938_46d851a6",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "revId": "65eb8164e1909bc998a0d506c338960de487a0bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1dca584_81e53691",
@@ -125,6 +197,30 @@
           ]
         }
       ],
+      "revId": "65eb8164e1909bc998a0d506c338960de487a0bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d30fe8b3_eb3eb55f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-19T04:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1dca584_81e53691",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 27
+      },
       "revId": "65eb8164e1909bc998a0d506c338960de487a0bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -196,6 +292,30 @@
           ]
         }
       ],
+      "revId": "65eb8164e1909bc998a0d506c338960de487a0bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1470ec90_edd21663",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-19T04:14:44Z",
+      "side": 1,
+      "message": "The time in state is still available under the general `cpu_counter_tracks`?\nThe SQL module is intended to take care of these calculations on top of those values.",
+      "parentUuid": "9fec3cd0_52323f7e",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 24
+      },
       "revId": "65eb8164e1909bc998a0d506c338960de487a0bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
