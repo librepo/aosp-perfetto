@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5799b5d8_d41f57a7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-19T09:55:16Z",
+      "side": 1,
+      "message": "I really like the idea of this table but I think it\u0027s not clear from documentation what is happening. Name of the table doesn\u0027t state much, it even looks like just data from all residency counters (which is not true). ts/name/idle_percentage split without dur suggests that it\u0027s the percentage of time all CPUs spent in this state so far (since start of the trace). Counters are stating what is the value at the point of time, so it\u0027s not inherently obvious how are values in the counters translated to any percentage. \n\nI suggest you also return the duration (the time_slice) and total time spent (total residency). Duration to be able to reason about what would the percentage even mean here, plus there would be no need to recalculate duration when someone wants to use this table and total time spent as I imagine it would be very helpful is someone would any other aggregation. \n\nPlease take those suggestions into account to try to provide a clearer name. Ideas such as counters are implementation details of trace processor. What values do this table really contain?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "c1fee1ed20dbd21ffbfaee3ed21726942e710b52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
