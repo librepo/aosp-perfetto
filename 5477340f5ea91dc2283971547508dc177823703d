@@ -39,6 +39,75 @@
       },
       "revId": "5477340f5ea91dc2283971547508dc177823703d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98cebaa2_75d2b2a8",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-19T15:06:01Z",
+      "side": 1,
+      "message": "Probably this needs to go after sorting-related options, probably above \"Create histogram\" one.",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 0
+      },
+      "revId": "5477340f5ea91dc2283971547508dc177823703d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "422b6f56_9f4567f8",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-19T15:06:01Z",
+      "side": 1,
+      "message": "Why do we support \"GLOB\" for numeric data?",
+      "range": {
+        "startLine": 276,
+        "startChar": 46,
+        "endLine": 276,
+        "endChar": 66
+      },
+      "revId": "5477340f5ea91dc2283971547508dc177823703d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2355f526_8d465a1a",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-19T15:06:01Z",
+      "side": 1,
+      "message": "Differentiating treatment of the columns by their type is something that I haven\u0027t quite figured yet — this probably need to be a part of the column definition rather than snooping the first row.\n\nThe key problem here is consistency: e.g. the first value might as well be \u0027null\u0027, which would throw a bunch of calculations off here.\n\nFor now, I would probably suggest just allowing the user to add all filters to any column (or, optionally, make this a part of column definition).",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 312,
+        "endChar": 76
+      },
+      "revId": "5477340f5ea91dc2283971547508dc177823703d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
