@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7fe2da7_5ec00d0a",
+        "filename": "src/tracing/service/tracing_service_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6040,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-19T12:00:53Z",
+      "side": 1,
+      "message": "how long does this test take? integration tests are fine if they are longer but it\u0027s nice to keep unittests shorter (I find myself running them frequently to try changes)",
+      "range": {
+        "startLine": 6040,
+        "startChar": 31,
+        "endLine": 6040,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e2205b89_ecef9fd3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tracing/service/tracing_service_impl_unittest.cc",
+              "range": {
+                "startLine": 6039,
+                "startChar": 0,
+                "endLine": 6082,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a6dee6f92c0527f0c1af063f648aa153c567d663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
