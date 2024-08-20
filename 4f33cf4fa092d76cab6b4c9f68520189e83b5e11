@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd7ede36_c8a6e787",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-20T15:24:41Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "4f33cf4fa092d76cab6b4c9f68520189e83b5e11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e22ec424_454bd10f",
+        "filename": "ui/src/frontend/widgets/sql/details/registry.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-20T15:24:41Z",
+      "side": 1,
+      "message": "Can we call this file something more specific like `sql_ref_renderer_registry.ts` or similar?",
+      "revId": "4f33cf4fa092d76cab6b4c9f68520189e83b5e11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
