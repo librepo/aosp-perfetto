@@ -125,7 +125,7 @@ config("extra_warnings") {
 
 config("no_exceptions") {
   # Exceptions are disabled by default on Windows (Use /EHsc to enable them).
-  if (!is_win) {
+  if (is_win) {
     cflags_cc = [ "-fno-exceptions" ]
   }
 }
