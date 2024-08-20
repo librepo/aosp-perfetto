@@ -27,7 +27,7 @@ import {
   LegacyFlamegraphDetailsPanel,
   FlamegraphSelectionParams,
 } from './legacy_flamegraph_panel';
-import {AreaSelection, ProfileType, TrackState} from '../common/state';
+import {AreaSelection, ProfileType} from '../common/state';
 import {assertExists} from '../base/logging';
 import {Monitor} from '../base/monitor';
 import {
@@ -41,6 +41,7 @@ import {
   metricsFromTableOrSubquery,
 } from '../core/query_flamegraph';
 import {DisposableStack} from '../base/disposable_stack';
+import {TrackNode} from './workspace';
 
 interface View {
   key: string;
@@ -267,9 +268,12 @@ class AreaDetailsPanel implements m.ClassComponent {
       return this.sliceFlamegraphAttrs;
     }
     const trackIds = [];
-    for (const trackId of currentSelection.tracks) {
-      const track: TrackState | undefined = globals.state.tracks[trackId];
-      const trackInfo = globals.trackManager.resolveTrackInfo(track?.uri);
+    for (const trackKey of currentSelection.tracks) {
+      const track: TrackNode | undefined = globals.workspace.flatTracks.find(
+        (t) => t.key === trackKey,
+      );
+      const trackInfo =
+        track && globals.trackManager.resolveTrackInfo(track.uri);
       if (trackInfo?.tags?.kind !== THREAD_SLICE_TRACK_KIND) {
         continue;
       }
@@ -384,9 +388,11 @@ export class AggregationsTabs implements Disposable {
 
 function getUpidsFromPerfSampleAreaSelection(currentSelection: AreaSelection) {
   const upids = [];
-  for (const trackId of currentSelection.tracks) {
-    const track: TrackState | undefined = globals.state.tracks[trackId];
-    const trackInfo = globals.trackManager.resolveTrackInfo(track?.uri);
+  for (const trackKey of currentSelection.tracks) {
+    const track: TrackNode | undefined = globals.workspace.flatTracks.find(
+      (t) => t.key === trackKey,
+    );
+    const trackInfo = track && globals.trackManager.resolveTrackInfo(track.uri);
     if (trackInfo?.tags?.kind !== PERF_SAMPLES_PROFILE_TRACK_KIND) {
       continue;
     }
@@ -400,9 +406,11 @@ function getUpidsFromPerfSampleAreaSelection(currentSelection: AreaSelection) {
 
 function getUtidsFromPerfSampleAreaSelection(currentSelection: AreaSelection) {
   const utids = [];
-  for (const trackId of currentSelection.tracks) {
-    const track: TrackState | undefined = globals.state.tracks[trackId];
-    const trackInfo = globals.trackManager.resolveTrackInfo(track?.uri);
+  for (const trackKey of currentSelection.tracks) {
+    const track: TrackNode | undefined = globals.workspace.flatTracks.find(
+      (t) => t.key === trackKey,
+    );
+    const trackInfo = track && globals.trackManager.resolveTrackInfo(track.uri);
     if (trackInfo?.tags?.kind !== PERF_SAMPLES_PROFILE_TRACK_KIND) {
       continue;
     }

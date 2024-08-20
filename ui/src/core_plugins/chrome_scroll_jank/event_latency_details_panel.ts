@@ -60,6 +60,8 @@ import {
 } from './scroll_jank_slice';
 import {sliceRef} from '../../frontend/widgets/slice';
 import {SCROLL_JANK_V3_TRACK_KIND} from '../../public';
+import {TrackIndex} from '../../frontend/workspace';
+import {globals} from '../../frontend/globals';
 
 // Given a node in the slice tree, return a path from root to it.
 function getPath(slice: SliceTreeNode): string[] {
@@ -132,6 +134,8 @@ export class EventLatencySliceDetailsPanel extends BottomTab<GenericSliceDetails
   // Stages tree for the prev EventLatency.
   private prevEventLatencyBreakdown?: SliceTreeNode;
 
+  private trackByTrackIdIndex: TrackIndex<number>;
+
   static create(
     args: NewBottomTabArgs<GenericSliceDetailsTabConfig>,
   ): EventLatencySliceDetailsPanel {
@@ -140,6 +144,12 @@ export class EventLatencySliceDetailsPanel extends BottomTab<GenericSliceDetails
 
   constructor(args: NewBottomTabArgs<GenericSliceDetailsTabConfig>) {
     super(args);
+    this.trackByTrackIdIndex = globals.workspace.createTrackIndex(
+      (track, map) =>
+        globals.trackManager
+          .resolveTrackInfo(track.uri)
+          ?.tags?.trackIds?.forEach((trackId) => map.set(trackId, track)),
+    );
 
     this.loadData();
   }
@@ -326,7 +336,7 @@ export class EventLatencySliceDetailsPanel extends BottomTab<GenericSliceDetails
 
     const columns: ColumnDescriptor<RelevantThreadRow>[] = [
       widgetColumn<RelevantThreadRow>('Relevant Thread', (x) =>
-        getCauseLink(x.tracks, x.ts, x.dur),
+        getCauseLink(x.tracks, this.trackByTrackIdIndex, x.ts, x.dur),
       ),
       widgetColumn<RelevantThreadRow>('Description', (x) => {
         if (x.description === '') {

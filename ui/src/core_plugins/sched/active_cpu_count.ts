@@ -12,14 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import m from 'mithril';
-
 import {sqliteString} from '../../base/string_utils';
 import {
   BaseCounterTrack,
   CounterOptions,
 } from '../../frontend/base_counter_track';
-import {CloseTrackButton} from '../../frontend/close_track_button';
 import {Engine, TrackContext} from '../../public';
 
 export enum CPUType {
@@ -37,12 +34,6 @@ export class ActiveCPUCountTrack extends BaseCounterTrack {
       trackKey: ctx.trackKey,
     });
     this.cpuType = cpuType;
-  }
-
-  getTrackShellButtons(): m.Children {
-    return m(CloseTrackButton, {
-      trackKey: this.trackKey,
-    });
   }
 
   protected getDefaultCounterOptions(): CounterOptions {

@@ -17,11 +17,11 @@ import m from 'mithril';
 
 import {currentTargetOffset} from '../base/dom_utils';
 import {Icons} from '../base/semantic_icons';
-import {TimeSpan, time} from '../base/time';
+import {TimeSpan} from '../base/time';
 import {Actions} from '../common/actions';
 import {TrackCacheEntry} from '../common/track_cache';
 import {raf} from '../core/raf_scheduler';
-import {SliceRect, Track, TrackTags} from '../public';
+import {Track, TrackTags} from '../public';
 
 import {checkerboard} from './checkerboard';
 import {
@@ -31,9 +31,8 @@ import {
 } from './css_constants';
 import {globals} from './globals';
 import {generateTicks, TickType, getMaxMajorTicks} from './gridline_helper';
-import {Size} from '../base/geom';
+import {Size, VerticalBounds} from '../base/geom';
 import {Panel} from './panel_container';
-import {verticalScrollToTrack} from './scroll_helper';
 import {drawVerticalLineAtTime} from './vertical_line_helper';
 import {classNames} from '../base/classnames';
 import {Button, ButtonBar} from '../widgets/button';
@@ -42,12 +41,13 @@ import {canvasClip} from '../common/canvas_utils';
 import {PxSpan, TimeScale} from './time_scale';
 import {getLegacySelection} from '../common/state';
 import {CloseTrackButton} from './close_track_button';
-import {exists} from '../base/utils';
+import {exists, Optional} from '../base/utils';
 import {Intent} from '../widgets/common';
 import {TrackRenderContext} from '../public/tracks';
 import {calculateResolution} from '../common/resolution';
 import {featureFlags} from '../core/feature_flags';
 import {Tree, TreeNode} from '../widgets/tree';
+import {TrackNode} from './workspace';
 
 export const SHOW_TRACK_DETAILS_BUTTON = featureFlags.register({
   id: 'showTrackDetailsButton',
@@ -76,14 +76,10 @@ export function getTitleFontSize(title: string): string | undefined {
   return undefined;
 }
 
-function isTrackPinned(trackKey: string) {
-  return globals.state.pinnedTracks.indexOf(trackKey) !== -1;
-}
-
-function isTrackSelected(trackKey: string) {
+function isTrackSelected(track: TrackNode) {
   const selection = globals.state.selection;
   if (selection.kind !== 'area') return false;
-  return selection.tracks.includes(trackKey);
+  return selection.tracks.includes(track.key);
 }
 
 interface TrackChipAttrs {
@@ -135,13 +131,13 @@ export class CrashButton implements m.ClassComponent<CrashButtonAttrs> {
 }
 
 interface TrackShellAttrs {
-  readonly trackKey: string;
   readonly title: m.Children;
   readonly buttons: m.Children;
   readonly tags?: TrackTags;
   readonly chips?: ReadonlyArray<string>;
   readonly button?: string;
   readonly pluginId?: string;
+  readonly track: TrackNode;
 }
 
 class TrackShell implements m.ClassComponent<TrackShellAttrs> {
@@ -156,13 +152,13 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
     const searchIndex = globals.state.searchIndex;
     if (searchIndex !== -1) {
       const trackKey = globals.currentSearchResults.trackKeys[searchIndex];
-      if (trackKey === attrs.trackKey) {
+      if (trackKey === attrs.track.key) {
         highlightClass = 'flash';
       }
     }
 
     const currentSelection = globals.state.selection;
-    const pinned = isTrackPinned(attrs.trackKey);
+    const pinned = attrs.track.isPinned;
 
     return m(
       `.track-shell[draggable=true]`,
@@ -172,11 +168,11 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
           this.dragging && 'drag',
           this.dropping && `drop-${this.dropping}`,
         ),
-        ondragstart: (e: DragEvent) => this.ondragstart(e, attrs.trackKey),
+        ondragstart: (e: DragEvent) => this.ondragstart(e, attrs.track),
         ondragend: this.ondragend.bind(this),
         ondragover: this.ondragover.bind(this),
         ondragleave: this.ondragleave.bind(this),
-        ondrop: (e: DragEvent) => this.ondrop(e, attrs.trackKey),
+        ondrop: (e: DragEvent) => this.ondrop(e, attrs.track),
       },
       m(
         '.track-menubar',
@@ -193,13 +189,12 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
           {className: 'track-buttons'},
           attrs.buttons,
           SHOW_TRACK_DETAILS_BUTTON.get() &&
-            this.renderTrackDetailsButton(pinned, attrs),
+            this.renderTrackDetailsButton(attrs),
           m(Button, {
             className: classNames(!pinned && 'pf-visible-on-hover'),
             onclick: () => {
-              globals.dispatch(
-                Actions.toggleTrackPinned({trackKey: attrs.trackKey}),
-              );
+              attrs.track.togglePinned();
+              raf.scheduleFullRedraw();
             },
             icon: Icons.Pin,
             iconFilled: pinned,
@@ -210,18 +205,17 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
             ? m(Button, {
                 onclick: (e: MouseEvent) => {
                   globals.dispatch(
-                    Actions.toggleTrackSelection({
-                      key: attrs.trackKey,
-                      isTrackGroup: false,
+                    Actions.toggleTrackAreaSelection({
+                      key: attrs.track.key,
                     }),
                   );
                   e.stopPropagation();
                 },
                 compact: true,
-                icon: isTrackSelected(attrs.trackKey)
+                icon: isTrackSelected(attrs.track)
                   ? Icons.Checkbox
                   : Icons.BlankCheckbox,
-                title: isTrackSelected(attrs.trackKey)
+                title: isTrackSelected(attrs.track)
                   ? 'Remove track'
                   : 'Add track to selection',
               })
@@ -231,12 +225,12 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
     );
   }
 
-  ondragstart(e: DragEvent, trackKey: string) {
+  ondragstart(e: DragEvent, track: TrackNode) {
     const dataTransfer = e.dataTransfer;
     if (dataTransfer === null) return;
     this.dragging = true;
     raf.scheduleFullRedraw();
-    dataTransfer.setData('perfetto/track', `${trackKey}`);
+    dataTransfer.setData('perfetto/track', `${track.key}`);
     dataTransfer.setDragImage(new Image(), 0, 0);
   }
 
@@ -269,23 +263,24 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
     raf.scheduleFullRedraw();
   }
 
-  ondrop(e: DragEvent, trackKey: string) {
+  ondrop(e: DragEvent, track: TrackNode) {
     if (this.dropping === undefined) return;
     const dataTransfer = e.dataTransfer;
     if (dataTransfer === null) return;
     raf.scheduleFullRedraw();
     const srcId = dataTransfer.getData('perfetto/track');
-    const dstId = trackKey;
-    globals.dispatch(Actions.moveTrack({srcId, op: this.dropping, dstId}));
+    const dstId = track.key;
+    console.log(srcId, dstId);
+    // globals.dispatch(Actions.moveTrack({srcId, op: this.dropping, dstId}));
     this.dropping = undefined;
   }
 
-  private renderTrackDetailsButton(pinned: boolean, attrs: TrackShellAttrs) {
+  private renderTrackDetailsButton(attrs: TrackShellAttrs) {
     return m(
       Popup,
       {
         trigger: m(Button, {
-          className: classNames(!pinned && 'pf-visible-on-hover'),
+          className: 'pf-visible-on-hover',
           icon: 'info',
           title: 'Show track details',
           compact: true,
@@ -298,10 +293,13 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
           Tree,
           m(TreeNode, {
             left: 'URI',
-            right: globals.state.tracks[attrs.trackKey]?.uri,
+            right: attrs.track.uri,
           }),
-          m(TreeNode, {left: 'Title', right: attrs.title}),
-          m(TreeNode, {left: 'Track Key', right: attrs.trackKey}),
+          m(TreeNode, {
+            left: 'Key',
+            right: attrs.track.key,
+          }),
+          m(TreeNode, {left: 'Display Name', right: attrs.track.displayName}),
           m(TreeNode, {left: 'Plugin ID', right: attrs.pluginId}),
           m(
             TreeNode,
@@ -409,7 +407,6 @@ export class TrackContent implements m.ClassComponent<TrackContentAttrs> {
 }
 
 interface TrackComponentAttrs {
-  readonly trackKey: string;
   readonly heightPx?: number;
   readonly title: m.Children;
   readonly buttons?: m.Children;
@@ -419,6 +416,7 @@ interface TrackComponentAttrs {
   readonly error?: Error | undefined;
   readonly closeable: boolean;
   readonly pluginId?: string;
+  readonly trackNode: TrackNode;
 
   // Issues a scrollTo() on this DOM element at creation time. Default: false.
   revealOnCreate?: boolean;
@@ -442,20 +440,20 @@ class TrackComponent implements m.ClassComponent<TrackComponentAttrs> {
           // Round up to the nearest integer number of pixels.
           height: `${Math.ceil(trackHeight)}px`,
         },
-        id: 'track_' + attrs.trackKey,
+        id: 'track_' + attrs.trackNode.key,
       },
       [
         m(TrackShell, {
           buttons: [
             attrs.error && m(CrashButton, {error: attrs.error}),
-            attrs.closeable && m(CloseTrackButton, {trackKey: attrs.trackKey}),
+            attrs.closeable && m(CloseTrackButton, {track: attrs.trackNode}),
             attrs.buttons,
           ],
           title: attrs.title,
-          trackKey: attrs.trackKey,
           tags: attrs.tags,
           chips: attrs.chips,
           pluginId: attrs.pluginId,
+          track: attrs.trackNode,
         }),
         attrs.track &&
           m(TrackContent, {
@@ -469,8 +467,8 @@ class TrackComponent implements m.ClassComponent<TrackComponentAttrs> {
 
   oncreate(vnode: m.VnodeDOM<TrackComponentAttrs>) {
     const {attrs} = vnode;
-    if (globals.scrollToTrackKey === attrs.trackKey) {
-      verticalScrollToTrack(attrs.trackKey);
+    if (globals.scrollToTrackKey === attrs.trackNode.key) {
+      vnode.dom.scrollIntoView();
       globals.scrollToTrackKey = undefined;
     }
     this.onupdate(vnode);
@@ -486,7 +484,6 @@ class TrackComponent implements m.ClassComponent<TrackComponentAttrs> {
 }
 
 interface TrackPanelAttrs {
-  readonly trackKey: string;
   readonly title: m.Children;
   readonly tags?: TrackTags;
   readonly chips?: ReadonlyArray<string>;
@@ -494,17 +491,17 @@ interface TrackPanelAttrs {
   readonly revealOnCreate?: boolean;
   readonly closeable: boolean;
   readonly pluginId?: string;
+  readonly track: TrackNode;
 }
 
 export class TrackPanel implements Panel {
   readonly kind = 'panel';
   readonly selectable = true;
-  private previousTrackContext?: TrackRenderContext;
 
   constructor(private readonly attrs: TrackPanelAttrs) {}
 
   get trackKey(): string {
-    return this.attrs.trackKey;
+    return this.attrs.track.key;
   }
 
   render(): m.Children {
@@ -514,16 +511,15 @@ export class TrackPanel implements Panel {
       if (attrs.trackFSM.getError()) {
         return m(TrackComponent, {
           title: attrs.title,
-          trackKey: attrs.trackKey,
           error: attrs.trackFSM.getError(),
           track: attrs.trackFSM.track,
           closeable: attrs.closeable,
           chips: attrs.chips,
           pluginId: attrs.pluginId,
+          trackNode: attrs.track,
         });
       }
       return m(TrackComponent, {
-        trackKey: attrs.trackKey,
         title: attrs.title,
         heightPx: attrs.trackFSM.track.getHeight(),
         buttons: attrs.trackFSM.track.getTrackShellButtons?.(),
@@ -534,15 +530,16 @@ export class TrackPanel implements Panel {
         closeable: attrs.closeable,
         chips: attrs.chips,
         pluginId: attrs.pluginId,
+        trackNode: attrs.track,
       });
     } else {
       return m(TrackComponent, {
-        trackKey: attrs.trackKey,
         title: attrs.title,
         revealOnCreate: attrs.revealOnCreate,
         closeable: attrs.closeable,
         chips: attrs.chips,
         pluginId: attrs.pluginId,
+        trackNode: attrs.track,
       });
     }
   }
@@ -557,7 +554,7 @@ export class TrackPanel implements Panel {
       return;
     }
     const selectedAreaDuration = selection.end - selection.start;
-    if (selection.tracks.includes(this.attrs.trackKey)) {
+    if (selection.tracks.includes(this.attrs.track.key)) {
       ctx.fillStyle = SELECTION_FILL_COLOR;
       ctx.fillRect(
         timescale.timeToPx(selection.start),
@@ -594,7 +591,6 @@ export class TrackPanel implements Panel {
         ctx,
         timescale,
       };
-      this.previousTrackContext = trackRenderCtx;
       if (!track.getError()) {
         track.render(trackRenderCtx);
       }
@@ -613,19 +609,11 @@ export class TrackPanel implements Panel {
     ctx.restore();
   }
 
-  getSliceRect(tStart: time, tDur: time, depth: number): SliceRect | undefined {
-    if (
-      this.attrs.trackFSM === undefined ||
-      this.previousTrackContext === undefined
-    ) {
+  getVerticalSliceBounds(depth: number): Optional<VerticalBounds> {
+    if (this.attrs.trackFSM === undefined) {
       return undefined;
     }
-    return this.attrs.trackFSM.track.getSliceRect?.(
-      this.previousTrackContext,
-      tStart,
-      tDur,
-      depth,
-    );
+    return this.attrs.trackFSM.track.getVerticalSliceBounds?.(depth);
   }
 }
 

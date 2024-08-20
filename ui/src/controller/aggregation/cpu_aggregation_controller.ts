@@ -24,13 +24,12 @@ import {AggregationController} from './aggregation_controller';
 export class CpuAggregationController extends AggregationController {
   async createAggregateView(engine: Engine, area: Area) {
     const selectedCpus: number[] = [];
-    for (const trackKey of area.tracks) {
-      const track = globals.state.tracks[trackKey];
-      if (track?.uri) {
-        const trackInfo = globals.trackManager.resolveTrackInfo(track.uri);
-        if (trackInfo?.tags?.kind === CPU_SLICE_TRACK_KIND) {
-          exists(trackInfo.tags.cpu) && selectedCpus.push(trackInfo.tags.cpu);
-        }
+    for (const key of area.tracks) {
+      const track = globals.workspace.getTrackByKey(key);
+      const trackInfo =
+        track && globals.trackManager.resolveTrackInfo(track.uri);
+      if (trackInfo?.tags?.kind === CPU_SLICE_TRACK_KIND) {
+        exists(trackInfo.tags.cpu) && selectedCpus.push(trackInfo.tags.cpu);
       }
     }
     if (selectedCpus.length === 0) return false;

@@ -123,7 +123,7 @@ export function serializeAppState(): SerializedAppState {
 
   return {
     version: SERIALIZED_STATE_VERSION,
-    pinnedTracks: globals.state.pinnedTracks,
+    pinnedTracks: globals.workspace.pinnedTracks.map((t) => t.key),
     viewport: {
       start: vizWindow.start,
       end: vizWindow.end,
@@ -186,16 +186,17 @@ export function deserializeAppStatePhase2(appState: SerializedAppState): void {
       new TimeSpan(appState.viewport.start, appState.viewport.end),
     );
   }
-  globals.store.edit((draft) => {
-    // Restore the pinned tracks, if they exist.
-    const tracksToPin: string[] = [];
-    for (const trackKey of appState.pinnedTracks) {
-      if (trackKey in globals.state.tracks) {
-        tracksToPin.push(trackKey);
-      }
-    }
-    draft.pinnedTracks = tracksToPin;
 
+  // Restore the pinned tracks, if they exist.
+  const allTracks = globals.workspace.flatTracks;
+  for (const uuid of appState.pinnedTracks) {
+    const track = allTracks.find((t) => t.key === uuid);
+    if (track) {
+      track.pin();
+    }
+  }
+
+  globals.store.edit((draft) => {
     // Restore notes.
     for (const note of appState.notes) {
       const commonArgs = {

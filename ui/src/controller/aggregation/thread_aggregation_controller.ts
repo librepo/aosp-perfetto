@@ -28,14 +28,12 @@ export class ThreadAggregationController extends AggregationController {
 
   setThreadStateUtids(tracks: string[]) {
     this.utids = [];
-    for (const trackId of tracks) {
-      const track = globals.state.tracks[trackId];
-      // Track will be undefined for track groups.
-      if (track?.uri) {
-        const trackInfo = globals.trackManager.resolveTrackInfo(track.uri);
-        if (trackInfo?.tags?.kind === THREAD_STATE_TRACK_KIND) {
-          exists(trackInfo.tags.utid) && this.utids.push(trackInfo.tags.utid);
-        }
+    for (const key of tracks) {
+      const track = globals.workspace.getTrackByKey(key);
+      const trackInfo =
+        track && globals.trackManager.resolveTrackInfo(track.uri);
+      if (trackInfo?.tags?.kind === THREAD_STATE_TRACK_KIND) {
+        exists(trackInfo.tags.utid) && this.utids.push(trackInfo.tags.utid);
       }
     }
   }

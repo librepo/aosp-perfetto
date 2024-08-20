@@ -20,7 +20,6 @@ import {
   Plugin,
   PluginContextTrace,
   PluginDescriptor,
-  PrimaryTrackSortKey,
   STR,
   LONG,
   Engine,
@@ -194,7 +193,6 @@ class CounterPlugin implements Plugin {
             },
           });
         },
-        sortKey: PrimaryTrackSortKey.COUNTER_TRACK,
         detailsPanel: new CounterDetailsPanel(ctx.engine, trackId, displayName),
         getEventBounds: async (id) => {
           return await getCounterEventBounds(ctx.engine, trackId, id);

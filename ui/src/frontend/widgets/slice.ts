@@ -44,10 +44,12 @@ export class SliceRef implements m.ClassComponent<SliceRefAttrs> {
       {
         icon: Icons.UpdateSelection,
         onclick: () => {
-          const trackKeyByTrackId = globals.trackManager.trackKeyByTrackId;
-          const trackKey = trackKeyByTrackId.get(vnode.attrs.sqlTrackId);
-          if (trackKey === undefined) return;
-          verticalScrollToTrack(trackKey, true);
+          const track = globals.workspace.flatTracks.find((track) => {
+            const trackDesc = globals.trackManager.resolveTrackInfo(track.uri);
+            return trackDesc?.tags?.trackIds?.includes(vnode.attrs.sqlTrackId);
+          });
+          if (track === undefined) return;
+          verticalScrollToTrack(track);
           // Clamp duration to 1 - i.e. for instant events
           const dur = BigintMath.max(1n, vnode.attrs.dur);
           focusHorizontalRange(
@@ -59,7 +61,7 @@ export class SliceRef implements m.ClassComponent<SliceRefAttrs> {
             {
               kind: 'SLICE',
               id: vnode.attrs.id,
-              trackKey,
+              trackKey: track.key,
               table: 'slice',
             },
             {

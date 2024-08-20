@@ -33,6 +33,7 @@ import {
   CauseThread,
   ScrollJankCauseMap,
 } from './scroll_jank_cause_map';
+import {TrackIndex, TrackNode} from '../../frontend/workspace';
 
 const UNKNOWN_NAME = 'Unknown';
 
@@ -179,21 +180,25 @@ async function getChromeCauseTracks(
 
 export function getCauseLink(
   threadTracks: EventLatencyCauseThreadTracks,
+  index: TrackIndex<number>,
   ts: time | undefined,
   dur: duration | undefined,
 ): m.Child {
-  const trackKeys: string[] = [];
+  const tracks: TrackNode[] = [];
+  const tracksByTrackId = index.getIndex();
   for (const trackId of threadTracks.trackIds) {
-    const trackKey = globals.trackManager.trackKeyByTrackId.get(trackId);
-    if (trackKey === undefined) {
+    const track = tracksByTrackId.get(trackId);
+    if (track === undefined) {
       return `Could not locate track ${trackId} for thread ${threadTracks.thread} in the global state`;
     }
-    trackKeys.push(trackKey);
+    tracks.push(track);
   }
 
-  if (trackKeys.length == 0) {
+  if (tracks.length == 0) {
     return `No valid tracks for thread ${threadTracks.thread}.`;
   }
+
+  const trackKeys = tracks.map(({key: uuid}) => uuid);
 
   // Fixed length of a container to ensure that the icon does not overlap with
   // the text due to table formatting.
@@ -204,10 +209,9 @@ export function getCauseLink(
       {
         icon: Icons.UpdateSelection,
         onclick: () => {
-          verticalScrollToTrack(trackKeys[0], true);
+          verticalScrollToTrack(tracks[0]);
           if (exists(ts) && exists(dur)) {
             focusHorizontalRange(ts, Time.fromRaw(ts + dur), 0.3);
-            globals.timeline.selectArea(ts, Time.fromRaw(ts + dur), trackKeys);
 
             globals.dispatch(
               Actions.selectArea({

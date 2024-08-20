@@ -192,7 +192,8 @@ export class ScrollJankSliceRef
             }),
           );
 
-          scrollToTrackAndTs(track.key, vnode.attrs.ts, true);
+          const targetTrack = globals.workspace.getTrackByKey(track.key);
+          targetTrack && scrollToTrackAndTs(targetTrack, vnode.attrs.ts);
         },
       },
       vnode.attrs.name,

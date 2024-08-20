@@ -12,12 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {
-  Plugin,
-  PluginContextTrace,
-  PluginDescriptor,
-  TrackRef,
-} from '../../public';
+import {Plugin, PluginContextTrace, PluginDescriptor} from '../../public';
 
 import * as cameraConstants from './googleCameraConstants';
 
@@ -58,15 +53,11 @@ class GoogleCamera implements Plugin {
     this.pinTracks(cameraConstants.STARTUP_RELATED_TRACKS);
   }
 
-  private pinTracks(trackNames: string[]) {
-    const tracks: TrackRef[] = this.ctx.timeline.tracks;
-    trackNames.forEach((trackName) => {
-      const desiredTracks = tracks.filter((track) => {
-        return track.title.match(trackName);
-      });
-      desiredTracks.forEach((desiredTrack) => {
-        this.ctx.timeline.pinTrack(desiredTrack.key!);
-      });
+  private pinTracks(trackNames: ReadonlyArray<string>) {
+    this.ctx.timeline.workspace.flatTracks.forEach((t) => {
+      if (trackNames.includes(t.displayName)) {
+        t.pin();
+      }
     });
   }
 }

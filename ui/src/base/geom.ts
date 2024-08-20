@@ -29,6 +29,19 @@ export interface Vector {
   readonly y: number;
 }
 
+export interface VerticalBounds {
+  readonly top: number;
+  readonly bottom: number;
+}
+
+export function vectorAdd(a: Vector, b: Vector): Vector {
+  return {x: a.x + b.x, y: a.y + b.y};
+}
+
+export function vectorScale(v: Vector, scale: number): Vector {
+  return {x: v.x * scale, y: v.y * scale};
+}
+
 export function intersectRects(a: Rect, b: Rect): Rect {
   return {
     top: Math.max(a.top, b.top),

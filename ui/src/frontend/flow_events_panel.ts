@@ -65,13 +65,18 @@ export class FlowEventsPanel implements m.ClassComponent {
     }
 
     const flowClickHandler = (sliceId: number, trackId: number) => {
-      const trackKey = globals.trackManager.trackKeyByTrackId.get(trackId);
-      if (trackKey) {
+      const index = globals.workspace.createTrackIndex((track, map) =>
+        globals.trackManager
+          .resolveTrackInfo(track.uri)
+          ?.tags?.trackIds?.forEach((trackId) => map.set(trackId, track)),
+      );
+      const track = index.get(trackId);
+      if (track) {
         globals.setLegacySelection(
           {
             kind: 'SLICE',
             id: sliceId,
-            trackKey,
+            trackKey: track.key,
             table: 'slice',
           },
           {
