@@ -80,6 +80,8 @@ CREATE_MACRO_PATTERN = update_pattern(
     fr"({COMMENTS})"
     fr" RETURNS ({TYPE})")
 
+INCLUDE_PATTERN = update_pattern(fr'^INCLUDE PERFETTO MODULE ([A-Za-z_.*]*);$')
+
 COLUMN_ANNOTATION_PATTERN = update_pattern(fr'^ ({NAME}) ({ANY_WORDS})')
 
 NAME_AND_TYPE_PATTERN = update_pattern(fr' ({NAME})\s+({TYPE}) ')
@@ -98,13 +100,15 @@ class ObjKind(str, Enum):
   function = 'function'
   table_function = 'table_function'
   macro = 'macro'
+  include = 'include'
 
 
 PATTERN_BY_KIND = {
     ObjKind.table_view: CREATE_TABLE_VIEW_PATTERN,
     ObjKind.function: CREATE_FUNCTION_PATTERN,
     ObjKind.table_function: CREATE_TABLE_FUNCTION_PATTERN,
-    ObjKind.macro: CREATE_MACRO_PATTERN
+    ObjKind.macro: CREATE_MACRO_PATTERN,
+    ObjKind.include: INCLUDE_PATTERN
 }
 
 ALLOWED_PREFIXES = {
@@ -192,8 +196,7 @@ def check_banned_words(sql: str, path: str) -> List[str]:
 
 # Given SQL string check whether there is (not allowlisted) usage of
 # CREATE TABLE {name} AS.
-def check_banned_create_table_as(sql: str, filename: str,
-                                 stdlib_path: str) -> List[str]:
+def check_banned_create_table_as(sql: str, filename: str) -> List[str]:
   errors = []
   for _, matches in match_pattern(CREATE_TABLE_AS_PATTERN, sql).items():
     name = matches[0]
