@@ -24,12 +24,12 @@ import {DetailsShell} from '../widgets/details_shell';
 import {Popup, PopupPosition} from '../widgets/popup';
 
 import {BottomTab, NewBottomTabArgs} from './bottom_tab';
-import {AddDebugTrackMenu} from './debug_tracks/add_debug_track_menu';
 import {getEngine} from './get_engine';
 import {Filter} from './widgets/sql/table/column';
 import {SqlTableState} from './widgets/sql/table/state';
 import {SqlTable} from './widgets/sql/table/table';
 import {SqlTableDescription} from './widgets/sql/table/table_description';
+import {globals} from './globals';
 
 interface SqlTableTabConfig {
   table: SqlTableDescription;
@@ -87,20 +87,21 @@ export class SqlTableTab extends BottomTab<SqlTableTabConfig> {
     const debugTrackColumns = Object.values(columns).filter(
       (c) => !c.startsWith('__'),
     );
-    const addDebugTrack = m(
-      Popup,
-      {
-        trigger: m(Button, {label: 'Show debug track'}),
-        position: PopupPosition.Top,
-      },
-      m(AddDebugTrackMenu, {
-        dataSource: {
-          sqlSource: `SELECT ${debugTrackColumns.join(', ')} FROM (${selectStatement})`,
-          columns: debugTrackColumns,
+
+    const items = Array.from(globals.sqlResultsMenuItems).map((item) => {
+      return m(
+        Popup,
+        {
+          trigger: m(Button, {label: item.text}),
+          position: PopupPosition.Top,
         },
-        engine: this.engine,
-      }),
-    );
+        item.renderPopup(
+          this.engine,
+          `SELECT ${debugTrackColumns.join(', ')} FROM (${selectStatement})`,
+          debugTrackColumns,
+        ),
+      );
+    });
 
     return m(
       DetailsShell,
@@ -109,7 +110,7 @@ export class SqlTableTab extends BottomTab<SqlTableTabConfig> {
         description: this.getDisplayName(),
         buttons: [
           ...navigation,
-          addDebugTrack,
+          items,
           m(Button, {
             label: 'Copy SQL query',
             onclick: () =>
