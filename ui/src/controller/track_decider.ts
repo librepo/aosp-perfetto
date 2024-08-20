@@ -874,10 +874,8 @@ class TrackDecider {
       const tid = it.tid;
       const threadName = it.threadName;
       const processName = it.processName;
-      // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
-      const hasSched = !!it.hasSched;
-      // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
-      const hasHeapInfo = !!it.hasHeapInfo;
+      const hasSched = Boolean(it.hasSched);
+      const hasHeapInfo = Boolean(it.hasHeapInfo);
 
       const summaryTrackKey = uuidv4();
 
@@ -1197,8 +1195,7 @@ class TrackDecider {
     const it = result.iter({
       utid: NUM,
     });
-    // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
-    for (; it; it.next()) {
+    for (; it.valid(); it.next()) {
       return {
         utid: it.utid,
         priority: InThreadTrackSortKey.THREAD_COUNTER_TRACK,

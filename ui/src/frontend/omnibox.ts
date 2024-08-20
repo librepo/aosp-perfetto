@@ -210,14 +210,11 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
                 } else if (e.key === 'Enter') {
                   e.preventDefault();
 
-                  const option = options[selectedOptionIndex];
+                  const option = options.at(selectedOptionIndex);
                   // Return values from indexing arrays can be undefined.
                   // We should enable noUncheckedIndexedAccess in
                   // tsconfig.json.
-                  /* eslint-disable
-                      @typescript-eslint/strict-boolean-expressions */
-                  if (option) {
-                    /* eslint-enable */
+                  if (exists(option)) {
                     closeOnSubmit && this.close(attrs);
 
                     const mod = e.metaKey || e.ctrlKey;
