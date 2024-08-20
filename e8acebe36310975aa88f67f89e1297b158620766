@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6afd5e5f_b29dda00",
+        "filename": "ui/src/frontend/trace_converter.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-20T16:58:44Z",
+      "side": 1,
+      "message": "I think that it needs to be more specific (`onOpenTraceInLegacyUI`?) as we are handling a few different types of messages here and it\u0027s not clear to me that \u0027onComplete` refers to only one of these.",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 12
+      },
+      "revId": "e8acebe36310975aa88f67f89e1297b158620766",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b89f2459_d9508c40",
+        "filename": "ui/src/frontend/trace_converter.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-20T16:58:44Z",
+      "side": 1,
+      "message": "Not a big deal, but it feels that it would work better as an async function returning `Promise\u003cstring\u003e` rather than passing `onComplete` callback.",
+      "range": {
+        "startLine": 109,
+        "startChar": 16,
+        "endLine": 109,
+        "endChar": 29
+      },
+      "revId": "e8acebe36310975aa88f67f89e1297b158620766",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
