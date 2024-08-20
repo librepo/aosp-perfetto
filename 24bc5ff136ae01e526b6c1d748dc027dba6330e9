@@ -16,6 +16,23 @@
       "message": "This change is ready for review.",
       "revId": "24bc5ff136ae01e526b6c1d748dc027dba6330e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "279f4ec6_cde98653",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-20T15:47:10Z",
+      "side": 1,
+      "message": "Not sure what the goal here is but this change is definitely not correct: it\u0027s going to not turn on `-fno-exceptions` which we very much want to have off everywhere. Perfetto does not user exceptions anywhere and all Google projects internally build with exceptions turned off.",
+      "revId": "24bc5ff136ae01e526b6c1d748dc027dba6330e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
