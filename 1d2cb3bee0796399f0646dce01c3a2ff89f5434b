@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc1bbb08_b74b0028",
+        "filename": "ui/src/frontend/analytics.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-20T17:20:00Z",
+      "side": 1,
+      "message": "I think this is out of scope for this CL, especially considering I\u0027ve reverted most of the changes to this file.",
+      "parentUuid": "14fd5c40_5276790d",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 6
+      },
+      "revId": "1d2cb3bee0796399f0646dce01c3a2ff89f5434b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86a24ff5_4ef07c8c",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "003dc73e_6f718fc1",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-20T17:20:00Z",
+      "side": 1,
+      "message": "This is very smart idea! Thanks 😊",
+      "parentUuid": "86a24ff5_4ef07c8c",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 38
+      },
+      "revId": "1d2cb3bee0796399f0646dce01c3a2ff89f5434b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b771d3b0_b457fb75",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-08-20T16:50:09Z",
       "side": 1,
       "message": "Can this live inside `ga_analytics`? It should already have access to `globals`.",
+      "range": {
+        "startLine": 165,
+        "startChar": 16,
+        "endLine": 165,
+        "endChar": 29
+      },
+      "revId": "1d2cb3bee0796399f0646dce01c3a2ff89f5434b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83c3dcf1_46840c3a",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-20T17:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b771d3b0_b457fb75",
       "range": {
         "startLine": 165,
         "startChar": 16,
