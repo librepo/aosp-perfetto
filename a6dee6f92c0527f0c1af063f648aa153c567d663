@@ -40,6 +40,30 @@
       ],
       "revId": "a6dee6f92c0527f0c1af063f648aa153c567d663",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51c88ccd_55dd8fc6",
+        "filename": "src/tracing/service/tracing_service_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6040,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-08-20T09:34:43Z",
+      "side": 1,
+      "message": "Good point. It appears to take only 1ms in release\n\n```\n[ RUN      ] TracingServiceImplTest.SessionSemaphoreAllowedUpToLimit\n[844.108] ng_service_impl.cc:1125 Configured tracing session 1, #sources:0, duration:0 ms, #buffers:1, total buffer size:32 KB, total sessions:1, uid:0 session name: \"\"\n[844.108] ng_service_impl.cc:1125 Configured tracing session 2, #sources:0, duration:0 ms, #buffers:1, total buffer size:32 KB, total sessions:2, uid:0 session name: \"\"\n[844.108] ng_service_impl.cc:1125 Configured tracing session 3, #sources:0, duration:0 ms, #buffers:1, total buffer size:32 KB, total sessions:3, uid:0 session name: \"\"\n[844.108] ng_service_impl.cc:1125 Configured tracing session 4, #sources:0, duration:0 ms, #buffers:1, total buffer size:32 KB, total sessions:4, uid:0 session name: \"\"\n[844.108] ing_service_impl.cc:826 Semaphore \"multi_semaphore\" exceeds maximum allowed other session count (4 \u003e min(3, 3))\n[844.108] ng_service_impl.cc:2714 Tracing session 4 ended, total sessions:3\n[844.108] ng_service_impl.cc:2714 Tracing session 3 ended, total sessions:2\n[844.108] ng_service_impl.cc:2714 Tracing session 2 ended, total sessions:1\n[844.108] ng_service_impl.cc:2714 Tracing session 1 ended, total sessions:0\n[       OK ] TracingServiceImplTest.SessionSemaphoreAllowedUpToLimit (0 ms)\n[ RUN      ] TracingServiceImplTest.DetachAttach\n[844.108] ng_service_impl.cc:1125 Configured tracing session 1, #sources:1, duration:0 ms, #buffers:1, total buffer size:128 KB, total sessions:1, uid:0 session name: \"\"\n[844.109] ng_service_impl.cc:2714 Tracing session 1 ended, total sessions:0\n[       OK ] TracingServiceImplTest.DetachAttach (2 ms)\n[ RUN      ] TracingServiceImplTest.DetachDurationTimeoutFreeBuffers\n[844.109] ng_service_impl.cc:1125 Configured tracing session 1, #sources:1, duration:1 ms, #buffers:1, total buffer size:128 KB, total sessions:1, uid:0 session name: \"\"\n[844.110] ng_service_impl.cc:2103 FlushAndDisableTracing(1) done, success\u003d1\n[844.111] ng_service_impl.cc:2714 Tracing session 1 ended, total sessions:0\n[844.111] ing_service_impl.cc:572 Failed to attach consumer, session \u0027mykey\u0027 not found for uid 0\n[       OK ] TracingServiceImplTest.DetachDurationTimeoutFreeBuffers (1 ms)\n[----------] 95 tests from TracingServiceImplTest (311 ms total)\n```",
+      "parentUuid": "d7fe2da7_5ec00d0a",
+      "range": {
+        "startLine": 6040,
+        "startChar": 31,
+        "endLine": 6040,
+        "endChar": 63
+      },
+      "revId": "a6dee6f92c0527f0c1af063f648aa153c567d663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
