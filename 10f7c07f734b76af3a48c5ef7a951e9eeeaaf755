@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a532b28e_3b9b6cb0",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 14495,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-20T12:31:23Z",
+      "side": 1,
+      "message": "Please add notes that these were introduced in Android W.",
+      "range": {
+        "startLine": 14490,
+        "startChar": 0,
+        "endLine": 14495,
+        "endChar": 41
+      },
+      "revId": "10f7c07f734b76af3a48c5ef7a951e9eeeaaf755",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
