@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e40de3_2695b2cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-08-20T22:55:17Z",
+      "side": 1,
+      "message": "Update in patchset 5 is to do all idle exits, both shallow idle exit and deep idle exit to active, instead of just deep idle exits in patchset 4.",
+      "revId": "b44ea0a4b906425aa954137ffc8133ea75c4673d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
