@@ -60,6 +60,9 @@ import {VizPage} from './viz_page';
 import {WidgetsPage} from './widgets_page';
 import {HttpRpcEngine} from '../trace_processor/http_rpc_engine';
 import {showModal} from '../widgets/modal';
+import {Analytics} from './analytics';
+import {AnalyticsImpl} from './ga_analytics';
+import {NullAnalytics} from './null_analytics';
 
 const EXTENSION_ID = 'lfmkphfpdbjijhpomgecfikhfohaoine';
 
@@ -159,6 +162,23 @@ function setupContentSecurityPolicy() {
   document.head.appendChild(meta);
 }
 
+export function initAnalytics(): Analytics {
+  // Only initialize logging on the official site and on localhost (to catch
+  // analytics bugs when testing locally).
+  // Skip analytics is the fragment has "testing=1", this is used by UI tests.
+  // Skip analytics in embeddedMode since iFrames do not have the same access to
+  // local storage.
+  if (
+    (window.location.origin.startsWith('http://localhost:') ||
+      window.location.origin.endsWith('.perfetto.dev')) &&
+    !globals.testing &&
+    !globals.embeddedMode
+  ) {
+    return new AnalyticsImpl();
+  }
+  return new NullAnalytics();
+}
+
 function main() {
   // Wire up raf for widgets.
   setScheduleFullRedraw(() => raf.scheduleFullRedraw());
@@ -208,7 +228,7 @@ function main() {
   globals.embeddedMode = route.args.mode === 'embedded';
   globals.hideSidebar = route.args.hideSidebar === true;
 
-  globals.initialize(stateActionDispatcher);
+  globals.initialize(stateActionDispatcher, initAnalytics);
 
   globals.serviceWorkerController.install();
 
