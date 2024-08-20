@@ -149,24 +149,28 @@ class QueryTableRow implements m.ClassComponent<QueryTableRowAttrs> {
     const sliceStart = Time.fromRaw(BigInt(row.ts));
     // row.dur can be negative. Clamp to 1ns.
     const sliceDur = BigintMath.max(BigInt(row.dur), 1n);
-    const trackKey = globals.trackManager.trackKeyByTrackId.get(trackId);
-    if (trackKey !== undefined) {
-      reveal(trackKey, sliceStart, Time.add(sliceStart, sliceDur), true);
+    const track = globals.workspace.flatTracks.find((track) =>
+      globals.trackManager
+        .resolveTrackInfo(track.uri)
+        ?.tags?.trackIds?.includes(trackId),
+    );
+    if (track !== undefined) {
+      reveal(track, sliceStart, Time.add(sliceStart, sliceDur));
       const sliceId = getSliceId(row);
       if (sliceId !== undefined) {
-        this.selectSlice(sliceId, trackKey, switchToCurrentSelectionTab);
+        this.selectSlice(sliceId, track.key, switchToCurrentSelectionTab);
       }
     }
   }
 
   private selectSlice(
     sliceId: number,
-    trackKey: string,
+    trackUuid: string,
     switchToCurrentSelectionTab: boolean,
   ) {
     const action = Actions.selectSlice({
       id: sliceId,
-      trackKey,
+      trackKey: trackUuid,
       table: 'slice',
     });
     globals.makeSelection(action, {switchToCurrentSelectionTab});

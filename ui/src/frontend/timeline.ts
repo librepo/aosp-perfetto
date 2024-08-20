@@ -12,18 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {assertTrue} from '../base/logging';
-import {time, TimeSpan} from '../base/time';
+import {TimeSpan} from '../base/time';
 import {HighPrecisionTimeSpan} from '../common/high_precision_time_span';
-import {Area, State} from '../common/state';
-import {raf} from '../core/raf_scheduler';
+import {State} from '../common/state';
 import {Store} from '../public';
 import {ratelimit} from './rate_limiters';
-
-interface Range {
-  start?: number;
-  end?: number;
-}
 
 const MIN_DURATION = 10;
 
@@ -35,10 +28,6 @@ export class Timeline {
   private _visibleWindow: HighPrecisionTimeSpan;
   private readonly traceSpan: TimeSpan;
   private readonly store: Store<State>;
-
-  // This is used to calculate the tracks within a Y range for area selection.
-  areaY: Range = {};
-  private _selectedArea?: Area;
 
   constructor(store: Store<State>, traceSpan: TimeSpan) {
     this.store = store;
@@ -77,29 +66,6 @@ export class Timeline {
       .translate(delta)
       .fitWithin(this.traceSpan.start, this.traceSpan.end);
     this.rateLimitedPoker();
-  }
-
-  // Set the highlight box to draw
-  selectArea(
-    start: time,
-    end: time,
-    tracks = this._selectedArea ? this._selectedArea.tracks : [],
-  ) {
-    assertTrue(
-      end >= start,
-      `Impossible select area: start [${start}] >= end [${end}]`,
-    );
-    this._selectedArea = {start, end, tracks};
-    raf.scheduleFullRedraw();
-  }
-
-  deselectArea() {
-    this._selectedArea = undefined;
-    raf.scheduleRedraw();
-  }
-
-  get selectedArea(): Area | undefined {
-    return this._selectedArea;
   }
 
   // Set visible window using an integer time span

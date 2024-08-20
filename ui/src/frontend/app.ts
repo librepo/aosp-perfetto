@@ -135,13 +135,11 @@ export class App implements m.ClassComponent {
   private getFirstUtidOfSelectionOrVisibleWindow(): number {
     const selection = globals.state.selection;
     if (selection.kind === 'area') {
-      const firstThreadStateTrack = selection.tracks.find((trackId) => {
-        return globals.state.tracks[trackId];
-      });
+      for (const trackKey of selection.tracks) {
+        const trackNode = globals.workspace.getTrackByKey(trackKey);
+        const trackDesc =
+          trackNode && globals.trackManager.resolveTrackInfo(trackNode.uri);
 
-      if (firstThreadStateTrack) {
-        const trackInfo = globals.state.tracks[firstThreadStateTrack];
-        const trackDesc = globals.trackManager.resolveTrackInfo(trackInfo.uri);
         if (
           trackDesc?.tags?.kind === THREAD_STATE_TRACK_KIND &&
           trackDesc?.tags?.utid !== undefined
@@ -395,7 +393,6 @@ export class App implements m.ClassComponent {
       id: 'perfetto.Deselect',
       name: 'Deselect',
       callback: () => {
-        globals.timeline.deselectArea();
         globals.clearSelection();
         globals.dispatch(Actions.removeNote({id: '0'}));
       },
@@ -497,11 +494,11 @@ export class App implements m.ClassComponent {
           } else {
             // If the entire time range is already covered, update the selection
             // to cover all tracks.
-            tracksToSelect = Object.keys(globals.state.tracks);
+            tracksToSelect = globals.workspace.flatTracks.map((t) => t.key);
           }
         } else {
           // If the current selection is not an area, select all.
-          tracksToSelect = Object.keys(globals.state.tracks);
+          tracksToSelect = globals.workspace.flatTracks.map((t) => t.key);
         }
         const {start, end} = globals.traceContext;
         globals.dispatch(

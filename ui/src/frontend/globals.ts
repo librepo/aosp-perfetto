@@ -53,6 +53,7 @@ import {AppContext} from './app_context';
 import {TraceContext} from './trace_context';
 import {Registry} from '../base/registry';
 import {SidebarMenuItem} from '../public';
+import {Workspace} from './workspace';
 
 const INSTANT_FOCUS_DURATION = 1n;
 const INCOMPLETE_SLICE_DURATION = 30_000n;
@@ -223,7 +224,7 @@ class Globals implements AppContext {
   private _hideSidebar?: boolean = undefined;
   private _cmdManager = new CommandManager();
   private _tabManager = new TabManager();
-  private _trackManager = new TrackManager(this._store);
+  private _trackManager = new TrackManager();
   private _selectionManager = new SelectionManager(this._store);
   private _hasFtrace: boolean = false;
   private _searchOverviewTrack?: SearchOverviewTrack;
@@ -240,6 +241,8 @@ class Globals implements AppContext {
   traceContext = defaultTraceContext;
 
   readonly sidebarMenuItems = new Registry<SidebarMenuItem>((m) => m.commandId);
+
+  readonly workspace = new Workspace('Default Workspace');
 
   // This is the app's equivalent of a plugin's onTraceLoad() function.
   // TODO(stevegolton): Eventually initialization that should be done on trace
@@ -730,17 +733,15 @@ class Globals implements AppContext {
         }
       }
     } else if (sel.kind === 'single') {
-      const uri = globals.state.tracks[sel.trackKey]?.uri;
-      if (uri) {
-        const bounds = await globals.trackManager
-          .resolveTrackInfo(uri)
-          ?.getEventBounds?.(sel.eventId);
-        if (bounds) {
-          return {
-            start: bounds.ts,
-            end: Time.add(bounds.ts, bounds.dur),
-          };
-        }
+      const uri = sel.trackKey;
+      const bounds = await globals.trackManager
+        .resolveTrackInfo(uri)
+        ?.getEventBounds?.(sel.eventId);
+      if (bounds) {
+        return {
+          start: bounds.ts,
+          end: Time.add(bounds.ts, bounds.dur),
+        };
       }
       return undefined;
     }

@@ -554,9 +554,11 @@ export class TraceController extends Controller<States> {
     });
 
     {
-      // When we reload from a permalink don't create extra tracks:
-      const {pinnedTracks, tracks} = globals.state;
-      if (!pinnedTracks.length && !Object.keys(tracks).length) {
+      // When we reload from a permalink don't create extra tracks.
+      // TODO(stevegolton): This is a terrible way of telling whether we have
+      // loaded from a permalink or not.
+      const tracks = globals.workspace.flatTracks;
+      if (tracks.length === 0) {
         await this.listTracks();
       }
     }
@@ -579,9 +581,6 @@ export class TraceController extends Controller<States> {
       const res = await engine.query(query);
       publishHasFtrace(res.numRows() > 0);
     }
-
-    globals.dispatch(Actions.sortThreadTracks({}));
-    globals.dispatch(Actions.maybeExpandOnlyTrackGroup({}));
 
     await this.selectFirstHeapProfile();
     await this.selectPerfSample(traceDetails);
@@ -606,8 +605,6 @@ export class TraceController extends Controller<States> {
         });
       }
     }
-
-    globals.dispatch(Actions.maybeExpandOnlyTrackGroup({}));
 
     // Trace Processor doesn't support the reliable range feature for JSON
     // traces.
@@ -719,15 +716,19 @@ export class TraceController extends Controller<States> {
       });
 
       const id = row.traceProcessorTrackId;
-      const trackKey = globals.trackManager.trackKeyByTrackId.get(id);
-      if (trackKey === undefined) {
+      const track = globals.workspace.flatTracks.find((t) =>
+        globals.trackManager
+          .resolveTrackInfo(t.uri)
+          ?.tags?.trackIds?.includes(id),
+      );
+      if (track === undefined) {
         return;
       }
       globals.setLegacySelection(
         {
           kind: 'SLICE',
           id: row.id,
-          trackKey,
+          trackKey: track.key,
           table: 'slice',
         },
         {
@@ -742,8 +743,7 @@ export class TraceController extends Controller<States> {
   private async listTracks() {
     this.updateStatus('Loading tracks');
     const engine = assertExists(this.engine);
-    const actions = await decideTracks(engine);
-    globals.dispatchMultiple(actions);
+    await decideTracks(engine);
   }
 
   // Show the list of default tabs, but don't make them active!

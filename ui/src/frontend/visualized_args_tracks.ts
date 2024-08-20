@@ -12,14 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {assertExists} from '../base/logging';
 import {uuidv4} from '../base/uuid';
-import {Actions, AddTrackArgs} from '../common/actions';
-import {InThreadTrackSortKey} from '../common/state';
 import {TrackDescriptor} from '../public/tracks';
 import {Engine} from '../trace_processor/engine';
 import {NUM} from '../trace_processor/query_result';
-import {globals} from './globals';
 import {VisualisedArgsTrack} from './visualized_args_track';
 
 const VISUALISED_ARGS_SLICE_TRACK_URI_PREFIX = 'perfetto.VisualisedArgs';
@@ -75,15 +71,14 @@ export async function addVisualisedArgTracks(ctx: Context, argName: string) {
         group by track_id;
     `);
 
-  const tracksToAdd: AddTrackArgs[] = [];
   const it = result.iter({trackId: NUM, maxDepth: NUM});
   const addedTrackKeys: string[] = [];
   for (; it.valid(); it.next()) {
     const trackId = it.trackId;
     const maxDepth = it.maxDepth;
-    const trackKey = globals.trackManager.trackKeyByTrackId.get(trackId);
-    const track = globals.state.tracks[assertExists(trackKey)];
-    const utid = (track.trackSortKey as {utid?: number}).utid;
+    // const trackKey = globals.trackManager.trackKeyByTrackId.get(trackId);
+    // const track = globals.state.tracks[assertExists(trackKey)];
+    // const utid = (track.trackSortKey as {utid?: number}).utid;
     const key = uuidv4();
     addedTrackKeys.push(key);
 
@@ -103,20 +98,17 @@ export async function addVisualisedArgTracks(ctx: Context, argName: string) {
       },
     });
 
-    tracksToAdd.push({
-      key,
-      trackGroup: track.trackGroup,
-      name: argName,
-      trackSortKey:
-        utid === undefined
-          ? track.trackSortKey
-          : {utid, priority: InThreadTrackSortKey.VISUALISED_ARGS_TRACK},
-      uri,
-    });
+    // tracksToAdd.push({
+    //   key,
+    //   trackGroup: track.trackGroup,
+    //   name: argName,
+    //   trackSortKey:
+    //     utid === undefined
+    //       ? track.trackSortKey
+    //       : {utid, priority: InThreadTrackSortKey.VISUALISED_ARGS_TRACK},
+    //   uri,
+    // });
   }
 
-  globals.dispatchMultiple([
-    Actions.addTracks({tracks: tracksToAdd}),
-    Actions.sortThreadTracks({}),
-  ]);
+  throw new Error('Not implemented');
 }

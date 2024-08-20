@@ -173,3 +173,12 @@ export function canvasClip(
   ctx.rect(x, y, w, h);
   ctx.clip();
 }
+
+export function canvasSave(ctx: CanvasRenderingContext2D): Disposable {
+  ctx.save();
+  return {
+    [Symbol.dispose](): void {
+      ctx.restore();
+    },
+  };
+}

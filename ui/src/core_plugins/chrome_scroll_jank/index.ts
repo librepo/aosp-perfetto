@@ -15,7 +15,6 @@
 import {v4 as uuidv4} from 'uuid';
 
 import {uuidv4Sql} from '../../base/uuid';
-import {DeferredAction} from '../../common/actions';
 import {generateSqlWithInternalLayout} from '../../common/internal_layout_utils';
 import {featureFlags} from '../../core/feature_flags';
 import {GenericSliceDetailsTabConfig} from '../../frontend/generic_slice_details_tab';
@@ -33,7 +32,7 @@ import {
 import {Engine} from '../../trace_processor/engine';
 
 import {ChromeTasksScrollJankTrack} from './chrome_tasks_scroll_jank_track';
-import {DecideTracksResult, ENABLE_CHROME_SCROLL_JANK_PLUGIN} from './common';
+import {ENABLE_CHROME_SCROLL_JANK_PLUGIN} from './common';
 import {EventLatencySliceDetailsPanel} from './event_latency_details_panel';
 import {EventLatencyTrack, JANKY_LATENCY_NAME} from './event_latency_track';
 import {ScrollDetailsPanel} from './scroll_details_panel';
@@ -49,10 +48,7 @@ const ENABLE_SCROLL_JANK_PLUGIN_V2 = featureFlags.register({
   defaultValue: false,
 });
 
-export type ScrollJankTrackGroup = {
-  tracks: DecideTracksResult;
-  addTrackGroup: DeferredAction;
-};
+const SCROLL_JANK_GROUP_NAME = 'Chrome Scroll Jank';
 
 class ChromeScrollJankPlugin implements Plugin {
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
@@ -140,12 +136,13 @@ class ChromeScrollJankPlugin implements Plugin {
       INCLUDE PERFETTO MODULE chrome.scroll_jank.scroll_offsets;
     `);
 
-    ctx.registerTrack({
+    ctx.registerStaticTrack({
       uri: 'perfetto.ChromeScrollJank#toplevelScrolls',
       title: 'Chrome Scrolls',
       tags: {
         kind: CHROME_TOPLEVEL_SCROLLS_KIND,
       },
+      groupName: SCROLL_JANK_GROUP_NAME,
       trackFactory: ({trackKey}) => {
         return new TopLevelScrollTrack({
           engine: ctx.engine,
@@ -271,12 +268,13 @@ class ChromeScrollJankPlugin implements Plugin {
     );
     await ctx.engine.query(tableDefSql);
 
-    ctx.registerTrack({
+    ctx.registerStaticTrack({
       uri: 'perfetto.ChromeScrollJank#eventLatency',
       title: 'Chrome Scroll Input Latencies',
       tags: {
         kind: CHROME_EVENT_LATENCY_TRACK_KIND,
       },
+      groupName: SCROLL_JANK_GROUP_NAME,
       trackFactory: ({trackKey}) => {
         return new EventLatencyTrack({engine: ctx.engine, trackKey}, baseTable);
       },
@@ -310,12 +308,13 @@ class ChromeScrollJankPlugin implements Plugin {
       `INCLUDE PERFETTO MODULE chrome.scroll_jank.scroll_jank_intervals`,
     );
 
-    ctx.registerTrack({
+    ctx.registerStaticTrack({
       uri: 'perfetto.ChromeScrollJank#scrollJankV3',
       title: 'Chrome Scroll Janks',
       tags: {
         kind: SCROLL_JANK_V3_TRACK_KIND,
       },
+      groupName: SCROLL_JANK_GROUP_NAME,
       trackFactory: ({trackKey}) => {
         return new ScrollJankV3Track({
           engine: ctx.engine,

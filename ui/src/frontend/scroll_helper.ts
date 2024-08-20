@@ -13,13 +13,12 @@
 // limitations under the License.
 
 import {time} from '../base/time';
-import {escapeCSSSelector, exists} from '../base/utils';
-import {Actions} from '../common/actions';
+import {exists} from '../base/utils';
 import {HighPrecisionTime} from '../common/high_precision_time';
 import {HighPrecisionTimeSpan} from '../common/high_precision_time_span';
-import {getContainingGroupKey} from '../common/state';
 import {raf} from '../core/raf_scheduler';
 import {globals} from './globals';
+import {TrackNode} from './workspace';
 
 // Given a timestamp, if |ts| is not currently in view move the view to
 // center |ts|, keeping the same zoom level.
@@ -64,59 +63,36 @@ export function focusHorizontalRange(
 // Given a track id, find a track with that id and scroll it into view. If the
 // track is nested inside a track group, scroll to that track group instead.
 // If |openGroup| then open the track group and scroll to the track.
-export function verticalScrollToTrack(trackKey: string, openGroup = false) {
-  const track = document.querySelector('#track_' + escapeCSSSelector(trackKey));
+export function verticalScrollToTrack(track: TrackNode) {
+  const trackElement = document.querySelector('#track_' + track.key);
 
-  if (track) {
+  if (trackElement) {
     // block: 'nearest' means that it will only scroll if the track is not
     // currently in view.
-    track.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+    trackElement.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center',
+      inline: 'center',
+    });
     return;
   }
 
-  let trackGroup = null;
-  const groupKey = getContainingGroupKey(globals.state, trackKey);
-  if (groupKey) {
-    trackGroup = document.querySelector('#track_' + groupKey);
-  }
+  // If we get here, the element for this track could not be selected
+  // Try and reveal the track
+  track.reveal();
 
-  if (!groupKey || !trackGroup) {
-    console.error(`Can't scroll, track (${trackKey}) not found.`);
-    return;
-  }
-
-  // The requested track is inside a closed track group, either open the track
-  // group and scroll to the track or just scroll to the track group.
-  if (openGroup) {
-    // After the track exists in the dom, it will be scrolled to.
-    globals.scrollToTrackKey = trackKey;
-    globals.dispatch(Actions.toggleTrackGroupCollapsed({groupKey}));
-    return;
-  } else {
-    trackGroup.scrollIntoView({behavior: 'smooth', block: 'nearest'});
-  }
+  globals.scrollToTrackKey = track.key;
 }
 
 // Scroll vertically and horizontally to reach track (|trackKey|) at |ts|.
-export function scrollToTrackAndTs(
-  trackKey: string | undefined,
-  ts: time,
-  openGroup = false,
-) {
-  if (trackKey !== undefined) {
-    verticalScrollToTrack(trackKey, openGroup);
-  }
+export function scrollToTrackAndTs(track: TrackNode, ts: time) {
+  verticalScrollToTrack(track);
   horizontalScrollToTs(ts);
 }
 
 // Scroll vertically and horizontally to a track and time range
-export function reveal(
-  trackKey: string,
-  start: time,
-  end: time,
-  openGroup = false,
-) {
-  verticalScrollToTrack(trackKey, openGroup);
+export function reveal(track: TrackNode, start: time, end: time) {
+  verticalScrollToTrack(track);
   focusHorizontalRange(start, end);
 }
 

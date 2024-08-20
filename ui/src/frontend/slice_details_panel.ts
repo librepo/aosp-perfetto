@@ -29,6 +29,7 @@ import {SlicePanel} from './slice_panel';
 import {DurationWidget} from './widgets/duration';
 import {Timestamp} from './widgets/timestamp';
 import {THREAD_STATE_TRACK_KIND} from '../core/track_kinds';
+import {TrackNode} from './workspace';
 
 const MIN_NORMAL_SCHED_PRIORITY = 100;
 
@@ -226,8 +227,8 @@ export class SliceDetailsPanel extends SlicePanel {
       return;
     }
 
-    let trackKey: string | undefined;
-    for (const track of Object.values(globals.state.tracks)) {
+    let foundTrack: TrackNode | undefined;
+    for (const track of globals.workspace.flatTracks) {
       const trackDesc = globals.trackManager.resolveTrackInfo(track.uri);
       // TODO(stevegolton): Handle v2.
       if (
@@ -235,20 +236,20 @@ export class SliceDetailsPanel extends SlicePanel {
         trackDesc.tags?.kind === THREAD_STATE_TRACK_KIND &&
         trackDesc.tags?.utid === threadInfo.utid
       ) {
-        trackKey = track.key;
+        foundTrack = track;
       }
     }
 
     // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
-    if (trackKey && sliceInfo.threadStateId) {
+    if (foundTrack && sliceInfo.threadStateId) {
       globals.makeSelection(
         Actions.selectThreadState({
           id: sliceInfo.threadStateId,
-          trackKey: trackKey.toString(),
+          trackKey: foundTrack.key,
         }),
       );
 
-      scrollToTrackAndTs(trackKey, sliceInfo.ts, true);
+      scrollToTrackAndTs(foundTrack, sliceInfo.ts);
     }
   }
 

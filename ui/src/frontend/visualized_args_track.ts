@@ -14,8 +14,6 @@
 
 import m from 'mithril';
 
-import {Actions} from '../common/actions';
-import {globals} from './globals';
 import {Button} from '../widgets/button';
 import {Icons} from '../base/semantic_icons';
 import {ThreadSliceTrack} from './thread_slice_track';
@@ -84,13 +82,7 @@ export class VisualisedArgsTrack extends ThreadSliceTrack {
   getTrackShellButtons(): m.Children {
     return m(Button, {
       onclick: () => {
-        // This behavior differs to the original behavior a little.
-        // Originally, hitting the close button on a single track removed ALL
-        // tracks with this argName, whereas this one only closes the single
-        // track.
-        // This will be easily fixable once we transition to using dynamic
-        // tracks instead of this "initial state" approach to add these tracks.
-        globals.dispatch(Actions.removeTracks({trackKeys: [this.trackKey]}));
+        throw new Error('Not implemented');
       },
       icon: Icons.Close,
       title: 'Close',
