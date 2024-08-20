@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9c33861_c999f592",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-08-20T01:51:26Z",
+      "side": 1,
+      "message": "Gerrit supports chained changes that are reviewed separately, but get merged together. For example check the \"relation chain\" part of https://r.android.com/3212255.\n\nI don\u0027t know how you\u0027re uploading the changes, I believe gerrit will create such stacked changes if you `git push` a branch with multiple commits. Most of perfetto devs however use `git cl upload` from chromium\u0027s depot_tools, which does the right thing with dependent branches: https://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/depot_tools_tutorial.html#_managing_dependent_cls.\n\nSo normally I\u0027d recommend to split this cl into two: one for on-device, one for trace_processor.\n\n---\n\nOn a general note: the traced_perf code looks good, just nits remaining. However, given how long I\u0027ve dragged out this review: would you be ok with us (perfetto) taking over the cl, resolving the remaining nits, and merging on your behalf? To minimise further roundtrips.",
+      "parentUuid": "529b71b6_af8117d0",
+      "revId": "62cd5e987c027ebe2c897541c02b08566817c96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2bf7df8_c76b1e02",
         "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
         "patchSetId": 1
@@ -260,6 +278,30 @@
       "side": 1,
       "message": "Could we maybe use base::SmallVector which stack allocates a small amount of space and, if necessary, expands to heap allocation? Happy to have that in a follow-up or even in this CL, it\u0027s relatively source-compatible to vector.",
       "parentUuid": "c29f06b8_6ffc7b5a",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "62cd5e987c027ebe2c897541c02b08566817c96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79bdf839_cf265366",
+        "filename": "src/profiling/perf/common_types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-08-20T01:51:26Z",
+      "side": 1,
+      "message": "Yeah, I\u0027d rather save that for a follow-up. We can also potentially revisit the callstack structures at the same time.",
+      "parentUuid": "987e5492_b2b29891",
       "range": {
         "startLine": 46,
         "startChar": 0,

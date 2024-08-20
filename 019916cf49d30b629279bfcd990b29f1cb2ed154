@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2a06d4b_f1c98919",
+        "filename": "src/profiling/perf/common_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-08-20T01:51:26Z",
+      "side": 1,
+      "message": "nit: `follower_counts`, as per the proto field.",
+      "range": {
+        "startLine": 42,
+        "startChar": 24,
+        "endLine": 42,
+        "endChar": 39
+      },
+      "revId": "019916cf49d30b629279bfcd990b29f1cb2ed154",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a74f74f_2c8a48f0",
         "filename": "src/profiling/perf/event_config.cc",
         "patchSetId": 2
@@ -58,6 +81,29 @@
           ]
         }
       ],
+      "revId": "019916cf49d30b629279bfcd990b29f1cb2ed154",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c84be7a_1d1dd9ef",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-08-20T01:51:26Z",
+      "side": 1,
+      "message": "nit: `follower_events_` (ditto for the accessor).",
+      "range": {
+        "startLine": 188,
+        "startChar": 27,
+        "endLine": 188,
+        "endChar": 44
+      },
       "revId": "019916cf49d30b629279bfcd990b29f1cb2ed154",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
