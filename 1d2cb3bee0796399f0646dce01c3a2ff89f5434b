@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14fd5c40_5276790d",
+        "filename": "ui/src/frontend/analytics.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-20T16:50:09Z",
+      "side": 1,
+      "message": "Should this be `import type`, btw?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 6
+      },
+      "revId": "1d2cb3bee0796399f0646dce01c3a2ff89f5434b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86a24ff5_4ef07c8c",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-20T16:50:09Z",
+      "side": 1,
+      "message": "You can now do `import type {Analytics} from \u0027./analytics\u0027` and avoid moving stuff.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 38
+      },
+      "revId": "1d2cb3bee0796399f0646dce01c3a2ff89f5434b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b771d3b0_b457fb75",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-20T16:50:09Z",
+      "side": 1,
+      "message": "Can this live inside `ga_analytics`? It should already have access to `globals`.",
+      "range": {
+        "startLine": 165,
+        "startChar": 16,
+        "endLine": 165,
+        "endChar": 29
+      },
+      "revId": "1d2cb3bee0796399f0646dce01c3a2ff89f5434b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
