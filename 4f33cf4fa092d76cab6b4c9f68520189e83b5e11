@@ -33,6 +33,24 @@
       "message": "Can we call this file something more specific like `sql_ref_renderer_registry.ts` or similar?",
       "revId": "4f33cf4fa092d76cab6b4c9f68520189e83b5e11",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6358cc50_162a4c39",
+        "filename": "ui/src/frontend/widgets/sql/details/registry.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-20T17:08:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e22ec424_454bd10f",
+      "revId": "4f33cf4fa092d76cab6b4c9f68520189e83b5e11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
