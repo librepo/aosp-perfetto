@@ -30,7 +30,7 @@ function makeMockTrack() {
 
     render: jest.fn(),
     onFullRedraw: jest.fn(),
-    getVerticalSliceBounds: jest.fn(),
+    getSliceRect: jest.fn(),
     getHeight: jest.fn(),
     getTrackShellButtons: jest.fn(),
     onMouseMove: jest.fn(),
