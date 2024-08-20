@@ -16,6 +16,7 @@ import m from 'mithril';
 
 import {findRef, toHTMLElement} from '../base/dom_utils';
 import {assertExists, assertFalse} from '../base/logging';
+import {time} from '../base/time';
 import {
   PerfStatsSource,
   RunningStatistics,
@@ -25,6 +26,7 @@ import {
   runningStatStr,
 } from '../core/perf';
 import {raf} from '../core/raf_scheduler';
+import {SliceRect} from '../public';
 
 import {SimpleResizeObserver} from '../base/resize_observer';
 import {canvasClip} from '../common/canvas_utils';
@@ -33,12 +35,15 @@ import {
   TOPBAR_HEIGHT,
   TRACK_SHELL_WIDTH,
 } from './css_constants';
+import {
+  FlowEventsRenderer,
+  FlowEventsRendererArgs,
+} from './flow_events_renderer';
 import {globals} from './globals';
-import {Rect, Size, VerticalBounds} from '../base/geom';
+import {Size} from '../base/geom';
 import {VirtualCanvas} from './virtual_canvas';
 import {DisposableStack} from '../base/disposable_stack';
 import {PxSpan, TimeScale} from './time_scale';
-import {Optional} from '../base/utils';
 
 const CANVAS_OVERDRAW_PX = 100;
 
@@ -49,7 +54,7 @@ export interface Panel {
   readonly trackKey?: string; // Defined if this panel represents are track
   readonly groupKey?: string; // Defined if this panel represents a group - i.e. a group summary track
   renderCanvas(ctx: CanvasRenderingContext2D, size: Size): void;
-  getVerticalSliceBounds?(depth: number): Optional<VerticalBounds>;
+  getSliceRect?(tStart: time, tDur: time, depth: number): SliceRect | undefined;
 }
 
 export interface PanelGroup {
@@ -65,11 +70,6 @@ export interface PanelContainerAttrs {
   panels: PanelOrGroup[];
   className?: string;
   onPanelStackResize?: (width: number, height: number) => void;
-  renderOverlay?(
-    ctx: CanvasRenderingContext2D,
-    size: Size,
-    panels: ReadonlyArray<RenderedPanelInfo>,
-  ): void;
 }
 
 interface PanelInfo {
@@ -79,11 +79,6 @@ interface PanelInfo {
   width: number;
   clientX: number;
   clientY: number;
-}
-
-export interface RenderedPanelInfo {
-  panel: Panel;
-  rect: Rect;
 }
 
 export class PanelContainer
@@ -113,7 +108,6 @@ export class PanelContainer
 
   private readonly OVERLAY_REF = 'overlay';
   private readonly PANEL_STACK_REF = 'panel-stack';
-  private attrs?: PanelContainerAttrs;
 
   getPanelsInRegion(
     startX: number,
@@ -301,7 +295,6 @@ export class PanelContainer
   }
 
   view({attrs}: m.CVnode<PanelContainerAttrs>) {
-    this.attrs = attrs;
     this.panelById.clear();
     const children = attrs.panels.map((panel, index) =>
       this.renderTree(panel, `${index}`),
@@ -387,7 +380,7 @@ export class PanelContainer
     let panelTop = 0;
     let totalOnCanvas = 0;
 
-    const realizedPanels = Array<RenderedPanelInfo>();
+    const flowEventsRendererArgs = new FlowEventsRendererArgs();
 
     for (let i = 0; i < this.panelInfos.length; i++) {
       const {
@@ -403,6 +396,8 @@ export class PanelContainer
         right: panelWidth,
       };
       const panelSize = {width: panelWidth, height: panelHeight};
+
+      flowEventsRendererArgs.registerPanel(panel, panelTop, panelHeight);
 
       if (vc.overlapsCanvas(panelRect)) {
         totalOnCanvas++;
@@ -422,20 +417,20 @@ export class PanelContainer
         ctx.restore();
       }
 
-      realizedPanels.push({
-        panel,
-        rect: {
-          top: panelTop,
-          bottom: panelTop + panelHeight,
-          left: 0,
-          right: panelWidth,
-        },
-      });
-
       panelTop += panelHeight;
     }
 
-    this.attrs?.renderOverlay?.(ctx, vc.size, realizedPanels);
+    const flowEventsRenderer = new FlowEventsRenderer();
+
+    ctx.save();
+    ctx.translate(TRACK_SHELL_WIDTH, 0);
+    const trackSize = {
+      width: vc.size.width - TRACK_SHELL_WIDTH,
+      height: vc.size.height,
+    };
+    canvasClip(ctx, 0, 0, trackSize.width, trackSize.height);
+    flowEventsRenderer.render(ctx, flowEventsRendererArgs, trackSize);
+    ctx.restore();
 
     return totalOnCanvas;
   }

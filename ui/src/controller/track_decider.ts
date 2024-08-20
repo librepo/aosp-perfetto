@@ -44,7 +44,7 @@ import {
   THREAD_SLICE_TRACK_KIND,
   THREAD_STATE_TRACK_KIND,
 } from '../core/track_kinds';
-import {exists, Optional} from '../base/utils';
+import {exists} from '../base/utils';
 import {sqliteString} from '../base/string_utils';
 
 const MEM_DMA_COUNTER_NAME = 'mem.dma_heap';
@@ -84,37 +84,6 @@ export async function decideTracks(
   engine: EngineBase,
 ): Promise<DeferredAction[]> {
   return new TrackDecider(engine).decideTracks();
-}
-
-// This type defines an object with either a upid value, a utid value, or both a
-// utid and a upid value.
-type UpidAndOrUtid =
-  | {upid: number}
-  | {utid: number}
-  | {utid: number; upid: number};
-
-// Given a upid and utid straight out of the database (i.e. where either are
-// possibly null), this function asserts that at least one of them exists and
-// converts the values to an object that implements the |UpidAndOrUtid|
-// interface.
-function assertUpidAndOrUtid(
-  upid: number | null,
-  utid: number | null,
-): UpidAndOrUtid {
-  if (upid !== null && utid !== null) {
-    return {upid, utid};
-  }
-
-  if (upid !== null) {
-    return {upid};
-  }
-
-  if (utid !== null) {
-    return {utid};
-  }
-
-  // Neither `upid` nor `utid` is defined
-  throw new Error('Either upid or utid must be provided.');
 }
 
 class TrackDecider {
@@ -433,10 +402,10 @@ class TrackDecider {
           tags?.kind === THREAD_STATE_TRACK_KIND && tags?.utid !== undefined,
       )
       .forEach((td) => {
-        const upid = td.tags?.upid;
+        const upid = td.tags?.upid ?? null;
         const utid = assertExists(td.tags?.utid);
 
-        const groupId = this.getUuidUnchecked({utid, upid});
+        const groupId = this.getUuidUnchecked(utid, upid);
         if (groupId === undefined) {
           // If a thread has no scheduling activity (i.e. the sched table has zero
           // rows for that uid) no track group will be created and we want to skip
@@ -467,8 +436,8 @@ class TrackDecider {
       )
       .forEach((td) => {
         const utid = assertExists(td.tags?.utid);
-        const upid = td.tags?.upid;
-        const groupId = this.getUuid({utid, upid});
+        const upid = td.tags?.upid ?? null;
+        const groupId = this.getUuid(utid, upid);
         this.tracksToAdd.push({
           key: td.uri,
           uri: td.uri,
@@ -492,8 +461,8 @@ class TrackDecider {
       )
       .forEach((td) => {
         const utid = assertExists(td.tags?.utid);
-        const upid = td.tags?.upid;
-        const groupId = this.getUuid({utid, upid});
+        const upid = td.tags?.upid ?? null;
+        const groupId = this.getUuid(utid, upid);
         this.tracksToAdd.push({
           key: td.uri,
           uri: td.uri,
@@ -519,7 +488,7 @@ class TrackDecider {
       )
       .forEach((td) => {
         const upid = assertExists(td.tags?.upid);
-        const groupId = this.getUuid({upid});
+        const groupId = this.getUuid(null, upid);
         this.tracksToAdd.push({
           key: td.uri,
           uri: td.uri,
@@ -539,7 +508,7 @@ class TrackDecider {
       )
       .forEach((td) => {
         const upid = assertExists(td.tags?.upid);
-        const groupId = this.getUuid({upid});
+        const groupId = this.getUuid(null, upid);
 
         this.tracksToAdd.push({
           key: td.uri,
@@ -562,7 +531,7 @@ class TrackDecider {
       )
       .forEach((td) => {
         const upid = assertExists(td.tags?.upid);
-        const groupId = this.getUuid({upid});
+        const groupId = this.getUuid(null, upid);
 
         this.tracksToAdd.push({
           key: td.uri,
@@ -582,9 +551,9 @@ class TrackDecider {
       )
       .forEach((td) => {
         const utid = assertExists(td.tags?.utid);
-        const upid = td.tags?.upid;
+        const upid = td.tags?.upid ?? null;
         const isDefaultTrackForScope = Boolean(td.tags?.isDefaultTrackForScope);
-        const groupId = this.getUuid({utid, upid});
+        const groupId = this.getUuid(utid, upid);
 
         this.tracksToAdd.push({
           key: td.uri,
@@ -613,7 +582,7 @@ class TrackDecider {
 
     for (const td of processCounterTracks) {
       const upid = assertExists(td.tags?.upid);
-      const groupId = this.getUuid({upid});
+      const groupId = this.getUuid(null, upid);
       const trackNameTag = td.tags?.trackName;
       const trackName =
         typeof trackNameTag === 'string' ? trackNameTag : undefined;
@@ -641,7 +610,7 @@ class TrackDecider {
       )
       .forEach((td) => {
         const upid = assertExists(td.tags?.upid);
-        const groupId = this.getUuid({upid});
+        const groupId = this.getUuid(null, upid);
         this.tracksToAdd.push({
           key: td.uri,
           uri: td.uri,
@@ -663,7 +632,7 @@ class TrackDecider {
       )
       .forEach((td) => {
         const upid = assertExists(td.tags?.upid);
-        const groupId = this.getUuid({upid});
+        const groupId = this.getUuid(null, upid);
         this.tracksToAdd.push({
           key: td.uri,
           uri: td.uri,
@@ -684,9 +653,9 @@ class TrackDecider {
           tags?.utid !== undefined,
       )
       .forEach((td) => {
-        const upid = td.tags?.upid;
+        const upid = td.tags?.upid ?? null;
         const utid = assertExists(td.tags?.utid);
-        const groupId = this.getUuid({utid, upid});
+        const groupId = this.getUuid(utid, upid);
         this.tracksToAdd.push({
           key: td.uri,
           uri: td.uri,
@@ -697,24 +666,24 @@ class TrackDecider {
       });
   }
 
-  private getUuidUnchecked(x: UpidAndOrUtid): Optional<string> {
-    return !('upid' in x)
-      ? this.utidToUuid.get(x.utid)
-      : this.upidToUuid.get(x.upid);
+  private getUuidUnchecked(utid: number | null, upid: number | null) {
+    return upid === null
+      ? this.utidToUuid.get(utid!)
+      : this.upidToUuid.get(upid);
   }
 
-  private getUuid(x: UpidAndOrUtid): string {
-    return assertExists(this.getUuidUnchecked(x));
+  private getUuid(utid: number | null, upid: number | null) {
+    return assertExists(this.getUuidUnchecked(utid, upid));
   }
 
-  private getOrCreateUuid(x: UpidAndOrUtid) {
-    let uuid = this.getUuidUnchecked(x);
+  private getOrCreateUuid(utid: number | null, upid: number | null) {
+    let uuid = this.getUuidUnchecked(utid, upid);
     if (uuid === undefined) {
       uuid = uuidv4();
-      if (!('upid' in x)) {
-        this.utidToUuid.set(x.utid, uuid);
+      if (upid === null) {
+        this.utidToUuid.set(utid!, uuid);
       } else {
-        this.upidToUuid.set(x.upid, uuid);
+        this.upidToUuid.set(upid, uuid);
       }
     }
     return uuid;
@@ -904,17 +873,20 @@ class TrackDecider {
       const tid = it.tid;
       const threadName = it.threadName;
       const processName = it.processName;
-      const hasSched = Boolean(it.hasSched);
-      const hasHeapInfo = Boolean(it.hasHeapInfo);
+      // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
+      const hasSched = !!it.hasSched;
+      // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
+      const hasHeapInfo = !!it.hasHeapInfo;
 
       const summaryTrackKey = uuidv4();
 
       const uri = getThreadOrProcUri(upid, utid);
-      const upidOrUtid = assertUpidAndOrUtid(upid, utid);
 
       // If previous groupings (e.g. kernel threads) picked up there tracks,
       // don't try to regroup them.
-      if (this.getUuidUnchecked(upidOrUtid)) {
+      const pUuid =
+        upid === null ? this.utidToUuid.get(utid!) : this.upidToUuid.get(upid);
+      if (pUuid !== undefined) {
         continue;
       }
 
@@ -939,7 +911,7 @@ class TrackDecider {
       const addTrackGroup = Actions.addTrackGroup({
         summaryTrackKey,
         name: stripPathFromExecutable(name),
-        key: this.getOrCreateUuid(upidOrUtid),
+        key: this.getOrCreateUuid(utid, upid),
         // Perf profiling tracks remain collapsed, otherwise we would have too
         // many expanded process tracks for some perf traces, leading to
         // jankyness.
@@ -1062,7 +1034,7 @@ class TrackDecider {
       .forEach((td) => {
         const upid = assertExists(td.tags?.upid);
         const utid = assertExists(td.tags?.utid);
-        const groupId = this.getUuid({utid, upid});
+        const groupId = this.getUuid(utid, upid);
         this.tracksToAdd.push({
           key: td.uri,
           uri: td.uri,
