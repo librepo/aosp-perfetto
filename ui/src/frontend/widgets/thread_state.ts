@@ -25,6 +25,7 @@ import {THREAD_STATE_TRACK_KIND} from '../../core/track_kinds';
 import {Actions} from '../../common/actions';
 import {scrollToTrackAndTs} from '../scroll_helper';
 import {ThreadState} from '../../trace_processor/sql_utils/thread_state';
+import {TrackNode} from '../workspace';
 
 interface ThreadStateRefAttrs {
   id: ThreadStateSqlId;
@@ -42,27 +43,27 @@ export class ThreadStateRef implements m.ClassComponent<ThreadStateRefAttrs> {
       {
         icon: Icons.UpdateSelection,
         onclick: () => {
-          let trackKey: string | undefined;
-          for (const track of Object.values(globals.state.tracks)) {
+          let targetTrack: TrackNode | undefined;
+          for (const track of globals.workspace.flatTracks) {
             const trackDesc = globals.trackManager.resolveTrackInfo(track.uri);
             if (
               trackDesc &&
               trackDesc.tags?.kind === THREAD_STATE_TRACK_KIND &&
               trackDesc.tags?.utid === vnode.attrs.utid
             ) {
-              trackKey = track.key;
+              targetTrack = track;
             }
           }
 
-          if (trackKey) {
+          if (targetTrack) {
             globals.makeSelection(
               Actions.selectThreadState({
                 id: vnode.attrs.id,
-                trackKey: trackKey.toString(),
+                trackKey: targetTrack.key,
               }),
             );
 
-            scrollToTrackAndTs(trackKey, vnode.attrs.ts, true);
+            scrollToTrackAndTs(targetTrack, vnode.attrs.ts);
           }
         },
       },

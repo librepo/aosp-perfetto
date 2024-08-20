@@ -28,6 +28,7 @@ import {
   openFileWithLegacyTraceViewer,
 } from '../../frontend/legacy_trace_viewer';
 import {DisposableStack} from '../../base/disposable_stack';
+import {raf} from '../../core/raf_scheduler';
 
 const SQL_STATS = `
 with first as (select started as ts from sqlstats limit 1)
@@ -225,9 +226,8 @@ class CoreCommandsPlugin implements Plugin {
       id: 'perfetto.CoreCommands#UnpinAllTracks',
       name: 'Unpin all pinned tracks',
       callback: () => {
-        ctx.timeline.unpinTracksByPredicate((_) => {
-          return true;
-        });
+        ctx.timeline.workspace.pinnedTracks.forEach((t) => t.unpin());
+        raf.scheduleFullRedraw();
       },
     });
 
@@ -235,9 +235,8 @@ class CoreCommandsPlugin implements Plugin {
       id: 'perfetto.CoreCommands#ExpandAllGroups',
       name: 'Expand all track groups',
       callback: () => {
-        ctx.timeline.expandGroupsByPredicate((_) => {
-          return true;
-        });
+        ctx.timeline.workspace.flatGroups.forEach((g) => g.expand());
+        raf.scheduleFullRedraw();
       },
     });
 
@@ -245,9 +244,8 @@ class CoreCommandsPlugin implements Plugin {
       id: 'perfetto.CoreCommands#CollapseAllGroups',
       name: 'Collapse all track groups',
       callback: () => {
-        ctx.timeline.collapseGroupsByPredicate((_) => {
-          return true;
-        });
+        ctx.timeline.workspace.flatGroups.forEach((g) => g.collapse());
+        raf.scheduleFullRedraw();
       },
     });
 

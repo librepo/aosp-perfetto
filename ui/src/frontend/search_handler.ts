@@ -85,20 +85,21 @@ function selectCurrentSearchResult() {
   const searchIndex = globals.state.searchIndex;
   const source = globals.currentSearchResults.sources[searchIndex];
   const currentId = globals.currentSearchResults.eventIds[searchIndex];
-  const trackKey = globals.currentSearchResults.trackKeys[searchIndex];
+  const uuid = globals.currentSearchResults.trackKeys[searchIndex];
 
   if (currentId === undefined) return;
 
   switch (source) {
     case 'track':
-      verticalScrollToTrack(trackKey, true);
+      const track = globals.workspace.flatTracks.find((t) => t.key === uuid);
+      track && verticalScrollToTrack(track);
       break;
     case 'cpu':
       globals.setLegacySelection(
         {
           kind: 'SCHED_SLICE',
           id: currentId,
-          trackKey,
+          trackKey: uuid,
         },
         {
           clearSearch: false,
@@ -112,7 +113,7 @@ function selectCurrentSearchResult() {
         {
           kind: 'LOG',
           id: currentId,
-          trackKey,
+          trackKey: uuid,
         },
         {
           clearSearch: false,
@@ -128,7 +129,7 @@ function selectCurrentSearchResult() {
         {
           kind: 'SLICE',
           id: currentId,
-          trackKey,
+          trackKey: uuid,
           table: 'slice',
         },
         {

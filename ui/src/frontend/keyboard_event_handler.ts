@@ -96,14 +96,17 @@ export function moveByFocusedFlow(direction: Direction): void {
   for (const flow of globals.connectedFlows) {
     if (flow.id === flowId) {
       const flowPoint = direction === 'Backward' ? flow.begin : flow.end;
-      const trackKeyByTrackId = globals.trackManager.trackKeyByTrackId;
-      const trackKey = trackKeyByTrackId.get(flowPoint.trackId);
-      if (trackKey) {
+      const track = globals.workspace.flatTracks.find((t) => {
+        return globals.trackManager
+          .resolveTrackInfo(t.uri)
+          ?.tags?.trackIds?.includes(flowPoint.trackId);
+      });
+      if (track) {
         globals.setLegacySelection(
           {
             kind: 'SLICE',
             id: flowPoint.sliceId,
-            trackKey,
+            trackKey: track.key,
             table: 'slice',
           },
           {
@@ -127,6 +130,9 @@ export async function findCurrentSelection() {
   }
 
   if (selection.trackKey) {
-    verticalScrollToTrack(selection.trackKey, true);
+    const track = globals.workspace.flatTracks.find(
+      (t) => t.key === selection.trackKey,
+    );
+    track && verticalScrollToTrack(track);
   }
 }

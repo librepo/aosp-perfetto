@@ -23,13 +23,17 @@ import {featureFlags} from '../core/feature_flags';
 import {raf} from '../core/raf_scheduler';
 import {TrackTags} from '../public';
 
-import {TRACK_SHELL_WIDTH} from './css_constants';
+import {SELECTION_STROKE_COLOR, TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
 import {NotesPanel} from './notes_panel';
 import {OverviewTimelinePanel} from './overview_timeline_panel';
 import {createPage} from './pages';
 import {PanAndZoomHandler} from './pan_and_zoom_handler';
-import {Panel, PanelContainer, PanelOrGroup} from './panel_container';
+import {
+  PanelContainer,
+  PanelOrGroup,
+  RenderedPanelInfo,
+} from './panel_container';
 import {publishShowPanningHint} from './publish';
 import {TabPanel} from './tab_panel';
 import {TickmarkPanel} from './tickmark_panel';
@@ -40,11 +44,14 @@ import {TrackGroupPanel} from './track_group_panel';
 import {TrackPanel, getTitleFontSize} from './track_panel';
 import {assertExists} from '../base/logging';
 import {PxSpan, TimeScale} from './time_scale';
-import {TrackGroupState} from '../common/state';
-import {FuzzyFinder, fuzzyMatch, FuzzySegment} from '../base/fuzzy';
+import {Area} from '../common/state';
+import {GroupNode, NodeContainer, TrackLike, TrackNode} from './workspace';
 import {exists} from '../base/utils';
 import {EmptyState} from '../widgets/empty_state';
 import {removeFalsyValues} from '../base/array_utils';
+import {renderFlows} from './flow_events_renderer';
+import {Size} from '../base/geom';
+import {canvasClip, canvasSave} from '../common/canvas_utils';
 
 const OVERVIEW_PANEL_FLAG = featureFlags.register({
   id: 'overviewVisible',
@@ -52,33 +59,6 @@ const OVERVIEW_PANEL_FLAG = featureFlags.register({
   description: 'Show the panel providing an overview of the trace',
   defaultValue: true,
 });
-
-// Checks if the mousePos is within 3px of the start or end of the
-// current selected time range.
-function onTimeRangeBoundary(
-  timescale: TimeScale,
-  mousePos: number,
-): 'START' | 'END' | null {
-  const selection = globals.state.selection;
-  if (selection.kind === 'area') {
-    // If frontend selectedArea exists then we are in the process of editing the
-    // time range and need to use that value instead.
-    const area = globals.timeline.selectedArea
-      ? globals.timeline.selectedArea
-      : selection;
-    const start = timescale.timeToPx(area.start);
-    const end = timescale.timeToPx(area.end);
-    const startDrag = mousePos - TRACK_SHELL_WIDTH;
-    const startDistance = Math.abs(start - startDrag);
-    const endDistance = Math.abs(end - startDrag);
-    const range = 3 * window.devicePixelRatio;
-    // We might be within 3px of both boundaries but we should choose
-    // the closest one.
-    if (startDistance < range && startDistance <= endDistance) return 'START';
-    if (endDistance < range && endDistance <= startDistance) return 'END';
-  }
-  return null;
-}
 
 /**
  * Top-most level component for the viewer page. Holds tracks, brush timeline,
@@ -97,6 +77,34 @@ class TraceViewer implements m.ClassComponent {
   private timelineWidthPx?: number;
 
   private readonly PAN_ZOOM_CONTENT_REF = 'pan-and-zoom-content';
+
+  private tempArea?: Area;
+  private panels?: ReadonlyArray<RenderedPanelInfo>;
+
+  // Checks if the mousePos is within 3px of the start or end of the
+  // current selected time range.
+  private onTimeRangeBoundary(
+    timescale: TimeScale,
+    mousePos: number,
+  ): 'START' | 'END' | null {
+    const selection = globals.state.selection;
+    if (selection.kind === 'area') {
+      // If frontend selectedArea exists then we are in the process of editing the
+      // time range and need to use that value instead.
+      const area = this.tempArea ? this.tempArea : selection;
+      const start = timescale.timeToPx(area.start);
+      const end = timescale.timeToPx(area.end);
+      const startDrag = mousePos - TRACK_SHELL_WIDTH;
+      const startDistance = Math.abs(start - startDrag);
+      const endDistance = Math.abs(end - startDrag);
+      const range = 3 * window.devicePixelRatio;
+      // We might be within 3px of both boundaries but we should choose
+      // the closest one.
+      if (startDistance < range && startDistance <= endDistance) return 'START';
+      if (endDistance < range && endDistance <= startDistance) return 'END';
+    }
+    return null;
+  }
 
   oncreate(vnode: m.CVnodeDOM) {
     const panZoomElRaw = findRef(vnode.dom, this.PAN_ZOOM_CONTENT_REF);
@@ -137,7 +145,7 @@ class TraceViewer implements m.ClassComponent {
           globals.timeline.visibleWindow,
           new PxSpan(0, this.timelineWidthPx),
         );
-        return onTimeRangeBoundary(timescale, currentPx) !== null;
+        return this.onTimeRangeBoundary(timescale, currentPx) !== null;
       },
       onSelection: (
         dragStartX: number,
@@ -149,6 +157,8 @@ class TraceViewer implements m.ClassComponent {
       ) => {
         const traceTime = globals.traceContext;
         const timeline = globals.timeline;
+
+        console.log(currentX, currentY);
 
         if (this.timelineWidthPx === undefined) return;
 
@@ -166,14 +176,12 @@ class TraceViewer implements m.ClassComponent {
         if (editing) {
           const selection = globals.state.selection;
           if (selection.kind === 'area') {
-            const area = globals.timeline.selectedArea
-              ? globals.timeline.selectedArea
-              : selection;
+            const area = this.tempArea ?? selection;
             let newTime = timescale
               .pxToHpTime(currentX - TRACK_SHELL_WIDTH)
               .toTime();
             // Have to check again for when one boundary crosses over the other.
-            const curBoundary = onTimeRangeBoundary(timescale, prevX);
+            const curBoundary = this.onTimeRangeBoundary(timescale, prevX);
             if (curBoundary == null) return;
             const keepTime = curBoundary === 'START' ? area.end : area.start;
             // Don't drag selection outside of current screen.
@@ -184,46 +192,60 @@ class TraceViewer implements m.ClassComponent {
             }
             // When editing the time range we always use the saved tracks,
             // since these will not change.
-            timeline.selectArea(
-              Time.max(Time.min(keepTime, newTime), traceTime.start),
-              Time.min(Time.max(keepTime, newTime), traceTime.end),
-              selection.tracks,
-            );
+            this.tempArea = {
+              start: Time.max(Time.min(keepTime, newTime), traceTime.start),
+              end: Time.min(Time.max(keepTime, newTime), traceTime.end),
+              tracks: selection.tracks,
+            };
           }
         } else {
+          // New selection
           let startPx = Math.min(dragStartX, currentX) - TRACK_SHELL_WIDTH;
           let endPx = Math.max(dragStartX, currentX) - TRACK_SHELL_WIDTH;
           if (startPx < 0 && endPx < 0) return;
           startPx = clamp(startPx, 0, this.timelineWidthPx);
           endPx = clamp(endPx, 0, this.timelineWidthPx);
-          timeline.selectArea(
-            timescale.pxToHpTime(startPx).toTime('floor'),
-            timescale.pxToHpTime(endPx).toTime('ceil'),
-          );
-          timeline.areaY.start = dragStartY;
-          timeline.areaY.end = currentY;
+
+          // Work out which tracks are covered by the selection
+          if (this.panels) {
+            const containedTrackIds: string[] = [];
+            const selTop = Math.min(dragStartY, currentY);
+            const selBottom = Math.max(dragStartY, currentY);
+            this.panels.forEach((p) => {
+              // Check if we are contained within this selection box
+              if (
+                p.panel.trackKey &&
+                p.rect.bottom >= selTop &&
+                p.rect.top < selBottom
+              ) {
+                containedTrackIds.push(p.panel.trackKey);
+              }
+            });
+            this.tempArea = {
+              start: timescale.pxToHpTime(startPx).toTime('floor'),
+              end: timescale.pxToHpTime(endPx).toTime('ceil'),
+              tracks: containedTrackIds,
+            };
+          }
+
           publishShowPanningHint();
         }
         raf.scheduleRedraw();
       },
       endSelection: (edit: boolean) => {
-        globals.timeline.areaY.start = undefined;
-        globals.timeline.areaY.end = undefined;
-        const area = globals.timeline.selectedArea;
         // If we are editing we need to pass the current id through to ensure
         // the marked area with that id is also updated.
         if (edit) {
           const selection = globals.state.selection;
-          if (selection.kind === 'area' && area) {
-            globals.dispatch(Actions.selectArea({...area}));
+          if (selection.kind === 'area' && this.tempArea) {
+            globals.dispatch(Actions.selectArea({...this.tempArea}));
           }
-        } else if (area) {
-          globals.makeSelection(Actions.selectArea({...area}));
+        } else if (this.tempArea) {
+          globals.makeSelection(Actions.selectArea({...this.tempArea}));
         }
-        // Now the selection has ended we stored the final selected area in the
-        // global state and can remove the in progress selection from the
-        // timeline.
-        globals.timeline.deselectArea();
+
+        this.tempArea = undefined;
+
         // Full redraw to color track shell.
         raf.scheduleFullRedraw();
       },
@@ -240,6 +262,43 @@ class TraceViewer implements m.ClassComponent {
     const result = m(
       '.page.viewer-page',
       m(
+        '.pf-timeline-header',
+        m(PanelContainer, {
+          className: 'header-panel-container',
+          panels: removeFalsyValues([
+            OVERVIEW_PANEL_FLAG.get() && this.overviewTimelinePanel,
+            this.timeAxisPanel,
+            this.timeSelectionPanel,
+            this.notesPanel,
+            this.tickmarkPanel,
+          ]),
+        }),
+        m('.scrollbar-spacer-vertical'),
+      ),
+      m(PanelContainer, {
+        className: 'pinned-panel-container',
+        panels: globals.workspace.pinnedTracks.map((track) => {
+          const trackBundle = resolveTrack(track);
+          const parent = track.parent;
+          let title: m.Children;
+          if (parent && parent !== globals.workspace) {
+            title = [m('b', parent.displayName, ': '), trackBundle.title];
+          } else {
+            title = trackBundle.title;
+          }
+          return new TrackPanel({
+            track: track,
+            title,
+            tags: trackBundle.tags,
+            trackFSM: trackBundle.trackFSM,
+            revealOnCreate: true,
+            closeable: trackBundle.closeable,
+            chips: trackBundle.chips,
+            pluginId: trackBundle.pluginId,
+          });
+        }),
+      }),
+      m(
         '.pan-and-zoom-content',
         {
           ref: this.PAN_ZOOM_CONTENT_REF,
@@ -252,36 +311,6 @@ class TraceViewer implements m.ClassComponent {
             globals.clearSelection();
           },
         },
-        m(
-          '.pf-timeline-header',
-          m(PanelContainer, {
-            className: 'header-panel-container',
-            panels: removeFalsyValues([
-              OVERVIEW_PANEL_FLAG.get() && this.overviewTimelinePanel,
-              this.timeAxisPanel,
-              this.timeSelectionPanel,
-              this.notesPanel,
-              this.tickmarkPanel,
-            ]),
-          }),
-          m('.scrollbar-spacer-vertical'),
-        ),
-        m(PanelContainer, {
-          className: 'pinned-panel-container',
-          panels: globals.state.pinnedTracks.map((key) => {
-            const trackBundle = resolveTrack(key);
-            return new TrackPanel({
-              trackKey: key,
-              title: trackBundle.title,
-              tags: trackBundle.tags,
-              trackFSM: trackBundle.trackFSM,
-              revealOnCreate: true,
-              closeable: trackBundle.closeable,
-              chips: trackBundle.chips,
-              pluginId: trackBundle.pluginId,
-            });
-          }),
-        }),
         scrollingPanels.length === 0 &&
           filterTermIsValid(globals.state.trackFilterTerm)
           ? m(
@@ -296,6 +325,7 @@ class TraceViewer implements m.ClassComponent {
                 const timelineWidth = width - TRACK_SHELL_WIDTH;
                 this.timelineWidthPx = timelineWidth;
               },
+              renderOverlay: this.renderOverlay.bind(this),
             }),
       ),
       m(TabPanel),
@@ -304,13 +334,57 @@ class TraceViewer implements m.ClassComponent {
     globals.trackManager.flushOldTracks();
     return result;
   }
-}
 
-// Given a set of fuzzy matched results, render the matching segments in bold
-function renderFuzzyMatchedTrackTitle(title: FuzzySegment[]): m.Children {
-  return title.map(({matching, value}) => {
-    return matching ? m('b', value) : value;
-  });
+  private renderOverlay(
+    ctx: CanvasRenderingContext2D,
+    size: Size,
+    panels: ReadonlyArray<RenderedPanelInfo>,
+  ): void {
+    this.panels = panels;
+
+    using _ = canvasSave(ctx);
+    canvasClip(
+      ctx,
+      TRACK_SHELL_WIDTH,
+      0,
+      size.width - TRACK_SHELL_WIDTH,
+      size.height,
+    );
+    renderFlows(ctx, size, panels);
+
+    console.log(this.tempArea);
+
+    // Render the temp area box
+    // Find the first and last track covered by the box
+    let top = Number.MAX_VALUE;
+    let bottom = -Number.MAX_VALUE;
+    if (this.tempArea) {
+      for (const panel of panels) {
+        if (
+          panel.panel.trackKey &&
+          this.tempArea.tracks.includes(panel.panel.trackKey)
+        ) {
+          top = Math.min(panel.rect.top, top);
+          bottom = Math.max(panel.rect.bottom, bottom);
+        }
+      }
+
+      const visibleTimeScale = new TimeScale(
+        globals.timeline.visibleWindow,
+        new PxSpan(TRACK_SHELL_WIDTH, size.width),
+      );
+
+      const startX = visibleTimeScale.timeToPx(this.tempArea.start);
+      const endX = visibleTimeScale.timeToPx(this.tempArea.end);
+
+      // To align with where to draw on the canvas subtract the first panel Y.
+      ctx.strokeStyle = SELECTION_STROKE_COLOR;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(startX, top, endX - startX, bottom - top);
+
+      console.log(startX, top, endX - startX, bottom - top);
+    }
+  }
 }
 
 function filterTermIsValid(
@@ -320,88 +394,52 @@ function filterTermIsValid(
   return filterTerm !== undefined && filterTerm !== '';
 }
 
-// Split filter term on commas into a list of tokens, cleaning up any whitespace
-// before and after the token and removing any blank tokens
-function tokenizeFilterTerm(term: string): ReadonlyArray<string> {
-  return term
-    .split(',')
-    .map((token) => token.trim())
-    .filter((token) => token.length > 0);
-}
-
 // Render the toplevel "scrolling" tracks and track groups
 function renderToplevelPanels(filterTerm: string | undefined): PanelOrGroup[] {
-  const scrollingPanels: PanelOrGroup[] = renderTrackPanels(
-    globals.state.scrollingTracks,
+  const scrollingPanels: PanelOrGroup[] = renderNodes(
+    globals.workspace,
     filterTerm,
   );
-
-  for (const group of Object.values(globals.state.trackGroups)) {
-    if (filterTermIsValid(filterTerm)) {
-      const tokens = tokenizeFilterTerm(filterTerm);
-      // Match group names that match any of the tokens
-      const result = fuzzyMatch(group.name, ...tokens);
-      if (result.matches) {
-        // If the group name matches, render the entire group as normal
-        const title = renderFuzzyMatchedTrackTitle(result.segments);
-        scrollingPanels.push({
-          kind: 'group',
-          collapsed: group.collapsed,
-          childPanels: group.collapsed ? [] : renderTrackPanels(group.tracks),
-          header: renderTrackGroupPanel(group, true, group.collapsed, title),
-        });
-      } else {
-        // If we are filtering, render the group header only if it contains
-        // matching tracks
-        const childPanels = renderTrackPanels(group.tracks, filterTerm);
-        if (childPanels.length === 0) continue;
-        scrollingPanels.push({
-          kind: 'group',
-          collapsed: false,
-          childPanels,
-          header: renderTrackGroupPanel(group, false, false),
-        });
-      }
-    } else {
-      // Always render the group header, but only render child tracks if not
-      // collapsed
-      scrollingPanels.push({
-        kind: 'group',
-        collapsed: group.collapsed,
-        childPanels: group.collapsed ? [] : renderTrackPanels(group.tracks),
-        header: renderTrackGroupPanel(group, true, group.collapsed),
-      });
-    }
-  }
 
   return scrollingPanels;
 }
 
 // Given a list of tracks and a filter term, return a list pf panels filtered by
 // the filter term
-function renderTrackPanels(trackKeys: string[], filterTerm?: string): Panel[] {
+function renderNodes(
+  container: NodeContainer,
+  filterTerm?: string,
+): PanelOrGroup[] {
+  // TODO(stevegolton): For the sake of argument, just assume these are going to be tracks, for now!
+  const nodes = container.children;
   if (filterTermIsValid(filterTerm)) {
-    const tokens = tokenizeFilterTerm(filterTerm);
-    const matcher = new FuzzyFinder(trackKeys, (key) => {
-      return globals.state.tracks[key].name;
-    });
-    // Filter tracks which match any of the tokens
-    const filtered = matcher.find(...tokens);
-    return filtered.map(({item: key, segments}) => {
-      return renderTrackPanel(key, renderFuzzyMatchedTrackTitle(segments));
-    });
+    throw new Error('Filtering is not supported.. yet!');
   } else {
-    // No point in applying any filtering...
-    return trackKeys.map((key) => {
-      return renderTrackPanel(key);
+    return nodes.flatMap((node) => {
+      if (node instanceof GroupNode) {
+        if (node.headless) {
+          // Pretend the group doesn't exist, just render the child nodes in its
+          // place
+          return renderNodes(node, filterTerm);
+        } else {
+          return {
+            kind: 'group',
+            collapsed: node.collapsed,
+            header: renderGroupHeaderPanel(node, true, node.collapsed),
+            childPanels: node.collapsed ? [] : renderNodes(node, filterTerm),
+          };
+        }
+      } else {
+        return renderTrackPanel(node);
+      }
     });
   }
 }
 
-function renderTrackPanel(key: string, title?: m.Children) {
-  const trackBundle = resolveTrack(key);
+function renderTrackPanel(track: TrackNode, title?: m.Children) {
+  const trackBundle = resolveTrack(track);
   return new TrackPanel({
-    trackKey: key,
+    track: track,
     title: m(
       'span',
       {
@@ -419,54 +457,51 @@ function renderTrackPanel(key: string, title?: m.Children) {
   });
 }
 
-function renderTrackGroupPanel(
-  group: TrackGroupState,
+function renderGroupHeaderPanel(
+  group: GroupNode,
   collapsable: boolean,
   collapsed: boolean,
   title?: m.Children,
 ): TrackGroupPanel {
-  const summaryTrackKey = group.summaryTrack;
-
-  if (exists(summaryTrackKey)) {
-    const trackBundle = resolveTrack(summaryTrackKey);
+  if (group.uri !== undefined) {
+    const trackBundle = resolveTrack(group as TrackLike);
     return new TrackGroupPanel({
-      groupKey: group.key,
+      node: group,
       trackFSM: trackBundle.trackFSM,
       subtitle: trackBundle.subtitle,
       tags: trackBundle.tags,
       chips: trackBundle.chips,
       collapsed,
-      title: exists(title) ? title : group.name,
-      tooltip: group.name,
+      title: exists(title) ? title : group.displayName,
+      tooltip: group.displayName,
       collapsable,
     });
   } else {
     return new TrackGroupPanel({
-      groupKey: group.key,
+      node: group,
       collapsed,
-      title: exists(title) ? title : group.name,
-      tooltip: group.name,
+      title: exists(title) ? title : group.displayName,
+      tooltip: group.displayName,
       collapsable,
     });
   }
 }
 
 // Resolve a track and its metadata through the track cache
-function resolveTrack(key: string): TrackBundle {
-  const trackState = globals.state.tracks[key];
-  const {uri, name, closeable} = trackState;
+function resolveTrack(track: TrackLike): TrackBundle {
+  const {uri, displayName} = track;
   const trackDesc = globals.trackManager.resolveTrackInfo(uri);
   const trackCacheEntry =
-    trackDesc && globals.trackManager.resolveTrack(key, trackDesc);
+    trackDesc && globals.trackManager.resolveTrack(uri, trackDesc);
   const trackFSM = trackCacheEntry;
   const tags = trackCacheEntry?.desc.tags;
   const subtitle = trackCacheEntry?.desc.subtitle;
   const chips = trackCacheEntry?.desc.chips;
   const plugin = trackCacheEntry?.desc.pluginId;
   return {
-    title: name,
+    title: displayName,
     subtitle,
-    closeable: closeable ?? false,
+    closeable: false,
     tags,
     trackFSM,
     chips,

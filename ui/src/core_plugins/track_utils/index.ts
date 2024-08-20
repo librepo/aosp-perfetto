@@ -67,12 +67,11 @@ class TrackUtilsPlugin implements Plugin {
           );
 
           // Find the first track with this URI
-          const firstTrack = Object.values(globals.state.tracks).find(
+          const firstTrack = globals.workspace.flatTracks.find(
             ({uri}) => uri === selectedUri,
           );
           if (firstTrack) {
-            console.log(firstTrack);
-            verticalScrollToTrack(firstTrack.key, true);
+            verticalScrollToTrack(firstTrack);
             const traceTime = globals.traceContext;
             globals.makeSelection(
               Actions.selectArea({

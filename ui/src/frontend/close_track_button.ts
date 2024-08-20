@@ -15,13 +15,11 @@
 import m from 'mithril';
 
 import {Icons} from '../base/semantic_icons';
-import {Actions} from '../common/actions';
-
-import {globals} from './globals';
 import {Button} from '../widgets/button';
+import {TrackNode} from './workspace';
 
 export interface CloseTrackButtonAttrs {
-  trackKey: string;
+  track: TrackNode;
 }
 
 export class CloseTrackButton
@@ -30,7 +28,7 @@ export class CloseTrackButton
   view({attrs}: m.CVnode<CloseTrackButtonAttrs>) {
     return m(Button, {
       onclick: () => {
-        globals.dispatch(Actions.removeTracks({trackKeys: [attrs.trackKey]}));
+        attrs.track.parent?.removeChild(attrs.track);
       },
       icon: Icons.Close,
       title: 'Close',

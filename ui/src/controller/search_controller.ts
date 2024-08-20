@@ -16,7 +16,10 @@ import {sqliteString} from '../base/string_utils';
 import {exists} from '../base/utils';
 import {CurrentSearchResults, SearchSource} from '../common/search_data';
 import {OmniboxState} from '../common/state';
-import {CPU_SLICE_TRACK_KIND} from '../core/track_kinds';
+import {
+  ANDROID_LOGS_TRACK_KIND,
+  CPU_SLICE_TRACK_KIND,
+} from '../core/track_kinds';
 import {globals} from '../frontend/globals';
 import {publishSearchResult} from '../frontend/publish';
 import {Engine} from '../trace_processor/engine';
@@ -85,16 +88,22 @@ export class SearchController extends Controller<'main'> {
 
   private async specificSearch(search: string) {
     const searchLiteral = escapeSearchQuery(search);
-    // TODO(hjd): we should avoid recomputing this every time. This will be
-    // easier once the track table has entries for all the tracks.
-    const cpuToTrackId = new Map();
-    for (const track of Object.values(globals.state.tracks)) {
-      const trackInfo = globals.trackManager.resolveTrackInfo(track.uri);
-      if (trackInfo?.tags?.kind === CPU_SLICE_TRACK_KIND) {
-        exists(trackInfo.tags.cpu) &&
-          cpuToTrackId.set(trackInfo.tags.cpu, track.key);
-      }
-    }
+    // TODO(stevegolton): Avoid recomputing these indexes each time.
+    const tracksByCpu = globals.workspace.createTrackIndex<number>((t, m) => {
+      const trackInfo = globals.trackManager.resolveTrackInfo(t.uri);
+      const tags = trackInfo?.tags;
+      const cpu = tags?.cpu;
+      const kind = tags?.kind;
+      exists(cpu) && kind === CPU_SLICE_TRACK_KIND && m.set(cpu, t);
+    });
+
+    const tracksByTrackId = globals.workspace.createTrackIndex<number>(
+      (t, m) => {
+        const trackInfo = globals.trackManager.resolveTrackInfo(t.uri);
+        const trackIds = trackInfo?.tags?.trackIds;
+        trackIds && trackIds.forEach((trackId) => m.set(trackId, t));
+      },
+    );
 
     const utidRes = await this.query(`select utid from thread join process
     using(upid) where
@@ -160,8 +169,8 @@ export class SearchController extends Controller<'main'> {
     };
 
     const lowerSearch = search.toLowerCase();
-    for (const track of Object.values(globals.state.tracks)) {
-      if (track.name.toLowerCase().indexOf(lowerSearch) === -1) {
+    for (const track of globals.workspace.flatTracks) {
+      if (track.displayName.toLowerCase().indexOf(lowerSearch) === -1) {
         continue;
       }
       searchResults.totalResults++;
@@ -189,30 +198,28 @@ export class SearchController extends Controller<'main'> {
       utid: NUM,
     });
     for (; it.valid(); it.next()) {
-      let trackId = undefined;
+      let track = undefined;
       if (it.source === 'cpu') {
-        trackId = cpuToTrackId.get(it.sourceId);
+        track = tracksByCpu.get(it.sourceId);
       } else if (it.source === 'slice') {
-        trackId = globals.trackManager.trackKeyByTrackId.get(it.sourceId);
+        track = tracksByTrackId.get(it.sourceId);
       } else if (it.source === 'log') {
-        const logTracks = Object.values(globals.state.tracks).filter(
-          (track) => {
-            const trackDesc = globals.trackManager.resolveTrackInfo(track.uri);
-            return trackDesc && trackDesc.tags?.kind === 'AndroidLogTrack';
-          },
-        );
+        const logTracks = globals.workspace.flatTracks.filter((track) => {
+          const trackDesc = globals.trackManager.resolveTrackInfo(track.uri);
+          return trackDesc?.tags?.kind === ANDROID_LOGS_TRACK_KIND;
+        });
         if (logTracks.length > 0) {
-          trackId = logTracks[0].key;
+          track = logTracks[0];
         }
       }
 
       // The .get() calls above could return undefined, this isn't just an else.
-      if (trackId === undefined) {
+      if (track === undefined) {
         continue;
       }
 
       const i = searchResults.totalResults++;
-      searchResults.trackKeys.push(trackId);
+      searchResults.trackKeys.push(track.key);
       searchResults.sources.push(it.source as SearchSource);
       searchResults.eventIds[i] = it.sliceId;
       searchResults.tses[i] = it.ts;
