@@ -16,6 +16,47 @@
       "message": "PTAL, thanks",
       "revId": "f0bbcfe322c54a89f5ab0bfbe7eac6ce34bea78c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72607fd9_b5474113",
+        "filename": "ui/config/rollup.config.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-21T22:29:06Z",
+      "side": 1,
+      "message": "ultra-nit: full stop at the end of the sentence :).",
+      "range": {
+        "startLine": 69,
+        "startChar": 64,
+        "endLine": 69,
+        "endChar": 65
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "39be68fe_6194c4ac",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/config/rollup.config.js",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "        // Treat all other circular dependency warnings as errors.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f0bbcfe322c54a89f5ab0bfbe7eac6ce34bea78c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
