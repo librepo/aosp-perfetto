@@ -219,9 +219,9 @@ export class App implements m.ClassComponent {
             `INCLUDE PERFETTO MODULE sched.thread_executing_span;`,
           );
           await addDebugSliceTrack(
-            // NOTE(stevegolton): This is a temporary patch, this menu should
-            // become part of a critical path plugin, at which point we can just
-            // use the plugin's context object.
+            // NOTE(stevegolton): This is a temporary patch, this menu
+            // should become part of a critical path plugin, at which
+            // point we can just use the plugin's context object.
             {
               engine,
               registerTrack: (x) => globals.trackManager.registerTrack(x),
@@ -267,9 +267,9 @@ export class App implements m.ClassComponent {
             `INCLUDE PERFETTO MODULE sched.thread_executing_span_with_slice;`,
           );
           await addDebugSliceTrack(
-            // NOTE(stevegolton): This is a temporary patch, this menu should
-            // become part of a critical path plugin, at which point we can just
-            // use the plugin's context object.
+            // NOTE(stevegolton): This is a temporary patch, this menu
+            // should become part of a critical path plugin, at which
+            // point we can just use the plugin's context object.
             {
               engine,
               registerTrack: (x) => globals.trackManager.registerTrack(x),
@@ -281,7 +281,9 @@ export class App implements m.ClassComponent {
                         _critical_path_stack(
                           ${trackUtid},
                           ${window.start},
-                          ${window.end} - ${window.start}, 1, 1, 1, 1) cr WHERE name IS NOT NULL
+                          ${window.end} - ${
+                            window.start
+                          }, 1, 1, 1, 1) cr WHERE name IS NOT NULL
                   `,
               columns: criticalPathsliceColumnNames,
             },
@@ -322,6 +324,42 @@ export class App implements m.ClassComponent {
       callback: () => {
         addSqlTableTab({
           table: SqlTables.slice,
+        });
+      },
+    },
+    {
+      id: 'perfetto.ShowTable.process',
+      name: 'Open table: process',
+      callback: () => {
+        addSqlTableTab({
+          table: SqlTables.process,
+        });
+      },
+    },
+    {
+      id: 'perfetto.ShowTable.thread',
+      name: 'Open table: thread',
+      callback: () => {
+        addSqlTableTab({
+          table: SqlTables.thread,
+        });
+      },
+    },
+    {
+      id: 'perfetto.ShowTable.sched',
+      name: 'Open table: sched',
+      callback: () => {
+        addSqlTableTab({
+          table: SqlTables.sched,
+        });
+      },
+    },
+    {
+      id: 'perfetto.ShowTable.thread_state',
+      name: 'Open table: thread_state',
+      callback: () => {
+        addSqlTableTab({
+          table: SqlTables.threadState,
         });
       },
     },
@@ -475,17 +513,19 @@ export class App implements m.ClassComponent {
       name: 'Select all',
       callback: () => {
         // This is a dual state command:
-        // - If one ore more tracks are already area selected, expand the time
-        //   range to include the entire trace, but keep the selection on just
-        //   these tracks.
+        // - If one ore more tracks are already area selected, expand the
+        // time
+        //   range to include the entire trace, but keep the selection on
+        //   just these tracks.
         // - If nothing is selected, or all selected tracks are entirely
-        //   selected, then select the entire trace. This allows double tapping
-        //   Ctrl+A to select the entire track, then select the entire trace.
+        //   selected, then select the entire trace. This allows double
+        //   tapping Ctrl+A to select the entire track, then select the
+        //   entire trace.
         let tracksToSelect: string[] = [];
         const selection = globals.state.selection;
         if (selection.kind === 'area') {
-          // Something is already selected, let's see if it covers the entire
-          // span of the trace or not
+          // Something is already selected, let's see if it covers the
+          // entire span of the trace or not
           const coversEntireTimeRange =
             globals.traceContext.start === selection.start &&
             globals.traceContext.end === selection.end;
@@ -495,8 +535,8 @@ export class App implements m.ClassComponent {
             // expand the time range.
             tracksToSelect = selection.tracks;
           } else {
-            // If the entire time range is already covered, update the selection
-            // to cover all tracks.
+            // If the entire time range is already covered, update the
+            // selection to cover all tracks.
             tracksToSelect = Object.keys(globals.state.tracks);
           }
         } else {
