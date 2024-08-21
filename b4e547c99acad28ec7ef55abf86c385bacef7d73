@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b5544c8_708fa5d9",
+        "filename": "src/tracing/service/utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-21T09:15:59Z",
+      "side": 1,
+      "message": "call this stats_logging.h / cc ?",
+      "fixSuggestions": [
+        {
+          "fixId": "d2e95993_316c9720",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tracing/service/utils.h",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/tracing/service/utils.h",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "b4e547c99acad28ec7ef55abf86c385bacef7d73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
