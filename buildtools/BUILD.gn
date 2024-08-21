@@ -1577,6 +1577,7 @@ if (enable_perfetto_grpc) {
     cflags = [
       perfetto_isystem_cflag,
       rebase_path("cpp-httplib", root_build_dir),
+      "-fexceptions",
     ]
   }
 
