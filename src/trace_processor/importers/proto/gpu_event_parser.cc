@@ -265,12 +265,12 @@ void GpuEventParser::InsertGpuTrack(
     track.description = context_->storage->InternString(hw_queue.description());
     if (gpu_hw_queue_counter_ >= gpu_hw_queue_ids_.size()) {
       gpu_hw_queue_ids_.emplace_back(
-          context_->track_tracker->InternGpuTrack(track));
+          context_->track_tracker->LegacyInternGpuTrack(track));
     } else {
       // If a gpu_render_stage_event is received before the specification, it is
       // possible that the slot has already been allocated.
       gpu_hw_queue_ids_[gpu_hw_queue_counter_] =
-          context_->track_tracker->InternGpuTrack(track);
+          context_->track_tracker->LegacyInternGpuTrack(track);
     }
   } else {
     // If a gpu_render_stage_event is received before the specification, a track
@@ -429,7 +429,7 @@ void GpuEventParser::ParseGpuRenderStageEvent(
       track.scope = gpu_render_stage_scope_id_;
       track.description =
           context_->storage->InternString(decoder->description());
-      track_id = context_->track_tracker->InternGpuTrack(track);
+      track_id = context_->track_tracker->LegacyInternGpuTrack(track);
     } else {
       uint32_t id = static_cast<uint32_t>(event.hw_queue_id());
       if (id < gpu_hw_queue_ids_.size() && gpu_hw_queue_ids_[id].has_value()) {
@@ -454,7 +454,7 @@ void GpuEventParser::ParseGpuRenderStageEvent(
             context_->storage->InternString(writer.GetStringView());
         tables::GpuTrackTable::Row track(track_name);
         track.scope = gpu_render_stage_scope_id_;
-        track_id = context_->track_tracker->InternGpuTrack(track);
+        track_id = context_->track_tracker->LegacyInternGpuTrack(track);
         gpu_hw_queue_ids_.resize(id + 1);
         gpu_hw_queue_ids_[id] = track_id;
       }
@@ -690,7 +690,7 @@ void GpuEventParser::ParseGpuLog(int64_t ts, ConstBytes blob) {
 
   tables::GpuTrackTable::Row track(gpu_log_track_name_id_);
   track.scope = gpu_log_scope_id_;
-  TrackId track_id = context_->track_tracker->InternGpuTrack(track);
+  TrackId track_id = context_->track_tracker->LegacyInternGpuTrack(track);
 
   auto args_callback = [this, &event](ArgsTracker::BoundInserter* inserter) {
     if (event.has_tag()) {
@@ -736,7 +736,7 @@ void GpuEventParser::ParseVulkanApiEvent(int64_t ts, ConstBytes blob) {
     // track so that they can appear close to the render stage slices.
     tables::GpuTrackTable::Row track(vk_event_track_id_);
     track.scope = vk_event_scope_id_;
-    TrackId track_id = context_->track_tracker->InternGpuTrack(track);
+    TrackId track_id = context_->track_tracker->LegacyInternGpuTrack(track);
     tables::GpuSliceTable::Row row;
     row.ts = ts;
     row.dur = static_cast<int64_t>(event.duration_ns());

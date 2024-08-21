@@ -72,6 +72,18 @@ class TrackTracker {
     kPkvmHypervisor,
   };
 
+  // Classifications of GPU tracks.
+  enum class GpuTrackType {
+    kLog,
+    kMaliMcuState,
+
+    kUnknown,
+  };
+
+  enum class GpuWorkPeriodTrackType {
+    kWorkPeriod,
+  };
+
   // Classifications of CPU counter tracks.
   enum class CpuCounterTrackType {
     // Frequency CPU counters
@@ -99,6 +111,8 @@ class TrackTracker {
   // Classifications of GPU counter tracks.
   enum class GpuCounterTrackType { kFrequency };
 
+  enum class ThreadCounterTrackType { kMemoryIonChange };
+
   enum class IrqCounterTrackType { kCount };
 
   enum class SoftIrqCounterTrackType { kCount };
@@ -113,25 +127,30 @@ class TrackTracker {
   // Interns a global track keyed by track type + CPU into the storage.
   TrackId InternCpuTrack(CpuTrackType, uint32_t cpu);
 
+  // Interns a counter track associated with a cpu into the storage.
+  TrackId InternCpuCounterTrack(CpuCounterTrackType, uint32_t cpu);
+
+  // Interns a given GPU track into the storage.
+  TrackId InternGpuTrack(GpuTrackType, uint32_t gpu_id);
+  TrackId InternGpuTrack(GpuTrackType, const tables::GpuTrackTable::Row& row);
+
+  // Interns a counter track associated with a GPU into the storage.
+  TrackId InternGpuCounterTrack(GpuCounterTrackType, uint32_t gpu_id);
+
   // Interns a thread track into the storage.
   TrackId InternThreadTrack(UniqueTid utid);
+
+  // Interns a counter track associated with a thread into the storage.
+  TrackId InternThreadCounterTrack(ThreadCounterTrackType, UniqueTid utid);
+  TrackId InternThreadCounterTrack(StringId name, UniqueTid utid);
 
   // Interns a process track into the storage.
   TrackId InternProcessTrack(UniquePid upid);
 
-  // Interns a given GPU track into the storage.
-  TrackId InternGpuTrack(const tables::GpuTrackTable::Row& row);
-
   // Interns a GPU work period track into the storage.
-  TrackId InternGpuWorkPeriodTrack(
-      const tables::GpuWorkPeriodTrackTable::Row& row);
-
-  // Interns a legacy Chrome async event track into the storage.
-  TrackId InternLegacyChromeAsyncTrack(StringId name,
-                                       uint32_t upid,
-                                       int64_t trace_id,
-                                       bool trace_id_is_process_scoped,
-                                       StringId source_scope);
+  TrackId InternGpuWorkPeriodTrack(GpuWorkPeriodTrackType,
+                                   uint32_t gpu_id,
+                                   uint32_t uid);
 
   // Interns a track for legacy Chrome process-scoped instant events into the
   // storage.
@@ -145,16 +164,7 @@ class TrackTracker {
                                    StringId description = kNullStringId);
 
   // Interns a counter track associated with a cpu into the storage.
-  TrackId InternCpuCounterTrack(CpuCounterTrackType, uint32_t cpu);
-
-  // Interns a counter track associated with a GPU into the storage.
-  TrackId InternGpuCounterTrack(GpuCounterTrackType, uint32_t gpu_id);
-
-  // Interns a counter track associated with a cpu into the storage.
   TrackId InternCpuIdleStateTrack(uint32_t cpu, StringId state);
-
-  // Interns a counter track associated with a thread into the storage.
-  TrackId InternThreadCounterTrack(StringId name, UniqueTid utid);
 
   // Interns a counter track associated with a process into the storage.
   TrackId InternProcessCounterTrack(StringId name,
@@ -214,26 +224,34 @@ class TrackTracker {
                                   UniquePid upid,
                                   StringId source);
 
+  TrackId LegacyInternGpuTrack(const tables::GpuTrackTable::Row& row);
+
+  // Interns a legacy Chrome async event track into the storage.
+  TrackId InternLegacyChromeAsyncTrack(StringId name,
+                                       uint32_t upid,
+                                       int64_t trace_id,
+                                       bool trace_id_is_process_scoped,
+                                       StringId source_scope);
+
  private:
-  struct GpuTrackTuple {
-    StringId track_name;
-    StringId scope;
-    int64_t context_id;
+  struct TrackIdentifyingTuple {
+    std::variant<CpuTrackType,
+                 GpuTrackType,
+                 CpuCounterTrackType,
+                 GpuCounterTrackType,
+                 GpuWorkPeriodTrackType,
+                 IrqCounterTrackType,
+                 SoftIrqCounterTrackType>
+        type;
+    int32_t id;
 
-    friend bool operator<(const GpuTrackTuple& l, const GpuTrackTuple& r) {
-      return std::tie(l.track_name, l.scope, l.context_id) <
-             std::tie(r.track_name, r.scope, r.context_id);
-    }
-  };
-  struct GpuWorkPeriodTrackTuple {
-    StringId track_name;
-    uint32_t gpu_id;
-    int32_t uid;
+    int64_t optional_hash = 0;
+    StringId name = StringPool::Id::Null();
 
-    friend bool operator<(const GpuWorkPeriodTrackTuple& l,
-                          const GpuWorkPeriodTrackTuple& r) {
-      return std::tie(l.track_name, l.gpu_id, l.uid) <
-             std::tie(r.track_name, r.gpu_id, r.uid);
+    friend bool operator<(const TrackIdentifyingTuple& l,
+                          const TrackIdentifyingTuple& r) {
+      return std::tie(l.type, l.name, l.id, l.optional_hash) <
+             std::tie(r.type, r.name, r.id, r.optional_hash);
     }
   };
   struct ChromeTrackTuple {
@@ -245,21 +263,6 @@ class TrackTracker {
                           const ChromeTrackTuple& r) {
       return std::tie(l.trace_id, l.upid, l.source_scope) <
              std::tie(r.trace_id, r.upid, r.source_scope);
-    }
-  };
-  struct CpuCounterTrackTuple {
-    // Required fields.
-    CpuCounterTrackType type;
-    uint32_t cpu;
-    StringId name = StringPool::Id::Null();
-
-    // Optional properties of the track.
-    uint64_t optional_hash = 0;
-
-    friend bool operator<(const CpuCounterTrackTuple& l,
-                          const CpuCounterTrackTuple& r) {
-      return std::tie(l.type, l.cpu, l.optional_hash) <
-             std::tie(r.type, r.cpu, r.optional_hash);
     }
   };
   static constexpr size_t kGroupCount =
@@ -337,6 +340,18 @@ class TrackTracker {
     PERFETTO_FATAL("For GCC");
   }
 
+  std::string GetClassification(TrackTracker::GpuTrackType type) {
+    switch (type) {
+      case GpuTrackType::kLog:
+        return "log";
+      case GpuTrackType::kMaliMcuState:
+        return "mali_mcu_state";
+      case GpuTrackType::kUnknown:
+        return "N/A";
+    }
+    PERFETTO_FATAL("For GCC");
+  }
+
   std::string GetClassification(TrackTracker::GpuCounterTrackType type) {
     switch (type) {
       case GpuCounterTrackType::kFrequency:
@@ -361,8 +376,24 @@ class TrackTracker {
     PERFETTO_FATAL("For GCC");
   }
 
+  std::string GetClassification(TrackTracker::ThreadCounterTrackType type) {
+    switch (type) {
+      case ThreadCounterTrackType::kMemoryIonChange:
+        return "mem_ion_change";
+    }
+    PERFETTO_FATAL("For GCC");
+  }
+
+  std::string GetClassification(TrackTracker::GpuWorkPeriodTrackType type) {
+    switch (type) {
+      case GpuWorkPeriodTrackType::kWorkPeriod:
+        return "work_period";
+    }
+    PERFETTO_FATAL("For GCC");
+  }
+
   TrackId InternTrackForGroup(Group);
-  TrackId InternCpuCounterTrack(CpuCounterTrackTuple);
+  TrackId InternCpuCounterTrack(TrackIdentifyingTuple);
 
   std::array<std::optional<TrackId>, kGroupCount> group_track_ids_;
 
@@ -370,31 +401,30 @@ class TrackTracker {
   std::map<UniquePid, TrackId> process_tracks_;
   std::map<int64_t /* correlation_id */, TrackId> fuchsia_async_tracks_;
 
-  std::map<std::pair<StringId, uint32_t /* cpu */>, TrackId> cpu_tracks_;
+  std::map<TrackIdentifyingTuple, TrackId> cpu_tracks_;
+  std::map<TrackIdentifyingTuple, TrackId> cpu_counter_tracks_;
 
-  std::map<GpuTrackTuple, TrackId> gpu_tracks_;
+  std::map<TrackIdentifyingTuple, TrackId> gpu_tracks_;
+  std::map<TrackIdentifyingTuple, TrackId> gpu_counter_tracks_;
+  std::map<TrackIdentifyingTuple, TrackId> gpu_work_period_tracks_;
+
+  std::map<TrackIdentifyingTuple, TrackId> irq_counter_tracks_;
+  std::map<TrackIdentifyingTuple, TrackId> softirq_counter_tracks_;
+
   std::map<ChromeTrackTuple, TrackId> chrome_tracks_;
   std::map<UniquePid, TrackId> chrome_process_instant_tracks_;
-  std::map<std::pair<StringId, int32_t /*uid*/>, TrackId> uid_tracks_;
-  std::map<GpuWorkPeriodTrackTuple, TrackId> gpu_work_period_tracks_;
 
   std::map<StringId, TrackId> global_counter_tracks_by_name_;
-  std::map<CpuCounterTrackTuple, TrackId> cpu_counter_tracks_;
-  std::map<std::pair<GpuCounterTrackType, uint32_t>, TrackId>
-      gpu_counter_tracks_;
+
   std::map<std::pair<StringId, UniqueTid>, TrackId> utid_counter_tracks_;
   std::map<std::pair<StringId, UniquePid>, TrackId> upid_counter_tracks_;
-  std::map<std::pair<IrqCounterTrackType, int32_t>, TrackId>
-      irq_counter_tracks_;
-  std::map<std::pair<SoftIrqCounterTrackType, int32_t>, TrackId>
-      softirq_counter_tracks_;
+
   std::map<std::pair<StringId, int32_t>, TrackId> energy_counter_tracks_;
-  std::map<std::pair<StringId, int32_t>, TrackId> uid_counter_tracks_;
   std::map<std::pair<StringId, int32_t>, TrackId>
       energy_per_uid_counter_tracks_;
   std::map<StringId, TrackId> linux_device_tracks_;
 
-  std::map<GlobalTrackType, TrackId> unique_tracks_;
+  std::map<GlobalTrackType, TrackId> global_tracks_;
 
   const StringId source_key_ = kNullStringId;
   const StringId trace_id_key_ = kNullStringId;

@@ -37,11 +37,9 @@ void GpuWorkPeriodTracker::ParseGpuWorkPeriodEvent(int64_t timestamp,
                                                    protozero::ConstBytes blob) {
   protos::pbzero::GpuWorkPeriodFtraceEvent::Decoder evt(blob.data, blob.size);
 
-  tables::GpuWorkPeriodTrackTable::Row track(gpu_work_period_id_);
-  track.uid = static_cast<int32_t>(evt.uid());
-  track.gpu_id = evt.gpu_id();
-  track.machine_id = context_->machine_id();
-  TrackId track_id = context_->track_tracker->InternGpuWorkPeriodTrack(track);
+  TrackId track_id = context_->track_tracker->InternGpuWorkPeriodTrack(
+      TrackTracker::GpuWorkPeriodTrackType::kWorkPeriod, evt.gpu_id(),
+      evt.uid());
 
   const int64_t duration =
       static_cast<int64_t>(evt.end_time_ns() - evt.start_time_ns());
