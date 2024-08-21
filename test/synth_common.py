@@ -867,9 +867,10 @@ def create_trace():
   chrome_latency_info_prototypes = ChromeLatencyInfo(
       ComponentType=EnumPrototype.from_descriptor(
           pool.FindEnumTypeByName(
-              'perfetto.protos.ChromeLatencyInfo.LatencyComponentType')),
+              'perfetto.protos.LegacyChromeLatencyInfo.LatencyComponentType')),
       Step=EnumPrototype.from_descriptor(
-          pool.FindEnumTypeByName('perfetto.protos.ChromeLatencyInfo.Step')),
+          pool.FindEnumTypeByName(
+              'perfetto.protos.LegacyChromeLatencyInfo.Step')),
   )
 
   prototypes = Prototypes(
