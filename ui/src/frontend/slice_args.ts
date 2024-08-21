@@ -27,8 +27,8 @@ import {TreeNode} from '../widgets/tree';
 
 import {Arg} from '../trace_processor/sql_utils/args';
 import {globals} from './globals';
-import {addSqlTableTab} from './sql_table_tab';
 import {SqlTables} from './widgets/sql/table/well_known_sql_tables';
+import {addSqlTableTabCommand as runAddSqlTableTabCommand} from './sql_table_tab_command';
 
 // Renders slice arguments (key/value pairs) as a subtree.
 export function renderArguments(engine: Engine, args: Arg[]): m.Children {
@@ -86,7 +86,7 @@ function renderArgKey(engine: Engine, key: string, value?: Arg): m.Children {
         label: 'Find slices with same arg value',
         icon: 'search',
         onclick: () => {
-          addSqlTableTab({
+          runAddSqlTableTabCommand({
             table: SqlTables.slice,
             filters: [
               {
