@@ -1585,5 +1585,6 @@ if (enable_perfetto_grpc) {
     sources = [ "cpp-httplib/httplib.h" ]
     public_configs = [ ":cpp_httplib_config" ]
     deps = [ "//gn:default_deps" ]
+    cflags = [ "-fexceptions" ]
   }
 }
