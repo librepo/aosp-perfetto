@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1fd6349_274558cc",
+        "filename": "ui/src/frontend/trace_converter.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-21T07:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6afd5e5f_b29dda00",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 12
+      },
+      "revId": "e8acebe36310975aa88f67f89e1297b158620766",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b89f2459_d9508c40",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-20T16:58:44Z",
       "side": 1,
       "message": "Not a big deal, but it feels that it would work better as an async function returning `Promise\u003cstring\u003e` rather than passing `onComplete` callback.",
+      "range": {
+        "startLine": 109,
+        "startChar": 16,
+        "endLine": 109,
+        "endChar": 29
+      },
+      "revId": "e8acebe36310975aa88f67f89e1297b158620766",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ca72798_7591a433",
+        "filename": "ui/src/frontend/trace_converter.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-21T07:50:18Z",
+      "side": 1,
+      "message": "Agreed.\n\nHowever, the messaging API doesn\u0027t fit well with your standard promise request/response, and I don\u0027t really want to go down the path of changing the the API as I don\u0027t know who else is reliant on it.\n\nPlus, it\u0027s a little out of scope for this CL, where ideally I just want to focus on removing the circular import.",
+      "parentUuid": "b89f2459_d9508c40",
       "range": {
         "startLine": 109,
         "startChar": 16,
