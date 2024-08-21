@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03668f66_ce3a7418",
+        "filename": "ui/src/frontend/sql_table_tab_command.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-21T17:50:16Z",
+      "side": 1,
+      "message": "Should it be just addSqlTableTab (and the other `addSqlTableTabImpl`)?",
+      "range": {
+        "startLine": 20,
+        "startChar": 16,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "a2bb7c2cdd5d812bb251767f500a9e25ffa69bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
