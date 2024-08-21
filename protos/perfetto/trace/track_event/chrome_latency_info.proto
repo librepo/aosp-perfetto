@@ -18,7 +18,7 @@ syntax = "proto2";
 
 package perfetto.protos;
 
-message ChromeLatencyInfo {
+message LegacyChromeLatencyInfo {
   optional int64 trace_id = 1;
 
   // NEXT ID: 12
