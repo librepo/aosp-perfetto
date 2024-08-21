@@ -31,7 +31,7 @@ import {SqlTableState} from './widgets/sql/table/state';
 import {SqlTable} from './widgets/sql/table/table';
 import {SqlTableDescription} from './widgets/sql/table/table_description';
 
-interface SqlTableTabConfig {
+export interface SqlTableTabConfig {
   table: SqlTableDescription;
   filters?: Filter[];
   imports?: string[];
