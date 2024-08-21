@@ -22,6 +22,30 @@
       },
       "revId": "a2bb7c2cdd5d812bb251767f500a9e25ffa69bc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20e2d8f8_2370ddf3",
+        "filename": "ui/src/frontend/sql_table_tab_command.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-21T18:31:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03668f66_ce3a7418",
+      "range": {
+        "startLine": 20,
+        "startChar": 16,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "a2bb7c2cdd5d812bb251767f500a9e25ffa69bc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
