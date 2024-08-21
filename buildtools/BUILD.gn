@@ -1577,6 +1577,7 @@ if (enable_perfetto_grpc) {
     cflags = [
       perfetto_isystem_cflag,
       rebase_path("cpp-httplib", root_build_dir),
+      "-fexceptions",
     ]
   }
 
@@ -1584,6 +1585,7 @@ if (enable_perfetto_grpc) {
     visibility = _buildtools_visibility
     sources = [ "cpp-httplib/httplib.h" ]
     public_configs = [ ":cpp_httplib_config" ]
+    configs -= [ "//gn/standalone:extra_warnings" ]
     deps = [ "//gn:default_deps" ]
   }
 }
