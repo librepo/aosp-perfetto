@@ -22,7 +22,7 @@ export class DebugCounterTrack extends BaseCounterTrack {
   constructor(engine: Engine, ctx: TrackContext, tableName: string) {
     super({
       engine,
-      trackKey: ctx.trackKey,
+      uri: ctx.trackUri,
     });
     this.sqlTableName = tableName;
   }
