@@ -45,6 +45,8 @@ source_set("full") {
     "gpu_work_period_tracker.h",
     "iostat_tracker.cc",
     "iostat_tracker.h",
+    "kswapd_details_tracker.cc",
+    "kswapd_details_tracker.h",
     "mali_gpu_event_tracker.cc",
     "mali_gpu_event_tracker.h",
     "pkvm_hyp_cpu_tracker.cc",
