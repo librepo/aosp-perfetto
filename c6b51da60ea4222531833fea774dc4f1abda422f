@@ -1,0 +1,215 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36321506_f3bacc04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-22T10:51:09Z",
+      "side": 1,
+      "message": "LG with some comments",
+      "revId": "c6b51da60ea4222531833fea774dc4f1abda422f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f8f864e_7d88b2ae",
+        "filename": "ui/src/base/canvas/bezier_arrow.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-22T10:51:09Z",
+      "side": 1,
+      "message": "can we avoid using context save/restore? IIRC they are quite expensive, and seems overkill to draw an arrow.\nI asked my favourite friend to rewrite this:\n\nhttps://g.co/gemini/share/b0727081c1a2",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "747a3f67_574a255b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/base/canvas/bezier_arrow.ts",
+              "range": {
+                "startLine": 181,
+                "startChar": 0,
+                "endLine": 185,
+                "endChar": 0
+              },
+              "replacement": "  const angle \u003d orientationToAngle(orientation);\n  const x \u003d pos.x + Math.cos(angle) * size;\n  const y \u003d pos.y + Math.sin(angle) * size;\n"
+            },
+            {
+              "path": "ui/src/base/canvas/bezier_arrow.ts",
+              "range": {
+                "startLine": 187,
+                "startChar": 0,
+                "endLine": 190,
+                "endChar": 0
+              },
+              "replacement": "  ctx.moveTo(pos.x, pos.y);\n  ctx.lineTo(x, y);\n  ctx.lineTo(x, y + size);\n"
+            },
+            {
+              "path": "ui/src/base/canvas/bezier_arrow.ts",
+              "range": {
+                "startLine": 192,
+                "startChar": 0,
+                "endLine": 194,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "c6b51da60ea4222531833fea774dc4f1abda422f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78915183_cae7c809",
+        "filename": "ui/src/common/canvas_utils.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-22T10:51:09Z",
+      "side": 1,
+      "message": "note: I\u0027d try to avoid canvas state operations as much as possible. THey should be used only for major things (e.g. clipping tracks). \nI vaguely remembering somebody explaining me something along the lines that they avoid coalescing of basic draw operations and require more GPU commands (v.s. the non-transform-based alternative)",
+      "range": {
+        "startLine": 191,
+        "startChar": 16,
+        "endLine": 191,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "73b38765_6f5b64e1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/common/canvas_utils.ts",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "import {Disposable} from \u0027../base/lifecycle\u0027;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c6b51da60ea4222531833fea774dc4f1abda422f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49c24c43_d37e21c6",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-22T10:51:09Z",
+      "side": 1,
+      "message": "how does it know where to render the flows given just the panels (add a note in the comment, it\u0027s not obvious).\nI think gets it from globals.\nP.S: Not sure if it\u0027s feasible, but given you are cleaning this thing up, maybe is cleaner to pass the flaws to draw as an argument, and pass globals.{connected,selected}flows as argument at the callsite? Not sure how practical it is, if it\u0027s a mess leave it.",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "59be6dd1_02e9f48a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/flow_events_renderer.ts",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": " *\n * The flows are rendered based on the current state of the timeline, which is\n * stored in globals.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c6b51da60ea4222531833fea774dc4f1abda422f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e5e00f_2a47e590",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-22T10:51:09Z",
+      "side": 1,
+      "message": "(counter-point to my previous comment) using context for this sort of stuff is totally fine, as it makes the code easier to manage/read/understand. The objection is only for small things like \"drawing an arrowhead\"",
+      "range": {
+        "startLine": 328,
+        "startChar": 2,
+        "endLine": 330,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "48ee5ae5_82ef18fd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/viewer_page.ts",
+              "range": {
+                "startLine": 328,
+                "startChar": 0,
+                "endLine": 329,
+                "endChar": 0
+              },
+              "replacement": "  const context \u003d canvasSave(ctx);\n"
+            },
+            {
+              "path": "ui/src/frontend/viewer_page.ts",
+              "range": {
+                "startLine": 332,
+                "startChar": 0,
+                "endLine": 332,
+                "endChar": 0
+              },
+              "replacement": "  context.restore();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c6b51da60ea4222531833fea774dc4f1abda422f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
