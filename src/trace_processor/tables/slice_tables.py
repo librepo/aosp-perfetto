@@ -382,6 +382,54 @@ ANDROID_NETWORK_PACKETS_TABLE = Table(
     ),
 )
 
+SUSPEND_RESUME_SLICE_TABLE = Table(
+    python_module=__file__,
+    class_name='SuspendResumeSliceTable',
+    sql_name='__intrinsic_suspend_resume_slice',
+    columns=[
+        C('ts', CppInt64(), flags=ColumnFlag.SORTED),
+        C('dur', CppInt64()),
+        C('utid', CppUint32()),
+        C('track_id', CppTableId(TRACK_TABLE)),
+        C('event_type', CppString()),
+        C('slice_display_name', CppString()),
+        C('device_name', CppOptional(CppString())),
+        C('driver_name', CppOptional(CppString())),
+        C('callback_phase', CppOptional(CppString())),
+    ],
+    tabledoc=TableDoc(
+        doc='''
+          This table holds slices with suspend / resume slice information.
+          These slices are collected when the Linux "ftrace" data source is
+          used with any / all of "power/suspend_resume", "power/dpm_callback_start" and
+          "power/dpm_callback_end" events are enabled.
+
+          The rows in this table will always have a matching row in the
+          |thread_state| table with |thread_state.state| = 'Running'
+        ''',
+        group='Events',
+        columns={
+            'ts':
+                '''The timestamp at the start of the slice (in nanoseconds).''',
+            'dur':
+                '''The duration of the slice (in nanoseconds).''',
+            'utid':
+                '''The thread's unique id in the trace.''',
+## TODO(vilasbhat): Fill this info once the table gets finalized.
+            'track_id':
+                '''track id''',
+            'event_type':
+                '''The thread's unique id in the trace.''',
+            'slice_display_name':
+                '''Slice display name''',
+            'device_name':
+                '''The thread's unique id in the trace.''',
+            'driver_name':
+                '''The thread's unique id in the trace.''',
+            'callback_phase':
+                '''The thread's unique id in the trace.''',
+        }))
+
 # Keep this list sorted.
 ALL_TABLES = [
     ACTUAL_FRAME_TIMELINE_SLICE_TABLE,
@@ -391,4 +439,5 @@ ALL_TABLES = [
     GPU_SLICE_TABLE,
     GRAPHICS_FRAME_SLICE_TABLE,
     SLICE_TABLE,
+    SUSPEND_RESUME_SLICE_TABLE,
 ]

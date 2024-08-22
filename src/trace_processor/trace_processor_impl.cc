@@ -890,6 +890,7 @@ void TraceProcessorImpl::InitPerfettoSqlEngine() {
   RegisterStaticTable(storage->mutable_spurious_sched_wakeup_table());
   RegisterStaticTable(storage->mutable_thread_state_table());
   RegisterStaticTable(storage->mutable_gpu_slice_table());
+  RegisterStaticTable(storage->mutable_suspend_resume_slice_table());
 
   RegisterStaticTable(storage->mutable_track_table());
   RegisterStaticTable(storage->mutable_thread_track_table());

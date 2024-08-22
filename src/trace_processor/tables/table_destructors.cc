@@ -99,6 +99,7 @@ ExpectedFrameTimelineSliceTable::~ExpectedFrameTimelineSliceTable() = default;
 ActualFrameTimelineSliceTable::~ActualFrameTimelineSliceTable() = default;
 ExperimentalFlatSliceTable::~ExperimentalFlatSliceTable() = default;
 AndroidNetworkPacketsTable::~AndroidNetworkPacketsTable() = default;
+SuspendResumeSliceTable::~SuspendResumeSliceTable() = default;
 
 // track_tables_py.h
 TrackTable::~TrackTable() = default;
