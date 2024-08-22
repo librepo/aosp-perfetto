@@ -57,6 +57,30 @@
       ],
       "revId": "f0bbcfe322c54a89f5ab0bfbe7eac6ce34bea78c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d624dd1_410f3fe0",
+        "filename": "ui/config/rollup.config.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-22T08:09:39Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "72607fd9_b5474113",
+      "range": {
+        "startLine": 69,
+        "startChar": 64,
+        "endLine": 69,
+        "endChar": 65
+      },
+      "revId": "f0bbcfe322c54a89f5ab0bfbe7eac6ce34bea78c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
