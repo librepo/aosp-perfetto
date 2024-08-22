@@ -54,7 +54,7 @@ export class FlowEventsController extends Controller<'main'> {
     // customisable solution.
     // Note that a function here is significantly faster than a join.
     this.args.engine.query(`
-      SELECT CREATE_FUNCTION(
+      CREATE_FUNCTION(
         'CHROME_CUSTOM_SLICE_NAME(slice_id LONG)',
         'STRING',
         'select case
@@ -315,6 +315,9 @@ export class FlowEventsController extends Controller<'main'> {
       : `directly_connected_flow(${sliceId})`;
 
     const query = `
+    -- Include slices.flow to initialise indexes on 'flow.slice_in' and 'flow.slice_out'.
+    INCLUDE PERFETTO MODULE slices.flow;
+
     select
       f.slice_out as beginSliceId,
       t1.track_id as beginTrackId,
