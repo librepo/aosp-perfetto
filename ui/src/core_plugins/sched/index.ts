@@ -12,61 +12,60 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {uuidv4} from '../../base/uuid';
-import {Actions} from '../../common/actions';
-import {SCROLLING_TRACK_GROUP} from '../../common/state';
-import {globals} from '../../frontend/globals';
 import {addSqlTableTab} from '../../frontend/sql_table_tab_command';
 import {sqlTableRegistry} from '../../frontend/widgets/sql/table/sql_table_registry';
 import {
   PerfettoPlugin,
   PluginContextTrace,
   PluginDescriptor,
-  PrimaryTrackSortKey,
 } from '../../public';
 
 import {ActiveCPUCountTrack, CPUType} from './active_cpu_count';
 import {RunnableThreadCountTrack} from './runnable_thread_count';
 import {getSchedTable} from './table';
 
+const GROUP_NAME = 'Scheduling Details';
+
 class SchedPlugin implements PerfettoPlugin {
   async onTraceLoad(ctx: PluginContextTrace) {
     const runnableThreadCountUri = `/runnable_thread_count`;
-    ctx.registerTrack({
+    ctx.registerStaticTrack({
       uri: runnableThreadCountUri,
       title: 'Runnable thread count',
+      groupName: GROUP_NAME,
       trackFactory: (trackCtx) =>
         new RunnableThreadCountTrack({
           engine: ctx.engine,
-          trackKey: trackCtx.trackKey,
+          uri: trackCtx.trackUri,
         }),
     });
     ctx.registerCommand({
       id: 'dev.perfetto.Sched.AddRunnableThreadCountTrackCommand',
       name: 'Add track: runnable thread count',
-      callback: () =>
-        addPinnedTrack(runnableThreadCountUri, 'Runnable thread count'),
+      callback: () => pinTrack(ctx, runnableThreadCountUri),
     });
 
     const uri = uriForActiveCPUCountTrack();
     const title = 'Active CPU count';
-    ctx.registerTrack({
+    ctx.registerStaticTrack({
       uri,
       title: title,
+      groupName: GROUP_NAME,
       trackFactory: (trackCtx) => new ActiveCPUCountTrack(trackCtx, ctx.engine),
     });
     ctx.registerCommand({
       id: 'dev.perfetto.Sched.AddActiveCPUCountTrackCommand',
       name: 'Add track: active CPU count',
-      callback: () => addPinnedTrack(uri, title),
+      callback: () => pinTrack(ctx, uri),
     });
 
     for (const cpuType of Object.values(CPUType)) {
       const uri = uriForActiveCPUCountTrack(cpuType);
       const title = `Active ${cpuType} CPU count`;
-      ctx.registerTrack({
+      ctx.registerStaticTrack({
         uri,
         title: title,
+        groupName: GROUP_NAME,
         trackFactory: (trackCtx) =>
           new ActiveCPUCountTrack(trackCtx, ctx.engine, cpuType),
       });
@@ -74,7 +73,7 @@ class SchedPlugin implements PerfettoPlugin {
       ctx.registerCommand({
         id: `dev.perfetto.Sched.AddActiveCPUCountTrackCommand.${cpuType}`,
         name: `Add track: active ${cpuType} CPU count`,
-        callback: () => addPinnedTrack(uri, title),
+        callback: () => pinTrack(ctx, uri),
       });
     }
 
@@ -100,18 +99,10 @@ function uriForActiveCPUCountTrack(cpuType?: CPUType): string {
   }
 }
 
-function addPinnedTrack(uri: string, title: string) {
-  const key = uuidv4();
-  globals.dispatchMultiple([
-    Actions.addTrack({
-      key,
-      uri,
-      name: title,
-      trackSortKey: PrimaryTrackSortKey.DEBUG_TRACK,
-      trackGroup: SCROLLING_TRACK_GROUP,
-    }),
-    Actions.toggleTrackPinned({trackKey: key}),
-  ]);
+function pinTrack(ctx: PluginContextTrace, uri: string) {
+  const workspace = ctx.timeline.workspace;
+  const track = workspace.getTrackByUri(uri);
+  track && workspace.pinTrack(track);
 }
 
 export const plugin: PluginDescriptor = {
