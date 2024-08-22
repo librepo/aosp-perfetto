@@ -17,7 +17,7 @@
 //
 // Fields:
 // @columns: a string array list of the columns to be selected from the table.
-// required by the internal_layout function.
+// required by the __intrinsic_slice_layout function.
 // @sourceTable: the table in the FROM clause, source of the data.
 // @whereClause: the WHERE clause to filter data from the source table.
 // @orderByClause: the ORDER BY clause for the query data.
@@ -30,7 +30,7 @@ interface GenerateSqlArgs {
   orderByClause?: string;
 }
 
-// Function to generate a SELECT statement utilizing the internal_layout
+// Function to generate a SELECT statement utilizing the __intrinsic_slice_layout
 // SQL function as a depth field.
 export function generateSqlWithInternalLayout(
   sqlArgs: GenerateSqlArgs,
@@ -38,7 +38,7 @@ export function generateSqlWithInternalLayout(
   let sql =
     `SELECT ` +
     sqlArgs.columns.toString() +
-    `, internal_layout(${sqlArgs.ts}, ${sqlArgs.dur}) OVER (ORDER BY ${sqlArgs.ts}` +
+    `, __intrinsic_slice_layout(${sqlArgs.ts}, ${sqlArgs.dur}) OVER (ORDER BY ${sqlArgs.ts}` +
     ' ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS depth' +
     ' FROM ' +
     sqlArgs.sourceTable;

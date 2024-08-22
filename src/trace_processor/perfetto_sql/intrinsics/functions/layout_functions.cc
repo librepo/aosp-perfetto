@@ -19,43 +19,42 @@
 #include <limits>
 #include <queue>
 #include <vector>
+
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
-#include "perfetto/ext/base/status_or.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h"
+#include "src/trace_processor/sqlite/bindings/sqlite_aggregate_function.h"
 #include "src/trace_processor/sqlite/bindings/sqlite_result.h"
 #include "src/trace_processor/sqlite/bindings/sqlite_window_function.h"
 #include "src/trace_processor/sqlite/sqlite_utils.h"
-#include "src/trace_processor/util/status_macros.h"
 
 namespace perfetto::trace_processor {
 
 namespace {
 
-constexpr char kFunctionName[] = "INTERNAL_LAYOUT";
+constexpr char kFunctionName[] = "__intrinsic_slice_layout";
 
 // A helper class for tracking which depths are available at a given time
 // and which slices are occupying each depths.
-class SlicePacker {
+struct SlicePacker : SqliteAggregateContext<SlicePacker> {
  public:
   SlicePacker() = default;
 
   // |dur| can be 0 for instant events and -1 for slices which do not end.
   base::Status AddSlice(int64_t ts, int64_t dur) {
     if (last_call_ == LastCall::kAddSlice) {
-      return base::ErrStatus(R"(
-Incorrect window clause (observed two consecutive calls to "step" function).
-The window clause should be "rows between unbounded preceding and current row".
-)");
+      return base::ErrStatus(
+          "Incorrect window clause (observed two consecutive calls to 'step' "
+          "function). The window clause should be rows between unbounded "
+          "preceding and current row");
     }
     last_call_ = LastCall::kAddSlice;
     if (ts < last_seen_ts_) {
-      return base::ErrStatus(R"(
-Passed slices are in incorrect order: %s requires timestamps to be sorted.
-Please specify "ORDER BY ts" in the window clause.
-)",
-                             kFunctionName);
+      return base::ErrStatus(
+          "(Passed slices are in incorrect order: %s requires timestamps to be "
+          "sorted. Please specify 'ORDER BY ts' in the window clause.",
+          kFunctionName);
     }
     last_seen_ts_ = ts;
     ProcessPrecedingEvents(ts);
@@ -126,82 +125,50 @@ Please specify "ORDER BY ts" in the window clause.
   size_t last_depth_ = 0;
 };
 
-base::StatusOr<SlicePacker*> GetOrCreateAggregationContext(
-    sqlite3_context* ctx) {
-  auto** packer = static_cast<SlicePacker**>(
-      sqlite3_aggregate_context(ctx, sizeof(SlicePacker*)));
-  if (!packer) {
-    return base::ErrStatus("Failed to allocate aggregate context");
-  }
+struct SliceLayout : public SqliteWindowFunction {
+  static void Step(sqlite3_context* ctx, int rargc, sqlite3_value** argv) {
+    PERFETTO_CHECK(rargc >= 0);
 
-  if (!*packer) {
-    *packer = new SlicePacker();
-  }
-  return *packer;
-}
-
-base::Status StepStatus(sqlite3_context* ctx,
-                        size_t argc,
-                        sqlite3_value** argv) {
-  base::StatusOr<SlicePacker*> slice_packer =
-      GetOrCreateAggregationContext(ctx);
-  RETURN_IF_ERROR(slice_packer.status());
-
-  base::StatusOr<SqlValue> ts =
-      sqlite::utils::ExtractArgument(argc, argv, "ts", 0, SqlValue::kLong);
-  RETURN_IF_ERROR(ts.status());
-
-  base::StatusOr<SqlValue> dur =
-      sqlite::utils::ExtractArgument(argc, argv, "dur", 1, SqlValue::kLong);
-  RETURN_IF_ERROR(dur.status());
-
-  return slice_packer.value()->AddSlice(ts->AsLong(), dur.value().AsLong());
-}
-
-struct InternalLayout : public SqliteWindowFunction {
-  static void Step(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
-    PERFETTO_CHECK(argc >= 0);
-
-    base::Status status = StepStatus(ctx, static_cast<size_t>(argc), argv);
-    if (!status.ok()) {
-      return sqlite::utils::SetError(ctx, kFunctionName, status);
-    }
+    auto argc = static_cast<uint32_t>(rargc);
+    auto slice_packer = SlicePacker::GetOrCreateContextForStep(ctx);
+    SQLITE_ASSIGN_OR_RETURN(
+        ctx, auto ts,
+        sqlite::utils::ExtractArgument(argc, argv, "ts", 0, SqlValue::kLong));
+    SQLITE_ASSIGN_OR_RETURN(
+        ctx, auto dur,
+        sqlite::utils::ExtractArgument(argc, argv, "dur", 1, SqlValue::kLong));
+    SQLITE_RETURN_IF_ERROR(ctx,
+                           slice_packer.AddSlice(ts.AsLong(), dur.AsLong()));
   }
 
   static void Inverse(sqlite3_context* ctx, int, sqlite3_value**) {
-    sqlite::utils::SetError(ctx, kFunctionName, base::ErrStatus(R"(
-The inverse step is not supported: the window clause should be
-"BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW".
-)"));
+    static constexpr char kError[] =
+        "The inverse step is not supported: the window clause should be "
+        "BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW";
+    return sqlite::utils::SetError(ctx, kFunctionName, kError);
   }
 
   static void Value(sqlite3_context* ctx) {
-    base::StatusOr<SlicePacker*> slice_packer =
-        GetOrCreateAggregationContext(ctx);
-    if (!slice_packer.ok()) {
-      return sqlite::utils::SetError(ctx, kFunctionName, slice_packer.status());
-    }
+    auto slice_packer = SlicePacker::GetOrCreateContextForStep(ctx);
     return sqlite::result::Long(
-        ctx, static_cast<int64_t>(slice_packer.value()->GetLastDepth()));
+        ctx, static_cast<int64_t>(slice_packer.GetLastDepth()));
   }
 
   static void Final(sqlite3_context* ctx) {
-    auto** slice_packer = static_cast<SlicePacker**>(
-        sqlite3_aggregate_context(ctx, sizeof(SlicePacker*)));
-    if (!slice_packer || !*slice_packer) {
+    auto slice_packer = SlicePacker::GetContextOrNullForFinal(ctx);
+    if (!slice_packer) {
       return;
     }
-    sqlite::result::Long(ctx,
-                         static_cast<int64_t>((*slice_packer)->GetLastDepth()));
-    delete *slice_packer;
+    return sqlite::result::Long(
+        ctx, static_cast<int64_t>(slice_packer.get()->GetLastDepth()));
   }
 };
 
 }  // namespace
 
 base::Status RegisterLayoutFunctions(PerfettoSqlEngine& engine) {
-  return engine.RegisterSqliteWindowFunction<InternalLayout>(kFunctionName, 2,
-                                                             nullptr);
+  return engine.RegisterSqliteWindowFunction<SliceLayout>(kFunctionName, 2,
+                                                          nullptr);
 }
 
 }  // namespace perfetto::trace_processor

@@ -24,7 +24,7 @@ namespace perfetto::trace_processor {
 
 class TraceProcessorContext;
 
-// Implements INTERNAL_LAYOUT(ts, dur) window aggregate function.
+// Implements __intrinsic_slice_layout(ts, dur) window aggregate function.
 // This function takes a set of slices (ordered by ts) and computes depths
 // allowing them to be displayed on a single track in a non-overlapping manner,
 // while trying to minimise the total height.

@@ -135,7 +135,7 @@ class PreludeWindowFunctions(TestSuite):
         )
         SELECT
           ts,
-          INTERNAL_LAYOUT(ts, dur) over (
+          __intrinsic_slice_layout(ts, dur) over (
             order by ts
             rows between unbounded preceding and current row
           ) as depth
@@ -173,7 +173,7 @@ class PreludeWindowFunctions(TestSuite):
         )
         SELECT
           ts,
-          INTERNAL_LAYOUT(ts, dur) over (
+          __intrinsic_slice_layout(ts, dur) over (
             order by ts
             rows between unbounded preceding and current row
           ) as depth
@@ -204,7 +204,7 @@ class PreludeWindowFunctions(TestSuite):
 
         SELECT
           ts,
-          INTERNAL_LAYOUT(ts, dur) over (
+          __intrinsic_slice_layout(ts, dur) over (
             order by ts
             rows between unbounded preceding and current row
           ) as depth

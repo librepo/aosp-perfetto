@@ -33,6 +33,7 @@
 #include "perfetto/ext/base/status_or.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/sqlite/bindings/sqlite_result.h"
+#include "src/trace_processor/util/status_macros.h"
 
 // Analogous to ASSIGN_OR_RETURN macro. Returns an sqlite error.
 #define SQLITE_RETURN_IF_ERROR(vtab, expr)                                  \
@@ -174,9 +175,14 @@ inline void SetError(sqlite3_context* ctx, const base::Status& status) {
 
 inline void SetError(sqlite3_context* ctx,
                      const std::string& function_name,
+                     const char* message) {
+  SetError(ctx, base::ErrStatus("%s: %s", function_name.c_str(), message));
+}
+
+inline void SetError(sqlite3_context* ctx,
+                     const std::string& function_name,
                      const base::Status& status) {
-  SetError(ctx, base::ErrStatus("%s: %s", function_name.c_str(),
-                                status.c_message()));
+  SetError(ctx, function_name, status.c_message());
 }
 
 // For a given |sqlite3_index_info| struct received in a BestIndex call, returns
