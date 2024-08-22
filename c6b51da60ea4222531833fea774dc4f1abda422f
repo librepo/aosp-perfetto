@@ -79,6 +79,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87463d8f_38081878",
+        "filename": "ui/src/base/canvas/bezier_arrow.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-22T12:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f8f864e_7d88b2ae",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 1
+      },
+      "revId": "c6b51da60ea4222531833fea774dc4f1abda422f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78915183_cae7c809",
@@ -120,6 +144,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7894f14_697436a6",
+        "filename": "ui/src/common/canvas_utils.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-22T12:37:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "78915183_cae7c809",
+      "range": {
+        "startLine": 191,
+        "startChar": 16,
+        "endLine": 191,
+        "endChar": 26
+      },
+      "revId": "c6b51da60ea4222531833fea774dc4f1abda422f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49c24c43_d37e21c6",
@@ -157,6 +205,30 @@
           ]
         }
       ],
+      "revId": "c6b51da60ea4222531833fea774dc4f1abda422f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a6451c4_679ed639",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-22T12:37:37Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is feasible. It gets a lot of information from globals.\nE.g.: globals.state.highlightedSliceId, globals.state.focusedFlowIdLeft as well as the actual flow data.\n\nWe could pass it all in as args to this function, but then there would be a lot of args!\n\nI think it\u0027s fine that these things are accessed from globals for now, considering the fact that the information still comes from the controller. When we remove the controller, we can rethink this.\n\nI\u0027ll add a comment in the mean time.",
+      "parentUuid": "49c24c43_d37e21c6",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 8
+      },
       "revId": "c6b51da60ea4222531833fea774dc4f1abda422f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -208,6 +280,30 @@
           ]
         }
       ],
+      "revId": "c6b51da60ea4222531833fea774dc4f1abda422f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1369228_6246dd16",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-22T12:37:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "85e5e00f_2a47e590",
+      "range": {
+        "startLine": 328,
+        "startChar": 2,
+        "endLine": 330,
+        "endChar": 49
+      },
       "revId": "c6b51da60ea4222531833fea774dc4f1abda422f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
