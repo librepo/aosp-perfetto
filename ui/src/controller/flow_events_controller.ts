@@ -27,6 +27,7 @@ import {
   ACTUAL_FRAMES_SLICE_TRACK_KIND,
   THREAD_SLICE_TRACK_KIND,
 } from '../core/track_kinds';
+import {TrackNode} from '../frontend/workspace';
 
 export interface FlowEventsControllerArgs {
   engine: Engine;
@@ -190,7 +191,6 @@ export class FlowEventsController extends Controller<'main'> {
     // We end up with one Info POJOs for each UI async slice track
     // which has at least  one flow {begin,end}ing in one of its slices.
     interface Info {
-      uiTrackId: string;
       siblingTrackIds: number[];
       sliceIds: number[];
       nodes: Array<{
@@ -199,11 +199,14 @@ export class FlowEventsController extends Controller<'main'> {
       }>;
     }
 
-    const uiTrackIdToInfo = new Map<string, null | Info>();
+    const uiTrackIdToInfo = new Map<TrackNode, null | Info>();
     const trackIdToInfo = new Map<number, null | Info>();
 
-    const trackIdToUiTrackId = globals.trackManager.trackKeyByTrackId;
-    const tracks = globals.state.tracks;
+    const trackIdToTrack = globals.workspace.createTrackIndex((t, m) =>
+      globals.trackManager
+        .resolveTrackInfo(t.uri)
+        ?.tags?.trackIds?.forEach((trackId) => m.set(trackId, t)),
+    );
 
     const getInfo = (trackId: number): null | Info => {
       let info = trackIdToInfo.get(trackId);
@@ -211,19 +214,13 @@ export class FlowEventsController extends Controller<'main'> {
         return info;
       }
 
-      const uiTrackId = trackIdToUiTrackId.get(trackId);
-      if (uiTrackId === undefined) {
-        trackIdToInfo.set(trackId, null);
-        return null;
-      }
-
-      const track = tracks[uiTrackId];
+      const track = trackIdToTrack.get(trackId);
       if (track === undefined) {
         trackIdToInfo.set(trackId, null);
         return null;
       }
 
-      info = uiTrackIdToInfo.get(uiTrackId);
+      info = uiTrackIdToInfo.get(track);
       if (info !== undefined) {
         return info;
       }
@@ -236,19 +233,18 @@ export class FlowEventsController extends Controller<'main'> {
       const trackInfo = globals.trackManager.resolveTrackInfo(track.uri);
       const trackIds = trackInfo?.tags?.trackIds;
       if (trackIds === undefined || trackIds.length <= 1) {
-        uiTrackIdToInfo.set(uiTrackId, null);
+        uiTrackIdToInfo.set(track, null);
         trackIdToInfo.set(trackId, null);
         return null;
       }
 
       const newInfo = {
-        uiTrackId,
         siblingTrackIds: [...trackIds],
         sliceIds: [],
         nodes: [],
       };
 
-      uiTrackIdToInfo.set(uiTrackId, newInfo);
+      uiTrackIdToInfo.set(track, newInfo);
       trackIdToInfo.set(trackId, newInfo);
 
       return newInfo;
@@ -358,19 +354,16 @@ export class FlowEventsController extends Controller<'main'> {
   private areaSelected(area: AreaSelection) {
     const trackIds: number[] = [];
 
-    for (const uiTrackId of area.tracks) {
-      const track = globals.state.tracks[uiTrackId];
-      if (track?.uri !== undefined) {
-        const trackInfo = globals.trackManager.resolveTrackInfo(track.uri);
-        const kind = trackInfo?.tags?.kind;
-        if (
-          kind === THREAD_SLICE_TRACK_KIND ||
-          kind === ACTUAL_FRAMES_SLICE_TRACK_KIND
-        ) {
-          if (trackInfo?.tags?.trackIds) {
-            for (const trackId of trackInfo.tags.trackIds) {
-              trackIds.push(trackId);
-            }
+    for (const trackUri of area.trackUris) {
+      const trackInfo = globals.trackManager.resolveTrackInfo(trackUri);
+      const kind = trackInfo?.tags?.kind;
+      if (
+        kind === THREAD_SLICE_TRACK_KIND ||
+        kind === ACTUAL_FRAMES_SLICE_TRACK_KIND
+      ) {
+        if (trackInfo?.tags?.trackIds) {
+          for (const trackId of trackInfo.tags.trackIds) {
+            trackIds.push(trackId);
           }
         }
       }
