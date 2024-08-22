@@ -22,6 +22,7 @@ import {
   sqlColumnId,
   TableColumnParams,
   SourceTable,
+  AggregationConfig,
 } from './column';
 import {
   getStandardContextMenuItems,
@@ -56,16 +57,24 @@ type ColumnParams = TableColumnParams & {
   title?: string;
 };
 
+type StandardColumnParams = ColumnParams & {
+  aggregationType?: 'nominal' | 'quantitative';
+};
+
 export class StandardColumn extends TableColumn {
   constructor(
     private column: SqlColumn,
-    private params?: ColumnParams,
+    private params?: StandardColumnParams,
   ) {
     super(params);
   }
 
   primaryColumn(): SqlColumn {
     return this.column;
+  }
+
+  aggregate(): AggregationConfig {
+    return {type: this.params?.aggregationType};
   }
 
   getTitle() {
@@ -504,6 +513,10 @@ export class ThreadColumn extends TableColumn {
       ),
     );
   }
+
+  aggregation(): AggregationConfig {
+    return {type: 'nominal'};
+  }
 }
 
 export class ProcessColumn extends TableColumn {
@@ -612,6 +625,10 @@ export class ProcessColumn extends TableColumn {
         ),
       ),
     );
+  }
+
+  aggregation(): AggregationConfig {
+    return {type: 'nominal'};
   }
 }
 
