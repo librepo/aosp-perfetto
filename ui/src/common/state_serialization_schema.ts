@@ -31,7 +31,7 @@ const zTime = z
 const SELECTION_SCHEMA = z.discriminatedUnion('kind', [
   z.object({
     kind: z.literal('TRACK_EVENT'),
-    trackKey: z.string(),
+    trackUri: z.string(),
     eventId: z.string(),
   }),
   z.object({kind: z.literal('LEGACY_SLICE'), id: z.number()}),
