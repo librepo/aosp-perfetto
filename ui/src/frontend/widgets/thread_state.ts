@@ -42,27 +42,23 @@ export class ThreadStateRef implements m.ClassComponent<ThreadStateRefAttrs> {
       {
         icon: Icons.UpdateSelection,
         onclick: () => {
-          let trackKey: string | undefined;
-          for (const track of Object.values(globals.state.tracks)) {
-            const trackDesc = globals.trackManager.resolveTrackInfo(track.uri);
-            if (
-              trackDesc &&
-              trackDesc.tags?.kind === THREAD_STATE_TRACK_KIND &&
-              trackDesc.tags?.utid === vnode.attrs.utid
-            ) {
-              trackKey = track.key;
-            }
-          }
+          const trackDescriptor = globals.trackManager
+            .getAllTracks()
+            .find(
+              (td) =>
+                td.tags?.kind === THREAD_STATE_TRACK_KIND &&
+                td.tags?.utid === vnode.attrs.utid,
+            );
 
-          if (trackKey) {
+          if (trackDescriptor) {
             globals.makeSelection(
               Actions.selectThreadState({
                 id: vnode.attrs.id,
-                trackKey: trackKey.toString(),
+                trackUri: trackDescriptor.uri,
               }),
             );
 
-            scrollToTrackAndTs(trackKey, vnode.attrs.ts, true);
+            scrollToTrackAndTs(trackDescriptor.uri, vnode.attrs.ts);
           }
         },
       },
