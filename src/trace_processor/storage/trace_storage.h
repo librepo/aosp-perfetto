@@ -497,6 +497,13 @@ class TraceStorage {
   }
   tables::GpuSliceTable* mutable_gpu_slice_table() { return &gpu_slice_table_; }
 
+  const tables::SuspendResumeSliceTable& suspend_resume_slice_table() const {
+    return suspend_resume_slice_table_;
+  }
+  tables::SuspendResumeSliceTable* mutable_suspend_resume_slice_table() {
+    return &suspend_resume_slice_table_;
+  }
+
   const tables::CounterTable& counter_table() const { return counter_table_; }
   tables::CounterTable* mutable_counter_table() { return &counter_table_; }
 
@@ -1113,6 +1120,9 @@ class TraceStorage {
 
   // Slices from CPU scheduling data.
   tables::SchedSliceTable sched_slice_table_{&string_pool_};
+
+  // Slices from Suspend Resume events data.
+  tables::SuspendResumeSliceTable suspend_resume_slice_table_{&string_pool_};
 
   tables::SpuriousSchedWakeupTable spurious_sched_wakeup_table_{&string_pool_};
 
