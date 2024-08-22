@@ -320,6 +320,7 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
       pkvm_hyp_cpu_tracker_(context),
       gpu_work_period_tracker_(context),
       thermal_tracker_(context),
+      kswapd_details_tracker_(context),
       sched_wakeup_name_id_(context->storage->InternString("sched_wakeup")),
       sched_waking_name_id_(context->storage->InternString("sched_waking")),
       cpu_id_(context->storage->InternString("cpu")),
@@ -1295,6 +1296,11 @@ base::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
       }
       case FtraceEvent::kBclIrqTriggerFieldNumber: {
         ParseBclIrq(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kKswapdWakeFieldNumber:
+      case FtraceEvent::kKswapdDoneFieldNumber: {
+        kswapd_details_tracker_.ParseEvents(fld.id(), ts, pid, fld_bytes);
         break;
       }
       default:
