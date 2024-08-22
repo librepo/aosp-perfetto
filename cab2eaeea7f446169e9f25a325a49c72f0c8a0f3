@@ -22,6 +22,142 @@
       },
       "revId": "cab2eaeea7f446169e9f25a325a49c72f0c8a0f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08dfdcac_4afe05e0",
+        "filename": "protos/perfetto/trace/ftrace/pixel_mm.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-22T18:34:07Z",
+      "side": 1,
+      "message": "Correct.",
+      "parentUuid": "c8c390b0_8259eeaf",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "cab2eaeea7f446169e9f25a325a49c72f0c8a0f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1452d9e_0b7948ab",
+        "filename": "src/trace_processor/importers/ftrace/kswapd_details_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-22T18:34:07Z",
+      "side": 1,
+      "message": "Can we not just have two methods here, one for start, one for end? This feels overkill to have a method given you have only two events.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "427193eb_3d687994",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/ftrace/kswapd_details_tracker.cc",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "    PERFETTO_DFATAL(\"Unexpected field id %\" PRIu32, field_id);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cab2eaeea7f446169e9f25a325a49c72f0c8a0f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f7e52d6_15537128",
+        "filename": "src/trace_processor/importers/ftrace/kswapd_details_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-22T18:34:07Z",
+      "side": 1,
+      "message": "These sort of things should be calculated in SQL: there\u0027s zero reason to do this in C++. Please add it in the linux module of the stdlib.",
+      "range": {
+        "startLine": 73,
+        "startChar": 9,
+        "endLine": 94,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1066a60e_381cb9ad",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/ftrace/kswapd_details_tracker.cc",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/ftrace/kswapd_details_tracker.cc",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/ftrace/kswapd_details_tracker.cc",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/ftrace/kswapd_details_tracker.cc",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "cab2eaeea7f446169e9f25a325a49c72f0c8a0f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
