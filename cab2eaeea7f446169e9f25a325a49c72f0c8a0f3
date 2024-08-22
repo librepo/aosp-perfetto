@@ -182,6 +182,30 @@
       },
       "revId": "cab2eaeea7f446169e9f25a325a49c72f0c8a0f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffd50b73_fe820834",
+        "filename": "src/trace_processor/importers/ftrace/kswapd_details_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-22T19:14:39Z",
+      "side": 1,
+      "message": "\u003e I\u0027m not very familiar with perfetto\u0027s SQL, do you mean adding to external/perfetto/src/trace_processor/perfetto_sql/stdlib/linux/memory/?\n\nYes\n\n\u003e Could you point me to an example of something creating new slices from existing ones? I see a lot of tables being created, but not sure how to add slices.\n\nYou don\u0027t add slices: you create tables and then, if you want to visualize it in the UI, you add a UI plugin. An example of this: aosp/3107361 and aosp/3109586 (though you also probably want an stdlib layer in the middle to make the UI queries easy and it to be queriable by people easily as well).\n\nAlso just as an aside, it feels super weird to me that you are visualizing what feels like a counter value (a value over time) as a slice. It just feels off.",
+      "parentUuid": "837cce68_d5352d54",
+      "range": {
+        "startLine": 73,
+        "startChar": 9,
+        "endLine": 94,
+        "endChar": 3
+      },
+      "revId": "cab2eaeea7f446169e9f25a325a49c72f0c8a0f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
