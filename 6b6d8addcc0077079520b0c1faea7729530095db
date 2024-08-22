@@ -46,6 +46,30 @@
       },
       "revId": "6b6d8addcc0077079520b0c1faea7729530095db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63936bb9_7ef01bb4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-22T15:02:31Z",
+      "side": 1,
+      "message": "This won\u0027t work: the prelude is run before the data is parsed and we don\u0027t invalidate the index.",
+      "parentUuid": "b75b7fee_4b7e1158",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 445,
+        "endChar": 50
+      },
+      "revId": "6b6d8addcc0077079520b0c1faea7729530095db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
