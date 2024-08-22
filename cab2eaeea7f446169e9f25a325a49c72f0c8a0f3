@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c390b0_8259eeaf",
+        "filename": "protos/perfetto/trace/ftrace/pixel_mm.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1073148
+      },
+      "writtenOn": "2024-08-22T18:13:13Z",
+      "side": 1,
+      "message": "I\u0027d like these to include \"Pixel\" in the name - am I right that the only way to do this is to add \"pixel\" to ftrace events themselves (i.e. \"kswapd_wake\" -\u003e \"pixel_kswapd_wake\")? If so, I can do that.",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "cab2eaeea7f446169e9f25a325a49c72f0c8a0f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
