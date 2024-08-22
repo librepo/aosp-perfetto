@@ -161,7 +161,7 @@ function groupMiscNonAllowlistedTracks(groupName: string): void {
     new RegExp('^Trace Triggers$'),
     new RegExp('^Android App Startups$'),
     new RegExp('^Device State.*$'),
-    new RegExp('^Android logs$'),
+    new RegExp('^Android logs$')
   ];
 
   const group = new TrackNode({title: groupName, isSummary: true});
