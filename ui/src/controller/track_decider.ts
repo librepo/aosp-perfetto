@@ -457,6 +457,7 @@ class TrackDecider {
       new RegExp('^Android App Startups$'),
       new RegExp('^Device State.*$'),
       new RegExp('^Android logs$'),
+      new RegExp('^Input Events$'),
     ];
 
     let groupUuid = undefined;
