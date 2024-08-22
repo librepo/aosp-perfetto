@@ -51,6 +51,7 @@
 #include "src/trace_processor/tables/profiler_tables_py.h"
 #include "src/trace_processor/tables/sched_tables_py.h"
 #include "src/trace_processor/tables/slice_tables_py.h"
+#include "src/trace_processor/tables/suspend_resume_tables_py.h"
 #include "src/trace_processor/tables/trace_proto_tables_py.h"
 #include "src/trace_processor/tables/track_tables_py.h"
 #include "src/trace_processor/tables/v8_tables_py.h"
@@ -480,6 +481,13 @@ class TraceStorage {
   }
   tables::SpuriousSchedWakeupTable* mutable_spurious_sched_wakeup_table() {
     return &spurious_sched_wakeup_table_;
+  }
+
+  const tables::SuspendResumeEventTable& suspend_resume_event_table() const {
+    return suspend_resume_event_table_;
+  }
+  tables::SuspendResumeEventTable* mutable_suspend_resume_event_table() {
+    return &suspend_resume_event_table_;
   }
 
   const tables::FlowTable& flow_table() const { return flow_table_; }
@@ -1115,6 +1123,8 @@ class TraceStorage {
   tables::SchedSliceTable sched_slice_table_{&string_pool_};
 
   tables::SpuriousSchedWakeupTable spurious_sched_wakeup_table_{&string_pool_};
+
+  tables::SuspendResumeEventTable suspend_resume_event_table_{&string_pool_};
 
   // Additional attributes for virtual track slices (sub-type of
   // NestableSlices).
