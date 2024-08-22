@@ -438,3 +438,8 @@ SELECT
   ucpu
 FROM
   __intrinsic_cpu_counter_track;
+
+-- It's very typical to filter the flow table on either incoming or outgoing slice ids.
+-- Speed it up.
+CREATE PERFETTO INDEX flow_in ON flow(slice_in);
+CREATE PERFETTO INDEX flow_out ON flow(slice_out);
