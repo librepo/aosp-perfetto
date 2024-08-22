@@ -158,6 +158,30 @@
       ],
       "revId": "cab2eaeea7f446169e9f25a325a49c72f0c8a0f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "837cce68_d5352d54",
+        "filename": "src/trace_processor/importers/ftrace/kswapd_details_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1073148
+      },
+      "writtenOn": "2024-08-22T19:01:03Z",
+      "side": 1,
+      "message": "I\u0027m not very familiar with perfetto\u0027s SQL, do you mean adding to external/perfetto/src/trace_processor/perfetto_sql/stdlib/linux/memory/?\n\nCould you point me to an example of something creating new slices from existing ones? I see a lot of tables being created, but not sure how to add slices.",
+      "parentUuid": "9f7e52d6_15537128",
+      "range": {
+        "startLine": 73,
+        "startChar": 9,
+        "endLine": 94,
+        "endChar": 3
+      },
+      "revId": "cab2eaeea7f446169e9f25a325a49c72f0c8a0f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
