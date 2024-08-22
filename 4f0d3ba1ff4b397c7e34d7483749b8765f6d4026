@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d6c4bca_0d06c6a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-22T14:17:29Z",
+      "side": 1,
+      "message": "LGTM % nit about reflowed comments",
+      "revId": "4f0d3ba1ff4b397c7e34d7483749b8765f6d4026",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "222cb6e0_78efb9d8",
+        "filename": "ui/src/frontend/app.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-22T14:17:29Z",
+      "side": 1,
+      "message": "There\u0027s a few formatting changes in this CL that look a bit odd. Not a big deal, but could you revert these to avoid churn?",
+      "range": {
+        "startLine": 268,
+        "startChar": 12,
+        "endLine": 284,
+        "endChar": 66
+      },
+      "revId": "4f0d3ba1ff4b397c7e34d7483749b8765f6d4026",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
