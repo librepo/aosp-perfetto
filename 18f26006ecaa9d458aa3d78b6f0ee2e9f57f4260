@@ -1,0 +1,198 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18102467_d316096b",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_markers_threads.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2024-08-23T03:27:04Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be bumped this up to 2?",
+      "range": {
+        "startLine": 55,
+        "startChar": 20,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9ef5b15e_12440473",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/wattson_markers_threads.sql",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "  \u0027metric_version\u0027, 2,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "18f26006ecaa9d458aa3d78b6f0ee2e9f57f4260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "264ea9c1_75fb3b90",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_trace_threads.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2024-08-23T03:27:04Z",
+      "side": 1,
+      "message": "And this one too?",
+      "range": {
+        "startLine": 54,
+        "startChar": 20,
+        "endLine": 54,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6c75793e_b57a925c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/wattson_trace_threads.sql",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "  \u0027metric_version\u0027, 2,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "18f26006ecaa9d458aa3d78b6f0ee2e9f57f4260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f45c5968_c939307a",
+        "filename": "test/trace_processor/diff_tests/metrics/android/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2024-08-23T03:27:04Z",
+      "side": 1,
+      "message": "And change the equivalent of this in the source too.",
+      "range": {
+        "startLine": 378,
+        "startChar": 26,
+        "endLine": 378,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e136d782_25182b3b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/metrics/android/tests.py",
+              "range": {
+                "startLine": 378,
+                "startChar": 0,
+                "endLine": 379,
+                "endChar": 0
+              },
+              "replacement": "          metric_version: 3\n"
+            },
+            {
+              "path": "test/trace_processor/diff_tests/metrics/android/tests.py",
+              "range": {
+                "startLine": 431,
+                "startChar": 0,
+                "endLine": 432,
+                "endChar": 0
+              },
+              "replacement": "          metric_version: 3\n"
+            },
+            {
+              "path": "test/trace_processor/diff_tests/metrics/android/tests.py",
+              "range": {
+                "startLine": 484,
+                "startChar": 0,
+                "endLine": 485,
+                "endChar": 0
+              },
+              "replacement": "          metric_version: 3\n"
+            }
+          ]
+        }
+      ],
+      "revId": "18f26006ecaa9d458aa3d78b6f0ee2e9f57f4260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5959899_e664f656",
+        "filename": "ui/src/controller/aggregation/wattson/estimate_aggregation_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2024-08-23T03:27:04Z",
+      "side": 1,
+      "message": "What is this controlling? I already see the UI show the new string.",
+      "range": {
+        "startLine": 101,
+        "startChar": 24,
+        "endLine": 101,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "034711d4_39dcf005",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/controller/aggregation/wattson/estimate_aggregation_controller.ts",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "        title: \u0027Average power (estimated)\u0027,\n"
+            },
+            {
+              "path": "ui/src/controller/aggregation/wattson/estimate_aggregation_controller.ts",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": "        title: \u0027Total energy (estimated)\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "18f26006ecaa9d458aa3d78b6f0ee2e9f57f4260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
