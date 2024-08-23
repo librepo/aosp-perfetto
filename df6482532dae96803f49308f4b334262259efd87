@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4dc3dd5_d3069209",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/slices/flow.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-23T10:27:16Z",
+      "side": 1,
+      "message": "One note: the existing `following_flow` function returns all slices which are reachable via either getting to child event or following the flow.\n\nThe version which traverses only the flow events is directly_connected_flow.\n\nWe probably should standardise the naming to avoid confusion down the line.",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 43
+      },
+      "revId": "df6482532dae96803f49308f4b334262259efd87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
