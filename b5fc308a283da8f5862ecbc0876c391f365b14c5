@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b708c14_64caadad",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_time_in_state.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-23T07:00:16Z",
+      "side": 1,
+      "message": "NIT: state_name",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "db7e7b02_a4c32fbf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_time_in_state.sql",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "  state_name STRING,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_time_in_state.sql",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "  c.state_name,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_time_in_state.sql",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "  state_name,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_time_in_state.sql",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "    (time_to_us(ts - LAG(ts,1) over (partition by state_name order by ts)))\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_time_in_state.sql",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "GROUP BY ts, state_name\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_time_in_state.sql",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "  state_name,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_time_in_state.sql",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "  \u0027cpuidle.C0\u0027 as state_name,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b5fc308a283da8f5862ecbc0876c391f365b14c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf158d64_ac4ae98e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_time_in_state.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-08-23T07:00:16Z",
+      "side": 1,
+      "message": "NIT: Is this incremental? It seems to just be the counter duration.",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a02e4d65_2d5f1c27",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_time_in_state.sql",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "  -- Time all CPUS spent in any state, in microseconds.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b5fc308a283da8f5862ecbc0876c391f365b14c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
