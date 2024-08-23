@@ -1,0 +1,243 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27dd6cf5_7b7ea0c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-08-23T10:54:22Z",
+      "side": 1,
+      "message": "Thanks a lot for working on this!",
+      "revId": "1923523df145a675a91d5a3f51bccaa238d72892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5debaa6_192580e3",
+        "filename": "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-08-23T10:54:22Z",
+      "side": 1,
+      "message": "This is unused, right?",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a071ce4d_af03b288",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "1923523df145a675a91d5a3f51bccaa238d72892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20d453f7_a8472ea0",
+        "filename": "protos/perfetto/trace/ftrace/generic.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-08-23T10:54:22Z",
+      "side": 1,
+      "message": "\"Compact\" in this context has a different meaning (we might want to think about a more compact encoding for kprobes at some point, but I wouldn\u0027t make it a requirement for the initial implementation).\n\nLet\u0027s use a different name?",
+      "range": {
+        "startLine": 37,
+        "startChar": 14,
+        "endLine": 37,
+        "endChar": 21
+      },
+      "revId": "1923523df145a675a91d5a3f51bccaa238d72892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b3814ce_c9127a28",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-08-23T10:54:22Z",
+      "side": 1,
+      "message": "We have unittests for this. Once we\u0027re a little more confident of how the final implementation is going to look like, we should add unittests.",
+      "revId": "1923523df145a675a91d5a3f51bccaa238d72892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60372997_4a7c8960",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-08-23T10:54:22Z",
+      "side": 1,
+      "message": "If info.proto_field_id matches what we have to write in BeginNestedMessage, we can avoid this branch. Can we fill the correct proto_field_id earlier?",
+      "range": {
+        "startLine": 735,
+        "startChar": 0,
+        "endLine": 746,
+        "endChar": 0
+      },
+      "revId": "1923523df145a675a91d5a3f51bccaa238d72892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4d67700_29d7550b",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-08-23T10:54:22Z",
+      "side": 1,
+      "message": "I had an idea: what if we encode the type in the proto_field_id, so that this code is simplified?\n\nI.e., instead of having just a KProbeComapctEvent in the proto, we have:\n\nKprobeSliceBegin {\n  name: \"...\"\n}\nKprobeSliceEnd {\n  name: \"...\"\n}\nKprobeInstant {\n  name: \"...\"\n}\n\nThat way:\n\nwe can identify the type without adding additional information to `struct Event` and to the trace",
+      "range": {
+        "startLine": 772,
+        "startChar": 4,
+        "endLine": 772,
+        "endChar": 24
+      },
+      "revId": "1923523df145a675a91d5a3f51bccaa238d72892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83e3180c_515fe53c",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-08-23T10:54:22Z",
+      "side": 1,
+      "message": "We have unittests for this. Once we\u0027re a little more confident of how the final implementation is going to look like, we should add unittests.",
+      "revId": "1923523df145a675a91d5a3f51bccaa238d72892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f39b45d_ee3d4460",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-08-23T10:54:22Z",
+      "side": 1,
+      "message": "I\u0027m not necessarily sure that this is the right naming scheme for these events. I\u0027m not saying this is bad, either!\n\nWhat if we instead just use a numeric id for each installed probe?\n\nWould that help with the two points below? (I\u0027m not sure)",
+      "revId": "1923523df145a675a91d5a3f51bccaa238d72892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5210f122_335f797e",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-08-23T10:54:22Z",
+      "side": 1,
+      "message": "We should also remove these, when the tracing session is over.\n\nIdeally, we should make sure that if perfetto crashes or is restarted, this machinery can work properly. Perhaps perfetto should clear all the kprobe events from previous runs.",
+      "revId": "1923523df145a675a91d5a3f51bccaa238d72892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bca03dc2_d73771d8",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-08-23T10:54:22Z",
+      "side": 1,
+      "message": "We should make sure that if there are multiple tracing sessions that are trying to install kprobes to the same functions everything works.",
+      "revId": "1923523df145a675a91d5a3f51bccaa238d72892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c66cddd3_12c91e53",
+        "filename": "src/traced/probes/ftrace/test/data/synthetic/events/kprobe/kprobe_generic/format",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-08-23T10:54:22Z",
+      "side": 1,
+      "message": "These formats and the generated protos are unused. We only use the proto_field_id to identify that this is a kprobe type event in cpu_reader.cc.\n\nCan we avoid including them?",
+      "revId": "1923523df145a675a91d5a3f51bccaa238d72892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
