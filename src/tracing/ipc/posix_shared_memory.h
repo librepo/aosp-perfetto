@@ -61,7 +61,7 @@ class PosixSharedMemory : public SharedMemory {
   int fd() const { return fd_.get(); }
 
   // SharedMemory implementation.
-  void* start() const override { return start_; }
+  const void* start() const override { return start_; }
   size_t size() const override { return size_; }
 
  private:

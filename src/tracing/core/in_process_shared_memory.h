@@ -42,7 +42,7 @@ class InProcessSharedMemory : public SharedMemory {
   }
 
   // SharedMemory implementation.
-  void* start() const override;
+  const void* start() const override;
   size_t size() const override;
 
   class Factory : public SharedMemory::Factory {

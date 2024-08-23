@@ -20,6 +20,7 @@
 #include <stddef.h>
 
 #include <memory>
+#include <utility>
 
 #include "perfetto/base/export.h"
 #include "perfetto/base/platform_handle.h"
@@ -45,7 +46,8 @@ class PERFETTO_EXPORT_COMPONENT SharedMemory {
   // this object region when destroyed.
   virtual ~SharedMemory();
 
-  virtual void* start() const = 0;
+  void* start() { return const_cast<void*>(std::as_const(*this).start()); }
+  virtual const void* start() const = 0;
   virtual size_t size() const = 0;
 };
 
