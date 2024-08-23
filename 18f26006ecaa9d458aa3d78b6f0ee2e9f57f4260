@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caef4848_b3c7e122",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_markers_threads.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-08-23T17:25:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "18102467_d316096b",
+      "range": {
+        "startLine": 55,
+        "startChar": 20,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "18f26006ecaa9d458aa3d78b6f0ee2e9f57f4260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "264ea9c1_75fb3b90",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "18f26006ecaa9d458aa3d78b6f0ee2e9f57f4260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c12f5ff_368006d7",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_trace_threads.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-08-23T17:25:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "264ea9c1_75fb3b90",
+      "range": {
+        "startLine": 54,
+        "startChar": 20,
+        "endLine": 54,
+        "endChar": 21
+      },
       "revId": "18f26006ecaa9d458aa3d78b6f0ee2e9f57f4260",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -144,6 +192,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db038087_20f7643e",
+        "filename": "test/trace_processor/diff_tests/metrics/android/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-08-23T17:25:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f45c5968_c939307a",
+      "range": {
+        "startLine": 378,
+        "startChar": 26,
+        "endLine": 378,
+        "endChar": 27
+      },
+      "revId": "18f26006ecaa9d458aa3d78b6f0ee2e9f57f4260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5959899_e664f656",
@@ -191,6 +263,30 @@
           ]
         }
       ],
+      "revId": "18f26006ecaa9d458aa3d78b6f0ee2e9f57f4260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2613eb54_2b377dd5",
+        "filename": "ui/src/controller/aggregation/wattson/estimate_aggregation_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-08-23T17:25:31Z",
+      "side": 1,
+      "message": "This is when marking the Wattson rails",
+      "parentUuid": "a5959899_e664f656",
+      "range": {
+        "startLine": 101,
+        "startChar": 24,
+        "endLine": 101,
+        "endChar": 29
+      },
       "revId": "18f26006ecaa9d458aa3d78b6f0ee2e9f57f4260",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
