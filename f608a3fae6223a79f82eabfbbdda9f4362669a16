@@ -16,6 +16,382 @@
       "message": "PTAL, thanks!",
       "revId": "f608a3fae6223a79f82eabfbbdda9f4362669a16",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58df61a6_8ef89e76",
+        "filename": "ui/src/common/state_serialization.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-23T15:29:22Z",
+      "side": 1,
+      "message": "btw I\u0027m fine with .pin() method on track, but for cases like this can we have globals.pinTrack(uri)? People will copy-paste this code, and this will always be slower (I think) than pinTrack. pinTrack at the end is \"if the uri esists, add it to the pinned list\" , which sounds like it\u0027s going to be always faster than first looking up the track and then pinning it?\n(unless you think impl-wise it\u0027s going to be the same identical type of lookup underneath)",
+      "range": {
+        "startLine": 192,
+        "startChar": 18,
+        "endLine": 192,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "31dd162d_4fb19166",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/common/state_serialization.ts",
+              "range": {
+                "startLine": 192,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": "    globals.workspace.pinTrack(uri);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f608a3fae6223a79f82eabfbbdda9f4362669a16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c197855_5b25e1ff",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-23T15:29:22Z",
+      "side": 1,
+      "message": "can you not use the `if (globals.restoreAppStateAfterTraceLoad) {`\n\nor set a boolean variable inside there that goes: shouldListTrack \u003d false if you restore fro ma permalik? the logic is alredy in the same file",
+      "range": {
+        "startLine": 564,
+        "startChar": 7,
+        "endLine": 566,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "315f6bde_2dff9b29",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/controller/trace_controller.ts",
+              "range": {
+                "startLine": 554,
+                "startChar": 0,
+                "endLine": 554,
+                "endChar": 0
+              },
+              "replacement": "    let shouldListTracks \u003d true;\n"
+            },
+            {
+              "path": "ui/src/controller/trace_controller.ts",
+              "range": {
+                "startLine": 556,
+                "startChar": 0,
+                "endLine": 556,
+                "endChar": 0
+              },
+              "replacement": "      shouldListTracks \u003d false;\n"
+            },
+            {
+              "path": "ui/src/controller/trace_controller.ts",
+              "range": {
+                "startLine": 563,
+                "startChar": 0,
+                "endLine": 567,
+                "endChar": 0
+              },
+              "replacement": "      if (shouldListTracks) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f608a3fae6223a79f82eabfbbdda9f4362669a16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b71065b4_9b346b96",
+        "filename": "ui/src/core_plugins/commands/index.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-23T15:29:22Z",
+      "side": 1,
+      "message": "for now imho i\u0027d much rather add the scheduleRaw to pin/unpin rather than callsites like here.\n\nThen in a different cl i\u0027d add a workspace.onchange and decouple it even better that way (so there\u0027s only a place in the frontend when you say workspace.onchange \u003d shceduleraf).",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "546d57f7_1f6f0f49",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/commands/index.ts",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/core_plugins/commands/index.ts",
+              "range": {
+                "startLine": 236,
+                "startChar": 0,
+                "endLine": 237,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/core_plugins/commands/index.ts",
+              "range": {
+                "startLine": 245,
+                "startChar": 0,
+                "endLine": 246,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/core_plugins/commands/index.ts",
+              "range": {
+                "startLine": 254,
+                "startChar": 0,
+                "endLine": 255,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "f608a3fae6223a79f82eabfbbdda9f4362669a16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14aa5167_2a51cd95",
+        "filename": "ui/src/frontend/workspace.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-23T15:29:22Z",
+      "side": 1,
+      "message": "as discussed offline, why do we need this interface at all?\nCan we just have 3:\n\n- TrackNode\n- GroupNode : ContainerNode\n- ContainerNode",
+      "range": {
+        "startLine": 18,
+        "startChar": 17,
+        "endLine": 18,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fa866a99_91992f17",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/workspace.ts",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/frontend/workspace.ts",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "  public parent?: ContainerNode;\n"
+            },
+            {
+              "path": "ui/src/frontend/workspace.ts",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "    const path: ContainerNode[] \u003d [];\n"
+            },
+            {
+              "path": "ui/src/frontend/workspace.ts",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "export interface ContainerNode {\n"
+            },
+            {
+              "path": "ui/src/frontend/workspace.ts",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "  public parent?: ContainerNode;\n  readonly children: ReadonlyArray\u003cNode\u003e;\n\n  // Adds a child node to the bottom of the list of children.\n  addChild(child: Node): void;\n\n  addChildToTop(child: Node): void;\n\n  // Remove a child node from the list of children..\n  removeChild(child: Node): void;\n  insertBefore(newNode: Node, referenceNode: Node): void;\n  insertAfter(newNode: Node, referenceNode: Node): void;\n}\n\nclass BaseNode implements ContainerNode {\n"
+            },
+            {
+              "path": "ui/src/frontend/workspace.ts",
+              "range": {
+                "startLine": 171,
+                "startChar": 0,
+                "endLine": 172,
+                "endChar": 0
+              },
+              "replacement": "export class GroupNode extends BaseNode {\n"
+            },
+            {
+              "path": "ui/src/frontend/workspace.ts",
+              "range": {
+                "startLine": 234,
+                "startChar": 0,
+                "endLine": 235,
+                "endChar": 0
+              },
+              "replacement": "export class Workspace extends BaseNode {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f608a3fae6223a79f82eabfbbdda9f4362669a16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8db33a2_b3969d9e",
+        "filename": "ui/src/frontend/workspace.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-23T15:29:22Z",
+      "side": 1,
+      "message": "why do you add itself here?",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e35e31f3_a511b1e0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/workspace.ts",
+              "range": {
+                "startLine": 218,
+                "startChar": 0,
+                "endLine": 218,
+                "endChar": 0
+              },
+              "replacement": "    // Add the group itself to the list of nodes.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f608a3fae6223a79f82eabfbbdda9f4362669a16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e2860aa_252f7953",
+        "filename": "ui/src/frontend/workspace.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-23T15:29:22Z",
+      "side": 1,
+      "message": "can we make Workspace just something that uses ContainerNode rather than extending? this avoids also the duplicated implementations below.\n\nI\u0027d even probably separate (in a diff cl) the two, like:\n\ntrack_tree.ts (or track_node.ts) which contains the concepts of TrackNode/GroupNode/ContainerNode\n\nand Workspace that is more part of the API, that just happens to use ContainerNode, e.g.:\n\n```\ninterface Workspace {\n   tracks: TrackContainer;\n   title: string;\n   timeline: TimeBounds;\n   selection: ...\n}\n```\n\nI think all this becomes more natural if we separate the notion of \"pinned tracks\" from a workspace, and instead they become siblings, so pinned tracks are just a special workspace, so you have the default worksapce and the pinned tracks workspace.\n\nANyhow i\u0027d do this in a separate CL to avoid making thi seven more complicated",
+      "range": {
+        "startLine": 234,
+        "startChar": 13,
+        "endLine": 234,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aaef3955_cc01e0bc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/workspace.ts",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "export class ContainerNode implements NodeContainer {\n"
+            },
+            {
+              "path": "ui/src/frontend/workspace.ts",
+              "range": {
+                "startLine": 171,
+                "startChar": 0,
+                "endLine": 172,
+                "endChar": 0
+              },
+              "replacement": "export class GroupNode extends ContainerNode {\n"
+            },
+            {
+              "path": "ui/src/frontend/workspace.ts",
+              "range": {
+                "startLine": 234,
+                "startChar": 0,
+                "endLine": 235,
+                "endChar": 0
+              },
+              "replacement": "export class Workspace extends ContainerNode {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f608a3fae6223a79f82eabfbbdda9f4362669a16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

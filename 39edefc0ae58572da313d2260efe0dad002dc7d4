@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47b9ad21_2b179e25",
+        "filename": "ui/src/frontend/notes_panel.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-23T15:29:22Z",
+      "side": 1,
+      "message": "could we make it that workspace changes (pin/unpin/change childs) automatically reschedule redraws?",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "87c3fda7_4fdd049e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/notes_panel.ts",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 119,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "39edefc0ae58572da313d2260efe0dad002dc7d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

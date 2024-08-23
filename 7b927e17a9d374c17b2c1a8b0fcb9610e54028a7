@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52c6af74_dfb09d6e",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-23T15:29:22Z",
+      "side": 0,
+      "message": "i\u0027d keep pin/unpn tracks here\n(fine to fix in a later cl)",
+      "range": {
+        "startLine": 231,
+        "startChar": 4,
+        "endLine": 231,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e4c4314f_a16801c3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/index.ts",
+              "range": {
+                "startLine": 231,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": "    // Access the default workspace - used for adding, removing, reorganizing\n    // and pinning tracks\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7b927e17a9d374c17b2c1a8b0fcb9610e54028a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
