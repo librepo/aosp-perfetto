@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "323f8f6d_86dbccee",
+        "filename": "protos/perfetto/trace/ftrace/pixel_mm.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1073148
+      },
+      "writtenOn": "2024-08-23T21:19:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08dfdcac_4afe05e0",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "cab2eaeea7f446169e9f25a325a49c72f0c8a0f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1452d9e_0b7948ab",
@@ -85,6 +109,30 @@
           ]
         }
       ],
+      "revId": "cab2eaeea7f446169e9f25a325a49c72f0c8a0f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c82305e9_4af255a7",
+        "filename": "src/trace_processor/importers/ftrace/kswapd_details_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1073148
+      },
+      "writtenOn": "2024-08-23T21:19:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1452d9e_0b7948ab",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 43
+      },
       "revId": "cab2eaeea7f446169e9f25a325a49c72f0c8a0f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -198,6 +246,30 @@
       "side": 1,
       "message": "\u003e I\u0027m not very familiar with perfetto\u0027s SQL, do you mean adding to external/perfetto/src/trace_processor/perfetto_sql/stdlib/linux/memory/?\n\nYes\n\n\u003e Could you point me to an example of something creating new slices from existing ones? I see a lot of tables being created, but not sure how to add slices.\n\nYou don\u0027t add slices: you create tables and then, if you want to visualize it in the UI, you add a UI plugin. An example of this: aosp/3107361 and aosp/3109586 (though you also probably want an stdlib layer in the middle to make the UI queries easy and it to be queriable by people easily as well).\n\nAlso just as an aside, it feels super weird to me that you are visualizing what feels like a counter value (a value over time) as a slice. It just feels off.",
       "parentUuid": "837cce68_d5352d54",
+      "range": {
+        "startLine": 73,
+        "startChar": 9,
+        "endLine": 94,
+        "endChar": 3
+      },
+      "revId": "cab2eaeea7f446169e9f25a325a49c72f0c8a0f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82da4418_2c7fb032",
+        "filename": "src/trace_processor/importers/ftrace/kswapd_details_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1073148
+      },
+      "writtenOn": "2024-08-23T21:19:40Z",
+      "side": 1,
+      "message": "Thanks for the pointers - I\u0027ll try to play with a UI plugin.\n\nThe counter value (I assume you mean efficiency percentage) is only makes sense for the duration of the slice though. So simply adding a counter would result in a very hard to parse track.\n\nThe idea was to make kswapd efficiency immediately apparent (especially if it\u0027s low), but just showing values as a slice name is not ideal either. I\u0027ll think more about this, and will play with UI plugin to see what\u0027s possible.",
+      "parentUuid": "ffd50b73_fe820834",
       "range": {
         "startLine": 73,
         "startChar": 9,
