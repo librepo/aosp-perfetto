@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5dfa5ad_bd5b3690",
+        "filename": "ui/src/frontend/widgets/sql/table/column.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-23T17:20:53Z",
+      "side": 1,
+      "message": "Ultra nit: Can this be \u0027kind\u0027. Type is confuses various syntax highlighters!",
+      "revId": "affe7d868fb5f7cc187c2fd9c3a05c8a01850647",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22e843d6_43d43b89",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-23T17:20:53Z",
+      "side": 1,
+      "message": "Can this be `column.aggregation?.().type`? I\u0027ll leave it up to you which one you consider prettier 😕",
+      "range": {
+        "startLine": 205,
+        "startChar": 16,
+        "endLine": 207,
+        "endChar": 30
+      },
+      "revId": "affe7d868fb5f7cc187c2fd9c3a05c8a01850647",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
