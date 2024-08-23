@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7195045a_f38156c3",
+        "filename": "docs/analysis/debug-tracks.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-23T16:14:40Z",
+      "side": 1,
+      "message": "I think two lists would be better here, one for counter tracks and one for slice tracks. You\u0027re missing the fact that counter tracks need a value column but don\u0027t require a name column.",
+      "revId": "bcdb225e54707af6bb4a0162b05df637e9b0cc4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36a23af0_37b150f5",
+        "filename": "docs/analysis/debug-tracks.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-23T16:14:40Z",
+      "side": 1,
+      "message": "Redundant word?",
+      "range": {
+        "startLine": 20,
+        "startChar": 19,
+        "endLine": 20,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "12a3b01e_b3e227ae",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/analysis/debug-tracks.md",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "    Note: Pivoting allows you to create a single debug track per distinct\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bcdb225e54707af6bb4a0162b05df637e9b0cc4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a37cdafd_96efba34",
+        "filename": "docs/analysis/debug-tracks.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-23T16:14:40Z",
+      "side": 1,
+      "message": "Maybe this should be moved up near:\n\n```\n1. Run a SQL query, and ensure its results are `slice`-like (as described\n  above).\n```",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 9
+      },
+      "revId": "bcdb225e54707af6bb4a0162b05df637e9b0cc4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
