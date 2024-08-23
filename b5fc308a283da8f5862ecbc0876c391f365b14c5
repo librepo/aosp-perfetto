@@ -102,6 +102,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1780aaf2_1f901c4a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_time_in_state.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-23T07:31:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b708c14_64caadad",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "revId": "b5fc308a283da8f5862ecbc0876c391f365b14c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf158d64_ac4ae98e",
@@ -139,6 +163,30 @@
           ]
         }
       ],
+      "revId": "b5fc308a283da8f5862ecbc0876c391f365b14c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa2e3a72_12248bcc",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_time_in_state.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-23T07:31:13Z",
+      "side": 1,
+      "message": "Ok. In the table description I have written  ` between two timestamps` so I hope it isn\u0027t confused as the cumulative time spent in states.",
+      "parentUuid": "cf158d64_ac4ae98e",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 16
+      },
       "revId": "b5fc308a283da8f5862ecbc0876c391f365b14c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
