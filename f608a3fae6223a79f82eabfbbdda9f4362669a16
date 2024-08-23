@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b49457_4d75cc33",
+        "filename": "ui/src/common/state_serialization.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-23T17:07:50Z",
+      "side": 1,
+      "message": "The reason why this is done like this is because I wanted to keep the grouping information along with the track when pinning it, which means we need to locate the track node first.\n\nI think we might be able to drop this requirement, but in another CL as discussed.",
+      "parentUuid": "58df61a6_8ef89e76",
+      "range": {
+        "startLine": 192,
+        "startChar": 18,
+        "endLine": 192,
+        "endChar": 49
+      },
+      "revId": "f608a3fae6223a79f82eabfbbdda9f4362669a16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c197855_5b25e1ff",
@@ -116,6 +140,30 @@
           ]
         }
       ],
+      "revId": "f608a3fae6223a79f82eabfbbdda9f4362669a16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2aba820_d5256be8",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-23T17:07:50Z",
+      "side": 1,
+      "message": "Ack! I think we definitely can, I just didn\u0027t wanted to restore the original logic but with the new track API for the sake of this CL.",
+      "parentUuid": "4c197855_5b25e1ff",
+      "range": {
+        "startLine": 564,
+        "startChar": 7,
+        "endLine": 566,
+        "endChar": 54
+      },
       "revId": "f608a3fae6223a79f82eabfbbdda9f4362669a16",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -187,6 +235,30 @@
           ]
         }
       ],
+      "revId": "f608a3fae6223a79f82eabfbbdda9f4362669a16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "020c540d_31718343",
+        "filename": "ui/src/core_plugins/commands/index.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-23T17:07:50Z",
+      "side": 1,
+      "message": "Done\n\nAs discussed, mithril\u0027s auto redraw system is possibly the more elegant way to solve this problem.",
+      "parentUuid": "b71065b4_9b346b96",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 33
+      },
       "revId": "f608a3fae6223a79f82eabfbbdda9f4362669a16",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -292,6 +364,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf6edfd5_954432ce",
+        "filename": "ui/src/frontend/workspace.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-23T17:07:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14aa5167_2a51cd95",
+      "range": {
+        "startLine": 18,
+        "startChar": 17,
+        "endLine": 18,
+        "endChar": 30
+      },
+      "revId": "f608a3fae6223a79f82eabfbbdda9f4362669a16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8db33a2_b3969d9e",
@@ -329,6 +425,30 @@
           ]
         }
       ],
+      "revId": "f608a3fae6223a79f82eabfbbdda9f4362669a16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f55a498_54d456ba",
+        "filename": "ui/src/frontend/workspace.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-23T17:07:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8db33a2_b3969d9e",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 24
+      },
       "revId": "f608a3fae6223a79f82eabfbbdda9f4362669a16",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -390,6 +510,30 @@
           ]
         }
       ],
+      "revId": "f608a3fae6223a79f82eabfbbdda9f4362669a16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d27e4b6_74cf69e0",
+        "filename": "ui/src/frontend/workspace.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-23T17:07:50Z",
+      "side": 1,
+      "message": "I\u0027ve shuffled things around a bit, got rid of the NodeContainer interface, renamed BaseNode to ContainerNode, and moved common methods into it. I will address the rest in another CL.",
+      "parentUuid": "3e2860aa_252f7953",
+      "range": {
+        "startLine": 234,
+        "startChar": 13,
+        "endLine": 234,
+        "endChar": 22
+      },
       "revId": "f608a3fae6223a79f82eabfbbdda9f4362669a16",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
