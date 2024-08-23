@@ -1,0 +1,137 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c83351_c7ee47e3",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-23T08:24:14Z",
+      "side": 1,
+      "message": "this is quite costly as you are doing a std::string covnertion to get the last char.\nThis can be just if (line.EndsWith(StringView(\"*\", 1)))",
+      "range": {
+        "startLine": 393,
+        "startChar": 9,
+        "endLine": 393,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bca084ad_8c93f872",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 390,
+                "startChar": 0,
+                "endLine": 391,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 393,
+                "startChar": 0,
+                "endLine": 394,
+                "endChar": 0
+              },
+              "replacement": "    if (line.EndsWith(\"*\")) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d82bc052802239d2d4712db199d244089ac52c76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4917aa9f_505fa5d1",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-23T08:24:14Z",
+      "side": 1,
+      "message": "i mean at this point you can just substr to size-3",
+      "range": {
+        "startLine": 397,
+        "startChar": 7,
+        "endLine": 397,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "868a479f_b6363108",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 397,
+                "startChar": 0,
+                "endLine": 399,
+                "endChar": 0
+              },
+              "replacement": "        auto freq \u003d base::StringToUInt32(words.cur_token().substr(0, words.cur_token_size() - 3));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d82bc052802239d2d4712db199d244089ac52c76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ab1ce44_8b2ae18a",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-23T08:24:14Z",
+      "side": 1,
+      "message": "this thing seems very very board/device-specific. Isn\u0027t there any alias somewhere (or HAL in the system) to normalize these things?\n\nisn\u0027t there someting under /sys/class/devfreq which pivots on devfreq rather than device path ?",
+      "range": {
+        "startLine": 421,
+        "startChar": 7,
+        "endLine": 421,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5f884d8d_2ab158f9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+              "range": {
+                "startLine": 427,
+                "startChar": 0,
+                "endLine": 427,
+                "endChar": 0
+              },
+              "replacement": "std::optional\u003cuint64_t\u003e SysStatsDataSource::ReadAMDGpuFreq() {\n  std::optional\u003cstd::string\u003e amd_gpu_freq \u003d\n      ReadFileToString(\"/sys/class/drm/card0/device/pp_dpm_sclk\");\n  if (!amd_gpu_freq) {\n    return std::nullopt;\n  }\n  std::string endsWith \u003d \"*\";\n  for (base::StringSplitter lines(*amd_gpu_freq, \u0027\\n\u0027); lines.Next();) {\n    base::StringView line(lines.cur_token(), lines.cur_token_size());\n    if (base::EndsWith(line.ToStdString(), endsWith)) {\n      for (base::StringSplitter words(line.ToStdString(), \u0027 \u0027); words.Next();) {\n        if (!base::EndsWith(words.cur_token(), \"Mhz\"))\n          continue;\n        std::string maybe_freq \u003d base::StripSuffix(words.cur_token(), \"Mhz\");\n        auto freq \u003d base::StringToUInt32(maybe_freq);\n        return freq;\n      }\n    }\n  }\n  return std::nullopt;\n}\n\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d82bc052802239d2d4712db199d244089ac52c76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
