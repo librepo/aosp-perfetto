@@ -65,12 +65,11 @@ class PinCujScopedJank implements MetricHandler {
     ctx: PluginContextTrace,
   ) {
     // TODO: b/349502258 - Refactor to single API
-    const {
-      config: cujScopedJankSlice,
-      trackName: trackName,
-      tableName: tableName,
-    } = await this.cujScopedTrackConfig(metricData, ctx);
-    addAndPinSliceTrack(ctx, cujScopedJankSlice, trackName);
+    const {config: cujScopedJankSlice, trackName: trackName} =
+      await this.cujScopedTrackConfig(metricData, ctx);
+    const uri = `${PLUGIN_ID}#CUJScopedJankSlice#${metricData}`;
+
+    addAndPinSliceTrack(ctx, cujScopedJankSlice, trackName, type, uri);
     if (ENABLE_FOCUS_ON_FIRST_JANK) {
       await this.focusOnFirstJank(ctx, tableName);
     }
