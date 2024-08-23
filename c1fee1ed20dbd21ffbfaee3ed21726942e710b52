@@ -22,6 +22,30 @@
       },
       "revId": "c1fee1ed20dbd21ffbfaee3ed21726942e710b52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eb5a10f_8c2cfb3e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/idle_state_residency.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-23T06:28:47Z",
+      "side": 1,
+      "message": "Thank you for the suggestions, I\u0027ve added the extra columns and updated table name with a longer description.",
+      "parentUuid": "5799b5d8_d41f57a7",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "c1fee1ed20dbd21ffbfaee3ed21726942e710b52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
