@@ -273,7 +273,8 @@ class TraceSorter {
       kSystraceLine,
       kEtwEvent,
       kAndroidLogEvent,
-      kMax = kAndroidLogEvent,
+      kLegacyV8CpuSample,
+      kMax = kLegacyV8CpuSample,
     };
 
     // Number of bits required to store the max element in |Type|.

@@ -19,6 +19,7 @@
 
 #include <stdint.h>
 #include <string>
+#include "src/trace_processor/importers/common/parser_types.h"
 
 namespace perfetto::trace_processor {
 namespace perf_importer {
@@ -34,6 +35,7 @@ struct SystraceLine;
 struct InlineSchedWaking;
 struct TracePacketData;
 struct TrackEventData;
+struct LegacyV8CpuSample;
 
 class ProtoTraceParser {
  public:
@@ -51,6 +53,7 @@ class JsonTraceParser {
   virtual ~JsonTraceParser();
   virtual void ParseJsonPacket(int64_t, std::string) = 0;
   virtual void ParseSystraceLine(int64_t, SystraceLine) = 0;
+  virtual void ParseLegacyV8Sample(int64_t, LegacyV8CpuSample) = 0;
 };
 
 class FuchsiaRecordParser {

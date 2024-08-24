@@ -31,7 +31,6 @@
 #include "perfetto/protozero/proto_decoder.h"
 #include "perfetto/public/compiler.h"
 #include "perfetto/trace_processor/basic_types.h"
-#include "perfetto/trace_processor/status.h"
 #include "src/trace_processor/containers/null_term_string_view.h"
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
@@ -265,6 +264,8 @@ class TrackEventParser::EventImporter {
         return ParseAsyncStepEvent(phase);
       case 'M':  // TRACE_EVENT_PHASE_METADATA (process and thread names).
         return ParseMetadataEvent();
+      case 'P':  // TRACE_EVENT_PHASE_SAMPLE
+        return ParseLegacyEventAsRawEvent();
       default:
         // Other events are proxied via the raw table for JSON export.
         return ParseLegacyEventAsRawEvent();

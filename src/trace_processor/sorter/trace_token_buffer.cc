@@ -16,28 +16,28 @@
 
 #include "src/trace_processor/sorter/trace_token_buffer.h"
 
-#include <stdint.h>
 #include <algorithm>
 #include <cstdint>
 #include <cstring>
 #include <functional>
 #include <limits>
 #include <optional>
-#include <type_traits>
 #include <utility>
 
 #include "perfetto/base/compiler.h"
+#include "perfetto/base/logging.h"
+#include "perfetto/trace_processor/ref_counted.h"
 #include "perfetto/trace_processor/trace_blob.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/importers/common/parser_types.h"
+#include "src/trace_processor/importers/proto/packet_sequence_state_generation.h"
 #include "src/trace_processor/util/bump_allocator.h"
 
-namespace perfetto {
-namespace trace_processor {
+namespace perfetto::trace_processor {
 namespace {
 
 struct alignas(8) TrackEventDataDescriptor {
-  static constexpr uint8_t kMaxOffsetFromInternedBlobBits = 25;
+  static constexpr uint8_t kMaxOffsetFromInternedBlobBits = 24;
   static constexpr uint32_t kMaxOffsetFromInternedBlob =
       (1Ul << kMaxOffsetFromInternedBlobBits) - 1;
 
@@ -51,6 +51,7 @@ struct alignas(8) TrackEventDataDescriptor {
   uint32_t intern_blob_offset : kMaxOffsetFromInternedBlobBits;
   uint32_t has_thread_timestamp : 1;
   uint32_t has_thread_instruction_count : 1;
+  uint32_t has_legacy_v8_cpu_profile_callsite_id : 1;
   uint32_t has_counter_value : 1;
   uint32_t extra_counter_count : kMaxExtraCountersBits;
 };
@@ -79,6 +80,7 @@ uint32_t GetAllocSize(const TrackEventDataDescriptor& desc) {
   alloc_size += sizeof(uint64_t);
   alloc_size += desc.has_thread_instruction_count * sizeof(int64_t);
   alloc_size += desc.has_thread_timestamp * sizeof(int64_t);
+  alloc_size += desc.has_legacy_v8_cpu_profile_callsite_id * sizeof(int64_t);
   alloc_size += desc.has_counter_value * sizeof(double);
   alloc_size += desc.extra_counter_count * sizeof(double);
   return alloc_size;
@@ -101,6 +103,8 @@ TraceTokenBuffer::Id TraceTokenBuffer::Append(TrackEventData ted) {
   TrackEventDataDescriptor desc;
   desc.has_thread_instruction_count = ted.thread_instruction_count.has_value();
   desc.has_thread_timestamp = ted.thread_timestamp.has_value();
+  desc.has_legacy_v8_cpu_profile_callsite_id =
+      ted.legacy_v8_cpu_profile_callsite_id.has_value();
   desc.has_counter_value = std::not_equal_to<double>()(ted.counter_value, 0);
   desc.extra_counter_count = ted.CountExtraCounterValues();
 
@@ -111,7 +115,7 @@ TraceTokenBuffer::Id TraceTokenBuffer::Append(TrackEventData ted) {
   InternedIndex interned_index = GetInternedIndex(alloc_id);
 
   // Compute the interning information for the TrackBlob and the SequenceState.
-  const TracePacketData& tpd = ted.trace_packet_data;
+  TracePacketData& tpd = ted.trace_packet_data;
   desc.intern_blob_offset = InternTraceBlob(interned_index, tpd.packet);
   desc.intern_blob_index =
       static_cast<uint16_t>(interned_blobs_.at(interned_index).size() - 1);
@@ -133,6 +137,9 @@ TraceTokenBuffer::Id TraceTokenBuffer::Append(TrackEventData ted) {
   }
   if (desc.has_thread_timestamp) {
     ptr = AppendToPtr(ptr, ted.thread_timestamp.value());
+  }
+  if (desc.has_legacy_v8_cpu_profile_callsite_id) {
+    ptr = AppendToPtr(ptr, ted.legacy_v8_cpu_profile_callsite_id.value());
   }
   if (desc.has_counter_value) {
     ptr = AppendToPtr(ptr, ted.counter_value);
@@ -165,6 +172,9 @@ TrackEventData TraceTokenBuffer::Extract<TrackEventData>(Id id) {
   }
   if (desc.has_thread_timestamp) {
     ted.thread_timestamp = ExtractFromPtr<int64_t>(&ptr);
+  }
+  if (desc.has_legacy_v8_cpu_profile_callsite_id) {
+    ted.legacy_v8_cpu_profile_callsite_id = ExtractFromPtr<int64_t>(&ptr);
   }
   if (desc.has_counter_value) {
     ted.counter_value = ExtractFromPtr<double>(&ptr);
@@ -280,5 +290,4 @@ TraceTokenBuffer::InternedIndex TraceTokenBuffer::GetInternedIndex(
   return static_cast<size_t>(interned_index);
 }
 
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor
