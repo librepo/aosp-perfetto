@@ -31,7 +31,6 @@
 #include "perfetto/protozero/proto_decoder.h"
 #include "perfetto/public/compiler.h"
 #include "perfetto/trace_processor/basic_types.h"
-#include "perfetto/trace_processor/status.h"
 #include "src/trace_processor/containers/null_term_string_view.h"
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
@@ -39,6 +38,8 @@
 #include "src/trace_processor/importers/common/cpu_tracker.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/flow_tracker.h"
+#include "src/trace_processor/importers/common/global_args_tracker.h"
+#include "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.h"
 #include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/importers/common/process_track_translation_table.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
@@ -180,7 +181,8 @@ class TrackEventParser::EventImporter {
                 int64_t ts,
                 const TrackEventData* event_data,
                 ConstBytes blob,
-                uint32_t packet_sequence_id)
+                uint32_t packet_sequence_id,
+                std::optional<uint32_t> legacy_v8_cpu_profile_callsite_id)
       : context_(parser->context_),
         track_event_tracker_(parser->track_event_tracker_),
         storage_(context_->storage.get()),
@@ -196,6 +198,7 @@ class TrackEventParser::EventImporter {
                       ->GetTrackEventDefaults()),
         thread_timestamp_(event_data->thread_timestamp),
         thread_instruction_count_(event_data->thread_instruction_count),
+        legacy_v8_cpu_profile_callsite_id_(legacy_v8_cpu_profile_callsite_id),
         packet_sequence_id_(packet_sequence_id) {}
 
   base::Status Import() {
@@ -209,8 +212,8 @@ class TrackEventParser::EventImporter {
 
     if (context_->content_analyzer) {
       PacketAnalyzer::SampleAnnotation annotation;
-      annotation.push_back({parser_->event_category_key_id_, category_id_});
-      annotation.push_back({parser_->event_name_key_id_, name_id_});
+      annotation.emplace_back(parser_->event_category_key_id_, category_id_);
+      annotation.emplace_back(parser_->event_name_key_id_, name_id_);
       PacketAnalyzer::Get(context_)->ProcessPacket(
           event_data_->trace_packet_data.packet, annotation);
     }
@@ -265,6 +268,14 @@ class TrackEventParser::EventImporter {
         return ParseAsyncStepEvent(phase);
       case 'M':  // TRACE_EVENT_PHASE_METADATA (process and thread names).
         return ParseMetadataEvent();
+      case 'P':  // TRACE_EVENT_PHASE_SAMPLE.
+        if (legacy_v8_cpu_profile_callsite_id_) {
+          RETURN_IF_ERROR(context_->legacy_v8_cpu_profile_tracker->AddSample(
+              ts_, packet_sequence_id_, *legacy_v8_cpu_profile_callsite_id_,
+              *utid_));
+        }
+        // Also proxied via the raw table for JSON export.
+        return ParseLegacyEventAsRawEvent();
       default:
         // Other events are proxied via the raw table for JSON export.
         return ParseLegacyEventAsRawEvent();
@@ -1341,6 +1352,8 @@ class TrackEventParser::EventImporter {
   std::optional<UniqueTid> upid_;
   std::optional<int64_t> thread_timestamp_;
   std::optional<int64_t> thread_instruction_count_;
+  std::optional<uint32_t> legacy_v8_cpu_profile_callsite_id_;
+
   // All events in legacy JSON require a thread ID, but for some types of
   // events (e.g. async events or process/global-scoped instants), we don't
   // store it in the slice/track model. To pass the utid through to the json
@@ -1672,10 +1685,12 @@ void TrackEventParser::ParseCounterDescriptor(
   rr.set_unit(counter_unit_ids_[unit_index]);
 }
 
-void TrackEventParser::ParseTrackEvent(int64_t ts,
-                                       const TrackEventData* event_data,
-                                       ConstBytes blob,
-                                       uint32_t packet_sequence_id) {
+void TrackEventParser::ParseTrackEvent(
+    int64_t ts,
+    const TrackEventData* event_data,
+    ConstBytes blob,
+    uint32_t packet_sequence_id,
+    std::optional<uint32_t> legacy_v8_cpu_profile_callsite_id) {
   const auto range_of_interest_start_us =
       track_event_tracker_->range_of_interest_start_us();
   if (context_->config.drop_track_event_data_before ==
@@ -1688,7 +1703,9 @@ void TrackEventParser::ParseTrackEvent(int64_t ts,
     return;
   }
   base::Status status =
-      EventImporter(this, ts, event_data, blob, packet_sequence_id).Import();
+      EventImporter(this, ts, event_data, blob, packet_sequence_id,
+                    legacy_v8_cpu_profile_callsite_id)
+          .Import();
   if (!status.ok()) {
     context_->storage->IncrementStats(stats::track_event_parser_errors);
     PERFETTO_DLOG("ParseTrackEvent error: %s", status.c_message());
