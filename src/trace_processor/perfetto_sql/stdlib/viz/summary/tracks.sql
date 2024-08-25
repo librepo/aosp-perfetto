@@ -15,6 +15,18 @@
 
 INCLUDE PERFETTO MODULE viz.summary.slices;
 
+CREATE PERFETTO TABLE _thread_track_summary_by_utid_and_name AS
+SELECT
+  utid,
+  name,
+  MIN(id) as min_track_id,
+  MIN(max_depth) as min_max_depth,
+  GROUP_CONCAT(id) AS track_ids,
+  COUNT() AS track_count
+FROM thread_track
+JOIN _slice_track_summary USING (id)
+GROUP BY utid, name;
+
 CREATE PERFETTO TABLE _process_track_summary_by_upid_and_name AS
 SELECT
   upid,

@@ -570,6 +570,30 @@ class TrackDecider {
       });
   }
 
+  private addAsyncThreadSliceTracks(
+    tracks: ReadonlyArray<TrackDescriptor>,
+  ): void {
+    tracks
+      .filter(
+        ({tags}) =>
+          tags?.kind === ASYNC_SLICE_TRACK_KIND &&
+          tags?.utid !== undefined &&
+          tags?.scope === 'thread',
+      )
+      .forEach((td) => {
+        const upid = td.tags?.upid ?? null;
+        const utid = assertExists(td.tags?.utid);
+        const groupId = this.getUuid(utid, upid);
+        this.tracksToAdd.push({
+          key: td.uri,
+          uri: td.uri,
+          name: td.title,
+          trackSortKey: PrimaryTrackSortKey.ASYNC_SLICE_TRACK,
+          trackGroup: groupId,
+        });
+      });
+  }
+
   private async addProcessCounterTracks(
     tracks: ReadonlyArray<TrackDescriptor>,
   ): Promise<void> {
@@ -1159,6 +1183,7 @@ class TrackDecider {
     this.addThreadCounterTracks(tracks);
     this.addThreadStateTracks(tracks);
     this.addThreadSliceTracks(tracks);
+    this.addAsyncThreadSliceTracks(tracks);
     this.addThreadCpuSampleTracks(tracks);
 
     this.addChromeScrollJankTrack(tracks);
