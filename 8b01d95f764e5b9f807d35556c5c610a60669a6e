@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf9f66a2_996c8ce5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-08-26T17:21:48Z",
+      "side": 1,
+      "message": "Adding Lalit since Anna is OOO. Already +2ed but made a minor update in latest patchset",
+      "revId": "8b01d95f764e5b9f807d35556c5c610a60669a6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
