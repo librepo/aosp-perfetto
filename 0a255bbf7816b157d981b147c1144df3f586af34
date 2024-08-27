@@ -16,6 +16,23 @@
       "message": "Thanks for the comment, I like it. still LG",
       "revId": "0a255bbf7816b157d981b147c1144df3f586af34",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa631cd_6b0377b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1884576
+      },
+      "writtenOn": "2024-08-27T22:09:21Z",
+      "side": 1,
+      "message": "That presubmit failure looks unrelated to this CL.",
+      "revId": "0a255bbf7816b157d981b147c1144df3f586af34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
