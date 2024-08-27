@@ -278,20 +278,17 @@ bool StrStartsWith(const std::string& str, const std::string& prefix) {
 //
 // Note: The optional `<callback phase>` is extracted from the `pm_ops` field
 // of the `device_pm_callback_start` tracepoint.
-std::string ConstructDpmCallbackSliceName(const std::string& driver_name,
-                                          const std::string& device_name,
-                                          const std::string& pm_ops,
+std::string ConstructCallbackPhaseName(const std::string& pm_ops,
                                           const std::string& event_type) {
-  std::string slice_name_base =
-      driver_name + " " + device_name + " " + event_type;
+  std::string callback_phase = event_type;
 
   // The Linux kernel has a limitation where the `pm_ops` field in the
   // tracepoint is left empty if the phase is either prepare/complete.
   if (pm_ops == "") {
     if (event_type == "suspend")
-      return slice_name_base + ":prepare";
+      return callback_phase + ":prepare";
     else if (event_type == "resume")
-      return slice_name_base + ":complete";
+      return callback_phase + ":complete";
   }
 
   // Extract callback phase (if present) for slice display name.
@@ -302,11 +299,11 @@ std::string ConstructDpmCallbackSliceName(const std::string& driver_name,
   const std::vector<std::string> valid_phases = {"early", "late", "noirq"};
   for (const std::string& valid_phase : valid_phases) {
     if (StrStartsWith(pm_ops, valid_phase)) {
-      return slice_name_base + ":" + valid_phase;
+      return callback_phase + ":" + valid_phase;
     }
   }
 
-  return slice_name_base;
+  return callback_phase;
 }
 
 }  // namespace
@@ -434,7 +431,11 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
       runtime_status_active_id_(context->storage->InternString("Active")),
       runtime_status_suspending_id_(
           context->storage->InternString("Suspending")),
-      runtime_status_resuming_id_(context->storage->InternString("Resuming")) {
+      runtime_status_resuming_id_(context->storage->InternString("Resuming")),
+      suspend_resume_main_event_id_(
+          context->storage->InternString("Main Kernel Suspend Event")),
+      suspend_resume_device_pm_event_id_(
+          context->storage->InternString("Device PM Suspend Event")) {
   // Build the lookup table for the strings inside ftrace events (e.g. the
   // name of ftrace event fields and the names of their args).
   for (size_t i = 0; i < GetDescriptorsSize(); i++) {
@@ -1073,7 +1074,7 @@ base::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
         break;
       }
       case FtraceEvent::kSuspendResumeFieldNumber: {
-        ParseSuspendResume(ts, fld_bytes);
+        ParseSuspendResume(ts, pid, fld_bytes);
         break;
       }
       case FtraceEvent::kSuspendResumeMinimalFieldNumber: {
@@ -1289,7 +1290,7 @@ base::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
         break;
       }
       case FtraceEvent::kDevicePmCallbackStartFieldNumber: {
-        ParseDevicePmCallbackStart(ts, fld_bytes);
+        ParseDevicePmCallbackStart(ts, pid, fld_bytes);
         break;
       }
       case FtraceEvent::kDevicePmCallbackEndFieldNumber: {
@@ -3319,6 +3320,7 @@ void FtraceParser::ParseWakeSourceDeactivate(int64_t timestamp,
 }
 
 void FtraceParser::ParseSuspendResume(int64_t timestamp,
+                                      uint32_t tid,
                                       protozero::ConstBytes blob) {
   protos::pbzero::SuspendResumeFtraceEvent::Decoder evt(blob.data, blob.size);
 
@@ -3348,7 +3350,7 @@ void FtraceParser::ParseSuspendResume(int64_t timestamp,
   if (!evt.start()) {
     TrackId end_id =
         context_->async_track_set_tracker->End(async_track, cookie);
-    context_->slice_tracker->End(timestamp, end_id);
+    suspend_resume_event_tracker_.ClosePendingSlice(end_id, timestamp);
     ongoing_suspend_resume_actions[current_action] = false;
     return;
   }
@@ -3357,17 +3359,21 @@ void FtraceParser::ParseSuspendResume(int64_t timestamp,
   if (ongoing_suspend_resume_actions[current_action]) {
     TrackId end_id =
         context_->async_track_set_tracker->End(async_track, cookie);
-    auto args_inserter = [this](ArgsTracker::BoundInserter* inserter) {
-      inserter->AddArg(replica_slice_id_, Variadic::Boolean(true));
-    };
-    context_->slice_tracker->End(timestamp, end_id, kNullStringId,
-                                 kNullStringId, args_inserter);
+    // TODO(vilasbhat): Handle adding a replica marker.
+    suspend_resume_event_tracker_.ClosePendingSlice(end_id, timestamp);
   }
 
-  TrackId start_id =
+  SuspendResumeSliceParams params;
+  params.ts = timestamp;
+  params.tid = tid;
+  params.event_type = suspend_resume_main_event_id_;
+  params.slice_display_name = slice_name_id;
+  params.device_name = kNullStringId;
+  params.driver_name = kNullStringId;
+  params.callback_phase = kNullStringId;
+  params.track_id =
       context_->async_track_set_tracker->Begin(async_track, cookie);
-  context_->slice_tracker->Begin(timestamp, start_id, suspend_resume_name_id_,
-                                 slice_name_id);
+  suspend_resume_event_tracker_.AddStartSlice(params);
   ongoing_suspend_resume_actions[current_action] = true;
 }
 
@@ -3568,6 +3574,7 @@ void FtraceParser::ParseRpmStatus(int64_t ts, protozero::ConstBytes blob) {
 // Parses `device_pm_callback_start` events and begins corresponding slices in
 // the suspend / resume latency UI track.
 void FtraceParser::ParseDevicePmCallbackStart(int64_t ts,
+                                              uint32_t pid,
                                               protozero::ConstBytes blob) {
   protos::pbzero::DevicePmCallbackStartFtraceEvent::Decoder dpm_event(
       blob.data, blob.size);
@@ -3583,18 +3590,24 @@ void FtraceParser::ParseDevicePmCallbackStart(int64_t ts,
     cookie = suspend_resume_cookie_map_[device_name];
   }
 
-  std::string slice_name = ConstructDpmCallbackSliceName(
-      dpm_event.driver().ToStdString(), device_name,
-      dpm_event.pm_ops().ToStdString(),
-      GetDpmCallbackEventString(dpm_event.event()));
-  StringId slice_name_id = context_->storage->InternString(slice_name.c_str());
-
+  SuspendResumeSliceParams params;
+  params.ts = ts;
+  params.tid = pid;
+  params.event_type = kNullStringId;
+  params.device_name = context_->storage->InternString(device_name.c_str());
+  StringId driver_name_id =
+      context_->storage->InternString(dpm_event.driver().ToStdString().c_str());
+  params.driver_name = driver_name_id;
+  params.slice_display_name = driver_name_id;
+  params.callback_phase = context_->storage->InternString(
+      ConstructCallbackPhaseName(/*pm_ops=*/dpm_event.pm_ops().ToStdString(),
+                                 /*event_type=*/GetDpmCallbackEventString(dpm_event.event()))
+          .c_str());
   auto async_track = context_->async_track_set_tracker->InternGlobalTrackSet(
       suspend_resume_name_id_);
-  TrackId track_id =
+  params.track_id =
       context_->async_track_set_tracker->Begin(async_track, cookie);
-  context_->slice_tracker->Begin(ts, track_id, suspend_resume_name_id_,
-                                 slice_name_id);
+  suspend_resume_event_tracker_.AddStartSlice(params);
 }
 
 // Parses `device_pm_callback_end` events and ends corresponding slices in the
@@ -3611,7 +3624,7 @@ void FtraceParser::ParseDevicePmCallbackEnd(int64_t ts,
       suspend_resume_name_id_);
   TrackId track_id = context_->async_track_set_tracker->End(
       async_track, suspend_resume_cookie_map_[device_name]);
-  context_->slice_tracker->End(ts, track_id);
+  suspend_resume_event_tracker_.ClosePendingSlice(track_id, ts);
 }
 
 void FtraceParser::ParsePanelWriteGeneric(int64_t timestamp,

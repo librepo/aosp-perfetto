@@ -18,11 +18,13 @@
 #define SRC_TRACE_PROCESSOR_IMPORTERS_COMMON_SUSPEND_RESUME_EVENT_TRACKER_H_
 
 #include <cstdint>
+#include <unordered_map>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/public/compiler.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
+#include "src/trace_processor/importers/common/slice_tracker.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/destructible.h"
 #include "src/trace_processor/types/trace_processor_context.h"
@@ -30,44 +32,55 @@
 namespace perfetto::trace_processor {
 
 struct SuspendResumeSliceParams {
-  int32_t ts;
-  int32_t tid;
+  int64_t ts;
+  uint32_t tid;
   StringId event_type;
+  StringId slice_display_name;
   StringId device_name;
   StringId driver_name;
   StringId callback_phase;
+  TrackId track_id;
 };
 
 class SuspendResumeEventTracker : public Destructible {
  public:
   PERFETTO_ALWAYS_INLINE
   explicit SuspendResumeEventTracker(TraceProcessorContext* context)
-      : context_(context) {}
+      : context_(context),
+        suspend_resume_name_id_(
+            context->storage->InternString("Suspend/Resume Latency")) {}
   SuspendResumeEventTracker(const SuspendResumeEventTracker&) = delete;
   ~SuspendResumeEventTracker() override;
 
   PERFETTO_ALWAYS_INLINE
-  uint32_t AddStartSlice(const SuspendResumeSliceParams& params) {
+  void AddStartSlice(const SuspendResumeSliceParams& params) {
     auto* slices = context_->storage->mutable_suspend_resume_slice_table();
 
     auto utid = context_->process_tracker->GetOrCreateThread(params.tid);
     auto row_and_id = slices->Insert(
-        {params.ts, /* duration */ -1, utid, params.event_type, params.device_name,
-         params.driver_name, params.callback_phase});
+        {params.ts, /* duration */ -1, utid, params.track_id, params.event_type,
+         params.slice_display_name, params.device_name, params.driver_name,
+         params.callback_phase});
     SuspendResumeId slice_id = row_and_id.id;
-    return slices->FindById(slice_id)->ToRowNumber().row_number();
+    uint32_t slice_idx = slices->FindById(slice_id)->ToRowNumber().row_number();
+    track_id_to_slice_idx_[params.track_id] = slice_idx;
+    context_->slice_tracker->Begin(params.ts, params.track_id,
+                                   suspend_resume_name_id_,
+                                   params.slice_display_name);
   }
 
   PERFETTO_ALWAYS_INLINE
-  void ClosePendingSlice(uint32_t pending_slice_idx,
-                         int64_t ts) {
+  void ClosePendingSlice(TrackId pending_slice_track_id, int64_t ts) {
     auto* slices = context_->storage->mutable_suspend_resume_slice_table();
-    auto r = (*slices)[pending_slice_idx];
+    auto r = (*slices)[track_id_to_slice_idx_[pending_slice_track_id]];
     r.set_dur(ts - r.ts());
+    context_->slice_tracker->End(ts, pending_slice_track_id);
   }
 
  private:
   TraceProcessorContext* const context_;
+  std::unordered_map<TrackId, uint32_t> track_id_to_slice_idx_;
+  const StringId suspend_resume_name_id_;
 };
 
 }  // namespace perfetto::trace_processor
