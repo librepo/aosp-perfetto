@@ -39,6 +39,30 @@
       },
       "revId": "8467e96431d9815de3f44371a5ce98035fd50bd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d52ee6f_1b2b5fc7",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-27T14:24:44Z",
+      "side": 1,
+      "message": "Given the trivial nature of this function, I think that single character names is not too big a deal.",
+      "parentUuid": "3d13dc4d_957dd85e",
+      "range": {
+        "startLine": 41,
+        "startChar": 31,
+        "endLine": 41,
+        "endChar": 59
+      },
+      "revId": "8467e96431d9815de3f44371a5ce98035fd50bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
