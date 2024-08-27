@@ -51,6 +51,24 @@
       "message": "back on this after some offline discussion.\nThe current CL as is is okay, i\u0027m not opposed, so if it makes things good in chromium LGTM for the sake of pragmatism. \nThe idealistic part of me thinks that the proper solution for this specific case would have been\n```\nconst void* start() const { return startInternal(); }\nvoid* start() { return startInternal(); }\n\nprotected:\n void* startInternal() const \u003d 0;\n```\n\nmainly because feels weird, in this specific case, to have ask sublcasses to implement a method that returns \"const void*\" (which creates the perception of read-only access) and then making it RW from the outside.\n\n\nBut myself and Peter got into a long discussion that boils down to disagreeing on this very core principle \"it\u0027s always bad to return a non-const pointer from a const method\".\nMy theory is that there are cases where doing so is valid, specifically when the returned object and the obejct on which the method is called are two different concepts (e.g. in the case of shared_ptr::Get, where the state of the shared_ptr is unrelated with the pointed object).\nPeter OTOH makes the point that on a large scale, this sort of pattern can lead to subtle bugs (e.g. if the returned pointer has a back-pointer to the initial object, creating a way to escape const on the main object)\n\nPragmatically I think in this case it wouldn\u0027t matter because the class is simple enough and there are only 2-3 subclasses of this.\n\nANyhow at this point my preferences would be, in order:\n- leave it as is, because I don\u0027t think the current state is bad (on the basis of \"the state of the returned shmem is a different concept than the state of the shmem handle itself)\n- Do what I proposed above (but that violates Peter\u0027s  \"never return non-const from a const method)\n- Take this CL\n\nbut all three options work for me for the sake of pragmatism, so do whaever you feel it\u0027s vest.",
       "revId": "300d949d8e3f4363bb679572d0fdba87ef166fbc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9efa7b7_2606c1c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1884576
+      },
+      "writtenOn": "2024-08-27T20:06:03Z",
+      "side": 1,
+      "message": "I added more comments to the base class. I also pulled the non-const versions into scope directly on the subclasses with a using declaration, which doesn\u0027t require implementation but does make the fact that a non-const version exists more visible. This was one of two choices I had to fix the compile error on the previous patch set; the other would have been to explicitly qualify the `start()` call inside posix_shared_memory.cc with `SharedMemory::` so the compiler would not prefer the derived override. That seemed more obscure.\n\nPTAL if this improves or worsens things, in your opinion.",
+      "parentUuid": "72eb406c_504437f8",
+      "revId": "300d949d8e3f4363bb679572d0fdba87ef166fbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
