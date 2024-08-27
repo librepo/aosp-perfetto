@@ -253,7 +253,17 @@ class Globals implements AppContext {
 
   readonly sidebarMenuItems = new Registry<SidebarMenuItem>((m) => m.commandId);
 
-  readonly workspace = new Workspace('Default Workspace');
+  private _currentWorkspace: Workspace;
+
+  get workspace(): Workspace {
+    return this._currentWorkspace;
+  }
+
+  readonly workspaces: Workspace[] = [];
+
+  switchWorkspace(ws: Workspace): void {
+    this._currentWorkspace = ws;
+  }
 
   // This is the app's equivalent of a plugin's onTraceLoad() function.
   // TODO(stevegolton): Eventually initialization that should be done on trace
@@ -307,6 +317,11 @@ class Globals implements AppContext {
   constructor() {
     const {start, end} = defaultTraceContext;
     this._timeline = new Timeline(this._store, new TimeSpan(start, end));
+
+    // Add the default workspace
+    const workspace = new Workspace('Default Workspace');
+    this._currentWorkspace = workspace;
+    this.workspaces.push(workspace);
   }
 
   initialize(
