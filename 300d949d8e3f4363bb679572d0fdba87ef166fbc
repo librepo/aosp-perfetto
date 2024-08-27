@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "351c038e_6067215d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-27T10:28:12Z",
+      "side": 1,
+      "message": "Hmm imho makes more sense to make start() non-const and then have a const accessor like\n\n`const void* start() const { return const_cast\u003cSharedMemory*\u003e(this)-\u003estart(); }`\n\notherwise at the call sites makes it look like the shmem is going to be read-only because that\u0027s the only method that impl classes are asked to override",
+      "revId": "300d949d8e3f4363bb679572d0fdba87ef166fbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
