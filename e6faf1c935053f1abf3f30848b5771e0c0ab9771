@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19a8c773_17a8f20b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-27T14:48:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43e58d7f_f665ebeb",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 33
+      },
+      "revId": "e6faf1c935053f1abf3f30848b5771e0c0ab9771",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f80db506_460579fe",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-08-27T08:46:34Z",
       "side": 1,
       "message": "Nit: I don\u0027t think this will result in these tracks getting sorted with the thread tracks.\n\nPerhaps copy the same ordering rules as the normal thread tracks above.\n\n```\n          trackSortKey: {\n            utid,\n            priority: isDefaultTrackForScope\n              ? InThreadTrackSortKey.DEFAULT_TRACK\n              : InThreadTrackSortKey.ORDINARY,\n          },\n```\n\nNit because this will become irrelevant soon given the new grouping and sorting impl.",
+      "range": {
+        "startLine": 591,
+        "startChar": 10,
+        "endLine": 591,
+        "endChar": 62
+      },
+      "revId": "e6faf1c935053f1abf3f30848b5771e0c0ab9771",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9694b3e5_ca356155",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-27T14:48:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f80db506_460579fe",
       "range": {
         "startLine": 591,
         "startChar": 10,
