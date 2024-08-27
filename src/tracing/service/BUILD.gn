@@ -37,6 +37,17 @@ source_set("service") {
     "../core",
   ]
   sources = [
+    "async_consumer.cc",
+    "async_consumer.h",
+    "async_messages.h",
+    "async_producer.cc",
+    "async_producer.h",
+    "async_trace_file_writer.cc",
+    "async_trace_file_writer.h",
+    "async_tracing_session.cc",
+    "async_tracing_session.h",
+    "data_source_instance.cc",
+    "data_source_instance.h",
     "histogram.h",
     "metatrace_writer.cc",
     "metatrace_writer.h",
@@ -46,6 +57,9 @@ source_set("service") {
     "trace_buffer.h",
     "tracing_service_impl.cc",
     "tracing_service_impl.h",
+    "tracing_service_impl_v2.cc",
+    "tracing_service_impl_v2.h",
+    "service_constants.h",
   ]
   if (is_android && perfetto_build_with_android) {
     deps += [
