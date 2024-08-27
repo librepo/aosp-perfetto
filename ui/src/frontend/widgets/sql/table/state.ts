@@ -75,6 +75,7 @@ export class SqlTableState {
 
   // Columns currently displayed to the user. All potential columns can be found `this.table.columns`.
   private columns: TableColumn[];
+  private columnNameToDataType: Record<string, string>;
   private filters: Filter[];
   private orderBy: ColumnOrderClause[];
   private offset = 0;
@@ -97,6 +98,7 @@ export class SqlTableState {
 
     this.filters = args?.filters || [];
     this.columns = [];
+    this.columnNameToDataType = {};
 
     if (args?.initialColumns !== undefined) {
       assertTrue(
@@ -167,6 +169,7 @@ export class SqlTableState {
       if (!(name in columnNameCount)) {
         columnNameCount[name] = 0;
       }
+
       // Note: this can break if the user specifies a column which ends with `__<number>`.
       // We intentionally use two underscores to avoid collisions and will fix it down the line if it turns out to be a problem.
       const alias = `${name}__${++columnNameCount[name]}`;
@@ -282,8 +285,24 @@ export class SqlTableState {
       const row: Row = {};
       for (const column of queryRes.columns()) {
         row[column] = it.get(column);
+
+        // Store column types based on row value if not null or undefined
+        if (typeof row[column] !== 'undefined' && row[column] !== null) {
+          this.columnNameToDataType[column] = typeof row[column];
+        }
       }
       rows.push(row);
+    }
+
+    // Update column data types
+    for (const col of this.columns) {
+      if (
+        this.columnNameToDataType[tableColumnAlias(col)] &&
+        col.tableViewDataType === 'null'
+      ) {
+        col.tableViewDataType =
+          this.columnNameToDataType[tableColumnAlias(col)];
+      }
     }
 
     return {

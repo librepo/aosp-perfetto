@@ -91,6 +91,7 @@ export abstract class TableColumn {
     this.tag = params?.tag;
     this.alias = params?.alias;
     this.startsHidden = params?.startsHidden ?? false;
+    this.tableViewDataType = 'null';
   }
 
   // Column title to be displayed.
@@ -115,6 +116,9 @@ export abstract class TableColumn {
 
   // Sometimes to display an interactive cell more than a single value is needed (e.g. "time range" corresponds to (ts, dur) pair. While we want to show the duration, we would want to highlight the interval on hover, for which both timestamp and duration are needed.
   dependentColumns?(): {[key: string]: SqlColumn};
+
+  // This represents the data type that is associated with the table view column.
+  tableViewDataType: string;
 
   // Render a table cell. `value` corresponds to the fetched SQL value for the primary column, `dependentColumns` are the fetched values for the dependent columns.
   abstract renderCell(

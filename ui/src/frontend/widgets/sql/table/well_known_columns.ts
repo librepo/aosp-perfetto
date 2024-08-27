@@ -418,6 +418,8 @@ export class ThreadColumn extends TableColumn {
         source: threadTable,
       },
     };
+
+    this.tableViewDataType = 'string';
   }
 
   primaryColumn(): SqlColumn {
@@ -530,6 +532,8 @@ export class ProcessColumn extends TableColumn {
         source: processTable,
       },
     };
+
+    this.tableViewDataType = 'string';
   }
 
   primaryColumn(): SqlColumn {
