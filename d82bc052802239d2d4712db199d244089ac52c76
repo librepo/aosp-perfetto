@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f323e83f_94d36136",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-27T04:51:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06c83351_c7ee47e3",
+      "range": {
+        "startLine": 393,
+        "startChar": 9,
+        "endLine": 393,
+        "endChar": 52
+      },
+      "revId": "d82bc052802239d2d4712db199d244089ac52c76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4917aa9f_505fa5d1",
@@ -93,6 +117,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77d70362_ac3a85eb",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-27T04:51:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4917aa9f_505fa5d1",
+      "range": {
+        "startLine": 397,
+        "startChar": 7,
+        "endLine": 397,
+        "endChar": 77
+      },
+      "revId": "d82bc052802239d2d4712db199d244089ac52c76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ab1ce44_8b2ae18a",
@@ -130,6 +178,30 @@
           ]
         }
       ],
+      "revId": "d82bc052802239d2d4712db199d244089ac52c76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a75c295_3bfef858",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-08-27T04:51:33Z",
+      "side": 1,
+      "message": "I\u0027ve checked that there is a linked path on /sys/class/devfreq. \nThis means it can be covered by the existing devfreq counter which is great, although the value is in Hertz and not Mhz, I suppose user will have to realise this.\nI\u0027ve removed the QC case from this gpufreq counter.",
+      "parentUuid": "8ab1ce44_8b2ae18a",
+      "range": {
+        "startLine": 421,
+        "startChar": 7,
+        "endLine": 421,
+        "endChar": 67
+      },
       "revId": "d82bc052802239d2d4712db199d244089ac52c76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
