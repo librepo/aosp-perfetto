@@ -64,6 +64,8 @@ source_set("common") {
     "slice_translation_table.h",
     "stack_profile_tracker.cc",
     "stack_profile_tracker.h",
+    "suspend_resume_event_tracker.h",
+    "suspend_resume_event_tracker.cc",
     "system_info_tracker.cc",
     "system_info_tracker.h",
     "thread_state_tracker.cc",

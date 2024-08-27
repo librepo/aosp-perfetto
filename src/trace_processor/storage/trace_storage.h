@@ -82,6 +82,8 @@ using CounterId = tables::CounterTable::Id;
 
 using SliceId = tables::SliceTable::Id;
 
+using SuspendResumeId = tables::SuspendResumeSliceTable::Id;
+
 using SchedId = tables::SchedSliceTable::Id;
 
 using MappingId = tables::StackProfileMappingTable::Id;
