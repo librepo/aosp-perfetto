@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05448c9b_7325c2d0",
+        "filename": "ui/src/frontend/widgets/sql/table/render_cell.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-08-27T21:08:12Z",
+      "side": 1,
+      "message": "Oh neat! This is good to know, thanks!",
+      "parentUuid": "45c523c3_e230e506",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 3
+      },
+      "revId": "5477340f5ea91dc2283971547508dc177823703d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98cebaa2_75d2b2a8",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-08-19T15:06:01Z",
       "side": 1,
       "message": "Probably this needs to go after sorting-related options, probably above \"Create histogram\" one.",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 0
+      },
+      "revId": "5477340f5ea91dc2283971547508dc177823703d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6498457f_5229b53e",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-08-27T21:08:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98cebaa2_75d2b2a8",
       "range": {
         "startLine": 207,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa29b3ee_d89d589a",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-08-27T21:08:12Z",
+      "side": 1,
+      "message": "Ah, I initially thought it could be useful to do something like ... glob 5*. Removed this though.",
+      "parentUuid": "422b6f56_9f4567f8",
+      "range": {
+        "startLine": 276,
+        "startChar": 46,
+        "endLine": 276,
+        "endChar": 66
+      },
+      "revId": "5477340f5ea91dc2283971547508dc177823703d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2355f526_8d465a1a",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-08-19T15:06:01Z",
       "side": 1,
       "message": "Differentiating treatment of the columns by their type is something that I haven\u0027t quite figured yet — this probably need to be a part of the column definition rather than snooping the first row.\n\nThe key problem here is consistency: e.g. the first value might as well be \u0027null\u0027, which would throw a bunch of calculations off here.\n\nFor now, I would probably suggest just allowing the user to add all filters to any column (or, optionally, make this a part of column definition).",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 312,
+        "endChar": 76
+      },
+      "revId": "5477340f5ea91dc2283971547508dc177823703d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4e9850e_230ff500",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-08-27T21:08:12Z",
+      "side": 1,
+      "message": "I made an initial attempt to include the data type in the column definition. This is stored in the `tableViewDataType` field of the TableColumn class and is either set in the well_known_columns.ts for the thread and process columns or is updated when the data is loaded in state. Let me know what you think!",
+      "parentUuid": "2355f526_8d465a1a",
       "range": {
         "startLine": 312,
         "startChar": 0,
