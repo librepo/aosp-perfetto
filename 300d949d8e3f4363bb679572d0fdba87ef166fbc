@@ -16,6 +16,24 @@
       "message": "Hmm imho makes more sense to make start() non-const and then have a const accessor like\n\n`const void* start() const { return const_cast\u003cSharedMemory*\u003e(this)-\u003estart(); }`\n\notherwise at the call sites makes it look like the shmem is going to be read-only because that\u0027s the only method that impl classes are asked to override",
       "revId": "300d949d8e3f4363bb679572d0fdba87ef166fbc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c047427b_3be984cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1884576
+      },
+      "writtenOn": "2024-08-27T15:05:29Z",
+      "side": 1,
+      "message": "Unfortunately, implementing a const method in terms of a non-const one is dangerous, since it\u0027s easy for a subclass to modify the object, which is UB. Scott Meyers\u0027 Effective C++ 3rd ed. goes over this subtlety in some length; the conclusion is to always implement non-const in terms of const.\n\nWe could:\n* Leave as-is\n* Add more comments\n* Force subclasses to override both const and non-const methods instead of providing one automatically",
+      "parentUuid": "351c038e_6067215d",
+      "revId": "300d949d8e3f4363bb679572d0fdba87ef166fbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
