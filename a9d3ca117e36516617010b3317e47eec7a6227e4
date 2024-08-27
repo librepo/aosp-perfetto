@@ -16,6 +16,24 @@
       "message": "Not sure we still need this with the new sampling profiling support you added carlos?",
       "revId": "a9d3ca117e36516617010b3317e47eec7a6227e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c622edb_ace3fdfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-08-27T08:49:01Z",
+      "side": 1,
+      "message": "I believe this patch will allow you to ingest the traces generated via devtools that contains stacks. \n\nDevtools uses the chrome internal profiler (no perf or simpleperf required) which does all the unwinding and symbolization at runtime. Chrome has various ways of profiling and they are all not quite the same. We probably should rethink all this a bit and consolidate (especially now that we have the v8 data source). But for now being able to ingest the existing trace probably makes sense.",
+      "parentUuid": "2a4b3dc2_fd69603f",
+      "revId": "a9d3ca117e36516617010b3317e47eec7a6227e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
