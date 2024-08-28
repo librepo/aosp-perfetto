@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df5cc722_e639cf9c",
+        "filename": "src/trace_processor/importers/instruments/row.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-08-28T12:46:28Z",
+      "side": 1,
+      "message": "Fair enough, I was just doing the first thing that came to mind but don\u0027t have a preference for shared_ptr one way or the other. Should the tokenizer already insert things like threads and processes into their respective tables, or should I have an intermediate data structure tracker?",
+      "parentUuid": "f1443b4e_4014c3ac",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "fd3c0b9311743903fa928242344dbf07ab530ae4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03b56652_bd96f7e9",
         "filename": "src/trace_processor/importers/instruments/row_parser.cc",
         "patchSetId": 1
@@ -143,6 +167,30 @@
           ]
         }
       ],
+      "revId": "fd3c0b9311743903fa928242344dbf07ab530ae4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09f90a56_04e21656",
+        "filename": "src/trace_processor/importers/instruments/row_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-08-28T12:46:28Z",
+      "side": 1,
+      "message": "Can you walk me through what is needed to add a new table? I thought it would be better to leave it as a TODO to keep CLs (relatively) small, but your call.",
+      "parentUuid": "03b56652_bd96f7e9",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 57
+      },
       "revId": "fd3c0b9311743903fa928242344dbf07ab530ae4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
