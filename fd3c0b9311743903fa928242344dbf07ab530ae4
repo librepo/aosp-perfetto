@@ -16,6 +16,135 @@
       "message": "PTAL, I don\u0027t think this CL is splittable any further without losing context. The XML parser is a bit spaghetti, but I find this is often the case with streaming XML parsers. I have some various TODOs in there for things that are particularly, let\u0027s say, interesting.",
       "revId": "fd3c0b9311743903fa928242344dbf07ab530ae4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a2cf214_5a3f3ade",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-28T12:43:10Z",
+      "side": 1,
+      "message": "Right now my big problem is use of shared pointers: this is just not how things are done in trace processor. Please create a tracker to store data if you need things to be shared between tokenization and parsing: using shared_ptr is not an acceptable solution.",
+      "revId": "fd3c0b9311743903fa928242344dbf07ab530ae4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1443b4e_4014c3ac",
+        "filename": "src/trace_processor/importers/instruments/row.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-28T12:43:10Z",
+      "side": 1,
+      "message": "strong -1 to the use of shared_ptrs here. We really really really don\u0027t like shared_ptrs in trace processors: if you need some data to be shared, please use a tracker to persist the data and use IDs to recover the data between tokenizer and parser.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c6b572b0_d9ccf550",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/instruments/row.h",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "#include \u003cmemory\u003e\n"
+            },
+            {
+              "path": "src/trace_processor/importers/instruments/row.h",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "  std::shared_ptr\u003cconst Binary\u003e binary;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/instruments/row.h",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "  std::shared_ptr\u003cconst Process\u003e process;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/instruments/row.h",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "  std::shared_ptr\u003cconst Thread\u003e thread;\n  std::shared_ptr\u003cconst std::vector\u003cstd::shared_ptr\u003cconst Frame\u003e\u003e\u003e backtrace;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fd3c0b9311743903fa928242344dbf07ab530ae4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03b56652_bd96f7e9",
+        "filename": "src/trace_processor/importers/instruments/row_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-28T12:43:10Z",
+      "side": 1,
+      "message": "Please just add the new table now or use the callstack table directly: as discussed on chat, it\u0027s a pain for us to fix these table abuses in the future.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7de5ef7e_6165a833",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/instruments/row_parser.cc",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "  context_-\u003estorage-\u003emutable_stack_profile_callstack_table()-\u003eInsert(\n      {ts, utid, row.core_id, parent});\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fd3c0b9311743903fa928242344dbf07ab530ae4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
