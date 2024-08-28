@@ -53,7 +53,7 @@ class AnnotationPlugin implements PerfettoPlugin {
       const {id, name, upid, groupName} = it;
 
       const uri = `/annotation_${id}`;
-      ctx.registerTrack({
+      ctx.addTrack({
         uri,
         title: name,
         tags: {
@@ -99,7 +99,7 @@ class AnnotationPlugin implements PerfettoPlugin {
       const {id: trackId, name, upid} = counterIt;
 
       const uri = `/annotation_counter_${trackId}`;
-      ctx.registerTrack({
+      ctx.addTrack({
         uri,
         title: name,
         tags: {

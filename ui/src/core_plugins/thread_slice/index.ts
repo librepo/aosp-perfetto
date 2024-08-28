@@ -88,7 +88,7 @@ class ThreadSlicesPlugin implements PerfettoPlugin {
       });
 
       const uri = `${getThreadUriPrefix(upid, utid)}_slice_${trackId}`;
-      ctx.registerTrack({
+      ctx.addTrack({
         uri,
         title: displayName,
         tags: {

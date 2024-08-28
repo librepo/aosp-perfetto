@@ -483,7 +483,7 @@ class CpuFreq implements PerfettoPlugin {
         };
 
         const uri = `/cpu_freq_cpu${cpu}`;
-        ctx.registerTrack({
+        ctx.addTrack({
           uri,
           title: `Cpu ${cpu} Frequency`,
           tags: {

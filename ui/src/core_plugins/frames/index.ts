@@ -75,7 +75,7 @@ class FramesPlugin implements PerfettoPlugin {
       });
 
       const uri = `/process_${upid}/expected_frames`;
-      ctx.registerTrack({
+      ctx.addTrack({
         uri: `/process_${upid}/expected_frames`,
         title: displayName,
         track: new ExpectedFramesTrack(engine, maxDepth, uri, trackIds),
@@ -135,7 +135,7 @@ class FramesPlugin implements PerfettoPlugin {
       });
 
       const uri = `/process_${upid}/actual_frames`;
-      ctx.registerTrack({
+      ctx.addTrack({
         uri,
         title: displayName,
         track: new ActualFramesTrack(engine, maxDepth, uri, trackIds),

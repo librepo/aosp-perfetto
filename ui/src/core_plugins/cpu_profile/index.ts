@@ -65,7 +65,7 @@ class CpuProfile implements PerfettoPlugin {
       const upid = it.upid;
       const threadName = it.threadName;
       const uri = `${getThreadUriPrefix(upid, utid)}_cpu_samples`;
-      ctx.registerTrack({
+      ctx.addTrack({
         uri,
         title: `${threadName} (CPU Stack Samples)`,
         tags: {

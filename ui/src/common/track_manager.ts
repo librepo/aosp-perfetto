@@ -32,57 +32,61 @@ export interface TrackCacheEntry {
 
 // Example usage:
 // function render() {
-//   const trackCache = new TrackCache();
-//   const foo = trackCache.resolveTrack('foo', 'exampleURI', {});
-//   const bar = trackCache.resolveTrack('bar', 'exampleURI', {});
-//   trackCache.flushOldTracks(); // <-- Destroys any unused cached tracks
+//   const trackManager = new TrackManager();
+//   const foo = TrackManager.getTrackRenderer('foo', 'exampleURI', {});
+//   const bar = TrackManager.getTrackRenderer('bar', 'exampleURI', {});
+//   TrackManager.flushOldTracks(); // <-- Destroys any unused cached tracks
 // }
 
 // Example of how flushing works:
 // First cycle
-//   resolveTrack('foo', ...) <-- new track 'foo' created
-//   resolveTrack('bar', ...) <-- new track 'bar' created
+//   getTrackRenderer('foo', ...) <-- new track 'foo' created
+//   getTrackRenderer('bar', ...) <-- new track 'bar' created
 //   flushTracks()
 // Second cycle
-//   resolveTrack('foo', ...) <-- returns cached 'foo' track
+//   getTrackRenderer('foo', ...) <-- returns cached 'foo' track
 //   flushTracks() <-- 'bar' is destroyed, as it was not resolved this cycle
 // Third cycle
 //   flushTracks() <-- 'foo' is destroyed.
 export class TrackManager {
-  private trackRegistry = new Registry<TrackDescriptor>(({uri}) => uri);
-  private defaultTracks = new Set<TrackRef>();
+  private tracks = new Registry<TrackDescriptor>(({uri}) => uri);
+
+  // TODO this is going away in favour of workspaces.
+  private visibleTracks = new Set<TrackRef>();
 
   // A cache of all tracks we've ever seen actually rendered
   private trackCache = new Map<string, TrackFSM>();
 
-  registerTrack(trackDesc: TrackDescriptor): Disposable {
-    return this.trackRegistry.register(trackDesc);
+  addTrack(trackDesc: TrackDescriptor): Disposable {
+    return this.tracks.register(trackDesc);
   }
 
-  addPotentialTrack(track: TrackRef): Disposable {
-    this.defaultTracks.add(track);
+  showTrack(track: TrackRef): Disposable {
+    this.visibleTracks.add(track);
     return {
-      [Symbol.dispose]: () => this.defaultTracks.delete(track),
+      [Symbol.dispose]: () => this.visibleTracks.delete(track),
     };
   }
 
-  findPotentialTracks(): TrackRef[] {
-    return Array.from(this.defaultTracks);
+  getVisibleTracks(): TrackRef[] {
+    return Array.from(this.visibleTracks);
   }
 
   getAllTracks(): TrackDescriptor[] {
-    return Array.from(this.trackRegistry.values());
+    return Array.from(this.tracks.values());
   }
 
   // Look up track into for a given track's URI.
   // Returns |undefined| if no track can be found.
-  resolveTrackInfo(uri: string): TrackDescriptor | undefined {
-    return this.trackRegistry.tryGet(uri);
+  getTrack(uri: string): TrackDescriptor | undefined {
+    return this.tracks.tryGet(uri);
   }
 
   // Creates a new track using |uri| and |params| or retrieves a cached track if
   // |key| exists in the cache.
-  resolveTrack(trackDesc: TrackDescriptor): TrackCacheEntry {
+  // TODO(primiano): rename TrackCacheEntry to something more meaningful in next
+  // CL.
+  getTrackRenderer(trackDesc: TrackDescriptor): TrackCacheEntry {
     // Search for a cached version of this track,
     const cached = this.trackCache.get(trackDesc.uri);
     if (cached) {

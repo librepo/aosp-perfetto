@@ -109,28 +109,28 @@ class PluginContextTraceImpl implements PluginContextTrace, Disposable {
     this.trash.use(globals.sidebarMenuItems.register(menuItem));
   }
 
-  registerTrack(trackDesc: TrackDescriptor): void {
+  addTrack(trackDesc: TrackDescriptor): void {
     // Silently ignore if context is dead.
     if (!this.alive) return;
 
-    const dispose = globals.trackManager.registerTrack({
+    const dispose = globals.trackManager.addTrack({
       ...trackDesc,
       pluginId: this.pluginId,
     });
     this.trash.use(dispose);
   }
 
-  addDefaultTrack(track: TrackRef): void {
+  showTrack(track: TrackRef): void {
     // Silently ignore if context is dead.
     if (!this.alive) return;
 
-    const dispose = globals.trackManager.addPotentialTrack(track);
+    const dispose = globals.trackManager.showTrack(track);
     this.trash.use(dispose);
   }
 
-  registerStaticTrack(track: TrackDescriptor & TrackRef): void {
-    this.registerTrack(track);
-    this.addDefaultTrack(track);
+  addAndShowTrack(track: TrackDescriptor & TrackRef): void {
+    this.addTrack(track);
+    this.showTrack(track);
   }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

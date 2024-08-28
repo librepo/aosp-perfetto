@@ -69,7 +69,7 @@ class HeapProfilePlugin implements PerfettoPlugin {
     for (const it = result.iter({upid: NUM}); it.valid(); it.next()) {
       const upid = it.upid;
       const uri = `/process_${upid}/heap_profile`;
-      ctx.registerTrack({
+      ctx.addTrack({
         uri,
         title: 'Heap Profile',
         tags: {

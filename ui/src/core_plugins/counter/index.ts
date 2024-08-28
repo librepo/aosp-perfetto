@@ -176,7 +176,7 @@ class CounterPlugin implements PerfettoPlugin {
       const displayName = it.name;
       const unit = it.unit ?? undefined;
       const uri = `/counter_${trackId}`;
-      ctx.registerStaticTrack({
+      ctx.addAndShowTrack({
         uri,
         title: displayName,
         tags: {
@@ -244,7 +244,7 @@ class CounterPlugin implements PerfettoPlugin {
       const name = it.name;
       const trackId = it.id;
       const uri = `counter.cpu.${trackId}`;
-      ctx.registerTrack({
+      ctx.addTrack({
         uri,
         title: name,
         tags: {
@@ -310,7 +310,7 @@ class CounterPlugin implements PerfettoPlugin {
         threadTrack: true,
       });
       const uri = `${getThreadUriPrefix(upid, utid)}_counter_${trackId}`;
-      ctx.registerTrack({
+      ctx.addTrack({
         uri,
         title: name,
         tags: {
@@ -369,7 +369,7 @@ class CounterPlugin implements PerfettoPlugin {
         ...(exists(trackName) && {trackName}),
       });
       const uri = `/process_${upid}/counter_${trackId}`;
-      ctx.registerTrack({
+      ctx.addTrack({
         uri,
         title: name,
         tags: {
@@ -410,7 +410,7 @@ class CounterPlugin implements PerfettoPlugin {
         const trackId = freqExistsResult.firstRow({id: NUM}).id;
         const uri = `/gpu_frequency_${gpu}`;
         const name = `Gpu ${gpu} Frequency`;
-        ctx.registerTrack({
+        ctx.addTrack({
           uri,
           title: name,
           tags: {

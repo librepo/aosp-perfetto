@@ -34,7 +34,7 @@ const VISUALISED_ARGS_SLICE_TRACK_URI_PREFIX = 'perfetto.VisualisedArgs';
 // work.
 interface Context {
   engine: Engine;
-  registerTrack(track: TrackDescriptor): unknown;
+  addTrack(track: TrackDescriptor): unknown;
 }
 
 export async function addVisualisedArgTracks(ctx: Context, argName: string) {
@@ -80,7 +80,7 @@ export async function addVisualisedArgTracks(ctx: Context, argName: string) {
     const maxDepth = it.maxDepth;
 
     const uri = `${VISUALISED_ARGS_SLICE_TRACK_URI_PREFIX}#${uuidv4()}`;
-    ctx.registerTrack({
+    ctx.addTrack({
       uri,
       title: argName,
       chips: ['metric'],
@@ -96,9 +96,7 @@ export async function addVisualisedArgTracks(ctx: Context, argName: string) {
     // Find the thread slice track that corresponds with this trackID and insert
     // this track before it.
     const threadSliceTrack = globals.workspace.flatTracks.find((trackNode) => {
-      const trackDescriptor = globals.trackManager.resolveTrackInfo(
-        trackNode.uri,
-      );
+      const trackDescriptor = globals.trackManager.getTrack(trackNode.uri);
       return (
         trackDescriptor &&
         trackDescriptor.tags?.kind === 'ThreadSliceTrack' &&
