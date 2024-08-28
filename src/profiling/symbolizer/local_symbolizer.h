@@ -33,10 +33,16 @@ namespace profiling {
 
 bool ParseLlvmSymbolizerJsonLine(const std::string& line,
                                  std::vector<SymbolizedFrame>* result);
+enum BinaryType {
+  kElf,
+  kMachO,
+  kMachODsym,
+};
 
 struct FoundBinary {
   std::string file_name;
   uint64_t load_bias;
+  BinaryType type;
 };
 
 class BinaryFinder {
@@ -94,9 +100,6 @@ class LLVMSymbolizerProcess {
 
 class LocalSymbolizer : public Symbolizer {
  public:
-  LocalSymbolizer(const std::string& symbolizer_path,
-                  std::unique_ptr<BinaryFinder> finder);
-
   explicit LocalSymbolizer(std::unique_ptr<BinaryFinder> finder);
 
   std::vector<std::vector<SymbolizedFrame>> Symbolize(
@@ -108,7 +111,9 @@ class LocalSymbolizer : public Symbolizer {
   ~LocalSymbolizer() override;
 
  private:
-  LLVMSymbolizerProcess llvm_symbolizer_;
+  LLVMSymbolizerProcess* GetLlvmSymbolizer();
+
+  std::unique_ptr<LLVMSymbolizerProcess> llvm_symbolizer_;
   std::unique_ptr<BinaryFinder> finder_;
 };
 
