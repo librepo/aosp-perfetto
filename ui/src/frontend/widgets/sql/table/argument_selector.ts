@@ -65,6 +65,7 @@ export class ArgumentSelector
       onSelected: (value: string) => attrs.onArgumentSelected(columns[value]),
       maxDisplayedItems: MAX_ARGS_TO_DISPLAY,
       autofocusInput: true,
+      allowsMultipleSelection: true,
     });
   }
 }

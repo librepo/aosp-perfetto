@@ -20,6 +20,8 @@ import {HTMLInputAttrs} from './common';
 import {Menu, MenuItem} from './menu';
 import {scheduleFullRedraw} from './raf';
 import {TextInput} from './text_input';
+import {hasModKey, modKey} from '../base/hotkeys';
+import {uuidv4} from '../base/uuid';
 
 export class Select implements m.ClassComponent<HTMLInputAttrs> {
   view({attrs, children}: m.CVnode<HTMLInputAttrs>) {
@@ -38,6 +40,8 @@ export interface FilterableSelectAttrs {
   maxDisplayedItems?: number;
   // Whether the input field should be focused when the widget is created.
   autofocusInput?: boolean;
+  // Whether multiple items can be selected at once through control-click.
+  allowsMultipleSelection?: boolean;
 }
 
 // A select widget with a search box, allowing the user to filter the options.
@@ -45,11 +49,15 @@ export class FilterableSelect
   implements m.ClassComponent<FilterableSelectAttrs>
 {
   searchText = '';
+  // The list of values that have already been selected (for cases when Control-Click is used to select multiple rows).
+  ignoredValues: Set<string> = new Set();
 
   view({attrs}: m.CVnode<FilterableSelectAttrs>) {
-    const filteredValues = attrs.values.filter((name) => {
-      return name.toLowerCase().includes(this.searchText.toLowerCase());
-    });
+    const filteredValues = attrs.values
+      .filter((name) => !this.ignoredValues.has(name))
+      .filter((name) => {
+        return name.toLowerCase().includes(this.searchText.toLowerCase());
+      });
 
     const displayedValues =
       attrs.maxDisplayedItems === undefined
@@ -60,6 +68,8 @@ export class FilterableSelect
       exists(attrs.maxDisplayedItems) &&
       Math.max(0, filteredValues.length - attrs.maxDisplayedItems);
 
+    const uuid = uuidv4();
+
     // TODO(altimin): when the user presses enter and there is only one item,
     // select the first one.
     // MAYBE(altimin): when the user presses enter and there are multiple items,
@@ -69,10 +79,28 @@ export class FilterableSelect
       m(
         '.pf-search-bar',
         m(TextInput, {
+          autofocus: true,
           oninput: (event: Event) => {
             const eventTarget = event.target as HTMLTextAreaElement;
             this.searchText = eventTarget.value;
             scheduleFullRedraw();
+          },
+          onkeydown: (event: KeyboardEvent) => {
+            if (filteredValues.length === 0) return;
+            if (event.key === 'Enter') {
+              // If there is only one item or Mod-Enter was pressed, select the first element.
+              if (filteredValues.length === 1 || hasModKey(event)) {
+                const params = {bubbles: true};
+                if (hasModKey(event)) {
+                  Object.assign(params, modKey());
+                }
+                const pointerEvent = new PointerEvent('click', params);
+                (
+                  document.getElementById(uuid)
+                    ?.children[0] as HTMLElement | null
+                )?.dispatchEvent(pointerEvent);
+              }
+            }
           },
           onload: (event: Event) => {
             if (!attrs.autofocusInput) return;
@@ -83,16 +111,33 @@ export class FilterableSelect
           placeholder: 'Filter...',
           className: 'pf-search-box',
         }),
-        m(
-          Menu,
-          ...displayedValues.map((value) =>
-            m(MenuItem, {
-              label: value,
-              onclick: () => attrs.onSelected(value),
-            }),
-          ),
-          Boolean(extraItems) && m('i', `+${extraItems} more`),
+      ),
+      m(
+        Menu,
+        {
+          id: uuid,
+        },
+        ...displayedValues.map((value) =>
+          m(MenuItem, {
+            label: value,
+            onclick: (e: Event) => {
+              attrs.onSelected(value);
+              // For Control-Click, we don't want to close the menu to allow the user to select multiple items in one go.
+              if (
+                attrs.allowsMultipleSelection === true &&
+                e instanceof PointerEvent &&
+                hasModKey(e)
+              ) {
+                // Hide the item from the list.
+                this.ignoredValues.add(value);
+                e.stopPropagation();
+                scheduleFullRedraw();
+              }
+              // Otherwise this popup will be closed.
+            },
+          }),
         ),
+        Boolean(extraItems) && m('i', `+${extraItems} more`),
       ),
     );
   }
