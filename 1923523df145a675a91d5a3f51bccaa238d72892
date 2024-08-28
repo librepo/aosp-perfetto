@@ -69,6 +69,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53193011_c314b803",
+        "filename": "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-08-28T15:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5debaa6_192580e3",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 48
+      },
+      "revId": "1923523df145a675a91d5a3f51bccaa238d72892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20d453f7_a8472ea0",
@@ -82,6 +106,30 @@
       "writtenOn": "2024-08-23T10:54:22Z",
       "side": 1,
       "message": "\"Compact\" in this context has a different meaning (we might want to think about a more compact encoding for kprobes at some point, but I wouldn\u0027t make it a requirement for the initial implementation).\n\nLet\u0027s use a different name?",
+      "range": {
+        "startLine": 37,
+        "startChar": 14,
+        "endLine": 37,
+        "endChar": 21
+      },
+      "revId": "1923523df145a675a91d5a3f51bccaa238d72892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f05e5987_5f593209",
+        "filename": "protos/perfetto/trace/ftrace/generic.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-08-28T15:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20d453f7_a8472ea0",
       "range": {
         "startLine": 37,
         "startChar": 14,
