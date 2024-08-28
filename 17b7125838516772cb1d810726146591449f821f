@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b7695e4_3949675a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-28T23:41:44Z",
+      "side": 1,
+      "message": "Actually no I take it back I was holding it wrong.\nIt\u0027s a limiter indeed, because if you enqueue N tasks it only runs the last one.\n\nI was mislead by its usage in the CacheManager (where I think we do NOT want this behaviour)",
+      "revId": "17b7125838516772cb1d810726146591449f821f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
