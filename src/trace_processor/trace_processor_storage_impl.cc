@@ -15,10 +15,13 @@
  */
 
 #include "src/trace_processor/trace_processor_storage_impl.h"
-#include <memory>
-#include <optional>
 
-#include "perfetto/base/logging.h"
+#include <algorithm>
+#include <cstddef>
+#include <cstdint>
+#include <memory>
+#include <utility>
+
 #include "perfetto/ext/base/uuid.h"
 #include "src/trace_processor/forwarding_trace_parser.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
@@ -53,8 +56,7 @@
 #include "src/trace_processor/util/descriptors.h"
 #include "src/trace_processor/util/trace_type.h"
 
-namespace perfetto {
-namespace trace_processor {
+namespace perfetto::trace_processor {
 
 TraceProcessorStorageImpl::TraceProcessorStorageImpl(const Config& cfg)
     : context_({cfg, std::make_shared<TraceStorage>(cfg)}) {
@@ -69,11 +71,11 @@ TraceProcessorStorageImpl::TraceProcessorStorageImpl(const Config& cfg)
 
 TraceProcessorStorageImpl::~TraceProcessorStorageImpl() {}
 
-util::Status TraceProcessorStorageImpl::Parse(TraceBlobView blob) {
+base::Status TraceProcessorStorageImpl::Parse(TraceBlobView blob) {
   if (blob.size() == 0)
-    return util::OkStatus();
+    return base::OkStatus();
   if (unrecoverable_parse_error_)
-    return util::ErrStatus(
+    return base::ErrStatus(
         "Failed unrecoverably while parsing in a previous Parse call");
   if (!parser_) {
     active_file_ = context_.trace_file_tracker->StartNewFile();
@@ -98,7 +100,7 @@ util::Status TraceProcessorStorageImpl::Parse(TraceBlobView blob) {
   }
 
   active_file_->AddSize(blob.size());
-  util::Status status = parser_->Parse(std::move(blob));
+  base::Status status = parser_->Parse(std::move(blob));
   unrecoverable_parse_error_ |= !status.ok();
   return status;
 }
@@ -112,15 +114,18 @@ void TraceProcessorStorageImpl::Flush() {
   context_.args_tracker->Flush();
 }
 
-void TraceProcessorStorageImpl::NotifyEndOfFile() {
-  if (unrecoverable_parse_error_ || !parser_)
-    return;
+base::Status TraceProcessorStorageImpl::NotifyEndOfFile() {
+  if (!parser_) {
+    return base::OkStatus();
+  }
+  if (unrecoverable_parse_error_) {
+    return base::ErrStatus("Unrecoverable parsing error already occurred");
+  }
   Flush();
-  parser_->NotifyEndOfFile();
+  RETURN_IF_ERROR(parser_->NotifyEndOfFile());
   PERFETTO_CHECK(active_file_.has_value());
   active_file_->SetTraceType(parser_->trace_type());
   active_file_.reset();
-
   // NotifyEndOfFile might have pushed packets to the sorter.
   Flush();
   for (std::unique_ptr<ProtoImporterModule>& module : context_.modules) {
@@ -137,9 +142,12 @@ void TraceProcessorStorageImpl::NotifyEndOfFile() {
   if (context_.perf_dso_tracker) {
     perf_importer::DsoTracker::GetOrCreate(&context_).SymbolizeFrames();
   }
+  return base::OkStatus();
 }
 
 void TraceProcessorStorageImpl::DestroyContext() {
+  // End any active files. Eg. when NotifyEndOfFile is not called.
+  active_file_.reset();
   TraceProcessorContext context;
   context.storage = std::move(context_.storage);
 
@@ -154,8 +162,10 @@ void TraceProcessorStorageImpl::DestroyContext() {
 
   context_ = std::move(context);
 
+  // This is now a dangling pointer, reset it.
+  parser_ = nullptr;
+
   // TODO(chinglinyu): also need to destroy secondary contextes.
 }
 
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor
