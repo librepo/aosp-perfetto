@@ -23,7 +23,7 @@ import {globals} from '../../frontend/globals';
 import {Timestamp} from '../../frontend/widgets/timestamp';
 import {Engine, LONG, NUM, NUM_NULL, Store, STR} from '../../public';
 import {Monitor} from '../../base/monitor';
-import {AsyncLimiter} from '../../base/async_limiter';
+import {TaskQueue} from '../../base/task_queue';
 import {escapeGlob, escapeQuery} from '../../trace_processor/query_utils';
 import {Select} from '../../widgets/select';
 import {Button} from '../../widgets/button';
@@ -71,7 +71,7 @@ export class LogPanel implements m.ClassComponent<LogPanelAttrs> {
   };
   private readonly rowsMonitor: Monitor;
   private readonly filterMonitor: Monitor;
-  private readonly queryLimiter = new AsyncLimiter();
+  private readonly taskQueue = new TaskQueue();
 
   constructor({attrs}: m.CVnode<LogPanelAttrs>) {
     this.rowsMonitor = new Monitor([
@@ -134,7 +134,7 @@ export class LogPanel implements m.ClassComponent<LogPanelAttrs> {
   }
 
   private reloadData(attrs: LogPanelAttrs) {
-    this.queryLimiter.schedule(async () => {
+    this.taskQueue.schedule(async () => {
       const visibleSpan = globals.timeline.visibleWindow.toTimeSpan();
 
       if (this.filterMonitor.ifStateChanged()) {

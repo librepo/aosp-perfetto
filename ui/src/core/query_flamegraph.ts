@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 
-import {AsyncLimiter} from '../base/async_limiter';
+import {TaskQueue} from '../base/task_queue';
 import {AsyncDisposableStack} from '../base/disposable_stack';
 import {assertExists} from '../base/logging';
 import {Monitor} from '../base/monitor';
@@ -130,7 +130,7 @@ export class QueryFlamegraph implements m.ClassComponent<QueryFlamegraphAttrs> {
   };
   private attrs: QueryFlamegraphAttrs;
   private selMonitor = new Monitor([() => this.attrs.metrics]);
-  private queryLimiter = new AsyncLimiter();
+  private taskQueue = new TaskQueue();
 
   constructor({attrs}: m.Vnode<QueryFlamegraphAttrs>) {
     this.attrs = attrs;
@@ -167,7 +167,7 @@ export class QueryFlamegraph implements m.ClassComponent<QueryFlamegraphAttrs> {
     );
     const engine = attrs.engine;
     const filters = this.filters;
-    this.queryLimiter.schedule(async () => {
+    this.taskQueue.schedule(async () => {
       this.data = await computeFlamegraphTree(engine, metric, filters);
     });
   }

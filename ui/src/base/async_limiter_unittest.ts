@@ -12,44 +12,44 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {AsyncLimiter} from './async_limiter';
+import {TaskQueue} from './task_queue';
 
 test('no concurrent callbacks', async () => {
-  const limiter = new AsyncLimiter();
+  const taskQueue = new TaskQueue();
 
   const mock1 = jest.fn();
-  limiter.schedule(async () => mock1());
+  taskQueue.schedule(async () => mock1());
   expect(mock1).toHaveBeenCalled();
 
   const mock2 = jest.fn();
-  limiter.schedule(async () => mock2());
+  taskQueue.schedule(async () => mock2());
   expect(mock2).not.toHaveBeenCalled();
 });
 
 test('queueing', async () => {
-  const limiter = new AsyncLimiter();
+  const taskQueue = new TaskQueue();
 
   const mock1 = jest.fn();
-  limiter.schedule(async () => mock1());
+  taskQueue.schedule(async () => mock1());
 
   const mock2 = jest.fn();
-  await limiter.schedule(async () => mock2());
+  await taskQueue.schedule(async () => mock2());
 
   expect(mock1).toHaveBeenCalled();
   expect(mock2).toHaveBeenCalled();
 });
 
 test('multiple queuing', async () => {
-  const limiter = new AsyncLimiter();
+  const taskQueue = new TaskQueue();
 
   const mock1 = jest.fn();
-  limiter.schedule(async () => mock1());
+  taskQueue.schedule(async () => mock1());
 
   const mock2 = jest.fn();
-  limiter.schedule(async () => mock2());
+  taskQueue.schedule(async () => mock2());
 
   const mock3 = jest.fn();
-  await limiter.schedule(async () => mock3());
+  await taskQueue.schedule(async () => mock3());
 
   expect(mock1).toHaveBeenCalled();
   expect(mock2).not.toHaveBeenCalled();
@@ -57,24 +57,26 @@ test('multiple queuing', async () => {
 });
 
 test('error in callback bubbles up to caller', async () => {
-  const limiter = new AsyncLimiter();
+  const taskQueue = new TaskQueue();
   const failingCallback = async () => {
     throw Error();
   };
 
-  expect(async () => await limiter.schedule(failingCallback)).rejects.toThrow();
+  expect(
+    async () => await taskQueue.schedule(failingCallback),
+  ).rejects.toThrow();
 });
 
 test('chain continues even when one callback fails', async () => {
-  const limiter = new AsyncLimiter();
+  const taskQueue = new TaskQueue();
 
   const failingCallback = async () => {
     throw Error();
   };
-  limiter.schedule(failingCallback).catch(() => {});
+  taskQueue.schedule(failingCallback).catch(() => {});
 
   const mock = jest.fn();
-  await limiter.schedule(async () => mock());
+  await taskQueue.schedule(async () => mock());
 
   expect(mock).toHaveBeenCalled();
 });

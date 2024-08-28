@@ -15,7 +15,7 @@
 import {Duration, Time, TimeSpan, duration, time} from '../base/time';
 import {Size} from '../base/geom';
 import {PxSpan, TimeScale} from './time_scale';
-import {AsyncLimiter} from '../base/async_limiter';
+import {TaskQueue} from '../base/task_queue';
 import {AsyncDisposableStack} from '../base/disposable_stack';
 import {createVirtualTable} from '../trace_processor/sql_utils';
 import {SearchSummary} from '../common/search_data';
@@ -65,7 +65,7 @@ export async function createSearchOverviewTrack(
   let previousSpan: TimeSpan;
   let previousOmniboxState: OmniboxState;
   let searchSummary: Optional<SearchSummary>;
-  const limiter = new AsyncLimiter();
+  const taskQueue = new TaskQueue();
 
   async function update(
     search: string,
@@ -167,7 +167,7 @@ export async function createSearchOverviewTrack(
       return;
     }
 
-    limiter.schedule(async () => {
+    taskQueue.schedule(async () => {
       const summary = await update(
         newOmniboxState.omnibox,
         start,

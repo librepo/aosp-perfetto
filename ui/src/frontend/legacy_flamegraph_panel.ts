@@ -49,7 +49,7 @@ import {Monitor} from '../base/monitor';
 import {arrayEquals} from '../base/array_utils';
 import {getCurrentTrace} from './sidebar';
 import {convertTraceToPprofAndDownload} from './trace_converter';
-import {AsyncLimiter} from '../base/async_limiter';
+import {TaskQueue} from '../base/task_queue';
 import {LegacyFlamegraphCache} from '../core/legacy_flamegraph_cache';
 
 const HEADER_HEIGHT = 30;
@@ -160,7 +160,7 @@ export class LegacyFlamegraphDetailsPanel
   }, 20);
 
   private flamegraph: Flamegraph = new Flamegraph([]);
-  private queryLimiter = new AsyncLimiter();
+  private taskQueue = new TaskQueue();
 
   private state?: FlamegraphState;
   private queryMonitor = new Monitor([
@@ -203,7 +203,7 @@ export class LegacyFlamegraphDetailsPanel
     if (this.queryMonitor.ifStateChanged()) {
       this.state.result = undefined;
       const state = this.state;
-      this.queryLimiter.schedule(() => {
+      this.taskQueue.schedule(() => {
         return LegacyFlamegraphDetailsPanel.fetchQueryResults(
           assertExists(this.getCurrentEngine()),
           attrs.cache,

@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {AsyncLimiter} from '../../base/async_limiter';
+import {TaskQueue} from '../../base/task_queue';
 import {Time, duration, time} from '../../base/time';
 import {raf} from '../../core/raf_scheduler';
 import {
@@ -46,7 +46,7 @@ interface CounterDetails {
 }
 
 export class CounterDetailsPanel implements TrackSelectionDetailsPanel {
-  private readonly queryLimiter = new AsyncLimiter();
+  private readonly taskQueue = new TaskQueue();
   private readonly engine: Engine;
   private readonly trackId: number;
   private readonly rootTable: string;
@@ -69,7 +69,7 @@ export class CounterDetailsPanel implements TrackSelectionDetailsPanel {
   render(id: number): m.Children {
     if (id !== this.id) {
       this.id = id;
-      this.queryLimiter.schedule(async () => {
+      this.taskQueue.schedule(async () => {
         this.counterDetails = await loadCounterDetails(
           this.engine,
           this.trackId,

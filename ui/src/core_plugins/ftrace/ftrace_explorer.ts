@@ -30,7 +30,7 @@ import {Timestamp} from '../../frontend/widgets/timestamp';
 import {FtraceFilter, FtraceStat} from './common';
 import {Engine, LONG, NUM, Store, STR, STR_NULL} from '../../public';
 import {raf} from '../../core/raf_scheduler';
-import {AsyncLimiter} from '../../base/async_limiter';
+import {TaskQueue} from '../../base/task_queue';
 import {Monitor} from '../../base/monitor';
 import {Button} from '../../widgets/button';
 import {VirtualTable, VirtualTableRow} from '../../widgets/virtual_table';
@@ -100,7 +100,7 @@ export class FtraceExplorer implements m.ClassComponent<FtraceExplorerAttrs> {
     count: 0,
   };
   private readonly monitor: Monitor;
-  private readonly queryLimiter = new AsyncLimiter();
+  private readonly taskQueue = new TaskQueue();
 
   // A cache of the data we have most recently loaded from our store
   private data?: FtracePanelData;
@@ -162,7 +162,7 @@ export class FtraceExplorer implements m.ClassComponent<FtraceExplorerAttrs> {
   }
 
   private reloadData(attrs: FtraceExplorerAttrs): void {
-    this.queryLimiter.schedule(async () => {
+    this.taskQueue.schedule(async () => {
       this.data = await lookupFtraceEvents(
         attrs.engine,
         this.pagination.offset,

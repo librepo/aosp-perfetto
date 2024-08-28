@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {AsyncLimiter} from '../../base/async_limiter';
+import {TaskQueue} from '../../base/task_queue';
 import {Monitor} from '../../base/monitor';
 import {isString} from '../../base/object_utils';
 import {
@@ -40,7 +40,7 @@ function isStringColumn(column: Column): boolean {
 export abstract class AggregationController extends Controller<'main'> {
   readonly kind: string;
   private readonly monitor: Monitor;
-  private readonly limiter = new AsyncLimiter();
+  private readonly taskQueue = new TaskQueue();
 
   abstract createAggregateView(engine: Engine, area: Area): Promise<boolean>;
 
@@ -77,7 +77,7 @@ export abstract class AggregationController extends Controller<'main'> {
         });
         return;
       } else {
-        this.limiter.schedule(async () => {
+        this.taskQueue.schedule(async () => {
           const data = await this.getAggregateData(selection, true);
           publishAggregateData({data, kind: this.args.kind});
         });
