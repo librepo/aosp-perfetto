@@ -180,6 +180,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2468f1b_8251c5df",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-08-28T16:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60372997_4a7c8960",
+      "range": {
+        "startLine": 735,
+        "startChar": 0,
+        "endLine": 746,
+        "endChar": 0
+      },
+      "revId": "1923523df145a675a91d5a3f51bccaa238d72892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4d67700_29d7550b",
