@@ -1712,6 +1712,13 @@ perfetto_filegroup(
 # GN target: //src/trace_processor/importers/instruments:instruments
 perfetto_filegroup(
     name = "src_trace_processor_importers_instruments_instruments",
+    srcs = [
+        "src/trace_processor/importers/instruments/instruments_xml_tokenizer.cc",
+        "src/trace_processor/importers/instruments/instruments_xml_tokenizer.h",
+        "src/trace_processor/importers/instruments/row.h",
+        "src/trace_processor/importers/instruments/row_parser.cc",
+        "src/trace_processor/importers/instruments/row_parser.h",
+    ],
 )
 
 # GN target: //src/trace_processor/importers/json:full

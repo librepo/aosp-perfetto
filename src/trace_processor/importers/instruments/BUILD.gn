@@ -15,7 +15,13 @@
 import("../../../../gn/test.gni")
 
 source_set("instruments") {
-  sources = []
+  sources = [
+    "instruments_xml_tokenizer.cc",
+    "instruments_xml_tokenizer.h",
+    "row.h",
+    "row_parser.cc",
+    "row_parser.h",
+  ]
   deps = [
     "../../../../gn:default_deps",
     "../../../../gn:expat",
