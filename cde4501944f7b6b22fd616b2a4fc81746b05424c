@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d544cf8_5602fbb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-08-28T08:49:01Z",
+      "side": 1,
+      "message": "PTAL, this is needed (in Chromium) for instruments/perfetto clock sync.",
+      "revId": "cde4501944f7b6b22fd616b2a4fc81746b05424c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
