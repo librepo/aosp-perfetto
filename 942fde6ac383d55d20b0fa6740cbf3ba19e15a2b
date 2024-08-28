@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49c84eb2_2eddb9da",
+        "filename": "ui/src/frontend/widgets/sql/table/column.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-28T11:13:11Z",
+      "side": 1,
+      "message": "A more important question: is this actually duplicating / significantly overlapping with the meaning with the `dataType` I\u0027ve just added?\n\nI wonder if we should just expand (/ replace current `AggregationConfig`) with something like this:\n\n```\ninterface DataDescription {\n  dataType: \u0027string\u0027 | \u0027quantitative\u0027 | \u0027numeric_nominal\u0027,\n  notNull?: boolean;\n}\n```",
+      "range": {
+        "startLine": 121,
+        "startChar": 21,
+        "endLine": 121,
+        "endChar": 27
+      },
+      "revId": "942fde6ac383d55d20b0fa6740cbf3ba19e15a2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2edcc91_4bb2cce0",
+        "filename": "ui/src/frontend/widgets/sql/table/column.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-28T11:13:11Z",
+      "side": 1,
+      "message": "I think that we should explicitly specify the possible values here.\n\n(e.g. `dataType`: `\u0027string\u0027 | \u0027null\u0027`).",
+      "range": {
+        "startLine": 121,
+        "startChar": 21,
+        "endLine": 121,
+        "endChar": 27
+      },
+      "revId": "942fde6ac383d55d20b0fa6740cbf3ba19e15a2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0910f23c_42be9b71",
+        "filename": "ui/src/frontend/widgets/sql/table/render_cell_utils.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-28T11:13:11Z",
+      "side": 1,
+      "message": "Why do we need a record here instead of a simple dict?",
+      "range": {
+        "startLine": 39,
+        "startChar": 34,
+        "endLine": 39,
+        "endChar": 40
+      },
+      "revId": "942fde6ac383d55d20b0fa6740cbf3ba19e15a2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a94e707_e07cf4fb",
+        "filename": "ui/src/frontend/widgets/sql/table/state.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-28T11:13:11Z",
+      "side": 1,
+      "message": "The problem with querying the data here is that we are (intentionally) fetching only the visible rows, while the stuff like filters should operate on the entire table (e.g. what if the first row is null, but the value is not null).\n\nHowever, we already have the function which computes the table-level statistic (`count`) — we should expand on this, and make that query compute the statistics for every value we are interesed in. Something like that:\n\n```\nSELECT\n  COUNT() as cnt,\n  SUM(typeof($column) \u003d\u003d \u0027null\u0027) as ${column}_null_count,\n  SUM(typeof($column) \u003d\u003d \u0027integer) as ${column}_integer_count,\n  // ...\nFROM $table\nWHERE $filters\n```\n\nWould also be interesting to see how much slower this version for `slice` on a bigg-ish trace vs simple `select count() from slice`.",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 0
+      },
+      "revId": "942fde6ac383d55d20b0fa6740cbf3ba19e15a2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dd18fe1_4d4e64be",
+        "filename": "ui/src/frontend/widgets/sql/table/state.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-28T11:13:11Z",
+      "side": 1,
+      "message": "NB (the comment above supersedes that, but still a good general point).\n\nIn code with a lot of async operations we want to minimise changing the global state where possible (as otherwise reasoning through and dealing with race conditions becomes very painful).\n\nIn this case, this async function intentionally returns some data rather than modifying the global state directly, so if we want to return more data, we should add to the returned value.",
+      "range": {
+        "startLine": 304,
+        "startChar": 10,
+        "endLine": 304,
+        "endChar": 35
+      },
+      "revId": "942fde6ac383d55d20b0fa6740cbf3ba19e15a2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea5f4555_2c05979d",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-28T11:13:11Z",
+      "side": 1,
+      "message": "I think that we should treat `NULL` as additional extension point:\n\nIf the column has at least one null, we should add `is null` and `is not null` filters in addition to other ones.",
+      "range": {
+        "startLine": 161,
+        "startChar": 2,
+        "endLine": 161,
+        "endChar": 27
+      },
+      "revId": "942fde6ac383d55d20b0fa6740cbf3ba19e15a2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
