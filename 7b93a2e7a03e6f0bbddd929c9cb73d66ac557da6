@@ -82,6 +82,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0ca6719_9b2caef1",
+        "filename": "src/trace_processor/importers/common/parser_types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-28T14:01:55Z",
+      "side": 1,
+      "message": "It\u0027s very important for memory use: this is the big consumer of memory use in all the sorter queues.",
+      "parentUuid": "b354cde3_55cf105a",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 47
+      },
+      "revId": "7b93a2e7a03e6f0bbddd929c9cb73d66ac557da6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f4268de_81c9a83d",
@@ -119,6 +143,30 @@
           ]
         }
       ],
+      "revId": "7b93a2e7a03e6f0bbddd929c9cb73d66ac557da6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a9a3401_a3d22b79",
+        "filename": "src/trace_processor/importers/common/parser_types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-28T14:01:55Z",
+      "side": 1,
+      "message": "Felt like it was good to have it closer to the actual declaration, no harm in it...",
+      "parentUuid": "9f4268de_81c9a83d",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 42
+      },
       "revId": "7b93a2e7a03e6f0bbddd929c9cb73d66ac557da6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
