@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7e4fdc6_66093c5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-08-28T09:39:17Z",
+      "side": 1,
+      "message": "PTAL, the preference of dSYM over binaries is probably the most interesting part.",
+      "revId": "9b001f047958b155b151b80a548272ebc12582f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
