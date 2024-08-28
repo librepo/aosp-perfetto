@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e227d1_78c89b7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-08-28T09:25:40Z",
+      "side": 1,
+      "message": "PTAL, I\u0027m very far from a build system expert so this is very cargo-culted and needs thorough code review. I added some comments of my own already to help with the review.",
+      "revId": "22f7e3e16f27768e206afbaaea53c9f30c773ce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be6702df_243ea317",
+        "filename": "bazel/expat.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-08-28T09:25:40Z",
+      "side": 1,
+      "message": "I cargo culted another libexpat BUILD file here, so idk if this is correct.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 10
+      },
+      "revId": "22f7e3e16f27768e206afbaaea53c9f30c773ce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5461551_dd8da2f3",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-08-28T09:25:40Z",
+      "side": 1,
+      "message": "I\u0027m not sure what other configs there are, so I left this blank for now hoping for a hint from a friendly code reviewer.",
+      "range": {
+        "startLine": 373,
+        "startChar": 6,
+        "endLine": 373,
+        "endChar": 11
+      },
+      "revId": "22f7e3e16f27768e206afbaaea53c9f30c773ce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6176f20_ff21cfb4",
+        "filename": "src/trace_processor/importers/instruments/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-08-28T09:25:40Z",
+      "side": 1,
+      "message": "this config is here because I needed something with a dependency on gn:expat for any of the rest of this CL to be used -- otherwise, tools/gen_bazel didn\u0027t generate any expat uses.",
+      "range": {
+        "startLine": 21,
+        "startChar": 20,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "22f7e3e16f27768e206afbaaea53c9f30c773ce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
