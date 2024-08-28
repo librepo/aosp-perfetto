@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7ebcd29_a813d061",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-08-28T12:00:35Z",
+      "side": 1,
+      "message": "PTAL, I don\u0027t think this CL is splittable any further without losing context. The XML parser is a bit spaghetti, but I find this is often the case with streaming XML parsers. I have some various TODOs in there for things that are particularly, let\u0027s say, interesting.",
+      "revId": "fd3c0b9311743903fa928242344dbf07ab530ae4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
