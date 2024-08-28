@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad7c5ffb_b6e4b755",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-08-28T09:43:54Z",
+      "side": 1,
+      "message": "I didn\u0027t, there wasn\u0027t a presubmit that asked me to. How do I do that?",
+      "parentUuid": "0d69b622_03f7859d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "22f7e3e16f27768e206afbaaea53c9f30c773ce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "15e227d1_78c89b7d",
@@ -54,6 +78,24 @@
       "writtenOn": "2024-08-28T09:40:55Z",
       "side": 1,
       "message": "When this CL lands, you\u0027ll need to roll this into Google3 and make the necessary change as well.",
+      "revId": "22f7e3e16f27768e206afbaaea53c9f30c773ce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e8ece35_f1eae36f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-08-28T09:43:54Z",
+      "side": 1,
+      "message": "What\u0027s the \"necessary change\" in this context?",
+      "parentUuid": "32c4066c_a0d2b068",
       "revId": "22f7e3e16f27768e206afbaaea53c9f30c773ce8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -142,6 +184,30 @@
       "side": 1,
       "message": "We don\u0027t expect any other embedders.",
       "parentUuid": "c5461551_dd8da2f3",
+      "range": {
+        "startLine": 373,
+        "startChar": 6,
+        "endLine": 373,
+        "endChar": 11
+      },
+      "revId": "22f7e3e16f27768e206afbaaea53c9f30c773ce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90029cd2_6dd22b55",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-08-28T09:43:54Z",
+      "side": 1,
+      "message": "what\u0027s the diff between this predicate and perfetto_root_path in that case? I saw both being used.",
+      "parentUuid": "c1d74831_29dbc131",
       "range": {
         "startLine": 373,
         "startChar": 6,
