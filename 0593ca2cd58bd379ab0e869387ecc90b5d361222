@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac6d97f_4b143660",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-08-28T09:55:33Z",
+      "side": 1,
+      "message": "It would help a lot if you would split this patch into two. One for all the refactoring unrelated to the v8 samples and one just for that.",
+      "revId": "0593ca2cd58bd379ab0e869387ecc90b5d361222",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
