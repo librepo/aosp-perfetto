@@ -23,15 +23,15 @@ interface Task {
 
 /**
  * A tiny task queue management utility that ensures async tasks are not
- * executed concurrently.
+ * interleaved.
  *
  * If a task is run while a previous one is still running, it is enqueued and
  * run after the first task completes.
  *
  * If multiple tasks are enqueued, only the latest task is run.
  */
-export class AsyncLimiter {
-  private readonly taskQueue: Task[] = [];
+export class TaskQueue {
+  private readonly tasks: Task[] = [];
   private isRunning: boolean = false;
 
   /**
@@ -44,21 +44,21 @@ export class AsyncLimiter {
    */
   schedule(work: Callback): Promise<void> {
     const deferred = defer<void>();
-    this.taskQueue.push({work, deferred});
+    this.tasks.push({work, deferred});
 
     if (!this.isRunning) {
       this.isRunning = true;
-      this.runTaskQueue().finally(() => (this.isRunning = false));
+      this.run().finally(() => (this.isRunning = false));
     }
 
     return deferred;
   }
 
-  private async runTaskQueue(): Promise<void> {
+  private async run(): Promise<void> {
     let task: Task | undefined;
 
-    while ((task = this.taskQueue.shift())) {
-      if (this.taskQueue.length > 0) {
+    while ((task = this.tasks.shift())) {
+      if (this.tasks.length > 0) {
         task.deferred.resolve();
       } else {
         try {

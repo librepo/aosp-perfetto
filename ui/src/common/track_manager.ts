@@ -16,7 +16,7 @@ import {Optional} from '../base/utils';
 import {Registry} from '../base/registry';
 import {Track, TrackDescriptor} from '../public';
 
-import {AsyncLimiter} from '../base/async_limiter';
+import {TaskQueue} from '../base/task_queue';
 import {TrackRenderContext} from '../public/tracks';
 
 export interface TrackCacheEntry {
@@ -121,7 +121,7 @@ class TrackFSM implements TrackCacheEntry {
   public readonly track: Track;
   public readonly desc: TrackDescriptor;
 
-  private readonly limiter = new AsyncLimiter();
+  private readonly taskQueue = new TaskQueue();
   private error?: Error;
   private lastUsed = 0;
   private created = false;
@@ -140,7 +140,7 @@ class TrackFSM implements TrackCacheEntry {
   tick(): void {
     if (this.lastUsed++ > DESTROY_IF_NOT_SEEN_FOR_CYCLE_COUNT) {
       // Schedule an onDestroy
-      this.limiter
+      this.taskQueue
         .schedule(async () => {
           if (this.created) {
             await Promise.resolve(this.track.onDestroy?.());
@@ -156,7 +156,7 @@ class TrackFSM implements TrackCacheEntry {
   }
 
   render(ctx: TrackRenderContext): void {
-    this.limiter
+    this.taskQueue
       .schedule(async () => {
         // Call onCreate() if we have been destroyed or were never created in
         // the first place.
