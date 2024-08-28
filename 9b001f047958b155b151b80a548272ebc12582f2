@@ -81,6 +81,30 @@
       },
       "revId": "9b001f047958b155b151b80a548272ebc12582f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "429c3c9e_d4d303c2",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-08-28T10:42:07Z",
+      "side": 1,
+      "message": "Resolving.",
+      "parentUuid": "5919c39a_b29ca3f8",
+      "range": {
+        "startLine": 213,
+        "startChar": 7,
+        "endLine": 213,
+        "endChar": 21
+      },
+      "revId": "9b001f047958b155b151b80a548272ebc12582f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
