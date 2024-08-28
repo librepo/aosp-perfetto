@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d69b622_03f7859d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-28T09:41:19Z",
+      "side": 1,
+      "message": "The android.bp file seems missing here: did you regenerate that?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "22f7e3e16f27768e206afbaaea53c9f30c773ce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "15e227d1_78c89b7d",
