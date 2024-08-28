@@ -85,6 +85,13 @@ struct alignas(8) TrackEventData {
 };
 static_assert(sizeof(TracePacketData) % 8 == 0);
 
+struct alignas(8) LegacyV8CpuProfileEvent {
+  uint32_t pid;
+  uint32_t tid;
+  uint32_t callsite_id;
+};
+static_assert(sizeof(LegacyV8CpuProfileEvent) % 8 == 0);
+
 }  // namespace perfetto::trace_processor
 
 #endif  // SRC_TRACE_PROCESSOR_IMPORTERS_COMMON_PARSER_TYPES_H_
