@@ -628,8 +628,7 @@ class TrackDecider {
       .filter(
         ({tags}) =>
           tags?.kind === PERF_SAMPLES_PROFILE_TRACK_KIND &&
-          tags.upid !== undefined &&
-          tags.utid === undefined,
+          tags?.upid !== undefined,
       )
       .forEach((td) => {
         const upid = assertExists(td.tags?.upid);
