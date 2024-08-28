@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d848d572_c207ff36",
+        "filename": "src/trace_processor/metrics/sql/trace_metadata.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-08-28T09:43:54Z",
+      "side": 1,
+      "message": "I wonder if we should split up the data_loss and error count as separate fields",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e55832b5_62504630",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/trace_metadata.sql",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "  \u0027data_loss_count\u0027, (\n      SELECT COUNT()\n      FROM stats\n      WHERE severity \u003d \u0027data_loss\u0027 AND value \u003e 0\n  ),\n  \u0027error_count\u0027, (\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/trace_metadata.sql",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "      WHERE severity \u003d \u0027error\u0027 AND value \u003e 0\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fa04bf6cbc2f6e4891f8c0f8e9deeb03bebc6d31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
