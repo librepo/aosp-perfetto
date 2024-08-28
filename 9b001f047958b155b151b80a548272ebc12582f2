@@ -16,6 +16,47 @@
       "message": "PTAL, the preference of dSYM over binaries is probably the most interesting part.",
       "revId": "9b001f047958b155b151b80a548272ebc12582f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "900e36b1_bebf508f",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-28T09:42:17Z",
+      "side": 1,
+      "message": "This must be cpiled from somewhere: if so can you point to where?",
+      "range": {
+        "startLine": 213,
+        "startChar": 7,
+        "endLine": 213,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f12275e8_730454c7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/symbolizer/local_symbolizer.cc",
+              "range": {
+                "startLine": 213,
+                "startChar": 0,
+                "endLine": 213,
+                "endChar": 0
+              },
+              "replacement": "// The following structs are copied from\n// https://opensource.apple.com/source/cctools/cctools-949.0.1/include/mach-o/loader.h\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9b001f047958b155b151b80a548272ebc12582f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
