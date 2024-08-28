@@ -106,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc7ee7f3_2cb474ac",
+        "filename": "src/trace_processor/importers/common/parser_types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-08-28T14:06:36Z",
+      "side": 1,
+      "message": "I would leave a comment then.",
+      "parentUuid": "d0ca6719_9b2caef1",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 47
+      },
+      "revId": "7b93a2e7a03e6f0bbddd929c9cb73d66ac557da6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f4268de_81c9a83d",
