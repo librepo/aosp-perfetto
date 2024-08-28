@@ -71,7 +71,7 @@ class AsyncSlicePlugin implements PerfettoPlugin {
       const maxDepth = it.maxDepth;
 
       const uri = `/async_slices_${rawName}_${it.parentId}`;
-      ctx.registerTrack({
+      ctx.addTrack({
         uri,
         title: displayName,
         tags: {
@@ -125,7 +125,7 @@ class AsyncSlicePlugin implements PerfettoPlugin {
       });
 
       const uri = `/process_${upid}/async_slices_${rawTrackIds}`;
-      ctx.registerTrack({
+      ctx.addTrack({
         uri,
         title: displayName,
         tags: {
@@ -198,7 +198,7 @@ class AsyncSlicePlugin implements PerfettoPlugin {
       });
 
       const uri = `/${getThreadUriPrefix(upid, utid)}_slice_${rawTrackIds}`;
-      ctx.registerTrack({
+      ctx.addTrack({
         uri,
         title: displayName,
         tags: {
@@ -272,7 +272,7 @@ class AsyncSlicePlugin implements PerfettoPlugin {
       });
 
       const uri = `/async_slices_${rawName}_${uid}`;
-      ctx.registerTrack({
+      ctx.addTrack({
         uri,
         title: displayName,
         tags: {

@@ -38,7 +38,7 @@ class ScreenshotsPlugin implements PerfettoPlugin {
     if (count > 0) {
       const displayName = 'Screenshots';
       const uri = '/screenshots';
-      ctx.registerTrack({
+      ctx.addTrack({
         uri,
         title: displayName,
         track: new ScreenshotsTrack({

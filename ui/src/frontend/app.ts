@@ -134,7 +134,7 @@ export class App implements m.ClassComponent {
     const selection = globals.state.selection;
     if (selection.kind === 'area') {
       for (const trackUri of selection.trackUris) {
-        const trackDesc = globals.trackManager.resolveTrackInfo(trackUri);
+        const trackDesc = globals.trackManager.getTrack(trackUri);
 
         if (
           trackDesc?.tags?.kind === THREAD_STATE_TRACK_KIND &&
@@ -218,7 +218,7 @@ export class App implements m.ClassComponent {
             // use the plugin's context object.
             {
               engine,
-              registerTrack: (x) => globals.trackManager.registerTrack(x),
+              addTrack: (x) => globals.trackManager.addTrack(x),
             },
             {
               sqlSource: `
@@ -266,7 +266,7 @@ export class App implements m.ClassComponent {
             // use the plugin's context object.
             {
               engine,
-              registerTrack: (x) => globals.trackManager.registerTrack(x),
+              addTrack: (x) => globals.trackManager.addTrack(x),
             },
             {
               sqlSource: `

@@ -28,7 +28,7 @@ import {getSchedTable} from './table';
 class SchedPlugin implements PerfettoPlugin {
   async onTraceLoad(ctx: PluginContextTrace) {
     const runnableThreadCountUri = `/runnable_thread_count`;
-    ctx.registerTrack({
+    ctx.addTrack({
       uri: runnableThreadCountUri,
       title: 'Runnable thread count',
       track: new RunnableThreadCountTrack({
@@ -45,7 +45,7 @@ class SchedPlugin implements PerfettoPlugin {
 
     const uri = uriForActiveCPUCountTrack();
     const title = 'Active CPU count';
-    ctx.registerTrack({
+    ctx.addTrack({
       uri,
       title: title,
       track: new ActiveCPUCountTrack({trackUri: uri}, ctx.engine),
@@ -59,7 +59,7 @@ class SchedPlugin implements PerfettoPlugin {
     for (const cpuType of Object.values(CPUType)) {
       const uri = uriForActiveCPUCountTrack(cpuType);
       const title = `Active ${cpuType} CPU count`;
-      ctx.registerTrack({
+      ctx.addTrack({
         uri,
         title: title,
         track: new ActiveCPUCountTrack({trackUri: uri}, ctx.engine, cpuType),

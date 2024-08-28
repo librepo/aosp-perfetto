@@ -67,7 +67,7 @@ class ThreadState implements PerfettoPlugin {
       });
 
       const uri = `${getThreadUriPrefix(upid, utid)}_state`;
-      ctx.registerTrack({
+      ctx.addTrack({
         uri,
         title: displayName,
         tags: {

@@ -35,7 +35,7 @@ class CpuSlices implements PerfettoPlugin {
       const uri = `/sched_cpu${cpu}`;
 
       const name = size === undefined ? `Cpu ${cpu}` : `Cpu ${cpu} (${size})`;
-      ctx.registerTrack({
+      ctx.addTrack({
         uri,
         title: name,
         tags: {

@@ -334,7 +334,7 @@ export class ThreadStateTab extends BottomTab<ThreadStateTabConfig> {
                 // we can just use the plugin's context object.
                 {
                   engine: this.engine,
-                  registerTrack: (x) => globals.trackManager.registerTrack(x),
+                  addTrack: (x) => globals.trackManager.addTrack(x),
                 },
                 {
                   sqlSource: `
@@ -378,7 +378,7 @@ export class ThreadStateTab extends BottomTab<ThreadStateTabConfig> {
                 // we can just use the plugin's context object.
                 {
                   engine: this.engine,
-                  registerTrack: (x) => globals.trackManager.registerTrack(x),
+                  addTrack: (x) => globals.trackManager.addTrack(x),
                 },
                 {
                   sqlSource: `

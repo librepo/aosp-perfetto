@@ -112,7 +112,7 @@ class ChromeScrollJankPlugin implements PerfettoPlugin {
 
     const {upid, utid} = it;
     const uri = 'perfetto.ChromeScrollJank';
-    ctx.registerTrack({
+    ctx.addTrack({
       uri,
       title: 'Scroll Jank causes - long tasks',
       tags: {
@@ -134,7 +134,7 @@ class ChromeScrollJankPlugin implements PerfettoPlugin {
     `);
 
     const uri = 'perfetto.ChromeScrollJank#toplevelScrolls';
-    ctx.registerTrack({
+    ctx.addTrack({
       uri,
       title: 'Chrome Scrolls',
       tags: {
@@ -264,7 +264,7 @@ class ChromeScrollJankPlugin implements PerfettoPlugin {
     await ctx.engine.query(tableDefSql);
 
     const uri = 'perfetto.ChromeScrollJank#eventLatency';
-    ctx.registerTrack({
+    ctx.addTrack({
       uri,
       title: 'Chrome Scroll Input Latencies',
       tags: {
@@ -302,7 +302,7 @@ class ChromeScrollJankPlugin implements PerfettoPlugin {
     );
 
     const uri = 'perfetto.ChromeScrollJank#scrollJankV3';
-    ctx.registerTrack({
+    ctx.addTrack({
       uri,
       title: 'Chrome Scroll Janks',
       tags: {

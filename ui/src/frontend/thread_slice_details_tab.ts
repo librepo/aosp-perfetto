@@ -156,7 +156,7 @@ const ITEMS: ContextMenuItem[] = [
             // plugin's context object.
             {
               engine,
-              registerTrack: (x) => globals.trackManager.registerTrack(x),
+              addTrack: (x) => globals.trackManager.addTrack(x),
             },
             {
               sqlSource: `

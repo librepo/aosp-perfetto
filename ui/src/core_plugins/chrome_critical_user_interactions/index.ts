@@ -41,7 +41,7 @@ function addCriticalUserInteractionTrack() {
 
 class CriticalUserInteractionPlugin implements PerfettoPlugin {
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
-    ctx.registerTrack({
+    ctx.addTrack({
       uri: CriticalUserInteractionTrack.kind,
       tags: {
         kind: CriticalUserInteractionTrack.kind,

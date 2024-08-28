@@ -66,7 +66,7 @@ class PerfSamplesProfilePlugin implements PerfettoPlugin {
     for (const it = pResult.iter({upid: NUM}); it.valid(); it.next()) {
       const upid = it.upid;
       const uri = `/process_${upid}/perf_samples_profile`;
-      ctx.registerTrack({
+      ctx.addTrack({
         uri,
         title: `Process Callstacks`,
         tags: {
@@ -108,7 +108,7 @@ class PerfSamplesProfilePlugin implements PerfettoPlugin {
           ? `Thread Callstacks ${tid}`
           : `${threadName} Callstacks ${tid}`;
       const uri = `${getThreadUriPrefix(upid, utid)}_perf_samples_profile`;
-      ctx.registerTrack({
+      ctx.addTrack({
         uri,
         title: displayName,
         tags: {
