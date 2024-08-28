@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "efe8278c_e2ac5058",
+        "filename": "ui/src/frontend/widgets/sql/table/render_cell_utils.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-28T12:58:08Z",
+      "side": 1,
+      "message": "See my previous comment. Typescript will warn when these get out of sync.",
+      "parentUuid": "0910f23c_42be9b71",
+      "range": {
+        "startLine": 39,
+        "startChar": 34,
+        "endLine": 39,
+        "endChar": 40
+      },
+      "revId": "942fde6ac383d55d20b0fa6740cbf3ba19e15a2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a94e707_e07cf4fb",
         "filename": "ui/src/frontend/widgets/sql/table/state.ts",
         "patchSetId": 6
