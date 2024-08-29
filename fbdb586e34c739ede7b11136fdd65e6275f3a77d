@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c98e8a6c_ee82ac66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-29T12:11:00Z",
+      "side": 1,
+      "message": "PTAL now, made some more cleanup into this",
+      "revId": "fbdb586e34c739ede7b11136fdd65e6275f3a77d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
