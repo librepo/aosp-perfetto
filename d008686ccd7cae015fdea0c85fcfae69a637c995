@@ -39,6 +39,30 @@
       },
       "revId": "d008686ccd7cae015fdea0c85fcfae69a637c995",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfd072b8_503a72d4",
+        "filename": "ui/src/common/track_manager.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-29T12:12:03Z",
+      "side": 1,
+      "message": "let me do it the follow up so we don\u0027t lose the +2 here",
+      "parentUuid": "deead2ba_0ced7cbf",
+      "range": {
+        "startLine": 114,
+        "startChar": 6,
+        "endLine": 114,
+        "endChar": 41
+      },
+      "revId": "d008686ccd7cae015fdea0c85fcfae69a637c995",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
