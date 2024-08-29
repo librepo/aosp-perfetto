@@ -1,0 +1,267 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bd9cddf_c3420049",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-08-29T14:01:38Z",
+      "side": 1,
+      "message": "I am not the expert in the legacy v8 events area, but this looks reasonable to me. \n\nThe one overall question I have is why do we store the raw_callsite_id -\u003e callsite_id mappings as global state, and not as a PacketSequence state? Can we not have different packet sequences with callsites?\n\nAlso there seem to be some compiler errors regarding the use of the [] operator on const json::Value objects.",
+      "revId": "a5adecc381ac2a861327a30f8fea346a0ffe4ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a7c257a_d8194b3e",
+        "filename": "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-08-29T14:01:38Z",
+      "side": 1,
+      "message": "I wonder whether scrip url shoul dbe tracked as the file_name in stack_profile_symbol. That is what we do for V8 frames.",
+      "range": {
+        "startLine": 66,
+        "startChar": 10,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d90a97b2_7aadedb9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.cc",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "          script_url.ToStdString(),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a5adecc381ac2a861327a30f8fea346a0ffe4ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db3f0747_8dab6d20",
+        "filename": "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-08-29T14:01:38Z",
+      "side": 1,
+      "message": "Not sure this extra local variable adds that much?\n\nWDYT?\n```\nif(!state-\u003ecallsites.Insert(raw_callsite_id, callsite_id).second){\n  return base::ErrStatus(\"v8 profile: callsite with id already exists\");\n}\n\nreturn base::OkStatus();\n```",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 78
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "03e15b62_7b509531",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.cc",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "  if (!state-\u003ecallsites.Insert(raw_callsite_id, callsite_id).second) {\n    return base::ErrStatus(\"v8 profile: callsite with id already exists\");\n  }\n  return base::OkStatus();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a5adecc381ac2a861327a30f8fea346a0ffe4ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6866099a_effb4b3b",
+        "filename": "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-08-29T14:01:38Z",
+      "side": 1,
+      "message": "tracks?",
+      "range": {
+        "startLine": 32,
+        "startChar": 21,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fb064aad_b7e69824",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.h",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "// Tracks and stores tracks based on pids and raw callsite ids.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a5adecc381ac2a861327a30f8fea346a0ffe4ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "502302c6_a0c27f57",
+        "filename": "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-08-29T14:01:38Z",
+      "side": 1,
+      "message": "SetStartTsForPid",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b9eb4f65_49d27f65",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.h",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "  void SetStartTsForPid(uint32_t pid, int64_t ts);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a5adecc381ac2a861327a30f8fea346a0ffe4ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f52f2033_38a635ac",
+        "filename": "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-08-29T14:01:38Z",
+      "side": 1,
+      "message": "pid?",
+      "range": {
+        "startLine": 48,
+        "startChar": 67,
+        "endLine": 48,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "69838ef3_d859892b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.h",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "  // Increments the current timestamp for the given pid by |delta_ts| and\n  // returns the resulting full timestamp.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a5adecc381ac2a861327a30f8fea346a0ffe4ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebd0028c_9f8f3cb5",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-08-29T14:01:38Z",
+      "side": 1,
+      "message": "Nit: Here and below: I would spell out the actual types here.",
+      "range": {
+        "startLine": 490,
+        "startChar": 6,
+        "endLine": 490,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2580b54b_ee081d36",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+              "range": {
+                "startLine": 490,
+                "startChar": 0,
+                "endLine": 494,
+                "endChar": 0
+              },
+              "replacement": "      uint32_t node_id \u003d n[\"id\"].asUInt();\n      std::optional\u003cuint32_t\u003e parent_node_id \u003d\n          n.isMember(\"parent\") ? std::make_optional(n[\"parent\"].asUInt())\n                               : std::nullopt;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a5adecc381ac2a861327a30f8fea346a0ffe4ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
