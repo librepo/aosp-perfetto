@@ -29,7 +29,6 @@ import {
   addDebugSliceTrack,
   addPivotedTracks,
 } from './debug_tracks';
-import {globals} from '../globals';
 
 export function uuidToViewName(uuid: string): string {
   return `view_${uuid.split('-').join('_')}`;
@@ -192,16 +191,13 @@ export class AddDebugTrackMenu
               };
               if (this.renderParams.pivot) {
                 addPivotedTracks(
-                  {
-                    engine: vnode.attrs.engine,
-                    registerTrack: (x) => globals.trackManager.registerTrack(x),
-                  },
+                  vnode.attrs.engine,
                   vnode.attrs.dataSource,
                   this.name,
                   this.renderParams.pivot,
-                  async (ctx, data, trackName) =>
+                  async (engine, data, trackName) =>
                     addDebugSliceTrack(
-                      ctx,
+                      engine,
                       data,
                       trackName,
                       sliceColumns,
@@ -210,13 +206,7 @@ export class AddDebugTrackMenu
                 );
               } else {
                 addDebugSliceTrack(
-                  // TODO(stevegolton): This is a temporary patch, this menu
-                  // should become part of the debug tracks plugin, at which
-                  // point we can just use the plugin's context object.
-                  {
-                    engine: vnode.attrs.engine,
-                    registerTrack: (x) => globals.trackManager.registerTrack(x),
-                  },
+                  vnode.attrs.engine,
                   vnode.attrs.dataSource,
                   this.name,
                   sliceColumns,
@@ -232,10 +222,7 @@ export class AddDebugTrackMenu
 
               if (this.renderParams.pivot) {
                 addPivotedTracks(
-                  {
-                    engine: vnode.attrs.engine,
-                    registerTrack: (x) => globals.trackManager.registerTrack(x),
-                  },
+                  vnode.attrs.engine,
                   vnode.attrs.dataSource,
                   this.name,
                   this.renderParams.pivot,
@@ -244,13 +231,7 @@ export class AddDebugTrackMenu
                 );
               } else {
                 addDebugCounterTrack(
-                  // TODO(stevegolton): This is a temporary patch, this menu
-                  // should become part of the debug tracks plugin, at which
-                  // point we can just use the plugin's context object.
-                  {
-                    engine: vnode.attrs.engine,
-                    registerTrack: (x) => globals.trackManager.registerTrack(x),
-                  },
+                  vnode.attrs.engine,
                   vnode.attrs.dataSource,
                   this.name,
                   counterColumns,
