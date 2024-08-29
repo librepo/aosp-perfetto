@@ -16,6 +16,24 @@
       "message": "I\u0027d suggest changing this check to check whether the command is present (well, two checks, one for each command), rather than the plugin. We don\u0027t actually care whether the plugin is active. We don\u0027t actually even care which plugin implements this command, just that it exists.",
       "revId": "37ee973e4222cf477fbd8496e0787fe9e960354a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a942e5f1_35aa72d0",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-29T19:32:45Z",
+      "side": 1,
+      "message": "oh makes total sense. Done.",
+      "parentUuid": "745d97d1_b9d1ec81",
+      "revId": "37ee973e4222cf477fbd8496e0787fe9e960354a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
