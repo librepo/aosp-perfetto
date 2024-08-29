@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b85a41ca_4c826428",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-29T14:16:05Z",
+      "side": 1,
+      "message": "\u003e The one overall question I have is why do we store the raw_callsite_id -\u003e callsite_id mappings as global state, and not as a PacketSequence state? Can we not have different packet sequences with callsites?\n\nSeems like the profiler interns based on pids not tids so we cannot store in the sequence state: the sequence state operates on tids only.\n\n\u003e Also there seem to be some compiler errors regarding the use of the [] operator on const json::Value objects.\n\nFixed.",
+      "parentUuid": "8bd9cddf_c3420049",
+      "revId": "a5adecc381ac2a861327a30f8fea346a0ffe4ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a7c257a_d8194b3e",
@@ -55,6 +73,30 @@
           ]
         }
       ],
+      "revId": "a5adecc381ac2a861327a30f8fea346a0ffe4ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "841986e2_d54c7757",
+        "filename": "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-29T14:16:05Z",
+      "side": 1,
+      "message": "What would you suggest we do for the mapping id then? Just the dummy mapping?",
+      "parentUuid": "5a7c257a_d8194b3e",
+      "range": {
+        "startLine": 66,
+        "startChar": 10,
+        "endLine": 66,
+        "endChar": 35
+      },
       "revId": "a5adecc381ac2a861327a30f8fea346a0ffe4ca8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -100,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c5efdca_4cdad3fb",
+        "filename": "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-29T14:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db3f0747_8dab6d20",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 78
+      },
+      "revId": "a5adecc381ac2a861327a30f8fea346a0ffe4ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6866099a_effb4b3b",
@@ -137,6 +203,30 @@
           ]
         }
       ],
+      "revId": "a5adecc381ac2a861327a30f8fea346a0ffe4ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d7ad031_3d9c652e",
+        "filename": "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-29T14:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6866099a_effb4b3b",
+      "range": {
+        "startLine": 32,
+        "startChar": 21,
+        "endLine": 32,
+        "endChar": 27
+      },
       "revId": "a5adecc381ac2a861327a30f8fea346a0ffe4ca8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -182,6 +272,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a6c3a8d_7e9f81ed",
+        "filename": "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-29T14:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "502302c6_a0c27f57",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "a5adecc381ac2a861327a30f8fea346a0ffe4ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f52f2033_38a635ac",
@@ -223,6 +337,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe843da7_4b5c8746",
+        "filename": "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-29T14:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f52f2033_38a635ac",
+      "range": {
+        "startLine": 48,
+        "startChar": 67,
+        "endLine": 48,
+        "endChar": 69
+      },
+      "revId": "a5adecc381ac2a861327a30f8fea346a0ffe4ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebd0028c_9f8f3cb5",
@@ -260,6 +398,30 @@
           ]
         }
       ],
+      "revId": "a5adecc381ac2a861327a30f8fea346a0ffe4ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ae6c09_e03a3318",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-29T14:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebd0028c_9f8f3cb5",
+      "range": {
+        "startLine": 490,
+        "startChar": 6,
+        "endLine": 490,
+        "endChar": 10
+      },
       "revId": "a5adecc381ac2a861327a30f8fea346a0ffe4ca8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
