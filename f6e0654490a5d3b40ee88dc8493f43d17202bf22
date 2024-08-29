@@ -76,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8706e46_9ba9fa47",
+        "filename": "ui/src/base/hotkeys.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-29T13:48:32Z",
+      "side": 1,
+      "message": "Ah, great idea, thanks!",
+      "parentUuid": "b938cb6c_d9881437",
+      "range": {
+        "startLine": 290,
+        "startChar": 9,
+        "endLine": 290,
+        "endChar": 50
+      },
+      "revId": "f6e0654490a5d3b40ee88dc8493f43d17202bf22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3ada325_2ab14440",
@@ -113,6 +137,30 @@
           ]
         }
       ],
+      "revId": "f6e0654490a5d3b40ee88dc8493f43d17202bf22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cb3d89e_17215f8f",
+        "filename": "ui/src/frontend/widgets/sql/table/argument_selector.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-29T13:48:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3ada325_2ab14440",
+      "range": {
+        "startLine": 110,
+        "startChar": 20,
+        "endLine": 110,
+        "endChar": 22
+      },
       "revId": "f6e0654490a5d3b40ee88dc8493f43d17202bf22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -164,6 +212,30 @@
           ]
         }
       ],
+      "revId": "f6e0654490a5d3b40ee88dc8493f43d17202bf22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b35d4aa3_361bc8e7",
+        "filename": "ui/src/frontend/widgets/sql/table/argument_selector.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-29T13:48:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd06f92d_1a4f38fa",
+      "range": {
+        "startLine": 116,
+        "startChar": 12,
+        "endLine": 119,
+        "endChar": 13
+      },
       "revId": "f6e0654490a5d3b40ee88dc8493f43d17202bf22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
