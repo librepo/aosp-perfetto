@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0089ecfb_86c3cc8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-29T16:39:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01e1c37c_8d45bff9",
+      "revId": "a5adecc381ac2a861327a30f8fea346a0ffe4ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a7c257a_d8194b3e",
@@ -133,6 +151,30 @@
       "side": 1,
       "message": "I would just use the dummy mapping. There is not enough info in the trace to do anything sensible here.",
       "parentUuid": "841986e2_d54c7757",
+      "range": {
+        "startLine": 66,
+        "startChar": 10,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "a5adecc381ac2a861327a30f8fea346a0ffe4ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8b281af_072cb960",
+        "filename": "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-29T16:39:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d938cfa_19ea9cfa",
       "range": {
         "startLine": 66,
         "startChar": 10,
