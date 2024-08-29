@@ -22,6 +22,30 @@
       },
       "revId": "a33de6b715b2a439661d3736b0cf2752c870a7d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc4f211_da67dad1",
+        "filename": "ui/src/common/track_manager_unittest.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-29T13:40:56Z",
+      "side": 1,
+      "message": "No longer relevant.",
+      "parentUuid": "b37982df_8e20fc8b",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 56
+      },
+      "revId": "a33de6b715b2a439661d3736b0cf2752c870a7d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
