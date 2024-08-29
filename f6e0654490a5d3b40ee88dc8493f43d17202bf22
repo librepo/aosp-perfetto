@@ -16,6 +16,156 @@
       "message": "PTAL?",
       "revId": "f6e0654490a5d3b40ee88dc8493f43d17202bf22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20ec5114_e26450ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-29T13:27:25Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "f6e0654490a5d3b40ee88dc8493f43d17202bf22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b938cb6c_d9881437",
+        "filename": "ui/src/base/hotkeys.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-29T13:27:25Z",
+      "side": 1,
+      "message": "Maybe just a `{readonly metaKey: boolean; readonly ctrlKey: boolean}` is cleaner here? I\u0027m not sure how many event types have these properties, but this way we just list the props that we require from the event.",
+      "range": {
+        "startLine": 290,
+        "startChar": 9,
+        "endLine": 290,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5b6e208f_12127689",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/base/hotkeys.ts",
+              "range": {
+                "startLine": 289,
+                "startChar": 0,
+                "endLine": 292,
+                "endChar": 0
+              },
+              "replacement": "export function hasModKey(event: {readonly metaKey: boolean; readonly ctrlKey: boolean}): boolean {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f6e0654490a5d3b40ee88dc8493f43d17202bf22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3ada325_2ab14440",
+        "filename": "ui/src/frontend/widgets/sql/table/argument_selector.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-29T13:27:25Z",
+      "side": 1,
+      "message": "Nit: \u003d\u003d\u003d",
+      "range": {
+        "startLine": 110,
+        "startChar": 20,
+        "endLine": 110,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e1d1b779_dd087f26",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/widgets/sql/table/argument_selector.ts",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "          id: index \u003d\u003d\u003d 0 ? firstButtonUuid : undefined,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f6e0654490a5d3b40ee88dc8493f43d17202bf22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd06f92d_1a4f38fa",
+        "filename": "ui/src/frontend/widgets/sql/table/argument_selector.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-29T13:27:25Z",
+      "side": 1,
+      "message": "With the change to hasModKey I suggested above, I think you can just assume we get a MouseEvent in this handler, and we can avoid the instanceof.",
+      "range": {
+        "startLine": 116,
+        "startChar": 12,
+        "endLine": 119,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "539b39fb_2d43c681",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/widgets/sql/table/argument_selector.ts",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": "          onclick: (e: MouseEvent) \u003d\u003e {\n"
+            },
+            {
+              "path": "ui/src/frontend/widgets/sql/table/argument_selector.ts",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "            if (hasModKey(e)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f6e0654490a5d3b40ee88dc8493f43d17202bf22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
