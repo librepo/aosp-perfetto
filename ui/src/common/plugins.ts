@@ -155,7 +155,7 @@ class PluginContextTraceImpl implements PluginContextTrace, Disposable {
 
   readonly tabs = {
     openQuery: (query: string, title: string) => {
-      addQueryResultsTab({query, title});
+      addQueryResultsTab(this.engine, {query, title});
     },
 
     showTab(uri: string): void {

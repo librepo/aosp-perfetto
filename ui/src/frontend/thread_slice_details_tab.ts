@@ -124,11 +124,16 @@ const ITEMS: ContextMenuItem[] = [
   {
     name: 'Average duration of slice name',
     shouldDisplay: (slice: SliceDetails) => hasName(slice),
-    run: (slice: SliceDetails) =>
-      addQueryResultsTab({
+    run: (slice: SliceDetails) => {
+      const engine = getEngine();
+      if (engine === undefined) {
+        return;
+      }
+      addQueryResultsTab(engine, {
         query: `SELECT AVG(dur) / 1e9 FROM slice WHERE name = '${slice.name!}'`,
         title: `${slice.name} average dur`,
-      }),
+      });
+    },
   },
   {
     name: 'Binder txn names + monitor contention on thread',
@@ -151,13 +156,7 @@ const ITEMS: ContextMenuItem[] = [
         )
         .then(() =>
           addDebugSliceTrack(
-            // NOTE(stevegolton): This is a temporary patch, this menu should
-            // become part of another plugin, at which point we can just use the
-            // plugin's context object.
-            {
-              engine,
-              registerTrack: (x) => globals.trackManager.registerTrack(x),
-            },
+            engine,
             {
               sqlSource: `
                                 WITH merged AS (

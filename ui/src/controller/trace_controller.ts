@@ -596,7 +596,7 @@ export class TraceController extends Controller<States> {
         );
       }
       if (pendingDeeplink.query !== undefined) {
-        addQueryResultsTab({
+        addQueryResultsTab(engine, {
           query: pendingDeeplink.query,
           title: 'Deeplink Query',
         });

@@ -50,6 +50,7 @@ function runManualQuery(query: string) {
     runQuery(undoCommonChatAppReplacements(query), engine).then(
       (resp: QueryResponse) => {
         addQueryResultsTab(
+          engine,
           {
             query: query,
             title: 'Standalone Query',
