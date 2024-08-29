@@ -154,6 +154,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46269086_691df765",
+        "filename": "src/trace_processor/importers/instruments/row.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-08-29T10:14:20Z",
+      "side": 1,
+      "message": "Done, with a new row_data_tracker that has a couple of vectors of data and tracks things by Id. The number of FooId typenames in flight is starting to get a bit unwieldy but it still works.",
+      "parentUuid": "937e1bab_42a0945a",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "fd3c0b9311743903fa928242344dbf07ab530ae4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03b56652_bd96f7e9",
@@ -233,6 +257,30 @@
       "side": 1,
       "message": "It\u0027s quite simple: just add to profiler_tables.py (similar to [1]), add it to trace_storage [2] and register the table with SQL [3]\n\n\n[1] https://android-review.git.corp.google.com/c/platform/external/perfetto/+/3186780/8/src/trace_processor/tables/metadata_tables.py\n[2] https://android-review.git.corp.google.com/c/platform/external/perfetto/+/3186780/8/src/trace_processor/storage/trace_storage.h\n[3] https://android-review.git.corp.google.com/c/platform/external/perfetto/+/3186780/8/src/trace_processor/trace_processor_impl.cc",
       "parentUuid": "09f90a56_04e21656",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 57
+      },
+      "revId": "fd3c0b9311743903fa928242344dbf07ab530ae4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd27c9e2_b0120263",
+        "filename": "src/trace_processor/importers/instruments/row_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-08-29T10:14:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65b31b87_0250027d",
       "range": {
         "startLine": 109,
         "startChar": 0,
