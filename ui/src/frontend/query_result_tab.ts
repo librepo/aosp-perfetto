@@ -45,12 +45,13 @@ interface QueryResultTabConfig {
 // External interface for adding a new query results tab
 // Automatically decided whether to add v1 or v2 tab
 export function addQueryResultsTab(
+  engine: Engine,
   config: QueryResultTabConfig,
   tag?: string,
 ): void {
   const queryResultsTab = new QueryResultTab({
+    engine,
     config,
-    engine: getEngine(),
     uuid: uuidv4(),
   });
 
@@ -65,22 +66,11 @@ export function addQueryResultsTab(
   globals.dispatch(Actions.showTab({uri}));
 }
 
-// TODO(stevegolton): Find a way to make this more elegant.
-function getEngine(): Engine {
-  const engConfig = globals.getCurrentEngine();
-  const engineId = assertExists(engConfig).id;
-  return assertExists(globals.engines.get(engineId)).getProxy('QueryResult');
-}
-
 export class QueryResultTab extends BottomTab<QueryResultTabConfig> {
   static readonly kind = 'dev.perfetto.QueryResultTab';
 
   queryResponse?: QueryResponse;
   sqlViewName?: string;
-
-  static create(args: NewBottomTabArgs<QueryResultTabConfig>): QueryResultTab {
-    return new QueryResultTab(args);
-  }
 
   constructor(args: NewBottomTabArgs<QueryResultTabConfig>) {
     super(args);

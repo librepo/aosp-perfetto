@@ -39,7 +39,7 @@ export function addDebugTrackOnCommand(
   trackName: string,
 ) {
   addDebugSliceTrack(
-    ctx,
+    ctx.engine,
     config.data,
     trackName,
     config.columns,

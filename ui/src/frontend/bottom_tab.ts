@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 
-import {Engine} from '../trace_processor/engine';
+import {Engine} from '../public';
 
 export interface NewBottomTabArgs<Config> {
   engine: Engine;
