@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "600ada5b_82acfe3d",
+        "filename": "ui/src/base/hotkeys.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-29T11:48:45Z",
+      "side": 1,
+      "message": "Nit: Long lines?",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 125
+      },
+      "revId": "6795159038b32e8822a81c2ccd4924916882c382",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5e8921a_62a994ca",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-29T11:48:45Z",
+      "side": 1,
+      "message": "printf debugging discovered!",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 45
+      },
+      "revId": "6795159038b32e8822a81c2ccd4924916882c382",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf7f5024_584d6816",
+        "filename": "ui/src/widgets/select.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-29T11:48:45Z",
+      "side": 1,
+      "message": "The resultant DOM here feels a bit messy: https://screenshot.googleplex.com/6A8wK8B8yzXf2Fg.png",
+      "revId": "6795159038b32e8822a81c2ccd4924916882c382",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20cee850_1b37c158",
+        "filename": "ui/src/widgets/select.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-29T11:48:45Z",
+      "side": 1,
+      "message": "It seems to me that this widget is becoming more and more coupled to the SQL table. I\u0027d be more happy for you to do what you want with it if you moved it into the sql table sub directory, rather than it living in at the root level of widgets.\n\nI want to avoid a situation where other folks start relying on it.",
+      "range": {
+        "startLine": 48,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "6795159038b32e8822a81c2ccd4924916882c382",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dad5da65_52324061",
+        "filename": "ui/src/widgets/select.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-29T11:48:45Z",
+      "side": 1,
+      "message": "This seems fragile. Can\u0027t we store the source of truth in some higher up state container and resupply the valid list of args every render cycle? It looks like we do this anyway if we close and re-open the menu.",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 15
+      },
+      "revId": "6795159038b32e8822a81c2ccd4924916882c382",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ab3aaa5_4cc22abe",
+        "filename": "ui/src/widgets/select.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-29T11:48:45Z",
+      "side": 1,
+      "message": "Outdated TODO",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "6795159038b32e8822a81c2ccd4924916882c382",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fcf3901_f03111c5",
+        "filename": "ui/src/widgets/select.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-29T11:48:45Z",
+      "side": 1,
+      "message": "This feels a bit messy. I think it would make more sense to find the first `button.pf-menu-item` element within our DOM and click it.\n\nYou can capture the dom in the oncreate/onupdate methods.",
+      "range": {
+        "startLine": 98,
+        "startChar": 16,
+        "endLine": 101,
+        "endChar": 47
+      },
+      "revId": "6795159038b32e8822a81c2ccd4924916882c382",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3a88b8b_685d1c6b",
+        "filename": "ui/src/widgets/select.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-29T11:48:45Z",
+      "side": 1,
+      "message": "Nit: Long line",
+      "range": {
+        "startLine": 125,
+        "startChar": 14,
+        "endLine": 125,
+        "endChar": 121
+      },
+      "revId": "6795159038b32e8822a81c2ccd4924916882c382",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
