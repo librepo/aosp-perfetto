@@ -38,7 +38,6 @@ import {
 } from '../trace_processor/sql_utils/thread_state';
 import {DurationWidget, renderDuration} from './widgets/duration';
 import {Timestamp} from './widgets/timestamp';
-import {addDebugSliceTrack} from './debug_tracks/debug_tracks';
 import {globals} from './globals';
 import {getProcessName} from '../trace_processor/sql_utils/process';
 import {
@@ -47,6 +46,8 @@ import {
   getThreadName,
 } from '../trace_processor/sql_utils/thread';
 import {ThreadStateRef} from './widgets/thread_state';
+import {pluginManager} from '../common/plugins';
+import {CRITICAL_PATH_PLUGIN_INFO} from './critical_path_plugin_info';
 
 interface ThreadStateTabConfig {
   // Id into |thread_state| sql table.
@@ -257,22 +258,13 @@ export class ThreadStateTab extends BottomTab<ThreadStateTabConfig> {
         name,
       });
 
-    const sliceColumns = {ts: 'ts', dur: 'dur', name: 'name'};
-    const sliceColumnNames = ['id', 'utid', 'ts', 'dur', 'name', 'table_name'];
-
-    const sliceLiteColumns = {ts: 'ts', dur: 'dur', name: 'thread_name'};
-    const sliceLiteColumnNames = [
-      'id',
-      'utid',
-      'ts',
-      'dur',
-      'thread_name',
-      'process_name',
-      'table_name',
-    ];
-
     const nameForNextOrPrev = (state: ThreadState) =>
       `${state.state} for ${renderDuration(state.dur)}`;
+
+    const hasCriticalPathPlugin = pluginManager.isEnabled(
+      CRITICAL_PATH_PLUGIN_INFO.pluginId,
+    );
+
     return [
       m(
         Tree,
@@ -321,83 +313,28 @@ export class ThreadStateTab extends BottomTab<ThreadStateTabConfig> {
             ),
           ),
       ),
-      m(Button, {
-        label: 'Critical path lite',
-        intent: Intent.Primary,
-        onclick: () =>
-          this.engine
-            .query(`INCLUDE PERFETTO MODULE sched.thread_executing_span;`)
-            .then(() =>
-              addDebugSliceTrack(
-                // NOTE(stevegolton): This is a temporary patch, this menu
-                // should become part of a critical path plugin, at which point
-                // we can just use the plugin's context object.
-                {
-                  engine: this.engine,
-                  registerTrack: (x) => globals.trackManager.registerTrack(x),
-                },
-                {
-                  sqlSource: `
-                    SELECT
-                      cr.id,
-                      cr.utid,
-                      cr.ts,
-                      cr.dur,
-                      thread.name AS thread_name,
-                      process.name AS process_name,
-                      'thread_state' AS table_name
-                    FROM
-                      _thread_executing_span_critical_path(
-                        ${this.state?.thread?.utid},
-                        trace_bounds.start_ts,
-                        trace_bounds.end_ts - trace_bounds.start_ts) cr,
-                      trace_bounds
-                    JOIN thread USING(utid)
-                    JOIN process USING(upid)
-                  `,
-                  columns: sliceLiteColumnNames,
-                },
-                `${this.state?.thread?.name}`,
-                sliceLiteColumns,
-                sliceLiteColumnNames,
-              ),
-            ),
-      }),
-      m(Button, {
-        label: 'Critical path',
-        intent: Intent.Primary,
-        onclick: () =>
-          this.engine
-            .query(
-              `INCLUDE PERFETTO MODULE sched.thread_executing_span_with_slice;`,
-            )
-            .then(() =>
-              addDebugSliceTrack(
-                // NOTE(stevegolton): This is a temporary patch, this menu
-                // should become part of a critical path plugin, at which point
-                // we can just use the plugin's context object.
-                {
-                  engine: this.engine,
-                  registerTrack: (x) => globals.trackManager.registerTrack(x),
-                },
-                {
-                  sqlSource: `
-                    SELECT cr.id, cr.utid, cr.ts, cr.dur, cr.name, cr.table_name
-                      FROM
-                        _thread_executing_span_critical_path_stack(
-                          ${this.state?.thread?.utid},
-                          trace_bounds.start_ts,
-                          trace_bounds.end_ts - trace_bounds.start_ts) cr,
-                        trace_bounds WHERE name IS NOT NULL
-                  `,
-                  columns: sliceColumnNames,
-                },
-                `${this.state?.thread?.name}`,
-                sliceColumns,
-                sliceColumnNames,
-              ),
-            ),
-      }),
+      hasCriticalPathPlugin &&
+        m(Button, {
+          label: 'Critical path lite',
+          intent: Intent.Primary,
+          onclick: () => {
+            globals.commandManager.runCommand(
+              CRITICAL_PATH_PLUGIN_INFO.cmdLiteId,
+              this.state?.thread?.utid,
+            );
+          },
+        }),
+      hasCriticalPathPlugin &&
+        m(Button, {
+          label: 'Critical path',
+          intent: Intent.Primary,
+          onclick: () => {
+            globals.commandManager.runCommand(
+              CRITICAL_PATH_PLUGIN_INFO.cmdId,
+              this.state?.thread?.utid,
+            );
+          },
+        }),
     ];
   }
 
