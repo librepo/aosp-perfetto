@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import {
-  addDebugSliceTrack,
   PerfettoPlugin,
   PluginContextTrace,
   PluginDescriptor,
@@ -34,27 +33,24 @@ class AndroidPerf implements PerfettoPlugin {
       'intent',
       'table_name',
     ];
-    await addDebugSliceTrack(
-      ctx.engine,
-      {
-        sqlSource: `
-                    SELECT
-                      start_id AS id,
-                      proc_start_ts AS ts,
-                      total_dur AS dur,
-                      reason,
-                      process_name,
-                      intent,
-                      'slice' AS table_name
-                    FROM android_app_process_starts
-                    WHERE reason = '${reason}'
-                 `,
-        columns: sliceColumns,
-      },
-      'app_' + sliceName + '_start reason: ' + reason,
-      {ts: 'ts', dur: 'dur', name: sliceName},
-      sliceColumns,
-    );
+    await ctx.addDebugTrack({
+      kind: 'SLICE',
+      trackName: `app_ {sliceName}_start reason: {reason}`,
+      sql: `
+          SELECT
+            start_id AS id,
+            proc_start_ts AS ts,
+            total_dur AS dur,
+            reason,
+            process_name,
+            intent,
+            'slice' AS table_name
+          FROM android_app_process_starts
+          WHERE reason = '${reason}'`,
+      colNameOverride: sliceColumns,
+      nameCol: sliceName,
+      argCols: sliceColumns.slice(3),
+    });
   }
 
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {

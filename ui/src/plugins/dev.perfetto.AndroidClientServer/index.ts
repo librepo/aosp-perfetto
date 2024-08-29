@@ -19,7 +19,6 @@ import {
   PluginDescriptor,
   STR,
 } from '../../public';
-import {addDebugSliceTrack} from '../../public';
 
 class AndroidClientServer implements PerfettoPlugin {
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
@@ -191,19 +190,15 @@ class AndroidClientServer implements PerfettoPlugin {
           name: STR,
         });
         for (; it.valid(); it.next()) {
-          await addDebugSliceTrack(
-            ctx.engine,
-            {
-              sqlSource: `
+          await ctx.addDebugTrack({
+            kind: 'SLICE',
+            trackName: it.name,
+            sql: `
                 SELECT ts, dur, name
                 FROM __enhanced_binder_for_slice_${sliceId}
                 WHERE binder_id = ${it.id}
               `,
-            },
-            it.name,
-            {ts: 'ts', dur: 'dur', name: 'name'},
-            [],
-          );
+          });
         }
       },
     });

@@ -18,8 +18,6 @@ import {
   PluginDescriptor,
 } from '../../public';
 
-import {addDebugCounterTrack} from '../../frontend/debug_tracks/debug_tracks';
-
 class PixelMemory implements PerfettoPlugin {
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
     ctx.registerCommand({
@@ -44,21 +42,16 @@ class PixelMemory implements PerfettoPlugin {
             );
         `;
         await ctx.engine.query(RSS_ALL);
-        await addDebugCounterTrack(
-          ctx.engine,
-          {
-            sqlSource: `
-                SELECT
-                  ts,
-                  COALESCE(rss_and_swap, 0) + COALESCE(gpu_memory, 0) AS value
-                FROM process_mem_rss_anon_file_shmem_swap_gpu
-                WHERE pid = ${pid}
-            `,
-            columns: ['ts', 'value'],
-          },
-          pid + '_rss_anon_file_swap_shmem_gpu',
-          {ts: 'ts', value: 'value'},
-        );
+        await ctx.addDebugTrack({
+          kind: 'COUNTER',
+          trackName: `${pid}_rss_anon_file_swap_shmem_gpu`,
+          sql: `
+              SELECT
+                ts,
+                COALESCE(rss_and_swap, 0) + COALESCE(gpu_memory, 0) AS value
+              FROM process_mem_rss_anon_file_shmem_swap_gpu
+              WHERE pid = ${pid}`,
+        });
       },
     });
   }
