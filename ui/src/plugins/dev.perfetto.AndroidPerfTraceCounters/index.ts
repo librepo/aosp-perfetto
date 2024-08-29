@@ -17,7 +17,6 @@ import {
   PluginContextTrace,
   PluginDescriptor,
 } from '../../public';
-import {addDebugSliceTrack} from '../../public';
 
 const PERF_TRACE_COUNTERS_PRECONDITION = `
   SELECT
@@ -86,18 +85,20 @@ class AndroidPerfTraceCounters implements PerfettoPlugin {
             )
         `;
 
-        await addDebugSliceTrack(
-          ctx.engine,
-          {
-            sqlSource:
-              sqlPrefix +
-              `
-              SELECT * FROM target_thread_ipc_slice WHERE ts IS NOT NULL`,
-          },
-          'Rutime IPC:' + tid,
-          {ts: 'ts', dur: 'dur', name: 'ipc'},
-          ['instruction', 'cycle', 'stall_backend_mem', 'l3_cache_miss'],
-        );
+        await ctx.addDebugTrack({
+          kind: 'SLICE',
+          trackName: `Rutime IPC: ${tid}`,
+          sql:
+            sqlPrefix +
+            `SELECT * FROM target_thread_ipc_slice WHERE ts IS NOT NULL`,
+          nameCol: 'ipc',
+          argCols: [
+            'instruction',
+            'cycle',
+            'stall_backend_mem',
+            'l3_cache_miss',
+          ],
+        });
         ctx.tabs.openQuery(
           sqlPrefix +
             `

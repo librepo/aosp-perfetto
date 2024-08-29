@@ -28,6 +28,7 @@ import {
   TabDescriptor,
   TrackDescriptor,
   SidebarMenuItem,
+  AddDebugTrackArgs,
 } from '../public';
 import {EngineBase, Engine} from '../trace_processor/engine';
 import {Actions} from './actions';
@@ -41,6 +42,10 @@ import {horizontalScrollToTs} from '../frontend/scroll_helper';
 import {DisposableStack} from '../base/disposable_stack';
 import {TraceContext} from '../frontend/trace_context';
 import {Workspace} from '../frontend/workspace';
+import {
+  addDebugCounterTrack,
+  addDebugSliceTrack,
+} from '../frontend/debug_tracks/debug_tracks';
 
 // Every plugin gets its own PluginContext. This is how we keep track
 // what each plugin is doing and how we can blame issues on particular
@@ -196,6 +201,30 @@ class PluginContextTraceImpl implements PluginContextTrace, Disposable {
 
   mountStore<T>(migrate: Migrate<T>): Store<T> {
     return globals.store.createSubStore(['plugins', this.pluginId], migrate);
+  }
+
+  addDebugTrack(args: AddDebugTrackArgs): Promise<void> {
+    switch (args.kind) {
+      case 'SLICE':
+        return addDebugSliceTrack(
+          this.engine,
+          {sqlSource: args.sql, columns: args.colNameOverride},
+          args.trackName,
+          {
+            ts: args.tsCol ?? 'ts',
+            dur: args.durCol ?? 'dur',
+            name: args.nameCol ?? 'name',
+          },
+          args.argCols ?? [],
+        );
+      case 'COUNTER':
+        return addDebugCounterTrack(
+          this.engine,
+          {sqlSource: args.sql, columns: args.colNameOverride},
+          args.trackName,
+          {ts: args.tsCol ?? 'ts', value: args.valueCol ?? 'value'},
+        );
+    }
   }
 
   get trace(): TraceContext {
