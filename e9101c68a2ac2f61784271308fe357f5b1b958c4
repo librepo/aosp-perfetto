@@ -16,6 +16,24 @@
       "message": "Code itself looks good. Main thing missing here is tests: we need at least a handful here to make sure that all the parsing is working correctly, Please add some diff tests to excercise all of this code.",
       "revId": "e9101c68a2ac2f61784271308fe357f5b1b958c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83c55d88_d34dce0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-08-29T14:52:20Z",
+      "side": 1,
+      "message": "Added a few tests -- and a good thing too, because they found a small issue (well, incompleteness) in the Mach-O load bias calculation (namely, that it\u0027s 0 for libraries but 0x100000000 for binaries). Fixed that too.",
+      "parentUuid": "f3a3a3c9_bf5843c6",
+      "revId": "e9101c68a2ac2f61784271308fe357f5b1b958c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
