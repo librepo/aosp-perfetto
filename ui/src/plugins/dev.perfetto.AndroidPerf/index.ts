@@ -35,7 +35,7 @@ class AndroidPerf implements PerfettoPlugin {
       'table_name',
     ];
     await addDebugSliceTrack(
-      ctx,
+      ctx.engine,
       {
         sqlSource: `
                     SELECT

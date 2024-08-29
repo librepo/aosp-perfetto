@@ -52,7 +52,7 @@ class Chaos implements PerfettoPlugin {
       name: 'Chaos: add crashing debug track',
       callback: () => {
         addDebugSliceTrack(
-          ctx,
+          ctx.engine,
           {
             sqlSource: `
             syntactically

@@ -87,7 +87,7 @@ class AndroidPerfTraceCounters implements PerfettoPlugin {
         `;
 
         await addDebugSliceTrack(
-          ctx,
+          ctx.engine,
           {
             sqlSource:
               sqlPrefix +

@@ -45,7 +45,7 @@ class PixelMemory implements PerfettoPlugin {
         `;
         await ctx.engine.query(RSS_ALL);
         await addDebugCounterTrack(
-          ctx,
+          ctx.engine,
           {
             sqlSource: `
                 SELECT

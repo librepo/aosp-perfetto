@@ -192,7 +192,7 @@ class AndroidClientServer implements PerfettoPlugin {
         });
         for (; it.valid(); it.next()) {
           await addDebugSliceTrack(
-            ctx,
+            ctx.engine,
             {
               sqlSource: `
                 SELECT ts, dur, name

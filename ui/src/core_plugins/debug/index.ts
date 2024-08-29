@@ -40,7 +40,7 @@ class DebugTracksPlugin implements PerfettoPlugin {
         const query = await getStringFromArgOrPrompt(ctx, arg);
         if (exists(query)) {
           await addDebugSliceTrack(
-            ctx,
+            ctx.engine,
             {
               sqlSource: query,
             },
@@ -59,7 +59,7 @@ class DebugTracksPlugin implements PerfettoPlugin {
         const query = await getStringFromArgOrPrompt(ctx, arg);
         if (exists(query)) {
           await addDebugCounterTrack(
-            ctx,
+            ctx.engine,
             {
               sqlSource: query,
             },
