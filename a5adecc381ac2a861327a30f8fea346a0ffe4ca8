@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01e1c37c_8d45bff9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-08-29T15:13:20Z",
+      "side": 1,
+      "message": "Looking at the code generating these trace events (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/profiler/profile-generator.cc;l\u003d1059;drc\u003d82dff63dbf9db05e9274e11d9128af7b9f51ceaa) it seems we use some incrementing id to keep the callsites appart. This is also the id that is used as the `unscoped_id` in the event.\n\nSo that also makes me wonder if your check unscoped_id \u003d\u003d 1 is going to work.",
+      "parentUuid": "b85a41ca_4c826428",
+      "revId": "a5adecc381ac2a861327a30f8fea346a0ffe4ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a7c257a_d8194b3e",
         "filename": "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.cc",
         "patchSetId": 12
@@ -91,6 +109,30 @@
       "side": 1,
       "message": "What would you suggest we do for the mapping id then? Just the dummy mapping?",
       "parentUuid": "5a7c257a_d8194b3e",
+      "range": {
+        "startLine": 66,
+        "startChar": 10,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "a5adecc381ac2a861327a30f8fea346a0ffe4ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d938cfa_19ea9cfa",
+        "filename": "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-08-29T15:13:20Z",
+      "side": 1,
+      "message": "I would just use the dummy mapping. There is not enough info in the trace to do anything sensible here.",
+      "parentUuid": "841986e2_d54c7757",
       "range": {
         "startLine": 66,
         "startChar": 10,

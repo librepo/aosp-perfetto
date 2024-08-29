@@ -16,6 +16,47 @@
       "message": "Thanks!",
       "revId": "d72564b6e6c9d7e4c8ec333fff03f931e68f1fbe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a4593b_826585b2",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-08-29T15:13:20Z",
+      "side": 1,
+      "message": "See other comment, but it seems this id could be !\u003d 1 if as it is generated on the v8 side from an incremental id.",
+      "range": {
+        "startLine": 460,
+        "startChar": 8,
+        "endLine": 460,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0ccc5184_28a9db01",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+              "range": {
+                "startLine": 457,
+                "startChar": 0,
+                "endLine": 463,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "d72564b6e6c9d7e4c8ec333fff03f931e68f1fbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
