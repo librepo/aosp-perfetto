@@ -18,7 +18,7 @@ import {findRef, toHTMLElement} from '../base/dom_utils';
 import {clamp} from '../base/math_utils';
 import {Time} from '../base/time';
 import {Actions} from '../common/actions';
-import {TrackCacheEntry} from '../common/track_manager';
+import {TrackRenderer} from '../common/track_manager';
 import {featureFlags} from '../core/feature_flags';
 import {raf} from '../core/raf_scheduler';
 import {TrackTags} from '../public';
@@ -499,7 +499,7 @@ function resolveTrack(uri: string, displayName: string): TrackBundle {
 interface TrackBundle {
   readonly displayName: string;
   readonly subtitle?: string;
-  readonly trackFSM?: TrackCacheEntry;
+  readonly trackFSM?: TrackRenderer;
   readonly tags?: TrackTags;
   readonly chips?: ReadonlyArray<string>;
   readonly pluginId?: string;

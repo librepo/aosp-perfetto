@@ -15,7 +15,7 @@
 import m from 'mithril';
 
 import {Icons} from '../base/semantic_icons';
-import {TrackCacheEntry} from '../common/track_manager';
+import {TrackRenderer} from '../common/track_manager';
 import {TrackTags} from '../public';
 
 import {TRACK_SHELL_WIDTH} from './css_constants';
@@ -49,7 +49,7 @@ interface Attrs {
   readonly tooltip: string;
   readonly collapsed: boolean;
   readonly collapsable: boolean;
-  readonly trackFSM?: TrackCacheEntry;
+  readonly trackFSM?: TrackRenderer;
   readonly tags?: TrackTags;
   readonly subtitle?: string;
   readonly chips?: ReadonlyArray<string>;
@@ -233,7 +233,7 @@ export class TrackGroupPanel implements Panel {
           visibleWindow,
           size: trackSize,
           ctx,
-          trackUri: track.trackUri,
+          trackUri: track.desc.uri,
           resolution: calculateResolution(visibleWindow, trackSize.width),
           timescale,
         };
