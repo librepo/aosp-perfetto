@@ -480,7 +480,7 @@ function renderGroupHeaderPanel(
 function resolveTrack(uri: string, displayName: string): TrackBundle {
   const trackDesc = globals.trackManager.getTrack(uri);
   const trackCacheEntry =
-    trackDesc && globals.trackManager.getTrackRenderer(trackDesc);
+    trackDesc && globals.trackManager.getTrackRenderer(uri);
   const trackRenderer = trackCacheEntry;
   const tags = trackCacheEntry?.desc.tags;
   const subtitle = trackCacheEntry?.desc.subtitle;
