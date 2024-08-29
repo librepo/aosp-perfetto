@@ -33,6 +33,23 @@
       "message": "Passing to Primiano to look into.",
       "revId": "cde4501944f7b6b22fd616b2a4fc81746b05424c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97affd4a_d0bd1201",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-08-29T15:42:26Z",
+      "side": 1,
+      "message": "gentle ping",
+      "revId": "cde4501944f7b6b22fd616b2a4fc81746b05424c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
