@@ -19,7 +19,7 @@ import {currentTargetOffset} from '../base/dom_utils';
 import {Icons} from '../base/semantic_icons';
 import {TimeSpan} from '../base/time';
 import {Actions} from '../common/actions';
-import {TrackCacheEntry} from '../common/track_manager';
+import {TrackRenderer} from '../common/track_manager';
 import {raf} from '../core/raf_scheduler';
 import {Track, TrackTags} from '../public';
 
@@ -491,7 +491,7 @@ interface TrackPanelAttrs {
   readonly title: m.Children;
   readonly tags?: TrackTags;
   readonly chips?: ReadonlyArray<string>;
-  readonly trackFSM?: TrackCacheEntry;
+  readonly trackFSM?: TrackRenderer;
   readonly revealOnCreate?: boolean;
   readonly pluginId?: string;
   readonly track: TrackNode;
@@ -584,7 +584,7 @@ export class TrackPanel implements Panel {
 
     if (track !== undefined) {
       const trackRenderCtx: TrackRenderContext = {
-        trackUri: track.trackUri,
+        trackUri: track.desc.uri,
         visibleWindow,
         size: trackSize,
         resolution: calculateResolution(visibleWindow, trackSize.width),
