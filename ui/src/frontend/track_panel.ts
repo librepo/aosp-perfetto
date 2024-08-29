@@ -175,14 +175,7 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
       },
       m(
         '.track-menubar',
-        m(
-          'h1',
-          {
-            title: attrs.title,
-          },
-          attrs.title,
-          attrs.chips && renderChips(attrs.chips),
-        ),
+        m('h1', attrs.title, attrs.chips && renderChips(attrs.chips)),
         m(
           ButtonBar,
           {className: 'track-buttons'},
