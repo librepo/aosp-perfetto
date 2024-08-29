@@ -30,7 +30,7 @@ class AndroidNetwork implements PerfettoPlugin {
     columns: string[],
   ): Promise<void> {
     await addDebugSliceTrack(
-      ctx,
+      ctx.engine,
       {
         sqlSource: `SELECT ${columns.join(',')} FROM ${tableOrQuery}`,
         columns: columns,

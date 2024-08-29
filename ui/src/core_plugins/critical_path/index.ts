@@ -159,7 +159,7 @@ class CriticalPath implements PerfettoPlugin {
           .query(`INCLUDE PERFETTO MODULE sched.thread_executing_span;`)
           .then(() =>
             addDebugSliceTrack(
-              ctx,
+              ctx.engine,
               {
                 sqlSource: `
                 SELECT
@@ -203,7 +203,7 @@ class CriticalPath implements PerfettoPlugin {
           )
           .then(() =>
             addDebugSliceTrack(
-              ctx,
+              ctx.engine,
               {
                 sqlSource: `
                 SELECT cr.id, cr.utid, cr.ts, cr.dur, cr.name, cr.table_name
@@ -237,7 +237,7 @@ class CriticalPath implements PerfettoPlugin {
           `INCLUDE PERFETTO MODULE sched.thread_executing_span;`,
         );
         await addDebugSliceTrack(
-          ctx,
+          ctx.engine,
           {
             sqlSource: `
                 SELECT
@@ -279,7 +279,7 @@ class CriticalPath implements PerfettoPlugin {
           `INCLUDE PERFETTO MODULE sched.thread_executing_span_with_slice;`,
         );
         await addDebugSliceTrack(
-          ctx,
+          ctx.engine,
           {
             sqlSource: `
                 SELECT cr.id, cr.utid, cr.ts, cr.dur, cr.name, cr.table_name
@@ -309,7 +309,7 @@ class CriticalPath implements PerfettoPlugin {
         if (trackUtid === 0) {
           return showModalErrorAreaSelectionRequired();
         }
-        addQueryResultsTab({
+        addQueryResultsTab(ctx.engine, {
           query: `
               INCLUDE PERFETTO MODULE sched.thread_executing_span_with_slice;
               SELECT *

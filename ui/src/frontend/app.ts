@@ -53,6 +53,7 @@ import {
 import {publishPermalinkHash} from './publish';
 import {OmniboxMode, PromptOption} from './omnibox_manager';
 import {DisposableStack} from '../base/disposable_stack';
+import {getEngine} from './get_engine';
 
 function renderPermalink(): m.Children {
   const hash = globals.permalinkHash;
@@ -505,7 +506,7 @@ export class App implements m.ClassComponent {
           title: alt ? 'Pinned query' : 'Omnibox query',
         };
         const tag = alt ? undefined : 'omnibox_query';
-        addQueryResultsTab(config, tag);
+        addQueryResultsTab(getEngine('omnibox_query'), config, tag);
       },
       onClose: () => {
         globals.omnibox.setText('');
