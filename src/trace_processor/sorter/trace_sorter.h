@@ -199,6 +199,20 @@ class TraceSorter {
     UpdateAppendMaxTs(queue);
   }
 
+  inline void PushLegacyV8CpuProfileEvent(
+      int64_t timestamp,
+      uint32_t pid,
+      uint32_t tid,
+      uint32_t callsite_id,
+      std::optional<MachineId> machine_id = std::nullopt) {
+    TraceTokenBuffer::Id id =
+        token_buffer_.Append(LegacyV8CpuProfileEvent{pid, tid, callsite_id});
+    auto* queue = GetQueue(0, machine_id);
+    queue->Append(timestamp, TimestampedEvent::Type::kLegacyV8CpuProfileEvent,
+                  id);
+    UpdateAppendMaxTs(queue);
+  }
+
   inline void PushInlineFtraceEvent(
       uint32_t cpu,
       int64_t timestamp,
@@ -273,7 +287,8 @@ class TraceSorter {
       kSystraceLine,
       kEtwEvent,
       kAndroidLogEvent,
-      kMax = kAndroidLogEvent,
+      kLegacyV8CpuProfileEvent,
+      kMax = kLegacyV8CpuProfileEvent,
     };
 
     // Number of bits required to store the max element in |Type|.
