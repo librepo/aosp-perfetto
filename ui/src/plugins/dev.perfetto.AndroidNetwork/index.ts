@@ -17,7 +17,6 @@ import {
   PluginContextTrace,
   PluginDescriptor,
 } from '../../public';
-import {addDebugSliceTrack} from '../../public';
 
 class AndroidNetwork implements PerfettoPlugin {
   // Adds a debug track using the provided query and given columns. The columns
@@ -29,16 +28,16 @@ class AndroidNetwork implements PerfettoPlugin {
     tableOrQuery: string,
     columns: string[],
   ): Promise<void> {
-    await addDebugSliceTrack(
-      ctx.engine,
-      {
-        sqlSource: `SELECT ${columns.join(',')} FROM ${tableOrQuery}`,
-        columns: columns,
-      },
+    await ctx.addDebugTrack({
+      kind: 'SLICE',
       trackName,
-      {ts: columns[0], dur: columns[1], name: columns[2]},
-      columns.slice(2),
-    );
+      sql: `SELECT ${columns.join(',')} FROM ${tableOrQuery}`,
+      columnsNameOverride: columns,
+      tsCol: columns[0],
+      durCol: columns[1],
+      nameCol: columns[2],
+      argCols: columns.slice(2),
+    });
   }
 
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {

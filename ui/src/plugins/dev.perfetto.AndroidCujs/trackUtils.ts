@@ -14,38 +14,11 @@
 
 import {globals} from '../../frontend/globals';
 import {SimpleSliceTrackConfig} from '../../frontend/simple_slice_track';
-import {
-  addDebugSliceTrack,
-  PluginContextTrace,
-  TrackDescriptor,
-} from '../../public';
+import {PluginContextTrace, TrackDescriptor} from '../../public';
 import {findCurrentSelection} from '../../frontend/keyboard_event_handler';
 import {time, Time} from '../../base/time';
 import {BigintMath} from '../../base/bigint_math';
 import {scrollToTrackAndTimeSpan} from '../../frontend/scroll_helper';
-
-/**
- * Adds debug tracks from SimpleSliceTrackConfig
- * Static tracks cannot be added on command
- * TODO: b/349502258 - To be removed later
- *
- * @param {PluginContextTrace} ctx Context for trace methods and properties
- * @param {SimpleSliceTrackConfig} config Track config to add
- * @param {string} trackName Track name to display
- */
-export function addDebugTrackOnCommand(
-  ctx: PluginContextTrace,
-  config: SimpleSliceTrackConfig,
-  trackName: string,
-) {
-  addDebugSliceTrack(
-    ctx.engine,
-    config.data,
-    trackName,
-    config.columns,
-    config.argColumns,
-  );
-}
 
 /**
  * Registers and pins tracks on traceload or command
@@ -60,7 +33,16 @@ export function addAndPinSliceTrack(
   config: SimpleSliceTrackConfig,
   trackName: string,
 ) {
-  addDebugTrackOnCommand(ctx, config, trackName);
+  ctx.addDebugTrack({
+    kind: 'SLICE',
+    trackName,
+    sql: config.data.sqlSource,
+    columnsNameOverride: config.data.columns,
+    tsCol: config.columns.ts,
+    durCol: config.columns.dur,
+    nameCol: config.columns.name,
+    argCols: config.argColumns,
+  });
 }
 
 /**

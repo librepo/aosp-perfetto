@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import {SimpleSliceTrackConfig} from '../../frontend/simple_slice_track';
-import {addDebugSliceTrack} from '../../public';
 import {
   PerfettoPlugin,
   PluginContextTrace,
@@ -243,16 +242,12 @@ class AndroidCujs implements PerfettoPlugin {
       id: 'dev.perfetto.AndroidCujs#PinLatencyCUJs',
       name: 'Add track: Android latency CUJs',
       callback: () => {
-        addDebugSliceTrack(
-          ctx.engine,
-          {
-            sqlSource: LATENCY_CUJ_QUERY,
-            columns: LATENCY_COLUMNS,
-          },
-          'Latency CUJs',
-          {ts: 'ts', dur: 'dur', name: 'name'},
-          [],
-        );
+        ctx.addDebugTrack({
+          kind: 'SLICE',
+          trackName: 'Latency CUJs',
+          sql: LATENCY_CUJ_QUERY,
+          columnsNameOverride: LATENCY_COLUMNS,
+        });
       },
     });
 
@@ -268,16 +263,13 @@ class AndroidCujs implements PerfettoPlugin {
       name: 'Add track: Android Blocking calls during CUJs',
       callback: () => {
         ctx.engine.query(JANK_CUJ_QUERY_PRECONDITIONS).then(() =>
-          addDebugSliceTrack(
-            ctx.engine,
-            {
-              sqlSource: BLOCKING_CALLS_DURING_CUJS_QUERY,
-              columns: BLOCKING_CALLS_DURING_CUJS_COLUMNS,
-            },
-            'Blocking calls during CUJs',
-            {ts: 'ts', dur: 'dur', name: 'name'},
-            BLOCKING_CALLS_DURING_CUJS_COLUMNS,
-          ),
+          ctx.addDebugTrack({
+            kind: 'SLICE',
+            trackName: 'Blocking calls during CUJs',
+            sql: BLOCKING_CALLS_DURING_CUJS_QUERY,
+            columnsNameOverride: BLOCKING_CALLS_DURING_CUJS_COLUMNS,
+            argCols: BLOCKING_CALLS_DURING_CUJS_COLUMNS,
+          }),
         );
       },
     });
