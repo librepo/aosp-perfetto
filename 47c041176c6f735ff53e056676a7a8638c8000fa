@@ -52,6 +52,24 @@
       "parentUuid": "00b267b5_3731ae17",
       "revId": "47c041176c6f735ff53e056676a7a8638c8000fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41b05ff6_96d65abb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-30T13:22:03Z",
+      "side": 1,
+      "message": "\u003e Could we just disable the pivot table flag on Stable for now?\n\nI think Steve very intentionally (and correctly) did not want divergence between builds, it\u0027s annoying, inconsistent and something we do not do anywhere else in the UI.\n\nI prefer we solve whatever UX problem is at play here instead.",
+      "parentUuid": "be8b235b_f38fe627",
+      "revId": "47c041176c6f735ff53e056676a7a8638c8000fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
