@@ -38,12 +38,9 @@ class ProtoLogParser {
   void ParseProtoLogMessage(PacketSequenceStateGeneration* sequence_state,
                             protozero::ConstBytes,
                             int64_t timestamp);
-  void ParseProtoLogViewerConfig(protozero::ConstBytes);
+  void ParseAndAddViewerConfigToMessageDecoder(protozero::ConstBytes);
 
  private:
-  void AddViewerConfigToMessageDecoder(
-      protos::pbzero::ProtoLogViewerConfig::Decoder& protolog_viewer_config);
-  void ProcessPendingMessagesWithId(uint64_t message_id);
   void PopulateReservedRowWithMessage(tables::ProtoLogTable::Id table_row_id,
                                       ProtoLogLevel level,
                                       std::string& group_tag,
