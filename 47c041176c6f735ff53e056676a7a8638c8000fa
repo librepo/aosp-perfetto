@@ -34,6 +34,24 @@
       "parentUuid": "00b267b5_3731ae17",
       "revId": "47c041176c6f735ff53e056676a7a8638c8000fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be8b235b_f38fe627",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-30T13:20:35Z",
+      "side": 1,
+      "message": "Played with it — unfortunately, it makes it quite annoying, as the UX is:\n- You select an area\n- Pivot table shows up (briefly)\n- After a brief flicker, a new panel (Slices) appears.\n\nThere are two problems: a) flicker, which is annoying and b) if you have pivot table, you would actually want to see it rather than slice aggregation.\n\nCould we just disable the pivot table flag on Stable for now?",
+      "parentUuid": "00b267b5_3731ae17",
+      "revId": "47c041176c6f735ff53e056676a7a8638c8000fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
