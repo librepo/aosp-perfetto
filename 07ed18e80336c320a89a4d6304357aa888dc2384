@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a57ad001_b7b8fd57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-30T20:31:00Z",
+      "side": 1,
+      "message": "Things start getting interesting. So far it flows quite nicely. PTAL",
+      "revId": "07ed18e80336c320a89a4d6304357aa888dc2384",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
