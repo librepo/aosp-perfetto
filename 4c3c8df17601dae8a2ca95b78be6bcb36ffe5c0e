@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c469e0e8_8eab6ee6",
+        "filename": "ui/src/public/plugin.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-30T18:04:55Z",
+      "side": 1,
+      "message": "Do we need this anymore btw? Aren\u0027t all plugins concrete these days?",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 1
+      },
+      "revId": "4c3c8df17601dae8a2ca95b78be6bcb36ffe5c0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
