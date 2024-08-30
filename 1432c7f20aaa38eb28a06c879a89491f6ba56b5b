@@ -16,6 +16,24 @@
       "message": "Thanks, looks good. I would add a diff test just to be sure all this new parsing works. Do you need help getting a trace?",
       "revId": "1432c7f20aaa38eb28a06c879a89491f6ba56b5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48568984_8974ceb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-30T20:00:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd5b16cb_dccdfc98",
+      "revId": "1432c7f20aaa38eb28a06c879a89491f6ba56b5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
