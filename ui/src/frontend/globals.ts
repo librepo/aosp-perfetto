@@ -25,7 +25,6 @@ import {
 } from '../common/conversion_jobs';
 import {createEmptyState} from '../common/empty_state';
 import {MetricResult} from '../common/metric_data';
-import {CurrentSearchResults} from '../common/search_data';
 import {EngineConfig, State, getLegacySelection} from '../common/state';
 import {TabManager} from '../common/tab_registry';
 import {TimestampFormat, timestampFormat} from '../core/timestamp_format';
@@ -54,6 +53,7 @@ import {TraceContext} from './trace_context';
 import {Registry} from '../base/registry';
 import {SidebarMenuItem} from '../public';
 import {Workspace} from './workspace';
+import type {SearchResultPreview} from './search/search_result';
 
 const INSTANT_FOCUS_DURATION = 1n;
 const INCOMPLETE_SLICE_DURATION = 30_000n;
@@ -238,6 +238,7 @@ class Globals implements AppContext {
   private _tabManager = new TabManager();
   private _trackManager = new TrackManager();
   private _selectionManager = new SelectionManager(this._store);
+  private _searchResult?: SearchResultPreview = undefined;
   private _hasFtrace: boolean = false;
   private _searchOverviewTrack?: SearchOverviewTrack;
   readonly workspaces: Workspace[] = [];
@@ -313,15 +314,6 @@ class Globals implements AppContext {
 
   // TODO(hjd): Remove once we no longer need to update UUID on redraw.
   private _publishRedraw?: () => void = undefined;
-
-  private _currentSearchResults: CurrentSearchResults = {
-    eventIds: new Float64Array(0),
-    tses: new BigInt64Array(0),
-    utids: new Float64Array(0),
-    trackUris: [],
-    sources: [],
-    totalResults: 0,
-  };
 
   engines = new Map<string, EngineBase>();
 
@@ -526,14 +518,6 @@ class Globals implements AppContext {
     return this._recordingLog;
   }
 
-  get currentSearchResults() {
-    return this._currentSearchResults;
-  }
-
-  set currentSearchResults(results: CurrentSearchResults) {
-    this._currentSearchResults = results;
-  }
-
   set hasFtrace(value: boolean) {
     this._hasFtrace = value;
   }
@@ -607,7 +591,11 @@ class Globals implements AppContext {
     const currentSelectionTabUri = 'current_selection';
 
     // A new selection should cancel the current search selection.
-    clearSearch && globals.dispatch(Actions.setSearchIndex({index: -1}));
+    if (clearSearch) {
+      if (globals.searchResult?.kind == 'result_available') {
+        globals.searchResult.currentResultIndex = undefined;
+      }
+    }
 
     if (switchToCurrentSelectionTab) {
       globals.dispatch(Actions.showTab({uri: currentSelectionTabUri}));
@@ -639,7 +627,9 @@ class Globals implements AppContext {
       pendingScrollId = undefined,
     } = args;
     if (clearSearch) {
-      globals.dispatch(Actions.setSearchIndex({index: -1}));
+      if (globals.searchResult?.kind == 'result_available') {
+        globals.searchResult.currentResultIndex = undefined;
+      }
     }
     if (pendingScrollId !== undefined) {
       globals.dispatch(
@@ -654,7 +644,9 @@ class Globals implements AppContext {
   }
 
   clearSelection(): void {
-    globals.dispatch(Actions.setSearchIndex({index: -1}));
+    if (globals.searchResult?.kind == 'result_available') {
+      globals.searchResult.currentResultIndex = undefined;
+    }
     this._selectionManager.clear();
   }
 
@@ -673,14 +665,6 @@ class Globals implements AppContext {
     this._aggregateDataStore = undefined;
     this._numQueriesQueued = 0;
     this._metricResult = undefined;
-    this._currentSearchResults = {
-      eventIds: new Float64Array(0),
-      tses: new BigInt64Array(0),
-      utids: new Float64Array(0),
-      trackUris: [],
-      sources: [],
-      totalResults: 0,
-    };
   }
 
   // This variable is set by the is_internal_user.js script if the user is a
@@ -724,6 +708,14 @@ class Globals implements AppContext {
 
   get trackManager() {
     return this._trackManager;
+  }
+
+  set searchResult(result: SearchResultPreview | undefined) {
+    this._searchResult = result;
+  }
+
+  get searchResult() {
+    return this._searchResult;
   }
 
   // Offset between t=0 and the configured time domain.

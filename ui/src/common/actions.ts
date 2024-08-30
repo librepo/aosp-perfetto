@@ -594,10 +594,6 @@ export const StateActions = {
     state.focusedFlowIdRight = args.flowId;
   },
 
-  setSearchIndex(state: StateDraft, args: {index: number}) {
-    state.searchIndex = args.index;
-  },
-
   setHoverCursorTimestamp(state: StateDraft, args: {ts: time}) {
     state.hoverCursorTimestamp = args.ts;
   },

@@ -29,6 +29,15 @@ import {
   createSqlIdRefRenderer,
   sqlIdRegistry,
 } from './sql/details/sql_ref_renderer_registry';
+import {TrackDescriptor} from '../../public/tracks';
+
+export function findSliceTrack(
+  sqlTrackId: number,
+): TrackDescriptor | undefined {
+  return globals.trackManager.getAllTracks().find((td) => {
+    return td.tags?.trackIds?.includes(sqlTrackId);
+  });
+}
 
 interface SliceRefAttrs {
   readonly id: SliceSqlId;
@@ -51,9 +60,7 @@ export class SliceRef implements m.ClassComponent<SliceRefAttrs> {
       {
         icon: Icons.UpdateSelection,
         onclick: () => {
-          const track = globals.trackManager.getAllTracks().find((td) => {
-            return td.tags?.trackIds?.includes(vnode.attrs.sqlTrackId);
-          });
+          const track = findSliceTrack(vnode.attrs.sqlTrackId);
           if (track === undefined) return;
           verticalScrollToTrack(track.uri, true);
           // Clamp duration to 1 - i.e. for instant events

@@ -124,7 +124,6 @@ export function createEmptyState(): State {
     highlightedSliceId: -1,
     focusedFlowIdLeft: -1,
     focusedFlowIdRight: -1,
-    searchIndex: -1,
 
     tabs: {
       currentTab: 'current_selection',

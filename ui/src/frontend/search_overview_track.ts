@@ -18,7 +18,6 @@ import {PxSpan, TimeScale} from './time_scale';
 import {AsyncLimiter} from '../base/async_limiter';
 import {AsyncDisposableStack} from '../base/disposable_stack';
 import {createVirtualTable} from '../trace_processor/sql_utils';
-import {SearchSummary} from '../common/search_data';
 import {escapeSearchQuery} from '../trace_processor/query_utils';
 import {calculateResolution} from '../common/resolution';
 import {OmniboxState} from '../common/state';
@@ -29,6 +28,12 @@ import {LONG, NUM} from '../trace_processor/query_result';
 
 export interface SearchOverviewTrack extends AsyncDisposable {
   render(ctx: CanvasRenderingContext2D, size: Size): void;
+}
+
+interface SearchSummary {
+  tsStarts: BigInt64Array;
+  tsEnds: BigInt64Array;
+  count: Uint8Array;
 }
 
 /**
@@ -203,6 +208,8 @@ export async function createSearchOverviewTrack(
         size.height,
       );
     }
+    // FIXME(altimin).
+    /*
     const index = app.state.searchIndex;
     if (index !== -1 && index < app.currentSearchResults.tses.length) {
       const start = app.currentSearchResults.tses[index];
@@ -221,6 +228,7 @@ export async function createSearchOverviewTrack(
         ctx.closePath();
       }
     }
+    */
 
     ctx.restore();
   }

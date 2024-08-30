@@ -77,7 +77,6 @@ import {
   PIVOT_TABLE_REDUX_FLAG,
   PivotTableController,
 } from './pivot_table_controller';
-import {SearchController} from './search_controller';
 import {
   SelectionController,
   SelectionControllerArgs,
@@ -352,12 +351,6 @@ export class TraceController extends Controller<States> {
           Child('frame_aggregation', FrameAggregationController, {
             engine,
             kind: 'frame_aggregation',
-          }),
-        );
-        childControllers.push(
-          Child('search', SearchController, {
-            engine,
-            app: globals,
           }),
         );
         childControllers.push(

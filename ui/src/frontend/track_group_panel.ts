@@ -71,12 +71,12 @@ export class TrackGroupPanel implements Panel {
     // The shell should be highlighted if the current search result is inside
     // this track group.
     let highlightClass = '';
-    const searchIndex = globals.state.searchIndex;
-    if (searchIndex !== -1) {
-      const uri = globals.currentSearchResults.trackUris[searchIndex];
-      if (this.attrs.groupNode.flatTracks.find((t) => t.uri === uri)) {
-        highlightClass = 'flash';
-      }
+    const uri =
+      globals.searchResult?.kind === 'result_available'
+        ? globals.searchResult.currentResultTrackUri
+        : undefined;
+    if (this.attrs.groupNode.flatTracks.find((t) => t.uri === uri)) {
+      highlightClass = 'flash';
     }
 
     const selection = globals.state.selection;

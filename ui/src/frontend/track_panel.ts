@@ -148,12 +148,12 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
     // The shell should be highlighted if the current search result is inside
     // this track.
     let highlightClass = undefined;
-    const searchIndex = globals.state.searchIndex;
-    if (searchIndex !== -1) {
-      const uri = globals.currentSearchResults.trackUris[searchIndex];
-      if (uri === attrs.track.uri) {
-        highlightClass = 'flash';
-      }
+    const uri =
+      globals.searchResult?.kind === 'result_available'
+        ? globals.searchResult.currentResultTrackUri
+        : undefined;
+    if (uri === attrs.track.uri) {
+      highlightClass = 'flash';
     }
 
     const currentSelection = globals.state.selection;

@@ -24,6 +24,7 @@ import {globals} from '../globals';
 import {THREAD_STATE_TRACK_KIND} from '../../core/track_kinds';
 import {scrollToTrackAndTs} from '../scroll_helper';
 import {ThreadState} from '../../trace_processor/sql_utils/thread_state';
+import {TrackDescriptor} from '../../public';
 
 interface ThreadStateRefAttrs {
   id: ThreadStateSqlId;
@@ -39,6 +40,15 @@ interface ThreadStateRefAttrs {
   readonly switchToCurrentSelectionTab?: boolean;
 }
 
+export function findThreadStateTrack(utid: Utid): TrackDescriptor | undefined {
+  return globals.trackManager
+    .getAllTracks()
+    .find(
+      (td) =>
+        td.tags?.kind === THREAD_STATE_TRACK_KIND && td.tags?.utid === utid,
+    );
+}
+
 export class ThreadStateRef implements m.ClassComponent<ThreadStateRefAttrs> {
   view(vnode: m.Vnode<ThreadStateRefAttrs>) {
     return m(
@@ -46,14 +56,7 @@ export class ThreadStateRef implements m.ClassComponent<ThreadStateRefAttrs> {
       {
         icon: Icons.UpdateSelection,
         onclick: () => {
-          const trackDescriptor = globals.trackManager
-            .getAllTracks()
-            .find(
-              (td) =>
-                td.tags?.kind === THREAD_STATE_TRACK_KIND &&
-                td.tags?.utid === vnode.attrs.utid,
-            );
-
+          const trackDescriptor = findThreadStateTrack(vnode.attrs.utid);
           if (trackDescriptor === undefined) return;
 
           globals.setLegacySelection(

@@ -380,8 +380,6 @@ export interface State {
   focusedFlowIdRight: number;
   pendingScrollId?: number;
 
-  searchIndex: number;
-
   tabs: TabsV2State;
 
   /**

@@ -40,7 +40,6 @@ import {toggleHelp} from './help_modal';
 import {Notes} from './notes';
 import {Omnibox, OmniboxOption} from './omnibox';
 import {addQueryResultsTab} from './query_result_tab';
-import {executeSearch} from './search_handler';
 import {Sidebar} from './sidebar';
 import {Topbar} from './topbar';
 import {shareTrace} from './trace_attrs';
@@ -56,6 +55,8 @@ import {Utid} from '../trace_processor/sql_utils/core_types';
 import {THREAD_STATE_TRACK_KIND} from '../core/track_kinds';
 import {DisposableStack} from '../base/disposable_stack';
 import {getThreadInfo} from '../trace_processor/sql_utils/thread';
+import {searchManager} from './search/search_manager';
+import {Spinner} from '../widgets/spinner';
 
 function renderPermalink(): m.Children {
   const hash = globals.permalinkHash;
@@ -326,7 +327,7 @@ export class App implements m.ClassComponent {
       id: 'perfetto.SearchNext',
       name: 'Go to next search result',
       callback: () => {
-        executeSearch();
+        searchManager.step();
       },
       defaultHotkey: 'Enter',
     },
@@ -334,7 +335,7 @@ export class App implements m.ClassComponent {
       id: 'perfetto.SearchPrev',
       name: 'Go to previous search result',
       callback: () => {
-        executeSearch(true);
+        searchManager.step(false);
       },
       defaultHotkey: 'Shift+Enter',
     },
@@ -691,10 +692,6 @@ export class App implements m.ClassComponent {
   }
 
   renderSearchOmnibox(): m.Children {
-    const omniboxState = globals.state.omniboxState;
-    const displayStepThrough =
-      omniboxState.omnibox.length >= 4 || omniboxState.force;
-
     return m(Omnibox, {
       value: globals.state.omniboxState.omnibox,
       placeholder: "Search or type '>' for commands or ':' for SQL mode",
@@ -709,6 +706,13 @@ export class App implements m.ClassComponent {
             return;
           }
         }
+        const shouldSearch =
+          value !== '' && (!isNaN(Number(value)) || value.length > 3);
+        if (shouldSearch) {
+          searchManager.search(value);
+        } else {
+          searchManager.reset();
+        }
         globals.dispatch(Actions.setOmnibox({omnibox: value, mode: 'SEARCH'}));
       },
       onClose: () => {
@@ -717,7 +721,11 @@ export class App implements m.ClassComponent {
         }
       },
       onSubmit: (value, _mod, shift) => {
-        executeSearch(shift);
+        // When the user presses enter, search first (it will be a no-op if the search term hasn't changed.
+        searchManager.search(value);
+        // Otherwise, step through the search results (it will be a no-op if the search is in progress).
+        searchManager.step(shift);
+
         globals.dispatch(
           Actions.setOmnibox({omnibox: value, mode: 'SEARCH', force: true}),
         );
@@ -725,28 +733,34 @@ export class App implements m.ClassComponent {
           this.omniboxInputEl.blur();
         }
       },
-      rightContent: displayStepThrough && this.renderStepThrough(),
+      rightContent: this.renderStepThrough(),
     });
   }
 
   private renderStepThrough() {
+    // Do not render the stepthrough if there is no search result.
+    if (globals.searchResult === undefined) return null;
+
+    const search = globals.searchResult;
+
     return m(
       '.stepthrough',
       m(
         '.current',
-        `${
-          globals.currentSearchResults.totalResults === 0
-            ? '0 / 0'
-            : `${globals.state.searchIndex + 1} / ${
-                globals.currentSearchResults.totalResults
-              }`
-        }`,
+        search.kind === 'search_in_progress' && m(Spinner),
+        search.kind === 'result_available' &&
+          `${
+            search.currentResultIndex === undefined
+              ? `${search.searchResultCount}`
+              : `${search.currentResultIndex} / ${search.searchResultCount}`
+          }`,
       ),
       m(
         'button',
         {
+          disabled: search.kind === 'search_in_progress',
           onclick: () => {
-            executeSearch(true /* reverse direction */);
+            searchManager.step(true /* reverse direction */);
           },
         },
         m('i.material-icons.left', 'keyboard_arrow_left'),
@@ -754,8 +768,9 @@ export class App implements m.ClassComponent {
       m(
         'button',
         {
+          disabled: search.kind === 'search_in_progress',
           onclick: () => {
-            executeSearch();
+            searchManager.step();
           },
         },
         m('i.material-icons.right', 'keyboard_arrow_right'),

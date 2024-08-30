@@ -20,6 +20,7 @@ import {Icons} from '../../base/semantic_icons';
 import {globals} from '../globals';
 import {CPU_SLICE_TRACK_KIND} from '../../core/track_kinds';
 import {scrollToTrackAndTs} from '../scroll_helper';
+import {TrackDescriptor} from '../../public';
 
 interface SchedRefAttrs {
   id: SchedSqlId;
@@ -35,27 +36,21 @@ interface SchedRefAttrs {
   readonly switchToCurrentSelectionTab?: boolean;
 }
 
-export function findSchedTrack(cpu: number): string | undefined {
-  for (const trackInfo of Object.values(globals.trackManager.getAllTracks())) {
-    if (trackInfo?.tags?.kind === CPU_SLICE_TRACK_KIND) {
-      if (trackInfo?.tags?.cpu === cpu) {
-        return trackInfo.uri;
-      }
-    }
-  }
-  return undefined;
+export function findSchedTrack(cpu: number): TrackDescriptor | undefined {
+  return globals.trackManager.getAllTracks().find((td) => {
+    return td.tags?.kind === CPU_SLICE_TRACK_KIND && td.tags?.cpu === cpu;
+  });
 }
 
 export function goToSchedSlice(cpu: number, id: SchedSqlId, ts: time) {
-  const trackUri = findSchedTrack(cpu);
-  if (trackUri === undefined) {
-    return;
-  }
+  const track = findSchedTrack(cpu);
+  if (track === undefined) return;
+
   globals.setLegacySelection(
     {
       kind: 'SCHED_SLICE',
       id,
-      trackUri,
+      trackUri: track.uri,
     },
     {
       clearSearch: true,
@@ -64,7 +59,7 @@ export function goToSchedSlice(cpu: number, id: SchedSqlId, ts: time) {
     },
   );
 
-  scrollToTrackAndTs(trackUri, ts);
+  scrollToTrackAndTs(track.uri, ts);
 }
 
 export class SchedRef implements m.ClassComponent<SchedRefAttrs> {
@@ -74,14 +69,14 @@ export class SchedRef implements m.ClassComponent<SchedRefAttrs> {
       {
         icon: Icons.UpdateSelection,
         onclick: () => {
-          const trackUri = findSchedTrack(vnode.attrs.cpu);
-          if (trackUri === undefined) return;
+          const track = findSchedTrack(vnode.attrs.cpu);
+          if (track === undefined) return;
 
           globals.setLegacySelection(
             {
               kind: 'SCHED_SLICE',
               id: vnode.attrs.id,
-              trackUri,
+              trackUri: track.uri,
             },
             {
               clearSearch: true,
@@ -91,7 +86,7 @@ export class SchedRef implements m.ClassComponent<SchedRefAttrs> {
             },
           );
 
-          scrollToTrackAndTs(trackUri, vnode.attrs.ts, true);
+          scrollToTrackAndTs(track.uri, vnode.attrs.ts, true);
         },
       },
       vnode.attrs.name ?? `Sched ${vnode.attrs.id}`,
