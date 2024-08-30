@@ -22,6 +22,30 @@
       },
       "revId": "92bbdb02e61fe3709c4693f0f47983aa21f6eae9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93d964c6_3342a93e",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_message_decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-30T17:17:12Z",
+      "side": 1,
+      "message": "Well it will be in the the stats table so you can query it in Winscope to check.",
+      "parentUuid": "f5749454_87825607",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 60
+      },
+      "revId": "92bbdb02e61fe3709c4693f0f47983aa21f6eae9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
