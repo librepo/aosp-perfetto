@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb9de388_5ce9667d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-30T07:05:52Z",
+      "side": 1,
+      "message": "I think the changes to addQueryResultsTab are moving in the right direction, but the changes to addDebugTrack are a step backwards.\n\nCould you possibly split them out into separate CLs?",
+      "revId": "c7a164f3b556468bf2a2461e7fc692128d69a6a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ae15529_63c8fd99",
+        "filename": "ui/src/frontend/debug_tracks/debug_tracks.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-08-30T07:05:52Z",
+      "side": 1,
+      "message": "IMO this is a step backwards:\n- If a plugin adds a debug track we want the track to be associated with the plugin, so it should use it\u0027s registerTrack interface to register the track.\n- We want less globals, not more",
+      "range": {
+        "startLine": 205,
+        "startChar": 2,
+        "endLine": 205,
+        "endChar": 22
+      },
+      "revId": "c7a164f3b556468bf2a2461e7fc692128d69a6a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
