@@ -13,33 +13,30 @@
 // limitations under the License.
 
 import {v4 as uuidv4} from 'uuid';
-
 import {uuidv4Sql} from '../../base/uuid';
 import {generateSqlWithInternalLayout} from '../../common/internal_layout_utils';
 import {featureFlags} from '../../core/feature_flags';
 import {GenericSliceDetailsTabConfig} from '../../frontend/generic_slice_details_tab';
+import {App} from '../../public/app';
+import {NUM} from '../../trace_processor/query_result';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 import {
-  BottomTabToSCSAdapter,
   CHROME_EVENT_LATENCY_TRACK_KIND,
-  CHROME_TOPLEVEL_SCROLLS_KIND,
-  NUM,
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
   CHROME_SCROLL_JANK_TRACK_KIND,
+  CHROME_TOPLEVEL_SCROLLS_KIND,
   SCROLL_JANK_V3_TRACK_KIND,
-} from '../../public';
+} from '../../public/track_kinds';
+import {BottomTabToSCSAdapter} from '../../public/utils';
 import {Engine} from '../../trace_processor/engine';
-
 import {ChromeTasksScrollJankTrack} from './chrome_tasks_scroll_jank_track';
 import {ENABLE_CHROME_SCROLL_JANK_PLUGIN} from './common';
 import {EventLatencySliceDetailsPanel} from './event_latency_details_panel';
 import {EventLatencyTrack, JANKY_LATENCY_NAME} from './event_latency_track';
 import {ScrollDetailsPanel} from './scroll_details_panel';
+import {ScrollJankCauseMap} from './scroll_jank_cause_map';
 import {ScrollJankV3DetailsPanel} from './scroll_jank_v3_details_panel';
 import {ScrollJankV3Track} from './scroll_jank_v3_track';
 import {TopLevelScrollTrack} from './scroll_track';
-import {ScrollJankCauseMap} from './scroll_jank_cause_map';
 
 const ENABLE_SCROLL_JANK_PLUGIN_V2 = featureFlags.register({
   id: 'enableScrollJankPluginV2',
@@ -49,7 +46,7 @@ const ENABLE_SCROLL_JANK_PLUGIN_V2 = featureFlags.register({
 });
 
 class ChromeScrollJankPlugin implements PerfettoPlugin {
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     if (ENABLE_CHROME_SCROLL_JANK_PLUGIN.get()) {
       await this.addChromeScrollJankTrack(ctx);
 
@@ -90,9 +87,7 @@ class ChromeScrollJankPlugin implements PerfettoPlugin {
     }
   }
 
-  private async addChromeScrollJankTrack(
-    ctx: PluginContextTrace,
-  ): Promise<void> {
+  private async addChromeScrollJankTrack(ctx: App): Promise<void> {
     const queryResult = await ctx.engine.query(`
       select
         utid,
@@ -127,7 +122,7 @@ class ChromeScrollJankPlugin implements PerfettoPlugin {
     });
   }
 
-  private async addTopLevelScrollTrack(ctx: PluginContextTrace): Promise<void> {
+  private async addTopLevelScrollTrack(ctx: App): Promise<void> {
     await ctx.engine.query(`
       INCLUDE PERFETTO MODULE chrome.chrome_scrolls;
       INCLUDE PERFETTO MODULE chrome.scroll_jank.scroll_offsets;
@@ -166,7 +161,7 @@ class ChromeScrollJankPlugin implements PerfettoPlugin {
     );
   }
 
-  private async addEventLatencyTrack(ctx: PluginContextTrace): Promise<void> {
+  private async addEventLatencyTrack(ctx: App): Promise<void> {
     const subTableSql = generateSqlWithInternalLayout({
       columns: ['id', 'ts', 'dur', 'track_id', 'name'],
       sourceTable: 'slice',
@@ -294,9 +289,7 @@ class ChromeScrollJankPlugin implements PerfettoPlugin {
     );
   }
 
-  private async addScrollJankV3ScrollTrack(
-    ctx: PluginContextTrace,
-  ): Promise<void> {
+  private async addScrollJankV3ScrollTrack(ctx: App): Promise<void> {
     await ctx.engine.query(
       `INCLUDE PERFETTO MODULE chrome.scroll_jank.scroll_jank_intervals`,
     );

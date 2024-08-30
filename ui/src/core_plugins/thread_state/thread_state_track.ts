@@ -13,9 +13,9 @@
 // limitations under the License.
 
 import {Actions} from '../../common/actions';
-import {colorForState} from '../../core/colorizer';
 import {LegacySelection} from '../../common/state';
 import {translateState} from '../../common/thread_state';
+import {colorForState} from '../../core/colorizer';
 import {
   BASE_ROW,
   BaseSliceTrack,
@@ -27,8 +27,8 @@ import {
   SliceLayout,
 } from '../../frontend/slice_layout';
 import {NewTrackArgs} from '../../frontend/track';
+import {Slice} from '../../public/track';
 import {NUM_NULL, STR} from '../../trace_processor/query_result';
-import {Slice} from '../../public';
 
 export const THREAD_STATE_ROW = {
   ...BASE_ROW,

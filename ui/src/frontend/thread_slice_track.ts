@@ -12,15 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {Slice} from 'src/public/track';
 import {BigintMath as BIMath} from '../base/bigint_math';
 import {clamp} from '../base/math_utils';
+import {LONG_NULL} from '../trace_processor/query_result';
 import {OnSliceClickArgs} from './base_slice_track';
 import {globals} from './globals';
 import {NAMED_ROW, NamedSliceTrack} from './named_slice_track';
 import {SLICE_LAYOUT_FIT_CONTENT_DEFAULTS} from './slice_layout';
 import {NewTrackArgs} from './track';
-import {LONG_NULL} from '../trace_processor/query_result';
-import {Slice} from 'src/public';
 
 export const THREAD_SLICE_ROW = {
   // Base columns (tsq, ts, dur, id, depth).

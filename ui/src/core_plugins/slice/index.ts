@@ -14,15 +14,12 @@
 
 import {addSqlTableTab} from '../../frontend/sql_table_tab_command';
 import {sqlTableRegistry} from '../../frontend/widgets/sql/table/sql_table_registry';
-import {
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-} from '../../public';
+import {App} from '../../public/app';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 import {getSliceTable} from './table';
 
 class SlicePlugin implements PerfettoPlugin {
-  async onTraceLoad(ctx: PluginContextTrace) {
+  async onTraceLoad(ctx: App) {
     sqlTableRegistry['slice'] = getSliceTable();
     ctx.registerCommand({
       id: 'perfetto.ShowTable.slice',

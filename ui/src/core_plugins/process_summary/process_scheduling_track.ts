@@ -14,21 +14,21 @@
 
 import {BigintMath as BIMath} from '../../base/bigint_math';
 import {searchEq, searchRange} from '../../base/binary_search';
+import {Vector} from '../../base/geom';
 import {assertExists, assertTrue} from '../../base/logging';
-import {duration, time, Time} from '../../base/time';
+import {Time, duration, time} from '../../base/time';
+import {uuidv4Sql} from '../../base/uuid';
 import {Actions} from '../../common/actions';
 import {drawTrackHoverTooltip} from '../../common/canvas_utils';
-import {Color} from '../../core/color';
-import {colorForThread} from '../../core/colorizer';
 import {TrackData} from '../../common/track_data';
 import {TimelineFetcher} from '../../common/track_helper';
+import {colorForThread} from '../../core/colorizer';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
-import {Engine, Track} from '../../public';
+import {Color} from '../../public/color';
+import {Engine} from '../../trace_processor/engine';
+import {Track, TrackMouseEvent, TrackRenderContext} from '../../public/track';
 import {LONG, NUM, QueryResult} from '../../trace_processor/query_result';
-import {uuidv4Sql} from '../../base/uuid';
-import {TrackMouseEvent, TrackRenderContext} from '../../public/tracks';
-import {Vector} from '../../base/geom';
 
 export const PROCESS_SCHEDULING_TRACK_KIND = 'ProcessSchedulingTrack';
 

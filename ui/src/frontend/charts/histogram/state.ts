@@ -11,8 +11,9 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+
 import {raf} from '../../../core/raf_scheduler';
-import {Engine} from '../../../public';
+import {Engine} from '../../../trace_processor/engine';
 import {Row} from '../../../trace_processor/query_result';
 
 interface ChartConfig {

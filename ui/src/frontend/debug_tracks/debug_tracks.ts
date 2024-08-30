@@ -13,19 +13,19 @@
 // limitations under the License.
 
 import {uuidv4, uuidv4Sql} from '../../base/uuid';
-import {globals} from '../globals';
-import {TrackDescriptor} from '../../public';
-import {DebugSliceTrack} from './slice_track';
+import {raf} from '../../core/raf_scheduler';
+import {TrackDescriptor} from '../../public/track';
+import {TrackNode} from '../../public/workspace';
+import {Engine} from '../../trace_processor/engine';
 import {
   createPerfettoTable,
   matchesSqlValue,
   sqlValueToReadableString,
 } from '../../trace_processor/sql_utils';
-import {Engine} from '../../trace_processor/engine';
+import {globals} from '../globals';
 import {DebugCounterTrack} from './counter_track';
 import {ARG_PREFIX} from './details_tab';
-import {TrackNode} from '../../public/workspace';
-import {raf} from '../../core/raf_scheduler';
+import {DebugSliceTrack} from './slice_track';
 
 // We need to add debug tracks from the core and from plugins. In order to add a
 // debug track we need to pass a context through with we can add the track. This

@@ -13,38 +13,39 @@
 // limitations under the License.
 
 import m from 'mithril';
-
 import {Duration, duration, time} from '../../base/time';
 import {raf} from '../../core/raf_scheduler';
 import {BottomTab, NewBottomTabArgs} from '../../frontend/bottom_tab';
 import {GenericSliceDetailsTabConfig} from '../../frontend/generic_slice_details_tab';
+import {globals} from '../../frontend/globals';
 import {hasArgs, renderArguments} from '../../frontend/slice_args';
 import {renderDetails} from '../../frontend/slice_details';
-import {
-  getDescendantSliceTree,
-  getSlice,
-  getSliceFromConstraints,
-  SliceDetails,
-  SliceTreeNode,
-} from '../../trace_processor/sql_utils/slice';
-import {
-  asSliceSqlId,
-  SliceSqlId,
-} from '../../trace_processor/sql_utils/core_types';
 import {
   ColumnDescriptor,
   Table,
   TableData,
   widgetColumn,
 } from '../../frontend/tables/table';
+import {sliceRef} from '../../frontend/widgets/slice';
 import {TreeTable, TreeTableAttrs} from '../../frontend/widgets/treetable';
+import {SCROLL_JANK_V3_TRACK_KIND} from '../../public/track_kinds';
 import {NUM, STR} from '../../trace_processor/query_result';
+import {
+  SliceSqlId,
+  asSliceSqlId,
+} from '../../trace_processor/sql_utils/core_types';
+import {
+  SliceDetails,
+  SliceTreeNode,
+  getDescendantSliceTree,
+  getSlice,
+  getSliceFromConstraints,
+} from '../../trace_processor/sql_utils/slice';
 import {DetailsShell} from '../../widgets/details_shell';
 import {GridLayout, GridLayoutColumn} from '../../widgets/grid_layout';
 import {Section} from '../../widgets/section';
 import {MultiParagraphText, TextParagraph} from '../../widgets/text_paragraph';
 import {Tree, TreeNode} from '../../widgets/tree';
-
 import {
   EventLatencyCauseThreadTracks,
   EventLatencyStage,
@@ -54,13 +55,10 @@ import {
 } from './scroll_jank_cause_link_utils';
 import {ScrollJankCauseMap} from './scroll_jank_cause_map';
 import {
+  ScrollJankSlice,
   getScrollJankSlices,
   getSliceForTrack,
-  ScrollJankSlice,
 } from './scroll_jank_slice';
-import {sliceRef} from '../../frontend/widgets/slice';
-import {SCROLL_JANK_V3_TRACK_KIND} from '../../public';
-import {globals} from '../../frontend/globals';
 
 // Given a node in the slice tree, return a path from root to it.
 function getPath(slice: SliceTreeNode): string[] {

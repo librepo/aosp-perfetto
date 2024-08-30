@@ -12,18 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-} from '../../public';
-
+import {App} from '../../public/app';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 import * as cameraConstants from './googleCameraConstants';
 
 class GoogleCamera implements PerfettoPlugin {
-  private ctx!: PluginContextTrace;
+  private ctx!: App;
 
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     this.ctx = ctx;
 
     ctx.registerCommand({

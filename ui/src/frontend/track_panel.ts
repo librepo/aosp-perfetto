@@ -14,15 +14,25 @@
 
 import {hex} from 'color-convert';
 import m from 'mithril';
-
+import {classNames} from '../base/classnames';
 import {currentTargetOffset} from '../base/dom_utils';
+import {Size, VerticalBounds} from '../base/geom';
 import {Icons} from '../base/semantic_icons';
 import {TimeSpan} from '../base/time';
+import {Optional, exists} from '../base/utils';
 import {Actions} from '../common/actions';
+import {canvasClip} from '../common/canvas_utils';
+import {calculateResolution} from '../common/resolution';
+import {getLegacySelection} from '../common/state';
 import {TrackRenderer} from '../common/track_manager';
+import {featureFlags} from '../core/feature_flags';
 import {raf} from '../core/raf_scheduler';
-import {Track, TrackTags} from '../public';
-
+import {Track, TrackRenderContext, TrackTags} from '../public/track';
+import {TrackNode} from '../public/workspace';
+import {Button, ButtonBar} from '../widgets/button';
+import {Intent} from '../widgets/common';
+import {Popup, PopupPosition} from '../widgets/popup';
+import {Tree, TreeNode} from '../widgets/tree';
 import {checkerboard} from './checkerboard';
 import {
   SELECTION_FILL_COLOR,
@@ -30,23 +40,10 @@ import {
   TRACK_SHELL_WIDTH,
 } from './css_constants';
 import {globals} from './globals';
-import {generateTicks, TickType, getMaxMajorTicks} from './gridline_helper';
-import {Size, VerticalBounds} from '../base/geom';
+import {TickType, generateTicks, getMaxMajorTicks} from './gridline_helper';
 import {Panel} from './panel_container';
-import {drawVerticalLineAtTime} from './vertical_line_helper';
-import {classNames} from '../base/classnames';
-import {Button, ButtonBar} from '../widgets/button';
-import {Popup, PopupPosition} from '../widgets/popup';
-import {canvasClip} from '../common/canvas_utils';
 import {PxSpan, TimeScale} from './time_scale';
-import {getLegacySelection} from '../common/state';
-import {exists, Optional} from '../base/utils';
-import {Intent} from '../widgets/common';
-import {TrackRenderContext} from '../public/tracks';
-import {calculateResolution} from '../common/resolution';
-import {featureFlags} from '../core/feature_flags';
-import {Tree, TreeNode} from '../widgets/tree';
-import {TrackNode} from '../public/workspace';
+import {drawVerticalLineAtTime} from './vertical_line_helper';
 
 export const SHOW_TRACK_DETAILS_BUTTON = featureFlags.register({
   id: 'showTrackDetailsButton',

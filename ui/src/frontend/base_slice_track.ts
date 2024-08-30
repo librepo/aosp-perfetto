@@ -12,37 +12,41 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {AsyncDisposableStack} from '../base/disposable_stack';
+import {Vector, VerticalBounds} from '../base/geom';
 import {assertExists} from '../base/logging';
 import {clamp, floatEqual} from '../base/math_utils';
+import {cropText} from '../base/string_utils';
 import {Time, time} from '../base/time';
-import {exists, Optional} from '../base/utils';
+import {Optional, exists} from '../base/utils';
+import {uuidv4Sql} from '../base/uuid';
 import {Actions} from '../common/actions';
 import {
   drawIncompleteSlice,
   drawTrackHoverTooltip,
 } from '../common/canvas_utils';
-import {cropText} from '../base/string_utils';
-import {colorCompare} from '../core/color';
-import {UNEXPECTED_PINK} from '../core/colorizer';
 import {
   LegacySelection,
   SelectionKind,
   getLegacySelection,
 } from '../common/state';
+import {UNEXPECTED_PINK} from '../core/colorizer';
 import {featureFlags} from '../core/feature_flags';
 import {raf} from '../core/raf_scheduler';
-import {Engine, Slice, Track} from '../public';
+import {BUCKETS_PER_PIXEL, CacheKey} from '../core/timeline_cache';
+import {colorCompare} from '../public/color';
+import {Engine} from '../trace_processor/engine';
+import {
+  Slice,
+  Track,
+  TrackMouseEvent,
+  TrackRenderContext,
+} from '../public/track';
 import {LONG, NUM} from '../trace_processor/query_result';
-
 import {checkerboardExcept} from './checkerboard';
 import {globals} from './globals';
 import {DEFAULT_SLICE_LAYOUT, SliceLayout} from './slice_layout';
 import {NewTrackArgs} from './track';
-import {BUCKETS_PER_PIXEL, CacheKey} from '../core/timeline_cache';
-import {uuidv4Sql} from '../base/uuid';
-import {AsyncDisposableStack} from '../base/disposable_stack';
-import {TrackMouseEvent, TrackRenderContext} from '../public/tracks';
-import {Vector, VerticalBounds} from '../base/geom';
 
 // The common class that underpins all tracks drawing slices.
 

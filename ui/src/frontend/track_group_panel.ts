@@ -13,15 +13,22 @@
 // limitations under the License.
 
 import m from 'mithril';
-
+import {classNames} from '../base/classnames';
+import {Size} from '../base/geom';
 import {Icons} from '../base/semantic_icons';
+import {exists} from '../base/utils';
+import {Actions} from '../common/actions';
+import {canvasClip} from '../common/canvas_utils';
+import {calculateResolution} from '../common/resolution';
 import {TrackRenderer} from '../common/track_manager';
-import {TrackTags} from '../public';
-
+import {raf} from '../core/raf_scheduler';
+import {TrackRenderContext, TrackTags} from '../public/track';
+import {GroupNode} from '../public/workspace';
+import {Button} from '../widgets/button';
 import {TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
-import {Size} from '../base/geom';
 import {Panel} from './panel_container';
+import {PxSpan, TimeScale} from './time_scale';
 import {
   CrashButton,
   drawGridLines,
@@ -32,16 +39,6 @@ import {
   renderWakeupVertical,
   TrackContent,
 } from './track_panel';
-import {canvasClip} from '../common/canvas_utils';
-import {Button} from '../widgets/button';
-import {TrackRenderContext} from '../public/tracks';
-import {calculateResolution} from '../common/resolution';
-import {PxSpan, TimeScale} from './time_scale';
-import {exists} from '../base/utils';
-import {classNames} from '../base/classnames';
-import {GroupNode} from '../public/workspace';
-import {raf} from '../core/raf_scheduler';
-import {Actions} from '../common/actions';
 
 interface Attrs {
   readonly groupNode: GroupNode;

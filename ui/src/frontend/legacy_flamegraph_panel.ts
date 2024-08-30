@@ -13,9 +13,11 @@
 // limitations under the License.
 
 import m, {Vnode} from 'mithril';
-
+import {arrayEquals} from '../base/array_utils';
+import {AsyncLimiter} from '../base/async_limiter';
 import {findRef} from '../base/dom_utils';
 import {assertExists, assertTrue} from '../base/logging';
+import {Monitor} from '../base/monitor';
 import {time} from '../base/time';
 import {Actions} from '../common/actions';
 import {
@@ -28,29 +30,25 @@ import {
   viewingOptions,
 } from '../common/legacy_flamegraph_util';
 import {ProfileType} from '../common/state';
+import {LegacyFlamegraphCache} from '../core/legacy_flamegraph_cache';
 import {raf} from '../core/raf_scheduler';
-import {Button} from '../widgets/button';
+import {Engine} from '../trace_processor/engine';
+import {NUM, STR} from '../trace_processor/query_result';
+import {Button, ButtonBar} from '../widgets/button';
+import {Intent} from '../widgets/common';
+import {DetailsShell} from '../widgets/details_shell';
+import {EmptyState} from '../widgets/empty_state';
 import {Icon} from '../widgets/icon';
 import {Modal, ModalAttrs} from '../widgets/modal';
 import {Popup} from '../widgets/popup';
-import {EmptyState} from '../widgets/empty_state';
 import {Spinner} from '../widgets/spinner';
-
-import {Flamegraph, NodeRendering} from './legacy_flamegraph';
 import {globals} from './globals';
+import {Flamegraph, NodeRendering} from './legacy_flamegraph';
 import {debounce} from './rate_limiters';
 import {Router} from './router';
-import {ButtonBar} from '../widgets/button';
-import {DurationWidget} from './widgets/duration';
-import {DetailsShell} from '../widgets/details_shell';
-import {Intent} from '../widgets/common';
-import {Engine, NUM, STR} from '../public';
-import {Monitor} from '../base/monitor';
-import {arrayEquals} from '../base/array_utils';
 import {getCurrentTrace} from './sidebar';
 import {convertTraceToPprofAndDownload} from './trace_converter';
-import {AsyncLimiter} from '../base/async_limiter';
-import {LegacyFlamegraphCache} from '../core/legacy_flamegraph_cache';
+import {DurationWidget} from './widgets/duration';
 
 const HEADER_HEIGHT = 30;
 
