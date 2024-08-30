@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00b267b5_3731ae17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-30T09:31:27Z",
+      "side": 1,
+      "message": "Lalit, could you get a build out? I want to try and see how annoying (if any) it would be to have an additional panel.",
+      "revId": "47c041176c6f735ff53e056676a7a8638c8000fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
