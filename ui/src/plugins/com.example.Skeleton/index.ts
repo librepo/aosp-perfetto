@@ -12,15 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {App, AppWithoutTrace} from '../../public/app';
 import {
-  createStore,
   MetricVisualisation,
   PerfettoPlugin,
-  PluginContext,
-  PluginContextTrace,
   PluginDescriptor,
-  Store,
-} from '../../public';
+} from '../../public/plugin';
+import {Store, createStore} from '../../public/store';
 
 interface State {
   foo: string;
@@ -39,7 +37,7 @@ class Skeleton implements PerfettoPlugin {
    * This hook should be used for adding commands that don't depend on the
    * trace.
    */
-  onActivate(_: PluginContext): void {
+  onActivate(_: AppWithoutTrace): void {
     //
   }
 
@@ -51,7 +49,7 @@ class Skeleton implements PerfettoPlugin {
    * It should not be used for finding tracks from other plugins as there is no
    * guarantee those tracks will have been added yet.
    */
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     this.store = ctx.mountStore((_: unknown): State => {
       return {foo: 'bar'};
     });
@@ -96,22 +94,22 @@ class Skeleton implements PerfettoPlugin {
    * TODO(stevegolton): Update this comment if the semantics of track adding
    * changes.
    */
-  async onTraceReady(_ctx: PluginContextTrace): Promise<void> {}
+  async onTraceReady(_ctx: App): Promise<void> {}
 
   /**
    * This hook is called as the trace is being unloaded, such as when switching
    * traces. It should be used to clean up any trace related resources.
    */
-  async onTraceUnload(_: PluginContextTrace): Promise<void> {
+  async onTraceUnload(_: App): Promise<void> {
     this.store[Symbol.dispose]();
   }
 
   /**
    * This hook is called when this plugin is manually deactivated by the user.
    */
-  onDeactivate(_: PluginContext): void {}
+  onDeactivate(_: AppWithoutTrace): void {}
 
-  metricVisualisations(_: PluginContextTrace): MetricVisualisation[] {
+  metricVisualisations(_: App): MetricVisualisation[] {
     return [];
   }
 }

@@ -12,19 +12,20 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {NUM, Slice} from '../../public';
+import {assertExists} from '../../base/logging';
+import {Time} from '../../base/time';
+import {Actions} from '../../common/actions';
+import {getColorForSample} from '../../core/colorizer';
+import {LegacySelection, ProfileType} from '../../core/selection_manager';
 import {
   BaseSliceTrack,
   OnSliceClickArgs,
 } from '../../frontend/base_slice_track';
-import {NewTrackArgs} from '../../frontend/track';
-import {NAMED_ROW, NamedRow} from '../../frontend/named_slice_track';
-import {getColorForSample} from '../../core/colorizer';
-import {Time} from '../../base/time';
 import {globals} from '../../frontend/globals';
-import {Actions} from '../../common/actions';
-import {LegacySelection, ProfileType} from '../../core/selection_manager';
-import {assertExists} from '../../base/logging';
+import {NAMED_ROW, NamedRow} from '../../frontend/named_slice_track';
+import {NewTrackArgs} from '../../frontend/track';
+import {NUM} from '../../public/engine';
+import {Slice} from '../../public/track';
 
 interface PerfSampleRow extends NamedRow {
   callsiteId: number;

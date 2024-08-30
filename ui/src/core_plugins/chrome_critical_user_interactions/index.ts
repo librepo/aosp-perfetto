@@ -13,22 +13,16 @@
 // limitations under the License.
 
 import {v4 as uuidv4} from 'uuid';
-
 import {GenericSliceDetailsTabConfig} from '../../frontend/generic_slice_details_tab';
-import {
-  BottomTabToSCSAdapter,
-  PerfettoPlugin,
-  PluginContext,
-  PluginContextTrace,
-  PluginDescriptor,
-} from '../../public';
-
+import {globals} from '../../frontend/globals';
+import {App, AppWithoutTrace} from '../../public/app';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
+import {BottomTabToSCSAdapter} from '../../public/utils';
+import {TrackNode} from '../../public/workspace';
+import {CriticalUserInteractionTrack} from './critical_user_interaction_track';
 import {PageLoadDetailsPanel} from './page_load_details_panel';
 import {StartupDetailsPanel} from './startup_details_panel';
 import {WebContentInteractionPanel} from './web_content_interaction_details_panel';
-import {CriticalUserInteractionTrack} from './critical_user_interaction_track';
-import {TrackNode} from '../../public/workspace';
-import {globals} from '../../frontend/globals';
 
 function addCriticalUserInteractionTrack() {
   const track = new TrackNode(
@@ -40,7 +34,7 @@ function addCriticalUserInteractionTrack() {
 }
 
 class CriticalUserInteractionPlugin implements PerfettoPlugin {
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     ctx.registerTrack({
       uri: CriticalUserInteractionTrack.kind,
       tags: {
@@ -112,7 +106,7 @@ class CriticalUserInteractionPlugin implements PerfettoPlugin {
     );
   }
 
-  onActivate(ctx: PluginContext): void {
+  onActivate(ctx: AppWithoutTrace): void {
     ctx.registerCommand({
       id: 'perfetto.CriticalUserInteraction.AddInteractionTrack',
       name: 'Add track: Chrome interactions',

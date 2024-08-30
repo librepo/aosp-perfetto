@@ -16,51 +16,47 @@ import m from 'mithril';
 
 import {assertExists, assertFalse} from '../../base/logging';
 import {Monitor} from '../../base/monitor';
+import {time} from '../../base/time';
+import {Actions} from '../../common/actions';
+import {SHOW_HEAP_GRAPH_DOMINATOR_TREE_FLAG} from '../../common/legacy_flamegraph_util';
 import {LegacyFlamegraphCache} from '../../core/legacy_flamegraph_cache';
-import {
-  HeapProfileSelection,
-  LegacySelection,
-  ProfileType,
-} from '../../core/selection_manager';
-import {
-  LegacyFlamegraphDetailsPanel,
-  profileType,
-} from '../../frontend/legacy_flamegraph_panel';
-import {Timestamp} from '../../frontend/widgets/timestamp';
-import {
-  Engine,
-  HEAP_PROFILE_TRACK_KIND,
-  LegacyDetailsPanel,
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-} from '../../public';
-import {NUM} from '../../trace_processor/query_result';
-import {DetailsShell} from '../../widgets/details_shell';
-
-import {HeapProfileTrack} from './heap_profile_track';
 import {
   QueryFlamegraph,
   QueryFlamegraphAttrs,
   USE_NEW_FLAMEGRAPH_IMPL,
   metricsFromTableOrSubquery,
 } from '../../core/query_flamegraph';
-import {time} from '../../base/time';
-import {Popup} from '../../widgets/popup';
-import {Icon} from '../../widgets/icon';
-import {Button} from '../../widgets/button';
-import {Intent} from '../../widgets/common';
+import {raf} from '../../core/raf_scheduler';
+import {
+  HeapProfileSelection,
+  LegacySelection,
+  ProfileType,
+} from '../../core/selection_manager';
+import {globals} from '../../frontend/globals';
+import {
+  LegacyFlamegraphDetailsPanel,
+  profileType,
+} from '../../frontend/legacy_flamegraph_panel';
+import {Router} from '../../frontend/router';
 import {getCurrentTrace} from '../../frontend/sidebar';
 import {convertTraceToPprofAndDownload} from '../../frontend/trace_converter';
-import {raf} from '../../core/raf_scheduler';
-import {globals} from '../../frontend/globals';
+import {Timestamp} from '../../frontend/widgets/timestamp';
+import {App} from '../../public/app';
+import {Engine} from '../../public/engine';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
+import {LegacyDetailsPanel} from '../../public/track';
+import {HEAP_PROFILE_TRACK_KIND} from '../../public/track_kinds';
+import {NUM} from '../../trace_processor/query_result';
+import {Button} from '../../widgets/button';
+import {Intent} from '../../widgets/common';
+import {DetailsShell} from '../../widgets/details_shell';
+import {Icon} from '../../widgets/icon';
 import {Modal} from '../../widgets/modal';
-import {Router} from '../../frontend/router';
-import {Actions} from '../../common/actions';
-import {SHOW_HEAP_GRAPH_DOMINATOR_TREE_FLAG} from '../../common/legacy_flamegraph_util';
+import {Popup} from '../../widgets/popup';
+import {HeapProfileTrack} from './heap_profile_track';
 
 class HeapProfilePlugin implements PerfettoPlugin {
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     const result = await ctx.engine.query(`
       select distinct upid from heap_profile_allocation
       union

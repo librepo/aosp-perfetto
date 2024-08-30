@@ -13,26 +13,23 @@
 // limitations under the License.
 
 import {removeFalsyValues} from '../../base/array_utils';
-import {ASYNC_SLICE_TRACK_KIND} from '../../public';
-import {
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-} from '../../public';
+import {App} from '../../public/app';
+import {NUM, NUM_NULL, STR, STR_NULL} from '../../public/engine';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
+import {ASYNC_SLICE_TRACK_KIND} from '../../public/track_kinds';
 import {getThreadUriPrefix, getTrackName} from '../../public/utils';
-import {NUM, NUM_NULL, STR, STR_NULL} from '../../trace_processor/query_result';
 
 import {AsyncSliceTrack} from './async_slice_track';
 
 class AsyncSlicePlugin implements PerfettoPlugin {
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     await this.addGlobalAsyncTracks(ctx);
     await this.addProcessAsyncSliceTracks(ctx);
     await this.addThreadAsyncSliceTracks(ctx);
     await this.addUserAsyncSliceTracks(ctx);
   }
 
-  async addGlobalAsyncTracks(ctx: PluginContextTrace): Promise<void> {
+  async addGlobalAsyncTracks(ctx: App): Promise<void> {
     const {engine} = ctx;
     const rawGlobalAsyncTracks = await engine.query(`
       with global_tracks_grouped as (
@@ -84,7 +81,7 @@ class AsyncSlicePlugin implements PerfettoPlugin {
     }
   }
 
-  async addProcessAsyncSliceTracks(ctx: PluginContextTrace): Promise<void> {
+  async addProcessAsyncSliceTracks(ctx: App): Promise<void> {
     const result = await ctx.engine.query(`
       select
         upid,
@@ -143,7 +140,7 @@ class AsyncSlicePlugin implements PerfettoPlugin {
     }
   }
 
-  async addThreadAsyncSliceTracks(ctx: PluginContextTrace): Promise<void> {
+  async addThreadAsyncSliceTracks(ctx: App): Promise<void> {
     const result = await ctx.engine.query(`
       include perfetto module viz.summary.slices;
       include perfetto module viz.summary.threads;
@@ -220,7 +217,7 @@ class AsyncSlicePlugin implements PerfettoPlugin {
     }
   }
 
-  async addUserAsyncSliceTracks(ctx: PluginContextTrace): Promise<void> {
+  async addUserAsyncSliceTracks(ctx: App): Promise<void> {
     const {engine} = ctx;
     const result = await engine.query(`
       with grouped_packages as materialized (

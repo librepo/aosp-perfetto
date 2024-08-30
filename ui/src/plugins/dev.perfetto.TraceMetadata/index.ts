@@ -12,16 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {
-  NUM,
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-} from '../../public';
 import {SimpleSliceTrack} from '../../frontend/simple_slice_track';
+import {App} from '../../public/app';
+import {NUM} from '../../public/engine';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 
 class TraceMetadata implements PerfettoPlugin {
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     const res = await ctx.engine.query(`
       select count() as cnt from (select 1 from clock_snapshot limit 1)
     `);

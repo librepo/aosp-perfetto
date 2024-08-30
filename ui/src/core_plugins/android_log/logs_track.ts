@@ -16,8 +16,8 @@ import {Time, duration, time} from '../../base/time';
 import {LIMIT, TrackData} from '../../common/track_data';
 import {TimelineFetcher} from '../../common/track_helper';
 import {checkerboardExcept} from '../../frontend/checkerboard';
-import {Engine, LONG, NUM, Track} from '../../public';
-import {TrackRenderContext} from '../../public/tracks';
+import {Engine, LONG, NUM} from '../../public/engine';
+import {Track, TrackRenderContext} from '../../public/track';
 
 export interface Data extends TrackData {
   // Total number of log events within [start, end], before any quantization.

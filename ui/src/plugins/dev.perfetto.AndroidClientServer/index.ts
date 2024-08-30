@@ -12,17 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {
-  NUM,
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-  STR,
-} from '../../public';
-import {addDebugSliceTrack} from '../../public';
+import {addDebugSliceTrack} from '../../public/debug_tracks';
+import {App} from '../../public/app';
+import {NUM, STR} from '../../public/engine';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 
 class AndroidClientServer implements PerfettoPlugin {
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     ctx.registerCommand({
       id: 'dev.perfetto.AndroidClientServer#ThreadRuntimeIPC',
       name: 'Show dependencies in client server model',

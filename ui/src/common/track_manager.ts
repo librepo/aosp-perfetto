@@ -12,12 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Optional} from '../base/utils';
-import {Registry} from '../base/registry';
-import {Track, TrackDescriptor} from '../public';
-
 import {AsyncLimiter} from '../base/async_limiter';
-import {TrackRenderContext} from '../public/tracks';
+import {Registry} from '../base/registry';
+import {Optional} from '../base/utils';
+import {Track, TrackDescriptor, TrackRenderContext} from '../public/track';
 
 export interface TrackRenderer {
   readonly track: Track;

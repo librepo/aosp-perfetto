@@ -14,25 +14,23 @@
 
 import m from 'mithril';
 import {v4 as uuidv4} from 'uuid';
-
 import {assertExists} from '../base/logging';
+import {Actions} from '../common/actions';
 import {QueryResponse, runQuery} from '../common/queries';
 import {raf} from '../core/raf_scheduler';
+import {Engine} from '../public/engine';
+import {BottomTabToTabAdapter} from '../public/utils';
 import {QueryError} from '../trace_processor/query_result';
+import {Button} from '../widgets/button';
+import {PopupMenu2} from '../widgets/menu';
+import {PopupPosition} from '../widgets/popup';
+import {BottomTab, NewBottomTabArgs} from './bottom_tab';
 import {
   AddDebugTrackMenu,
   uuidToViewName,
 } from './debug_tracks/add_debug_track_menu';
-import {Button} from '../widgets/button';
-import {PopupMenu2} from '../widgets/menu';
-import {PopupPosition} from '../widgets/popup';
-
-import {BottomTab, NewBottomTabArgs} from './bottom_tab';
-import {QueryTable} from './query_table';
 import {globals} from './globals';
-import {Actions} from '../common/actions';
-import {BottomTabToTabAdapter} from '../public/utils';
-import {Engine} from '../public';
+import {QueryTable} from './query_table';
 
 interface QueryResultTabConfig {
   readonly query: string;

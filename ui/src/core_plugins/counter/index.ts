@@ -12,25 +12,24 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {Time, duration, time} from '../../base/time';
+import {Optional, exists} from '../../base/utils';
+import {CounterOptions} from '../../frontend/base_counter_track';
+import {App} from '../../public/app';
 import {
-  NUM_NULL,
-  STR_NULL,
+  Engine,
+  LONG,
   LONG_NULL,
   NUM,
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
+  NUM_NULL,
   STR,
-  LONG,
-  Engine,
-  COUNTER_TRACK_KIND,
-} from '../../public';
+  STR_NULL,
+} from '../../public/engine';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
+import {COUNTER_TRACK_KIND} from '../../public/track_kinds';
 import {getThreadUriPrefix, getTrackName} from '../../public/utils';
-import {CounterOptions} from '../../frontend/base_counter_track';
-import {TraceProcessorCounterTrack} from './trace_processor_counter_track';
 import {CounterDetailsPanel} from './counter_details_panel';
-import {Time, duration, time} from '../../base/time';
-import {exists, Optional} from '../../base/utils';
+import {TraceProcessorCounterTrack} from './trace_processor_counter_track';
 
 const NETWORK_TRACK_REGEX = new RegExp('^.* (Received|Transmitted)( KB)?$');
 const ENTITY_RESIDENCY_REGEX = new RegExp('^Entity residency:');
@@ -138,7 +137,7 @@ async function getCounterEventBounds(
 }
 
 class CounterPlugin implements PerfettoPlugin {
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     await this.addCounterTracks(ctx);
     await this.addGpuFrequencyTracks(ctx);
     await this.addCpuFreqLimitCounterTracks(ctx);
@@ -147,7 +146,7 @@ class CounterPlugin implements PerfettoPlugin {
     await this.addProcessCounterTracks(ctx);
   }
 
-  private async addCounterTracks(ctx: PluginContextTrace) {
+  private async addCounterTracks(ctx: App) {
     const result = await ctx.engine.query(`
       select name, id, unit
       from (
@@ -200,7 +199,7 @@ class CounterPlugin implements PerfettoPlugin {
     }
   }
 
-  async addCpuFreqLimitCounterTracks(ctx: PluginContextTrace): Promise<void> {
+  async addCpuFreqLimitCounterTracks(ctx: App): Promise<void> {
     const cpuFreqLimitCounterTracksSql = `
       select name, id
       from cpu_counter_track
@@ -212,7 +211,7 @@ class CounterPlugin implements PerfettoPlugin {
     this.addCpuCounterTracks(ctx, cpuFreqLimitCounterTracksSql, 'cpuFreqLimit');
   }
 
-  async addCpuPerfCounterTracks(ctx: PluginContextTrace): Promise<void> {
+  async addCpuPerfCounterTracks(ctx: App): Promise<void> {
     // Perf counter tracks are bound to CPUs, follow the scheduling and
     // frequency track naming convention ("Cpu N ...").
     // Note: we might not have a track for a given cpu if no data was seen from
@@ -229,7 +228,7 @@ class CounterPlugin implements PerfettoPlugin {
   }
 
   async addCpuCounterTracks(
-    ctx: PluginContextTrace,
+    ctx: App,
     sql: string,
     scope: string,
   ): Promise<void> {
@@ -266,7 +265,7 @@ class CounterPlugin implements PerfettoPlugin {
     }
   }
 
-  async addThreadCounterTracks(ctx: PluginContextTrace): Promise<void> {
+  async addThreadCounterTracks(ctx: App): Promise<void> {
     const result = await ctx.engine.query(`
       select
         thread_counter_track.name as trackName,
@@ -334,7 +333,7 @@ class CounterPlugin implements PerfettoPlugin {
     }
   }
 
-  async addProcessCounterTracks(ctx: PluginContextTrace): Promise<void> {
+  async addProcessCounterTracks(ctx: App): Promise<void> {
     const result = await ctx.engine.query(`
     select
       process_counter_track.id as trackId,
@@ -392,7 +391,7 @@ class CounterPlugin implements PerfettoPlugin {
     }
   }
 
-  private async addGpuFrequencyTracks(ctx: PluginContextTrace) {
+  private async addGpuFrequencyTracks(ctx: App) {
     const engine = ctx.engine;
     const numGpus = ctx.trace.gpuCount;
 

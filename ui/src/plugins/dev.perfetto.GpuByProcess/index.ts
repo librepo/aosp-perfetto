@@ -13,19 +13,15 @@
 // limitations under the License.
 
 import {
-  NUM_NULL,
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-  STR_NULL,
-  Slice,
-} from '../../public';
-import {
   NAMED_ROW,
   NamedRow,
   NamedSliceTrack,
 } from '../../frontend/named_slice_track';
 import {NewTrackArgs} from '../../frontend/track';
+import {App} from '../../public/app';
+import {NUM_NULL, STR_NULL} from '../../public/engine';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
+import {Slice} from '../../public/track';
 
 class GpuPidTrack extends NamedSliceTrack {
   upid: number;
@@ -53,7 +49,7 @@ class GpuPidTrack extends NamedSliceTrack {
 }
 
 class GpuByProcess implements PerfettoPlugin {
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     // Find all unique upid values in gpu_slices and join with process table.
     const results = await ctx.engine.query(`
       WITH slice_upids AS (
@@ -91,7 +87,7 @@ class GpuByProcess implements PerfettoPlugin {
     }
   }
 
-  async onTraceUnload(_: PluginContextTrace): Promise<void> {}
+  async onTraceUnload(_: App): Promise<void> {}
 }
 
 export const plugin: PluginDescriptor = {

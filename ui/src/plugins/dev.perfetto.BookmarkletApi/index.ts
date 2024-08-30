@@ -12,36 +12,32 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {
-  PerfettoPlugin,
-  PluginContext,
-  PluginContextTrace,
-  PluginDescriptor,
-} from '../../public';
+import {App, AppWithoutTrace} from '../../public/app';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 
 declare global {
   interface Window {
-    ctx: PluginContext | PluginContextTrace | undefined;
+    ctx: AppWithoutTrace | App | undefined;
   }
 }
 
 class BookmarkletApi implements PerfettoPlugin {
-  private pluginCtx?: PluginContext;
+  private pluginCtx?: AppWithoutTrace;
 
-  onActivate(pluginCtx: PluginContext): void {
+  onActivate(pluginCtx: AppWithoutTrace): void {
     this.pluginCtx = pluginCtx;
     window.ctx = pluginCtx;
   }
 
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     window.ctx = ctx;
   }
 
-  async onTraceUnload(_: PluginContextTrace): Promise<void> {
+  async onTraceUnload(_: App): Promise<void> {
     window.ctx = this.pluginCtx;
   }
 
-  onDeactivate(_: PluginContext): void {
+  onDeactivate(_: AppWithoutTrace): void {
     window.ctx = undefined;
   }
 }

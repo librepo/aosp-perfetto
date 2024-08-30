@@ -13,20 +13,16 @@
 // limitations under the License.
 
 import m from 'mithril';
-
-import {CPU_SLICE_TRACK_KIND} from '../../public';
 import {SliceDetailsPanel} from '../../frontend/slice_details_panel';
-import {
-  Engine,
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-} from '../../public';
+import {App} from '../../public/app';
+import {Engine} from '../../public/engine';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
+import {CPU_SLICE_TRACK_KIND} from '../../public/track_kinds';
 import {NUM, STR_NULL} from '../../trace_processor/query_result';
 import {CpuSliceTrack} from './cpu_slice_track';
 
 class CpuSlices implements PerfettoPlugin {
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     const cpus = ctx.trace.cpus;
     const cpuToClusterType = await this.getAndroidCpuClusterTypes(ctx.engine);
 

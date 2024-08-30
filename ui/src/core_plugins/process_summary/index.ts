@@ -12,33 +12,30 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-} from '../../public';
+import {App} from '../../public/app';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 import {getThreadOrProcUri} from '../../public/utils';
 import {NUM, NUM_NULL, STR} from '../../trace_processor/query_result';
 
 import {
-  Config as ProcessSchedulingTrackConfig,
   PROCESS_SCHEDULING_TRACK_KIND,
   ProcessSchedulingTrack,
+  Config as ProcessSchedulingTrackConfig,
 } from './process_scheduling_track';
 import {
-  Config as ProcessSummaryTrackConfig,
   PROCESS_SUMMARY_TRACK,
   ProcessSummaryTrack,
+  Config as ProcessSummaryTrackConfig,
 } from './process_summary_track';
 
 // This plugin now manages both process "scheduling" and "summary" tracks.
 class ProcessSummaryPlugin implements PerfettoPlugin {
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     await this.addProcessTrackGroups(ctx);
     await this.addKernelThreadSummary(ctx);
   }
 
-  private async addProcessTrackGroups(ctx: PluginContextTrace): Promise<void> {
+  private async addProcessTrackGroups(ctx: App): Promise<void> {
     const cpuCount = Math.max(...ctx.trace.cpus, -1) + 1;
 
     const result = await ctx.engine.query(`
@@ -149,7 +146,7 @@ class ProcessSummaryPlugin implements PerfettoPlugin {
     }
   }
 
-  private async addKernelThreadSummary(ctx: PluginContextTrace): Promise<void> {
+  private async addKernelThreadSummary(ctx: App): Promise<void> {
     const {engine} = ctx;
 
     // Identify kernel threads if this is a linux system trace, and sufficient

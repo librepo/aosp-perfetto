@@ -12,15 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {
-  expandProcessName,
-  BlockingCallMetricData,
-  MetricHandler,
-} from './metricUtils';
-import {PluginContextTrace} from '../../../public';
 import {SimpleSliceTrackConfig} from '../../../frontend/simple_slice_track';
+import {App} from '../../../public/app';
 import {addJankCUJDebugTrack} from '../../dev.perfetto.AndroidCujs';
 import {addAndPinSliceTrack} from '../../dev.perfetto.AndroidCujs/trackUtils';
+import {
+  BlockingCallMetricData,
+  MetricHandler,
+  expandProcessName,
+} from './metricUtils';
 
 class BlockingCallMetricHandler implements MetricHandler {
   /**
@@ -49,23 +49,17 @@ class BlockingCallMetricHandler implements MetricHandler {
    * Adds the debug tracks for Blocking Call metrics
    *
    * @param {BlockingCallMetricData} metricData Parsed metric data for the cuj scoped jank
-   * @param {PluginContextTrace} ctx PluginContextTrace for trace related properties and methods
+   * @param {App} ctx for trace related properties and methods
    * @returns {void} Adds one track for Jank CUJ slice and one for Janky CUJ frames
    */
-  public addMetricTrack(
-    metricData: BlockingCallMetricData,
-    ctx: PluginContextTrace,
-  ): void {
+  public addMetricTrack(metricData: BlockingCallMetricData, ctx: App): void {
     this.pinSingleCuj(ctx, metricData);
     const {config: blockingCallMetricConfig, trackName: trackName} =
       this.blockingCallTrackConfig(metricData);
     addAndPinSliceTrack(ctx, blockingCallMetricConfig, trackName);
   }
 
-  private pinSingleCuj(
-    ctx: PluginContextTrace,
-    metricData: BlockingCallMetricData,
-  ) {
+  private pinSingleCuj(ctx: App, metricData: BlockingCallMetricData) {
     const trackName = `Jank CUJ: ${metricData.cujName}`;
     addJankCUJDebugTrack(ctx, trackName, metricData.cujName);
   }

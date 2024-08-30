@@ -13,11 +13,10 @@
 // limitations under the License.
 
 import m from 'mithril';
-
-import {SqlValue} from '../../../../trace_processor/query_result';
-import {Engine} from '../../../../public';
-import {SortDirection} from '../../../../base/comparison_utils';
 import {arrayEquals} from '../../../../base/array_utils';
+import {SortDirection} from '../../../../base/comparison_utils';
+import {Engine} from '../../../../public/engine';
+import {SqlValue} from '../../../../trace_processor/query_result';
 
 // We are dealing with two types of columns here:
 // - Column, which is shown to a user in table (high-level, ColumnTable).

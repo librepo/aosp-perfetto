@@ -13,18 +13,15 @@
 // limitations under the License.
 
 import {
-  LONG,
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-} from '../../public';
-import {
   SimpleSliceTrack,
   SimpleSliceTrackConfig,
 } from '../../frontend/simple_slice_track';
+import {App} from '../../public/app';
+import {LONG} from '../../public/engine';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 
 class AndroidStartup implements PerfettoPlugin {
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     const e = ctx.engine;
     await e.query(`include perfetto module android.startup.startups;`);
 

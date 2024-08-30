@@ -13,13 +13,9 @@
 // limitations under the License.
 
 import {Optional} from '../../base/utils';
+import {App, AppWithoutTrace} from '../../public/app';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 import {GroupNode, TrackNode} from '../../public/workspace';
-import {
-  PerfettoPlugin,
-  PluginContext,
-  PluginContextTrace,
-  PluginDescriptor,
-} from '../../public';
 
 const PLUGIN_ID = 'dev.perfetto.RestorePinnedTrack';
 const SAVED_TRACKS_KEY = `${PLUGIN_ID}#savedPerfettoTracks`;
@@ -32,11 +28,11 @@ const SAVED_TRACKS_KEY = `${PLUGIN_ID}#savedPerfettoTracks`;
  * without numbers.
  */
 class RestorePinnedTrack implements PerfettoPlugin {
-  onActivate(_ctx: PluginContext): void {}
+  onActivate(_ctx: AppWithoutTrace): void {}
 
-  private ctx!: PluginContextTrace;
+  private ctx!: App;
 
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     this.ctx = ctx;
     ctx.registerCommand({
       id: `${PLUGIN_ID}#save`,

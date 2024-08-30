@@ -12,15 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {SimpleSliceTrackConfig} from '../../../frontend/simple_slice_track';
+import {App} from '../../../public/app';
+import {addAndPinSliceTrack} from '../../dev.perfetto.AndroidCujs/trackUtils';
 import {
   expandProcessName,
   FullTraceMetricData,
   JankType,
   MetricHandler,
 } from './metricUtils';
-import {PluginContextTrace} from '../../../public';
-import {addAndPinSliceTrack} from '../../dev.perfetto.AndroidCujs/trackUtils';
-import {SimpleSliceTrackConfig} from '../../../frontend/simple_slice_track';
 
 class FullTraceJankMetricHandler implements MetricHandler {
   /**
@@ -47,13 +47,10 @@ class FullTraceJankMetricHandler implements MetricHandler {
    * Adds the debug track for full trace jank metrics
    *
    * @param {FullTraceMetricData} metricData Parsed metric data for the full trace jank
-   * @param {PluginContextTrace} ctx PluginContextTrace for trace related properties and methods
+   * @param {App} ctx for trace related properties and methods
    * @returns {void} Adds one track for Jank slice
    */
-  public async addMetricTrack(
-    metricData: FullTraceMetricData,
-    ctx: PluginContextTrace,
-  ) {
+  public async addMetricTrack(metricData: FullTraceMetricData, ctx: App) {
     const INCLUDE_PREQUERY = `
     INCLUDE PERFETTO MODULE android.frames.jank_type;
     INCLUDE PERFETTO MODULE slices.slices;

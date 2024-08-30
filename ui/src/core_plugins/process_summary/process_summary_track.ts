@@ -14,15 +14,15 @@
 
 import {BigintMath} from '../../base/bigint_math';
 import {assertExists, assertTrue} from '../../base/logging';
-import {duration, Time, time} from '../../base/time';
-import {colorForTid} from '../../core/colorizer';
+import {Time, duration, time} from '../../base/time';
+import {uuidv4Sql} from '../../base/uuid';
 import {TrackData} from '../../common/track_data';
 import {TimelineFetcher} from '../../common/track_helper';
+import {colorForTid} from '../../core/colorizer';
 import {checkerboardExcept} from '../../frontend/checkerboard';
-import {Engine, Track} from '../../public';
+import {Engine} from '../../public/engine';
+import {Track, TrackRenderContext} from '../../public/track';
 import {LONG, NUM} from '../../trace_processor/query_result';
-import {uuidv4Sql} from '../../base/uuid';
-import {TrackRenderContext} from '../../public/tracks';
 
 export const PROCESS_SUMMARY_TRACK = 'ProcessSummaryTrack';
 

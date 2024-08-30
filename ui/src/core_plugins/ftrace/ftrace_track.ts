@@ -12,18 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {Monitor} from '../../base/monitor';
 import {duration, Time, time} from '../../base/time';
-import {colorForFtrace} from '../../core/colorizer';
-import {LIMIT} from '../../common/track_data';
+import {LIMIT, TrackData} from '../../common/track_data';
 import {TimelineFetcher} from '../../common/track_helper';
+import {colorForFtrace} from '../../core/colorizer';
 import {checkerboardExcept} from '../../frontend/checkerboard';
-import {TrackData} from '../../common/track_data';
-import {Engine, Track} from '../../public';
+import {Engine} from '../../public/engine';
+import {Store} from '../../public/store';
+import {Track, TrackRenderContext} from '../../public/track';
 import {LONG, STR} from '../../trace_processor/query_result';
 import {FtraceFilter} from './common';
-import {Store} from '../../public';
-import {Monitor} from '../../base/monitor';
-import {TrackRenderContext} from '../../public/tracks';
 
 const MARGIN = 2;
 const RECT_HEIGHT = 18;

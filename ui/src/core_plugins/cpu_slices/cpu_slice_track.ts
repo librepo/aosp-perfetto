@@ -14,27 +14,27 @@
 
 import {BigintMath as BIMath} from '../../base/bigint_math';
 import {search, searchEq, searchSegment} from '../../base/binary_search';
+import {Vector} from '../../base/geom';
 import {assertExists, assertTrue} from '../../base/logging';
-import {Duration, duration, Time, time} from '../../base/time';
+import {cropText} from '../../base/string_utils';
+import {Duration, Time, duration, time} from '../../base/time';
+import {uuidv4Sql} from '../../base/uuid';
 import {Actions} from '../../common/actions';
-import {getLegacySelection} from '../../common/state';
 import {
   drawDoubleHeadedArrow,
   drawIncompleteSlice,
   drawTrackHoverTooltip,
 } from '../../common/canvas_utils';
-import {cropText} from '../../base/string_utils';
-import {Color} from '../../core/color';
-import {colorForThread} from '../../core/colorizer';
+import {getLegacySelection} from '../../common/state';
 import {TrackData} from '../../common/track_data';
 import {TimelineFetcher} from '../../common/track_helper';
+import {colorForThread} from '../../core/colorizer';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
-import {Vector} from '../../base/geom';
-import {Engine, Track} from '../../public';
+import {Color} from '../../public/color';
+import {Engine} from '../../public/engine';
+import {Track, TrackMouseEvent, TrackRenderContext} from '../../public/track';
 import {LONG, NUM} from '../../trace_processor/query_result';
-import {uuidv4Sql} from '../../base/uuid';
-import {TrackMouseEvent, TrackRenderContext} from '../../public/tracks';
 
 export interface Data extends TrackData {
   // Slices are stored in a columnar fashion. All fields have the same length.

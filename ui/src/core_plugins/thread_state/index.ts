@@ -12,26 +12,26 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {removeFalsyValues} from '../../base/array_utils';
 import {uuidv4} from '../../base/uuid';
-import {THREAD_STATE_TRACK_KIND} from '../../public';
-import {asThreadStateSqlId} from '../../trace_processor/sql_utils/core_types';
+import {addSqlTableTab} from '../../frontend/sql_table_tab_command';
 import {ThreadStateTab} from '../../frontend/thread_state_tab';
+import {sqlTableRegistry} from '../../frontend/widgets/sql/table/sql_table_registry';
+import {App} from '../../public/app';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
+import {THREAD_STATE_TRACK_KIND} from '../../public/track_kinds';
 import {
   BottomTabToSCSAdapter,
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-} from '../../public';
-import {getThreadUriPrefix, getTrackName} from '../../public/utils';
+  getThreadUriPrefix,
+  getTrackName,
+} from '../../public/utils';
 import {NUM, NUM_NULL, STR_NULL} from '../../trace_processor/query_result';
-import {ThreadStateTrack} from './thread_state_track';
-import {removeFalsyValues} from '../../base/array_utils';
+import {asThreadStateSqlId} from '../../trace_processor/sql_utils/core_types';
 import {getThreadStateTable} from './table';
-import {sqlTableRegistry} from '../../frontend/widgets/sql/table/sql_table_registry';
-import {addSqlTableTab} from '../../frontend/sql_table_tab_command';
+import {ThreadStateTrack} from './thread_state_track';
 
 class ThreadState implements PerfettoPlugin {
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     const {engine} = ctx;
 
     const result = await engine.query(`
