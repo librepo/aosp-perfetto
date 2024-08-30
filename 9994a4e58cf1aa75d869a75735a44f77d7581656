@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4160f2a7_623b0c6b",
+        "filename": "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-30T16:44:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "985b2cfe_940af089",
+      "range": {
+        "startLine": 62,
+        "startChar": 21,
+        "endLine": 62,
+        "endChar": 65
+      },
+      "revId": "9994a4e58cf1aa75d869a75735a44f77d7581656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80199705_8cbc1c46",
@@ -96,6 +120,30 @@
           ]
         }
       ],
+      "revId": "9994a4e58cf1aa75d869a75735a44f77d7581656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d3e68f6_193ab348",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-30T16:44:07Z",
+      "side": 1,
+      "message": "I\u0027d really like to avoid spreading deps on classes like that. The structs are really just for interchange between tokenizer -\u003e sorter -\u003e parser. Otherwise you get into soup where everything depends on everything else.\n\n(also I\u0027m anticpiating the day where the JSON parser also has to do this 😊)",
+      "parentUuid": "80199705_8cbc1c46",
+      "range": {
+        "startLine": 164,
+        "startChar": 75,
+        "endLine": 165,
+        "endChar": 67
+      },
       "revId": "9994a4e58cf1aa75d869a75735a44f77d7581656",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
