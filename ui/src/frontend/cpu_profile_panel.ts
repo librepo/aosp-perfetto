@@ -15,7 +15,6 @@
 import m from 'mithril';
 
 import {globals} from './globals';
-import {CallsiteInfo} from '../common/legacy_flamegraph_util';
 
 interface CpuProfileDetailsPanelAttrs {}
 

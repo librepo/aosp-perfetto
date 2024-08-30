@@ -21,7 +21,6 @@ import {
   OnSliceOverArgs,
 } from '../../frontend/base_slice_track';
 import {globals} from '../../frontend/globals';
-import {profileType} from '../../frontend/legacy_flamegraph_panel';
 import {NewTrackArgs} from '../../frontend/track';
 import {Slice} from '../../public';
 import {STR} from '../../trace_processor/query_result';
