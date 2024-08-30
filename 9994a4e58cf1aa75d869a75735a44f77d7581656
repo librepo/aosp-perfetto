@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "985b2cfe_940af089",
+        "filename": "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-08-30T10:08:33Z",
+      "side": 1,
+      "message": "this will always return the same frame so you will end up overriding the symbol_set_id.\n\nHaving no real mapping and no real address is not that well supported in the current code. We should probably rethink the whole mapping / frame tracking. But for now I think the easiest would be to change the MappingTracker API slightly: Add a new DummyMapping class and change MappingTracker::GetDummyMapping to MappingTracker::CreateDummyMapping\n\nI\u0027ll ping you on chat about this. Happy to implement it also as we could probably reuse it in the V8 code.",
+      "range": {
+        "startLine": 62,
+        "startChar": 21,
+        "endLine": 62,
+        "endChar": 65
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c7820dc7_08ddbff4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/legacy_v8_cpu_profile_tracker.cc",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "  FrameId frame_id \u003d context_-\u003estorage-\u003estack_profile_frame_table().row_count();\n  context_-\u003estorage-\u003emutable_stack_profile_frame_table()-\u003eInsert(\n      {frame_id, std::nullopt, std::nullopt, std::nullopt});\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9994a4e58cf1aa75d869a75735a44f77d7581656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80199705_8cbc1c46",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-08-30T10:08:33Z",
+      "side": 1,
+      "message": "REcommended: pass event instead. Makes it harder to mess up the param order.",
+      "range": {
+        "startLine": 164,
+        "startChar": 75,
+        "endLine": 165,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c8da64a3_cb3d66e9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/proto_trace_parser_impl.cc",
+              "range": {
+                "startLine": 164,
+                "startChar": 0,
+                "endLine": 166,
+                "endChar": 0
+              },
+              "replacement": "  base::Status status \u003d\n      context_-\u003elegacy_v8_cpu_profile_tracker-\u003eAddSample(event, ts);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9994a4e58cf1aa75d869a75735a44f77d7581656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
