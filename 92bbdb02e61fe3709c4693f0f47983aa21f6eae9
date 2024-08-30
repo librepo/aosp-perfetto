@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5749454_87825607",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_message_decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2024-08-30T16:25:42Z",
+      "side": 1,
+      "message": "will it be a clear error if this happens? I want to make sure we are definitely aware if we ever process a trace where this happens.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 60
+      },
+      "revId": "92bbdb02e61fe3709c4693f0f47983aa21f6eae9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
