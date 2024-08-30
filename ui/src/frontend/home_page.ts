@@ -19,7 +19,7 @@ import {Anchor} from '../widgets/anchor';
 import {HotkeyGlyphs} from '../widgets/hotkey_glyphs';
 
 import {globals} from './globals';
-import {createPage} from './pages';
+import {Page} from './pages';
 
 export class Hints implements m.ClassComponent {
   view() {
@@ -68,7 +68,9 @@ export class Hints implements m.ClassComponent {
   }
 }
 
-export const HomePage = createPage({
+export const HomePage: Page<'NO_TRACE_REQUIRED'> = {
+  pageType: 'NO_TRACE_REQUIRED',
+
   view() {
     return m(
       '.page.home-page',
@@ -97,7 +99,7 @@ export const HomePage = createPage({
       ),
     );
   },
-});
+};
 
 function mkChan(chan: string) {
   const checked = getNextChannel() === chan ? '[checked=true]' : '';

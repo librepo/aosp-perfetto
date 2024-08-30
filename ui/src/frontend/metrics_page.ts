@@ -23,26 +23,17 @@ import {
 } from '../base/result';
 import {pluginManager, PluginManager} from '../common/plugins';
 import {raf} from '../core/raf_scheduler';
+import {AppAttrs} from '../public/app';
 import {MetricVisualisation} from '../public/plugin';
 import {Engine} from '../trace_processor/engine';
 import {STR} from '../trace_processor/query_result';
 import {Select} from '../widgets/select';
 import {Spinner} from '../widgets/spinner';
 import {VegaView} from '../widgets/vega_view';
-import {globals} from './globals';
-import {createPage} from './pages';
+import {Page, PageAttrsWithTrace} from './pages';
 
 type Format = 'json' | 'prototext' | 'proto';
 const FORMATS: Format[] = ['json', 'prototext', 'proto'];
-
-function getEngine(): Engine | undefined {
-  const engineId = globals.getCurrentEngine()?.id;
-  if (engineId === undefined) {
-    return undefined;
-  }
-  const engine = globals.engines.get(engineId)?.getProxy('MetricsPage');
-  return engine;
-}
 
 async function getMetrics(engine: Engine): Promise<string[]> {
   const metrics: string[] = [];
@@ -251,11 +242,11 @@ class MetricVizView implements m.ClassComponent<MetricVizViewAttrs> {
   }
 }
 
-class MetricPageContents implements m.ClassComponent {
+class MetricPageContents implements m.ClassComponent<AppAttrs> {
   controller?: MetricsController;
 
-  oncreate() {
-    const engine = getEngine();
+  oncreate({attrs}: m.VnodeDOM<AppAttrs>) {
+    const engine = attrs.app.engine;
     if (engine !== undefined) {
       this.controller = new MetricsController(pluginManager, engine);
     }
@@ -286,8 +277,9 @@ class MetricPageContents implements m.ClassComponent {
   }
 }
 
-export const MetricsPage = createPage({
-  view() {
-    return m('.metrics-page', m(MetricPageContents));
+export const MetricsPage: Page<'TRACE_REQUIRED'> = {
+  pageType: 'TRACE_REQUIRED',
+  view({attrs}: m.Vnode<PageAttrsWithTrace>) {
+    return m('.metrics-page', m(MetricPageContents, attrs));
   },
-});
+};
