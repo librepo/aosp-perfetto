@@ -20,7 +20,7 @@ import {Migrate, Store} from '../base/store';
 import {ColorScheme} from '../core/colorizer';
 import {Engine} from '../trace_processor/engine';
 import {PromptOption} from '../frontend/omnibox_manager';
-import {LegacyDetailsPanel, TrackDescriptor} from './tracks';
+import {LegacyDetailsPanel, RegisterTrackArgs} from './tracks';
 import {TraceContext} from '../frontend/trace_context';
 import {Workspace} from '../frontend/workspace';
 
@@ -41,7 +41,6 @@ export * from '../core/track_kinds';
 export {
   TrackDescriptor,
   Track,
-  TrackContext,
   TrackTags,
   DetailsPanel,
   LegacyDetailsPanel,
@@ -277,13 +276,13 @@ export interface PluginContextTrace extends PluginContext {
   // Register a new track against a unique key known as a URI. The track is not
   // shown by default and callers need to either manually add it to a
   // Workspace or use registerTrackAndShowOnTraceLoad() below.
-  registerTrack(trackDesc: TrackDescriptor): void;
+  registerTrack(args: RegisterTrackArgs): void;
 
   // Register a track and mark it as "automatically show on trace load".
   // These tracks are shown only when the trace is loaded from scratch, not
   // when loading from a permalink, where the existing list of tracks from the
   // shared state is used instead.
-  registerTrackAndShowOnTraceLoad(track: TrackDescriptor): void;
+  registerTrackAndShowOnTraceLoad(args: RegisterTrackArgs): void;
 
   // Register a new tab for this plugin. Will be unregistered when the plugin
   // is deactivated or when the trace is unloaded.

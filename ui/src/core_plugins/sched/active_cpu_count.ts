@@ -20,7 +20,7 @@ import {
   CounterOptions,
 } from '../../frontend/base_counter_track';
 import {globals} from '../../frontend/globals';
-import {Engine, TrackContext} from '../../public';
+import {Engine} from '../../public';
 import {Button} from '../../widgets/button';
 
 export enum CPUType {
@@ -32,10 +32,10 @@ export enum CPUType {
 export class ActiveCPUCountTrack extends BaseCounterTrack {
   private readonly cpuType?: CPUType;
 
-  constructor(ctx: TrackContext, engine: Engine, cpuType?: CPUType) {
+  constructor(trackUri: string, engine: Engine, cpuType?: CPUType) {
     super({
       engine,
-      uri: ctx.trackUri,
+      uri: trackUri,
     });
     this.cpuType = cpuType;
   }

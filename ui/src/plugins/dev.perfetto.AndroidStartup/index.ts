@@ -48,7 +48,7 @@ class AndroidStartup implements PerfettoPlugin {
     ctx.registerTrackAndShowOnTraceLoad({
       uri,
       title: 'Android App Startups',
-      track: new SimpleSliceTrack(ctx.engine, {trackUri: uri}, config),
+      track: new SimpleSliceTrack(ctx.engine, uri, config),
     });
   }
 }

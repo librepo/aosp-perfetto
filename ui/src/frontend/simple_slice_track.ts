@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Engine, TrackContext} from '../public';
+import {Engine} from '../public';
 import {
   CustomSqlDetailsPanelConfig,
   CustomSqlTableDefConfig,
@@ -35,16 +35,16 @@ export class SimpleSliceTrack extends CustomSqlTableSliceTrack {
 
   constructor(
     engine: Engine,
-    ctx: TrackContext,
+    trackUri: string,
     config: SimpleSliceTrackConfig,
   ) {
     super({
       engine,
-      uri: ctx.trackUri,
+      uri: trackUri,
     });
 
     this.config = config;
-    this.sqlTableName = `__simple_slice_${uuidv4Sql(ctx.trackUri)}`;
+    this.sqlTableName = `__simple_slice_${uuidv4Sql(trackUri)}`;
   }
 
   async getSqlDataSource(): Promise<CustomSqlTableDefConfig> {

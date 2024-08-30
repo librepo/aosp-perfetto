@@ -18,7 +18,6 @@ import {
   CustomSqlTableDefConfig,
   CustomSqlTableSliceTrack,
 } from '../tracks/custom_sql_table_slice_track';
-import {TrackContext} from '../../public';
 import {Engine} from '../../trace_processor/engine';
 import {DebugSliceDetailsTab} from './details_tab';
 import {Button} from '../../widgets/button';
@@ -28,10 +27,10 @@ import {globals} from '../globals';
 export class DebugSliceTrack extends CustomSqlTableSliceTrack {
   private readonly sqlTableName: string;
 
-  constructor(engine: Engine, ctx: TrackContext, tableName: string) {
+  constructor(engine: Engine, trackUri: string, tableName: string) {
     super({
       engine,
-      uri: ctx.trackUri,
+      uri: trackUri,
     });
     this.sqlTableName = tableName;
   }

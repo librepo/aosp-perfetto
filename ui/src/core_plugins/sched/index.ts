@@ -48,7 +48,7 @@ class SchedPlugin implements PerfettoPlugin {
     ctx.registerTrack({
       uri,
       title: title,
-      track: new ActiveCPUCountTrack({trackUri: uri}, ctx.engine),
+      track: new ActiveCPUCountTrack(uri, ctx.engine),
     });
     ctx.registerCommand({
       id: 'dev.perfetto.Sched.AddActiveCPUCountTrackCommand',
@@ -62,7 +62,7 @@ class SchedPlugin implements PerfettoPlugin {
       ctx.registerTrack({
         uri,
         title: title,
-        track: new ActiveCPUCountTrack({trackUri: uri}, ctx.engine, cpuType),
+        track: new ActiveCPUCountTrack(uri, ctx.engine, cpuType),
       });
 
       ctx.registerCommand({

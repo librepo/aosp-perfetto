@@ -15,8 +15,8 @@
 import {assertExists} from '../base/logging';
 import {Duration} from '../base/time';
 import {PxSpan, TimeScale} from '../frontend/time_scale';
-import {TrackDescriptor} from '../public';
-import {TrackRenderContext} from '../public/tracks';
+import {Engine, TrackDescriptor} from '../public';
+import {TrackRenderArgs} from '../public/tracks';
 
 import {HighPrecisionTime} from './high_precision_time';
 import {HighPrecisionTimeSpan} from './high_precision_time_span';
@@ -39,6 +39,18 @@ function makeMockTrack() {
   };
 }
 
+const mockEngine: Engine = {
+  query: async (_sql: string, _tag?: string) => {
+    throw Error('not implemented');
+  },
+  tryQuery: async (_sql: string, _tag?: string) => {
+    throw Error('not implemented');
+  },
+  computeMetric: async (_metrics: string[], _format: string) => {
+    throw Error('not implemented');
+  },
+};
+
 async function settle() {
   await new Promise((r) => setTimeout(r, 0));
 }
@@ -47,8 +59,7 @@ let mockTrack: ReturnType<typeof makeMockTrack>;
 let td: TrackDescriptor;
 let trackManager: TrackManager;
 const visibleWindow = new HighPrecisionTimeSpan(HighPrecisionTime.ZERO, 0);
-const dummyCtx: TrackRenderContext = {
-  trackUri: 'foo',
+const dummyCtx: TrackRenderArgs = {
   ctx: new CanvasRenderingContext2D(),
   size: {width: 123, height: 123},
   visibleWindow,
@@ -64,7 +75,10 @@ beforeEach(() => {
     track: mockTrack,
   };
   trackManager = new TrackManager();
-  trackManager.registerTrack(td);
+  trackManager.registerTrack(td, {
+    engine: mockEngine,
+    trackUri: 'mockUri',
+  });
 });
 
 describe('TrackManager', () => {

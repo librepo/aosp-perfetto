@@ -34,7 +34,7 @@ import {
 } from './track_panel';
 import {canvasClip} from '../common/canvas_utils';
 import {Button} from '../widgets/button';
-import {TrackRenderContext} from '../public/tracks';
+import {TrackRenderArgs} from '../public/tracks';
 import {calculateResolution} from '../common/resolution';
 import {PxSpan, TimeScale} from './time_scale';
 import {exists} from '../base/utils';
@@ -230,11 +230,10 @@ export class TrackGroupPanel implements Panel {
 
     if (track) {
       if (!track.getError()) {
-        const trackRenderCtx: TrackRenderContext = {
+        const trackRenderCtx: TrackRenderArgs = {
           visibleWindow,
           size: trackSize,
           ctx,
-          trackUri: track.desc.uri,
           resolution: calculateResolution(visibleWindow, trackSize.width),
           timescale,
         };

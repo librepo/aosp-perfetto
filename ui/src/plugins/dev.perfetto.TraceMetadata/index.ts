@@ -35,7 +35,7 @@ class TraceMetadata implements PerfettoPlugin {
       title: 'Clock Snapshots',
       track: new SimpleSliceTrack(
         ctx.engine,
-        {trackUri: uri},
+        uri,
         {
           data: {
             sqlSource: `

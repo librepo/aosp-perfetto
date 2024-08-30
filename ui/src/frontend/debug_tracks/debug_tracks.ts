@@ -26,6 +26,7 @@ import {TrackNode} from '../workspace';
 import {raf} from '../../core/raf_scheduler';
 import {Engine} from '../../public';
 
+
 // Names of the columns of the underlying view to be used as
 // ts / dur / name / pivot.
 export interface SliceColumns {
@@ -122,8 +123,9 @@ export async function addDebugSliceTrack(
   const uri = `debug.slice.${uuidv4()}`;
   globals.trackManager.registerTrack({
     uri,
+    engine,
     title: trackName,
-    track: new DebugSliceTrack(engine, {trackUri: uri}, tableName),
+    track: new DebugSliceTrack(engine, uri, tableName),
   });
 
   // Create the actions to add this track to the tracklist
@@ -204,8 +206,9 @@ export async function addDebugCounterTrack(
   const uri = `debug.counter.${uuidv4()}`;
   globals.trackManager.registerTrack({
     uri,
+    engine,
     title: trackName,
-    track: new DebugCounterTrack(engine, {trackUri: uri}, tableName),
+    track: new DebugCounterTrack(engine, uri, tableName),
   });
 
   // Create the actions to add this track to the tracklist

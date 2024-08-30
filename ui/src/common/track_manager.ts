@@ -17,12 +17,19 @@ import {Registry} from '../base/registry';
 import {Track, TrackDescriptor} from '../public';
 
 import {AsyncLimiter} from '../base/async_limiter';
-import {TrackRenderContext} from '../public/tracks';
+import {TrackRenderArgs, TrackRenderContext} from '../public/tracks';
+import {assertExists} from '../base/logging';
 
+/**
+ * The interface exposed to viewer_page.ts / track_panel.ts to issue track
+ * rendering cycles. This is to decouple the information required for rendering
+ * (canvas, DOM sizes) which comes from the view-related pages, with the
+ * information required to issue queries, which is held by TrackManager.
+ */
 export interface TrackRenderer {
   readonly track: Track;
   desc: TrackDescriptor;
-  render(ctx: TrackRenderContext): void;
+  render(ctx: TrackRenderArgs): void;
   getError(): Optional<Error>;
 }
 
@@ -63,10 +70,11 @@ export class TrackManager {
   }
 
   // TODO(primiano): this is going away soon.
-  autoShowOnTraceLoad(track: TrackDescriptor): Disposable {
-    this.autoShowTracks.add(track);
+  autoShowOnTraceLoad(trackUri: string): Disposable {
+    const descr = assertExists(this.getTrack(trackUri));
+    this.autoShowTracks.add(descr);
     return {
-      [Symbol.dispose]: () => this.autoShowTracks.delete(track),
+      [Symbol.dispose]: () => this.autoShowTracks.delete(descr),
     };
   }
 
@@ -150,7 +158,7 @@ class TrackFSM implements TrackRenderer {
       this.limiter
         .schedule(async () => {
           if (this.created) {
-            await Promise.resolve(this.track.onDestroy?.());
+            await Promise.resolve(this.track.onDestroy?.(this.desc));
             this.created = false;
           }
         })
@@ -162,13 +170,14 @@ class TrackFSM implements TrackRenderer {
     }
   }
 
-  render(ctx: TrackRenderContext): void {
+  render(renderArgs: TrackRenderArgs): void {
+    const ctx : TrackRenderContext = {...this.desc, ...renderArgs};
     this.limiter
       .schedule(async () => {
         // Call onCreate() if we have been destroyed or were never created in
         // the first place.
         if (!this.created) {
-          await Promise.resolve(this.track.onCreate?.(ctx));
+          await Promise.resolve(this.track.onCreate?.(this.desc));
           this.created = true;
         }
         await Promise.resolve(this.track.onUpdate?.(ctx));

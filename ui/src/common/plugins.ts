@@ -46,6 +46,7 @@ import {
   addDebugCounterTrack,
   addDebugSliceTrack,
 } from '../frontend/debug_tracks/debug_tracks';
+import {RegisterTrackArgs} from '../public/tracks';
 
 // Every plugin gets its own PluginContext. This is how we keep track
 // what each plugin is doing and how we can blame issues on particular
@@ -113,23 +114,21 @@ class PluginContextTraceImpl implements PluginContextTrace, Disposable {
     this.trash.use(globals.sidebarMenuItems.register(menuItem));
   }
 
-  registerTrack(trackDesc: TrackDescriptor): void {
+  registerTrack(args: RegisterTrackArgs): void {
     // Silently ignore if context is dead.
     if (!this.alive) return;
 
-    const dispose = globals.trackManager.registerTrack({
-      ...trackDesc,
-      pluginId: this.pluginId,
-    });
+    const trackDesc : TrackDescriptor = {...args, pluginId: this.pluginId, engine: this.engine};
+    const dispose = globals.trackManager.registerTrack(trackDesc);
     this.trash.use(dispose);
   }
 
-  registerTrackAndShowOnTraceLoad(track: TrackDescriptor): void {
-    this.registerTrack(track);
+  registerTrackAndShowOnTraceLoad(args: RegisterTrackArgs): void {
+    this.registerTrack(args);
 
     // Silently ignore if context is dead.
     if (!this.alive) return;
-    const dispose = globals.trackManager.autoShowOnTraceLoad(track);
+    const dispose = globals.trackManager.autoShowOnTraceLoad(args.uri);
     this.trash.use(dispose);
   }
 

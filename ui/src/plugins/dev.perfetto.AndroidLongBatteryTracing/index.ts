@@ -1177,7 +1177,7 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
     ctx.registerTrackAndShowOnTraceLoad({
       uri,
       title: name,
-      track: new SimpleSliceTrack(ctx.engine, {trackUri: uri}, config),
+      track: new SimpleSliceTrack(uri, config),
       tags: {groupName},
     });
   }
@@ -1208,7 +1208,7 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
     ctx.registerTrackAndShowOnTraceLoad({
       uri,
       title: name,
-      track: new SimpleCounterTrack(ctx.engine, {trackUri: uri}, config),
+      track: new SimpleCounterTrack(ctx.engine, uri, config),
       tags: {groupName},
     });
   }

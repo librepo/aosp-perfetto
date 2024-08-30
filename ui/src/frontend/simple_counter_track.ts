@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Engine, TrackContext} from '../public';
+import {Engine} from '../public';
 import {BaseCounterTrack, CounterOptions} from './base_counter_track';
 import {CounterColumns, SqlDataSource} from './debug_tracks/debug_tracks';
 import {uuidv4Sql} from '../base/uuid';
@@ -30,12 +30,12 @@ export class SimpleCounterTrack extends BaseCounterTrack {
 
   constructor(
     engine: Engine,
-    ctx: TrackContext,
+    trackUri: string,
     config: SimpleCounterTrackConfig,
   ) {
     super({
       engine,
-      uri: ctx.trackUri,
+      uri: trackUri,
       options: config.options,
     });
     this.config = config;

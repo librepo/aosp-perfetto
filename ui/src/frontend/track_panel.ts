@@ -42,7 +42,7 @@ import {PxSpan, TimeScale} from './time_scale';
 import {getLegacySelection} from '../common/state';
 import {exists, Optional} from '../base/utils';
 import {Intent} from '../widgets/common';
-import {TrackRenderContext} from '../public/tracks';
+import {TrackRenderArgs} from '../public/tracks';
 import {calculateResolution} from '../common/resolution';
 import {featureFlags} from '../core/feature_flags';
 import {Tree, TreeNode} from '../widgets/tree';
@@ -583,8 +583,7 @@ export class TrackPanel implements Panel {
     const track = this.attrs.trackRenderer;
 
     if (track !== undefined) {
-      const trackRenderCtx: TrackRenderContext = {
-        trackUri: track.desc.uri,
+      const trackRenderArgs: TrackRenderArgs = {
         visibleWindow,
         size: trackSize,
         resolution: calculateResolution(visibleWindow, trackSize.width),
@@ -592,7 +591,7 @@ export class TrackPanel implements Panel {
         timescale,
       };
       if (!track.getError()) {
-        track.render(trackRenderCtx);
+        track.render(trackRenderArgs);
       }
     } else {
       checkerboard(ctx, trackSize.height, 0, trackSize.width);

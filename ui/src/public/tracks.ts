@@ -20,17 +20,54 @@ import {LegacySelection, Selection} from '../core/selection_manager';
 import {Size, VerticalBounds} from '../base/geom';
 import {TimeScale} from '../frontend/time_scale';
 import {HighPrecisionTimeSpan} from '../common/high_precision_time_span';
+import {Engine} from '../trace_processor/engine';
 
-export interface TrackContext {
-  // This track's URI, used for making selections et al.
-  readonly trackUri: string;
+// Only for Plugin API
+export interface RegisterTrackArgs {
+  // A unique identifier for this track.
+  readonly uri: string;
+
+  // The track implementation that deals with queries / rendering / lifecycle.
+  readonly track: Track;
+
+  // Human readable title. Always displayed.
+  // This can be overridden by the Workspace API, when re-arranging and
+  // re-grouping tracks, to provide more descriptive names that make sense out
+  // of their tree node.
+  readonly title: string;
+
+  // Human readable subtitle. Sometimes displayed if there is room.
+  readonly subtitle?: string;
+
+  // Optional: A list of tags used for sorting, grouping and "chips".
+  readonly tags?: TrackTags;
+
+  readonly chips?: ReadonlyArray<string>;
+
+  // Optional: A details panel to use when this track is selected.
+  readonly detailsPanel?: TrackSelectionDetailsPanel;
+
+  // Optional: method to look up the start and duration of an event on this track
+  readonly getEventBounds?: (
+    id: number,
+  ) => Promise<Optional<{ts: time; dur: duration}>>;
+}
+
+// TODO comment: the thing exposed to the outside
+// TODO should we name this TrackContext?
+export interface TrackDescriptor extends RegisterTrackArgs {
+  readonly pluginId ?: string;
+  readonly engine: Engine;
 }
 
 /**
- * Contextual information about the track passed to track lifecycle hooks &
- * render hooks with additional information about the timeline/canvas.
+ * This is what viewer_page / track_panel & co pass when calling render()
+ * This interface gets unioned below with TrackContext and becomes the input
+ * argument for the lifecycle interfaces.
+ * This is because we don't want track_panel / viewer_page to have to worry
+ * about looking up the Engine and other properties of the track.
  */
-export interface TrackRenderContext extends TrackContext {
+export interface TrackRenderArgs {
   /**
    * The time span of the visible window.
    */
@@ -53,45 +90,18 @@ export interface TrackRenderContext extends TrackContext {
   readonly resolution: duration;
 
   /**
-   * Canvas context used for rendering.
-   */
-  readonly ctx: CanvasRenderingContext2D;
-
-  /**
    * A time scale used for translating between pixels and time.
    */
   readonly timescale: TimeScale;
+
+  /**
+   * Canvas context used for rendering.
+   */
+  readonly ctx: CanvasRenderingContext2D;
 }
 
-// A definition of a track, including a renderer implementation and metadata.
-export interface TrackDescriptor {
-  // A unique identifier for this track.
-  readonly uri: string;
-
-  // A factory function returning a new track instance.
-  readonly track: Track;
-
-  // Human readable title. Always displayed.
-  readonly title: string;
-
-  // Human readable subtitle. Sometimes displayed if there is room.
-  readonly subtitle?: string;
-
-  // Optional: A list of tags used for sorting, grouping and "chips".
-  readonly tags?: TrackTags;
-
-  readonly chips?: ReadonlyArray<string>;
-
-  readonly pluginId?: string;
-
-  // Optional: A details panel to use when this track is selected.
-  readonly detailsPanel?: TrackSelectionDetailsPanel;
-
-  // Optional: method to look up the start and duration of an event on this track
-  readonly getEventBounds?: (
-    id: number,
-  ) => Promise<Optional<{ts: time; dur: duration}>>;
-}
+// export type TrackRenderContext = Omit<TrackRenderArgs & TrackContext, 'engine'>;
+export type TrackRenderContext = TrackRenderArgs & TrackDescriptor;
 
 export interface LegacyDetailsPanel {
   render(selection: LegacySelection): m.Children;
@@ -128,6 +138,12 @@ export interface TrackMouseEvent {
   readonly timescale: TimeScale;
 }
 
+// TODO review the args below. I start feeling for future-proofness we want
+// something like
+// type OnCreateContext = TrackDescriptor
+// type OnDestroyContext = TrackDescriptor
+// type OnUpdateContext = TrackRenderContext (maybe without canvas)
+// type OnRenderContext = TrackRenderContext (maybe without engine)
 export interface Track {
   /**
    * Optional lifecycle hook called on the first render cycle. Should be used to
@@ -144,7 +160,7 @@ export interface Track {
    * Note: On the first render cycle, both onCreate and onUpdate are called one
    * after another.
    */
-  onCreate?(ctx: TrackContext): Promise<void>;
+  onCreate?(ctx: TrackDescriptor): Promise<void>;
 
   /**
    * Optional lifecycle hook called on every render cycle.
@@ -153,18 +169,22 @@ export interface Track {
    * resolution to work out whether any data needs to be reloaded based on these
    * properties and perform a reload.
    */
+  // TODO I still feel this should not exist, and there shoulbe only render(),
+  // and there should be a way to guarantee that queries don't overlap with
+  // onDestroy.
   onUpdate?(ctx: TrackRenderContext): Promise<void>;
 
   /**
    * Optional lifecycle hook called when the track is no longer visible. Should
    * be used to clear up any resources.
    */
-  onDestroy?(): Promise<void>;
+  onDestroy?(ctx: TrackDescriptor): Promise<void>;
 
   /**
    * Required method used to render the track's content to the canvas, called
    * synchronously on every render cycle.
    */
+  // TODO should this NOT have an engine?
   render(ctx: TrackRenderContext): void;
   onFullRedraw?(): void;
 
