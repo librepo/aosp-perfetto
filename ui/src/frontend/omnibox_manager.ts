@@ -13,17 +13,13 @@
 // limitations under the License.
 
 import {raf} from '../core/raf_scheduler';
+import {PromptOption} from '../public/app';
 
 export enum OmniboxMode {
   Search,
   Query,
   Command,
   Prompt,
-}
-
-export interface PromptOption {
-  key: string;
-  displayName: string;
 }
 
 interface Prompt {

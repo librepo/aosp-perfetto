@@ -12,41 +12,36 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {PromptOption, TraceInfo} from 'src/public/app';
+import {DisposableStack} from '../base/disposable_stack';
+import {assertExists} from '../base/logging';
 import {Registry} from '../base/registry';
 import {TimeSpan, time} from '../base/time';
-import {globals} from '../frontend/globals';
-import {
-  Command,
-  LegacyDetailsPanel,
-  MetricVisualisation,
-  Migrate,
-  PerfettoPlugin,
-  PluginContext,
-  PluginContextTrace,
-  PluginDescriptor,
-  Store,
-  TabDescriptor,
-  TrackDescriptor,
-  SidebarMenuItem,
-} from '../public';
-import {EngineBase, Engine} from '../trace_processor/engine';
-import {Actions} from './actions';
-import {addQueryResultsTab} from '../frontend/query_result_tab';
-import {Flag, featureFlags} from '../core/feature_flags';
-import {assertExists} from '../base/logging';
-import {raf} from '../core/raf_scheduler';
 import {defaultPlugins} from '../core/default_plugins';
-import {PromptOption} from '../frontend/omnibox_manager';
+import {Flag, featureFlags} from '../core/feature_flags';
+import {raf} from '../core/raf_scheduler';
+import {globals} from '../frontend/globals';
+import {addQueryResultsTab} from '../frontend/query_result_tab';
 import {horizontalScrollToTs} from '../frontend/scroll_helper';
-import {DisposableStack} from '../base/disposable_stack';
-import {TraceContext} from '../frontend/trace_context';
+import {App, AppWithoutTrace, SidebarMenuItem} from '../public/app';
+import {Command} from '../public/command';
+import {
+  MetricVisualisation,
+  PerfettoPlugin,
+  PluginDescriptor,
+} from '../public/plugin';
+import {Migrate, Store} from '../base/store';
+import {TabDescriptor} from '../public/tab';
+import {LegacyDetailsPanel, TrackDescriptor} from '../public/track';
 import {Workspace} from '../public/workspace';
+import {Engine, EngineBase} from '../trace_processor/engine';
+import {Actions} from './actions';
 
-// Every plugin gets its own PluginContext. This is how we keep track
+// Every plugin gets its own instance. This is how we keep track
 // what each plugin is doing and how we can blame issues on particular
 // plugins.
-// The PluginContext exists for the whole duration a plugin is active.
-export class PluginContextImpl implements PluginContext, Disposable {
+// The instance exists for the whole duration a plugin is active.
+export class PluginContextImpl implements AppWithoutTrace, Disposable {
   private trash = new DisposableStack();
   private alive = true;
 
@@ -75,17 +70,18 @@ export class PluginContextImpl implements PluginContext, Disposable {
   }
 }
 
-// This PluginContextTrace implementation provides the plugin access to trace
-// related resources, such as the engine and the store.
-// The PluginContextTrace exists for the whole duration a plugin is active AND a
-// trace is loaded.
-class PluginContextTraceImpl implements PluginContextTrace, Disposable {
+/**
+ * This implementation provides the plugin access to trace related resources,
+ * such as the engine and the store. This exists for the whole duration a plugin
+ * is active AND a trace is loaded.
+ */
+class PluginContextTraceImpl implements App, Disposable {
   private trash = new DisposableStack();
   private alive = true;
   readonly engine: Engine;
 
   constructor(
-    private ctx: PluginContext,
+    private ctx: AppWithoutTrace,
     engine: EngineBase,
   ) {
     const engineProxy = engine.getProxy(ctx.pluginId);
@@ -198,7 +194,7 @@ class PluginContextTraceImpl implements PluginContextTrace, Disposable {
     return globals.store.createSubStore(['plugins', this.pluginId], migrate);
   }
 
-  get trace(): TraceContext {
+  get trace(): TraceInfo {
     return globals.traceContext;
   }
 
@@ -227,7 +223,7 @@ export class PluginRegistry extends Registry<PluginDescriptor> {
 
 export interface PluginDetails {
   plugin: PerfettoPlugin;
-  context: PluginContext & Disposable;
+  context: AppWithoutTrace & Disposable;
   traceContext?: PluginContextTraceImpl;
   previousOnTraceLoadTimeMillis?: number;
 }

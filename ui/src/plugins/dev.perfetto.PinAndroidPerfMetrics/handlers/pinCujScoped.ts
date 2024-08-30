@@ -12,21 +12,21 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {
-  expandProcessName,
-  CujScopedMetricData,
-  MetricHandler,
-  JankType,
-} from './metricUtils';
-import {LONG, NUM} from '../../../trace_processor/query_result';
-import {PluginContextTrace} from '../../../public';
+import {Time} from '../../../base/time';
 import {SimpleSliceTrackConfig} from '../../../frontend/simple_slice_track';
+import {App} from '../../../public/app';
+import {LONG, NUM} from '../../../trace_processor/query_result';
 import {
+  SliceIdentifier,
   addAndPinSliceTrack,
   focusOnSlice,
-  SliceIdentifier,
 } from '../../dev.perfetto.AndroidCujs/trackUtils';
-import {Time} from '../../../base/time';
+import {
+  CujScopedMetricData,
+  JankType,
+  MetricHandler,
+  expandProcessName,
+} from './metricUtils';
 
 const ENABLE_FOCUS_ON_FIRST_JANK = true;
 
@@ -57,13 +57,10 @@ class PinCujScopedJank implements MetricHandler {
    * Adds the debug tracks for cuj Scoped jank metrics.
    *
    * @param {CujScopedMetricData} metricData Parsed metric data for the cuj scoped jank
-   * @param {PluginContextTrace} ctx PluginContextTrace for trace related properties and methods
+   * @param {App} ctx trace related properties and methods
    * @returns {void} Adds one track for Jank CUJ slice and one for Janky CUJ frames
    */
-  public async addMetricTrack(
-    metricData: CujScopedMetricData,
-    ctx: PluginContextTrace,
-  ) {
+  public async addMetricTrack(metricData: CujScopedMetricData, ctx: App) {
     // TODO: b/349502258 - Refactor to single API
     const {
       config: cujScopedJankSlice,
@@ -78,7 +75,7 @@ class PinCujScopedJank implements MetricHandler {
 
   private async cujScopedTrackConfig(
     metricData: CujScopedMetricData,
-    ctx: PluginContextTrace,
+    ctx: App,
   ): Promise<{
     config: SimpleSliceTrackConfig;
     trackName: string;
@@ -105,7 +102,7 @@ class PinCujScopedJank implements MetricHandler {
       f.ts AS ts,
       f.dur as dur
     FROM android_jank_cuj_frame f LEFT JOIN android_jank_cuj cuj USING (cuj_id)
-    WHERE cuj.process_name = "${processName}" 
+    WHERE cuj.process_name = "${processName}"
     AND cuj_name = "${cuj}" ${jankTypeFilter}
     `;
 
@@ -135,7 +132,7 @@ class PinCujScopedJank implements MetricHandler {
   }
 
   private async findFirstJank(
-    ctx: PluginContextTrace,
+    ctx: App,
     tableWithJankyFramesName: string,
   ): Promise<SliceIdentifier | undefined> {
     const queryForFirstJankyFrame = `
@@ -166,10 +163,7 @@ class PinCujScopedJank implements MetricHandler {
     return slice;
   }
 
-  private async focusOnFirstJank(
-    ctx: PluginContextTrace,
-    tableWithJankyFramesName: string,
-  ) {
+  private async focusOnFirstJank(ctx: App, tableWithJankyFramesName: string) {
     const slice = await this.findFirstJank(ctx, tableWithJankyFramesName);
     if (slice) {
       focusOnSlice(slice);

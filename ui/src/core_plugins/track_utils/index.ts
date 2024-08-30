@@ -19,15 +19,11 @@ import {
 } from '../../frontend/globals';
 import {OmniboxMode} from '../../frontend/omnibox_manager';
 import {verticalScrollToTrack} from '../../frontend/scroll_helper';
-import {
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-  PromptOption,
-} from '../../public';
+import {App, PromptOption} from '../../public/app';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 
 class TrackUtilsPlugin implements PerfettoPlugin {
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     ctx.registerCommand({
       id: 'perfetto.RunQueryInSelectedTimeWindow',
       name: `Run query in selected time window`,

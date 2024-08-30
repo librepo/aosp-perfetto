@@ -13,24 +13,24 @@
 // limitations under the License.
 
 import m from 'mithril';
-
-import {time, Time, TimeSpan} from '../../base/time';
+import {AsyncLimiter} from '../../base/async_limiter';
+import {classNames} from '../../base/classnames';
+import {Monitor} from '../../base/monitor';
+import {Store} from '../../base/store';
+import {Time, TimeSpan, time} from '../../base/time';
 import {Actions} from '../../common/actions';
 import {raf} from '../../core/raf_scheduler';
-import {DetailsShell} from '../../widgets/details_shell';
-
 import {globals} from '../../frontend/globals';
 import {Timestamp} from '../../frontend/widgets/timestamp';
-import {Engine, LONG, NUM, NUM_NULL, Store, STR} from '../../public';
-import {Monitor} from '../../base/monitor';
-import {AsyncLimiter} from '../../base/async_limiter';
+import {Engine} from '../../trace_processor/engine';
+import {LONG, NUM, NUM_NULL, STR} from '../../trace_processor/query_result';
 import {escapeGlob, escapeQuery} from '../../trace_processor/query_utils';
-import {Select} from '../../widgets/select';
 import {Button} from '../../widgets/button';
+import {DetailsShell} from '../../widgets/details_shell';
+import {Select} from '../../widgets/select';
+import {TagInput} from '../../widgets/tag_input';
 import {TextInput} from '../../widgets/text_input';
 import {VirtualTable, VirtualTableRow} from '../../widgets/virtual_table';
-import {classNames} from '../../base/classnames';
-import {TagInput} from '../../widgets/tag_input';
 
 const ROW_H = 20;
 

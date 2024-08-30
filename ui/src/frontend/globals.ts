@@ -12,9 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {TraceInfo} from 'src/public/app';
+import {getServingRoot} from '../base/http_utils';
 import {assertExists, assertUnreachable} from '../base/logging';
-import {createStore, Store} from '../base/store';
-import {duration, Time, time, TimeSpan} from '../base/time';
+import {Registry} from '../base/registry';
+import {Store, createStore} from '../base/store';
+import {Time, TimeSpan, duration, time} from '../base/time';
+import {Optional, exists} from '../base/utils';
 import {Actions, DeferredAction} from '../common/actions';
 import {AggregateData} from '../common/aggregation_data';
 import {Args} from '../common/arg_types';
@@ -24,36 +28,32 @@ import {
   ConversionJobStatus,
 } from '../common/conversion_jobs';
 import {createEmptyState} from '../common/empty_state';
+import {CallsiteInfo} from '../common/legacy_flamegraph_util';
 import {MetricResult} from '../common/metric_data';
 import {CurrentSearchResults} from '../common/search_data';
 import {EngineConfig, State, getLegacySelection} from '../common/state';
+import {SerializedAppState} from '../common/state_serialization_schema';
 import {TabManager} from '../common/tab_registry';
-import {TimestampFormat, timestampFormat} from '../core/timestamp_format';
 import {TrackManager} from '../common/track_manager';
+import {LegacyFlamegraphCache} from '../core/legacy_flamegraph_cache';
 import {setPerfHooks} from '../core/perf';
 import {raf} from '../core/raf_scheduler';
-import {ServiceWorkerController} from './service_worker_controller';
+import {LegacySelection, SelectionManager} from '../core/selection_manager';
+import {TimestampFormat, timestampFormat} from '../core/timestamp_format';
+import {SidebarMenuItem} from '../public/app';
+import {Workspace} from '../public/workspace';
 import {Engine, EngineBase} from '../trace_processor/engine';
 import {HttpRpcState} from '../trace_processor/http_rpc_engine';
-import type {Analytics} from './analytics';
-import {Timeline} from './timeline';
 import {SliceSqlId} from '../trace_processor/sql_utils/core_types';
-import {SelectionManager, LegacySelection} from '../core/selection_manager';
-import {Optional, exists} from '../base/utils';
-import {OmniboxManager} from './omnibox_manager';
-import {CallsiteInfo} from '../common/legacy_flamegraph_util';
-import {LegacyFlamegraphCache} from '../core/legacy_flamegraph_cache';
-import {SerializedAppState} from '../common/state_serialization_schema';
-import {getServingRoot} from '../base/http_utils';
-import {
-  createSearchOverviewTrack,
-  SearchOverviewTrack,
-} from './search_overview_track';
+import type {Analytics} from './analytics';
 import {AppContext} from './app_context';
-import {TraceContext} from './trace_context';
-import {Registry} from '../base/registry';
-import {SidebarMenuItem} from '../public';
-import {Workspace} from '../public/workspace';
+import {OmniboxManager} from './omnibox_manager';
+import {
+  SearchOverviewTrack,
+  createSearchOverviewTrack,
+} from './search_overview_track';
+import {ServiceWorkerController} from './service_worker_controller';
+import {Timeline} from './timeline';
 
 const INSTANT_FOCUS_DURATION = 1n;
 const INCOMPLETE_SLICE_DURATION = 30_000n;
@@ -175,7 +175,7 @@ export interface LegacySelectionArgs {
   pendingScrollId: number | undefined;
 }
 
-export const defaultTraceContext: TraceContext = {
+export const defaultTraceContext: TraceInfo = {
   traceTitle: '',
   traceUrl: '',
   start: Time.ZERO,
@@ -276,7 +276,7 @@ class Globals implements AppContext {
   // TODO(stevegolton): Eventually initialization that should be done on trace
   // load should be moved into here, and then we can remove TraceController
   // entirely
-  async onTraceLoad(engine: Engine, traceCtx: TraceContext): Promise<void> {
+  async onTraceLoad(engine: Engine, traceCtx: TraceInfo): Promise<void> {
     this.traceContext = traceCtx;
 
     const {start, end} = traceCtx;

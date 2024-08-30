@@ -12,21 +12,21 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Engine} from '../../../../public';
-import {NUM, Row} from '../../../../trace_processor/query_result';
-import {
-  tableColumnAlias,
-  ColumnOrderClause,
-  Filter,
-  isSqlColumnEqual,
-  SqlColumn,
-  sqlColumnId,
-  TableColumn,
-} from './column';
-import {buildSqlQuery} from './query_builder';
-import {raf} from '../../../../core/raf_scheduler';
 import {SortDirection} from '../../../../base/comparison_utils';
 import {assertTrue} from '../../../../base/logging';
+import {raf} from '../../../../core/raf_scheduler';
+import {Engine} from '../../../../trace_processor/engine';
+import {NUM, Row} from '../../../../trace_processor/query_result';
+import {
+  ColumnOrderClause,
+  Filter,
+  SqlColumn,
+  TableColumn,
+  isSqlColumnEqual,
+  sqlColumnId,
+  tableColumnAlias,
+} from './column';
+import {buildSqlQuery} from './query_builder';
 import {SqlTableDescription} from './table_description';
 
 const ROW_LIMIT = 100;

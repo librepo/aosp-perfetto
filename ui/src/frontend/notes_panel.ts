@@ -13,29 +13,27 @@
 // limitations under the License.
 
 import m from 'mithril';
-
 import {currentTargetOffset} from '../base/dom_utils';
+import {Size} from '../base/geom';
+import {assertUnreachable} from '../base/logging';
 import {Icons} from '../base/semantic_icons';
 import {Time} from '../base/time';
+import {uuidv4} from '../base/uuid';
 import {Actions} from '../common/actions';
+import {canvasClip} from '../common/canvas_utils';
+import {Note, Selection, SpanNote} from '../common/state';
 import {randomColor} from '../core/colorizer';
-import {SpanNote, Note, Selection} from '../common/state';
 import {raf} from '../core/raf_scheduler';
+import {DetailsPanel} from '../public/track';
 import {Button, ButtonBar} from '../widgets/button';
 import {TextInput} from '../widgets/text_input';
-
 import {TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
-import {getMaxMajorTicks, generateTicks, TickType} from './gridline_helper';
-import {Size} from '../base/geom';
+import {TickType, generateTicks, getMaxMajorTicks} from './gridline_helper';
 import {Panel} from './panel_container';
-import {Timestamp} from './widgets/timestamp';
-import {uuidv4} from '../base/uuid';
-import {assertUnreachable} from '../base/logging';
-import {DetailsPanel} from '../public';
 import {PxSpan, TimeScale} from './time_scale';
-import {canvasClip} from '../common/canvas_utils';
 import {isTraceLoaded} from './trace_attrs';
+import {Timestamp} from './widgets/timestamp';
 
 const FLAG_WIDTH = 16;
 const AREA_TRIANGLE_WIDTH = 10;

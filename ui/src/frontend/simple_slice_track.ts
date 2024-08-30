@@ -12,16 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Engine, TrackContext} from '../public';
+import {uuidv4Sql} from '../base/uuid';
+import {Engine} from '../trace_processor/engine';
+import {TrackContext} from '../public/track';
+import {createPerfettoTable} from '../trace_processor/sql_utils';
+import {SliceColumns, SqlDataSource} from './debug_tracks/debug_tracks';
+import {ARG_PREFIX, DebugSliceDetailsTab} from './debug_tracks/details_tab';
 import {
   CustomSqlDetailsPanelConfig,
   CustomSqlTableDefConfig,
   CustomSqlTableSliceTrack,
 } from './tracks/custom_sql_table_slice_track';
-import {SliceColumns, SqlDataSource} from './debug_tracks/debug_tracks';
-import {uuidv4Sql} from '../base/uuid';
-import {ARG_PREFIX, DebugSliceDetailsTab} from './debug_tracks/details_tab';
-import {createPerfettoTable} from '../trace_processor/sql_utils';
 
 export interface SimpleSliceTrackConfig {
   data: SqlDataSource;

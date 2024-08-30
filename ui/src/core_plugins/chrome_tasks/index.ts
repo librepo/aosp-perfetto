@@ -15,17 +15,11 @@
 import {uuidv4} from '../../base/uuid';
 import {GenericSliceDetailsTabConfig} from '../../frontend/generic_slice_details_tab';
 import {addSqlTableTab} from '../../frontend/sql_table_tab_command';
+import {App} from '../../public/app';
+import {NUM, NUM_NULL, STR_NULL} from '../../trace_processor/query_result';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
+import {BottomTabToSCSAdapter} from '../../public/utils';
 import {asUtid} from '../../trace_processor/sql_utils/core_types';
-import {
-  BottomTabToSCSAdapter,
-  NUM,
-  NUM_NULL,
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-  STR_NULL,
-} from '../../public';
-
 import {ChromeTasksDetailsTab} from './details';
 import {chromeTasksTable} from './table';
 import {ChromeTasksThreadTrack} from './track';
@@ -33,7 +27,7 @@ import {ChromeTasksThreadTrack} from './track';
 class ChromeTasksPlugin implements PerfettoPlugin {
   onActivate() {}
 
-  async onTraceLoad(ctx: PluginContextTrace) {
+  async onTraceLoad(ctx: App) {
     await this.createTracks(ctx);
 
     ctx.registerCommand({
@@ -46,7 +40,7 @@ class ChromeTasksPlugin implements PerfettoPlugin {
     });
   }
 
-  async createTracks(ctx: PluginContextTrace) {
+  async createTracks(ctx: App) {
     const it = (
       await ctx.engine.query(`
       INCLUDE PERFETTO MODULE chrome.tasks;

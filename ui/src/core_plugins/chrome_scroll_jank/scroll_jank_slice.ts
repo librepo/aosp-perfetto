@@ -13,26 +13,24 @@
 // limitations under the License.
 
 import m from 'mithril';
-
 import {Icons} from '../../base/semantic_icons';
 import {duration, time, Time} from '../../base/time';
 import {Actions} from '../../common/actions';
 import {globals} from '../../frontend/globals';
 import {scrollToTrackAndTs} from '../../frontend/scroll_helper';
-import {SliceSqlId} from '../../trace_processor/sql_utils/core_types';
+import {
+  CHROME_EVENT_LATENCY_TRACK_KIND,
+  SCROLL_JANK_V3_TRACK_KIND,
+} from '../../public/track_kinds';
 import {Engine} from '../../trace_processor/engine';
 import {LONG, NUM} from '../../trace_processor/query_result';
 import {
   constraintsToQuerySuffix,
   SQLConstraints,
 } from '../../trace_processor/sql_utils';
+import {SliceSqlId} from '../../trace_processor/sql_utils/core_types';
 import {Anchor} from '../../widgets/anchor';
-
 import {ScrollJankPluginState, ScrollJankTrackSpec} from './common';
-import {
-  CHROME_EVENT_LATENCY_TRACK_KIND,
-  SCROLL_JANK_V3_TRACK_KIND,
-} from '../../public';
 
 interface BasicSlice {
   // ID of slice.

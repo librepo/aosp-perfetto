@@ -13,10 +13,9 @@
 // limitations under the License.
 
 import {assertExists} from '../base/logging';
+import {Optional, exists} from '../base/utils';
 import {globals} from '../frontend/globals';
-import {TrackDescriptor} from '../public';
-import {Engine, EngineBase} from '../trace_processor/engine';
-import {NUM, STR, STR_NULL} from '../trace_processor/query_result';
+import {TrackDescriptor} from '../public/track';
 import {
   ACTUAL_FRAMES_SLICE_TRACK_KIND,
   ASYNC_SLICE_TRACK_KIND,
@@ -33,9 +32,10 @@ import {
   SCROLL_JANK_V3_TRACK_KIND,
   THREAD_SLICE_TRACK_KIND,
   THREAD_STATE_TRACK_KIND,
-} from '../core/track_kinds';
-import {exists, Optional} from '../base/utils';
-import {GroupNode, ContainerNode, TrackNode} from '../public/workspace';
+} from '../public/track_kinds';
+import {ContainerNode, GroupNode, TrackNode} from '../public/workspace';
+import {Engine, EngineBase} from '../trace_processor/engine';
+import {NUM, STR, STR_NULL} from '../trace_processor/query_result';
 
 const MEM_DMA_COUNTER_NAME = 'mem.dma_heap';
 const MEM_DMA = 'mem.dma_buffer';

@@ -14,49 +14,44 @@
 
 import m from 'mithril';
 
+import {assertExists} from '../../base/logging';
+import {Monitor} from '../../base/monitor';
 import {TrackData} from '../../common/track_data';
-import {
-  Engine,
-  LegacyDetailsPanel,
-  PERF_SAMPLES_PROFILE_TRACK_KIND,
-} from '../../public';
 import {LegacyFlamegraphCache} from '../../core/legacy_flamegraph_cache';
-import {
-  LegacyFlamegraphDetailsPanel,
-  profileType,
-} from '../../frontend/legacy_flamegraph_panel';
-import {
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-} from '../../public';
-import {NUM, NUM_NULL, STR_NULL} from '../../trace_processor/query_result';
-import {
-  LegacySelection,
-  PerfSamplesSelection,
-} from '../../core/selection_manager';
 import {
   QueryFlamegraph,
   QueryFlamegraphAttrs,
   USE_NEW_FLAMEGRAPH_IMPL,
   metricsFromTableOrSubquery,
 } from '../../core/query_flamegraph';
-import {Monitor} from '../../base/monitor';
-import {DetailsShell} from '../../widgets/details_shell';
-import {assertExists} from '../../base/logging';
+import {
+  LegacySelection,
+  PerfSamplesSelection,
+} from '../../core/selection_manager';
+import {
+  LegacyFlamegraphDetailsPanel,
+  profileType,
+} from '../../frontend/legacy_flamegraph_panel';
 import {Timestamp} from '../../frontend/widgets/timestamp';
+import {App} from '../../public/app';
+import {Engine} from '../../trace_processor/engine';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
+import {LegacyDetailsPanel} from '../../public/track';
+import {PERF_SAMPLES_PROFILE_TRACK_KIND} from '../../public/track_kinds';
+import {getThreadUriPrefix} from '../../public/utils';
+import {NUM, NUM_NULL, STR_NULL} from '../../trace_processor/query_result';
+import {DetailsShell} from '../../widgets/details_shell';
 import {
   ProcessPerfSamplesProfileTrack,
   ThreadPerfSamplesProfileTrack,
 } from './perf_samples_profile_track';
-import {getThreadUriPrefix} from '../../public/utils';
 
 export interface Data extends TrackData {
   tsStarts: BigInt64Array;
 }
 
 class PerfSamplesProfilePlugin implements PerfettoPlugin {
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     const pResult = await ctx.engine.query(`
       select distinct upid
       from perf_sample
