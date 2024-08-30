@@ -67,6 +67,24 @@
       "message": "I don\u0027t fully understand this, but also doens\u0027t look bad, so hey you seem to know what you are doing, good luck :D",
       "revId": "cde4501944f7b6b22fd616b2a4fc81746b05424c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a083536_afca7698",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-08-30T08:01:56Z",
+      "side": 1,
+      "message": "😄 thanks!",
+      "parentUuid": "2d217f53_04e2aeb2",
+      "revId": "cde4501944f7b6b22fd616b2a4fc81746b05424c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
