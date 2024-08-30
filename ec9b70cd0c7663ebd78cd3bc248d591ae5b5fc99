@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbe81559_e13a3db6",
+        "filename": "src/trace_processor/importers/instruments/row.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-30T15:04:04Z",
+      "side": 1,
+      "message": "These should be \"\" wrapped not \u003c\u003e",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0dc0a24c_9bc926c3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/instruments/row.h",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "#include \"src/trace_processor/storage/trace_storage.h\"\n#include \"src/trace_processor/util/build_id.h\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ec9b70cd0c7663ebd78cd3bc248d591ae5b5fc99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28eae3b8_b004470f",
+        "filename": "src/trace_processor/importers/instruments/row.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-30T15:04:04Z",
+      "side": 1,
+      "message": "Please use StringPool::Id instead of the alias: that will allow you to depend on the string pool container instead of storage. This will break any dependency cycles which I think you have now.",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3997253a_0af99ce7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/instruments/row.h",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "#include \u003csrc/trace_processor/storage/string_pool.h\u003e\n"
+            },
+            {
+              "path": "src/trace_processor/importers/instruments/row.h",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "  StringPool::Id fmt \u003d kNullStringId;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/instruments/row.h",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "  StringPool::Id fmt \u003d kNullStringId;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ec9b70cd0c7663ebd78cd3bc248d591ae5b5fc99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
