@@ -13,14 +13,23 @@
 // limitations under the License.
 
 import m from 'mithril';
+import {App} from '../public/app';
 
-// Wrap component with common UI elements (nav bar etc).
-export function createPage(
-  component: m.Component<PageAttrs>,
-): m.Component<PageAttrs> {
-  return component;
+export type PageType = 'TRACE_REQUIRED' | 'NO_TRACE_REQUIRED';
+
+export interface PageAttrsNoTrace {
+  subpage?: string;
+  app?: App;
 }
 
-export interface PageAttrs {
-  subpage?: string;
+export interface PageAttrsWithTrace extends PageAttrsNoTrace {
+  app: App;
+}
+
+export type PageAttrs<T> = T extends 'TRACE_REQUIRED'
+  ? PageAttrsWithTrace
+  : PageAttrsNoTrace;
+
+export interface Page<T extends PageType> extends m.Component<PageAttrs<T>> {
+  readonly pageType: T;
 }

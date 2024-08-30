@@ -18,15 +18,9 @@ import {raf} from '../core/raf_scheduler';
 import {Engine} from '../trace_processor/engine';
 
 import {globals} from './globals';
-import {createPage} from './pages';
+import {Page, PageAttrsWithTrace} from './pages';
 import {QueryResult, UNKNOWN} from '../trace_processor/query_result';
-
-function getEngine(name: string): Engine | undefined {
-  const currentEngine = globals.getCurrentEngine();
-  if (currentEngine === undefined) return undefined;
-  const engineId = currentEngine.id;
-  return globals.engines.get(engineId)?.getProxy(name);
-}
+import {AppAttrs} from '../public/app';
 
 /**
  * Extracts and copies fields from a source object based on the keys present in
@@ -60,7 +54,7 @@ function pickFields<S extends Record<string, unknown>, T extends S>(
   return result as S;
 }
 
-interface StatsSectionAttrs {
+interface StatsSectionAttrs extends AppAttrs {
   title: string;
   subTitle: string;
   sqlConstraints: string;
@@ -86,10 +80,7 @@ class StatsSection implements m.ClassComponent<StatsSectionAttrs> {
   private data?: StatsSectionRow[];
 
   constructor({attrs}: m.CVnode<StatsSectionAttrs>) {
-    const engine = getEngine('StatsSection');
-    if (engine === undefined) {
-      return;
-    }
+    const engine = attrs.app.engine.getProxy('StatsSection');
     const query = `
       select
         name,
@@ -163,34 +154,31 @@ const traceMetadataRowSpec = {name: UNKNOWN, value: UNKNOWN};
 
 type TraceMetadataRow = typeof traceMetadataRowSpec;
 
-class TraceMetadata implements m.ClassComponent {
+class TraceMetadata implements m.ClassComponent<AppAttrs> {
   private data?: TraceMetadataRow[];
 
-  constructor() {
-    const engine = getEngine('StatsSection');
-    if (engine === undefined) {
-      return;
-    }
+  oninit({attrs}: m.Vnode<AppAttrs>) {
+    const engine = attrs.app.engine.getProxy('StatsSection');
     const query = `
       with metadata_with_priorities as (
         select
           name,
           ifnull(str_value, cast(int_value as text)) as value,
           name in (
-            "trace_size_bytes", 
+            "trace_size_bytes",
             "cr-os-arch",
             "cr-os-name",
             "cr-os-version",
             "cr-physical-memory",
             "cr-product-version",
             "cr-hardware-class"
-          ) as priority 
+          ) as priority
         from metadata
       )
       select
         name,
         value
-      from metadata_with_priorities 
+      from metadata_with_priorities
       order by
         priority desc,
         name
@@ -249,14 +237,11 @@ const androidGameInterventionRowSpec = {
 
 type AndroidGameInterventionRow = typeof androidGameInterventionRowSpec;
 
-class AndroidGameInterventionList implements m.ClassComponent {
+class AndroidGameInterventionList implements m.ClassComponent<AppAttrs> {
   private data?: AndroidGameInterventionRow[];
 
-  constructor() {
-    const engine = getEngine('StatsSection');
-    if (engine === undefined) {
-      return;
-    }
+  oninit({attrs}: m.Vnode<PageAttrsWithTrace>) {
+    const engine = attrs.app.engine.getProxy('StatsSection');
     const query = `
       select
         package_name,
@@ -372,14 +357,11 @@ const packageDataSpec = {
 
 type PackageData = typeof packageDataSpec;
 
-class PackageListSection implements m.ClassComponent {
+class PackageListSection implements m.ClassComponent<AppAttrs> {
   private packageList?: PackageData[];
 
-  constructor() {
-    const engine = getEngine('StatsSection');
-    if (engine === undefined) {
-      return;
-    }
+  oninit({attrs}: m.Vnode<AppAttrs>) {
+    const engine = attrs.app.engine.getProxy('StatsSection');
     this.loadData(engine);
   }
 
@@ -441,12 +423,15 @@ class PackageListSection implements m.ClassComponent {
   }
 }
 
-export const TraceInfoPage = createPage({
-  view() {
+export const TraceInfoPage: Page<'TRACE_REQUIRED'> = {
+  pageType: 'TRACE_REQUIRED',
+
+  view({attrs}: m.Vnode<PageAttrsWithTrace>) {
     return m(
       '.trace-info-page',
       m(MetricErrors),
       m(StatsSection, {
+        app: attrs.app,
         queryId: 'info_errors',
         title: 'Import errors',
         cssClass: '.errors',
@@ -456,6 +441,7 @@ export const TraceInfoPage = createPage({
         sqlConstraints: `severity = 'error' and value > 0`,
       }),
       m(StatsSection, {
+        app: attrs.app,
         queryId: 'info_data_losses',
         title: 'Data losses',
         cssClass: '.errors',
@@ -464,10 +450,11 @@ export const TraceInfoPage = createPage({
                track contents will be incomplete.`,
         sqlConstraints: `severity = 'data_loss' and value > 0`,
       }),
-      m(TraceMetadata),
-      m(PackageListSection),
-      m(AndroidGameInterventionList),
+      m(TraceMetadata, attrs),
+      m(PackageListSection, attrs),
+      m(AndroidGameInterventionList, attrs),
       m(StatsSection, {
+        app: attrs.app,
         queryId: 'info_all',
         title: 'Debugging stats',
         cssClass: '',
@@ -477,4 +464,4 @@ export const TraceInfoPage = createPage({
       }),
     );
   },
-});
+};
