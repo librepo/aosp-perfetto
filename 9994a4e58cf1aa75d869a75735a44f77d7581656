@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df512bed_32b0a6ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-08-30T10:09:59Z",
+      "side": 1,
+      "message": "Also I think it would be good to add a diff test for this new importer",
+      "revId": "9994a4e58cf1aa75d869a75735a44f77d7581656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "985b2cfe_940af089",
