@@ -17,7 +17,6 @@ import {
   PluginContext,
   PluginContextTrace,
   PluginDescriptor,
-  addDebugSliceTrack,
 } from '../../public';
 
 class Chaos implements PerfettoPlugin {
@@ -51,21 +50,20 @@ class Chaos implements PerfettoPlugin {
       id: 'dev.perfetto.Chaos#AddCrashingDebugTrack',
       name: 'Chaos: add crashing debug track',
       callback: () => {
-        addDebugSliceTrack(
-          ctx.engine,
-          {
-            sqlSource: `
+        ctx.addDebugTrack({
+          kind: 'SLICE',
+          trackName: `Chaos track`,
+          sql: `
             syntactically
             invalid
             query
             over
             many
           `,
-          },
-          `Chaos track`,
-          {ts: 'ts', dur: 'dur', name: 'name'},
-          [],
-        );
+          tsCol: 'ts',
+          durCol: 'dur',
+          nameCol: 'name',
+        });
       },
     });
   }

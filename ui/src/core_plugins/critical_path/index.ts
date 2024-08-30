@@ -18,7 +18,6 @@ import {
 } from '../../trace_processor/sql_utils/thread';
 
 import {
-  addDebugSliceTrack,
   Engine,
   PerfettoPlugin,
   PluginContextTrace,
@@ -38,12 +37,6 @@ import {
   CRITICAL_PATH_LITE_CMD,
 } from '../../public/exposed_commands';
 
-const criticalPathSliceColumns = {
-  ts: 'ts',
-  dur: 'dur',
-  name: 'name',
-};
-
 const criticalPathsliceColumnNames = [
   'id',
   'utid',
@@ -52,12 +45,6 @@ const criticalPathsliceColumnNames = [
   'name',
   'table_name',
 ];
-
-const criticalPathsliceLiteColumns = {
-  ts: 'ts',
-  dur: 'dur',
-  name: 'thread_name',
-};
 
 const criticalPathsliceLiteColumnNames = [
   'id',
@@ -69,8 +56,6 @@ const criticalPathsliceLiteColumnNames = [
   'table_name',
 ];
 
-const sliceLiteColumns = {ts: 'ts', dur: 'dur', name: 'thread_name'};
-
 const sliceLiteColumnNames = [
   'id',
   'utid',
@@ -80,8 +65,6 @@ const sliceLiteColumnNames = [
   'process_name',
   'table_name',
 ];
-
-const sliceColumns = {ts: 'ts', dur: 'dur', name: 'name'};
 
 const sliceColumnNames = ['id', 'utid', 'ts', 'dur', 'name', 'table_name'];
 
@@ -158,10 +141,10 @@ class CriticalPath implements PerfettoPlugin {
         ctx.engine
           .query(`INCLUDE PERFETTO MODULE sched.thread_executing_span;`)
           .then(() =>
-            addDebugSliceTrack(
-              ctx.engine,
-              {
-                sqlSource: `
+            ctx.addDebugTrack({
+              kind: 'SLICE',
+              trackName: `${thdInfo.name}`,
+              sql: `
                 SELECT
                   cr.id,
                   cr.utid,
@@ -179,12 +162,10 @@ class CriticalPath implements PerfettoPlugin {
                 JOIN thread USING(utid)
                 JOIN process USING(upid)
               `,
-                columns: sliceLiteColumnNames,
-              },
-              `${thdInfo.name}`,
-              sliceLiteColumns,
-              sliceLiteColumnNames,
-            ),
+              colNameOverride: sliceLiteColumnNames,
+              nameCol: 'thread_name',
+              argCols: sliceLiteColumnNames,
+            }),
           );
       },
     });
@@ -202,24 +183,21 @@ class CriticalPath implements PerfettoPlugin {
             `INCLUDE PERFETTO MODULE sched.thread_executing_span_with_slice;`,
           )
           .then(() =>
-            addDebugSliceTrack(
-              ctx.engine,
-              {
-                sqlSource: `
+            ctx.addDebugTrack({
+              kind: 'SLICE',
+              trackName: `${thdInfo.name}`,
+              sql: `
                 SELECT cr.id, cr.utid, cr.ts, cr.dur, cr.name, cr.table_name
-                  FROM
-                    _thread_executing_span_critical_path_stack(
-                      ${thdInfo.utid},
-                      trace_bounds.start_ts,
-                      trace_bounds.end_ts - trace_bounds.start_ts) cr,
-                    trace_bounds WHERE name IS NOT NULL
-              `,
-                columns: sliceColumnNames,
-              },
-              `${thdInfo.name}`,
-              sliceColumns,
-              sliceColumnNames,
-            ),
+                FROM
+                  _thread_executing_span_critical_path_stack(
+                    ${thdInfo.utid},
+                    trace_bounds.start_ts,
+                    trace_bounds.end_ts - trace_bounds.start_ts) cr,
+                  trace_bounds
+                  WHERE name IS NOT NULL`,
+              colNameOverride: sliceColumnNames,
+              argCols: sliceColumnNames,
+            }),
           );
       },
     });
@@ -236,10 +214,13 @@ class CriticalPath implements PerfettoPlugin {
         await ctx.engine.query(
           `INCLUDE PERFETTO MODULE sched.thread_executing_span;`,
         );
-        await addDebugSliceTrack(
-          ctx.engine,
-          {
-            sqlSource: `
+        const trackName =
+          (await getThreadInfo(ctx.engine, trackUtid as Utid)).name ??
+          '<thread name>';
+        await ctx.addDebugTrack({
+          kind: 'SLICE',
+          trackName,
+          sql: `
                 SELECT
                   cr.id,
                   cr.utid,
@@ -256,13 +237,10 @@ class CriticalPath implements PerfettoPlugin {
                 JOIN thread USING(utid)
                 JOIN process USING(upid)
                 `,
-            columns: criticalPathsliceLiteColumnNames,
-          },
-          (await getThreadInfo(ctx.engine, trackUtid as Utid)).name ??
-            '<thread name>',
-          criticalPathsliceLiteColumns,
-          criticalPathsliceLiteColumnNames,
-        );
+          colNameOverride: criticalPathsliceLiteColumnNames,
+          nameCol: 'thread_name',
+          argCols: criticalPathsliceLiteColumnNames,
+        });
       },
     });
 
@@ -278,25 +256,24 @@ class CriticalPath implements PerfettoPlugin {
         await ctx.engine.query(
           `INCLUDE PERFETTO MODULE sched.thread_executing_span_with_slice;`,
         );
-        await addDebugSliceTrack(
-          ctx.engine,
-          {
-            sqlSource: `
-                SELECT cr.id, cr.utid, cr.ts, cr.dur, cr.name, cr.table_name
-                FROM
-                _critical_path_stack(
-                  ${trackUtid},
-                  ${window.start},
-                  ${window.end} - ${window.start}, 1, 1, 1, 1) cr
-                WHERE name IS NOT NULL
-                `,
-            columns: criticalPathsliceColumnNames,
-          },
+        const trackName =
           (await getThreadInfo(ctx.engine, trackUtid as Utid)).name ??
-            '<thread name>',
-          criticalPathSliceColumns,
-          criticalPathsliceColumnNames,
-        );
+          '<thread name>';
+
+        await ctx.addDebugTrack({
+          kind: 'SLICE',
+          trackName,
+          sql: `
+              SELECT cr.id, cr.utid, cr.ts, cr.dur, cr.name, cr.table_name
+              FROM
+              _critical_path_stack(
+                ${trackUtid},
+                ${window.start},
+                ${window.end} - ${window.start}, 1, 1, 1, 1) cr
+              WHERE name IS NOT NULL`,
+          colNameOverride: criticalPathsliceColumnNames,
+          argCols: criticalPathsliceColumnNames,
+        });
       },
     });
 
@@ -315,7 +292,7 @@ class CriticalPath implements PerfettoPlugin {
               SELECT *
                 FROM
                   _thread_executing_span_critical_path_graph(
-                  "criical_path",
+                  "critical_path",
                     ${trackUtid},
                     ${window.start},
                     ${window.end} - ${window.start}) cr`,

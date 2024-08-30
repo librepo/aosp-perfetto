@@ -37,7 +37,6 @@ export {BottomTabToSCSAdapter} from './utils';
 export {createStore, Migrate, Store} from '../base/store';
 export {PromptOption} from '../frontend/omnibox_manager';
 
-export {addDebugSliceTrack} from '../frontend/debug_tracks/debug_tracks';
 export * from '../core/track_kinds';
 export {
   TrackDescriptor,
@@ -144,6 +143,71 @@ export interface SidebarMenuItem {
   readonly priority?: number;
 }
 
+/**
+ * Args for addDebugTrack()
+ */
+export type AddDebugTrackArgs = {
+  /**
+   * The name of the resulting track.
+   */
+  trackName: string;
+
+  /**
+   * The SQL query that will yield the results.
+   */
+  sql: string;
+
+  /**
+   * Optional: Rename columns from the query result.
+   * If omitted, original column names from the query are used instead.
+   * The caller is responsible for ensuring that the number of items in this
+   * list matches the number of columns returned by sqlSource.
+   */
+  colNameOverride?: string[];
+} & (
+  | {
+      kind: 'SLICE';
+      /**
+       * The name of the column to be used as timestamp (in ns).
+       * Defaults to 'ts' if not specified.
+       */
+      tsCol?: string;
+
+      /**
+       * The name of the column to be used as duration (in ns).
+       * Defaults to 'dur' if not specified.
+       */
+      durCol?: string;
+
+      /**
+       * The name of the column to be used as slice title.
+       * Defaults to 'name' if not specified.
+       */
+      nameCol?: string;
+
+      /**
+       * Optional. The name of the columns that should become slice args (the
+       * ones that get displayed in the details panel when selecting a slice).
+       */
+      argCols?: string[];
+    }
+  | {
+      kind: 'COUNTER';
+
+      /**
+       * The name of the column to be used as timestamp (in ns).
+       * Defaults to 'ts' if not specified.
+       */
+      tsCol?: string;
+
+      /**
+       * The name of the column to be used as counter value.
+       * Defaults to 'value' if not specified.
+       */
+      valueCol?: string;
+    }
+);
+
 // This interface defines a context for a plugin, which is an object passed to
 // most hooks within the plugin. It should be used to interact with Perfetto.
 export interface PluginContext {
@@ -234,6 +298,10 @@ export interface PluginContextTrace extends PluginContext {
 
   // Create a store mounted over the top of this plugin's persistent state.
   mountStore<T>(migrate: Migrate<T>): Store<T>;
+
+  // Creates a debug track and adds it to the current workspace. Debug tracks
+  // allow to turn quickly a sql query into a slice or counter track.
+  addDebugTrack(args: AddDebugTrackArgs): Promise<void>;
 
   readonly trace: TraceContext;
 
