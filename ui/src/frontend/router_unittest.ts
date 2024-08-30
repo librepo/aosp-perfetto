@@ -12,9 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {Page} from './pages';
+import {PageRouter} from './page_router';
 import {Router} from './router';
 
-const mockComponent = {
+const mockComponent: Page<'NO_TRACE_REQUIRED'> = {
+  pageType: 'NO_TRACE_REQUIRED',
+  view() {},
+};
+
+const nonDefaultComponent: Page<'NO_TRACE_REQUIRED'> = {
+  pageType: 'NO_TRACE_REQUIRED',
   view() {},
 };
 
@@ -24,18 +32,17 @@ describe('Router#resolve', () => {
   });
 
   test('Default route must be defined', () => {
-    expect(() => new Router({'/a': mockComponent})).toThrow();
+    expect(() => new PageRouter({'/a': mockComponent})).toThrow();
   });
 
   test('Resolves empty route to default component', () => {
-    const router = new Router({'/': mockComponent});
+    const router = new PageRouter({'/': mockComponent});
     window.location.hash = '';
     expect(router.resolve().tag).toBe(mockComponent);
   });
 
   test('Resolves subpage route to component of main page', () => {
-    const nonDefaultComponent = {view() {}};
-    const router = new Router({
+    const router = new PageRouter({
       '/': mockComponent,
       '/a': nonDefaultComponent,
     });
@@ -45,8 +52,7 @@ describe('Router#resolve', () => {
   });
 
   test('Pass empty subpage if not found in URL', () => {
-    const nonDefaultComponent = {view() {}};
-    const router = new Router({
+    const router = new PageRouter({
       '/': mockComponent,
       '/a': nonDefaultComponent,
     });
