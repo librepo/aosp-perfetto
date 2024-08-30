@@ -31,20 +31,11 @@ import {Select} from '../widgets/select';
 import {Spinner} from '../widgets/spinner';
 import {VegaView} from '../widgets/vega_view';
 
-import {globals} from './globals';
 import {createPage} from './pages';
+import {tryGetEngine} from './get_engine';
 
 type Format = 'json' | 'prototext' | 'proto';
 const FORMATS: Format[] = ['json', 'prototext', 'proto'];
-
-function getEngine(): Engine | undefined {
-  const engineId = globals.getCurrentEngine()?.id;
-  if (engineId === undefined) {
-    return undefined;
-  }
-  const engine = globals.engines.get(engineId)?.getProxy('MetricsPage');
-  return engine;
-}
 
 async function getMetrics(engine: Engine): Promise<string[]> {
   const metrics: string[] = [];
@@ -257,7 +248,7 @@ class MetricPageContents implements m.ClassComponent {
   controller?: MetricsController;
 
   oncreate() {
-    const engine = getEngine();
+    const engine = tryGetEngine('MetricsPage');
     if (engine !== undefined) {
       this.controller = new MetricsController(pluginManager, engine);
     }

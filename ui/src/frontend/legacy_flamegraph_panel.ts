@@ -51,6 +51,7 @@ import {getCurrentTrace} from './sidebar';
 import {convertTraceToPprofAndDownload} from './trace_converter';
 import {AsyncLimiter} from '../base/async_limiter';
 import {LegacyFlamegraphCache} from '../core/legacy_flamegraph_cache';
+import {getEngine, tryGetEngine} from './get_engine';
 
 const HEADER_HEIGHT = 30;
 
@@ -205,7 +206,7 @@ export class LegacyFlamegraphDetailsPanel
       const state = this.state;
       this.queryLimiter.schedule(() => {
         return LegacyFlamegraphDetailsPanel.fetchQueryResults(
-          assertExists(this.getCurrentEngine()),
+          getEngine('LegacyFlamegraphDetailsPanel'),
           attrs.cache,
           state,
         );
@@ -818,7 +819,7 @@ export class LegacyFlamegraphDetailsPanel
     if (this.state === undefined) {
       return;
     }
-    const engine = this.getCurrentEngine();
+    const engine = tryGetEngine('downloadPprof');
     if (engine === undefined) {
       return;
     }
@@ -892,11 +893,5 @@ export class LegacyFlamegraphDetailsPanel
 
   private static serializeUpidGroup(upids: number[]) {
     return new Array(upids).join();
-  }
-
-  private getCurrentEngine() {
-    const engineId = globals.getCurrentEngine()?.id;
-    if (engineId === undefined) return undefined;
-    return globals.engines.get(engineId);
   }
 }

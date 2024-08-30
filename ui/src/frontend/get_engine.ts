@@ -14,12 +14,15 @@
 
 import {assertExists} from '../base/logging';
 import {Engine} from '../public';
-
 import {globals} from './globals';
 
 // TODO(stevegolton): Find a way to make this more elegant.
-export function getEngine(tag: string): Engine {
+export function tryGetEngine(tag: string): Engine | undefined {
   const engConfig = globals.getCurrentEngine();
   const engineId = assertExists(engConfig).id;
-  return assertExists(globals.engines.get(engineId)).getProxy(tag);
+  return globals.engines.get(engineId)?.getProxy(tag);
+}
+
+export function getEngine(tag: string): Engine {
+  return assertExists(getEngine(tag));
 }

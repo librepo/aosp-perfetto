@@ -16,17 +16,10 @@ import m from 'mithril';
 
 import {raf} from '../core/raf_scheduler';
 import {Engine} from '../trace_processor/engine';
-
 import {globals} from './globals';
 import {createPage} from './pages';
 import {QueryResult, UNKNOWN} from '../trace_processor/query_result';
-
-function getEngine(name: string): Engine | undefined {
-  const currentEngine = globals.getCurrentEngine();
-  if (currentEngine === undefined) return undefined;
-  const engineId = currentEngine.id;
-  return globals.engines.get(engineId)?.getProxy(name);
-}
+import {getEngine, tryGetEngine} from './get_engine';
 
 /**
  * Extracts and copies fields from a source object based on the keys present in
@@ -86,7 +79,7 @@ class StatsSection implements m.ClassComponent<StatsSectionAttrs> {
   private data?: StatsSectionRow[];
 
   constructor({attrs}: m.CVnode<StatsSectionAttrs>) {
-    const engine = getEngine('StatsSection');
+    const engine = tryGetEngine('StatsSection');
     if (engine === undefined) {
       return;
     }

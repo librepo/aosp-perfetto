@@ -18,25 +18,15 @@ import {raf} from '../core/raf_scheduler';
 import {Engine} from '../trace_processor/engine';
 import {Editor} from '../widgets/editor';
 import {VegaView} from '../widgets/vega_view';
-
-import {globals} from './globals';
 import {createPage} from './pages';
-
-function getEngine(): Engine | undefined {
-  const engineId = globals.getCurrentEngine()?.id;
-  if (engineId === undefined) {
-    return undefined;
-  }
-  const engine = globals.engines.get(engineId)?.getProxy('VizPage');
-  return engine;
-}
+import {getEngine} from './get_engine';
 
 let SPEC = '';
 let ENGINE: Engine | undefined = undefined;
 
 export const VizPage = createPage({
   oncreate() {
-    ENGINE = getEngine();
+    ENGINE = getEngine('VizPage');
   },
 
   view() {

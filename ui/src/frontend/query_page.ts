@@ -18,15 +18,14 @@ import {SimpleResizeObserver} from '../base/resize_observer';
 import {undoCommonChatAppReplacements} from '../base/string_utils';
 import {QueryResponse, runQuery} from '../common/queries';
 import {raf} from '../core/raf_scheduler';
-import {Engine} from '../trace_processor/engine';
 import {Callout} from '../widgets/callout';
 import {Editor} from '../widgets/editor';
 
-import {globals} from './globals';
 import {createPage} from './pages';
 import {QueryHistoryComponent, queryHistoryStorage} from './query_history';
 import {addQueryResultsTab} from './query_result_tab';
 import {QueryTable} from './query_table';
+import {tryGetEngine} from './get_engine';
 
 interface QueryPageState {
   enteredText: string;
@@ -45,39 +44,29 @@ const state: QueryPageState = {
 function runManualQuery(query: string) {
   state.executedQuery = query;
   state.queryResult = undefined;
-  const engine = getEngine();
-  if (engine) {
-    runQuery(undoCommonChatAppReplacements(query), engine).then(
-      (resp: QueryResponse) => {
-        addQueryResultsTab(
-          engine,
-          {
-            query: query,
-            title: 'Standalone Query',
-            prefetchedResponse: resp,
-          },
-          'analyze_page_query',
-        );
-        // We might have started to execute another query. Ignore it in that
-        // case.
-        if (state.executedQuery !== query) {
-          return;
-        }
-        state.queryResult = resp;
-        raf.scheduleFullRedraw();
-      },
-    );
-  }
+  const engine = tryGetEngine('QueryPage');
+  if (!engine) return;
+  runQuery(undoCommonChatAppReplacements(query), engine).then(
+    (resp: QueryResponse) => {
+      addQueryResultsTab(
+        engine,
+        {
+          query: query,
+          title: 'Standalone Query',
+          prefetchedResponse: resp,
+        },
+        'analyze_page_query',
+      );
+      // We might have started to execute another query. Ignore it in that
+      // case.
+      if (state.executedQuery !== query) {
+        return;
+      }
+      state.queryResult = resp;
+      raf.scheduleFullRedraw();
+    },
+  );
   raf.scheduleDelayedFullRedraw();
-}
-
-function getEngine(): Engine | undefined {
-  const engineId = globals.getCurrentEngine()?.id;
-  if (engineId === undefined) {
-    return undefined;
-  }
-  const engine = globals.engines.get(engineId)?.getProxy('QueryPage');
-  return engine;
 }
 
 class QueryInput implements m.ClassComponent {

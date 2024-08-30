@@ -42,6 +42,7 @@ import {
   metricsFromTableOrSubquery,
 } from '../core/query_flamegraph';
 import {DisposableStack} from '../base/disposable_stack';
+import {getEngine} from './get_engine';
 
 interface View {
   key: string;
@@ -218,7 +219,7 @@ class AreaDetailsPanel implements m.ClassComponent {
       return undefined;
     }
     return {
-      engine: assertExists(this.getCurrentEngine()),
+      engine: getEngine('CpuProfileFlamegraph'),
       metrics: [
         ...metricsFromTableOrSubquery(
           `
@@ -274,7 +275,7 @@ class AreaDetailsPanel implements m.ClassComponent {
       return undefined;
     }
     return {
-      engine: assertExists(this.getCurrentEngine()),
+      engine: getEngine('PerfSampleFlamegraph'),
       metrics: [
         ...metricsFromTableOrSubquery(
           `
@@ -331,7 +332,7 @@ class AreaDetailsPanel implements m.ClassComponent {
       return undefined;
     }
     return {
-      engine: assertExists(this.getCurrentEngine()),
+      engine: getEngine('SliceFlamegraph'),
       metrics: [
         ...metricsFromTableOrSubquery(
           `(
@@ -400,12 +401,6 @@ class AreaDetailsPanel implements m.ClassComponent {
       end: currentSelection.end,
       upids,
     };
-  }
-
-  private getCurrentEngine() {
-    const engineId = globals.getCurrentEngine()?.id;
-    if (engineId === undefined) return undefined;
-    return globals.engines.get(engineId);
   }
 }
 

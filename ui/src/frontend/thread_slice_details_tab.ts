@@ -45,6 +45,7 @@ import {SliceRef} from './widgets/slice';
 import {BasicTable} from '../widgets/basic_table';
 import {getSqlTableDescription} from './widgets/sql/table/sql_table_registry';
 import {assertExists} from '../base/logging';
+import {tryGetEngine} from './get_engine';
 
 interface ContextMenuItem {
   name: string;
@@ -125,7 +126,7 @@ const ITEMS: ContextMenuItem[] = [
     name: 'Average duration of slice name',
     shouldDisplay: (slice: SliceDetails) => hasName(slice),
     run: (slice: SliceDetails) => {
-      const engine = getEngine();
+      const engine = tryGetEngine('SlicePanel');
       if (engine === undefined) {
         return;
       }
@@ -143,7 +144,7 @@ const ITEMS: ContextMenuItem[] = [
       hasTid(slice) &&
       hasPid(slice),
     run: (slice: SliceDetails) => {
-      const engine = getEngine();
+      const engine = tryGetEngine('SlicePanel');
       if (engine === undefined) {
         return;
       }
@@ -209,15 +210,6 @@ const ITEMS: ContextMenuItem[] = [
 
 function getSliceContextMenuItems(slice: SliceDetails) {
   return ITEMS.filter((item) => item.shouldDisplay(slice));
-}
-
-function getEngine(): Engine | undefined {
-  const engineId = globals.getCurrentEngine()?.id;
-  if (engineId === undefined) {
-    return undefined;
-  }
-  const engine = globals.engines.get(engineId)?.getProxy('SlicePanel');
-  return engine;
 }
 
 async function getAnnotationSlice(
