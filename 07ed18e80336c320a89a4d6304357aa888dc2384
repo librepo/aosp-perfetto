@@ -16,6 +16,67 @@
       "message": "Things start getting interesting. So far it flows quite nicely. PTAL",
       "revId": "07ed18e80336c320a89a4d6304357aa888dc2384",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "441d6a1b_df9ed6a5",
+        "filename": "ui/src/frontend/pages.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-30T21:12:23Z",
+      "side": 1,
+      "message": "Can we just have two interfaces instead? This interface design feels at odds to me to how e.g. AppWithoutTrace and App work.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "183a5592_6d763ed5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/pages.ts",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "export interface PageAttrs {\n"
+            },
+            {
+              "path": "ui/src/frontend/pages.ts",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "export interface PageAttrsWithTrace extends PageAttrs {\n"
+            },
+            {
+              "path": "ui/src/frontend/pages.ts",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "export interface Page\u003cT extends PageType\u003e extends m.Component\u003cPageAttrs\u003e {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "07ed18e80336c320a89a4d6304357aa888dc2384",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
