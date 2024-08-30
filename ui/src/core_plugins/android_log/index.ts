@@ -14,16 +14,20 @@
 
 import m from 'mithril';
 
-import {LogFilteringCriteria, LogPanel} from './logs_panel';
+import {exists} from '../../base/utils';
+import {addSqlTableTab} from '../../frontend/sql_table_tab_command';
+import {sqlTableRegistry} from '../../frontend/widgets/sql/table/sql_table_registry';
 import {
-  PerfettoPlugin,
   ANDROID_LOGS_TRACK_KIND,
+  PerfettoPlugin,
   PluginContextTrace,
   PluginDescriptor,
 } from '../../public';
 import {NUM} from '../../trace_processor/query_result';
+
+import {LogFilteringCriteria, LogPanel} from './logs_panel';
 import {AndroidLogTrack} from './logs_track';
-import {exists} from '../../base/utils';
+import {getAndroidLogsTable} from './table';
 
 const VERSION = 1;
 
@@ -91,6 +95,17 @@ class AndroidLog implements PerfettoPlugin {
       name: 'Show android logs tab',
       callback: () => {
         ctx.tabs.showTab(androidLogsTabUri);
+      },
+    });
+
+    sqlTableRegistry['android_logs'] = getAndroidLogsTable();
+    ctx.registerCommand({
+      id: 'perfetto.ShowTable.android_logs',
+      name: 'Open table: android_logs',
+      callback: () => {
+        addSqlTableTab({
+          table: getAndroidLogsTable(),
+        });
       },
     });
   }
