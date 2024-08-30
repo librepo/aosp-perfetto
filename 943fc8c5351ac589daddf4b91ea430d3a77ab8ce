@@ -22,6 +22,30 @@
       },
       "revId": "943fc8c5351ac589daddf4b91ea430d3a77ab8ce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5abfa2_0bd50eee",
+        "filename": "bazel/deps.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-08-30T15:28:46Z",
+      "side": 1,
+      "message": "nevermind :)",
+      "parentUuid": "7e2cdfb5_234645fe",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 15
+      },
+      "revId": "943fc8c5351ac589daddf4b91ea430d3a77ab8ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
