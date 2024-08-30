@@ -157,3 +157,17 @@ export interface TraceInfo {
   // The number of gpus in the trace
   readonly gpuCount: number;
 }
+
+/**
+ * A convenience interface to inject the App in Mithril components.
+ * Example usage:
+ *
+ * class MyComponent implements m.ClassComponent<AppAttrs> {
+ *   oncreate({attrs}: m.CVnodeDOM<AppAttrs>): void {
+ *     attrs.app.engine.runQuery(...);
+ *   }
+ * }
+ */
+export interface AppAttrs {
+  app: App;
+}
