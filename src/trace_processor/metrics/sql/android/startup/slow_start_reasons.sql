@@ -730,7 +730,7 @@ RETURNS PROTO AS
         WHERE launch.startup_id = $startup_id
           AND count_slices_concurrent_to_launch(
             launch.startup_id,
-            'broadcastReceiveReg*') > 50
+            'broadcastReceiveReg*') * 1 > 50
 
         UNION ALL
         SELECT 'Startup running concurrent to launch' as slow_cause,
