@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5f8d466_065cbc4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-30T18:36:11Z",
+      "side": 1,
+      "message": "Primiano: need your LGTM here because technically I uploaded the patch.",
+      "revId": "433428bfc9e0672c099012f27ac4059a3213ed70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
