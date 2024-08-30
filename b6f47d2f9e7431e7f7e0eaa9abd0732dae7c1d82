@@ -16,6 +16,29 @@
       "message": "PTAL thanks!",
       "revId": "b6f47d2f9e7431e7f7e0eaa9abd0732dae7c1d82",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd2d8f8f_b3ce3d75",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-08-30T13:40:05Z",
+      "side": 1,
+      "message": "Do we really need to round it? I would have thought that DurationWidget would take care of this.\n\nWhat happens if we just change the condition above to `typeof value \u003d\u003d\u003d \u0027bigint\u0027 || typeof value \u003d\u003d\u003d \u0027number\u0027`?",
+      "range": {
+        "startLine": 210,
+        "startChar": 46,
+        "endLine": 210,
+        "endChar": 56
+      },
+      "revId": "b6f47d2f9e7431e7f7e0eaa9abd0732dae7c1d82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
