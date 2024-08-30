@@ -16,6 +16,24 @@
       "message": "Lalit, could you get a build out? I want to try and see how annoying (if any) it would be to have an additional panel.",
       "revId": "47c041176c6f735ff53e056676a7a8638c8000fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31ec70e1_92f04010",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-30T13:17:43Z",
+      "side": 1,
+      "message": "Build available at https://storage.googleapis.com/perfetto-ci-artifacts/20240829204127--cls-3249852-2--ui-clang-x86_64-release/ui/index.html",
+      "parentUuid": "00b267b5_3731ae17",
+      "revId": "47c041176c6f735ff53e056676a7a8638c8000fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
