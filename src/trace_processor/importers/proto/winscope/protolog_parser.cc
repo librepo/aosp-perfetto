@@ -134,38 +134,25 @@ void ProtoLogParser::ParseProtoLogMessage(
         row_id, decoded_message.log_level, decoded_message.group_tag,
         decoded_message.message, stacktrace, location);
   } else {
-    // Viewer config used to decode messages not yet processed for this message.
-    // Delaying decoding...
-    auto* protolog_message_tracker =
-        ProtoLogMessagesTracker::GetOrCreate(context_);
-
-    protolog_message_tracker->TrackMessage(
-        ProtoLogMessagesTracker::TrackedProtoLogMessage{
-            protolog_message.message_id(), std::move(sint64_params),
-            std::move(double_params), std::move(boolean_params),
-            std::move(string_params), stacktrace, row_id, timestamp});
+    // Failed to fully decode the message.
+    // This shouldn't happen since we should have processed all viewer config
+    // messages in the tokenization state, and process the protolog messages
+    // only in the parsing state.
+    context_->storage->IncrementStats(
+        stats::winscope_protolog_message_decoding_failed);
   }
 }
 
-void ProtoLogParser::ParseProtoLogViewerConfig(protozero::ConstBytes blob) {
+void ProtoLogParser::ParseAndAddViewerConfigToMessageDecoder(
+    protozero::ConstBytes blob) {
   protos::pbzero::ProtoLogViewerConfig::Decoder protolog_viewer_config(blob);
 
-  AddViewerConfigToMessageDecoder(protolog_viewer_config);
-
-  for (auto it = protolog_viewer_config.messages(); it; ++it) {
-    protos::pbzero::ProtoLogViewerConfig::MessageData::Decoder message_data(
-        *it);
-    ProcessPendingMessagesWithId(message_data.message_id());
-  }
-}
-
-void ProtoLogParser::AddViewerConfigToMessageDecoder(
-    protos::pbzero::ProtoLogViewerConfig::Decoder& protolog_viewer_config) {
   auto* protolog_message_decoder =
       ProtoLogMessageDecoder::GetOrCreate(context_);
 
   for (auto it = protolog_viewer_config.groups(); it; ++it) {
     protos::pbzero::ProtoLogViewerConfig::Group::Decoder group(*it);
+    // TODO: Add check that we don't have collisions
     protolog_message_decoder->TrackGroup(group.id(), group.tag().ToStdString());
   }
 
@@ -178,6 +165,7 @@ void ProtoLogParser::AddViewerConfigToMessageDecoder(
       location = message_data.location().ToStdString();
     }
 
+    // TODO: Add check that we don't have collisions
     protolog_message_decoder->TrackMessage(
         message_data.message_id(),
         static_cast<ProtoLogLevel>(message_data.level()),
