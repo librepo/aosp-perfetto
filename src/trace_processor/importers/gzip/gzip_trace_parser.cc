@@ -83,7 +83,7 @@ base::Status GzipTraceParser::ParseUnowned(const uint8_t* data, size_t size) {
   needs_more_input_ = false;
   decompressor_.Feed(start, len);
 
-  for (auto ret = ResultCode::kOk; ret != ResultCode::kEof;) {
+  for (;;) {
     if (!buffer_) {
       buffer_.reset(new uint8_t[kUncompressedBufferSize]);
       bytes_written_ = 0;
@@ -92,7 +92,7 @@ base::Status GzipTraceParser::ParseUnowned(const uint8_t* data, size_t size) {
     auto result =
         decompressor_.ExtractOutput(buffer_.get() + bytes_written_,
                                     kUncompressedBufferSize - bytes_written_);
-    ret = result.ret;
+    util::GzipDecompressor::ResultCode ret = result.ret;
     if (ret == ResultCode::kError)
       return base::ErrStatus("Failed to decompress trace chunk");
 
@@ -108,8 +108,15 @@ base::Status GzipTraceParser::ParseUnowned(const uint8_t* data, size_t size) {
           TraceBlob::TakeOwnership(std::move(buffer_), bytes_written_);
       RETURN_IF_ERROR(inner_->Parse(TraceBlobView(std::move(blob))));
     }
+
+    // We support multiple gzip streams in a single gzip file (which is valid
+    // according to RFC1952 section 2.2): in that case, we just need to reset
+    // the decompressor to begin processing the next stream: all other variables
+    // can be preserved.
+    if (ret == ResultCode::kEof) {
+      decompressor_.Reset();
+    }
   }
-  return base::OkStatus();
 }
 
 base::Status GzipTraceParser::NotifyEndOfFile() {
