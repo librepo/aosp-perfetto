@@ -12,16 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {
-  PerfettoPlugin,
-  PluginContext,
-  PluginContextTrace,
-  PluginDescriptor,
-  addDebugSliceTrack,
-} from '../../public';
+import {App, AppWithoutTrace} from '../../public/app';
+import {addDebugSliceTrack} from '../../public/debug_tracks';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 
 class Chaos implements PerfettoPlugin {
-  onActivate(ctx: PluginContext): void {
+  onActivate(ctx: AppWithoutTrace): void {
     ctx.registerCommand({
       id: 'dev.perfetto.Chaos#CrashNow',
       name: 'Chaos: crash now',
@@ -31,7 +27,7 @@ class Chaos implements PerfettoPlugin {
     });
   }
 
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     ctx.registerCommand({
       id: 'dev.perfetto.Chaos#CrashNowQuery',
       name: 'Chaos: run crashing query',
@@ -70,9 +66,9 @@ class Chaos implements PerfettoPlugin {
     });
   }
 
-  async onTraceUnload(_: PluginContextTrace): Promise<void> {}
+  async onTraceUnload(_: App): Promise<void> {}
 
-  onDeactivate(_: PluginContext): void {}
+  onDeactivate(_: AppWithoutTrace): void {}
 }
 
 export const plugin: PluginDescriptor = {

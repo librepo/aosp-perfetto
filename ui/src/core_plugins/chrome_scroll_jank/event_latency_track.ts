@@ -12,20 +12,20 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {getLegacySelection} from '../../common/state';
 import {globals} from '../../frontend/globals';
 import {NamedRow} from '../../frontend/named_slice_track';
 import {NewTrackArgs} from '../../frontend/track';
-import {CHROME_EVENT_LATENCY_TRACK_KIND, Slice} from '../../public';
 import {
   CustomSqlDetailsPanelConfig,
   CustomSqlTableDefConfig,
   CustomSqlTableSliceTrack,
 } from '../../frontend/tracks/custom_sql_table_slice_track';
-
+import {Slice} from '../../public/track';
+import {CHROME_EVENT_LATENCY_TRACK_KIND} from '../../public/track_kinds';
+import {ScrollJankPluginState} from './common';
 import {EventLatencySliceDetailsPanel} from './event_latency_details_panel';
 import {JANK_COLOR} from './jank_colors';
-import {getLegacySelection} from '../../common/state';
-import {ScrollJankPluginState} from './common';
 
 export const JANKY_LATENCY_NAME = 'Janky EventLatency';
 

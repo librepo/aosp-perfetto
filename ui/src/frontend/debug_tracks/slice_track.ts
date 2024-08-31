@@ -13,17 +13,17 @@
 // limitations under the License.
 
 import m from 'mithril';
+import {Icons} from '../../base/semantic_icons';
+import {TrackContext} from '../../public/track';
+import {Engine} from '../../trace_processor/engine';
+import {Button} from '../../widgets/button';
+import {globals} from '../globals';
 import {
   CustomSqlDetailsPanelConfig,
   CustomSqlTableDefConfig,
   CustomSqlTableSliceTrack,
 } from '../tracks/custom_sql_table_slice_track';
-import {TrackContext} from '../../public';
-import {Engine} from '../../trace_processor/engine';
 import {DebugSliceDetailsTab} from './details_tab';
-import {Button} from '../../widgets/button';
-import {Icons} from '../../base/semantic_icons';
-import {globals} from '../globals';
 
 export class DebugSliceTrack extends CustomSqlTableSliceTrack {
   private readonly sqlTableName: string;

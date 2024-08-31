@@ -13,17 +13,13 @@
 // limitations under the License.
 
 import m from 'mithril';
-
-import {LogFilteringCriteria, LogPanel} from './logs_panel';
-import {
-  PerfettoPlugin,
-  ANDROID_LOGS_TRACK_KIND,
-  PluginContextTrace,
-  PluginDescriptor,
-} from '../../public';
-import {NUM} from '../../trace_processor/query_result';
-import {AndroidLogTrack} from './logs_track';
 import {exists} from '../../base/utils';
+import {App} from '../../public/app';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
+import {ANDROID_LOGS_TRACK_KIND} from '../../public/track_kinds';
+import {NUM} from '../../trace_processor/query_result';
+import {LogFilteringCriteria, LogPanel} from './logs_panel';
+import {AndroidLogTrack} from './logs_track';
 
 const VERSION = 1;
 
@@ -44,7 +40,7 @@ interface AndroidLogPluginState {
 }
 
 class AndroidLog implements PerfettoPlugin {
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     const store = ctx.mountStore<AndroidLogPluginState>((init) => {
       return exists(init) && (init as {version: unknown}).version === VERSION
         ? (init as AndroidLogPluginState)

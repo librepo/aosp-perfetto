@@ -12,16 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {TraceInfo} from 'src/public/app';
 import {CurrentSearchResults} from '../common/search_data';
 import {State} from '../common/state';
-import {Store} from '../public';
+import {Store} from '../base/store';
 import {Timeline} from './timeline';
-import {TraceContext} from './trace_context';
 
 export interface AppContext {
   readonly store: Store<State>;
   readonly state: State;
-  readonly traceContext: TraceContext;
+  readonly traceContext: TraceInfo;
 
   // TODO(stevegolton): This could probably be moved into TraceContext.
   readonly timeline: Timeline;

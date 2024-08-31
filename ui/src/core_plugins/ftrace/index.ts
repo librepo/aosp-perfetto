@@ -14,18 +14,14 @@
 
 import m from 'mithril';
 
-import {FtraceExplorer, FtraceExplorerCache} from './ftrace_explorer';
-import {
-  Engine,
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-} from '../../public';
-import {NUM} from '../../trace_processor/query_result';
-
-import {FtraceFilter, FtracePluginState} from './common';
-import {FtraceRawTrack} from './ftrace_track';
 import {DisposableStack} from '../../base/disposable_stack';
+import {App} from '../../public/app';
+import {Engine} from '../../trace_processor/engine';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
+import {NUM} from '../../trace_processor/query_result';
+import {FtraceFilter, FtracePluginState} from './common';
+import {FtraceExplorer, FtraceExplorerCache} from './ftrace_explorer';
+import {FtraceRawTrack} from './ftrace_track';
 
 const VERSION = 1;
 
@@ -39,7 +35,7 @@ const DEFAULT_STATE: FtracePluginState = {
 class FtraceRawPlugin implements PerfettoPlugin {
   private trash = new DisposableStack();
 
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     const store = ctx.mountStore<FtracePluginState>((init: unknown) => {
       if (
         typeof init === 'object' &&

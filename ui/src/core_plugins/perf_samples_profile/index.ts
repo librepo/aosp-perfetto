@@ -15,16 +15,10 @@
 import m from 'mithril';
 
 import {TrackData} from '../../common/track_data';
-import {
-  Engine,
-  LegacyDetailsPanel,
-  PERF_SAMPLES_PROFILE_TRACK_KIND,
-} from '../../public';
-import {
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-} from '../../public';
+import {Engine} from '../../trace_processor/engine';
+import {PERF_SAMPLES_PROFILE_TRACK_KIND} from '../../public/track_kinds';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
+import {App} from '../../public/app';
 import {NUM, NUM_NULL, STR_NULL} from '../../trace_processor/query_result';
 import {
   LegacySelection,
@@ -44,13 +38,14 @@ import {
   ThreadPerfSamplesProfileTrack,
 } from './perf_samples_profile_track';
 import {getThreadUriPrefix} from '../../public/utils';
+import {LegacyDetailsPanel} from '../../public/track';
 
 export interface Data extends TrackData {
   tsStarts: BigInt64Array;
 }
 
 class PerfSamplesProfilePlugin implements PerfettoPlugin {
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     const pResult = await ctx.engine.query(`
       select distinct upid
       from perf_sample

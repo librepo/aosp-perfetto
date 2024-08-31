@@ -13,32 +13,28 @@
 // limitations under the License.
 
 import m from 'mithril';
-
-import {
-  CPU_PROFILE_TRACK_KIND,
-  Engine,
-  LegacyDetailsPanel,
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-} from '../../public';
-import {NUM, NUM_NULL, STR_NULL} from '../../trace_processor/query_result';
-import {CpuProfileTrack} from './cpu_profile_track';
-import {getThreadUriPrefix} from '../../public/utils';
-import {exists} from '../../base/utils';
+import {assertExists} from '../../base/logging';
 import {Monitor} from '../../base/monitor';
+import {exists} from '../../base/utils';
+import {CpuProfileSampleSelection, LegacySelection} from '../../common/state';
 import {
-  metricsFromTableOrSubquery,
   QueryFlamegraph,
   QueryFlamegraphAttrs,
+  metricsFromTableOrSubquery,
 } from '../../core/query_flamegraph';
 import {Timestamp} from '../../frontend/widgets/timestamp';
-import {assertExists} from '../../base/logging';
+import {App} from '../../public/app';
+import {Engine} from '../../trace_processor/engine';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
+import {LegacyDetailsPanel} from '../../public/track';
+import {CPU_PROFILE_TRACK_KIND} from '../../public/track_kinds';
+import {getThreadUriPrefix} from '../../public/utils';
+import {NUM, NUM_NULL, STR_NULL} from '../../trace_processor/query_result';
 import {DetailsShell} from '../../widgets/details_shell';
-import {CpuProfileSampleSelection, LegacySelection} from '../../common/state';
+import {CpuProfileTrack} from './cpu_profile_track';
 
 class CpuProfile implements PerfettoPlugin {
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     const result = await ctx.engine.query(`
       with thread_cpu_sample as (
         select distinct utid

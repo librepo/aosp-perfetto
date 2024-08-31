@@ -13,12 +13,12 @@
 // limitations under the License.
 
 import m from 'mithril';
+import {Icons} from '../../base/semantic_icons';
 import {BaseCounterTrack} from '../../frontend/base_counter_track';
-import {TrackContext} from '../../public';
+import {TrackContext} from '../../public/track';
 import {Engine} from '../../trace_processor/engine';
 import {Button} from '../../widgets/button';
 import {globals} from '../globals';
-import {Icons} from '../../base/semantic_icons';
 
 export class DebugCounterTrack extends BaseCounterTrack {
   private readonly sqlTableName: string;

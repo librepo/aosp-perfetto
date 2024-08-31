@@ -11,7 +11,8 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-import {PluginContextTrace} from '../../../public';
+
+import {App} from '../../../public/app';
 
 /**
  * Represents data for a Full trace metric
@@ -90,10 +91,10 @@ export interface MetricHandler {
    * Add debug track for parsed metric data.
    *
    * @param {MetricData} metricData The parsed metric data.
-   * @param {PluginContextTrace} ctx context for trace methods and properties
+   * @param {App} ctx context for trace methods and properties
    * @returns {void}
    */
-  addMetricTrack(metricData: MetricData, ctx: PluginContextTrace): void;
+  addMetricTrack(metricData: MetricData, ctx: App): void;
 }
 
 // Pair for matching metric and its handler
