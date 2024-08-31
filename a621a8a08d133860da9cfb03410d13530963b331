@@ -34,6 +34,24 @@
       "parentUuid": "5b8aa461_20a87159",
       "revId": "a621a8a08d133860da9cfb03410d13530963b331",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b29372b_58c2ff79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-31T00:38:20Z",
+      "side": 1,
+      "message": "I think it was just an oversight.",
+      "parentUuid": "4186bee7_48054ad2",
+      "revId": "a621a8a08d133860da9cfb03410d13530963b331",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
