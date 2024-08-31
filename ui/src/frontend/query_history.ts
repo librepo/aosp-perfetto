@@ -19,10 +19,11 @@ import {assertTrue} from '../base/logging';
 import {Icon} from '../widgets/icon';
 import {raf} from '../core/raf_scheduler';
 import {z} from 'zod';
+import {AppAttrs} from '../public/app';
 
 const QUERY_HISTORY_KEY = 'queryHistory';
 
-export interface QueryHistoryComponentAttrs {
+export interface QueryHistoryComponentAttrs extends AppAttrs {
   runQuery: (query: string) => void;
   setQuery: (query: string) => void;
 }
