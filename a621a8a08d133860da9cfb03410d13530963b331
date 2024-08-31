@@ -16,6 +16,24 @@
       "message": "Hmm this somehow has broken my ui build on mac:\n\nI think it has something to do with empty .cc files (or files that get ifdef-ed out that lead to 0 bytes .o files) \n\nDone. Made 1148 targets from 239 files in 170ms\n[00.720] 3/62\t../../tools/ninja -C  trace_processor_wasm traceconv_wasm\nninja: Entering directory `/Users/primiano/code/perfetto/out/ui\u0027\n[348/1456] link wasm/libexpat.a\nFAILED: wasm/libexpat.a\nrm -f wasm/libexpat.a \u0026\u0026 libtool -static  -o wasm/libexpat.a -filelist wasm/libexpat.a.rsp\nerror: /Library/Developer/CommandLineTools/usr/bin/libtool: file: wasm/obj/buildtools/expat/src/expat/lib/libexpat.xmlparse.o is not an object file (not allowed in a library)\nerror: /Library/Developer/CommandLineTools/usr/bin/libtool: file: wasm/obj/buildtools/expat/src/expat/lib/libexpat.xmlrole.o is not an object file (not allowed in a library)\nerror: /Library/Developer/CommandLineTools/usr/bin/libtool: file: wasm/obj/buildtools/expat/src/expat/lib/libexpat.xmltok.o is not an object file (not allowed in a library)\n[357/1456] compile ../../buildtools/protobuf/src/google/protobuf/compiler/java/service.cc\nninja: build stopped: subcommand failed.\n/Users/primiano/code/perfetto/tools/ninja -C /Users/primiano/code/perfetto/out/ui trace_processor_wasm traceconv_wasm failed with code 1",
       "revId": "a621a8a08d133860da9cfb03410d13530963b331",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4186bee7_48054ad2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-31T00:34:28Z",
+      "side": 1,
+      "message": "Fix in aosp/3251791\nis there a good reason on why static_library rather than source_set?",
+      "parentUuid": "5b8aa461_20a87159",
+      "revId": "a621a8a08d133860da9cfb03410d13530963b331",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
