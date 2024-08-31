@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5fd2a16_479cb7e3",
+        "filename": "src/trace_processor/util/gzip_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-31T16:22:25Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is works in all cases: what happens when the input size just so happens to line up with the stream boundary? In that case, you would return kEof even though it\u0027s valid for the caller to keep feeding more data.\n\nDue to this new semantic of potentially having n streams in a single gzip file now, I think you need to remove the notion of kEof entirely and just make the caller keep feeding as much data as they have.",
+      "range": {
+        "startLine": 84,
+        "startChar": 22,
+        "endLine": 90,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "94bacd8e_6ba58cee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/util/gzip_utils.cc",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "      if (z_stream_-\u003eavail_in \u003e 2 \u0026\u0026 z_stream_-\u003enext_in[0] \u003d\u003d 0x1f \u0026\u0026 z_stream_-\u003enext_in[1] \u003d\u003d 0x8b) {\n"
+            },
+            {
+              "path": "src/trace_processor/util/gzip_utils.cc",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "      return Result{ResultCode::kOk, out_size - z_stream_-\u003eavail_out};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d0157ca5341b280b2bd96079138c68fc0cec862d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
