@@ -82,6 +82,12 @@ GzipDecompressor::Result GzipDecompressor::ExtractOutput(uint8_t* out,
       inflateEnd(z_stream_.get());
       return Result{ResultCode::kError, 0};
     case Z_STREAM_END:
+      if (z_stream_->avail_in > 2 && z_stream_->next_in[0] == 0x1f &&
+          z_stream_->next_in[1] == 0x8b) {
+        // another gzip stream [rfc1952 section 2.2]
+        inflateReset(z_stream_.get());
+        return Result{ResultCode::kOk, out_size - z_stream_->avail_out};
+      }
       return Result{ResultCode::kEof, out_size - z_stream_->avail_out};
     case Z_BUF_ERROR:
       return Result{ResultCode::kNeedsMoreInput, 0};
