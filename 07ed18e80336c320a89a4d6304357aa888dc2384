@@ -77,6 +77,30 @@
       ],
       "revId": "07ed18e80336c320a89a4d6304357aa888dc2384",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38a5be2_17b6d4cf",
+        "filename": "ui/src/frontend/pages.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-08-31T00:03:10Z",
+      "side": 1,
+      "message": "Yeah fair. was a little bit more complicated, but nicer to read for sure. Done.",
+      "parentUuid": "441d6a1b_df9ed6a5",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 1
+      },
+      "revId": "07ed18e80336c320a89a4d6304357aa888dc2384",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
