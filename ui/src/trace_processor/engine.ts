@@ -101,6 +101,8 @@ export interface Engine {
     metrics: string[],
     format: 'json' | 'prototext' | 'proto',
   ): Promise<string | Uint8Array>;
+
+  getProxy(tag: string): EngineProxy;
 }
 
 // Abstract interface of a trace proccessor.
@@ -550,6 +552,10 @@ export class EngineProxy implements Engine, Disposable {
       return Promise.reject(new Error(`EngineProxy ${this.tag} was disposed.`));
     }
     return this.engine.computeMetric(metrics, format);
+  }
+
+  getProxy(tag: string): EngineProxy {
+    return this.engine.getProxy(tag);
   }
 
   get engineId(): string {

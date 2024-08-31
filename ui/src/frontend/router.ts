@@ -13,13 +13,10 @@
 // limitations under the License.
 
 import m from 'mithril';
-
-import {assertExists, assertTrue} from '../base/logging';
-import {PageAttrs} from './pages';
 import {z} from 'zod';
+import {assertTrue} from '../base/logging';
 
 export const ROUTE_PREFIX = '#!';
-const DEFAULT_ROUTE = '/';
 
 // The set of args that can be set on the route via #!/page?a=1&b2.
 // Route args are orthogonal to pages (i.e. should NOT make sense only in a
@@ -107,100 +104,12 @@ export interface Route {
   args: RouteArgs;
 }
 
-export interface RoutesMap {
-  [key: string]: m.Component<PageAttrs>;
-}
-
-// This router does two things:
-// 1) Maps fragment paths (#!/page/subpage) to Mithril components.
-// The route map is passed to the ctor and is later used when calling the
-// resolve() method.
-//
-// 2) Handles the (optional) args, e.g. #!/page?arg=1&arg2=2.
-// Route args are carry information that is orthogonal to the page (e.g. the
-// trace id).
-// local_cache_key has some special treatment: once a URL has a local_cache_key,
-// it gets automatically appended to further navigations that don't have one.
-// For instance if the current url is #!/viewer?local_cache_key=1234 and a later
-// action (either user-initiated or code-initited) navigates to #!/info, the
-// rotuer will automatically replace the history entry with
-// #!/info?local_cache_key=1234.
-// This is to keep propagating the trace id across page changes, for handling
-// tab discards (b/175041881).
-//
-// This class does NOT deal with the "load a trace when the url contains ?url=
-// or ?local_cache_key=". That logic lives in trace_url_handler.ts, which is
-// triggered by Router.onRouteChanged().
+/**
+ * A collection of utility functions to parse routes and fragments.
+ * If you are looking for the actual router that instantiates pages when the
+ * fragment changes, see PageRouter.
+ */
 export class Router {
-  private readonly recentChanges: number[] = [];
-  private routes: RoutesMap;
-
-  // frontend/index.ts calls maybeOpenTraceFromRoute() + redraw here.
-  // This event is decoupled for testing and to avoid circular deps.
-  onRouteChanged: (route: Route) => void = () => {};
-
-  constructor(routes: RoutesMap) {
-    assertExists(routes[DEFAULT_ROUTE]);
-    this.routes = routes;
-    window.onhashchange = (e: HashChangeEvent) => this.onHashChange(e);
-    const route = Router.parseUrl(window.location.href);
-    this.onRouteChanged(route);
-  }
-
-  private onHashChange(e: HashChangeEvent) {
-    this.crashIfLivelock();
-
-    const oldRoute = Router.parseUrl(e.oldURL);
-    const newRoute = Router.parseUrl(e.newURL);
-
-    if (
-      newRoute.args.local_cache_key === undefined &&
-      oldRoute.args.local_cache_key
-    ) {
-      // Propagate `local_cache_key across` navigations. When a trace is loaded,
-      // the URL becomes #!/viewer?local_cache_key=123. `local_cache_key` allows
-      // reopening the trace from cache in the case of a reload or discard.
-      // When using the UI we can hit "bare" links (e.g. just '#!/info') which
-      // don't have the trace_uuid:
-      // - When clicking on an <a> element from the sidebar.
-      // - When the code calls Router.navigate().
-      // - When the user pastes a URL from docs page.
-      // In all these cases we want to keep propagating the `local_cache_key`.
-      // We do so by re-setting the `local_cache_key` and doing a
-      // location.replace which overwrites the history entry (note
-      // location.replace is NOT just a String.replace operation).
-      newRoute.args.local_cache_key = oldRoute.args.local_cache_key;
-    }
-
-    const args = m.buildQueryString(newRoute.args);
-    let normalizedFragment = `#!${newRoute.page}${newRoute.subpage}`;
-    if (args.length) {
-      normalizedFragment += `?${args}`;
-    }
-    if (newRoute.fragment) {
-      normalizedFragment += `#${newRoute.fragment}`;
-    }
-
-    if (!e.newURL.endsWith(normalizedFragment)) {
-      location.replace(normalizedFragment);
-      return;
-    }
-
-    this.onRouteChanged(newRoute);
-  }
-
-  // Returns the component for the current route in the URL.
-  // If no route matches the URL, returns a component corresponding to
-  // |this.defaultRoute|.
-  resolve(): m.Vnode<PageAttrs> {
-    const route = Router.parseFragment(location.hash);
-    let component = this.routes[route.page];
-    if (component === undefined) {
-      component = assertExists(this.routes[DEFAULT_ROUTE]);
-    }
-    return m(component, {subpage: route.subpage} as PageAttrs);
-  }
-
   static navigate(newHash: string) {
     assertTrue(newHash.startsWith(ROUTE_PREFIX));
     window.location.hash = newHash;
@@ -285,23 +194,6 @@ export class Router {
     route.args = Object.assign({}, searchArgs, route.args);
 
     return route;
-  }
-
-  // Throws if EVENT_LIMIT onhashchange events occur within WINDOW_MS.
-  private crashIfLivelock() {
-    const WINDOW_MS = 1000;
-    const EVENT_LIMIT = 20;
-    const now = Date.now();
-    while (
-      this.recentChanges.length > 0 &&
-      now - this.recentChanges[0] > WINDOW_MS
-    ) {
-      this.recentChanges.shift();
-    }
-    this.recentChanges.push(now);
-    if (this.recentChanges.length > EVENT_LIMIT) {
-      throw new Error('History rewriting livelock');
-    }
   }
 
   static getUrlForVersion(versionCode: string): string {

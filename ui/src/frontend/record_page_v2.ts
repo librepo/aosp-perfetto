@@ -34,7 +34,7 @@ import {targetFactoryRegistry} from '../common/recordingV2/target_factory_regist
 import {raf} from '../core/raf_scheduler';
 
 import {globals} from './globals';
-import {createPage, PageAttrs} from './pages';
+import {PageAttrsWithoutTrace, PageWithoutTrace} from './pages';
 import {recordConfigStore} from './record_config';
 import {
   Configurations,
@@ -641,12 +641,12 @@ function getRecordContainer(subpage?: string): m.Vnode<any, any> {
   return m('.record-container', components);
 }
 
-export const RecordPageV2 = createPage({
+export const RecordPageV2: PageWithoutTrace = {
   oninit(): void {
     controller.initFactories();
   },
 
-  view({attrs}: m.Vnode<PageAttrs>) {
+  view({attrs}: m.Vnode<PageAttrsWithoutTrace>) {
     return m(
       '.record-page',
       controller.getState() > RecordingState.TARGET_INFO_DISPLAYED
@@ -655,4 +655,4 @@ export const RecordPageV2 = createPage({
       getRecordContainer(attrs.subpage),
     );
   },
-});
+};

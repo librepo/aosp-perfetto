@@ -17,8 +17,7 @@ import m from 'mithril';
 import {channelChanged, getNextChannel, setChannel} from '../common/channels';
 import {featureFlags, Flag, OverrideState} from '../core/feature_flags';
 import {raf} from '../core/raf_scheduler';
-
-import {createPage} from './pages';
+import {PageWithoutTrace} from './pages';
 import {Router} from './router';
 
 const RELEASE_PROCESS_URL =
@@ -102,7 +101,7 @@ class FlagWidget implements m.ClassComponent<FlagWidgetAttrs> {
   }
 }
 
-export const FlagsPage = createPage({
+export const FlagsPage: PageWithoutTrace = {
   view() {
     const needsReload = channelChanged();
     return m(
@@ -161,4 +160,4 @@ export const FlagsPage = createPage({
       }
     }
   },
-});
+};
