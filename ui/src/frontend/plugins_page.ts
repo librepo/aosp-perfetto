@@ -14,7 +14,6 @@
 
 import m from 'mithril';
 
-import {pluginManager, pluginRegistry} from '../common/plugins';
 import {raf} from '../core/raf_scheduler';
 import {Button} from '../widgets/button';
 
@@ -23,9 +22,12 @@ import {PluginDescriptor} from '../public/plugin';
 import {PageWithoutTrace} from './pages';
 import {defaultPlugins} from '../core/default_plugins';
 import {Intent} from '../widgets/common';
+import {getCoreAppWithoutTrace} from '../core/app_impl';
 
 export const PluginsPage: PageWithoutTrace = {
   view() {
+    const pluginManager = getCoreAppWithoutTrace().plugins;
+    const pluginRegistry = pluginManager.registry;
     return m(
       '.pf-plugins-page',
       m('h1', 'Plugins'),
@@ -79,6 +81,7 @@ export const PluginsPage: PageWithoutTrace = {
 };
 
 function renderPluginRow(plugin: PluginDescriptor): m.Children {
+  const pluginManager = getCoreAppWithoutTrace().plugins;
   const pluginId = plugin.pluginId;
   const isDefault = defaultPlugins.includes(pluginId);
   const pluginDetails = pluginManager.plugins.get(pluginId);

@@ -15,8 +15,10 @@
 import m from 'mithril';
 import {Page, PageAttrs, PageWithoutTrace} from './pages';
 import {globals} from './globals';
-import {getAppForCore} from '../common/plugins';
+import {getAppForCore} from '../core/plugin_manager';
 import {Route, Router} from './router';
+import {getCoreApp} from '../core/app_impl';
+import {App} from '../public/app';
 
 const DEFAULT_ROUTE = '/';
 
@@ -114,15 +116,8 @@ export class PageRouter {
   // If no route matches the URL, returns a component corresponding to
   // |this.defaultRoute|.
   resolve(): m.Child {
-    // TODO(primiano): this is a gross hack (see comments in plugins.ts) and
-    // in the next CLs we should just have a global instance of AppImpl rather
-    // than all these lookups.
-    const engConfig = globals.getCurrentEngine();
-    const engine = engConfig && globals.engines.get(engConfig.id);
-    const app = engine ? getAppForCore(engine) : undefined;
-
     const route = Router.parseFragment(location.hash);
-    const attrs = {subpage: route.subpage, app};
+    const attrs = {subpage: route.subpage, app: getCoreApp()};
 
     const page = this.routes[route.page];
     if (page === undefined) {

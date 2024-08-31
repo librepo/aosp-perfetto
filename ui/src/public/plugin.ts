@@ -87,3 +87,10 @@ export interface MetricVisualisation {
   // And pass that to the vega(-lite) visualisation.
   path: string[];
 }
+
+/**
+ * The subset of the PluginManager API which is publicly exposed.
+ */
+export interface PluginManagerPublic {
+  isActive(pluginId: string): boolean;
+}

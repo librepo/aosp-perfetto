@@ -12,20 +12,21 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {TraceInfo} from 'src/public/app';
-import {CurrentSearchResults} from '../common/search_data';
-import {State} from '../common/state';
-import {Store} from '../base/store';
-import {Timeline} from './timeline';
+// import {TraceInfo} from 'src/public/app';
+// import {CurrentSearchResults} from '../common/search_data';
+// import {State} from '../common/state';
+// import {Store} from '../base/store';
+// import {Timeline} from './timeline';
 
-export interface AppContext {
-  readonly store: Store<State>;
-  readonly state: State;
-  readonly traceContext: TraceInfo;
+// TODO this should go
+// export interface AppContext {
+//   readonly store: Store<State>;
+//   readonly state: State;
+//   readonly traceContext: TraceInfo;
 
-  // TODO(stevegolton): This could probably be moved into TraceContext.
-  readonly timeline: Timeline;
+//   // TODO(stevegolton): This could probably be moved into TraceContext.
+//   readonly timeline: Timeline;
 
-  // TODO(stevegolton): Move this into the search subsystem when it exists.
-  readonly currentSearchResults: CurrentSearchResults;
-}
+//   // TODO(stevegolton): Move this into the search subsystem when it exists.
+//   readonly currentSearchResults: CurrentSearchResults;
+// }

@@ -16,7 +16,7 @@ import {produce} from 'immer';
 import m from 'mithril';
 
 import {Actions} from '../common/actions';
-import {pluginManager} from '../common/plugins';
+import {pluginManager} from '../core/plugin_manager';
 import {getSchema} from '../common/schema';
 import {raf} from '../core/raf_scheduler';
 

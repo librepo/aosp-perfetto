@@ -22,7 +22,6 @@ import {
   getEnabledMetatracingCategories,
   isMetatracingEnabled,
 } from '../common/metatracing';
-import {pluginManager} from '../common/plugins';
 import {
   EngineConfig,
   EngineMode,
@@ -96,6 +95,8 @@ import {
 } from '../common/state_serialization';
 import {TraceInfo} from 'src/public/app';
 import {profileType} from '../core/selection_manager';
+import {AppImpl, getCoreAppWithoutTrace} from '../core/app_impl';
+import {createSearchOverviewTrack} from '../frontend/search_overview_track';
 
 type States = 'init' | 'loading_trace' | 'ready';
 
@@ -219,7 +220,12 @@ async function defineMaxLayoutDepthSqlFunction(engine: Engine): Promise<void> {
 // trace opened in the UI (for now only one trace is supported).
 export class TraceController extends Controller<States> {
   private readonly engineId: string;
+
+  // TODO(primiano): remove engine from here and just keep app (Which holds onto
+  // engine as well).
   private engine?: EngineBase;
+
+  private app?: AppImpl;
 
   constructor(engineId: string) {
     super('init');
@@ -227,6 +233,7 @@ export class TraceController extends Controller<States> {
   }
 
   run() {
+    const pluginManager = getCoreAppWithoutTrace().plugins;
     const engineCfg = assertExists(globals.state.engine);
     switch (this.state) {
       case 'init':
@@ -376,6 +383,7 @@ export class TraceController extends Controller<States> {
   }
 
   onDestroy() {
+    const pluginManager = getCoreAppWithoutTrace().plugins;
     pluginManager.onTraceClose();
     globals.engines.delete(this.engineId);
   }
@@ -481,11 +489,38 @@ export class TraceController extends Controller<States> {
     // traceUuid will be '' if the trace is not cacheable (URL or RPC).
     const traceUuid = await this.cacheCurrentTrace();
 
-    const traceDetails = await getTraceTimeDetails(this.engine, engineCfg);
-    if (traceDetails.traceTitle) {
-      document.title = `${traceDetails.traceTitle} - Perfetto UI`;
+    const traceInfo = await getTraceTimeDetails(this.engine, engineCfg);
+    if (traceInfo.traceTitle) {
+      document.title = `${traceInfo.traceTitle} - Perfetto UI`;
     }
-    await globals.onTraceLoad(this.engine, traceDetails);
+    const appInstance = getCoreAppWithoutTrace().createCoreInstanceForTrace(
+      this.engine,
+      traceInfo,
+    );
+    this.app = appInstance;
+
+    // TODO(stevegolton): Even though createSearchOverviewTrack() returns a
+    // disposable, we completely ignore it as we assume the dispose action
+    // includes just dropping some tables, and seeing as this object will live
+    // for the duration of the trace/engine, there's no need to drop anything as
+    // the tables will be dropped along with the trace anyway.
+    //
+    // Note that this is no worse than a lot of the rest of the app where tables
+    // are created with no way to drop them.
+    //
+    // Once we fix the story around loading new traces, we should tidy this up.
+    // We could for example have a matching globals.onTraceUnload() that
+    // performs any tear-down before the old engine is dropped. This might seem
+    // pointless, but it could at least block until any currently running update
+    // cycles complete, to avoid leaving promises open on old engines that will
+    // never resolve.
+    //
+    // Alternatively we could decide that we don't want to support switching
+    // traces at all, in which case we can ignore tear down entirely
+    globals.searchOverviewTrack = await createSearchOverviewTrack(
+      engine,
+      appInstance,
+    );
 
     const shownJsonWarning =
       window.localStorage.getItem(SHOWN_JSON_WARNING_KEY) !== null;
@@ -517,8 +552,8 @@ export class TraceController extends Controller<States> {
     ];
 
     const visibleTimeSpan = await computeVisibleTime(
-      traceDetails.start,
-      traceDetails.end,
+      traceInfo.start,
+      traceInfo.end,
       isJsonTrace,
       this.engine,
     );
@@ -542,8 +577,10 @@ export class TraceController extends Controller<States> {
       deserializeAppStatePhase1(globals.restoreAppStateAfterTraceLoad);
     }
 
-    await pluginManager.onTraceLoad(engine, (id) => {
-      this.updateStatus(`Running plugin: ${id}`);
+    const pluginManager = getCoreAppWithoutTrace().plugins;
+    const appFactory = (plugId: string) => appInstance.createForPlugin(plugId);
+    await pluginManager.onTraceLoad(appFactory, (plugId) => {
+      this.updateStatus(`Running plugin: ${plugId}`);
     });
 
     {
@@ -559,7 +596,7 @@ export class TraceController extends Controller<States> {
 
     await this.listThreads();
     await this.loadTimelineOverview(
-      new TimeSpan(traceDetails.start, traceDetails.end),
+      new TimeSpan(traceInfo.start, traceInfo.end),
     );
 
     {
@@ -575,7 +612,7 @@ export class TraceController extends Controller<States> {
     }
 
     await this.selectFirstHeapProfile();
-    await this.selectPerfSample(traceDetails);
+    await this.selectPerfSample(traceInfo);
 
     const pendingDeeplink = globals.state.pendingDeeplink;
     if (pendingDeeplink !== undefined) {

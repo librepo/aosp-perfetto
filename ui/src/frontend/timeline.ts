@@ -19,6 +19,8 @@ import {Area, State} from '../common/state';
 import {raf} from '../core/raf_scheduler';
 import {Store} from '../base/store';
 import {ratelimit} from './rate_limiters';
+import {TimelinePublic} from '../public/timeline';
+import {HighPrecisionTime} from '../common/high_precision_time';
 
 interface Range {
   start?: number;
@@ -31,7 +33,7 @@ const MIN_DURATION = 10;
  * State that is shared between several frontend components, but not the
  * controller. This state is updated at 60fps.
  */
-export class Timeline {
+export class Timeline implements TimelinePublic {
   private _visibleWindow: HighPrecisionTimeSpan;
   private readonly traceSpan: TimeSpan;
   private readonly store: Store<State>;
@@ -119,5 +121,29 @@ export class Timeline {
   // Get the bounds of the visible window as a high-precision time span
   get visibleWindow(): HighPrecisionTimeSpan {
     return this._visibleWindow;
+  }
+
+  // Given a timestamp, if |ts| is not currently in view move the view to
+  // center |ts|, keeping the same zoom level.
+  panToTimestamp(ts: time) {
+    const visibleWindow = this.visibleWindow;
+    if (!visibleWindow.contains(ts)) {
+      // TODO(hjd): This is an ugly jump, we should do a smooth pan instead.
+      const halfDuration = visibleWindow.duration / 2;
+      const newStart = new HighPrecisionTime(ts).subNumber(halfDuration);
+      const newWindow = new HighPrecisionTimeSpan(
+        newStart,
+        visibleWindow.duration,
+      );
+      this.updateVisibleTimeHP(newWindow);
+    }
+  }
+
+  setViewportTime(start: time, end: time): void {
+    this.updateVisibleTime(new TimeSpan(start, end));
+  }
+
+  get viewport(): TimeSpan {
+    return this.visibleWindow.toTimeSpan();
   }
 }

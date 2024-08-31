@@ -31,3 +31,10 @@ export interface Command {
   // See hotkeys.ts for guidance on hotkey syntax.
   defaultHotkey?: Hotkey;
 }
+
+export interface CommandManagerPublic {
+  registerCommand(command: Command): void;
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  runCommand(id: string, ...args: any[]): any;
+}

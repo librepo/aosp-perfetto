@@ -13,12 +13,14 @@
 // limitations under the License.
 
 import {Engine} from '../trace_processor/engine';
-import {LegacyDetailsPanel, TrackDescriptor} from './track';
+import {LegacyDetailsPanel, TrackDescriptor, TrackManagerPublic} from './track';
 import {Migrate, Store} from '../base/store';
 import {TabDescriptor} from './tab';
-import {TimeSpan, time} from '../base/time';
+import {time} from '../base/time';
+import {CommandManagerPublic} from './command';
+import {PluginManagerPublic} from './plugin';
+import {TimelinePublic} from './timeline';
 import {Workspace} from './workspace';
-import {Command} from './command';
 
 /**
  * Public API surface of the Perfetto UI.
@@ -26,22 +28,27 @@ import {Command} from './command';
  * loaded.
  * @see {App} for the whole set.
  */
-export interface AppWithoutTrace {
-  // Register a command.
-  registerCommand(command: Command): void;
+// TODO(primiano) it's quesitonable on whether makes any sense for this to be
+// Disposable given it's never disposed. Maybe for tests, but it seems silly to
+// try to handle teardown only for tests.
+export interface AppWithoutTrace extends Disposable {
+  // The id of the current plugin, when App is obtained within the scope of
+  // a plugin lifecycle method. Otherwise this will be '__core__' for core code.
+  readonly pluginId: string;
 
-  // Run a command, optionally passing some args.
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  runCommand(id: string, ...args: any[]): any;
+  // TODO(primiano): maybe instead of calling these interfaces being called
+  // xxxPublic, they shuould be called just xxx, and the real managers should be
+  // called xxxImpl.
 
+  readonly commands: CommandManagerPublic;
+
+  readonly plugins: PluginManagerPublic;
+
+  // TODO(primiano): this should go into SidebarManagerPublic.
   // Adds a new menu item to the sidebar.
   // All entries must map to a command. This will allow the shortcut and
   // optional shortcut to be displayed on the UI.
   addSidebarMenuItem(menuItem: SidebarMenuItem): void;
-
-  // The id of the current plugin, when App is obtained within the scope of
-  // a plugin lifecycle method. Otherwise this will be '__core__' for core code.
-  readonly pluginId: string;
 }
 
 /**
@@ -49,25 +56,20 @@ export interface AppWithoutTrace {
  * This is the full set of methods that can be called once a trace is loaded.
  * This is passed to trace-relevated hooks to plugins.
  */
-export interface App extends AppWithoutTrace {
+export interface App extends AppWithoutTrace, Disposable {
   readonly engine: Engine;
   readonly trace: TraceInfo;
 
   // Control over the main timeline.
-  timeline: {
-    // Bring a timestamp into view.
-    panToTimestamp(ts: time): void;
+  readonly timeline: TimelinePublic;
 
-    // Move the viewport
-    setViewportTime(start: time, end: time): void;
+  // Control over track arrangement (resorting, grouping).
+  readonly workspace: Workspace;
 
-    // A span representing the current viewport location
-    readonly viewport: TimeSpan;
+  readonly tracks : TrackManagerPublic;
 
-    // Access the default workspace - used for adding, removing and reorganizing
-    // tracks
-    readonly workspace: Workspace;
-  };
+  // TODO(primiano) we should do the same for tabs and wrap everything into
+  // TabManager/Public as I did with TrackManagerPublic
 
   // Control over the bottom details pane.
   tabs: {
@@ -81,16 +83,6 @@ export interface App extends AppWithoutTrace {
     hideTab(uri: string): void;
   };
 
-  // Register a new track against a unique key known as a URI. The track is not
-  // shown by default and callers need to either manually add it to a
-  // Workspace or use registerTrackAndShowOnTraceLoad() below.
-  registerTrack(trackDesc: TrackDescriptor): void;
-
-  // Register a track and mark it as "automatically show on trace load".
-  // These tracks are shown only when the trace is loaded from scratch, not
-  // when loading from a permalink, where the existing list of tracks from the
-  // shared state is used instead.
-  registerTrackAndShowOnTraceLoad(track: TrackDescriptor): void;
 
   // Register a new tab for this plugin. Will be unregistered when the plugin
   // is deactivated or when the trace is unloaded.
@@ -157,6 +149,7 @@ export interface TraceInfo {
   // The number of gpus in the trace
   readonly gpuCount: number;
 }
+
 
 /**
  * A convenience interface to inject the App in Mithril components.

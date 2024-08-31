@@ -21,7 +21,7 @@ import {
   Result,
   success,
 } from '../base/result';
-import {pluginManager, PluginManager} from '../common/plugins';
+import {pluginManager, PluginManager} from '../core/plugin_manager';
 import {raf} from '../core/raf_scheduler';
 import {AppAttrs} from '../public/app';
 import {MetricVisualisation} from '../public/plugin';

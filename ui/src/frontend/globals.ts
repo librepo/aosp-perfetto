@@ -18,7 +18,7 @@ import {duration, Time, time, TimeSpan} from '../base/time';
 import {Actions, DeferredAction} from '../common/actions';
 import {AggregateData} from '../common/aggregation_data';
 import {Args} from '../common/arg_types';
-import {CommandManager} from '../common/commands';
+import {CommandManager} from '../core/command_manager';
 import {
   ConversionJobName,
   ConversionJobStatus,
@@ -198,7 +198,6 @@ class Globals implements AppContext {
   private _testing = false;
   private _dispatchMultiple?: DispatchMultiple = undefined;
   private _store = createStore<State>(createEmptyState());
-  private _timeline?: Timeline = undefined;
   private _serviceWorkerController?: ServiceWorkerController = undefined;
   private _logging?: Analytics = undefined;
   private _isInternalUser: boolean | undefined = undefined;
@@ -225,12 +224,11 @@ class Globals implements AppContext {
   private _hideSidebar?: boolean = undefined;
   private _cmdManager = new CommandManager();
   private _tabManager = new TabManager();
-  private _trackManager = new TrackManager();
   private _selectionManager = new SelectionManager(this._store);
   private _hasFtrace: boolean = false;
-  private _searchOverviewTrack?: SearchOverviewTrack;
   readonly workspaces: Workspace[] = [];
   private _currentWorkspace: Workspace;
+  private _searchOverviewTrack?: SearchOverviewTrack;
 
   omnibox = new OmniboxManager();
 
@@ -240,8 +238,6 @@ class Globals implements AppContext {
   permalinkHash?: string;
   showTraceErrorPopup = true;
   extraSqlPackages: SqlPackage[] = [];
-
-  traceContext = defaultTraceContext;
 
   readonly sidebarMenuItems = new Registry<SidebarMenuItem>((m) => m.commandId);
 
@@ -258,42 +254,6 @@ class Globals implements AppContext {
 
   switchWorkspace(workspace: Workspace): void {
     this._currentWorkspace = workspace;
-  }
-
-  // This is the app's equivalent of a plugin's onTraceLoad() function.
-  // TODO(stevegolton): Eventually initialization that should be done on trace
-  // load should be moved into here, and then we can remove TraceController
-  // entirely
-  async onTraceLoad(engine: Engine, traceCtx: TraceInfo): Promise<void> {
-    this.traceContext = traceCtx;
-
-    const {start, end} = traceCtx;
-    const traceSpan = new TimeSpan(start, end);
-    this._timeline = new Timeline(this._store, traceSpan);
-
-    // TODO(stevegolton): Even though createSearchOverviewTrack() returns a
-    // disposable, we completely ignore it as we assume the dispose action
-    // includes just dropping some tables, and seeing as this object will live
-    // for the duration of the trace/engine, there's no need to drop anything as
-    // the tables will be dropped along with the trace anyway.
-    //
-    // Note that this is no worse than a lot of the rest of the app where tables
-    // are created with no way to drop them.
-    //
-    // Once we fix the story around loading new traces, we should tidy this up.
-    // We could for example have a matching globals.onTraceUnload() that
-    // performs any tear-down before the old engine is dropped. This might seem
-    // pointless, but it could at least block until any currently running update
-    // cycles complete, to avoid leaving promises open on old engines that will
-    // never resolve.
-    //
-    // Alternatively we could decide that we don't want to support switching
-    // traces at all, in which case we can ignore tear down entirely.
-    this._searchOverviewTrack = await createSearchOverviewTrack(engine, this);
-
-    // Reset the trackManager - this clears out the cache and any registered
-    // tracks
-    this._trackManager = new TrackManager();
   }
 
   // Used for permalink load by trace_controller.ts.
@@ -523,6 +483,10 @@ class Globals implements AppContext {
 
   get searchOverviewTrack() {
     return this._searchOverviewTrack;
+  }
+
+  set searchOverviewTrack(t: SearchOverviewTrack) {
+    this._searchOverviewTrack = t;
   }
 
   getConversionJobStatus(name: ConversionJobName): ConversionJobStatus {

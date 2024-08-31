@@ -15,7 +15,7 @@
 import {AsyncLimiter} from '../base/async_limiter';
 import {Registry} from '../base/registry';
 import {Optional} from '../base/utils';
-import {Track, TrackDescriptor, TrackRenderContext} from '../public/track';
+import {Track, TrackDescriptor, TrackManagerPublic, TrackRenderContext} from '../public/track';
 
 export interface TrackRenderer {
   readonly track: Track;
@@ -56,7 +56,9 @@ export class TrackManager {
   // TODO(primiano): this is going away soon.
   private autoShowTracks = new Set<TrackDescriptor>();
 
-  registerTrack(trackDesc: TrackDescriptor): Disposable {
+  // This is called only by AppImpl via TrackManagerWrapper, because the AppImpl
+  // needs to inject the pluginId and put the returned disposable in its stack.
+  protected registerTrackImpl(trackDesc: TrackDescriptor): Disposable {
     return this.tracks.register(new TrackFSM(trackDesc));
   }
 

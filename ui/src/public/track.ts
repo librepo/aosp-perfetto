@@ -22,6 +22,30 @@ import {TimeScale} from '../frontend/time_scale';
 import {HighPrecisionTimeSpan} from '../common/high_precision_time_span';
 import {ColorScheme} from './color_scheme';
 
+
+export interface TrackManagerPublic {
+  // Register a new track against a unique key known as a URI. The track is not
+  // shown by default and callers need to either manually add it to a
+  // Workspace or use registerTrackAndShowOnTraceLoad() below.
+  registerTrack(trackDesc: TrackDescriptor): void;
+
+  // Register a track and mark it as "automatically show on trace load".
+  // These tracks are shown only when the trace is loaded from scratch, not
+  // when loading from a permalink, where the existing list of tracks from the
+  // shared state is used instead.
+  registerTrackAndShowOnTraceLoad(track: TrackDescriptor): void;
+
+  findTrack(
+    predicate: (desc: TrackDescriptor) => boolean | undefined,
+  ): TrackDescriptor | undefined;
+
+  getAllTracks(): TrackDescriptor[];
+
+  // Look up track into for a given track's URI.
+  // Returns |undefined| if no track can be found.
+  getTrack(uri: string): TrackDescriptor | undefined;
+}
+
 export interface TrackContext {
   // This track's URI, used for making selections et al.
   readonly trackUri: string;
