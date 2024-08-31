@@ -12,13 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Utid} from '../../trace_processor/sql_utils/core_types';
 import {
   CustomSqlDetailsPanelConfig,
   CustomSqlTableDefConfig,
   CustomSqlTableSliceTrack,
 } from '../../frontend/tracks/custom_sql_table_slice_track';
-import {Engine} from '../../public';
+import {Engine} from '../../trace_processor/engine';
+import {Utid} from '../../trace_processor/sql_utils/core_types';
 
 import {ChromeTasksDetailsTab} from './details';
 

@@ -12,20 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {
-  NUM,
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-  STR_NULL,
-} from '../../public';
 import {AsyncSliceTrack} from '../../core_plugins/async_slices/async_slice_track';
-import {ASYNC_SLICE_TRACK_KIND} from '../../public';
+import {App} from '../../public/app';
+import {NUM, STR_NULL} from '../../trace_processor/query_result';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
+import {ASYNC_SLICE_TRACK_KIND} from '../../public/track_kinds';
 
 // This plugin renders visualizations of runtime power state transitions for
 // Linux kernel devices (devices managed by Linux drivers).
 class LinuxKernelDevices implements PerfettoPlugin {
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     const result = await ctx.engine.query(`
       select
         t.id as trackId,

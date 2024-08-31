@@ -12,24 +12,24 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import m from 'mithril';
 import {AsyncLimiter} from '../../base/async_limiter';
 import {Time, duration, time} from '../../base/time';
 import {raf} from '../../core/raf_scheduler';
+import {DurationWidget} from '../../frontend/widgets/duration';
+import {Timestamp} from '../../frontend/widgets/timestamp';
+import {TrackSelectionDetailsPanel} from '../../public/track';
+import {Engine} from '../../trace_processor/engine';
 import {
-  Engine,
   LONG,
   LONG_NULL,
   NUM,
   NUM_NULL,
-  TrackSelectionDetailsPanel,
-} from '../../public';
-import m from 'mithril';
+} from '../../trace_processor/query_result';
 import {DetailsShell} from '../../widgets/details_shell';
 import {GridLayout} from '../../widgets/grid_layout';
 import {Section} from '../../widgets/section';
 import {Tree, TreeNode} from '../../widgets/tree';
-import {Timestamp} from '../../frontend/widgets/timestamp';
-import {DurationWidget} from '../../frontend/widgets/duration';
 
 interface CounterDetails {
   // The "left" timestamp of the counter sample T(N)

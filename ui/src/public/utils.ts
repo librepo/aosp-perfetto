@@ -13,11 +13,10 @@
 // limitations under the License.
 
 import m from 'mithril';
-
 import {LegacySelection} from '../common/state';
 import {BottomTab} from '../frontend/bottom_tab';
-
-import {LegacyDetailsPanel, Tab} from '.';
+import {Tab} from './tab';
+import {LegacyDetailsPanel} from './track';
 import {exists} from '../base/utils';
 
 export function getTrackName(

@@ -12,22 +12,19 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-} from '../../public';
-import {Engine} from '../../trace_processor/engine';
-import {
-  SimpleSliceTrack,
-  SimpleSliceTrackConfig,
-} from '../../frontend/simple_slice_track';
 import {CounterOptions} from '../../frontend/base_counter_track';
+import {globals} from '../../frontend/globals';
 import {
   SimpleCounterTrack,
   SimpleCounterTrackConfig,
 } from '../../frontend/simple_counter_track';
-import {globals} from '../../frontend/globals';
+import {
+  SimpleSliceTrack,
+  SimpleSliceTrackConfig,
+} from '../../frontend/simple_slice_track';
+import {App} from '../../public/app';
+import {Engine} from '../../trace_processor/engine';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 
 interface ContainedTrace {
   uuid: string;
@@ -1153,7 +1150,7 @@ const BT_ACTIVITY = `
 
 class AndroidLongBatteryTracing implements PerfettoPlugin {
   addSliceTrack(
-    ctx: PluginContextTrace,
+    ctx: App,
     name: string,
     query: string,
     groupName?: string,
@@ -1183,7 +1180,7 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
   }
 
   addCounterTrack(
-    ctx: PluginContextTrace,
+    ctx: App,
     name: string,
     query: string,
     groupName: string,
@@ -1214,7 +1211,7 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
   }
 
   addBatteryStatsState(
-    ctx: PluginContextTrace,
+    ctx: App,
     name: string,
     track: string,
     groupName: string,
@@ -1234,7 +1231,7 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
   }
 
   addBatteryStatsEvent(
-    ctx: PluginContextTrace,
+    ctx: App,
     name: string,
     track: string,
     groupName: string | undefined,
@@ -1254,10 +1251,7 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
     );
   }
 
-  async addDeviceState(
-    ctx: PluginContextTrace,
-    features: Set<string>,
-  ): Promise<void> {
+  async addDeviceState(ctx: App, features: Set<string>): Promise<void> {
     if (!features.has('track.battery_stats.*')) {
       return;
     }
@@ -1307,10 +1301,7 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
     }
   }
 
-  async addNetworkSummary(
-    ctx: PluginContextTrace,
-    features: Set<string>,
-  ): Promise<void> {
+  async addNetworkSummary(ctx: App, features: Set<string>): Promise<void> {
     if (!features.has('net.modem') && !features.has('net.wifi')) {
       return;
     }
@@ -1415,10 +1406,7 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
     );
   }
 
-  async addModemDetail(
-    ctx: PluginContextTrace,
-    features: Set<string>,
-  ): Promise<void> {
+  async addModemDetail(ctx: App, features: Set<string>): Promise<void> {
     if (!features.has('atom.modem_activity_info')) {
       return;
     }
@@ -1429,10 +1417,7 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
     }
   }
 
-  async addModemActivityInfo(
-    ctx: PluginContextTrace,
-    groupName: string,
-  ): Promise<void> {
+  async addModemActivityInfo(ctx: App, groupName: string): Promise<void> {
     const query = (name: string, col: string): void =>
       this.addCounterTrack(
         ctx,
@@ -1453,7 +1438,7 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
     query('Modem TX time power 4', 'controller_tx_time_pl4');
   }
 
-  async addModemRil(ctx: PluginContextTrace, groupName: string): Promise<void> {
+  async addModemRil(ctx: App, groupName: string): Promise<void> {
     const rilStrength = (band: string, value: string): void =>
       this.addSliceTrack(
         ctx,
@@ -1522,10 +1507,7 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
     );
   }
 
-  async addKernelWakelocks(
-    ctx: PluginContextTrace,
-    features: Set<string>,
-  ): Promise<void> {
+  async addKernelWakelocks(ctx: App, features: Set<string>): Promise<void> {
     if (!features.has('atom.kernel_wakelock')) {
       return;
     }
@@ -1547,10 +1529,7 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
     }
   }
 
-  async addWakeups(
-    ctx: PluginContextTrace,
-    features: Set<string>,
-  ): Promise<void> {
+  async addWakeups(ctx: App, features: Set<string>): Promise<void> {
     if (!features.has('track.suspend_backoff')) {
       return;
     }
@@ -1606,10 +1585,7 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
     );
   }
 
-  async addHighCpu(
-    ctx: PluginContextTrace,
-    features: Set<string>,
-  ): Promise<void> {
+  async addHighCpu(ctx: App, features: Set<string>): Promise<void> {
     if (!features.has('atom.cpu_cycles_per_uid_cluster')) {
       return;
     }
@@ -1633,10 +1609,7 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
     }
   }
 
-  async addBluetooth(
-    ctx: PluginContextTrace,
-    features: Set<string>,
-  ): Promise<void> {
+  async addBluetooth(ctx: App, features: Set<string>): Promise<void> {
     if (
       !Array.from(features.values()).some(
         (f) => f.startsWith('atom.bluetooth_') || f.startsWith('atom.ble_'),
@@ -1788,7 +1761,7 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
   }
 
   async addContainedTraces(
-    ctx: PluginContextTrace,
+    ctx: App,
     containedTraces: ContainedTrace[],
   ): Promise<void> {
     const bySubscription = new Map<string, ContainedTrace[]>();
@@ -1855,7 +1828,7 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
     return features;
   }
 
-  async addTracks(ctx: PluginContextTrace): Promise<void> {
+  async addTracks(ctx: App): Promise<void> {
     const features: Set<string> = await this.findFeatures(ctx.engine);
 
     const containedTraces = (ctx.openerPluginArgs?.containedTraces ??
@@ -1872,7 +1845,7 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
     await this.addContainedTraces(ctx, containedTraces);
   }
 
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     await this.addTracks(ctx);
   }
 }

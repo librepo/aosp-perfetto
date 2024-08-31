@@ -12,31 +12,27 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {
-  getThreadInfo,
-  ThreadInfo,
-} from '../../trace_processor/sql_utils/thread';
-
-import {
-  addDebugSliceTrack,
-  Engine,
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-  THREAD_STATE_TRACK_KIND,
-} from '../../public';
+import {Optional} from '../../base/utils';
 import {
   getTimeSpanOfSelectionOrVisibleWindow,
   globals,
 } from '../../frontend/globals';
-import {asUtid, Utid} from '../../trace_processor/sql_utils/core_types';
 import {addQueryResultsTab} from '../../frontend/query_result_tab';
-import {showModal} from '../../widgets/modal';
-import {Optional} from '../../base/utils';
+import {App} from '../../public/app';
+import {addDebugSliceTrack} from '../../public/debug_tracks';
+import {Engine} from '../../trace_processor/engine';
 import {
   CRITICAL_PATH_CMD,
   CRITICAL_PATH_LITE_CMD,
 } from '../../public/exposed_commands';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
+import {THREAD_STATE_TRACK_KIND} from '../../public/track_kinds';
+import {asUtid, Utid} from '../../trace_processor/sql_utils/core_types';
+import {
+  getThreadInfo,
+  ThreadInfo,
+} from '../../trace_processor/sql_utils/thread';
+import {showModal} from '../../widgets/modal';
 
 const criticalPathSliceColumns = {
   ts: 'ts',
@@ -140,7 +136,7 @@ async function getThreadInfoForUtidOrSelection(
 }
 
 class CriticalPath implements PerfettoPlugin {
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     // The 3 commands below are used in two contextes:
     // 1. By clicking a slice and using the command palette. In this case the
     //    utid argument is undefined and we need to look at the selection.

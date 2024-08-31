@@ -12,13 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {globals} from '../../frontend/globals';
-import {LONG, LONG_NULL, NUM} from '../../public';
 import {
   BaseCounterTrack,
   BaseCounterTrackArgs,
 } from '../../frontend/base_counter_track';
-import {TrackMouseEvent} from '../../public/tracks';
+import {globals} from '../../frontend/globals';
+import {LONG, LONG_NULL, NUM} from '../../trace_processor/query_result';
+import {TrackMouseEvent} from '../../public/track';
 
 interface TraceProcessorCounterTrackArgs extends BaseCounterTrackArgs {
   trackId: number;

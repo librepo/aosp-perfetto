@@ -12,27 +12,23 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {DisposableStack} from '../../base/disposable_stack';
 import {Time, time} from '../../base/time';
 import {exists} from '../../base/utils';
 import {Actions} from '../../common/actions';
 import {globals} from '../../frontend/globals';
-import {openInOldUIWithSizeCheck} from '../../frontend/legacy_trace_viewer';
-import {
-  PerfettoPlugin,
-  PluginContext,
-  PluginContextTrace,
-  PluginDescriptor,
-} from '../../public';
 import {
   isLegacyTrace,
   openFileWithLegacyTraceViewer,
+  openInOldUIWithSizeCheck,
 } from '../../frontend/legacy_trace_viewer';
-import {DisposableStack} from '../../base/disposable_stack';
-import {ADD_SQL_TABLE_TAB_COMMAND_ID} from '../../frontend/sql_table_tab_command';
 import {
-  addSqlTableTabImpl,
   SqlTableTabConfig,
+  addSqlTableTabImpl,
 } from '../../frontend/sql_table_tab';
+import {ADD_SQL_TABLE_TAB_COMMAND_ID} from '../../frontend/sql_table_tab_command';
+import {App, AppWithoutTrace} from '../../public/app';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 import {Workspace} from '../../public/workspace';
 
 const SQL_STATS = `
@@ -104,7 +100,7 @@ limit 100;`;
 class CoreCommandsPlugin implements PerfettoPlugin {
   private readonly disposable = new DisposableStack();
 
-  onActivate(ctx: PluginContext) {
+  onActivate(ctx: AppWithoutTrace) {
     ctx.registerCommand({
       id: 'perfetto.CoreCommands#ToggleLeftSidebar',
       name: 'Toggle left sidebar',
@@ -169,7 +165,7 @@ class CoreCommandsPlugin implements PerfettoPlugin {
     });
   }
 
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     ctx.registerCommand({
       id: 'perfetto.CoreCommands#RunQueryAllProcesses',
       name: 'Run query: All processes',
@@ -333,7 +329,7 @@ class CoreCommandsPlugin implements PerfettoPlugin {
     });
   }
 
-  onDeactivate(_: PluginContext): void {
+  onDeactivate(_: AppWithoutTrace): void {
     this.disposable[Symbol.dispose]();
   }
 }

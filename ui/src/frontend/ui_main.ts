@@ -13,46 +13,44 @@
 // limitations under the License.
 
 import m from 'mithril';
-
 import {copyToClipboard} from '../base/clipboard';
-
+import {DisposableStack} from '../base/disposable_stack';
 import {findRef} from '../base/dom_utils';
 import {FuzzyFinder} from '../base/fuzzy';
 import {assertExists, assertUnreachable} from '../base/logging';
 import {undoCommonChatAppReplacements} from '../base/string_utils';
 import {Actions} from '../common/actions';
+import {raf} from '../core/raf_scheduler';
 import {
   DurationPrecision,
+  TimestampFormat,
   setDurationPrecision,
   setTimestampFormat,
-  TimestampFormat,
 } from '../core/timestamp_format';
-import {raf} from '../core/raf_scheduler';
-import {Command} from '../public';
+import {PromptOption} from '../public/app';
+import {Command} from '../public/command';
 import {HotkeyConfig, HotkeyContext} from '../widgets/hotkey_context';
 import {HotkeyGlyphs} from '../widgets/hotkey_glyphs';
 import {maybeRenderFullscreenModalDialog} from '../widgets/modal';
-
+import {AggregationsTabs} from './aggregation_tab';
 import {onClickCopy} from './clipboard';
 import {CookieConsent} from './cookie_consent';
 import {getTimeSpanOfSelectionOrVisibleWindow, globals} from './globals';
 import {toggleHelp} from './help_modal';
-import {Notes} from './notes';
-import {Omnibox, OmniboxOption} from './omnibox';
-import {addQueryResultsTab} from './query_result_tab';
-import {executeSearch} from './search_handler';
-import {Sidebar} from './sidebar';
-import {Topbar} from './topbar';
-import {shareTrace} from './trace_attrs';
-import {AggregationsTabs} from './aggregation_tab';
 import {
   findCurrentSelection,
   focusOtherFlow,
   moveByFocusedFlow,
 } from './keyboard_event_handler';
+import {Notes} from './notes';
+import {Omnibox, OmniboxOption} from './omnibox';
+import {OmniboxMode} from './omnibox_manager';
 import {publishPermalinkHash} from './publish';
-import {OmniboxMode, PromptOption} from './omnibox_manager';
-import {DisposableStack} from '../base/disposable_stack';
+import {addQueryResultsTab} from './query_result_tab';
+import {executeSearch} from './search_handler';
+import {Sidebar} from './sidebar';
+import {Topbar} from './topbar';
+import {shareTrace} from './trace_attrs';
 
 function renderPermalink(): m.Children {
   const hash = globals.permalinkHash;

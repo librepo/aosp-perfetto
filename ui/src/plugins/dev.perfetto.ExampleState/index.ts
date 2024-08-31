@@ -13,13 +13,9 @@
 // limitations under the License.
 
 import {exists} from '../../base/utils';
-import {
-  createStore,
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-  Store,
-} from '../../public';
+import {App} from '../../public/app';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
+import {Store, createStore} from '../../base/store';
 
 interface State {
   counter: number;
@@ -43,7 +39,7 @@ class ExampleState implements PerfettoPlugin {
     }
   }
 
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: App): Promise<void> {
     this.store = ctx.mountStore((init: unknown) => this.migrate(init));
 
     ctx.registerCommand({
@@ -62,7 +58,7 @@ class ExampleState implements PerfettoPlugin {
     });
   }
 
-  async onTraceUnload(_: PluginContextTrace): Promise<void> {
+  async onTraceUnload(_: App): Promise<void> {
     this.store[Symbol.dispose]();
   }
 }

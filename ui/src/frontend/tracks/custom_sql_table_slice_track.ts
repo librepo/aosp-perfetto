@@ -12,18 +12,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {AsyncDisposableStack} from '../../base/disposable_stack';
+import {uuidv4} from '../../base/uuid';
 import {Actions} from '../../common/actions';
 import {generateSqlWithInternalLayout} from '../../common/internal_layout_utils';
 import {LegacySelection} from '../../common/state';
+import {Slice} from '../../public/track';
+import {createView} from '../../trace_processor/sql_utils';
 import {OnSliceClickArgs} from '../base_slice_track';
 import {GenericSliceDetailsTabConfigBase} from '../generic_slice_details_tab';
 import {globals} from '../globals';
 import {NAMED_ROW, NamedRow, NamedSliceTrack} from '../named_slice_track';
 import {NewTrackArgs} from '../track';
-import {createView} from '../../trace_processor/sql_utils';
-import {Slice} from '../../public';
-import {uuidv4} from '../../base/uuid';
-import {AsyncDisposableStack} from '../../base/disposable_stack';
 
 export interface CustomSqlImportConfig {
   modules: string[];
