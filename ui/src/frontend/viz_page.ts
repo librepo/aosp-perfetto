@@ -15,36 +15,21 @@
 import m from 'mithril';
 
 import {raf} from '../core/raf_scheduler';
-import {Engine} from '../trace_processor/engine';
 import {Editor} from '../widgets/editor';
 import {VegaView} from '../widgets/vega_view';
-
-import {globals} from './globals';
-import {createPage} from './pages';
-
-function getEngine(): Engine | undefined {
-  const engineId = globals.getCurrentEngine()?.id;
-  if (engineId === undefined) {
-    return undefined;
-  }
-  const engine = globals.engines.get(engineId)?.getProxy('VizPage');
-  return engine;
-}
+import {Page, PageAttrs} from './pages';
 
 let SPEC = '';
-let ENGINE: Engine | undefined = undefined;
 
-export const VizPage = createPage({
-  oncreate() {
-    ENGINE = getEngine();
-  },
+export const VizPage: Page = {
+  requiresTrace: true,
 
-  view() {
+  view({attrs}: m.Vnode<PageAttrs>) {
     return m(
       '.viz-page',
       m(VegaView, {
         spec: SPEC,
-        engine: ENGINE,
+        engine: attrs.app.engine,
         data: {},
       }),
       m(Editor, {
@@ -55,4 +40,4 @@ export const VizPage = createPage({
       }),
     );
   },
-});
+};

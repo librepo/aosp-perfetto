@@ -25,7 +25,7 @@ import {TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
 import {NotesPanel} from './notes_panel';
 import {OverviewTimelinePanel} from './overview_timeline_panel';
-import {createPage} from './pages';
+import {Page, PageAttrs} from './pages';
 import {PanAndZoomHandler} from './pan_and_zoom_handler';
 import {
   PanelContainer,
@@ -51,6 +51,7 @@ import {removeFalsyValues} from '../base/array_utils';
 import {renderFlows} from './flow_events_renderer';
 import {Size} from '../base/geom';
 import {canvasClip, canvasSave} from '../common/canvas_utils';
+import {AppAttrs} from '../public/app';
 
 const OVERVIEW_PANEL_FLAG = featureFlags.register({
   id: 'overviewVisible',
@@ -90,7 +91,7 @@ function onTimeRangeBoundary(
  * Top-most level component for the viewer page. Holds tracks, brush timeline,
  * panels, and everything else that's part of the main trace viewer page.
  */
-class TraceViewer implements m.ClassComponent {
+class TraceViewer implements m.ClassComponent<AppAttrs> {
   private zoomContent?: PanAndZoomHandler;
   // Used to prevent global deselection if a pan/drag select occurred.
   private keepCurrentSelection = false;
@@ -104,7 +105,7 @@ class TraceViewer implements m.ClassComponent {
 
   private readonly PAN_ZOOM_CONTENT_REF = 'pan-and-zoom-content';
 
-  oncreate(vnode: m.CVnodeDOM) {
+  oncreate(vnode: m.CVnodeDOM<AppAttrs>) {
     const panZoomElRaw = findRef(vnode.dom, this.PAN_ZOOM_CONTENT_REF);
     const panZoomEl = toHTMLElement(assertExists(panZoomElRaw));
 
@@ -474,8 +475,10 @@ function renderGroupHeaderPanel(
   }
 }
 
-export const ViewerPage = createPage({
-  view() {
-    return m(TraceViewer);
+export const ViewerPage: Page = {
+  requiresTrace: true,
+
+  view({attrs}: m.Vnode<PageAttrs>) {
+    return m(TraceViewer, attrs);
   },
-});
+};

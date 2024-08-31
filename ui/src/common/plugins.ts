@@ -481,3 +481,31 @@ async function doPluginTraceUnload(
 // TODO(hjd): Sort out the story for global singletons like these:
 export const pluginRegistry = new PluginRegistry();
 export const pluginManager = new PluginManager(pluginRegistry);
+
+// TODO(primiano): the code below is provisional and will disappear soon. This
+// is because we don't have an AppImpl for core yet. We cheat and we obtain the
+// core App instance it by creating a PluginContext for a pseudo-plugin
+// called '__core__'.
+// For now we maintain the app instances in a weak map. This is because today
+// EngineBase is the source of truth (there is one EngineBase per trace, which
+// is created by TraceController). In future TraceController should instead
+// create directly an AppImpl, and we should derive the plugin contexts from
+// that.
+
+// This is a singleton, lazily instantiated on the first use.
+let coreAppWithoutTrace: AppWithoutTrace;
+
+// There is one of this for each EngineBase (i.e. for each TraceController).
+const coreAppInstances = new WeakMap<EngineBase, App>();
+
+// Returns the same App instance for the given Engine.
+export function getAppForCore(engine: EngineBase): App {
+  let app = coreAppInstances.get(engine);
+  if (app !== undefined) return app;
+  if (coreAppWithoutTrace === undefined) {
+    coreAppWithoutTrace = new PluginContextImpl('__core__');
+  }
+  app = new PluginContextTraceImpl(coreAppWithoutTrace, engine);
+  coreAppInstances.set(engine, app);
+  return app;
+}

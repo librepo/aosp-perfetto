@@ -13,11 +13,12 @@
 // limitations under the License.
 
 import m from 'mithril';
+import {Page} from './pages';
 
-import {createPage} from './pages';
+export const InsightsPage: Page = {
+  requiresTrace: true,
 
-export const InsightsPage = createPage({
   view() {
     return m('.insights-page');
   },
-});
+};

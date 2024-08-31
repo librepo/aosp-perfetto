@@ -12,9 +12,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {PageAttrsWithoutTrace, PageWithoutTrace} from './pages';
+import {PageRouter} from './page_router';
 import {Router} from './router';
+import m from 'mithril';
 
-const mockComponent = {
+type PVnode = m.Vnode<PageAttrsWithoutTrace>;
+
+const mockComponent: PageWithoutTrace = {
+  view() {},
+};
+
+const nonDefaultComponent: PageWithoutTrace = {
   view() {},
 };
 
@@ -24,35 +33,33 @@ describe('Router#resolve', () => {
   });
 
   test('Default route must be defined', () => {
-    expect(() => new Router({'/a': mockComponent})).toThrow();
+    expect(() => new PageRouter({'/a': mockComponent})).toThrow();
   });
 
   test('Resolves empty route to default component', () => {
-    const router = new Router({'/': mockComponent});
+    const router = new PageRouter({'/': mockComponent});
     window.location.hash = '';
-    expect(router.resolve().tag).toBe(mockComponent);
+    expect((router.resolve() as PVnode).tag).toBe(mockComponent);
   });
 
   test('Resolves subpage route to component of main page', () => {
-    const nonDefaultComponent = {view() {}};
-    const router = new Router({
+    const router = new PageRouter({
       '/': mockComponent,
       '/a': nonDefaultComponent,
     });
     window.location.hash = '#!/a/subpage';
-    expect(router.resolve().tag).toBe(nonDefaultComponent);
-    expect(router.resolve().attrs.subpage).toBe('/subpage');
+    expect((router.resolve() as PVnode).tag).toBe(nonDefaultComponent);
+    expect((router.resolve() as PVnode).attrs.subpage).toBe('/subpage');
   });
 
   test('Pass empty subpage if not found in URL', () => {
-    const nonDefaultComponent = {view() {}};
-    const router = new Router({
+    const router = new PageRouter({
       '/': mockComponent,
       '/a': nonDefaultComponent,
     });
     window.location.hash = '#!/a';
-    expect(router.resolve().tag).toBe(nonDefaultComponent);
-    expect(router.resolve().attrs.subpage).toBe('');
+    expect((router.resolve() as PVnode).tag).toBe(nonDefaultComponent);
+    expect((router.resolve() as PVnode).attrs.subpage).toBe('');
   });
 });
 

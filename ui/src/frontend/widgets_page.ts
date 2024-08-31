@@ -45,18 +45,18 @@ import {MultiParagraphText, TextParagraph} from '../widgets/text_paragraph';
 import {LazyTreeNode, Tree, TreeNode} from '../widgets/tree';
 import {VegaView} from '../widgets/vega_view';
 
-import {createPage} from './pages';
-import {PopupMenuButton} from './popup_menu';
-import {TableShowcase} from './tables/table_showcase';
-import {TreeTable, TreeTableAttrs} from './widgets/treetable';
 import {Intent} from '../widgets/common';
+import {SegmentedButtons} from '../widgets/segmented_buttons';
+import {TagInput} from '../widgets/tag_input';
 import {
   VirtualTable,
   VirtualTableAttrs,
   VirtualTableRow,
 } from '../widgets/virtual_table';
-import {TagInput} from '../widgets/tag_input';
-import {SegmentedButtons} from '../widgets/segmented_buttons';
+import {PageWithoutTrace} from './pages';
+import {PopupMenuButton} from './popup_menu';
+import {TableShowcase} from './tables/table_showcase';
+import {TreeTable, TreeTableAttrs} from './widgets/treetable';
 
 const DATA_ENGLISH_LETTER_FREQUENCY = {
   table: [
@@ -646,7 +646,7 @@ function SegmentedButtonsDemo({attrs}: {attrs: {}}) {
   };
 }
 
-export const WidgetsPage = createPage({
+export const WidgetsPage: PageWithoutTrace = {
   view() {
     return m(
       '.widgets-page',
@@ -1275,7 +1275,8 @@ export const WidgetsPage = createPage({
       }),
     );
   },
-});
+};
+
 class ModalShowcase implements m.ClassComponent {
   private static counter = 0;
 

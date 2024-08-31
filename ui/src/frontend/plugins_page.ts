@@ -20,11 +20,11 @@ import {Button} from '../widgets/button';
 
 import {exists} from '../base/utils';
 import {PluginDescriptor} from '../public/plugin';
-import {createPage} from './pages';
+import {PageWithoutTrace} from './pages';
 import {defaultPlugins} from '../core/default_plugins';
 import {Intent} from '../widgets/common';
 
-export const PluginsPage = createPage({
+export const PluginsPage: PageWithoutTrace = {
   view() {
     return m(
       '.pf-plugins-page',
@@ -76,7 +76,7 @@ export const PluginsPage = createPage({
       ),
     );
   },
-});
+};
 
 function renderPluginRow(plugin: PluginDescriptor): m.Children {
   const pluginId = plugin.pluginId;
