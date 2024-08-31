@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe98a8a_36e03e17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-08-31T16:36:50Z",
+      "side": 1,
+      "message": "PTAL: I need to add a test for this but this should solve the edge case I pointed out in https://r.android.com/3250056",
+      "revId": "019e0edda82df6eab517aacb32ee9f93800ea21c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
