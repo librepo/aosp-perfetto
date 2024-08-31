@@ -39,7 +39,8 @@ import {featureFlags} from '../core/feature_flags';
 import {raf} from '../core/raf_scheduler';
 
 import {globals} from './globals';
-import {createPage, PageAttrs} from './pages';
+import {PageAttrsWithoutTrace, PageWithoutTrace} from './pages';
+import {createPermalink} from './permalink';
 import {
   autosaveConfigStore,
   recordConfigStore,
@@ -50,14 +51,13 @@ import {AdvancedSettings} from './recording/advanced_settings';
 import {AndroidSettings} from './recording/android_settings';
 import {ChromeSettings} from './recording/chrome_settings';
 import {CpuSettings} from './recording/cpu_settings';
+import {EtwSettings} from './recording/etw_settings';
 import {GpuSettings} from './recording/gpu_settings';
 import {LinuxPerfSettings} from './recording/linux_perf_settings';
 import {MemorySettings} from './recording/memory_settings';
 import {PowerSettings} from './recording/power_settings';
 import {RecordingSectionAttrs} from './recording/recording_sections';
 import {RecordingSettings} from './recording/recording_settings';
-import {EtwSettings} from './recording/etw_settings';
-import {createPermalink} from './permalink';
 
 export const PERSIST_CONFIG_FLAG = featureFlags.register({
   id: 'persistConfigsUI',
@@ -887,8 +887,8 @@ export function maybeGetActiveCss(routePage: string, section: string): string {
   return routePage === section ? '.active' : '';
 }
 
-export const RecordPage = createPage({
-  view({attrs}: m.Vnode<PageAttrs>) {
+export const RecordPage: PageWithoutTrace = {
+  view({attrs}: m.Vnode<PageAttrsWithoutTrace>) {
     const pages: m.Children = [];
     // we need to remove the `/` character from the route
     let routePage = attrs.subpage ? attrs.subpage.substr(1) : '';
@@ -940,4 +940,4 @@ export const RecordPage = createPage({
       ),
     );
   },
-});
+};
