@@ -63,6 +63,7 @@ class Bigtrace:
         df.insert(0, '_trace_address', response.trace)
         tables.append(df)
       flattened = pd.concat(tables)
-      return flattened.reset_index(drop=True)
+      result = flattened.reset_index(drop=True)
+      return result
     except grpc.RpcError as e:
       raise PerfettoException(f"gRPC {e.code().name} error - {e.details()}")

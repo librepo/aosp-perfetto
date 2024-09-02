@@ -35,9 +35,12 @@ class WorkerImpl final : public protos::BigtraceWorker::Service {
       const protos::BigtraceQueryTraceArgs* args,
       protos::BigtraceQueryTraceResponse* response) override;
 
+  void CancelQuery() { is_cancelled_ = true; }
+
  private:
   std::unordered_map<std::string, std::unique_ptr<TraceProcessorLoader>>
       registry_;
+  std::atomic<bool> is_cancelled_ = false;
 };
 
 }  // namespace perfetto::bigtrace
