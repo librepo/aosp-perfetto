@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dad9d5c2_b2967f45",
+        "filename": "ui/src/core_plugins/android_system_track_grouper/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-02T21:13:39Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this live in a Chrome plugin instead?",
+      "range": {
+        "startLine": 62,
+        "startChar": 53,
+        "endLine": 64,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f33398bd_a25161c5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/android_system_track_grouper/index.ts",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/core_plugins/android_system_track_grouper/index.ts",
+              "range": {
+                "startLine": 221,
+                "startChar": 0,
+                "endLine": 222,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "02084da42cc91890cfe95c4dcc4465b90bf98320",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0515283a_e0377ef4",
+        "filename": "ui/src/core_plugins/android_system_track_grouper/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-02T21:13:39Z",
+      "side": 1,
+      "message": "Some of these should definitely be handled by grouping at the trace processor level using the work Anna is doing to better reorganize tracks there.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b4f50c46_08a23099",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/android_system_track_grouper/index.ts",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "// TODO(b/231931111): Move these to the trace processor.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "02084da42cc91890cfe95c4dcc4465b90bf98320",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
