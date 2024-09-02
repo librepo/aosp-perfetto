@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0017d58_e772bca6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-02T14:12:47Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "1e42ecadeb64ae21046bd64477654356c36eabf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b184d6_c545316a",
+        "filename": "src/trace_processor/importers/instruments/instruments_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-02T14:12:47Z",
+      "side": 1,
+      "message": "nit: constexpr",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6c67dc0e_43754adb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/instruments/instruments_utils.h",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "constexpr bool IsInstrumentsSupported() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1e42ecadeb64ae21046bd64477654356c36eabf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a56a4733_303f379f",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-02T14:12:47Z",
+      "side": 1,
+      "message": "nit: constexpr",
+      "range": {
+        "startLine": 404,
+        "startChar": 2,
+        "endLine": 404,
+        "endChar": 4
+      },
+      "revId": "1e42ecadeb64ae21046bd64477654356c36eabf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
