@@ -74,6 +74,30 @@
       },
       "revId": "6cc28dc6d560169b734de37cc91739e280425cdb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd196dcc_44946bec",
+        "filename": "src/trace_processor/importers/gzip/gzip_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-09-02T10:52:58Z",
+      "side": 1,
+      "message": "But that means you will not fail NotifyEndOfFile for some type of corrupted file? \n\nWell or you will check fail the line \nPERFETTO_CHECK(decompressor_.AvailIn() \u003d\u003d 0);",
+      "parentUuid": "5dcf598f_483edd1d",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 31
+      },
+      "revId": "6cc28dc6d560169b734de37cc91739e280425cdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
