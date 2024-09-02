@@ -20,6 +20,7 @@ import {LegacySelection, Selection} from '../core/selection_manager';
 import {Size, VerticalBounds} from '../base/geom';
 import {TimeScale} from '../frontend/time_scale';
 import {HighPrecisionTimeSpan} from '../common/high_precision_time_span';
+import {ContainerNode} from './workspace';
 
 export interface TrackContext {
   // This track's URI, used for making selections et al.
@@ -91,6 +92,11 @@ export interface TrackDescriptor {
   readonly getEventBounds?: (
     id: number,
   ) => Promise<Optional<{ts: time; dur: duration}>>;
+}
+
+export interface TrackDescriptorWithGroup extends TrackDescriptor {
+  group?: ContainerNode;
+  sortOrder?: number;
 }
 
 export interface LegacyDetailsPanel {

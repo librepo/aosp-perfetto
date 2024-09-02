@@ -132,7 +132,8 @@ class AnnotationPlugin implements PerfettoPlugin {
       const {id: trackId, name, upid} = counterIt;
 
       const uri = `/annotation_counter_${trackId}`;
-      ctx.registerTrack({
+      ctx.addTrack({
+        group: getOrCreateGroupForProcess(ctx.timeline.workspace, upid),
         uri,
         title: name,
         tags: {
@@ -148,9 +149,6 @@ class AnnotationPlugin implements PerfettoPlugin {
           rootTable: 'annotation_counter',
         }),
       });
-
-      const group = getOrCreateGroupForProcess(ctx.timeline.workspace, upid);
-      group.insertChildInOrder(new TrackNode(uri, name));
     }
   }
 }

@@ -20,7 +20,11 @@ import {Migrate, Store} from '../base/store';
 import {ColorScheme} from '../core/colorizer';
 import {Engine} from '../trace_processor/engine';
 import {PromptOption} from '../frontend/omnibox_manager';
-import {LegacyDetailsPanel, TrackDescriptor} from './tracks';
+import {
+  TrackDescriptorWithGroup,
+  LegacyDetailsPanel,
+  TrackDescriptor,
+} from './tracks';
 import {TraceContext} from '../frontend/trace_context';
 import {Workspace} from './workspace';
 
@@ -212,8 +216,15 @@ export interface PluginContextTrace extends PluginContext {
 
   // Register a new track against a unique key known as a URI. The track is not
   // shown by default and callers need to either manually add it to a
-  // Workspace or use registerTrackAndShowOnTraceLoad() below.
+  // Workspace or use addTrack() below.
   registerTrack(trackDesc: TrackDescriptor): void;
+
+  // This is the equivalent of doing ctx.registerTrack() and then adding the
+  // track to the workspace. The caller can specify the destination group in
+  // desc.group. If omitted the getMiscGlobalTracksGroup() is used. If you
+  // really want to add a track to the root level, set group: ctx.workspace
+  // (doing so is discouraged UX-wise as it pollutes the default view).
+  addTrack(desc: TrackDescriptorWithGroup): void;
 
   // Register a new tab for this plugin. Will be unregistered when the plugin
   // is deactivated or when the trace is unloaded.

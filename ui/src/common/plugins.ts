@@ -40,7 +40,9 @@ import {PromptOption} from '../frontend/omnibox_manager';
 import {horizontalScrollToTs} from '../frontend/scroll_helper';
 import {DisposableStack} from '../base/disposable_stack';
 import {TraceContext} from '../frontend/trace_context';
-import {Workspace} from '../public/workspace';
+import {TrackNode, Workspace} from '../public/workspace';
+import {TrackDescriptorWithGroup} from '../public/tracks';
+import {getMiscGlobalTracksGroup} from '../public/standard_groups';
 
 // Every plugin gets its own PluginContext. This is how we keep track
 // what each plugin is doing and how we can blame issues on particular
@@ -117,6 +119,22 @@ class PluginContextTraceImpl implements PluginContextTrace, Disposable {
       pluginId: this.pluginId,
     });
     this.trash.use(dispose);
+  }
+
+  addTrack(desc: TrackDescriptorWithGroup) {
+    if (!this.alive) return;
+
+    this.registerTrack(desc);
+
+    // By default add tracks to the "Misc global tracks" group to avoid
+    // polluting the global namespace. If plugins want to really add something
+    // to the global workspace they have to be deliberate about that and
+    // pass {group: ctx.timeline.workspace} here.
+    const workspace = this.timeline.workspace;
+    const group = desc.group ?? getMiscGlobalTracksGroup(workspace);
+    const trackNode = new TrackNode(desc.uri, desc.title);
+    trackNode.sortOrder = desc.sortOrder;
+    group.insertChildInOrder(trackNode);
   }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

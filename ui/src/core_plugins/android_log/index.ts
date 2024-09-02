@@ -24,7 +24,6 @@ import {
 import {NUM} from '../../trace_processor/query_result';
 import {AndroidLogTrack} from './logs_track';
 import {exists} from '../../base/utils';
-import {TrackNode} from '../../public/workspace';
 
 const VERSION = 1;
 
@@ -59,13 +58,13 @@ class AndroidLog implements PerfettoPlugin {
     const uri = 'perfetto.AndroidLog';
     const title = 'Android logs';
     if (logCount > 0) {
-      ctx.registerTrack({
+      ctx.addTrack({
         uri,
         title,
         tags: {kind: ANDROID_LOGS_TRACK_KIND},
         track: new AndroidLogTrack(ctx.engine),
+        group: ctx.timeline.workspace,
       });
-      ctx.timeline.workspace.insertChildInOrder(new TrackNode(uri, title));
     }
 
     const androidLogsTabUri = 'perfetto.AndroidLog#tab';
