@@ -122,6 +122,30 @@
       },
       "revId": "6cc28dc6d560169b734de37cc91739e280425cdb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c8d5a2_b8bb3a2f",
+        "filename": "src/trace_processor/importers/gzip/gzip_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-02T14:19:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "65b03b60_23f2b080",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 31
+      },
+      "revId": "6cc28dc6d560169b734de37cc91739e280425cdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
