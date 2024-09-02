@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4da4c992_e998602e",
+        "filename": "src/trace_processor/importers/gzip/gzip_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-09-02T10:05:42Z",
+      "side": 1,
+      "message": "Should this not happen for the ResultCode::kNeedsMoreInput case too?",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d0ddc926_3bc814d5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/gzip/gzip_trace_parser.cc",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/gzip/gzip_trace_parser.cc",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "      output_state_ \u003d kMidStream;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6cc28dc6d560169b734de37cc91739e280425cdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
