@@ -293,11 +293,11 @@ export class GroupNode extends ContainerNode {
   // Whether this node is collapsed ot not.
   private _collapsed: boolean;
 
-  constructor(displayName: string) {
+  constructor(displayName: string, uri?: string) {
     super(displayName);
     this._collapsed = true;
     this.headless = false;
-    this.uri = uuidv4();
+    this.uri = uri ?? uuidv4();
   }
 
   expand(): void {

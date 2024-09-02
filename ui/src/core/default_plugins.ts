@@ -39,6 +39,7 @@ export const defaultPlugins = [
   'dev.perfetto.TraceMetadata',
   'org.kernel.LinuxKernelDevices',
   'perfetto.AndroidLog',
+  'perfetto.AndroidSystemTrackGrouper',
   'perfetto.Annotation',
   'perfetto.AsyncSlices',
   'perfetto.ChromeScrollJank',

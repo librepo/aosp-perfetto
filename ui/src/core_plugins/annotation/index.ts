@@ -23,7 +23,10 @@ import {NUM, NUM_NULL, STR, STR_NULL} from '../../trace_processor/query_result';
 import {TraceProcessorCounterTrack} from '../counter/trace_processor_counter_track';
 import {THREAD_SLICE_TRACK_KIND} from '../../public';
 import {ContainerNode, GroupNode, TrackNode} from '../../public/workspace';
-import {getOrCreateGroupForProcess} from '../../public/standard_groups';
+import {
+  getMiscGlobalTracksGroup,
+  getOrCreateGroupForProcess,
+} from '../../public/standard_groups';
 
 class AnnotationPlugin implements PerfettoPlugin {
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
@@ -98,7 +101,7 @@ class AnnotationPlugin implements PerfettoPlugin {
         if (upid !== 0) {
           container = getOrCreateGroupForProcess(ctx.timeline.workspace, upid);
         } else {
-          container = ctx.timeline.workspace;
+          container = getMiscGlobalTracksGroup(ctx.timeline.workspace);
         }
       }
 

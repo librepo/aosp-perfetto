@@ -33,6 +33,7 @@ import {Time, duration, time} from '../../base/time';
 import {exists, Optional} from '../../base/utils';
 import {TrackNode} from '../../public/workspace';
 import {
+  getMiscGlobalTracksGroup,
   getOrCreateGroupForProcess,
   getOrCreateGroupForThread,
 } from '../../public/standard_groups';
@@ -203,7 +204,7 @@ class CounterPlugin implements PerfettoPlugin {
           return await getCounterEventBounds(ctx.engine, trackId, id);
         },
       });
-      ctx.timeline.workspace.insertChildInOrder(
+      getMiscGlobalTracksGroup(ctx.timeline.workspace).appendChild(
         new TrackNode(uri, displayName),
       );
     }
@@ -221,6 +222,10 @@ class CounterPlugin implements PerfettoPlugin {
     this.addCpuCounterTracks(ctx, cpuFreqLimitCounterTracksSql, 'cpuFreqLimit');
   }
 
+  // TODO(primiano): I don't see a good reason why this logic lives under
+  // core_plugins/counter. This is a very specific type of counter. This should
+  // be moved into in the perfetto.PerfSamplesProfile, as that deals with the
+  // data that belongs to traced_perf.
   async addCpuPerfCounterTracks(ctx: PluginContextTrace): Promise<void> {
     // Perf counter tracks are bound to CPUs, follow the scheduling and
     // frequency track naming convention ("Cpu N ...").

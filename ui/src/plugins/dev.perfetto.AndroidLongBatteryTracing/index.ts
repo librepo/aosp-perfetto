@@ -29,6 +29,7 @@ import {
 } from '../../frontend/simple_counter_track';
 import {globals} from '../../frontend/globals';
 import {GroupNode, TrackNode} from '../../public/workspace';
+import {getMiscGlobalTracksGroup} from '../../public/standard_groups';
 
 interface ContainedTrace {
   uuid: string;
@@ -1171,7 +1172,8 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
         ctx.timeline.workspace.insertChildInOrder(group);
       }
     } else {
-      ctx.timeline.workspace.insertChildInOrder(track);
+      const miscGroup = getMiscGlobalTracksGroup(ctx.timeline.workspace);
+      miscGroup.insertChildInOrder(track);
     }
   }
 
