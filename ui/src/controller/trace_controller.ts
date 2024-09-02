@@ -89,7 +89,7 @@ import {
   TraceHttpStream,
   TraceStream,
 } from '../core/trace_stream';
-import {decideTracks} from './track_decider';
+import {moveGroupsBelowTracks} from './track_decider';
 import {
   deserializeAppStatePhase1,
   deserializeAppStatePhase2,
@@ -546,8 +546,6 @@ export class TraceController extends Controller<States> {
       this.updateStatus(`Running plugin: ${id}`);
     });
 
-    await this.listTracks();
-
     this.decideTabs();
 
     await this.listThreads();
@@ -615,7 +613,9 @@ export class TraceController extends Controller<States> {
       globals.restoreAppStateAfterTraceLoad = undefined;
     }
 
+    this.updateStatus('Loading tracks');
     await pluginManager.onTraceReady();
+    await moveGroupsBelowTracks();
 
     return engineMode;
   }
@@ -724,11 +724,6 @@ export class TraceController extends Controller<States> {
         },
       );
     }
-  }
-
-  private async listTracks() {
-    this.updateStatus('Loading tracks');
-    await decideTracks();
   }
 
   // Show the list of default tabs, but don't make them active!

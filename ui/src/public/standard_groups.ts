@@ -59,3 +59,16 @@ export function getOrCreateGroupForThread(
     return group;
   }
 }
+
+export function getMiscGlobalTracksGroup(workspace: Workspace): GroupNode {
+  const uri = `misc_global_tracks`;
+  const group = workspace.getGroupByUri(uri);
+  if (group) {
+    return group;
+  } else {
+    const group = new GroupNode('Misc global tracks');
+    group.uri = uri;
+    workspace.insertChildInOrder(group);
+    return group;
+  }
+}

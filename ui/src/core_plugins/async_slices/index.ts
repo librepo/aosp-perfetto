@@ -26,6 +26,7 @@ import {NUM, NUM_NULL, STR, STR_NULL} from '../../trace_processor/query_result';
 
 import {AsyncSliceTrack} from './async_slice_track';
 import {
+  getMiscGlobalTracksGroup,
   getOrCreateGroupForProcess,
   getOrCreateGroupForThread,
 } from '../../public/standard_groups';
@@ -89,7 +90,9 @@ class AsyncSlicePlugin implements PerfettoPlugin {
       });
       const trackNode = new TrackNode(uri, displayName);
       trackNode.sortOrder = -25;
-      ctx.timeline.workspace.insertChildInOrder(trackNode);
+      getMiscGlobalTracksGroup(ctx.timeline.workspace).insertChildInOrder(
+        trackNode,
+      );
     }
   }
 

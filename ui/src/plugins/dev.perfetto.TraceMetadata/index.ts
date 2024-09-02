@@ -20,6 +20,7 @@ import {
 } from '../../public';
 import {SimpleSliceTrack} from '../../frontend/simple_slice_track';
 import {TrackNode} from '../../public/workspace';
+import {getMiscGlobalTracksGroup} from '../../public/standard_groups';
 class TraceMetadata implements PerfettoPlugin {
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
     const res = await ctx.engine.query(`
@@ -50,7 +51,8 @@ class TraceMetadata implements PerfettoPlugin {
         },
       ),
     });
-    ctx.timeline.workspace.insertChildInOrder(new TrackNode(uri, title));
+    const miscGroup = getMiscGlobalTracksGroup(ctx.timeline.workspace);
+    miscGroup.insertChildInOrder(new TrackNode(uri, title));
   }
 }
 
