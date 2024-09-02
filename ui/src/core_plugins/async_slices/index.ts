@@ -14,7 +14,7 @@
 
 import {removeFalsyValues} from '../../base/array_utils';
 import {globals} from '../../frontend/globals';
-import {GroupNode, TrackNode} from '../../public/workspace';
+import {GroupNode} from '../../public/workspace';
 import {ASYNC_SLICE_TRACK_KIND} from '../../public';
 import {
   PerfettoPlugin,
@@ -26,7 +26,6 @@ import {NUM, NUM_NULL, STR, STR_NULL} from '../../trace_processor/query_result';
 
 import {AsyncSliceTrack} from './async_slice_track';
 import {
-  getMiscGlobalTracksGroup,
   getOrCreateGroupForProcess,
   getOrCreateGroupForThread,
 } from '../../public/standard_groups';
@@ -78,7 +77,7 @@ class AsyncSlicePlugin implements PerfettoPlugin {
       const maxDepth = it.maxDepth;
 
       const uri = `/async_slices_${rawName}_${it.parentId}`;
-      ctx.registerTrack({
+      ctx.addTrack({
         uri,
         title: displayName,
         tags: {
@@ -87,12 +86,8 @@ class AsyncSlicePlugin implements PerfettoPlugin {
           scope: 'global',
         },
         track: new AsyncSliceTrack({engine, uri}, maxDepth, trackIds),
+        sortOrder: -25,
       });
-      const trackNode = new TrackNode(uri, displayName);
-      trackNode.sortOrder = -25;
-      getMiscGlobalTracksGroup(ctx.timeline.workspace).insertChildInOrder(
-        trackNode,
-      );
     }
   }
 
@@ -137,7 +132,7 @@ class AsyncSlicePlugin implements PerfettoPlugin {
       });
 
       const uri = `/process_${upid}/async_slices_${rawTrackIds}`;
-      ctx.registerTrack({
+      ctx.addTrack({
         uri,
         title: displayName,
         tags: {
@@ -151,11 +146,9 @@ class AsyncSlicePlugin implements PerfettoPlugin {
           maxDepth,
           trackIds,
         ),
+        group: getOrCreateGroupForProcess(ctx.timeline.workspace, upid),
+        sortOrder: 30,
       });
-      const group = getOrCreateGroupForProcess(ctx.timeline.workspace, upid);
-      const track = new TrackNode(uri, displayName);
-      track.sortOrder = 30;
-      group.insertChildInOrder(track);
     }
   }
 
@@ -214,7 +207,7 @@ class AsyncSlicePlugin implements PerfettoPlugin {
       });
 
       const uri = `/${getThreadUriPrefix(upid, utid)}_slice_${rawTrackIds}`;
-      ctx.registerTrack({
+      ctx.addTrack({
         uri,
         title: displayName,
         tags: {
@@ -232,11 +225,9 @@ class AsyncSlicePlugin implements PerfettoPlugin {
           maxDepth,
           trackIds,
         ),
+        group: getOrCreateGroupForThread(ctx.timeline.workspace, utid),
+        sortOrder: 20,
       });
-      const group = getOrCreateGroupForThread(ctx.timeline.workspace, utid);
-      const track = new TrackNode(uri, displayName);
-      track.sortOrder = 20;
-      group.insertChildInOrder(track);
     }
   }
 
@@ -269,6 +260,9 @@ class AsyncSlicePlugin implements PerfettoPlugin {
       maxDepth: NUM_NULL,
     });
 
+    // TODO(primiano): I know why we need this map (each new GroupNode(x) gets
+    // a random uuid), but this smells as a bad design decision. There is
+    // clearly a need for containerNode.getOrCreateGroup("name").
     const groupMap = new Map<string, GroupNode>();
 
     for (; it.valid(); it.next()) {
@@ -289,8 +283,15 @@ class AsyncSlicePlugin implements PerfettoPlugin {
         uidTrack: true,
       });
 
+      let group = groupMap.get(name);
+      if (group === undefined) {
+        group = new GroupNode(name);
+        globals.workspace.insertChildInOrder(group);
+        groupMap.set(name, group);
+      }
       const uri = `/async_slices_${name}_${uid}`;
-      ctx.registerTrack({
+      ctx.addTrack({
+        group,
         uri,
         title: displayName,
         tags: {
@@ -299,20 +300,6 @@ class AsyncSlicePlugin implements PerfettoPlugin {
         },
         track: new AsyncSliceTrack({engine, uri}, maxDepth, trackIdList),
       });
-      ctx.timeline.workspace.insertChildInOrder(
-        new TrackNode(uri, displayName),
-      );
-
-      const track = new TrackNode(uri, displayName);
-      const existingGroup = groupMap.get(name);
-      if (existingGroup) {
-        existingGroup.insertChildInOrder(track);
-      } else {
-        const group = new GroupNode(name);
-        globals.workspace.insertChildInOrder(group);
-        groupMap.set(name, group);
-        group.insertChildInOrder(track);
-      }
     }
   }
 }
