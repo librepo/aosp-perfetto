@@ -87,11 +87,7 @@ class AreaDetailsPanel implements m.ClassComponent {
     }
 
     const pivotTableState = globals.state.nonSerializableState.pivotTable;
-    const tree = pivotTableState.queryResult?.tree;
-    if (
-      pivotTableState.selectionArea != undefined &&
-      (tree === undefined || tree.children.size > 0 || tree?.rows.length > 0)
-    ) {
+    if (pivotTableState.selectionArea !== undefined) {
       views.push({
         key: 'pivot_table',
         name: 'Pivot Table',
