@@ -50,6 +50,30 @@
       ],
       "revId": "6cc28dc6d560169b734de37cc91739e280425cdb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dcf598f_483edd1d",
+        "filename": "src/trace_processor/importers/gzip/gzip_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-02T10:32:30Z",
+      "side": 1,
+      "message": "No. If there are no bytes written, we want to keep whatever the previous state was. That\u0027s why the DCHECK in kNeedsMoreInput is important",
+      "parentUuid": "4da4c992_e998602e",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 31
+      },
+      "revId": "6cc28dc6d560169b734de37cc91739e280425cdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
