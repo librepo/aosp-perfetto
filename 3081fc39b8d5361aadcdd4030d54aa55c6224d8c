@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34a23e99_04f43d50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-09-02T07:02:35Z",
+      "side": 1,
+      "message": "The change introducing gpufreq_mhz to traced_probe just submitted this morning, will wait a bit longer to run presubmit again",
+      "revId": "3081fc39b8d5361aadcdd4030d54aa55c6224d8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
