@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4db527a6_0e24b202",
+        "filename": "test/trace_processor/diff_tests/parser/parsing/tests_sys_stats.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-09-02T02:13:15Z",
+      "side": 1,
+      "message": "Removed unused imports.",
+      "fixSuggestions": [
+        {
+          "fixId": "4544e4a0_f7fec3df",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/parser/parsing/tests_sys_stats.py",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "from python.generators.diff_tests.testing import Csv\nfrom python.generators.diff_tests.testing import TextProto\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e91dad3512c7359b5eca1181a2e9e09988c0360d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
