@@ -18,8 +18,59 @@ test('Workspace', () => {
   const fooTrack = new TrackNode('foo', 'Foo');
 
   const fooGroup = new GroupNode('foo');
-  fooGroup.addChild(fooTrack);
+  fooGroup.addChildSorted(fooTrack);
 
   const workspace = new Workspace('Default Workspace');
-  workspace.addChild(fooGroup);
+  workspace.addChildSorted(fooGroup);
+});
+
+describe('workspace', () => {
+  test('index', () => {
+    const workspace = new Workspace('My workspace');
+    const track = new TrackNode('foo', 'Foo');
+    workspace.appendChild(track);
+
+    expect(workspace.getNodeByUri('foo')).toEqual(track);
+  });
+
+  test('getNodeByUri - ', () => {
+    const track = new TrackNode('bar', 'Bar');
+
+    const group = new GroupNode('Foo');
+    group.appendChild(track);
+
+    // Add group to workspace AFTER adding the track to the group
+    const workspace = new Workspace('My workspace');
+    workspace.appendChild(group);
+
+    expect(workspace.getNodeByUri('bar')).toBe(track);
+  });
+
+  test('nested index lookup', () => {
+    const track = new TrackNode('bar', 'Bar');
+
+    const group = new GroupNode('Foo');
+
+    // Add group to workspace before adding the track to the group
+    const workspace = new Workspace('My workspace');
+    workspace.appendChild(group);
+    group.appendChild(track);
+
+    expect(workspace.getNodeByUri('bar')).toBe(track);
+  });
+
+  test('nested index lookup', () => {
+    const workspace = new Workspace('My workspace');
+
+    const group = new GroupNode('Foo');
+
+    const track = new TrackNode('bar', 'Bar');
+    group.appendChild(track);
+
+    // Add group to workspace
+    workspace.appendChild(group);
+    workspace.removeChild(group);
+
+    expect(workspace.getNodeByUri('bar')).toBe(undefined);
+  });
 });
