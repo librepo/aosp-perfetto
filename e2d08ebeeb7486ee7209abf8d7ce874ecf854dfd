@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f3fdac_5e19bf13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-02T19:10:27Z",
+      "side": 1,
+      "message": "A bunch of comments:\n\n- Yay to track decider going away in its form, and being left with a bunch of default grouping.\n\n- The fact that some grouping logic is in track decider, and some other in a process plugin seems a bit arbitrary. either move everything to one (or more) plugins, or keep everything in track decider for now (including the processes). the fact that is split unevenly is very inconsistent and not expected. Is there a reason for that split\n\n- I really dislike the fact that the decision on where a track goes is decentralized. I thought we discussed this point, decentralizing the decision to the place where the track gets created is not good. That was literally the only good thing about track_decider itself.\n  When you proposed the sortOrder, I thought that was going to be used in a centralized place (like in the way yoou have done in the process plugin). THe current state is a regression in terms of auditability of what\u0027s happens in the ui.\n\n\n- it seems very unideal that we have to pass displayName twice, both to registerTrack and to new TrackNode. in 90% of the cases it just follows the track name, and makes the codebase confusing. what\u0027s the point of the TraceDescriptor.name then? I think that workspace should work in a way so that the track dislpay name is optional and if not set they use the track name, andif set acts as an override.\n\n\n- A lot of code has the same boilerplate that does \"if group does not exist create it, otherwise add it there\". This seems to call out for an API in workspace which is just: node.appendTrack(uri, \"group/subgroup\"), where the second argument is optional, and if provided, does the group get-or-create logic.\n\n- I see that a lot of places now just do registerTrack + timeline.workspace.insert(...) feels like instead we should have an addTrack which does register+add, no?\n\n\n- The insertChildInOrder imho is a confusing api . Why is not just the default? why there is not just Insert (or, better, appendChild) and the inOrder is implicit on whether a sortORder is provided?\n\n- some places seem to still pass the GroupName to the TrackDescriptor, which I think is redundant now. can it just be removed?\n\n- maybe registerTrack should really just be addTrack which always adds to the workspace? Seems taht most track want to just do that",
+      "revId": "e2d08ebeeb7486ee7209abf8d7ce874ecf854dfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdd514f1_3c6ebb3e",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-02T19:10:27Z",
+      "side": 1,
+      "message": "I have several reactions to this.\n\n1) IN general nobody should need reflection to get stuff done, that should be really a last resort thing, imho more to deal with things outside of our control (e.g. deal with browser APIs) not the way to do things internally.\nSo if you really want to do this, then Node should have a property that says \"isTrack\" to distinguish groups and tracks\n\n2) (for another cl) Honestly feels like we reached the point where GroupNodes are TrackNodes are more similar than different, so maybe there should be only one object and not three, with few properties to differentiate the few divergent bits (but i\u0027m happy to move this discussion to a later point)",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 34
+      },
+      "revId": "e2d08ebeeb7486ee7209abf8d7ce874ecf854dfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2032d342_9d50c02f",
@@ -85,6 +125,71 @@
                 "endChar": 0
               },
               "replacement": "        container \u003d existingGroup;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e2d08ebeeb7486ee7209abf8d7ce874ecf854dfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a11cb971_c6486b98",
+        "filename": "ui/src/core_plugins/annotation/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-02T19:10:27Z",
+      "side": 1,
+      "message": "I am not sure what the comment is about. I think the logic Steve is trying to achieve here is:\n\n1. If the annotation specifies a group_name, respect that\n2. If not, nest in the process group, if this is a process\n3. If not, slam it into the root namespace, because we have no other info",
+      "parentUuid": "7ac1754f_6e0077e6",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 79
+      },
+      "revId": "e2d08ebeeb7486ee7209abf8d7ce874ecf854dfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5377f9cb_8bcd39eb",
+        "filename": "ui/src/core_plugins/process_thread_groups/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-02T19:10:27Z",
+      "side": 1,
+      "message": "nit: 2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8e2aa585_c5d8885e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/process_thread_groups/index.ts",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "// Copyright (C) 2024 The Android Open Source Project\n"
             }
           ]
         }
