@@ -16,6 +16,24 @@
       "message": "Looks like the CI is failing, but other than that LGTM!",
       "revId": "2f52ed52ea9471e1ecddbc6865a744476cfecfb2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b37c6f3a_937d0887",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-03T16:30:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0bc1dc5_ca1bfbac",
+      "revId": "2f52ed52ea9471e1ecddbc6865a744476cfecfb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
