@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dd7aa75_7982a13b",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-03T10:40:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "327bdc82_060c4aa9",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 34
+      },
+      "revId": "e2d08ebeeb7486ee7209abf8d7ce874ecf854dfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2032d342_9d50c02f",
@@ -120,6 +144,30 @@
       "side": 1,
       "message": "What sortOrder would you recommend?",
       "parentUuid": "2032d342_9d50c02f",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 75
+      },
+      "revId": "e2d08ebeeb7486ee7209abf8d7ce874ecf854dfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5701761_040fe1c4",
+        "filename": "ui/src/core_plugins/android_log/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-03T10:40:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "81682ba1_c0e08ca1",
       "range": {
         "startLine": 68,
         "startChar": 0,
@@ -219,6 +267,30 @@
       "side": 1,
       "message": "Primiano is right.\n\nI\u0027d like to point out that this logic is copied directly from track decider, and changing how it works is probably out of scope of this CL.",
       "parentUuid": "a11cb971_c6486b98",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 79
+      },
+      "revId": "e2d08ebeeb7486ee7209abf8d7ce874ecf854dfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95bb1fa3_05bb63e6",
+        "filename": "ui/src/core_plugins/annotation/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-03T10:40:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a7051738_a33b3df4",
       "range": {
         "startLine": 99,
         "startChar": 0,
