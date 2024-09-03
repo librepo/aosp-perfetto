@@ -1,0 +1,805 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "997f6e4e_15d4a296",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-03T12:17:14Z",
+      "side": 1,
+      "message": "Logic overall looks good but needs some signifcant cleanups to get things more understandable right now it feels very \"prototype\" like.",
+      "revId": "cebda8d2ccb36797171df8918822a98a254f8c4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a85ace_57e54e93",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-03T12:17:14Z",
+      "side": 1,
+      "message": "nit: please separate this below.",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 23,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fe485236_e1eb7c43",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "#include \u003cthread\u003e\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cebda8d2ccb36797171df8918822a98a254f8c4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7596e49_861a0552",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-03T12:17:14Z",
+      "side": 1,
+      "message": "There are too many mutexes going on here. Please rationalise them to have one per \"scope\" (i.e. one per pool of threads which are going to contend on them).",
+      "range": {
+        "startLine": 35,
+        "startChar": 30,
+        "endLine": 37,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "efc0cb51_871aadb9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "    std::mutex\u0026 lock,\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "      std::lock_guard\u003cstd::mutex\u003e status_guard(lock);\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "    std::lock_guard\u003cstd::mutex\u003e buffer_guard(lock);\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "                   std::mutex\u0026 lock,\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "        sql_query, *maybe_trace_address, query_status, lock,\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "  std::mutex lock;\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 128,
+                "startChar": 0,
+                "endLine": 129,
+                "endChar": 0
+              },
+              "replacement": "                  lock, response_buffer, stub_);\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "      std::lock_guard\u003cstd::mutex\u003e status_guard(lock);\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 168,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": "      std::lock_guard\u003cstd::mutex\u003e buffer_guard(lock);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cebda8d2ccb36797171df8918822a98a254f8c4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "516f69dc_8189358c",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-03T12:17:14Z",
+      "side": 1,
+      "message": "I don\u0027t think it makes sense to log here: you might potentially get thousands of errors if there is something wrong with the query.",
+      "range": {
+        "startLine": 48,
+        "startChar": 21,
+        "endLine": 50,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8bb763e7_0b086753",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "cebda8d2ccb36797171df8918822a98a254f8c4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b126930_e03a47ce",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-03T12:17:14Z",
+      "side": 1,
+      "message": "nit: return status and then remove else branch below.",
+      "range": {
+        "startLine": 53,
+        "startChar": 28,
+        "endLine": 54,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bd704a7f_a36d4392",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "    std::lock_guard\u003cstd::mutex\u003e status_guard(status_lock);\n    query_status \u003d status;\n    return status;\n  }\n\n  protos::BigtraceQueryResponse response;\n  response.set_trace(trace_response.trace());\n  for (const protos::QueryResult\u0026 query_result : trace_response.result()) {\n    response.add_result()-\u003eCopyFrom(query_result);\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "  std::lock_guard\u003cstd::mutex\u003e buffer_guard(buffer_lock);\n  response_buffer.emplace_back(std::move(response));\n  return grpc::Status::OK;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cebda8d2ccb36797171df8918822a98a254f8c4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ffc70ed_b69e800a",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-03T12:17:14Z",
+      "side": 1,
+      "message": "nit: please leave a comment on why the ordering of this and above line is important and should not be changed.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "556016ef_c2736f2b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "    // The client context must be created before the thread is cancelled\n    // otherwise the thread will be cancelled before the client context is\n    // created.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cebda8d2ccb36797171df8918822a98a254f8c4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ae1afcf_6248de3c",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-03T12:17:14Z",
+      "side": 1,
+      "message": "I really don\u0027t think you need multiple mutexes here: one will be enough.",
+      "range": {
+        "startLine": 112,
+        "startChar": 28,
+        "endLine": 114,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a5e08bc9_34e9558d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "    query_status \u003d status;\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "        sql_query, *maybe_trace_address, query_status, buffer_lock,\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 128,
+                "startChar": 0,
+                "endLine": 129,
+                "endChar": 0
+              },
+              "replacement": "                  buffer_lock, response_buffer, stub_);\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "cebda8d2ccb36797171df8918822a98a254f8c4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3423f735_2985a643",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-03T12:17:14Z",
+      "side": 1,
+      "message": "I\u0027d suggest adding some CHECKs here on the count to make sure you don\u0027t go below zeo.",
+      "range": {
+        "startLine": 200,
+        "startChar": 59,
+        "endLine": 201,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "69ff5116_929e7292",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 201,
+                "startChar": 0,
+                "endLine": 201,
+                "endChar": 0
+              },
+              "replacement": "  PERFETTO_CHECK(running_queries_ \u003e 0);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cebda8d2ccb36797171df8918822a98a254f8c4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6895678_6db03631",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-03T12:17:14Z",
+      "side": 1,
+      "message": "I\u0027d suggest having a cancel method on the ContextThread struct which is called Cancelled.",
+      "range": {
+        "startLine": 215,
+        "startChar": 50,
+        "endLine": 217,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0aaa1ab2_804726de",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "    if (context_thread-\u003eCancelled()) {\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 217,
+                "startChar": 0,
+                "endLine": 218,
+                "endChar": 0
+              },
+              "replacement": "      context_threads_[i]-\u003eCancel();\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 233,
+                "startChar": 0,
+                "endLine": 234,
+                "endChar": 0
+              },
+              "replacement": "    context_thread-\u003eCancel();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cebda8d2ccb36797171df8918822a98a254f8c4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "140aee17_c5e8ca28",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-03T12:17:14Z",
+      "side": 1,
+      "message": "You are not using this.",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f5647225_647088d8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 230,
+                "startChar": 0,
+                "endLine": 236,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "cebda8d2ccb36797171df8918822a98a254f8c4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93e6d864_d6d926c2",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-03T12:17:14Z",
+      "side": 1,
+      "message": "See below: this should be uint32 + mutex.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "030fe2a2_2ec47ea9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.h",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "  std::mutex query_count_mutex_;\n  uint32_t query_count_ \u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cebda8d2ccb36797171df8918822a98a254f8c4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "894053b5_01b9752b",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-03T12:17:14Z",
+      "side": 1,
+      "message": "This is really thread with context.",
+      "range": {
+        "startLine": 63,
+        "startChar": 7,
+        "endLine": 63,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fd3f0185_7cc0eacf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.h",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "struct ThreadWithContext {\n  explicit ThreadWithContext(std::function\u003cvoid(ThreadWithContext*)\u003e fn)\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.h",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "  explicit ResizableTaskPool(std::function\u003cvoid(ThreadWithContext*)\u003e fn);\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.h",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "  std::function\u003cvoid(ThreadWithContext*)\u003e fn_;\n  std::vector\u003cstd::unique_ptr\u003cThreadWithContext\u003e\u003e context_threads_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cebda8d2ccb36797171df8918822a98a254f8c4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e11b6d3c_2be8b8d6",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-03T12:17:14Z",
+      "side": 1,
+      "message": "go/atomic-danger has thoughts on why atomics should not be used without really thinking this through. Can we just make this a plain bool and use a mutex instead?",
+      "range": {
+        "startLine": 67,
+        "startChar": 21,
+        "endLine": 68,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6375b94d_f0ede154",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.h",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "  bool is_thread_cancelled \u003d false;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cebda8d2ccb36797171df8918822a98a254f8c4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a48b7443_579643f4",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-03T12:17:14Z",
+      "side": 1,
+      "message": "This seems unused atm (even though I guess it will be used once you stop using atomic above).",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6dedd7ac_6b495c38",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.h",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "cebda8d2ccb36797171df8918822a98a254f8c4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b369a010_63e94ff7",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-03T12:17:14Z",
+      "side": 1,
+      "message": "All of this should leave in multiple different files and needs comments throughout. Right now this is all very mysterious.",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1fe9b0cc_015ab3be",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.h",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.h",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "cebda8d2ccb36797171df8918822a98a254f8c4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
