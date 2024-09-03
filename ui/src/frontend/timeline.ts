@@ -19,6 +19,8 @@ import {HighPrecisionTimeSpan} from '../base/high_precision_time_span';
 import {Area, State} from '../common/state';
 import {raf} from '../core/raf_scheduler';
 import {ratelimit} from './rate_limiters';
+import {Timeline} from '../public/timeline';
+import {HighPrecisionTime} from '../base/high_precision_time';
 
 interface Range {
   start?: number;
@@ -31,7 +33,7 @@ const MIN_DURATION = 10;
  * State that is shared between several frontend components, but not the
  * controller. This state is updated at 60fps.
  */
-export class Timeline {
+export class TimelineImpl implements Timeline {
   private _visibleWindow: HighPrecisionTimeSpan;
   private readonly traceSpan: TimeSpan;
   private readonly store: Store<State>;
@@ -59,6 +61,20 @@ export class Timeline {
     () => this.store.edit(() => {}),
     50,
   );
+
+  // Given a timestamp, if |ts| is not currently in view move the view to
+  // center |ts|, keeping the same zoom level.
+  panToTimestamp(ts: time) {
+    if (this._visibleWindow.contains(ts)) return;
+    // TODO(hjd): This is an ugly jump, we should do a smooth pan instead.
+    const halfDuration = this.visibleWindow.duration / 2;
+    const newStart = new HighPrecisionTime(ts).subNumber(halfDuration);
+    const newWindow = new HighPrecisionTimeSpan(
+      newStart,
+      this._visibleWindow.duration,
+    );
+    this.updateVisibleTimeHP(newWindow);
+  }
 
   // TODO: there is some redundancy in the fact that both |visibleWindowTime|
   // and a |timeScale| have a notion of time range. That should live in one
@@ -102,6 +118,12 @@ export class Timeline {
     return this._selectedArea;
   }
 
+  // TODO(primiano): we ended up with two entry-points for the same function,
+  // unify them.
+  setViewportTime(start: time, end: time): void {
+    this.updateVisibleTime(new TimeSpan(start, end));
+  }
+
   // Set visible window using an integer time span
   updateVisibleTime(ts: TimeSpan) {
     this.updateVisibleTimeHP(HighPrecisionTimeSpan.fromTime(ts.start, ts.end));
@@ -114,6 +136,10 @@ export class Timeline {
       .fitWithin(this.traceSpan.start, this.traceSpan.end);
 
     this.rateLimitedPoker();
+  }
+
+  get viewport(): TimeSpan {
+    return this._visibleWindow.toTimeSpan();
   }
 
   // Get the bounds of the visible window as a high-precision time span

@@ -54,7 +54,7 @@ class GoogleCamera implements PerfettoPlugin {
   }
 
   private pinTracks(trackNames: ReadonlyArray<string>) {
-    this.ctx.timeline.workspace.flatTracks.forEach((track) => {
+    this.ctx.workspace.flatTracks.forEach((track) => {
       if (trackNames.includes(track.displayName)) {
         track.pin();
       }

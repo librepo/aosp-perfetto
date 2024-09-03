@@ -32,7 +32,7 @@ class Wattson implements PerfettoPlugin {
     ctx.engine.query(`INCLUDE PERFETTO MODULE wattson.curves.ungrouped;`);
 
     const group = new GroupNode('Wattson');
-    ctx.timeline.workspace.insertChildInOrder(group);
+    ctx.workspace.insertChildInOrder(group);
 
     // CPUs estimate as part of CPU subsystem
     const cpus = globals.traceContext.cpus;

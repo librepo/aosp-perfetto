@@ -202,9 +202,7 @@ class CounterPlugin implements PerfettoPlugin {
           return await getCounterEventBounds(ctx.engine, trackId, id);
         },
       });
-      ctx.timeline.workspace.insertChildInOrder(
-        new TrackNode(uri, displayName),
-      );
+      ctx.workspace.insertChildInOrder(new TrackNode(uri, displayName));
     }
   }
 
@@ -273,7 +271,7 @@ class CounterPlugin implements PerfettoPlugin {
       });
       const trackNode = new TrackNode(uri, name);
       trackNode.sortOrder = -20;
-      ctx.timeline.workspace.insertChildInOrder(trackNode);
+      ctx.workspace.insertChildInOrder(trackNode);
     }
   }
 
@@ -342,7 +340,7 @@ class CounterPlugin implements PerfettoPlugin {
           return await getCounterEventBounds(ctx.engine, trackId, id);
         },
       });
-      const group = getOrCreateGroupForThread(ctx.timeline.workspace, utid);
+      const group = getOrCreateGroupForThread(ctx.workspace, utid);
       const track = new TrackNode(uri, name);
       track.sortOrder = 30;
       group.insertChildInOrder(track);
@@ -404,7 +402,7 @@ class CounterPlugin implements PerfettoPlugin {
           return await getCounterEventBounds(ctx.engine, trackId, id);
         },
       });
-      const group = getOrCreateGroupForProcess(ctx.timeline.workspace, upid);
+      const group = getOrCreateGroupForProcess(ctx.workspace, upid);
       const track = new TrackNode(uri, name);
       track.sortOrder = 20;
       group.insertChildInOrder(track);
@@ -413,7 +411,7 @@ class CounterPlugin implements PerfettoPlugin {
 
   private async addGpuFrequencyTracks(ctx: Trace) {
     const engine = ctx.engine;
-    const numGpus = ctx.trace.gpuCount;
+    const numGpus = ctx.traceInfo.gpuCount;
 
     for (let gpu = 0; gpu < numGpus; gpu++) {
       // Only add a gpu freq track if we have
@@ -450,7 +448,7 @@ class CounterPlugin implements PerfettoPlugin {
         });
         const trackNode = new TrackNode(uri, name);
         trackNode.sortOrder = -20;
-        ctx.timeline.workspace.insertChildInOrder(trackNode);
+        ctx.workspace.insertChildInOrder(trackNode);
       }
     }
   }
