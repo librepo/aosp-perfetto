@@ -61,6 +61,7 @@ import {WidgetsPage} from './widgets_page';
 import {HttpRpcEngine} from '../trace_processor/http_rpc_engine';
 import {showModal} from '../widgets/modal';
 import {initAnalytics} from './analytics';
+import {TraceContext} from './trace_context';
 
 const EXTENSION_ID = 'lfmkphfpdbjijhpomgecfikhfohaoine';
 
@@ -267,6 +268,22 @@ function main() {
   }
 }
 
+// Higher order component which forwards an arg to a page like component that
+// accepts an arg an its attributes
+function pageWithTrace(
+  Component: m.Component<{trace: TraceContext}>,
+): m.Component {
+  // Note this check doesn't actually work because globals.traceContext is never
+  // undefined, it just exists to demonstrate the point.
+  if (globals.traceContext !== undefined) {
+    return {view: () => m(Component, {trace: globals.traceContext})};
+  } else {
+    // If trace isn't loaded, show the homepage instead (or some standard error
+    // page)
+    return HomePage;
+  }
+}
+
 function onCssLoaded() {
   initCssConstants();
   // Clear all the contents of the initial page (e.g. the <pre> error message)
@@ -275,7 +292,7 @@ function onCssLoaded() {
 
   const router = new Router({
     '/': HomePage,
-    '/viewer': ViewerPage,
+    '/viewer': pageWithTrace(ViewerPage),
     '/record': RECORDING_V2_FLAG.get() ? RecordPageV2 : RecordPage,
     '/query': QueryPage,
     '/insights': InsightsPage,

@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import m from 'mithril';
+import m, {Vnode} from 'mithril';
 
 import {findRef, toHTMLElement} from '../base/dom_utils';
 import {clamp} from '../base/math_utils';
@@ -25,7 +25,6 @@ import {TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
 import {NotesPanel} from './notes_panel';
 import {OverviewTimelinePanel} from './overview_timeline_panel';
-import {createPage} from './pages';
 import {PanAndZoomHandler} from './pan_and_zoom_handler';
 import {
   PanelContainer,
@@ -51,6 +50,7 @@ import {removeFalsyValues} from '../base/array_utils';
 import {renderFlows} from './flow_events_renderer';
 import {Size} from '../base/geom';
 import {canvasClip, canvasSave} from '../common/canvas_utils';
+import {TraceContext} from './trace_context';
 
 const OVERVIEW_PANEL_FLAG = featureFlags.register({
   id: 'overviewVisible',
@@ -474,8 +474,9 @@ function renderGroupHeaderPanel(
   }
 }
 
-export const ViewerPage = createPage({
-  view() {
+export const ViewerPage = {
+  view(vnode: Vnode<{trace: TraceContext}>) {
+    console.log(`Viewer page called with trace: ${vnode.attrs.trace}`);
     return m(TraceViewer);
   },
-});
+};
