@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {getColorForSlice} from '../core/colorizer';
-import {Slice} from '../public';
+import {Slice} from 'src/public/track';
 import {STR_NULL} from '../trace_processor/query_result';
 import {
   BASE_ROW,
