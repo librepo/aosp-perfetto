@@ -25,7 +25,7 @@ import {globals} from '../../frontend/globals';
 import {Engine, Track} from '../../public';
 import {LONG, NUM} from '../../trace_processor/query_result';
 import {uuidv4Sql} from '../../base/uuid';
-import {TrackMouseEvent, TrackRenderContext} from '../../public/tracks';
+import {TrackMouseEvent, TrackRenderContext} from '../../public/track';
 import {Vector} from '../../base/geom';
 import {createView, createVirtualTable} from '../../trace_processor/sql_utils';
 import {AsyncDisposableStack} from '../../base/disposable_stack';

@@ -32,7 +32,7 @@ import {
 } from './track_panel';
 import {canvasClip} from '../common/canvas_utils';
 import {Button} from '../widgets/button';
-import {TrackRenderContext} from '../public/tracks';
+import {TrackRenderContext} from '../public/track';
 import {calculateResolution} from '../common/resolution';
 import {PxSpan, TimeScale} from './time_scale';
 import {exists} from '../base/utils';

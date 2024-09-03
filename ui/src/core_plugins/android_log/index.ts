@@ -14,12 +14,8 @@
 
 import m from 'mithril';
 import {LogFilteringCriteria, LogPanel} from './logs_panel';
-import {
-  PerfettoPlugin,
-  ANDROID_LOGS_TRACK_KIND,
-  PluginContextTrace,
-  PluginDescriptor,
-} from '../../public';
+import {ANDROID_LOGS_TRACK_KIND, PluginContextTrace} from '../../public';
+import {PerfettoPlugin, PluginDescriptor} from 'src/public/plugin';
 import {NUM} from '../../trace_processor/query_result';
 import {AndroidLogTrack} from './logs_track';
 import {exists} from '../../base/utils';

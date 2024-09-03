@@ -12,13 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {
-  NUM,
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-  STR,
-} from '../../public';
+import {NUM, PluginContextTrace, STR} from '../../public';
+import {PerfettoPlugin, PluginDescriptor} from 'src/public/plugin';
 import {addDebugSliceTrack} from '../../public';
 
 class AndroidClientServer implements PerfettoPlugin {

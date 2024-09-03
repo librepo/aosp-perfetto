@@ -15,13 +15,8 @@
 import {uuidv4} from '../../base/uuid';
 import {GenericSliceDetailsTabConfig} from '../../frontend/generic_slice_details_tab';
 import {TrackNode} from '../../public/workspace';
-import {
-  BottomTabToSCSAdapter,
-  NUM,
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-} from '../../public';
+import {BottomTabToSCSAdapter, NUM, PluginContextTrace} from '../../public';
+import {PerfettoPlugin, PluginDescriptor} from 'src/public/plugin';
 import {ScreenshotTab} from './screenshot_panel';
 import {ScreenshotsTrack} from './screenshots_track';
 

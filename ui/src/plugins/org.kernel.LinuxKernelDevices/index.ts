@@ -12,13 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {
-  NUM,
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-  STR_NULL,
-} from '../../public';
+import {NUM, PluginContextTrace, STR_NULL} from '../../public';
+import {PerfettoPlugin, PluginDescriptor} from 'src/public/plugin';
 import {AsyncSliceTrack} from '../../core_plugins/async_slices/async_slice_track';
 import {ASYNC_SLICE_TRACK_KIND} from '../../public';
 import {GroupNode, TrackNode} from '../../public/workspace';

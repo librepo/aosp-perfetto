@@ -24,7 +24,7 @@ import {
   drawTrackHoverTooltip,
 } from '../../common/canvas_utils';
 import {cropText} from '../../base/string_utils';
-import {Color} from '../../core/color';
+import {Color} from '../../public/color';
 import {colorForThread} from '../../core/colorizer';
 import {TrackData} from '../../common/track_data';
 import {TimelineFetcher} from '../../common/track_helper';
@@ -34,7 +34,7 @@ import {Vector} from '../../base/geom';
 import {Engine, Track} from '../../public';
 import {LONG, NUM} from '../../trace_processor/query_result';
 import {uuidv4Sql} from '../../base/uuid';
-import {TrackMouseEvent, TrackRenderContext} from '../../public/tracks';
+import {TrackMouseEvent, TrackRenderContext} from '../../public/track';
 
 export interface Data extends TrackData {
   // Slices are stored in a columnar fashion. All fields have the same length.

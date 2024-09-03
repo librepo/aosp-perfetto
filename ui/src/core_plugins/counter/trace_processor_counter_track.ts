@@ -18,7 +18,7 @@ import {
   BaseCounterTrack,
   BaseCounterTrackArgs,
 } from '../../frontend/base_counter_track';
-import {TrackMouseEvent} from '../../public/tracks';
+import {TrackMouseEvent} from '../../public/track';
 
 interface TraceProcessorCounterTrackArgs extends BaseCounterTrackArgs {
   trackId: number;

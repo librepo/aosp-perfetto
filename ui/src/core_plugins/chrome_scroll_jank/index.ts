@@ -22,12 +22,11 @@ import {
   CHROME_EVENT_LATENCY_TRACK_KIND,
   CHROME_TOPLEVEL_SCROLLS_KIND,
   NUM,
-  PerfettoPlugin,
   PluginContextTrace,
-  PluginDescriptor,
   CHROME_SCROLL_JANK_TRACK_KIND,
   SCROLL_JANK_V3_TRACK_KIND,
 } from '../../public';
+import {PerfettoPlugin, PluginDescriptor} from 'src/public/plugin';
 import {Engine} from '../../trace_processor/engine';
 import {ChromeTasksScrollJankTrack} from './chrome_tasks_scroll_jank_track';
 import {ENABLE_CHROME_SCROLL_JANK_PLUGIN} from './common';

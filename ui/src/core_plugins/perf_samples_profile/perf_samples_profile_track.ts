@@ -12,7 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {NUM, Slice} from '../../public';
+import {NUM} from '../../public';
+import {Slice} from 'src/public/track';
 import {
   BaseSliceTrack,
   OnSliceClickArgs,

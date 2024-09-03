@@ -17,12 +17,8 @@ import {
   BaseCounterTrack,
   CounterOptions,
 } from '../../frontend/base_counter_track';
-import {
-  Engine,
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-} from '../../public';
+import {Engine, PluginContextTrace} from '../../public';
+import {PerfettoPlugin, PluginDescriptor} from 'src/public/plugin';
 import {CPUSS_ESTIMATE_TRACK_KIND} from '../../core/track_kinds';
 import {hasWattsonSupport} from '../../core/trace_config_utils';
 import {GroupNode, TrackNode} from '../../public/workspace';

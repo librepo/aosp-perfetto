@@ -20,11 +20,10 @@ import {
   BottomTabToSCSAdapter,
   NUM,
   NUM_NULL,
-  PerfettoPlugin,
   PluginContextTrace,
-  PluginDescriptor,
   STR_NULL,
 } from '../../public';
+import {PerfettoPlugin, PluginDescriptor} from 'src/public/plugin';
 import {ChromeTasksDetailsTab} from './details';
 import {chromeTasksTable} from './table';
 import {ChromeTasksThreadTrack} from './track';

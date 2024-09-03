@@ -17,10 +17,9 @@ import {
   CPU_PROFILE_TRACK_KIND,
   Engine,
   LegacyDetailsPanel,
-  PerfettoPlugin,
   PluginContextTrace,
-  PluginDescriptor,
 } from '../../public';
+import {PerfettoPlugin, PluginDescriptor} from 'src/public/plugin';
 import {NUM, NUM_NULL, STR_NULL} from '../../trace_processor/query_result';
 import {CpuProfileTrack} from './cpu_profile_track';
 import {getThreadUriPrefix} from '../../public/utils';

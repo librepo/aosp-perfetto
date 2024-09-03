@@ -25,10 +25,9 @@ import {
   Engine,
   HEAP_PROFILE_TRACK_KIND,
   LegacyDetailsPanel,
-  PerfettoPlugin,
   PluginContextTrace,
-  PluginDescriptor,
 } from '../../public';
+import {PerfettoPlugin, PluginDescriptor} from 'src/public/plugin';
 import {NUM} from '../../trace_processor/query_result';
 import {DetailsShell} from '../../widgets/details_shell';
 import {HeapProfileTrack} from './heap_profile_track';

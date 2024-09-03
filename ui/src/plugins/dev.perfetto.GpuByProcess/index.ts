@@ -12,14 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {
-  NUM_NULL,
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-  STR_NULL,
-  Slice,
-} from '../../public';
+import {NUM_NULL, PluginContextTrace, STR_NULL} from '../../public';
+import {Slice} from 'src/public/track';
+import {PerfettoPlugin, PluginDescriptor} from 'src/public/plugin';
 import {
   NAMED_ROW,
   NamedRow,

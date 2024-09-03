@@ -19,11 +19,10 @@ import {
 import {
   addDebugSliceTrack,
   Engine,
-  PerfettoPlugin,
   PluginContextTrace,
-  PluginDescriptor,
   THREAD_STATE_TRACK_KIND,
 } from '../../public';
+import {PerfettoPlugin, PluginDescriptor} from 'src/public/plugin';
 import {
   getTimeSpanOfSelectionOrVisibleWindow,
   globals,
