@@ -1,0 +1,131 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00869ec0_e618ca84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-03T07:18:43Z",
+      "side": 1,
+      "message": "Looks great!",
+      "revId": "9e663ec6595a10d74cb3bd532c2e272a99476f81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4adb23b3_ef4ef675",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-03T07:18:43Z",
+      "side": 1,
+      "message": "Nit: Is this really still \u0027Loading tracks\u0027? Maybe \u0027Finalizing plugins\u0027 or \u0027Finalizing trace\u0027?\n\nI realise it \u0027Loading tracks\u0027 was technically incorrect after my previous CL too, so picking up on it here is nitpicking. I only noticed since you moved it.",
+      "range": {
+        "startLine": 616,
+        "startChar": 23,
+        "endLine": 616,
+        "endChar": 38
+      },
+      "revId": "9e663ec6595a10d74cb3bd532c2e272a99476f81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dd7bd6b_87b9cb27",
+        "filename": "ui/src/core_plugins/android_track_grouper/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-03T07:18:43Z",
+      "side": 1,
+      "message": "Nit: 2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a18ba784_f354c50a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/android_track_grouper/index.ts",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "9e663ec6595a10d74cb3bd532c2e272a99476f81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eaf2145_f7bdd34e",
+        "filename": "ui/src/core_plugins/chrome_track_grouper/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-03T07:18:43Z",
+      "side": 1,
+      "message": "Nit: 2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "9e663ec6595a10d74cb3bd532c2e272a99476f81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d745685_db75e3d8",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-03T07:18:43Z",
+      "side": 1,
+      "message": "The order of these params passed to constructors is different - I think this could cause confusion.\n\n```ts\nnew TrackNode(uri, displayName);\nnew GroupNode(displayName, uri);\n```\n\nWe should make this consistent if we want constructors to take two strings.",
+      "range": {
+        "startLine": 296,
+        "startChar": 14,
+        "endLine": 296,
+        "endChar": 47
+      },
+      "revId": "9e663ec6595a10d74cb3bd532c2e272a99476f81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
