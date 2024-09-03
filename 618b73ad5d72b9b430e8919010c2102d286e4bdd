@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1690e897_6f2a8610",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-03T11:49:18Z",
+      "side": 1,
+      "message": "We should just remove one of them. Probably `trackDesc.title`.",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 45
+      },
+      "revId": "618b73ad5d72b9b430e8919010c2102d286e4bdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "da6ad11a_dea02c07",
@@ -14,6 +37,29 @@
       "writtenOn": "2024-09-02T23:37:54Z",
       "side": 1,
       "message": "just uploading for discussion. imho this is way cleaner",
+      "revId": "618b73ad5d72b9b430e8919010c2102d286e4bdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4674839c_016dcfbc",
+        "filename": "ui/src/core_plugins/async_slices/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-03T11:49:18Z",
+      "side": 1,
+      "message": "This approach seems entirely reasonable to me. What about it smells of bad design?\n\nWe want to avoid using arbitrary strings from TP as URIs - URIs must be unique across the workspace (i.e. across plugins).\n\nKeeping a map of groupnodes we\u0027ve created thusfar in this plugin so we can reuse them if needs be seems like a very reasonable approach to me.",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 65
+      },
       "revId": "618b73ad5d72b9b430e8919010c2102d286e4bdd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
