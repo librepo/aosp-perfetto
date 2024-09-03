@@ -12,17 +12,170 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {assertExists} from '../../base/logging';
+import {globals} from '../../frontend/globals';
+import {
+  SimpleSliceTrack,
+  SimpleSliceTrackConfig,
+} from '../../frontend/simple_slice_track';
 import {
   NUM,
+  NUM_NULL,
   PerfettoPlugin,
   PluginContextTrace,
   PluginDescriptor,
   STR,
 } from '../../public';
 import {addDebugSliceTrack} from '../../public';
+import {GroupNode, TrackNode, Workspace} from '../../public/workspace';
 
 class AndroidClientServer implements PerfettoPlugin {
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+    const workspace = new Workspace('Android: Client Server');
+
+    await ctx.engine.query(`
+      include perfetto module android.binder;
+      include perfetto module graphs.search;
+
+      create or replace perfetto table __sync_binder_children as
+      -- Servers (i.e. binder reply)
+      select
+        server_upid as upid,
+        server_process as process_name,
+        binder_reply_id as id,
+        binder_txn_id as parent_id,
+        ifnull(aidl_name, '[Unknown]') as name,
+        server_ts as ts,
+        server_dur as dur
+      from android_binder_txns
+      where is_sync
+      union all
+      -- Nested client (i.e. binder transactions under binder replies)
+      select
+        req.client_upid as upid,
+        req.client_process as process_name,
+        req.binder_txn_id as id,
+        reply.binder_reply_id as parent_id,
+        ifnull(req_parent.name, '[Unknown]') as name,
+        req.client_ts as ts,
+        req.client_dur as dur
+      from android_binder_txns reply
+      join descendant_slice(reply.binder_reply_id) desc
+      join android_binder_txns req on desc.id = req.binder_txn_id
+      join slice as req_slice on req.binder_txn_id = req_slice.id
+      left join slice req_parent on req_slice.parent_id = req_parent.id
+      where reply.is_sync
+      order by id;
+
+      -- Root clients (i.e. binder transactions without ancestor binder reply)
+      create or replace perfetto table __sync_binder_roots as
+      select binder_txn_id as id from android_binder_txns where is_sync
+      except
+      select id from __sync_binder_children;
+
+      create or replace perfetto table __sync_binder_forest as
+      select
+        root_txn.client_upid as upid,
+        root_txn.client_process as process_name,
+        root.id,
+        null as parent_id,
+        'Root Binder Call' as name,
+        root_txn.client_ts as ts,
+        root_txn.client_dur as dur,
+        false as is_leaf
+      from __sync_binder_roots root
+      join android_binder_txns as root_txn on root.id = root_txn.binder_txn_id
+      union all
+      select
+        p.*,
+        ifnull(
+          (
+            select 0
+            from __sync_binder_children c
+            where c.parent_id = p.id
+            limit 1
+          ),
+          1
+        ) as is_leaf
+      from __sync_binder_children p
+      order by id;
+    `);
+
+    const groups = await ctx.engine.query(`
+      select distinct upid, ifnull(process_name, 'Process ' || upid) as process_name
+      from __sync_binder_roots
+      join __sync_binder_forest using (id)
+    `);
+    const groupsIt = groups.iter({
+      upid: NUM,
+      process_name: STR,
+    });
+    const map = new Map<number, GroupNode>();
+    for (; groupsIt.valid(); groupsIt.next()) {
+      const group = new GroupNode(groupsIt.process_name);
+      map.set(groupsIt.upid, group);
+      workspace.addChild(group);
+    }
+
+    const res = await ctx.engine.query(`
+      select upid, id, parent_id, name, is_leaf
+      from __sync_binder_forest
+    `);
+    const it = res.iter({
+      upid: NUM,
+      id: NUM,
+      parent_id: NUM_NULL,
+      is_leaf: NUM,
+      name: STR,
+    });
+    const binderIdToGroup = new Map<number, GroupNode>();
+    for (; it.valid(); it.next()) {
+      const config: SimpleSliceTrackConfig = {
+        data: {
+          sqlSource: `
+            select ts, dur, name
+            from __sync_binder_forest
+            where id = ${it.id}
+          `,
+          columns: ['ts', 'dur', 'name'],
+        },
+        columns: {ts: 'ts', dur: 'dur', name: 'name'},
+        argColumns: [],
+      };
+      const uri = `dev.perfetto.AndroidClientServer#${it.id}`;
+      ctx.registerTrack({
+        uri,
+        title: it.name,
+        track: new SimpleSliceTrack(ctx.engine, {trackUri: uri}, config),
+      });
+      const group = assertExists(
+        it.parent_id ? binderIdToGroup.get(it.parent_id) : map.get(it.upid),
+      );
+      if (it.is_leaf) {
+        group.addChild(new TrackNode(uri, it.name));
+      } else {
+        const child = new GroupNode(it.name);
+        child.headerTrackUri = uri;
+        if (it.parent_id) {
+          child.expand();
+        }
+        group.addChild(child);
+        binderIdToGroup.set(it.id, child);
+      }
+    }
+    globals.workspaces.push(workspace);
+
+    ctx.registerCommand({
+      id: 'dev.perfetto.AndroidClientServer#FullTraceBreakdown',
+      name: 'Switch To Workspace: Android Client Server',
+      callback: async () => {
+        const workspace = globals.workspaces.find(
+          (ws) => ws.displayName === 'Android: Client Server',
+        );
+        globals.switchWorkspace(assertExists(workspace));
+      },
+    });
+
     ctx.registerCommand({
       id: 'dev.perfetto.AndroidClientServer#ThreadRuntimeIPC',
       name: 'Show dependencies in client server model',
