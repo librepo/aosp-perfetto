@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c669b223_c5b418b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-03T10:40:03Z",
+      "side": 1,
+      "message": "discussed offline, TL;DR\n- there are several advantages brought by this CL and I don\u0027t want to throw them away (namely getting rid of the monster track decider as is today)\n- There is something that I do NOT like instead, which is the distributed logic and the sortOrder\n\nFor the latter, I am sketching something up, I think i\u0027ll be able to come up with a proposal that both of you (lalit, steve) might like. but i\u0027d do that on top of this CL, rather than redoing everything from scratch.\ni\u0027ll also pile up some more cls on top",
+      "revId": "8e3383d42c55cdb340b31aa2f899786e9e83f976",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
