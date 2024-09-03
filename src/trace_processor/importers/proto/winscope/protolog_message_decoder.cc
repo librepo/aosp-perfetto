@@ -62,6 +62,7 @@ std::optional<DecodedMessage> ProtoLogMessageDecoder::Decode(
         case '%':
           break;
         case 'd': {
+          PERFETTO_LOG("Appending %ld to formatted message", *sint64_params_itr);
           base::StackString<32> param("%" PRId64, *sint64_params_itr);
           formatted_message.append(param.c_str());
           ++sint64_params_itr;
