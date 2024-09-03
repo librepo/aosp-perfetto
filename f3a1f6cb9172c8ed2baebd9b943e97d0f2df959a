@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad57fa3_b2a4ec63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-03T11:48:37Z",
+      "side": 1,
+      "message": "I\u0027m not quite sold on the idea we want to bake the concept of a trace into the router. I think we can achieve the same results in a more flexible way using a high order component - see aosp/3251297 for an example.",
+      "revId": "f3a1f6cb9172c8ed2baebd9b943e97d0f2df959a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68810f32_8a11303b",
+        "filename": "ui/src/trace_processor/engine.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-03T11:48:37Z",
+      "side": 1,
+      "message": "Should this not retain the tag from the current proxy engine as well? Maybe concat the tags together?",
+      "range": {
+        "startLine": 557,
+        "startChar": 0,
+        "endLine": 559,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8ebd8aa8_591fde84",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/trace_processor/engine.ts",
+              "range": {
+                "startLine": 558,
+                "startChar": 0,
+                "endLine": 559,
+                "endChar": 0
+              },
+              "replacement": "    return this.engine.getProxy(`${this.tag}.${tag}`);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f3a1f6cb9172c8ed2baebd9b943e97d0f2df959a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
