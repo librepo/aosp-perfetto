@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0bc1dc5_ca1bfbac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-03T15:26:36Z",
+      "side": 1,
+      "message": "Looks like the CI is failing, but other than that LGTM!",
+      "revId": "2f52ed52ea9471e1ecddbc6865a744476cfecfb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
