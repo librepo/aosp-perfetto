@@ -89,8 +89,9 @@ import {
   deserializeAppStatePhase1,
   deserializeAppStatePhase2,
 } from '../common/state_serialization';
-import {TraceContext} from '../frontend/trace_context';
+import {TraceInfo} from 'src/public/trace_info';
 import {profileType} from '../core/selection_manager';
+import {AppImpl} from '../core/app_trace_impl';
 
 type States = 'init' | 'loading_trace' | 'ready';
 
@@ -369,6 +370,7 @@ export class TraceController extends Controller<States> {
   }
 
   onDestroy() {
+    AppImpl.instance.closeCurrentTrace();
     pluginManager.onTraceClose();
     globals.engines.delete(this.engineId);
   }
@@ -478,7 +480,8 @@ export class TraceController extends Controller<States> {
     if (traceDetails.traceTitle) {
       document.title = `${traceDetails.traceTitle} - Perfetto UI`;
     }
-    await globals.onTraceLoad(this.engine, traceDetails);
+    const trace = AppImpl.instance.newTraceInstance(this.engine, traceDetails);
+    await globals.onTraceLoad(trace);
 
     const shownJsonWarning =
       window.localStorage.getItem(SHOWN_JSON_WARNING_KEY) !== null;
@@ -527,15 +530,11 @@ export class TraceController extends Controller<States> {
 
     await defineMaxLayoutDepthSqlFunction(engine);
 
-    // Remove all workspaces, and create an empty default workspace, ready for
-    // tracks to be inserted.
-    globals.resetWorkspaces();
-
     if (globals.restoreAppStateAfterTraceLoad) {
       deserializeAppStatePhase1(globals.restoreAppStateAfterTraceLoad);
     }
 
-    await pluginManager.onTraceLoad(engine, (id) => {
+    await pluginManager.onTraceLoad(trace, (id) => {
       this.updateStatus(`Running plugin: ${id}`);
     });
 
@@ -1148,7 +1147,7 @@ async function computeVisibleTime(
 async function getTraceTimeDetails(
   engine: Engine,
   engineCfg: EngineConfig,
-): Promise<TraceContext> {
+): Promise<TraceInfo> {
   const traceTime = await getTraceTimeBounds(engine);
 
   // Find the first REALTIME or REALTIME_COARSE clock snapshot.

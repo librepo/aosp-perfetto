@@ -85,7 +85,7 @@ class GpuByProcess implements PerfettoPlugin {
         title,
         track: new GpuPidTrack({engine: ctx.engine, uri}, upid),
       });
-      ctx.timeline.workspace.insertChildInOrder(new TrackNode(uri, title));
+      ctx.workspace.insertChildInOrder(new TrackNode(uri, title));
     }
   }
 

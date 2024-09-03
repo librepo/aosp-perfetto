@@ -30,7 +30,7 @@ import {
   addSqlTableTabImpl,
   SqlTableTabConfig,
 } from '../../frontend/sql_table_tab';
-import {Workspace} from '../../public/workspace';
+import {TraceImpl} from '../../core/app_trace_impl';
 
 const SQL_STATS = `
 with first as (select started as ts from sqlstats limit 1)
@@ -102,6 +102,8 @@ class CoreCommandsPlugin implements PerfettoPlugin {
   private readonly disposable = new DisposableStack();
 
   onActivate(ctx: App) {
+    console.log('Commands activate'); // DNS
+
     ctx.registerCommand({
       id: 'perfetto.CoreCommands#ToggleLeftSidebar',
       name: 'Toggle left sidebar',
@@ -143,7 +145,7 @@ class CoreCommandsPlugin implements PerfettoPlugin {
       },
       defaultHotkey: '!Mod+O',
     });
-    ctx.addSidebarMenuItem({
+    ctx.sidebar.addMenuItem({
       commandId: OPEN_TRACE_COMMAND_ID,
       group: 'navigation',
       icon: 'folder_open',
@@ -159,7 +161,7 @@ class CoreCommandsPlugin implements PerfettoPlugin {
         input.click();
       },
     });
-    ctx.addSidebarMenuItem({
+    ctx.sidebar.addMenuItem({
       commandId: OPEN_LEGACY_TRACE_COMMAND_ID,
       group: 'navigation',
       icon: 'filter_none',
@@ -171,7 +173,7 @@ class CoreCommandsPlugin implements PerfettoPlugin {
       id: 'perfetto.CoreCommands#RunQueryAllProcesses',
       name: 'Run query: All processes',
       callback: () => {
-        ctx.tabs.openQuery(ALL_PROCESSES_QUERY, 'All Processes');
+        ctx.addQueryResultsTab(ALL_PROCESSES_QUERY, 'All Processes');
       },
     });
 
@@ -179,7 +181,7 @@ class CoreCommandsPlugin implements PerfettoPlugin {
       id: 'perfetto.CoreCommands#RunQueryCpuTimeByProcess',
       name: 'Run query: CPU time by process',
       callback: () => {
-        ctx.tabs.openQuery(CPU_TIME_FOR_PROCESSES, 'CPU time by process');
+        ctx.addQueryResultsTab(CPU_TIME_FOR_PROCESSES, 'CPU time by process');
       },
     });
 
@@ -187,7 +189,7 @@ class CoreCommandsPlugin implements PerfettoPlugin {
       id: 'perfetto.CoreCommands#RunQueryCyclesByStateByCpu',
       name: 'Run query: cycles by p-state by CPU',
       callback: () => {
-        ctx.tabs.openQuery(
+        ctx.addQueryResultsTab(
           CYCLES_PER_P_STATE_PER_CPU,
           'Cycles by p-state by CPU',
         );
@@ -198,7 +200,7 @@ class CoreCommandsPlugin implements PerfettoPlugin {
       id: 'perfetto.CoreCommands#RunQueryCyclesByCpuByProcess',
       name: 'Run query: CPU Time by CPU by process',
       callback: () => {
-        ctx.tabs.openQuery(
+        ctx.addQueryResultsTab(
           CPU_TIME_BY_CPU_BY_PROCESS,
           'CPU time by CPU by process',
         );
@@ -209,7 +211,7 @@ class CoreCommandsPlugin implements PerfettoPlugin {
       id: 'perfetto.CoreCommands#RunQueryHeapGraphBytesPerType',
       name: 'Run query: heap graph bytes per type',
       callback: () => {
-        ctx.tabs.openQuery(
+        ctx.addQueryResultsTab(
           HEAP_GRAPH_BYTES_PER_TYPE,
           'Heap graph bytes per type',
         );
@@ -220,7 +222,7 @@ class CoreCommandsPlugin implements PerfettoPlugin {
       id: 'perfetto.CoreCommands#DebugSqlPerformance',
       name: 'Debug SQL performance',
       callback: () => {
-        ctx.tabs.openQuery(SQL_STATS, 'Recent SQL queries');
+        ctx.addQueryResultsTab(SQL_STATS, 'Recent SQL queries');
       },
     });
 
@@ -228,7 +230,7 @@ class CoreCommandsPlugin implements PerfettoPlugin {
       id: 'perfetto.CoreCommands#UnpinAllTracks',
       name: 'Unpin all pinned tracks',
       callback: () => {
-        const workspace = ctx.timeline.workspace;
+        const workspace = ctx.workspace;
         workspace.pinnedTracks.forEach((t) => workspace.unpinTrack(t));
       },
     });
@@ -237,7 +239,7 @@ class CoreCommandsPlugin implements PerfettoPlugin {
       id: 'perfetto.CoreCommands#ExpandAllGroups',
       name: 'Expand all track groups',
       callback: () => {
-        ctx.timeline.workspace.flatGroups.forEach((g) => g.expand());
+        ctx.workspace.flatGroups.forEach((g) => g.expand());
       },
     });
 
@@ -245,7 +247,7 @@ class CoreCommandsPlugin implements PerfettoPlugin {
       id: 'perfetto.CoreCommands#CollapseAllGroups',
       name: 'Collapse all track groups',
       callback: () => {
-        ctx.timeline.workspace.flatGroups.forEach((g) => g.collapse());
+        ctx.workspace.flatGroups.forEach((g) => g.collapse());
       },
     });
 
@@ -296,13 +298,10 @@ class CoreCommandsPlugin implements PerfettoPlugin {
       id: 'createNewEmptyWorkspace',
       name: 'Create new empty workspace',
       callback: async () => {
-        try {
-          const name = await ctx.prompt('Give it a name...');
-          const newWorkspace = new Workspace(name);
-          globals.workspaces.push(newWorkspace);
-          globals.switchWorkspace(newWorkspace);
-        } finally {
-        }
+        const workspaces = TraceImpl.currentTrace?.workspaces;
+        if (workspaces === undefined) return; // No trace loaded.
+        const name = await ctx.omnibox.prompt('Give it a name...');
+        workspaces.switchWorkspace(workspaces.createEmptyWorkspace(name));
       },
     });
 
@@ -310,21 +309,20 @@ class CoreCommandsPlugin implements PerfettoPlugin {
       id: 'switchWorkspace',
       name: 'Switch workspace',
       callback: async () => {
-        try {
-          const options = globals.workspaces.map((ws) => {
-            return {key: ws.uuid, displayName: ws.displayName};
-          });
-          const workspaceUuid = await ctx.prompt(
-            'Choose a workspace...',
-            options,
-          );
-          const workspace = globals.workspaces.find(
-            (ws) => ws.uuid === workspaceUuid,
-          );
-          if (workspace) {
-            globals.switchWorkspace(workspace);
-          }
-        } finally {
+        const workspaces = TraceImpl.currentTrace?.workspaces;
+        if (workspaces === undefined) return; // No trace loaded.
+        const options = workspaces.all.map((ws) => {
+          return {key: ws.uuid, displayName: ws.displayName};
+        });
+        const workspaceUuid = await ctx.omnibox.prompt(
+          'Choose a workspace...',
+          options,
+        );
+        const workspace = workspaces.all.find(
+          (ws) => ws.uuid === workspaceUuid,
+        );
+        if (workspace) {
+          workspaces.switchWorkspace(workspace);
         }
       },
     });

@@ -62,7 +62,7 @@ beforeEach(() => {
     track: mockTrack,
   };
   trackManager = new TrackManagerImpl();
-  trackManager.registerTrack(td);
+  trackManager.registerTrackInternal(td);
 });
 
 describe('TrackManager', () => {

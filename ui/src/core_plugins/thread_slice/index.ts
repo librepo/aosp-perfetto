@@ -110,7 +110,7 @@ class ThreadSlicesPlugin implements PerfettoPlugin {
           maxDepth,
         ),
       });
-      const group = getOrCreateGroupForThread(ctx.timeline.workspace, utid);
+      const group = getOrCreateGroupForThread(ctx.workspace, utid);
       const track = new TrackNode(uri, displayName);
       track.sortOrder = 20;
       group.insertChildInOrder(track);
