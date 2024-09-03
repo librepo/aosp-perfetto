@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "327bdc82_060c4aa9",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-03T07:05:53Z",
+      "side": 1,
+      "message": "In general I agree with you. I can see either 1 or 2 working going forward.\n\nHowever, is this a blocker for this CL?\n\nI\u0027ve used `instanceof` in a bunch of places to determine whether this is a group or a track node, so changing it would be out of scope for this CL IMO.",
+      "parentUuid": "bdd514f1_3c6ebb3e",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 34
+      },
+      "revId": "e2d08ebeeb7486ee7209abf8d7ce874ecf854dfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2032d342_9d50c02f",
         "filename": "ui/src/core_plugins/android_log/index.ts",
         "patchSetId": 2
@@ -78,6 +102,30 @@
           ]
         }
       ],
+      "revId": "e2d08ebeeb7486ee7209abf8d7ce874ecf854dfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81682ba1_c0e08ca1",
+        "filename": "ui/src/core_plugins/android_log/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-03T07:05:53Z",
+      "side": 1,
+      "message": "What sortOrder would you recommend?",
+      "parentUuid": "2032d342_9d50c02f",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 75
+      },
       "revId": "e2d08ebeeb7486ee7209abf8d7ce874ecf854dfd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -159,6 +207,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7051738_a33b3df4",
+        "filename": "ui/src/core_plugins/annotation/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-03T07:05:53Z",
+      "side": 1,
+      "message": "Primiano is right.\n\nI\u0027d like to point out that this logic is copied directly from track decider, and changing how it works is probably out of scope of this CL.",
+      "parentUuid": "a11cb971_c6486b98",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 79
+      },
+      "revId": "e2d08ebeeb7486ee7209abf8d7ce874ecf854dfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5377f9cb_8bcd39eb",
         "filename": "ui/src/core_plugins/process_thread_groups/index.ts",
         "patchSetId": 2
@@ -194,6 +266,30 @@
           ]
         }
       ],
+      "revId": "e2d08ebeeb7486ee7209abf8d7ce874ecf854dfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a72a4677_f34fddc7",
+        "filename": "ui/src/core_plugins/process_thread_groups/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-03T07:05:53Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "5377f9cb_8bcd39eb",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
       "revId": "e2d08ebeeb7486ee7209abf8d7ce874ecf854dfd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -275,6 +371,30 @@
           ]
         }
       ],
+      "revId": "e2d08ebeeb7486ee7209abf8d7ce874ecf854dfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab85b170_a65c9371",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-03T07:05:53Z",
+      "side": 1,
+      "message": "I think we\u0027ve decided to move to a centralized approach now.",
+      "parentUuid": "02d714dc_bf6cdab2",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
       "revId": "e2d08ebeeb7486ee7209abf8d7ce874ecf854dfd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
