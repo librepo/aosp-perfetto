@@ -24,7 +24,7 @@ import {
 } from './css_constants';
 import {globals} from './globals';
 import {getMaxMajorTicks, generateTicks, TickType} from './gridline_helper';
-import {Size} from '../base/geom';
+import {Size2D} from '../base/geom';
 import {Panel} from './panel_container';
 import {renderDuration} from './widgets/duration';
 import {canvasClip} from '../base/canvas_utils';
@@ -141,7 +141,7 @@ export class TimeSelectionPanel implements Panel {
     return m('.time-selection-panel');
   }
 
-  renderCanvas(ctx: CanvasRenderingContext2D, size: Size) {
+  renderCanvas(ctx: CanvasRenderingContext2D, size: Size2D) {
     ctx.fillStyle = '#999';
     ctx.fillRect(TRACK_SHELL_WIDTH - 2, 0, 2, size.height);
 
@@ -154,7 +154,7 @@ export class TimeSelectionPanel implements Panel {
     ctx.restore();
   }
 
-  private renderPanel(ctx: CanvasRenderingContext2D, size: Size): void {
+  private renderPanel(ctx: CanvasRenderingContext2D, size: Size2D): void {
     const visibleWindow = globals.timeline.visibleWindow;
     const timescale = new TimeScale(visibleWindow, new PxSpan(0, size.width));
     const timespan = visibleWindow.toTimeSpan();
@@ -206,7 +206,7 @@ export class TimeSelectionPanel implements Panel {
   renderHover(
     ctx: CanvasRenderingContext2D,
     timescale: TimeScale,
-    size: Size,
+    size: Size2D,
     ts: time,
   ) {
     const xPos = Math.floor(timescale.timeToPx(ts));
@@ -218,7 +218,7 @@ export class TimeSelectionPanel implements Panel {
   renderSpan(
     ctx: CanvasRenderingContext2D,
     timescale: TimeScale,
-    trackSize: Size,
+    trackSize: Size2D,
     start: time,
     end: time,
   ) {
@@ -238,7 +238,7 @@ export class TimeSelectionPanel implements Panel {
     );
   }
 
-  private getBBoxFromSize(size: Size): BBox {
+  private getBBoxFromSize(size: Size2D): BBox {
     return {
       x: 0,
       y: 0,
