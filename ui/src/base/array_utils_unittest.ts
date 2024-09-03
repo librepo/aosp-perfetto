@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {allUnique, arrayEquals, removeFalsyValues, range} from './array_utils';
+import {allUnique, arrayEquals, range, removeFalsyValues} from './array_utils';
 
 describe('range', () => {
   it('returns array of elements in range [0; n)', () => {

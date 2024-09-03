@@ -15,7 +15,6 @@
 import {Protocol} from 'devtools-protocol';
 import {ProtocolProxyApi} from 'devtools-protocol/types/protocol-proxy-api';
 import {Client} from 'noice-json-rpc';
-
 import {base64Encode} from '../base/string_utils';
 import {
   ConsumerPortResponse,
@@ -29,7 +28,6 @@ import {
   hasSystemDataSourceConfig,
 } from '../core/trace_config_utils';
 import {ITraceStats, TraceConfig} from '../protos';
-
 import {DevToolsSocket} from './devtools_socket';
 import {exists} from '../base/utils';
 

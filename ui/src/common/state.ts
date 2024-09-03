@@ -19,11 +19,10 @@ import {
   PivotTree,
   TableColumn,
 } from '../frontend/pivot_table_types';
-
 import {
-  selectionToLegacySelection,
-  Selection,
   LegacySelection,
+  Selection,
+  selectionToLegacySelection,
 } from '../core/selection_manager';
 
 export {

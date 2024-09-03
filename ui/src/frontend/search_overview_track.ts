@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Duration, Time, TimeSpan, duration, time} from '../base/time';
+import {duration, Duration, time, Time, TimeSpan} from '../base/time';
 import {Size} from '../base/geom';
 import {PxSpan, TimeScale} from './time_scale';
 import {AsyncLimiter} from '../base/async_limiter';

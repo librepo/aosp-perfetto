@@ -13,8 +13,7 @@
 // limitations under the License.
 
 import m from 'mithril';
-
-import {Time, duration, time} from '../../base/time';
+import {duration, time, Time} from '../../base/time';
 import {
   asSliceSqlId,
   SliceSqlId,

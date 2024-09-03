@@ -19,16 +19,15 @@ import {
 } from '../../public';
 import {getThreadOrProcUri} from '../../public/utils';
 import {NUM, NUM_NULL, STR} from '../../trace_processor/query_result';
-
 import {
-  Config as ProcessSchedulingTrackConfig,
   PROCESS_SCHEDULING_TRACK_KIND,
   ProcessSchedulingTrack,
+  Config as ProcessSchedulingTrackConfig,
 } from './process_scheduling_track';
 import {
-  Config as ProcessSummaryTrackConfig,
   PROCESS_SUMMARY_TRACK,
   ProcessSummaryTrack,
+  Config as ProcessSummaryTrackConfig,
 } from './process_summary_track';
 
 // This plugin is responsible for adding summary tracks for process and thread

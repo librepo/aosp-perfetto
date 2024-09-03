@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import m from 'mithril';
-
 import {TrackData} from '../../common/track_data';
 import {
   Engine,
@@ -31,9 +30,9 @@ import {
   PerfSamplesSelection,
 } from '../../core/selection_manager';
 import {
+  metricsFromTableOrSubquery,
   QueryFlamegraph,
   QueryFlamegraphAttrs,
-  metricsFromTableOrSubquery,
 } from '../../core/query_flamegraph';
 import {Monitor} from '../../base/monitor';
 import {DetailsShell} from '../../widgets/details_shell';

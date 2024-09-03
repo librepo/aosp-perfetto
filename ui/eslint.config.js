@@ -37,9 +37,9 @@ delete googleCfg[0].rules['require-jsdoc'];
 
 const ignorePath = path.resolve(__dirname, '.prettierignore');
 const ignores = fs
-    .readFileSync(ignorePath, {encoding: 'utf8'})
-    .split('\n')
-    .filter((l) => l !== '' && !l.startsWith('#'));
+  .readFileSync(ignorePath, {encoding: 'utf8'})
+  .split('\n')
+  .filter((l) => l !== '' && !l.startsWith('#'));
 
 module.exports = [
   // `ignores` has to go on a standalone block at the start otherwise gets

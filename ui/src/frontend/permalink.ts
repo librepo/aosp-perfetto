@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import m from 'mithril';
-
 import {assertExists} from '../base/logging';
 import {Actions} from '../common/actions';
 import {ConversionJobStatus} from '../common/conversion_jobs';
@@ -24,9 +23,9 @@ import {
 } from '../common/state_serialization';
 import {
   BUCKET_NAME,
+  GcsUploader,
   MIME_BINARY,
   MIME_JSON,
-  GcsUploader,
 } from '../common/gcs_uploader';
 import {globals} from './globals';
 import {

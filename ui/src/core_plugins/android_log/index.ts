@@ -13,11 +13,10 @@
 // limitations under the License.
 
 import m from 'mithril';
-
 import {LogFilteringCriteria, LogPanel} from './logs_panel';
 import {
-  PerfettoPlugin,
   ANDROID_LOGS_TRACK_KIND,
+  PerfettoPlugin,
   PluginContextTrace,
   PluginDescriptor,
 } from '../../public';

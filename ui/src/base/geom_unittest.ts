@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {intersectRects, expandRect, rebaseRect, rectSize, Rect} from './geom';
+import {expandRect, intersectRects, rebaseRect, Rect, rectSize} from './geom';
 
 describe('intersectRects', () => {
   it('should correctly intersect two overlapping rects', () => {

@@ -34,12 +34,12 @@
 
 import {DisposableStack} from '../base/disposable_stack';
 import {
-  Rect,
-  Size,
   expandRect,
   intersectRects,
   rebaseRect,
+  Rect,
   rectSize,
+  Size,
 } from '../base/geom';
 
 export type LayoutShiftListener = (

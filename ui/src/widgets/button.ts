@@ -13,10 +13,8 @@
 // limitations under the License.
 
 import m from 'mithril';
-
 import {classNames} from '../base/classnames';
-
-import {HTMLAttrs, HTMLButtonAttrs, Intent, classForIntent} from './common';
+import {classForIntent, HTMLAttrs, HTMLButtonAttrs, Intent} from './common';
 import {Icon} from './icon';
 import {Popup} from './popup';
 import {Spinner} from './spinner';

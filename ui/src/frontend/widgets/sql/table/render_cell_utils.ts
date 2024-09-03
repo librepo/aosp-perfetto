@@ -13,8 +13,7 @@
 // limitations under the License.
 
 import m from 'mithril';
-
-import {TableManager, SqlColumn} from './column';
+import {SqlColumn, TableManager} from './column';
 import {MenuItem, PopupMenu2} from '../../../../widgets/menu';
 import {SqlValue} from '../../../../trace_processor/query_result';
 import {isString} from '../../../../base/object_utils';

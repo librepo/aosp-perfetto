@@ -13,23 +13,23 @@
 // limitations under the License.
 
 import {
-  NUM_NULL,
-  STR_NULL,
+  COUNTER_TRACK_KIND,
+  Engine,
+  LONG,
   LONG_NULL,
   NUM,
+  NUM_NULL,
   PerfettoPlugin,
   PluginContextTrace,
   PluginDescriptor,
   STR,
-  LONG,
-  Engine,
-  COUNTER_TRACK_KIND,
+  STR_NULL,
 } from '../../public';
 import {getThreadUriPrefix, getTrackName} from '../../public/utils';
 import {CounterOptions} from '../../frontend/base_counter_track';
 import {TraceProcessorCounterTrack} from './trace_processor_counter_track';
 import {CounterDetailsPanel} from './counter_details_panel';
-import {Time, duration, time} from '../../base/time';
+import {duration, time, Time} from '../../base/time';
 import {exists, Optional} from '../../base/utils';
 import {TrackNode} from '../../public/workspace';
 import {

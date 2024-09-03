@@ -15,13 +15,13 @@
 import {Engine} from '../../../../public';
 import {NUM, Row} from '../../../../trace_processor/query_result';
 import {
-  tableColumnAlias,
   ColumnOrderClause,
   Filter,
   isSqlColumnEqual,
   SqlColumn,
   sqlColumnId,
   TableColumn,
+  tableColumnAlias,
 } from './column';
 import {buildSqlQuery} from './query_builder';
 import {raf} from '../../../../core/raf_scheduler';

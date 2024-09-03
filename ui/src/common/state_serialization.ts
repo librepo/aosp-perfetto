@@ -14,12 +14,12 @@
 
 import {globals} from '../frontend/globals';
 import {
-  SERIALIZED_STATE_VERSION,
   APP_STATE_SCHEMA,
+  SERIALIZED_STATE_VERSION,
+  SerializedAppState,
   SerializedNote,
   SerializedPluginState,
   SerializedSelection,
-  SerializedAppState,
 } from './state_serialization_schema';
 import {ProfileType} from './state';
 import {TimeSpan} from '../base/time';

@@ -13,17 +13,15 @@
 // limitations under the License.
 
 import m from 'mithril';
-
 import {time, Time} from '../base/time';
 import {timestampFormat, TimestampFormat} from '../core/timestamp_format';
-
 import {
   BACKGROUND_COLOR,
   FOREGROUND_COLOR,
   TRACK_SHELL_WIDTH,
 } from './css_constants';
 import {globals} from './globals';
-import {getMaxMajorTicks, generateTicks, TickType} from './gridline_helper';
+import {generateTicks, getMaxMajorTicks, TickType} from './gridline_helper';
 import {Size} from '../base/geom';
 import {Panel} from './panel_container';
 import {renderDuration} from './widgets/duration';

@@ -13,20 +13,18 @@
 // limitations under the License.
 
 import m from 'mithril';
-
 import {currentTargetOffset} from '../base/dom_utils';
 import {Icons} from '../base/semantic_icons';
 import {Time} from '../base/time';
 import {Actions} from '../common/actions';
 import {randomColor} from '../core/colorizer';
-import {SpanNote, Note, Selection} from '../common/state';
+import {Note, Selection, SpanNote} from '../common/state';
 import {raf} from '../core/raf_scheduler';
 import {Button, ButtonBar} from '../widgets/button';
 import {TextInput} from '../widgets/text_input';
-
 import {TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
-import {getMaxMajorTicks, generateTicks, TickType} from './gridline_helper';
+import {generateTicks, getMaxMajorTicks, TickType} from './gridline_helper';
 import {Size} from '../base/geom';
 import {Panel} from './panel_container';
 import {Timestamp} from './widgets/timestamp';

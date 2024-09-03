@@ -13,8 +13,7 @@
 // limitations under the License.
 
 import {Time, TimeSpan} from '../base/time';
-
-import {getPattern, generateTicks, TickType} from './gridline_helper';
+import {generateTicks, getPattern, TickType} from './gridline_helper';
 
 test('gridline helper to have sensible step sizes', () => {
   expect(getPattern(1n)).toEqual([1n, '|']);

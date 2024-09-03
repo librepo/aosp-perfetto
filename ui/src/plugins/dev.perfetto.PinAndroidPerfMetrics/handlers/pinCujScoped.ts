@@ -13,10 +13,10 @@
 // limitations under the License.
 
 import {
-  expandProcessName,
   CujScopedMetricData,
-  MetricHandler,
+  expandProcessName,
   JankType,
+  MetricHandler,
 } from './metricUtils';
 import {LONG, NUM} from '../../../trace_processor/query_result';
 import {PluginContextTrace} from '../../../public';
@@ -105,7 +105,7 @@ class PinCujScopedJank implements MetricHandler {
       f.ts AS ts,
       f.dur as dur
     FROM android_jank_cuj_frame f LEFT JOIN android_jank_cuj cuj USING (cuj_id)
-    WHERE cuj.process_name = "${processName}" 
+    WHERE cuj.process_name = "${processName}"
     AND cuj_name = "${cuj}" ${jankTypeFilter}
     `;
 

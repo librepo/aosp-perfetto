@@ -25,15 +25,14 @@ import {cropText} from '../base/string_utils';
 import {colorCompare} from '../core/color';
 import {UNEXPECTED_PINK} from '../core/colorizer';
 import {
+  getLegacySelection,
   LegacySelection,
   SelectionKind,
-  getLegacySelection,
 } from '../common/state';
 import {featureFlags} from '../core/feature_flags';
 import {raf} from '../core/raf_scheduler';
 import {Engine, Slice, Track} from '../public';
 import {LONG, NUM} from '../trace_processor/query_result';
-
 import {checkerboardExcept} from './checkerboard';
 import {globals} from './globals';
 import {DEFAULT_SLICE_LAYOUT, SliceLayout} from './slice_layout';

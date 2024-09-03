@@ -16,10 +16,10 @@ import {exists} from '../base/utils';
 import {getDefaultRecordingTargets, RecordingTarget} from '../common/state';
 import {
   createEmptyRecordConfig,
-  NamedRecordConfig,
   NAMED_RECORD_CONFIG_SCHEMA,
-  RecordConfig,
+  NamedRecordConfig,
   RECORD_CONFIG_SCHEMA,
+  RecordConfig,
 } from '../controller/record_config_types';
 
 const LOCAL_STORAGE_RECORD_CONFIGS_KEY = 'recordConfigs';

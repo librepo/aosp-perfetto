@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import m from 'mithril';
-
 import {AggregationPanel} from './aggregation_panel';
 import {globals} from './globals';
 import {isEmptyData} from '../common/aggregation_data';
@@ -31,9 +30,9 @@ import {
   THREAD_SLICE_TRACK_KIND,
 } from '../core/track_kinds';
 import {
+  metricsFromTableOrSubquery,
   QueryFlamegraph,
   QueryFlamegraphAttrs,
-  metricsFromTableOrSubquery,
 } from '../core/query_flamegraph';
 import {DisposableStack} from '../base/disposable_stack';
 import {assertExists} from '../base/logging';

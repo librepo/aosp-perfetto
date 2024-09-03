@@ -17,8 +17,8 @@ import {
   PerfettoPlugin,
   PluginContextTrace,
   PluginDescriptor,
-  STR_NULL,
   Slice,
+  STR_NULL,
 } from '../../public';
 import {
   NAMED_ROW,

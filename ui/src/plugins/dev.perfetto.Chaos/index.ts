@@ -13,11 +13,11 @@
 // limitations under the License.
 
 import {
+  addDebugSliceTrack,
   PerfettoPlugin,
   PluginContext,
   PluginContextTrace,
   PluginDescriptor,
-  addDebugSliceTrack,
 } from '../../public';
 
 class Chaos implements PerfettoPlugin {

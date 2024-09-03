@@ -13,8 +13,8 @@
 // limitations under the License.
 
 import {
-  expandProcessName,
   BlockingCallMetricData,
+  expandProcessName,
   MetricHandler,
 } from './metricUtils';
 import {PluginContextTrace} from '../../../public';

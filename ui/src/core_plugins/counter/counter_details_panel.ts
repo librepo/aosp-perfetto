@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {AsyncLimiter} from '../../base/async_limiter';
-import {Time, duration, time} from '../../base/time';
+import {duration, time, Time} from '../../base/time';
 import {raf} from '../../core/raf_scheduler';
 import {
   Engine,

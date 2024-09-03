@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {Registry} from '../base/registry';
-import {TimeSpan, time} from '../base/time';
+import {time, TimeSpan} from '../base/time';
 import {globals} from '../frontend/globals';
 import {
   Command,
@@ -24,15 +24,15 @@ import {
   PluginContext,
   PluginContextTrace,
   PluginDescriptor,
+  SidebarMenuItem,
   Store,
   TabDescriptor,
   TrackDescriptor,
-  SidebarMenuItem,
 } from '../public';
-import {EngineBase, Engine} from '../trace_processor/engine';
+import {Engine, EngineBase} from '../trace_processor/engine';
 import {Actions} from './actions';
 import {addQueryResultsTab} from '../frontend/query_result_tab';
-import {Flag, featureFlags} from '../core/feature_flags';
+import {featureFlags, Flag} from '../core/feature_flags';
 import {assertExists} from '../base/logging';
 import {raf} from '../core/raf_scheduler';
 import {defaultPlugins} from '../core/default_plugins';

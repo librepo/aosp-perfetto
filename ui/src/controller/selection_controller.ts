@@ -17,9 +17,9 @@ import {Time, time} from '../base/time';
 import {Optional} from '../base/utils';
 import {Args, ArgValue} from '../common/arg_types';
 import {
+  getLegacySelection,
   SelectionKind,
   ThreadSliceSelection,
-  getLegacySelection,
 } from '../common/state';
 import {THREAD_SLICE_TRACK_KIND} from '../core/track_kinds';
 import {globals, SliceDetails, ThreadStateDetails} from '../frontend/globals';
