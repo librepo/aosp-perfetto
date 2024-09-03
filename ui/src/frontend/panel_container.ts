@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import m from 'mithril';
-
 import {findRef, toHTMLElement} from '../base/dom_utils';
 import {assertExists, assertFalse} from '../base/logging';
 import {
@@ -25,7 +24,6 @@ import {
   runningStatStr,
 } from '../core/perf';
 import {raf} from '../core/raf_scheduler';
-
 import {SimpleResizeObserver} from '../base/resize_observer';
 import {canvasClip} from '../base/canvas_utils';
 import {
@@ -34,7 +32,7 @@ import {
   TRACK_SHELL_WIDTH,
 } from './css_constants';
 import {globals} from './globals';
-import {Rect, Size, VerticalBounds} from '../base/geom';
+import {Bounds2D, Size2D, VerticalBounds} from '../base/geom';
 import {VirtualCanvas} from './virtual_canvas';
 import {DisposableStack} from '../base/disposable_stack';
 import {PxSpan, TimeScale} from './time_scale';
@@ -48,7 +46,7 @@ export interface Panel {
   readonly selectable: boolean;
   readonly trackUri?: string; // Defined if this panel represents are track
   readonly groupUri?: string; // Defined if this panel represents a group - i.e. a group summary track
-  renderCanvas(ctx: CanvasRenderingContext2D, size: Size): void;
+  renderCanvas(ctx: CanvasRenderingContext2D, size: Size2D): void;
   getSliceVerticalBounds?(depth: number): Optional<VerticalBounds>;
 }
 
@@ -70,7 +68,7 @@ export interface PanelContainerAttrs {
   // caller the opportunity to render an overlay on top of the panels.
   renderOverlay?(
     ctx: CanvasRenderingContext2D,
-    size: Size,
+    size: Size2D,
     panels: ReadonlyArray<RenderedPanelInfo>,
   ): void;
 }
@@ -86,7 +84,7 @@ interface PanelInfo {
 
 export interface RenderedPanelInfo {
   panel: Panel;
-  rect: Rect;
+  rect: Bounds2D;
 }
 
 export class PanelContainer
@@ -194,9 +192,7 @@ export class PanelContainer
         continue;
       }
       if (panel.groupUri !== undefined) {
-        const trackGroup = globals.workspace.flatGroups.find(
-          (g) => g.uri === panel.groupUri,
-        );
+        const trackGroup = globals.workspace.getGroupByUri(panel.groupUri);
         // Only select a track group and all child tracks if it is closed.
         if (trackGroup && trackGroup.collapsed) {
           tracks.push(panel.groupUri);
@@ -522,7 +518,7 @@ export class PanelContainer
     panel: Panel,
     renderTime: number,
     ctx: CanvasRenderingContext2D,
-    size: Size,
+    size: Size2D,
   ) {
     if (!perfDebug()) return;
     let renderStats = this.panelPerfStats.get(panel);

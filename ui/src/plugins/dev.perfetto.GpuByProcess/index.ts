@@ -12,21 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {
-  NUM_NULL,
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-  STR_NULL,
-  Slice,
-} from '../../public';
+import {NUM_NULL, STR_NULL} from '../../trace_processor/query_result';
+import {PluginContextTrace} from '../../public';
+import {Slice} from '../../public/track';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 import {
   NAMED_ROW,
   NamedRow,
   NamedSliceTrack,
 } from '../../frontend/named_slice_track';
 import {NewTrackArgs} from '../../frontend/track';
-
+import {TrackNode} from '../../public/workspace';
 class GpuPidTrack extends NamedSliceTrack {
   upid: number;
 
@@ -83,11 +79,13 @@ class GpuByProcess implements PerfettoPlugin {
       }
 
       const uri = `dev.perfetto.GpuByProcess#${upid}`;
-      ctx.registerTrackAndShowOnTraceLoad({
+      const title = `GPU ${processName}`;
+      ctx.registerTrack({
         uri,
-        title: `GPU ${processName}`,
+        title,
         track: new GpuPidTrack({engine: ctx.engine, uri}, upid),
       });
+      ctx.timeline.workspace.insertChildInOrder(new TrackNode(uri, title));
     }
   }
 
