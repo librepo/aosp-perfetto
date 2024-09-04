@@ -18,7 +18,8 @@ syntax = "proto2";
 package perfetto.protos;
 
 message BatteryCounters {
-  // Battery capacity in microampere-hours(µAh). Also known as Coulomb counter.
+  // Relative charge counter in microampere-hours(µAh). Also known as Coulomb
+  // counter.
   optional int64 charge_counter_uah = 1;
 
   // Remaining battery capacity percentage of total capacity
@@ -43,4 +44,7 @@ message BatteryCounters {
 
   // Battery voltage in microvolts(µV).
   optional int64 voltage_uv = 7;
+
+  // Battery capacity in microampere-hours(µAh).
+  optional int64 charge_capacity_uah = 8;
 }

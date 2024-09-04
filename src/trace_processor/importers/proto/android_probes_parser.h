@@ -49,10 +49,12 @@ class AndroidProbesParser {
   TraceProcessorContext* const context_;
 
   const StringId batt_charge_id_;
+  const StringId batt_charge_capacity_id_;
   const StringId batt_capacity_id_;
   const StringId batt_current_id_;
   const StringId batt_current_avg_id_;
   const StringId batt_voltage_id_;
+  const StringId batt_energy_id_;
   const StringId batt_power_id_;
   const StringId screen_state_id_;
   const StringId device_state_id_;

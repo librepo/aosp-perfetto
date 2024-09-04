@@ -23,15 +23,20 @@ CREATE PERFETTO VIEW android_battery_charge(
   capacity_percent DOUBLE,
   -- Current charge in micro ampers.
   charge_uah DOUBLE,
+  -- TODO: add charge_capacity_uah
+  charge_capacity_uah DOUBLE,
   -- Current micro ampers.
-  current_ua DOUBLE
+  current_ua DOUBLE,
+  -- Voltage
+  voltage_uv DOUBLE
 )  AS
 SELECT
   all_ts.ts,
   current_avg_ua,
   capacity_percent,
   charge_uah,
-  current_ua
+  current_ua,
+  voltage_uv
 FROM (
   SELECT DISTINCT(ts) AS ts
   FROM counter c
@@ -57,9 +62,35 @@ LEFT JOIN (
   WHERE name = 'batt.charge_uah'
 ) USING(ts)
 LEFT JOIN (
+  SELECT ts, value AS charge_capacity_uah
+  FROM counter c
+  JOIN counter_track t ON c.track_id = t.id
+  WHERE name = 'batt.charge_capacity_uah'
+) USING(ts)
+LEFT JOIN (
   SELECT ts, value AS current_ua
   FROM counter c
   JOIN counter_track t ON c.track_id = t.id
   WHERE name = 'batt.current_ua'
 ) USING(ts)
+LEFT JOIN (
+  SELECT ts, value AS voltage_uv
+  FROM counter c
+  JOIN counter_track t ON c.track_id = t.id
+  WHERE name = 'batt.voltage_uv'
+) USING(ts)
+ORDER BY ts;
+
+-- Battery power at timestamp.
+CREATE PERFETTO VIEW android_battery_power_metrics(
+  -- ts
+  ts INT,
+  -- Description
+  power DOUBLE
+) AS
+SELECT
+  ts,
+  (voltage_uv * current_ua) as power
+FROM android_battery_charge
+WHERE voltage_uv NOT NULL
 ORDER BY ts;

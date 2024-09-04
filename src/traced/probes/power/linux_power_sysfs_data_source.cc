@@ -77,7 +77,7 @@ size_t LinuxPowerSysfsDataSource::BatteryInfo::num_batteries() const {
 }
 
 std::optional<int64_t>
-LinuxPowerSysfsDataSource::BatteryInfo::GetChargeCounterUah(
+LinuxPowerSysfsDataSource::BatteryInfo::GetChargeCapacityUah(
     size_t battery_idx) {
   PERFETTO_CHECK(battery_idx < sysfs_battery_subdirs_.size());
   return ReadFileAsInt64(power_supply_dir_path_ + "/" +
@@ -177,9 +177,9 @@ void LinuxPowerSysfsDataSource::WriteBatteryCounters() {
     packet->set_timestamp(static_cast<uint64_t>(base::GetBootTimeNs().count()));
 
     auto* counters_proto = packet->set_battery();
-    auto value = battery_info_->GetChargeCounterUah(battery_idx);
+    auto value = battery_info_->GetChargeCapacityUah(battery_idx);
     if (value)
-      counters_proto->set_charge_counter_uah(*value);
+      counters_proto->set_charge_capacity_uah(*value);
     value = battery_info_->GetCapacityPercent(battery_idx);
     if (value)
       counters_proto->set_capacity_percent(static_cast<float>(*value));
@@ -188,7 +188,7 @@ void LinuxPowerSysfsDataSource::WriteBatteryCounters() {
       counters_proto->set_current_ua(*value);
     value = battery_info_->GetAverageCurrentUa(battery_idx);
     if (value)
-      counters_proto->set_current_ua(*value);
+      counters_proto->set_current_avg_ua(*value);
     value = battery_info_->GetEnergyCounterUah(battery_idx);
     if (value)
       counters_proto->set_energy_counter_uwh(*value);
