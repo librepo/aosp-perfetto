@@ -103,6 +103,7 @@ class IntrusiveTree {
 
   class Iterator {
    public:
+    Iterator() = default;
     explicit Iterator(const internal::RBNode* node) : node_(node) {}
     ~Iterator() = default;
     Iterator(const Iterator&) = default;
@@ -130,7 +131,7 @@ class IntrusiveTree {
     }
 
    private:
-    const internal::RBNode* node_;
+    const internal::RBNode* node_ = nullptr;
   };  // Iterator
 
   using value_type = T;
