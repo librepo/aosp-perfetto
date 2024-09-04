@@ -40,7 +40,7 @@ TEST(LinuxPowerSysfsDataSourceTest, BatteryCounters) {
   EXPECT_EQ(*battery_info_->GetCapacityPercent(0), 95);
   EXPECT_EQ(*battery_info_->GetCurrentNowUa(0), 245000);
   EXPECT_EQ(*battery_info_->GetAverageCurrentUa(0), 240000);
-  EXPECT_EQ(*battery_info_->GetChargeCounterUah(0), 3074000);
+  EXPECT_EQ(*battery_info_->GetChargeCapacityUah(0), 3074000);
 }
 
 TEST(LinuxPowerSysfsDataSourceTest, HidDeviceCounters) {
@@ -61,7 +61,7 @@ TEST(LinuxPowerSysfsDataSourceTest, HidDeviceCounters) {
   EXPECT_EQ(*battery_info_->GetCapacityPercent(0), 88);
   EXPECT_EQ(battery_info_->GetCurrentNowUa(0), std::nullopt);
   EXPECT_EQ(battery_info_->GetAverageCurrentUa(0), std::nullopt);
-  EXPECT_EQ(battery_info_->GetChargeCounterUah(0), std::nullopt);
+  EXPECT_EQ(battery_info_->GetChargeCapacityUah(0), std::nullopt);
 }
 
 TEST(LinuxPowerSysfsDataSourceTest, MultipleBatteries) {
@@ -95,13 +95,13 @@ TEST(LinuxPowerSysfsDataSourceTest, MultipleBatteries) {
   EXPECT_EQ(battery_info_->GetCurrentNowUa(second_battery_idx), std::nullopt);
   EXPECT_EQ(battery_info_->GetAverageCurrentUa(second_battery_idx),
             std::nullopt);
-  EXPECT_EQ(battery_info_->GetChargeCounterUah(second_battery_idx),
+  EXPECT_EQ(battery_info_->GetChargeCapacityUah(second_battery_idx),
             std::nullopt);
 
   EXPECT_EQ(*battery_info_->GetCapacityPercent(main_battery_idx), 95);
   EXPECT_EQ(*battery_info_->GetCurrentNowUa(main_battery_idx), 245000);
   EXPECT_EQ(*battery_info_->GetAverageCurrentUa(main_battery_idx), 240000);
-  EXPECT_EQ(*battery_info_->GetChargeCounterUah(main_battery_idx), 3074000);
+  EXPECT_EQ(*battery_info_->GetChargeCapacityUah(main_battery_idx), 3074000);
 }
 
 TEST(LinuxPowerSysfsDataSourceTest, EnergyNow) {
