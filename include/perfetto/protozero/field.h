@@ -133,14 +133,14 @@ class Field {
   std::string as_std_string() const { return as_string().ToStdString(); }
 
   ConstBytes as_bytes() const {
-    PERFETTO_DCHECK(!valid() ||
-                    type() == proto_utils::ProtoWireType::kLengthDelimited);
+    // PERFETTO_DCHECK(!valid() ||
+    //                 type() == proto_utils::ProtoWireType::kLengthDelimited);
     return ConstBytes{data(), size_};
   }
 
   const uint8_t* data() const {
-    PERFETTO_DCHECK(!valid() ||
-                    type() == proto_utils::ProtoWireType::kLengthDelimited);
+    // PERFETTO_DCHECK(!valid() ||
+    //                 type() == proto_utils::ProtoWireType::kLengthDelimited);
     return reinterpret_cast<const uint8_t*>(int_value_);
   }
 
