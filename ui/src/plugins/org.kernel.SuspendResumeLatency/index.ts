@@ -16,11 +16,29 @@ import {
   PerfettoPlugin,
   PluginContextTrace,
   PluginDescriptor,
+  Slice,
 } from '../../public';
 
 import {NUM, STR, STR_NULL} from '../../trace_processor/query_result';
 import {AsyncSliceTrack} from '../../core_plugins/async_slices/async_slice_track';
-import {ASYNC_SLICE_TRACK_KIND} from '../../public';
+import {SuspendResumeDetailsPanel} from './suspend_resume_details';
+import {NewTrackArgs} from '../../frontend/track';
+import {OnSliceClickArgs} from '../../frontend/base_slice_track';
+import {globals} from '../../frontend/globals';
+
+class SuspendResumeSliceTrack extends AsyncSliceTrack {
+  constructor(
+    args: NewTrackArgs,
+    maxDepth: number,
+    trackIds: number[],
+  ) {
+    super(args, maxDepth, trackIds);
+  }
+
+  onSliceClick(args: OnSliceClickArgs<Slice>) {
+    globals.selectSingleEvent(this.uri, args.slice.id);
+  }
+}
 
 // This plugin renders visualizations of runtime power state transitions for
 // Linux kernel devices (devices managed by Linux drivers).
@@ -32,7 +50,7 @@ class SuspendResumeLatency implements PerfettoPlugin {
       with global_tracks_grouped as (
         select
           name,
-          group_concat(distinct t.id) as trackIds,
+          group_concat(t.id) as trackIds,
           count() as trackCount
         from track t
         join __intrinsic_suspend_resume_slice on __intrinsic_suspend_resume_slice.track_id = t.id
@@ -56,15 +74,16 @@ class SuspendResumeLatency implements PerfettoPlugin {
     const maxDepth = it.maxDepth;
 
     const uri = `/suspend_resume_latency`;
-    ctx.registerTrack({
+    ctx.registerTrackAndShowOnTraceLoad({
       uri,
       title: `Suspend / Resume Latency`,
       tags: {
         trackIds,
-        kind: ASYNC_SLICE_TRACK_KIND,
+        kind: 'SLICE',
         scope: 'global',
       },
-      track: new AsyncSliceTrack({engine, uri}, maxDepth, trackIds),
+      track: new SuspendResumeSliceTrack({engine, uri}, maxDepth, trackIds),
+      detailsPanel: new SuspendResumeDetailsPanel(ctx.engine),
     });
   }
 }

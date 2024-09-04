@@ -3581,13 +3581,15 @@ void FtraceParser::ParseDevicePmCallbackStart(int64_t ts,
 
   // Device here refers to anything managed by a Linux kernel driver.
   std::string device_name = dpm_event.device().ToStdString();
+  std::string driver_name = dpm_event.driver().ToStdString();
   int64_t cookie;
+  std::string cookie_key = device_name + " " + driver_name;
 
-  if (suspend_resume_cookie_map_.Find(device_name) == nullptr) {
+  if (suspend_resume_cookie_map_.Find(cookie_key) == nullptr) {
     cookie = static_cast<int64_t>(suspend_resume_cookie_map_.size());
-    suspend_resume_cookie_map_[device_name] = cookie;
+    suspend_resume_cookie_map_[cookie_key] = cookie;
   } else {
-    cookie = suspend_resume_cookie_map_[device_name];
+    cookie = suspend_resume_cookie_map_[cookie_key];
   }
 
   SuspendResumeSliceParams params;
@@ -3595,10 +3597,9 @@ void FtraceParser::ParseDevicePmCallbackStart(int64_t ts,
   params.tid = pid;
   params.event_type = kNullStringId;
   params.device_name = context_->storage->InternString(device_name.c_str());
-  StringId driver_name_id =
-      context_->storage->InternString(dpm_event.driver().ToStdString().c_str());
+  StringId driver_name_id = context_->storage->InternString(driver_name.c_str());
   params.driver_name = driver_name_id;
-  params.slice_display_name = driver_name_id;
+  params.slice_display_name = context_->storage->InternString(cookie_key.c_str());
   params.callback_phase = context_->storage->InternString(
       ConstructCallbackPhaseName(/*pm_ops=*/dpm_event.pm_ops().ToStdString(),
                                  /*event_type=*/GetDpmCallbackEventString(dpm_event.event()))
@@ -3619,11 +3620,13 @@ void FtraceParser::ParseDevicePmCallbackEnd(int64_t ts,
 
   // Device here refers to anything managed by a Linux kernel driver.
   std::string device_name = dpm_event.device().ToStdString();
+  std::string driver_name = dpm_event.driver().ToStdString();
+  std::string cookie_key = device_name + " " + driver_name;
 
   auto async_track = context_->async_track_set_tracker->InternGlobalTrackSet(
       suspend_resume_name_id_);
   TrackId track_id = context_->async_track_set_tracker->End(
-      async_track, suspend_resume_cookie_map_[device_name]);
+      async_track, suspend_resume_cookie_map_[cookie_key]);
   suspend_resume_event_tracker_.ClosePendingSlice(track_id, ts);
 }
 

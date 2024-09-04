@@ -45,7 +45,7 @@ class AsyncSlicePlugin implements PerfettoPlugin {
           count() as trackCount
         from track t
         join _slice_track_summary using (id)
-        where t.type in ('__intrinsic_track', 'gpu_track', 'cpu_track')
+        where t.type in ('__intrinsic_track', 'gpu_track', 'cpu_track') and name != 'Suspend/Resume Latency'
         group by parent_id, name
       )
       select
