@@ -55,10 +55,10 @@ export class Timeline {
   // making null edits to the store which triggers the controller to run.
   //
   // TODO(stevegolton): When we remove controllers, we can remove this!
-  private readonly rateLimitedPoker = ratelimit(
-    () => this.store.edit(() => {}),
-    50,
-  );
+  private readonly rateLimitedPoker = ratelimit(() => {
+    this.store.edit(() => {});
+    raf.scheduleFullRedraw();
+  }, 50);
 
   // TODO: there is some redundancy in the fact that both |visibleWindowTime|
   // and a |timeScale| have a notion of time range. That should live in one
