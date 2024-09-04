@@ -18,7 +18,7 @@ import {isString} from '../base/object_utils';
 import {sqliteString} from '../base/string_utils';
 
 import {Engine} from './engine';
-import {NUM, SqlValue} from './query_result';
+import {NUM, NUM_NULL, SqlValue} from './query_result';
 
 export interface OrderClause {
   fieldName: string;
@@ -152,6 +152,38 @@ export async function getTableRowCount(
   return result.firstRow({
     count: NUM,
   }).count;
+}
+
+export async function getColumnTypeCounts(
+  engine: Engine,
+  tableName: string,
+  columns: string[],
+  constraints: SQLConstraints,
+) {
+  let query = `SELECT *,`;
+  const firstRowSpec: Record<string, typeof NUM_NULL> = {};
+
+  columns.forEach((col, i) => {
+    query += `SUM(typeof(${col}) == 'null') AS ${col}_null_count,
+      SUM(typeof(${col}) == 'integer') AS ${col}_int_count,
+      SUM(typeof(${col}) == 'real') AS ${col}_real_count,
+      SUM(typeof(${col}) == 'text') AS ${col}_text_count${i < columns.length - 1 ? ',' : ''}`;
+
+    firstRowSpec[`${col}_null_count`] = NUM_NULL;
+    firstRowSpec[`${col}_int_count`] = NUM_NULL;
+    firstRowSpec[`${col}_real_count`] = NUM_NULL;
+    firstRowSpec[`${col}_text_count`] = NUM_NULL;
+  });
+
+  const result = await engine.query(
+    `${query} FROM ${tableName} ${constraintsToQuerySuffix(constraints)}`,
+  );
+
+  if (result.numRows() === 0) {
+    return undefined;
+  }
+
+  return result.firstRow(firstRowSpec);
 }
 
 export {SqlValue};

@@ -15,7 +15,7 @@
 import m from 'mithril';
 
 import {
-  AggregationConfig,
+  DataDescription,
   SourceTable,
   SqlColumn,
   TableColumn,
@@ -99,8 +99,16 @@ class ProcessIdColumn extends TableColumn {
     );
   }
 
-  aggregation(): AggregationConfig {
-    return {dataType: 'nominal'};
+  aggregation(): DataDescription {
+    return {
+      aggregationType: 'nominal',
+    };
+  }
+
+  getTableViewDataType(): DataDescription {
+    return {
+      tableViewDataType: 'string',
+    };
   }
 }
 

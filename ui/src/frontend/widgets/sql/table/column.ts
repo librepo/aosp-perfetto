@@ -102,8 +102,10 @@ export interface TableColumnParams {
   startsHidden?: boolean;
 }
 
-export interface AggregationConfig {
-  dataType?: 'nominal' | 'quantitative';
+export interface DataDescription {
+  aggregationType?: 'nominal' | 'quantitative';
+  tableViewDataType?: 'string' | 'bigint' | 'number' | 'null';
+  hasNull?: boolean;
 }
 
 // Class which represents a column in a table, which can be displayed to the user.
@@ -148,7 +150,12 @@ export abstract class TableColumn {
   // Specifies how this column should be aggregated. If not set, then all
   // numeric columns will be treated as quantitative, and all other columns as
   // nominal.
-  aggregation?(): AggregationConfig;
+  aggregation?(): DataDescription;
+
+  getTableViewDataType?(): DataDescription;
+  setTableViewDataType?(
+    dataType: 'string' | 'bigint' | 'number' | 'null',
+  ): void;
 }
 
 // Returns a unique identifier for the table column.

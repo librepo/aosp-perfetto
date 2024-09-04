@@ -39,7 +39,7 @@ import {ThreadStateRef} from '../../thread_state';
 import {Timestamp} from '../../timestamp';
 
 import {
-  AggregationConfig,
+  DataDescription,
   SourceTable,
   SqlColumn,
   sqlColumnId,
@@ -60,6 +60,7 @@ export type ColumnParams = TableColumnParams & {
 
 export type StandardColumnParams = ColumnParams & {
   aggregationType?: 'nominal' | 'quantitative';
+  tableViewDataType?: 'string' | 'bigint' | 'number' | 'null';
 };
 
 export interface IdColumnParams {
@@ -80,8 +81,24 @@ export class StandardColumn extends TableColumn {
     return this.column;
   }
 
-  aggregate(): AggregationConfig {
-    return {dataType: this.params?.aggregationType};
+  aggregate(): DataDescription {
+    return {
+      aggregationType: this.params?.aggregationType,
+    };
+  }
+
+  getTableViewDataType(): DataDescription {
+    return {
+      tableViewDataType: this.params?.tableViewDataType,
+    };
+  }
+
+  setTableViewDataType(dataType: 'string' | 'bigint' | 'number' | 'null') {
+    if (!this.params) {
+      this.params = {};
+    }
+
+    this.params.tableViewDataType = dataType;
   }
 
   getTitle() {
@@ -529,8 +546,16 @@ export class ThreadColumn extends TableColumn {
     );
   }
 
-  aggregation(): AggregationConfig {
-    return {dataType: 'nominal'};
+  aggregation(): DataDescription {
+    return {
+      aggregationType: 'nominal',
+    };
+  }
+
+  getTableViewDataType(): DataDescription {
+    return {
+      tableViewDataType: 'string',
+    };
   }
 }
 
@@ -644,8 +669,16 @@ export class ProcessColumn extends TableColumn {
     );
   }
 
-  aggregation(): AggregationConfig {
-    return {dataType: 'nominal'};
+  aggregation(): DataDescription {
+    return {
+      aggregationType: 'nominal',
+    };
+  }
+
+  getTableViewDataType(): DataDescription {
+    return {
+      tableViewDataType: 'string',
+    };
   }
 }
 

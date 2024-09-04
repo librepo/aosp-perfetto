@@ -22,12 +22,14 @@ import {
   SqlColumn,
   sqlColumnId,
   TableColumn,
+  formatFilter,
 } from './column';
 import {buildSqlQuery} from './query_builder';
 import {raf} from '../../../../core/raf_scheduler';
 import {SortDirection} from '../../../../base/comparison_utils';
 import {assertTrue} from '../../../../base/logging';
 import {SqlTableDescription} from './table_description';
+import {getColumnTypeCounts} from '../../../../trace_processor/sql_utils';
 
 const ROW_LIMIT = 100;
 
@@ -167,6 +169,7 @@ export class SqlTableState {
       if (!(name in columnNameCount)) {
         columnNameCount[name] = 0;
       }
+
       // Note: this can break if the user specifies a column which ends with `__<number>`.
       // We intentionally use two underscores to avoid collisions and will fix it down the line if it turns out to be a problem.
       const alias = `${name}__${++columnNameCount[name]}`;
@@ -275,6 +278,37 @@ export class SqlTableState {
     return {selectStatement, query, columns};
   }
 
+  private async updateColumnDataTypes() {
+    const colCounts = await getColumnTypeCounts(
+      this.engine,
+      this.config.name,
+      this.columns.map((col) => tableColumnAlias(col)),
+      {filters: this.filters.map((filter) => formatFilter(filter))},
+    );
+
+    if (colCounts) {
+      for (const col of this.columns) {
+        if (col.setTableViewDataType) {
+          if (Number(colCounts[`${col}_int_count`]) > 0) {
+            col.setTableViewDataType('bigint');
+          }
+
+          if (Number(colCounts[`${col}_real_count`]) > 0) {
+            col.setTableViewDataType('number');
+          }
+
+          if (Number(colCounts[`${col}_text_count`]) > 0) {
+            col.setTableViewDataType('string');
+          }
+
+          if (Number(colCounts[`${col}_null_count`]) > 0) {
+            col.setTableViewDataType('null');
+          }
+        }
+      }
+    }
+  }
+
   private async loadData(): Promise<Data> {
     const queryRes = await this.engine.query(this.request.query);
     const rows: Row[] = [];
@@ -315,6 +349,7 @@ export class SqlTableState {
     }
 
     const data = await this.loadData();
+    await this.updateColumnDataTypes();
 
     // If the request has changed since we started loading the data, do not update the state.
     if (this.request !== request) return;
