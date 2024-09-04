@@ -1,0 +1,81 @@
+# Copyright (C) 2024 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import("../../gn/fuzzer.gni")
+import("../../gn/perfetto_host_executable.gni")
+import("../../gn/proto_library.gni")
+import("../../gn/test.gni")
+
+source_set("protovm") {
+  sources = [
+    "allocator.h",
+    "executor.h",
+    "executor.cc",
+    "free_list_allocator.h",
+    "interpreter.h",
+    "intrusive_map.h",
+    "intrusive_map.cc",
+    "node.h",
+    "repeated_field_iterator_pair.h",
+    "ro_cursor.h",
+    "rw_proto.h",
+    "scalar.h",
+    "status.h",
+    "unique_ptr.h",
+    "vm.cc",
+    "vm.h",
+  ]
+  deps = [
+    "../../gn:default_deps",
+    "../../protos/perfetto/protovm:zero",
+    "../base",
+    "../protozero",
+  ]
+}
+
+
+perfetto_proto_library("test_messages_@TYPE@") {
+  sources = [
+    "test/protos/incremental_trace.proto",
+  ]
+  proto_path = perfetto_root_path
+}
+
+perfetto_unittest_source_set("unittests") {
+  testonly = true
+  deps = [
+    "../../gn:default_deps",
+    "../../gn:gtest_and_gmock",
+    "../../protos/perfetto/protovm:lite",
+    "../../protos/perfetto/protovm:zero",
+    "../base",
+    "../base:test_support",
+    "../protozero",
+    ":protovm",
+    ":test_messages_lite",
+  ]
+  sources = [
+    "test/utils.h",
+    "test/utils.cc",
+    "test/mock_executor.h",
+    "test/free_list_allocator_unittest.cc",
+    "test/interpreter_unittest.cc",
+    "test/intrusive_map_unittest.cc",
+    "test/ro_cursor_unittest.cc",
+    "test/rw_proto_unittest.cc",
+    "test/sample_instructions.h",
+    "test/sample_packets.h",
+    "test/vm_unittest.cc",
+  ]
+}
