@@ -22,6 +22,30 @@
       },
       "revId": "1089cd416b15c2136d95228e46586a0bd885442a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b647dec8_2bfd4b33",
+        "filename": "ui/src/core/timeline.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-04T13:39:27Z",
+      "side": 1,
+      "message": "I mean that function existed already, i just moved because was clearly in the wrong place.\n\nHonestly the whole scroll_helper seems a bit of a weird design, maybe more things belong to timline... but I don\u0027t want to move too many things at once",
+      "parentUuid": "34f8cbaa_47b0538e",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 3
+      },
+      "revId": "1089cd416b15c2136d95228e46586a0bd885442a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
