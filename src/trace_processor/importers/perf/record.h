@@ -19,6 +19,7 @@
 
 #include <optional>
 
+#include "perfetto/base/logging.h"
 #include "perfetto/trace_processor/ref_counted.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "protos/perfetto/trace/profiling/profile_packet.pbzero.h"
@@ -47,6 +48,14 @@ struct Record {
       default:
         return protos::pbzero::Profiling::MODE_UNKNOWN;
     }
+  }
+
+  bool has_trailing_sample_id() const {
+    if (!attr) {
+      return false;
+    }
+    return attr->sample_id_all() && header.type != PERF_RECORD_SAMPLE &&
+           header.type < PERF_RECORD_USER_TYPE_START;
   }
 
   bool mmap_has_build_id() const {

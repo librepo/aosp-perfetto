@@ -18,8 +18,12 @@
 #define SRC_TRACE_PROCESSOR_UTIL_TRACE_BLOB_VIEW_READER_H_
 
 #include <cstddef>
+#include <cstdint>
+#include <functional>
 #include <optional>
 
+#include "perfetto/base/logging.h"
+#include "perfetto/base/status.h"
 #include "perfetto/ext/base/circular_queue.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
 
@@ -71,6 +75,10 @@ class TraceBlobViewReader {
   size_t avail() const { return end_offset() - start_offset(); }
 
   bool empty() const { return data_.empty(); }
+
+  size_t front_size() const {
+    return data_.empty() ? 0 : data_.front().data.size();
+  }
 
  private:
   struct Entry {
