@@ -406,59 +406,33 @@ export class SelectionController extends Controller<'main'> {
   }
 
   async schedulingDetails(ts: time, utid: number) {
-    // Find the ts of the first wakeup before the current slice.
+    // Find non-interrupt wakeup information for this slice by finding the
+    // previous runnable state for this thread, and then following its
+    // |waker_id| link.
     const wakeResult = await this.args.engine.query(`
-      select ts, waker_utid as wakerUtid
-      from thread_state
-      where utid = ${utid} and ts < ${ts} and state = 'R'
-      order by ts desc
-      limit 1
-    `);
+      with runnable as
+       (select ts, waker_id
+        from thread_state
+        where
+          utid = ${utid} and
+          ts + dur = ${ts} and
+          state = 'R' and
+          (irq_context is null or irq_context = 0))
+      select runnable.ts as wakeupTs, ths.utid as wakerUtid, ths.cpu as wakerCpu
+      from thread_state ths join runnable on (ths.id = runnable.waker_id)`);
     if (wakeResult.numRows() === 0) {
       return undefined;
     }
-
-    const wakeFirstRow = wakeResult.firstRow({ts: LONG, wakerUtid: NUM_NULL});
-    const wakeupTs = wakeFirstRow.ts;
-    const wakerUtid = wakeFirstRow.wakerUtid;
-    if (wakerUtid === null) {
-      return undefined;
-    }
-
-    // Find the previous sched slice for the current utid.
-    const prevSchedResult = await this.args.engine.query(`
-      select ts
-      from sched
-      where utid = ${utid} and ts < ${ts}
-      order by ts desc
-      limit 1
-    `);
-
-    // If this is the first sched slice for this utid or if the wakeup found
-    // was after the previous slice then we know the wakeup was for this slice.
-    if (
-      prevSchedResult.numRows() !== 0 &&
-      wakeupTs < prevSchedResult.firstRow({ts: LONG}).ts
-    ) {
-      return undefined;
-    }
-
-    // Find the sched slice with the utid of the waker running when the
-    // sched wakeup occurred. This is the waker.
-    const wakerResult = await this.args.engine.query(`
-      select cpu
-      from sched
-      where
-        utid = ${wakerUtid} and
-        ts < ${wakeupTs} and
-        ts + dur >= ${wakeupTs};
-    `);
-    if (wakerResult.numRows() === 0) {
-      return undefined;
-    }
-
-    const wakerRow = wakerResult.firstRow({cpu: NUM});
-    return {wakeupTs, wakerUtid, wakerCpu: wakerRow.cpu};
+    const row = wakeResult.firstRow({
+      wakeupTs: LONG,
+      wakerUtid: NUM_NULL,
+      wakerCpu: NUM_NULL,
+    });
+    return {
+      wakeupTs: row.wakeupTs,
+      wakerUtid: row.wakerUtid,
+      wakerCpu: row.wakerCpu,
+    };
   }
 
   async computeThreadDetails(

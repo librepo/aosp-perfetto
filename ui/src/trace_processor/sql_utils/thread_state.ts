@@ -27,8 +27,7 @@ import {asUtid, SchedSqlId, ThreadStateSqlId} from './core_types';
 import {CPU_SLICE_TRACK_KIND} from '../../public/track_kinds';
 import {getThreadInfo, ThreadInfo} from './thread';
 
-// Representation of a single thread state object, corresponding to
-// a row for the |thread_slice| table.
+// Single thread state slice, corresponding to a row of |thread_slice| table.
 export interface ThreadState {
   // Id into |thread_state| table.
   threadStateSqlId: ThreadStateSqlId;
@@ -42,10 +41,16 @@ export interface ThreadState {
   cpu?: number;
   // Human-readable name of this thread state.
   state: string;
+  // Kernel function where the thread has suspended.
   blockedFunction?: string;
-
+  // Description of the thread itself.
   thread?: ThreadInfo;
-  wakerThread?: ThreadInfo;
+  // Thread that was running when this thread was woken up.
+  wakerStateSqlId?: ThreadStateSqlId;
+  // Was the wakeup from an interrupt context? It is possible for this to be
+  // unset even for runnable states, if the trace was recorded without
+  // interrupt information.
+  wakerInterruptCtx?: boolean;
 }
 
 // Gets a list of thread state objects from Trace Processor with given
@@ -69,7 +74,8 @@ export async function getThreadStateFromConstraints(
       thread_state.blocked_function as blockedFunction,
       io_wait as ioWait,
       thread_state.utid as utid,
-      waker_utid as wakerUtid
+      waker_id as wakerStateSqlId,
+      irq_context as wakerInterruptCtx
     FROM thread_state
     ${constraintsToQuerySuffix(constraints)}`);
   const it = query.iter({
@@ -82,14 +88,14 @@ export async function getThreadStateFromConstraints(
     blockedFunction: STR_NULL,
     ioWait: NUM_NULL,
     utid: NUM,
-    wakerUtid: NUM_NULL,
+    wakerStateSqlId: NUM_NULL,
+    wakerInterruptCtx: NUM_NULL,
   });
 
   const result: ThreadState[] = [];
 
   for (; it.valid(); it.next()) {
     const ioWait = it.ioWait === null ? undefined : it.ioWait > 0;
-    const wakerUtid = asUtid(it.wakerUtid ?? undefined);
 
     // TODO(altimin): Consider fetcing thread / process info using a single
     // query instead of one per row.
@@ -102,9 +108,12 @@ export async function getThreadStateFromConstraints(
       state: translateState(it.state ?? undefined, ioWait),
       blockedFunction: it.blockedFunction ?? undefined,
       thread: await getThreadInfo(engine, asUtid(it.utid)),
-      wakerThread: wakerUtid
-        ? await getThreadInfo(engine, wakerUtid)
-        : undefined,
+      wakerStateSqlId: fromNumNull(it.wakerStateSqlId) as
+        | ThreadStateSqlId
+        | undefined,
+      wakerInterruptCtx: fromNumNull(it.wakerInterruptCtx) as
+        | boolean
+        | undefined,
     });
   }
   return result;
