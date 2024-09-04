@@ -15,14 +15,7 @@
 import {AsyncLimiter} from '../../base/async_limiter';
 import {Duration, duration, Time, time} from '../../base/time';
 import {raf} from '../../core/raf_scheduler';
-import {
-  Engine,
-  LONG,
-  NUM,
-  STR_NULL,
-  THREAD_STATE_TRACK_KIND,
-  TrackSelectionDetailsPanel,
-} from '../../public';
+import {LONG, NUM, STR_NULL} from '../../trace_processor/query_result';
 import m from 'mithril';
 import {DetailsShell} from '../../widgets/details_shell';
 import {GridLayout} from '../../widgets/grid_layout';
@@ -33,7 +26,9 @@ import {DurationWidget} from '../../frontend/widgets/duration';
 import {Anchor} from '../../widgets/anchor';
 import {scrollToTrackAndTs} from '../../frontend/scroll_helper';
 import {globals} from '../../frontend/globals';
-import {Actions} from '../../common/actions';
+import {Engine} from '../../trace_processor/engine';
+import {TrackSelectionDetailsPanel} from '../../public/details_panel';
+import {THREAD_STATE_TRACK_KIND} from '../../public/track_kinds';
 
 interface SuspendResumeEventDetails {
   ts: time;
@@ -152,12 +147,10 @@ export class SuspendResumeDetailsPanel implements TrackSelectionDetailsPanel {
 
     // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
     if (trackDescriptor) {
-      globals.makeSelection(
-        Actions.selectThreadState({
+      globals.selectionManager.setThreadState({
           id: thread_state_id,
           trackUri: trackDescriptor.uri,
-        }),
-      );
+        });
 
       scrollToTrackAndTs(trackDescriptor.uri, ts, true);
     }
@@ -177,11 +170,7 @@ async function loadSuspendResumeEventDetails(
                driver_name,
                callback_phase
         FROM __intrinsic_suspend_resume_slice s
-        WHERE s.slice_display_name = (
-            SELECT name
-            FROM __intrinsic_slice 
-            WHERE id = ${id}
-        );
+        WHERE s.slice_id = ${id};
     `;
 
     const slice = await engine.query(query);

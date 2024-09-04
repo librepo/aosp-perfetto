@@ -54,19 +54,21 @@ class SuspendResumeEventTracker : public Destructible {
 
   PERFETTO_ALWAYS_INLINE
   void AddStartSlice(const SuspendResumeSliceParams& params) {
+    SliceId slice_table_id = *(context_->slice_tracker->Begin(params.ts, params.track_id,
+                                   suspend_resume_name_id_,
+                                   params.slice_display_name));
+    
     auto* slices = context_->storage->mutable_suspend_resume_slice_table();
 
     auto utid = context_->process_tracker->GetOrCreateThread(params.tid);
     auto row_and_id = slices->Insert(
         {params.ts, /* duration */ -1, utid, params.track_id, params.event_type,
-         params.slice_display_name, params.device_name, params.driver_name,
+         slice_table_id, params.device_name, params.driver_name,
          params.callback_phase});
     SuspendResumeId slice_id = row_and_id.id;
     uint32_t slice_idx = slices->FindById(slice_id)->ToRowNumber().row_number();
     track_id_to_slice_idx_[params.track_id] = slice_idx;
-    context_->slice_tracker->Begin(params.ts, params.track_id,
-                                   suspend_resume_name_id_,
-                                   params.slice_display_name);
+    
   }
 
   PERFETTO_ALWAYS_INLINE

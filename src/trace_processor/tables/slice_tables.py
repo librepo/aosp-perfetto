@@ -392,7 +392,7 @@ SUSPEND_RESUME_SLICE_TABLE = Table(
         C('utid', CppUint32()),
         C('track_id', CppTableId(TRACK_TABLE)),
         C('event_type', CppString()),
-        C('slice_display_name', CppString()),
+        C('slice_id', CppTableId(SLICE_TABLE)),
         C('device_name', CppOptional(CppString())),
         C('driver_name', CppOptional(CppString())),
         C('callback_phase', CppOptional(CppString())),
@@ -420,7 +420,7 @@ SUSPEND_RESUME_SLICE_TABLE = Table(
                 '''track id''',
             'event_type':
                 '''The thread's unique id in the trace.''',
-            'slice_display_name':
+            'slice_id':
                 '''Slice display name''',
             'device_name':
                 '''The thread's unique id in the trace.''',

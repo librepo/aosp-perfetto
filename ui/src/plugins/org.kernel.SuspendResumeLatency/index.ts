@@ -12,19 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {
-  PerfettoPlugin,
-  PluginContextTrace,
-  PluginDescriptor,
-  Slice,
-} from '../../public';
-
 import {NUM, STR, STR_NULL} from '../../trace_processor/query_result';
 import {AsyncSliceTrack} from '../../core_plugins/async_slices/async_slice_track';
 import {SuspendResumeDetailsPanel} from './suspend_resume_details';
 import {NewTrackArgs} from '../../frontend/track';
 import {OnSliceClickArgs} from '../../frontend/base_slice_track';
 import {globals} from '../../frontend/globals';
+import {Slice} from '../../public/track';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
+import {Trace} from '../../public/trace';
+import {GroupNode, TrackNode} from '../../public/workspace';
 
 class SuspendResumeSliceTrack extends AsyncSliceTrack {
   constructor(
@@ -36,7 +33,7 @@ class SuspendResumeSliceTrack extends AsyncSliceTrack {
   }
 
   onSliceClick(args: OnSliceClickArgs<Slice>) {
-    globals.selectSingleEvent(this.uri, args.slice.id);
+    globals.selectionManager.setEvent(this.uri, args.slice.id);
   }
 }
 
@@ -44,13 +41,13 @@ class SuspendResumeSliceTrack extends AsyncSliceTrack {
 // Linux kernel devices (devices managed by Linux drivers).
 class SuspendResumeLatency implements PerfettoPlugin {
   // Refer to https://r.android.com/3050186 for query
-  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+  async onTraceLoad(ctx: Trace): Promise<void> {
     const {engine} = ctx;
     const rawGlobalAsyncTracks = await engine.query(`
       with global_tracks_grouped as (
         select
           name,
-          group_concat(t.id) as trackIds,
+          group_concat(distinct t.id) as trackIds,
           count() as trackCount
         from track t
         join __intrinsic_suspend_resume_slice on __intrinsic_suspend_resume_slice.track_id = t.id
@@ -74,17 +71,21 @@ class SuspendResumeLatency implements PerfettoPlugin {
     const maxDepth = it.maxDepth;
 
     const uri = `/suspend_resume_latency`;
-    ctx.registerTrackAndShowOnTraceLoad({
+    ctx.registerTrack({
       uri,
       title: `Suspend / Resume Latency`,
       tags: {
         trackIds,
-        kind: 'SLICE',
+        kind: 'ASYNC_SLICE_TRACK_KIND',
         scope: 'global',
       },
       track: new SuspendResumeSliceTrack({engine, uri}, maxDepth, trackIds),
       detailsPanel: new SuspendResumeDetailsPanel(ctx.engine),
     });
+    const group = new GroupNode(`Suspend / Resume`);
+    const track = new TrackNode(uri, `Latency`);
+    group.insertChildInOrder(track);
+    ctx.timeline.workspace.insertChildInOrder(group);
   }
 }
 
