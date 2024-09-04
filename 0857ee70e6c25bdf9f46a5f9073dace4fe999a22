@@ -33,6 +33,42 @@
       "message": "Can I have some context? what\u0027s this for? what problem does it solve?",
       "revId": "0857ee70e6c25bdf9f46a5f9073dace4fe999a22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6194014d_e76b166b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-04T15:48:56Z",
+      "side": 1,
+      "message": "The main goal is to show the search results in table — `android_logs` is the last one that is missing the schema for that.\n\nA command to show logs in a separate tab is a small bonus, allowing the user to filter the table.",
+      "parentUuid": "1c84c8e3_acd4129a",
+      "revId": "0857ee70e6c25bdf9f46a5f9073dace4fe999a22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d623fc1_c2a4fc8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-04T15:48:56Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m hoping to unify those two implementations a bit down the line, but I",
+      "parentUuid": "9fd68cfe_70e81884",
+      "revId": "0857ee70e6c25bdf9f46a5f9073dace4fe999a22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
