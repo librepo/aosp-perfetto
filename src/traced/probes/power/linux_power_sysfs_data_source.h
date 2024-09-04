@@ -39,8 +39,8 @@ class LinuxPowerSysfsDataSource : public ProbesDataSource {
         const char* power_supply_dir_path = "/sys/class/power_supply");
     ~BatteryInfo();
 
-    // The current coloumb counter value in µAh.
-    std::optional<int64_t> GetChargeCounterUah(size_t battery_idx);
+    // The current battery capacity in µAh.
+    std::optional<int64_t> GetChargeCapacityUah(size_t battery_idx);
 
     // The current energy counter in µWh.
     std::optional<int64_t> GetEnergyCounterUah(size_t battery_idx);

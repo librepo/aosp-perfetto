@@ -55,11 +55,14 @@ namespace trace_processor {
 AndroidProbesParser::AndroidProbesParser(TraceProcessorContext* context)
     : context_(context),
       batt_charge_id_(context->storage->InternString("batt.charge_uah")),
+      batt_charge_capacity_id_(
+          context->storage->InternString("batt.charge_capacity_uah")),
       batt_capacity_id_(context->storage->InternString("batt.capacity_pct")),
       batt_current_id_(context->storage->InternString("batt.current_ua")),
       batt_current_avg_id_(
           context->storage->InternString("batt.current.avg_ua")),
       batt_voltage_id_(context->storage->InternString("batt.voltage_uv")),
+      batt_energy_id_(context->storage->InternString("batt.energy_wh")),
       batt_power_id_(context->storage->InternString("batt.power_mw")),
       screen_state_id_(context->storage->InternString("ScreenState")),
       device_state_id_(context->storage->InternString("DeviceStateChanged")),
@@ -70,15 +73,19 @@ AndroidProbesParser::AndroidProbesParser(TraceProcessorContext* context)
 void AndroidProbesParser::ParseBatteryCounters(int64_t ts, ConstBytes blob) {
   protos::pbzero::BatteryCounters::Decoder evt(blob.data, blob.size);
   StringId batt_charge_id = batt_charge_id_;
+  StringId batt_charge_capacity_id = batt_charge_capacity_id_;
   StringId batt_capacity_id = batt_capacity_id_;
   StringId batt_current_id = batt_current_id_;
   StringId batt_current_avg_id = batt_current_avg_id_;
   StringId batt_voltage_id = batt_voltage_id_;
   StringId batt_power_id = batt_power_id_;
+  StringId batt_energy_id = batt_energy_id_;
   if (evt.has_name()) {
     std::string batt_name = evt.name().ToStdString();
     batt_charge_id = context_->storage->InternString(base::StringView(
         std::string("batt.").append(batt_name).append(".charge_uah")));
+    batt_charge_capacity_id = context_->storage->InternString(base::StringView(
+        std::string("batt.").append(batt_name).append(".charge_capacity_uah")));
     batt_capacity_id = context_->storage->InternString(base::StringView(
         std::string("batt.").append(batt_name).append(".capacity_pct")));
     batt_current_id = context_->storage->InternString(base::StringView(
@@ -89,21 +96,48 @@ void AndroidProbesParser::ParseBatteryCounters(int64_t ts, ConstBytes blob) {
         std::string("batt.").append(batt_name).append(".voltage_uv")));
     batt_power_id = context_->storage->InternString(base::StringView(
         std::string("batt.").append(batt_name).append(".power_mw")));
+    batt_energy_id = context_->storage->InternString(base::StringView(
+        std::string("batt.").append(batt_name).append(".energy_wh")));
   }
   if (evt.has_charge_counter_uah()) {
     TrackId track = context_->track_tracker->InternGlobalCounterTrack(
         TrackTracker::Group::kPower, batt_charge_id);
     context_->event_tracker->PushCounter(
         ts, static_cast<double>(evt.charge_counter_uah()), track);
+  }
+
+  if (evt.has_charge_capacity_uah()) {
+    TrackId track = context_->track_tracker->InternGlobalCounterTrack(
+        TrackTracker::Group::kPower, batt_charge_capacity_id);
+    context_->event_tracker->PushCounter(
+        ts, static_cast<double>(evt.charge_capacity_uah()), track);
   } else if (evt.has_energy_counter_uwh() && evt.has_voltage_uv()) {
     // Calculate charge counter from energy counter and voltage.
     TrackId track = context_->track_tracker->InternGlobalCounterTrack(
-        TrackTracker::Group::kPower, batt_charge_id);
+        TrackTracker::Group::kPower, batt_charge_capacity_id);
     auto energy = evt.energy_counter_uwh();
     auto voltage = evt.voltage_uv();
     if (voltage > 0) {
       context_->event_tracker->PushCounter(
           ts, static_cast<double>(energy * 1000000 / voltage), track);
+    }
+  }
+
+  if (evt.has_energy_counter_uwh()) {
+    TrackId track = context_->track_tracker->InternGlobalCounterTrack(
+        TrackTracker::Group::kPower, batt_energy_id);
+    context_->event_tracker->PushCounter(
+        ts, static_cast<double>(evt.energy_counter_uwh()), track);
+  } else {
+    // Calculate energy from voltage and charge.
+    if (evt.has_charge_capacity_uah() && evt.has_voltage_uv()) {
+      auto charge_capacity = evt.charge_capacity_uah();
+      auto voltage = evt.voltage_uv();
+      TrackId track = context_->track_tracker->InternGlobalCounterTrack(
+          TrackTracker::Group::kPower, batt_energy_id);
+      context_->event_tracker->PushCounter(
+          ts, static_cast<double>(double(charge_capacity * voltage) / 1e12),
+          track);
     }
   }
 

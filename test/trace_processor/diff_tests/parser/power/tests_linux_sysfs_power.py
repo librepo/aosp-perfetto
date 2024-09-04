@@ -28,7 +28,7 @@ class LinuxSysfsPower(TestSuite):
         packet {
           timestamp: 3000000
           battery {
-            charge_counter_uah: 3005000
+            charge_capacity_uah: 3005000
             capacity_percent: 100.000000
             current_ua: 0
           }
@@ -38,14 +38,14 @@ class LinuxSysfsPower(TestSuite):
         SELECT * FROM (
           (SELECT AVG(value) AS capacity_percent FROM counters
            WHERE name='batt.capacity_pct'),
-          (SELECT AVG(value) AS charge_uah FROM counters
-           WHERE name='batt.charge_uah'),
+          (SELECT AVG(value) AS charge_capacity_uah FROM counters
+           WHERE name='batt.charge_capacity_uah'),
           (SELECT AVG(value) AS current_ua FROM counters
            WHERE name='batt.current_ua')
         );
         """,
         out=Csv("""
-        "capacity_percent","charge_uah","current_ua"
+        "capacity_percent","charge_capacity_uah","current_ua"
         100.000000,3005000.000000,0.000000
         """))
 
@@ -56,7 +56,7 @@ class LinuxSysfsPower(TestSuite):
         packet {
           timestamp: 3000000
           battery {
-            charge_counter_uah: 3005000
+            charge_capacity_uah: 3005000
             capacity_percent: 100.000000
             current_ua: 0
             name: "BAT0"
@@ -76,7 +76,7 @@ class LinuxSysfsPower(TestSuite):
         out=Csv("""
         "name","value"
         "batt.BAT0.capacity_pct",100.000000
-        "batt.BAT0.charge_uah",3005000.000000
+        "batt.BAT0.charge_capacity_uah",3005000.000000
         "batt.BAT0.current_ua",0.000000
         "batt.BAT1.capacity_pct",90.000000
         """))
@@ -103,7 +103,7 @@ class LinuxSysfsPower(TestSuite):
         query="""
         SELECT value
         FROM counters
-        WHERE name = "batt.charge_uah"
+        WHERE name = "batt.charge_capacity_uah"
         """,
         out=Csv("""
         "value"
@@ -127,7 +127,7 @@ class LinuxSysfsPower(TestSuite):
         query="""
         SELECT value
         FROM counters
-        WHERE name = "batt.charge_uah"
+        WHERE name = "batt.charge_capacity_uah"
         """,
         out=Csv("""
         "value"
@@ -161,4 +161,34 @@ class LinuxSysfsPower(TestSuite):
         "value"
         8449.000000
         6120.000000
+        """))
+
+  # Test calculating energy counter from charge capacity and voltage.
+  def test_energy_from_charge_capacity_and_voltage(self):
+    return DiffTestBlueprint(
+        trace=TextProto("""
+        packet {
+          timestamp: 3000000
+          battery {
+            charge_capacity_uah: 5691000
+            voltage_uv: 11900000
+          }
+        }
+        packet {
+          timestamp: 4000000
+          battery {
+            charge_capacity_uah: 5691000
+            voltage_uv: 12000000
+          }
+        }
+        """),
+        query="""
+        SELECT value
+        FROM counters
+        WHERE name = "batt.energy_wh"
+        """,
+        out=Csv("""
+        "value"
+        67.722900
+        68.292000
         """))
