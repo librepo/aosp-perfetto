@@ -21,7 +21,7 @@ CREATE PERFETTO VIEW android_battery_charge(
   current_avg_ua DOUBLE,
   -- Current capacity percentage.
   capacity_percent DOUBLE,
-  -- Current charge in micro ampers.
+  -- Current charge counter in micro ampers.
   charge_uah DOUBLE,
   -- Current micro ampers.
   current_ua DOUBLE
