@@ -105,7 +105,7 @@ class ChromeTasksPlugin implements PerfettoPlugin {
         title,
       });
       group.insertChildInOrder(new TrackNode(uri, title));
-      ctx.timeline.workspace.insertChildInOrder(group);
+      ctx.workspace.insertChildInOrder(group);
     }
 
     ctx.registerDetailsPanel(

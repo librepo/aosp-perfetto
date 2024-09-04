@@ -62,7 +62,7 @@ class LinuxKernelDevices implements PerfettoPlugin {
       const group = new GroupNode('Linux Kernel Devices');
       const track = new TrackNode(uri, displayName);
       group.insertChildInOrder(track);
-      ctx.timeline.workspace.insertChildInOrder(group);
+      ctx.workspace.insertChildInOrder(group);
     }
   }
 }

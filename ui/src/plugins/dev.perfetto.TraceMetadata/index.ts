@@ -47,7 +47,7 @@ class TraceMetadata implements PerfettoPlugin {
         },
       ),
     });
-    ctx.timeline.workspace.insertChildInOrder(new TrackNode(uri, title));
+    ctx.workspace.insertChildInOrder(new TrackNode(uri, title));
   }
 }
 

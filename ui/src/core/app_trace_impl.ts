@@ -1,0 +1,345 @@
+// Copyright (C) 2024 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import {DisposableStack} from '../base/disposable_stack';
+import {assertTrue} from '../base/logging';
+import {createStore, Migrate, Store} from '../base/store';
+import {TimeSpan} from '../base/time';
+import {createEmptyState} from '../common/empty_state';
+import {State} from '../common/state';
+import {TimelineImpl} from '../frontend/timeline';
+import {App} from '../public/app';
+import {Command} from '../public/command';
+import {TabDescriptor} from '../public/tab';
+import {Trace} from '../public/trace';
+import {TraceInfo} from '../public/trace_info';
+import {LegacyDetailsPanel, TrackDescriptor} from '../public/track';
+import {EngineBase, EngineProxy} from '../trace_processor/engine';
+import {CommandManagerImpl} from './command_manager';
+import {OmniboxManagerImpl} from './omnibox_manager';
+import {SearchManager} from './search_manager';
+import {SelectionManagerImpl} from './selection_manager';
+import {SidebarManagerImpl} from './sidebar_manager';
+import {TabManagerImpl} from './tab_manager';
+import {TrackManagerImpl} from './track_manager';
+import {WorkspaceManagerImpl} from './workspace_manager';
+
+// The pseudo plugin id used for the core instance of AppImpl.
+export const CORE_PLUGIN_ID = '__core__';
+
+/**
+ * Handles the global state of the ui, for anything that is not related to a
+ * specific trace. This is always available even before a trace is loaded (in
+ * contrast to TraceContext, which is bound to the lifetime of a trace).
+ * There is only one instance in total of this class (see instance()).
+ * This class is not exposed to anybody. Both core and plugins should access
+ * this via AppImpl.
+ */
+class AppContext {
+  // TODO(primiano). i am pretty sure I messed up the lifecycle of CmdManager
+  // and if we load a 2nd trace the commands will duplicate.
+  // DNS (Do Not Ship)
+  readonly commandMgr = new CommandManagerImpl();
+  readonly omniboxMgr = new OmniboxManagerImpl();
+  readonly sidebarMgr = new SidebarManagerImpl();
+
+  // TODO(primiano): in today's design the State is truly global, not one per
+  // trace. That is a silly decision, in fact the only thing that is actually
+  // global is the engine config when we open a new trace, the rest is always
+  // cleared up. Once we get rid of the openTrace* actions and rewrite
+  // TraceController, we can make the state per-trace (and ultimately kill it
+  // in the long term), rather than global. This matches the current design of
+  // the overall codebase.
+  readonly store: Store<State> = createStore<State>(createEmptyState());
+
+  // The most recently created trace context. Can be undefined before any trace
+  // is loaded.
+  private traceCtx?: TraceContext;
+
+  // There is only one global instance, lazily initialized on the first call.
+  private static _instance: AppContext;
+  static get instance() {
+    return (AppContext._instance = AppContext._instance ?? new AppContext());
+  }
+
+  private constructor() {}
+
+  get currentTraceCtx(): TraceContext | undefined {
+    return this.traceCtx;
+  }
+
+  // Called by AppImpl.newTraceInstance().
+  setActiveTrace(traceCtx: TraceContext | undefined) {
+    if (this.traceCtx !== undefined) {
+      // This will trigger the unregistration of trace-scoped commands and
+      // sidebar menuitems (and few similar things).
+      this.traceCtx[Symbol.dispose]();
+    }
+    this.traceCtx = traceCtx;
+  }
+}
+
+/*
+ * TODO explain this is a proxy.
+ * Every plugin gets its own instance. This is how we keep track
+ * what each plugin is doing and how we can blame issues on particular
+ * plugins.
+ * The instance exists for the whole duration a plugin is active.
+ */
+export class AppImpl implements App {
+  private appCtx: AppContext;
+  readonly pluginId: string;
+  private currentTrace?: TraceImpl;
+
+  private constructor(appCtx: AppContext, pluginId: string) {
+    this.appCtx = appCtx;
+    this.pluginId = pluginId;
+  }
+
+  // Gets access to the one instance that the core can use. Note that this is
+  // NOT the only instance, as other AppImpl instance will be created for each
+  // plugin.
+  private static _instance: AppImpl;
+  static get instance(): AppImpl {
+    AppImpl._instance =
+      AppImpl._instance ?? new AppImpl(AppContext.instance, CORE_PLUGIN_ID);
+    return AppImpl._instance;
+  }
+
+  get commands(): CommandManagerImpl {
+    return this.appCtx.commandMgr;
+  }
+
+  get sidebar(): SidebarManagerImpl {
+    return this.appCtx.sidebarMgr;
+  }
+
+  get omnibox(): OmniboxManagerImpl {
+    return this.appCtx.omniboxMgr;
+  }
+
+  get trace(): TraceImpl | undefined {
+    return this.currentTrace;
+  }
+
+  get store() {
+    return this.appCtx.store;
+  }
+
+  registerCommand(command: Command): Disposable {
+    return this.appCtx.commandMgr.registerCommand(command);
+  }
+
+  closeCurrentTrace() {
+    this.currentTrace = undefined;
+    this.appCtx.setActiveTrace(undefined);
+  }
+
+  // This is called by TraceController when loading a new trace, soon after the
+  // engine has been set up. It obtains a new TraceImpl for the core. From that
+  // we can fork sibling instances (i.e. bound to the same TraceContext) for
+  // the various plugins.
+  newTraceInstance(engine: EngineBase, traceInfo: TraceInfo): TraceImpl {
+    const traceCtx = new TraceContext(this.appCtx, engine, traceInfo);
+    this.appCtx.setActiveTrace(traceCtx);
+    return (this.currentTrace = new TraceImpl(this, traceCtx));
+  }
+
+  forkForPlugin(pluginId: string): AppImpl {
+    assertTrue(pluginId != CORE_PLUGIN_ID);
+    return new AppImpl(this.appCtx, pluginId);
+  }
+}
+
+/**
+ * Handles the per-trace state of the UI
+ * There is an instance of this class per each trace loaded, and typically
+ * between 0 and 1 instances in total (% brief moments while we swap traces).
+ * 90% of the app state live here, including the Engine.
+ * This is the underlying storage for AppImpl, which instead has one instance
+ * per trace per plugin.
+ */
+class TraceContext implements Disposable {
+  readonly appCtx: AppContext;
+  readonly engine: EngineBase;
+  readonly omniboxMgr = new OmniboxManagerImpl();
+  readonly searchMgr = new SearchManager();
+  readonly selection: SelectionManagerImpl;
+  readonly tabMgr = new TabManagerImpl();
+  readonly timeline: TimelineImpl;
+  readonly traceInfo: TraceInfo;
+  readonly trackMgr = new TrackManagerImpl();
+  readonly workspaceMgr = new WorkspaceManagerImpl();
+  readonly trash = new DisposableStack();
+
+  constructor(gctx: AppContext, engine: EngineBase, traceInfo: TraceInfo) {
+    this.appCtx = gctx;
+    this.engine = engine;
+    this.traceInfo = traceInfo;
+
+    // TODO(primiano): DNS: the presence of dependencies onto the store is
+    // problematic. We should move the state of these things from the global
+    // store to local member variables within SelecionManagerImpl and
+    // TimelineImpl first.
+    this.selection = new SelectionManagerImpl(gctx.store);
+    const traceSpan = new TimeSpan(traceInfo.start, traceInfo.end);
+    this.timeline = new TimelineImpl(gctx.store, traceSpan);
+  }
+
+  [Symbol.dispose]() {
+    this.trash.dispose();
+  }
+}
+
+/**
+ * This implementation provides the plugin access to trace related resources,
+ * such as the engine and the store. This exists for the whole duration a plugin
+ * is active AND a trace is loaded.
+ * There are N+1 instances of this for each trace, one for each plugin plus one
+ * for the core.
+ */
+export class TraceImpl implements Trace {
+  private appImpl: AppImpl;
+  private traceCtx: TraceContext;
+
+  // This is not the original Engine base, rather an EngineProxy based on the
+  // same engineBase.
+  private engineProxy: EngineProxy;
+
+  constructor(appImpl: AppImpl, ctx: TraceContext) {
+    this.appImpl = appImpl;
+    this.traceCtx = ctx;
+    this.engineProxy = ctx.engine.getProxy(this.pluginId);
+
+    // Invalidate all the engine proxies when the TraceContext is destroyed.
+    this.traceCtx.trash.use(this.engineProxy);
+  }
+
+  static get currentTrace(): TraceImpl | undefined {
+    return AppImpl.instance.trace;
+  }
+
+  // Creates an instance of App backed by the same TraceContext for another
+  // plugin. This is effectively a way to "fork" the core instance and create
+  // the N instances for plugins.
+  forkForPlugin(pluginId: string) {
+    assertTrue(pluginId != CORE_PLUGIN_ID);
+    return new TraceImpl(this.appImpl.forkForPlugin(pluginId), this.traceCtx);
+  }
+
+  registerTrack(trackDesc: TrackDescriptor): Disposable {
+    return this.traceCtx.trackMgr.registerTrackInternal({
+      ...trackDesc,
+      pluginId: this.pluginId,
+    });
+  }
+
+  registerTab(desc: TabDescriptor): Disposable {
+    return this.traceCtx.tabMgr.registerTab(desc);
+  }
+
+  registerDetailsPanel(detailsPanel: LegacyDetailsPanel): Disposable {
+    return this.traceCtx.tabMgr.registerLegacyDetailsPanel(detailsPanel);
+  }
+
+  // TODO(primiano): there are two things here:
+  // 1. I'm not sure this belongs to here (see comment in public/trace.ts).
+  // 2. Even if we agree it belongs here, right now the dependencies are too
+  //    enagnled and this needs to be injected by globals. This can be supported
+  //    once we clean up properly queryResult and debug tracks, so that they
+  //    don't depend on globals and take a Trace as argument.
+  static addQueryResultsTabFunction?: (query: string, title: string) => void;
+  addQueryResultsTab(query: string, title: string) {
+    return TraceImpl.addQueryResultsTabFunction?.(query, title);
+  }
+
+  mountStore<T>(migrate: Migrate<T>): Store<T> {
+    return this.traceCtx.appCtx.store.createSubStore(
+      ['plugins', this.pluginId],
+      migrate,
+    );
+  }
+
+  get openerPluginArgs(): {[key: string]: unknown} | undefined {
+    const globalStore = this.traceCtx.appCtx.store;
+    if (globalStore.state.engine?.source.type !== 'ARRAY_BUFFER') {
+      return undefined;
+    }
+    const pluginArgs = globalStore.state.engine?.source.pluginArgs;
+    return (pluginArgs ?? {})[this.pluginId];
+  }
+
+  get engine() {
+    return this.engineProxy;
+  }
+
+  get timeline() {
+    return this.traceCtx.timeline;
+  }
+
+  get tracks() {
+    return this.traceCtx.trackMgr;
+  }
+
+  get tabs() {
+    return this.traceCtx.tabMgr;
+  }
+
+  get workspace() {
+    return this.traceCtx.workspaceMgr.currentWorkspace;
+  }
+
+  get workspaces() {
+    return this.traceCtx.workspaceMgr;
+  }
+
+  get search() {
+    return this.traceCtx.searchMgr;
+  }
+
+  get selection() {
+    return this.traceCtx.selection;
+  }
+
+  get traceInfo(): TraceInfo {
+    return this.traceCtx.traceInfo;
+  }
+
+  // App interface implementation.
+
+  get pluginId(): string {
+    return this.appImpl.pluginId;
+  }
+
+  get commands(): CommandManagerImpl {
+    return this.appImpl.commands;
+  }
+
+  // TODO(primiano): there is a bug with disaposable here: if somebody adds
+  // trace-scoped items to the sidebar we'll leak them. If we want to support
+  // disposable properly we need to wrap every method that creates a disposable
+  // thing, like registerCommand below. It's a bit annoying TBH, discuss with
+  // Steve. DNS. Right now the only uses of sidebar is for global commands
+  get sidebar(): SidebarManagerImpl {
+    return this.appImpl.sidebar;
+  }
+
+  get omnibox(): OmniboxManagerImpl {
+    return this.appImpl.omnibox;
+  }
+
+  registerCommand(command: Command): void {
+    this.traceCtx.trash.use(this.appImpl.registerCommand(command));
+  }
+}
