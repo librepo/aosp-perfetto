@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c91e91_08d6e3de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-04T00:04:25Z",
+      "side": 1,
+      "message": "FYI, it\u0027s not in a landable state but we can have a discussion about this.\nThis gets the ui in a state where:\n- Most of the interesting features are into TraceImpl and not GLobals\n- Globals still exists buthas been emptied, and just proxies into AppImpl\n- Once this lands we can proceed injecting TraceImpl everywhere and getting rid of  globals\n- Also we can clean up debug tracks and query result tab and others, move to public/lib/ and make them take an App as argument, to turn them into utility functions\n- After this we should slowly\n - Get rid of the remaining crap in globals \n - Get rid of State/Store, and move it into the TraceImpl\u0027s managers (e.g. along the lines of aosp/3253224)\n\nIt\u0027s overall encouraging, there are few things that need to be cleaned up as preconditions",
+      "revId": "8f3d7d4fe019913849ff275218bdfc6584a9d305",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
