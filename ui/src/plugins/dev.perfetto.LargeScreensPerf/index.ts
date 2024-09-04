@@ -21,7 +21,7 @@ class LargeScreensPerf implements PerfettoPlugin {
       id: 'dev.perfetto.LargeScreensPerf#PinUnfoldLatencyTracks',
       name: 'Pin: Unfold latency tracks',
       callback: () => {
-        ctx.timeline.workspace.flatTracks.forEach((track) => {
+        ctx.workspace.flatTracks.forEach((track) => {
           if (
             !!track.displayName.includes('UnfoldTransition') ||
             track.displayName.includes('Screen on blocked') ||

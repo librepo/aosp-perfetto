@@ -48,7 +48,7 @@ class ScreenshotsPlugin implements PerfettoPlugin {
       });
       const trackNode = new TrackNode(uri, displayName);
       trackNode.sortOrder = -60;
-      ctx.timeline.workspace.insertChildInOrder(trackNode);
+      ctx.workspace.insertChildInOrder(trackNode);
 
       ctx.registerDetailsPanel(
         new BottomTabToSCSAdapter({

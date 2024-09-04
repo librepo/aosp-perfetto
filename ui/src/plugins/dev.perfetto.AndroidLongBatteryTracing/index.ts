@@ -1161,10 +1161,10 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
         const group = new GroupNode(groupName);
         group.insertChildInOrder(track);
         this.groups.set(groupName, group);
-        ctx.timeline.workspace.insertChildInOrder(group);
+        ctx.workspace.insertChildInOrder(group);
       }
     } else {
-      ctx.timeline.workspace.insertChildInOrder(track);
+      ctx.workspace.insertChildInOrder(track);
     }
   }
 
