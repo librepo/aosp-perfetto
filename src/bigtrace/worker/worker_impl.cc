@@ -15,6 +15,8 @@
  */
 
 #include "src/bigtrace/worker/worker_impl.h"
+#include <grpcpp/support/status.h>
+#include <future>
 #include "perfetto/ext/trace_processor/rpc/query_result_serializer.h"
 #include "perfetto/trace_processor/trace_processor.h"
 #include "src/bigtrace/worker/repository_policies/gcs_trace_processor_loader.h"
@@ -23,48 +25,63 @@
 namespace perfetto::bigtrace {
 
 grpc::Status WorkerImpl::QueryTrace(
-    grpc::ServerContext*,
+    grpc::ServerContext* server_context,
     const protos::BigtraceQueryTraceArgs* args,
     protos::BigtraceQueryTraceResponse* response) {
-  std::string args_trace = args->trace();
+  std::atomic<bool> is_thread_done(false);
 
-  std::string prefix = args_trace.substr(0, args_trace.find("/", 1));
-  if (registry_.find(prefix) == registry_.end()) {
-    return grpc::Status(grpc::StatusCode::INVALID_ARGUMENT,
-                        "Invalid path prefix specified");
+  std::future<grpc::Status> status = std::async(std::launch::async, [&]() {
+    std::string args_trace = args->trace();
+
+    std::string prefix = args_trace.substr(0, args_trace.find("/", 1));
+    if (registry_.find(prefix) == registry_.end()) {
+      return grpc::Status(grpc::StatusCode::INVALID_ARGUMENT,
+                          "Invalid path prefix specified");
+    }
+
+    if (prefix.length() == args_trace.length()) {
+      return grpc::Status(grpc::StatusCode::INVALID_ARGUMENT,
+                          "Empty path is invalid");
+    }
+
+    std::string path = args_trace.substr(prefix.length() + 1);
+
+    base::StatusOr<std::unique_ptr<trace_processor::TraceProcessor>> tp_or =
+        registry_[prefix]->LoadTraceProcessor(path);
+
+    if (!tp_or.ok()) {
+      const std::string& error_message = tp_or.status().message();
+      return grpc::Status(grpc::StatusCode::INTERNAL, error_message);
+    }
+
+    std::unique_ptr<trace_processor::TraceProcessor> tp = std::move(*tp_or);
+
+    auto iter = tp->ExecuteQuery(args->sql_query());
+    trace_processor::QueryResultSerializer serializer =
+        trace_processor::QueryResultSerializer(std::move(iter));
+
+    std::vector<uint8_t> serialized;
+    for (bool has_more = true; has_more;) {
+      serialized.clear();
+      has_more = serializer.Serialize(&serialized);
+      response->add_result()->ParseFromArray(
+          serialized.data(), static_cast<int>(serialized.size()));
+    }
+    response->set_trace(args->trace());
+    is_thread_done = true;
+    return grpc::Status::OK;
+  });
+
+  for (;;) {
+    if (server_context->IsCancelled()) {
+      return grpc::Status::CANCELLED;
+    }
+    if (is_thread_done) {
+      break;
+    }
   }
 
-  if (prefix.length() == args_trace.length()) {
-    return grpc::Status(grpc::StatusCode::INVALID_ARGUMENT,
-                        "Empty path is invalid");
-  }
-
-  std::string path = args_trace.substr(prefix.length() + 1);
-
-  base::StatusOr<std::unique_ptr<trace_processor::TraceProcessor>> tp_or =
-      registry_[prefix]->LoadTraceProcessor(path);
-
-  if (!tp_or.ok()) {
-    const std::string& error_message = tp_or.status().message();
-    return grpc::Status(grpc::StatusCode::INTERNAL, error_message);
-  }
-
-  std::unique_ptr<trace_processor::TraceProcessor> tp = std::move(*tp_or);
-
-  auto iter = tp->ExecuteQuery(args->sql_query());
-  trace_processor::QueryResultSerializer serializer =
-      trace_processor::QueryResultSerializer(std::move(iter));
-
-  std::vector<uint8_t> serialized;
-  for (bool has_more = true; has_more;) {
-    serialized.clear();
-    has_more = serializer.Serialize(&serialized);
-    response->add_result()->ParseFromArray(serialized.data(),
-                                           static_cast<int>(serialized.size()));
-  }
-  response->set_trace(args->trace());
-
-  return grpc::Status::OK;
+  return status.get();
 }
 
 }  // namespace perfetto::bigtrace
