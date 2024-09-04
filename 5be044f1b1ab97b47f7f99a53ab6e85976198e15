@@ -1,0 +1,462 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e574265_2dd0399a",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-04T14:18:43Z",
+      "side": 1,
+      "message": "nit: std::move",
+      "range": {
+        "startLine": 127,
+        "startChar": 32,
+        "endLine": 127,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "99bb3c02_715084c1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": "  TraceAddressPool address_pool(std::move(traces));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5be044f1b1ab97b47f7f99a53ab6e85976198e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d03b8896_17ffac79",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-04T14:18:43Z",
+      "side": 1,
+      "message": "nit: please use base::OnScopeExit to make sure the decrement happens even if we don\u0027t reach the end.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b88ff187_9b569d41",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "#include \"base/on_scope_exit.h\"\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 129,
+                "endChar": 0
+              },
+              "replacement": "  auto query_count_decrement \u003d base::OnScopeExit([\u0026]() {\n    std::lock_guard\u003cstd::mutex\u003e lk(query_count_mutex_);\n    query_count_--;\n  });\n\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "5be044f1b1ab97b47f7f99a53ab6e85976198e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89192dd9_bf90234b",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-04T14:18:43Z",
+      "side": 1,
+      "message": "Why would this even happen? Surely we are running so this should never ever be hit. Honestly I\u0027d make this a PERFETTO_CHECK that this *does not* happen.",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f98212b6_e1629243",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "#include \"perfetto/base/logging.h\"\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 158,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "    PERFETTO_CHECK(current_query_count !\u003d 0);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5be044f1b1ab97b47f7f99a53ab6e85976198e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a04727f_4b0f1388",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-04T14:18:43Z",
+      "side": 1,
+      "message": "nit: base::SleepMicroseconds",
+      "range": {
+        "startLine": 170,
+        "startChar": 11,
+        "endLine": 171,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1aaa6a0e_3e3c94fe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "#include \"base/time_support.h\"\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 171,
+                "startChar": 0,
+                "endLine": 172,
+                "endChar": 0
+              },
+              "replacement": "    base::SleepMicroseconds(kBufferPushDelay);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5be044f1b1ab97b47f7f99a53ab6e85976198e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc041750_827a34ef",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-04T14:18:43Z",
+      "side": 1,
+      "message": "I\u0027d make this like 8 to test concurrency even on a smallish machine.",
+      "range": {
+        "startLine": 30,
+        "startChar": 38,
+        "endLine": 30,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c24d4711_9c159289",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.h",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "const uint64_t kMaxQueryConcurrency \u003d 8;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5be044f1b1ab97b47f7f99a53ab6e85976198e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51d012de_68b681bf",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-04T14:18:43Z",
+      "side": 1,
+      "message": "Some mention of \"default\" here would be good.",
+      "range": {
+        "startLine": 30,
+        "startChar": 15,
+        "endLine": 30,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f24ef07c_834f9645",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.h",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "const uint64_t kDefaultMaxQueryConcurrency \u003d 1;\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.h",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "  uint32_t max_query_concurrency_ \u003d kDefaultMaxQueryConcurrency;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5be044f1b1ab97b47f7f99a53ab6e85976198e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b20f1a88_f068853f",
+        "filename": "src/bigtrace/worker/worker_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-04T14:18:43Z",
+      "side": 1,
+      "message": "Please don\u0027t use atomics again.",
+      "range": {
+        "startLine": 30,
+        "startChar": 51,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "adcef306_91c20f61",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/worker/worker_impl.cc",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "  std::promise\u003cgrpc::Status\u003e status_promise;\n  std::future\u003cgrpc::Status\u003e status_future \u003d status_promise.get_future();\n"
+            },
+            {
+              "path": "src/bigtrace/worker/worker_impl.cc",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "  std::thread thread \u003d std::thread([\u0026]() {\n"
+            },
+            {
+              "path": "src/bigtrace/worker/worker_impl.cc",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "    status_promise.set_value(grpc::Status::OK);\n"
+            },
+            {
+              "path": "src/bigtrace/worker/worker_impl.cc",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "      thread.join();\n"
+            },
+            {
+              "path": "src/bigtrace/worker/worker_impl.cc",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "    if (status_future.wait_for(std::chrono::milliseconds(100)) \u003d\u003d\n        std::future_status::ready) {\n      thread.join();\n"
+            },
+            {
+              "path": "src/bigtrace/worker/worker_impl.cc",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "  return status_future.get();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5be044f1b1ab97b47f7f99a53ab6e85976198e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecd04bcc_85e6b932",
+        "filename": "src/bigtrace/worker/worker_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-04T14:18:43Z",
+      "side": 1,
+      "message": "Please don\u0027t use std::async: just create a thread here instead.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "81f9d389_355f1cb5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/worker/worker_impl.cc",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/bigtrace/worker/worker_impl.cc",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "  std::atomic\u003cbool\u003e is_thread_done \u003d false;\n"
+            },
+            {
+              "path": "src/bigtrace/worker/worker_impl.cc",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "  std::thread thread([\u0026]() {\n"
+            },
+            {
+              "path": "src/bigtrace/worker/worker_impl.cc",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "  thread.join();\n  return grpc::Status::OK;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5be044f1b1ab97b47f7f99a53ab6e85976198e15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
