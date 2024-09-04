@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b494724f_08b5c55d",
+        "filename": "docs/analysis/debug-tracks.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-09-04T15:23:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7195045a_f38156c3",
+      "revId": "bcdb225e54707af6bb4a0162b05df637e9b0cc4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36a23af0_37b150f5",
@@ -76,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcbf13a9_7949cc4f",
+        "filename": "docs/analysis/debug-tracks.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-09-04T15:23:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "36a23af0_37b150f5",
+      "range": {
+        "startLine": 20,
+        "startChar": 19,
+        "endLine": 20,
+        "endChar": 24
+      },
+      "revId": "bcdb225e54707af6bb4a0162b05df637e9b0cc4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a37cdafd_96efba34",
@@ -89,6 +131,30 @@
       "writtenOn": "2024-08-23T16:14:40Z",
       "side": 1,
       "message": "Maybe this should be moved up near:\n\n```\n1. Run a SQL query, and ensure its results are `slice`-like (as described\n  above).\n```",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 9
+      },
+      "revId": "bcdb225e54707af6bb4a0162b05df637e9b0cc4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb6c1ac1_01649a08",
+        "filename": "docs/analysis/debug-tracks.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-09-04T15:23:06Z",
+      "side": 1,
+      "message": "Ack -- I moved the first part of this section into step 2 so that step 3 just shows the resultant unpivoted/pivoted tracks.",
+      "parentUuid": "a37cdafd_96efba34",
       "range": {
         "startLine": 55,
         "startChar": 0,
