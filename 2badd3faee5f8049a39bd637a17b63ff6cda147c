@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "080aa881_8cf5fbc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-09-04T12:35:29Z",
+      "side": 1,
+      "message": "Finally got around to limiting the scope for this fixup to have something mailable, PTAL.",
+      "revId": "2badd3faee5f8049a39bd637a17b63ff6cda147c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
