@@ -45,7 +45,6 @@ import {MiddleEllipsis} from '../widgets/middle_ellipsis';
 interface Attrs {
   readonly groupNode: GroupNode;
   readonly title: string;
-  readonly tooltip: string;
   readonly collapsed: boolean;
   readonly collapsable: boolean;
   readonly trackRenderer?: TrackRenderer;
@@ -64,8 +63,7 @@ export class TrackGroupPanel implements Panel {
   }
 
   render(): m.Children {
-    const {title, subtitle, chips, collapsed, trackRenderer, tooltip} =
-      this.attrs;
+    const {title, subtitle, chips, collapsed, trackRenderer} = this.attrs;
 
     // The shell should be highlighted if the current search result is inside
     // this track group.
@@ -135,7 +133,7 @@ export class TrackGroupPanel implements Panel {
           '.title-wrapper',
           m(
             'h1.track-title',
-            {title: tooltip},
+            m('.popup', title, chips && renderChips(chips)),
             m(MiddleEllipsis, {text: title}, chips && renderChips(chips)),
           ),
           collapsed && exists(subtitle) && m('h2.track-subtitle', subtitle),
