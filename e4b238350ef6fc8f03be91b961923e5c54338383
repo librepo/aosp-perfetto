@@ -218,6 +218,29 @@
       },
       "revId": "e4b238350ef6fc8f03be91b961923e5c54338383",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6692b274_e201e76f",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-05T14:16:22Z",
+      "side": 1,
+      "message": "Not necessarily for this patch, but for the new stuff, it would be good to make this `bigint`, as there are a bunch of cases where an id is actually a 64-bit int, which doesn\u0027t quite work with `number`.",
+      "range": {
+        "startLine": 115,
+        "startChar": 11,
+        "endLine": 115,
+        "endChar": 17
+      },
+      "revId": "e4b238350ef6fc8f03be91b961923e5c54338383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
