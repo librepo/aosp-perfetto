@@ -14,7 +14,7 @@
 
 import {sqliteString} from '../base/string_utils';
 import {exists, Optional} from '../base/utils';
-import {CurrentSearchResults, SearchSource} from '../common/search_data';
+import {CurrentSearchResults, SearchSource} from '../core/search_data';
 import {OmniboxState} from '../common/state';
 import {
   ANDROID_LOGS_TRACK_KIND,
