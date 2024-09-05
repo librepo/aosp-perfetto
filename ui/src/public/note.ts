@@ -1,7 +1,8 @@
+import {time} from '../base/time';
 // Copyright (C) 2024 The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
+// you may not use size file except in compliance with the License.
 // You may obtain a copy of the License at
 //
 //      http://www.apache.org/licenses/LICENSE-2.0
@@ -12,21 +13,19 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-export interface ColumnConfig {
-  displayName?: string;
+export interface Note {
+  noteType: 'DEFAULT';
+  id: string;
+  timestamp: time;
+  color: string;
+  text: string;
 }
 
-export type Columns = {
-  [columnName: string]: ColumnConfig;
-};
-
-export interface GenericSliceDetailsTabConfigBase {
-  sqlTableName: string;
-  title: string;
-  // All columns are rendered if |columns| is undefined.
-  columns?: Columns;
+export interface SpanNote {
+  noteType: 'SPAN';
+  id: string;
+  start: time;
+  end: time;
+  color: string;
+  text: string;
 }
-
-export type GenericSliceDetailsTabConfig = GenericSliceDetailsTabConfigBase & {
-  id: number;
-};
