@@ -67,7 +67,7 @@ export abstract class NamedSliceTrack<
   }
 
   onSliceClick(args: OnSliceClickArgs<SliceType>) {
-    globals.setLegacySelection(
+    globals.selectionManager.setLegacy(
       {
         kind: 'SLICE',
         id: args.slice.id,

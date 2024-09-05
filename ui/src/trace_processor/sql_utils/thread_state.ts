@@ -133,7 +133,7 @@ export function goToSchedSlice(cpu: number, id: SchedSqlId, ts: time) {
   if (track === undefined) {
     return;
   }
-  globals.setLegacySelection(
+  globals.selectionManager.setLegacy(
     {
       kind: 'SCHED_SLICE',
       id,
@@ -141,7 +141,6 @@ export function goToSchedSlice(cpu: number, id: SchedSqlId, ts: time) {
     },
     {
       clearSearch: true,
-      pendingScrollId: undefined,
       switchToCurrentSelectionTab: true,
     },
   );

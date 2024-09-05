@@ -83,7 +83,7 @@ export class ThreadSliceTrack extends NamedSliceTrack<Slice, ThreadSliceRow> {
   }
 
   onSliceClick(args: OnSliceClickArgs<Slice>) {
-    globals.setLegacySelection(
+    globals.selectionManager.setLegacy(
       {
         kind: 'SLICE',
         id: args.slice.id,
@@ -92,7 +92,6 @@ export class ThreadSliceTrack extends NamedSliceTrack<Slice, ThreadSliceRow> {
       },
       {
         clearSearch: true,
-        pendingScrollId: undefined,
         switchToCurrentSelectionTab: true,
       },
     );

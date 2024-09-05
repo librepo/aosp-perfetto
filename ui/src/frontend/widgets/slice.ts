@@ -62,7 +62,7 @@ export class SliceRef implements m.ClassComponent<SliceRefAttrs> {
             Time.fromRaw(vnode.attrs.ts + dur),
           );
 
-          globals.setLegacySelection(
+          globals.selectionManager.setLegacy(
             {
               kind: 'SLICE',
               id: vnode.attrs.id,
@@ -71,7 +71,6 @@ export class SliceRef implements m.ClassComponent<SliceRefAttrs> {
             },
             {
               clearSearch: true,
-              pendingScrollId: undefined,
               switchToCurrentSelectionTab: switchTab,
             },
           );
