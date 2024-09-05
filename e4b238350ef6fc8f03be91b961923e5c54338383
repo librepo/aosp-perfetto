@@ -170,6 +170,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e348441a_196034f2",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-05T14:48:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f64d59c_64188516",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 6
+      },
+      "revId": "e4b238350ef6fc8f03be91b961923e5c54338383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3200356f_550ad67d",
@@ -348,6 +372,30 @@
       "writtenOn": "2024-09-05T13:58:47Z",
       "side": 1,
       "message": "As discussed offline, I think all these selection properties should be readonly - this would warn us about the other mutation issues I commented on at build time.",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 13
+      },
+      "revId": "e4b238350ef6fc8f03be91b961923e5c54338383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ec96298_7174c0b4",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-05T14:48:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bad4a7e2_dc6ea52f",
       "range": {
         "startLine": 54,
         "startChar": 2,

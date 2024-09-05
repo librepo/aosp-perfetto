@@ -1,0 +1,173 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee2f3ca_63926dea",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-05T14:48:06Z",
+      "side": 1,
+      "message": "Micro-nit: I think you can get away without the initial assignment because every branch assigns this variable.",
+      "range": {
+        "startLine": 86,
+        "startChar": 30,
+        "endLine": 86,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d1fba166_2a6670dd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/selection_manager.ts",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "    let newTrackUris: string[];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ddfd33547b9dc1f6b54359a8c5af28a8f8443ce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "651f0af4_8bd49cf0",
+        "filename": "ui/src/public/note.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-05T14:48:06Z",
+      "side": 1,
+      "message": "Perhaps these should be readonly too? They used to be in the immutable store right?\n\nThat said I don\u0027t know whether anyone relies on notes being immutable, I haven\u0027t tested.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "ddfd33547b9dc1f6b54359a8c5af28a8f8443ce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62f01905_f2be51e6",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-05T14:48:06Z",
+      "side": 1,
+      "message": "This is turning into a bit of a minefield, but I reckon we should probably make the fields of this interface readonly too.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 4
+      },
+      "revId": "ddfd33547b9dc1f6b54359a8c5af28a8f8443ce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b627d76_22357293",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-05T14:48:06Z",
+      "side": 1,
+      "message": "Can we make this a `ReadonlyArray\u003cstring\u003e` too?",
+      "range": {
+        "startLine": 124,
+        "startChar": 22,
+        "endLine": 124,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9f09bc6e_706deddc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/selection.ts",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": "  readonly trackUris: ReadonlyArray\u003cstring\u003e;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ddfd33547b9dc1f6b54359a8c5af28a8f8443ce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b51318c_80012377",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-05T14:48:06Z",
+      "side": 1,
+      "message": "Can we make this a `ReadonlyArray\u003cSelection\u003e` too?",
+      "range": {
+        "startLine": 138,
+        "startChar": 23,
+        "endLine": 138,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7c670619_997314cc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/selection.ts",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "  readonly selections: ReadonlyArray\u003cSelection\u003e;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ddfd33547b9dc1f6b54359a8c5af28a8f8443ce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
