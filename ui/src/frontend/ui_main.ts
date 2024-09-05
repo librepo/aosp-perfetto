@@ -37,7 +37,6 @@ import {toggleHelp} from './help_modal';
 import {Notes} from './notes';
 import {Omnibox, OmniboxOption} from './omnibox';
 import {addQueryResultsTab} from './query_result_tab';
-import {executeSearch} from './search_handler';
 import {Sidebar} from './sidebar';
 import {Topbar} from './topbar';
 import {shareTrace} from './trace_attrs';
@@ -155,7 +154,7 @@ export class UiMain implements m.ClassComponent {
       id: 'perfetto.SearchNext',
       name: 'Go to next search result',
       callback: () => {
-        executeSearch();
+        globals.searchManager.stepForward();
       },
       defaultHotkey: 'Enter',
     },
@@ -163,7 +162,7 @@ export class UiMain implements m.ClassComponent {
       id: 'perfetto.SearchPrev',
       name: 'Go to previous search result',
       callback: () => {
-        executeSearch(true);
+        globals.searchManager.stepBackwards();
       },
       defaultHotkey: 'Shift+Enter',
     },
@@ -338,7 +337,7 @@ export class UiMain implements m.ClassComponent {
       );
     }
 
-    const omniboxMode = globals.omnibox.omniboxMode;
+    const omniboxMode = globals.omnibox.mode;
 
     if (omniboxMode === OmniboxMode.Command) {
       return this.renderCommandOmnibox();
@@ -379,14 +378,14 @@ export class UiMain implements m.ClassComponent {
       extraClasses: 'prompt-mode',
       closeOnOutsideClick: true,
       options,
-      selectedOptionIndex: globals.omnibox.omniboxSelectionIndex,
+      selectedOptionIndex: globals.omnibox.selectionIndex,
       onSelectedOptionChanged: (index) => {
-        globals.omnibox.setOmniboxSelectionIndex(index);
+        globals.omnibox.setSelectionIndex(index);
         raf.scheduleFullRedraw();
       },
       onInput: (value) => {
         globals.omnibox.setText(value);
-        globals.omnibox.setOmniboxSelectionIndex(0);
+        globals.omnibox.setSelectionIndex(0);
         raf.scheduleFullRedraw();
       },
       onSubmit: (value, _alt) => {
@@ -440,14 +439,14 @@ export class UiMain implements m.ClassComponent {
       options,
       closeOnSubmit: true,
       closeOnOutsideClick: true,
-      selectedOptionIndex: globals.omnibox.omniboxSelectionIndex,
+      selectedOptionIndex: globals.omnibox.selectionIndex,
       onSelectedOptionChanged: (index) => {
-        globals.omnibox.setOmniboxSelectionIndex(index);
+        globals.omnibox.setSelectionIndex(index);
         raf.scheduleFullRedraw();
       },
       onInput: (value) => {
         globals.omnibox.setText(value);
-        globals.omnibox.setOmniboxSelectionIndex(0);
+        globals.omnibox.setSelectionIndex(0);
         raf.scheduleFullRedraw();
       },
       onClose: () => {
@@ -509,12 +508,10 @@ export class UiMain implements m.ClassComponent {
   }
 
   renderSearchOmnibox(): m.Children {
-    const omniboxState = globals.state.omniboxState;
-    const displayStepThrough =
-      omniboxState.omnibox.length >= 4 || omniboxState.force;
+    const results = globals.searchManager.searchResults;
 
     return m(Omnibox, {
-      value: globals.state.omniboxState.omnibox,
+      value: globals.searchManager.searchText,
       placeholder: "Search or type '>' for commands or ':' for SQL mode",
       inputRef: UiMain.OMNIBOX_INPUT_REF,
       onInput: (value, prev) => {
@@ -527,7 +524,9 @@ export class UiMain implements m.ClassComponent {
             return;
           }
         }
-        globals.dispatch(Actions.setOmnibox({omnibox: value, mode: 'SEARCH'}));
+        if (value.length >= 4) {
+          globals.searchManager.search(value);
+        }
       },
       onClose: () => {
         if (this.omniboxInputEl) {
@@ -535,36 +534,35 @@ export class UiMain implements m.ClassComponent {
         }
       },
       onSubmit: (value, _mod, shift) => {
-        executeSearch(shift);
-        globals.dispatch(
-          Actions.setOmnibox({omnibox: value, mode: 'SEARCH', force: true}),
-        );
+        globals.searchManager.search(value);
+        if (shift) {
+          globals.searchManager.stepBackwards();
+        }
+        {
+          globals.searchManager.stepForward();
+        }
         if (this.omniboxInputEl) {
           this.omniboxInputEl.blur();
         }
       },
-      rightContent: displayStepThrough && this.renderStepThrough(),
+      rightContent:
+        results &&
+        this.renderStepThrough(
+          globals.searchManager.resultIndex,
+          results.totalResults,
+        ),
     });
   }
 
-  private renderStepThrough() {
+  private renderStepThrough(index: number, total: number) {
     return m(
       '.stepthrough',
-      m(
-        '.current',
-        `${
-          globals.currentSearchResults.totalResults === 0
-            ? '0 / 0'
-            : `${globals.state.searchIndex + 1} / ${
-                globals.currentSearchResults.totalResults
-              }`
-        }`,
-      ),
+      m('.current', `${index === 0 ? '0 / 0' : `${index + 1} / ${total}`}`),
       m(
         'button',
         {
           onclick: () => {
-            executeSearch(true /* reverse direction */);
+            globals.searchManager.stepBackwards();
           },
         },
         m('i.material-icons.left', 'keyboard_arrow_left'),
@@ -573,7 +571,7 @@ export class UiMain implements m.ClassComponent {
         'button',
         {
           onclick: () => {
-            executeSearch();
+            globals.searchManager.stepForward();
           },
         },
         m('i.material-icons.right', 'keyboard_arrow_right'),
@@ -655,7 +653,7 @@ export class UiMain implements m.ClassComponent {
           );
         }
       }
-      globals.omnibox.clearOmniboxFocusFlag();
+      globals.omnibox.clearFocusFlag();
     }
   }
 }
