@@ -158,6 +158,11 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
     const currentSelection = globals.state.selection;
     const pinned = attrs.track.isPinned;
 
+    const titleAndChips = [
+      attrs.title,
+      attrs.chips && renderChips(attrs.chips),
+    ];
+
     return m(
       `.track-shell[draggable=true]`,
       {
@@ -176,9 +181,7 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
         '.track-menubar',
         m(
           'h1',
-          {
-            title: attrs.track.displayName,
-          },
+          m('.popup', titleAndChips),
           m(
             MiddleEllipsis,
             {text: attrs.title},
