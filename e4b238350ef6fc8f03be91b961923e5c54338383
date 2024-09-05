@@ -1,6 +1,155 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a2c5c4a_7f8208fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-05T13:58:47Z",
+      "side": 1,
+      "message": "I\u0027m so happy to see so much state and so many actions being removed!",
+      "revId": "e4b238350ef6fc8f03be91b961923e5c54338383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2719d79b_ff1f49dd",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-05T13:58:47Z",
+      "side": 1,
+      "message": "This monitor only does a shallow comparison to detect changes. Does change detection still work after moving selection out of the immer managed state?",
+      "revId": "e4b238350ef6fc8f03be91b961923e5c54338383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5d453a3_ded80aa6",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-05T13:58:47Z",
+      "side": 1,
+      "message": "Mutating the current selection object like this might result in bugs, as a lot of places still expect it to be immutable.",
+      "range": {
+        "startLine": 69,
+        "startChar": 6,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "revId": "e4b238350ef6fc8f03be91b961923e5c54338383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79e4f016_28fd441d",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-05T13:58:47Z",
+      "side": 1,
+      "message": "Same as above (selection object mutation)",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 5
+      },
+      "revId": "e4b238350ef6fc8f03be91b961923e5c54338383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f64d59c_64188516",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-05T13:58:47Z",
+      "side": 1,
+      "message": "Redundant comment",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 6
+      },
+      "revId": "e4b238350ef6fc8f03be91b961923e5c54338383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3200356f_550ad67d",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-05T13:58:47Z",
+      "side": 1,
+      "message": "Is this comment still relevant?",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 61
+      },
+      "revId": "e4b238350ef6fc8f03be91b961923e5c54338383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a34e97_cadee68d",
+        "filename": "ui/src/public/note.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-05T13:58:47Z",
+      "side": 1,
+      "message": "Nit",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 34
+      },
+      "revId": "e4b238350ef6fc8f03be91b961923e5c54338383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ec5bb05_39125738",
@@ -43,6 +192,29 @@
         "startChar": 0,
         "endLine": 33,
         "endChar": 26
+      },
+      "revId": "e4b238350ef6fc8f03be91b961923e5c54338383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bad4a7e2_dc6ea52f",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-05T13:58:47Z",
+      "side": 1,
+      "message": "As discussed offline, I think all these selection properties should be readonly - this would warn us about the other mutation issues I commented on at build time.",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 13
       },
       "revId": "e4b238350ef6fc8f03be91b961923e5c54338383",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
