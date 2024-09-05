@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6ebb089_d80fc671",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893467
+      },
+      "writtenOn": "2024-09-05T01:42:48Z",
+      "side": 1,
+      "message": "\n    \"shell del procesador de seguimiento\" : { \n        \"linux_arm64\" : { \n            \"hash\" : \"bb4e52b14323b733f66118e9f1bc146e2b2ad811\" , \n            \"ruta_remota_completa\" : \"perfecto-luci-artifacts/v47.0/linux-arm64/trace_processor_shell\" \n        },\n        \"ganar\" : { \n            \"hash\" : \"1a1fb233dde0b1245465e61172c2bcff014f3a13\" , \n            \"ruta_remota_completa\" : \"chromium-telemetry/perfetto_binaries/trace_processor_shell/win/94c1ed8940d1db8c1c75088374843135655aff34/trace_processor_shell.exe\" \n        },\n        \"brazo_linux\" : { \n            \"hash\" : \"b5e5fcaf0e8ae5af509255c50c116d2ad6308221\" , \n            \"ruta_remota_completa\" : \"perfecto-luci-artifacts/v47.0/linux-arm/trace_processor_shell\" \n        },\n        \"mac\" : { \n            \"hash\" : \"f5d83eca972747f7c3db9f35c07ed57902418e8c\" , \n            \"ruta_remota_completa\" : \"chromium-telemetry/perfetto_binaries/trace_processor_shell/mac/881ad50c05049ca13d4b34e4f92f4167de5ac52a/trace_processor_shell\" \n        },\n        \"mac_arm64\" : { \n            \"almohadilla\" : \"7f99f145d5e23e95081b93ec3cef9eecf27679e1\" , \n            \"ruta_remota_completa\" : \"perfecto-luci-artifacts/v47.0/mac-arm64/trace_processor_shell\" \n        },\n        \"linux\" : { \n            \"hash\" : \"65f8f25567da2cd8046516d43b308ec52cfe74b0\" , \n            \"ruta_remota_completa\" : \"chromium-telemetry/perfetto_binaries/trace_processor_shell/linux/94c1ed8940d1db8c1c75088374843135655aff34/trace_processor_shell\" \n        }\n    },\n    \"perfil_de_potencia.sql\" : { \n        \"hash\" : \"5bc5eae952c72d04403409a56838f66da13394d6\" , \n        \"ruta_remota_completa\" : \"chrome-telemetry/perfetto_data/power_profile.sql/20200713T171147/power_profile.sql\" \n    }\n}",
+      "revId": "51bf84f1dbb8f815e59aeb5ebe839d39c99fda4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
