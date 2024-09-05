@@ -12,20 +12,20 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Store} from '../base/store';
-import {CurrentSearchResults} from '../common/search_data';
-import {State} from '../common/state';
-import {TimelineImpl} from '../core/timeline';
-import {TraceInfo} from '../public/trace_info';
+import {CurrentSearchResults} from './search_data';
 
-export interface AppContext {
-  readonly store: Store<State>;
-  readonly state: State;
-  readonly traceContext: TraceInfo;
+// TODO(primiano): this class should inherit all the (cleaned) business logic
+// of search_controllers.ts. Right now I'm not touching much because I know
+// altimin@ is doing something around search_controller. I need this just to
+// break a dependency cycle between globals and search_overview_track.ts.
 
-  // TODO(stevegolton): This could probably be moved into TraceContext.
-  readonly timeline: TimelineImpl;
-
-  // TODO(stevegolton): Move this into the search subsystem when it exists.
-  readonly currentSearchResults: CurrentSearchResults;
+export class SearchManager {
+  currentSearchResults: CurrentSearchResults = {
+    eventIds: new Float64Array(0),
+    tses: new BigInt64Array(0),
+    utids: new Float64Array(0),
+    trackUris: [],
+    sources: [],
+    totalResults: 0,
+  };
 }

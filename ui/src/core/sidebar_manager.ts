@@ -1,4 +1,4 @@
-// Copyright (C) 2019 The Android Open Source Project
+// Copyright (C) 2024 The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,19 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-export type SearchSource = 'cpu' | 'log' | 'slice' | 'track';
+import {Registry} from '../base/registry';
+import {SidebarManager, SidebarMenuItem} from '../public/sidebar';
 
-export interface SearchSummary {
-  tsStarts: BigInt64Array;
-  tsEnds: BigInt64Array;
-  count: Uint8Array;
-}
+export class SidebarManagerImpl implements SidebarManager {
+  readonly menuItems = new Registry<SidebarMenuItem>((m) => m.commandId);
 
-export interface CurrentSearchResults {
-  eventIds: Float64Array;
-  tses: BigInt64Array;
-  utids: Float64Array;
-  trackUris: string[];
-  sources: SearchSource[];
-  totalResults: number;
+  addMenuItem(menuItem: SidebarMenuItem): Disposable {
+    return this.menuItems.register(menuItem);
+  }
 }

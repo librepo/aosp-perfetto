@@ -12,6 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+export interface OmniboxManager {
+  prompt(text: string, options?: PromptOption[] | undefined): Promise<string>;
+}
+
 export interface PromptOption {
   key: string;
   displayName: string;
