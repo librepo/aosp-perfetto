@@ -427,6 +427,30 @@
       },
       "revId": "e4b238350ef6fc8f03be91b961923e5c54338383",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "562d9c98_7a2c7b2d",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-05T15:14:34Z",
+      "side": 1,
+      "message": "this is a far larger refactor and you need to discuss with Steve. Steve and I had this discussion before I think. I can\u0027t recall why we ended up with number in the end. I think to avoid annoying conversions everywhere",
+      "parentUuid": "6692b274_e201e76f",
+      "range": {
+        "startLine": 115,
+        "startChar": 11,
+        "endLine": 115,
+        "endChar": 17
+      },
+      "revId": "e4b238350ef6fc8f03be91b961923e5c54338383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
