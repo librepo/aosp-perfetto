@@ -22,6 +22,30 @@
       },
       "revId": "e4b238350ef6fc8f03be91b961923e5c54338383",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b2b59e_1338fc81",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-05T13:27:22Z",
+      "side": 1,
+      "message": "(I don\u0027t see anyone in plugins actually using it now)",
+      "parentUuid": "9ec5bb05_39125738",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 26
+      },
+      "revId": "e4b238350ef6fc8f03be91b961923e5c54338383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
