@@ -16,6 +16,24 @@
       "message": "Could you provide more context about the regression?",
       "revId": "43f9c8efc1d77b9cfc0bae6b69eac1dacc52cace",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19780909_cb0d2fd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-09-05T04:25:04Z",
+      "side": 1,
+      "message": "It was flagged here http://b/364320870\n\nIt is not clear to me how this change is related but I have followed their instruction to revert it first.",
+      "parentUuid": "7b4e389b_e94ea6c9",
+      "revId": "43f9c8efc1d77b9cfc0bae6b69eac1dacc52cace",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
