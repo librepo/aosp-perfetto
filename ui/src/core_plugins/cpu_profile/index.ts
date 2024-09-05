@@ -83,7 +83,7 @@ class CpuProfile implements PerfettoPlugin {
           utid,
         ),
       });
-      const group = getOrCreateGroupForThread(ctx.timeline.workspace, utid);
+      const group = getOrCreateGroupForThread(ctx.workspace, utid);
       const track = new TrackNode(uri, displayName);
       track.sortOrder = -40;
       group.insertChildInOrder(track);

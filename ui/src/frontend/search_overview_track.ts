@@ -18,14 +18,13 @@ import {TimeScale} from '../base/time_scale';
 import {AsyncLimiter} from '../base/async_limiter';
 import {AsyncDisposableStack} from '../base/disposable_stack';
 import {createVirtualTable} from '../trace_processor/sql_utils';
-import {SearchSummary} from '../common/search_data';
+import {SearchSummary} from '../core/search_data';
 import {escapeSearchQuery} from '../trace_processor/query_utils';
 import {calculateResolution} from '../common/resolution';
-import {OmniboxState} from '../common/state';
+import {OmniboxState, State} from '../common/state';
 import {Optional} from '../base/utils';
-import {AppContext} from './app_context';
-import {Engine} from '../trace_processor/engine';
 import {LONG, NUM} from '../trace_processor/query_result';
+import {TraceImpl} from '../core/app_trace_impl';
 
 export interface SearchOverviewTrack extends AsyncDisposable {
   render(ctx: CanvasRenderingContext2D, size: Size2D): void;
@@ -35,13 +34,14 @@ export interface SearchOverviewTrack extends AsyncDisposable {
  * This function describes a pseudo-track that renders the search overview
  * blobs.
  *
- * @param engine The engine to use for loading data.
+ * @param trace The TraceImpl instance for the currently loaded trace.
  * @returns A new search overview renderer.
  */
 export async function createSearchOverviewTrack(
-  engine: Engine,
-  app: AppContext,
+  trace: TraceImpl,
+  globalState: State,
 ): Promise<SearchOverviewTrack> {
+  const engine = trace.engine;
   const trash = new AsyncDisposableStack();
   trash.use(
     await createVirtualTable(engine, 'search_summary_window', 'window'),
@@ -95,7 +95,7 @@ export async function createSearchOverviewTrack(
       utids.push(it.utid);
     }
 
-    const cpus = app.traceContext.cpus;
+    const cpus = trace.traceInfo.cpus;
     const maxCpu = Math.max(...cpus, -1);
 
     const res = await engine.query(`
@@ -134,11 +134,11 @@ export async function createSearchOverviewTrack(
   }
 
   function maybeUpdate(size: Size2D) {
-    const omniboxState = app.state.omniboxState;
+    const omniboxState = globalState.omniboxState;
     if (omniboxState === undefined || omniboxState.mode === 'COMMAND') {
       return;
     }
-    const newSpan = app.timeline.visibleWindow;
+    const newSpan = trace.timeline.visibleWindow;
     const newOmniboxState = omniboxState;
     const newResolution = calculateResolution(newSpan, size.width);
     const newTimeSpan = newSpan.toTimeSpan();
@@ -182,7 +182,7 @@ export async function createSearchOverviewTrack(
     ctx: CanvasRenderingContext2D,
     size: Size2D,
   ): void {
-    const visibleWindow = app.timeline.visibleWindow;
+    const visibleWindow = trace.timeline.visibleWindow;
     const timescale = new TimeScale(visibleWindow, {
       left: 0,
       right: size.width,
@@ -206,9 +206,10 @@ export async function createSearchOverviewTrack(
         size.height,
       );
     }
-    const index = app.state.searchIndex;
-    if (index !== -1 && index < app.currentSearchResults.tses.length) {
-      const start = app.currentSearchResults.tses[index];
+    const index = globalState.searchIndex;
+    const currentSearchResults = trace.search.currentSearchResults;
+    if (index !== -1 && index < currentSearchResults.tses.length) {
+      const start = currentSearchResults.tses[index];
       if (start !== -1n) {
         const triangleStart = Math.max(
           timescale.timeToPx(Time.fromRaw(start)),

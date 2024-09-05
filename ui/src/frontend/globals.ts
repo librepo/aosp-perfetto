@@ -23,37 +23,29 @@ import {
   ConversionJobName,
   ConversionJobStatus,
 } from '../common/conversion_jobs';
-import {createEmptyState} from '../common/empty_state';
-import {CurrentSearchResults} from '../common/search_data';
+import {CurrentSearchResults} from '../core/search_data';
 import {EngineConfig, State} from '../common/state';
-import {TabManagerImpl} from '../core/tab_manager';
 import {TimestampFormat, timestampFormat} from '../core/timestamp_format';
-import {TrackManagerImpl} from '../core/track_manager';
 import {setPerfHooks} from '../core/perf';
 import {raf} from '../core/raf_scheduler';
 import {ServiceWorkerController} from './service_worker_controller';
-import {Engine, EngineBase} from '../trace_processor/engine';
+import {EngineBase} from '../trace_processor/engine';
 import {HttpRpcState} from '../trace_processor/http_rpc_engine';
 import type {Analytics} from './analytics';
-import {TimelineImpl} from '../core/timeline';
 import {SliceSqlId} from '../trace_processor/sql_utils/core_types';
-import {SelectionManagerImpl} from '../core/selection_manager';
 import {Selection, SelectionOpts} from '../public/selection';
 import {Optional, exists} from '../base/utils';
-import {OmniboxManagerImpl} from '../core/omnibox_manager';
 import {SerializedAppState} from '../common/state_serialization_schema';
 import {getServingRoot} from '../base/http_utils';
 import {
   createSearchOverviewTrack,
   SearchOverviewTrack,
 } from './search_overview_track';
-import {AppContext} from './app_context';
-import {TraceContext} from './trace_context';
-import {Registry} from '../base/registry';
-import {SidebarMenuItem} from '../public/sidebar';
 import {Workspace} from '../public/workspace';
 import {ratelimit} from './rate_limiters';
-import {NoteManagerImpl} from '../core/note_manager';
+import {AppImpl, TraceImpl} from '../core/app_trace_impl';
+import {createFakeTraceImpl} from '../common/fake_trace_impl';
+import {createEmptyState} from '../common/empty_state';
 
 const INSTANT_FOCUS_DURATION = 1n;
 const INCOMPLETE_SLICE_DURATION = 30_000n;
@@ -150,18 +142,6 @@ export interface ThreadDesc {
 }
 type ThreadMap = Map<number, ThreadDesc>;
 
-export const defaultTraceContext: TraceContext = {
-  traceTitle: '',
-  traceUrl: '',
-  start: Time.ZERO,
-  end: Time.fromSeconds(10),
-  realtimeOffset: Time.ZERO,
-  utcOffset: Time.ZERO,
-  traceTzOffset: Time.ZERO,
-  cpus: [],
-  gpuCount: 0,
-};
-
 interface SqlModule {
   readonly name: string;
   readonly sql: string;
@@ -172,18 +152,16 @@ interface SqlPackage {
   readonly modules: SqlModule[];
 }
 
-const DEFAULT_WORKSPACE_NAME = 'Default Workspace';
-
 /**
  * Global accessors for state/dispatch in the frontend.
  */
-class Globals implements AppContext {
+class Globals {
   readonly root = getServingRoot();
 
+  private _trace: TraceImpl;
   private _testing = false;
-  private _dispatchMultiple?: DispatchMultiple = undefined;
   private _store = createStore<State>(createEmptyState());
-  private _timeline?: TimelineImpl = undefined;
+  private _dispatchMultiple?: DispatchMultiple = undefined;
   private _serviceWorkerController?: ServiceWorkerController = undefined;
   private _logging?: Analytics = undefined;
   private _isInternalUser: boolean | undefined = undefined;
@@ -206,17 +184,8 @@ class Globals implements AppContext {
   private _jobStatus?: Map<ConversionJobName, ConversionJobStatus> = undefined;
   private _embeddedMode?: boolean = undefined;
   private _hideSidebar?: boolean = undefined;
-  private _cmdManager = new CommandManagerImpl();
-  private _tabManager = new TabManagerImpl();
-  private _trackManager = new TrackManagerImpl();
-  private _selectionManager = new SelectionManagerImpl();
-  private _noteManager = new NoteManagerImpl(this._selectionManager);
   private _hasFtrace: boolean = false;
   private _searchOverviewTrack?: SearchOverviewTrack;
-  readonly workspaces: Workspace[] = [];
-  private _currentWorkspace: Workspace;
-
-  omnibox = new OmniboxManagerImpl();
 
   scrollToTrackUri?: string;
   httpRpcState: HttpRpcState = {connected: false};
@@ -225,35 +194,27 @@ class Globals implements AppContext {
   showTraceErrorPopup = true;
   extraSqlPackages: SqlPackage[] = [];
 
-  traceContext = defaultTraceContext;
-
-  readonly sidebarMenuItems = new Registry<SidebarMenuItem>((m) => m.commandId);
+  get sidebarMenuItems() {
+    return AppImpl.instance.sidebar.menuItems;
+  }
 
   get workspace(): Workspace {
-    return this._currentWorkspace;
-  }
-
-  resetWorkspaces(): void {
-    this.workspaces.length = 0;
-    const defaultWorkspace = new Workspace(DEFAULT_WORKSPACE_NAME);
-    this.workspaces.push(defaultWorkspace);
-    this._currentWorkspace = defaultWorkspace;
-  }
-
-  switchWorkspace(workspace: Workspace): void {
-    this._currentWorkspace = workspace;
+    return this._trace?.workspace;
   }
 
   // This is the app's equivalent of a plugin's onTraceLoad() function.
-  // TODO(stevegolton): Eventually initialization that should be done on trace
-  // load should be moved into here, and then we can remove TraceController
-  // entirely
-  async onTraceLoad(engine: Engine, traceCtx: TraceContext): Promise<void> {
-    this.traceContext = traceCtx;
+  // TODO(primiano): right now this is used to inject the TracImpl class into
+  // globals, so it can hop consistently all its accessors to it. Once globals
+  // is gone, figure out what to do with createSearchOverviewTrack().
+  async onTraceLoad(trace: TraceImpl): Promise<void> {
+    this._trace = trace;
 
-    const {start, end} = traceCtx;
-    this._timeline = new TimelineImpl(new TimeSpan(start, end));
-    this._timeline.retriggerControllersOnChange = () =>
+    this._trace.selection.onSelectionChange = (
+      _s: Selection,
+      opts: SelectionOpts,
+    ) => this.handleSelectionOpts(opts);
+
+    this._trace.timeline.retriggerControllersOnChange = () =>
       ratelimit(() => this.store.edit(() => {}), 50);
 
     // TODO(stevegolton): Even though createSearchOverviewTrack() returns a
@@ -274,11 +235,10 @@ class Globals implements AppContext {
     //
     // Alternatively we could decide that we don't want to support switching
     // traces at all, in which case we can ignore tear down entirely.
-    this._searchOverviewTrack = await createSearchOverviewTrack(engine, this);
-
-    // Reset the trackManager - this clears out the cache and any registered
-    // tracks
-    this._trackManager = new TrackManagerImpl();
+    this._searchOverviewTrack = await createSearchOverviewTrack(
+      trace,
+      this._store.state,
+    );
   }
 
   // Used for permalink load by trace_controller.ts.
@@ -287,27 +247,18 @@ class Globals implements AppContext {
   // TODO(hjd): Remove once we no longer need to update UUID on redraw.
   private _publishRedraw?: () => void = undefined;
 
-  private _currentSearchResults: CurrentSearchResults = {
-    eventIds: new Float64Array(0),
-    tses: new BigInt64Array(0),
-    utids: new Float64Array(0),
-    trackUris: [],
-    sources: [],
-    totalResults: 0,
-  };
-
   engines = new Map<string, EngineBase>();
 
   constructor() {
-    const {start, end} = defaultTraceContext;
-    this._timeline = new TimelineImpl(new TimeSpan(start, end));
-    const defaultWorkspace = new Workspace(DEFAULT_WORKSPACE_NAME);
-    this.workspaces.push(defaultWorkspace);
-    this._currentWorkspace = defaultWorkspace;
-    this._selectionManager.onSelectionChange = (
-      _s: Selection,
-      opts: SelectionOpts,
-    ) => this.handleSelectionOpts(opts);
+    // TODO(primiano): we do this to avoid making all our members possibly
+    // undefined, which would cause a drama of if (!=undefined) all over the
+    // code. This is not pretty, but this entire file is going to be nuked from
+    // orbit soon.
+    this._trace = createFakeTraceImpl();
+
+    // We just want an empty instance of TraceImpl but don't want to mark it
+    // as the current trace, otherwise this will trigger the plugins' OnLoad().
+    AppImpl.instance.closeCurrentTrace();
   }
 
   initialize(
@@ -337,6 +288,10 @@ class Globals implements AppContext {
     this._logging = initAnalytics();
 
     // TODO(hjd): Unify trackDataStore, queryResults, overviewStore, threads.
+    // TODO(primiano): for posterity: these assignments below are completely
+    // pointless and could be done as member variable initializers, as
+    // initialize() is only called ever once. (But then i'm going to kill this
+    // entire file soon).
     this._trackDataStore = new Map<string, {}>();
     this._overviewStore = new Map<string, QuantizedLoad[]>();
     this._aggregateDataStore = new Map<string, AggregateData>();
@@ -347,12 +302,6 @@ class Globals implements AppContext {
     this._visibleFlowCategories = new Map<string, boolean>();
     this._threadStateDetails = {};
     this.engines.clear();
-    this._selectionManager.clear();
-  }
-
-  // Only initialises the store - useful for testing.
-  initStore(initialState: State) {
-    this._store = createStore(initialState);
   }
 
   get publishRedraw(): () => void {
@@ -364,11 +313,11 @@ class Globals implements AppContext {
   }
 
   get state(): State {
-    return assertExists(this._store).state;
+    return this._store.state;
   }
 
   get store(): Store<State> {
-    return assertExists(this._store);
+    return this._store;
   }
 
   dispatch(action: DeferredAction) {
@@ -380,7 +329,7 @@ class Globals implements AppContext {
   }
 
   get timeline() {
-    return assertExists(this._timeline);
+    return this._trace.timeline;
   }
 
   get logging() {
@@ -392,6 +341,18 @@ class Globals implements AppContext {
   }
 
   // TODO(hjd): Unify trackDataStore, queryResults, overviewStore, threads.
+
+  get omnibox() {
+    return AppImpl.instance.omnibox;
+  }
+
+  // TODO(primiano): this should be really renamed to traceInfo, but doing so
+  // creates extra churn. Not worth it as we are going to get rid of this file
+  // soon.
+  get traceContext() {
+    return this._trace.traceInfo;
+  }
+
   get overviewStore(): OverviewStore {
     return assertExists(this._overviewStore);
   }
@@ -481,11 +442,11 @@ class Globals implements AppContext {
   }
 
   get currentSearchResults() {
-    return this._currentSearchResults;
+    return this._trace.search.currentSearchResults;
   }
 
   set currentSearchResults(results: CurrentSearchResults) {
-    this._currentSearchResults = results;
+    this._trace.search.currentSearchResults = results;
   }
 
   set hasFtrace(value: boolean) {
@@ -609,23 +570,23 @@ class Globals implements AppContext {
   }
 
   get commandManager(): CommandManagerImpl {
-    return assertExists(this._cmdManager);
+    return AppImpl.instance.commands;
   }
 
   get tabManager() {
-    return this._tabManager;
+    return this._trace.tabs;
   }
 
   get trackManager() {
-    return this._trackManager;
+    return this._trace.tracks;
   }
 
   get selectionManager() {
-    return this._selectionManager;
+    return this._trace.selection;
   }
 
   get noteManager() {
-    return this._noteManager;
+    return this._trace.notes;
   }
 
   // Offset between t=0 and the configured time domain.
@@ -634,14 +595,14 @@ class Globals implements AppContext {
     switch (fmt) {
       case TimestampFormat.Timecode:
       case TimestampFormat.Seconds:
-        return this.traceContext.start;
+        return this._trace.traceInfo.start;
       case TimestampFormat.Raw:
       case TimestampFormat.RawLocale:
         return Time.ZERO;
       case TimestampFormat.UTC:
-        return this.traceContext.utcOffset;
+        return this._trace.traceInfo.utcOffset;
       case TimestampFormat.TraceTz:
-        return this.traceContext.traceTzOffset;
+        return this._trace.traceInfo.traceTzOffset;
       default:
         const x: never = fmt;
         throw new Error(`Unsupported format ${x}`);

@@ -31,7 +31,7 @@ class ChromeTasksPlugin implements PerfettoPlugin {
   async onTraceLoad(ctx: Trace) {
     await this.createTracks(ctx);
 
-    ctx.registerCommand({
+    ctx.commands.registerCommand({
       id: 'org.chromium.ChromeTasks.ShowChromeTasksTable',
       name: 'Show chrome_tasks table',
       callback: () =>
@@ -105,7 +105,7 @@ class ChromeTasksPlugin implements PerfettoPlugin {
         title,
       });
       group.insertChildInOrder(new TrackNode(uri, title));
-      ctx.timeline.workspace.insertChildInOrder(group);
+      ctx.workspace.insertChildInOrder(group);
     }
 
     ctx.registerDetailsPanel(

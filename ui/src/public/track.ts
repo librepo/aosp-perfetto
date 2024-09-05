@@ -22,6 +22,14 @@ import {HighPrecisionTimeSpan} from '../base/high_precision_time_span';
 import {ColorScheme} from './color_scheme';
 import {TrackSelectionDetailsPanel} from './details_panel';
 
+export interface TrackManager {
+  findTrack(
+    predicate: (desc: TrackDescriptor) => boolean | undefined,
+  ): TrackDescriptor | undefined;
+  getAllTracks(): TrackDescriptor[];
+  getTrack(uri: string): TrackDescriptor | undefined;
+}
+
 export interface TrackContext {
   // This track's URI, used for making selections et al.
   readonly trackUri: string;

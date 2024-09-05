@@ -72,7 +72,7 @@ class PerfSamplesProfilePlugin implements PerfettoPlugin {
           upid,
         ),
       });
-      const group = getOrCreateGroupForProcess(ctx.timeline.workspace, upid);
+      const group = getOrCreateGroupForProcess(ctx.workspace, upid);
       const track = new TrackNode(uri, title);
       track.sortOrder = -40;
       group.insertChildInOrder(track);
@@ -119,7 +119,7 @@ class PerfSamplesProfilePlugin implements PerfettoPlugin {
           utid,
         ),
       });
-      const group = getOrCreateGroupForThread(ctx.timeline.workspace, utid);
+      const group = getOrCreateGroupForThread(ctx.workspace, utid);
       const track = new TrackNode(uri, displayName);
       track.sortOrder = -50;
       group.insertChildInOrder(track);

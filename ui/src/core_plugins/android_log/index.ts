@@ -61,7 +61,7 @@ class AndroidLog implements PerfettoPlugin {
         tags: {kind: ANDROID_LOGS_TRACK_KIND},
         track: new AndroidLogTrack(ctx.engine),
       });
-      ctx.timeline.workspace.insertChildInOrder(new TrackNode(uri, title));
+      ctx.workspace.insertChildInOrder(new TrackNode(uri, title));
     }
 
     const androidLogsTabUri = 'perfetto.AndroidLog#tab';
@@ -83,10 +83,10 @@ class AndroidLog implements PerfettoPlugin {
     });
 
     if (logCount > 0) {
-      ctx.addDefaultTab(androidLogsTabUri);
+      ctx.tabs.addDefaultTab(androidLogsTabUri);
     }
 
-    ctx.registerCommand({
+    ctx.commands.registerCommand({
       id: 'perfetto.AndroidLog#ShowLogsTab',
       name: 'Show android logs tab',
       callback: () => {

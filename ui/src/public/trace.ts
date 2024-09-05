@@ -13,15 +13,14 @@
 // limitations under the License.
 
 import {Migrate, Store} from '../base/store';
-import {time, TimeSpan} from '../base/time';
-import {TraceContext} from '../frontend/trace_context';
+import {TraceInfo} from './trace_info';
 import {Engine} from '../trace_processor/engine';
 import {App} from './app';
-import {PromptOption} from './omnibox';
-import {TabDescriptor} from './tab';
-import {TrackDescriptor} from './track';
+import {TabDescriptor, TabManager} from './tab';
+import {TrackDescriptor, TrackManager} from './track';
 import {LegacyDetailsPanel} from './details_panel';
-import {Workspace} from './workspace';
+import {Timeline} from './timeline';
+import {Workspace, WorkspaceManager} from './workspace';
 
 /**
  * The main API endpoint to interact programmaticaly with the UI and alter its
@@ -33,60 +32,41 @@ import {Workspace} from './workspace';
  */
 export interface Trace extends App {
   readonly engine: Engine;
-
-  // Control over the main timeline.
-  timeline: {
-    // Bring a timestamp into view.
-    panToTimestamp(ts: time): void;
-
-    // Move the viewport
-    setViewportTime(start: time, end: time): void;
-
-    // A span representing the current viewport location
-    readonly viewport: TimeSpan;
-
-    // Access the default workspace - used for adding, removing and reorganizing
-    // tracks
-    readonly workspace: Workspace;
-  };
-
-  // Control over the bottom details pane.
-  tabs: {
-    // Creates a new tab running the provided query.
-    openQuery(query: string, title: string): void;
-
-    // Add a tab to the tab bar (if not already) and focus it.
-    showTab(uri: string): void;
-
-    // Remove a tab from the tab bar.
-    hideTab(uri: string): void;
-  };
+  readonly timeline: Timeline;
+  readonly tabs: TabManager;
+  readonly tracks: TrackManager;
+  readonly workspace: Workspace;
+  readonly workspaces: WorkspaceManager;
 
   // Register a new track against a unique key known as a URI. The track is not
   // shown by default and callers need to either manually add it to a
   // Workspace or use registerTrackAndShowOnTraceLoad() below.
-  registerTrack(trackDesc: TrackDescriptor): void;
+  registerTrack(trackDesc: TrackDescriptor): Disposable;
 
   // Register a new tab for this plugin. Will be unregistered when the plugin
   // is deactivated or when the trace is unloaded.
-  registerTab(tab: TabDescriptor): void;
+  registerTab(tab: TabDescriptor): Disposable;
 
-  // Suggest that a tab should be shown immediately.
-  addDefaultTab(uri: string): void;
+  // TODO(primiano): there is some idiosyncrasy on the name vs arg here. It
+  // looks like only LegacyDetailsPanel is exposed to plugins, and the only
+  // usage of the (non-legacy)DetailsPanel (NotesEditorTab) today is registered
+  // directly via tabManager.
+  registerDetailsPanel(detailsPanel: LegacyDetailsPanel): Disposable;
 
-  // Register a hook into the current selection tab rendering logic that allows
-  // customization of the current selection tab content.
-  registerDetailsPanel(sel: LegacyDetailsPanel): void;
+  // Creates and shows a tab with a tabular result for the given query.
+  // TODO(primiano): I am not convinced this belongs here, and, channeling my
+  // inner Steve, this should go under public/lib/query_result_tab.ts as a
+  // utility function that takes Trace as an argument. However right now I
+  // cannot move it because its deps are a bit too entangled.
+  addQueryResultsTab(query: string, title: string): void;
 
   // Create a store mounted over the top of this plugin's persistent state.
   mountStore<T>(migrate: Migrate<T>): Store<T>;
 
-  readonly trace: TraceContext;
+  readonly traceInfo: TraceInfo;
 
   // When the trace is opened via postMessage deep-linking, returns the sub-set
   // of postMessageData.pluginArgs[pluginId] for the current plugin. If not
   // present returns undefined.
   readonly openerPluginArgs?: {[key: string]: unknown};
-
-  prompt(text: string, options?: PromptOption[]): Promise<string>;
 }

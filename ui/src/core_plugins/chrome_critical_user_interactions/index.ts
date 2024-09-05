@@ -108,7 +108,7 @@ class CriticalUserInteractionPlugin implements PerfettoPlugin {
   }
 
   onActivate(ctx: App): void {
-    ctx.registerCommand({
+    ctx.commands.registerCommand({
       id: 'perfetto.CriticalUserInteraction.AddInteractionTrack',
       name: 'Add track: Chrome interactions',
       callback: () => addCriticalUserInteractionTrack(),
