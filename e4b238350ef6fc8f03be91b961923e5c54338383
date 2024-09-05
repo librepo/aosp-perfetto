@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6ae6cba_4e6f4df3",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-05T14:32:47Z",
+      "side": 1,
+      "message": "Made the selection object full readonly.",
+      "parentUuid": "2719d79b_ff1f49dd",
+      "revId": "e4b238350ef6fc8f03be91b961923e5c54338383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5d453a3_ded80aa6",
@@ -58,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2f84a1e_b06ab90b",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-05T14:32:47Z",
+      "side": 1,
+      "message": "right i just copied the code as-was, but you are right. changed.",
+      "parentUuid": "e5d453a3_ded80aa6",
+      "range": {
+        "startLine": 69,
+        "startChar": 6,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "revId": "e4b238350ef6fc8f03be91b961923e5c54338383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79e4f016_28fd441d",
@@ -71,6 +113,30 @@
       "writtenOn": "2024-09-05T13:58:47Z",
       "side": 1,
       "message": "Same as above (selection object mutation)",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 5
+      },
+      "revId": "e4b238350ef6fc8f03be91b961923e5c54338383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada12a6e_84cf254b",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-05T14:32:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79e4f016_28fd441d",
       "range": {
         "startLine": 83,
         "startChar": 4,
@@ -127,6 +193,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f23caea8_34289fa8",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-05T14:32:47Z",
+      "side": 1,
+      "message": "whoops, nope. removed",
+      "parentUuid": "3200356f_550ad67d",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 61
+      },
+      "revId": "e4b238350ef6fc8f03be91b961923e5c54338383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7a34e97_cadee68d",
@@ -140,6 +230,30 @@
       "writtenOn": "2024-09-05T13:58:47Z",
       "side": 1,
       "message": "Nit",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 34
+      },
+      "revId": "e4b238350ef6fc8f03be91b961923e5c54338383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "967a8752_f1f3e606",
+        "filename": "ui/src/public/note.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-05T14:32:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7a34e97_cadee68d",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -187,6 +301,30 @@
       "side": 1,
       "message": "(I don\u0027t see anyone in plugins actually using it now)",
       "parentUuid": "9ec5bb05_39125738",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 26
+      },
+      "revId": "e4b238350ef6fc8f03be91b961923e5c54338383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73738006_aa4c049a",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-05T14:32:47Z",
+      "side": 1,
+      "message": "Sadly most plugins use legacy selection still as there i no alternative\n\nhttps://cs.android.com/search?q\u003df:perfetto%2Fui%2Fsrc%2F.*plugins%20LegacySelection",
+      "parentUuid": "d1b2b59e_1338fc81",
       "range": {
         "startLine": 33,
         "startChar": 0,
