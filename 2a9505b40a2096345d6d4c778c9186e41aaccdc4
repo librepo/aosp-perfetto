@@ -16,6 +16,24 @@
       "message": "(lgtm, but you would need to update the generated protos as well)",
       "revId": "2a9505b40a2096345d6d4c778c9186e41aaccdc4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a86c67be_0c1b5217",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2024-09-05T14:31:09Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "81988430_98ee5b2c",
+      "revId": "2a9505b40a2096345d6d4c778c9186e41aaccdc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
