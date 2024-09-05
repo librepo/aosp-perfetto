@@ -16,6 +16,29 @@
       "message": "Looks great!",
       "revId": "27b7b58fe5d3268f3d377ac89398cb47a4e5d9b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49a27c77_30657f8d",
+        "filename": "ui/src/public/details_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-05T15:56:01Z",
+      "side": 1,
+      "message": "GenericSliceDetailsTabConfig is a mess. It\u0027s mostly used in Chrome plugins, so let me take a stab at killing it soon.",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 64
+      },
+      "revId": "27b7b58fe5d3268f3d377ac89398cb47a4e5d9b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

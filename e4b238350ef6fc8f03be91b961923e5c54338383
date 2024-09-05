@@ -359,6 +359,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74550dde_cb0dbfb3",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-05T15:56:01Z",
+      "side": 1,
+      "message": "Most of it is core_plugins, which have access to core/ anyway.\n\nThe only one that is not is [AndroidCujs](https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/ui/src/plugins/dev.perfetto.AndroidCujs/trackUtils.ts?q\u003df:perfetto%2Fui%2Fsrc%2F.*plugins%20LegacySelection%20-f:core_plugins).\n\nThis file makes me quite sad, because it feels like something that should be available to all plugins rather than plugins having to re-implement this themselves.",
+      "parentUuid": "73738006_aa4c049a",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 26
+      },
+      "revId": "e4b238350ef6fc8f03be91b961923e5c54338383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bad4a7e2_dc6ea52f",
@@ -443,6 +467,30 @@
       "side": 1,
       "message": "this is a far larger refactor and you need to discuss with Steve. Steve and I had this discussion before I think. I can\u0027t recall why we ended up with number in the end. I think to avoid annoying conversions everywhere",
       "parentUuid": "6692b274_e201e76f",
+      "range": {
+        "startLine": 115,
+        "startChar": 11,
+        "endLine": 115,
+        "endChar": 17
+      },
+      "revId": "e4b238350ef6fc8f03be91b961923e5c54338383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d24728f6_00f4b201",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-05T15:56:01Z",
+      "side": 1,
+      "message": "Yep. Was just asking as we have been adding new selection.",
+      "parentUuid": "562d9c98_7a2c7b2d",
       "range": {
         "startLine": 115,
         "startChar": 11,
