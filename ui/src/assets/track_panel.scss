@@ -24,6 +24,21 @@
   line-break: anywhere;
   white-space: nowrap;
   text-overflow: ellipsis;
+
+  .popup {
+    display: none;
+    box-shadow: 1px 1px 2px 2px var(--track-border-color);
+    border-radius: 2px;
+  }
+
+  &:hover .popup {
+    background: white;
+    color: black;
+    position: absolute;
+    text-overflow: unset;
+    display: inline;
+    pointer-events: none;
+  }
 }
 
 .track-content.pf-track-content-error {
