@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3632dcbe_e8409909",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-09-05T09:17:17Z",
+      "side": 1,
+      "message": "PTAL Updated to have both manual and generated schema",
+      "revId": "c4638b5e1a514dda9df057036a6fb74c7be55ffb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
