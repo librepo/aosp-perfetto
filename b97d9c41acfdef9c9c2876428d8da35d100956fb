@@ -16,6 +16,29 @@
       "message": "PTAnL?",
       "revId": "b97d9c41acfdef9c9c2876428d8da35d100956fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8740a47_ebbda652",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-06T14:51:27Z",
+      "side": 1,
+      "message": "Could you add a brief comment explaining why we are doing this?",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 40
+      },
+      "revId": "b97d9c41acfdef9c9c2876428d8da35d100956fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
