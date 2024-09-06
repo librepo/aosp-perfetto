@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "2295f93ad1a99f6cb64433b5eeec18d45e1ab621",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ec1a07b_a90e6fa8",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-06T13:10:33Z",
+      "side": 1,
+      "message": "We probably should have some backoff / throttling logic. \n\nWhat\u0027s the current behaviour when the extension is not installed?",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 0
+      },
+      "revId": "2295f93ad1a99f6cb64433b5eeec18d45e1ab621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
