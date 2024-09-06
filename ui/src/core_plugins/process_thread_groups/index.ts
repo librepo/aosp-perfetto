@@ -117,7 +117,8 @@ class ProcessThreadGroupsPlugin implements PerfettoPlugin {
       const {utid} = it;
 
       const threadGroup = getOrCreateGroupForThread(ctx.workspace, utid);
-      threadGroup.headless = true;
+      // threadGroup.headless = true;
+      threadGroup.expand();
       kernelThreadsGroup.insertChildInOrder(threadGroup);
 
       cache.threadGroups.set(utid, threadGroup);
@@ -326,7 +327,8 @@ class ProcessThreadGroupsPlugin implements PerfettoPlugin {
       const group = getOrCreateGroupForThread(ctx.workspace, utid);
       group.displayName = threadName ?? `Thread ${tid}`;
       cache.threadGroups.set(utid, group);
-      group.headless = true;
+      // group.headless = true;
+      group.expand();
       cache.processGroups.get(upid)?.insertChildInOrder(group);
     }
   }

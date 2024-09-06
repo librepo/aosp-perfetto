@@ -56,6 +56,7 @@ import {
 import {TagInput} from '../widgets/tag_input';
 import {SegmentedButtons} from '../widgets/segmented_buttons';
 import {MiddleEllipsis} from '../widgets/middle_ellipsis';
+import {Chip, ChipBar} from '../widgets/chip';
 
 const DATA_ENGLISH_LETTER_FREQUENCY = {
   table: [
@@ -1288,6 +1289,29 @@ export const WidgetsPage = createPage({
           ),
         initialOpts: {
           squeeze: false,
+        },
+      }),
+      m(WidgetShowcase, {
+        label: 'Chip',
+        description: `A little chip or tag`,
+        renderWidget: (opts) => {
+          const {icon, ...rest} = opts;
+          return m(
+            ChipBar,
+            m(Chip, {
+              label: 'Foo',
+              icon: icon === true ? 'info' : undefined,
+              ...rest,
+            }),
+            m(Chip, {label: 'Bar', ...rest}),
+            m(Chip, {label: 'Baz', ...rest}),
+          );
+        },
+        initialOpts: {
+          intent: new EnumOption(Intent.None, Object.values(Intent)),
+          icon: true,
+          compact: false,
+          rounded: false,
         },
       }),
     );
