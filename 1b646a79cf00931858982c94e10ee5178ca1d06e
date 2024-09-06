@@ -1,0 +1,244 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be466ccc_2e9475f8",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-06T15:01:13Z",
+      "side": 1,
+      "message": "You probably want to check if query_status already has an error and if so, then just not do anything.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fcc24cea_5ec25632",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "    if (query_status.ok()) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1b646a79cf00931858982c94e10ee5178ca1d06e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2315ed96_82161047",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-06T15:01:13Z",
+      "side": 1,
+      "message": "nit: remove const.",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e4b0565e_2480b2b6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cstd::string\u003e traces(args-\u003etraces().begin(), args-\u003etraces().end());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1b646a79cf00931858982c94e10ee5178ca1d06e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45f9e8c8_9c73b45a",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-06T15:01:13Z",
+      "side": 1,
+      "message": "Some comments on this would help.",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ce25c123_e8cf3b6a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 132,
+                "endChar": 0
+              },
+              "replacement": "  // Increment the query count to prevent the orchestrator from being destroyed\n  // while a query is in progress\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1b646a79cf00931858982c94e10ee5178ca1d06e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4344870_3a74f55d",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-06T15:01:13Z",
+      "side": 1,
+      "message": "nit: comment does not add much, please add some more material here on what the bit below is doing or just remove.",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4edd3e47_aa4a3bd8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 175,
+                "startChar": 0,
+                "endLine": 176,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "1b646a79cf00931858982c94e10ee5178ca1d06e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "926259a6_c9e6ea77",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-06T15:01:13Z",
+      "side": 1,
+      "message": "As above.",
+      "fixSuggestions": [
+        {
+          "fixId": "62af85b5_4f77659a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 181,
+                "startChar": 0,
+                "endLine": 182,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1b646a79cf00931858982c94e10ee5178ca1d06e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aefffb7e_ee98ba76",
+        "filename": "src/bigtrace/worker/worker_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-06T15:01:13Z",
+      "side": 1,
+      "message": "This needs to be called in a loop actually as this is a racy method by default. You can see what I do in https://source.corp.google.com/piper///depot/google3/wireless/android/telemetry/perfetto/bigtrace/low_latency_worker/in_process_trace_processor_wrapper.cc;l\u003d43",
+      "range": {
+        "startLine": 69,
+        "startChar": 40,
+        "endLine": 70,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2e620274_48e569e6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/worker/worker_impl.cc",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "    while (server_context-\u003eIsCancelled()) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1b646a79cf00931858982c94e10ee5178ca1d06e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
