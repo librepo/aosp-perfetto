@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aabb4dc2_789edf0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2024-09-06T11:44:52Z",
+      "side": 1,
+      "message": "Gentle ping @altimin@google.com 😊.",
+      "revId": "3cbee558ac1180e85a676cca2db712a6244bf96b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
