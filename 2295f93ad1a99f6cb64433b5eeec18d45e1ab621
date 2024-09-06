@@ -39,6 +39,30 @@
       },
       "revId": "2295f93ad1a99f6cb64433b5eeec18d45e1ab621",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c603022_14fd7d38",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-09-06T13:26:19Z",
+      "side": 1,
+      "message": "If extension is not installed, extensionPort above is undefined so we don\u0027t set onDisconnect listener.\nI don\u0027t think we need throttling since the listener is installed only if connection was successful, and disconnect happens irregularly.",
+      "parentUuid": "5ec1a07b_a90e6fa8",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 0
+      },
+      "revId": "2295f93ad1a99f6cb64433b5eeec18d45e1ab621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
