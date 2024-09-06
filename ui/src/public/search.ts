@@ -1,4 +1,4 @@
-// Copyright (C) 2021 The Android Open Source Project
+// Copyright (C) 2024 The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use size file except in compliance with the License.
@@ -12,7 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-export type ArgValue =
-  | string
-  | {kind: 'SCHED_SLICE'; trackUri: string; sliceId: number; rawValue: string};
-export type Args = Map<string, ArgValue>;
+import {time} from '../base/time';
+
+export type SearchSource = 'cpu' | 'log' | 'slice' | 'track';
+
+export interface SearchResult {
+  eventId: number;
+  ts: time;
+  trackUri: string;
+  source: SearchSource;
+}
+
+export type ResultStepEventHandler = (r: SearchResult) => void;

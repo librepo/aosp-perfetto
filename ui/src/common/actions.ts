@@ -40,8 +40,6 @@ import {
   EngineMode,
   LoadedConfig,
   NewEngineMode,
-  OmniboxMode,
-  OmniboxState,
   PendingDeeplinkState,
   PivotTableResult,
   RecordingTarget,
@@ -262,14 +260,6 @@ export const StateActions = {
     state.lastLoadedConfig = args.configType || {type: 'NONE'};
   },
 
-  setPendingScrollId(state: StateDraft, args: {pendingScrollId: number}): void {
-    state.pendingScrollId = args.pendingScrollId;
-  },
-
-  clearPendingScrollId(state: StateDraft, _: {}): void {
-    state.pendingScrollId = undefined;
-  },
-
   startRecording(state: StateDraft, _: {}): void {
     state.recordingInProgress = true;
     state.lastRecordingError = undefined;
@@ -302,14 +292,6 @@ export const StateActions = {
     args: {devices: AdbRecordingTarget[]},
   ): void {
     state.availableAdbDevices = args.devices;
-  },
-
-  setOmnibox(state: StateDraft, args: OmniboxState): void {
-    state.omniboxState = args;
-  },
-
-  setOmniboxMode(state: StateDraft, args: {mode: OmniboxMode}): void {
-    state.omniboxState.mode = args.mode;
   },
 
   setChromeCategories(state: StateDraft, args: {categories: string[]}): void {
@@ -349,10 +331,6 @@ export const StateActions = {
 
   setHighlightedFlowRightId(state: StateDraft, args: {flowId: number}) {
     state.focusedFlowIdRight = args.flowId;
-  },
-
-  setSearchIndex(state: StateDraft, args: {index: number}) {
-    state.searchIndex = args.index;
   },
 
   setHoverCursorTimestamp(state: StateDraft, args: {ts: time}) {

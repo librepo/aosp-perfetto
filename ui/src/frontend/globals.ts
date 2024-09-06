@@ -12,84 +12,41 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {assertExists, assertUnreachable} from '../base/logging';
+import {assertExists} from '../base/logging';
 import {createStore, Store} from '../base/store';
 import {duration, Time, time, TimeSpan} from '../base/time';
 import {Actions, DeferredAction} from '../common/actions';
 import {AggregateData} from '../common/aggregation_data';
-import {Args} from '../common/arg_types';
 import {CommandManagerImpl} from '../core/command_manager';
 import {
   ConversionJobName,
   ConversionJobStatus,
 } from '../common/conversion_jobs';
 import {createEmptyState} from '../common/empty_state';
-import {CurrentSearchResults} from '../common/search_data';
 import {EngineConfig, State} from '../common/state';
-import {TabManagerImpl} from '../core/tab_manager';
 import {TimestampFormat, timestampFormat} from '../core/timestamp_format';
-import {TrackManagerImpl} from '../core/track_manager';
 import {setPerfHooks} from '../core/perf';
 import {raf} from '../core/raf_scheduler';
 import {ServiceWorkerController} from './service_worker_controller';
-import {Engine, EngineBase} from '../trace_processor/engine';
+import {EngineBase} from '../trace_processor/engine';
 import {HttpRpcState} from '../trace_processor/http_rpc_engine';
 import type {Analytics} from './analytics';
-import {TimelineImpl} from '../core/timeline';
 import {SliceSqlId} from '../trace_processor/sql_utils/core_types';
-import {SelectionManagerImpl} from '../core/selection_manager';
-import {Selection, SelectionOpts} from '../public/selection';
-import {Optional, exists} from '../base/utils';
-import {OmniboxManagerImpl} from '../core/omnibox_manager';
+import {exists} from '../base/utils';
 import {SerializedAppState} from '../common/state_serialization_schema';
 import {getServingRoot} from '../base/http_utils';
 import {
   createSearchOverviewTrack,
   SearchOverviewTrack,
 } from './search_overview_track';
-import {AppContext} from './app_context';
-import {TraceInfo} from '../public/trace_info';
-import {Registry} from '../base/registry';
-import {SidebarMenuItem} from '../public/sidebar';
 import {Workspace} from '../public/workspace';
 import {ratelimit} from './rate_limiters';
-import {NoteManagerImpl} from '../core/note_manager';
-
-const INSTANT_FOCUS_DURATION = 1n;
-const INCOMPLETE_SLICE_DURATION = 30_000n;
+import {AppImpl, TraceImpl} from '../core/app_trace_impl';
+import {createFakeTraceImpl} from '../common/fake_trace_impl';
 
 type DispatchMultiple = (actions: DeferredAction[]) => void;
 type TrackDataStore = Map<string, {}>;
 type AggregateDataStore = Map<string, AggregateData>;
-type Description = Map<string, string>;
-
-export interface SliceDetails {
-  ts?: time;
-  absTime?: string;
-  dur?: duration;
-  threadTs?: time;
-  threadDur?: duration;
-  priority?: number;
-  endState?: string | null;
-  cpu?: number;
-  id?: number;
-  threadStateId?: number;
-  utid?: number;
-  wakeupTs?: time;
-  wakerUtid?: number;
-  wakerCpu?: number;
-  category?: string;
-  name?: string;
-  tid?: number;
-  threadName?: string;
-  pid?: number;
-  processName?: string;
-  uid?: number;
-  packageName?: string;
-  versionCode?: number;
-  args?: Args;
-  description?: Description;
-}
 
 export interface FlowPoint {
   trackId: number;
@@ -128,11 +85,6 @@ export interface Flow {
   name?: string;
 }
 
-export interface ThreadStateDetails {
-  ts?: time;
-  dur?: duration;
-}
-
 export interface QuantizedLoad {
   start: time;
   end: time;
@@ -150,18 +102,6 @@ export interface ThreadDesc {
 }
 type ThreadMap = Map<number, ThreadDesc>;
 
-export const defaultTraceContext: TraceInfo = {
-  traceTitle: '',
-  traceUrl: '',
-  start: Time.ZERO,
-  end: Time.fromSeconds(10),
-  realtimeOffset: Time.ZERO,
-  utcOffset: Time.ZERO,
-  traceTzOffset: Time.ZERO,
-  cpus: [],
-  gpuCount: 0,
-};
-
 interface SqlModule {
   readonly name: string;
   readonly sql: string;
@@ -172,18 +112,16 @@ interface SqlPackage {
   readonly modules: SqlModule[];
 }
 
-const DEFAULT_WORKSPACE_NAME = 'Default Workspace';
-
 /**
  * Global accessors for state/dispatch in the frontend.
  */
-class Globals implements AppContext {
+class Globals {
   readonly root = getServingRoot();
 
+  private _trace: TraceImpl;
   private _testing = false;
-  private _dispatchMultiple?: DispatchMultiple = undefined;
   private _store = createStore<State>(createEmptyState());
-  private _timeline?: TimelineImpl = undefined;
+  private _dispatchMultiple?: DispatchMultiple = undefined;
   private _serviceWorkerController?: ServiceWorkerController = undefined;
   private _logging?: Analytics = undefined;
   private _isInternalUser: boolean | undefined = undefined;
@@ -193,8 +131,6 @@ class Globals implements AppContext {
   private _overviewStore?: OverviewStore = undefined;
   private _aggregateDataStore?: AggregateDataStore = undefined;
   private _threadMap?: ThreadMap = undefined;
-  private _sliceDetails?: SliceDetails = undefined;
-  private _threadStateDetails?: ThreadStateDetails = undefined;
   private _connectedFlows?: Flow[] = undefined;
   private _selectedFlows?: Flow[] = undefined;
   private _visibleFlowCategories?: Map<string, boolean> = undefined;
@@ -206,54 +142,31 @@ class Globals implements AppContext {
   private _jobStatus?: Map<ConversionJobName, ConversionJobStatus> = undefined;
   private _embeddedMode?: boolean = undefined;
   private _hideSidebar?: boolean = undefined;
-  private _cmdManager = new CommandManagerImpl();
-  private _tabManager = new TabManagerImpl();
-  private _trackManager = new TrackManagerImpl();
-  private _selectionManager = new SelectionManagerImpl();
-  private _noteManager = new NoteManagerImpl(this._selectionManager);
   private _hasFtrace: boolean = false;
   private _searchOverviewTrack?: SearchOverviewTrack;
-  readonly workspaces: Workspace[] = [];
-  private _currentWorkspace: Workspace;
 
-  omnibox = new OmniboxManagerImpl();
-
-  scrollToTrackUri?: string;
   httpRpcState: HttpRpcState = {connected: false};
   showPanningHint = false;
   permalinkHash?: string;
   showTraceErrorPopup = true;
   extraSqlPackages: SqlPackage[] = [];
 
-  traceContext = defaultTraceContext;
-
-  readonly sidebarMenuItems = new Registry<SidebarMenuItem>((m) => m.commandId);
+  get sidebarMenuItems() {
+    return AppImpl.instance.sidebar.menuItems;
+  }
 
   get workspace(): Workspace {
-    return this._currentWorkspace;
-  }
-
-  resetWorkspaces(): void {
-    this.workspaces.length = 0;
-    const defaultWorkspace = new Workspace(DEFAULT_WORKSPACE_NAME);
-    this.workspaces.push(defaultWorkspace);
-    this._currentWorkspace = defaultWorkspace;
-  }
-
-  switchWorkspace(workspace: Workspace): void {
-    this._currentWorkspace = workspace;
+    return this._trace?.workspace;
   }
 
   // This is the app's equivalent of a plugin's onTraceLoad() function.
-  // TODO(stevegolton): Eventually initialization that should be done on trace
-  // load should be moved into here, and then we can remove TraceController
-  // entirely
-  async onTraceLoad(engine: Engine, traceCtx: TraceInfo): Promise<void> {
-    this.traceContext = traceCtx;
+  // TODO(primiano): right now this is used to inject the TracImpl class into
+  // globals, so it can hop consistently all its accessors to it. Once globals
+  // is gone, figure out what to do with createSearchOverviewTrack().
+  async onTraceLoad(trace: TraceImpl): Promise<void> {
+    this._trace = trace;
 
-    const {start, end} = traceCtx;
-    this._timeline = new TimelineImpl(new TimeSpan(start, end));
-    this._timeline.retriggerControllersOnChange = () =>
+    this._trace.timeline.retriggerControllersOnChange = () =>
       ratelimit(() => this.store.edit(() => {}), 50);
 
     // TODO(stevegolton): Even though createSearchOverviewTrack() returns a
@@ -274,11 +187,7 @@ class Globals implements AppContext {
     //
     // Alternatively we could decide that we don't want to support switching
     // traces at all, in which case we can ignore tear down entirely.
-    this._searchOverviewTrack = await createSearchOverviewTrack(engine, this);
-
-    // Reset the trackManager - this clears out the cache and any registered
-    // tracks
-    this._trackManager = new TrackManagerImpl();
+    this._searchOverviewTrack = await createSearchOverviewTrack(trace);
   }
 
   // Used for permalink load by trace_controller.ts.
@@ -287,27 +196,18 @@ class Globals implements AppContext {
   // TODO(hjd): Remove once we no longer need to update UUID on redraw.
   private _publishRedraw?: () => void = undefined;
 
-  private _currentSearchResults: CurrentSearchResults = {
-    eventIds: new Float64Array(0),
-    tses: new BigInt64Array(0),
-    utids: new Float64Array(0),
-    trackUris: [],
-    sources: [],
-    totalResults: 0,
-  };
-
   engines = new Map<string, EngineBase>();
 
   constructor() {
-    const {start, end} = defaultTraceContext;
-    this._timeline = new TimelineImpl(new TimeSpan(start, end));
-    const defaultWorkspace = new Workspace(DEFAULT_WORKSPACE_NAME);
-    this.workspaces.push(defaultWorkspace);
-    this._currentWorkspace = defaultWorkspace;
-    this._selectionManager.onSelectionChange = (
-      _s: Selection,
-      opts: SelectionOpts,
-    ) => this.handleSelectionOpts(opts);
+    // TODO(primiano): we do this to avoid making all our members possibly
+    // undefined, which would cause a drama of if (!=undefined) all over the
+    // code. This is not pretty, but this entire file is going to be nuked from
+    // orbit soon.
+    this._trace = createFakeTraceImpl();
+
+    // We just want an empty instance of TraceImpl but don't want to mark it
+    // as the current trace, otherwise this will trigger the plugins' OnLoad().
+    AppImpl.instance.closeCurrentTrace();
   }
 
   initialize(
@@ -337,22 +237,18 @@ class Globals implements AppContext {
     this._logging = initAnalytics();
 
     // TODO(hjd): Unify trackDataStore, queryResults, overviewStore, threads.
+    // TODO(primiano): for posterity: these assignments below are completely
+    // pointless and could be done as member variable initializers, as
+    // initialize() is only called ever once. (But then i'm going to kill this
+    // entire file soon).
     this._trackDataStore = new Map<string, {}>();
     this._overviewStore = new Map<string, QuantizedLoad[]>();
     this._aggregateDataStore = new Map<string, AggregateData>();
     this._threadMap = new Map<number, ThreadDesc>();
-    this._sliceDetails = {};
     this._connectedFlows = [];
     this._selectedFlows = [];
     this._visibleFlowCategories = new Map<string, boolean>();
-    this._threadStateDetails = {};
     this.engines.clear();
-    this._selectionManager.clear();
-  }
-
-  // Only initialises the store - useful for testing.
-  initStore(initialState: State) {
-    this._store = createStore(initialState);
   }
 
   get publishRedraw(): () => void {
@@ -364,11 +260,11 @@ class Globals implements AppContext {
   }
 
   get state(): State {
-    return assertExists(this._store).state;
+    return this._store.state;
   }
 
   get store(): Store<State> {
-    return assertExists(this._store);
+    return this._store;
   }
 
   dispatch(action: DeferredAction) {
@@ -380,7 +276,11 @@ class Globals implements AppContext {
   }
 
   get timeline() {
-    return assertExists(this._timeline);
+    return this._trace.timeline;
+  }
+
+  get searchManager() {
+    return this._trace.search;
   }
 
   get logging() {
@@ -392,6 +292,18 @@ class Globals implements AppContext {
   }
 
   // TODO(hjd): Unify trackDataStore, queryResults, overviewStore, threads.
+
+  get omnibox() {
+    return AppImpl.instance.omnibox;
+  }
+
+  // TODO(primiano): this should be really renamed to traceInfo, but doing so
+  // creates extra churn. Not worth it as we are going to get rid of this file
+  // soon.
+  get traceContext() {
+    return this._trace.traceInfo;
+  }
+
   get overviewStore(): OverviewStore {
     return assertExists(this._overviewStore);
   }
@@ -402,22 +314,6 @@ class Globals implements AppContext {
 
   get threads() {
     return assertExists(this._threadMap);
-  }
-
-  get sliceDetails() {
-    return assertExists(this._sliceDetails);
-  }
-
-  set sliceDetails(click: SliceDetails) {
-    this._sliceDetails = assertExists(click);
-  }
-
-  get threadStateDetails() {
-    return assertExists(this._threadStateDetails);
-  }
-
-  set threadStateDetails(click: ThreadStateDetails) {
-    this._threadStateDetails = assertExists(click);
   }
 
   get connectedFlows() {
@@ -478,14 +374,6 @@ class Globals implements AppContext {
 
   get recordingLog() {
     return this._recordingLog;
-  }
-
-  get currentSearchResults() {
-    return this._currentSearchResults;
-  }
-
-  set currentSearchResults(results: CurrentSearchResults) {
-    this._currentSearchResults = results;
   }
 
   set hasFtrace(value: boolean) {
@@ -556,27 +444,6 @@ class Globals implements AppContext {
     return this.state.engine;
   }
 
-  private handleSelectionOpts(opts: SelectionOpts = {}): void {
-    const {
-      clearSearch = true,
-      switchToCurrentSelectionTab = true,
-      pendingScrollId = undefined,
-    } = opts;
-    if (clearSearch) {
-      globals.dispatch(Actions.setSearchIndex({index: -1}));
-    }
-    if (pendingScrollId !== undefined) {
-      globals.dispatch(
-        Actions.setPendingScrollId({
-          pendingScrollId,
-        }),
-      );
-    }
-    if (switchToCurrentSelectionTab) {
-      globals.tabManager.showCurrentSelectionTab();
-    }
-  }
-
   // This variable is set by the is_internal_user.js script if the user is a
   // googler. This is used to avoid exposing features that are not ready yet
   // for public consumption. The gated features themselves are not secret.
@@ -609,23 +476,23 @@ class Globals implements AppContext {
   }
 
   get commandManager(): CommandManagerImpl {
-    return assertExists(this._cmdManager);
+    return AppImpl.instance.commands;
   }
 
   get tabManager() {
-    return this._tabManager;
+    return this._trace.tabs;
   }
 
   get trackManager() {
-    return this._trackManager;
+    return this._trace.tracks;
   }
 
   get selectionManager() {
-    return this._selectionManager;
+    return this._trace.selection;
   }
 
   get noteManager() {
-    return this._noteManager;
+    return this._trace.notes;
   }
 
   // Offset between t=0 and the configured time domain.
@@ -634,14 +501,14 @@ class Globals implements AppContext {
     switch (fmt) {
       case TimestampFormat.Timecode:
       case TimestampFormat.Seconds:
-        return this.traceContext.start;
+        return this._trace.traceInfo.start;
       case TimestampFormat.Raw:
       case TimestampFormat.RawLocale:
         return Time.ZERO;
       case TimestampFormat.UTC:
-        return this.traceContext.utcOffset;
+        return this._trace.traceInfo.utcOffset;
       case TimestampFormat.TraceTz:
-        return this.traceContext.traceTzOffset;
+        return this._trace.traceInfo.traceTzOffset;
       default:
         const x: never = fmt;
         throw new Error(`Unsupported format ${x}`);
@@ -652,104 +519,12 @@ class Globals implements AppContext {
   toDomainTime(ts: time): time {
     return Time.sub(ts, this.timestampOffset());
   }
-
-  async findTimeRangeOfSelection(): Promise<
-    Optional<{start: time; end: time}>
-  > {
-    const sel = globals.selectionManager.selection;
-    if (sel.kind === 'area') {
-      return sel;
-    } else if (sel.kind === 'note') {
-      const selectedNote = this.noteManager.getNote(sel.id);
-      if (selectedNote !== undefined) {
-        const kind = selectedNote.noteType;
-        switch (kind) {
-          case 'SPAN':
-            return {
-              start: selectedNote.start,
-              end: selectedNote.end,
-            };
-          case 'DEFAULT':
-            return {
-              start: selectedNote.timestamp,
-              end: Time.add(selectedNote.timestamp, INSTANT_FOCUS_DURATION),
-            };
-          default:
-            assertUnreachable(kind);
-        }
-      }
-    } else if (sel.kind === 'single') {
-      const uri = sel.trackUri;
-      const bounds = await globals.trackManager
-        .getTrack(uri)
-        ?.getEventBounds?.(sel.eventId);
-      if (bounds) {
-        return {
-          start: bounds.ts,
-          end: Time.add(bounds.ts, bounds.dur),
-        };
-      }
-      return undefined;
-    }
-
-    const selection = globals.selectionManager.legacySelection;
-    if (selection === null) {
-      return undefined;
-    }
-
-    if (selection.kind === 'SCHED_SLICE' || selection.kind === 'SLICE') {
-      const slice = this.sliceDetails;
-      return findTimeRangeOfSlice(slice);
-    } else if (selection.kind === 'THREAD_STATE') {
-      const threadState = this.threadStateDetails;
-      return findTimeRangeOfSlice(threadState);
-    } else if (selection.kind === 'LOG') {
-      // TODO(hjd): Make focus selection work for logs.
-    } else if (selection.kind === 'GENERIC_SLICE') {
-      return findTimeRangeOfSlice({
-        ts: selection.start,
-        dur: selection.duration,
-      });
-    }
-
-    return undefined;
-  }
-}
-
-interface SliceLike {
-  ts: time;
-  dur: duration;
-}
-
-// Returns the start and end points of a slice-like object If slice is instant
-// or incomplete, dummy time will be returned which instead.
-function findTimeRangeOfSlice(slice: Partial<SliceLike>): {
-  start: time;
-  end: time;
-} {
-  if (exists(slice.ts) && exists(slice.dur)) {
-    if (slice.dur === -1n) {
-      return {
-        start: slice.ts,
-        end: Time.add(slice.ts, INCOMPLETE_SLICE_DURATION),
-      };
-    } else if (slice.dur === 0n) {
-      return {
-        start: slice.ts,
-        end: Time.add(slice.ts, INSTANT_FOCUS_DURATION),
-      };
-    } else {
-      return {start: slice.ts, end: Time.add(slice.ts, slice.dur)};
-    }
-  } else {
-    return {start: Time.INVALID, end: Time.INVALID};
-  }
 }
 
 // Returns the time span of the current selection, or the visible window if
 // there is no current selection.
 export async function getTimeSpanOfSelectionOrVisibleWindow(): Promise<TimeSpan> {
-  const range = await globals.findTimeRangeOfSelection();
+  const range = await globals.selectionManager.findTimeRangeOfSelection();
   if (exists(range)) {
     return new TimeSpan(range.start, range.end);
   } else {

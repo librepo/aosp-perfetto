@@ -67,11 +67,6 @@ import {
 } from './flow_events_controller';
 import {LoadingManager} from './loading_manager';
 import {PivotTableController} from './pivot_table_controller';
-import {SearchController} from './search_controller';
-import {
-  SelectionController,
-  SelectionControllerArgs,
-} from './selection_controller';
 import {TraceErrorController} from './trace_error_controller';
 import {
   TraceBufferStream,
@@ -84,8 +79,9 @@ import {
   deserializeAppStatePhase1,
   deserializeAppStatePhase2,
 } from '../common/state_serialization';
-import {TraceInfo} from '../public/trace_info';
 import {ProfileType, profileType} from '../public/selection';
+import {TraceInfo} from '../public/trace_info';
+import {AppImpl} from '../core/app_trace_impl';
 
 type States = 'init' | 'loading_trace' | 'ready';
 
@@ -250,11 +246,6 @@ export class TraceController extends Controller<States> {
         const engine = assertExists(this.engine);
         const childControllers: Children = [];
 
-        const selectionArgs: SelectionControllerArgs = {engine};
-        childControllers.push(
-          Child('selection', SelectionController, selectionArgs),
-        );
-
         const flowEventsArgs: FlowEventsControllerArgs = {engine};
         childControllers.push(
           Child('flowEvents', FlowEventsController, flowEventsArgs),
@@ -342,12 +333,6 @@ export class TraceController extends Controller<States> {
           }),
         );
         childControllers.push(
-          Child('search', SearchController, {
-            engine,
-            app: globals,
-          }),
-        );
-        childControllers.push(
           Child('pivot_table', PivotTableController, {engine}),
         );
 
@@ -364,6 +349,7 @@ export class TraceController extends Controller<States> {
   }
 
   onDestroy() {
+    AppImpl.instance.closeCurrentTrace();
     pluginManager.onTraceClose();
     globals.engines.delete(this.engineId);
   }
@@ -473,7 +459,8 @@ export class TraceController extends Controller<States> {
     if (traceDetails.traceTitle) {
       document.title = `${traceDetails.traceTitle} - Perfetto UI`;
     }
-    await globals.onTraceLoad(this.engine, traceDetails);
+    const trace = AppImpl.instance.newTraceInstance(this.engine, traceDetails);
+    await globals.onTraceLoad(trace);
 
     const shownJsonWarning =
       window.localStorage.getItem(SHOWN_JSON_WARNING_KEY) !== null;
@@ -494,15 +481,9 @@ export class TraceController extends Controller<States> {
       }
     }
 
-    const emptyOmniboxState = {
-      omnibox: '',
-      mode: globals.state.omniboxState.mode || 'SEARCH',
-    };
-
-    const actions: DeferredAction[] = [
-      Actions.setOmnibox(emptyOmniboxState),
-      Actions.setTraceUuid({traceUuid}),
-    ];
+    globals.omnibox.reset();
+    globals.searchManager.reset();
+    const actions: DeferredAction[] = [Actions.setTraceUuid({traceUuid})];
 
     const visibleTimeSpan = await computeVisibleTime(
       traceDetails.start,
@@ -522,15 +503,11 @@ export class TraceController extends Controller<States> {
 
     await defineMaxLayoutDepthSqlFunction(engine);
 
-    // Remove all workspaces, and create an empty default workspace, ready for
-    // tracks to be inserted.
-    globals.resetWorkspaces();
-
     if (globals.restoreAppStateAfterTraceLoad) {
-      deserializeAppStatePhase1(globals.restoreAppStateAfterTraceLoad);
+      deserializeAppStatePhase1(globals.restoreAppStateAfterTraceLoad, trace);
     }
 
-    await pluginManager.onTraceLoad(engine, (id) => {
+    await pluginManager.onTraceLoad(trace, (id) => {
       this.updateStatus(`Running plugin: ${id}`);
     });
 
@@ -1236,6 +1213,7 @@ async function getTraceTimeDetails(
   }
 
   return {
+    source: engineCfg.source,
     ...traceTime,
     traceTitle,
     traceUrl,
