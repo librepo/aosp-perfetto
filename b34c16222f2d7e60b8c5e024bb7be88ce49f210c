@@ -1,0 +1,224 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c7f349f_a191921c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-06T15:36:28Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "b34c16222f2d7e60b8c5e024bb7be88ce49f210c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24a7eba2_0fceef03",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-06T15:36:28Z",
+      "side": 1,
+      "message": "nit: adding a comment about why we do this would help make this a bit clearer.",
+      "range": {
+        "startLine": 55,
+        "startChar": 60,
+        "endLine": 58,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b3fcbfe6_717b89ae",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "  // If the query status is not ok, then we want to update the query status with\n  // the new status.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b34c16222f2d7e60b8c5e024bb7be88ce49f210c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab95c572_c3c0fadd",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-06T15:36:28Z",
+      "side": 1,
+      "message": "This is not quite accurate: I\u0027d call this worker_lock or something because it\u0027s used to protect both the status and the buffer.",
+      "range": {
+        "startLine": 125,
+        "startChar": 13,
+        "endLine": 125,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3bd3654d_3e8dfa35",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "    std::mutex\u0026 worker_lock,\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "      std::lock_guard\u003cstd::mutex\u003e status_guard(worker_lock);\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "  std::lock_guard\u003cstd::mutex\u003e buffer_guard(worker_lock);\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "                   std::mutex\u0026 worker_lock,\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "        sql_query, *maybe_trace_address, query_status, worker_lock,\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "  std::mutex worker_lock;\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 147,
+                "startChar": 0,
+                "endLine": 148,
+                "endChar": 0
+              },
+              "replacement": "                  worker_lock, response_buffer, stub_);\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 177,
+                "startChar": 0,
+                "endLine": 178,
+                "endChar": 0
+              },
+              "replacement": "      std::lock_guard\u003cstd::mutex\u003e status_guard(worker_lock);\n"
+            },
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 192,
+                "startChar": 0,
+                "endLine": 193,
+                "endChar": 0
+              },
+              "replacement": "      std::lock_guard\u003cstd::mutex\u003e buffer_guard(worker_lock);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b34c16222f2d7e60b8c5e024bb7be88ce49f210c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77fa8d25_f18a9ad3",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-06T15:36:28Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 165,
+        "startChar": 38,
+        "endLine": 165,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9b4688e2_8d1c3cae",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+              "range": {
+                "startLine": 165,
+                "startChar": 0,
+                "endLine": 166,
+                "endChar": 0
+              },
+              "replacement": "    // backend are outstanding at any one point.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b34c16222f2d7e60b8c5e024bb7be88ce49f210c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
