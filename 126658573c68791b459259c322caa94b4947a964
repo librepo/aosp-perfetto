@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10f97845_0018f8b9",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-06T14:43:26Z",
+      "side": 1,
+      "message": "yeah fair, changed that way.",
+      "parentUuid": "c01c6a02_5a16866f",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 0
+      },
+      "revId": "126658573c68791b459259c322caa94b4947a964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73709f8c_89b13599",
@@ -58,6 +82,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb9d2318_e164aea6",
+        "filename": "ui/src/frontend/search_handler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-06T14:43:26Z",
+      "side": 1,
+      "message": "Yeah this was a mess to sort out. I patched on globals but will need some revisiting of all those helpers.",
+      "parentUuid": "73709f8c_89b13599",
+      "revId": "126658573c68791b459259c322caa94b4947a964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "636c27a7_baf074df",
@@ -71,6 +113,30 @@
       "writtenOn": "2024-09-06T12:39:04Z",
       "side": 1,
       "message": "I can see a bug where if you try to search, then delete what you have typed and press \":\" or \"\u003e\", the command mode doesn\u0027t get triggered.\n\nBug: http://recall/-/dYhxKrDKEKlvsdvc5uBaa8/c955i4EOiKATgMzmLMfl0y\nExpected (on ToT): http://recall/-/dYhxKrDKEKlvsdvc5uBaa8/dDyAFsA9CrglYNa9Mi3Ygo",
+      "range": {
+        "startLine": 509,
+        "startChar": 0,
+        "endLine": 511,
+        "endChar": 0
+      },
+      "revId": "126658573c68791b459259c322caa94b4947a964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c2f9c8a_43f7eeab",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-06T14:43:26Z",
+      "side": 1,
+      "message": "Yeah i removed the check on prev (can\u0027t tell why it was that way) now seems to work.",
+      "parentUuid": "636c27a7_baf074df",
       "range": {
         "startLine": 509,
         "startChar": 0,
@@ -127,6 +193,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8211de8_468e7d2e",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-06T14:43:26Z",
+      "side": 1,
+      "message": "agreed. fixed.",
+      "parentUuid": "2ca602ed_e950a8e1",
+      "range": {
+        "startLine": 514,
+        "startChar": 13,
+        "endLine": 514,
+        "endChar": 46
+      },
+      "revId": "126658573c68791b459259c322caa94b4947a964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed4a861c_b7c7c32e",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-06T14:43:26Z",
+      "side": 1,
+      "message": "yes agrees, changed. this now only matches the state of the omnibox, not search",
+      "parentUuid": "a0e9556c_b6a7eec9",
+      "range": {
+        "startLine": 514,
+        "startChar": 35,
+        "endLine": 514,
+        "endChar": 45
+      },
+      "revId": "126658573c68791b459259c322caa94b4947a964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fd3acbf_881ee8fb",
@@ -140,6 +254,30 @@
       "writtenOn": "2024-09-06T12:39:04Z",
       "side": 1,
       "message": "Should this be `else`?",
+      "range": {
+        "startLine": 540,
+        "startChar": 8,
+        "endLine": 540,
+        "endChar": 9
+      },
+      "revId": "126658573c68791b459259c322caa94b4947a964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a2d0b16_696c4565",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-06T14:43:26Z",
+      "side": 1,
+      "message": "Whoops. done.",
+      "parentUuid": "8fd3acbf_881ee8fb",
       "range": {
         "startLine": 540,
         "startChar": 8,
