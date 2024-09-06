@@ -14,18 +14,25 @@
  * limitations under the License.
  */
 
-#include "src/bigtrace/worker/worker_impl.h"
+#include <mutex>
+#include <thread>
+
+#include <grpcpp/server_context.h>
+#include <grpcpp/support/status.h>
+
 #include "perfetto/ext/trace_processor/rpc/query_result_serializer.h"
 #include "perfetto/trace_processor/trace_processor.h"
-#include "src/bigtrace/worker/repository_policies/gcs_trace_processor_loader.h"
-#include "src/bigtrace/worker/repository_policies/local_trace_processor_loader.h"
+#include "src/bigtrace/worker/worker_impl.h"
 
 namespace perfetto::bigtrace {
 
 grpc::Status WorkerImpl::QueryTrace(
-    grpc::ServerContext*,
+    grpc::ServerContext* server_context,
     const protos::BigtraceQueryTraceArgs* args,
     protos::BigtraceQueryTraceResponse* response) {
+  std::mutex mutex;
+  bool is_thread_done = false;
+
   std::string args_trace = args->trace();
 
   std::string prefix = args_trace.substr(0, args_trace.find("/", 1));
@@ -50,21 +57,38 @@ grpc::Status WorkerImpl::QueryTrace(
   }
 
   std::unique_ptr<trace_processor::TraceProcessor> tp = std::move(*tp_or);
+  std::optional<trace_processor::Iterator> iterator;
 
-  auto iter = tp->ExecuteQuery(args->sql_query());
-  trace_processor::QueryResultSerializer serializer =
-      trace_processor::QueryResultSerializer(std::move(iter));
+  std::thread execute_query_thread([&]() {
+    iterator = tp->ExecuteQuery(args->sql_query());
+    std::lock_guard<std::mutex> lk(mutex);
+    is_thread_done = true;
+  });
 
-  std::vector<uint8_t> serialized;
-  for (bool has_more = true; has_more;) {
-    serialized.clear();
-    has_more = serializer.Serialize(&serialized);
-    response->add_result()->ParseFromArray(serialized.data(),
-                                           static_cast<int>(serialized.size()));
+  for (;;) {
+    if (server_context->IsCancelled()) {
+      tp->InterruptQuery();
+      execute_query_thread.join();
+      return grpc::Status::CANCELLED;
+    }
+
+    std::lock_guard<std::mutex> lk(mutex);
+    if (is_thread_done) {
+      execute_query_thread.join();
+      trace_processor::QueryResultSerializer serializer =
+          trace_processor::QueryResultSerializer(*std::move(iterator));
+
+      std::vector<uint8_t> serialized;
+      for (bool has_more = true; has_more;) {
+        serialized.clear();
+        has_more = serializer.Serialize(&serialized);
+        response->add_result()->ParseFromArray(
+            serialized.data(), static_cast<int>(serialized.size()));
+      }
+      response->set_trace(args->trace());
+      return grpc::Status::OK;
+    }
   }
-  response->set_trace(args->trace());
-
-  return grpc::Status::OK;
 }
 
 }  // namespace perfetto::bigtrace
