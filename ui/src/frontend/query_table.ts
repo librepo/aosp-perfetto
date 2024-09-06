@@ -27,7 +27,7 @@ import {queryResponseToClipboard} from './clipboard';
 import {downloadData} from './download_utils';
 import {globals} from './globals';
 import {Router} from './router';
-import {scrollToTrackAndTimeSpan} from './scroll_helper';
+import {AppImpl} from '../core/app_trace_impl';
 
 interface QueryTableRowAttrs {
   row: Row;
@@ -150,12 +150,11 @@ class QueryTableRow implements m.ClassComponent<QueryTableRowAttrs> {
       td.tags?.trackIds?.includes(trackId),
     )?.uri;
     if (trackUri !== undefined) {
-      scrollToTrackAndTimeSpan(
-        trackUri,
-        sliceStart,
-        Time.add(sliceStart, sliceDur),
-        true,
-      );
+      // TODO(primiano): plumb App rather than relying on the current trace.
+      AppImpl.instance.trace?.jumpTo({
+        track: {uri: trackUri, expandGroup: true},
+        time: {start: sliceStart, end: Time.add(sliceStart, sliceDur)},
+      });
       const sliceId = getSliceId(row);
       if (sliceId !== undefined) {
         this.selectSlice(sliceId, trackUri, switchToCurrentSelectionTab);

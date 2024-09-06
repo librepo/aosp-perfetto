@@ -41,16 +41,13 @@ import {Sidebar} from './sidebar';
 import {Topbar} from './topbar';
 import {shareTrace} from './trace_attrs';
 import {AggregationsTabs} from './aggregation_tab';
-import {
-  findCurrentSelection,
-  focusOtherFlow,
-  moveByFocusedFlow,
-} from './keyboard_event_handler';
+import {focusOtherFlow, moveByFocusedFlow} from './keyboard_event_handler';
 import {publishPermalinkHash} from './publish';
 import {OmniboxMode} from '../core/omnibox_manager';
 import {PromptOption} from '../public/omnibox';
 import {DisposableStack} from '../base/disposable_stack';
 import {Spinner} from '../widgets/spinner';
+import {AppImpl} from '../core/app_trace_impl';
 
 function renderPermalink(): m.Children {
   const hash = globals.permalinkHash;
@@ -202,7 +199,7 @@ export class UiMain implements m.ClassComponent {
     {
       id: 'perfetto.FocusSelection',
       name: 'Focus current selection',
-      callback: () => findCurrentSelection(),
+      callback: () => AppImpl.instance.trace?.selection.focusCurrentSelection(),
       defaultHotkey: 'F',
     },
     {
@@ -217,7 +214,8 @@ export class UiMain implements m.ClassComponent {
       id: 'perfetto.SetTemporarySpanNote',
       name: 'Set the temporary span note based on the current selection',
       callback: async () => {
-        const range = await globals.findTimeRangeOfSelection();
+        const range =
+          await AppImpl.instance.trace?.selection.findTimeRangeOfSelection();
         if (range) {
           globals.noteManager.addSpanNote({
             start: range.start,
@@ -232,7 +230,8 @@ export class UiMain implements m.ClassComponent {
       id: 'perfetto.AddSpanNote',
       name: 'Add a new span note based on the current selection',
       callback: async () => {
-        const range = await globals.findTimeRangeOfSelection();
+        const range =
+          await AppImpl.instance.trace?.selection.findTimeRangeOfSelection();
         if (range) {
           globals.noteManager.addSpanNote({start: range.start, end: range.end});
         }

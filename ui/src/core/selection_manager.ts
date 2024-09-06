@@ -19,17 +19,46 @@ import {
   Area,
   ProfileType,
   SelectionOpts,
+  SelectionManager,
 } from '../public/selection';
-import {duration, time} from '../base/time';
+import {duration, Time, time, TimeSpan} from '../base/time';
 import {
   GenericSliceDetailsTabConfig,
   GenericSliceDetailsTabConfigBase,
 } from '../public/details_panel';
 import {raf} from './raf_scheduler';
+import {exists, Optional} from '../base/utils';
+import {NoteManagerImpl} from './note_manager';
+import {TrackManagerImpl} from './track_manager';
+import {SearchResult} from '../public/search';
+import {JumpTo} from './jump';
+import {SelectionResolver} from './selection_resolver';
+import {Engine} from '../trace_processor/engine';
 
-export class SelectionManagerImpl {
+const INSTANT_FOCUS_DURATION = 1n;
+const INCOMPLETE_SLICE_DURATION = 30_000n;
+
+export class SelectionManagerImpl implements SelectionManager {
   private _selection: Selection = {kind: 'empty'};
-  onSelectionChange?: (selection: Selection, opts: SelectionOpts) => void;
+  private _selectedSlice?: SelectedSliceDetails;
+  private _selectedThreadState?: SelectedThreadStateDetails;
+  private _pendingScrollId?: number;
+  private _selectionResolver: SelectionResolver;
+
+  constructor(
+    engine: Engine,
+    private noteManager: NoteManagerImpl,
+    private trackManager: TrackManagerImpl,
+    private jumpTo: JumpTo,
+    private onSelectionChange: (s: Selection, opts: SelectionOpts) => void,
+  ) {
+    this._selectionResolver = new SelectionResolver(engine, trackManager);
+    noteManager.onNoteDeleted = (id: string) => {
+      if (this.selection.kind === 'note' && this.selection.id === id) {
+        this.clear();
+      }
+    };
+  }
 
   clear(): void {
     this.setSelection({kind: 'empty'});
@@ -254,10 +283,176 @@ export class SelectionManagerImpl {
 
   private setSelection(selection: Selection, opts?: SelectionOpts) {
     this._selection = selection;
-    if (this.onSelectionChange !== undefined) {
-      this.onSelectionChange(selection, opts ?? {});
-    }
+    this._pendingScrollId = opts?.pendingScrollId;
+    this.onSelectionChange(selection, opts ?? {});
     raf.scheduleFullRedraw();
+
+    const legacySel = this.legacySelection;
+    if (exists(legacySel)) {
+      this._selectionResolver
+        .resolveSelection(legacySel)
+        .then((details?: SelectedSliceDetails) => {
+          raf.scheduleFullRedraw();
+          this._selectedSlice = undefined;
+          this._selectedThreadState = undefined;
+          if (this.legacySelection !== legacySel || details == undefined) {
+            // The selection changed meanwhile.
+            return;
+          }
+          if (legacySel.kind === 'THREAD_STATE') {
+            this._selectedThreadState = details;
+          } else {
+            this._selectedSlice = details;
+            if (exists(details.id) && details.id === this._pendingScrollId) {
+              this._pendingScrollId = undefined;
+              this.focusCurrentSelection();
+            }
+          }
+        });
+    }
+  }
+
+  selectSearchResult(searchResult: SearchResult) {
+    const {source, eventId, trackUri} = searchResult;
+    if (eventId === undefined) {
+      return;
+    }
+    switch (source) {
+      case 'track':
+        this.jumpTo.jumpTo({track: {uri: trackUri, expandGroup: true}});
+        break;
+      case 'cpu':
+        this.setLegacy(
+          {
+            kind: 'SCHED_SLICE',
+            id: eventId,
+            trackUri,
+          },
+          {
+            clearSearch: false,
+            pendingScrollId: eventId,
+            switchToCurrentSelectionTab: true,
+          },
+        );
+        break;
+      case 'log':
+        this.setLegacy(
+          {
+            kind: 'LOG',
+            id: eventId,
+            trackUri,
+          },
+          {
+            clearSearch: false,
+            switchToCurrentSelectionTab: true,
+          },
+        );
+        break;
+      case 'slice':
+        // Search results only include slices from the slice table for now.
+        // When we include annotations we need to pass the correct table.
+        this.setLegacy(
+          {
+            kind: 'SLICE',
+            id: eventId,
+            trackUri,
+            table: 'slice',
+          },
+          {
+            clearSearch: false,
+            pendingScrollId: eventId,
+            switchToCurrentSelectionTab: true,
+          },
+        );
+        break;
+      default:
+        assertUnreachable(source);
+    }
+  }
+
+  focusCurrentSelection() {
+    const selection = this.legacySelection;
+    if (!exists(selection)) return;
+    const uri = selection.trackUri;
+    this.findTimeRangeOfSelection().then((range) => {
+      this.jumpTo.jumpTo({
+        time: range ? {...range} : undefined,
+        track: uri ? {uri: uri, expandGroup: true} : undefined,
+      });
+    });
+  }
+
+  setSqlSlice(sliceId: number, sqlTrackId: number) {
+    const trackUri = this.trackManager.findTrack((trackDescriptor) => {
+      return trackDescriptor?.tags?.trackIds?.includes(sqlTrackId);
+    })?.uri;
+    this.setLegacy(
+      {
+        kind: 'SLICE',
+        id: sliceId,
+        trackUri,
+        table: 'slice',
+      },
+      {
+        pendingScrollId: sliceId,
+      },
+    );
+  }
+
+  async findTimeRangeOfSelection(): Promise<Optional<TimeSpan>> {
+    const sel = this.selection;
+    if (sel.kind === 'area') {
+      return new TimeSpan(sel.start, sel.end);
+    } else if (sel.kind === 'note') {
+      const selectedNote = this.noteManager.getNote(sel.id);
+      if (selectedNote !== undefined) {
+        const kind = selectedNote.noteType;
+        switch (kind) {
+          case 'SPAN':
+            return new TimeSpan(selectedNote.start, selectedNote.end);
+          case 'DEFAULT':
+            return TimeSpan.fromTimeAndDuration(
+              selectedNote.timestamp,
+              INSTANT_FOCUS_DURATION,
+            );
+          default:
+            assertUnreachable(kind);
+        }
+      }
+    } else if (sel.kind === 'single') {
+      const uri = sel.trackUri;
+      const bounds = await this.trackManager
+        .getTrack(uri)
+        ?.getEventBounds?.(sel.eventId);
+      if (bounds) {
+        return TimeSpan.fromTimeAndDuration(bounds.ts, bounds.dur);
+      }
+      return undefined;
+    }
+
+    const legacySel = this.legacySelection;
+    if (!exists(legacySel)) {
+      return undefined;
+    }
+
+    if (legacySel.kind === 'SCHED_SLICE' || legacySel.kind === 'SLICE') {
+      return findTimeRangeOfSlice(this.selectedSlice ?? {});
+    } else if (legacySel.kind === 'THREAD_STATE') {
+      return findTimeRangeOfSlice(this._selectedThreadState ?? {});
+    } else if (legacySel.kind === 'LOG') {
+      // TODO(hjd): Make focus selection work for logs.
+    } else if (legacySel.kind === 'GENERIC_SLICE') {
+      return findTimeRangeOfSlice({
+        ts: legacySel.start,
+        dur: legacySel.duration,
+      });
+    }
+
+    return undefined;
+  }
+
+  get selectedSlice(): Optional<SelectedSliceDetails> {
+    return this._selectedSlice;
   }
 }
 
@@ -282,4 +477,53 @@ function toLegacySelection(selection: Selection): LegacySelection | null {
       assertUnreachable(selection);
       return null;
   }
+}
+
+// Returns the start and end points of a slice-like object If slice is instant
+// or incomplete, dummy time will be returned which instead.
+function findTimeRangeOfSlice(slice: {ts?: time; dur?: duration}): TimeSpan {
+  if (exists(slice.ts) && exists(slice.dur)) {
+    if (slice.dur === -1n) {
+      return TimeSpan.fromTimeAndDuration(slice.ts, INCOMPLETE_SLICE_DURATION);
+    } else if (slice.dur === 0n) {
+      return TimeSpan.fromTimeAndDuration(slice.ts, INSTANT_FOCUS_DURATION);
+    } else {
+      return TimeSpan.fromTimeAndDuration(slice.ts, slice.dur);
+    }
+  } else {
+    // TODO(primiano): unclear why we dont return undefined here.
+    return new TimeSpan(Time.INVALID, Time.INVALID);
+  }
+}
+
+export interface SelectedSliceDetails {
+  ts?: time;
+  absTime?: string;
+  dur?: duration;
+  threadTs?: time;
+  threadDur?: duration;
+  priority?: number;
+  endState?: string | null;
+  cpu?: number;
+  id?: number;
+  threadStateId?: number;
+  utid?: number;
+  wakeupTs?: time;
+  wakerUtid?: number;
+  wakerCpu?: number;
+  category?: string;
+  name?: string;
+  tid?: number;
+  threadName?: string;
+  pid?: number;
+  processName?: string;
+  uid?: number;
+  packageName?: string;
+  versionCode?: number;
+  description?: Map<string, string>;
+}
+
+export interface SelectedThreadStateDetails {
+  ts?: time;
+  dur?: duration;
 }
