@@ -36,6 +36,7 @@ class AsyncSlicePlugin implements PerfettoPlugin {
 
   async addGlobalAsyncTracks(ctx: Trace): Promise<void> {
     const {engine} = ctx;
+    const suspendResumeLatencyTrackName = 'Suspend/Resume Latency';
     const rawGlobalAsyncTracks = await engine.query(`
       with global_tracks_grouped as (
         select
@@ -46,6 +47,7 @@ class AsyncSlicePlugin implements PerfettoPlugin {
         from track t
         join _slice_track_summary using (id)
         where t.type in ('__intrinsic_track', 'gpu_track', 'cpu_track')
+              and name != '${suspendResumeLatencyTrackName}'
         group by parent_id, name
       )
       select
