@@ -224,8 +224,14 @@ function main() {
   setExtensionAvailability(extensionPort !== undefined);
 
   if (extensionPort) {
+    const interval = setInterval(() => {
+      extensionPort.postMessage({
+        method: 'ExtensionVersion',
+      });
+    }, 25000);
     extensionPort.onDisconnect.addListener((_) => {
       setExtensionAvailability(false);
+      clearInterval(interval);
       void chrome.runtime.lastError; // Needed to not receive an error log.
     });
     // This forwards the messages from the extension to the controller.
