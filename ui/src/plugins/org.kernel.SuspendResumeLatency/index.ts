@@ -20,10 +20,18 @@ import {Trace} from '../../public/trace';
 import {TrackNode} from '../../public/workspace';
 import {ASYNC_SLICE_TRACK_KIND} from '../../public/track_kinds';
 import {getTrackName} from '../../public/utils';
+import {SuspendResumeDetailsPanel} from './suspend_resume_details';
+import {Slice} from '../../public/track';
+import {OnSliceClickArgs} from '../../frontend/base_slice_track';
+import {globals} from '../../frontend/globals';
 
 class SuspendResumeSliceTrack extends AsyncSliceTrack {
   constructor(args: NewTrackArgs, maxDepth: number, trackIds: number[]) {
     super(args, maxDepth, trackIds);
+  }
+
+  onSliceClick(args: OnSliceClickArgs<Slice>) {
+    globals.selectionManager.setEvent(this.uri, args.slice.id);
   }
 }
 
@@ -68,6 +76,7 @@ class SuspendResumeLatency implements PerfettoPlugin {
         scope: 'global',
       },
       track: new SuspendResumeSliceTrack({uri, trace: ctx}, maxDepth, trackIds),
+      detailsPanel: new SuspendResumeDetailsPanel(ctx.engine),
     });
 
     // Display the track in the UI.
