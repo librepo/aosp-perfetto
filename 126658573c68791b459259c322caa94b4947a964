@@ -16,6 +16,138 @@
       "message": "Alex sorry for ending up redoign this. I started with just cleaning up the omnibox and removing its statae, but I ended up in a mess where search things were depending on the omnibox state :/\n\nI think there is something that doesn\u0027t quite work yet when it comes to searching tracks, I suspect in the logic that figures out the search within the viewport.",
       "revId": "126658573c68791b459259c322caa94b4947a964",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c01c6a02_5a16866f",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-06T12:39:04Z",
+      "side": 1,
+      "message": "Is there a reason why we are not passing this in the constructor?",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 0
+      },
+      "revId": "126658573c68791b459259c322caa94b4947a964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73709f8c_89b13599",
+        "filename": "ui/src/frontend/search_handler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-06T12:39:04Z",
+      "side": 1,
+      "message": "I think that uncommenting this should make track search actually work!",
+      "revId": "126658573c68791b459259c322caa94b4947a964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "636c27a7_baf074df",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-06T12:39:04Z",
+      "side": 1,
+      "message": "I can see a bug where if you try to search, then delete what you have typed and press \":\" or \"\u003e\", the command mode doesn\u0027t get triggered.\n\nBug: http://recall/-/dYhxKrDKEKlvsdvc5uBaa8/c955i4EOiKATgMzmLMfl0y\nExpected (on ToT): http://recall/-/dYhxKrDKEKlvsdvc5uBaa8/dDyAFsA9CrglYNa9Mi3Ygo",
+      "range": {
+        "startLine": 509,
+        "startChar": 0,
+        "endLine": 511,
+        "endChar": 0
+      },
+      "revId": "126658573c68791b459259c322caa94b4947a964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ca602ed_e950a8e1",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-06T12:39:04Z",
+      "side": 1,
+      "message": "I think that there is a problme here",
+      "range": {
+        "startLine": 514,
+        "startChar": 13,
+        "endLine": 514,
+        "endChar": 46
+      },
+      "revId": "126658573c68791b459259c322caa94b4947a964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e9556c_b6a7eec9",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-06T12:39:04Z",
+      "side": 1,
+      "message": "Given that we don\u0027t always immediately trigger search (e.g the condition below) this value can get out of sync with that the user is actually seeing.\n\nI think that right now it works fine (as we don\u0027t ever recreate mithril component), but it\u0027s a sort of think that is very likely to bite us down the line.",
+      "range": {
+        "startLine": 514,
+        "startChar": 35,
+        "endLine": 514,
+        "endChar": 45
+      },
+      "revId": "126658573c68791b459259c322caa94b4947a964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fd3acbf_881ee8fb",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-06T12:39:04Z",
+      "side": 1,
+      "message": "Should this be `else`?",
+      "range": {
+        "startLine": 540,
+        "startChar": 8,
+        "endLine": 540,
+        "endChar": 9
+      },
+      "revId": "126658573c68791b459259c322caa94b4947a964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
