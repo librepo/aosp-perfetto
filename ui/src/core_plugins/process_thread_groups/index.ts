@@ -34,6 +34,14 @@ interface Cache {
   threadGroups: Map<number, GroupNode>;
 }
 
+function getThreadDisplayName(threadName: string | undefined, tid: number) {
+  if (threadName) {
+    return `${stripPathFromExecutable(threadName)} ${tid}`;
+  } else {
+    return `Thread ${tid}`;
+  }
+}
+
 // This plugin is responsible for organizing all process and thread groups
 // including the kernel groups, sorting, and adding summary tracks.
 class ProcessThreadGroupsPlugin implements PerfettoPlugin {
@@ -117,7 +125,8 @@ class ProcessThreadGroupsPlugin implements PerfettoPlugin {
       const {utid} = it;
 
       const threadGroup = getOrCreateGroupForThread(ctx.workspace, utid);
-      threadGroup.headless = true;
+      // threadGroup.headless = true;
+      threadGroup.expand();
       kernelThreadsGroup.insertChildInOrder(threadGroup);
 
       cache.threadGroups.set(utid, threadGroup);
@@ -244,17 +253,6 @@ class ProcessThreadGroupsPlugin implements PerfettoPlugin {
           continue;
         }
 
-        function getThreadDisplayName(
-          threadName: string | undefined,
-          pid: number,
-        ) {
-          if (threadName) {
-            return `${stripPathFromExecutable(threadName)} ${pid}`;
-          } else {
-            return `Thread ${pid}`;
-          }
-        }
-
         const displayName = getThreadDisplayName(name ?? undefined, id);
         const group = getOrCreateGroupForThread(ctx.workspace, uid);
         group.displayName = displayName;
@@ -324,9 +322,10 @@ class ProcessThreadGroupsPlugin implements PerfettoPlugin {
       }
 
       const group = getOrCreateGroupForThread(ctx.workspace, utid);
-      group.displayName = threadName ?? `Thread ${tid}`;
+      group.displayName = getThreadDisplayName(threadName ?? undefined, tid);
       cache.threadGroups.set(utid, group);
-      group.headless = true;
+      // group.headless = true;
+      group.expand();
       cache.processGroups.get(upid)?.insertChildInOrder(group);
     }
   }

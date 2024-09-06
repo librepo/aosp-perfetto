@@ -16,83 +16,6 @@ import {Optional} from '../base/utils';
 import {uuidv4} from '../base/uuid';
 import {raf} from '../core/raf_scheduler';
 
-export class TrackNode {
-  // This is the URI of the track this node references.
-  public readonly uri: string;
-
-  // Human readable name.
-  public displayName: string;
-
-  // Optional sort order, which workspaces may or may not take advantage of for
-  // sorting when displaying the workspace.
-  public sortOrder?: number;
-
-  // This node's parent element in the tree. Updating this will do nothing and
-  // probably just break things.
-  //
-  // TODO(stevegolton): Try and make this readonly to the outside world.
-  public parent?: ContainerNode;
-
-  constructor(uri: string, displayName: string) {
-    this.uri = uri;
-    this.displayName = displayName;
-  }
-
-  // Expand all ancestors
-  reveal(): void {
-    let parent = this.parent;
-    while (parent && parent instanceof GroupNode) {
-      parent.expand();
-      parent = parent.parent;
-    }
-  }
-
-  get workspace(): Optional<Workspace> {
-    let parent = this.parent;
-    while (parent && !(parent instanceof Workspace)) {
-      parent = parent.parent;
-    }
-    return parent;
-  }
-
-  remove(): void {
-    this.workspace?.unpinTrack(this);
-    this.parent?.removeChild(this);
-  }
-
-  pin(): void {
-    this.workspace?.pinTrack(this);
-  }
-
-  unpin(): void {
-    this.workspace?.unpinTrack(this);
-  }
-
-  get isPinned(): boolean {
-    return Boolean(this.workspace?.pinnedTracks.includes(this));
-  }
-
-  get closestVisibleAncestor(): Optional<GroupNode> {
-    // Build a path back up to the root.
-    const path: ContainerNode[] = [];
-    let group = this.parent;
-    while (group) {
-      path.unshift(group);
-      group = group.parent;
-    }
-
-    // Find the first collapsed group in the path starting from the root.
-    // This will be the last ancestor which isn't collapsed behind a group.
-    for (const p of path) {
-      if (p instanceof GroupNode && p.collapsed) {
-        return p;
-      }
-    }
-
-    return undefined;
-  }
-}
-
 /**
  * A base class for any node with children (i.e. a group or a workspace).
  */
@@ -273,6 +196,74 @@ abstract class ContainerNode {
     const node = this.getNodeByUri(uri);
     if (node instanceof GroupNode) return node;
     else return undefined;
+  }
+}
+
+export class TrackNode extends ContainerNode {
+  // This is the URI of the track this node references.
+  public readonly uri: string;
+
+  // Optional sort order, which workspaces may or may not take advantage of for
+  // sorting when displaying the workspace.
+  public sortOrder?: number;
+
+  constructor(uri: string, displayName: string) {
+    super(displayName);
+    this.uri = uri;
+  }
+
+  // Expand all ancestors
+  reveal(): void {
+    let parent = this.parent;
+    while (parent && parent instanceof GroupNode) {
+      parent.expand();
+      parent = parent.parent;
+    }
+  }
+
+  get workspace(): Optional<Workspace> {
+    let parent = this.parent;
+    while (parent && !(parent instanceof Workspace)) {
+      parent = parent.parent;
+    }
+    return parent;
+  }
+
+  remove(): void {
+    this.workspace?.unpinTrack(this);
+    this.parent?.removeChild(this);
+  }
+
+  pin(): void {
+    this.workspace?.pinTrack(this);
+  }
+
+  unpin(): void {
+    this.workspace?.unpinTrack(this);
+  }
+
+  get isPinned(): boolean {
+    return Boolean(this.workspace?.pinnedTracks.includes(this));
+  }
+
+  get closestVisibleAncestor(): Optional<GroupNode> {
+    // Build a path back up to the root.
+    const path: ContainerNode[] = [];
+    let group = this.parent;
+    while (group) {
+      path.unshift(group);
+      group = group.parent;
+    }
+
+    // Find the first collapsed group in the path starting from the root.
+    // This will be the last ancestor which isn't collapsed behind a group.
+    for (const p of path) {
+      if (p instanceof GroupNode && p.collapsed) {
+        return p;
+      }
+    }
+
+    return undefined;
   }
 }
 

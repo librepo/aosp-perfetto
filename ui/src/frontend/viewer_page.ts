@@ -47,6 +47,13 @@ import {removeFalsyValues} from '../base/array_utils';
 import {renderFlows} from './flow_events_renderer';
 import {Size2D} from '../base/geom';
 import {canvasClip, canvasSave} from '../base/canvas_utils';
+import {
+  drawGridLines,
+  renderHoveredCursorVertical,
+  renderHoveredNoteVertical,
+  renderNoteVerticals,
+  renderWakeupVertical,
+} from './track_panel_utils';
 
 const OVERVIEW_PANEL_FLAG = featureFlags.register({
   id: 'overviewVisible',
@@ -270,16 +277,13 @@ class TraceViewer implements m.ClassComponent {
         ),
         m(PanelContainer, {
           className: 'pinned-panel-container',
-          panels: globals.workspace.pinnedTracks.map((track) => {
-            const tr = globals.trackManager.getTrackRenderer(track.uri);
+          panels: globals.workspace.pinnedTracks.map((trackNode) => {
+            const tr = globals.trackManager.getTrackRenderer(trackNode.uri);
             return new TrackPanel({
-              track: track,
-              title: track.displayName,
-              tags: tr?.desc.tags,
+              node: trackNode,
               trackRenderer: tr,
               revealOnCreate: true,
-              chips: tr?.desc.chips,
-              pluginId: tr?.desc.pluginId,
+              indentationLevel: 0,
             });
           }),
         }),
@@ -297,6 +301,7 @@ class TraceViewer implements m.ClassComponent {
                 const timelineWidth = width - TRACK_SHELL_WIDTH;
                 this.timelineWidthPx = timelineWidth;
               },
+              renderUnderlay,
               renderOverlay,
             }),
       ),
@@ -306,6 +311,25 @@ class TraceViewer implements m.ClassComponent {
     globals.trackManager.flushOldTracks();
     return result;
   }
+}
+
+function renderUnderlay(
+  ctx: CanvasRenderingContext2D,
+  canvasSize: Size2D,
+): void {
+  const size = {
+    width: canvasSize.width - TRACK_SHELL_WIDTH,
+    height: canvasSize.height,
+  };
+
+  using _ = canvasSave(ctx);
+  ctx.translate(TRACK_SHELL_WIDTH, 0);
+
+  const timewindow = globals.timeline.visibleWindow;
+  const timescale = new TimeScale(timewindow, {left: 0, right: size.width});
+
+  // Just render the gridlines - these should appear underneath all tracks
+  drawGridLines(ctx, timewindow.toTimeSpan(), timescale, size);
 }
 
 function renderOverlay(
@@ -322,6 +346,14 @@ function renderOverlay(
   ctx.translate(TRACK_SHELL_WIDTH, 0);
   canvasClip(ctx, 0, 0, size.width, size.height);
   renderFlows(ctx, size, panels);
+
+  const timewindow = globals.timeline.visibleWindow;
+  const timescale = new TimeScale(timewindow, {left: 0, right: size.width});
+
+  renderHoveredNoteVertical(ctx, timescale, size);
+  renderHoveredCursorVertical(ctx, timescale, size);
+  renderWakeupVertical(ctx, timescale, size);
+  renderNoteVerticals(ctx, timescale, size);
 }
 
 function filterTermIsValid(
@@ -342,50 +374,92 @@ function tokenizeFilterTerm(term: string): ReadonlyArray<string> {
 
 // Render the toplevel "scrolling" tracks and track groups
 function renderToplevelPanels(filterTerm: Optional<string>): PanelOrGroup[] {
-  return renderNodes(globals.workspace.children, filterTerm);
+  return renderNodes(globals.workspace.children, 0, 0, filterTerm);
 }
 
 // Given a list of tracks and a filter term, return a list pf panels filtered by
 // the filter term
 function renderNodes(
   nodes: ReadonlyArray<Node>,
+  indent: number,
+  topOffsetPx: number,
   filterTerm?: string,
 ): PanelOrGroup[] {
   return nodes.flatMap((node) => {
     if (node instanceof GroupNode) {
       if (node.headless) {
-        return renderNodes(node.children, filterTerm);
+        return renderNodes(node.children, indent, topOffsetPx, filterTerm);
       } else {
         if (filterTermIsValid(filterTerm)) {
           const tokens = tokenizeFilterTerm(filterTerm);
           const match = fuzzyMatch(node.displayName, ...tokens);
           if (match.matches) {
+            const headerPanel = renderGroupHeaderPanel(
+              node,
+              true,
+              node.collapsed,
+              indent,
+            );
             return {
               kind: 'group',
               collapsed: node.collapsed,
-              header: renderGroupHeaderPanel(node, true, node.collapsed),
-              childPanels: node.collapsed ? [] : renderNodes(node.children),
+              header: headerPanel,
+              topOffsetPx,
+              sticky: true,
+              childPanels: node.collapsed
+                ? []
+                : renderNodes(
+                    node.children,
+                    indent + 1,
+                    topOffsetPx + (headerPanel.heightPx ?? 0),
+                  ),
             };
           } else {
-            const childPanels = renderNodes(node.children, filterTerm);
+            const headerPanel = renderGroupHeaderPanel(
+              node,
+              false,
+              node.collapsed,
+              indent,
+            );
+            const childPanels = renderNodes(
+              node.children,
+              indent + 1,
+              topOffsetPx + (headerPanel.heightPx ?? 0),
+              filterTerm,
+            );
             if (childPanels.length > 0) {
               return {
                 kind: 'group',
                 collapsed: false,
-                header: renderGroupHeaderPanel(node, false, node.collapsed),
+                header: headerPanel,
+                topOffsetPx,
+                sticky: true,
                 childPanels,
               };
             }
             return [];
           }
         } else {
+          const headerPanel = renderGroupHeaderPanel(
+            node,
+            true,
+            node.collapsed,
+            indent,
+          );
           return {
             kind: 'group',
             collapsed: node.collapsed,
-            header: renderGroupHeaderPanel(node, true, node.collapsed),
+            header: headerPanel,
+            topOffsetPx,
+            sticky: true,
             childPanels: node.collapsed
               ? []
-              : renderNodes(node.children, filterTerm),
+              : renderNodes(
+                  node.children,
+                  indent + 1,
+                  topOffsetPx + (headerPanel.heightPx ?? 0),
+                  filterTerm,
+                ),
           };
         }
       }
@@ -394,52 +468,58 @@ function renderNodes(
         const tokens = tokenizeFilterTerm(filterTerm);
         const match = fuzzyMatch(node.displayName, ...tokens);
         if (match.matches) {
-          return renderTrackPanel(node);
+          return renderTrackPanel(node, indent);
         } else {
           return [];
         }
       } else {
-        return renderTrackPanel(node);
+        if (node.children.length === 0) {
+          return renderTrackPanel(node, indent);
+        } else {
+          return {
+            kind: 'group',
+            collapsed: false,
+            header: renderTrackPanel(node, indent),
+            sticky: false,
+            topOffsetPx,
+            childPanels: renderNodes(node.children, indent + 1, topOffsetPx),
+          };
+        }
       }
     }
   });
 }
 
-function renderTrackPanel(track: TrackNode) {
-  const tr = globals.trackManager.getTrackRenderer(track.uri);
+function renderTrackPanel(trackNode: TrackNode, indent: number) {
+  const tr = globals.trackManager.getTrackRenderer(trackNode.uri);
   return new TrackPanel({
-    track: track,
-    title: track.displayName,
-    tags: tr?.desc.tags,
+    node: trackNode,
     trackRenderer: tr,
-    chips: tr?.desc.chips,
-    pluginId: tr?.desc.pluginId,
+    indentationLevel: indent,
   });
 }
 
 function renderGroupHeaderPanel(
-  group: GroupNode,
+  groupNode: GroupNode,
   collapsable: boolean,
   collapsed: boolean,
+  indent: number,
 ): TrackGroupPanel {
-  if (group.headerTrackUri !== undefined) {
-    const tr = globals.trackManager.getTrackRenderer(group.headerTrackUri);
+  if (groupNode.headerTrackUri !== undefined) {
+    const tr = globals.trackManager.getTrackRenderer(groupNode.headerTrackUri);
     return new TrackGroupPanel({
-      groupNode: group,
+      node: groupNode,
       trackRenderer: tr,
-      subtitle: tr?.desc.subtitle,
-      tags: tr?.desc.tags,
-      chips: tr?.desc.chips,
-      collapsed,
-      title: group.displayName,
       collapsable,
+      collapsed,
+      indentationLevel: indent,
     });
   } else {
     return new TrackGroupPanel({
-      groupNode: group,
-      collapsed,
-      title: group.displayName,
+      node: groupNode,
       collapsable,
+      collapsed,
+      indentationLevel: indent,
     });
   }
 }
