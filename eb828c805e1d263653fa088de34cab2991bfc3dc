@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f794ee6_8e641e09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-06T12:47:05Z",
+      "side": 1,
+      "message": "Leaving around only for historical records. This looks nice but is 2x slower than just keeping array of records :) live and learn",
+      "revId": "eb828c805e1d263653fa088de34cab2991bfc3dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
