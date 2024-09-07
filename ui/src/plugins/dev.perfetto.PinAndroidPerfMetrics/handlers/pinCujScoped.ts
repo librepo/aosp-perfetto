@@ -21,10 +21,7 @@ import {
 import {NUM} from '../../../trace_processor/query_result';
 import {Trace} from '../../../public/trace';
 import {SimpleSliceTrackConfig} from '../../../frontend/simple_slice_track';
-import {
-  addAndPinSliceTrack,
-  focusOnSlice,
-} from '../../dev.perfetto.AndroidCujs/trackUtils';
+import {addAndPinSliceTrack} from '../../dev.perfetto.AndroidCujs/trackUtils';
 
 const ENABLE_FOCUS_ON_FIRST_JANK = true;
 
@@ -147,7 +144,7 @@ class PinCujScopedJank implements MetricHandler {
       slice_id: NUM,
       track_id: NUM,
     });
-    focusOnSlice(ctx, row.slice_id, row.track_id);
+    ctx.selection.setSqlSlice(row.slice_id, row.track_id);
   }
 }
 
