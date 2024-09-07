@@ -50,7 +50,7 @@ export interface Trace extends App {
   // gone. This method is particularly problematic because the method called
   // registerDetailsPanel in TabManagerImpl takes a non-Legacy DetailsPanel, but
   // all plugins use a Legacy one. Keeping this as a bridge for now.
-  registerDetailsPanel(detailsPanel: LegacyDetailsPanel): void;
+  registerDetailsPanel(detailsPanel: LegacyDetailsPanel): Disposable;
 
   // Creates and shows a tab with a tabular result for the given query.
   // TODO(primiano): I am not convinced this belongs here, this should probably

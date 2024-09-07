@@ -14,13 +14,13 @@
 
 import m from 'mithril';
 import {CPU_SLICE_TRACK_KIND} from '../../public/track_kinds';
-import {SliceDetailsPanel} from '../../frontend/slice_details_panel';
 import {Engine} from '../../trace_processor/engine';
 import {Trace} from '../../public/trace';
 import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 import {NUM, STR_NULL} from '../../trace_processor/query_result';
 import {CpuSliceTrack} from './cpu_slice_track';
 import {TrackNode} from '../../public/workspace';
+import {SelectedSliceDetailsPanel} from '../../frontend/slice_details_panel';
 
 class CpuSlices implements PerfettoPlugin {
   async onTraceLoad(ctx: Trace): Promise<void> {
@@ -49,7 +49,7 @@ class CpuSlices implements PerfettoPlugin {
     ctx.registerDetailsPanel({
       render: (sel) => {
         if (sel.kind === 'SCHED_SLICE') {
-          return m(SliceDetailsPanel);
+          return m(SelectedSliceDetailsPanel);
         }
         return undefined;
       },
