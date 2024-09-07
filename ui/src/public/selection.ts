@@ -19,6 +19,8 @@ export interface SelectionManager {
   readonly selection: Selection;
   setLegacy(args: LegacySelection, opts?: SelectionOpts): void;
   clear(): void;
+  setSqlSlice(sliceId: number, sqlTrackId: number): void;
+  scrollToCurrentSelection(): void;
 }
 
 export type Selection =

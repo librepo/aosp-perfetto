@@ -21,10 +21,7 @@ import {
 import {NUM} from '../../../trace_processor/query_result';
 import {Trace} from '../../../public/trace';
 import {SimpleSliceTrackConfig} from '../../../frontend/simple_slice_track';
-import {
-  addAndPinSliceTrack,
-  focusOnSlice,
-} from '../../dev.perfetto.AndroidCujs/trackUtils';
+import {addAndPinSliceTrack} from '../../dev.perfetto.AndroidCujs/trackUtils';
 
 const ENABLE_FOCUS_ON_FIRST_JANK = true;
 
@@ -131,14 +128,12 @@ class PinCujScopedJank implements MetricHandler {
 
   private async focusOnFirstJank(ctx: Trace, tableWithJankyFramesName: string) {
     const queryForFirstJankyFrame = `
-        SELECT slice_id, track_id
-        FROM slice
-        WHERE type = "actual_frame_timeline_slice"
-          AND name =
-              CAST(
-                      (SELECT id FROM ${tableWithJankyFramesName} LIMIT 1)
-                  AS VARCHAR(20));
-    `;
+    SELECT slice_id, track_id
+    FROM slice
+    WHERE type = "actual_frame_timeline_slice"
+      AND name =
+          CAST((SELECT id FROM ${tableWithJankyFramesName} LIMIT 1)
+              AS VARCHAR(20));`;
     const queryResult = await ctx.engine.query(queryForFirstJankyFrame);
     if (queryResult.numRows() === 0) {
       return;
@@ -147,7 +142,7 @@ class PinCujScopedJank implements MetricHandler {
       slice_id: NUM,
       track_id: NUM,
     });
-    focusOnSlice(ctx, row.slice_id, row.track_id);
+    ctx.selection.setSqlSlice(row.slice_id, row.track_id);
   }
 }
 

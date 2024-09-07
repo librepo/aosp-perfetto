@@ -280,7 +280,6 @@ export interface State {
   highlightedSliceId: number;
   focusedFlowIdLeft: number;
   focusedFlowIdRight: number;
-  pendingScrollId?: number;
 
   /**
    * Trace recording

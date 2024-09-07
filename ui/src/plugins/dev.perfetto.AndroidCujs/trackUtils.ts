@@ -12,7 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {findCurrentSelection} from '../../frontend/keyboard_event_handler';
 import {SimpleSliceTrackConfig} from '../../frontend/simple_slice_track';
 import {addDebugSliceTrack} from '../../public/debug_tracks';
 import {Trace} from '../../public/trace';
@@ -82,5 +81,5 @@ export function focusOnSlice(
       pendingScrollId: sqlSliceId,
     },
   );
-  findCurrentSelection();
+  ctx.selection.scrollToCurrentSelection();
 }
