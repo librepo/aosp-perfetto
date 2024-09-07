@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "127fbaca_0ab46a93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3624131
+      },
+      "writtenOn": "2024-09-07T20:02:41Z",
+      "side": 1,
+      "message": "git commit",
+      "revId": "22d45dcfbf0fda884d5714a76b1c45643a2e4841",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
