@@ -30,7 +30,6 @@ import {
   addSqlTableTabImpl,
   SqlTableTabConfig,
 } from '../../frontend/sql_table_tab';
-import {Workspace} from '../../public/workspace';
 
 const SQL_STATS = `
 with first as (select started as ts from sqlstats limit 1)
@@ -298,9 +297,9 @@ class CoreCommandsPlugin implements PerfettoPlugin {
       callback: async () => {
         try {
           const name = await ctx.omnibox.prompt('Give it a name...');
-          const newWorkspace = new Workspace(name);
-          globals.workspaces.push(newWorkspace);
-          globals.switchWorkspace(newWorkspace);
+          globals.workspaceManager.switchWorkspace(
+            globals.workspaceManager.createEmptyWorkspace(name),
+          );
         } finally {
         }
       },
@@ -310,21 +309,19 @@ class CoreCommandsPlugin implements PerfettoPlugin {
       id: 'switchWorkspace',
       name: 'Switch workspace',
       callback: async () => {
-        try {
-          const options = globals.workspaces.map((ws) => {
-            return {key: ws.uuid, displayName: ws.displayName};
-          });
-          const workspaceUuid = await ctx.omnibox.prompt(
-            'Choose a workspace...',
-            options,
-          );
-          const workspace = globals.workspaces.find(
-            (ws) => ws.uuid === workspaceUuid,
-          );
-          if (workspace) {
-            globals.switchWorkspace(workspace);
-          }
-        } finally {
+        const workspaceManager = globals.workspaceManager;
+        const options = workspaceManager.all.map((ws) => {
+          return {key: ws.uuid, displayName: ws.displayName};
+        });
+        const workspaceUuid = await ctx.omnibox.prompt(
+          'Choose a workspace...',
+          options,
+        );
+        const workspace = workspaceManager.all.find(
+          (ws) => ws.uuid === workspaceUuid,
+        );
+        if (workspace) {
+          workspaceManager.switchWorkspace(workspace);
         }
       },
     });
