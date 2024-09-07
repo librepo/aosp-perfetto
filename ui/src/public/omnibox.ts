@@ -13,7 +13,16 @@
 // limitations under the License.
 
 export interface OmniboxManager {
-  prompt(text: string, options?: PromptOption[] | undefined): Promise<string>;
+  /**
+   * Show a prompt on the omnibox, with a set of options.
+   * @param text The prompt text.
+   * @param options Options to list below the prompt, which the use can choose.
+   * @returns the PromptOption.key if an option was chosen; undefined if Esc.
+   */
+  prompt(
+    text: string,
+    options?: PromptOption[] | undefined,
+  ): Promise<string | undefined>;
 }
 
 export interface PromptOption {
