@@ -223,7 +223,6 @@ class Globals {
   // more.
   verticalScrollToTrack?: (trackUri: string, openGroup?: boolean) => void;
 
-  scrollToTrackUri?: string;
   httpRpcState: HttpRpcState = {connected: false};
   showPanningHint = false;
   permalinkHash?: string;
