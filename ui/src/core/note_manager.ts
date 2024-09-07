@@ -16,16 +16,13 @@ import {time} from '../base/time';
 import {Note, SpanNote} from '../public/note';
 import {randomColor} from './colorizer';
 import {raf} from './raf_scheduler';
-import {SelectionManagerImpl} from './selection_manager';
 
 export class NoteManagerImpl {
   private _lastNodeId = 0;
   private _notes = new Map<string, Note | SpanNote>();
-  private _selectionManager: SelectionManagerImpl;
 
-  constructor(selectionManager: SelectionManagerImpl) {
-    this._selectionManager = selectionManager;
-  }
+  // TODO comment here DNS
+  onNoteDeleted?: (nodeId: string) => void;
 
   get notes(): ReadonlyMap<string, Note | SpanNote> {
     return this._notes;
@@ -96,13 +93,8 @@ export class NoteManagerImpl {
   }
 
   removeNote(id: string) {
-    this._notes.delete(id);
-    if (
-      this._selectionManager.selection.kind === 'note' &&
-      this._selectionManager.selection.id === id
-    ) {
-      this._selectionManager.clear();
-    }
     raf.scheduleFullRedraw();
+    this._notes.delete(id);
+    this.onNoteDeleted?.(id);
   }
 }
