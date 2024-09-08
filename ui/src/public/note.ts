@@ -14,6 +14,10 @@
 
 import {time} from '../base/time';
 
+export interface NoteManager {
+  // getAllNotes
+}
+
 export interface Note {
   readonly noteType: 'DEFAULT';
   readonly id: string;
