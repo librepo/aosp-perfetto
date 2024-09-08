@@ -13,11 +13,11 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {findRef} from '../../base/dom_utils';
-import {raf} from '../../core/raf_scheduler';
-import {Form, FormLabel} from '../../widgets/form';
-import {Select} from '../../widgets/select';
-import {TextInput} from '../../widgets/text_input';
+import {findRef} from '../../../base/dom_utils';
+import {raf} from '../../../core/raf_scheduler';
+import {Form, FormLabel} from '../../../widgets/form';
+import {Select} from '../../../widgets/select';
+import {TextInput} from '../../../widgets/text_input';
 import {
   CounterColumns,
   SliceColumns,
@@ -26,7 +26,7 @@ import {
   addDebugSliceTrack,
   addPivotedTracks,
 } from './debug_tracks';
-import {Trace} from '../../public/trace';
+import {Trace} from '../../trace';
 
 export function uuidToViewName(uuid: string): string {
   return `view_${uuid.split('-').join('_')}`;

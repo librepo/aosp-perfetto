@@ -23,7 +23,7 @@ import {DetailsPanel, LegacyDetailsPanel} from '../public/details_panel';
 import {TabDescriptor} from '../public/tab';
 import {Trace} from '../public/trace';
 import {setScrollToFunction} from '../public/scroll_helper';
-import {ScrollToArgs} from 'src/public/scroll_helper';
+import {ScrollToArgs} from '../public/scroll_helper';
 import {TraceInfo} from '../public/trace_info';
 import {TrackDescriptor} from '../public/track';
 import {EngineBase, EngineProxy} from '../trace_processor/engine';
