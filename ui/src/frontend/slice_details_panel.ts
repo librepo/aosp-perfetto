@@ -20,7 +20,7 @@ import {GridLayout} from '../widgets/grid_layout';
 import {Section} from '../widgets/section';
 import {SqlRef} from '../widgets/sql_ref';
 import {Tree, TreeNode} from '../widgets/tree';
-import {globals, SliceDetails, ThreadDesc} from './globals';
+import {globals, ThreadDesc} from './globals';
 import {SlicePanel} from './slice_panel';
 import {DurationWidget} from './widgets/duration';
 import {Timestamp} from './widgets/timestamp';
@@ -77,7 +77,7 @@ export class SliceDetailsPanel extends SlicePanel {
     );
   }
 
-  private renderWakeupText(sliceInfo: SliceDetails): m.Children {
+  private renderWakeupText(sliceInfo: SelectedSliceDetails): m.Children {
     if (sliceInfo.wakerUtid === undefined) {
       return null;
     }
