@@ -15,7 +15,6 @@
 import m from 'mithril';
 import {duration, time} from '../base/time';
 import {Optional} from '../base/utils';
-import {UntypedEventSet} from '../core/event_set';
 import {Size2D, VerticalBounds} from '../base/geom';
 import {TimeScale} from '../base/time_scale';
 import {HighPrecisionTimeSpan} from '../base/high_precision_time_span';
@@ -182,11 +181,6 @@ export interface Track {
   onMouseMove?(event: TrackMouseEvent): void;
   onMouseClick?(event: TrackMouseEvent): boolean;
   onMouseOut?(): void;
-
-  /**
-   * Optional: Get the event set that represents this track's data.
-   */
-  getEventSet?(): UntypedEventSet;
 }
 
 // An set of key/value pairs describing a given track. These are used for

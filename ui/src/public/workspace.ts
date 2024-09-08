@@ -14,7 +14,6 @@
 
 import {Optional} from '../base/utils';
 import {uuidv4} from '../base/uuid';
-import {raf} from '../core/raf_scheduler';
 
 export interface WorkspaceManager {
   // This is the same of ctx.workspace, exposed for consistency also here.
@@ -157,13 +156,13 @@ abstract class ContainerNode {
   appendChild(child: Node): void {
     this.adopt(child);
     this._children.push(child);
-    raf.scheduleFullRedraw();
+    this.triggerChangeListeners();
   }
 
   prependChild(child: Node): void {
     this.adopt(child);
     this._children.unshift(child);
-    raf.scheduleFullRedraw();
+    this.triggerChangeListeners();
   }
 
   get firstChild(): Optional<Node> {
@@ -174,7 +173,7 @@ abstract class ContainerNode {
     this._children = this.children.filter((x) => child !== x);
     child.parent = undefined;
     this.indexByUri.delete(child.uri);
-    raf.scheduleFullRedraw();
+    this.triggerChangeListeners();
   }
 
   insertBefore(newNode: Node, referenceNode: Node): void {
@@ -186,7 +185,7 @@ abstract class ContainerNode {
     this.adopt(newNode);
 
     this._children.splice(indexOfReference, 0, newNode);
-    raf.scheduleFullRedraw();
+    this.triggerChangeListeners();
   }
 
   insertAfter(newNode: Node, referenceNode: Node): void {
@@ -198,7 +197,7 @@ abstract class ContainerNode {
     this.adopt(newNode);
 
     this._children.splice(indexOfReference + 1, 0, newNode);
-    raf.scheduleFullRedraw();
+    this.triggerChangeListeners();
   }
 
   /**
@@ -282,6 +281,12 @@ abstract class ContainerNode {
     if (node instanceof GroupNode) return node;
     else return undefined;
   }
+
+  protected triggerChangeListeners() {
+    // Eventually we'll reach Workspace, which overrides the
+    // triggerChangeListener() method.
+    this.parent?.triggerChangeListeners();
+  }
 }
 
 export class GroupNode extends ContainerNode {
@@ -310,17 +315,17 @@ export class GroupNode extends ContainerNode {
 
   expand(): void {
     this._collapsed = false;
-    raf.scheduleFullRedraw();
+    this.triggerChangeListeners();
   }
 
   collapse(): void {
     this._collapsed = true;
-    raf.scheduleFullRedraw();
+    this.triggerChangeListeners();
   }
 
   toggleCollapsed(): void {
     this._collapsed = !this._collapsed;
-    raf.scheduleFullRedraw();
+    this.triggerChangeListeners();
   }
 
   get collapsed(): boolean {
@@ -334,12 +339,16 @@ export class GroupNode extends ContainerNode {
 
 export type Node = TrackNode | GroupNode;
 
+export type WorkspaceChangeListener = (w: Workspace) => void;
+
 /**
  * Defines a workspace containing a track tree and a pinned area.
  */
 export class Workspace extends ContainerNode {
   public pinnedTracks: Array<TrackNode>;
   public readonly uuid: string;
+
+  private changeListeners = new Array<WorkspaceChangeListener>();
 
   constructor(displayName: string) {
     super(displayName);
@@ -353,7 +362,7 @@ export class Workspace extends ContainerNode {
   clear(): void {
     this.pinnedTracks = [];
     super.clear();
-    raf.scheduleFullRedraw();
+    this.triggerChangeListeners();
   }
 
   /**
@@ -363,7 +372,7 @@ export class Workspace extends ContainerNode {
     // TODO(stevegolton): Check if the track exists in this workspace first
     // otherwise we might get surprises.
     this.pinnedTracks.push(track);
-    raf.scheduleFullRedraw();
+    this.triggerChangeListeners();
   }
 
   /**
@@ -371,6 +380,16 @@ export class Workspace extends ContainerNode {
    */
   unpinTrack(track: TrackNode): void {
     this.pinnedTracks = this.pinnedTracks.filter((t) => t !== track);
-    raf.scheduleFullRedraw();
+    this.triggerChangeListeners();
+  }
+
+  addChangeListener(l: WorkspaceChangeListener) {
+    this.changeListeners.push(l);
+  }
+
+  protected override triggerChangeListeners() {
+    for (const listener of this.changeListeners) {
+      listener(this);
+    }
   }
 }
