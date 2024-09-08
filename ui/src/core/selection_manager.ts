@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {assertExists, assertTrue, assertUnreachable} from '../base/logging';
+import {assertTrue, assertUnreachable} from '../base/logging';
 import {
   Selection,
   LegacySelection,
@@ -50,31 +50,22 @@ export class SelectionManagerImpl implements SelectionManager {
   private _selection: Selection = {kind: 'empty'};
   private _selectedSlice?: SelectedSliceDetails;
   private _selectedThreadState?: SelectedThreadStateDetails;
-  private _selectionResolver?: SelectionResolver;
+  private _selectionResolver: SelectionResolver;
   private _pendingScrollId?: number;
 
-  // TODO(primiano): all the injected dependencies below should become mandatory
-  // once we get rid of globals.
   constructor(
-    private _deps?: {
-      engine: Engine;
-      trackManager: TrackManagerImpl;
-      noteManager: NoteManagerImpl;
-      scrollHelper: ScrollHelper;
-      onSelectionChange: (s: Selection, opts: SelectionOpts) => void;
-    },
+    engine: Engine,
+    private trackManager: TrackManagerImpl,
+    private noteManager: NoteManagerImpl,
+    private scrollHelper: ScrollHelper,
+    private onSelectionChange: (s: Selection, opts: SelectionOpts) => void,
   ) {
-    if (_deps !== undefined) {
-      this._selectionResolver = new SelectionResolver(
-        _deps.engine,
-        _deps.trackManager,
-      );
-      _deps.noteManager.onNoteDeleted = (noteId) => {
-        if (this.selection.kind === 'note' && this.selection.id === noteId) {
-          this.clear();
-        }
-      };
-    }
+    this._selectionResolver = new SelectionResolver(engine, trackManager);
+    noteManager.onNoteDeleted = (noteId) => {
+      if (this.selection.kind === 'note' && this.selection.id === noteId) {
+        this.clear();
+      }
+    };
   }
 
   clear(): void {
@@ -299,15 +290,14 @@ export class SelectionManagerImpl implements SelectionManager {
   }
 
   private setSelection(selection: Selection, opts?: SelectionOpts) {
-    if (this._deps === undefined) return;
     this._selection = selection;
     this._pendingScrollId = opts?.pendingScrollId;
-    this._deps.onSelectionChange(selection, opts ?? {});
+    this.onSelectionChange(selection, opts ?? {});
     raf.scheduleFullRedraw();
 
     const legacySel = this.legacySelection;
     if (exists(legacySel)) {
-      assertExists(this._selectionResolver)
+      this._selectionResolver
         .resolveSelection(legacySel)
         .then((details?: SelectedSliceDetails) => {
           raf.scheduleFullRedraw();
@@ -331,14 +321,13 @@ export class SelectionManagerImpl implements SelectionManager {
   }
 
   selectSearchResult(searchResult: SearchResult) {
-    if (this._deps === undefined) return;
     const {source, eventId, trackUri} = searchResult;
     if (eventId === undefined) {
       return;
     }
     switch (source) {
       case 'track':
-        this._deps.scrollHelper.scrollTo({
+        this.scrollHelper.scrollTo({
           track: {uri: trackUri, expandGroup: true},
         });
         break;
@@ -396,8 +385,7 @@ export class SelectionManagerImpl implements SelectionManager {
     if (!exists(selection)) return;
     const uri = selection.trackUri;
     this.findTimeRangeOfSelection().then((range) => {
-      if (this._deps === undefined) return;
-      this._deps.scrollHelper.scrollTo({
+      this.scrollHelper.scrollTo({
         time: range ? {...range} : undefined,
         track: uri ? {uri: uri, expandGroup: true} : undefined,
       });
@@ -405,8 +393,7 @@ export class SelectionManagerImpl implements SelectionManager {
   }
 
   setSqlSlice(sliceId: number, sqlTrackId: number) {
-    if (this._deps === undefined) return;
-    const trackUri = this._deps.trackManager.findTrack((trackDescriptor) => {
+    const trackUri = this.trackManager.findTrack((trackDescriptor) => {
       return trackDescriptor?.tags?.trackIds?.includes(sqlTrackId);
     })?.uri;
     this.setLegacy(
@@ -423,12 +410,11 @@ export class SelectionManagerImpl implements SelectionManager {
   }
 
   async findTimeRangeOfSelection(): Promise<Optional<TimeSpan>> {
-    if (this._deps === undefined) return undefined;
     const sel = this.selection;
     if (sel.kind === 'area') {
       return new TimeSpan(sel.start, sel.end);
     } else if (sel.kind === 'note') {
-      const selectedNote = this._deps.noteManager.getNote(sel.id);
+      const selectedNote = this.noteManager.getNote(sel.id);
       if (selectedNote !== undefined) {
         const kind = selectedNote.noteType;
         switch (kind) {
@@ -445,7 +431,7 @@ export class SelectionManagerImpl implements SelectionManager {
       }
     } else if (sel.kind === 'single') {
       const uri = sel.trackUri;
-      const bounds = await this._deps.trackManager
+      const bounds = await this.trackManager
         .getTrack(uri)
         ?.getEventBounds?.(sel.eventId);
       if (bounds) {
