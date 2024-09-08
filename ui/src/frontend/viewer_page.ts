@@ -47,6 +47,10 @@ import {removeFalsyValues} from '../base/array_utils';
 import {renderFlows} from './flow_events_renderer';
 import {Size2D} from '../base/geom';
 import {canvasClip, canvasSave} from '../base/canvas_utils';
+import {AggregationsTabs} from './aggregation_tab';
+import {Notes} from './notes';
+import {DisposableStack} from '../base/disposable_stack';
+import {Monitor} from '../base/monitor';
 
 const OVERVIEW_PANEL_FLAG = featureFlags.register({
   id: 'overviewVisible',
@@ -97,6 +101,8 @@ class TraceViewer implements m.ClassComponent {
   private notesPanel = new NotesPanel();
   private tickmarkPanel = new TickmarkPanel();
   private timelineWidthPx?: number;
+  private trash = new DisposableStack();
+  private monitor = new Monitor([() => globals.state.engine]);
 
   private readonly PAN_ZOOM_CONTENT_REF = 'pan-and-zoom-content';
 
@@ -237,6 +243,19 @@ class TraceViewer implements m.ClassComponent {
   }
 
   view() {
+    // TODO(primiano): this whole block will go away in a few CL. This exists
+    // just to ensure that we re-create the Notes and Tabs on every trace. Up
+    // until now the NoteManager and TabManager were long lived (i.e. new traces
+    // would keep reusing the same, because their state was living into State).
+    // Upcoming CLs are moving the state into the managers themselves, that need
+    // to be recreated on each trace. The AppImpl CL will solve this cleanly.
+    this.monitor.ifStateChanged(() => {
+      this.trash.dispose();
+      this.trash = new DisposableStack();
+      this.trash.use(new Notes());
+      this.trash.use(new AggregationsTabs());
+    });
+
     const scrollingPanels = renderToplevelPanels(globals.state.trackFilterTerm);
 
     const result = m(

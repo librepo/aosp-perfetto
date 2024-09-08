@@ -34,18 +34,15 @@ import {onClickCopy} from './clipboard';
 import {CookieConsent} from './cookie_consent';
 import {getTimeSpanOfSelectionOrVisibleWindow, globals} from './globals';
 import {toggleHelp} from './help_modal';
-import {Notes} from './notes';
 import {Omnibox, OmniboxOption} from './omnibox';
 import {addQueryResultsTab} from './query_result_tab';
 import {Sidebar} from './sidebar';
 import {Topbar} from './topbar';
 import {shareTrace} from './trace_attrs';
-import {AggregationsTabs} from './aggregation_tab';
 import {focusOtherFlow, moveByFocusedFlow} from './keyboard_event_handler';
 import {publishPermalinkHash} from './publish';
 import {OmniboxMode} from '../core/omnibox_manager';
 import {PromptOption} from '../public/omnibox';
-import {DisposableStack} from '../base/disposable_stack';
 import {Spinner} from '../widgets/spinner';
 
 function renderPermalink(): m.Children {
@@ -73,15 +70,9 @@ class Alerts implements m.ClassComponent {
 }
 
 export class UiMain implements m.ClassComponent {
-  private trash = new DisposableStack();
   static readonly OMNIBOX_INPUT_REF = 'omnibox';
   private omniboxInputEl?: HTMLInputElement;
   private recentCommands: string[] = [];
-
-  constructor() {
-    this.trash.use(new Notes());
-    this.trash.use(new AggregationsTabs());
-  }
 
   private cmds: Command[] = [
     {
@@ -609,19 +600,13 @@ export class UiMain implements m.ClassComponent {
 
     // Register each command with the command manager
     this.cmds.forEach((cmd) => {
-      const dispose = globals.commandManager.registerCommand(cmd);
-      this.trash.use(dispose);
+      globals.commandManager.registerCommand(cmd);
     });
   }
 
   onupdate({dom}: m.VnodeDOM) {
     this.updateOmniboxInputRef(dom);
     this.maybeFocusOmnibar();
-  }
-
-  onremove(_: m.VnodeDOM) {
-    this.trash.dispose();
-    this.omniboxInputEl = undefined;
   }
 
   private updateOmniboxInputRef(dom: Element): void {
