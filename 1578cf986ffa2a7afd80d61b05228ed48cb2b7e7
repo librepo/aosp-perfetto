@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e69716ac_a2f6c0e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-08T20:15:55Z",
+      "side": 1,
+      "message": "LG % 1 comment",
+      "revId": "1578cf986ffa2a7afd80d61b05228ed48cb2b7e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5029f629_fb6b6731",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-08T20:15:55Z",
+      "side": 1,
+      "message": "This is one of the rare cases when you want PERFETTO_ANDROID_BUILD\n\nA selinux error should happen only on in-tree build. if it happens on unbunbled builds the problem is elsewhere.",
+      "range": {
+        "startLine": 389,
+        "startChar": 23,
+        "endLine": 389,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "48a4d161_8904c7eb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.cc",
+              "range": {
+                "startLine": 389,
+                "startChar": 0,
+                "endLine": 390,
+                "endChar": 0
+              },
+              "replacement": "#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1578cf986ffa2a7afd80d61b05228ed48cb2b7e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
