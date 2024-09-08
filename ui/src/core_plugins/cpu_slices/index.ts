@@ -47,6 +47,7 @@ class CpuSlices implements PerfettoPlugin {
     }
 
     ctx.registerDetailsPanel({
+      panelType: 'LegacyDetailsPanel',
       render: (sel) => {
         if (sel.kind === 'SCHED_SLICE') {
           return m(SliceDetailsPanel);
