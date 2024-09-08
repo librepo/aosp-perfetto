@@ -1158,7 +1158,8 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
       if (existingGroup) {
         existingGroup.insertChildInOrder(track);
       } else {
-        const group = new GroupNode(groupName);
+        const group = new GroupNode();
+        group.displayName = groupName;
         group.insertChildInOrder(track);
         this.groups.set(groupName, group);
         ctx.workspace.insertChildInOrder(group);

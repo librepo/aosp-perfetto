@@ -72,10 +72,11 @@ function groupGlobalIonTracks(): void {
 
   let group: Optional<GroupNode>;
   for (const track of ionTracks) {
-    if (!group && [MEM_DMA_COUNTER_NAME, MEM_ION].includes(track.uri)) {
+    if (!group && [MEM_DMA_COUNTER_NAME, MEM_ION].includes(track.displayName)) {
       globals.workspace.removeChild(track);
-      group = new GroupNode(track.displayName);
-      group.headerTrackUri = track.uri;
+      group = new GroupNode();
+      group.displayName = track.displayName;
+      group.uri = track.uri;
       globals.workspace.insertChildInOrder(group);
     } else {
       group?.insertChildInOrder(track);
@@ -93,7 +94,8 @@ function groupGlobalIostatTracks(tag: string, groupName: string): void {
 
       let parentGroup = devMap.get(key);
       if (!parentGroup) {
-        const group = new GroupNode(groupName);
+        const group = new GroupNode();
+        group.displayName = groupName;
         globals.workspace.insertChildInOrder(group);
         devMap.set(key, group);
         parentGroup = group;
@@ -113,14 +115,15 @@ function groupGlobalBuddyInfoTracks(): void {
       track instanceof TrackNode &&
       track.displayName.startsWith(BUDDY_INFO_TAG)
     ) {
-      const tokens = track.uri.split('[');
+      const tokens = track.displayName.split('[');
       const node = tokens[1].slice(0, -1);
       const zone = tokens[2].slice(0, -1);
       const size = tokens[3].slice(0, -1);
 
       const groupName = 'Buddyinfo:  Node: ' + node + ' Zone: ' + zone;
       if (!devMap.has(groupName)) {
-        const group = new GroupNode(groupName);
+        const group = new GroupNode();
+        group.displayName = groupName;
         devMap.set(groupName, group);
         globals.workspace.insertChildInOrder(group);
       }
@@ -132,7 +135,8 @@ function groupGlobalBuddyInfoTracks(): void {
 }
 
 function groupFrequencyTracks(groupName: string): void {
-  const group = new GroupNode(groupName);
+  const group = new GroupNode();
+  group.displayName = groupName;
 
   for (const track of globals.workspace.children) {
     if (!(track instanceof TrackNode)) continue;
@@ -163,7 +167,8 @@ function groupMiscNonAllowlistedTracks(groupName: string): void {
     new RegExp('^Android logs$'),
   ];
 
-  const group = new GroupNode(groupName);
+  const group = new GroupNode();
+  group.displayName = groupName;
   for (const track of globals.workspace.children) {
     if (!(track instanceof TrackNode)) continue;
     let allowlisted = false;
@@ -182,7 +187,8 @@ function groupMiscNonAllowlistedTracks(groupName: string): void {
 }
 
 function groupTracksByRegex(regex: RegExp, groupName: string): void {
-  const group = new GroupNode(groupName);
+  const group = new GroupNode();
+  group.displayName = groupName;
 
   for (const track of globals.workspace.children) {
     if (track instanceof TrackNode && regex.test(track.displayName)) {

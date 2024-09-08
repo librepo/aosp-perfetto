@@ -94,7 +94,8 @@ class ChromeTasksPlugin implements PerfettoPlugin {
       utid: NUM,
     });
 
-    const group = new GroupNode('Chrome Tasks');
+    const group = new GroupNode();
+    group.displayName = 'Chrome Tasks';
     for (; it.valid(); it.next()) {
       const utid = it.utid;
       const uri = `org.chromium.ChromeTasks#thread.${utid}`;

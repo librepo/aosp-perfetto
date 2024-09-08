@@ -83,8 +83,9 @@ class AnnotationPlugin implements PerfettoPlugin {
       if (groupName) {
         const existingGroup = groups.get(groupName);
         if (!existingGroup) {
-          const group = new GroupNode(groupName);
-          group.headerTrackUri = uri;
+          const group = new GroupNode();
+          group.displayName = groupName;
+          group.uri = uri;
           container = group;
           groups.set(groupName, group);
           ctx.workspace.insertChildInOrder(group);

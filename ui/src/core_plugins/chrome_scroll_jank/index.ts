@@ -82,7 +82,8 @@ class ChromeScrollJankPlugin implements PerfettoPlugin {
     }
 
     if (ENABLE_SCROLL_JANK_PLUGIN_V2.get()) {
-      const group = new GroupNode('Chrome Scroll Jank');
+      const group = new GroupNode();
+      group.displayName = 'Chrome Scroll Jank';
       group.sortOrder = -30;
       await this.addTopLevelScrollTrack(ctx, group);
       await this.addEventLatencyTrack(ctx, group);

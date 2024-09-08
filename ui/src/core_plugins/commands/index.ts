@@ -312,14 +312,14 @@ class CoreCommandsPlugin implements PerfettoPlugin {
       callback: async () => {
         try {
           const options = globals.workspaces.map((ws) => {
-            return {key: ws.uuid, displayName: ws.displayName};
+            return {key: ws.id, displayName: ws.displayName};
           });
           const workspaceUuid = await ctx.prompt(
             'Choose a workspace...',
             options,
           );
           const workspace = globals.workspaces.find(
-            (ws) => ws.uuid === workspaceUuid,
+            (ws) => ws.id === workspaceUuid,
           );
           if (workspace) {
             globals.switchWorkspace(workspace);
