@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c239325_564ee144",
+        "filename": "ui/src/core/scroll_helper.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-09T13:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c5553e0_884050b1",
+      "range": {
+        "startLine": 25,
+        "startChar": 48,
+        "endLine": 25,
+        "endChar": 54
+      },
+      "revId": "9e1c73cb9678836df158a8be275ee9093d397d67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "416d703e_863dd526",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-09T12:08:01Z",
       "side": 1,
       "message": "I would argue that a better default would be to make this `true` by default — I can\u0027t think of a situation when you want to scroll to a track without expanding the group if necessary.\n\nBut this is not necessarily for this patch, so was wondering if we could add a todo here?",
+      "range": {
+        "startLine": 56,
+        "startChar": 65,
+        "endLine": 56,
+        "endChar": 70
+      },
+      "revId": "9e1c73cb9678836df158a8be275ee9093d397d67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dacc454b_2936f5d2",
+        "filename": "ui/src/core/scroll_helper.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-09T13:41:17Z",
+      "side": 1,
+      "message": "yeah it\u0027s something I noticed as well TBH.\nAdded a TODO in ScrollToArgs comments. don\u0027t want to change too many semantics because statistically i\u0027m going to break things if I touch too much, I feel it already coming :D",
+      "parentUuid": "416d703e_863dd526",
       "range": {
         "startLine": 56,
         "startChar": 65,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb02caa3_cff3fa33",
+        "filename": "ui/src/core/scroll_helper.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-09T13:41:17Z",
+      "side": 1,
+      "message": "I discussed this with steve, there are various reasons why we endd up here. in the end we need *some* dumping ground.\n\n1. Workspace is quite clean and self-contained, seemed a pity to spoil it.\n2. Today Workspace lives fully in /public (it\u0027s a questionable choice, we should prob split interface and impl). But for now I don\u0027t want to add that weird thing to a public interface.",
+      "parentUuid": "abbfba39_53ef9c40",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 60
+      },
+      "revId": "9e1c73cb9678836df158a8be275ee9093d397d67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9e27d29_fa30942e",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-09-09T12:08:01Z",
       "side": 1,
       "message": "We don\u0027t have jump.ts — did you mean `scroll_helper.ts`?",
+      "range": {
+        "startLine": 54,
+        "startChar": 33,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "9e1c73cb9678836df158a8be275ee9093d397d67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f81ad14_6b61b0da",
+        "filename": "ui/src/core/track_manager.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-09T13:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9e27d29_fa30942e",
       "range": {
         "startLine": 54,
         "startChar": 33,
