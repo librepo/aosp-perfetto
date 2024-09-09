@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b26ddde6_9cb96f9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-09T13:01:25Z",
+      "side": 1,
+      "message": "This patch has at least two major UX bugs:\n- Navigating through the search results crashes the UI\n- navigating twice by a flow doesn\u0027t work (e.g. find a `Graphics.Pipeline` slice in a Chrome example trace, press `]` twice. First time it works, second time it doesn\u0027t).",
+      "revId": "fcc8637e6f7d23f59ede33741c22e38305b6f858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
