@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb583633_2eeb5b89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-09T19:01:18Z",
+      "side": 1,
+      "message": "PTAL again: lost stamp due to needing to update a test.",
+      "revId": "40ae74431a01426dc4b66aee30355c163badb452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
