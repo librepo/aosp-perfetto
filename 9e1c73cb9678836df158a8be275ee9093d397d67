@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c5553e0_884050b1",
+        "filename": "ui/src/core/scroll_helper.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-09T12:08:01Z",
+      "side": 1,
+      "message": "nit: time ranges?",
+      "range": {
+        "startLine": 25,
+        "startChar": 48,
+        "endLine": 25,
+        "endChar": 54
+      },
+      "revId": "9e1c73cb9678836df158a8be275ee9093d397d67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "416d703e_863dd526",
+        "filename": "ui/src/core/scroll_helper.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-09T12:08:01Z",
+      "side": 1,
+      "message": "I would argue that a better default would be to make this `true` by default — I can\u0027t think of a situation when you want to scroll to a track without expanding the group if necessary.\n\nBut this is not necessarily for this patch, so was wondering if we could add a todo here?",
+      "range": {
+        "startLine": 56,
+        "startChar": 65,
+        "endLine": 56,
+        "endChar": 70
+      },
+      "revId": "9e1c73cb9678836df158a8be275ee9093d397d67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abbfba39_53ef9c40",
+        "filename": "ui/src/core/scroll_helper.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-09T12:08:01Z",
+      "side": 1,
+      "message": "I wonder if it would work better to store this on the trackNode itself?\n\nA bit which is stored on the track and which track_panel resets feels better than a random-ish bit on `trackManager`.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 60
+      },
+      "revId": "9e1c73cb9678836df158a8be275ee9093d397d67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9e27d29_fa30942e",
+        "filename": "ui/src/core/track_manager.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-09T12:08:01Z",
+      "side": 1,
+      "message": "We don\u0027t have jump.ts — did you mean `scroll_helper.ts`?",
+      "range": {
+        "startLine": 54,
+        "startChar": 33,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "9e1c73cb9678836df158a8be275ee9093d397d67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
