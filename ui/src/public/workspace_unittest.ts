@@ -30,10 +30,10 @@ describe('workspace', () => {
     const track = new TrackNode('foo', 'Foo');
     workspace.appendChild(track);
 
-    expect(workspace.getNodeByUri('foo')).toEqual(track);
+    expect(workspace.getNodeById('foo')).toEqual(track);
   });
 
-  test('getNodeByUri', () => {
+  test('getNodeById', () => {
     const track = new TrackNode('bar', 'Bar');
 
     const group = new GroupNode('Foo');
@@ -43,7 +43,7 @@ describe('workspace', () => {
     const workspace = new Workspace('My workspace');
     workspace.appendChild(group);
 
-    expect(workspace.getNodeByUri('bar')).toBe(track);
+    expect(workspace.getNodeById('bar')).toBe(track);
   });
 
   test('nested index lookup', () => {
@@ -56,7 +56,7 @@ describe('workspace', () => {
     workspace.appendChild(group);
     group.appendChild(track);
 
-    expect(workspace.getNodeByUri('bar')).toBe(track);
+    expect(workspace.getNodeById('bar')).toBe(track);
   });
 
   test('nested index lookup', () => {
@@ -71,7 +71,7 @@ describe('workspace', () => {
     workspace.appendChild(group);
     workspace.removeChild(group);
 
-    expect(workspace.getNodeByUri('bar')).toBe(undefined);
+    expect(workspace.getNodeById('bar')).toBe(undefined);
   });
 });
 

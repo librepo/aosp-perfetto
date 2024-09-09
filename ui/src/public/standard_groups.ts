@@ -25,13 +25,13 @@ export function getOrCreateGroupForProcess(
   workspace: Workspace,
   upid: number,
 ): GroupNode {
-  const uri = `process${upid}`;
-  const group = workspace.getGroupByUri(uri);
+  const groupId = `process${upid}`;
+  const group = workspace.getNodeById(groupId);
   if (group) {
     return group;
   } else {
-    const group = new GroupNode(`Process ${upid}`);
-    group.uri = uri;
+    const group = new GroupNode(groupId);
+    group.displayName = `Process ${upid}`;
     workspace.insertChildInOrder(group);
     return group;
   }
@@ -48,13 +48,13 @@ export function getOrCreateGroupForThread(
   workspace: Workspace,
   utid: number,
 ): GroupNode {
-  const uri = `thread${utid}`;
-  const group = workspace.getGroupByUri(uri);
+  const groupId = `thread${utid}`;
+  const group = workspace.getNodeById(groupId);
   if (group) {
     return group;
   } else {
-    const group = new GroupNode(`Thread ${utid}`);
-    group.uri = uri;
+    const group = new GroupNode(groupId);
+    group.displayName = `Thread ${utid}`;
     workspace.insertChildInOrder(group);
     return group;
   }

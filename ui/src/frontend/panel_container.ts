@@ -37,6 +37,7 @@ import {VirtualCanvas} from './virtual_canvas';
 import {DisposableStack} from '../base/disposable_stack';
 import {TimeScale} from '../base/time_scale';
 import {Optional} from '../base/utils';
+import {HTMLAttrs} from '../widgets/common';
 
 const CANVAS_OVERDRAW_PX = 100;
 
@@ -45,7 +46,7 @@ export interface Panel {
   render(): m.Children;
   readonly selectable: boolean;
   readonly trackUri?: string; // Defined if this panel represents are track
-  readonly groupUri?: string; // Defined if this panel represents a group - i.e. a group summary track
+  readonly groupId?: string; // Defined if this panel represents a group - i.e. a group summary track
   renderCanvas(ctx: CanvasRenderingContext2D, size: Size2D): void;
   getSliceVerticalBounds?(depth: number): Optional<VerticalBounds>;
 }
@@ -54,6 +55,8 @@ export interface PanelGroup {
   readonly kind: 'group';
   readonly collapsed: boolean;
   readonly header?: Panel;
+  readonly topOffsetPx: number;
+  readonly sticky: boolean;
   readonly childPanels: PanelOrGroup[];
 }
 
@@ -71,6 +74,9 @@ export interface PanelContainerAttrs {
     size: Size2D,
     panels: ReadonlyArray<RenderedPanelInfo>,
   ): void;
+
+  // Called before the panels are rendered
+  renderUnderlay?(ctx: CanvasRenderingContext2D, size: Size2D): void;
 }
 
 interface PanelInfo {
@@ -191,11 +197,12 @@ export class PanelContainer
         tracks.push(panel.trackUri);
         continue;
       }
-      if (panel.groupUri !== undefined) {
-        const trackGroup = globals.workspace.getGroupByUri(panel.groupUri);
+      if (panel.groupId !== undefined) {
+        const trackGroup = globals.workspace.getNodeById(panel.groupId);
         // Only select a track group and all child tracks if it is closed.
-        if (trackGroup && trackGroup.collapsed) {
-          tracks.push(panel.groupUri);
+        if (trackGroup /* && trackGroup.collapsed*/) {
+          // tracks.push(panel.groupId);
+          // TODO(stevegolton): We should probably iterateratively find all tracks that are not summary tracks
           for (const track of trackGroup.flatTracks) {
             tracks.push(track.uri);
           }
@@ -270,12 +277,12 @@ export class PanelContainer
     this.trash.dispose();
   }
 
-  renderPanel(node: Panel, panelId: string, extraClass = ''): m.Vnode {
+  renderPanel(node: Panel, panelId: string, htmlAttrs?: HTMLAttrs): m.Vnode {
     assertFalse(this.panelById.has(panelId));
     this.panelById.set(panelId, node);
     return m(
-      `.pf-panel${extraClass}`,
-      {'data-panel-id': panelId},
+      `.pf-panel`,
+      {...htmlAttrs, 'data-panel-id': panelId},
       node.render(),
     );
   }
@@ -285,14 +292,17 @@ export class PanelContainer
   // will complain about keyed and non-keyed vnodes mixed together.
   renderTree(node: PanelOrGroup, panelId: string): m.Vnode {
     if (node.kind === 'group') {
+      const style = {
+        position: 'sticky',
+        top: `${node.topOffsetPx}px`,
+        zIndex: `${2000 - node.topOffsetPx}`,
+      };
       return m(
         'div.pf-panel-group',
         node.header &&
-          this.renderPanel(
-            node.header,
-            `${panelId}-header`,
-            node.collapsed ? '' : '.pf-sticky',
-          ),
+          this.renderPanel(node.header, `${panelId}-header`, {
+            style: !node.collapsed && node.sticky ? style : {},
+          }),
         ...node.childPanels.map((child, index) =>
           this.renderTree(child, `${panelId}-${index}`),
         ),
@@ -337,7 +347,7 @@ export class PanelContainer
       const panel = assertExists(this.panelById.get(panelId));
 
       // NOTE: the id can be undefined for singletons like overview timeline.
-      const key = panel.trackUri || panel.groupUri || '';
+      const key = panel.trackUri || panel.groupId || '';
       const rect = panelElement.getBoundingClientRect();
       this.panelInfos.push({
         trackOrGroupKey: key,
@@ -385,6 +395,8 @@ export class PanelContainer
     vc: VirtualCanvas,
     attrs: PanelContainerAttrs,
   ): number {
+    attrs.renderUnderlay?.(ctx, vc.size);
+
     let panelTop = 0;
     let totalOnCanvas = 0;
 
