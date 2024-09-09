@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8893c24_1e9f0e2d",
+        "filename": "ui/src/public/omnibox.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-09T11:36:41Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment here, explaining what this string actually means?",
+      "range": {
+        "startLine": 16,
+        "startChar": 62,
+        "endLine": 16,
+        "endChar": 78
+      },
+      "revId": "7595c93670e45cc620c084304022ab07233f1c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
