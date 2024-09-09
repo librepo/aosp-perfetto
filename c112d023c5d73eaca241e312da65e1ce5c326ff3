@@ -16,6 +16,24 @@
       "message": "Question: I see there is also `InternGpuCounterTrack` available. \nHowever there isn\u0027t an exact gpu_id associated with gpu frequency.\nI could pass something like 0 perhaps, if it is more suitable.",
       "revId": "c112d023c5d73eaca241e312da65e1ce5c326ff3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24e63a4f_146613e2",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-09-09T13:39:48Z",
+      "side": 1,
+      "message": "Right, using `InternGpuCounterTrack` would be nice, but we don\u0027t know the gpu_id.\n\nUsing `InternGpuCounterTrack` gives us for free the \n\nIt looks like today `InternGpuCounterTrack` is used to handle the ftrace events `power/gpu_frequency` (used by the mali bitfrost driver) and `kgsl/gpu_frequency` (used by the qualcomm (adreno?) gpu driver), that\u0027s where the gpu_id is coming from.\n\nCurrently your data source only supports Intel and AMD, so it\u0027s unlikely that there will be conflicts.\n\nI would use `InternGpuCounterTrack` with gpu_id 0. This also gives us for free the support of the sql standard library module `android.gpu.frequency`.\n\n@lalitm@google.com for thoughts.",
+      "parentUuid": "57c4ad83_4b66fbf2",
+      "revId": "c112d023c5d73eaca241e312da65e1ce5c326ff3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
