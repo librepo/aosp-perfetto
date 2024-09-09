@@ -85,6 +85,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd97a257_89c7ae4f",
+        "filename": "docs/deployment/bigtrace.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-09T10:20:29Z",
+      "side": 1,
+      "message": "I kind of think it\u0027s worth having its own page for this. Docker compose is very popular and being buried below so much K8S will cause people to miss this.",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1fa73426_80ed2991",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/deployment/bigtrace.md",
+              "range": {
+                "startLine": 225,
+                "startChar": 0,
+                "endLine": 264,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "08a3611b4a45caba4821e2d8b76655e8159cfee5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "977e8e74_cec32ff6",
         "filename": "docs/deployment/bigtrace.md",
         "patchSetId": 3
