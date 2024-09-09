@@ -157,10 +157,20 @@ class TraceSorter {
                     machine_id);
   }
 
-  inline void PushJsonValue(int64_t timestamp, std::string json_value) {
-    TraceTokenBuffer::Id id =
-        token_buffer_.Append(JsonEvent{std::move(json_value)});
-    AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kJsonValue, id);
+  inline void PushJsonValue(int64_t timestamp,
+                            std::string json_value,
+                            std::optional<int64_t> dur = std::nullopt) {
+    if (dur.has_value()) {
+      TraceTokenBuffer::Id id =
+          token_buffer_.Append(JsonWithDurEvent{*dur, std::move(json_value)});
+      AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kJsonValueWithDur,
+                           id);
+      use_slow_sorting_ = true;
+    } else {
+      TraceTokenBuffer::Id id =
+          token_buffer_.Append(JsonEvent{std::move(json_value)});
+      AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kJsonValue, id);
+    }
   }
 
   inline void PushFuchsiaRecord(int64_t timestamp,
@@ -294,6 +304,7 @@ class TraceSorter {
       kInlineSchedSwitch,
       kInlineSchedWaking,
       kJsonValue,
+      kJsonValueWithDur,
       kFuchsiaRecord,
       kTrackEvent,
       kSystraceLine,
@@ -325,6 +336,8 @@ class TraceSorter {
       return BumpAllocator::AllocId{chunk_index, chunk_offset};
     }
 
+    Type type() const { return static_cast<Type>(event_type); }
+
     // For std::lower_bound().
     static inline bool Compare(const TimestampedEvent& x, int64_t ts) {
       return x.ts < ts;
@@ -335,6 +348,26 @@ class TraceSorter {
       return std::tie(ts, chunk_index, chunk_offset) <
              std::tie(evt.ts, evt.chunk_index, evt.chunk_offset);
     }
+
+    struct SlowOperatorLess {
+      // For std::sort() in slow mode.
+      inline bool operator()(const TimestampedEvent& a,
+                             const TimestampedEvent& b) const {
+        auto a_key =
+            a.type() == Type::kJsonValueWithDur
+                ? std::numeric_limits<int64_t>::max() -
+                      buffer.Get<JsonWithDurEvent>(GetTokenBufferId(a))->dur
+                : 0;
+        auto b_key =
+            b.type() == Type::kJsonValueWithDur
+                ? std::numeric_limits<int64_t>::max() -
+                      buffer.Get<JsonWithDurEvent>(GetTokenBufferId(b))->dur
+                : 0;
+        return std::tie(a.ts, a_key, a.chunk_index, a.chunk_offset) <
+               std::tie(b.ts, b_key, b.chunk_index, b.chunk_offset);
+      }
+      TraceTokenBuffer& buffer;
+    };
   };
 
   static_assert(sizeof(TimestampedEvent) == 16,
@@ -384,7 +417,7 @@ class TraceSorter {
     }
 
     bool needs_sorting() const { return sort_start_idx_ != 0; }
-    void Sort();
+    void Sort(TraceTokenBuffer&, bool use_slow_sorting);
 
     base::CircularQueue<TimestampedEvent> events_;
     int64_t min_ts_ = std::numeric_limits<int64_t>::max();
@@ -490,6 +523,10 @@ class TraceSorter {
 
   // max(e.ts for e pushed to next stage)
   int64_t latest_pushed_event_ts_ = std::numeric_limits<int64_t>::min();
+
+  // Whether when std::sorting the queues, we should use the slow
+  // sorting algorithm
+  bool use_slow_sorting_ = false;
 };
 
 }  // namespace perfetto::trace_processor
