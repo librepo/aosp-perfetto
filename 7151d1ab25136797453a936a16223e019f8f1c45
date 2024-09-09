@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96f5122e_de53540b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-09T11:45:13Z",
+      "side": 1,
+      "message": "Can you please add a diff tests if possible?",
+      "revId": "7151d1ab25136797453a936a16223e019f8f1c45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f214a17e_a1f980ef",
+        "filename": "src/trace_processor/sorter/trace_sorter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-09T11:45:13Z",
+      "side": 1,
+      "message": "Please add a comment for why adding duration means that you should use slow sorting",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 31
+      },
+      "revId": "7151d1ab25136797453a936a16223e019f8f1c45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d93f0b8e_28663d01",
+        "filename": "src/trace_processor/sorter/trace_sorter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-09T11:45:13Z",
+      "side": 1,
+      "message": "Maybe it would be cleaner to just return from the top branch?",
+      "range": {
+        "startLine": 169,
+        "startChar": 6,
+        "endLine": 169,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7f88049b_51c63811",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/sorter/trace_sorter.h",
+              "range": {
+                "startLine": 168,
+                "startChar": 0,
+                "endLine": 173,
+                "endChar": 0
+              },
+              "replacement": "      return;\n"
+            },
+            {
+              "path": "src/trace_processor/sorter/trace_sorter.h",
+              "range": {
+                "startLine": 174,
+                "startChar": 0,
+                "endLine": 174,
+                "endChar": 0
+              },
+              "replacement": "    TraceTokenBuffer::Id id \u003d\n        token_buffer_.Append(JsonEvent{std::move(json_value)});\n    AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kJsonValue, id);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7151d1ab25136797453a936a16223e019f8f1c45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
