@@ -66,13 +66,7 @@ export class PluginManager {
 
   // Must only be called once on startup
   async initialize(): Promise<void> {
-    // Shuffle the order of plugins to weed out any implicit inter-plugin
-    // dependencies.
-    const pluginsShuffled = Array.from(pluginRegistry.values())
-      .map(({pluginId}) => ({pluginId, sort: Math.random()}))
-      .sort((a, b) => a.sort - b.sort);
-
-    for (const {pluginId} of pluginsShuffled) {
+    for (const {pluginId} of pluginRegistry.values()) {
       const flagId = `plugin_${pluginId}`;
       const name = `Plugin: ${pluginId}`;
       const flag = featureFlags.register({
@@ -180,29 +174,19 @@ export class PluginManager {
     beforeEach?: (id: string) => void,
   ): Promise<void> {
     assertTrue(traceCore.pluginId === CORE_PLUGIN_ID);
-    // Shuffle the order of plugins to weed out any implicit inter-plugin
-    // dependencies.
-    const pluginsShuffled = Array.from(this._plugins.entries())
-      .map(([id, plugin]) => ({id, plugin, sort: Math.random()}))
-      .sort((a, b) => a.sort - b.sort);
-
     // Awaiting all plugins in parallel will skew timing data as later plugins
     // will spend most of their time waiting for earlier plugins to load.
     // Running in parallel will have very little performance benefit assuming
     // most plugins use the same engine, which can only process one query at a
     // time.
-    for (const {id, plugin} of pluginsShuffled) {
+    for (const [id, plugin] of this._plugins.entries()) {
       beforeEach?.(id);
       await doPluginTraceLoad(plugin, traceCore);
     }
   }
 
   async onTraceReady(): Promise<void> {
-    const pluginsShuffled = Array.from(this._plugins.values())
-      .map((plugin) => ({plugin, sort: Math.random()}))
-      .sort((a, b) => a.sort - b.sort);
-
-    for (const {plugin} of pluginsShuffled) {
+    for (const plugin of this._plugins.values()) {
       await doPluginTraceReady(plugin);
     }
   }

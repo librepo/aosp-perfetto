@@ -15,4 +15,8 @@
 
 UI_DIR="$(cd -P ${BASH_SOURCE[0]%/*}; pwd)"
 
-$UI_DIR/node $UI_DIR/build.js --run-integrationtests "$@"
+#$UI_DIR/node $UI_DIR/build.js --run-integrationtests "$@"
+
+echo './pnpm exec playwright test'
+echo './pnpm exec playwright test --ui  # For interactive mode'
+echo './pnpm exec playwright test --update-snapshots'

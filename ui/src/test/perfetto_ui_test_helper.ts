@@ -12,12 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {Page} from '@playwright/test';
 import fs from 'fs';
 import net from 'net';
 import path from 'path';
 import pixelmatch from 'pixelmatch';
 import {PNG} from 'pngjs';
-import {Page} from 'puppeteer';
 
 // These constants have been hand selected by comparing the diffs of screenshots
 // between Linux on Mac. Unfortunately font-rendering is platform-specific.
@@ -33,49 +33,41 @@ const DIFF_MAX_PIXELS = 50;
 // - Check that all the above is satisfied for |minIdleMs| consecutive ms.
 export async function waitForPerfettoIdle(page: Page, minIdleMs?: number) {
   // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
-  minIdleMs = minIdleMs || 3000;
-  const tickMs = 250;
-  const timeoutMs = 60000;
+  minIdleMs = minIdleMs || 1000;
+  const tickMs = 100;
+  const timeoutMs = 30000;
   const minIdleTicks = Math.ceil(minIdleMs / tickMs);
   const timeoutTicks = Math.ceil(timeoutMs / tickMs);
   let consecutiveIdleTicks = 0;
-  let reasons: string[] = [];
   for (let ticks = 0; ticks < timeoutTicks; ticks++) {
+    const seemsIdle = await (
+      await page.evaluateHandle(
+        () =>
+          window.globals.numQueuedQueries == 0 &&
+          !window.raf.hasPendingRedraws &&
+          document.querySelector('.progress.progress-anim') == null &&
+          document.querySelector('.omnibox.message-mode') == null,
+      )
+    ).jsonValue();
     await new Promise((r) => setTimeout(r, tickMs));
-    const isShowingMsg = !!(await page.$('.omnibox.message-mode'));
-    const isShowingAnim = !!(await page.$('.progress.progress-anim'));
-    const hasPendingRedraws = Boolean(
-      await (await page.evaluateHandle('raf.hasPendingRedraws')).jsonValue(),
-    );
-
-    if (isShowingAnim || isShowingMsg || hasPendingRedraws) {
-      consecutiveIdleTicks = 0;
-      reasons = [];
-      if (isShowingAnim) {
-        reasons.push('showing progress animation');
-      }
-      if (isShowingMsg) {
-        reasons.push('showing omnibox message');
-      }
-      if (hasPendingRedraws) {
-        reasons.push('has pending redraws');
-      }
-      continue;
-    }
+    if (!seemsIdle) continue;
     if (++consecutiveIdleTicks >= minIdleTicks) {
       return;
     }
   }
   throw new Error(
-    `waitForPerfettoIdle() failed. Did not reach idle after ${timeoutMs} ms. ` +
-      `Reasons not considered idle: ${reasons.join(', ')}`,
+    `waitForPerfettoIdle() failed. Did not reach idle after ${timeoutMs} ms.`,
   );
 }
 
 export function getTestTracePath(fname: string): string {
-  const fPath = path.join('test', 'data', fname);
+  const parts = ['test', 'data', fname];
+  if (process.cwd().endsWith('/ui')) {
+    parts.unshift('..');
+  }
+  const fPath = path.join(...parts);
   if (!fs.existsSync(fPath)) {
-    throw new Error('Could not locate trace file ' + fPath);
+    throw new Error(`Could not locate file ${fPath}, cwd=${process.cwd()}`);
   }
   return fPath;
 }
