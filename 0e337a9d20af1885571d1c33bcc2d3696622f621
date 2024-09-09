@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "736a7fe2_b59c77ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-09T22:50:28Z",
+      "side": 1,
+      "message": "Thanks, LG with very small comments",
+      "revId": "0e337a9d20af1885571d1c33bcc2d3696622f621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15a1d14c_dec242ec",
+        "filename": "ui/src/core_plugins/cpu_slices/sched_details_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-09T22:50:28Z",
+      "side": 1,
+      "message": "uh? how doesn\u0027t this cause a crash? (i tried and it works... but now i\u0027m puzzled. its because is a details panel? just leave it empty maybe)",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f29dc833_b02a19e3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/cpu_slices/sched_details_tab.ts",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "    return \u0027\u0027;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0e337a9d20af1885571d1c33bcc2d3696622f621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "615ae2c1_c57f984a",
+        "filename": "ui/src/core_plugins/cpu_slices/sched_details_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-09T22:50:28Z",
+      "side": 1,
+      "message": "meh, just do exists(process?.versionCode) ? ... : undefined\n\nrather than all this eslint disable dance",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 72
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "41b3d55b_41c59767",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/cpu_slices/sched_details_tab.ts",
+              "range": {
+                "startLine": 197,
+                "startChar": 0,
+                "endLine": 198,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/core_plugins/cpu_slices/sched_details_tab.ts",
+              "range": {
+                "startLine": 200,
+                "startChar": 0,
+                "endLine": 201,
+                "endChar": 0
+              },
+              "replacement": "        exists(process?.versionCode) ? String(process?.versionCode) : undefined,\n"
+            },
+            {
+              "path": "ui/src/core_plugins/cpu_slices/sched_details_tab.ts",
+              "range": {
+                "startLine": 202,
+                "startChar": 0,
+                "endLine": 203,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "0e337a9d20af1885571d1c33bcc2d3696622f621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6606593a_48a0a0d0",
+        "filename": "ui/src/trace_processor/sql_utils/sched.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-09T22:50:28Z",
+      "side": 1,
+      "message": "for next times, assertTrue(result.length \u003c\u003d 1) is enough... but doens\u0027t warrant a new cl",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5b48a9f2_60257a0a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/trace_processor/sql_utils/sched.ts",
+              "range": {
+                "startLine": 111,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "  assertTrue(result.length \u003c\u003d 1);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0e337a9d20af1885571d1c33bcc2d3696622f621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
