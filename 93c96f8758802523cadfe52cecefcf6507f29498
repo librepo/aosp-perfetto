@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "869f86b5_5147e231",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-09T11:46:06Z",
+      "side": 1,
+      "message": "Btw, should we drop `async` from this function?\n\nIt doesn\u0027t actually await for anything, and I feel that it performs a bunch of initialisation synchronously which everyone expects, and interrupting in the middle of this will lead to problems.",
+      "range": {
+        "startLine": 249,
+        "startChar": 2,
+        "endLine": 249,
+        "endChar": 7
+      },
+      "revId": "93c96f8758802523cadfe52cecefcf6507f29498",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
