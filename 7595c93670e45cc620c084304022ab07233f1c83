@@ -22,6 +22,29 @@
       },
       "revId": "7595c93670e45cc620c084304022ab07233f1c83",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9274221e_cbf85fbe",
+        "filename": "ui/src/public/omnibox.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-09T11:41:04Z",
+      "side": 1,
+      "message": "Given that it has `?`, it probably doesn\u0027t have to have `| undefined` and `options?: PromptOption[]` should be enough?",
+      "range": {
+        "startLine": 16,
+        "startChar": 23,
+        "endLine": 16,
+        "endChar": 59
+      },
+      "revId": "7595c93670e45cc620c084304022ab07233f1c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
