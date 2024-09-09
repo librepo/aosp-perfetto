@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f713b705_b72e6c44",
+        "filename": "ui/src/core_plugins/commands/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-09T10:05:07Z",
+      "side": 0,
+      "message": "Is removing this intentional? It doesn\u0027t come back in the patch?",
+      "range": {
+        "startLine": 277,
+        "startChar": 7,
+        "endLine": 293,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6487ec64_b87ab903",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/commands/index.ts",
+              "range": {
+                "startLine": 277,
+                "startChar": 0,
+                "endLine": 278,
+                "endChar": 0
+              },
+              "replacement": "      callback: () \u003d\u003e {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "aad8d21d7f82d27d1bc9a2288d0e7da5088770c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
