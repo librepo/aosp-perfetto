@@ -1,0 +1,127 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cac801d_a0d634f8",
+        "filename": "docs/deployment/bigtrace.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-09T10:19:39Z",
+      "side": 1,
+      "message": "You say two here but mention three below 😊",
+      "range": {
+        "startLine": 14,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9b229e04_3ff1fc32",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/deployment/bigtrace.md",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": "There are three clients to interact with Bigtrace - a Python API, Clickhouse and Superset\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08a3611b4a45caba4821e2d8b76655e8159cfee5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8e1df70_78d37d9d",
+        "filename": "docs/deployment/bigtrace.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-09T10:19:39Z",
+      "side": 1,
+      "message": "nit ws.",
+      "range": {
+        "startLine": 254,
+        "startChar": 16,
+        "endLine": 254,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d26b8e1b_f5ae3a4a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/deployment/bigtrace.md",
+              "range": {
+                "startLine": 254,
+                "startChar": 0,
+                "endLine": 255,
+                "endChar": 0
+              },
+              "replacement": "docker compose up\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08a3611b4a45caba4821e2d8b76655e8159cfee5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "977e8e74_cec32ff6",
+        "filename": "docs/deployment/bigtrace.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-09T10:19:39Z",
+      "side": 1,
+      "message": "I would make clear this is for development use only. No one should be running production still here.",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bc72800e_df414cc2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/deployment/bigtrace.md",
+              "range": {
+                "startLine": 227,
+                "startChar": 0,
+                "endLine": 228,
+                "endChar": 0
+              },
+              "replacement": "There are multiple ways to deploy Bigtrace on a single machine for development:\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08a3611b4a45caba4821e2d8b76655e8159cfee5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
