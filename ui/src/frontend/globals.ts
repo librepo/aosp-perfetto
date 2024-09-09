@@ -56,6 +56,8 @@ import {SearchManagerImpl} from '../core/search_manager';
 import {SearchResult} from '../public/search';
 import {selectCurrentSearchResult} from './search_handler';
 import {WorkspaceManagerImpl} from '../core/workspace_manager';
+import {ScrollHelper} from '../core/scroll_helper';
+import {setScrollToFunction} from '../public/scroll_helper';
 
 const INSTANT_FOCUS_DURATION = 1n;
 const INCOMPLETE_SLICE_DURATION = 30_000n;
@@ -223,7 +225,6 @@ class Globals {
   // more.
   verticalScrollToTrack?: (trackUri: string, openGroup?: boolean) => void;
 
-  scrollToTrackUri?: string;
   httpRpcState: HttpRpcState = {connected: false};
   showPanningHint = false;
   permalinkHash?: string;
@@ -274,6 +275,16 @@ class Globals {
         );
       },
     });
+
+    const scrollHelper = new ScrollHelper(
+      traceCtx,
+      this._timeline,
+      this._workspaceManager.currentWorkspace,
+      this._trackManager,
+    );
+    setScrollToFunction((args) => scrollHelper.scrollTo(args));
+    this.verticalScrollToTrack = (uri: string, expandGroup?: boolean) =>
+      scrollHelper.scrollTo({track: {uri, expandGroup}});
 
     // TODO(stevegolton): Even though createSearchOverviewTrack() returns a
     // disposable, we completely ignore it as we assume the dispose action
