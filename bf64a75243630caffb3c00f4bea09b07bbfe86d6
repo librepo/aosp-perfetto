@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "593f4b24_7bb0d22b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-09T22:59:10Z",
+      "side": 1,
+      "message": "Hmm i like the cleanup, but marking is very broken:\n\n- when I press M on a sched slice, sometimes it works, sometimes this happen : https://screenshot.googleplex.com/6NzZJJ4VGRviYMU\n\n- When I press M on a thread state, it\u0027s reliably off-by one (it marks the past selection): https://screenshot.googleplex.com/6RCUaoBAGsciWij\n\nsomething is not quite there",
+      "revId": "bf64a75243630caffb3c00f4bea09b07bbfe86d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
