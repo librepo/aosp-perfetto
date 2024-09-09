@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "673fa06a_e805f494",
+        "filename": "ui/src/core/omnibox_manager.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-09T11:41:55Z",
+      "side": 1,
+      "message": "nb, optional: I\u0027m not convinced that `Optional\u003cstring\u003e` is more readable than `string | undefined` in the context of typescript.",
+      "range": {
+        "startLine": 29,
+        "startChar": 18,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "f8d5cba95fada59e02e95cbe6f32e0503090a7b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
