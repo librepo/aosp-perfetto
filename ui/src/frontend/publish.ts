@@ -20,10 +20,9 @@ import {HttpRpcState} from '../trace_processor/http_rpc_engine';
 import {
   Flow,
   globals,
+  LegacySelectionDetails,
   QuantizedLoad,
-  SliceDetails,
   ThreadDesc,
-  ThreadStateDetails,
 } from './globals';
 import {findCurrentSelection} from './keyboard_event_handler';
 
@@ -118,18 +117,13 @@ export function publishThreads(data: ThreadDesc[]) {
   globals.publishRedraw();
 }
 
-export function publishSliceDetails(sliceDetails: SliceDetails) {
-  globals.sliceDetails = sliceDetails;
-  const id = sliceDetails.id;
+export function publishLegacySelectionDetails(details: LegacySelectionDetails) {
+  globals.legacySelectionDetails = details;
+  const id = details.id;
   if (id !== undefined && id === globals.state.pendingScrollId) {
     findCurrentSelection();
     globals.dispatch(Actions.clearPendingScrollId({id: undefined}));
   }
-  globals.publishRedraw();
-}
-
-export function publishThreadStateDetails(click: ThreadStateDetails) {
-  globals.threadStateDetails = click;
   globals.publishRedraw();
 }
 

@@ -695,12 +695,12 @@ export function renderWakeupVertical(
   if (currentSelection !== null) {
     if (
       currentSelection.kind === 'SCHED_SLICE' &&
-      globals.sliceDetails.wakeupTs !== undefined
+      globals.legacySelectionDetails.wakeupTs !== undefined
     ) {
       drawVerticalLineAtTime(
         ctx,
         timescale,
-        globals.sliceDetails.wakeupTs,
+        globals.legacySelectionDetails.wakeupTs,
         size.height,
         `black`,
       );
