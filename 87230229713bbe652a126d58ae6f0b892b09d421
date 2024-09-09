@@ -50,6 +50,30 @@
       ],
       "revId": "87230229713bbe652a126d58ae6f0b892b09d421",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ac9dbe9_6deb2723",
+        "filename": "src/trace_processor/sqlite/sqlite_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-09T11:06:14Z",
+      "side": 1,
+      "message": "I\u0027ll be honest I really don\u0027t think that\u0027s necessary. It\u0027s very obvious what e means in this context, it\u0027s a tiny function with very little actually interesting code. I\u0027m going to avoid it for now to avoid another CI wait.",
+      "parentUuid": "aba5f70e_c0fb5eea",
+      "range": {
+        "startLine": 463,
+        "startChar": 14,
+        "endLine": 463,
+        "endChar": 15
+      },
+      "revId": "87230229713bbe652a126d58ae6f0b892b09d421",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
