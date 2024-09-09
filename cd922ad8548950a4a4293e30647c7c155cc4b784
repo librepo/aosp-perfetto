@@ -1,5 +1,40 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e34af41_09a2c98c",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2024-09-09T12:53:51Z",
+      "side": 1,
+      "message": "We do a `std::move(record)` here...",
+      "revId": "cd922ad8548950a4a4293e30647c7c155cc4b784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03fd3f94_54676270",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2024-09-09T12:53:51Z",
+      "side": 1,
+      "message": "...so it is not valid to access a member of `record` here.\n\nWe should probably locally store the `header.type` prior to calling `std::move()`.",
+      "revId": "cd922ad8548950a4a4293e30647c7c155cc4b784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
