@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f562b1f_366d2d79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-09T19:24:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96f5122e_de53540b",
+      "revId": "7151d1ab25136797453a936a16223e019f8f1c45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f214a17e_a1f980ef",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-09-09T11:45:13Z",
       "side": 1,
       "message": "Please add a comment for why adding duration means that you should use slow sorting",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 31
+      },
+      "revId": "7151d1ab25136797453a936a16223e019f8f1c45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d410b74_b016f061",
+        "filename": "src/trace_processor/sorter/trace_sorter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-09T19:24:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f214a17e_a1f980ef",
       "range": {
         "startLine": 168,
         "startChar": 0,
@@ -88,6 +130,30 @@
           ]
         }
       ],
+      "revId": "7151d1ab25136797453a936a16223e019f8f1c45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01fa1dc1_ef50c87f",
+        "filename": "src/trace_processor/sorter/trace_sorter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-09T19:24:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d93f0b8e_28663d01",
+      "range": {
+        "startLine": 169,
+        "startChar": 6,
+        "endLine": 169,
+        "endChar": 12
+      },
       "revId": "7151d1ab25136797453a936a16223e019f8f1c45",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
