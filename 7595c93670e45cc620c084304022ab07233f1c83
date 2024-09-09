@@ -45,6 +45,54 @@
       },
       "revId": "7595c93670e45cc620c084304022ab07233f1c83",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70e5eee6_eefb493e",
+        "filename": "ui/src/public/omnibox.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-09T12:50:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9274221e_cbf85fbe",
+      "range": {
+        "startLine": 16,
+        "startChar": 23,
+        "endLine": 16,
+        "endChar": 59
+      },
+      "revId": "7595c93670e45cc620c084304022ab07233f1c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ebd15e7_bf2438a7",
+        "filename": "ui/src/public/omnibox.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-09T12:50:13Z",
+      "side": 1,
+      "message": "Yeah added proper comment.\nNote the comment about \"returns undefined\" is not true today, but a CL in the stack will fix it, and I don\u0027t want to touch it twice.",
+      "parentUuid": "a8893c24_1e9f0e2d",
+      "range": {
+        "startLine": 16,
+        "startChar": 62,
+        "endLine": 16,
+        "endChar": 78
+      },
+      "revId": "7595c93670e45cc620c084304022ab07233f1c83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
