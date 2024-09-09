@@ -1283,6 +1283,9 @@ TracingMuxerImpl::FindDataSourceRes TracingMuxerImpl::SetupDataSourceImpl(
   PERFETTO_DCHECK_THREAD(thread_checker_);
   DataSourceStaticState& static_state = *rds.static_state;
 
+  PERFETTO_DLOG("SetupDataSourceImpl instance_id=%llu startup_session_id=%llu backend_id=%zu",
+                      instance_id, startup_session_id, backend_id);
+
   // If any bit is set in `static_state.valid_instances` then at least one
   // other instance of data source is running.
   if (!rds.supports_multiple_instances &&
@@ -1318,9 +1321,13 @@ TracingMuxerImpl::FindDataSourceRes TracingMuxerImpl::SetupDataSourceImpl(
       }
       internal_state->startup_target_buffer_reservation.store(
           ++last_reservation, std::memory_order_relaxed);
+      PERFETTO_DLOG("SetupDataSourceImpl last_reservation=%u",
+                      last_reservation);
     } else {
       internal_state->startup_target_buffer_reservation.store(
           0, std::memory_order_relaxed);
+      PERFETTO_DLOG("SetupDataSourceImpl last_reservation=%u",
+                      0U);
     }
 
     internal_state->backend_id = backend_id;
