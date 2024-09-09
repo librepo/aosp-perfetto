@@ -17,7 +17,6 @@ import {createStore, Store} from '../base/store';
 import {duration, Time, time, TimeSpan} from '../base/time';
 import {Actions, DeferredAction} from '../common/actions';
 import {AggregateData} from '../common/aggregation_data';
-import {Args} from '../common/arg_types';
 import {CommandManagerImpl} from '../core/command_manager';
 import {
   ConversionJobName,
@@ -63,34 +62,13 @@ const INCOMPLETE_SLICE_DURATION = 30_000n;
 type DispatchMultiple = (actions: DeferredAction[]) => void;
 type TrackDataStore = Map<string, {}>;
 type AggregateDataStore = Map<string, AggregateData>;
-type Description = Map<string, string>;
 
-export interface SliceDetails {
-  ts?: time;
-  absTime?: string;
-  dur?: duration;
-  threadTs?: time;
-  threadDur?: duration;
-  priority?: number;
-  endState?: string | null;
-  cpu?: number;
+export interface LegacySelectionDetails {
   id?: number;
-  threadStateId?: number;
-  utid?: number;
+  ts?: time;
+  dur?: duration;
   wakeupTs?: time;
-  wakerUtid?: number;
   wakerCpu?: number;
-  category?: string;
-  name?: string;
-  tid?: number;
-  threadName?: string;
-  pid?: number;
-  processName?: string;
-  uid?: number;
-  packageName?: string;
-  versionCode?: number;
-  args?: Args;
-  description?: Description;
 }
 
 export interface FlowPoint {
@@ -195,8 +173,7 @@ class Globals {
   private _overviewStore?: OverviewStore = undefined;
   private _aggregateDataStore?: AggregateDataStore = undefined;
   private _threadMap?: ThreadMap = undefined;
-  private _sliceDetails?: SliceDetails = undefined;
-  private _threadStateDetails?: ThreadStateDetails = undefined;
+  private _legacySelectionDetails?: LegacySelectionDetails = undefined;
   private _connectedFlows?: Flow[] = undefined;
   private _selectedFlows?: Flow[] = undefined;
   private _visibleFlowCategories?: Map<string, boolean> = undefined;
@@ -349,11 +326,10 @@ class Globals {
     this._overviewStore = new Map<string, QuantizedLoad[]>();
     this._aggregateDataStore = new Map<string, AggregateData>();
     this._threadMap = new Map<number, ThreadDesc>();
-    this._sliceDetails = {};
+    this._legacySelectionDetails = {};
     this._connectedFlows = [];
     this._selectedFlows = [];
     this._visibleFlowCategories = new Map<string, boolean>();
-    this._threadStateDetails = {};
     this.engines.clear();
     this._selectionManager.clear();
   }
@@ -416,20 +392,12 @@ class Globals {
     return assertExists(this._threadMap);
   }
 
-  get sliceDetails() {
-    return assertExists(this._sliceDetails);
+  get legacySelectionDetails() {
+    return assertExists(this._legacySelectionDetails);
   }
 
-  set sliceDetails(click: SliceDetails) {
-    this._sliceDetails = assertExists(click);
-  }
-
-  get threadStateDetails() {
-    return assertExists(this._threadStateDetails);
-  }
-
-  set threadStateDetails(click: ThreadStateDetails) {
-    this._threadStateDetails = assertExists(click);
+  set legacySelectionDetails(selDetails: LegacySelectionDetails) {
+    this._legacySelectionDetails = assertExists(selDetails);
   }
 
   get connectedFlows() {
@@ -703,16 +671,17 @@ class Globals {
       return undefined;
     }
 
-    if (selection.kind === 'SCHED_SLICE' || selection.kind === 'SLICE') {
-      const slice = this.sliceDetails;
-      return findTimeRangeOfSlice(slice);
-    } else if (selection.kind === 'THREAD_STATE') {
-      const threadState = this.threadStateDetails;
-      return findTimeRangeOfSlice(threadState);
+    if (
+      selection.kind === 'SCHED_SLICE' ||
+      selection.kind === 'SLICE' ||
+      selection.kind === 'THREAD_STATE'
+    ) {
+      const range = this.legacySelectionDetails;
+      return findTimeRange(range);
     } else if (selection.kind === 'LOG') {
       // TODO(hjd): Make focus selection work for logs.
     } else if (selection.kind === 'GENERIC_SLICE') {
-      return findTimeRangeOfSlice({
+      return findTimeRange({
         ts: selection.start,
         dur: selection.duration,
       });
@@ -722,30 +691,25 @@ class Globals {
   }
 }
 
-interface SliceLike {
-  ts: time;
-  dur: duration;
-}
-
 // Returns the start and end points of a slice-like object If slice is instant
 // or incomplete, dummy time will be returned which instead.
-function findTimeRangeOfSlice(slice: Partial<SliceLike>): {
+function findTimeRange(range: {ts?: time; dur?: duration}): {
   start: time;
   end: time;
 } {
-  if (exists(slice.ts) && exists(slice.dur)) {
-    if (slice.dur === -1n) {
+  if (exists(range.ts) && exists(range.dur)) {
+    if (range.dur === -1n) {
       return {
-        start: slice.ts,
-        end: Time.add(slice.ts, INCOMPLETE_SLICE_DURATION),
+        start: range.ts,
+        end: Time.add(range.ts, INCOMPLETE_SLICE_DURATION),
       };
-    } else if (slice.dur === 0n) {
+    } else if (range.dur === 0n) {
       return {
-        start: slice.ts,
-        end: Time.add(slice.ts, INSTANT_FOCUS_DURATION),
+        start: range.ts,
+        end: Time.add(range.ts, INSTANT_FOCUS_DURATION),
       };
     } else {
-      return {start: slice.ts, end: Time.add(slice.ts, slice.dur)};
+      return {start: range.ts, end: Time.add(range.ts, range.dur)};
     }
   } else {
     return {start: Time.INVALID, end: Time.INVALID};
