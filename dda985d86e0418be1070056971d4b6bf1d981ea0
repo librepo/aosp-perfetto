@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e44eff7_a3b266ee",
+        "filename": "python/perfetto/batch_trace_processor/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2024-09-10T16:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7216669_99237d6b",
+      "range": {
+        "startLine": 370,
+        "startChar": 78,
+        "endLine": 371,
+        "endChar": 62
+      },
+      "revId": "dda985d86e0418be1070056971d4b6bf1d981ea0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2761714a_6932af61",
@@ -126,6 +150,30 @@
           ]
         }
       ],
+      "revId": "dda985d86e0418be1070056971d4b6bf1d981ea0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2665b859_2ffe8a8a",
+        "filename": "python/perfetto/trace_processor/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2024-09-10T16:13:44Z",
+      "side": 1,
+      "message": "It loads the TP, then waits until the endpoint URL becomes available, with 1 sec between connection attempts. So if we try 3 times in total, this is equivalent to 2 sec timeout. Or do I misunderstand something?\n\nWe don\u0027t load the TP in a loop, so \"load loop iterations\" is misleading IMO.",
+      "parentUuid": "2761714a_6932af61",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 14
+      },
       "revId": "dda985d86e0418be1070056971d4b6bf1d981ea0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
