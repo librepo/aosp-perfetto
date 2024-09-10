@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9cf6ed7_a6a041b3",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-10T12:50:23Z",
+      "side": 1,
+      "message": "I wonder if it would be easier to avoid creating SelectionManager when we don\u0027t have a trace rather than creating a",
+      "range": {
+        "startLine": 58,
+        "startChar": 17,
+        "endLine": 58,
+        "endChar": 18
+      },
+      "revId": "26104a9f84eca22ef5e657e8cc93ef62de3d2458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c12675_8ecc9bc9",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-10T12:50:23Z",
+      "side": 1,
+      "message": "nit: it would feel more natural to inject the note range resolver here and have NoteManager explicitly clear selection when deleting the node, then vice versa.\n\nAlso I think it would align better with the long-term plan, where SelectionManager would have a some sort of a mechanism to resolve the time range for a given selection.",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 74,
+        "endChar": 9
+      },
+      "revId": "26104a9f84eca22ef5e657e8cc93ef62de3d2458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "365e67bd_3d68504b",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-10T12:50:23Z",
+      "side": 1,
+      "message": "I think that it should be `scheduleDelayedRedraw` here, as would want to hold off the redraw for a bit to give the TP a chance to give some data back (and the redraw below will force an immediate redraw once we have the data back).",
+      "range": {
+        "startLine": 305,
+        "startChar": 8,
+        "endLine": 305,
+        "endChar": 26
+      },
+      "revId": "26104a9f84eca22ef5e657e8cc93ef62de3d2458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03d7d947_995c4120",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-10T12:50:23Z",
+      "side": 1,
+      "message": "I wonder if we should clear this immediately when the selection is updated?",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 0
+      },
+      "revId": "26104a9f84eca22ef5e657e8cc93ef62de3d2458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

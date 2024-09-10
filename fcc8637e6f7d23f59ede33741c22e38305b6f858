@@ -411,6 +411,30 @@
       },
       "revId": "fcc8637e6f7d23f59ede33741c22e38305b6f858",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ac6be80_c3611d56",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-10T12:50:23Z",
+      "side": 1,
+      "message": "Yeah, it would be nice to avoid having plugin to do it, but having it in SelectionManager just makes it more difficult to reason through stuff, IMO as it\u0027s not a part of core functionality. `public/lib` or `frontend/widgets/slice` would work better, IMO.",
+      "parentUuid": "f06e2183_61127780",
+      "range": {
+        "startLine": 147,
+        "startChar": 7,
+        "endLine": 147,
+        "endChar": 29
+      },
+      "revId": "fcc8637e6f7d23f59ede33741c22e38305b6f858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
