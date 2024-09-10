@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 import {exists} from '../base/utils';
-import {SliceDetails} from './globals';
+import {SelectedSliceDetails} from '../core/selection_manager';
 
 // To display process or thread, we want to concatenate their name with ID, but
 // either can be undefined and all the cases need to be considered carefully to
@@ -35,7 +35,7 @@ function getDisplayName(
 }
 
 export abstract class SlicePanel implements m.ClassComponent {
-  protected getProcessThreadDetails(sliceInfo: SliceDetails) {
+  protected getProcessThreadDetails(sliceInfo: SelectedSliceDetails) {
     return new Map<string, string | undefined>([
       ['Thread', getDisplayName(sliceInfo.threadName, sliceInfo.tid)],
       ['Process', getDisplayName(sliceInfo.processName, sliceInfo.pid)],
