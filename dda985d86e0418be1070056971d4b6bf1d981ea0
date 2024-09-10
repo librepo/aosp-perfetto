@@ -16,6 +16,118 @@
       "message": "PTAL!",
       "revId": "dda985d86e0418be1070056971d4b6bf1d981ea0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7216669_99237d6b",
+        "filename": "python/perfetto/batch_trace_processor/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-10T16:02:50Z",
+      "side": 1,
+      "message": "TraceProcessorException is really just PerfettoException so you don\u0027t need both.",
+      "range": {
+        "startLine": 370,
+        "startChar": 78,
+        "endLine": 371,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6387f792_c5d11d88",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "python/perfetto/batch_trace_processor/api.py",
+              "range": {
+                "startLine": 371,
+                "startChar": 0,
+                "endLine": 372,
+                "endChar": 0
+              },
+              "replacement": "    except PerfettoException as ex:\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dda985d86e0418be1070056971d4b6bf1d981ea0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2761714a_6932af61",
+        "filename": "python/perfetto/trace_processor/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-10T16:02:50Z",
+      "side": 1,
+      "message": "Timeout is not the right word here. It\u0027s load loop iterations with a 1s timeout every time. Either I\u0027d change this or the behaviour.",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "be8b83b6_7c232de6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "python/perfetto/trace_processor/api.py",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "  load_loop_iterations: int\n"
+            },
+            {
+              "path": "python/perfetto/trace_processor/api.py",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "               load_loop_iterations: int \u003d 2,\n"
+            },
+            {
+              "path": "python/perfetto/trace_processor/api.py",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "    self.load_loop_iterations \u003d load_loop_iterations\n"
+            },
+            {
+              "path": "python/perfetto/trace_processor/api.py",
+              "range": {
+                "startLine": 197,
+                "startChar": 0,
+                "endLine": 198,
+                "endChar": 0
+              },
+              "replacement": "                                      self.config.load_loop_iterations,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dda985d86e0418be1070056971d4b6bf1d981ea0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
