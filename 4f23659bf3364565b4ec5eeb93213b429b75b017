@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e12d80f_44d32709",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-10T22:42:53Z",
+      "side": 1,
+      "message": "this.legacySelection is a getter, which exists already:\n```\n  get legacySelection(): LegacySelection | null {\n    return toLegacySelection(this._selection);\n  }\n```\n\nonce again, I honestly am not able to reason about this code. this whole mess needs to be rewritten. i\u0027m trying to push it all in one place, one shitbox that can be burned to the ground and rewritten.\n\nI find this logic today impossible to readon about... but pragmatically i just cannot afford to rewrite this right now because there are too many pieces in flight. so i am trying to take code as-it-was and pushing in one place (which is not easy because things before were happening in a differnet sequence due to contorllers)",
+      "parentUuid": "e2553081_457668ce",
+      "range": {
+        "startLine": 324,
+        "startChar": 22,
+        "endLine": 324,
+        "endChar": 42
+      },
+      "revId": "4f23659bf3364565b4ec5eeb93213b429b75b017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9977d84b_3c6b6760",
         "filename": "ui/src/core/selection_manager.ts",
         "patchSetId": 8
@@ -89,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9eb76f62_671e72f6",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-10T22:42:53Z",
+      "side": 1,
+      "message": "SQL queries cannot be reordered. they run in order\nCan you point out a specific scenario that would be problematic here",
+      "parentUuid": "9977d84b_3c6b6760",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 0
+      },
+      "revId": "4f23659bf3364565b4ec5eeb93213b429b75b017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a52a0f20_448d30af",
         "filename": "ui/src/core/selection_manager.ts",
         "patchSetId": 8
@@ -100,6 +148,30 @@
       "writtenOn": "2024-09-10T18:56:26Z",
       "side": 1,
       "message": "I think that this is the root cause of a problem with double-selection.",
+      "range": {
+        "startLine": 333,
+        "startChar": 12,
+        "endLine": 333,
+        "endChar": 46
+      },
+      "revId": "4f23659bf3364565b4ec5eeb93213b429b75b017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2abed26_7e015893",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-10T22:42:53Z",
+      "side": 1,
+      "message": "what\u0027s double-selection?",
+      "parentUuid": "a52a0f20_448d30af",
       "range": {
         "startLine": 333,
         "startChar": 12,
