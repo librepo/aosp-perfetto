@@ -363,6 +363,30 @@
       },
       "revId": "fcc8637e6f7d23f59ede33741c22e38305b6f858",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a07ccf5_affe9781",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-10T11:21:51Z",
+      "side": 1,
+      "message": "We have track_id there, can we just find the right track via trackManager and tag filtering?",
+      "parentUuid": "3bb9f5d4_c90a421d",
+      "range": {
+        "startLine": 147,
+        "startChar": 7,
+        "endLine": 147,
+        "endChar": 29
+      },
+      "revId": "fcc8637e6f7d23f59ede33741c22e38305b6f858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
