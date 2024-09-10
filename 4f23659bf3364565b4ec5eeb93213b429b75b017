@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e55bc6e_0545c3a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-10T18:56:26Z",
+      "side": 1,
+      "message": "I noticed a UX problem, where a bunch of things break if we click on the same slice / thread_state / sched twice, where the arrows will stop being drawn.",
+      "revId": "4f23659bf3364565b4ec5eeb93213b429b75b017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59da734a_15fb91c7",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-10T18:56:26Z",
+      "side": 1,
+      "message": "So, my proposal here is to basically split this into `selection` and `pending_selection`:\n\n```\nprivate currentSelection: {\n  selection: Selection;\n  // Can be null if we are still fetching the data.\n  details?: SelectionDetails; // ts + dur + wakeupTs + wakerCpu for sched dependencies \n}\n\nprivate pendingSelection: {\n  selection: Selection;\n  timeout: time;\n}\n```\n\nAnd then the rules become simpler to reason about:\n- When a selection is changed, it\u0027s set to `pendingSelection` with the timeout of now() + DELAY.\n- If `now() \u003e pendingSelection.timeout`, promote it to `currentSelection` (even if we don\u0027t have details for it).\n- When the selection is resolved: \n  - If it matches pending selection, promote it to current.\n  - If it matches current selection, fill the details for it.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "4f23659bf3364565b4ec5eeb93213b429b75b017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2553081_457668ce",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-10T18:56:26Z",
+      "side": 1,
+      "message": "Hm, where do we update `this.legacySelection`? I don\u0027t seem to be able to find it.",
+      "range": {
+        "startLine": 324,
+        "startChar": 22,
+        "endLine": 324,
+        "endChar": 42
+      },
+      "revId": "4f23659bf3364565b4ec5eeb93213b429b75b017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9977d84b_3c6b6760",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-10T18:56:26Z",
+      "side": 1,
+      "message": "I\u0027m continuing to be worried about this logic, especially in context of multiple quick selections potentially racing — the current logic has a bunch of ordering assumptions, which are fragile and might not necessarily be correct. \n\nSpecifically, some `resolveSelection` can run multiple SQL queries internally, which means that some of them can be reordered, I think can lead to us never getting selection details.\n\nI would recommend avoid relying on timeouts and cancelling them, and have more of a state-machine-like approach.",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 0
+      },
+      "revId": "4f23659bf3364565b4ec5eeb93213b429b75b017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a52a0f20_448d30af",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-10T18:56:26Z",
+      "side": 1,
+      "message": "I think that this is the root cause of a problem with double-selection.",
+      "range": {
+        "startLine": 333,
+        "startChar": 12,
+        "endLine": 333,
+        "endChar": 46
+      },
+      "revId": "4f23659bf3364565b4ec5eeb93213b429b75b017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
