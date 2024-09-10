@@ -1,0 +1,155 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fab72b9_c037de4c",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-10T10:33:26Z",
+      "side": 1,
+      "message": "The idea was that `_searchOverviewTrack` should live on the `trace` object and could be disposed when the trace is (or not at all - see my comment that was here before this CL). \n\nThe issue is that when I wrote this we didn\u0027t have a trace object to attach it to, hence why it\u0027s on globals.\n\nThe search overview track (returned from createSearchOverviewTrack()) needs to outlive the tickmark panel\u0027s lifecycle, so that the virtual tables doesn\u0027t have to be recreated every time we switch pages, and so we don\u0027t have to deal with table naming collisions. I haven\u0027t tested this CL but I\u0027d be surprised if switching pages doesn\u0027t crash (unless you\u0027ve catered for this somehow and I\u0027ve missed it).",
+      "range": {
+        "startLine": 293,
+        "startChar": 9,
+        "endLine": 293,
+        "endChar": 24
+      },
+      "revId": "b9aeeadb966a69252a224aae0c62cd21628c529c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f870133_d384c966",
+        "filename": "ui/src/frontend/tickmark_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-10T10:33:26Z",
+      "side": 1,
+      "message": "I think running this multiple times on the same engine (without disposing it properly) will crash. I haven\u0027t tested to confirm. Try switching pages, I think that should invoke the crash.",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "b9aeeadb966a69252a224aae0c62cd21628c529c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30bb7247_3ac8d604",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-10T10:33:26Z",
+      "side": 1,
+      "message": "This feels like a very fragile way to handle lifecycles. We should not attempt to force mithril components lifecycles. instead we should be explicit with lifecycles by binding them either to the trace or the app (forever), which was the original intention for the searchSummaryTrack.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 1
+      },
+      "revId": "b9aeeadb966a69252a224aae0c62cd21628c529c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "199e881c_91df538b",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-10T10:33:26Z",
+      "side": 1,
+      "message": "Is this intentional?",
+      "range": {
+        "startLine": 644,
+        "startChar": 2,
+        "endLine": 644,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a9c057e1_d685b48e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/ui_main.ts",
+              "range": {
+                "startLine": 644,
+                "startChar": 0,
+                "endLine": 645,
+                "endChar": 0
+              },
+              "replacement": "  oncreate(vnode: m.VnodeDOM) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b9aeeadb966a69252a224aae0c62cd21628c529c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74df4a35_7dfdb537",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-10T10:33:26Z",
+      "side": 1,
+      "message": "Why is the onbeforeremove? Won\u0027t onremove do?",
+      "range": {
+        "startLine": 678,
+        "startChar": 2,
+        "endLine": 678,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2b557680_b009c548",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/ui_main.ts",
+              "range": {
+                "startLine": 678,
+                "startChar": 0,
+                "endLine": 679,
+                "endChar": 0
+              },
+              "replacement": "  onremove(_: m.VnodeDOM) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b9aeeadb966a69252a224aae0c62cd21628c529c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
