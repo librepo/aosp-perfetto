@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6817882f_eacbe5ae",
+        "filename": "docs/deployment/deploying-bigtrace-locally.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-09-10T13:44:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ab6cc16_5c1cd950",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 28
+      },
+      "revId": "d6e456791887cc9c799fadff8cf66d178e81b3f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3889671_03219fd8",
@@ -110,6 +134,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "039613e6_e5a13c21",
+        "filename": "docs/deployment/deploying-bigtrace-locally.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-09-10T13:44:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3889671_03219fd8",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 97
+      },
+      "revId": "d6e456791887cc9c799fadff8cf66d178e81b3f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e77f2cd9_c39e4b4b",
@@ -147,6 +195,30 @@
           ]
         }
       ],
+      "revId": "d6e456791887cc9c799fadff8cf66d178e81b3f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23cac63b_698582c4",
+        "filename": "docs/deployment/deploying-bigtrace-locally.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-09-10T13:44:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e77f2cd9_c39e4b4b",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 120
+      },
       "revId": "d6e456791887cc9c799fadff8cf66d178e81b3f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
