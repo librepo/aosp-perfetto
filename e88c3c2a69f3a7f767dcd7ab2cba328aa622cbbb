@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2fbb7f6_a59838ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-09-10T15:44:36Z",
+      "side": 1,
+      "message": "https://logs.chromium.org/logs/perfetto/buildbucket/cr-buildbucket/8737260874220823345/+/u/ninja/stdout",
+      "revId": "e88c3c2a69f3a7f767dcd7ab2cba328aa622cbbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
