@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeac179c_cf49159e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2024-09-10T18:09:00Z",
+      "side": 1,
+      "message": "It seems that the failing test used to be flaky: http://b/357214561\n\nThe changes in the CL don\u0027t seem to be related to the test. Will try to get a new roll CL.",
+      "revId": "351730cdaa74dff3582b0c83ea49edb0b44f1d49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
