@@ -82,6 +82,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c542f510_15bab696",
+        "filename": "docs/deployment/deploying-bigtrace-on-a-single-machine.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-09-10T13:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5abad20c_3bb12553",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 3
+      },
+      "revId": "a5f0332f8aa38cf4cbd3118deb638335b732c547",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2af2f8e4_1033819e",
@@ -119,6 +143,30 @@
           ]
         }
       ],
+      "revId": "a5f0332f8aa38cf4cbd3118deb638335b732c547",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57d77e61_f62f7890",
+        "filename": "docs/deployment/deploying-bigtrace-on-a-single-machine.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-09-10T13:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2af2f8e4_1033819e",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 4
+      },
       "revId": "a5f0332f8aa38cf4cbd3118deb638335b732c547",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
