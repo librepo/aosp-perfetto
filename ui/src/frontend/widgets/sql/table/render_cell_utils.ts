@@ -23,6 +23,49 @@ import {copyToClipboard} from '../../../../base/clipboard';
 import {sqlValueToReadableString} from '../../../../trace_processor/sql_utils';
 import {Anchor} from '../../../../widgets/anchor';
 
+export enum FilterOption {
+  GLOB = 'glob',
+  EQUALS_TO = 'equals to',
+  NOT_EQUALS_TO = 'not equals to',
+  GREATER_THAN = 'greater than',
+  GREATER_OR_EQUALS_THAN = 'greater or equals than',
+  LESS_THAN = 'less than',
+  LESS_OR_EQUALS_THAN = 'less or equals than',
+  IS_NULL = 'is null',
+  IS_NOT_NULL = 'is not null',
+}
+
+export const FILTER_OPTION_TO_OP: Record<FilterOption, string> = {
+  [FilterOption.GLOB]: 'glob',
+  [FilterOption.EQUALS_TO]: '=',
+  [FilterOption.NOT_EQUALS_TO]: '!=',
+  [FilterOption.GREATER_THAN]: '>',
+  [FilterOption.GREATER_OR_EQUALS_THAN]: '>=',
+  [FilterOption.LESS_THAN]: '<',
+  [FilterOption.LESS_OR_EQUALS_THAN]: '<=',
+  [FilterOption.IS_NULL]: 'IS NULL',
+  [FilterOption.IS_NOT_NULL]: 'IS NOT NULL',
+};
+
+export const NUMERIC_FILTER_OPTIONS = [
+  FilterOption.EQUALS_TO,
+  FilterOption.NOT_EQUALS_TO,
+  FilterOption.GREATER_THAN,
+  FilterOption.GREATER_OR_EQUALS_THAN,
+  FilterOption.LESS_THAN,
+  FilterOption.LESS_OR_EQUALS_THAN,
+];
+
+export const STRING_FILTER_OPTIONS = [
+  FilterOption.EQUALS_TO,
+  FilterOption.NOT_EQUALS_TO,
+];
+
+export const NULL_FILTER_OPTIONS = [
+  FilterOption.IS_NULL,
+  FilterOption.IS_NOT_NULL,
+];
+
 function filterOptionMenuItem(
   label: string,
   column: SqlColumn,
@@ -44,76 +87,35 @@ export function getStandardFilters(
   tableManager: TableManager,
 ): m.Child[] {
   if (value === null) {
-    return [
+    return NULL_FILTER_OPTIONS.map((option) =>
       filterOptionMenuItem(
-        'is null',
+        option,
         c,
-        (cols) => `${cols[0]} is null`,
+        (cols) => `${cols[0]} ${FILTER_OPTION_TO_OP[option]}`,
         tableManager,
       ),
-      filterOptionMenuItem(
-        'is not null',
-        c,
-        (cols) => `${cols[0]} is not null`,
-        tableManager,
-      ),
-    ];
+    );
   }
   if (isString(value)) {
-    return [
+    return STRING_FILTER_OPTIONS.map((option) =>
       filterOptionMenuItem(
-        'equals to',
+        option,
         c,
-        (cols) => `${cols[0]} = ${sqliteString(value)}`,
+        (cols) =>
+          `${cols[0]} ${FILTER_OPTION_TO_OP[option]} ${sqliteString(value)}`,
         tableManager,
       ),
-      filterOptionMenuItem(
-        'not equals to',
-        c,
-        (cols) => `${cols[0]} != ${sqliteString(value)}`,
-        tableManager,
-      ),
-    ];
+    );
   }
   if (typeof value === 'bigint' || typeof value === 'number') {
-    return [
+    return NUMERIC_FILTER_OPTIONS.map((option) =>
       filterOptionMenuItem(
-        'equals to',
+        option,
         c,
-        (cols) => `${cols[0]} = ${value}`,
+        (cols) => `${cols[0]} ${FILTER_OPTION_TO_OP[option]} ${value}`,
         tableManager,
       ),
-      filterOptionMenuItem(
-        'not equals to',
-        c,
-        (cols) => `${cols[0]} != ${value}`,
-        tableManager,
-      ),
-      filterOptionMenuItem(
-        'greater than',
-        c,
-        (cols) => `${cols[0]} > ${value}`,
-        tableManager,
-      ),
-      filterOptionMenuItem(
-        'greater or equals than',
-        c,
-        (cols) => `${cols[0]} >= ${value}`,
-        tableManager,
-      ),
-      filterOptionMenuItem(
-        'less than',
-        c,
-        (cols) => `${cols[0]} < ${value}`,
-        tableManager,
-      ),
-      filterOptionMenuItem(
-        'less or equals than',
-        c,
-        (cols) => `${cols[0]} <= ${value}`,
-        tableManager,
-      ),
-    ];
+    );
   }
   return [];
 }
