@@ -1,0 +1,42 @@
+# Deploying Bigtrace locally
+
+There are multiple ways to deploy Bigtrace on a single machine:
+
+NOTE: These options are intended for development purposes and are not recommended for production. For production purposes instead follow the instructions on [Deploying Bigtrace on Kubernetes](deploying-bigtrace-on-kubernetes)
+
+1. Running the Orchestrator and Worker executables manually
+2. docker-compose
+3. minikube
+
+## Running the Orchestrator and Worker executables manually
+To manually run Bigtrace locally with the executables you can use the following commands, after building the executables
+
+```
+./out/[BUILD]/orchestrator_main [args]
+./out/[BUILD]/worker_main [args]
+
+-- e.g. Creates a service with an Orchestrator and three workers which can be interacted with using the Python API locally
+
+(tools/ninja -C out/linux_clang_release)
+./out/linux_clang_release/orchestrator_main -w "127.0.0.1" -p "5052" -n "3"
+./out/linux_clang_release/worker_main --socket="127.0.0.1:5052"
+./out/linux_clang_release/worker_main --socket="127.0.0.1:5053"
+./out/linux_clang_release/worker_main --socket="127.0.0.1:5054"
+```
+
+## docker-compose
+To allow testing of gRPC without the overhead of Kubernetes, docker compose can be used which builds the Dockerfiles specified in infra/bigtrace/docker and creates containerised instances of the Orchestrator and the specified set of Worker replicas.
+
+```
+cd infra/bigtrace/docker
+docker compose up
+-- OR if using the docker compose standalone binary
+docker-compose up
+```
+This will build and start the Workers (default of 3) and Orchestrator as specified in the compose.yaml.
+
+## minikube
+A minikube cluster can be used to emulate the Kubernetes cluster setup on a local machine. This can be created with the script ```tools/setup_minikube_cluster.sh```
+
+This starts a minikube cluster, builds the Orchestrator and Worker images and deploys them on the cluster. This can then be interacted with using the ```minikube ip```:5051 as the Orchestrator service address through a client such as the Python API.
+
