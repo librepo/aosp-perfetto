@@ -387,6 +387,30 @@
       },
       "revId": "fcc8637e6f7d23f59ede33741c22e38305b6f858",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f06e2183_61127780",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-10T11:40:02Z",
+      "side": 1,
+      "message": "thas is track \"ID\", not track URI. They are two different things.\nTrack DI is ID in trace processor in the `tracks` table, not the URI the UI knows about.\nGoing via track manager and filtering is precisely what setSqlSlice does. Feels nicer than having a plugin go through that trouble no?",
+      "parentUuid": "6a07ccf5_affe9781",
+      "range": {
+        "startLine": 147,
+        "startChar": 7,
+        "endLine": 147,
+        "endChar": 29
+      },
+      "revId": "fcc8637e6f7d23f59ede33741c22e38305b6f858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
