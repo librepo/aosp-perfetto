@@ -26,13 +26,15 @@ import {DurationWidget} from './widgets/duration';
 import {Timestamp} from './widgets/timestamp';
 import {THREAD_STATE_TRACK_KIND} from '../public/track_kinds';
 import {scrollTo} from '../public/scroll_helper';
+import {SelectedSliceDetails} from '../core/selection_manager';
+import {exists} from '../base/utils';
 
 const MIN_NORMAL_SCHED_PRIORITY = 100;
 
 export class SliceDetailsPanel extends SlicePanel {
   view() {
-    const sliceInfo = globals.sliceDetails;
-    if (sliceInfo.utid === undefined) return;
+    const sliceInfo = globals.selectionManager.selectedSlice;
+    if (sliceInfo?.utid === undefined) return;
     const threadInfo = globals.threads.get(sliceInfo.utid);
 
     return m(
@@ -49,7 +51,7 @@ export class SliceDetailsPanel extends SlicePanel {
     );
   }
 
-  private renderDescription(sliceInfo: SliceDetails) {
+  private renderDescription(sliceInfo: SelectedSliceDetails) {
     const threadInfo = globals.threads.get(sliceInfo.wakerUtid!);
     if (!threadInfo) {
       return null;
@@ -57,7 +59,7 @@ export class SliceDetailsPanel extends SlicePanel {
     return `${threadInfo.procName} [${threadInfo.pid}]`;
   }
 
-  private renderSchedLatencyInfo(sliceInfo: SliceDetails): m.Children {
+  private renderSchedLatencyInfo(sliceInfo: SelectedSliceDetails): m.Children {
     if (!this.hasSchedLatencyInfo(sliceInfo)) {
       return null;
     }
@@ -96,7 +98,9 @@ export class SliceDetailsPanel extends SlicePanel {
     );
   }
 
-  private renderDisplayLatencyText(sliceInfo: SliceDetails): m.Children {
+  private renderDisplayLatencyText(
+    sliceInfo: SelectedSliceDetails,
+  ): m.Children {
     if (sliceInfo.ts === undefined || sliceInfo.wakeupTs === undefined) {
       return null;
     }
@@ -114,11 +118,14 @@ export class SliceDetailsPanel extends SlicePanel {
     );
   }
 
-  private hasSchedLatencyInfo({wakeupTs, wakerUtid}: SliceDetails): boolean {
+  private hasSchedLatencyInfo({
+    wakeupTs,
+    wakerUtid,
+  }: SelectedSliceDetails): boolean {
     return wakeupTs !== undefined && wakerUtid !== undefined;
   }
 
-  private renderThreadDuration(sliceInfo: SliceDetails) {
+  private renderThreadDuration(sliceInfo: SelectedSliceDetails) {
     if (sliceInfo.threadDur !== undefined && sliceInfo.threadTs !== undefined) {
       return m(TreeNode, {
         icon: 'timer',
@@ -140,7 +147,7 @@ export class SliceDetailsPanel extends SlicePanel {
   }
 
   private renderDetails(
-    sliceInfo: SliceDetails,
+    sliceInfo: SelectedSliceDetails,
     threadInfo?: ThreadDesc,
   ): m.Children {
     if (
@@ -209,8 +216,8 @@ export class SliceDetailsPanel extends SlicePanel {
   }
 
   goToThread() {
-    const sliceInfo = globals.sliceDetails;
-    if (sliceInfo.utid === undefined) return;
+    const sliceInfo = globals.selectionManager.selectedSlice;
+    if (sliceInfo?.utid === undefined) return;
     const threadInfo = globals.threads.get(sliceInfo.utid);
 
     if (
@@ -229,8 +236,7 @@ export class SliceDetailsPanel extends SlicePanel {
         td.tags?.utid === threadInfo.utid,
     );
 
-    // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
-    if (trackDescriptor && sliceInfo.threadStateId) {
+    if (exists(trackDescriptor) && exists(sliceInfo?.threadStateId)) {
       globals.selectionManager.setThreadState({
         id: sliceInfo.threadStateId,
         trackUri: trackDescriptor.uri,
