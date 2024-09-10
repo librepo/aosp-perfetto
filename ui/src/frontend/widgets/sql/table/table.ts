@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {SqlTableState} from './state';
 import {
   filterTitle,
   SqlColumn,
@@ -23,17 +22,32 @@ import {
   TableManager,
 } from './column';
 import {Button} from '../../../../widgets/button';
-import {Intent} from '../../../../widgets/common';
-import {MenuDivider, MenuItem, PopupMenu2} from '../../../../widgets/menu';
-import {ArgumentSelector} from './argument_selector';
+import {
+  MenuDivider,
+  MenuItem,
+  MenuItemAttrs,
+  PopupMenu2,
+} from '../../../../widgets/menu';
 import {buildSqlQuery} from './query_builder';
 import {Icons} from '../../../../base/semantic_icons';
+import {sqliteString} from '../../../../base/string_utils';
+import {
+  ColumnType,
+  Row,
+  SqlValue,
+} from '../../../../trace_processor/query_result';
 import {Anchor} from '../../../../widgets/anchor';
 import {BasicTable} from '../../../../widgets/basic_table';
 import {Spinner} from '../../../../widgets/spinner';
-import {Row, SqlValue} from '../../../../trace_processor/query_result';
-import {addHistogramTab} from '../../../charts/histogram/tab';
+
+import {ArgumentSelector} from './argument_selector';
+import {FILTER_OPTION_TO_OP, FilterOption} from './render_cell_utils';
+import {SqlTableState} from './state';
 import {SqlTableDescription} from './table_description';
+import {Intent} from '../../../../widgets/common';
+import {addHistogramTab} from '../../../charts/histogram/tab';
+import {Form} from '../../../../widgets/form';
+import {TextInput} from '../../../../widgets/text_input';
 
 export interface SqlTableConfig {
   readonly state: SqlTableState;
@@ -95,6 +109,10 @@ class AddColumnMenuItem implements m.ClassComponent<AddColumnMenuItemAttrs> {
       }),
     );
   }
+}
+
+interface FilterConfig {
+  readonly filterValueConverter: (input: string) => ColumnType;
 }
 
 export class SqlTable implements m.ClassComponent<SqlTableConfig> {
@@ -169,6 +187,63 @@ export class SqlTable implements m.ClassComponent<SqlTableConfig> {
     return result;
   }
 
+  renderColumnFilterOptions(
+    c: TableColumn,
+    value: string,
+    state: SqlTableState,
+  ): m.Vnode<MenuItemAttrs, unknown>[] {
+    const filterOptions = Object.values(FilterOption);
+    const isNonNullOp = (selectedOp: string) =>
+      selectedOp !== FilterOption.IS_NULL &&
+      selectedOp !== FilterOption.IS_NOT_NULL;
+
+    const filterOptionMenuItems = filterOptions.map((filterOption) =>
+      m(
+        MenuItem,
+        {
+          label: filterOption,
+        },
+        m(
+          Form,
+          {
+            onSubmit: () => {
+              state.addFilter({
+                op: (cols) => {
+                  const {filterValueConverter} = this.getFilterConfig(value);
+
+                  return isNonNullOp(FILTER_OPTION_TO_OP[filterOption])
+                    ? `${cols[0]} ${FILTER_OPTION_TO_OP[filterOption]} ${filterValueConverter(value)}`
+                    : `${cols[0]} ${FILTER_OPTION_TO_OP[filterOption]}`;
+                },
+                columns:
+                  typeof c.dependentColumns !== 'undefined' &&
+                  typeof c.dependentColumns().name !== 'undefined'
+                    ? [c.dependentColumns().name]
+                    : [c.primaryColumn()],
+              });
+            },
+            submitLabel: 'Filter',
+          },
+          isNonNullOp(filterOption) &&
+            m(TextInput, {
+              id: 'column_filter_value',
+              ref: 'COLUMN_FILTER_VALUE',
+              onkeydown: (e: KeyboardEvent) => {
+                // Allow Esc to close popup.
+                if (e.key === 'Escape') return;
+              },
+              oninput: (e: KeyboardEvent) => {
+                if (!e.target) return;
+                value = (e.target as HTMLInputElement).value;
+              },
+            }),
+        ),
+      ),
+    );
+
+    return filterOptionMenuItems;
+  }
+
   renderColumnHeader(column: TableColumn, index: number) {
     const sorted = this.state.isSortedBy(column);
     const icon =
@@ -177,6 +252,9 @@ export class SqlTable implements m.ClassComponent<SqlTableConfig> {
         : sorted === 'DESC'
           ? Icons.SortedDesc
           : Icons.ContextMenu;
+
+    const filterValue = '';
+
     return m(
       PopupMenu2,
       {
@@ -216,6 +294,11 @@ export class SqlTable implements m.ClassComponent<SqlTableConfig> {
           icon: Icons.Hide,
           onclick: () => this.state.hideColumnAtIndex(index),
         }),
+      m(
+        MenuItem,
+        {label: 'Add filter', icon: Icons.Filter},
+        this.renderColumnFilterOptions(column, filterValue, this.state),
+      ),
       m(MenuItem, {
         label: 'Create histogram',
         icon: Icons.Chart,
@@ -246,21 +329,48 @@ export class SqlTable implements m.ClassComponent<SqlTableConfig> {
     );
   }
 
+  getFilterConfig(filterValue: string): FilterConfig {
+    let filterValueConverter: undefined | ((input: string) => ColumnType);
+
+    if (filterValue) {
+      if (Number.isNaN(Number.parseFloat(filterValue))) {
+        // filter value is string type
+        filterValueConverter = (input: string) => sqliteString(input);
+      } else if (!Number.isInteger(Number.parseFloat(filterValue))) {
+        // filter value is number (floating) type
+        filterValueConverter = (input: string) => Number(input);
+      } else {
+        // filter value is bigint type
+        filterValueConverter = (input: string) => BigInt(input);
+      }
+    } else {
+      // selected filter is of null type
+      filterValueConverter = (input: string) => input;
+    }
+
+    return {filterValueConverter};
+  }
+
   view() {
     const rows = this.state.getDisplayedRows();
 
     return [
       m('div', this.renderFilters()),
-      m(BasicTable<Row>, {
-        data: rows,
-        columns: this.state.getSelectedColumns().map((column, i) => ({
-          title: this.renderColumnHeader(column, i),
-          render: (row: Row) => renderCell(column, row, this.state),
-        })),
-      }),
-      this.state.isLoading() && m(Spinner),
-      this.state.getQueryError() !== undefined &&
-        m('.query-error', this.state.getQueryError()),
+      m(
+        BasicTable<Row>,
+        {
+          data: rows,
+          columns: this.state.getSelectedColumns().map((column, i) => {
+            return {
+              title: this.renderColumnHeader(column, i),
+              render: (row: Row) => renderCell(column, row, this.state),
+            };
+          }),
+        },
+        this.state.isLoading() && m(Spinner),
+        this.state.getQueryError() !== undefined &&
+          m('.query-error', this.state.getQueryError()),
+      ),
     ];
   }
 }
