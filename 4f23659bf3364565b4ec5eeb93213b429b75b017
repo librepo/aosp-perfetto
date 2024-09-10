@@ -180,6 +180,30 @@
       },
       "revId": "4f23659bf3364565b4ec5eeb93213b429b75b017",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c0c74f7_8c297087",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-10T23:14:17Z",
+      "side": 1,
+      "message": "should be fixed now",
+      "parentUuid": "c2abed26_7e015893",
+      "range": {
+        "startLine": 333,
+        "startChar": 12,
+        "endLine": 333,
+        "endChar": 46
+      },
+      "revId": "4f23659bf3364565b4ec5eeb93213b429b75b017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
