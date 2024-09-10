@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3277fe49_5d1ba831",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-10T11:15:05Z",
+      "side": 1,
+      "message": "\u003e This patch has at least two major UX bugs:\n\u003e - Navigating through the search results crashes the UI\n\nThis was actually a silly bug in the previous CL, which I addressed (I forgot to move one place to scrollTo, which was relying on a perviously injected function in globals that was no longer injected)\n\n\u003e - navigating twice by a flow doesn\u0027t work (e.g. find a `Graphics.Pipeline` slice in a Chrome example trace, press `]` twice. First time it works, second time it doesn\u0027t).\n\nI think it\u0027s fixed now, it was missing a kicking-off of controllers from selection change",
+      "parentUuid": "b26ddde6_9cb96f9a",
+      "revId": "fcc8637e6f7d23f59ede33741c22e38305b6f858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dbb5d02_4ed682e6",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-09-09T13:32:05Z",
       "side": 1,
       "message": "Could we reduce the nesting here?\n\n```\nif (!exists(legacySel)) return;\n\nconst details \u003d await assertExists(this._selectionResolver).resolveSelection(...);\n\n...\n```",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 28
+      },
+      "revId": "fcc8637e6f7d23f59ede33741c22e38305b6f858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf96c5e6_ea810ceb",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-10T11:15:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dbb5d02_4ed682e6",
       "range": {
         "startLine": 309,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e29a8ca5_963fca9e",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-10T11:15:05Z",
+      "side": 1,
+      "message": "Sorry yes this is a leftover copy-paste. For deps-reasons this has been left in search_handler.ts for now. Globals.ts calls it onResultStep",
+      "parentUuid": "b7c0539e_22ec1769",
+      "range": {
+        "startLine": 333,
+        "startChar": 2,
+        "endLine": 333,
+        "endChar": 20
+      },
+      "revId": "fcc8637e6f7d23f59ede33741c22e38305b6f858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30beee4e_c30f5246",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-09-09T13:32:05Z",
       "side": 1,
       "message": "I wonder if this should be a helper somewhere?",
+      "range": {
+        "startLine": 394,
+        "startChar": 2,
+        "endLine": 394,
+        "endChar": 26
+      },
+      "revId": "fcc8637e6f7d23f59ede33741c22e38305b6f858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a6ed27_9364948c",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-10T11:15:05Z",
+      "side": 1,
+      "message": "Honestly there are only two uses of this:\n\n1. When we change selection, we pretty much always scroll to it (via that pendingScrollId). In fact later we should clean that up (Requires first rationalizing selection), and insteadd add a `dontScroll ?: booean`, because there are very few cases where we want to change selection without scrolling to it.\n\n2. THe only other reason why this is exposed is the F command (scroll to seleciton). I don\u0027t foresee anybody else needing this.",
+      "parentUuid": "30beee4e_c30f5246",
       "range": {
         "startLine": 394,
         "startChar": 2,
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4778d90_65ee48d8",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-10T11:15:05Z",
+      "side": 1,
+      "message": "Added a check to make sure the selection is still current.",
+      "parentUuid": "61b1f320_86cbcf22",
+      "range": {
+        "startLine": 398,
+        "startChar": 9,
+        "endLine": 398,
+        "endChar": 33
+      },
+      "revId": "fcc8637e6f7d23f59ede33741c22e38305b6f858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "512f3bb9_d4953d9c",
@@ -123,6 +237,30 @@
       "writtenOn": "2024-09-09T13:32:05Z",
       "side": 1,
       "message": "I think we can get rid of it almost completely now, let me take a stab.",
+      "range": {
+        "startLine": 523,
+        "startChar": 17,
+        "endLine": 523,
+        "endChar": 37
+      },
+      "revId": "fcc8637e6f7d23f59ede33741c22e38305b6f858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f9a1cad_373ea63f",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-10T11:15:05Z",
+      "side": 1,
+      "message": "can you do this on top? I tried your cl and Mark is broken. I think due to the off-by-one issue we have between controllers and the rest",
+      "parentUuid": "512f3bb9_d4953d9c",
       "range": {
         "startLine": 523,
         "startChar": 17,
@@ -156,6 +294,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ca0be0_40c3d8bb",
+        "filename": "ui/src/core/selection_resolver.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-10T11:15:05Z",
+      "side": 1,
+      "message": "let\u0027s do these changes separately. honestly once Steve is back i\u0027m going to ask him to overhaul selection (we had a plan, we never executed onit).\ncurrently selection is \"conceptually\" a mess. I\u0027m not solving the conceptual mess here, i\u0027m only trying to solve the sequency and code dependency mess (controllers vs manager)",
+      "parentUuid": "85312551_8d5e4fae",
+      "range": {
+        "startLine": 68,
+        "startChar": 22,
+        "endLine": 68,
+        "endChar": 42
+      },
+      "revId": "fcc8637e6f7d23f59ede33741c22e38305b6f858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5041cf6_fca47e90",
@@ -169,6 +331,30 @@
       "writtenOn": "2024-09-09T13:32:05Z",
       "side": 1,
       "message": "Why is it not just updating the selection? Why do we need anything special here?",
+      "range": {
+        "startLine": 147,
+        "startChar": 7,
+        "endLine": 147,
+        "endChar": 29
+      },
+      "revId": "fcc8637e6f7d23f59ede33741c22e38305b6f858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bb9f5d4_c90a421d",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-10T11:15:05Z",
+      "side": 1,
+      "message": "because this one does not know which track owns the slice, has only the SQL identifiers.",
+      "parentUuid": "b5041cf6_fca47e90",
       "range": {
         "startLine": 147,
         "startChar": 7,
