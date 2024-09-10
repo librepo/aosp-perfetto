@@ -80,6 +80,7 @@ android_startup {
         end_timestamp: 107
         thread_utid: 3
         thread_name: "com.google.android.calendar"
+        thread_state_id: 0
       }
     }
   }
@@ -165,6 +166,7 @@ android_startup {
         end_timestamp: 207
         thread_utid: 4
         thread_name: "com.google.android.calendar"
+        thread_state_id: 1
       }
     }
   }

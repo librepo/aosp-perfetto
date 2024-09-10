@@ -355,6 +355,8 @@ message AndroidStartupMetric {
     optional uint32 thread_utid = 3;
 
     optional string thread_name = 4;
+
+    optional uint32 thread_state_id = 5;
   }
 
   // Next id: 25

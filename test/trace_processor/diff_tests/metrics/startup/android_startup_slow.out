@@ -84,6 +84,7 @@ android_startup {
         end_timestamp: 210000000000
         thread_utid: 3
         thread_name: "com.google.android.calendar"
+        thread_state_id: 5
       }
     }
     slow_start_reason_with_details {
@@ -144,6 +145,7 @@ android_startup {
         end_timestamp: 210000000000
         thread_utid: 3
         thread_name: "com.google.android.calendar"
+        thread_state_id: 5
       }
     }
   }
