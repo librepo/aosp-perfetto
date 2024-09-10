@@ -435,6 +435,30 @@
       },
       "revId": "fcc8637e6f7d23f59ede33741c22e38305b6f858",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01b52b91_ac4d17e8",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujScoped.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-10T14:49:41Z",
+      "side": 1,
+      "message": "i don\u0027t think this belongs at all to widgets. we could make a case for lib.\nbut honestly seems a common thing to do \"i want to select something, but I don\u0027t know which track, i only know the SQL endpoints\".\nAgain, I don\u0027t want to touch too muhc. we need to overhaul selection altogther once Steve comes back, so I don\u0027t want to add more clutter than what there is already",
+      "parentUuid": "1ac6be80_c3611d56",
+      "range": {
+        "startLine": 147,
+        "startChar": 7,
+        "endLine": 147,
+        "endChar": 29
+      },
+      "revId": "fcc8637e6f7d23f59ede33741c22e38305b6f858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aae1ccbf_e7fbe496",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-10T14:49:41Z",
+      "side": 1,
+      "message": "too many things today rely on globals.xxx to be always defined. this is what i\u0027m getting rid of in upper CLs, but I first need to move to managers.",
+      "parentUuid": "e9cf6ed7_a6a041b3",
+      "range": {
+        "startLine": 58,
+        "startChar": 17,
+        "endLine": 58,
+        "endChar": 18
+      },
+      "revId": "26104a9f84eca22ef5e657e8cc93ef62de3d2458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12c12675_8ecc9bc9",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-10T12:50:23Z",
       "side": 1,
       "message": "nit: it would feel more natural to inject the note range resolver here and have NoteManager explicitly clear selection when deleting the node, then vice versa.\n\nAlso I think it would align better with the long-term plan, where SelectionManager would have a some sort of a mechanism to resolve the time range for a given selection.",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 74,
+        "endChar": 9
+      },
+      "revId": "26104a9f84eca22ef5e657e8cc93ef62de3d2458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "521b4e2e_cde5a5c4",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-10T14:49:41Z",
+      "side": 1,
+      "message": "Let\u0027s figure out resolver later on with Steve. For now honestly feels more natural that selectionManager knows about note than viceversa no?",
+      "parentUuid": "12c12675_8ecc9bc9",
       "range": {
         "startLine": 71,
         "startChar": 6,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d2bd019_806d6881",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-10T14:49:41Z",
+      "side": 1,
+      "message": "There is no need for that. we always do a full redraw after having received any data from TP. this redraw is jsut in case somebody depends on the current selection to have changed.",
+      "parentUuid": "365e67bd_3d68504b",
+      "range": {
+        "startLine": 305,
+        "startChar": 8,
+        "endLine": 305,
+        "endChar": 26
+      },
+      "revId": "26104a9f84eca22ef5e657e8cc93ef62de3d2458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03d7d947_995c4120",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-09-10T12:50:23Z",
       "side": 1,
       "message": "I wonder if we should clear this immediately when the selection is updated?",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 0
+      },
+      "revId": "26104a9f84eca22ef5e657e8cc93ef62de3d2458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad0ba06d_af551850",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-10T14:49:41Z",
+      "side": 1,
+      "message": "but that is what causes the flicker.\nHonestly I think that in rality rather than doing a scheduleDelayedFullRedraw() where you suggested above, we should do something like:\n- when the selection change, trigger a delayed clearing of this._selectedSlice within 100ms... unless TP arrives (keep a generation number)\nI\u0027d do this rather than opportunistically delaying the animation frame (Which might happen anyways just by moving the mouse)",
+      "parentUuid": "03d7d947_995c4120",
       "range": {
         "startLine": 314,
         "startChar": 0,
