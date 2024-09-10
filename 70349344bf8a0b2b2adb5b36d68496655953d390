@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4780a852_f2c553f8",
+        "filename": "src/trace_processor/metrics/sql/android/android_job_scheduler.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1965056
+      },
+      "writtenOn": "2024-09-10T15:37:02Z",
+      "side": 1,
+      "message": "I added this thinking it would convert into boolean. But it doesn\u0027t. Maybe casting to boolean might be better.",
+      "range": {
+        "startLine": 89,
+        "startChar": 3,
+        "endLine": 89,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d04b4ed7_196484bd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_job_scheduler.sql",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "    \u003d\u003d 1 AS has_battery_not_low_constraint, -- convert to boolean\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_job_scheduler.sql",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "    \u003d\u003d 1 AS has_charging_constraint, -- convert to boolean\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_job_scheduler.sql",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "    \u003d\u003d 1 AS has_connectivity_constraint, -- convert to boolean\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_job_scheduler.sql",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "    \u003d\u003d 1 AS has_content_trigger_constraint, -- convert to boolean\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_job_scheduler.sql",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": "    \u003d\u003d 1 AS has_deadline_constraint, -- convert to boolean\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_job_scheduler.sql",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "    \u003d\u003d 1 AS has_idle_constraint, -- convert to boolean\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_job_scheduler.sql",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "    \u003d\u003d 1 AS has_storage_not_low_constraint, -- convert to boolean\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_job_scheduler.sql",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "    \u003d\u003d 1 AS has_timing_delay_constraint, -- convert to boolean\n  extract_arg(arg_set_id, \u0027scheduled_job_state_changed.is_prefetch\u0027) \u003d\u003d 1 AS is_prefetch, -- convert to boolean\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_job_scheduler.sql",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "    \u003d\u003d 1 AS is_requested_expedited_job, -- convert to boolean\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_job_scheduler.sql",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": "    \u003d\u003d 1 AS is_running_as_expedited_job, -- convert to boolean\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_job_scheduler.sql",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "  extract_arg(arg_set_id, \u0027scheduled_job_state_changed.is_periodic\u0027) \u003d\u003d 1 AS is_periodic, -- convert to boolean\n  extract_arg(arg_set_id, \u0027scheduled_job_state_changed.is_periodic\u0027) \u003d\u003d 1 AS has_flex_constraint, -- convert to boolean\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_job_scheduler.sql",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "    \u003d\u003d 1 AS is_requested_as_user_initiated_job, -- convert to boolean\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_job_scheduler.sql",
+              "range": {
+                "startLine": 119,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "    \u003d\u003d 1 AS is_running_as_user_initiated_job, -- convert to boolean\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70349344bf8a0b2b2adb5b36d68496655953d390",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
