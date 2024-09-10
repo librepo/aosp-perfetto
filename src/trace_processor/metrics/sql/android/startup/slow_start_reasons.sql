@@ -46,9 +46,10 @@ CREATE OR REPLACE PERFETTO FUNCTION get_main_thread_time_for_launch_in_runnable_
 RETURNS PROTO AS
   SELECT RepeatedField(AndroidStartupMetric_TraceThreadSection(
     'start_timestamp', ts, 'end_timestamp', ts + dur,
-    'thread_utid', utid, 'thread_name', thread_name))
+    'thread_utid', utid, 'thread_name', thread_name,
+    'thread_state_id', thread_state_id))
   FROM (
-    SELECT ts, dur, utid, thread_name
+    SELECT ts, dur, utid, thread_name, thread_state_id
     FROM launch_threads_by_thread_state l
     JOIN thread USING (utid)
     WHERE l.startup_id = $startup_id AND (state GLOB "R" OR state GLOB "R+") AND l.is_main_thread

@@ -23,7 +23,8 @@ SELECT
   IIF(dur = -1, trace_end(), dur) AS dur,
   utid,
   state,
-  io_wait
+  io_wait,
+  id AS thread_state_id
 FROM thread_state;
 
 DROP TABLE IF EXISTS launch_threads_by_thread_state;
