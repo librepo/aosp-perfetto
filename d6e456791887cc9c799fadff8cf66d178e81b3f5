@@ -16,6 +16,139 @@
       "message": "PTAL - uploaded ps",
       "revId": "d6e456791887cc9c799fadff8cf66d178e81b3f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ab6cc16_5c1cd950",
+        "filename": "docs/deployment/deploying-bigtrace-locally.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-10T13:21:27Z",
+      "side": 1,
+      "message": "I would say this is \"single machine\" not \"locally\": that\u0027s a more accurate reflection of what this is doing.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b410d3ce_1511e3e3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/deployment/deploying-bigtrace-locally.md",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "# Deploying Bigtrace on a single machine\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d6e456791887cc9c799fadff8cf66d178e81b3f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3889671_03219fd8",
+        "filename": "docs/deployment/deploying-bigtrace-locally.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-10T13:21:27Z",
+      "side": 1,
+      "message": "You can run docker-compose just fine in production. It\u0027s only manually and mini-kube you don\u0027t want to run in prod.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 97
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ec8f0f82_92a7c2e2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/deployment/deploying-bigtrace-locally.md",
+              "range": {
+                "startLine": 5,
+                "startChar": 0,
+                "endLine": 6,
+                "endChar": 0
+              },
+              "replacement": "NOTE: These options are intended for development purposes and are not recommended for production. For production purposes instead follow the instructions on [Deploying Bigtrace on Kubernetes](deploying-bigtrace-on-kubernetes).\n"
+            },
+            {
+              "path": "docs/deployment/deploying-bigtrace-locally.md",
+              "range": {
+                "startLine": 9,
+                "startChar": 0,
+                "endLine": 10,
+                "endChar": 0
+              },
+              "replacement": "3. minikube (not recommended for production)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d6e456791887cc9c799fadff8cf66d178e81b3f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77f2cd9_c39e4b4b",
+        "filename": "docs/deployment/deploying-bigtrace-locally.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-10T13:21:27Z",
+      "side": 1,
+      "message": "Please link to the instructions of building Bigtrace",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 120
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bffdbd8a_8f98779e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/deployment/deploying-bigtrace-locally.md",
+              "range": {
+                "startLine": 12,
+                "startChar": 0,
+                "endLine": 13,
+                "endChar": 0
+              },
+              "replacement": "To manually run Bigtrace locally with the executables you can use the following commands, after [building the executables](https://g3doc.corp.google.com/company/teams/docs/kix/big-charts.md?cl\u003dhead#building-bigtrace)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d6e456791887cc9c799fadff8cf66d178e81b3f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
