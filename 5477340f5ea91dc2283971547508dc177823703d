@@ -204,6 +204,30 @@
       },
       "revId": "5477340f5ea91dc2283971547508dc177823703d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fcf2f80_e7cbbc07",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-09-10T20:18:42Z",
+      "side": 1,
+      "message": "Outcome based on discussions: user can use any filter on any column.",
+      "parentUuid": "a4e9850e_230ff500",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 312,
+        "endChar": 76
+      },
+      "revId": "5477340f5ea91dc2283971547508dc177823703d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
