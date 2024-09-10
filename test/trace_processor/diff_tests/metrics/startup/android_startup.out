@@ -7,6 +7,7 @@ android_startup {
     to_first_frame {
       dur_ns: 108
       main_thread_by_task_state {
+
         running_dur_ns: 10
         runnable_dur_ns: 80
         uninterruptible_sleep_dur_ns: 0
@@ -81,6 +82,7 @@ android_startup {
         end_timestamp: 210
         thread_utid: 3
         thread_name: "com.google.android.calendar"
+        thread_state_id: 3
       }
     }
     startup_type: "warm"
