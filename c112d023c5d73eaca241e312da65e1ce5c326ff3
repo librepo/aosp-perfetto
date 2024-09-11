@@ -70,6 +70,24 @@
       "parentUuid": "75ce30de_50dbd6e2",
       "revId": "c112d023c5d73eaca241e312da65e1ce5c326ff3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb262bde_08434d90",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-09-11T07:34:20Z",
+      "side": 1,
+      "message": "I checked the `android.gpu.frequency` module and it filters out results where gpu_id is not null so it wouldn\u0027t really benefit unless its set to 0. \n\nBased off Anna\u0027s definition I\u0027m fine to leave it as is for now then.",
+      "parentUuid": "49ee5211_2166fa9a",
+      "revId": "c112d023c5d73eaca241e312da65e1ce5c326ff3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
