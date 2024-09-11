@@ -39,6 +39,30 @@
       },
       "revId": "10bba8d36a26857655b5954454a9c95aeb524d93",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c768554d_d896fc8d",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-11T16:19:07Z",
+      "side": 1,
+      "message": "Yeah, we should find a better place for this.\n\nCurrently it\u0027s there because `widgets/sched` is responsible for the `SchedRef` widget, which is basically \"go to this sched\" button, which seems to be very closely aligned with `goToSchedSlice`.\n\n`public/lib/sql/sched` is probably the right place for this in the longer term.",
+      "parentUuid": "e3424113_bdae09cb",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 22
+      },
+      "revId": "10bba8d36a26857655b5954454a9c95aeb524d93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
