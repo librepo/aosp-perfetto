@@ -20,7 +20,9 @@
 #include <optional>
 #include <string>
 #include <utility>
+#include <variant>
 
+#include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/cpu_tracker.h"
 #include "src/trace_processor/importers/common/process_track_translation_table.h"
@@ -129,6 +131,18 @@ const char* GetTrackName(TrackTracker::GpuCounterTrackType type) {
   return "";
 }
 
+const char* GetTrackName(TrackTracker::GpuWorkPeriodTrackType type) {
+  if (type == TrackTracker::GpuWorkPeriodTrackType::kWorkPeriod)
+    return "GPU Work Period";
+  return "";
+}
+
+const char* GetTrackName(TrackTracker::ThreadCounterTrackType type) {
+  if (type == TrackTracker::ThreadCounterTrackType::kMemoryIonChange)
+    return "mem.ion_change";
+  return "";
+}
+
 const char* GetTrackName(TrackTracker::IrqCounterTrackType type) {
   if (type == TrackTracker::IrqCounterTrackType::kCount)
     return "num_irq";
@@ -138,6 +152,18 @@ const char* GetTrackName(TrackTracker::IrqCounterTrackType type) {
 const char* GetTrackName(TrackTracker::SoftIrqCounterTrackType type) {
   if (type == TrackTracker::SoftIrqCounterTrackType::kCount)
     return "num_softirq";
+  return "";
+}
+
+const char* GetTrackName(TrackTracker::GpuTrackType type) {
+  if (type == TrackTracker::GpuTrackType::kLog)
+    return "GPU Log";
+  if (type == TrackTracker::GpuTrackType::kMaliMcuState)
+    return "Mali MCU state";
+  return "";
+}
+
+const char* GetTrackName(TrackTracker::ProcessCounterTrackType) {
   return "";
 }
 
@@ -181,26 +207,27 @@ TrackId TrackTracker::InternProcessTrack(UniquePid upid) {
 }
 
 TrackId TrackTracker::InternCpuTrack(CpuTrackType type, uint32_t cpu) {
-  std::string track_name = GetTrackName(type, cpu);
-  StringId name = context_->storage->InternString(track_name.c_str());
-  auto it = cpu_tracks_.find(std::make_pair(name, cpu));
+  TrackIdentifyingTuple tuple{type, static_cast<int32_t>(cpu)};
+  auto it = cpu_tracks_.find(tuple);
   if (it != cpu_tracks_.end()) {
     return it->second;
   }
 
-  tables::CpuTrackTable::Row row(name);
+  std::string track_name = GetTrackName(type, cpu);
+  tables::CpuTrackTable::Row row(
+      context_->storage->InternString(track_name.c_str()));
   row.ucpu = context_->cpu_tracker->GetOrCreateCpu(cpu);
   row.machine_id = context_->machine_id();
   row.classification = context_->storage->InternString(
       std::string("cpu:" + GetClassification(type)).c_str());
   auto id = context_->storage->mutable_cpu_track_table()->Insert(row).id;
-  cpu_tracks_[std::make_pair(name, cpu)] = id;
+  cpu_tracks_[tuple] = id;
   return id;
 }
 
 TrackId TrackTracker::InternGlobalTrack(GlobalTrackType type) {
-  auto it = unique_tracks_.find(type);
-  if (it != unique_tracks_.end())
+  auto it = global_tracks_.find(type);
+  if (it != global_tracks_.end())
     return it->second;
 
   tables::TrackTable::Row row;
@@ -209,7 +236,7 @@ TrackId TrackTracker::InternGlobalTrack(GlobalTrackType type) {
   row.classification = context_->storage->InternString(
       std::string("global:" + GetClassification(type)).c_str());
   TrackId id = context_->storage->mutable_track_table()->Insert(row).id;
-  unique_tracks_[type] = id;
+  global_tracks_[type] = id;
 
   if (type == GlobalTrackType::kChromeLegacyGlobalInstant) {
     context_->args_tracker->AddArgsTo(id).AddArg(
@@ -226,27 +253,66 @@ TrackId TrackTracker::InternFuchsiaAsyncTrack(StringId name,
                                       StringId());
 }
 
-TrackId TrackTracker::InternGpuTrack(const tables::GpuTrackTable::Row& row) {
-  GpuTrackTuple tuple{row.name, row.scope, row.context_id.value_or(0)};
+TrackId TrackTracker::InternGpuTrack(GpuTrackType type, uint32_t gpu_id) {
+  TrackIdentifyingTuple tuple{type, static_cast<int32_t>(gpu_id)};
+
+  auto it = gpu_tracks_.find(tuple);
+  if (it != gpu_tracks_.end())
+    return it->second;
+
+  tables::GpuTrackTable::Row row;
+  row.name = context_->storage->InternString(GetTrackName(type));
+  row.machine_id = context_->machine_id();
+  row.classification = context_->storage->InternString(
+      std::string("gpu:" + GetClassification(type)).c_str());
+  row.context_id = gpu_id;
+
+  auto id = context_->storage->mutable_gpu_track_table()->Insert(row).id;
+  gpu_tracks_[tuple] = id;
+  return id;
+}
+
+TrackId TrackTracker::InternGpuTrack(GpuTrackType type,
+                                     const tables::GpuTrackTable::Row& row) {
+  TrackIdentifyingTuple tuple{type,
+                              static_cast<int32_t>(row.context_id.value_or(0))};
+  tuple.name = row.name;
+  tuple.optional_hash = row.scope.raw_id();
 
   auto it = gpu_tracks_.find(tuple);
   if (it != gpu_tracks_.end())
     return it->second;
 
   auto row_copy = row;
+  if (row.name.is_null()) {
+    row_copy.name = context_->storage->InternString(GetTrackName(type));
+  }
   row_copy.machine_id = context_->machine_id();
   auto id = context_->storage->mutable_gpu_track_table()->Insert(row_copy).id;
   gpu_tracks_[tuple] = id;
   return id;
 }
 
-TrackId TrackTracker::InternGpuWorkPeriodTrack(
-    const tables::GpuWorkPeriodTrackTable::Row& row) {
-  GpuWorkPeriodTrackTuple tuple{row.name, row.gpu_id, row.uid};
+TrackId TrackTracker::LegacyInternGpuTrack(
+    const tables::GpuTrackTable::Row& row) {
+  return InternGpuTrack(GpuTrackType::kUnknown, row);
+}
+
+TrackId TrackTracker::InternGpuWorkPeriodTrack(GpuWorkPeriodTrackType type,
+                                               uint32_t gpu_id,
+                                               uint32_t uid) {
+  TrackIdentifyingTuple tuple{type, static_cast<int32_t>(gpu_id), uid};
 
   auto it = gpu_work_period_tracks_.find(tuple);
   if (it != gpu_work_period_tracks_.end())
     return it->second;
+
+  tables::GpuWorkPeriodTrackTable::Row row;
+  row.classification = context_->storage->InternString(
+      std::string("gpu_work_period:" + GetClassification(type)).c_str());
+  row.name = context_->storage->InternString(GetTrackName(type));
+  row.uid = static_cast<int32_t>(uid);
+  row.gpu_id = gpu_id;
 
   auto id =
       context_->storage->mutable_gpu_work_period_track_table()->Insert(row).id;
@@ -261,8 +327,9 @@ TrackId TrackTracker::InternLegacyChromeAsyncTrack(
     bool trace_id_is_process_scoped,
     StringId source_scope) {
   ChromeTrackTuple tuple;
-  if (trace_id_is_process_scoped)
+  if (trace_id_is_process_scoped) {
     tuple.upid = upid;
+  }
   tuple.trace_id = trace_id;
   tuple.source_scope = source_scope;
 
@@ -370,21 +437,25 @@ TrackId TrackTracker::InternGlobalCounterTrack(TrackTracker::Group group,
   return track;
 }
 
-TrackId TrackTracker::InternCpuCounterTrack(CpuCounterTrackTuple tuple) {
-  StringPool::Id name = tuple.name.is_null()
-                            ? context_->storage->InternString(
-                                  GetTrackName(tuple.type, tuple.cpu).c_str())
-                            : tuple.name;
+TrackId TrackTracker::InternCpuCounterTrack(TrackIdentifyingTuple tuple) {
+  PERFETTO_CHECK(std::holds_alternative<CpuCounterTrackType>(tuple.type));
+  CpuCounterTrackType type = std::get<CpuCounterTrackType>(tuple.type);
+  StringPool::Id name =
+      tuple.name.is_null()
+          ? context_->storage->InternString(
+                GetTrackName(type, static_cast<uint32_t>(tuple.id)).c_str())
+          : tuple.name;
   auto it = cpu_counter_tracks_.find(tuple);
   if (it != cpu_counter_tracks_.end()) {
     return it->second;
   }
 
   tables::CpuCounterTrackTable::Row row(name);
-  row.ucpu = context_->cpu_tracker->GetOrCreateCpu(tuple.cpu);
+  row.ucpu =
+      context_->cpu_tracker->GetOrCreateCpu(static_cast<uint32_t>(tuple.id));
   row.machine_id = context_->machine_id();
   row.classification = context_->storage->InternString(
-      std::string("cpu_counter:" + GetClassification(tuple.type)).c_str());
+      std::string("cpu_counter:" + GetClassification(type)).c_str());
 
   TrackId track =
       context_->storage->mutable_cpu_counter_track_table()->Insert(row).id;
@@ -394,7 +465,7 @@ TrackId TrackTracker::InternCpuCounterTrack(CpuCounterTrackTuple tuple) {
 
 TrackId TrackTracker::InternCpuCounterTrack(CpuCounterTrackType track_type,
                                             uint32_t cpu) {
-  CpuCounterTrackTuple tuple{track_type, cpu};
+  TrackIdentifyingTuple tuple{track_type, static_cast<int32_t>(cpu)};
   return InternCpuCounterTrack(tuple);
 }
 
@@ -402,54 +473,95 @@ TrackId TrackTracker::InternCpuIdleStateTrack(uint32_t cpu, StringId state) {
   std::string name =
       "cpuidle." + context_->storage->GetString(state).ToStdString();
 
-  CpuCounterTrackTuple tuple{TrackTracker::CpuCounterTrackType::kIdleState, cpu,
-                             context_->storage->InternString(name.c_str()),
-                             state.raw_id()};
+  TrackIdentifyingTuple tuple{TrackTracker::CpuCounterTrackType::kIdleState,
+                              static_cast<int32_t>(cpu)};
+  tuple.name = context_->storage->InternString(name.c_str());
+  tuple.optional_hash = state.raw_id();
+
   return InternCpuCounterTrack(tuple);
 }
 
-TrackId TrackTracker::InternThreadCounterTrack(StringId name, UniqueTid utid) {
-  auto it = utid_counter_tracks_.find(std::make_pair(name, utid));
+TrackId TrackTracker::InternThreadCounterTrack(TrackIdentifyingTuple tuple) {
+  PERFETTO_CHECK(std::holds_alternative<ThreadCounterTrackType>(tuple.type));
+  auto type = std::get<ThreadCounterTrackType>(tuple.type);
+  auto it = utid_counter_tracks_.find(tuple);
   if (it != utid_counter_tracks_.end()) {
     return it->second;
   }
 
-  tables::ThreadCounterTrackTable::Row row(name);
-  row.utid = utid;
+  tables::ThreadCounterTrackTable::Row row;
+  row.name = tuple.name.is_null()
+                 ? context_->storage->InternString(GetTrackName(type))
+                 : tuple.name;
+  row.utid = static_cast<uint32_t>(tuple.id);
   row.machine_id = context_->machine_id();
 
   TrackId track =
       context_->storage->mutable_thread_counter_track_table()->Insert(row).id;
-  utid_counter_tracks_[std::make_pair(name, utid)] = track;
+  utid_counter_tracks_[tuple] = track;
   return track;
 }
 
-TrackId TrackTracker::InternProcessCounterTrack(StringId raw_name,
-                                                UniquePid upid,
-                                                StringId unit,
-                                                StringId description) {
-  const StringId name =
-      context_->process_track_translation_table->TranslateName(raw_name);
-  auto it = upid_counter_tracks_.find(std::make_pair(name, upid));
+TrackId TrackTracker::InternThreadCounterTrack(ThreadCounterTrackType type,
+                                               UniqueTid utid) {
+  TrackIdentifyingTuple tuple{type, static_cast<int32_t>(utid)};
+  return InternThreadCounterTrack(tuple);
+}
+
+TrackId TrackTracker::LegacyInternThreadCounterTrack(StringId name,
+                                                     UniqueTid utid) {
+  TrackIdentifyingTuple tuple{ThreadCounterTrackType::kUnknown,
+                              static_cast<int32_t>(utid), 0, name};
+  return InternThreadCounterTrack(tuple);
+}
+
+TrackId TrackTracker::InternProcessCounterTrack(TrackIdentifyingTuple tuple) {
+  PERFETTO_CHECK(std::holds_alternative<ProcessCounterTrackType>(tuple.type));
+  auto type = std::get<ProcessCounterTrackType>(tuple.type);
+  auto it = upid_counter_tracks_.find(tuple);
   if (it != upid_counter_tracks_.end()) {
     return it->second;
   }
 
-  tables::ProcessCounterTrackTable::Row row(name);
-  row.upid = upid;
-  row.unit = unit;
-  row.description = description;
+  tables::ProcessCounterTrackTable::Row row;
+  row.name = tuple.name.is_null()
+                 ? context_->storage->InternString(GetTrackName(type))
+                 : tuple.name;
+  row.upid = static_cast<uint32_t>(tuple.id);
   row.machine_id = context_->machine_id();
+  row.unit = tuple.unit;
+  row.description = tuple.description;
 
   TrackId track =
       context_->storage->mutable_process_counter_track_table()->Insert(row).id;
-  upid_counter_tracks_[std::make_pair(name, upid)] = track;
+  upid_counter_tracks_[tuple] = track;
   return track;
+}
+
+TrackId TrackTracker::InternProcessCounterTrack(ProcessCounterTrackType type,
+                                                UniquePid upid) {
+  TrackIdentifyingTuple tuple{type, static_cast<int32_t>(upid)};
+  return InternProcessCounterTrack(tuple);
+}
+
+TrackId TrackTracker::InternLegacyProcessCounterTrack(StringId raw_name,
+                                                      UniquePid upid,
+                                                      StringId unit,
+                                                      StringId description) {
+  TrackIdentifyingTuple tuple{
+      ProcessCounterTrackType::kUnknown,
+      static_cast<int32_t>(upid),
+      0,
+      context_->process_track_translation_table->TranslateName(raw_name),
+      unit,
+      description};
+  return InternProcessCounterTrack(tuple);
 }
 
 TrackId TrackTracker::InternIrqCounterTrack(IrqCounterTrackType type,
                                             int32_t irq) {
-  auto it = irq_counter_tracks_.find(std::make_pair(type, irq));
+  TrackIdentifyingTuple tuple{type, irq};
+  auto it = irq_counter_tracks_.find(tuple);
   if (it != irq_counter_tracks_.end()) {
     return it->second;
   }
@@ -463,13 +575,14 @@ TrackId TrackTracker::InternIrqCounterTrack(IrqCounterTrackType type,
 
   TrackId track =
       context_->storage->mutable_irq_counter_track_table()->Insert(row).id;
-  irq_counter_tracks_[std::make_pair(type, irq)] = track;
+  irq_counter_tracks_[tuple] = track;
   return track;
 }
 
 TrackId TrackTracker::InternSoftirqCounterTrack(SoftIrqCounterTrackType type,
                                                 int32_t softirq) {
-  auto it = softirq_counter_tracks_.find(std::make_pair(type, softirq));
+  TrackIdentifyingTuple tuple{type, softirq};
+  auto it = softirq_counter_tracks_.find(tuple);
   if (it != softirq_counter_tracks_.end()) {
     return it->second;
   }
@@ -483,19 +596,19 @@ TrackId TrackTracker::InternSoftirqCounterTrack(SoftIrqCounterTrackType type,
 
   TrackId track =
       context_->storage->mutable_softirq_counter_track_table()->Insert(row).id;
-  softirq_counter_tracks_[std::make_pair(type, softirq)] = track;
+  softirq_counter_tracks_[tuple] = track;
   return track;
 }
 
 TrackId TrackTracker::InternGpuCounterTrack(GpuCounterTrackType type,
                                             uint32_t gpu_id) {
-  StringId name = context_->storage->InternString(GetTrackName(type));
-  auto it = gpu_counter_tracks_.find(std::make_pair(type, gpu_id));
+  TrackIdentifyingTuple tuple{type, static_cast<int32_t>(gpu_id)};
+  auto it = gpu_counter_tracks_.find(tuple);
   if (it != gpu_counter_tracks_.end()) {
     return it->second;
   }
   tables::GpuCounterTrackTable::Row row;
-  row.name = name;
+  row.name = context_->storage->InternString(GetTrackName(type));
   row.gpu_id = gpu_id;
   row.machine_id = context_->machine_id();
   row.classification = row.classification = context_->storage->InternString(
@@ -503,7 +616,7 @@ TrackId TrackTracker::InternGpuCounterTrack(GpuCounterTrackType type,
 
   TrackId track =
       context_->storage->mutable_gpu_counter_track_table()->Insert(row).id;
-  gpu_counter_tracks_[std::make_pair(type, gpu_id)] = track;
+  gpu_counter_tracks_[tuple] = track;
   return track;
 }
 

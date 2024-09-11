@@ -673,7 +673,7 @@ void SystemProbesParser::ParseProcessStats(int64_t ts, ConstBytes blob) {
       const StringId& name = proc_stats_process_names_[field_id];
       UniquePid upid = context_->process_tracker->GetOrCreateProcess(pid);
       TrackId track =
-          context_->track_tracker->InternProcessCounterTrack(name, upid);
+          context_->track_tracker->InternLegacyProcessCounterTrack(name, upid);
       int64_t value = counter_values[field_id];
       context_->event_tracker->PushCounter(ts, static_cast<double>(value),
                                            track);
@@ -792,15 +792,15 @@ void SystemProbesParser::ParseSystemInfo(ConstBytes blob) {
   if (packet.has_android_storage_model()) {
     context_->metadata_tracker->SetMetadata(
         metadata::android_storage_model,
-        Variadic::String(context_->storage->InternString(
-            packet.android_storage_model())));
+        Variadic::String(
+            context_->storage->InternString(packet.android_storage_model())));
   }
 
   if (packet.has_android_ram_model()) {
     context_->metadata_tracker->SetMetadata(
         metadata::android_ram_model,
-        Variadic::String(context_->storage->InternString(
-            packet.android_ram_model())));
+        Variadic::String(
+            context_->storage->InternString(packet.android_ram_model())));
   }
 
   page_size_ = packet.page_size();

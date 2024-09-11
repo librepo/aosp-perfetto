@@ -1303,7 +1303,8 @@ base::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
         break;
       }
       case FtraceEvent::kPixelMmKswapdDoneFieldNumber: {
-        pixel_mm_kswapd_event_tracker_.ParsePixelMmKswapdDone(ts, pid, fld_bytes);
+        pixel_mm_kswapd_event_tracker_.ParsePixelMmKswapdDone(ts, pid,
+                                                              fld_bytes);
         break;
       }
       default:
@@ -1852,8 +1853,8 @@ void FtraceParser::ParseIonHeapGrowOrShrink(int64_t timestamp,
   // Push the change counter.
   // TODO(b/121331269): these should really be instant events.
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  track =
-      context_->track_tracker->InternThreadCounterTrack(change_name_id, utid);
+  track = context_->track_tracker->LegacyInternThreadCounterTrack(
+      change_name_id, utid);
   context_->event_tracker->PushCounter(
       timestamp, static_cast<double>(change_bytes), track);
 
@@ -1890,8 +1891,8 @@ void FtraceParser::ParseIonStat(int64_t timestamp,
   // Push the change counter.
   // TODO(b/121331269): these should really be instant events.
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  track =
-      context_->track_tracker->InternThreadCounterTrack(ion_change_id_, utid);
+  track = context_->track_tracker->LegacyInternThreadCounterTrack(
+      ion_change_id_, utid);
   context_->event_tracker->PushCounter(timestamp,
                                        static_cast<double>(ion.len()), track);
 
@@ -1972,8 +1973,8 @@ void FtraceParser::ParseDmaHeapStat(int64_t timestamp,
   // Push the change counter.
   // TODO(b/121331269): these should really be instant events.
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  track = context_->track_tracker->InternThreadCounterTrack(dma_heap_change_id_,
-                                                            utid);
+  track = context_->track_tracker->LegacyInternThreadCounterTrack(
+      dma_heap_change_id_, utid);
 
   auto opt_counter_id = context_->event_tracker->PushCounter(
       timestamp, static_cast<double>(dma_heap.len()), track);
@@ -2595,7 +2596,7 @@ void FtraceParser::ParseGpuMemTotal(int64_t timestamp,
     UniquePid upid = *context_->storage->thread_table()[*opt_utid].upid();
     PERFETTO_DCHECK(context_->storage->process_table()[upid].pid() == pid);
 
-    track = context_->track_tracker->InternProcessCounterTrack(
+    track = context_->track_tracker->InternLegacyProcessCounterTrack(
         gpu_mem_total_name_id_, upid, gpu_mem_total_unit_id_,
         gpu_mem_total_proc_desc_id_);
   }
@@ -2658,7 +2659,7 @@ void FtraceParser::ParseFastRpcDmaStat(int64_t timestamp,
   // Push the change counter.
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
   TrackId delta_track =
-      context_->track_tracker->InternThreadCounterTrack(name, utid);
+      context_->track_tracker->LegacyInternThreadCounterTrack(name, utid);
   context_->event_tracker->PushCounter(
       timestamp, static_cast<double>(event.len()), delta_track);
 }

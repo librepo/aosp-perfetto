@@ -29,10 +29,10 @@ namespace perfetto::trace_processor {
 // to for example deobfuscate slice names.
 class ProcessTrackTranslationTable {
  public:
-  ProcessTrackTranslationTable(TraceStorage* storage);
+  explicit ProcessTrackTranslationTable(TraceStorage* storage);
 
   // If the name is not mapped to anything, assumes that no translation is
-  // necessry, and returns the raw_name.
+  // necessary, and returns the raw_name.
   StringId TranslateName(StringId raw_name) const {
     const auto* mapped_name = raw_to_deobfuscated_name_.Find(raw_name);
     return mapped_name ? *mapped_name : raw_name;
