@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb3faa65_b424d2fa",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/type_builders.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-11T12:15:32Z",
+      "side": 1,
+      "message": "Would be good if there was some explanation of what that meant?",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 437,
+        "endChar": 60
+      },
+      "revId": "221f501aa23996d114d4544334d088cbed2b8588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
