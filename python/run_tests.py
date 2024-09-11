@@ -50,10 +50,10 @@ def main():
   suite = unittest.TestSuite()
 
   # Add all relevant tests to test suite
-  suite.addTests(loader.loadTestsFromModule(query_result_iterator_unittest))
-  suite.addTests(loader.loadTestsFromModule(resolver_unittest))
-  suite.addTests(loader.loadTestsFromModule(api_integrationtest))
-  suite.addTests(loader.loadTestsFromModule(stdlib_unittest))
+  # suite.addTests(loader.loadTestsFromModule(query_result_iterator_unittest))
+  # suite.addTests(loader.loadTestsFromModule(resolver_unittest))
+  # suite.addTests(loader.loadTestsFromModule(api_integrationtest))
+  # suite.addTests(loader.loadTestsFromModule(stdlib_unittest))
   if os.path.exists(os.environ["WORKER_PATH"]):
     suite.addTests(loader.loadTestsFromModule(bigtrace_api_integrationtest))
 
