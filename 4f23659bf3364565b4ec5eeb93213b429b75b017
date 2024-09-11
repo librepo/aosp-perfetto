@@ -159,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34dc2210_fc7cdf22",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-11T10:39:24Z",
+      "side": 1,
+      "message": "yeah i realized later what you mean, I used AsyncLimiter to prevent it",
+      "parentUuid": "f5d361d0_622316e0",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 0
+      },
+      "revId": "4f23659bf3364565b4ec5eeb93213b429b75b017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a52a0f20_448d30af",
