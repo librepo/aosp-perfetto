@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ffc10bb_810136bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-09-11T16:49:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "472d86b5_b5299d66",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 45
+      },
+      "revId": "2be71ddd97db33d15180fe246310b7fff0909931",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9411186b_99a9039f",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-11T15:59:52Z",
       "side": 1,
       "message": "optional nit on naming: given that the other methods are called `TryGet` and `TryGetCached`, this one sounds like it does the necessary checks to return an instance, which is not quite the case.\n\nI\u0027d consider `GetUnsafe`, if that\u0027s in line with the rest of the SDK internals.",
+      "range": {
+        "startLine": 158,
+        "startChar": 19,
+        "endLine": 158,
+        "endChar": 30
+      },
+      "revId": "2be71ddd97db33d15180fe246310b7fff0909931",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a865206c_5e7a19d5",
+        "filename": "include/perfetto/tracing/internal/data_source_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-09-11T16:49:31Z",
+      "side": 1,
+      "message": "Very good point, done, thanks!",
+      "parentUuid": "9411186b_99a9039f",
       "range": {
         "startLine": 158,
         "startChar": 19,
