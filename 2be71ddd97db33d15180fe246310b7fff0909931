@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "472d86b5_b5299d66",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-09-11T15:59:52Z",
+      "side": 1,
+      "message": "Thanks for the detailed description, but this phrasing implies that there is still a similar bug for the C++ sdk?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 45
+      },
+      "revId": "2be71ddd97db33d15180fe246310b7fff0909931",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9411186b_99a9039f",
+        "filename": "include/perfetto/tracing/internal/data_source_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-09-11T15:59:52Z",
+      "side": 1,
+      "message": "optional nit on naming: given that the other methods are called `TryGet` and `TryGetCached`, this one sounds like it does the necessary checks to return an instance, which is not quite the case.\n\nI\u0027d consider `GetUnsafe`, if that\u0027s in line with the rest of the SDK internals.",
+      "range": {
+        "startLine": 158,
+        "startChar": 19,
+        "endLine": 158,
+        "endChar": 30
+      },
+      "revId": "2be71ddd97db33d15180fe246310b7fff0909931",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
