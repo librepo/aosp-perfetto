@@ -16,6 +16,29 @@
       "message": "PTAL again: updated changelog.",
       "revId": "a756c7420f1025a46e67a534bab8f087e5a53918",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dce133c_f2b49ff9",
+        "filename": "include/perfetto/ext/base/watchdog.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-11T12:22:35Z",
+      "side": 1,
+      "message": "// The longest duration allowed for a single task within the TaskRunner. \n// Exceeding this limit will trigger program termination.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 22
+      },
+      "revId": "a756c7420f1025a46e67a534bab8f087e5a53918",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
