@@ -34,6 +34,24 @@
       "parentUuid": "2d7e3bc1_a9887939",
       "revId": "2c7b40a3f75d6b47ed27e8b19e77a8ff9d6cac53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eac4991b_8b88386c",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-09-11T21:54:23Z",
+      "side": 1,
+      "message": "Ah, I\u0027m referring to the Perfetto CI tests. \nIt mentions: \"[  FAILED  ] Startup:ttid_and_ttfd\"",
+      "parentUuid": "f2e1fd55_6b09890d",
+      "revId": "2c7b40a3f75d6b47ed27e8b19e77a8ff9d6cac53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
