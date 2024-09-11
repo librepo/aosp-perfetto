@@ -1,0 +1,273 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c11c5bc_112a5a65",
+        "filename": "docs/deployment/deploying-bigtrace-on-a-single-machine.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-11T10:15:15Z",
+      "side": 1,
+      "message": "NIT: period",
+      "range": {
+        "startLine": 31,
+        "startChar": 107,
+        "endLine": 31,
+        "endChar": 114
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "eb9d2738_1b455193",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/deployment/deploying-bigtrace-on-a-single-machine.md",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "Creates a service with an Orchestrator and three Workers which can be interacted with using the Python API locally.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3914f21fb06540ad5573209f6ed3863591cb87f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e30dd42d_b0f0c303",
+        "filename": "docs/deployment/deploying-bigtrace-on-a-single-machine.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-11T10:15:15Z",
+      "side": 1,
+      "message": "docker-compose",
+      "range": {
+        "startLine": 43,
+        "startChar": 61,
+        "endLine": 43,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3bb0d90c_05331ab9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/deployment/deploying-bigtrace-on-a-single-machine.md",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "To allow testing of gRPC without the overhead of Kubernetes, docker-compose can be used which builds the Dockerfiles specified in infra/bigtrace/docker and creates containerised instances of the Orchestrator and the specified set of Worker replicas.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3914f21fb06540ad5573209f6ed3863591cb87f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51efd8ee_ce401fd1",
+        "filename": "docs/deployment/deploying-bigtrace-on-a-single-machine.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-11T10:15:15Z",
+      "side": 1,
+      "message": "Files should be in quotes",
+      "range": {
+        "startLine": 51,
+        "startChar": 90,
+        "endLine": 51,
+        "endChar": 103
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b706cf85_ea9d73d9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/deployment/deploying-bigtrace-on-a-single-machine.md",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "This will build and start the Workers (default of 3) and Orchestrator as specified in the \"compose.yaml\".\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3914f21fb06540ad5573209f6ed3863591cb87f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81ed507b_c60ea267",
+        "filename": "docs/deployment/deploying-bigtrace-on-a-single-machine.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-11T10:15:15Z",
+      "side": 1,
+      "message": "Why triple quotes not single?",
+      "range": {
+        "startLine": 54,
+        "startChar": 127,
+        "endLine": 54,
+        "endChar": 164
+      },
+      "revId": "3914f21fb06540ad5573209f6ed3863591cb87f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e23eb35b_a602b9b9",
+        "filename": "docs/deployment/deploying-bigtrace-on-a-single-machine.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-11T10:15:15Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 56,
+        "startChar": 150,
+        "endLine": 56,
+        "endChar": 167
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "15d05093_a5235cd1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/deployment/deploying-bigtrace-on-a-single-machine.md",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "This starts a minikube cluster, builds the Orchestrator and Worker images and deploys them on the cluster. This can then be interacted with using the ```minikube ip```:5051 as the Orchestrator service address through a client such as the Python API. The minikube cluster can be interacted with using the minikube command line tool.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3914f21fb06540ad5573209f6ed3863591cb87f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a8b8c95_fc39875d",
+        "filename": "docs/deployment/deploying-bigtrace-on-kubernetes.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-11T10:15:15Z",
+      "side": 1,
+      "message": "Quotes",
+      "range": {
+        "startLine": 3,
+        "startChar": 152,
+        "endLine": 3,
+        "endChar": 163
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9ababddc_29fc7b07",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/deployment/deploying-bigtrace-on-kubernetes.md",
+              "range": {
+                "startLine": 3,
+                "startChar": 0,
+                "endLine": 4,
+                "endChar": 0
+              },
+              "replacement": "NOTE: This doc is designed for administrators of Bigtrace services NOT Bigtrace users. This is also designed for non-Googlers - Googlers should look at go/bigtrace instead\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3914f21fb06540ad5573209f6ed3863591cb87f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dede32a1_cfac3461",
+        "filename": "docs/deployment/deploying-bigtrace-on-kubernetes.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-11T10:15:15Z",
+      "side": 1,
+      "message": "colon",
+      "range": {
+        "startLine": 14,
+        "startChar": 100,
+        "endLine": 14,
+        "endChar": 103
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9d5c060c_684831de",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/deployment/deploying-bigtrace-on-kubernetes.md",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": "There are three clients to interact with Bigtrace: a Python API, clickhouse-client and Apache Superset\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3914f21fb06540ad5573209f6ed3863591cb87f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
