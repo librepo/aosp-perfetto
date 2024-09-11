@@ -16,6 +16,24 @@
       "message": "@haiping@google.com -- Looks like there\u0027s a failing test. I think ttid_and_ttfd.out might also need to be updated to contain cpu_count. :)",
       "revId": "2c7b40a3f75d6b47ed27e8b19e77a8ff9d6cac53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2e1fd55_6b09890d",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-09-11T21:50:04Z",
+      "side": 1,
+      "message": "Hi lydia, thanks a lot. You meant the following warning?\n\"WARN: Tests already failing for aosp_cf_x86_64_phone-trunk_staging-userdebug:aosp-main....\"",
+      "parentUuid": "2d7e3bc1_a9887939",
+      "revId": "2c7b40a3f75d6b47ed27e8b19e77a8ff9d6cac53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
