@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d7e3bc1_a9887939",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-09-11T21:41:21Z",
+      "side": 1,
+      "message": "@haiping@google.com -- Looks like there\u0027s a failing test. I think ttid_and_ttfd.out might also need to be updated to contain cpu_count. :)",
+      "revId": "2c7b40a3f75d6b47ed27e8b19e77a8ff9d6cac53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
