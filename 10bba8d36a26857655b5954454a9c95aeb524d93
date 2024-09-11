@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a935a5ee_dc4527db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-11T16:15:13Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "10bba8d36a26857655b5954454a9c95aeb524d93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3424113_bdae09cb",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-11T16:15:13Z",
+      "side": 1,
+      "message": "TIL about this. imho it\u0027s very misplaced, as does not belong at all to a widget. but you are not touching it, just avoiding dplication, so i\u0027ll sort it out in some other pass.",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 22
+      },
+      "revId": "10bba8d36a26857655b5954454a9c95aeb524d93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
