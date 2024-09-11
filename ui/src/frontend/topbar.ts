@@ -19,7 +19,6 @@ import {globals} from './globals';
 import {taskTracker} from './task_tracker';
 import {Popup, PopupPosition} from '../widgets/popup';
 import {assertFalse} from '../base/logging';
-import {OmniboxMode} from '../core/omnibox_manager';
 
 export const DISMISSED_PANNING_HINT_KEY = 'dismissedPanningHint';
 
@@ -78,12 +77,9 @@ class TraceErrorIcon implements m.ClassComponent {
   view() {
     if (globals.embeddedMode) return;
 
-    const mode = globals.omnibox.mode;
+    const mode = globals.state.omniboxState.mode;
     const errors = globals.traceErrors;
-    if (
-      (!Boolean(errors) && !globals.metricError) ||
-      mode === OmniboxMode.Command
-    ) {
+    if ((!Boolean(errors) && !globals.metricError) || mode === 'COMMAND') {
       return;
     }
     const message = Boolean(errors)
