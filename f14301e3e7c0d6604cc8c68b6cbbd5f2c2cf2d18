@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7e46c11_0c56f4fb",
+        "filename": "src/trace_processor/storage/stats.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-12T12:29:06Z",
+      "side": 1,
+      "message": "I believe this would be cleaner:\nCount of performance samples lost within the profiler (traced_perf), likely due to load shedding. This may impact any traced processes.",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ff0051c0_f32ae793",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/storage/stats.h",
+              "range": {
+                "startLine": 284,
+                "startChar": 0,
+                "endLine": 288,
+                "endChar": 0
+              },
+              "replacement": "      \"Count of performance samples lost within the profiler (traced_perf), \"  \\\n      \"likely due to load shedding. This may impact any traced processes.\"),   \\\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f14301e3e7c0d6604cc8c68b6cbbd5f2c2cf2d18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
