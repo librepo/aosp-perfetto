@@ -16,6 +16,24 @@
       "message": "+carmenjackson +ilkos: I\u0027d really like to understand the long term plan for thresholding like this here. I\u0027m fine to land this for now but if we are going to keep expanding this (as the commit message suggests), how are we auditing the numbers here? How are we keeping them up to date? Are we really thinking that hardcoding these in SQL is the best way to go or should we have some layer which fetches them from a textproto or similar?\n\nI just think the current approach will not scale.",
       "revId": "d643922befb7a7d9b58c49357191a2abf77f9e4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a35b0313_0b44fc90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-09-12T17:54:05Z",
+      "side": 1,
+      "message": "Hi Lalit,\n  At this point, the plan is to get the potential params to base our flexible thresholds on(i.e. num_of_cpus\u0026memeory_size vs. device_type\u0026android_version). Once we know what kind of change is needed for the thresholds, we could decide to keep it in SQL or fetching from a textproto, will that make sense?",
+      "parentUuid": "21c7990b_087f3044",
+      "revId": "d643922befb7a7d9b58c49357191a2abf77f9e4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
