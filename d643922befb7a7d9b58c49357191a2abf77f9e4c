@@ -34,6 +34,24 @@
       "parentUuid": "21c7990b_087f3044",
       "revId": "d643922befb7a7d9b58c49357191a2abf77f9e4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac791911_864b692d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-12T18:59:48Z",
+      "side": 1,
+      "message": "I understand. I\u0027m fine for this change to land as-is. But before we land *any* further changes I\u0027d like to understand what the plan is.",
+      "parentUuid": "a35b0313_0b44fc90",
+      "revId": "d643922befb7a7d9b58c49357191a2abf77f9e4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
