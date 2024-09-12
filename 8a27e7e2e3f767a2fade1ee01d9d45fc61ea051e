@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2866ff40_c80bd683",
+        "filename": "src/trace_processor/tables/suspend_resume_tables.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-12T12:37:35Z",
+      "side": 1,
+      "message": "Why not table id thread?",
+      "range": {
+        "startLine": 36,
+        "startChar": 18,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "8a27e7e2e3f767a2fade1ee01d9d45fc61ea051e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4ef9fbc_f171de03",
+        "filename": "src/trace_processor/tables/suspend_resume_tables.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-12T12:37:35Z",
+      "side": 1,
+      "message": "Please mention what table (thread.id) this is joinable with. Same with track_id (track.id), slice_id (slice.id).",
+      "range": {
+        "startLine": 62,
+        "startChar": 18,
+        "endLine": 62,
+        "endChar": 78
+      },
+      "revId": "8a27e7e2e3f767a2fade1ee01d9d45fc61ea051e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60cc3dde_a1d03942",
+        "filename": "src/trace_processor/tables/suspend_resume_tables.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-12T12:37:35Z",
+      "side": 1,
+      "message": "Can you please add examples of callback phases? If the list of possible is limited or if it\u0027s basically an enum",
+      "range": {
+        "startLine": 92,
+        "startChar": 18,
+        "endLine": 93,
+        "endChar": 48
+      },
+      "revId": "8a27e7e2e3f767a2fade1ee01d9d45fc61ea051e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
