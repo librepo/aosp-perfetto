@@ -27,6 +27,6 @@ RUN tools/ninja -C out/dist trace_processor_shell
 RUN tools/gen_clickhouse_bigtrace_protos.py
 
 RUN mkdir -p /var/lib/clickhouse/user_scripts/
-RUN cp /perfetto/out/dist/trace_processor_shell /var/lib/clickhouse/user_scripts/trace_processor_shell
+RUN cp /perfetto/out/dist/trace_processor_shell /var/lib/clickhouse/user_scripts
 RUN cp -r /perfetto/python/perfetto/bigtrace_clickhouse/. /var/lib/clickhouse/user_scripts/
 RUN cp -r /perfetto/python/perfetto/bigtrace_clickhouse/protos/ /var/lib/clickhouse/user_scripts/
