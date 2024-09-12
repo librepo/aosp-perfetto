@@ -845,5 +845,23 @@ TrackId TrackTracker::InternTrackForGroup(TrackTracker::Group group) {
   return track_id;
 }
 
+TrackId TrackTracker::InternDevFreqCounterTrack(StringId name) {
+  TrackMapKey key;
+  key.classification = TrackClassification::kLinuxDeviceFrequency;
+  key.name = name;
+
+  auto it = tracks_.Find(key);
+  if (it) {
+    return *it;
+  }
+
+  tables::DevFreqCounterTrackTable::Row row(name);
+  TrackId track =
+      context_->storage->mutable_devfreq_counter_track_table()->Insert(row).id;
+  tracks_[key] = track;
+
+  return track;
+}
+
 }  // namespace trace_processor
 }  // namespace perfetto

@@ -131,7 +131,6 @@ class TrackTracker {
     // General tracks.
     kThread,
     kProcess,
-    kLinuxDevice,
     kChromeProcessInstant,
     kAsync,
 
@@ -143,6 +142,10 @@ class TrackTracker {
 
     // Gpu tracks.
     kGpuFrequency,
+
+    // Linux device tracks,
+    kLinuxDevice,
+    kLinuxDeviceFrequency,
 
     // Cpu tracks.
     kIrqCpu,
@@ -309,6 +312,9 @@ class TrackTracker {
                                                      int32_t consumer_id,
                                                      int32_t uid);
 
+  // Interns a devfreq counter track, which tracks device frequency scaling
+  TrackId InternDevFreqCounterTrack(StringId name);
+
   // Interns a track associated with a Linux device (where a Linux device
   // implies a kernel-level device managed by a Linux driver).
   // TODO(mayzner): Remove when all usages migrated to new track design.
@@ -422,6 +428,8 @@ class TrackTracker {
         return "chrome_process_instant";
       case TrackClassification::kLinuxDevice:
         return "linux_device";
+      case TrackClassification::kLinuxDeviceFrequency:
+        return "linux_device_frequency";
       case TrackClassification::kAsync:
         return "async";
       case TrackClassification::kIrqCount:
