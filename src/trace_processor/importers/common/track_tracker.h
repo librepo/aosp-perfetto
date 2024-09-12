@@ -181,6 +181,9 @@ class TrackTracker {
                                          int32_t consumer_id,
                                          int32_t uid);
 
+  // Interns a devfreq counter track, which tracks device frequency scaling
+  TrackId InternDevFreqCounterTrack(StringId name);
+
   // Interns a track associated with a Linux device (where a Linux device
   // implies a kernel-level device managed by a Linux driver).
   TrackId InternLinuxDeviceTrack(StringId name);
@@ -393,6 +396,7 @@ class TrackTracker {
   std::map<std::pair<StringId, int32_t>, TrackId>
       energy_per_uid_counter_tracks_;
   std::map<StringId, TrackId> linux_device_tracks_;
+  std::map<StringId, TrackId> devfreq_counter_tracks_;
 
   std::map<GlobalTrackType, TrackId> unique_tracks_;
 

@@ -373,11 +373,27 @@ ENERGY_PER_UID_COUNTER_TRACK_TABLE = Table(
         group='Counter Tracks',
         columns={'consumer_id': 'id of the consumer process'}))
 
+DEVFREQ_COUNTER_TRACK_TABLE = Table(
+    python_module=__file__,
+    class_name='DevFreqCounterTrackTable',
+    sql_name='devfreq_counter_track',
+    columns=[],
+    parent=COUNTER_TRACK_TABLE,
+    tabledoc=TableDoc(
+        doc='''
+          Counter data corresponding to frequency information for Linux devices,
+          which allows for dynamic voltage and frequency scaling of arbitrary
+          devices.
+        ''',
+        group='Counter Tracks',
+        columns={}))
+
 # Keep this list sorted.
 ALL_TABLES = [
     COUNTER_TRACK_TABLE,
     CPU_COUNTER_TRACK_TABLE,
     CPU_TRACK_TABLE,
+    DEVFREQ_COUNTER_TRACK_TABLE,
     ENERGY_COUNTER_TRACK_TABLE,
     ENERGY_PER_UID_COUNTER_TRACK_TABLE,
     GPU_COUNTER_TRACK_TABLE,

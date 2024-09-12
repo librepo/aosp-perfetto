@@ -965,6 +965,13 @@ class TraceStorage {
     return &experimental_missing_chrome_processes_table_;
   }
 
+  const tables::DevFreqCounterTrackTable& devfreq_counter_track_table() const {
+    return devfreq_counter_track_table_;
+  }
+  tables::DevFreqCounterTrackTable* mutable_devfreq_counter_track_table() {
+    return &devfreq_counter_track_table_;
+  }
+
   const StringPool& string_pool() const { return string_pool_; }
   StringPool* mutable_string_pool() { return &string_pool_; }
 
@@ -1103,6 +1110,8 @@ class TraceStorage {
       &string_pool_, &uid_counter_track_table_};
   tables::GpuCounterGroupTable gpu_counter_group_table_{&string_pool_};
   tables::PerfCounterTrackTable perf_counter_track_table_{
+      &string_pool_, &counter_track_table_};
+  tables::DevFreqCounterTrackTable devfreq_counter_track_table_{
       &string_pool_, &counter_track_table_};
 
   // Args for all other tables.

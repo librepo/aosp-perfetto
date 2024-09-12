@@ -600,5 +600,18 @@ TrackId TrackTracker::InternTrackForGroup(TrackTracker::Group group) {
   return track_id;
 }
 
+TrackId TrackTracker::InternDevFreqCounterTrack(StringId name) {
+  if (auto it = devfreq_counter_tracks_.find(name);
+      it != devfreq_counter_tracks_.end()) {
+    return it->second;
+  }
+
+  tables::DevFreqCounterTrackTable::Row row(name);
+  TrackId track =
+      context_->storage->mutable_devfreq_counter_track_table()->Insert(row).id;
+  devfreq_counter_tracks_[name] = track;
+  return track;
+}
+
 }  // namespace trace_processor
 }  // namespace perfetto

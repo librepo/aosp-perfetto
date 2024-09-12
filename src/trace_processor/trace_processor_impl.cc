@@ -922,6 +922,7 @@ void TraceProcessorImpl::InitPerfettoSqlEngine() {
   RegisterStaticTable(storage->mutable_linux_device_track_table());
   RegisterStaticTable(storage->mutable_uid_counter_track_table());
   RegisterStaticTable(storage->mutable_energy_per_uid_counter_track_table());
+  RegisterStaticTable(storage->mutable_devfreq_counter_track_table());
 
   RegisterStaticTable(storage->mutable_heap_graph_object_table());
   RegisterStaticTable(storage->mutable_heap_graph_reference_table());
