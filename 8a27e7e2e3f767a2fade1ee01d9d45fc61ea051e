@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88976176_19dc54c2",
+        "filename": "src/trace_processor/tables/suspend_resume_tables.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-12T14:15:51Z",
+      "side": 1,
+      "message": "Why is this table not a child of slice table?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 35
+      },
+      "revId": "8a27e7e2e3f767a2fade1ee01d9d45fc61ea051e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2866ff40_c80bd683",
         "filename": "src/trace_processor/tables/suspend_resume_tables.py",
         "patchSetId": 4
