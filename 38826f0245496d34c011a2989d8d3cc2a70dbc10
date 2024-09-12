@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7960167c_b17a54d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1070034
+      },
+      "writtenOn": "2024-09-12T13:07:04Z",
+      "side": 1,
+      "message": "fyi, this cuts down my xml trace processing of a large trace from ~70s to ~20s. Pretty big improvement, though some cost of interning here seems to be unavoidable, the \"normal\" callsite interning is still a bit chunk of the perf trace.",
+      "revId": "38826f0245496d34c011a2989d8d3cc2a70dbc10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
