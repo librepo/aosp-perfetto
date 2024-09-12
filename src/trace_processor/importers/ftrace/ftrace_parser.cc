@@ -55,6 +55,7 @@
 #include "protos/perfetto/trace/ftrace/cpuhp.pbzero.h"
 #include "protos/perfetto/trace/ftrace/cros_ec.pbzero.h"
 #include "protos/perfetto/trace/ftrace/dcvsh.pbzero.h"
+#include "protos/perfetto/trace/ftrace/devfreq.pbzero.h"
 #include "protos/perfetto/trace/ftrace/dmabuf_heap.pbzero.h"
 #include "protos/perfetto/trace/ftrace/dpu.pbzero.h"
 #include "protos/perfetto/trace/ftrace/fastrpc.pbzero.h"
@@ -1219,6 +1220,10 @@ base::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
       }
       case FtraceEvent::kTrustyEnqueueNopFieldNumber: {
         ParseTrustyEnqueueNop(pid, ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kDevfreqFrequencyFieldNumber: {
+        ParseDeviceFrequency(ts, fld_bytes);
         break;
       }
       case FtraceEvent::kMaliMaliKCPUCQSSETFieldNumber:
@@ -3690,6 +3695,37 @@ StringId FtraceParser::InternedKernelSymbolOrFallback(
     name_id = context_->storage->InternString(slice_name.string_view());
   }
   return name_id;
+}
+
+void FtraceParser::ParseDeviceFrequency(int64_t ts,
+                                        protozero::ConstBytes blob) {
+  protos::pbzero::DevfreqFrequencyFtraceEvent::Decoder event(blob.data,
+                                                             blob.size);
+  // Keep existing naming convention (e.g. cpufreq, gpufreq) consistent by
+  // adding a suffix to the devfreq name (e.g. dsufreq, bcifreq)
+  const std::string suffix = "freq";
+  const std::string delimiter = "devfreq_";
+
+  std::string dev_name = event.dev_name().ToStdString() + suffix;
+  auto position = dev_name.find(delimiter);
+
+  if (position != std::string::npos) {
+    // Get device name by getting substring after delimiter
+    StringId device_name = context_->storage->InternString(
+        dev_name.substr(position + delimiter.size()).c_str());
+
+    TrackTracker::DimensionsBuilder dims_builder =
+        context_->track_tracker->CreateDimensionsBuilder();
+    dims_builder.AppendName(device_name);
+    TrackTracker::Dimensions dims_id = std::move(dims_builder).Build();
+
+    TrackTracker::TrackClassification type =
+        TrackTracker::TrackClassification::kLinuxDeviceFrequency;
+    TrackId track_id =
+        context_->track_tracker->InternCounterTrack(type, dims_id, device_name);
+    context_->event_tracker->PushCounter(ts, static_cast<double>(event.freq()),
+                                         track_id);
+  }
 }
 
 }  // namespace perfetto::trace_processor
