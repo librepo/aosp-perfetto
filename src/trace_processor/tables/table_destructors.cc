@@ -124,6 +124,7 @@ EnergyCounterTrackTable::~EnergyCounterTrackTable() = default;
 UidCounterTrackTable::~UidCounterTrackTable() = default;
 EnergyPerUidCounterTrackTable::~EnergyPerUidCounterTrackTable() = default;
 LinuxDeviceTrackTable::~LinuxDeviceTrackTable() = default;
+DevFreqCounterTrackTable::~DevFreqCounterTrackTable() = default;
 
 // trace_proto_tables_py.h
 ExperimentalProtoPathTable::~ExperimentalProtoPathTable() = default;
