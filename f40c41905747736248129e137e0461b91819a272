@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab779e48_6e46eea5",
+        "filename": "src/trace_processor/importers/common/suspend_resume_event_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-12T13:01:51Z",
+      "side": 1,
+      "message": "This is not needed and adding it here might make it more difficult to refactor this out in the future. Here and below.",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "f40c41905747736248129e137e0461b91819a272",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
