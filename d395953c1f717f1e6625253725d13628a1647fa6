@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63abc8e8_ed116e17",
+        "filename": "python/perfetto/bigtrace/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-09-13T12:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "875cdbe7_0ac8f516",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 62
+      },
+      "revId": "d395953c1f717f1e6625253725d13628a1647fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24a1796b_c0cae8ab",
@@ -55,6 +79,30 @@
       "writtenOn": "2024-09-13T12:27:05Z",
       "side": 1,
       "message": "As above.",
+      "range": {
+        "startLine": 71,
+        "startChar": 14,
+        "endLine": 71,
+        "endChar": 20
+      },
+      "revId": "d395953c1f717f1e6625253725d13628a1647fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0069bcd5_132bc614",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 3472322
+      },
+      "writtenOn": "2024-09-13T12:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24a1796b_c0cae8ab",
       "range": {
         "startLine": 71,
         "startChar": 14,
