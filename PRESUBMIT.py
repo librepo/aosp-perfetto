@@ -472,7 +472,9 @@ def CheckAbsolutePathsInGn(input_api, output_api):
         files_to_check=[r'.*\.gni?$'],
         files_to_skip=[
             '^.gn$', '^gn/.*', '^buildtools/.*',
-            'src/trace_processor/perfetto_sql/preprocessor/BUILD.gn'
+            'src/trace_processor/perfetto_sql/preprocessor/BUILD.gn',
+            'src/trace_processor/perfetto_sql/grammar/BUILD.gn',
+            'src/trace_processor/perfetto_sql/tokenizer/BUILD.gn'
         ])
 
   error_lines = []
