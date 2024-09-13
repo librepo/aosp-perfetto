@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "875cdbe7_0ac8f516",
+        "filename": "python/perfetto/bigtrace/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-13T12:27:05Z",
+      "side": 1,
+      "message": "Please fix the wrapping. And generally it would be better to hid it in a rather then just assign to Lalit.",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6d389967_93ca43ad",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "python/perfetto/bigtrace/api.py",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "        # TODO(lalitm) Investigate whether this is the best place to insert\n        # these addresses for performance\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d395953c1f717f1e6625253725d13628a1647fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24a1796b_c0cae8ab",
+        "filename": "src/bigtrace/orchestrator/orchestrator_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-13T12:27:05Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 71,
+        "startChar": 14,
+        "endLine": 71,
+        "endChar": 20
+      },
+      "revId": "d395953c1f717f1e6625253725d13628a1647fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
