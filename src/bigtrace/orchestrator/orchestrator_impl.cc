@@ -101,6 +101,16 @@ grpc::Status OrchestratorImpl::Query(
         for (const protos::QueryResult& query_result :
              trace_response.result()) {
           response.add_result()->CopyFrom(query_result);
+          if (query_result.has_error()) {
+            // TODO(ivankc) Add a mode of operation where some traces are
+            // allowed to be dropped and a corresponding message is displayed to
+            // the user alongside partial results
+            std::lock_guard<std::mutex> status_guard(status_lock);
+            query_status =
+                grpc::Status(grpc::StatusCode::INTERNAL,
+                             "[" + trace + "]: " + query_result.error());
+            break;
+          }
         }
         std::lock_guard<std::mutex> buffer_guard(buffer_lock_);
         response_buffer.emplace_back(std::move(response));
