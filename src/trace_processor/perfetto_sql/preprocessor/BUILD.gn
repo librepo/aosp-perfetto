@@ -41,6 +41,11 @@ source_set("grammar") {
   visibility = [ ":preprocessor" ]
   if (perfetto_build_standalone) {
     configs -= [ "//gn/standalone:extra_warnings" ]
+  } else {
+    cflags_c = [
+      "-Wno-unused-parameter",
+      "-Wno-unreachable-code",
+    ]
   }
 }
 
