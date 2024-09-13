@@ -16,6 +16,93 @@
       "message": "PTAL thanks!",
       "revId": "9d01d0843947ede20e9021a0a3010778cf67bbf0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da3ab564_06810425",
+        "filename": "src/trace_processor/perfetto_sql/preprocessor/perfetto_sql_preprocessor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-13T10:42:42Z",
+      "side": 1,
+      "message": "Please add comment",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 14
+      },
+      "revId": "9d01d0843947ede20e9021a0a3010778cf67bbf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21b2329c_abee62d0",
+        "filename": "src/trace_processor/perfetto_sql/preprocessor/perfetto_sql_preprocessor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-13T10:42:42Z",
+      "side": 1,
+      "message": "macro arguments",
+      "range": {
+        "startLine": 185,
+        "startChar": 41,
+        "endLine": 185,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f98b49f4_cc946a8b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/preprocessor/perfetto_sql_preprocessor.cc",
+              "range": {
+                "startLine": 185,
+                "startChar": 0,
+                "endLine": 186,
+                "endChar": 0
+              },
+              "replacement": "        base::ErrStatus(\"wrong number of macro arguments, expected %zu actual %zu\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9d01d0843947ede20e9021a0a3010778cf67bbf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac81b51a_e70f6731",
+        "filename": "src/trace_processor/perfetto_sql/preprocessor/preprocessor_grammar_gen.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-13T10:42:42Z",
+      "side": 1,
+      "message": "Should we remove ws from this file? It\u0027s quite a lot of them",
+      "range": {
+        "startLine": 1273,
+        "startChar": 48,
+        "endLine": 1273,
+        "endChar": 50
+      },
+      "revId": "9d01d0843947ede20e9021a0a3010778cf67bbf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
