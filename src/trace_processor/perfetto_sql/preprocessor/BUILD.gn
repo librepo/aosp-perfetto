@@ -53,6 +53,6 @@ perfetto_unittest_source_set("unittests") {
     "../../../../gn:sqlite",
     "../../../base",
     "../../sqlite",
-    "../engine:test_utils",
+    "../parser:test_utils",
   ]
 }
