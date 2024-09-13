@@ -22,11 +22,25 @@ source_set("preprocessor") {
     "perfetto_sql_preprocessor.h",
   ]
   deps = [
+    ":gen",
     "../../../../gn:default_deps",
     "../../../base",
     "../../sqlite",
     "../../util",
   ]
+}
+
+source_set("gen") {
+  sources = [
+    "preprocessor_grammar_callback.h",
+    "preprocessor_grammar_gen.c",
+    "preprocessor_grammar_gen.h",
+  ]
+  deps = [ "../../../../gn:default_deps" ]
+  visibility = [ ":*" ]
+  if (perfetto_build_standalone) {
+    configs -= [ "//gn/standalone:extra_warnings" ]
+  }
 }
 
 perfetto_unittest_source_set("unittests") {
