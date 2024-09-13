@@ -22,6 +22,30 @@
       },
       "revId": "f4d13fb57d1844efe2970e198a88ee4083a2a93b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "900e7fcd_2a288478",
+        "filename": "src/trace_processor/perfetto_sql/preprocessor/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-13T18:18:06Z",
+      "side": 1,
+      "message": "As discussed offline, v8 will also hit this.",
+      "parentUuid": "1b10a295_3ccab91d",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 5
+      },
+      "revId": "f4d13fb57d1844efe2970e198a88ee4083a2a93b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
