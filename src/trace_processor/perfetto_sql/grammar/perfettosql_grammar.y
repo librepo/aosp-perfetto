@@ -2,6 +2,8 @@
 %token_prefix TK_
 %start_symbol input
 
+%token CREATE REPLACE PERFETTO MACRO INCLUDE MODULE RETURNS FUNCTION.
+
 %left OR.
 %left AND.
 %right NOT.
