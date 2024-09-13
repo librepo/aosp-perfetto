@@ -27,6 +27,7 @@ source_set("preprocessor") {
     "../../../base",
     "../../sqlite",
     "../../util",
+    "../tokenizer",
   ]
 }
 
