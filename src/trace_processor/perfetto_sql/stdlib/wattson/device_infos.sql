@@ -39,6 +39,7 @@ CREATE PERFETTO TABLE _wattson_device_map
 AS
 WITH data(device, wattson_device) AS (
   VALUES
+  ("vsoc_arm64_only", "Tensor"),
   ("oriole", "Tensor"),
   ("raven", "Tensor"),
   ("bluejay", "Tensor"),
@@ -49,16 +50,9 @@ select * from data;
 
 CREATE PERFETTO TABLE _wattson_device AS
 WITH soc_model AS (
-  SELECT COALESCE(
-    -- Get model from metadata
-    (SELECT str_value FROM metadata WHERE name = 'android_soc_model'),
-    -- Get device name from metadata and map it to model
-    (
-      SELECT wattson_device
-      FROM _wattson_device_map map
-      JOIN android_device_name ad ON ad.name = map.device
-    )
-  ) as name
+  SELECT wattson_device as name
+  FROM _wattson_device_map map
+  JOIN android_device_name ad ON ad.name = map.device
 )
 -- Once model is obtained, check to see if the model is supported by Wattson
 -- via checking if model is within a key-value pair mapping
