@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92dd4f71_a3fbefe2",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-13T14:55:56Z",
+      "side": 1,
+      "message": "I think a better name for this would be \"requires parameter\".\n\nAs a bonus point, I think that we can push this down to the operation definition.",
+      "range": {
+        "startLine": 192,
+        "startChar": 10,
+        "endLine": 192,
+        "endChar": 21
+      },
+      "revId": "6995b5089d7d1aa9477c9a726d5a327224270f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "414fb7a5_8f8d0606",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-13T14:55:56Z",
+      "side": 1,
+      "message": "Hm, I think we would always want to just filter by the primary column?",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 0
+      },
+      "revId": "6995b5089d7d1aa9477c9a726d5a327224270f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9b32802_5de913b0",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-13T14:55:56Z",
+      "side": 1,
+      "message": "Let\u0027s make TextInput autofocusable?",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 41
+      },
+      "revId": "6995b5089d7d1aa9477c9a726d5a327224270f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0c1c72e_fb392f1e",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-13T14:55:56Z",
+      "side": 1,
+      "message": "Do we actually need it? I would expect this to work automatically.",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 0
+      },
+      "revId": "6995b5089d7d1aa9477c9a726d5a327224270f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
