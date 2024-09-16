@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c5cc8ba_22446462",
+        "filename": "python/tools/check_ratchet.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-16T18:15:44Z",
+      "side": 1,
+      "message": "Nice!",
+      "range": {
+        "startLine": 39,
+        "startChar": 21,
+        "endLine": 39,
+        "endChar": 23
+      },
+      "revId": "7e75ab983fafdd45f644ae7f0e7c187ff36774ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6be01d2_28455ee2",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-16T18:15:44Z",
+      "side": 1,
+      "message": "Just out of curiosity, what\u0027s the advantage of using a singleton over a global object here?",
+      "range": {
+        "startLine": 127,
+        "startChar": 24,
+        "endLine": 127,
+        "endChar": 32
+      },
+      "revId": "7e75ab983fafdd45f644ae7f0e7c187ff36774ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42e2440a_9a82a6fb",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-16T18:15:44Z",
+      "side": 1,
+      "message": "Is this absolutely necessary? What happens if we get a non-core trace?",
+      "range": {
+        "startLine": 242,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 60
+      },
+      "revId": "7e75ab983fafdd45f644ae7f0e7c187ff36774ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95115dc0_5693b104",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-16T18:15:44Z",
+      "side": 1,
+      "message": "When is the trace\u0027s trash disposed? After this I hope?",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 12
+      },
+      "revId": "7e75ab983fafdd45f644ae7f0e7c187ff36774ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c11ee197_8713f569",
+        "filename": "ui/src/core/app_trace_impl.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-16T18:15:44Z",
+      "side": 1,
+      "message": "Out of curiosity, why a singleton and not a global variable? Or even just a readonly static variable initialized inline?",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 3
+      },
+      "revId": "7e75ab983fafdd45f644ae7f0e7c187ff36774ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d88e20ac_fa311d1c",
+        "filename": "ui/src/core/app_trace_impl.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-16T18:15:44Z",
+      "side": 1,
+      "message": "How come these are repeated at the root level? I guess to limit the scope of this CL?",
+      "range": {
+        "startLine": 307,
+        "startChar": 2,
+        "endLine": 307,
+        "endChar": 15
+      },
+      "revId": "7e75ab983fafdd45f644ae7f0e7c187ff36774ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d0ef813_0185021f",
+        "filename": "ui/src/core_plugins/commands/index.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-16T18:15:44Z",
+      "side": 1,
+      "message": "What\u0027s the difference between this and `AppImpl.instance.trace`? When would I use one over the other?",
+      "range": {
+        "startLine": 299,
+        "startChar": 37,
+        "endLine": 299,
+        "endChar": 49
+      },
+      "revId": "7e75ab983fafdd45f644ae7f0e7c187ff36774ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be9cbccd_b5ac52d9",
+        "filename": "ui/src/frontend/tickmark_panel.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-16T18:15:44Z",
+      "side": 1,
+      "message": "Nice!",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 64
+      },
+      "revId": "7e75ab983fafdd45f644ae7f0e7c187ff36774ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
