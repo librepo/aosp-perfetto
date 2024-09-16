@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4249c1d_545146a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-16T19:23:03Z",
+      "side": 1,
+      "message": "I don\u0027t really understand what the advantage is TBH. It feels like we\u0027re effectively passing kind as another arg to the registerDetailsPanel() function, just with more steps. The dual method approach seemed a lot cleaner.\n\n+2 because I assume it\u0027s going to make more sense in future CLs.",
+      "revId": "f83e3df3d1c8ced6cd1a5d4210432c36883ae9b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
