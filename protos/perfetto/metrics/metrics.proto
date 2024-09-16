@@ -30,6 +30,7 @@ import "protos/perfetto/metrics/android/anr_metric.proto";
 import "protos/perfetto/metrics/android/batt_metric.proto";
 import "protos/perfetto/metrics/android/android_sysui_notifications_blocking_calls_metric.proto";
 import "protos/perfetto/metrics/android/android_blocking_calls_cuj_metric.proto";
+import "protos/perfetto/metrics/android/android_blocking_calls_cuj_per_frame_metric.proto";
 import "protos/perfetto/metrics/android/android_blocking_calls_unagg.proto";
 import "protos/perfetto/metrics/android/codec_metrics.proto";
 import "protos/perfetto/metrics/android/cpu_metric.proto";
@@ -340,6 +341,9 @@ message TraceMetrics {
 
   // Android Wattson estimate during markers time window.
   optional AndroidWattsonTimePeriodMetric wattson_markers_rails = 74;
+
+  // Blocking calls (e.g. binder calls) per frame for CUJs (important UI transitions).
+  optional AndroidBlockingCallsCujPerFrameMetric android_blocking_calls_cuj_per_frame_metric = 75;
 
   // Android
   // Demo extensions.
