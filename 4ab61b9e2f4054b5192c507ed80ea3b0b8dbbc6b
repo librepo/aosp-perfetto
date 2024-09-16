@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bd35ada_87e94b44",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-16T10:29:05Z",
+      "side": 1,
+      "message": "I think a few of these functions need a scheduleFullRedraw now (I realize some of them were missing it before but.. while we\u0027re in the area!)",
+      "range": {
+        "startLine": 342,
+        "startChar": 9,
+        "endLine": 342,
+        "endChar": 22
+      },
+      "revId": "4ab61b9e2f4054b5192c507ed80ea3b0b8dbbc6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
