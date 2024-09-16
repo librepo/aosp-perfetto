@@ -227,6 +227,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62264c0e_7e2c7be7",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-09-16T16:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4d67700_29d7550b",
+      "range": {
+        "startLine": 772,
+        "startChar": 4,
+        "endLine": 772,
+        "endChar": 24
+      },
+      "revId": "1923523df145a675a91d5a3f51bccaa238d72892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83e3180c_515fe53c",
@@ -263,6 +287,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47e34439_049b6b53",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-09-16T16:09:39Z",
+      "side": 1,
+      "message": "Based on the comments below, what do you think?",
+      "parentUuid": "7f39b45d_ee3d4460",
+      "revId": "1923523df145a675a91d5a3f51bccaa238d72892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5210f122_335f797e",
         "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
         "patchSetId": 1
@@ -274,6 +316,24 @@
       "writtenOn": "2024-08-23T10:54:22Z",
       "side": 1,
       "message": "We should also remove these, when the tracing session is over.\n\nIdeally, we should make sure that if perfetto crashes or is restarted, this machinery can work properly. Perhaps perfetto should clear all the kprobe events from previous runs.",
+      "revId": "1923523df145a675a91d5a3f51bccaa238d72892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed44085d_5de91c04",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-09-16T16:09:39Z",
+      "side": 1,
+      "message": "I updated the way RemoveKprobeEvent is used. Now DisableEvent also manages kprobe-related events, so when Perfetto exits it also disables the event and removes the kprobe event.\n\nI\u0027m not sure that cleaning everything up at startup is the right way to go, but happy to work on that if we choose to (I\u0027ll need some pointer on where to add this). Right now, if a kprobe event is enabled, Perfetto crashes and is restarts with the same config, the pre-existing kprobe event won\u0027t be an issue.\nBut we restart Perfetto with a different config, the event will continue to exist... Is it an issue?",
+      "parentUuid": "5210f122_335f797e",
       "revId": "1923523df145a675a91d5a3f51bccaa238d72892",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -295,6 +355,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbceabe2_23475c5c",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-09-16T16:09:39Z",
+      "side": 1,
+      "message": "As per Linux tracing interface implementation, only one kprobe can be create for a given kernel function. So, without giving our interface neither parameters, nor event aliasing, we should be fine and the config muxer should merge kprobes fine.",
+      "parentUuid": "bca03dc2_d73771d8",
+      "revId": "1923523df145a675a91d5a3f51bccaa238d72892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c66cddd3_12c91e53",
@@ -308,6 +386,24 @@
       "writtenOn": "2024-08-23T10:54:22Z",
       "side": 1,
       "message": "These formats and the generated protos are unused. We only use the proto_field_id to identify that this is a kprobe type event in cpu_reader.cc.\n\nCan we avoid including them?",
+      "revId": "1923523df145a675a91d5a3f51bccaa238d72892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27af4fc9_befd4f14",
+        "filename": "src/traced/probes/ftrace/test/data/synthetic/events/kprobe/kprobe_generic/format",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-09-16T16:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c66cddd3_12c91e53",
       "revId": "1923523df145a675a91d5a3f51bccaa238d72892",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
