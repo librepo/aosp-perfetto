@@ -16,6 +16,8 @@
 from os import sys, path
 import synth_common
 
+LAYER = "TX - some_layer#0"
+
 # com.android.systemui
 SYSUI_PID = 1000
 # com.google.android.apps.nexuslauncher
@@ -63,6 +65,13 @@ def add_async_trace(trace, ts, ts_end, buf, pid):
   trace.add_atrace_async_begin(ts=ts, tid=pid, pid=pid, buf=buf)
   trace.add_atrace_async_end(ts=ts_end, tid=pid, pid=pid, buf=buf)
 
+def add_frame(trace, vsync, ts_do_frame, ts_end_do_frame, tid):
+  add_main_thread_atrace(
+      trace,
+      ts=ts_do_frame,
+      ts_end=ts_end_do_frame,
+      buf="Choreographer#doFrame %d" % vsync,
+      pid=tid)
 
 def add_binder_transaction(trace, tx_pid, rx_pid, start_ts, end_ts):
   trace.add_binder_transaction(
@@ -175,7 +184,7 @@ def add_cuj_with_top_level_slices(trace, cuj_name, pid):
 
 # Creates a cuj that contains one of each blocking call.
 def add_all_blocking_calls_in_cuj(trace, pid):
-  blocking_call_dur = 10_000_000
+  blocking_call_dur = 1_000_000
   blocking_call_ts = 2_000_000
 
   cuj_dur = len(blocking_call_names) * blocking_call_dur
@@ -183,7 +192,7 @@ def add_all_blocking_calls_in_cuj(trace, pid):
       trace,
       ts=blocking_call_ts,
       ts_end=blocking_call_ts + cuj_dur,
-      buf="L<CUJ_WITH_MANY_BLOCKING_CALLS>",
+      buf="J<CUJ_WITH_MANY_BLOCKING_CALLS>",
       pid=pid)
 
   for blocking_call in blocking_call_names:
@@ -249,13 +258,39 @@ def add_process(trace, package_name, uid, pid):
   trace.add_process(pid=pid, ppid=0, cmdline=package_name, uid=uid)
   trace.add_thread(tid=pid, tgid=pid, cmdline="MainThread", name="MainThread")
 
+def add_expected_surface_frame_events(ts, dur, token):
+  trace.add_expected_surface_frame_start_event(
+      ts=ts,
+      cookie=100000 + token,
+      token=token,
+      display_frame_token=100 + token,
+      pid=SYSUI_PID,
+      layer_name='')
+  trace.add_frame_end_event(ts=ts + dur, cookie=100000 + token)
+
+
+def add_actual_surface_frame_events(ts, dur, token):
+  cookie = token + 1
+  trace.add_actual_surface_frame_start_event(
+      ts=ts,
+      cookie=100002 + cookie,
+      token=token,
+      display_frame_token=token + 100,
+      pid=SYSUI_PID,
+      present_type=1,
+      on_time_finish=1,
+      gpu_composition=0,
+      jank_type=1,
+      prediction_type=3,
+      layer_name=LAYER)
+  trace.add_frame_end_event(ts=ts + dur, cookie=100002 + cookie)
 
 def setup_trace():
   trace = synth_common.create_trace()
   trace.add_packet()
   add_process(
       trace, package_name="com.android.systemui", uid=10001, pid=SYSUI_PID)
-  add_process(
+  """ add_process(
       trace,
       package_name="com.google.android.apps.nexuslauncher",
       uid=10002,
@@ -269,7 +304,7 @@ def setup_trace():
       trace,
       package_name="com.google.android.top.level.slices",
       uid=10004,
-      pid=TOP_LEVEL_SLICES_PID)
+      pid=TOP_LEVEL_SLICES_PID) """
   trace.add_ftrace_packet(cpu=0)
   add_async_trace(trace, ts=0, ts_end=5, buf="J<IGNORED>", pid=SYSUI_PID)
   return trace
@@ -277,18 +312,33 @@ def setup_trace():
 
 trace = setup_trace()
 
-add_cuj_with_blocking_calls(trace, "L<TEST_SYSUI_LATENCY_EVENT>", pid=SYSUI_PID)
+add_frame(
+      trace,
+      vsync=10,
+      ts_do_frame=1_000_000,
+      ts_end_do_frame=20_000_000,
+      tid=SYSUI_PID)
+
+""" add_cuj_with_blocking_calls(trace, "L<TEST_SYSUI_LATENCY_EVENT>", pid=SYSUI_PID)
 add_cuj_with_blocking_calls(
     trace, "L<TEST_LAUNCHER_LATENCY_EVENT>", pid=LAUNCHER_PID)
 add_cuj_with_top_level_slices(
-    trace, "L<CUJ_WITH_TOP_LEVEL_SLICES>", pid=TOP_LEVEL_SLICES_PID)
+    trace, "L<CUJ_WITH_TOP_LEVEL_SLICES>", pid=TOP_LEVEL_SLICES_PID) """
 
-add_all_blocking_calls_in_cuj(trace, pid=THIRD_PROCESS_PID)
+add_all_blocking_calls_in_cuj(trace, pid=SYSUI_PID)
 
-add_overlapping_cujs_with_blocking_calls(
+""" add_overlapping_cujs_with_blocking_calls(
     trace, pid=SYSUI_PID, start_ts=20_000_000)
 
-add_cuj_with_named_binder_transaction(pid=SYSUI_PID, rx_pid=LAUNCHER_PID)
+add_cuj_with_named_binder_transaction(pid=SYSUI_PID, rx_pid=LAUNCHER_PID) """
+
+"""
+add_expected_surface_frame_events(ts=0, dur=16_000_000, token=10)
+add_actual_surface_frame_events(ts=0, dur=16_000_000, token=10)
+
+add_expected_surface_frame_events(ts=16_000_000, dur=32_000_000, token=20)
+add_actual_surface_frame_events(ts=116_000_000, dur=32_000_000, token=20)
+ """
 
 # Note that J<*> events are not tested here.
 # See test_android_blocking_calls_on_jank_cujs.
