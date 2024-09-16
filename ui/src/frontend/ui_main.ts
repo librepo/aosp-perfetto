@@ -308,6 +308,21 @@ export class UiMain implements m.ClassComponent {
       },
       defaultHotkey: 'Mod+A',
     },
+    {
+      id: 'perfetto.ConvertSelectionToArea',
+      name: 'Convert the current selection to an area selection',
+      callback: async () => {
+        const range = await globals.selectionManager.findTimeRangeOfSelection();
+        if (range) {
+          globals.selectionManager.setArea({
+            start: range.start,
+            end: range.end,
+            trackUris: [],
+          });
+        }
+      },
+      defaultHotkey: 'L',
+    },
   ];
 
   commands() {
