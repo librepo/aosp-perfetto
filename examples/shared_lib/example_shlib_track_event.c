@@ -51,6 +51,52 @@ static void EnabledCb(struct PerfettoTeCategoryImpl* c,
 }
 
 int main(void) {
+  struct PerfettoTeHlExtraDebugArgUint64 arg = {
+    {
+      PERFETTO_TE_HL_EXTRA_TYPE_DEBUG_ARG_UINT64
+    },
+    "val", 24
+  };
+
+  struct PerfettoTeHlExtra* arg_extra[] = {
+    &arg.header,
+    NULL
+  };
+
+  struct PerfettoTeHlProtoFieldCstr arg_proto_field_cstr = {
+    {
+      PERFETTO_TE_HL_PROTO_TYPE_CSTR,
+      2
+    }, "../../examples/shared_lib/example_shlib_track_event.c"
+  };
+
+  struct PerfettoTeHlProtoField * arg_proto_field [] = {
+    (struct PerfettoTeHlProtoField * ) &arg_proto_field_cstr,
+    NULL
+  };
+
+  struct PerfettoTeHlProtoFieldNested arg_proto_field_nested = {
+    {
+      PERFETTO_TE_HL_PROTO_TYPE_NESTED,
+      perfetto_protos_TrackEvent_source_location_field_number
+    }, arg_proto_field
+  };
+
+  struct PerfettoTeHlProtoField * arg_proto_field_outer [] = {
+    ((struct PerfettoTeHlProtoField * )( &arg_proto_field_nested)),
+    NULL
+  };
+
+  struct PerfettoTeHlExtraProtoFields arg_extra_proto_field = {
+    {
+      PERFETTO_TE_HL_EXTRA_TYPE_PROTO_FIELDS
+    }, arg_proto_field_outer
+  };
+
+  struct PerfettoTeHlExtra * arg_proto_extra [] = {
+    ((struct PerfettoTeHlExtra * ) & arg_extra_proto_field)
+  };
+
   uint64_t flow_counter = 0;
   struct PerfettoProducerInitArgs args = PERFETTO_PRODUCER_INIT_ARGS_INIT();
   args.backends = PERFETTO_BACKEND_SYSTEM;
@@ -91,12 +137,55 @@ int main(void) {
     PERFETTO_TE(physics, PERFETTO_TE_INSTANT("name9"),
                 PERFETTO_TE_PROTO_FIELDS(PERFETTO_TE_PROTO_FIELD_NESTED(
                     perfetto_protos_TrackEvent_source_location_field_number,
-                    PERFETTO_TE_PROTO_FIELD_CSTR(2, __FILE__),
-                    PERFETTO_TE_PROTO_FIELD_VARINT(4, __LINE__))));
+                    PERFETTO_TE_PROTO_FIELD_CSTR(2, __FILE__))));
     PERFETTO_TE(PERFETTO_TE_DYNAMIC_CATEGORY, PERFETTO_TE_COUNTER(),
                 PERFETTO_TE_DOUBLE_COUNTER(3.14),
                 PERFETTO_TE_REGISTERED_TRACK(&mycounter),
                 PERFETTO_TE_DYNAMIC_CATEGORY_STRING("physics"));
+
+
+    if (rendering.enabled) {
+      PerfettoTeHlEmitImpl(rendering.impl, PERFETTO_TE_TYPE_INSTANT, "zim_name",  arg_extra);
+    }
+
+    /* if (physics.enabled) { */
+    /*   PerfettoTeHlEmitImpl((physics).impl, ((struct PerfettoTeHlMacroNameAndType) { */
+    /*     "name10", */
+    /*     PERFETTO_TE_TYPE_INSTANT */
+    /*   }).type, ((struct PerfettoTeHlMacroNameAndType) { */
+    /*     "name10", */
+    /*     PERFETTO_TE_TYPE_INSTANT */
+    /*   }).name, (struct PerfettoTeHlExtra * []) { */
+    /*       // <1 */
+    /*     ((struct PerfettoTeHlExtra * ) & (struct PerfettoTeHlExtraProtoFields) { */
+    /*       // <2 */
+    /*       { */
+    /*         PERFETTO_TE_HL_EXTRA_TYPE_PROTO_FIELDS */
+    /*       }, (struct PerfettoTeHlProtoField * []) { */
+    /*         ((struct PerfettoTeHlProtoField * )( & (struct PerfettoTeHlProtoFieldNested) { */
+    /*           { */
+    /*             PERFETTO_TE_HL_PROTO_TYPE_NESTED, */
+    /*             perfetto_protos_TrackEvent_source_location_field_number */
+    /*           }, (struct PerfettoTeHlProtoField * []) { */
+    /*             ((struct PerfettoTeHlProtoField * )( & (struct PerfettoTeHlProtoFieldCstr) { */
+    /*               { */
+    /*                 PERFETTO_TE_HL_PROTO_TYPE_CSTR, */
+    /*                 2 */
+    /*               }, "../../examples/shared_lib/example_shlib_track_event.c" */
+    /*             })), */
+    /*             ((void * ) 0) */
+    /*           } */
+    /*         })), ((void * ) 0) */
+    /*       } */
+    /*       // 2> */
+    /*     }), ((void * ) 0) */
+    /*     // 1> */
+    /*     }); */
+    /* } */
+
+    if (physics.enabled) {
+      PerfettoTeHlEmitImpl((physics).impl, PERFETTO_TE_TYPE_INSTANT, "name10", arg_proto_extra);
+    }
     sleep(1);
   }
 }
