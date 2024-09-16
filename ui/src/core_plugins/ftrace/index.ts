@@ -58,7 +58,8 @@ class FtraceRawPlugin implements PerfettoPlugin {
     this.trash.use(filterStore);
 
     const cpus = await this.lookupCpuCores(ctx.engine);
-    const group = new GroupNode('Ftrace Events');
+    const group = new GroupNode();
+    group.displayName = 'Ftrace Events';
     group.sortOrder = -5;
 
     for (const cpuNum of cpus) {

@@ -24,60 +24,48 @@ export interface WorkspaceManager {
   switchWorkspace(workspace: Workspace): void;
 }
 
-export class TrackNode {
-  // This is the URI of the track this node references.
-  public readonly uri: string;
+/**
+ * A base class for any node with children (i.e. a group or a workspace).
+ */
+abstract class ContainerNode {
+  // A human readable string for this track - displayed in the track shell.
+  public displayName = '<untitled>';
 
-  // Human readable name.
-  public displayName: string;
+  public parent?: ContainerNode;
+  private _children: Array<Node> = [];
+  private _collapsed = true;
+
+  // A unique (per workspace) id for this node
+  public readonly id: string;
 
   // Optional sort order, which workspaces may or may not take advantage of for
   // sorting when displaying the workspace.
   public sortOrder?: number;
 
-  // This node's parent element in the tree. Updating this will do nothing and
-  // probably just break things.
-  //
-  // TODO(stevegolton): Try and make this readonly to the outside world.
-  public parent?: ContainerNode;
+  // If this track contains children, make it appear that this track container
+  // is not present at all, and render the tracks as if this container were not
+  // present. Useful for sorting nodes without creating extra nesting.
+  public headless = false;
 
-  constructor(uri: string, displayName: string) {
-    this.uri = uri;
-    this.displayName = displayName;
+  // If true, this track cannot be referenced inside area selections, it's
+  // children will simply be referenced instead.
+  public areaSelectionsPropagateToChildren = false;
+
+  // If true, this track is considered a summary track for its children, and
+  // only shows its track when collapsed. When expanded, this track will become
+  // small and the track won't be shown. Also, this track header will become
+  // sticky.
+  public isSummary: boolean;
+
+  protected readonly indexById = new Map<string, ContainerNode>();
+
+  constructor(id: string) {
+    this.id = id;
+    this.isSummary = false;
   }
 
-  // Expand all ancestors
-  reveal(): void {
-    let parent = this.parent;
-    while (parent && parent instanceof GroupNode) {
-      parent.expand();
-      parent = parent.parent;
-    }
-  }
-
-  get workspace(): Optional<Workspace> {
-    let parent = this.parent;
-    while (parent && !(parent instanceof Workspace)) {
-      parent = parent.parent;
-    }
-    return parent;
-  }
-
-  remove(): void {
-    this.workspace?.unpinTrack(this);
-    this.parent?.removeChild(this);
-  }
-
-  pin(): void {
-    this.workspace?.pinTrack(this);
-  }
-
-  unpin(): void {
-    this.workspace?.unpinTrack(this);
-  }
-
-  get isPinned(): boolean {
-    return Boolean(this.workspace?.pinnedTracks.includes(this));
+  get hasChildren(): boolean {
+    return this._children.length > 0;
   }
 
   get closestVisibleAncestor(): Optional<GroupNode> {
@@ -99,38 +87,39 @@ export class TrackNode {
 
     return undefined;
   }
-}
 
-/**
- * A base class for any node with children (i.e. a group or a workspace).
- */
-abstract class ContainerNode {
-  public displayName: string;
-  public parent?: ContainerNode;
-  private _children: Array<Node>;
+  // Expand all ancestors
+  reveal(): void {
+    let parent = this.parent;
+    while (parent && parent instanceof GroupNode) {
+      parent.expand();
+      parent = parent.parent;
+    }
+  }
 
-  protected readonly indexByUri = new Map<string, Node>();
+  get workspace(): Optional<Workspace> {
+    let parent = this.parent;
+    while (parent && !(parent instanceof Workspace)) {
+      parent = parent.parent;
+    }
+    return parent;
+  }
 
   clear(): void {
     this._children = [];
-    this.indexByUri.clear();
+    this.indexById.clear();
   }
 
-  get children(): ReadonlyArray<Node> {
+  get children(): ReadonlyArray<ContainerNode> {
     return this._children;
   }
 
-  constructor(displayName: string) {
-    this.displayName = displayName;
-    this._children = [];
-  }
-
-  private adopt(child: Node): void {
+  private adopt(child: ContainerNode): void {
     if (child.parent) {
       child.parent.removeChild(child);
     }
     child.parent = this;
-    this.indexByUri.set(child.uri, child);
+    this.indexById.set(child.id, child);
   }
 
   /**
@@ -143,7 +132,7 @@ abstract class ContainerNode {
    *
    * @param child - The child node to add.
    */
-  insertChildInOrder(child: Node): void {
+  insertChildInOrder(child: ContainerNode): void {
     const insertPoint = this._children.find(
       (n) => (n.sortOrder ?? 0) > (child.sortOrder ?? 0),
     );
@@ -154,30 +143,26 @@ abstract class ContainerNode {
     }
   }
 
-  appendChild(child: Node): void {
+  appendChild(child: ContainerNode): void {
     this.adopt(child);
     this._children.push(child);
     raf.scheduleFullRedraw();
   }
 
-  prependChild(child: Node): void {
+  prependChild(child: ContainerNode): void {
     this.adopt(child);
     this._children.unshift(child);
     raf.scheduleFullRedraw();
   }
 
-  get firstChild(): Optional<Node> {
-    return this.children[0];
-  }
-
-  removeChild(child: Node): void {
+  removeChild(child: ContainerNode): void {
     this._children = this.children.filter((x) => child !== x);
     child.parent = undefined;
-    this.indexByUri.delete(child.uri);
+    this.indexById.delete(child.id);
     raf.scheduleFullRedraw();
   }
 
-  insertBefore(newNode: Node, referenceNode: Node): void {
+  insertBefore(newNode: ContainerNode, referenceNode: ContainerNode): void {
     const indexOfReference = this.children.indexOf(referenceNode);
     if (indexOfReference === -1) {
       throw new Error('Reference node is not a child of this node');
@@ -189,7 +174,7 @@ abstract class ContainerNode {
     raf.scheduleFullRedraw();
   }
 
-  insertAfter(newNode: Node, referenceNode: Node): void {
+  insertAfter(newNode: ContainerNode, referenceNode: ContainerNode): void {
     const indexOfReference = this.children.indexOf(referenceNode);
     if (indexOfReference === -1) {
       throw new Error('Reference node is not a child of this node');
@@ -234,18 +219,18 @@ abstract class ContainerNode {
   /**
    * Find a node by its URI.
    *
-   * @param uri The URI of the node we want to find.
+   * @param id The ID of the node we want to find.
    * @returns The node or undefined if no such node exists.
    */
-  getNodeByUri(uri: string): Optional<Node> {
-    const foundNode = this.indexByUri.get(uri);
+  getNodeById(id: string): Optional<TrackNode | GroupNode> {
+    const foundNode = this.indexById.get(id);
     if (foundNode) {
       return foundNode;
     } else {
       // Recurse our children
       for (const child of this._children) {
         if (child instanceof ContainerNode) {
-          const foundNode = child.getNodeByUri(uri);
+          const foundNode = child.getNodeById(id);
           if (foundNode) return foundNode;
         }
       }
@@ -268,44 +253,8 @@ abstract class ContainerNode {
     else return undefined;
   }
 
-  /**
-   * Get a group by its URI.
-   *
-   * Nodes in this workspace are indexed on their URI, so lookups are fast.
-   *
-   * @param uri - The URI of the group to look up.
-   * @returns The group node if it exists in this workspace, otherwise
-   * undefined.
-   */
-  getGroupByUri(uri: string): Optional<GroupNode> {
-    const node = this.getNodeByUri(uri);
-    if (node instanceof GroupNode) return node;
-    else return undefined;
-  }
-}
-
-export class GroupNode extends ContainerNode {
-  // A unique URI used to identify this group
-  public uri: string;
-
-  // Optional URI of a track to show on this group's header.
-  public headerTrackUri?: string;
-
-  // If true, this track will not show a header & permanently expanded.
-  public headless: boolean;
-
-  // Optional sort order, which workspaces may or may not take advantage of for
-  // sorting when displaying the workspace.
-  public sortOrder?: number;
-
-  // Whether this node is collapsed ot not.
-  private _collapsed: boolean;
-
-  constructor(displayName: string) {
-    super(displayName);
-    this._collapsed = true;
-    this.headless = false;
-    this.uri = uuidv4();
+  getNodeByUri(uri: string): Optional<TrackNode | GroupNode> {
+    return this.flatNodes.find((t) => t.uri === uri);
   }
 
   expand(): void {
@@ -335,16 +284,68 @@ export class GroupNode extends ContainerNode {
 export type Node = TrackNode | GroupNode;
 
 /**
+ * A TrackNode is a node that has a required URI. It's not really a track after
+ * all if it doesn't show an actual track on it.
+ *
+ * This requirement makes the logic around handling this track much simpler in a
+ * lot of places.
+ *
+ * TrackNodes are the only ones that can thusfar be pinned.
+ */
+export class TrackNode extends ContainerNode {
+  public uri: string;
+
+  constructor(uri: string, displayName: string) {
+    // Use the uri for the track URI & the id of this track
+    super(uri);
+    this.uri = uri;
+    this.displayName = displayName;
+  }
+
+  remove(): void {
+    this.workspace?.unpinTrack(this);
+    this.parent?.removeChild(this);
+  }
+
+  pin(): void {
+    this.workspace?.pinTrack(this);
+  }
+
+  unpin(): void {
+    this.workspace?.unpinTrack(this);
+  }
+
+  get isPinned(): boolean {
+    return Boolean(this.workspace?.pinnedTracks.includes(this));
+  }
+}
+
+/**
+ * A GroupNode is a node with an optional track uri. They cannot be pinned. It
+ * is a track with a looser set of requirements. An optional URI, and cannot be
+ * pinned as a result (anything that can be pinned must have a URI).
+ */
+export class GroupNode extends ContainerNode {
+  // Optional URI of a track to show on this group's header.
+  public uri?: string;
+
+  constructor(id?: string) {
+    super(id ?? uuidv4());
+    this.areaSelectionsPropagateToChildren = true;
+    this.isSummary = true;
+  }
+}
+
+/**
  * Defines a workspace containing a track tree and a pinned area.
  */
 export class Workspace extends ContainerNode {
   public pinnedTracks: Array<TrackNode>;
-  public readonly uuid: string;
 
   constructor(displayName: string) {
-    super(displayName);
+    super(uuidv4());
+    this.displayName = displayName;
     this.pinnedTracks = [];
-    this.uuid = uuidv4();
   }
 
   /**

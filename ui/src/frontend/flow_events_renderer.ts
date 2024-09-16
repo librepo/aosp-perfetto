@@ -62,11 +62,11 @@ export function renderFlows(
   });
 
   // Create indexes for the tracks and groups by key for quick access
-  const trackPanelsByKey = new Map(
+  const trackPanelsByUri = new Map(
     panels.map((panel) => [panel.panel.trackUri, panel]),
   );
-  const groupPanelsByKey = new Map(
-    panels.map((panel) => [panel.panel.groupUri, panel]),
+  const groupPanelsById = new Map(
+    panels.map((panel) => [panel.panel.groupId, panel]),
   );
 
   // Build a track index on trackIds. Note: We need to find the track nodes
@@ -140,7 +140,7 @@ export function renderFlows(
       return undefined;
     }
 
-    const trackPanel = trackPanelsByKey.get(track.uri);
+    const trackPanel = trackPanelsByUri.get(track.uri);
     if (trackPanel) {
       const trackRect = trackPanel.rect;
       const sliceRectRaw = trackPanel.panel.getSliceVerticalBounds?.(depth);
@@ -166,7 +166,7 @@ export function renderFlows(
     } else {
       // If we didn't find a track, it might inside a group, so check for the group
       const group = track.closestVisibleAncestor;
-      const groupPanel = group && groupPanelsByKey.get(group.uri);
+      const groupPanel = group && groupPanelsById.get(group.id);
       if (groupPanel) {
         return {
           kind: 'point',

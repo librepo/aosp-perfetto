@@ -298,7 +298,8 @@ class AsyncSlicePlugin implements PerfettoPlugin {
       if (existingGroup) {
         existingGroup.insertChildInOrder(track);
       } else {
-        const group = new GroupNode(name);
+        const group = new GroupNode();
+        group.displayName = name;
         globals.workspace.insertChildInOrder(group);
         groupMap.set(name, group);
         group.insertChildInOrder(track);

@@ -303,7 +303,7 @@ class CoreCommandsPlugin implements PerfettoPlugin {
       callback: async () => {
         const workspaceManager = globals.workspaceManager;
         const options = workspaceManager.all.map((ws) => {
-          return {key: ws.uuid, displayName: ws.displayName};
+          return {key: ws.id, displayName: ws.displayName};
         });
         const workspaceUuid = await ctx.omnibox.prompt(
           'Choose a workspace...',
@@ -311,7 +311,7 @@ class CoreCommandsPlugin implements PerfettoPlugin {
         );
         if (workspaceUuid === undefined) return;
         const workspace = workspaceManager.all.find(
-          (ws) => ws.uuid === workspaceUuid,
+          (ws) => ws.id === workspaceUuid,
         );
         if (workspace) {
           workspaceManager.switchWorkspace(workspace);
