@@ -1,0 +1,45 @@
+android_blocking_calls_cuj_per_frame_metric {
+  cuj {
+    name: "BACK_PANEL_ARROW"
+    process {
+    name: "com.android.systemui"
+    uid: 10001
+    pid: 5000
+    }
+    blocking_calls {
+      name: "animation"
+      max_dur_ms: 2.0
+      max_dur_ns: 2000000
+      mean_dur_ms: 1.0
+      mean_dur_ns: 1000000
+      max_cnt: 1.0
+      mean_cnt: 0.5
+    }
+    blocking_calls {
+      name: "binder transaction"
+      max_dur_ms: 2.5
+      max_dur_ns: 2500000
+      mean_dur_ms: 0.75
+      mean_dur_ns: 750000
+      max_cnt: 1.0
+      mean_cnt: 0.5
+    }
+  }
+  cuj {
+    name: "CUJ_NAME"
+    process {
+      name: "com.google.android.apps.nexuslauncher"
+      uid: 10002
+      pid: 6000
+    }
+    blocking_calls {
+      name: "animation"
+      max_dur_ms: 2.0
+      max_dur_ns: 2000000
+      mean_dur_ms: 1.5
+      mean_dur_ns: 1500000
+      max_cnt: 1.0
+      mean_cnt: 1.0
+    }
+  }
+}
