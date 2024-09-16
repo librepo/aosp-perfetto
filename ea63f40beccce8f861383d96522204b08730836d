@@ -3,6 +3,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1ab6a55_8fe36fc4",
+        "filename": "ui/src/core_plugins/cpu_freq/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-16T12:59:53Z",
+      "side": 1,
+      "message": "Nit: Can you remove the brackets around `cpu`. In SQL, distinct is a property of the select not the column, so if someone added more columns later the distinct would be applied to all of them, which would probably be unexpected.\n\n```\nselect distinct cpu from ...\n```",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "40fdeb15_559b335c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/cpu_freq/index.ts",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "      \u0027select distinct cpu from cpu_counter_track order by cpu;\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ea63f40beccce8f861383d96522204b08730836d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4bbc581_87e01708",
         "filename": "ui/src/core_plugins/cpu_freq/index.ts",
         "patchSetId": 4
