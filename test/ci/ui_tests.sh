@@ -15,6 +15,8 @@
 
 source $(dirname ${BASH_SOURCE[0]})/common.sh
 
+export CI=1
+
 infra/perfetto.dev/build
 
 ui/build --out ${OUT_PATH}

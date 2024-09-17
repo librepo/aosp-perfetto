@@ -152,7 +152,6 @@ async function main() {
   parser.add_argument('--no-build', '-n', {action: 'store_true'});
   parser.add_argument('--no-wasm', '-W', {action: 'store_true'});
   parser.add_argument('--run-unittests', '-t', {action: 'store_true'});
-  parser.add_argument('--run-integrationtests', '-T', {action: 'store_true'});
   parser.add_argument('--debug', '-d', {action: 'store_true'});
   parser.add_argument('--bigtrace', {action: 'store_true'});
   parser.add_argument('--open-perfetto-trace', {action: 'store_true'});
@@ -315,9 +314,6 @@ async function main() {
   }
   if (args.run_unittests) {
     runTests('jest.unittest.config.js');
-  }
-  if (args.run_integrationtests) {
-    runTests('jest.integrationtest.config.js');
   }
 }
 
