@@ -57,6 +57,30 @@
       ],
       "revId": "868ce64a950540a90a4c51788862329735ff611c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91ae5a5d_69493875",
+        "filename": "ui/src/plugins/com.google.android.GoogleCamera/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1967025
+      },
+      "writtenOn": "2024-09-17T15:26:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bedb418a_59a4c8f9",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 56
+      },
+      "revId": "868ce64a950540a90a4c51788862329735ff611c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
