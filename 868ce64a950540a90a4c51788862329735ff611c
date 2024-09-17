@@ -16,6 +16,47 @@
       "message": "Could you add a BUG\u003d link that explains why doing this?\nOr just explain it in the commit log?\nHaving nested loops is fine if necessary, but some explanation will help future modification.",
       "revId": "868ce64a950540a90a4c51788862329735ff611c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bedb418a_59a4c8f9",
+        "filename": "ui/src/plugins/com.google.android.GoogleCamera/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-17T13:07:11Z",
+      "side": 1,
+      "message": "`workspace.flatTracks()` isn\u0027t very efficient right now, so I\u0027d flip these two loops so that flatTracks is only called once.",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 56
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bf7e90e6_0d539832",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/com.google.android.GoogleCamera/index.ts",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "    this.ctx.workspace.flatTracks.forEach((track) \u003d\u003e {\n      trackNames.forEach((trackName) \u003d\u003e {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "868ce64a950540a90a4c51788862329735ff611c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
