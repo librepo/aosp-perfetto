@@ -16,6 +16,23 @@
       "message": "LGTM if CI is happy",
       "revId": "12863b9ac312e469709961e00c59112236da9d4d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eeefc8c_f5bb3e1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-17T12:01:42Z",
+      "side": 1,
+      "message": "CI seems happy already as per ci.perfetto.dev",
+      "revId": "12863b9ac312e469709961e00c59112236da9d4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
