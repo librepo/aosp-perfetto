@@ -3,6 +3,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9d65f05_81bc3e65",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-17T23:28:23Z",
+      "side": 1,
+      "message": "This should not be necessary anymore: plugins can group their tracks themselves without needing to change anything outside their code.",
+      "range": {
+        "startLine": 163,
+        "startChar": 33,
+        "endLine": 164,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "11d3361f_1b7474fe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/controller/track_decider.ts",
+              "range": {
+                "startLine": 163,
+                "startChar": 0,
+                "endLine": 164,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "0f24c291e2926601588e43ad2399dae3fc188543",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "648571e3_e914f999",
         "filename": "ui/src/plugins/com.google.android.clockwork.InputEvents/query_strings.ts",
         "patchSetId": 3
