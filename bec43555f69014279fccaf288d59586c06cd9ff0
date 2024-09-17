@@ -40,6 +40,30 @@
       ],
       "revId": "bec43555f69014279fccaf288d59586c06cd9ff0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07502ac0_d1803d92",
+        "filename": "docs/toc.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-17T16:24:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17c112ad_f9058dea",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 64
+      },
+      "revId": "bec43555f69014279fccaf288d59586c06cd9ff0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
