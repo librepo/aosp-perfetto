@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d97d34f_ded7ec15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-17T11:33:06Z",
+      "side": 1,
+      "message": "Nice! Really loving seeing globals usage being removed.",
+      "revId": "8ee5363fd4db1aadc6c8f7ada87cf7289e09cdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e6c205_d548c815",
+        "filename": "ui/src/core/note_manager.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-17T11:33:06Z",
+      "side": 1,
+      "message": "I know this isn\u0027t part of this CL, but this issue screams to me that we\u0027ve defined the boundaries of our manager classes incorrectly. If all the functionality of node manager and selection manager were in the same scope, we wouldn\u0027t have this problem. (I\u0027m not saying this is a good solution, just pointing out that we wouldn\u0027t have this problem).\n\nIMO, we should rethink the boundaries between the managers, and maybe move some functionality up a level.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 47
+      },
+      "revId": "8ee5363fd4db1aadc6c8f7ada87cf7289e09cdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3507b24_9cb3fef0",
+        "filename": "ui/src/frontend/aggregation_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-17T11:33:06Z",
+      "side": 1,
+      "message": "Also not part of this CL, but I really feel like `TraceAttrs` addresses cases of _incidental_ duplication.\n\nFor example, if someone wanted to pass another attribute to `AreaDetailsPanel`, they might be tempted to add it to `TraceAttrs`, which would be break every other place that uses it. They might be tempted at this point to make it optional, which would be horrible.\n\nI think we should probably just have `AreaDetailsPanelAttrs` here, and in the various other places that use `TraceAttrs`.",
+      "range": {
+        "startLine": 47,
+        "startChar": 51,
+        "endLine": 47,
+        "endChar": 61
+      },
+      "revId": "8ee5363fd4db1aadc6c8f7ada87cf7289e09cdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35b1b4ff_3c9bd2a9",
+        "filename": "ui/src/frontend/base_counter_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-17T11:33:06Z",
+      "side": 1,
+      "message": "private?",
+      "range": {
+        "startLine": 913,
+        "startChar": 0,
+        "endLine": 915,
+        "endChar": 3
+      },
+      "revId": "8ee5363fd4db1aadc6c8f7ada87cf7289e09cdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23324d1a_31aff9d0",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-17T11:33:06Z",
+      "side": 1,
+      "message": "Private?",
+      "range": {
+        "startLine": 963,
+        "startChar": 0,
+        "endLine": 965,
+        "endChar": 3
+      },
+      "revId": "8ee5363fd4db1aadc6c8f7ada87cf7289e09cdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86f25ac7_d46d6a7b",
+        "filename": "ui/src/frontend/bottom_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-17T11:33:06Z",
+      "side": 1,
+      "message": "Protected?",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 3
+      },
+      "revId": "8ee5363fd4db1aadc6c8f7ada87cf7289e09cdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2a83004_5aadab32",
+        "filename": "ui/src/frontend/sql_table_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-17T11:33:06Z",
+      "side": 1,
+      "message": "Nice!",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 15
+      },
+      "revId": "8ee5363fd4db1aadc6c8f7ada87cf7289e09cdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e700de6b_7dbfa119",
+        "filename": "ui/src/frontend/sql_table_tab_command.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-17T11:33:06Z",
+      "side": 1,
+      "message": "I previously broke this dependency cycle by using a command instead. What was wrong with that approach?\n\nFWIW: I\u0027m a big fan of having an extensible context menu for slices. I originally attempted to fix this very same dependency cycle by creating an extensible context menu for query result tabs, so the \u0027add debug track\u0027 button and meny could be moved to a plugin, but this approach was not very popular....",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "8ee5363fd4db1aadc6c8f7ada87cf7289e09cdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "511f0aab_958ab1c0",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-17T11:33:06Z",
+      "side": 1,
+      "message": "Some of these commands actually are useful before the trace loads - most notably \"Open Command Palette\"!",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 66
+      },
+      "revId": "8ee5363fd4db1aadc6c8f7ada87cf7289e09cdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

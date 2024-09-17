@@ -40,6 +40,117 @@
       ],
       "revId": "aad8d21d7f82d27d1bc9a2288d0e7da5088770c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08cbe28d_424b1bba",
+        "filename": "ui/src/core_plugins/commands/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-17T11:33:06Z",
+      "side": 0,
+      "message": "This command was introduced to fix a dependency cycle between SQL table and debug tracks, but it looks like Primiano has fixed it another way.\n\nTLDR: This command is no longer used AFAICT.",
+      "parentUuid": "f713b705_b72e6c44",
+      "range": {
+        "startLine": 277,
+        "startChar": 7,
+        "endLine": 293,
+        "endChar": 7
+      },
+      "revId": "aad8d21d7f82d27d1bc9a2288d0e7da5088770c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d7c61b4_cdbc275b",
+        "filename": "ui/src/frontend/aggregation_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-17T11:33:06Z",
+      "side": 0,
+      "message": "Nice!",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 3
+      },
+      "revId": "aad8d21d7f82d27d1bc9a2288d0e7da5088770c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35a13d08_94c57fa4",
+        "filename": "ui/src/frontend/debug_tracks/debug_tracks.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-17T11:33:06Z",
+      "side": 0,
+      "message": "Nice!",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f1e2a41e_6c373a60",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/debug_tracks/debug_tracks.ts",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "// Names of the columns of the underlying view to be used as ts / dur / name.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "aad8d21d7f82d27d1bc9a2288d0e7da5088770c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e91fbc_bdf05d47",
+        "filename": "ui/src/frontend/get_engine.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-17T11:33:06Z",
+      "side": 0,
+      "message": "NICE!",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "aad8d21d7f82d27d1bc9a2288d0e7da5088770c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
