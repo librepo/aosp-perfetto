@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1803199_b14659ea",
+        "filename": "ui/src/test/ui_integrationtest.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-17T12:01:47Z",
+      "side": 1,
+      "message": "Can we remove this if it\u0027s no longer used?",
+      "revId": "31bc7065c53e96dcf78a1138fd23698a20229a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
