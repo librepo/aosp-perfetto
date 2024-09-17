@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17c112ad_f9058dea",
+        "filename": "docs/toc.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-17T16:16:07Z",
+      "side": 1,
+      "message": "This should removed.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "69f04184_d20542ea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/toc.md",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "bec43555f69014279fccaf288d59586c06cd9ff0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
