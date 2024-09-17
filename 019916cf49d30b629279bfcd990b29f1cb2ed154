@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "948df843_a6487080",
+        "filename": "src/profiling/perf/common_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3461088
+      },
+      "writtenOn": "2024-09-17T07:23:47Z",
+      "side": 1,
+      "message": "Should be fixed",
+      "parentUuid": "e2a06d4b_f1c98919",
+      "range": {
+        "startLine": 42,
+        "startChar": 24,
+        "endLine": 42,
+        "endChar": 39
+      },
+      "revId": "019916cf49d30b629279bfcd990b29f1cb2ed154",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a74f74f_2c8a48f0",
@@ -85,6 +109,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bb5ac82_1d8e270b",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 3461088
+      },
+      "writtenOn": "2024-09-17T07:23:47Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "9a74f74f_2c8a48f0",
+      "range": {
+        "startLine": 248,
+        "startChar": 27,
+        "endLine": 248,
+        "endChar": 44
+      },
+      "revId": "019916cf49d30b629279bfcd990b29f1cb2ed154",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c84be7a_1d1dd9ef",
@@ -98,6 +146,30 @@
       "writtenOn": "2024-08-20T01:51:26Z",
       "side": 1,
       "message": "nit: `follower_events_` (ditto for the accessor).",
+      "range": {
+        "startLine": 188,
+        "startChar": 27,
+        "endLine": 188,
+        "endChar": 44
+      },
+      "revId": "019916cf49d30b629279bfcd990b29f1cb2ed154",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b22b457_4f4504d1",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 3461088
+      },
+      "writtenOn": "2024-09-17T07:23:47Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "5c84be7a_1d1dd9ef",
       "range": {
         "startLine": 188,
         "startChar": 27,
@@ -155,6 +227,30 @@
           ]
         }
       ],
+      "revId": "019916cf49d30b629279bfcd990b29f1cb2ed154",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca74f610_ddddfbd7",
+        "filename": "src/profiling/perf/event_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 3461088
+      },
+      "writtenOn": "2024-09-17T07:23:47Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "2820b86b_96a77ad6",
+      "range": {
+        "startLine": 111,
+        "startChar": 32,
+        "endLine": 111,
+        "endChar": 46
+      },
       "revId": "019916cf49d30b629279bfcd990b29f1cb2ed154",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

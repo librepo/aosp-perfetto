@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3bb764a_29cf40d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3461088
+      },
+      "writtenOn": "2024-09-17T07:23:47Z",
+      "side": 1,
+      "message": "Ryan, Lalit, \n\nI think I have addressed all your comments. The commits have been split in to as well. \n\nHowever I did forgot to hit reply in Gerrit about 1 month ago when I updated the patch. My apologies for that.",
+      "revId": "d4489a5fdbbd4786c016a44bed88ffe868c7da92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
