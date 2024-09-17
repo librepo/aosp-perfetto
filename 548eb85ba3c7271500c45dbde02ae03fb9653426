@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "743ae1e5_6dbf26d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-17T11:53:34Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "548eb85ba3c7271500c45dbde02ae03fb9653426",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a0f1fae_fd1917d5",
+        "filename": "ui/src/public/lib/query_table/query_result_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-17T11:53:34Z",
+      "side": 1,
+      "message": "`\u0027../debug_tracks/add_debug_track_menu\u0027`?",
+      "range": {
+        "startLine": 23,
+        "startChar": 7,
+        "endLine": 23,
+        "endChar": 63
+      },
+      "revId": "548eb85ba3c7271500c45dbde02ae03fb9653426",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
