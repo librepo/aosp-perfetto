@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed2eb30_9761be52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1884002
+      },
+      "writtenOn": "2024-09-17T12:02:31Z",
+      "side": 1,
+      "message": "Could you add a BUG\u003d link that explains why doing this?\nOr just explain it in the commit log?\nHaving nested loops is fine if necessary, but some explanation will help future modification.",
+      "revId": "868ce64a950540a90a4c51788862329735ff611c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
