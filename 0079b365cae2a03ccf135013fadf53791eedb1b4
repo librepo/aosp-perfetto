@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ef7de46_b3a65e89",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-17T12:00:46Z",
+      "side": 1,
+      "message": "There are a bunch of ways the workspace can be modified that don\u0027t end up calling these change listeners. E.g. all the public mutable properties of the various nodes. \n\nWe should attempt to make this exhaustive, by wrapping access to these properties in getters/setters, or if we only use this for raf then we should just use mithril\u0027s auto redraw and avoid all this complication.",
+      "range": {
+        "startLine": 351,
+        "startChar": 0,
+        "endLine": 351,
+        "endChar": 65
+      },
+      "revId": "0079b365cae2a03ccf135013fadf53791eedb1b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
