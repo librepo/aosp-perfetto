@@ -64,6 +64,71 @@
       },
       "revId": "bec43555f69014279fccaf288d59586c06cd9ff0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06f1a1df_d8865e86",
+        "filename": "docs/toc.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-17T22:39:59Z",
+      "side": 1,
+      "message": "Still not gone?",
+      "parentUuid": "07502ac0_d1803d92",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 64
+      },
+      "revId": "bec43555f69014279fccaf288d59586c06cd9ff0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebc995c0_9bfb1e3c",
+        "filename": "docs/toc.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-17T22:39:59Z",
+      "side": 1,
+      "message": "Bigtrace (multi-machine) and Bigrace (single-machine) should both be linked here: I think I sent both offline.\n\nAlso we should add a note in those docs that Googlers should look at go/bigtrace instead.",
+      "range": {
+        "startLine": 55,
+        "startChar": 64,
+        "endLine": 56,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "313a80df_06c2f607",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/toc.md",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "    * [BigTrace](deployment/deploying-bigtrace.md)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bec43555f69014279fccaf288d59586c06cd9ff0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
