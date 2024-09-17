@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1662bbca_e14595ff",
+        "filename": "ui/src/public/lib/debug_tracks/debug_tracks.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-17T11:43:43Z",
+      "side": 0,
+      "message": "Not to do with the CL, but I think this is a good example of what\u0027s wrong with our approach of adding the raf.scheduleFullRedraw() calls to the places where state is manipulated.\n\nIt\u0027s impossible to tell from this change whether raf is scheduled or not, and thus it\u0027s impossible to tell whether this change will cause issues.\n\nIf we move the raf scheduling to the raw event handlers (or better yet use mihtril\u0027s auto redraw system) \u0026 query result callbacks, then we\u0027ll no longer have this problem.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 27
+      },
+      "revId": "00f3ed6cfff760a7d3e98756c9402c5e988f735c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
