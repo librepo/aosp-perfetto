@@ -90,6 +90,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10255f21_8f307d55",
+        "filename": "docs/toc.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-18T11:00:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06f1a1df_d8865e86",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 64
+      },
+      "revId": "bec43555f69014279fccaf288d59586c06cd9ff0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebc995c0_9bfb1e3c",
@@ -127,6 +151,30 @@
           ]
         }
       ],
+      "revId": "bec43555f69014279fccaf288d59586c06cd9ff0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd3928d8_1e894254",
+        "filename": "docs/toc.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-18T11:00:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebc995c0_9bfb1e3c",
+      "range": {
+        "startLine": 55,
+        "startChar": 64,
+        "endLine": 56,
+        "endChar": 67
+      },
       "revId": "bec43555f69014279fccaf288d59586c06cd9ff0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
