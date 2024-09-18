@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fdf74c4_c55aba93",
+        "filename": "docs/toc.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-18T11:02:50Z",
+      "side": 1,
+      "message": "Bigtrace",
+      "range": {
+        "startLine": 55,
+        "startChar": 7,
+        "endLine": 55,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7c49d71a_f4de3772",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/toc.md",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "    * [Bigtrace](deployment/deploying-bigtrace-on-a-single-machine.md)\n    * [Bigtrace on Kubernetes](deployment/deploying-bigtrace-on-kubernetes.md)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0aef5766fde17d2dc86f60a40e147ed1e51b8443",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd877857_2ac4f3cf",
+        "filename": "docs/toc.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-18T11:02:50Z",
+      "side": 1,
+      "message": "nit Bigtraace",
+      "range": {
+        "startLine": 56,
+        "startChar": 7,
+        "endLine": 56,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bc355699_c59fe071",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/toc.md",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "    * [BigTrace on Kubernetes](deployment/deploying-bigtrace-on-gke.md)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0aef5766fde17d2dc86f60a40e147ed1e51b8443",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
