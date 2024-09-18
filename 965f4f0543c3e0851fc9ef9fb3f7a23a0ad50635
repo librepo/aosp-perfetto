@@ -70,6 +70,30 @@
       },
       "revId": "965f4f0543c3e0851fc9ef9fb3f7a23a0ad50635",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaa218c8_29bfe60e",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-18T17:11:19Z",
+      "side": 1,
+      "message": "My only issue with using the SQL table is that folks need to learn a new API - they can\u0027t just use SQL which is quite familiar to a lot of folks nowadays.\n\nThat said, if converting to using it would provide value then maybe it\u0027s worth looking into? @lukechang@google.com, I\u0027ll leave it up to you.",
+      "parentUuid": "910ad921_77b751cf",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 0
+      },
+      "revId": "965f4f0543c3e0851fc9ef9fb3f7a23a0ad50635",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
