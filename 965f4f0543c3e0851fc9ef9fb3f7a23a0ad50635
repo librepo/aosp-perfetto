@@ -46,6 +46,30 @@
       },
       "revId": "965f4f0543c3e0851fc9ef9fb3f7a23a0ad50635",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "910ad921_77b751cf",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-18T15:12:05Z",
+      "side": 1,
+      "message": "By `core` I mean `core_plugins/sched/`, not `core/` itself.\n\nHere we just need to display a sched table, which:\n- Has a filter on state (\u0027R\u0027 / \u0027R+\u0027);\n- Has a filter on the ts / dur (\"intersects with visible window\")\n- Sorted by ts DESC;\n\nThis is very close to what e.g. pivot-table-to-slice-list already does: https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/frontend/pivot_table.ts;l\u003d136;drc\u003d27b7b58fe5d3268f3d377ac89398cb47a4e5d9b1",
+      "parentUuid": "c3da62ba_5d87d1be",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 0
+      },
+      "revId": "965f4f0543c3e0851fc9ef9fb3f7a23a0ad50635",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
