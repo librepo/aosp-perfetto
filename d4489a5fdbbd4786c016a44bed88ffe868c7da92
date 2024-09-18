@@ -68,6 +68,24 @@
       "parentUuid": "b293aad3_70dbf482",
       "revId": "d4489a5fdbbd4786c016a44bed88ffe868c7da92",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e57662f_e87b7729",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-18T16:07:04Z",
+      "side": 1,
+      "message": "These are failures on the Perfetto CI tab which should be publicly usable. Reposting the links:\nhttps://ci.perfetto.dev/#!/logs/20240917132810--cls-3115899-6--linux-clang-x86_64-tsan\nhttps://ci.perfetto.dev/#!/logs/20240917132810--cls-3115899-6--linux-clang-x86_64-tsan\nhttps://ci.perfetto.dev/#!/logs/20240917132810--cls-3115899-6--linux-clang-x86_64-asan_lsan\n\nThe CI homepage  is https://ci.perfetto.dev/#!/cls which summarises all the pending CLs",
+      "parentUuid": "3dc942e4_1093da10",
+      "revId": "d4489a5fdbbd4786c016a44bed88ffe868c7da92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
