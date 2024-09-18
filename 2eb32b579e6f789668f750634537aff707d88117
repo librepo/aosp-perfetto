@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba112cb2_e292460c",
+        "filename": "src/trace_processor/sqlite/sqlite_engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-18T11:04:22Z",
+      "side": 1,
+      "message": "means that someone",
+      "range": {
+        "startLine": 61,
+        "startChar": 63,
+        "endLine": 61,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3602b2af_321388f3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/sqlite/sqlite_engine.cc",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "    // intuition: SQLITE_MISUSE for sqlite3_config really means that someone\n    // else has already initialized SQLite. As we are an embeddable library,\n    // it\u0027s very possible that the process embedding us has initialized SQLite\n    // in a different way to what we want to do and, if so, we should respect\n    // their choice.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2eb32b579e6f789668f750634537aff707d88117",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
