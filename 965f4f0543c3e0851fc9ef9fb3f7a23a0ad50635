@@ -22,6 +22,30 @@
       },
       "revId": "965f4f0543c3e0851fc9ef9fb3f7a23a0ad50635",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3da62ba_5d87d1be",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-18T15:00:42Z",
+      "side": 1,
+      "message": "I don\u0027t think it should be part of the core: the core shouldn\u0027t even know about threads or processes.\n\nCould you perhaps show us how you would implement this using your SQL table?",
+      "parentUuid": "3f317d0d_6c8bc98a",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 0
+      },
+      "revId": "965f4f0543c3e0851fc9ef9fb3f7a23a0ad50635",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
