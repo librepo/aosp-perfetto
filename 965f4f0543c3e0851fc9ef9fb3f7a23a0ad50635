@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f317d0d_6c8bc98a",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-18T13:12:51Z",
+      "side": 1,
+      "message": "I think that we should support this in the core rather than just a command to run a query.\n\nNowadays we support showing the latencies in the table (see `Show table: thread_state` command) — it supports filtering and sorting. The only thing that it\u0027s missing is the ability to filter to the current window, but it shouldn\u0027t be too difficult to add.",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 0
+      },
+      "revId": "965f4f0543c3e0851fc9ef9fb3f7a23a0ad50635",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
