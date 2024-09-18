@@ -1,4 +1,4 @@
-// Copyright (C) 2021 The Android Open Source Project
+// Copyright (C) 2024 The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,13 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-module.exports = async function() {
-  const proc = global.__DEV_SERVER__;
-  // Kill the HTTP server.
-  proc.kill();
-  for (;;) {
-    if (proc.exitCode !== null || proc.killed) break;
-    console.log('Waiting for dev server termination');
-    await new Promise((r) => setTimeout(r, 1000));
-  }
-};
+export interface IdleDetectorWindow {
+  waitForPerfettoIdle: (minIdleMs?: number) => Promise<void>;
+}
