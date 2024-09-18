@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38a3d159_829617b1",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-09-18T22:44:45Z",
+      "side": 1,
+      "message": "Sg! I added this to the FILTER_OPTION_TO_OP.",
+      "parentUuid": "92dd4f71_a3fbefe2",
+      "range": {
+        "startLine": 192,
+        "startChar": 10,
+        "endLine": 192,
+        "endChar": 21
+      },
+      "revId": "6995b5089d7d1aa9477c9a726d5a327224270f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "414fb7a5_8f8d0606",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-13T14:55:56Z",
       "side": 1,
       "message": "Hm, I think we would always want to just filter by the primary column?",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 0
+      },
+      "revId": "6995b5089d7d1aa9477c9a726d5a327224270f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c881361_37bc9175",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-09-18T22:44:45Z",
+      "side": 1,
+      "message": "Perhaps I\u0027m misunderstanding something? I noticed that filtering by primaryColumn ends up filtering on the utid for the process and thread columns instead of the name. Since the original goal of adding the filters to the column heads was to allow glob filtering for process names, I figured we would need to use the dependentColumns instead?",
+      "parentUuid": "414fb7a5_8f8d0606",
       "range": {
         "startLine": 195,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e785739e_a9deef8f",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-09-18T22:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9b32802_5de913b0",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 41
+      },
+      "revId": "6995b5089d7d1aa9477c9a726d5a327224270f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0c1c72e_fb392f1e",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-09-13T14:55:56Z",
       "side": 1,
       "message": "Do we actually need it? I would expect this to work automatically.",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 0
+      },
+      "revId": "6995b5089d7d1aa9477c9a726d5a327224270f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f246725_5ebc5645",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-09-18T22:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0c1c72e_fb392f1e",
       "range": {
         "startLine": 250,
         "startChar": 0,
