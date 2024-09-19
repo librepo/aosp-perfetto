@@ -72,8 +72,10 @@ export interface SqlDataSource {
 function addDebugTrack(trackName: string, uri: string): void {
   const debugTrackId = ++debugTrackCount;
   const displayName = trackName.trim() || `Debug Track ${debugTrackId}`;
-  const track = new TrackNode(uri, displayName);
-  globals.workspace.prependChild(track);
+  const track = new TrackNode();
+  track.uri = uri;
+  track.title = displayName;
+  globals.workspace.addChildFirst(track);
   track.pin();
   raf.scheduleFullRedraw();
 }

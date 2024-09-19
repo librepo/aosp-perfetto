@@ -62,11 +62,11 @@ export function renderFlows(
   });
 
   // Create indexes for the tracks and groups by key for quick access
-  const trackPanelsByKey = new Map(
+  const trackPanelsByUri = new Map(
     panels.map((panel) => [panel.panel.trackUri, panel]),
   );
   const groupPanelsByKey = new Map(
-    panels.map((panel) => [panel.panel.groupUri, panel]),
+    panels.map((panel) => [panel.panel.groupKey, panel]),
   );
 
   // Build a track index on trackIds. Note: We need to find the track nodes
@@ -75,11 +75,13 @@ export function renderFlows(
 
   const trackIdToTrack = new Map<number, TrackNode>();
   globals.workspace.flatTracks.forEach((track) =>
-    globals.trackManager
-      .getTrack(track.uri)
-      ?.tags?.trackIds?.forEach((trackId) =>
-        trackIdToTrack.set(trackId, track),
-      ),
+    track.uri
+      ? globals.trackManager
+          .getTrack(track.uri)
+          ?.tags?.trackIds?.forEach((trackId) =>
+            trackIdToTrack.set(trackId, track),
+          )
+      : undefined,
   );
 
   const drawFlow = (flow: Flow, hue: number) => {
@@ -140,7 +142,7 @@ export function renderFlows(
       return undefined;
     }
 
-    const trackPanel = trackPanelsByKey.get(track.uri);
+    const trackPanel = trackPanelsByUri.get(track.uri);
     if (trackPanel) {
       const trackRect = trackPanel.rect;
       const sliceRectRaw = trackPanel.panel.getSliceVerticalBounds?.(depth);
@@ -165,8 +167,8 @@ export function renderFlows(
       }
     } else {
       // If we didn't find a track, it might inside a group, so check for the group
-      const group = track.closestVisibleAncestor;
-      const groupPanel = group && groupPanelsByKey.get(group.uri);
+      const group = track.findClosestVisibleAncestor();
+      const groupPanel = groupPanelsByKey.get(group.key);
       if (groupPanel) {
         return {
           kind: 'point',

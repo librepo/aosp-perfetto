@@ -45,7 +45,7 @@ export interface Panel {
   render(): m.Children;
   readonly selectable: boolean;
   readonly trackUri?: string; // Defined if this panel represents are track
-  readonly groupUri?: string; // Defined if this panel represents a group - i.e. a group summary track
+  readonly groupKey?: string; // Defined if this panel represents a group - i.e. a group summary track
   renderCanvas(ctx: CanvasRenderingContext2D, size: Size2D): void;
   getSliceVerticalBounds?(depth: number): Optional<VerticalBounds>;
 }
@@ -185,19 +185,18 @@ export class PanelContainer
       globals.timeline.areaY.end + TOPBAR_HEIGHT,
     );
     // Get the track ids from the panels.
-    const tracks = [];
+    const tracks: string[] = [];
     for (const panel of panels) {
       if (panel.trackUri !== undefined) {
         tracks.push(panel.trackUri);
         continue;
       }
-      if (panel.groupUri !== undefined) {
-        const trackGroup = globals.workspace.getGroupByUri(panel.groupUri);
-        // Only select a track group and all child tracks if it is closed.
-        if (trackGroup && trackGroup.collapsed) {
-          tracks.push(panel.groupUri);
-          for (const track of trackGroup.flatTracks) {
-            tracks.push(track.uri);
+      if (panel.groupKey !== undefined) {
+        const group = globals.workspace.getTrackByKey(panel.groupKey);
+        // Only select a track group and all child tracks if it is collapsed
+        if (group && group.collapsed) {
+          for (const track of group.flatTracks) {
+            track.uri && tracks.push(track.uri);
           }
         }
       }
@@ -337,7 +336,7 @@ export class PanelContainer
       const panel = assertExists(this.panelById.get(panelId));
 
       // NOTE: the id can be undefined for singletons like overview timeline.
-      const key = panel.trackUri || panel.groupUri || '';
+      const key = panel.trackUri || panel.groupKey || '';
       const rect = panelElement.getBoundingClientRect();
       this.panelInfos.push({
         trackOrGroupKey: key,

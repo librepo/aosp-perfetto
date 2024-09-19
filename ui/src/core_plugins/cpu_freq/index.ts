@@ -78,9 +78,11 @@ class CpuFreq implements PerfettoPlugin {
           },
           track: new CpuFreqTrack(config, ctx.engine),
         });
-        const trackNode = new TrackNode(uri, title);
+        const trackNode = new TrackNode();
+        trackNode.uri = uri;
+        trackNode.title = title;
         trackNode.sortOrder = -40;
-        ctx.workspace.insertChildInOrder(trackNode);
+        ctx.workspace.addChildInOrder(trackNode);
       }
     }
   }
