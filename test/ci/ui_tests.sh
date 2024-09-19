@@ -15,6 +15,8 @@
 
 source $(dirname ${BASH_SOURCE[0]})/common.sh
 
+export CI=1
+
 infra/perfetto.dev/build
 
 ui/build --out ${OUT_PATH}
@@ -24,6 +26,7 @@ cp -a ${OUT_PATH}/ui/dist/ /ci/artifacts/ui
 ui/run-unittests --out ${OUT_PATH} --no-build
 
 set +e
+(cd ui; ./pnpm exec playwright install chrome)
 ui/run-integrationtests --out ${OUT_PATH} --no-build
 RES=$?
 
