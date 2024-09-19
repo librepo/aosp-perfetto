@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f451cc5_d5a09ac2",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-19T18:52:06Z",
+      "side": 1,
+      "message": "Yes i fully get it, i understand why SOT was in globals. I am actually not changing that semantic here. SOT stays a global. Just i figured it was cleanear to make it a \"locally scoped global\" tickmark_panel.ts, rather than bleeding into globals (also beacuse creates more intricate deps).\nUnless I screwed up something, I still invoke one createSOT per engine, not more.\n\nComment continues on the other file.",
+      "parentUuid": "0fab72b9_c037de4c",
+      "range": {
+        "startLine": 293,
+        "startChar": 9,
+        "endLine": 293,
+        "endChar": 24
+      },
+      "revId": "b9aeeadb966a69252a224aae0c62cd21628c529c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f870133_d384c966",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f157396_2169ea0a",
+        "filename": "ui/src/frontend/tickmark_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-19T18:52:06Z",
+      "side": 1,
+      "message": "but it doesn\u0027t run several time per engine. it runs only once. If you look at the logic few lines above, it does the following:\n- lazily create the SOT on the first need\n- keep reusing it on further oninit (even if you switch pages)\n- recreate it if the engine id changes\n\nwhich is the same semantic as before, no?",
+      "parentUuid": "1f870133_d384c966",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "b9aeeadb966a69252a224aae0c62cd21628c529c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30bb7247_3ac8d604",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-09-10T10:33:26Z",
       "side": 1,
       "message": "This feels like a very fragile way to handle lifecycles. We should not attempt to force mithril components lifecycles. instead we should be explicit with lifecycles by binding them either to the trace or the app (forever), which was the original intention for the searchSummaryTrack.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 1
+      },
+      "revId": "b9aeeadb966a69252a224aae0c62cd21628c529c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d0d1695_2a72490f",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-19T18:52:06Z",
+      "side": 1,
+      "message": "Hmm can you expand? Given that UiMain has internal  state (private fields) the most expected thing is that that state is scoped to a trace. SST is not different, it\u0027s one of the many visual things that we want to bind to the lifecycle of a trace.\nIn my mind i want to land in a palce where\n\n1 trace \u003d\u003d 1 TraceImpl instance 1 UiMain instance (and descendants)\n\n\u003e We should not attempt to force mithril components lifecycles\n\nWell but that\u0027s what they tag property is in mithril no? it has been designed to create an identity of components, it\u0027s not a side effect, it\u0027s used how it\u0027s designed to work.\n\nThe problem is that as you can see, people added disposable stack to UiMain assuming it would be destroyed with a trace, and it doesn\u0027t.",
+      "parentUuid": "30bb7247_3ac8d604",
       "range": {
         "startLine": 79,
         "startChar": 0,
@@ -113,6 +185,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b8cfe604_17837456",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-19T18:52:06Z",
+      "side": 1,
+      "message": "oh it was when I was using asyncdisposable, but then backtracked because it was useless. this can go back.",
+      "parentUuid": "199e881c_91df538b",
+      "range": {
+        "startLine": 644,
+        "startChar": 2,
+        "endLine": 644,
+        "endChar": 7
+      },
+      "revId": "b9aeeadb966a69252a224aae0c62cd21628c529c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74df4a35_7dfdb537",
         "filename": "ui/src/frontend/ui_main.ts",
         "patchSetId": 7
@@ -148,6 +244,30 @@
           ]
         }
       ],
+      "revId": "b9aeeadb966a69252a224aae0c62cd21628c529c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adabf96f_9f929dc2",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-19T18:52:06Z",
+      "side": 1,
+      "message": "oh it was when I was using asyncdisposable, but then backtracked because it was useless. this can go back.",
+      "parentUuid": "74df4a35_7dfdb537",
+      "range": {
+        "startLine": 678,
+        "startChar": 2,
+        "endLine": 678,
+        "endChar": 16
+      },
       "revId": "b9aeeadb966a69252a224aae0c62cd21628c529c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
