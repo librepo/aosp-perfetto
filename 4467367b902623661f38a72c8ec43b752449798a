@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "522d6120_8d9f9e0a",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-19T10:41:22Z",
+      "side": 1,
+      "message": "Nope nope nope. We don\u0027t ELOG in trace processor. Pleas remove.",
+      "range": {
+        "startLine": 340,
+        "startChar": 43,
+        "endLine": 345,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "533cf192_f349a2dc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+              "range": {
+                "startLine": 343,
+                "startChar": 0,
+                "endLine": 345,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+              "range": {
+                "startLine": 400,
+                "startChar": 0,
+                "endLine": 402,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "4467367b902623661f38a72c8ec43b752449798a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
