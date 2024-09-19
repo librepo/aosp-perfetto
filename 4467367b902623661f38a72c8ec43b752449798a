@@ -50,6 +50,30 @@
       ],
       "revId": "4467367b902623661f38a72c8ec43b752449798a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0942bb3_59ed4f2e",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-09-19T10:48:05Z",
+      "side": 1,
+      "message": "Sure sg (for the record, this same parser already does ELOG (TokenizeFtraceBundle) - so I\u0027m not sure this is actually enforced)",
+      "parentUuid": "522d6120_8d9f9e0a",
+      "range": {
+        "startLine": 340,
+        "startChar": 43,
+        "endLine": 345,
+        "endChar": 12
+      },
+      "revId": "4467367b902623661f38a72c8ec43b752449798a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
