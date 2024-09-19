@@ -111,6 +111,30 @@
       },
       "revId": "ea63f40beccce8f861383d96522204b08730836d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f941941_a24fe111",
+        "filename": "ui/src/core_plugins/cpu_freq/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-19T12:45:25Z",
+      "side": 1,
+      "message": "After discussing with @lalitm@google.com, the whole concept of \u0027cpus\u0027 in a trace is a bit misleading, so I think ctx.traceInfo.cpus should probably go away soon anyway.\n\nRegardless, it\u0027s out of scope for this cl.",
+      "parentUuid": "469389f6_4002d5d9",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "ea63f40beccce8f861383d96522204b08730836d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
