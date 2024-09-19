@@ -27,6 +27,7 @@
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/tables/profiler_tables_py.h"
 #include "src/trace_processor/types/trace_processor_context.h"
+#include "src/trace_processor/types/variadic.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -34,6 +35,26 @@ namespace trace_processor {
 // Tracks and stores tracks based on track types, ids and scopes.
 class TrackTracker {
  public:
+  struct Dimensions {
+    enum class Integer { kUtid, kUpid, kUcpu, kGpu, kIrq, kSoftIrq };
+    static const char* GetName(Integer type) {
+      switch (type) {
+        case Integer::kUcpu:
+          return "ucpu";
+        case Integer::kUpid:
+          return "upid";
+        case Integer::kUtid:
+          return "utid";
+        case Integer::kIrq:
+          return "irq";
+        case Integer::kSoftIrq:
+          return "softirq";
+        case Integer::kGpu:
+          return "gpu";
+      }
+      PERFETTO_FATAL("For GCC");
+    }
+  };
   // Enum which groups global tracks to avoid an explosion of tracks at the top
   // level.
   // Try and keep members of this enum high level as every entry here
@@ -359,6 +380,18 @@ class TrackTracker {
         return "count";
     }
     PERFETTO_FATAL("For GCC");
+  }
+
+  ArgsTracker::BoundInserter AddDimension(TrackId id) {
+    return context_->args_tracker->AddArgsTo(id);
+  }
+
+  void AddIntegerDimension(TrackId id,
+                           Dimensions::Integer dimension,
+                           int64_t val) {
+    AddDimension(id).AddArg(
+        context_->storage->InternString(Dimensions::GetName(dimension)),
+        Variadic::Integer(val));
   }
 
   TrackId InternTrackForGroup(Group);
