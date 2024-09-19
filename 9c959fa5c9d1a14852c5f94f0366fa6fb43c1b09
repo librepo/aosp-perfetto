@@ -16,6 +16,23 @@
       "message": "Thanks!",
       "revId": "9c959fa5c9d1a14852c5f94f0366fa6fb43c1b09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1736e11d_94712d92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-19T15:15:12Z",
+      "side": 1,
+      "message": "can we also add sigterm, for consistency to what we do in perfetto_cmd.cc?\nSIGINT -\u003e ctrl-c\nSIGTERM -\u003e just doing kill pid (or pkill / killall)",
+      "revId": "9c959fa5c9d1a14852c5f94f0366fa6fb43c1b09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
