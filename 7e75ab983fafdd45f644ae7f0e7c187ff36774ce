@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c87e447_c74960b7",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-19T20:59:03Z",
+      "side": 1,
+      "message": "The fact that a singleton is lazily instantiated on the first usage, so it\u0027s creation point is deterministic. A global object is instantiated... whenever rollup feels like.\nIn general I want to move away from global objects (unless they are string constants, numberic constants or object that are initialized as undefined and then lazily create on the first use).\n\nAt some poin I want to add a check (using typescript\u0027s lib) to enforce that we don\u0027t have global code running, but only global constants.",
+      "parentUuid": "e6be01d2_28455ee2",
+      "range": {
+        "startLine": 127,
+        "startChar": 24,
+        "endLine": 127,
+        "endChar": 32
+      },
+      "revId": "7e75ab983fafdd45f644ae7f0e7c187ff36774ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42e2440a_9a82a6fb",
@@ -60,6 +84,30 @@
       "writtenOn": "2024-09-16T18:15:44Z",
       "side": 1,
       "message": "Is this absolutely necessary? What happens if we get a non-core trace?",
+      "range": {
+        "startLine": 242,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 60
+      },
+      "revId": "7e75ab983fafdd45f644ae7f0e7c187ff36774ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d047047_1b5d21ba",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-19T20:59:03Z",
+      "side": 1,
+      "message": "To me there is something going wrong if we pass a non-core object here, and that\u0027s the symptom we are messing out something.\nThe \"forking\" should go in the direction core -\u003e plugins, not plugin-\u003eplugin (today I don\u0027t see a good use-case for it, so it\u0027s more likely that we are messing up something if we do)\n\nTo your question it\u0027s not necessary, but I feel helps reasoning a bit more about what\u0027s going on.",
+      "parentUuid": "42e2440a_9a82a6fb",
       "range": {
         "startLine": 242,
         "startChar": 2,
@@ -93,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3290934_fff50268",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-19T20:59:03Z",
+      "side": 1,
+      "message": "In trace_controller.ts, onDestroy(). As usual you make great comments because i ended up wit the wrong order 😊\nfixed now.\n\n```\n\n  onDestroy() {\n    pluginManager.onTraceClose();  \n    AppImpl.instance.closeCurrentTrace(); -\u003e this calls the trash\n    globals.engines.delete(this.engineId);\n  }\n\n```",
+      "parentUuid": "95115dc0_5693b104",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 12
+      },
+      "revId": "7e75ab983fafdd45f644ae7f0e7c187ff36774ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c11ee197_8713f569",
@@ -106,6 +178,30 @@
       "writtenOn": "2024-09-16T18:15:44Z",
       "side": 1,
       "message": "Out of curiosity, why a singleton and not a global variable? Or even just a readonly static variable initialized inline?",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 3
+      },
+      "revId": "7e75ab983fafdd45f644ae7f0e7c187ff36774ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39821ba8_56c45b38",
+        "filename": "ui/src/core/app_trace_impl.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-19T20:59:03Z",
+      "side": 1,
+      "message": "See reply to my other comment. TL;DR predictable initialization order by initializing on first use.",
+      "parentUuid": "c11ee197_8713f569",
       "range": {
         "startLine": 111,
         "startChar": 2,
@@ -139,6 +235,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d0bbf21_6cafe33b",
+        "filename": "ui/src/core/app_trace_impl.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-19T20:59:03Z",
+      "side": 1,
+      "message": "No, I forgot to clean them up. removed now. well spotted",
+      "parentUuid": "d88e20ac_fa311d1c",
+      "range": {
+        "startLine": 307,
+        "startChar": 2,
+        "endLine": 307,
+        "endChar": 15
+      },
+      "revId": "7e75ab983fafdd45f644ae7f0e7c187ff36774ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d0ef813_0185021f",
@@ -152,6 +272,30 @@
       "writtenOn": "2024-09-16T18:15:44Z",
       "side": 1,
       "message": "What\u0027s the difference between this and `AppImpl.instance.trace`? When would I use one over the other?",
+      "range": {
+        "startLine": 299,
+        "startChar": 37,
+        "endLine": 299,
+        "endChar": 49
+      },
+      "revId": "7e75ab983fafdd45f644ae7f0e7c187ff36774ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47df5c62_80774bab",
+        "filename": "ui/src/core_plugins/commands/index.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-19T20:59:03Z",
+      "side": 1,
+      "message": "Well spotted. there is no difference. but also we should not have two things to reach the same place. this is simply an artifact of me changing my mind in th emiddle of this CL and forgetting to clean up the other place.\nfixed",
+      "parentUuid": "6d0ef813_0185021f",
       "range": {
         "startLine": 299,
         "startChar": 37,
