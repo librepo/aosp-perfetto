@@ -38,7 +38,7 @@ TRACK_TABLE = Table(
         C("source_arg_set_id", CppOptional(CppUint32())),
         C('machine_id', CppOptional(CppTableId(MACHINE_TABLE))),
         C("classification", CppOptional(CppString()), flags=ColumnFlag.HIDDEN),
-        C("tags", CppOptional(CppUint32()), flags=ColumnFlag.HIDDEN),
+        C("dimensions", CppOptional(CppUint32()), flags=ColumnFlag.HIDDEN),
     ],
     tabledoc=TableDoc(
         doc='''
@@ -76,9 +76,11 @@ TRACK_TABLE = Table(
                   Classification of this track. Responsible for grouping
                   similar tracks together.
                 ''',
-            'tags':
+            'dimensions':
                 ColumnDoc(
-                    doc='Additional details about the track.',
+                    doc='''Dimensions of the track classification, used to associate 
+                   the track with certain properties (like CPU or thread id).
+                ''',
                     joinable='args.arg_set_id'),
         }))
 
