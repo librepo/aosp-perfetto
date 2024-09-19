@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b96a8b5_b05c4525",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-19T20:08:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d0d1695_2a72490f",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 1
+      },
+      "revId": "b9aeeadb966a69252a224aae0c62cd21628c529c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "199e881c_91df538b",
         "filename": "ui/src/frontend/ui_main.ts",
         "patchSetId": 7
@@ -197,6 +221,30 @@
       "side": 1,
       "message": "oh it was when I was using asyncdisposable, but then backtracked because it was useless. this can go back.",
       "parentUuid": "199e881c_91df538b",
+      "range": {
+        "startLine": 644,
+        "startChar": 2,
+        "endLine": 644,
+        "endChar": 7
+      },
+      "revId": "b9aeeadb966a69252a224aae0c62cd21628c529c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "389b165b_dcadecae",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-19T20:08:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8cfe604_17837456",
       "range": {
         "startLine": 644,
         "startChar": 2,
@@ -262,6 +310,30 @@
       "side": 1,
       "message": "oh it was when I was using asyncdisposable, but then backtracked because it was useless. this can go back.",
       "parentUuid": "74df4a35_7dfdb537",
+      "range": {
+        "startLine": 678,
+        "startChar": 2,
+        "endLine": 678,
+        "endChar": 16
+      },
+      "revId": "b9aeeadb966a69252a224aae0c62cd21628c529c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2661f61b_b44deee9",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-19T20:08:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adabf96f_9f929dc2",
       "range": {
         "startLine": 678,
         "startChar": 2,
