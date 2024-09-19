@@ -163,6 +163,10 @@ TrackId TrackTracker::InternThreadTrack(UniqueTid utid) {
   row.utid = utid;
   row.machine_id = context_->machine_id();
   auto id = context_->storage->mutable_thread_track_table()->Insert(row).id;
+
+  DimensionsVector dims;
+  AddIntegerDimension(Dimensions::Integer::kUtid, row.utid, dims);
+  row.dimensions = GetDimensionsArgSetId(dims);
   thread_tracks_[utid] = id;
   return id;
 }
@@ -176,6 +180,11 @@ TrackId TrackTracker::InternProcessTrack(UniquePid upid) {
   row.upid = upid;
   row.machine_id = context_->machine_id();
   auto id = context_->storage->mutable_process_track_table()->Insert(row).id;
+
+  DimensionsVector dims;
+  AddIntegerDimension(Dimensions::Integer::kUpid, row.upid, dims);
+  row.dimensions = GetDimensionsArgSetId(dims);
+
   process_tracks_[upid] = id;
   return id;
 }
@@ -189,18 +198,24 @@ TrackId TrackTracker::InternCpuTrack(CpuTrackType type, uint32_t cpu) {
   }
 
   tables::CpuTrackTable::Row row(name);
-  row.ucpu = context_->cpu_tracker->GetOrCreateCpu(cpu);
+  auto ucpu = context_->cpu_tracker->GetOrCreateCpu(cpu);
+  row.ucpu = ucpu;
   row.machine_id = context_->machine_id();
   row.classification = context_->storage->InternString(
       std::string("cpu:" + GetClassification(type)).c_str());
   auto id = context_->storage->mutable_cpu_track_table()->Insert(row).id;
+
+  DimensionsVector dims;
+  AddIntegerDimension(Dimensions::Integer::kUcpu, row.ucpu.value, dims);
+  row.dimensions = GetDimensionsArgSetId(dims);
+
   cpu_tracks_[std::make_pair(name, cpu)] = id;
   return id;
 }
 
 TrackId TrackTracker::InternGlobalTrack(GlobalTrackType type) {
-  auto it = unique_tracks_.find(type);
-  if (it != unique_tracks_.end())
+  auto it = global_tracks_.find(type);
+  if (it != global_tracks_.end())
     return it->second;
 
   tables::TrackTable::Row row;
@@ -209,7 +224,7 @@ TrackId TrackTracker::InternGlobalTrack(GlobalTrackType type) {
   row.classification = context_->storage->InternString(
       std::string("global:" + GetClassification(type)).c_str());
   TrackId id = context_->storage->mutable_track_table()->Insert(row).id;
-  unique_tracks_[type] = id;
+  global_tracks_[type] = id;
 
   if (type == GlobalTrackType::kChromeLegacyGlobalInstant) {
     context_->args_tracker->AddArgsTo(id).AddArg(
@@ -350,8 +365,8 @@ TrackId TrackTracker::InternGlobalCounterTrack(TrackTracker::Group group,
                                                SetArgsCallback callback,
                                                StringId unit,
                                                StringId description) {
-  auto it = global_counter_tracks_by_name_.find(name);
-  if (it != global_counter_tracks_by_name_.end()) {
+  auto it = global_counter_tracks_.find(name);
+  if (it != global_counter_tracks_.end()) {
     return it->second;
   }
 
@@ -362,7 +377,7 @@ TrackId TrackTracker::InternGlobalCounterTrack(TrackTracker::Group group,
   row.machine_id = context_->machine_id();
   TrackId track =
       context_->storage->mutable_counter_track_table()->Insert(row).id;
-  global_counter_tracks_by_name_[name] = track;
+  global_counter_tracks_[name] = track;
   if (callback) {
     auto inserter = context_->args_tracker->AddArgsTo(track);
     callback(inserter);
@@ -386,10 +401,15 @@ TrackId TrackTracker::InternCpuCounterTrack(CpuCounterTrackTuple tuple) {
   row.classification = context_->storage->InternString(
       std::string("cpu_counter:" + GetClassification(tuple.type)).c_str());
 
-  TrackId track =
+  TrackId track_id =
       context_->storage->mutable_cpu_counter_track_table()->Insert(row).id;
-  cpu_counter_tracks_[tuple] = track;
-  return track;
+
+  DimensionsVector dims;
+  AddIntegerDimension(Dimensions::Integer::kUcpu, row.ucpu.value, dims);
+  row.dimensions = GetDimensionsArgSetId(dims);
+
+  cpu_counter_tracks_[tuple] = track_id;
+  return track_id;
 }
 
 TrackId TrackTracker::InternCpuCounterTrack(CpuCounterTrackType track_type,
@@ -418,10 +438,15 @@ TrackId TrackTracker::InternThreadCounterTrack(StringId name, UniqueTid utid) {
   row.utid = utid;
   row.machine_id = context_->machine_id();
 
-  TrackId track =
+  TrackId track_id =
       context_->storage->mutable_thread_counter_track_table()->Insert(row).id;
-  utid_counter_tracks_[std::make_pair(name, utid)] = track;
-  return track;
+
+  DimensionsVector dims;
+  AddIntegerDimension(Dimensions::Integer::kUtid, row.utid, dims);
+  row.dimensions = GetDimensionsArgSetId(dims);
+
+  utid_counter_tracks_[std::make_pair(name, utid)] = track_id;
+  return track_id;
 }
 
 TrackId TrackTracker::InternProcessCounterTrack(StringId raw_name,
@@ -441,10 +466,13 @@ TrackId TrackTracker::InternProcessCounterTrack(StringId raw_name,
   row.description = description;
   row.machine_id = context_->machine_id();
 
-  TrackId track =
+  TrackId track_id =
       context_->storage->mutable_process_counter_track_table()->Insert(row).id;
-  upid_counter_tracks_[std::make_pair(name, upid)] = track;
-  return track;
+  DimensionsVector dims;
+  AddIntegerDimension(Dimensions::Integer::kUpid, row.upid, dims);
+  row.dimensions = GetDimensionsArgSetId(dims);
+  upid_counter_tracks_[std::make_pair(name, upid)] = track_id;
+  return track_id;
 }
 
 TrackId TrackTracker::InternIrqCounterTrack(IrqCounterTrackType type,
@@ -461,10 +489,14 @@ TrackId TrackTracker::InternIrqCounterTrack(IrqCounterTrackType type,
   row.classification = context_->storage->InternString(
       std::string("irq_counter:" + GetClassification(type)).c_str());
 
-  TrackId track =
+  TrackId track_id =
       context_->storage->mutable_irq_counter_track_table()->Insert(row).id;
-  irq_counter_tracks_[std::make_pair(type, irq)] = track;
-  return track;
+
+  DimensionsVector dims;
+  AddIntegerDimension(Dimensions::Integer::kIrq, row.irq, dims);
+  row.dimensions = GetDimensionsArgSetId(dims);
+
+  return track_id;
 }
 
 TrackId TrackTracker::InternSoftirqCounterTrack(SoftIrqCounterTrackType type,
@@ -481,10 +513,14 @@ TrackId TrackTracker::InternSoftirqCounterTrack(SoftIrqCounterTrackType type,
   row.classification = context_->storage->InternString(
       std::string("softirq_counter:" + GetClassification(type)).c_str());
 
-  TrackId track =
+  TrackId track_id =
       context_->storage->mutable_softirq_counter_track_table()->Insert(row).id;
-  softirq_counter_tracks_[std::make_pair(type, softirq)] = track;
-  return track;
+
+  DimensionsVector dims;
+  AddIntegerDimension(Dimensions::Integer::kSoftIrq, row.softirq, dims);
+  row.dimensions = GetDimensionsArgSetId(dims);
+
+  return track_id;
 }
 
 TrackId TrackTracker::InternGpuCounterTrack(GpuCounterTrackType type,
@@ -501,10 +537,15 @@ TrackId TrackTracker::InternGpuCounterTrack(GpuCounterTrackType type,
   row.classification = row.classification = context_->storage->InternString(
       std::string("gpu_counter:" + GetClassification(type)).c_str());
 
-  TrackId track =
+  TrackId track_id =
       context_->storage->mutable_gpu_counter_track_table()->Insert(row).id;
-  gpu_counter_tracks_[std::make_pair(type, gpu_id)] = track;
-  return track;
+
+  DimensionsVector dims;
+  AddIntegerDimension(Dimensions::Integer::kGpu, row.gpu_id, dims);
+  row.dimensions = GetDimensionsArgSetId(dims);
+
+  gpu_counter_tracks_[std::make_pair(type, gpu_id)] = track_id;
+  return track_id;
 }
 
 TrackId TrackTracker::InternEnergyCounterTrack(StringId name,
