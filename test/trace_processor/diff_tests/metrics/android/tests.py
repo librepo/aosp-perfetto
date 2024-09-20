@@ -509,3 +509,10 @@ class AndroidMetrics(TestSuite):
           }
         }
         """))
+
+  def test_android_job_scheduler_output(self):
+    return DiffTestBlueprint(
+      trace=DataPath('android_job_scheduler.perfetto-trace'),
+      query=Metric('android_job_scheduler'),
+      out=Path('android_job_scheduler.out')
+    )

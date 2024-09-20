@@ -1700,6 +1700,54 @@ message JavaHeapStats {
 
 // End of protos/perfetto/metrics/android/java_heap_stats.proto
 
+// Begin of protos/perfetto/metrics/android/job_scheduler_metric.proto
+
+message AndroidJobSchedulerMetric {
+  // Denotes when a job scheduler constraint, chargin, or screen state change
+  // has occured
+  message JobSchedulerState {
+    // General
+    optional string job_name = 1;
+    optional int64 job_id = 2;
+    optional int64 job_dur = 3;
+    optional string package_name = 4;
+    optional string job_namespace = 5;
+    optional int64 effective_priority = 6;
+    optional int64 num_previous_attempts = 7;
+    optional int64 requested_priority = 8;
+    optional string standby_bucket = 9;
+    optional int64 is_periodic = 10;
+    optional bool is_requested_as_user_initiated_job = 11;
+    optional bool is_running_as_user_initiated_job = 12;
+    optional int64 deadline_ms = 13;
+    optional int64 job_start_latency_ms = 14;
+    optional int64 num_uncompleted_work_items = 15;
+
+    // States
+    optional string charging_state = 16;
+    optional string screen_state = 17;
+    optional string proc_state = 19;
+
+    // Constraints
+    optional bool has_battery_not_low_constraint = 20;
+    optional bool has_charging_constraint = 21;
+    optional bool has_connectivity_constraint = 22;
+    optional bool has_content_trigger_constraint = 23;
+    optional bool has_deadline_constraint = 24;
+    optional bool has_idle_constraint = 25;
+    optional bool has_storage_not_low_constraint = 26;
+    optional bool has_timing_delay_constraint = 27;
+    optional bool is_prefetch = 28;
+    optional bool is_requested_expedited_job = 29;
+    optional bool is_running_as_expedited_job = 30;
+    optional bool has_flex_constraint = 31;
+  }
+
+  repeated JobSchedulerState job_scheduler_state = 1;
+}
+
+// End of protos/perfetto/metrics/android/job_scheduler_metric.proto
+
 // Begin of protos/perfetto/metrics/android/lmk_metric.proto
 
 // LMK stats on Android.
@@ -3215,6 +3263,9 @@ message TraceMetrics {
 
   // Android Wattson estimate during markers time window.
   optional AndroidWattsonTimePeriodMetric wattson_markers_rails = 74;
+
+  // Android Job Scheduler metrics.
+  optional AndroidJobSchedulerMetric android_job_scheduler = 75;
 
   // Android
   // Demo extensions.
