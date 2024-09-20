@@ -160,6 +160,30 @@
       ],
       "revId": "70349344bf8a0b2b2adb5b36d68496655953d390",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a65c37e_8125ef48",
+        "filename": "src/trace_processor/metrics/sql/android/android_job_scheduler.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-09-20T19:57:59Z",
+      "side": 1,
+      "message": "Removed this and it looks like the value gets cast to the boolean already (as shown in the out file).",
+      "parentUuid": "4780a852_f2c553f8",
+      "range": {
+        "startLine": 89,
+        "startChar": 3,
+        "endLine": 89,
+        "endChar": 8
+      },
+      "revId": "70349344bf8a0b2b2adb5b36d68496655953d390",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
