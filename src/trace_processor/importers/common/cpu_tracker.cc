@@ -44,7 +44,8 @@ CpuTracker::~CpuTracker() = default;
 tables::CpuTable::Id CpuTracker::SetCpuInfo(uint32_t cpu,
                                             base::StringView processor,
                                             uint32_t cluster_id,
-                                            std::optional<uint32_t> capacity) {
+                                            std::optional<uint32_t> capacity,
+                                            base::StringView identifier) {
   auto cpu_id = GetOrCreateCpu(cpu);
 
   auto cpu_row = context_->storage->mutable_cpu_table()->FindById(cpu_id);
@@ -58,6 +59,12 @@ tables::CpuTable::Id CpuTracker::SetCpuInfo(uint32_t cpu,
   if (capacity) {
     cpu_row->set_capacity(*capacity);
   }
+
+  if (!identifier.empty()) {
+    auto string_id = context_->storage->InternString(identifier);
+    cpu_row->set_identifier(string_id);
+  }
+
   return cpu_id;
 }
 

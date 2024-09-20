@@ -63,7 +63,8 @@ class CpuTracker {
   tables::CpuTable::Id SetCpuInfo(uint32_t cpu,
                                   base::StringView processor,
                                   uint32_t cluster_id,
-                                  std::optional<uint32_t> capacity);
+                                  std::optional<uint32_t> capacity,
+                                  base::StringView identifier);
 
  private:
   TraceProcessorContext* const context_;

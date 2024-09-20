@@ -70,7 +70,11 @@ CREATE PERFETTO VIEW cpu (
   -- relative performance of a CPU on a device
   -- For details see:
   -- https://www.kernel.org/doc/Documentation/devicetree/bindings/arm/cpu-capacity.txt
-  capacity UINT
+  capacity UINT,
+  -- A string identifying the CPU core.
+  -- For an Arm CPU the form is
+  --   "arm:<architecture>:<implementer>:<part-number>:<variant>:<revision>"
+  identifier STRING
 ) AS
 SELECT
   id,
@@ -80,7 +84,8 @@ SELECT
   cluster_id,
   processor,
   machine_id,
-  capacity
+  capacity,
+  identifier
 FROM
   __intrinsic_cpu
 WHERE

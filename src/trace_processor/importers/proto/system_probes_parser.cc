@@ -113,6 +113,7 @@ struct CpuInfo {
   std::optional<uint32_t> capacity;
   std::vector<uint32_t> frequencies;
   protozero::ConstChars processor;
+  protozero::ConstChars identifier;
 };
 
 struct CpuMaxFrequency {
@@ -821,9 +822,11 @@ void SystemProbesParser::ParseCpuInfo(ConstBytes blob) {
   uint32_t cpu_id = 0;
   for (auto it = packet.cpus(); it; it++, cpu_id++) {
     protos::pbzero::CpuInfo::Cpu::Decoder cpu(*it);
+
     CpuInfo current_cpu_info;
     current_cpu_info.cpu = cpu_id;
     current_cpu_info.processor = cpu.processor();
+
     for (auto freq_it = cpu.frequencies(); freq_it; freq_it++) {
       uint32_t current_cpu_frequency = *freq_it;
       current_cpu_info.frequencies.push_back(current_cpu_frequency);
@@ -831,6 +834,10 @@ void SystemProbesParser::ParseCpuInfo(ConstBytes blob) {
     if (cpu.has_capacity()) {
       current_cpu_info.capacity = cpu.capacity();
     }
+    if (cpu.has_identifier()) {
+      current_cpu_info.identifier = cpu.identifier();
+    }
+
     cpu_infos.push_back(current_cpu_info);
   }
 
@@ -893,7 +900,7 @@ void SystemProbesParser::ParseCpuInfo(ConstBytes blob) {
   for (CpuInfo& cpu_info : cpu_infos) {
     tables::CpuTable::Id ucpu = context_->cpu_tracker->SetCpuInfo(
         cpu_info.cpu, cpu_info.processor, cluster_ids[cpu_info.cpu],
-        cpu_info.capacity);
+        cpu_info.capacity, cpu_info.identifier);
     for (uint32_t frequency : cpu_info.frequencies) {
       tables::CpuFreqTable::Row cpu_freq_row;
       cpu_freq_row.ucpu = ucpu;

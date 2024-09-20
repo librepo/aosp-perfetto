@@ -201,6 +201,7 @@ CPU_TABLE = Table(
         C('processor', CppString()),
         C('machine_id', CppOptional(CppTableId(MACHINE_TABLE))),
         C('capacity', CppOptional(CppUint32())),
+        C('identifier', CppString()),
     ],
     tabledoc=TableDoc(
         doc='''
@@ -226,6 +227,13 @@ the same cluster''',
                   For details see: 
                   https://www.kernel.org/doc/Documentation/devicetree/bindings/arm/cpu-capacity.txt
                 ''',
+            'identifier':
+                '''
+                  A string identifying the CPU core.
+                  For an Arm CPU the form is
+                    "arm:<architecture>:<implementer>:<part-number>:<variant>:
+                    <revision>"
+                '''
         }))
 
 RAW_TABLE = Table(
