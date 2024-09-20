@@ -14,6 +14,10 @@
  * limitations under the License.
  */
 
+#include <stdlib.h>
+#include <charconv>
+#include <cstddef>
+
 #include "src/traced/probes/system_info/system_info_data_source.h"
 
 #include <optional>
@@ -37,6 +41,23 @@ const char kDefaultProcessor[] = "Processor";
 // Key for processor entry in /proc/cpuinfo. Used to determine whether a group
 // of lines describes a CPU.
 const char kProcessor[] = "processor";
+
+#if PERFETTO_BUILDFLAG(PERFETTO_ARCH_CPU_ARM64)
+// Key for CPU implementer in /proc/cpuinfo.
+const char kImplementer[] = "CPU implementer";
+
+// Key for CPU architecture in /proc/cpuinfo.
+const char kArchitecture[] = "CPU architecture";
+
+// Key for CPU variant in /proc/cpuinfo.
+const char kVariant[] = "CPU variant";
+
+// Key for CPU part in /proc/cpuinfo.
+const char kPart[] = "CPU part";
+
+// Key for CPU revision in /proc/cpuinfo.
+const char kRevision[] = "CPU revision";
+#endif
 
 }  // namespace
 
@@ -68,6 +89,14 @@ void SystemInfoDataSource::Start() {
   std::string::iterator line_end = proc_cpu_info.end();
   std::string default_processor = "unknown";
   std::string cpu_index = "";
+#if PERFETTO_BUILDFLAG(PERFETTO_ARCH_CPU_ARM64)
+  uint32_t implementer = 0;
+  uint32_t architecture = 0;
+  uint32_t variant = 0;
+  uint32_t part = 0;
+  uint32_t revision = 0;
+#endif
+
   uint32_t next_cpu_index = 0;
   while (line_start != proc_cpu_info.end()) {
     line_end = find(line_start, proc_cpu_info.end(), '\n');
@@ -95,6 +124,20 @@ void SystemInfoDataSource::Start() {
         cpu->add_frequencies(*it);
       }
       cpu_index = "";
+#if PERFETTO_BUILDFLAG(PERFETTO_ARCH_CPU_ARM64)
+      std::string identifier(sizeof("arm") + (sizeof(":FFFFFFFF") * 5), '\0');
+      size_t size = base::SprintfTrunc(identifier.data(), identifier.size(),
+                                       "arm:%X:%X:%X:%X:%X", architecture,
+                                       implementer, part, variant, revision);
+      identifier.resize(size);
+      cpu->set_identifier(identifier);
+
+      implementer = 0;
+      architecture = 0;
+      variant = 0;
+      part = 0;
+      revision = 0;
+#endif
       next_cpu_index++;
       continue;
     }
@@ -108,6 +151,18 @@ void SystemInfoDataSource::Start() {
       default_processor = value;
     else if (key == kProcessor)
       cpu_index = value;
+#if PERFETTO_BUILDFLAG(PERFETTO_ARCH_CPU_ARM64)
+    else if (key == kImplementer)
+      implementer = static_cast<uint32_t>(strtoul(value.data(), nullptr, 0));
+    else if (key == kArchitecture)
+      architecture = static_cast<uint32_t>(strtoul(value.data(), nullptr, 0));
+    else if (key == kVariant)
+      variant = static_cast<uint32_t>(strtoul(value.data(), nullptr, 0));
+    else if (key == kPart)
+      part = static_cast<uint32_t>(strtoul(value.data(), nullptr, 0));
+    else if (key == kRevision)
+      revision = static_cast<uint32_t>(strtoul(value.data(), nullptr, 0));
+#endif
   }
 
   packet->Finalize();
