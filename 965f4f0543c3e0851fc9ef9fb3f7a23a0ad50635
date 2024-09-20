@@ -94,6 +94,30 @@
       },
       "revId": "965f4f0543c3e0851fc9ef9fb3f7a23a0ad50635",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb3f464e_81249bfe",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2024-09-20T12:44:09Z",
+      "side": 1,
+      "message": "It would be great if sched table could support it. Let us discussed more at bug.",
+      "parentUuid": "aaa218c8_29bfe60e",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 0
+      },
+      "revId": "965f4f0543c3e0851fc9ef9fb3f7a23a0ad50635",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
