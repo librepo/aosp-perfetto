@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdc2eabc_3f6ba786",
+        "filename": "test/ci/ui_tests.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-20T15:32:03Z",
+      "side": 1,
+      "message": "Can we also print the link to the built UI itself as well?",
+      "range": {
+        "startLine": 32,
+        "startChar": 69,
+        "endLine": 34,
+        "endChar": 109
+      },
+      "revId": "e3f3611d8fd5a754d3893fd31f3d1ffe24d464d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
