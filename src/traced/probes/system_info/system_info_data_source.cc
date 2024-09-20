@@ -16,6 +16,8 @@
 
 #include "src/traced/probes/system_info/system_info_data_source.h"
 
+#include <charconv>
+#include <cstddef>
 #include <optional>
 
 #include "perfetto/base/time.h"
@@ -37,6 +39,21 @@ const char kDefaultProcessor[] = "Processor";
 // Key for processor entry in /proc/cpuinfo. Used to determine whether a group
 // of lines describes a CPU.
 const char kProcessor[] = "processor";
+
+// Key for CPU implementer in /proc/cpuinfo.
+const char kImplementer[] = "CPU implementer";
+
+// Key for CPU architecture in /proc/cpuinfo.
+const char kArchitecture[] = "CPU architecture";
+
+// Key for CPU variant in /proc/cpuinfo.
+const char kVariant[] = "CPU variant";
+
+// Key for CPU part in /proc/cpuinfo.
+const char kPart[] = "CPU part";
+
+// Key for CPU revision in /proc/cpuinfo.
+const char kRevision[] = "CPU revision";
 
 }  // namespace
 
@@ -68,6 +85,13 @@ void SystemInfoDataSource::Start() {
   std::string::iterator line_end = proc_cpu_info.end();
   std::string default_processor = "unknown";
   std::string cpu_index = "";
+
+  uint32_t implementer = 0;
+  uint32_t architecture = 0;
+  uint32_t variant = 0;
+  uint32_t part = 0;
+  uint32_t revision = 0;
+
   uint32_t next_cpu_index = 0;
   while (line_start != proc_cpu_info.end()) {
     line_end = find(line_start, proc_cpu_info.end(), '\n');
@@ -95,6 +119,23 @@ void SystemInfoDataSource::Start() {
         cpu->add_frequencies(*it);
       }
       cpu_index = "";
+
+      // Set Arm CPU identifier if available
+      if (implementer && architecture && part) {
+        auto* identifier = cpu->set_arm_identifier();
+        identifier->set_implementer(implementer);
+        identifier->set_architecture(architecture);
+        identifier->set_variant(variant);
+        identifier->set_part(part);
+        identifier->set_revision(revision);
+      }
+
+      implementer = 0;
+      architecture = 0;
+      variant = 0;
+      part = 0;
+      revision = 0;
+
       next_cpu_index++;
       continue;
     }
@@ -108,6 +149,16 @@ void SystemInfoDataSource::Start() {
       default_processor = value;
     else if (key == kProcessor)
       cpu_index = value;
+    else if (key == kImplementer)
+      implementer = static_cast<uint32_t>(strtoul(value.data(), nullptr, 0));
+    else if (key == kArchitecture)
+      architecture = static_cast<uint32_t>(strtoul(value.data(), nullptr, 0));
+    else if (key == kVariant)
+      variant = static_cast<uint32_t>(strtoul(value.data(), nullptr, 0));
+    else if (key == kPart)
+      part = static_cast<uint32_t>(strtoul(value.data(), nullptr, 0));
+    else if (key == kRevision)
+      revision = static_cast<uint32_t>(strtoul(value.data(), nullptr, 0));
   }
 
   packet->Finalize();
