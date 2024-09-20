@@ -58,6 +58,7 @@ tables::CpuTable::Id CpuTracker::SetCpuInfo(uint32_t cpu,
   if (capacity) {
     cpu_row->set_capacity(*capacity);
   }
+
   return cpu_id;
 }
 
