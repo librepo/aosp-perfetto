@@ -290,7 +290,7 @@ void JsonTraceParserImpl::ParseJsonPacket(int64_t timestamp,
       TrackId track_id;
       if (scope == "g") {
         track_id = context_->track_tracker->InternGlobalTrack(
-            TrackTracker::GlobalTrackType::kChromeLegacyGlobalInstant);
+            TrackTracker::TrackClassification::kChromeLegacyGlobalInstant);
       } else if (scope == "p") {
         if (!opt_pid) {
           context_->storage->IncrementStats(stats::json_parser_failure);
