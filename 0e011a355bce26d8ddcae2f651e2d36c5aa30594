@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d424eb2_83fc430c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-23T17:49:37Z",
+      "side": 1,
+      "message": "Should we maybe expose the individual fields instead? Would make filtering/sorting etc much easier.",
+      "range": {
+        "startLine": 73,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ae9cac6e_b2b57215",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "  -- The architecture of the CPU.\n  architecture STRING,\n  -- The implementer of the CPU.\n  implementer STRING,\n  -- The part number of the CPU.\n  part_number STRING,\n  -- The variant of the CPU.\n  variant STRING,\n  -- The revision of the CPU.\n  revision STRING,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "  architecture,\n  implementer,\n  part_number,\n  variant,\n  revision,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0e011a355bce26d8ddcae2f651e2d36c5aa30594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
