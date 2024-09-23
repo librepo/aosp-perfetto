@@ -90,6 +90,30 @@
       ],
       "revId": "03a6f5a99d84316425b83fa0f22c35aae90886ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65cd68af_c6d0fa2a",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-23T13:50:28Z",
+      "side": 1,
+      "message": "You mean like this?:\n\n```\nconst track \u003d new TrackNode({key: \u0027foo\u0027, uri: \u0027/foo\u0027, title: \u0027Foo\u0027, ...});\n```",
+      "parentUuid": "79f6316e_9b9783e0",
+      "range": {
+        "startLine": 175,
+        "startChar": 30,
+        "endLine": 180,
+        "endChar": 3
+      },
+      "revId": "03a6f5a99d84316425b83fa0f22c35aae90886ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
