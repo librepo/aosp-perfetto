@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38c0571b_f6d80f4a",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-23T12:24:12Z",
+      "side": 1,
+      "message": "Is the array necessary?",
+      "range": {
+        "startLine": 82,
+        "startChar": 11,
+        "endLine": 82,
+        "endChar": 72
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7b0104b4_acec3d72",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/ui_main.ts",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "    return m(UiMainPerTrace, {key: globals.currentTraceId}, children);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2fadc23ac6f032ccc9ab3ac6c6e76f2e07f3ca01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
