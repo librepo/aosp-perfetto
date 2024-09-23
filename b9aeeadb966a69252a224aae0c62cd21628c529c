@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ecf6c9b_35f671e5",
+        "filename": "ui/src/frontend/tickmark_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-23T08:41:04Z",
+      "side": 1,
+      "message": "Ah, sorry, I didn\u0027t notice the global variable.\n\nI still feel like this belongs in some object that is bound to the lifecycle of the trace in globals, such as `SearchManager`, then we can avoid doing gymnastics with global variables.",
+      "parentUuid": "9f157396_2169ea0a",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "b9aeeadb966a69252a224aae0c62cd21628c529c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30bb7247_3ac8d604",
@@ -156,6 +180,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "1d0d1695_2a72490f",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 1
+      },
+      "revId": "b9aeeadb966a69252a224aae0c62cd21628c529c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a48f885_93880ec3",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-23T08:41:04Z",
+      "side": 1,
+      "message": "Ah, ok, I think this wrapper component confused me.\n\nIs it a left over from when you were async disposing things in the UiMainPerTrace component, and had to wait a few frames for it to be destroyed fully..?\n\nSurely it\u0027s not needed now, the different key will suffice? IIUC, the old component will be `onremove`\u0027d before the new component is `oncreate`\u0027d when the key is changed.",
+      "parentUuid": "8b96a8b5_b05c4525",
       "range": {
         "startLine": 79,
         "startChar": 0,
