@@ -17,7 +17,7 @@ import {Trace} from '../../public/trace';
 import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 import {AsyncSliceTrack} from '../../core_plugins/async_slices/async_slice_track';
 import {ASYNC_SLICE_TRACK_KIND} from '../../public/track_kinds';
-import {GroupNode, TrackNode} from '../../public/workspace';
+import {TrackNode} from '../../public/workspace';
 
 // This plugin renders visualizations of runtime power state transitions for
 // Linux kernel devices (devices managed by Linux drivers).
@@ -59,10 +59,13 @@ class LinuxKernelDevices implements PerfettoPlugin {
           groupName: `Linux Kernel Devices`,
         },
       });
-      const group = new GroupNode('Linux Kernel Devices');
-      const track = new TrackNode(uri, displayName);
-      group.insertChildInOrder(track);
-      ctx.workspace.insertChildInOrder(group);
+      const group = new TrackNode();
+      group.title = 'Linux Kernel Devices';
+      const track = new TrackNode();
+      track.uri = uri;
+      track.title = displayName;
+      group.addChildInOrder(track);
+      ctx.workspace.addChildInOrder(group);
     }
   }
 }
