@@ -35,18 +35,22 @@ import {TickmarkPanel} from './tickmark_panel';
 import {TimeAxisPanel} from './time_axis_panel';
 import {TimeSelectionPanel} from './time_selection_panel';
 import {DISMISSED_PANNING_HINT_KEY} from './topbar';
-import {TrackGroupPanel} from './track_group_panel';
 import {TrackPanel} from './track_panel';
 import {assertExists} from '../base/logging';
 import {TimeScale} from '../base/time_scale';
 import {TrackNode} from '../public/workspace';
-import {fuzzyMatch} from '../base/fuzzy';
-import {Optional} from '../base/utils';
 import {EmptyState} from '../widgets/empty_state';
 import {removeFalsyValues} from '../base/array_utils';
 import {renderFlows} from './flow_events_renderer';
 import {Size2D} from '../base/geom';
 import {canvasClip, canvasSave} from '../base/canvas_utils';
+import {
+  drawGridLines,
+  renderHoveredCursorVertical,
+  renderHoveredNoteVertical,
+  renderNoteVerticals,
+  renderWakeupVertical,
+} from './track_render_utils';
 
 const OVERVIEW_PANEL_FLAG = featureFlags.register({
   id: 'overviewVisible',
@@ -237,7 +241,7 @@ class TraceViewer implements m.ClassComponent {
   }
 
   view() {
-    const scrollingPanels = renderToplevelPanels(globals.state.trackFilterTerm);
+    const scrollingPanels = renderToplevelPanels();
 
     const result = m(
       '.page.viewer-page',
@@ -270,23 +274,22 @@ class TraceViewer implements m.ClassComponent {
         ),
         m(PanelContainer, {
           className: 'pinned-panel-container',
-          panels: globals.workspace.pinnedTracks.map((track) => {
-            if (track.uri) {
-              const tr = globals.trackManager.getTrackRenderer(track.uri);
+          panels: globals.workspace.pinnedTracks.map((trackNode) => {
+            if (trackNode.uri) {
+              const tr = globals.trackManager.getTrackRenderer(trackNode.uri);
               return new TrackPanel({
-                track: track,
-                title: track.title,
-                tags: tr?.desc.tags,
+                node: trackNode,
                 trackRenderer: tr,
                 revealOnCreate: true,
-                chips: tr?.desc.chips,
-                pluginId: tr?.desc.pluginId,
+                indentationLevel: 0,
+                topOffsetPx: 0,
               });
             } else {
               return new TrackPanel({
-                track: track,
-                title: track.title,
+                node: trackNode,
                 revealOnCreate: true,
+                indentationLevel: 0,
+                topOffsetPx: 0,
               });
             }
           }),
@@ -305,6 +308,7 @@ class TraceViewer implements m.ClassComponent {
                 const timelineWidth = width - TRACK_SHELL_WIDTH;
                 this.timelineWidthPx = timelineWidth;
               },
+              renderUnderlay,
               renderOverlay,
             }),
       ),
@@ -314,6 +318,25 @@ class TraceViewer implements m.ClassComponent {
     globals.trackManager.flushOldTracks();
     return result;
   }
+}
+
+function renderUnderlay(
+  ctx: CanvasRenderingContext2D,
+  canvasSize: Size2D,
+): void {
+  const size = {
+    width: canvasSize.width - TRACK_SHELL_WIDTH,
+    height: canvasSize.height,
+  };
+
+  using _ = canvasSave(ctx);
+  ctx.translate(TRACK_SHELL_WIDTH, 0);
+
+  const timewindow = globals.timeline.visibleWindow;
+  const timescale = new TimeScale(timewindow, {left: 0, right: size.width});
+
+  // Just render the gridlines - these should appear underneath all tracks
+  drawGridLines(ctx, timewindow.toTimeSpan(), timescale, size);
 }
 
 function renderOverlay(
@@ -330,6 +353,14 @@ function renderOverlay(
   ctx.translate(TRACK_SHELL_WIDTH, 0);
   canvasClip(ctx, 0, 0, size.width, size.height);
   renderFlows(ctx, size, panels);
+
+  const timewindow = globals.timeline.visibleWindow;
+  const timescale = new TimeScale(timewindow, {left: 0, right: size.width});
+
+  renderHoveredNoteVertical(ctx, timescale, size);
+  renderHoveredCursorVertical(ctx, timescale, size);
+  renderWakeupVertical(ctx, timescale, size);
+  renderNoteVerticals(ctx, timescale, size);
 }
 
 function filterTermIsValid(
@@ -339,124 +370,59 @@ function filterTermIsValid(
   return filterTerm !== undefined && filterTerm !== '';
 }
 
-// Split filter term on commas into a list of tokens, cleaning up any whitespace
-// before and after the token and removing any blank tokens
-function tokenizeFilterTerm(term: string): ReadonlyArray<string> {
-  return term
-    .split(',')
-    .map((token) => token.trim())
-    .filter((token) => token.length > 0);
-}
-
 // Render the toplevel "scrolling" tracks and track groups
-function renderToplevelPanels(filterTerm: Optional<string>): PanelOrGroup[] {
-  return renderNodes(globals.workspace.children, filterTerm);
+function renderToplevelPanels(): PanelOrGroup[] {
+  return renderNodes(globals.workspace.children, 0, 0);
 }
 
 // Given a list of tracks and a filter term, return a list pf panels filtered by
 // the filter term
 function renderNodes(
   nodes: ReadonlyArray<TrackNode>,
-  filterTerm?: string,
+  indent: number,
+  topOffsetPx: number,
 ): PanelOrGroup[] {
   return nodes.flatMap((node) => {
     if (node.headless) {
-      return renderNodes(node.children, filterTerm);
+      // Render children as if this node doesn't exist
+      return renderNodes(node.children, indent, topOffsetPx);
+    } else if (node.children.length === 0) {
+      return renderTrackPanel(node, indent, topOffsetPx);
     } else {
-      if (node.hasChildren) {
-        if (filterTermIsValid(filterTerm)) {
-          const tokens = tokenizeFilterTerm(filterTerm);
-          const match = fuzzyMatch(node.title, ...tokens);
-          if (match.matches) {
-            return {
-              kind: 'group',
-              collapsed: node.collapsed,
-              header: renderGroupHeaderPanel(node, true, node.collapsed),
-              childPanels: node.collapsed ? [] : renderNodes(node.children),
-            };
-          } else {
-            const childPanels = renderNodes(node.children, filterTerm);
-            if (childPanels.length > 0) {
-              return {
-                kind: 'group',
-                collapsed: false,
-                header: renderGroupHeaderPanel(node, false, node.collapsed),
-                childPanels,
-              };
-            }
-            return [];
-          }
-        } else {
-          return {
-            kind: 'group',
-            collapsed: node.collapsed,
-            header: renderGroupHeaderPanel(node, true, node.collapsed),
-            childPanels: node.collapsed
-              ? []
-              : renderNodes(node.children, filterTerm),
-          };
-        }
-      } else {
-        if (filterTermIsValid(filterTerm)) {
-          const tokens = tokenizeFilterTerm(filterTerm);
-          const match = fuzzyMatch(node.title, ...tokens);
-          if (match.matches) {
-            return renderTrackPanel(node);
-          } else {
-            return [];
-          }
-        } else {
-          return renderTrackPanel(node);
-        }
-      }
+      const headerPanel = renderTrackPanel(node, indent, topOffsetPx);
+      const isSticky = node.hasChildren;
+      const nextTopOffsetPx = isSticky
+        ? topOffsetPx + headerPanel.heightPx ?? 0
+        : topOffsetPx;
+      return {
+        kind: 'group',
+        collapsed: node.collapsed,
+        header: headerPanel,
+        sticky: isSticky, // && node.collapsed??
+        topOffsetPx,
+        childPanels: node.collapsed
+          ? []
+          : renderNodes(node.children, indent + 1, nextTopOffsetPx),
+      };
     }
   });
 }
 
-function renderTrackPanel(track: TrackNode) {
-  if (track.uri) {
-    const tr = globals.trackManager.getTrackRenderer(track.uri);
-    return new TrackPanel({
-      track: track,
-      title: track.title,
-      tags: tr?.desc.tags,
-      trackRenderer: tr,
-      chips: tr?.desc.chips,
-      pluginId: tr?.desc.pluginId,
-    });
-  } else {
-    return new TrackPanel({
-      track: track,
-      title: track.title,
-    });
+function renderTrackPanel(
+  trackNode: TrackNode,
+  indent: number,
+  topOffsetPx: number,
+) {
+  let tr = undefined;
+  if (trackNode.uri) {
+    tr = globals.trackManager.getTrackRenderer(trackNode.uri);
   }
-}
-
-function renderGroupHeaderPanel(
-  group: TrackNode,
-  collapsable: boolean,
-  collapsed: boolean,
-): TrackGroupPanel {
-  if (group.uri !== undefined) {
-    const tr = globals.trackManager.getTrackRenderer(group.uri);
-    return new TrackGroupPanel({
-      trackNode: group,
-      trackRenderer: tr,
-      subtitle: tr?.desc.subtitle,
-      tags: tr?.desc.tags,
-      chips: tr?.desc.chips,
-      collapsed,
-      title: group.title,
-      collapsable,
-    });
-  } else {
-    return new TrackGroupPanel({
-      trackNode: group,
-      collapsed,
-      title: group.title,
-      collapsable,
-    });
-  }
+  return new TrackPanel({
+    node: trackNode,
+    trackRenderer: tr,
+    indentationLevel: indent,
+    topOffsetPx,
+  });
 }
 
 export const ViewerPage = createPage({
