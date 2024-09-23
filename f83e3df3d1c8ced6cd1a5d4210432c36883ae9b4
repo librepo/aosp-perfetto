@@ -16,6 +16,24 @@
       "message": "I don\u0027t really understand what the advantage is TBH. It feels like we\u0027re effectively passing kind as another arg to the registerDetailsPanel() function, just with more steps. The dual method approach seemed a lot cleaner.\n\n+2 because I assume it\u0027s going to make more sense in future CLs.",
       "revId": "f83e3df3d1c8ced6cd1a5d4210432c36883ae9b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a8cf995_ce2283f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-23T12:56:50Z",
+      "side": 1,
+      "message": "so the only reason why i did it is because we ended up in a state where, depending on which way you come from when calling registerDetailPanel (plugins expect a legacy details panel, core expect a non-legacy one). i just didn\u0027t want to touch all the callsites",
+      "parentUuid": "b4249c1d_545146a6",
+      "revId": "f83e3df3d1c8ced6cd1a5d4210432c36883ae9b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
