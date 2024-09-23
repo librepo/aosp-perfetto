@@ -1,0 +1,179 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "736c1c1b_ac1689e3",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-23T17:48:07Z",
+      "side": 1,
+      "message": "Please put this and csddef beside the \u003coptional\u003e header",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "79ee01e86affb703879b15384f436b7c854bf0fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5df3e625_c75d6ec3",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-23T17:48:07Z",
+      "side": 1,
+      "message": "This should not be necessary.",
+      "range": {
+        "startLine": 17,
+        "startChar": 19,
+        "endLine": 18,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cba3d0a1_fbad19ce",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/system_info/system_info_data_source.cc",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "79ee01e86affb703879b15384f436b7c854bf0fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "230f89c7_947b51cc",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-23T17:48:07Z",
+      "side": 1,
+      "message": "Here and below: do we need to ifdef these? You can see kDefaultProcessor above is ARM specific but also is not ifdefed. Can we not do some runtime detection instead? We tend to avoid ifdefs where possible.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cbd18c2e_7ee9cc3a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/system_info/system_info_data_source.cc",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/traced/probes/system_info/system_info_data_source.cc",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/traced/probes/system_info/system_info_data_source.cc",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/traced/probes/system_info/system_info_data_source.cc",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/traced/probes/system_info/system_info_data_source.cc",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/traced/probes/system_info/system_info_data_source.cc",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 141,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/traced/probes/system_info/system_info_data_source.cc",
+              "range": {
+                "startLine": 154,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/traced/probes/system_info/system_info_data_source.cc",
+              "range": {
+                "startLine": 165,
+                "startChar": 0,
+                "endLine": 166,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "79ee01e86affb703879b15384f436b7c854bf0fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
