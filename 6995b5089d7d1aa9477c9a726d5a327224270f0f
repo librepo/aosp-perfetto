@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e9ae48bf_9913cd29",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-23T16:50:55Z",
+      "side": 1,
+      "message": "Sorting by dependent columns is way too fragile and too difficult to explain to the user what\u0027s going on (as users don\u0027t really know anything about the dependent columns, it\u0027s just a way to enable additional interactiveness rather than displaying the data).\n\nThere are two solutions here:\n- require the user to add `process_name` column explicitly (so no changes will be needed).\n- for complex columns (like process), add explicit option for filtering, like we do for values: https://screenshot.googleplex.com/BLgq7nWotqzovjM\n\nThe best way to implement this would be to move the \"add filter\" logic into the TableColumn, so it has `getAddColumnFilterMenu` method directly.\n\nWe can start with the first option and implement second option as a follow-up.",
+      "parentUuid": "2c881361_37bc9175",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 0
+      },
+      "revId": "6995b5089d7d1aa9477c9a726d5a327224270f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9b32802_5de913b0",
         "filename": "ui/src/frontend/widgets/sql/table/table.ts",
         "patchSetId": 9
