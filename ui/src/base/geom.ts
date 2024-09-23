@@ -68,6 +68,14 @@ export class Vector2D implements Point2D {
   scale(scalar: number): Vector2D {
     return new Vector2D({x: this.x * scalar, y: this.y * scalar});
   }
+
+  get manhattanDistance(): number {
+    return Math.abs(this.x + this.y);
+  }
+
+  get magnitude(): number {
+    return Math.sqrt(this.x * this.x + this.y * this.y);
+  }
 }
 
 /**
