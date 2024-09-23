@@ -18,7 +18,7 @@ import {
   getOrCreateGroupForProcess,
   getOrCreateGroupForThread,
 } from '../../public/standard_groups';
-import {GroupNode} from '../../public/workspace';
+import {TrackNode} from '../../public/workspace';
 import {NUM, STR, STR_NULL} from '../../trace_processor/query_result';
 
 function stripPathFromExecutable(path: string) {
@@ -30,8 +30,16 @@ function stripPathFromExecutable(path: string) {
 }
 
 interface Cache {
-  processGroups: Map<number, GroupNode>;
-  threadGroups: Map<number, GroupNode>;
+  processGroups: Map<number, TrackNode>;
+  threadGroups: Map<number, TrackNode>;
+}
+
+function getThreadDisplayName(threadName: string | undefined, tid: number) {
+  if (threadName) {
+    return `${stripPathFromExecutable(threadName)} ${tid}`;
+  } else {
+    return `Thread ${tid}`;
+  }
 }
 
 // This plugin is responsible for organizing all process and thread groups
@@ -43,8 +51,8 @@ class ProcessThreadGroupsPlugin implements PerfettoPlugin {
 
   private async addProcessAndThreadGroups(ctx: Trace): Promise<void> {
     const cache: Cache = {
-      threadGroups: new Map<number, GroupNode>(),
-      processGroups: new Map<number, GroupNode>(),
+      threadGroups: new Map<number, TrackNode>(),
+      processGroups: new Map<number, TrackNode>(),
     };
 
     // Pre-group all kernel "threads" (actually processes) if this is a linux
@@ -107,10 +115,12 @@ class ProcessThreadGroupsPlugin implements PerfettoPlugin {
     // main track. It doesn't summarise the kernel threads within the group,
     // but creating a dedicated track type is out of scope at the time of
     // writing.
-    const kernelThreadsGroup = new GroupNode('Kernel threads');
-    kernelThreadsGroup.headerTrackUri = '/kernel'; // Summary track
-    kernelThreadsGroup.sortOrder = 50;
-    ctx.workspace.insertChildInOrder(kernelThreadsGroup);
+    const kernelThreadsGroup = new TrackNode({
+      title: 'Kernel threads',
+      uri: '/kernel',
+      sortOrder: 50,
+    });
+    ctx.workspace.addChildInOrder(kernelThreadsGroup);
 
     // Set the group for all kernel threads (including kthreadd itself).
     for (; it.valid(); it.next()) {
@@ -118,7 +128,7 @@ class ProcessThreadGroupsPlugin implements PerfettoPlugin {
 
       const threadGroup = getOrCreateGroupForThread(ctx.workspace, utid);
       threadGroup.headless = true;
-      kernelThreadsGroup.insertChildInOrder(threadGroup);
+      kernelThreadsGroup.addChildInOrder(threadGroup);
 
       cache.threadGroups.set(utid, threadGroup);
     }
@@ -231,12 +241,12 @@ class ProcessThreadGroupsPlugin implements PerfettoPlugin {
 
         const displayName = getProcessDisplayName(name ?? undefined, id);
         const group = getOrCreateGroupForProcess(ctx.workspace, uid);
-        group.displayName = displayName;
-        group.headerTrackUri = `/process_${uid}`; // Summary track URI
+        group.title = displayName;
+        group.uri = `/process_${uid}`; // Summary track URI
         group.sortOrder = 50;
 
         // Re-insert the child node to sort it
-        ctx.workspace.insertChildInOrder(group);
+        ctx.workspace.addChildInOrder(group);
         cache.processGroups.set(uid, group);
       } else {
         // Ignore kernel process groups
@@ -244,25 +254,14 @@ class ProcessThreadGroupsPlugin implements PerfettoPlugin {
           continue;
         }
 
-        function getThreadDisplayName(
-          threadName: string | undefined,
-          pid: number,
-        ) {
-          if (threadName) {
-            return `${stripPathFromExecutable(threadName)} ${pid}`;
-          } else {
-            return `Thread ${pid}`;
-          }
-        }
-
         const displayName = getThreadDisplayName(name ?? undefined, id);
         const group = getOrCreateGroupForThread(ctx.workspace, uid);
-        group.displayName = displayName;
-        group.headerTrackUri = `/thread_${uid}`; // Summary track URI
+        group.title = displayName;
+        group.uri = `/thread_${uid}`; // Summary track URI
         group.sortOrder = 50;
 
         // Re-insert the child node to sort it
-        ctx.workspace.insertChildInOrder(group);
+        ctx.workspace.addChildInOrder(group);
         cache.threadGroups.set(uid, group);
       }
     }
@@ -324,10 +323,10 @@ class ProcessThreadGroupsPlugin implements PerfettoPlugin {
       }
 
       const group = getOrCreateGroupForThread(ctx.workspace, utid);
-      group.displayName = threadName ?? `Thread ${tid}`;
+      group.title = getThreadDisplayName(threadName ?? undefined, tid);
       cache.threadGroups.set(utid, group);
       group.headless = true;
-      cache.processGroups.get(upid)?.insertChildInOrder(group);
+      cache.processGroups.get(upid)?.addChildInOrder(group);
     }
   }
 }
