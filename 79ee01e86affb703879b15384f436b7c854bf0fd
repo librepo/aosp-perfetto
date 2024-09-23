@@ -3,6 +3,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "925daa97_8d024137",
+        "filename": "protos/perfetto/trace/system_info/cpu_info.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-23T17:49:00Z",
+      "side": 1,
+      "message": "Why do we need to encode it in this way? Can we not encode the individual fields instead?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7202f8ea_48bd3e1a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace/system_info/cpu_info.proto",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "    // Architecture of the CPU\n    optional string architecture \u003d 4;\n\n    // Implementer of the CPU\n    optional string implementer \u003d 5;\n\n    // Part number of the CPU\n    optional string part_number \u003d 6;\n\n    // Variant of the CPU\n    optional string variant \u003d 7;\n\n    // Revision of the CPU\n    optional string revision \u003d 8;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "79ee01e86affb703879b15384f436b7c854bf0fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "736c1c1b_ac1689e3",
         "filename": "src/traced/probes/system_info/system_info_data_source.cc",
         "patchSetId": 1
