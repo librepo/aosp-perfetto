@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79f6316e_9b9783e0",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-23T13:45:54Z",
+      "side": 1,
+      "message": "Is there a reason we could not accept an object which sets the fields of the node instead of needing to set them manually directly? I like the \"all-on-one\" approach of passing objects around if it\u0027s possible.",
+      "range": {
+        "startLine": 175,
+        "startChar": 30,
+        "endLine": 180,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2f5008bf_d450402d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/workspace.ts",
+              "range": {
+                "startLine": 175,
+                "startChar": 0,
+                "endLine": 176,
+                "endChar": 0
+              },
+              "replacement": "  protected collapsed \u003d true;\n"
+            },
+            {
+              "path": "ui/src/public/workspace.ts",
+              "range": {
+                "startLine": 254,
+                "startChar": 0,
+                "endLine": 255,
+                "endChar": 0
+              },
+              "replacement": "    this.collapsed \u003d false;\n"
+            },
+            {
+              "path": "ui/src/public/workspace.ts",
+              "range": {
+                "startLine": 259,
+                "startChar": 0,
+                "endLine": 260,
+                "endChar": 0
+              },
+              "replacement": "    this.collapsed \u003d true;\n"
+            },
+            {
+              "path": "ui/src/public/workspace.ts",
+              "range": {
+                "startLine": 264,
+                "startChar": 0,
+                "endLine": 265,
+                "endChar": 0
+              },
+              "replacement": "    this.collapsed \u003d !this.collapsed;\n"
+            },
+            {
+              "path": "ui/src/public/workspace.ts",
+              "range": {
+                "startLine": 269,
+                "startChar": 0,
+                "endLine": 270,
+                "endChar": 0
+              },
+              "replacement": "    return this.collapsed;\n"
+            },
+            {
+              "path": "ui/src/public/workspace.ts",
+              "range": {
+                "startLine": 273,
+                "startChar": 0,
+                "endLine": 274,
+                "endChar": 0
+              },
+              "replacement": "    return !this.collapsed;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "03a6f5a99d84316425b83fa0f22c35aae90886ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
