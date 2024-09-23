@@ -48,7 +48,10 @@ class AndroidStartup implements PerfettoPlugin {
       title: 'Android App Startups',
       track: new SimpleSliceTrack(ctx.engine, {trackUri: uri}, config),
     });
-    ctx.workspace.insertChildInOrder(new TrackNode(uri, title));
+    const track = new TrackNode();
+    track.title = title;
+    track.uri = uri;
+    ctx.workspace.addChildInOrder(track);
   }
 }
 
