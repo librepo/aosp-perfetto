@@ -44,6 +44,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82c8225a_614adcd1",
+        "filename": "protos/perfetto/trace/system_info/cpu_info.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3461088
+      },
+      "writtenOn": "2024-09-23T19:29:29Z",
+      "side": 1,
+      "message": "In our internal fork it was encoded in different fields. \n\nThen I thought that for portability reasons, this needs to be encoded in a way that can fit multiple family of processor outside of Arm.\n\nI think it can make sense to encode it back in different field in a message: \n\n```\noneof identifier { \n    ArmCpuIdentifier arm \u003d 4;\n}\n\n\nmessage ArmCpuIdentifier { \n    // Architecture of the CPU\n    optional string architecture \u003d 1;\n\n    // Implementer of the CPU\n    optional string implementer \u003d 2;\n\n    // Part number of the CPU\n    optional string part_number \u003d 3;\n\n    // Variant of the CPU\n    optional string variant \u003d 4;\n\n    // Revision of the CPU\n    optional string revision \u003d 5;\n}\n```\n\nWhat do you think ?",
+      "parentUuid": "925daa97_8d024137",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 35
+      },
+      "revId": "79ee01e86affb703879b15384f436b7c854bf0fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "736c1c1b_ac1689e3",
         "filename": "src/traced/probes/system_info/system_info_data_source.cc",
         "patchSetId": 1
