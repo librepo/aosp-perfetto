@@ -73,9 +73,11 @@ class PerfSamplesProfilePlugin implements PerfettoPlugin {
         ),
       });
       const group = getOrCreateGroupForProcess(ctx.workspace, upid);
-      const track = new TrackNode(uri, title);
+      const track = new TrackNode();
+      track.uri = uri;
+      track.title = title;
       track.sortOrder = -40;
-      group.insertChildInOrder(track);
+      group.addChildInOrder(track);
     }
     const tResult = await ctx.engine.query(`
       select distinct
@@ -120,9 +122,11 @@ class PerfSamplesProfilePlugin implements PerfettoPlugin {
         ),
       });
       const group = getOrCreateGroupForThread(ctx.workspace, utid);
-      const track = new TrackNode(uri, displayName);
+      const track = new TrackNode();
+      track.uri = uri;
+      track.title = displayName;
       track.sortOrder = -50;
-      group.insertChildInOrder(track);
+      group.addChildInOrder(track);
     }
     ctx.registerDetailsPanel(new PerfSamplesFlamegraphDetailsPanel(ctx.engine));
   }

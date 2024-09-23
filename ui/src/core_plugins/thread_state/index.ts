@@ -88,9 +88,11 @@ class ThreadState implements PerfettoPlugin {
       });
 
       const group = getOrCreateGroupForThread(ctx.workspace, utid);
-      const track = new TrackNode(uri, displayName);
+      const track = new TrackNode();
+      track.uri = uri;
+      track.title = displayName;
       track.sortOrder = 10;
-      group.insertChildInOrder(track);
+      group.addChildInOrder(track);
     }
 
     ctx.registerDetailsPanel(
