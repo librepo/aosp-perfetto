@@ -21,7 +21,7 @@ import {NUM} from '../../trace_processor/query_result';
 import {FtraceFilter, FtracePluginState} from './common';
 import {FtraceRawTrack} from './ftrace_track';
 import {DisposableStack} from '../../base/disposable_stack';
-import {GroupNode, TrackNode} from '../../public/workspace';
+import {TrackNode} from '../../public/workspace';
 import {globals} from '../../frontend/globals';
 
 const VERSION = 1;
@@ -58,7 +58,8 @@ class FtraceRawPlugin implements PerfettoPlugin {
     this.trash.use(filterStore);
 
     const cpus = await this.lookupCpuCores(ctx.engine);
-    const group = new GroupNode('Ftrace Events');
+    const group = new TrackNode();
+    group.title = 'Ftrace Events';
     group.sortOrder = -5;
 
     for (const cpuNum of cpus) {
@@ -75,11 +76,14 @@ class FtraceRawPlugin implements PerfettoPlugin {
         track: new FtraceRawTrack(ctx.engine, cpuNum, filterStore),
       });
 
-      group.insertChildInOrder(new TrackNode(uri, displayName));
+      const track = new TrackNode();
+      track.uri = uri;
+      track.title = displayName;
+      group.addChildInOrder(track);
     }
 
     if (group.children.length) {
-      globals.workspace.insertChildInOrder(group);
+      globals.workspace.addChildInOrder(group);
     }
 
     const cache: FtraceExplorerCache = {
