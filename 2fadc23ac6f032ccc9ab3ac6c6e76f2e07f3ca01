@@ -40,6 +40,30 @@
       ],
       "revId": "2fadc23ac6f032ccc9ab3ac6c6e76f2e07f3ca01",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d74092f_b27185a3",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-23T12:27:45Z",
+      "side": 1,
+      "message": "yes when you use the key, because that gives mithril the \"scope\" of where the key applies. Otherwise you need to ensure that any other sibling in the vnode tree has a key, which is more error prone (e.g. if you ever introduce some non-visual div for things like modal etc, the annoying thing is that mithril crashes there only when you actually instantiate it)",
+      "parentUuid": "38c0571b_f6d80f4a",
+      "range": {
+        "startLine": 82,
+        "startChar": 11,
+        "endLine": 82,
+        "endChar": 72
+      },
+      "revId": "2fadc23ac6f032ccc9ab3ac6c6e76f2e07f3ca01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
