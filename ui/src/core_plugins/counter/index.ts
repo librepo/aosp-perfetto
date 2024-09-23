@@ -203,7 +203,10 @@ class CounterPlugin implements PerfettoPlugin {
           return await getCounterEventBounds(ctx.engine, trackId, id);
         },
       });
-      ctx.workspace.insertChildInOrder(new TrackNode(uri, displayName));
+      const track = new TrackNode();
+      track.uri = uri;
+      track.title = displayName;
+      ctx.workspace.addChildInOrder(track);
     }
   }
 
@@ -281,9 +284,11 @@ class CounterPlugin implements PerfettoPlugin {
           return await getCounterEventBounds(ctx.engine, trackId, id);
         },
       });
-      const trackNode = new TrackNode(uri, name);
+      const trackNode = new TrackNode();
+      trackNode.uri = uri;
+      trackNode.title = name;
       trackNode.sortOrder = -20;
-      ctx.workspace.insertChildInOrder(trackNode);
+      ctx.workspace.addChildInOrder(trackNode);
     }
   }
 
@@ -353,9 +358,11 @@ class CounterPlugin implements PerfettoPlugin {
         },
       });
       const group = getOrCreateGroupForThread(ctx.workspace, utid);
-      const track = new TrackNode(uri, name);
+      const track = new TrackNode();
+      track.uri = uri;
+      track.title = name;
       track.sortOrder = 30;
-      group.insertChildInOrder(track);
+      group.addChildInOrder(track);
     }
   }
 
@@ -415,9 +422,11 @@ class CounterPlugin implements PerfettoPlugin {
         },
       });
       const group = getOrCreateGroupForProcess(ctx.workspace, upid);
-      const track = new TrackNode(uri, name);
+      const track = new TrackNode();
+      track.uri = uri;
+      track.title = name;
       track.sortOrder = 20;
-      group.insertChildInOrder(track);
+      group.addChildInOrder(track);
     }
   }
 
@@ -458,9 +467,11 @@ class CounterPlugin implements PerfettoPlugin {
             return await getCounterEventBounds(ctx.engine, trackId, id);
           },
         });
-        const trackNode = new TrackNode(uri, name);
-        trackNode.sortOrder = -20;
-        ctx.workspace.insertChildInOrder(trackNode);
+        const track = new TrackNode();
+        track.uri = uri;
+        track.title = name;
+        track.sortOrder = -20;
+        ctx.workspace.addChildInOrder(track);
       }
     }
   }

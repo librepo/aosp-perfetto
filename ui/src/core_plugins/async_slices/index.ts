@@ -14,7 +14,7 @@
 
 import {removeFalsyValues} from '../../base/array_utils';
 import {globals} from '../../frontend/globals';
-import {GroupNode, TrackNode} from '../../public/workspace';
+import {TrackNode} from '../../public/workspace';
 import {ASYNC_SLICE_TRACK_KIND} from '../../public/track_kinds';
 import {Trace} from '../../public/trace';
 import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
@@ -83,9 +83,11 @@ class AsyncSlicePlugin implements PerfettoPlugin {
         },
         track: new AsyncSliceTrack({engine, uri}, maxDepth, trackIds),
       });
-      const trackNode = new TrackNode(uri, displayName);
+      const trackNode = new TrackNode();
+      trackNode.uri = uri;
+      trackNode.title = displayName;
       trackNode.sortOrder = -25;
-      ctx.workspace.insertChildInOrder(trackNode);
+      ctx.workspace.addChildInOrder(trackNode);
     }
   }
 
@@ -146,9 +148,11 @@ class AsyncSlicePlugin implements PerfettoPlugin {
         ),
       });
       const group = getOrCreateGroupForProcess(ctx.workspace, upid);
-      const track = new TrackNode(uri, displayName);
+      const track = new TrackNode();
+      track.uri = uri;
+      track.title = displayName;
       track.sortOrder = 30;
-      group.insertChildInOrder(track);
+      group.addChildInOrder(track);
     }
   }
 
@@ -227,9 +231,11 @@ class AsyncSlicePlugin implements PerfettoPlugin {
         ),
       });
       const group = getOrCreateGroupForThread(ctx.workspace, utid);
-      const track = new TrackNode(uri, displayName);
+      const track = new TrackNode();
+      track.uri = uri;
+      track.title = displayName;
       track.sortOrder = 20;
-      group.insertChildInOrder(track);
+      group.addChildInOrder(track);
     }
   }
 
@@ -262,7 +268,7 @@ class AsyncSlicePlugin implements PerfettoPlugin {
       maxDepth: NUM_NULL,
     });
 
-    const groupMap = new Map<string, GroupNode>();
+    const groupMap = new Map<string, TrackNode>();
 
     for (; it.valid(); it.next()) {
       const {trackIds, name, uid, maxDepth} = it;
@@ -293,15 +299,18 @@ class AsyncSlicePlugin implements PerfettoPlugin {
         track: new AsyncSliceTrack({engine, uri}, maxDepth, trackIdList),
       });
 
-      const track = new TrackNode(uri, displayName);
+      const track = new TrackNode();
+      track.uri = uri;
+      track.title = displayName;
       const existingGroup = groupMap.get(name);
       if (existingGroup) {
-        existingGroup.insertChildInOrder(track);
+        existingGroup.addChildInOrder(track);
       } else {
-        const group = new GroupNode(name);
-        globals.workspace.insertChildInOrder(group);
+        const group = new TrackNode();
+        group.title = name;
+        globals.workspace.addChildInOrder(group);
         groupMap.set(name, group);
-        group.insertChildInOrder(track);
+        group.addChildInOrder(track);
       }
     }
   }
