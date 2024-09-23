@@ -47,6 +47,7 @@ import {OmniboxMode} from '../core/omnibox_manager';
 import {PromptOption} from '../public/omnibox';
 import {DisposableStack} from '../base/disposable_stack';
 import {Spinner} from '../widgets/spinner';
+import {scrollTo} from '../public/scroll_helper';
 
 function renderPermalink(): m.Children {
   const hash = globals.permalinkHash;
@@ -267,6 +268,19 @@ export class UiMain implements m.ClassComponent {
       defaultHotkey: '[',
     },
     {
+      id: 'perfetto.ScrollToTrack',
+      name: 'Scroll to track',
+      callback: async () => {
+        const opts = globals.trackManager
+          .getAllTracks()
+          .map((td) => ({key: td.uri, displayName: td.uri}));
+        const result = await globals.omnibox.prompt('Choose a track', opts);
+        if (result) {
+          scrollTo({track: {uri: result, expandGroup: true}});
+        }
+      },
+    },
+    {
       id: 'perfetto.SelectAll',
       name: 'Select all',
       callback: () => {
@@ -293,11 +307,15 @@ export class UiMain implements m.ClassComponent {
           } else {
             // If the entire time range is already covered, update the selection
             // to cover all tracks.
-            tracksToSelect = globals.workspace.flatTracks.map((t) => t.uri);
+            tracksToSelect = globals.workspace.flatTracks
+              .map((t) => t.uri)
+              .filter((uri) => uri !== undefined);
           }
         } else {
           // If the current selection is not an area, select all.
-          tracksToSelect = globals.workspace.flatTracks.map((t) => t.uri);
+          tracksToSelect = globals.workspace.flatTracks
+            .map((t) => t.uri)
+            .filter((uri) => uri !== undefined);
         }
         const {start, end} = globals.traceContext;
         globals.selectionManager.setArea({

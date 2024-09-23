@@ -26,11 +26,10 @@ import {TrackNode} from '../../public/workspace';
 import {globals} from '../../frontend/globals';
 
 function addCriticalUserInteractionTrack() {
-  const track = new TrackNode(
-    CriticalUserInteractionTrack.kind,
-    'Chrome Interactions',
-  );
-  globals.workspace.insertChildInOrder(track);
+  const track = new TrackNode();
+  track.uri = CriticalUserInteractionTrack.kind;
+  track.title = 'Chrome Interactions';
+  globals.workspace.addChildInOrder(track);
   track.pin();
 }
 

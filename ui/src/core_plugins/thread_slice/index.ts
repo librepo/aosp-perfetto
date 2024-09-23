@@ -111,9 +111,11 @@ class ThreadSlicesPlugin implements PerfettoPlugin {
         ),
       });
       const group = getOrCreateGroupForThread(ctx.workspace, utid);
-      const track = new TrackNode(uri, displayName);
+      const track = new TrackNode();
+      track.uri = uri;
+      track.title = displayName;
       track.sortOrder = 20;
-      group.insertChildInOrder(track);
+      group.addChildInOrder(track);
     }
 
     ctx.registerDetailsPanel(
