@@ -50,6 +50,30 @@
       ],
       "revId": "0e011a355bce26d8ddcae2f651e2d36c5aa30594",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "510636ab_c411830b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 3461088
+      },
+      "writtenOn": "2024-09-23T19:32:52Z",
+      "side": 1,
+      "message": "That\u0027s what we have in our internal fork however it is not portable and if additional architectures add their identification information, they might need new columns which can be confusing. \n\nI was thinking a single string was easier to deal with in that context. \n\nI\u0027m happy to reintroduce Arm specific columns if you think that is the way to go.",
+      "parentUuid": "9d424eb2_83fc430c",
+      "range": {
+        "startLine": 73,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 19
+      },
+      "revId": "0e011a355bce26d8ddcae2f651e2d36c5aa30594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
