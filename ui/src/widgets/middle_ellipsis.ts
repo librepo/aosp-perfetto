@@ -25,7 +25,7 @@ export interface MiddleEllipsisAttrs {
  * important than the middle.
  */
 export class MiddleEllipsis implements m.ClassComponent<MiddleEllipsisAttrs> {
-  view({attrs, children}: m.Vnode<MiddleEllipsisAttrs>): m.Children {
+  view({attrs}: m.Vnode<MiddleEllipsisAttrs>): m.Children {
     const {text, endChars = text.length > 16 ? 10 : 0} = attrs;
     const index = text.length - endChars;
     const left = text.substring(0, index);
@@ -34,7 +34,6 @@ export class MiddleEllipsis implements m.ClassComponent<MiddleEllipsisAttrs> {
       '.pf-middle-ellipsis',
       m('span.pf-middle-ellipsis-left', left),
       m('span.pf-middle-ellipsis-right', right),
-      m('span.pf-middle-ellipsis-extras', children),
     );
   }
 }
