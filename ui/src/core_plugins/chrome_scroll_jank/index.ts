@@ -37,7 +37,7 @@ import {ScrollJankV3DetailsPanel} from './scroll_jank_v3_details_panel';
 import {ScrollJankV3Track} from './scroll_jank_v3_track';
 import {TopLevelScrollTrack} from './scroll_track';
 import {ScrollJankCauseMap} from './scroll_jank_cause_map';
-import {GroupNode, TrackNode} from '../../public/workspace';
+import {TrackNode} from '../../public/workspace';
 import {getOrCreateGroupForThread} from '../../public/standard_groups';
 
 const ENABLE_SCROLL_JANK_PLUGIN_V2 = featureFlags.register({
@@ -82,13 +82,15 @@ class ChromeScrollJankPlugin implements PerfettoPlugin {
     }
 
     if (ENABLE_SCROLL_JANK_PLUGIN_V2.get()) {
-      const group = new GroupNode('Chrome Scroll Jank');
-      group.sortOrder = -30;
+      const group = new TrackNode({
+        title: 'Chrome Scroll Jank',
+        sortOrder: -30,
+      });
       await this.addTopLevelScrollTrack(ctx, group);
       await this.addEventLatencyTrack(ctx, group);
       await this.addScrollJankV3ScrollTrack(ctx, group);
       await ScrollJankCauseMap.initialize(ctx.engine);
-      ctx.workspace.insertChildInOrder(group);
+      ctx.workspace.addChildInOrder(group);
       group.expand();
     }
   }
@@ -113,10 +115,10 @@ class ChromeScrollJankPlugin implements PerfettoPlugin {
 
     const {upid, utid} = it;
     const uri = 'perfetto.ChromeScrollJank';
-    const displayName = 'Scroll Jank causes - long tasks';
+    const title = 'Scroll Jank causes - long tasks';
     ctx.tracks.registerTrack({
       uri,
-      title: displayName,
+      title,
       tags: {
         kind: CHROME_SCROLL_JANK_TRACK_KIND,
         upid,
@@ -128,13 +130,13 @@ class ChromeScrollJankPlugin implements PerfettoPlugin {
       }),
     });
     const group = getOrCreateGroupForThread(ctx.workspace, utid);
-    const track = new TrackNode(uri, displayName);
-    group.insertChildInOrder(track);
+    const track = new TrackNode({uri, title});
+    group.addChildInOrder(track);
   }
 
   private async addTopLevelScrollTrack(
     ctx: Trace,
-    group: GroupNode,
+    group: TrackNode,
   ): Promise<void> {
     await ctx.engine.query(`
       INCLUDE PERFETTO MODULE chrome.chrome_scrolls;
@@ -156,7 +158,8 @@ class ChromeScrollJankPlugin implements PerfettoPlugin {
       }),
     });
 
-    group.insertChildInOrder(new TrackNode(uri, title));
+    const track = new TrackNode({uri, title});
+    group.addChildInOrder(track);
 
     ctx.registerDetailsPanel(
       new BottomTabToSCSAdapter({
@@ -180,7 +183,7 @@ class ChromeScrollJankPlugin implements PerfettoPlugin {
 
   private async addEventLatencyTrack(
     ctx: Trace,
-    group: GroupNode,
+    group: TrackNode,
   ): Promise<void> {
     const subTableSql = generateSqlWithInternalLayout({
       columns: ['id', 'ts', 'dur', 'track_id', 'name'],
@@ -290,7 +293,8 @@ class ChromeScrollJankPlugin implements PerfettoPlugin {
       track: new EventLatencyTrack({engine: ctx.engine, uri}, baseTable),
     });
 
-    group.insertChildInOrder(new TrackNode(uri, title));
+    const track = new TrackNode({uri, title});
+    group.addChildInOrder(track);
 
     ctx.registerDetailsPanel(
       new BottomTabToSCSAdapter({
@@ -315,7 +319,7 @@ class ChromeScrollJankPlugin implements PerfettoPlugin {
 
   private async addScrollJankV3ScrollTrack(
     ctx: Trace,
-    group: GroupNode,
+    group: TrackNode,
   ): Promise<void> {
     await ctx.engine.query(
       `INCLUDE PERFETTO MODULE chrome.scroll_jank.scroll_jank_intervals`,
@@ -336,7 +340,8 @@ class ChromeScrollJankPlugin implements PerfettoPlugin {
       }),
     });
 
-    group.insertChildInOrder(new TrackNode(uri, title));
+    const track = new TrackNode({uri, title});
+    group.addChildInOrder(track);
 
     ctx.registerDetailsPanel(
       new BottomTabToSCSAdapter({
