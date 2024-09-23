@@ -84,9 +84,11 @@ class FramesPlugin implements PerfettoPlugin {
         },
       });
       const group = getOrCreateGroupForProcess(ctx.workspace, upid);
-      const track = new TrackNode(uri, displayName);
+      const track = new TrackNode();
+      track.uri = uri;
+      track.title = displayName;
       track.sortOrder = -50;
-      group.insertChildInOrder(track);
+      group.addChildInOrder(track);
     }
   }
 
@@ -148,9 +150,11 @@ class FramesPlugin implements PerfettoPlugin {
         },
       });
       const group = getOrCreateGroupForProcess(ctx.workspace, upid);
-      const track = new TrackNode(uri, displayName);
+      const track = new TrackNode();
+      track.uri = uri;
+      track.title = displayName;
       track.sortOrder = -50;
-      group.insertChildInOrder(track);
+      group.addChildInOrder(track);
     }
   }
 }

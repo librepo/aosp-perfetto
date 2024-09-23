@@ -43,9 +43,11 @@ class CpuSlices implements PerfettoPlugin {
         },
         track: new CpuSliceTrack(ctx.engine, uri, cpu),
       });
-      const trackNode = new TrackNode(uri, name);
+      const trackNode = new TrackNode();
+      trackNode.uri = uri;
+      trackNode.title = name;
       trackNode.sortOrder = -50;
-      ctx.workspace.insertChildInOrder(trackNode);
+      ctx.workspace.addChildInOrder(trackNode);
     }
 
     ctx.registerDetailsPanel(
