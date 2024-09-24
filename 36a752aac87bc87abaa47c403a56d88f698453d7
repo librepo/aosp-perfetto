@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36d47d6a_2a947d84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3461088
+      },
+      "writtenOn": "2024-09-24T18:54:01Z",
+      "side": 1,
+      "message": "I fixed code formatting, removed the ifdefs, updated unit tests and exported Arm specific CPU identifier in a dedicated message.",
+      "revId": "36a752aac87bc87abaa47c403a56d88f698453d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

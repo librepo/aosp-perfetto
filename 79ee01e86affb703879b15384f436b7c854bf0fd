@@ -92,6 +92,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9eab8512_91e49bb9",
+        "filename": "protos/perfetto/trace/system_info/cpu_info.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3461088
+      },
+      "writtenOn": "2024-09-24T18:54:01Z",
+      "side": 1,
+      "message": "I\u0027ve added a dedicated proto for Arm CPU Identifier.",
+      "parentUuid": "45551233_2df6b1fa",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 35
+      },
+      "revId": "79ee01e86affb703879b15384f436b7c854bf0fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "736c1c1b_ac1689e3",
         "filename": "src/traced/probes/system_info/system_info_data_source.cc",
         "patchSetId": 1
@@ -103,6 +127,30 @@
       "writtenOn": "2024-09-23T17:48:07Z",
       "side": 1,
       "message": "Please put this and csddef beside the \u003coptional\u003e header",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "79ee01e86affb703879b15384f436b7c854bf0fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "894aa555_aa01fceb",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3461088
+      },
+      "writtenOn": "2024-09-24T18:54:01Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "736c1c1b_ac1689e3",
       "range": {
         "startLine": 16,
         "startChar": 0,
@@ -150,6 +198,30 @@
           ]
         }
       ],
+      "revId": "79ee01e86affb703879b15384f436b7c854bf0fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1476630a_4cede158",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3461088
+      },
+      "writtenOn": "2024-09-24T18:54:01Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "5df3e625_c75d6ec3",
+      "range": {
+        "startLine": 17,
+        "startChar": 19,
+        "endLine": 18,
+        "endChar": 19
+      },
       "revId": "79ee01e86affb703879b15384f436b7c854bf0fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -261,6 +333,30 @@
           ]
         }
       ],
+      "revId": "79ee01e86affb703879b15384f436b7c854bf0fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bace66a4_e01d8b48",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 3461088
+      },
+      "writtenOn": "2024-09-24T18:54:01Z",
+      "side": 1,
+      "message": "Removed the conditional compilation and enabled unit tests accordingly.",
+      "parentUuid": "230f89c7_947b51cc",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 47
+      },
       "revId": "79ee01e86affb703879b15384f436b7c854bf0fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
