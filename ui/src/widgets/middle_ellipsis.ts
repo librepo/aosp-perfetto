@@ -16,23 +16,43 @@ import m from 'mithril';
 
 export interface MiddleEllipsisAttrs {
   text: string;
-  endChars?: number;
 }
 
 /**
- * Puts ellipsis in the middle of a long string, rather than putting them at
+ * Split the string roughly down the middle.
+ *
+ * We rely on abusing `direction: rtl` on the LHS text to get it to clip
+ * correctly on the left, but a side effect of this is that leading whitespace
+ * is not rendered for some reason (at least on Chrome). Therefore, we make sure
+ * to move any leading whitespace on the RHS over to the LHS instead.
+ */
+function splitText(text: string): [string, string] {
+  // Find the middle of the text, biasing towards the left as the right segment
+  // will have the first few chars of the text eaten up by the ellipsis.
+  let leftChars = Math.max(0, Math.ceil(text.length / 2) - 3);
+  while (leftChars < text.length && text.at(leftChars) === ' ') {
+    ++leftChars;
+  }
+  const left = text.substring(0, leftChars);
+  const right = text.substring(leftChars);
+  return [left, right];
+}
+
+function replaceTrailingSpacesWithNbsp(input: string): string {
+  return input.replace(/\s+$/g, '\u00A0');
+}
+
+/**
+ * Puts ellipsis in the middle of a long string, rather than putting it at
  * either end, for occasions where the start and end of the text are more
  * important than the middle.
  */
 export class MiddleEllipsis implements m.ClassComponent<MiddleEllipsisAttrs> {
   view({attrs, children}: m.Vnode<MiddleEllipsisAttrs>): m.Children {
-    const {text, endChars = text.length > 16 ? 10 : 0} = attrs;
-    const index = text.length - endChars;
-    const left = text.substring(0, index);
-    const right = text.substring(index);
+    const [left, right] = splitText(attrs.text);
     return m(
       '.pf-middle-ellipsis',
-      m('span.pf-middle-ellipsis-left', left),
+      m('span.pf-middle-ellipsis-left', replaceTrailingSpacesWithNbsp(left)),
       m('span.pf-middle-ellipsis-right', right),
       children,
     );
