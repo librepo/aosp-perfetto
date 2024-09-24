@@ -1,0 +1,418 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8378100_eff6d20a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-24T10:19:46Z",
+      "side": 1,
+      "message": "That\u0027s a really cool table, if it\u0027s widely present I would be greatful if you would expose it in android/battery/charging_state.sql",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 41
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebc41a26_8283509f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-24T10:19:46Z",
+      "side": 1,
+      "message": "trace_dur(), here and below",
+      "range": {
+        "startLine": 44,
+        "startChar": 26,
+        "endLine": 44,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a2a44724_12d9284c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "    SELECT TRACE_START(), trace_dur(), \u0027unknown\u0027\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "    SELECT TRACE_START(), trace_dur(), \u0027unknown\u0027\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "addea9f2_f8bb2779",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-24T10:19:46Z",
+      "side": 1,
+      "message": "There is no point in materialising both of those. It would be best if you would inline this view into the next table.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 40
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c101122_8996dfe8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-24T10:19:46Z",
+      "side": 1,
+      "message": "Please move it directly to where you are using this table. Also it would be great if you could add a comment for why you are not using interval intersect (or use it if it can be used)",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 44
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4436c7b1_6009ac1d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-24T10:19:46Z",
+      "side": 1,
+      "message": "Do you know if it maps to upid/pid? If yes please save this information",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 17
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3079b429_5ba3daca",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-24T10:19:46Z",
+      "side": 1,
+      "message": "Please add a comment explaining all of those operations. AI has good good suggestion :)",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "57d74ca5_fb97f6c9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+              "range": {
+                "startLine": 154,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "  -- Job name is in the format of package_name/job_id or\n  -- @package_name/job_namespace/job_id.\n  -- If the job name starts with \u0027@\u0027, then the job is a system job.\n  -- If the job name starts with \u0027com\u0027, then the job is a 3p job.\n  -- Otherwise, the job is a 1p job.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "125cc169_5b1e71fd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-24T10:19:46Z",
+      "side": 1,
+      "message": "Why don\u0027t you do it where you create the cte?",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 27
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26a6bfc2_92265638",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-24T10:19:46Z",
+      "side": 1,
+      "message": "Why left join? Is it because you filtered out a bunch of things before? Maybe it would be better to use a normal join (significantly faster) and not filter them out?",
+      "range": {
+        "startLine": 175,
+        "startChar": 18,
+        "endLine": 175,
+        "endChar": 39
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e23a354_91481995",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-24T10:19:46Z",
+      "side": 1,
+      "message": "Please use interval intersect here",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 72
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9ed72850_e9de8a46",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+              "range": {
+                "startLine": 177,
+                "startChar": 0,
+                "endLine": 180,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO TABLE _job_constraints_charging_screen_states AS\n  SELECT * FROM\n  _job_constraints\n  JOIN _charging_screen_states USING (ts, hash);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2401e47_e4c1ae84",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-24T10:19:46Z",
+      "side": 1,
+      "message": "Please add more verbose comment. What data are you fetching and whats the purpose of this table (cross analysis of screen, jobs and charging)? What is the data source (if you know), what devices does have it available?",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 56
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6d89fec_90ba7a62",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-24T10:19:46Z",
+      "side": 1,
+      "message": "Can you keep the slice id? This would make it joinable with slice if someone would like to recover more information about this job",
+      "range": {
+        "startLine": 182,
+        "startChar": 22,
+        "endLine": 182,
+        "endChar": 50
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d61ea490_fff60340",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-24T10:19:46Z",
+      "side": 1,
+      "message": "\"one of: Charging, Discharging, ...\"",
+      "range": {
+        "startLine": 194,
+        "startChar": 39,
+        "endLine": 195,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "235f713a_d0d3978e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+              "range": {
+                "startLine": 194,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": "  -- Device charging state during job (one of: Charging, Discharging, Not\n  -- charging, Full, Unknown).\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+              "range": {
+                "startLine": 197,
+                "startChar": 0,
+                "endLine": 199,
+                "endChar": 0
+              },
+              "replacement": "  -- Device screen state during job (one of: Screen off, Screen on, Always-on\n  -- display (doze), Unknown).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d3cd09_48592592",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-24T10:19:46Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 197,
+        "startChar": 37,
+        "endLine": 197,
+        "endChar": 47
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9df7ba5a_bba52443",
+        "filename": "test/trace_processor/diff_tests/stdlib/android/tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-24T10:19:46Z",
+      "side": 1,
+      "message": "Please don\u0027t use star, it makes this test very brittle. And yes, I know this means you have to copy here a long list :)",
+      "range": {
+        "startLine": 1311,
+        "startChar": 15,
+        "endLine": 1311,
+        "endChar": 16
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
