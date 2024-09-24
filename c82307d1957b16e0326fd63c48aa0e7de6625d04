@@ -16,6 +16,87 @@
       "message": "PTAnL, thanks!",
       "revId": "c82307d1957b16e0326fd63c48aa0e7de6625d04",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64bea3c2_bf7cb69c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-24T16:18:44Z",
+      "side": 1,
+      "message": "I really like where this is going. \nbig +2, my only ask is that we keep the hegith the same for ftrace/counter/groups, as slight differences look antiaesthetics imho.\n\nTBH not fully sure that the track_widget should be a widget (you can\u0027t really reuse it anywhere else, as it involves a canvas and all the rest). but i like the idea of having a self-contained component for the shell and everything else that doesn\u0027t depend on the outside.",
+      "revId": "c82307d1957b16e0326fd63c48aa0e7de6625d04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3defd74_30f5bdcc",
+        "filename": "ui/src/assets/widgets/track_widget.scss",
+        "patchSetId": 21
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-24T16:18:44Z",
+      "side": 1,
+      "message": "what\u0027s this for?",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 19
+      },
+      "revId": "c82307d1957b16e0326fd63c48aa0e7de6625d04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76280ceb_d338eb76",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-24T16:18:44Z",
+      "side": 1,
+      "message": "why do you need this?",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "92c82da5_5cd83514",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/panel_container.ts",
+              "range": {
+                "startLine": 298,
+                "startChar": 0,
+                "endLine": 298,
+                "endChar": 0
+              },
+              "replacement": "        // The z-index is set to 2000 - topOffsetPx so that the topmost group\n        // is always on top.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c82307d1957b16e0326fd63c48aa0e7de6625d04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
