@@ -30,11 +30,13 @@ source_set("record") {
     "../../../../gn:default_deps",
     "../../../../include/perfetto/ext/base:base",
     "../../../../include/perfetto/trace_processor:trace_processor",
+    "../../../../protos/perfetto/common:zero",
     "../../../../protos/perfetto/trace/profiling:zero",
     "../../storage",
     "../../tables:tables_python",
     "../../types",
     "../../util:build_id",
+    "../common",
     "../common:parser_types",
   ]
 }
@@ -86,12 +88,17 @@ source_set("perf") {
     "sample.h",
     "sample_id.cc",
     "sample_id.h",
+    "spe_record_parser.cc",
+    "spe_record_parser.h",
+    "spe_tokenizer.cc",
+    "spe_tokenizer.h",
     "util.h",
   ]
   public_deps = [ ":record" ]
   deps = [
     ":tracker",
     "../../../../gn:default_deps",
+    "../../../../protos/perfetto/common:zero",
     "../../../../protos/perfetto/trace:zero",
     "../../../../protos/perfetto/trace/profiling:zero",
     "../../../../protos/third_party/simpleperf:zero",
