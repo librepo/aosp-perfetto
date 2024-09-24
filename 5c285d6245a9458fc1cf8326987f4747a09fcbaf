@@ -16,6 +16,57 @@
       "message": "PTAnL, thanks!",
       "revId": "5c285d6245a9458fc1cf8326987f4747a09fcbaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e132a790_5152557a",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-24T12:40:55Z",
+      "side": 1,
+      "message": "Do you think it makes sense to export this? Often I don\u0027t really care if a parent is a workspace or a container, I just want to add a track to whatever the parent is. Having a type which represents that concept would making typing that a lot eaiser.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e44ff0c5_36704e8c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/workspace.ts",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "/**\n * A base class for any node with children (i.e. a group or a workspace).\n */\nexport abstract class TrackNodeContainer {\n"
+            },
+            {
+              "path": "ui/src/public/workspace.ts",
+              "range": {
+                "startLine": 197,
+                "startChar": 0,
+                "endLine": 198,
+                "endChar": 0
+              },
+              "replacement": " * A node representing a track in a workspace.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5c285d6245a9458fc1cf8326987f4747a09fcbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
