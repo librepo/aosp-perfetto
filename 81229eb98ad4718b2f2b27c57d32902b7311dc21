@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06317bf3_fb6bddc1",
+        "filename": "ui/src/core/app_trace_impl.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-24T15:49:47Z",
+      "side": 1,
+      "message": "Nice!",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 6
+      },
+      "revId": "81229eb98ad4718b2f2b27c57d32902b7311dc21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34b8431f_dc7841e7",
+        "filename": "ui/src/frontend/sql_table_tab_command.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-24T15:49:47Z",
+      "side": 1,
+      "message": "Low priority: We should probably rename this file to something other than _command seeing as it doesn\u0027t have anything to do with a command anymore.",
+      "revId": "81229eb98ad4718b2f2b27c57d32902b7311dc21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39298c8a_f937f372",
+        "filename": "ui/src/frontend/sql_table_tab_command.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-24T15:49:47Z",
+      "side": 1,
+      "message": "I agree that we should aim to break this dependency cycle by using a registry of context menu items, but for queryresult-like entities (query results \u0026 sql table), not slices.\n\nThis way, the query results tab sql table tab would no longer have to depend on debug tracks, and we could avoid this workaround entirely.\n\nThis would also support lalit\u0027s usecase where he wanted to add a context menu item to add a flamegraph for a given set of query results. He could just use this extension point without having to touch any other code.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "81229eb98ad4718b2f2b27c57d32902b7311dc21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
