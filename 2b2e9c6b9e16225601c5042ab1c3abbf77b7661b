@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f460e9a_7d5e3670",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-09-24T12:21:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e5640c8_67ed8da3",
+      "revId": "2b2e9c6b9e16225601c5042ab1c3abbf77b7661b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77024daf_258ce0c1",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-09-24T12:14:36Z",
       "side": 1,
       "message": "This is unused now, right?",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 0
+      },
+      "revId": "2b2e9c6b9e16225601c5042ab1c3abbf77b7661b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d607725a_955b4fd0",
+        "filename": "src/traced/probes/ftrace/event_info_constants.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-09-24T12:21:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77024daf_258ce0c1",
       "range": {
         "startLine": 168,
         "startChar": 0,
