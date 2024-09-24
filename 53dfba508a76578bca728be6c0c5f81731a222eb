@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9dac4bf_4d9e5410",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-24T17:44:58Z",
+      "side": 1,
+      "message": "I am not quite sure I understand this. why are we using RTL (doens\u0027t it break search again?)",
+      "revId": "53dfba508a76578bca728be6c0c5f81731a222eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48330529_dfa8c837",
+        "filename": "ui/src/assets/widgets/middle_ellipsis.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-24T17:44:58Z",
+      "side": 1,
+      "message": "why this sets its own height? shoudln\u0027t it be inherited from whatever container you put it inside?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "53dfba508a76578bca728be6c0c5f81731a222eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18287cf7_c4f6c23f",
+        "filename": "ui/src/assets/widgets/middle_ellipsis.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-24T17:44:58Z",
+      "side": 1,
+      "message": "uh why this?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "53dfba508a76578bca728be6c0c5f81731a222eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
