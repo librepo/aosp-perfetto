@@ -68,6 +68,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45551233_2df6b1fa",
+        "filename": "protos/perfetto/trace/system_info/cpu_info.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-24T12:34:44Z",
+      "side": 1,
+      "message": "Having a proper proto for arm makes sense.",
+      "parentUuid": "82c8225a_614adcd1",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 35
+      },
+      "revId": "79ee01e86affb703879b15384f436b7c854bf0fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "736c1c1b_ac1689e3",
         "filename": "src/traced/probes/system_info/system_info_data_source.cc",
         "patchSetId": 1
