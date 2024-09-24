@@ -88,6 +88,10 @@ source_set("perf") {
     "sample.h",
     "sample_id.cc",
     "sample_id.h",
+    "spe_record_parser.cc",
+    "spe_record_parser.h",
+    "spe_tokenizer.cc",
+    "spe_tokenizer.h",
     "util.h",
   ]
   public_deps = [ ":record" ]

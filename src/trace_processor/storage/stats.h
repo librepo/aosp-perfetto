@@ -283,6 +283,9 @@ namespace perfetto::trace_processor::stats {
   F(perf_aux_collision,                   kSingle,  kDataLoss, kTrace,    ""), \
   F(perf_auxtrace_missing,                kSingle,  kDataLoss, kTrace,    ""), \
   F(perf_unknown_aux_data,                kIndexed, kDataLoss, kTrace,    ""), \
+  F(perf_no_tsc_data,                     kSingle,  kInfo,     kTrace,    ""), \
+  F(spe_no_timestamp,                     kSingle,  kInfo,     kTrace,    ""), \
+  F(spe_record_droped,                    kSingle,  kDataLoss, kTrace,    ""), \
   F(memory_snapshot_parser_failure,       kSingle,  kError,    kAnalysis, ""), \
   F(thread_time_in_state_out_of_order,    kSingle,  kError,    kAnalysis, ""), \
   F(thread_time_in_state_unknown_cpu_freq,                                     \
