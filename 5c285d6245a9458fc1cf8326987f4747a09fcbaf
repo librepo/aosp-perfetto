@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad0b46ae_29b4b29c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-24T13:11:51Z",
+      "side": 1,
+      "message": "+2 with minor comments",
+      "revId": "5c285d6245a9458fc1cf8326987f4747a09fcbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e132a790_5152557a",
@@ -113,6 +130,260 @@
         "endLine": 26,
         "endChar": 35
       },
+      "revId": "5c285d6245a9458fc1cf8326987f4747a09fcbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9abc89bc_0c3d35e3",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-24T13:11:51Z",
+      "side": 1,
+      "message": "BaseTrackNode? And +1 to lalit, maybe i\u0027d just export this as well.",
+      "range": {
+        "startLine": 26,
+        "startChar": 15,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "907e2496_2c3808e5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/workspace.ts",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "/**\n * A base class for any node with children (i.e. a group or a workspace).\n */\nexport abstract class BaseTrackNode {\n"
+            },
+            {
+              "path": "ui/src/public/workspace.ts",
+              "range": {
+                "startLine": 197,
+                "startChar": 0,
+                "endLine": 198,
+                "endChar": 0
+              },
+              "replacement": " * A node representing a track in a workspace.\n"
+            },
+            {
+              "path": "ui/src/public/workspace.ts",
+              "range": {
+                "startLine": 199,
+                "startChar": 0,
+                "endLine": 200,
+                "endChar": 0
+              },
+              "replacement": "export class TrackNode extends BaseTrackNode {\n"
+            },
+            {
+              "path": "ui/src/public/workspace.ts",
+              "range": {
+                "startLine": 386,
+                "startChar": 0,
+                "endLine": 387,
+                "endChar": 0
+              },
+              "replacement": "export class Workspace extends BaseTrackNode {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5c285d6245a9458fc1cf8326987f4747a09fcbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb70c948_14472f90",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-24T13:11:51Z",
+      "side": 1,
+      "message": "\"This is helpful to group together tracks that logically belong to the same group (e.g. all ftrace cpu tracks) and ease the job of sorting/grouping plugins\"",
+      "range": {
+        "startLine": 222,
+        "startChar": 13,
+        "endLine": 222,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "19ce8c0b_af3b8d60",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/workspace.ts",
+              "range": {
+                "startLine": 222,
+                "startChar": 0,
+                "endLine": 223,
+                "endChar": 0
+              },
+              "replacement": "  // children. This is helpful to group together tracks that logically belong to\n  // the same group (e.g. all ftrace cpu tracks) and ease the job of\n  // sorting/grouping plugins.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5c285d6245a9458fc1cf8326987f4747a09fcbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d528d5a_ae261383",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-24T13:11:51Z",
+      "side": 1,
+      "message": "one small request. can we stop using uuids and just use a global counter (just a local `let track_cnt \u003d 0;` in the global scope in this file? It makes test and also local devtools hacking easier.\n\nuuid made sense for the specific case of generating a random token when uploading the permalink, but IMHO are over-engineered for things like this.",
+      "range": {
+        "startLine": 232,
+        "startChar": 11,
+        "endLine": 232,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "392ab61b_3a37fa84",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/workspace.ts",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/public/workspace.ts",
+              "range": {
+                "startLine": 194,
+                "startChar": 0,
+                "endLine": 194,
+                "endChar": 0
+              },
+              "replacement": "  id: string;\n"
+            },
+            {
+              "path": "ui/src/public/workspace.ts",
+              "range": {
+                "startLine": 227,
+                "startChar": 0,
+                "endLine": 227,
+                "endChar": 0
+              },
+              "replacement": "  private static trackCount \u003d 0;\n\n"
+            },
+            {
+              "path": "ui/src/public/workspace.ts",
+              "range": {
+                "startLine": 232,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": "      id \u003d `track-${TrackNode.trackCount++}`,\n"
+            },
+            {
+              "path": "ui/src/public/workspace.ts",
+              "range": {
+                "startLine": 389,
+                "startChar": 0,
+                "endLine": 395,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "5c285d6245a9458fc1cf8326987f4747a09fcbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaad957b_16cd3d73",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-24T13:11:51Z",
+      "side": 1,
+      "message": "same here, can we make this just something like `/w/{cnt++}` ?",
+      "range": {
+        "startLine": 389,
+        "startChar": 24,
+        "endLine": 389,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2853c242_d60e9f4a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/workspace.ts",
+              "range": {
+                "startLine": 389,
+                "startChar": 0,
+                "endLine": 390,
+                "endChar": 0
+              },
+              "replacement": "  public readonly uuid: string \u003d `/w/${uuidv4()}`;\n"
+            },
+            {
+              "path": "ui/src/public/workspace.ts",
+              "range": {
+                "startLine": 391,
+                "startChar": 0,
+                "endLine": 392,
+                "endChar": 0
+              },
+              "replacement": "  constructor(title?: string) {\n"
+            },
+            {
+              "path": "ui/src/public/workspace.ts",
+              "range": {
+                "startLine": 393,
+                "startChar": 0,
+                "endLine": 394,
+                "endChar": 0
+              },
+              "replacement": "    this.title \u003d title ?? this.title;\n"
+            }
+          ]
+        }
+      ],
       "revId": "5c285d6245a9458fc1cf8326987f4747a09fcbaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
