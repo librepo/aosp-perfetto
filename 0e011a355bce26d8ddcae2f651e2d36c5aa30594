@@ -74,6 +74,30 @@
       },
       "revId": "0e011a355bce26d8ddcae2f651e2d36c5aa30594",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a20f4d19_db050c7c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/tables_views.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-24T12:34:25Z",
+      "side": 1,
+      "message": "Can we introduce an `arg_set_id` column actually and then store the indvidual fields in args? That\u0027s usually what we do when we have dynamic properties like this.",
+      "parentUuid": "510636ab_c411830b",
+      "range": {
+        "startLine": 73,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 19
+      },
+      "revId": "0e011a355bce26d8ddcae2f651e2d36c5aa30594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
