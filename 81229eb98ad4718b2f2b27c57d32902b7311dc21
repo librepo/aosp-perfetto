@@ -43,6 +43,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "44c4003a_e3fb1c5d",
+        "filename": "ui/src/frontend/sql_table_tab_command.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-24T16:20:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "34b8431f_dc7841e7",
+      "revId": "81229eb98ad4718b2f2b27c57d32902b7311dc21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "39298c8a_f937f372",
         "filename": "ui/src/frontend/sql_table_tab_command.ts",
         "patchSetId": 5
