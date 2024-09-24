@@ -16,22 +16,19 @@
   display: flex;
   flex-direction: row;
   overflow: hidden;
+  line-height: 1.2em;
 
   .pf-middle-ellipsis-left {
     overflow: hidden;
-    white-space: pre;
-    text-overflow: ellipsis;
+    height: 1.2em;
+    word-break: break-all;
   }
 
   .pf-middle-ellipsis-right {
     overflow: hidden;
-    white-space: pre;
-    flex-shrink: 0;
-  }
-
-  .pf-middle-ellipsis-extras {
-    overflow: hidden;
     white-space: nowrap;
-    flex-shrink: 0;
+    direction: rtl;
+    text-align: left;
+    text-overflow: ellipsis;
   }
 }
