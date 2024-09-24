@@ -16,6 +16,128 @@
       "message": "I fixed code formatting, removed the ifdefs, updated unit tests and exported Arm specific CPU identifier in a dedicated message.",
       "revId": "36a752aac87bc87abaa47c403a56d88f698453d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fd2a176_d8fe2651",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-24T18:59:27Z",
+      "side": 1,
+      "message": "Can we note that these are all ARM only?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f00f1415_d364647d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/system_info/system_info_data_source.cc",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "// Key for CPU implementer in /proc/cpuinfo. ARM only.\n"
+            },
+            {
+              "path": "src/traced/probes/system_info/system_info_data_source.cc",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "// Key for CPU architecture in /proc/cpuinfo. ARM only.\n"
+            },
+            {
+              "path": "src/traced/probes/system_info/system_info_data_source.cc",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "// Key for CPU variant in /proc/cpuinfo. ARM only.\n"
+            },
+            {
+              "path": "src/traced/probes/system_info/system_info_data_source.cc",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "// Key for CPU part in /proc/cpuinfo. ARM only.\n"
+            },
+            {
+              "path": "src/traced/probes/system_info/system_info_data_source.cc",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "// Key for CPU revision in /proc/cpuinfo. ARM only.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "36a752aac87bc87abaa47c403a56d88f698453d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de575f66_542903bd",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-24T18:59:27Z",
+      "side": 1,
+      "message": "Please use https://cs.android.com/android/platform/superproject/main/+/main:prebuilts/runtime/mainline/platform/sdk/include/external/perfetto/include/perfetto/ext/base/string_utils.h;l\u003d42?q\u003df:perfetto%20strtoul instead of stroul directly.",
+      "range": {
+        "startLine": 151,
+        "startChar": 24,
+        "endLine": 162,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "493a34d3_bf4c3abc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/system_info/system_info_data_source.cc",
+              "range": {
+                "startLine": 151,
+                "startChar": 0,
+                "endLine": 152,
+                "endChar": 0
+              },
+              "replacement": "      cpu_index \u003d base::StripPrefix(value, \" \");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "36a752aac87bc87abaa47c403a56d88f698453d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
