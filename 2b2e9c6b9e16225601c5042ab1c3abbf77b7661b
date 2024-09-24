@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e5640c8_67ed8da3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-09-24T12:14:36Z",
+      "side": 1,
+      "message": "Can you please add this incremental, with very simple tests for the trace_processor part?\n\n```\ndiff --git a/test/trace_processor/diff_tests/include_index.py b/test/trace_processor/diff_tests/include_index.py\nindex e52280610f..2929893370 100644\n--- a/test/trace_processor/diff_tests/include_index.py\n+++ b/test/trace_processor/diff_tests/include_index.py\n@@ -68,6 +68,7 @@ from diff_tests.parser.chrome.tests_v8 import ChromeV8Parser\n from diff_tests.parser.cros.tests import Cros\n from diff_tests.parser.fs.tests import Fs\n from diff_tests.parser.ftrace.ftrace_crop_tests import FtraceCrop\n+from diff_tests.parser.ftrace.kprobes_tests import Kprobes\n from diff_tests.parser.fuchsia.tests import Fuchsia\n from diff_tests.parser.graphics.tests import GraphicsParser\n from diff_tests.parser.graphics.tests_drm_related_ftrace_events import GraphicsDrmRelatedFtraceEvents\n@@ -233,6 +234,7 @@ def fetch_all_diff_tests(index_path: str) -\u003e List[\u0027testing.TestCase\u0027]:\n       *ParsingMemoryCounters(index_path, \u0027parser/parsing\u0027,\n                              \u0027ParsingMemoryCounters\u0027).fetch(),\n       *FtraceCrop(index_path, \u0027parser/ftrace\u0027, \u0027FtraceCrop\u0027).fetch(),\n+      *Kprobes(index_path, \u0027parser/ftrace\u0027, \u0027Kprobes\u0027).fetch(),\n       *ParsingTracedStats(index_path, \u0027parser/parsing\u0027,\n                           \u0027ParsingTracedStats\u0027).fetch(),\n       *Zip(index_path, \u0027parser/zip\u0027, \u0027Zip\u0027).fetch(),\ndiff --git a/test/trace_processor/diff_tests/parser/ftrace/kprobes_tests.py b/test/trace_processor/diff_tests/parser/ftrace/kprobes_tests.py\nnew file mode 100644\nindex 0000000000..fd085a4f63\n--- /dev/null\n+++ b/test/trace_processor/diff_tests/parser/ftrace/kprobes_tests.py\n@@ -0,0 +1,80 @@\n+#!/usr/bin/env python3\n+# Copyright (C) 2024 The Android Open Source Project\n+#\n+# Licensed under the Apache License, Version 2.0 (the \"License\");\n+# you may not use this file except in compliance with the License.\n+# You may obtain a copy of the License a\n+#\n+#      http://www.apache.org/licenses/LICENSE-2.0\n+#\n+# Unless required by applicable law or agreed to in writing, software\n+# distributed under the License is distributed on an \"AS IS\" BASIS,\n+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+# See the License for the specific language governing permissions and\n+# limitations under the License.\n+\n+from python.generators.diff_tests.testing import Csv, TextProto\n+from python.generators.diff_tests.testing import DiffTestBlueprint\n+from python.generators.diff_tests.testing import TestSuite\n+\n+class Kprobes(TestSuite):\n+  def test_kprobes_slice(self):\n+    return DiffTestBlueprint(\n+        trace\u003dTextProto(r\"\"\"\n+        packet { ftrace_events {\n+          cpu: 1\n+          event {\n+            timestamp: 1500\n+            pid: 42\n+            kprobe_event {\n+              name: \"fuse_file_write_iter\"\n+              type: KPROBE_TYPE_BEGIN\n+            }\n+          }\n+          event {\n+            timestamp: 2700\n+            pid: 42\n+            kprobe_event {\n+              name: \"fuse_file_write_iter\"\n+              type: KPROBE_TYPE_END\n+            }\n+          }\n+        }}\n+        \"\"\"),\n+        query\u003d\"\"\"\n+        select\n+          ts,\n+          dur as slice_dur,\n+          slice.name as slice_name\n+        from slice\n+        \"\"\",\n+        out\u003dCsv(\"\"\"\n+        \"ts\",\"slice_dur\",\"slice_name\"\n+        1500,1200,\"fuse_file_write_iter\"\n+        \"\"\"))\n+  def test_kprobes_instant(self):\n+    return DiffTestBlueprint(\n+        trace\u003dTextProto(r\"\"\"\n+        packet { ftrace_events {\n+          cpu: 1\n+          event {\n+            timestamp: 1500\n+            pid: 42\n+            kprobe_event {\n+              name: \"fuse_file_write_iter\"\n+              type: KPROBE_TYPE_INSTANT\n+            }\n+          }\n+        }}\n+        \"\"\"),\n+        query\u003d\"\"\"\n+        select\n+          ts,\n+          dur as slice_dur,\n+          slice.name as slice_name\n+        from slice\n+        \"\"\",\n+        out\u003dCsv(\"\"\"\n+        \"ts\",\"slice_dur\",\"slice_name\"\n+        1500,0,\"fuse_file_write_iter\"\n+        \"\"\"))\n```",
+      "revId": "2b2e9c6b9e16225601c5042ab1c3abbf77b7661b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77024daf_258ce0c1",
+        "filename": "src/traced/probes/ftrace/event_info_constants.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-09-24T12:14:36Z",
+      "side": 1,
+      "message": "This is unused now, right?",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 0
+      },
+      "revId": "2b2e9c6b9e16225601c5042ab1c3abbf77b7661b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

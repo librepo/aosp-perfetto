@@ -339,6 +339,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93e0e9e9_9b3788a7",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-09-24T12:14:36Z",
+      "side": 1,
+      "message": "I guess it works. I don\u0027t see any reason to make this more complicated.",
+      "parentUuid": "47e34439_049b6b53",
+      "revId": "1923523df145a675a91d5a3f51bccaa238d72892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5210f122_335f797e",
@@ -370,6 +388,24 @@
       "side": 1,
       "message": "I updated the way RemoveKprobeEvent is used. Now DisableEvent also manages kprobe-related events, so when Perfetto exits it also disables the event and removes the kprobe event.\n\nI\u0027m not sure that cleaning everything up at startup is the right way to go, but happy to work on that if we choose to (I\u0027ll need some pointer on where to add this). Right now, if a kprobe event is enabled, Perfetto crashes and is restarts with the same config, the pre-existing kprobe event won\u0027t be an issue.\nBut we restart Perfetto with a different config, the event will continue to exist... Is it an issue?",
       "parentUuid": "5210f122_335f797e",
+      "revId": "1923523df145a675a91d5a3f51bccaa238d72892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "974bda4d_5958cae3",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-09-24T12:14:36Z",
+      "side": 1,
+      "message": "We\u0027re now removing events",
+      "parentUuid": "ed44085d_5de91c04",
       "revId": "1923523df145a675a91d5a3f51bccaa238d72892",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
