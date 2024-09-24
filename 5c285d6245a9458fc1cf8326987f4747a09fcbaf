@@ -67,6 +67,30 @@
       ],
       "revId": "5c285d6245a9458fc1cf8326987f4747a09fcbaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7bfc74b_6dbb7736",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-24T13:05:08Z",
+      "side": 1,
+      "message": "Out of curiosity, what\u0027s your use case?",
+      "parentUuid": "e132a790_5152557a",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 35
+      },
+      "revId": "5c285d6245a9458fc1cf8326987f4747a09fcbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
