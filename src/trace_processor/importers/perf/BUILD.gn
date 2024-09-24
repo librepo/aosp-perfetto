@@ -73,6 +73,8 @@ source_set("perf") {
     "etm_tokenizer.h",
     "features.cc",
     "features.h",
+    "itrace_start_record.cc",
+    "itrace_start_record.h",
     "mmap_record.cc",
     "mmap_record.h",
     "perf_data_tokenizer.cc",
