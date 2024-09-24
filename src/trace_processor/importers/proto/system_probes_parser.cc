@@ -315,7 +315,7 @@ void SystemProbesParser::ParseSysStats(int64_t ts, ConstBytes blob) {
   uint32_t c = 0;
   for (auto it = sys_stats.cpufreq_khz(); it; ++it, ++c) {
     TrackId track = context_->track_tracker->InternCpuCounterTrack(
-        TrackTracker::CpuCounterTrackType::kFrequency, c);
+        TrackTracker::TrackClassification::kCpuFrequency, c);
     context_->event_tracker->PushCounter(ts, static_cast<double>(*it), track);
   }
 
@@ -342,37 +342,37 @@ void SystemProbesParser::ParseSysStats(int64_t ts, ConstBytes blob) {
     }
 
     TrackId track = context_->track_tracker->InternCpuCounterTrack(
-        TrackTracker::CpuCounterTrackType::kUserTime, ct.cpu_id());
+        TrackTracker::TrackClassification::kUserTime, ct.cpu_id());
     context_->event_tracker->PushCounter(ts, static_cast<double>(ct.user_ns()),
                                          track);
 
     track = context_->track_tracker->InternCpuCounterTrack(
-        TrackTracker::CpuCounterTrackType::kNiceUserTime, ct.cpu_id());
+        TrackTracker::TrackClassification::kNiceUserTime, ct.cpu_id());
     context_->event_tracker->PushCounter(
         ts, static_cast<double>(ct.user_nice_ns()), track);
 
     track = context_->track_tracker->InternCpuCounterTrack(
-        TrackTracker::CpuCounterTrackType::kSystemModeTime, ct.cpu_id());
+        TrackTracker::TrackClassification::kSystemModeTime, ct.cpu_id());
     context_->event_tracker->PushCounter(
         ts, static_cast<double>(ct.system_mode_ns()), track);
 
     track = context_->track_tracker->InternCpuCounterTrack(
-        TrackTracker::CpuCounterTrackType::kIdleTime, ct.cpu_id());
+        TrackTracker::TrackClassification::kCpuIdleTime, ct.cpu_id());
     context_->event_tracker->PushCounter(ts, static_cast<double>(ct.idle_ns()),
                                          track);
 
     track = context_->track_tracker->InternCpuCounterTrack(
-        TrackTracker::CpuCounterTrackType::kIoWaitTime, ct.cpu_id());
+        TrackTracker::TrackClassification::kIoWaitTime, ct.cpu_id());
     context_->event_tracker->PushCounter(
         ts, static_cast<double>(ct.io_wait_ns()), track);
 
     track = context_->track_tracker->InternCpuCounterTrack(
-        TrackTracker::CpuCounterTrackType::kIrqTime, ct.cpu_id());
+        TrackTracker::TrackClassification::kIrqTime, ct.cpu_id());
     context_->event_tracker->PushCounter(ts, static_cast<double>(ct.irq_ns()),
                                          track);
 
     track = context_->track_tracker->InternCpuCounterTrack(
-        TrackTracker::CpuCounterTrackType::kSoftIrqTime, ct.cpu_id());
+        TrackTracker::TrackClassification::kSoftIrqTime, ct.cpu_id());
     context_->event_tracker->PushCounter(
         ts, static_cast<double>(ct.softirq_ns()), track);
   }
@@ -381,7 +381,7 @@ void SystemProbesParser::ParseSysStats(int64_t ts, ConstBytes blob) {
     protos::pbzero::SysStats::InterruptCount::Decoder ic(*it);
 
     TrackId track = context_->track_tracker->InternIrqCounterTrack(
-        TrackTracker::IrqCounterTrackType::kCount, ic.irq());
+        TrackTracker::TrackClassification::kIrqCount, ic.irq());
     context_->event_tracker->PushCounter(ts, static_cast<double>(ic.count()),
                                          track);
   }
@@ -390,7 +390,7 @@ void SystemProbesParser::ParseSysStats(int64_t ts, ConstBytes blob) {
     protos::pbzero::SysStats::InterruptCount::Decoder ic(*it);
 
     TrackId track = context_->track_tracker->InternSoftirqCounterTrack(
-        TrackTracker::SoftIrqCounterTrackType::kCount, ic.irq());
+        TrackTracker::TrackClassification::kSoftirqCount, ic.irq());
     context_->event_tracker->PushCounter(ts, static_cast<double>(ic.count()),
                                          track);
   }
@@ -673,7 +673,7 @@ void SystemProbesParser::ParseProcessStats(int64_t ts, ConstBytes blob) {
       const StringId& name = proc_stats_process_names_[field_id];
       UniquePid upid = context_->process_tracker->GetOrCreateProcess(pid);
       TrackId track =
-          context_->track_tracker->InternProcessCounterTrack(name, upid);
+          context_->track_tracker->InternLegacyProcessCounterTrack(name, upid);
       int64_t value = counter_values[field_id];
       context_->event_tracker->PushCounter(ts, static_cast<double>(value),
                                            track);
@@ -792,15 +792,15 @@ void SystemProbesParser::ParseSystemInfo(ConstBytes blob) {
   if (packet.has_android_storage_model()) {
     context_->metadata_tracker->SetMetadata(
         metadata::android_storage_model,
-        Variadic::String(context_->storage->InternString(
-            packet.android_storage_model())));
+        Variadic::String(
+            context_->storage->InternString(packet.android_storage_model())));
   }
 
   if (packet.has_android_ram_model()) {
     context_->metadata_tracker->SetMetadata(
         metadata::android_ram_model,
-        Variadic::String(context_->storage->InternString(
-            packet.android_ram_model())));
+        Variadic::String(
+            context_->storage->InternString(packet.android_ram_model())));
   }
 
   page_size_ = packet.page_size();
