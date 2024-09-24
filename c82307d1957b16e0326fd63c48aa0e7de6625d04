@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3e67e45_bc25e7d6",
+        "filename": "ui/src/assets/widgets/track_widget.scss",
+        "patchSetId": 21
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-24T17:18:14Z",
+      "side": 1,
+      "message": "It overrides the `color: white` in the `pf-expanded` selector above, otherwise the text would be white with a yellow background when a track is expanded \u0026 highlighted.\n\nWhy `unset` and not an actual color? Well, `unset` means the color will be inherited from `pf-track`, which is the default when neither of these selectors match.",
+      "parentUuid": "d3defd74_30f5bdcc",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 19
+      },
+      "revId": "c82307d1957b16e0326fd63c48aa0e7de6625d04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76280ceb_d338eb76",
         "filename": "ui/src/frontend/panel_container.ts",
         "patchSetId": 21
@@ -95,6 +119,30 @@
           ]
         }
       ],
+      "revId": "c82307d1957b16e0326fd63c48aa0e7de6625d04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72c3f82f_0b9e9b21",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-24T17:18:14Z",
+      "side": 1,
+      "message": "The problem is that sticky headers need to appear over the content they\u0027re floating over the top of. Usually sticky headers are declared above (in the DOM) the content they float over, so you have to give them a z-index of 1 or something.\n\nAdd to the mix the fact that we have nested sticky headers. You can\u0027t just make all the sticky headers z-index \u003d 1, because the outermost header needs to be rendered above the inner headers. Thus, the lower the indent, the higher the z-index has to be.\n\nIt\u0027s a mess, but a necessary mess AFAICT.",
+      "parentUuid": "76280ceb_d338eb76",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 45
+      },
       "revId": "c82307d1957b16e0326fd63c48aa0e7de6625d04",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
