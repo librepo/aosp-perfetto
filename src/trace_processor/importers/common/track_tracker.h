@@ -17,16 +17,21 @@
 #ifndef SRC_TRACE_PROCESSOR_IMPORTERS_COMMON_TRACK_TRACKER_H_
 #define SRC_TRACE_PROCESSOR_IMPORTERS_COMMON_TRACK_TRACKER_H_
 
+#include <limits>
 #include <optional>
 #include <string>
+#include <variant>
 
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/string_view.h"
+#include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/cpu_tracker.h"
+#include "src/trace_processor/importers/common/global_args_tracker.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/tables/profiler_tables_py.h"
 #include "src/trace_processor/types/trace_processor_context.h"
+#include "src/trace_processor/types/variadic.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -34,6 +39,60 @@ namespace trace_processor {
 // Tracks and stores tracks based on track types, ids and scopes.
 class TrackTracker {
  public:
+  enum class TrackClassification {
+    // Global tracks, unique per trace.
+    kTrigger,
+    kInterconnect,
+    kChromeLegacyGlobalInstant,
+
+    // General tracks.
+    kThread,
+    kProcess,
+
+    // Irq tracks.
+    kIrqCount,
+
+    // Softirq tracks.
+    kSoftirqCount,
+
+    // Gpu tracks.
+    kGpuFrequency,
+
+    // Cpu tracks.
+    kIrqCpu,
+    kSoftirqCpu,
+    kNapiGroCpu,
+    kMaliIrqCpu,
+    kMinFreqCpu,
+    kMaxFreqCpu,
+    kFuncgraphCpu,
+    kPkvmHypervisor,
+
+    // Cpu counter tracks.
+    kCpuFrequency,
+    kCpuFrequencyThrottle,
+    kCpuMaxFrequencyLimit,
+    kCpuMinFrequencyLimit,
+
+    kCpuIdle,
+    kCpuIdleState,
+    kCpuUtilization,
+    kCpuCapacity,
+    kCpuNumberRunning,
+
+    // Time CPU spent in state.
+    kUserTime,
+    kNiceUserTime,
+    kSystemModeTime,
+    kIoWaitTime,
+    kIrqTime,
+    kSoftIrqTime,
+    kCpuIdleTime,
+
+    // Not set. Legacy, never use for new tracks.
+    kUnknown
+  };
+
   // Enum which groups global tracks to avoid an explosion of tracks at the top
   // level.
   // Try and keep members of this enum high level as every entry here
@@ -53,65 +112,15 @@ class TrackTracker {
     kSizeSentinel,
   };
 
-  // Classifications of global tracks (one per trace).
-  enum class GlobalTrackType {
-    kTrigger,
-    kInterconnect,
-    kChromeLegacyGlobalInstant
-  };
-
-  // Classifications of CPU tracks.
-  enum class CpuTrackType {
-    kIrqCpu,
-    kSortIrqCpu,
-    kNapiGroCpu,
-    kMaliIrqCpu,
-    kMinFreqCpu,
-    kMaxFreqCpu,
-    kFuncgraphCpu,
-    kPkvmHypervisor,
-  };
-
-  // Classifications of CPU counter tracks.
-  enum class CpuCounterTrackType {
-    // Frequency CPU counters
-    kFrequency,
-    kFreqThrottle,
-    kMaxFreqLimit,
-    kMinFreqLimit,
-
-    kIdle,
-    kIdleState,
-    kUtilization,
-    kCapacity,
-    kNrRunning,
-
-    // Time CPU spent in state.
-    kUserTime,
-    kNiceUserTime,
-    kSystemModeTime,
-    kIoWaitTime,
-    kIrqTime,
-    kSoftIrqTime,
-    kIdleTime,
-  };
-
-  // Classifications of GPU counter tracks.
-  enum class GpuCounterTrackType { kFrequency };
-
-  enum class IrqCounterTrackType { kCount };
-
-  enum class SoftIrqCounterTrackType { kCount };
-
   using SetArgsCallback = std::function<void(ArgsTracker::BoundInserter&)>;
 
   explicit TrackTracker(TraceProcessorContext*);
 
   // Interns a unique track into the storage.
-  TrackId InternGlobalTrack(GlobalTrackType);
+  TrackId InternGlobalTrack(TrackClassification);
 
   // Interns a global track keyed by track type + CPU into the storage.
-  TrackId InternCpuTrack(CpuTrackType, uint32_t cpu);
+  TrackId InternCpuTrack(TrackClassification, uint32_t cpu);
 
   // Interns a thread track into the storage.
   TrackId InternThreadTrack(UniqueTid utid);
@@ -121,6 +130,19 @@ class TrackTracker {
 
   // Interns a given GPU track into the storage.
   TrackId InternGpuTrack(const tables::GpuTrackTable::Row& row);
+
+  // Interns a global counter track into the storage.
+  TrackId InternGlobalCounterTrack(Group group,
+                                   StringId name,
+                                   SetArgsCallback = {},
+                                   StringId unit = kNullStringId,
+                                   StringId description = kNullStringId);
+
+  // Interns a counter track associated with a cpu into the storage.
+  TrackId InternCpuCounterTrack(TrackClassification, uint32_t cpu);
+
+  // Interns a counter track associated with a GPU into the storage.
+  TrackId InternGpuCounterTrack(TrackClassification, uint32_t gpu_id);
 
   // Interns a GPU work period track into the storage.
   TrackId InternGpuWorkPeriodTrack(
@@ -137,19 +159,6 @@ class TrackTracker {
   // storage.
   TrackId InternLegacyChromeProcessInstantTrack(UniquePid upid);
 
-  // Interns a global counter track into the storage.
-  TrackId InternGlobalCounterTrack(Group group,
-                                   StringId name,
-                                   SetArgsCallback = {},
-                                   StringId unit = kNullStringId,
-                                   StringId description = kNullStringId);
-
-  // Interns a counter track associated with a cpu into the storage.
-  TrackId InternCpuCounterTrack(CpuCounterTrackType, uint32_t cpu);
-
-  // Interns a counter track associated with a GPU into the storage.
-  TrackId InternGpuCounterTrack(GpuCounterTrackType, uint32_t gpu_id);
-
   // Interns a counter track associated with a cpu into the storage.
   TrackId InternCpuIdleStateTrack(uint32_t cpu, StringId state);
 
@@ -163,10 +172,10 @@ class TrackTracker {
                                     StringId description = kNullStringId);
 
   // Interns a counter track associated with an irq into the storage.
-  TrackId InternIrqCounterTrack(IrqCounterTrackType, int32_t irq);
+  TrackId InternIrqCounterTrack(TrackClassification, int32_t irq);
 
   // Interns a counter track associated with an softirq into the storage.
-  TrackId InternSoftirqCounterTrack(SoftIrqCounterTrackType, int32_t softirq);
+  TrackId InternSoftirqCounterTrack(TrackClassification, int32_t softirq);
 
   // Interns energy counter track associated with a
   // Energy breakdown into the storage.
@@ -215,6 +224,72 @@ class TrackTracker {
                                   StringId source);
 
  private:
+  using DimensionsVector = std::vector<GlobalArgsTracker::Arg>;
+
+  class Dimension {
+   public:
+    enum class Integer { kUtid, kUpid, kUcpu, kGpu, kIrq, kSoftIrq };
+    enum class String { kCpuIdleState };
+    StringId GetString(Integer dimension) const {
+      switch (dimension) {
+        case Integer::kUcpu:
+          return ucpu_id_;
+        case Integer::kUpid:
+          return upid_id_;
+        case Integer::kUtid:
+          return utid_id_;
+        case Integer::kIrq:
+          return irq_id_;
+        case Integer::kSoftIrq:
+          return softirq_id_;
+        case Integer::kGpu:
+          return gpu_id_;
+      }
+      PERFETTO_FATAL("For GCC");
+    }
+    StringId GetString(String dimension) const {
+      switch (dimension) {
+        case String::kCpuIdleState:
+          return cpu_idle_state_;
+      }
+      PERFETTO_FATAL("For GCC");
+    }
+    explicit Dimension(TraceStorage* storage)
+        : utid_id_(storage->InternString("utid")),
+          upid_id_(storage->InternString("upid")),
+          ucpu_id_(storage->InternString("ucpu")),
+          gpu_id_(storage->InternString("gpu")),
+          irq_id_(storage->InternString("irq")),
+          softirq_id_(storage->InternString("softirq")),
+          cpu_idle_state_(storage->InternString("cpu_idle_state")) {}
+
+   private:
+    const StringId utid_id_;
+    const StringId upid_id_;
+    const StringId ucpu_id_;
+    const StringId gpu_id_;
+    const StringId irq_id_;
+    const StringId softirq_id_;
+
+    const StringId cpu_idle_state_;
+  };
+
+  struct TrackMapKey {
+    TrackClassification classification;
+    std::optional<ArgSetId> dimensions_arg_set_id;
+    std::optional<StringId> name = std::nullopt;
+
+    friend bool operator<(const TrackMapKey& l, const TrackMapKey& r) {
+      if (l.classification == TrackTracker::TrackClassification::kUnknown) {
+        return std::tie(l.classification, l.dimensions_arg_set_id, l.name) <
+               std::tie(r.classification, r.dimensions_arg_set_id, r.name);
+      }
+
+      return std::tie(l.classification, l.dimensions_arg_set_id) <
+             std::tie(r.classification, r.dimensions_arg_set_id);
+    }
+  };
+
   struct GpuTrackTuple {
     StringId track_name;
     StringId scope;
@@ -247,154 +322,142 @@ class TrackTracker {
              std::tie(r.trace_id, r.upid, r.source_scope);
     }
   };
-  struct CpuCounterTrackTuple {
-    // Required fields.
-    CpuCounterTrackType type;
-    uint32_t cpu;
-    StringId name = StringPool::Id::Null();
 
-    // Optional properties of the track.
-    uint64_t optional_hash = 0;
-
-    friend bool operator<(const CpuCounterTrackTuple& l,
-                          const CpuCounterTrackTuple& r) {
-      return std::tie(l.type, l.cpu, l.optional_hash) <
-             std::tie(r.type, r.cpu, r.optional_hash);
-    }
-  };
   static constexpr size_t kGroupCount =
       static_cast<uint32_t>(Group::kSizeSentinel);
 
-  std::string GetClassification(TrackTracker::GlobalTrackType type) {
+  std::string GetClassification(TrackClassification type) {
     switch (type) {
-      case TrackTracker::GlobalTrackType::kTrigger:
+      case TrackClassification::kTrigger:
         return "triggers";
-      case TrackTracker::GlobalTrackType::kInterconnect:
+      case TrackClassification::kInterconnect:
         return "interconnect_events";
-      case TrackTracker::GlobalTrackType::kChromeLegacyGlobalInstant:
+      case TrackClassification::kChromeLegacyGlobalInstant:
         return "legacy_chrome_global_instants";
-    }
-    PERFETTO_FATAL("For GCC");
-  }
-
-  std::string GetClassification(TrackTracker::CpuTrackType type) {
-    switch (type) {
-      case CpuTrackType::kIrqCpu:
-        return "irq";
-      case CpuTrackType::kSortIrqCpu:
-        return "soft_irq";
-      case CpuTrackType::kNapiGroCpu:
-        return "napi_gro";
-      case CpuTrackType::kMaliIrqCpu:
-        return "mali_irq";
-      case CpuTrackType::kMinFreqCpu:
-        return "min_freq";
-      case CpuTrackType::kMaxFreqCpu:
-        return "max_freq";
-      case CpuTrackType::kFuncgraphCpu:
-        return "funcgraph";
-      case CpuTrackType::kPkvmHypervisor:
+      case TrackClassification::kThread:
+        return "thread";
+      case TrackClassification::kProcess:
+        return "process";
+      case TrackClassification::kIrqCount:
+        return "irq_count_num";
+      case TrackClassification::kSoftirqCount:
+        return "softirq_count_num";
+      case TrackClassification::kGpuFrequency:
+        return "gpu_frequency";
+      case TrackClassification::kFuncgraphCpu:
+        return "cpu_funcgraph";
+      case TrackClassification::kIrqCpu:
+        return "cpu_irq";
+      case TrackClassification::kIrqTime:
+        return "cpu_irq_time";
+      case TrackClassification::kMaliIrqCpu:
+        return "cpu_mali_irq";
+      case TrackClassification::kNapiGroCpu:
+        return "cpu_napi_gro";
+      case TrackClassification::kSoftirqCpu:
+        return "cpu_softirq";
+      case TrackClassification::kSoftIrqTime:
+        return "cpu_softirq_time";
+      case TrackClassification::kPkvmHypervisor:
         return "pkvm_hypervisor";
+      case TrackClassification::kMaxFreqCpu:
+        return "cpu_max_frequency";
+      case TrackClassification::kMinFreqCpu:
+        return "cpu_min_frequency";
+      case TrackClassification::kCpuFrequency:
+        return "cpu_frequency";
+      case TrackClassification::kCpuFrequencyThrottle:
+        return "cpu_frequency_throttle";
+      case TrackClassification::kCpuMinFrequencyLimit:
+        return "cpu_min_frequency_limit";
+      case TrackClassification::kCpuMaxFrequencyLimit:
+        return "cpu_max_frequency_limit";
+      case TrackClassification::kCpuCapacity:
+        return "cpu_capacity";
+      case TrackClassification::kCpuIdle:
+        return "cpu_idle";
+      case TrackClassification::kCpuIdleTime:
+        return "cpu_idle_time";
+      case TrackClassification::kCpuIdleState:
+        return "cpu_idle_state";
+      case TrackClassification::kIoWaitTime:
+        return "cpu_io_wait_time";
+      case TrackClassification::kCpuNumberRunning:
+        return "cpu_nr_running";
+      case TrackClassification::kCpuUtilization:
+        return "cpu_utilization";
+      case TrackClassification::kSystemModeTime:
+        return "cpu_system_mode_time";
+      case TrackClassification::kUserTime:
+        return "cpu_user_time";
+      case TrackClassification::kNiceUserTime:
+        return "cpu_nice_user_time";
+
+      case TrackClassification::kUnknown:
+        return "N/A";
     }
     PERFETTO_FATAL("For GCC");
   }
 
-  std::string GetClassification(TrackTracker::CpuCounterTrackType type) {
-    switch (type) {
-      case CpuCounterTrackType::kFrequency:
-        return "frequency";
-      case CpuCounterTrackType::kFreqThrottle:
-        return "frequency_throttle";
-      case CpuCounterTrackType::kMaxFreqLimit:
-        return "max_frequency_limit";
-      case CpuCounterTrackType::kMinFreqLimit:
-        return "min_frequency_limit";
-      case CpuCounterTrackType::kIdle:
-        return "idle";
-      case CpuCounterTrackType::kIdleState:
-        return "idle_state";
-      case CpuCounterTrackType::kIdleTime:
-        return "idle_time";
-      case CpuCounterTrackType::kUtilization:
-        return "utilization";
-      case CpuCounterTrackType::kCapacity:
-        return "capacity";
-      case CpuCounterTrackType::kNrRunning:
-        return "nr_running";
-      case CpuCounterTrackType::kUserTime:
-        return "user_time";
-      case CpuCounterTrackType::kNiceUserTime:
-        return "nice_user_time";
-      case CpuCounterTrackType::kSystemModeTime:
-        return "system_mode_time";
-      case CpuCounterTrackType::kIoWaitTime:
-        return "io_wait_time";
-      case CpuCounterTrackType::kIrqTime:
-        return "irq_time";
-      case CpuCounterTrackType::kSoftIrqTime:
-        return "soft_irq_time";
-    }
-    PERFETTO_FATAL("For GCC");
+  void AddIntegerDimension(Dimension::Integer dimension,
+                           int64_t val,
+                           DimensionsVector& args) {
+    GlobalArgsTracker::Arg arg;
+    StringId key = dimensions_.GetString(dimension);
+    arg.flat_key = key;
+    arg.key = key;
+    arg.value = Variadic::Integer(val);
+
+    // Those will not be used.
+    arg.row = std::numeric_limits<uint32_t>::max();
+    arg.column = nullptr;
+
+    args.push_back(arg);
   }
 
-  std::string GetClassification(TrackTracker::GpuCounterTrackType type) {
-    switch (type) {
-      case GpuCounterTrackType::kFrequency:
-        return "frequency";
-    }
-    PERFETTO_FATAL("For GCC");
+  void AddStringDimension(Dimension::String dimension,
+                          StringId val,
+                          DimensionsVector& args) {
+    GlobalArgsTracker::Arg arg;
+    StringId key = dimensions_.GetString(dimension);
+    arg.flat_key = key;
+    arg.key = key;
+    arg.value = Variadic::String(val);
+
+    // Those will not be used.
+    arg.row = std::numeric_limits<uint32_t>::max();
+    arg.column = nullptr;
+
+    args.push_back(arg);
   }
 
-  std::string GetClassification(TrackTracker::IrqCounterTrackType type) {
-    switch (type) {
-      case IrqCounterTrackType::kCount:
-        return "count";
-    }
-    PERFETTO_FATAL("For GCC");
-  }
-
-  std::string GetClassification(TrackTracker::SoftIrqCounterTrackType type) {
-    switch (type) {
-      case SoftIrqCounterTrackType::kCount:
-        return "count";
-    }
-    PERFETTO_FATAL("For GCC");
+  ArgSetId GetDimensionsArgSetId(const DimensionsVector& args) {
+    return context_->global_args_tracker->AddArgSet(
+        args, 0, static_cast<uint32_t>(args.size()));
   }
 
   TrackId InternTrackForGroup(Group);
-  TrackId InternCpuCounterTrack(CpuCounterTrackTuple);
 
   std::array<std::optional<TrackId>, kGroupCount> group_track_ids_;
 
-  std::map<UniqueTid, TrackId> thread_tracks_;
-  std::map<UniquePid, TrackId> process_tracks_;
-  std::map<int64_t /* correlation_id */, TrackId> fuchsia_async_tracks_;
+  std::map<TrackMapKey, TrackId> tracks_;
 
   std::map<std::pair<StringId, uint32_t /* cpu */>, TrackId> cpu_tracks_;
 
   std::map<GpuTrackTuple, TrackId> gpu_tracks_;
   std::map<ChromeTrackTuple, TrackId> chrome_tracks_;
   std::map<UniquePid, TrackId> chrome_process_instant_tracks_;
-  std::map<std::pair<StringId, int32_t /*uid*/>, TrackId> uid_tracks_;
   std::map<GpuWorkPeriodTrackTuple, TrackId> gpu_work_period_tracks_;
 
-  std::map<StringId, TrackId> global_counter_tracks_by_name_;
-  std::map<CpuCounterTrackTuple, TrackId> cpu_counter_tracks_;
-  std::map<std::pair<GpuCounterTrackType, uint32_t>, TrackId>
-      gpu_counter_tracks_;
+  std::map<StringId, TrackId> global_counter_tracks_;
+
   std::map<std::pair<StringId, UniqueTid>, TrackId> utid_counter_tracks_;
   std::map<std::pair<StringId, UniquePid>, TrackId> upid_counter_tracks_;
-  std::map<std::pair<IrqCounterTrackType, int32_t>, TrackId>
-      irq_counter_tracks_;
-  std::map<std::pair<SoftIrqCounterTrackType, int32_t>, TrackId>
-      softirq_counter_tracks_;
+
   std::map<std::pair<StringId, int32_t>, TrackId> energy_counter_tracks_;
-  std::map<std::pair<StringId, int32_t>, TrackId> uid_counter_tracks_;
   std::map<std::pair<StringId, int32_t>, TrackId>
       energy_per_uid_counter_tracks_;
   std::map<StringId, TrackId> linux_device_tracks_;
-
-  std::map<GlobalTrackType, TrackId> unique_tracks_;
 
   const StringId source_key_ = kNullStringId;
   const StringId trace_id_key_ = kNullStringId;
@@ -406,6 +469,7 @@ class TrackTracker {
   const StringId chrome_source_ = kNullStringId;
 
   TraceProcessorContext* const context_;
+  const Dimension dimensions_;
 };
 
 }  // namespace trace_processor
