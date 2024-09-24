@@ -91,6 +91,30 @@
       },
       "revId": "5c285d6245a9458fc1cf8326987f4747a09fcbaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b85645e2_3d8ce172",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-24T13:10:15Z",
+      "side": 1,
+      "message": "Adding a tree of tracks in a new workspace. When I add the child, I don\u0027t really care that it\u0027s a track parent or a workspace parent just that it is added in the right place.",
+      "parentUuid": "f7bfc74b_6dbb7736",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 35
+      },
+      "revId": "5c285d6245a9458fc1cf8326987f4747a09fcbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
