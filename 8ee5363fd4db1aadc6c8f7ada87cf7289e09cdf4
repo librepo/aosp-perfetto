@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66206bd4_dd2506d3",
+        "filename": "ui/src/core/note_manager.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-24T14:04:57Z",
+      "side": 1,
+      "message": "imho handing notes and selection should be separate\nthe real issue is that there is the need of two behavirous\n1. when a note is deleted, if selected should be deselected\n2. selection manager needs note manager for findTimeRangeOfSelection\n\nimho 2 should go away once we improve selection (the polimorphic object or something similar)\n\nbut in general i feel cleaner if notemnager says \"my note has been deleted\" and the the object that owns both, figured out that it should be unselected as well, rather than direct coupling.\n\nHaving said this, I agree with you that this wiring should be done by the common ancestor (TraceContext) rather than SelectionManager. Moved that code up.",
+      "parentUuid": "c2e6c205_d548c815",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 47
+      },
+      "revId": "8ee5363fd4db1aadc6c8f7ada87cf7289e09cdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3507b24_9cb3fef0",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-09-17T11:33:06Z",
       "side": 1,
       "message": "Also not part of this CL, but I really feel like `TraceAttrs` addresses cases of _incidental_ duplication.\n\nFor example, if someone wanted to pass another attribute to `AreaDetailsPanel`, they might be tempted to add it to `TraceAttrs`, which would be break every other place that uses it. They might be tempted at this point to make it optional, which would be horrible.\n\nI think we should probably just have `AreaDetailsPanelAttrs` here, and in the various other places that use `TraceAttrs`.",
+      "range": {
+        "startLine": 47,
+        "startChar": 51,
+        "endLine": 47,
+        "endChar": 61
+      },
+      "revId": "8ee5363fd4db1aadc6c8f7ada87cf7289e09cdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "793c2e9d_4f09f85c",
+        "filename": "ui/src/frontend/aggregation_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-24T14:04:57Z",
+      "side": 1,
+      "message": "Fair point. I solved by doing things like:\n\n```\nexport type QueryInputAttrs \u003d TraceAttrs;\n\nclass QueryInput implements m.ClassComponent\u003cQueryInputAttrs\u003e {\n```",
+      "parentUuid": "b3507b24_9cb3fef0",
       "range": {
         "startLine": 47,
         "startChar": 51,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "394ced83_d3258bfc",
+        "filename": "ui/src/frontend/base_counter_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-24T14:04:57Z",
+      "side": 1,
+      "message": "protected actually, some base classes use this.engine.",
+      "parentUuid": "35b1b4ff_3c9bd2a9",
+      "range": {
+        "startLine": 913,
+        "startChar": 0,
+        "endLine": 915,
+        "endChar": 3
+      },
+      "revId": "8ee5363fd4db1aadc6c8f7ada87cf7289e09cdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23324d1a_31aff9d0",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "594d1c63_73d549a1",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-24T14:04:57Z",
+      "side": 1,
+      "message": "same, protected.",
+      "parentUuid": "23324d1a_31aff9d0",
+      "range": {
+        "startLine": 963,
+        "startChar": 0,
+        "endLine": 965,
+        "endChar": 3
+      },
+      "revId": "8ee5363fd4db1aadc6c8f7ada87cf7289e09cdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86f25ac7_d46d6a7b",
@@ -123,6 +219,30 @@
       "writtenOn": "2024-09-17T11:33:06Z",
       "side": 1,
       "message": "Protected?",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 3
+      },
+      "revId": "8ee5363fd4db1aadc6c8f7ada87cf7289e09cdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51f12ffd_7c29d177",
+        "filename": "ui/src/frontend/bottom_tab.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-24T14:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86f25ac7_d46d6a7b",
       "range": {
         "startLine": 80,
         "startChar": 2,
@@ -179,6 +299,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70d7a6da_46c8164c",
+        "filename": "ui/src/frontend/sql_table_tab_command.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-24T14:04:57Z",
+      "side": 1,
+      "message": "1. commands are not type safe, because you have a necessary hop to \"as any\", which make them more error-prone during refactorings if you accidentally end up using the wrong interface on the other end\n\n2. commands are harder to code-search and cross-ref because they are based on a string that will just not exist at runtime. an injected function is easier to debug. You just comment out the function and immediately spot which place is using it (by looking at what stops building)\n\n\nIMHO commands should only be for:\n1. Things that make sense for humans\n2. Things that make sense for automation (user.json, postMessage)\nbut not as a dumping ground to solve dep cycles.",
+      "parentUuid": "e700de6b_7dbfa119",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "8ee5363fd4db1aadc6c8f7ada87cf7289e09cdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "511f0aab_958ab1c0",
@@ -192,6 +336,30 @@
       "writtenOn": "2024-09-17T11:33:06Z",
       "side": 1,
       "message": "Some of these commands actually are useful before the trace loads - most notably \"Open Command Palette\"!",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 66
+      },
+      "revId": "8ee5363fd4db1aadc6c8f7ada87cf7289e09cdf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49742e87_47a9295d",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-24T14:04:57Z",
+      "side": 1,
+      "message": "Ah right. moved the two that made sense above.",
+      "parentUuid": "511f0aab_958ab1c0",
       "range": {
         "startLine": 131,
         "startChar": 0,
