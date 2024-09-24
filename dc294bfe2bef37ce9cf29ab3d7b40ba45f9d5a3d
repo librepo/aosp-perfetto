@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eab82f8b_94ca76f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3461088
+      },
+      "writtenOn": "2024-09-24T18:56:00Z",
+      "side": 1,
+      "message": "Many thanks for the suggestion, I have implemented custom fields with arg_set_id. \nI hope naming of the keys is alright.",
+      "revId": "dc294bfe2bef37ce9cf29ab3d7b40ba45f9d5a3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
