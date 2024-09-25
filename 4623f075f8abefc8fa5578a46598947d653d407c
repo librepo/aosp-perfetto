@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b27182f_0a34c374",
+        "filename": "src/trace_processor/importers/perf/aux_data_tokenizer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-09-25T15:23:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4b56f6d_f0dd765e",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 31
+      },
+      "revId": "4623f075f8abefc8fa5578a46598947d653d407c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66bdd6b6_4fdba566",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "4623f075f8abefc8fa5578a46598947d653d407c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6fb7be8_bc3b7885",
+        "filename": "src/trace_processor/importers/perf/aux_data_tokenizer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-09-25T15:23:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66bdd6b6_4fdba566",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 70
+      },
       "revId": "4623f075f8abefc8fa5578a46598947d653d407c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -124,6 +172,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4190e83_52dfae3d",
+        "filename": "src/trace_processor/importers/perf/aux_data_tokenizer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-09-25T15:23:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db7831af_3250d913",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 55
+      },
+      "revId": "4623f075f8abefc8fa5578a46598947d653d407c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf5ff1a8_dbce5831",
@@ -137,6 +209,30 @@
       "writtenOn": "2024-09-25T10:42:15Z",
       "side": 1,
       "message": "Please add a comment for why you have to expose context this way. It\u0027s not a common pattern",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 41
+      },
+      "revId": "4623f075f8abefc8fa5578a46598947d653d407c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "415df150_1fd0bd2d",
+        "filename": "src/trace_processor/importers/perf/aux_stream_manager.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-09-25T15:23:19Z",
+      "side": 1,
+      "message": "It was just convenience. Remove it.",
+      "parentUuid": "cf5ff1a8_dbce5831",
       "range": {
         "startLine": 61,
         "startChar": 1,
@@ -194,6 +290,30 @@
           ]
         }
       ],
+      "revId": "4623f075f8abefc8fa5578a46598947d653d407c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f448c2c7_9cd23733",
+        "filename": "src/trace_processor/storage/stats.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-09-25T15:23:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13df5609_33eef315",
+      "range": {
+        "startLine": 280,
+        "startChar": 80,
+        "endLine": 284,
+        "endChar": 80
+      },
       "revId": "4623f075f8abefc8fa5578a46598947d653d407c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

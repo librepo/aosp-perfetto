@@ -22,6 +22,30 @@
       },
       "revId": "d8289efb5ab5b2924be1241be56028108fa3710f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "552269af_fa2ecd18",
+        "filename": "src/trace_processor/importers/perf/aux_data_tokenizer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-09-25T15:23:19Z",
+      "side": 0,
+      "message": "Convenience.",
+      "parentUuid": "69f64fa5_ec48484c",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 29
+      },
+      "revId": "d8289efb5ab5b2924be1241be56028108fa3710f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
