@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e20849e0_ddc15bbe",
+        "filename": "src/trace_processor/importers/common/cpu_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 3461088
+      },
+      "writtenOn": "2024-09-25T09:12:19Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "bce9d935_b1a0efba",
+      "revId": "dc294bfe2bef37ce9cf29ab3d7b40ba45f9d5a3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55d7ef88_a5d54d54",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
         "patchSetId": 2
@@ -66,6 +84,30 @@
       "writtenOn": "2024-09-24T19:00:57Z",
       "side": 1,
       "message": "std::optional?",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 55
+      },
+      "revId": "dc294bfe2bef37ce9cf29ab3d7b40ba45f9d5a3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c558cfc3_8aa66cfc",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 3461088
+      },
+      "writtenOn": "2024-09-25T09:12:19Z",
+      "side": 1,
+      "message": "I was thinking of using a variant in a context of identifier being extended for different kind of CPUs.\nI added a comment.",
+      "parentUuid": "55d7ef88_a5d54d54",
       "range": {
         "startLine": 124,
         "startChar": 0,
