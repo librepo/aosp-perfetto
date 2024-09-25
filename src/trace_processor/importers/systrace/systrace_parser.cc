@@ -300,7 +300,8 @@ void SystraceParser::ParseSystracePoint(
       UniquePid upid =
           context_->process_tracker->GetOrCreateProcess(point.tgid);
       TrackId track_id =
-          context_->track_tracker->InternProcessCounterTrack(name_id, upid);
+          context_->track_tracker->InternLegacyProcessCounterTrack(name_id,
+                                                                   upid);
       context_->event_tracker->PushCounter(
           ts, static_cast<double>(point.int_value), track_id);
     }
@@ -326,8 +327,9 @@ void SystraceParser::PostProcessSpecialSliceBegin(int64_t ts,
     UniquePid killed_upid =
         context_->process_tracker->GetOrCreateProcess(*killed_pid);
     // Add the oom score entry
-    TrackId counter_track = context_->track_tracker->InternProcessCounterTrack(
-        oom_score_adj_id_, killed_upid);
+    TrackId counter_track =
+        context_->track_tracker->InternLegacyProcessCounterTrack(
+            oom_score_adj_id_, killed_upid);
     context_->event_tracker->PushCounter(ts, *oom_score_adj, counter_track);
 
     // Add mem.lmk instant event for consistency with other methods.
