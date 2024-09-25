@@ -123,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "081b1b64_770845bb",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-25T10:46:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39927944_5a142ae7",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "36a752aac87bc87abaa47c403a56d88f698453d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de575f66_542903bd",
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "Replaced stroul usages with CStringToUInt32 . I tidied up header inclusion accordingly.",
       "parentUuid": "de575f66_542903bd",
+      "range": {
+        "startLine": 151,
+        "startChar": 24,
+        "endLine": 162,
+        "endChar": 0
+      },
+      "revId": "36a752aac87bc87abaa47c403a56d88f698453d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de83ec55_4600bb49",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-25T10:46:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c89261f5_63135d21",
       "range": {
         "startLine": 151,
         "startChar": 24,
