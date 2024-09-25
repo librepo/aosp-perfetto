@@ -90,6 +90,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c400d55e_8787eb5a",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-25T10:27:35Z",
+      "side": 1,
+      "message": "Just to chime in here, this should change soon but the patch don\u0027t affect you, this regex will just disappear. This is the correct thing to do given the current state of the code.",
+      "parentUuid": "c58273a1_9091ba21",
+      "range": {
+        "startLine": 163,
+        "startChar": 33,
+        "endLine": 164,
+        "endChar": 32
+      },
+      "revId": "0f24c291e2926601588e43ad2399dae3fc188543",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "648571e3_e914f999",

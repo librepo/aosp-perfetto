@@ -323,6 +323,75 @@
       ],
       "revId": "5b4498cbb6ae7072d707feebbbdbab7c953dda14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "554d75fb_711806e9",
+        "filename": "ui/src/plugins/com.google.android.clockwork.InputEvents/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-25T10:27:35Z",
+      "side": 1,
+      "message": "Nit: 2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "5b4498cbb6ae7072d707feebbbdbab7c953dda14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc3fdd0e_d34db7ce",
+        "filename": "ui/src/plugins/com.google.android.clockwork.InputEvents/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-25T10:27:35Z",
+      "side": 1,
+      "message": "I think `count(*)` and glob would be more performant here.\n\nFor future reference, LIKE is strongly discouraged in perfetto.\n\n```suggestion\n      SELECT\n        count(*) as cnt\n      FROM slice\n      WHERE name GLOB \"*UnwantedInteractionBlocker::notifyMotion*\"\n```",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 66
+      },
+      "revId": "5b4498cbb6ae7072d707feebbbdbab7c953dda14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f41ff82_27c43030",
+        "filename": "ui/src/plugins/com.google.android.clockwork.InputEvents/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-25T10:27:35Z",
+      "side": 1,
+      "message": "I just landed another change (sorry) that changes the way TrackNodes are initialized. The suggestion should be equivalent.\n\n```suggestion\n    const node \u003d new TrackNode({uri, title, sortOrder: 0});\n```\n\nThough, as discussed yesterday, you may not need the sortOrder as it defaults to 0.",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 23
+      },
+      "revId": "5b4498cbb6ae7072d707feebbbdbab7c953dda14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
