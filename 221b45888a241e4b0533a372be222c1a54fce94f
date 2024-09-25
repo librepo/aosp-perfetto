@@ -39,6 +39,30 @@
       },
       "revId": "221b45888a241e4b0533a372be222c1a54fce94f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a69023d4_4a067935",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-25T10:17:15Z",
+      "side": 1,
+      "message": "Pragmatically, that\u0027s sort of the only thing we can do at this point in the code. Maybe the only thing I\u0027d consider doing is adding some checks in TP side which check if it\u0027s present but zero to increment some error stat.",
+      "parentUuid": "4eb73df6_dbc4f6f8",
+      "range": {
+        "startLine": 151,
+        "startChar": 6,
+        "endLine": 151,
+        "endChar": 72
+      },
+      "revId": "221b45888a241e4b0533a372be222c1a54fce94f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
