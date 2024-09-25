@@ -31,14 +31,13 @@
   font-size: 14px;
   color: hsl(213, 22%, 30%);
 
-  &.pf-is-container {
+  &.pf-is-summary {
     background-color: var(--collapsed-background);
-  }
-
-  &.pf-expanded {
-    background-color: var(--expanded-background);
-    .pf-track-shell {
-      color: white;
+    &.pf-expanded {
+      background-color: var(--expanded-background);
+      .pf-track-shell {
+        color: white;
+      }
     }
   }
 
