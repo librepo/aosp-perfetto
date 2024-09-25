@@ -135,6 +135,30 @@
       },
       "revId": "221b45888a241e4b0533a372be222c1a54fce94f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b60e38b1_edaffcf8",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-25T12:45:02Z",
+      "side": 1,
+      "message": "Since there is no easy way, let\u0027s just live with the log for now: i think it\u0027s fine.",
+      "parentUuid": "a5843e5b_08bf04ea",
+      "range": {
+        "startLine": 151,
+        "startChar": 6,
+        "endLine": 151,
+        "endChar": 72
+      },
+      "revId": "221b45888a241e4b0533a372be222c1a54fce94f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

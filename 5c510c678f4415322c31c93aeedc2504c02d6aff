@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d0244d2_4bef81f8",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-25T12:45:02Z",
+      "side": 1,
+      "message": "nit: remove \u003d 0 here now you have optional",
+      "range": {
+        "startLine": 89,
+        "startChar": 39,
+        "endLine": 93,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8bfe0363_918da712",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/system_info/system_info_data_source.cc",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "  std::optional\u003cuint32_t\u003e architecture;  \n  std::optional\u003cuint32_t\u003e variant;\n  std::optional\u003cuint32_t\u003e part;\n  std::optional\u003cuint32_t\u003e revision;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5c510c678f4415322c31c93aeedc2504c02d6aff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
