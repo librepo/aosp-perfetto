@@ -164,6 +164,30 @@
       },
       "revId": "dc294bfe2bef37ce9cf29ab3d7b40ba45f9d5a3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "205a08a3_97dd5448",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 3461088
+      },
+      "writtenOn": "2024-09-25T12:40:34Z",
+      "side": 1,
+      "message": "Indeed, nullopt_t is more appropriate than nullptr_t. It should be addressed.",
+      "parentUuid": "ba422da7_025dd4d4",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 55
+      },
+      "revId": "dc294bfe2bef37ce9cf29ab3d7b40ba45f9d5a3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
