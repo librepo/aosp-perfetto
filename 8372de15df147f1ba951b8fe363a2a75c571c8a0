@@ -1,0 +1,272 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2f73206_49ca6659",
+        "filename": "src/trace_processor/importers/perf/aux_record.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-25T10:36:18Z",
+      "side": 1,
+      "message": "You cannot sneak refptr into the codebase like this without any comment and expect me not to complain 😊\n\nAs I think I\u0027ve said before, we strongly want to minimize the use of refptr to cases where there is not any other owner. This does not meet the bar from what I can see. Please justify this strongly or remove the RefPtr.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2d512c64_bf27b6f6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/perf/aux_record.h",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "  // The PerfEventAttr is owned by the PerfEventAttrTable.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8372de15df147f1ba951b8fe363a2a75c571c8a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "207c15b9_93768c03",
+        "filename": "src/trace_processor/importers/perf/perf_session.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-25T10:36:18Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c00ff373_10ae6313",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/perf/perf_session.h",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": "\n  // The first attr is used to determine the type of the perf session.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8372de15df147f1ba951b8fe363a2a75c571c8a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65a474ca_fe90568a",
+        "filename": "src/trace_processor/importers/perf/spe.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-25T10:36:18Z",
+      "side": 1,
+      "message": "Do we need all of this to live in a header? Why not live in a cc file of the parsers?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4882c656_92cb9236",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/perf/spe.h",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8372de15df147f1ba951b8fe363a2a75c571c8a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e300a174_7726b6ce",
+        "filename": "src/trace_processor/importers/perf/spe.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-25T10:36:18Z",
+      "side": 1,
+      "message": "Here and below, some comments would be good. Seems quite mysterious tbh.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 41
+      },
+      "revId": "8372de15df147f1ba951b8fe363a2a75c571c8a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b656ba2e_a8879921",
+        "filename": "src/trace_processor/importers/perf/spe_record_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-25T10:36:18Z",
+      "side": 1,
+      "message": "These feel like there should be anon namespace functions instead of statics.",
+      "range": {
+        "startLine": 35,
+        "startChar": 52,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "78765039_e866b672",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/perf/spe_record_parser.cc",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "namespace {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/perf/spe_record_parser.cc",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "const char* ToString(spe::DataSource ds) {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/perf/spe_record_parser.cc",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "const char* ToString(spe::ExceptionLevel el) {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/perf/spe_record_parser.cc",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "const char* ToString(OperationName name) {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/perf/spe_record_parser.cc",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "\n}  // namespace\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8372de15df147f1ba951b8fe363a2a75c571c8a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20f76639_6992caba",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/views.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-25T10:36:18Z",
+      "side": 1,
+      "message": "This 100% does *not* meet the bar to be in the stdlib. Please move into stdlib.",
+      "range": {
+        "startLine": 285,
+        "startChar": 30,
+        "endLine": 288,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4c664c22_5b97af4c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/prelude/views.sql",
+              "range": {
+                "startLine": 272,
+                "startChar": 0,
+                "endLine": 287,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "8372de15df147f1ba951b8fe363a2a75c571c8a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
