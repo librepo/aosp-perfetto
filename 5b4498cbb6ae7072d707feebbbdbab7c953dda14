@@ -1,0 +1,328 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "992c8f42_e19aa849",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-25T00:53:21Z",
+      "side": 1,
+      "message": "Here and below: trace processor uses snake case not camel case.",
+      "range": {
+        "startLine": 197,
+        "startChar": 48,
+        "endLine": 197,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "23d274a1_3e3cc5e2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 197,
+                "startChar": 0,
+                "endLine": 198,
+                "endChar": 0
+              },
+              "replacement": "  STR_SPLIT(STR_SPLIT(name, \u0027\u003d\u0027, 1), \u0027)\u0027, 0) AS input_event_id,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 205,
+                "startChar": 0,
+                "endLine": 210,
+                "endChar": 0
+              },
+              "replacement": "  STR_SPLIT(STR_SPLIT(eDEASDCLSlice.name, \u0027\u003d\u0027, 2), \u0027)\u0027, 0) AS input_event_id,\n  STR_SPLIT(STR_SPLIT(pMESlice.name, \u0027\u003d\u0027, 2), \u0027)\u0027, 0) AS input_action,\n  STR_SPLIT(STR_SPLIT(pMESlice.name, \u0027\u003d\u0027, 1), \u0027,\u0027, 0) AS input_channel,\n  STR_SPLIT(STR_SPLIT(sMSlice.name, \u0027\u003d\u0027, 2), \u0027,\u0027, 0) AS input_seq,\n  STR_SPLIT(STR_SPLIT(sMSlice.name, \u0027\u003d\u0027, 3), \u0027)\u0027, 0) AS input_type,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 225,
+                "startChar": 0,
+                "endLine": 226,
+                "endChar": 0
+              },
+              "replacement": "AND input_type LIKE \"MOTION\" OR input_type LIKE \"0x1\";\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 230,
+                "startChar": 0,
+                "endLine": 231,
+                "endChar": 0
+              },
+              "replacement": "  STR_SPLIT(dIESliceId.name, \u0027\u003d\u0027, 3) AS input_event_id,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 279,
+                "startChar": 0,
+                "endLine": 280,
+                "endChar": 0
+              },
+              "replacement": "  input_event_id,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 284,
+                "startChar": 0,
+                "endLine": 285,
+                "endChar": 0
+              },
+              "replacement": "    ROW_NUMBER() OVER (PARTITION BY input_event_id ORDER BY startOfFrameNs) as rowNum,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 291,
+                "startChar": 0,
+                "endLine": 292,
+                "endChar": 0
+              },
+              "replacement": "      _input_consume_time.input_event_id as input_event_id,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 310,
+                "startChar": 0,
+                "endLine": 311,
+                "endChar": 0
+              },
+              "replacement": "  _input_read_time.input_event_id as input_event_id,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 313,
+                "startChar": 0,
+                "endLine": 316,
+                "endChar": 0
+              },
+              "replacement": "  _input_delivery_time_action_channel.input_channel as input_channel,\n  _input_delivery_time_action_channel.input_action as input_action,\n  _input_delivery_time_action_channel.input_type as input_type,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 323,
+                "startChar": 0,
+                "endLine": 324,
+                "endChar": 0
+              },
+              "replacement": "  USING(input_event_id)\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 325,
+                "startChar": 0,
+                "endLine": 327,
+                "endChar": 0
+              },
+              "replacement": "  ON _input_delivery_time_action_channel.input_channel LIKE CONCAT(\u0027%\u0027, _first_frame_after_input.processName, \u0027%\u0027)\n  AND _input_read_time.input_event_id \u003d _first_frame_after_input.input_event_id;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5b4498cbb6ae7072d707feebbbdbab7c953dda14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32515876_3e713d72",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-25T00:53:21Z",
+      "side": 1,
+      "message": "To me it feels like a lot of this logic already exists in android.frames..",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 305,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cb16d3aa_788bf386",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 245,
+                "startChar": 0,
+                "endLine": 307,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 316,
+                "startChar": 0,
+                "endLine": 321,
+                "endChar": 0
+              },
+              "replacement": "  _input_consume_time.consumeTime as consumeTime,\n  _input_consume_time.finishTime as finishTime,\n  _input_consume_time.processName as processName\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 324,
+                "startChar": 0,
+                "endLine": 327,
+                "endChar": 0
+              },
+              "replacement": "JOIN _input_consume_time\n  ON _input_delivery_time_action_channel.inputChannel LIKE CONCAT(\u0027%\u0027, _input_consume_time.processName, \u0027%\u0027)\n  AND _input_read_time.inputEventId \u003d _input_consume_time.inputEventId;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5b4498cbb6ae7072d707feebbbdbab7c953dda14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aeb3d3d_d6ac4fa0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-25T00:53:21Z",
+      "side": 1,
+      "message": "Why does is this a separate table rather than being integrated correctly with android_input_events. What makes it worth having differently? It feels wrong to have a `android_input_events` table and then a separate `timeline` table.",
+      "range": {
+        "startLine": 307,
+        "startChar": 22,
+        "endLine": 307,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c68b5813_f4b69539",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 260,
+                "startChar": 0,
+                "endLine": 261,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO TABLE _frame_timelines_with_input\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 265,
+                "startChar": 0,
+                "endLine": 266,
+                "endChar": 0
+              },
+              "replacement": "  dispFrame.ts + dispFrame.dur as presentTs,\n  _input_frames.inputSurfaceFrameToken as inputSurfaceFrameToken,\n  _input_frames.startOfFrameNs as startOfFrameNs,\n  _input_frames.processName as processName\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 306,
+                "endChar": 0
+              },
+              "replacement": "AND sfFrame.present_type !\u003d \"Dropped Frame\"\nAND sfFrame.surface_frame_token \u003d _input_frames.inputSurfaceFrameToken;\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 316,
+                "startChar": 0,
+                "endLine": 321,
+                "endChar": 0
+              },
+              "replacement": "  _frame_timelines_with_input.consumeTime as consumeTime,\n  _frame_timelines_with_input.finishTime as finishTime,\n  _frame_timelines_with_input.gpuCompletionTs as gpuFinishTime,\n  _frame_timelines_with_input.presentTs as presentTime,\n  _frame_timelines_with_input.processName as processName\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 324,
+                "startChar": 0,
+                "endLine": 327,
+                "endChar": 0
+              },
+              "replacement": "JOIN _frame_timelines_with_input\n  ON _input_delivery_time_action_channel.inputChannel LIKE CONCAT(\u0027%\u0027, _frame_timelines_with_input.processName, \u0027%\u0027)\n  AND _input_read_time.inputEventId \u003d _frame_timelines_with_input.inputEventId;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5b4498cbb6ae7072d707feebbbdbab7c953dda14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b01414ab_a932c279",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-25T00:53:21Z",
+      "side": 1,
+      "message": "Please work with @mayzner@google.com to make this a publicly accessible table. Having so much logic for an internal table feels very wasteful.",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 76
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "27dcb089_e6d4280d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 328,
+                "startChar": 0,
+                "endLine": 328,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO VIEW android_input_event_timelines(\n  -- ID of the trace entry\n  id INT,\n  -- The randomly-generated ID associated with each input event processed\n  -- by Android Framework, used to track the event through the input pipeline\n  event_id INT,\n  -- The timestamp of when the input event was processed by the system\n  ts INT,\n  -- Details of the input event parsed from the proto message\n  arg_set_id INT\n) AS\nSELECT\n  id,\n  event_id,\n  ts,\n  arg_set_id\nFROM __intrinsic_android_input_event_timelines;\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5b4498cbb6ae7072d707feebbbdbab7c953dda14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
