@@ -33,9 +33,9 @@ test('load trace', async () => {
 test('expand browser', async () => {
   const trackGroup = pth.locateTrackGroup('Browser 12685');
   await trackGroup.scrollIntoViewIfNeeded();
-  await trackGroup.locator('.fold-button').click();
+  await trackGroup.locator('.pf-track-title').click();
   await pth.waitForIdleAndScreenshot('browser_expanded.png');
-  await trackGroup.locator('.fold-button').click();
+  await trackGroup.locator('.pf-track-title').click();
 });
 
 test('slice with flows', async () => {
