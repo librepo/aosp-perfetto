@@ -40,6 +40,30 @@
       ],
       "revId": "5c510c678f4415322c31c93aeedc2504c02d6aff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99131dad_c60594cf",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 3461088
+      },
+      "writtenOn": "2024-09-25T12:50:26Z",
+      "side": 1,
+      "message": "Fixed. That may have introduced an issue with the change bellow as well.",
+      "parentUuid": "7d0244d2_4bef81f8",
+      "range": {
+        "startLine": 89,
+        "startChar": 39,
+        "endLine": 93,
+        "endChar": 0
+      },
+      "revId": "5c510c678f4415322c31c93aeedc2504c02d6aff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
