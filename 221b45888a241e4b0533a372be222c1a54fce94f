@@ -111,6 +111,30 @@
       },
       "revId": "221b45888a241e4b0533a372be222c1a54fce94f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5843e5b_08bf04ea",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 3461088
+      },
+      "writtenOn": "2024-09-25T12:43:44Z",
+      "side": 1,
+      "message": "I implemented the first part. For the stat, I will need some guidance. \n\nIs the plan to add a Stat struct that count issues and then report them back as part of the message CpuInfo ? It seems to be how android logs are doing it.\n\nThen on the trace processor side, where does those stats should end up ?",
+      "parentUuid": "ad0fab50_8291d6af",
+      "range": {
+        "startLine": 151,
+        "startChar": 6,
+        "endLine": 151,
+        "endChar": 72
+      },
+      "revId": "221b45888a241e4b0533a372be222c1a54fce94f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
