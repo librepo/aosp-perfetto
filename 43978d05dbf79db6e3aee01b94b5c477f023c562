@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97d18d73_f3799357",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2024-09-25T16:11:08Z",
+      "side": 1,
+      "message": "When I have TABLES the query finishes in 7.5 secs. using WITH MATERIALIZE its 9 seconds.\nAnd when I pull the where clauses out to root level it takes a lot longer than 30mins",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 0
+      },
+      "revId": "43978d05dbf79db6e3aee01b94b5c477f023c562",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
