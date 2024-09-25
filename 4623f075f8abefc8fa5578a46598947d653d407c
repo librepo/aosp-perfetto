@@ -1,0 +1,150 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4b56f6d_f0dd765e",
+        "filename": "src/trace_processor/importers/perf/aux_data_tokenizer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-25T10:42:15Z",
+      "side": 1,
+      "message": "Add a comment",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "612f1ba6_1049ddb8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/perf/aux_data_tokenizer.h",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "// Factory for creating AuxDataTokenizer instances.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4623f075f8abefc8fa5578a46598947d653d407c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66bdd6b6_4fdba566",
+        "filename": "src/trace_processor/importers/perf/aux_data_tokenizer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-25T10:42:15Z",
+      "side": 1,
+      "message": "Add a comment",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 70
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bea65f09_c962ddc0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/perf/aux_data_tokenizer.h",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "// Simple factory that creates a tokenizer of the given type.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4623f075f8abefc8fa5578a46598947d653d407c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db7831af_3250d913",
+        "filename": "src/trace_processor/importers/perf/aux_data_tokenizer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-25T10:42:15Z",
+      "side": 1,
+      "message": "Also add a comment here.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f6661d2b_769642ea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/perf/aux_data_tokenizer.h",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "// Dummy tokenizer that just discards data.\n// Used to skip streams that we do not know how to parse.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4623f075f8abefc8fa5578a46598947d653d407c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf5ff1a8_dbce5831",
+        "filename": "src/trace_processor/importers/perf/aux_stream_manager.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-25T10:42:15Z",
+      "side": 1,
+      "message": "Please add a comment for why you have to expose context this way. It\u0027s not a common pattern",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 41
+      },
+      "revId": "4623f075f8abefc8fa5578a46598947d653d407c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
