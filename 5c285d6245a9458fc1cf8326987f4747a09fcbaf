@@ -207,6 +207,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5ee5b89_58ac1ba4",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-25T08:13:24Z",
+      "side": 1,
+      "message": "Exporting: Done.\n\nName: I\u0027m not sold on BaseTrackNode. I want to convey that this class describes a \u0027container\u0027 or \u0027parent\u0027 of `TrackNode`s. How about `TrackNodeParent`?",
+      "parentUuid": "9abc89bc_0c3d35e3",
+      "range": {
+        "startLine": 26,
+        "startChar": 15,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "5c285d6245a9458fc1cf8326987f4747a09fcbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8af6274c_b4746e27",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-25T08:13:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b85645e2_3d8ce172",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 35
+      },
+      "revId": "5c285d6245a9458fc1cf8326987f4747a09fcbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb70c948_14472f90",
         "filename": "ui/src/public/workspace.ts",
         "patchSetId": 23
@@ -242,6 +290,30 @@
           ]
         }
       ],
+      "revId": "5c285d6245a9458fc1cf8326987f4747a09fcbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "885f2f8a_789557f2",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-25T08:13:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb70c948_14472f90",
+      "range": {
+        "startLine": 222,
+        "startChar": 13,
+        "endLine": 222,
+        "endChar": 14
+      },
       "revId": "5c285d6245a9458fc1cf8326987f4747a09fcbaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -327,6 +399,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eb027d8_8922375d",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-25T08:13:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d528d5a_ae261383",
+      "range": {
+        "startLine": 232,
+        "startChar": 11,
+        "endLine": 232,
+        "endChar": 17
+      },
+      "revId": "5c285d6245a9458fc1cf8326987f4747a09fcbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aaad957b_16cd3d73",
@@ -384,6 +480,30 @@
           ]
         }
       ],
+      "revId": "5c285d6245a9458fc1cf8326987f4747a09fcbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c789539d_873c00cc",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-25T08:13:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaad957b_16cd3d73",
+      "range": {
+        "startLine": 389,
+        "startChar": 24,
+        "endLine": 389,
+        "endChar": 30
+      },
       "revId": "5c285d6245a9458fc1cf8326987f4747a09fcbaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
