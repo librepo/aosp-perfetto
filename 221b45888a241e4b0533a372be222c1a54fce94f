@@ -63,6 +63,30 @@
       },
       "revId": "221b45888a241e4b0533a372be222c1a54fce94f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a756bca_70c19730",
+        "filename": "src/traced/probes/system_info/system_info_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 3461088
+      },
+      "writtenOn": "2024-09-25T10:44:12Z",
+      "side": 1,
+      "message": "Maybe what we can do is to have the variables (architecture, implementer, etc) as optionals and when the `identifier` is created look if all these values have been set. \n\nIf any have been set but not the others then the format has changed and we can skip the creation of the identifier and log a warning or increment an error stat (is there any I can use ?)",
+      "parentUuid": "a69023d4_4a067935",
+      "range": {
+        "startLine": 151,
+        "startChar": 6,
+        "endLine": 151,
+        "endChar": 72
+      },
+      "revId": "221b45888a241e4b0533a372be222c1a54fce94f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
