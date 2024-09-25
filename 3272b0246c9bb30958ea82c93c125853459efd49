@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90b30a7c_8cce400f",
+        "filename": "src/trace_processor/tables/metadata_tables.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-25T10:00:57Z",
+      "side": 1,
+      "message": "ws",
+      "range": {
+        "startLine": 227,
+        "startChar": 34,
+        "endLine": 227,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bac9fa28_3d59b45b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/tables/metadata_tables.py",
+              "range": {
+                "startLine": 227,
+                "startChar": 0,
+                "endLine": 228,
+                "endChar": 0
+              },
+              "replacement": "                  For details see:\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3272b0246c9bb30958ea82c93c125853459efd49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

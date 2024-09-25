@@ -116,6 +116,30 @@
       },
       "revId": "dc294bfe2bef37ce9cf29ab3d7b40ba45f9d5a3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5a4aa0e_7bbcb56d",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-25T10:00:57Z",
+      "side": 1,
+      "message": "I believe it would be better to then extend it to optional\u003cvariant\u003e, as it seems like this is the logic behind this attribute. \"Maybe one of those values\"",
+      "parentUuid": "c558cfc3_8aa66cfc",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 55
+      },
+      "revId": "dc294bfe2bef37ce9cf29ab3d7b40ba45f9d5a3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
