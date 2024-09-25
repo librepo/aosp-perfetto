@@ -16,6 +16,47 @@
       "message": "PTAL, thanks",
       "revId": "2673cbd542ab6e87415a7687303b6ac855b045ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfe7518d_30b6c26d",
+        "filename": "ui/src/public/standard_groups.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-25T17:56:11Z",
+      "side": 1,
+      "message": "Can we call it \"User Interaction\" instead?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2eeb9cd6_3b91b190",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/standard_groups.ts",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "    title: \u0027User Interaction\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2673cbd542ab6e87415a7687303b6ac855b045ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
