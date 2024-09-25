@@ -66,6 +66,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c58273a1_9091ba21",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1944169
+      },
+      "writtenOn": "2024-09-25T00:41:08Z",
+      "side": 1,
+      "message": "I spoke with Steve about this, there\u0027s not yet a way to keep the new track from being grouped as a \u0027misc global track\u0027. So I\u0027m keeping this allowlist regex",
+      "parentUuid": "ed0e44ad_d47d62ba",
+      "range": {
+        "startLine": 163,
+        "startChar": 33,
+        "endLine": 164,
+        "endChar": 32
+      },
+      "revId": "0f24c291e2926601588e43ad2399dae3fc188543",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "648571e3_e914f999",
