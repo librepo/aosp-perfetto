@@ -145,6 +145,57 @@
       },
       "revId": "4623f075f8abefc8fa5578a46598947d653d407c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13df5609_33eef315",
+        "filename": "src/trace_processor/storage/stats.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-25T10:48:44Z",
+      "side": 1,
+      "message": "Please add comments here explaining what each of these errors are (we really should have done it for all the ones above too).",
+      "range": {
+        "startLine": 280,
+        "startChar": 80,
+        "endLine": 284,
+        "endChar": 80
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "44f16a6d_cdf6e72a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/storage/stats.h",
+              "range": {
+                "startLine": 278,
+                "startChar": 0,
+                "endLine": 279,
+                "endChar": 0
+              },
+              "replacement": "  F(perf_aux_missing,                     kSingle,  kDataLoss, kTrace,         \\\n      \"The aux trace is missing. This is a bug in the trace processor.\"),      \\\n"
+            },
+            {
+              "path": "src/trace_processor/storage/stats.h",
+              "range": {
+                "startLine": 280,
+                "startChar": 0,
+                "endLine": 285,
+                "endChar": 0
+              },
+              "replacement": "  F(perf_aux_lost,                        kSingle,  kDataLoss, kTrace,         \\\n      \"The aux trace is missing. This is a bug in the trace processor.\"),      \\\n  F(perf_aux_truncated,                   kSingle,  kDataLoss, kTrace,         \\\n      \"The aux trace is truncated. This is a bug in the trace processor.\"),    \\\n  F(perf_aux_partial,                     kSingle,  kDataLoss, kTrace,         \\\n      \"The aux trace is partial. This is a bug in the trace processor.\"),     \\\n  F(perf_aux_collision,                   kSingle,  kDataLoss, kTrace,         \\\n      \"The aux trace is truncated. This is a bug in the trace processor.\"),    \\\n  F(perf_auxtrace_missing,                kSingle,  kDataLoss, kTrace,         \\\n      \"The aux trace is missing. This is a bug in the trace processor.\"),      \\\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4623f075f8abefc8fa5578a46598947d653d407c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
