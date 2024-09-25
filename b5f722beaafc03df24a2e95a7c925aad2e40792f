@@ -16,6 +16,57 @@
       "message": "PTAL, thanks!",
       "revId": "b5f722beaafc03df24a2e95a7c925aad2e40792f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d379f67d_aa274a62",
+        "filename": "ui/src/core_plugins/async_slices/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-25T17:57:57Z",
+      "side": 1,
+      "message": "Fine for now but I wonder if we should extract this into a utility function",
+      "range": {
+        "startLine": 135,
+        "startChar": 7,
+        "endLine": 141,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b0a472f2_d69b0029",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/async_slices/index.ts",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "import {getOrCreateGroupForProcess, getOrCreateGroupForThread} from \u0027../../public/standard_groups\u0027;\n"
+            },
+            {
+              "path": "ui/src/core_plugins/async_slices/index.ts",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "    // TODO(b/201521111): Extract this into a utility function\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b5f722beaafc03df24a2e95a7c925aad2e40792f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
