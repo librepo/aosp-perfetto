@@ -397,6 +397,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01df7e60_b2fd0a2e",
+        "filename": "ui/src/plugins/com.google.android.clockwork.InputEvents/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-25T21:32:02Z",
+      "side": 1,
+      "message": "I wrote a whole doc about it drive/open?id\u003d1K5OTcxgpIG_TTJrOUDG9YWxVneRsaw0677EWlT3GTVg 😊\n\nTLDR: LIKE has a lot of sharp edges you would not expect, GLOB is accelerated in trace processor and thus *much* faster - you might not notice on small traces you certainly will on GB traces",
+      "parentUuid": "ee00e785_e3e8bdca",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 66
+      },
+      "revId": "5b4498cbb6ae7072d707feebbbdbab7c953dda14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f41ff82_27c43030",
         "filename": "ui/src/plugins/com.google.android.clockwork.InputEvents/index.ts",
         "patchSetId": 7
