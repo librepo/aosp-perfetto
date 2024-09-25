@@ -267,6 +267,30 @@
       ],
       "revId": "8372de15df147f1ba951b8fe363a2a75c571c8a0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "288aaf50_65f4deea",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/views.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-25T10:45:51Z",
+      "side": 1,
+      "message": "He meant prelude :)",
+      "parentUuid": "20f76639_6992caba",
+      "range": {
+        "startLine": 285,
+        "startChar": 30,
+        "endLine": 288,
+        "endChar": 32
+      },
+      "revId": "8372de15df147f1ba951b8fe363a2a75c571c8a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
