@@ -327,6 +327,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68e93e6b_2ee801cb",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-26T09:21:20Z",
+      "side": 1,
+      "message": "After discussing with Lalit, we\u0027ve thought if a way that you can avoid having to modify this allowlist. By default, this grouping will ignore tracks that are already grouped + there are a bunch of tracks that might want to define user interactions and it makes sense to group them together.\n\nI\u0027ve created a shared group called \"User interaction\" which is open by default and appears roughly near the top of the trace. We might move this group around a little bit but it is a fairly high priority group that most folks might want to look at so it\u0027s going near the top.\n\nYou can use this new group like so:\n```\nconst group \u003d getOrCreateUserInteractionGroup(ctx.workspace);\ngroup.addChildInOrder(track);\n```",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 32
+      },
+      "revId": "5b4498cbb6ae7072d707feebbbdbab7c953dda14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "554d75fb_711806e9",
         "filename": "ui/src/plugins/com.google.android.clockwork.InputEvents/index.ts",
         "patchSetId": 7
