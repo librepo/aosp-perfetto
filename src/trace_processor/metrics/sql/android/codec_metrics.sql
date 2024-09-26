@@ -14,6 +14,10 @@
 -- limitations under the License.
 --
 
+include perfetto module intervals.intersect;
+include perfetto module linux.cpu.utilization.thread;
+include perfetto module slices.cpu_time;
+
 SELECT RUN_METRIC('android/android_cpu.sql');
 
 -- Attaching thread proto with media thread name
@@ -97,7 +101,7 @@ DROP TABLE IF EXISTS trace_trait_table;
 CREATE TABLE trace_trait_table(
   trace_trait  varchar(100));
 insert into trace_trait_table (trace_trait) values
-  ('MediaCodec'),
+  ('MediaCodec.'),
   ('CCodec'),
   ('C2PooledBlockPool'),
   ('C2BufferQueueBlockPool'),
@@ -138,6 +142,21 @@ USING SPAN_LEFT_JOIN(
   thread_state PARTITIONED utid
 );
 
+-- Associate thred and cpu freq
+CREATE OR REPLACE PERFETTO TABLE _cpu_freq_per_thread_with_id AS
+SELECT row_number() over (order by ts)  - 1 AS id, ts, dur, utid, freq
+FROM _cpu_freq_per_thread_span_join
+ORDER BY 1;
+
+-- funtions to get cpu cycles for a timestamp and dur
+create OR REPLACE perfetto function thread_cycles_in_interval(ts UINT, dur UINT, utid UINT)
+returns UINT
+AS
+SELECT cast_int!(SUM(ii.dur * c.freq) / 1e9) AS khz
+FROM _interval_intersect_single!($ts, $dur, (SELECT * FROM _cpu_freq_per_thread_with_id WHERE utid = $utid)) AS ii
+JOIN _cpu_freq_per_thread_with_id c ON ii.id = c.id;
+
+
 -- Get cpu_running_time for all the slices of interest
 DROP VIEW IF EXISTS slice_cpu_running;
 CREATE PERFETTO VIEW slice_cpu_running AS
@@ -145,6 +164,7 @@ SELECT
   codec_string,
   sum(dur) as cpu_time,
   sum(case when state = 'Running' then dur else 0 end) as cpu_run_ns,
+  sum(case when state = 'Running' and dur > 0 then thread_cycles_in_interval(ts, dur, utid) else 0 end) as cpu_kcycles,
   thread_name,
   process.name as process_name,
   slice_id,
@@ -164,7 +184,8 @@ SELECT
   AndroidCodecMetrics_Detail(
     'thread_name', thread_name,
     'total_cpu_ns', CAST(cpu_time as INT64),
-    'running_cpu_ns', CAST(cpu_run_ns as INT64)
+    'running_cpu_ns', CAST(cpu_run_ns as INT64),
+    'cpu_kcycles', CAST(cpu_kcycles as INT64)
   ) AS proto
 FROM slice_cpu_running;
 
