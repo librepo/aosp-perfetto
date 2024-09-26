@@ -15,7 +15,7 @@
  */
 
 import m from 'mithril';
-import {DropDirection} from '../common/dragndrop_logic';
+import {DropDirection} from 'src/core/pivot_table_manager';
 import {raf} from '../core/raf_scheduler';
 
 export interface ReorderableCell {
