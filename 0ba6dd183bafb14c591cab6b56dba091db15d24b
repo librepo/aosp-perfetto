@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e10fa0a6_60795d7a",
+        "filename": "ui/src/core_plugins/wattson/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-26T14:31:23Z",
+      "side": 1,
+      "message": "We can now move this plugin from core_plugins -\u003e plugins since it no longer depends on anything in frontend.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "82afa121_3fa03040",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/wattson/index.ts",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "// Copyright (C) 2023 The Android Open Source Project\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0ba6dd183bafb14c591cab6b56dba091db15d24b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
