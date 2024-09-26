@@ -99,13 +99,9 @@ export function moveByFocusedFlow(direction: Direction): void {
           ?.tags?.trackIds?.includes(flowPoint.trackId);
       });
       if (track) {
-        globals.selectionManager.setLegacy(
-          {
-            kind: 'SLICE',
-            id: flowPoint.sliceId,
-            trackUri: track.uri,
-            table: 'slice',
-          },
+        globals.selectionManager.resolveAndSetSelection(
+          'slice',
+          flowPoint.sliceId,
           {
             pendingScrollId: flowPoint.sliceId,
           },

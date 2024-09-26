@@ -42,6 +42,22 @@ export interface SelectionManager {
       config: GenericSliceDetailsTabConfigBase;
     };
   }): void;
+
+  /**
+   * Registers a new selection resolver for a given table.
+   *
+   * @param resolver
+   */
+  registerSelectionResolver(resolver: DynamicSelectionResolver): void;
+  resolveSelection(
+    sql_table: string,
+    id: number,
+  ): Promise<Selection | undefined>;
+  resolveAndSetSelection(
+    sql_table: string,
+    id: number,
+    opts?: SelectionOpts,
+  ): void;
 }
 
 export interface AreaSelectionAggregator {
@@ -202,4 +218,13 @@ export function profileType(s: string): ProfileType {
     return ProfileType.HEAP_PROFILE;
   }
   throw new Error('Unknown type ${s}');
+}
+
+export interface DynamicSelectionResolver {
+  readonly sqlTableName: string;
+  readonly callback: (
+    id: number,
+    sqlTable: string,
+  ) => Promise<Selection | undefined>;
+  readonly plugin_id?: string;
 }
