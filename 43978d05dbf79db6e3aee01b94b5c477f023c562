@@ -70,6 +70,30 @@
       },
       "revId": "43978d05dbf79db6e3aee01b94b5c477f023c562",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3982bc80_e817a6b6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-26T14:20:53Z",
+      "side": 1,
+      "message": "Please don\u0027t drop tables, that\u0027s not allowed in the standard library.\n\nAlso you can create an index on the columns you are joining on which should speed things up further.",
+      "parentUuid": "f86fdeae_095249ca",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 0
+      },
+      "revId": "43978d05dbf79db6e3aee01b94b5c477f023c562",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
