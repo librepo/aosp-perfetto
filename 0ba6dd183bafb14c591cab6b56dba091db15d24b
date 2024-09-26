@@ -40,6 +40,30 @@
       ],
       "revId": "0ba6dd183bafb14c591cab6b56dba091db15d24b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8271c53_f7fff8d0",
+        "filename": "ui/src/core_plugins/wattson/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-26T15:35:14Z",
+      "side": 1,
+      "message": "unfortunately i need an extra step. the selection controllers  still depend on globals",
+      "parentUuid": "e10fa0a6_60795d7a",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 53
+      },
+      "revId": "0ba6dd183bafb14c591cab6b56dba091db15d24b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
