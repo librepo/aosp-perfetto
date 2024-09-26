@@ -586,18 +586,10 @@ export class TraceController extends Controller<States> {
       if (track === undefined) {
         return;
       }
-      globals.selectionManager.setLegacy(
-        {
-          kind: 'SLICE',
-          id: row.id,
-          trackUri: track.uri,
-          table: 'slice',
-        },
-        {
-          pendingScrollId: row.id,
-          switchToCurrentSelectionTab: false,
-        },
-      );
+      globals.selectionManager.resolveAndSetSelection('slice', row.id, {
+        pendingScrollId: row.id,
+        switchToCurrentSelectionTab: false,
+      });
     }
   }
 

@@ -232,13 +232,13 @@ export function deserializeAppStatePhase2(appState: SerializedAppState): void {
         selMgr.setEvent(sel.trackKey, parseInt(sel.eventId));
         break;
       case 'LEGACY_SCHED_SLICE':
-        selMgr.setLegacy({kind: 'SCHED_SLICE', id: sel.id});
+        globals.selectionManager.resolveAndSetSelection('sched_slice', sel.id);
         break;
       case 'LEGACY_SLICE':
-        selMgr.setLegacy({kind: 'SLICE', id: sel.id});
+        globals.selectionManager.resolveAndSetSelection('slice', sel.id);
         break;
       case 'LEGACY_THREAD_STATE':
-        selMgr.setLegacy({kind: 'THREAD_STATE', id: sel.id});
+        globals.selectionManager.resolveAndSetSelection('thread_slice', sel.id);
         break;
       case 'LEGACY_HEAP_PROFILE':
         selMgr.setLegacy({
