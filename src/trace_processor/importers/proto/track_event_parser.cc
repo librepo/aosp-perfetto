@@ -445,7 +445,7 @@ class TrackEventParser::EventImporter {
 
         utid_ = procs->UpdateThread(tid, pid);
         upid_ = storage_->thread_table()[*utid_].upid();
-        track_id_ = track_tracker->InternThreadTrack(*utid_);
+        track_id_ = track_tracker->LegacyInternThreadTrack(*utid_);
       } else {
         track_id_ = track_event_tracker_->GetOrCreateDefaultDescriptorTrack();
       }
@@ -497,7 +497,7 @@ class TrackEventParser::EventImporter {
           id_scope = storage_->InternString(base::StringView(concat));
         }
 
-        track_id_ = context_->track_tracker->InternLegacyChromeAsyncTrack(
+        track_id_ = context_->track_tracker->LegacyInternLegacyChromeAsyncTrack(
             name_id_, upid_.value_or(0), source_id, source_id_is_process_scoped,
             id_scope);
         legacy_passthrough_utid_ = utid_;
@@ -517,8 +517,8 @@ class TrackEventParser::EventImporter {
             }
             break;
           case LegacyEvent::SCOPE_GLOBAL:
-            track_id_ = context_->track_tracker->InternGlobalTrack(
-                TrackTracker::GlobalTrackType::kChromeLegacyGlobalInstant);
+            track_id_ = context_->track_tracker->LegacyInternGlobalTrack(
+                TrackTracker::TrackClassification::kChromeLegacyGlobalInstant);
             legacy_passthrough_utid_ = utid_;
             utid_ = std::nullopt;
             break;
@@ -582,14 +582,16 @@ class TrackEventParser::EventImporter {
     // EventTracker expects counters to be pushed in order of their timestamps.
     // One more reason to switch to split begin/end events.
     if (thread_timestamp_) {
-      TrackId track_id = context_->track_tracker->InternThreadCounterTrack(
-          parser_->counter_name_thread_time_id_, *utid_);
+      TrackId track_id =
+          context_->track_tracker->LegacyInternThreadCounterTrack(
+              parser_->counter_name_thread_time_id_, *utid_);
       context_->event_tracker->PushCounter(
           ts_, static_cast<double>(*thread_timestamp_), track_id);
     }
     if (thread_instruction_count_) {
-      TrackId track_id = context_->track_tracker->InternThreadCounterTrack(
-          parser_->counter_name_thread_instruction_count_id_, *utid_);
+      TrackId track_id =
+          context_->track_tracker->LegacyInternThreadCounterTrack(
+              parser_->counter_name_thread_instruction_count_id_, *utid_);
       context_->event_tracker->PushCounter(
           ts_, static_cast<double>(*thread_instruction_count_), track_id);
     }

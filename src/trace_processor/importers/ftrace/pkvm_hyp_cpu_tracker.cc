@@ -79,23 +79,23 @@ void PkvmHypervisorCpuTracker::ParseHypEvent(uint32_t cpu,
 void PkvmHypervisorCpuTracker::ParseHypEnter(uint32_t cpu, int64_t timestamp) {
   // TODO(b/249050813): handle bad events (e.g. 2 hyp_enter in a row)
 
-  TrackId track_id = context_->track_tracker->InternCpuTrack(
-      TrackTracker::CpuTrackType::kPkvmHypervisor, cpu);
+  TrackId track_id = context_->track_tracker->LegacyInternCpuTrack(
+      TrackTracker::TrackClassification::kPkvmHypervisor, cpu);
   context_->slice_tracker->Begin(timestamp, track_id, category_, slice_name_);
 }
 
 void PkvmHypervisorCpuTracker::ParseHypExit(uint32_t cpu, int64_t timestamp) {
   // TODO(b/249050813): handle bad events (e.g. 2 hyp_exit in a row)
-  TrackId track_id = context_->track_tracker->InternCpuTrack(
-      TrackTracker::CpuTrackType::kPkvmHypervisor, cpu);
+  TrackId track_id = context_->track_tracker->LegacyInternCpuTrack(
+      TrackTracker::TrackClassification::kPkvmHypervisor, cpu);
   context_->slice_tracker->End(timestamp, track_id);
 }
 
 void PkvmHypervisorCpuTracker::ParseHostHcall(uint32_t cpu,
                                               protozero::ConstBytes blob) {
   protos::pbzero::HostHcallFtraceEvent::Decoder evt(blob.data, blob.size);
-  TrackId track_id = context_->track_tracker->InternCpuTrack(
-      TrackTracker::CpuTrackType::kPkvmHypervisor, cpu);
+  TrackId track_id = context_->track_tracker->LegacyInternCpuTrack(
+      TrackTracker::TrackClassification::kPkvmHypervisor, cpu);
 
   auto args_inserter = [this, &evt](ArgsTracker::BoundInserter* inserter) {
     StringId host_hcall = context_->storage->InternString("host_hcall");
@@ -112,8 +112,8 @@ void PkvmHypervisorCpuTracker::ParseHostHcall(uint32_t cpu,
 void PkvmHypervisorCpuTracker::ParseHostSmc(uint32_t cpu,
                                             protozero::ConstBytes blob) {
   protos::pbzero::HostSmcFtraceEvent::Decoder evt(blob.data, blob.size);
-  TrackId track_id = context_->track_tracker->InternCpuTrack(
-      TrackTracker::CpuTrackType::kPkvmHypervisor, cpu);
+  TrackId track_id = context_->track_tracker->LegacyInternCpuTrack(
+      TrackTracker::TrackClassification::kPkvmHypervisor, cpu);
 
   auto args_inserter = [this, &evt](ArgsTracker::BoundInserter* inserter) {
     StringId host_smc = context_->storage->InternString("host_smc");
@@ -130,8 +130,8 @@ void PkvmHypervisorCpuTracker::ParseHostSmc(uint32_t cpu,
 void PkvmHypervisorCpuTracker::ParseHostMemAbort(uint32_t cpu,
                                                  protozero::ConstBytes blob) {
   protos::pbzero::HostMemAbortFtraceEvent::Decoder evt(blob.data, blob.size);
-  TrackId track_id = context_->track_tracker->InternCpuTrack(
-      TrackTracker::CpuTrackType::kPkvmHypervisor, cpu);
+  TrackId track_id = context_->track_tracker->LegacyInternCpuTrack(
+      TrackTracker::TrackClassification::kPkvmHypervisor, cpu);
 
   auto args_inserter = [this, &evt](ArgsTracker::BoundInserter* inserter) {
     StringId host_mem_abort = context_->storage->InternString("host_mem_abort");

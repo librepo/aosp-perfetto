@@ -349,7 +349,7 @@ void ProtoTraceParserImpl::ParseMetatraceEvent(int64_t ts, ConstBytes blob) {
     } else {
       name_id = context_->storage->InternString(event.event_name());
     }
-    TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+    TrackId track_id = context_->track_tracker->LegacyInternThreadTrack(utid);
     context_->slice_tracker->Scoped(
         ts, track_id, cat_id, name_id,
         static_cast<int64_t>(event.event_duration_ns()), args_fn);
@@ -367,7 +367,7 @@ void ProtoTraceParserImpl::ParseMetatraceEvent(int64_t ts, ConstBytes blob) {
       name_id = context_->storage->InternString(event.counter_name());
     }
     TrackId track =
-        context_->track_tracker->InternThreadCounterTrack(name_id, utid);
+        context_->track_tracker->LegacyInternThreadCounterTrack(name_id, utid);
     auto opt_id =
         context_->event_tracker->PushCounter(ts, event.counter_value(), track);
     if (opt_id) {

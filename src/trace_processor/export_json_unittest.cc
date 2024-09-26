@@ -147,7 +147,7 @@ TEST_F(ExportJsonTest, StorageWithOneSlice) {
   const char* kName = "name";
 
   UniqueTid utid = context_.process_tracker->GetOrCreateThread(kThreadID);
-  TrackId track = context_.track_tracker->InternThreadTrack(utid);
+  TrackId track = context_.track_tracker->LegacyInternThreadTrack(utid);
   context_.args_tracker->Flush();  // Flush track args.
   StringId cat_id = context_.storage->InternString(base::StringView(kCategory));
   StringId name_id = context_.storage->InternString(base::StringView(kName));
@@ -193,7 +193,7 @@ TEST_F(ExportJsonTest, StorageWithOneUnfinishedSlice) {
   const char* kName = "name";
 
   UniqueTid utid = context_.process_tracker->GetOrCreateThread(kThreadID);
-  TrackId track = context_.track_tracker->InternThreadTrack(utid);
+  TrackId track = context_.track_tracker->LegacyInternThreadTrack(utid);
   context_.args_tracker->Flush();  // Flush track args.
   StringId cat_id = context_.storage->InternString(base::StringView(kCategory));
   StringId name_id = context_.storage->InternString(base::StringView(kName));
@@ -251,7 +251,7 @@ TEST_F(ExportJsonTest, StorageWithThreadName) {
 }
 
 TEST_F(ExportJsonTest, SystemEventsIgnored) {
-  TrackId track = context_.track_tracker->CreateProcessAsyncTrack(
+  TrackId track = context_.track_tracker->LegacyCreateProcessAsyncTrack(
       /*name=*/kNullStringId, /*upid=*/0, /*source=*/kNullStringId);
   context_.args_tracker->Flush();  // Flush track args.
 
@@ -444,7 +444,7 @@ TEST_F(ExportJsonTest, StorageWithArgs) {
   const char* kSrc = "source_file.cc";
 
   UniqueTid utid = context_.process_tracker->GetOrCreateThread(0);
-  TrackId track = context_.track_tracker->InternThreadTrack(utid);
+  TrackId track = context_.track_tracker->LegacyInternThreadTrack(utid);
   context_.args_tracker->Flush();  // Flush track args.
   StringId cat_id = context_.storage->InternString(base::StringView(kCategory));
   StringId name_id = context_.storage->InternString(base::StringView(kName));
@@ -485,7 +485,7 @@ TEST_F(ExportJsonTest, StorageWithSliceAndFlowEventArgs) {
   TraceStorage* storage = context_.storage.get();
 
   UniqueTid utid = context_.process_tracker->GetOrCreateThread(0);
-  TrackId track = context_.track_tracker->InternThreadTrack(utid);
+  TrackId track = context_.track_tracker->LegacyInternThreadTrack(utid);
   context_.args_tracker->Flush();  // Flush track args.
   StringId cat_id = storage->InternString(base::StringView(kCategory));
   StringId name_id = storage->InternString(base::StringView(kName));
@@ -537,7 +537,7 @@ TEST_F(ExportJsonTest, StorageWithListArgs) {
   double kValues[] = {1.234, 2.345};
 
   UniqueTid utid = context_.process_tracker->GetOrCreateThread(0);
-  TrackId track = context_.track_tracker->InternThreadTrack(utid);
+  TrackId track = context_.track_tracker->LegacyInternThreadTrack(utid);
   context_.args_tracker->Flush();  // Flush track args.
   StringId cat_id = context_.storage->InternString(base::StringView(kCategory));
   StringId name_id = context_.storage->InternString(base::StringView(kName));
@@ -586,7 +586,7 @@ TEST_F(ExportJsonTest, StorageWithMultiplePointerArgs) {
   uint64_t kValue1 = std::numeric_limits<uint64_t>::max();
 
   UniqueTid utid = context_.process_tracker->GetOrCreateThread(0);
-  TrackId track = context_.track_tracker->InternThreadTrack(utid);
+  TrackId track = context_.track_tracker->LegacyInternThreadTrack(utid);
   context_.args_tracker->Flush();  // Flush track args.
   StringId cat_id = context_.storage->InternString(base::StringView(kCategory));
   StringId name_id = context_.storage->InternString(base::StringView(kName));
@@ -631,7 +631,7 @@ TEST_F(ExportJsonTest, StorageWithObjectListArgs) {
   int kValues[] = {123, 234};
 
   UniqueTid utid = context_.process_tracker->GetOrCreateThread(0);
-  TrackId track = context_.track_tracker->InternThreadTrack(utid);
+  TrackId track = context_.track_tracker->LegacyInternThreadTrack(utid);
   context_.args_tracker->Flush();  // Flush track args.
   StringId cat_id = context_.storage->InternString(base::StringView(kCategory));
   StringId name_id = context_.storage->InternString(base::StringView(kName));
@@ -679,7 +679,7 @@ TEST_F(ExportJsonTest, StorageWithNestedListArgs) {
   int kValues[] = {123, 234};
 
   UniqueTid utid = context_.process_tracker->GetOrCreateThread(0);
-  TrackId track = context_.track_tracker->InternThreadTrack(utid);
+  TrackId track = context_.track_tracker->LegacyInternThreadTrack(utid);
   context_.args_tracker->Flush();  // Flush track args.
   StringId cat_id = context_.storage->InternString(base::StringView(kCategory));
   StringId name_id = context_.storage->InternString(base::StringView(kName));
@@ -727,7 +727,7 @@ TEST_F(ExportJsonTest, StorageWithLegacyJsonArgs) {
   const char* kName = "name";
 
   UniqueTid utid = context_.process_tracker->GetOrCreateThread(0);
-  TrackId track = context_.track_tracker->InternThreadTrack(utid);
+  TrackId track = context_.track_tracker->LegacyInternThreadTrack(utid);
   context_.args_tracker->Flush();  // Flush track args.
   StringId cat_id = context_.storage->InternString(base::StringView(kCategory));
   StringId name_id = context_.storage->InternString(base::StringView(kName));
@@ -768,8 +768,8 @@ TEST_F(ExportJsonTest, InstantEvent) {
   const char* kName = "name";
 
   // Global legacy track.
-  TrackId track = context_.track_tracker->InternGlobalTrack(
-      TrackTracker::GlobalTrackType::kChromeLegacyGlobalInstant);
+  TrackId track = context_.track_tracker->LegacyInternGlobalTrack(
+      TrackTracker::TrackClassification::kChromeLegacyGlobalInstant);
   context_.args_tracker->Flush();  // Flush track args.
   StringId cat_id = context_.storage->InternString(base::StringView(kCategory));
   StringId name_id = context_.storage->InternString(base::StringView(kName));
@@ -828,7 +828,7 @@ TEST_F(ExportJsonTest, InstantEventOnThread) {
   const char* kName = "name";
 
   UniqueTid utid = context_.process_tracker->GetOrCreateThread(kThreadID);
-  TrackId track = context_.track_tracker->InternThreadTrack(utid);
+  TrackId track = context_.track_tracker->LegacyInternThreadTrack(utid);
   context_.args_tracker->Flush();  // Flush track args.
   StringId cat_id = context_.storage->InternString(base::StringView(kCategory));
   StringId name_id = context_.storage->InternString(base::StringView(kName));
@@ -882,11 +882,11 @@ TEST_F(ExportJsonTest, DuplicatePidAndTid) {
   ASSERT_EQ(upid2, *thread_table[utid2a].upid());
   ASSERT_EQ(upid2, *thread_table[utid2b].upid());
 
-  TrackId track1a = context_.track_tracker->InternThreadTrack(utid1a);
-  TrackId track1b = context_.track_tracker->InternThreadTrack(utid1b);
-  TrackId track1c = context_.track_tracker->InternThreadTrack(utid1c);
-  TrackId track2a = context_.track_tracker->InternThreadTrack(utid2a);
-  TrackId track2b = context_.track_tracker->InternThreadTrack(utid2b);
+  TrackId track1a = context_.track_tracker->LegacyInternThreadTrack(utid1a);
+  TrackId track1b = context_.track_tracker->LegacyInternThreadTrack(utid1b);
+  TrackId track1c = context_.track_tracker->LegacyInternThreadTrack(utid1c);
+  TrackId track2a = context_.track_tracker->LegacyInternThreadTrack(utid2a);
+  TrackId track2b = context_.track_tracker->LegacyInternThreadTrack(utid2b);
   context_.args_tracker->Flush();  // Flush track args.
 
   StringId cat_id = context_.storage->InternString(base::StringView("cat"));
@@ -982,11 +982,11 @@ TEST_F(ExportJsonTest, AsyncEvents) {
   StringId name3_id = context_.storage->InternString(base::StringView(kName3));
 
   constexpr int64_t kSourceId = 235;
-  TrackId track = context_.track_tracker->InternLegacyChromeAsyncTrack(
+  TrackId track = context_.track_tracker->LegacyInternLegacyChromeAsyncTrack(
       name_id, upid, kSourceId, /*trace_id_is_process_scoped=*/true,
       /*source_scope=*/kNullStringId);
   constexpr int64_t kSourceId2 = 236;
-  TrackId track2 = context_.track_tracker->InternLegacyChromeAsyncTrack(
+  TrackId track2 = context_.track_tracker->LegacyInternLegacyChromeAsyncTrack(
       name3_id, upid, kSourceId2, /*trace_id_is_process_scoped=*/true,
       /*source_scope=*/kNullStringId);
   context_.args_tracker->Flush();  // Flush track args.
@@ -1129,11 +1129,11 @@ TEST_F(ExportJsonTest, LegacyAsyncEvents) {
   };
 
   constexpr int64_t kSourceId = 235;
-  TrackId track = context_.track_tracker->InternLegacyChromeAsyncTrack(
+  TrackId track = context_.track_tracker->LegacyInternLegacyChromeAsyncTrack(
       name_id, upid, kSourceId, /*trace_id_is_process_scoped=*/true,
       /*source_scope=*/kNullStringId);
   constexpr int64_t kSourceId2 = 236;
-  TrackId track2 = context_.track_tracker->InternLegacyChromeAsyncTrack(
+  TrackId track2 = context_.track_tracker->LegacyInternLegacyChromeAsyncTrack(
       name3_id, upid, kSourceId2, /*trace_id_is_process_scoped=*/true,
       /*source_scope=*/kNullStringId);
   context_.args_tracker->Flush();  // Flush track args.
@@ -1252,7 +1252,7 @@ TEST_F(ExportJsonTest, AsyncEventWithThreadTimestamp) {
   StringId name_id = context_.storage->InternString(base::StringView(kName));
 
   constexpr int64_t kSourceId = 235;
-  TrackId track = context_.track_tracker->InternLegacyChromeAsyncTrack(
+  TrackId track = context_.track_tracker->LegacyInternLegacyChromeAsyncTrack(
       name_id, upid, kSourceId, /*trace_id_is_process_scoped=*/true,
       /*source_scope=*/kNullStringId);
   context_.args_tracker->Flush();  // Flush track args.
@@ -1308,7 +1308,7 @@ TEST_F(ExportJsonTest, UnfinishedAsyncEvent) {
   StringId name_id = context_.storage->InternString(base::StringView(kName));
 
   constexpr int64_t kSourceId = 235;
-  TrackId track = context_.track_tracker->InternLegacyChromeAsyncTrack(
+  TrackId track = context_.track_tracker->LegacyInternLegacyChromeAsyncTrack(
       name_id, upid, kSourceId, /*trace_id_is_process_scoped=*/true,
       /*source_scope=*/kNullStringId);
   context_.args_tracker->Flush();  // Flush track args.
@@ -1353,7 +1353,7 @@ TEST_F(ExportJsonTest, AsyncInstantEvent) {
   StringId name_id = context_.storage->InternString(base::StringView(kName));
 
   constexpr int64_t kSourceId = 235;
-  TrackId track = context_.track_tracker->InternLegacyChromeAsyncTrack(
+  TrackId track = context_.track_tracker->LegacyInternLegacyChromeAsyncTrack(
       name_id, upid, kSourceId, /*trace_id_is_process_scoped=*/true,
       /*source_scope=*/kNullStringId);
   context_.args_tracker->Flush();  // Flush track args.
@@ -1638,7 +1638,7 @@ TEST_F(ExportJsonTest, CpuProfileEvent) {
 
 TEST_F(ExportJsonTest, ArgumentFilter) {
   UniqueTid utid = context_.process_tracker->GetOrCreateThread(0);
-  TrackId track = context_.track_tracker->InternThreadTrack(utid);
+  TrackId track = context_.track_tracker->LegacyInternThreadTrack(utid);
   context_.args_tracker->Flush();  // Flush track args.
 
   StringId cat_id = context_.storage->InternString(base::StringView("cat"));
@@ -1750,7 +1750,7 @@ TEST_F(ExportJsonTest, LabelFilter) {
   const char* kName = "name";
 
   UniqueTid utid = context_.process_tracker->GetOrCreateThread(kThreadID);
-  TrackId track = context_.track_tracker->InternThreadTrack(utid);
+  TrackId track = context_.track_tracker->LegacyInternThreadTrack(utid);
   context_.args_tracker->Flush();  // Flush track args.
   StringId cat_id = context_.storage->InternString(base::StringView(kCategory));
   StringId name_id = context_.storage->InternString(base::StringView(kName));
@@ -1806,7 +1806,7 @@ TEST_F(ExportJsonTest, MemorySnapshotOsDumpEvent) {
   const char* kModuleDebugPath = "debugpath";
 
   UniquePid upid = context_.process_tracker->GetOrCreateProcess(kProcessID);
-  TrackId track = context_.track_tracker->InternProcessTrack(upid);
+  TrackId track = context_.track_tracker->LegacyInternProcessTrack(upid);
   StringId level_of_detail_id =
       context_.storage->InternString(base::StringView(kLevelOfDetail));
   auto snapshot_id = context_.storage->mutable_memory_snapshot_table()
@@ -1816,7 +1816,7 @@ TEST_F(ExportJsonTest, MemorySnapshotOsDumpEvent) {
   StringId peak_resident_set_size_id =
       context_.storage->InternString("chrome.peak_resident_set_kb");
   TrackId peak_resident_set_size_counter =
-      context_.track_tracker->InternProcessCounterTrack(
+      context_.track_tracker->InternLegacyProcessCounterTrack(
           peak_resident_set_size_id, upid);
   context_.event_tracker->PushCounter(kTimestamp, kPeakResidentSetSize,
                                       peak_resident_set_size_counter);
@@ -1824,7 +1824,7 @@ TEST_F(ExportJsonTest, MemorySnapshotOsDumpEvent) {
   StringId private_footprint_bytes_id =
       context_.storage->InternString("chrome.private_footprint_kb");
   TrackId private_footprint_bytes_counter =
-      context_.track_tracker->InternProcessCounterTrack(
+      context_.track_tracker->InternLegacyProcessCounterTrack(
           private_footprint_bytes_id, upid);
   context_.event_tracker->PushCounter(kTimestamp, kPrivateFootprintBytes,
                                       private_footprint_bytes_counter);
@@ -1927,7 +1927,7 @@ TEST_F(ExportJsonTest, MemorySnapshotChromeDumpEvent) {
 
   UniquePid os_upid =
       context_.process_tracker->GetOrCreateProcess(kOsProcessID);
-  TrackId track = context_.track_tracker->InternProcessTrack(os_upid);
+  TrackId track = context_.track_tracker->LegacyInternProcessTrack(os_upid);
   StringId level_of_detail_id =
       context_.storage->InternString(base::StringView(kLevelOfDetail));
   auto snapshot_id = context_.storage->mutable_memory_snapshot_table()

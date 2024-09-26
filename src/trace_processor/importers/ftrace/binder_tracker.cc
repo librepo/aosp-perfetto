@@ -252,7 +252,7 @@ void BinderTracker::Transaction(int64_t ts,
                                 uint32_t flags,
                                 StringId code) {
   UniqueTid src_utid = context_->process_tracker->GetOrCreateThread(tid);
-  TrackId track_id = context_->track_tracker->InternThreadTrack(src_utid);
+  TrackId track_id = context_->track_tracker->LegacyInternThreadTrack(src_utid);
 
   auto args_inserter = [this, transaction_id, dest_node, dest_tgid, is_reply,
                         flags, code,
@@ -333,7 +333,7 @@ void BinderTracker::TransactionReceived(int64_t ts,
   outstanding_transactions_.erase(it);
 
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  TrackId track_id = context_->track_tracker->LegacyInternThreadTrack(utid);
 
   // If it's a oneway transaction, there's no stack to track on the receiving
   // side.
@@ -435,7 +435,7 @@ void BinderTracker::ReturnFromKernel(int64_t ts, uint32_t tid, uint32_t cmd) {
                 UniqueTid utid =
                     context_->process_tracker->GetOrCreateThread(tid);
                 TrackId track_id =
-                    context_->track_tracker->InternThreadTrack(utid);
+                    context_->track_tracker->LegacyInternThreadTrack(utid);
                 context_->slice_tracker->End(ts, track_id);
               }
             }
@@ -503,7 +503,7 @@ void BinderTracker::Lock(int64_t ts, uint32_t pid) {
   attempt_lock_[pid] = ts;
 
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  TrackId track_id = context_->track_tracker->LegacyInternThreadTrack(utid);
   context_->slice_tracker->Begin(ts, track_id, binder_category_id_,
                                  lock_waiting_id_);
 }
@@ -514,7 +514,7 @@ void BinderTracker::Locked(int64_t ts, uint32_t pid) {
   if (!attempt_lock_.Find(pid))
     return;
 
-  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  TrackId track_id = context_->track_tracker->LegacyInternThreadTrack(utid);
   context_->slice_tracker->End(ts, track_id);
   context_->slice_tracker->Begin(ts, track_id, binder_category_id_,
                                  lock_held_id_);
@@ -529,7 +529,7 @@ void BinderTracker::Unlock(int64_t ts, uint32_t pid) {
   if (!lock_acquired_.Find(pid))
     return;
 
-  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  TrackId track_id = context_->track_tracker->LegacyInternThreadTrack(utid);
   context_->slice_tracker->End(ts, track_id, binder_category_id_,
                                lock_held_id_);
   lock_acquired_.Erase(pid);
@@ -540,7 +540,7 @@ void BinderTracker::TransactionAllocBuf(int64_t ts,
                                         uint64_t data_size,
                                         uint64_t offsets_size) {
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  TrackId track_id = context_->track_tracker->LegacyInternThreadTrack(utid);
 
   auto args_inserter = [this, &data_size,
                         offsets_size](ArgsTracker::BoundInserter* inserter) {

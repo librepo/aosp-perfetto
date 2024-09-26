@@ -171,7 +171,7 @@ base::Status NinjaLogParser::NotifyEndOfFile() {
       StringId name_id = ctx_->storage->InternString(name.string_view());
       ctx_->process_tracker->UpdateThreadNameByUtid(utid, name_id,
                                                     ThreadNamePriority::kOther);
-      TrackId track_id = ctx_->track_tracker->InternThreadTrack(utid);
+      TrackId track_id = ctx_->track_tracker->LegacyInternThreadTrack(utid);
       workers.emplace_back(Worker{/*busy_until=*/job.end_ms, track_id});
       worker = &workers.back();
     }

@@ -280,7 +280,7 @@ std::optional<SliceId> V4l2Tracker::AddSlice(StringId buf_name_id,
                                              uint32_t pid,
                                              const BufferEvent& evt) {
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  TrackId track_id = context_->track_tracker->LegacyInternThreadTrack(utid);
 
   std::optional<SliceId> slice_id = context_->slice_tracker->Scoped(
       timestamp, track_id, buf_event_ids_.v4l2, buf_name_id, 0,

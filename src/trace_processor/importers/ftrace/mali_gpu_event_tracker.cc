@@ -112,7 +112,7 @@ void MaliGpuEventTracker::ParseMaliGpuEvent(int64_t ts,
   }
 
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  TrackId track_id = context_->track_tracker->LegacyInternThreadTrack(utid);
 
   switch (field_id) {
     case FtraceEvent::kMaliMaliKCPUCQSSETFieldNumber: {
@@ -154,8 +154,8 @@ void MaliGpuEventTracker::ParseMaliGpuIrqEvent(int64_t ts,
   // Since these events are called from an interrupt context they cannot be
   // associated to a single process or thread. Add to a custom Mali Irq track
   // instead.
-  TrackId track_id = context_->track_tracker->InternCpuTrack(
-      TrackTracker::CpuTrackType::kMaliIrqCpu, cpu);
+  TrackId track_id = context_->track_tracker->LegacyInternCpuTrack(
+      TrackTracker::TrackClassification::kMaliIrqCpu, cpu);
 
   switch (field_id) {
     case FtraceEvent::kMaliMaliCSFINTERRUPTSTARTFieldNumber: {
@@ -175,7 +175,7 @@ void MaliGpuEventTracker::ParseMaliGpuIrqEvent(int64_t ts,
 void MaliGpuEventTracker::ParseMaliGpuMcuStateEvent(int64_t timestamp,
                                                     uint32_t field_id) {
   tables::GpuTrackTable::Row track_info(mcu_state_track_name_);
-  TrackId track_id = context_->track_tracker->InternGpuTrack(track_info);
+  TrackId track_id = context_->track_tracker->LegacyInternGpuTrack(track_info);
 
   if (field_id < kFirstMcuStateId || field_id > kLastMcuStateId) {
     PERFETTO_FATAL("Mali MCU state ID out of range");

@@ -167,14 +167,14 @@ void JsonTraceParserImpl::ParseJsonPacket(int64_t timestamp,
 
   switch (phase) {
     case 'B': {  // TRACE_EVENT_BEGIN.
-      TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+      TrackId track_id = context_->track_tracker->LegacyInternThreadTrack(utid);
       slice_tracker->BeginTyped(storage->mutable_slice_table(),
                                 make_slice_row(track_id), args_inserter);
       MaybeAddFlow(track_id, value);
       break;
     }
     case 'E': {  // TRACE_EVENT_END.
-      TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+      TrackId track_id = context_->track_tracker->LegacyInternThreadTrack(utid);
       auto opt_slice_id = slice_tracker->End(timestamp, track_id, cat_id,
                                              name_id, args_inserter);
       // Now try to update thread_dur if we have a tts field.
@@ -205,14 +205,14 @@ void JsonTraceParserImpl::ParseJsonPacket(int64_t timestamp,
         const std::string& real_id = id.empty() ? global : id;
         int64_t cookie = static_cast<int64_t>(
             base::Hasher::Combine(cat_id.raw_id(), real_id));
-        track_id = context_->track_tracker->InternLegacyChromeAsyncTrack(
+        track_id = context_->track_tracker->LegacyInternLegacyChromeAsyncTrack(
             name_id, upid, cookie, false /* source_id_is_process_scoped */,
             kNullStringId /* source_scope */);
       } else {
         PERFETTO_DCHECK(!local.empty());
         int64_t cookie =
             static_cast<int64_t>(base::Hasher::Combine(cat_id.raw_id(), local));
-        track_id = context_->track_tracker->InternLegacyChromeAsyncTrack(
+        track_id = context_->track_tracker->LegacyInternLegacyChromeAsyncTrack(
             name_id, upid, cookie, true /* source_id_is_process_scoped */,
             kNullStringId /* source_scope */);
       }
@@ -236,7 +236,7 @@ void JsonTraceParserImpl::ParseJsonPacket(int64_t timestamp,
       std::optional<int64_t> opt_dur = json::CoerceToTs(value["dur"]);
       if (!opt_dur.has_value())
         return;
-      TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+      TrackId track_id = context_->track_tracker->LegacyInternThreadTrack(utid);
       auto row = make_slice_row(track_id);
       row.dur = opt_dur.value();
       slice_tracker->ScopedTyped(storage->mutable_slice_table(), std::move(row),
@@ -289,8 +289,8 @@ void JsonTraceParserImpl::ParseJsonPacket(int64_t timestamp,
 
       TrackId track_id;
       if (scope == "g") {
-        track_id = context_->track_tracker->InternGlobalTrack(
-            TrackTracker::GlobalTrackType::kChromeLegacyGlobalInstant);
+        track_id = context_->track_tracker->LegacyInternGlobalTrack(
+            TrackTracker::TrackClassification::kChromeLegacyGlobalInstant);
       } else if (scope == "p") {
         if (!opt_pid) {
           context_->storage->IncrementStats(stats::json_parser_failure);
@@ -305,7 +305,7 @@ void JsonTraceParserImpl::ParseJsonPacket(int64_t timestamp,
           context_->storage->IncrementStats(stats::json_parser_failure);
           break;
         }
-        track_id = context_->track_tracker->InternThreadTrack(utid);
+        track_id = context_->track_tracker->LegacyInternThreadTrack(utid);
         auto row = make_slice_row(track_id);
         row.dur = 0;
         if (row.thread_ts) {
@@ -324,7 +324,7 @@ void JsonTraceParserImpl::ParseJsonPacket(int64_t timestamp,
       break;
     }
     case 's': {  // TRACE_EVENT_FLOW_START
-      TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+      TrackId track_id = context_->track_tracker->LegacyInternThreadTrack(utid);
       auto opt_source_id =
           MaybeExtractFlowIdentifier(value, /* version2 = */ false);
       if (opt_source_id) {
@@ -337,7 +337,7 @@ void JsonTraceParserImpl::ParseJsonPacket(int64_t timestamp,
       break;
     }
     case 't': {  // TRACE_EVENT_FLOW_STEP
-      TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+      TrackId track_id = context_->track_tracker->LegacyInternThreadTrack(utid);
       auto opt_source_id =
           MaybeExtractFlowIdentifier(value, /* version2 = */ false);
       if (opt_source_id) {
@@ -350,7 +350,7 @@ void JsonTraceParserImpl::ParseJsonPacket(int64_t timestamp,
       break;
     }
     case 'f': {  // TRACE_EVENT_FLOW_END
-      TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+      TrackId track_id = context_->track_tracker->LegacyInternThreadTrack(utid);
       auto opt_source_id =
           MaybeExtractFlowIdentifier(value, /* version2 = */ false);
       if (opt_source_id) {

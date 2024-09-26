@@ -126,7 +126,7 @@ TrackId DrmTracker::InternVblankTrack(int32_t crtc) {
   base::StackString<256> track_name("vblank-%d", crtc);
   StringId track_name_id =
       context_->storage->InternString(track_name.string_view());
-  return context_->track_tracker->InternGpuTrack(
+  return context_->track_tracker->LegacyInternGpuTrack(
       tables::GpuTrackTable::Row(track_name_id));
 }
 
@@ -163,7 +163,7 @@ DrmTracker::SchedRing& DrmTracker::GetSchedRingByName(base::StringView name) {
   base::StackString<64> track_name("sched-%.*s", int(name.size()), name.data());
   StringId track_name_id =
       context_->storage->InternString(track_name.string_view());
-  TrackId track_id = context_->track_tracker->InternGpuTrack(
+  TrackId track_id = context_->track_tracker->LegacyInternGpuTrack(
       tables::GpuTrackTable::Row(track_name_id));
 
   // no std::make_unique until C++14..
@@ -202,7 +202,7 @@ void DrmTracker::DrmSchedJob(int64_t timestamp,
                              base::StringView name,
                              uint64_t job_id) {
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  TrackId track_id = context_->track_tracker->LegacyInternThreadTrack(utid);
   StringId ring_id = context_->storage->InternString(name);
   auto args_inserter = [this, ring_id,
                         job_id](ArgsTracker::BoundInserter* inserter) {
@@ -260,7 +260,7 @@ DrmTracker::FenceTimeline& DrmTracker::GetFenceTimelineByContext(
                                    name.data(), context);
   StringId track_name_id =
       context_->storage->InternString(track_name.string_view());
-  TrackId track_id = context_->track_tracker->InternGpuTrack(
+  TrackId track_id = context_->track_tracker->LegacyInternGpuTrack(
       tables::GpuTrackTable::Row(track_name_id));
 
   // no std::make_unique until C++14..
@@ -356,7 +356,7 @@ void DrmTracker::DmaFenceWaitStart(int64_t timestamp,
                                    uint32_t context,
                                    uint32_t seqno) {
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  TrackId track_id = context_->track_tracker->LegacyInternThreadTrack(utid);
   auto args_inserter = [this, context,
                         seqno](ArgsTracker::BoundInserter* inserter) {
     inserter->AddArg(fence_arg_context_id_, Variadic::UnsignedInteger(context));
@@ -369,7 +369,7 @@ void DrmTracker::DmaFenceWaitStart(int64_t timestamp,
 
 void DrmTracker::DmaFenceWaitEnd(int64_t timestamp, uint32_t pid) {
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  TrackId track_id = context_->track_tracker->LegacyInternThreadTrack(utid);
 
   context_->slice_tracker->End(timestamp, track_id);
 }

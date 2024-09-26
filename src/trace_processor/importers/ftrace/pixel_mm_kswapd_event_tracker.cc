@@ -39,7 +39,8 @@ PixelMmKswapdEventTracker::PixelMmKswapdEventTracker(
 void PixelMmKswapdEventTracker::ParsePixelMmKswapdWake(int64_t timestamp,
                                                        uint32_t pid) {
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  TrackId details_track = context_->track_tracker->InternThreadTrack(utid);
+  TrackId details_track =
+      context_->track_tracker->LegacyInternThreadTrack(utid);
 
   context_->slice_tracker->Begin(timestamp, details_track, kNullStringId,
                                  kswapd_efficiency_name_);
@@ -50,7 +51,8 @@ void PixelMmKswapdEventTracker::ParsePixelMmKswapdDone(
     uint32_t pid,
     protozero::ConstBytes blob) {
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  TrackId details_track = context_->track_tracker->InternThreadTrack(utid);
+  TrackId details_track =
+      context_->track_tracker->LegacyInternThreadTrack(utid);
 
   protos::pbzero::PixelMmKswapdDoneFtraceEvent::Decoder decoder(blob.data,
                                                                 blob.size);

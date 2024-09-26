@@ -136,8 +136,8 @@ util::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
       return util::Status("Could not convert state");
     }
 
-    TrackId track = context_->track_tracker->InternCpuCounterTrack(
-        TrackTracker::CpuCounterTrackType::kFrequency, event_cpu.value());
+    TrackId track = context_->track_tracker->LegacyInternCpuCounterTrack(
+        TrackTracker::TrackClassification::kCpuFrequency, event_cpu.value());
     context_->event_tracker->PushCounter(line.ts, new_state.value(), track);
   } else if (line.event_name == "cpu_idle") {
     std::optional<uint32_t> event_cpu = base::StringToUInt32(args["cpu_id"]);
@@ -149,8 +149,8 @@ util::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
       return util::Status("Could not convert state");
     }
 
-    TrackId track = context_->track_tracker->InternCpuCounterTrack(
-        TrackTracker::CpuCounterTrackType::kIdle, event_cpu.value());
+    TrackId track = context_->track_tracker->LegacyInternCpuCounterTrack(
+        TrackTracker::TrackClassification::kCpuIdle, event_cpu.value());
     context_->event_tracker->PushCounter(line.ts, new_state.value(), track);
   } else if (line.event_name == "binder_transaction") {
     auto id = base::StringToInt32(args["transaction"]);
@@ -228,23 +228,23 @@ util::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
     std::string clock_name_str = args["name"] + subtitle;
     StringId clock_name =
         context_->storage->InternString(base::StringView(clock_name_str));
-    TrackId track = context_->track_tracker->InternGlobalCounterTrack(
+    TrackId track = context_->track_tracker->LegacyInternGlobalCounterTrack(
         TrackTracker::Group::kClockFrequency, clock_name);
     context_->event_tracker->PushCounter(line.ts, rate.value(), track);
   } else if (line.event_name == "workqueue_execute_start") {
     auto split = base::SplitString(line.args_str, "function ");
     StringId name_id =
         context_->storage->InternString(base::StringView(split[1]));
-    TrackId track = context_->track_tracker->InternThreadTrack(utid);
+    TrackId track = context_->track_tracker->LegacyInternThreadTrack(utid);
     context_->slice_tracker->Begin(line.ts, track, workqueue_name_id_, name_id);
   } else if (line.event_name == "workqueue_execute_end") {
-    TrackId track = context_->track_tracker->InternThreadTrack(utid);
+    TrackId track = context_->track_tracker->LegacyInternThreadTrack(utid);
     context_->slice_tracker->End(line.ts, track, workqueue_name_id_);
   } else if (line.event_name == "thermal_temperature") {
     std::string thermal_zone = args["thermal_zone"] + " Temperature";
     StringId track_name =
         context_->storage->InternString(base::StringView(thermal_zone));
-    TrackId track = context_->track_tracker->InternGlobalCounterTrack(
+    TrackId track = context_->track_tracker->LegacyInternGlobalCounterTrack(
         TrackTracker::Group::kThermals, track_name);
     auto temp = base::StringToInt32(args["temp"]);
     if (!temp.has_value()) {
@@ -255,7 +255,7 @@ util::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
     std::string type = args["type"] + " Cooling Device";
     StringId track_name =
         context_->storage->InternString(base::StringView(type));
-    TrackId track = context_->track_tracker->InternGlobalCounterTrack(
+    TrackId track = context_->track_tracker->LegacyInternGlobalCounterTrack(
         TrackTracker::Group::kThermals, track_name);
     auto target = base::StringToDouble(args["target"]);
     if (!target.has_value()) {

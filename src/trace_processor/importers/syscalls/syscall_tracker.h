@@ -55,7 +55,7 @@ class SyscallTracker : public Destructible {
     if (name.is_null())
       return;
 
-    TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+    TrackId track_id = context_->track_tracker->LegacyInternThreadTrack(utid);
 
     // sys_rt_sigreturn does not return so should be inserted as an instant
     // event. See https://github.com/google/perfetto/issues/733 for details.
@@ -95,7 +95,7 @@ class SyscallTracker : public Destructible {
       in_sys_write_.Clear(utid);
     }
 
-    TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+    TrackId track_id = context_->track_tracker->LegacyInternThreadTrack(utid);
     context_->slice_tracker->End(ts, track_id, kNullStringId /* cat */, name,
                                  args_callback);
   }
@@ -111,7 +111,7 @@ class SyscallTracker : public Destructible {
     in_sys_write_.Clear(utid);
     context_->storage->IncrementStats(stats::truncated_sys_write_duration);
 
-    TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+    TrackId track_id = context_->track_tracker->LegacyInternThreadTrack(utid);
     context_->slice_tracker->End(ts, track_id, kNullStringId /* cat */,
                                  sys_write_string_id_);
   }
