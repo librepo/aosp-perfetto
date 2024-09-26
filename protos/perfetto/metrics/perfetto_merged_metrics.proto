@@ -863,6 +863,8 @@ message AndroidCodecMetrics {
     optional int64 total_cpu_ns = 2;
     // CPU time ( time 'Running' on cpu)
     optional int64 running_cpu_ns = 3;
+    // CPU cycles
+    optional int64 cpu_kcycles = 4;
   }
 
   // These are traces and could indicate framework queue latency
