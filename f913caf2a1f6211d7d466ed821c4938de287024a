@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c17dea0b_7184504e",
+        "filename": "ui/src/widgets/middle_ellipsis.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-26T09:34:00Z",
+      "side": 1,
+      "message": "should we just strip it?",
+      "range": {
+        "startLine": 22,
+        "startChar": 9,
+        "endLine": 22,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dd4a927b_32035774",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/widgets/middle_ellipsis.ts",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "function stripLeadingTrailingSpaces(text: string) {\n  return text.replace(/^\\s+|\\s+$/g, \u0027\u0027);\n"
+            },
+            {
+              "path": "ui/src/widgets/middle_ellipsis.ts",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "        stripLeadingTrailingSpaces(left),\n"
+            },
+            {
+              "path": "ui/src/widgets/middle_ellipsis.ts",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "        stripLeadingTrailingSpaces(right),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f913caf2a1f6211d7d466ed821c4938de287024a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
