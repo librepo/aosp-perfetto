@@ -95,7 +95,7 @@ test('pin tracks', async () => {
   const trackGroup = pth.locateTrackGroup('traced 1055');
   await trackGroup.locator('.pf-track-title').click();
   await pth.waitForPerfettoIdle();
-  let track = pth.locateTrack('mem.rss', trackGroup);
+  let track = pth.locateTrack('traced 1055/mem.rss', trackGroup);
   await pth.pinTrackUsingShellBtn(track);
   await pth.waitForPerfettoIdle();
   await pth.waitForIdleAndScreenshot('one_track_pinned.png');
