@@ -62,6 +62,9 @@ message TrackDescriptor {
     // This field is only set by the SDK when perfetto::StaticString is
     // provided.
     string static_name = 10;
+    // Equivalent to name, used just to mark that the data is coming from
+    // android.os.Trace.
+    string atrace_name = 11;
   }
 
   // Associate the track with a process, making it the process-global track.
