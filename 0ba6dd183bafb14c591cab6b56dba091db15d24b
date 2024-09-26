@@ -1,6 +1,120 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b196fc4_6ae264fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-26T16:07:17Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "0ba6dd183bafb14c591cab6b56dba091db15d24b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5681d6ae_0e13ea7e",
+        "filename": "ui/src/core/selection_aggregation_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-26T16:07:17Z",
+      "side": 1,
+      "message": "Nit: 2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "0ba6dd183bafb14c591cab6b56dba091db15d24b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5923114b_7a6eb4d3",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-26T16:07:17Z",
+      "side": 1,
+      "message": "Isn\u0027t there a race here, if we make an area selection then select something else before the aggregation has completed, we end up with those results getting set anyway?\n\nOr does it not matter because they won\u0027t be displayed anyway because the aggregation tab is gates on there being an area selection present?\n\nMaybe it always worked like this?",
+      "range": {
+        "startLine": 311,
+        "startChar": 4,
+        "endLine": 315,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "648dc8eb_4559884a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/selection_manager.ts",
+              "range": {
+                "startLine": 311,
+                "startChar": 0,
+                "endLine": 317,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/core/selection_manager.ts",
+              "range": {
+                "startLine": 337,
+                "startChar": 0,
+                "endLine": 337,
+                "endChar": 0
+              },
+              "replacement": "      if (this.selection.kind \u003d\u003d\u003d \u0027area\u0027) {\n        this._aggregationManager.aggregateArea(this.selection);\n      } else {\n        this._aggregationManager.clear();\n      }\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0ba6dd183bafb14c591cab6b56dba091db15d24b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fba3b22_2ff73f60",
+        "filename": "ui/src/core_plugins/slice/async_and_thread_slice_selection_aggregator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-26T16:07:17Z",
+      "side": 1,
+      "message": "I realize this is out of scope of this cl but this should really be called `getSelectedTrackSqlIds` or similar.",
+      "range": {
+        "startLine": 93,
+        "startChar": 9,
+        "endLine": 93,
+        "endChar": 29
+      },
+      "revId": "0ba6dd183bafb14c591cab6b56dba091db15d24b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e10fa0a6_60795d7a",
@@ -61,6 +175,52 @@
         "startChar": 0,
         "endLine": 1,
         "endChar": 53
+      },
+      "revId": "0ba6dd183bafb14c591cab6b56dba091db15d24b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39783272_125a3e63",
+        "filename": "ui/src/core_plugins/wattson/process_aggregator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-26T16:07:17Z",
+      "side": 1,
+      "message": "This name seems a bit prescriptive. Should we just call it onCreate or onSetup or something more generic?",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "0ba6dd183bafb14c591cab6b56dba091db15d24b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dab1c28_57ce9943",
+        "filename": "ui/src/public/aggregation.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-26T16:07:17Z",
+      "side": 1,
+      "message": "Love to see this!",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 10
       },
       "revId": "0ba6dd183bafb14c591cab6b56dba091db15d24b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
