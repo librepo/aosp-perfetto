@@ -14,6 +14,9 @@
 -- limitations under the License.
 --
 
+INCLUDE PERFETTO MODULE linux.cpu.utilization.thread;
+INCLUDE PERFETTO MODULE slices.with_context;
+
 SELECT RUN_METRIC('android/android_cpu.sql');
 
 -- Attaching thread proto with media thread name
@@ -111,49 +114,72 @@ insert into trace_trait_table (trace_trait) values
 DROP VIEW IF EXISTS codec_slices;
 CREATE PERFETTO VIEW codec_slices AS
 SELECT
-  DISTINCT extract_codec_string(slice.name, '@') as codec_slice_string
-FROM slice
+  extract_codec_string(name, '@') as codec_string,
+  slice.id as sid
+  FROM slice
 JOIN trace_trait_table ON slice.name glob  '*' || trace_trait || '*';
+
+-- funtions to get cpu cycles for a timestamp and dur
+CREATE OR REPLACE PERFETTO FUNCTION slice_cpu_cycles_in_interval(ts UINT, dur UINT, utid UINT)
+returns UINT
+AS
+SELECT cast_int!(millicycles) AS millicycles
+FROM cpu_cycles_per_thread_in_interval($ts, $dur)
+WHERE utid = $utid;
 
 -- combine slice and thread info
 DROP VIEW IF EXISTS slice_with_utid;
 CREATE PERFETTO VIEW slice_with_utid AS
 SELECT
-  extract_codec_string(slice.name, '@') as codec_string,
+  extract_codec_string(name, '@') as codec_string,
   ts,
   dur,
   upid,
-  slice.name as slice_name,
-  slice.id as slice_id, utid,
-  thread.name as thread_name
-FROM slice
-JOIN thread_track ON thread_track.id = slice.track_id
-JOIN thread USING (utid);
+  name as slice_name,
+  id as slice_id, utid,
+  thread_name,
+  process_name
+FROM thread_slice
+JOIN codec_slices WHERE sid = id and dur > 0;
+
+DROP TABLE IF EXISTS slice_with_cycles;
+CREATE VIRTUAL TABLE slice_with_cycles
+USING SPAN_LEFT_JOIN(
+  slice_with_utid partitioned utid,
+  _cpu_freq_per_thread partitioned utid
+);
 
 -- Combine with thread_state info
+DROP VIEW IF EXISTS _thread_state_without_id;
+CREATE PERFETTO VIEW _thread_state_without_id AS
+SELECT
+  ts, dur, state, utid
+FROM thread_state;
+
 DROP TABLE IF EXISTS slice_thread_state_breakdown;
 CREATE VIRTUAL TABLE slice_thread_state_breakdown
 USING SPAN_LEFT_JOIN(
-  slice_with_utid PARTITIONED utid,
-  thread_state PARTITIONED utid
+  slice_with_cycles PARTITIONED utid,
+  _thread_state_without_id PARTITIONED utid
 );
 
--- Get cpu_running_time for all the slices of interest
+-- combine slice and thread info
 DROP VIEW IF EXISTS slice_cpu_running;
 CREATE PERFETTO VIEW slice_cpu_running AS
 SELECT
-  codec_string,
+  extract_codec_string(slice_name, '@') as codec_string,
+  ts,
   sum(dur) as cpu_time,
   sum(case when state = 'Running' then dur else 0 end) as cpu_run_ns,
+  upid,
+  slice_name,
+  id as slice_id, utid,
   thread_name,
-  process.name as process_name,
-  slice_id,
-  slice_name
+  process_name,
+  sum(case when state = 'Running' then (dur * freq / 1000) else 0 end) as cpu_kcycles
 FROM slice_thread_state_breakdown
-LEFT JOIN process using(upid)
-where codec_string in (select codec_slice_string from codec_slices)
+WHERE codec_string in (select codec_string from codec_slices)
 GROUP BY codec_string, thread_name, process_name;
-
 
 -- Generate proto for the trace
 DROP VIEW IF EXISTS metrics_per_slice_type;
@@ -164,7 +190,8 @@ SELECT
   AndroidCodecMetrics_Detail(
     'thread_name', thread_name,
     'total_cpu_ns', CAST(cpu_time as INT64),
-    'running_cpu_ns', CAST(cpu_run_ns as INT64)
+    'running_cpu_ns', CAST(cpu_run_ns as INT64),
+    'cpu_kcycles', CAST(cpu_kcycles as INT64)
   ) AS proto
 FROM slice_cpu_running;
 
