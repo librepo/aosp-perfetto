@@ -1,0 +1,246 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b26f1343_3740b060",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-26T14:27:53Z",
+      "side": 1,
+      "message": "Can we also please have a module which computes cpu cycles for thread slices?",
+      "revId": "ffefc1a502f4b9936d1d01d5918d7b026090dd54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea4ebb5c_7dba140d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/utilization/process.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-26T14:27:53Z",
+      "side": 1,
+      "message": "ts",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b948b5f7_6f05b0e7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/utilization/process.sql",
+              "range": {
+                "startLine": 111,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": "    ts INT,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/utilization/process.sql",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "FROM _interval_intersect_single!($ts, $dur, threads_counters) ii\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ffefc1a502f4b9936d1d01d5918d7b026090dd54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa50bee1_ff4255c7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/utilization/system.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-26T14:27:53Z",
+      "side": 1,
+      "message": "We should also have CPU cycles without the per-cpu aggregation as well.",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 65
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "12631b0f_ae6be020",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/utilization/system.sql",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": "-- Aggregated CPU statistics for all CPUs.\nCREATE PERFETTO TABLE cpu_cycles(\n  -- Sum of CPU millicycles\n  millicycles INT,\n  -- Sum of CPU megacycles\n  megacycles INT,\n  -- Total runtime of all threads running on CPU\n  runtime INT,\n  -- Minimum CPU frequency in kHz\n  min_freq INT,\n  -- Maximum CPU frequency in kHz\n  max_freq INT,\n  -- Average CPU frequency in kHz\n  avg_freq INT\n) AS\nSELECT\n  cast_int!(SUM(dur * freq) / 1000) AS millicycles,\n  cast_int!(SUM(dur * freq) / 1000 / 1e9) AS megacycles,\n  SUM(dur) AS runtime,\n  MIN(freq) AS min_freq,\n  MAX(freq) AS max_freq,\n  cast_int!(SUM((dur * freq) / 1000) / SUM(dur / 1000)) AS avg_freq\nFROM _cpu_freq_per_thread;\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ffefc1a502f4b9936d1d01d5918d7b026090dd54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfa23fb6_bf1b05ba",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/utilization/system.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-26T14:27:53Z",
+      "side": 1,
+      "message": "ts",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "66002a32_c505c865",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/utilization/system.sql",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "    start ts,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ffefc1a502f4b9936d1d01d5918d7b026090dd54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8655d4c9_05f83bca",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/utilization/system.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-26T14:27:53Z",
+      "side": 1,
+      "message": "Please just expose cpu as well, no one wants to do this join",
+      "range": {
+        "startLine": 145,
+        "startChar": 14,
+        "endLine": 147,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "64be59c0_27e32123",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/utilization/system.sql",
+              "range": {
+                "startLine": 146,
+                "startChar": 0,
+                "endLine": 148,
+                "endChar": 0
+              },
+              "replacement": "  -- Unique CPU id.\n  cpu INT,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/utilization/system.sql",
+              "range": {
+                "startLine": 162,
+                "startChar": 0,
+                "endLine": 163,
+                "endChar": 0
+              },
+              "replacement": "  cpu,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ffefc1a502f4b9936d1d01d5918d7b026090dd54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a732dd_df066e7b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/utilization/thread.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-26T14:27:53Z",
+      "side": 1,
+      "message": "ts.",
+      "range": {
+        "startLine": 102,
+        "startChar": 59,
+        "endLine": 104,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c2affb85_734c16a8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/utilization/thread.sql",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO FUNCTION cpu_cycles_per_thread_in_ts_interval(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ffefc1a502f4b9936d1d01d5918d7b026090dd54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
