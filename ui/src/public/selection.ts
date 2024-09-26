@@ -42,6 +42,40 @@ export interface SelectionManager {
       config: GenericSliceDetailsTabConfigBase;
     };
   }): void;
+
+  /**
+   * Register a new selection resolver.
+   *
+   * A resolver consists of a SQL table name and a callback. When someone
+   * expresses an interest in selecting a slice on a matching table, the
+   * callback is called which can return a selection object or undefined.
+   */
+  registerSelectionResolver(resolver: DynamicSelectionResolver): void;
+
+  /**
+   * Resolve a section object for a given table and ID.
+   *
+   * @param sqlTableName - The name of the SQL table to resolve.
+   * @param id - The ID of the event in that table.
+   */
+  resolveSelection(
+    sqlTableName: string,
+    id: number,
+  ): Promise<Selection | undefined>;
+
+  /**
+   * Resolve a selection object for a given table and ID and select it
+   * immediately.
+   *
+   * @param sqlTableName - The name of the SQL table to resolve.
+   * @param id - The ID of the event in that table.
+   * @param opts - Selection options to apply when making the selection.
+   */
+  resolveAndSetSelection(
+    sqlTableName: string,
+    id: number,
+    opts?: SelectionOpts,
+  ): void;
 }
 
 export interface AreaSelectionAggregator {
@@ -202,4 +236,12 @@ export function profileType(s: string): ProfileType {
     return ProfileType.HEAP_PROFILE;
   }
   throw new Error('Unknown type ${s}');
+}
+
+export interface DynamicSelectionResolver {
+  readonly sqlTableName: string;
+  readonly callback: (
+    id: number,
+    sqlTable: string,
+  ) => Promise<Selection | undefined>;
 }
