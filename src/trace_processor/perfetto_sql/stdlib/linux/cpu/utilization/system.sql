@@ -15,6 +15,7 @@
 
 INCLUDE PERFETTO MODULE linux.cpu.utilization.general;
 INCLUDE PERFETTO MODULE time.conversion;
+INCLUDE PERFETTO MODULE intervals.intersect;
 
 -- The purpose of this module is to provide high level aggregates of system
 -- utilization, akin to /proc/stat results.
@@ -132,4 +133,39 @@ SELECT
   MAX(freq) AS max_freq,
   cast_int!(SUM((dur * freq) / 1000) / SUM(dur / 1000)) AS avg_freq
 FROM _cpu_freq_per_thread
+GROUP BY cpu;
+
+-- Aggregated CPU statistics for each CPU in a provided interval.
+CREATE PERFETTO FUNCTION cpu_cycles_per_cpu_in_interval(
+    -- Start of the interval.
+    start INT,
+    -- Duration of the interval.
+    dur INT
+)
+RETURNS TABLE(
+  -- Unique CPU id. Joinable with `cpu.id`.
+  ucpu INT,
+  -- Sum of CPU millicycles
+  millicycles INT,
+  -- Sum of CPU megacycles
+  megacycles INT,
+  -- Total runtime of all threads running on CPU
+  runtime INT,
+  -- Minimum CPU frequency in kHz
+  min_freq INT,
+  -- Maximum CPU frequency in kHz
+  max_freq INT,
+  -- Average CPU frequency in kHz
+  avg_freq INT
+) AS
+SELECT
+  cpu AS ucpu,
+  cast_int!(SUM(ii.dur * freq) / 1000) AS millicycles,
+  cast_int!(SUM(ii.dur * freq) / 1000 / 1e9) AS megacycles,
+  SUM(ii.dur) AS runtime,
+  MIN(freq) AS min_freq,
+  MAX(freq) AS max_freq,
+  cast_int!(SUM((ii.dur * freq) / 1000) / SUM(ii.dur / 1000)) AS avg_freq
+FROM _interval_intersect_single!($start, $dur, _cpu_freq_per_thread) ii
+JOIN _cpu_freq_per_thread USING (id)
 GROUP BY cpu;
