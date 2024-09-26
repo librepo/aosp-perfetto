@@ -534,8 +534,8 @@ void GpuEventParser::UpdateVulkanMemoryAllocationCounters(
       }
       track_str_id = vulkan_memory_tracker_.FindAllocationScopeCounterString(
           allocation_scope);
-      track = context_->track_tracker->InternProcessCounterTrack(track_str_id,
-                                                                 upid);
+      track = context_->track_tracker->InternLegacyProcessCounterTrack(
+          track_str_id, upid);
       context_->event_tracker->PushCounter(
           event.timestamp(),
           static_cast<double>(vulkan_driver_memory_counters_[allocation_scope]),
@@ -562,8 +562,8 @@ void GpuEventParser::UpdateVulkanMemoryAllocationCounters(
       track_str_id = vulkan_memory_tracker_.FindMemoryTypeCounterString(
           memory_type,
           VulkanMemoryTracker::DeviceCounterType::kAllocationCounter);
-      track = context_->track_tracker->InternProcessCounterTrack(track_str_id,
-                                                                 upid);
+      track = context_->track_tracker->InternLegacyProcessCounterTrack(
+          track_str_id, upid);
       context_->event_tracker->PushCounter(
           event.timestamp(),
           static_cast<double>(
@@ -591,8 +591,8 @@ void GpuEventParser::UpdateVulkanMemoryAllocationCounters(
       }
       track_str_id = vulkan_memory_tracker_.FindMemoryTypeCounterString(
           memory_type, VulkanMemoryTracker::DeviceCounterType::kBindCounter);
-      track = context_->track_tracker->InternProcessCounterTrack(track_str_id,
-                                                                 upid);
+      track = context_->track_tracker->InternLegacyProcessCounterTrack(
+          track_str_id, upid);
       context_->event_tracker->PushCounter(
           event.timestamp(),
           static_cast<double>(vulkan_device_memory_counters_bind_[memory_type]),
@@ -771,7 +771,7 @@ void GpuEventParser::ParseGpuMemTotalEvent(int64_t ts, ConstBytes blob) {
     // Process emitting the packet can be different from the pid in the event.
     UniqueTid utid = context_->process_tracker->UpdateThread(pid, pid);
     UniquePid upid = context_->storage->thread_table()[utid].upid().value_or(0);
-    track = context_->track_tracker->InternProcessCounterTrack(
+    track = context_->track_tracker->InternLegacyProcessCounterTrack(
         gpu_mem_total_name_id_, upid, gpu_mem_total_unit_id_,
         gpu_mem_total_proc_desc_id_);
   }
