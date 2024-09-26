@@ -32,6 +32,7 @@ codec_metrics {
       thread_name: "CodecLooper"
       total_cpu_ns: 6505730
       running_cpu_ns: 6224689
+      cpu_kcycles: 12841
     }
   }
   codec_function {
@@ -41,6 +42,7 @@ codec_metrics {
       thread_name: "HwBinder:1465_4"
       total_cpu_ns: 805417
       running_cpu_ns: 805417
+      cpu_kcycles: 1452
     }
   }
   codec_function {
@@ -50,6 +52,7 @@ codec_metrics {
       thread_name: "CodecLooper"
       total_cpu_ns: 34476253
       running_cpu_ns: 19314740
+      cpu_kcycles: 35390
     }
   }
   codec_function {
@@ -59,6 +62,7 @@ codec_metrics {
       thread_name: "ALooper"
       total_cpu_ns: 6599844
       running_cpu_ns: 2656718
+      cpu_kcycles: 4787
     }
   }
   codec_function {
@@ -68,6 +72,7 @@ codec_metrics {
       thread_name: "binder:1465_4"
       total_cpu_ns: 18414272
       running_cpu_ns: 10807813
+      cpu_kcycles: 19501
     }
   }
   codec_function {
@@ -77,6 +82,7 @@ codec_metrics {
       thread_name: "binder:1465_4"
       total_cpu_ns: 226664606
       running_cpu_ns: 17917404
+      cpu_kcycles: 32400
     }
   }
   codec_function {
@@ -86,6 +92,7 @@ codec_metrics {
       thread_name: "roidJUnitRunner"
       total_cpu_ns: -1
       running_cpu_ns: -1
+      cpu_kcycles: 0
     }
   }
 }
