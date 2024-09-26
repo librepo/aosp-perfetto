@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e7d366_6db21a37",
+        "filename": "ui/src/core/selection_aggregation_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-26T16:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5681d6ae_0e13ea7e",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "0ba6dd183bafb14c591cab6b56dba091db15d24b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5923114b_7a6eb4d3",
@@ -92,6 +116,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb335be7_e81feceb",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-26T16:19:18Z",
+      "side": 1,
+      "message": "Good poin. I moved the clear into the limiter, so it gets queued on the same queue.",
+      "parentUuid": "5923114b_7a6eb4d3",
+      "range": {
+        "startLine": 311,
+        "startChar": 4,
+        "endLine": 315,
+        "endChar": 5
+      },
+      "revId": "0ba6dd183bafb14c591cab6b56dba091db15d24b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fba3b22_2ff73f60",
@@ -105,6 +153,30 @@
       "writtenOn": "2024-09-26T16:07:17Z",
       "side": 1,
       "message": "I realize this is out of scope of this cl but this should really be called `getSelectedTrackSqlIds` or similar.",
+      "range": {
+        "startLine": 93,
+        "startChar": 9,
+        "endLine": 93,
+        "endChar": 29
+      },
+      "revId": "0ba6dd183bafb14c591cab6b56dba091db15d24b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f6fa6e_ff9af81d",
+        "filename": "ui/src/core_plugins/slice/async_and_thread_slice_selection_aggregator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-26T16:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fba3b22_2ff73f60",
       "range": {
         "startLine": 93,
         "startChar": 9,
@@ -193,6 +265,30 @@
       "writtenOn": "2024-09-26T16:07:17Z",
       "side": 1,
       "message": "This name seems a bit prescriptive. Should we just call it onCreate or onSetup or something more generic?",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "0ba6dd183bafb14c591cab6b56dba091db15d24b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b45d93d3_ebd9fe3e",
+        "filename": "ui/src/core_plugins/wattson/process_aggregator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-26T16:19:18Z",
+      "side": 1,
+      "message": "It is actually prescriptive. the way this works is that expect that the handler creates a table or a view named identically to its id. because the common code then relies on it.\nI didn\u0027t change this behaviour, it was like this before already.",
+      "parentUuid": "39783272_125a3e63",
       "range": {
         "startLine": 28,
         "startChar": 8,
