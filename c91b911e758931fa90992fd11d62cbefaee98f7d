@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46d299a2_ebd7a8c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-26T14:25:18Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "c91b911e758931fa90992fd11d62cbefaee98f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ba8e5a9_60bd8fad",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/perf/spe.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-26T14:25:18Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 24,
+        "startChar": 32,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "43d52757_f71d5988",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/perf/spe.sql",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "  -- Instruction virtual address\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c91b911e758931fa90992fd11d62cbefaee98f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe42f748_7697dfd2",
+        "filename": "test/trace_processor/diff_tests/parser/simpleperf/tests.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-26T14:25:18Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 273,
+        "startChar": 14,
+        "endLine": 273,
+        "endChar": 15
+      },
+      "revId": "c91b911e758931fa90992fd11d62cbefaee98f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
