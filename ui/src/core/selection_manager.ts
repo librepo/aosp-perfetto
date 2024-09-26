@@ -20,6 +20,7 @@ import {
   SelectionOpts,
   SelectionManager,
   AreaSelectionAggregator,
+  DynamicSelectionResolver,
 } from '../public/selection';
 import {duration, Time, time, TimeSpan} from '../base/time';
 import {
@@ -57,6 +58,7 @@ export class SelectionManagerImpl implements SelectionManager {
   // Incremented every time _selection changes.
   private _selectionGeneration = 0;
   private _limiter = new AsyncLimiter();
+  private readonly selectionResolvers = new Array<DynamicSelectionResolver>();
 
   constructor(
     engine: Engine,
@@ -203,6 +205,39 @@ export class SelectionManagerImpl implements SelectionManager {
     return this._selectedDetails;
   }
 
+  registerSelectionResolver(resolver: DynamicSelectionResolver): void {
+    this.selectionResolvers.push(resolver);
+  }
+
+  async resolveSelection(
+    sqlTableName: string,
+    id: number,
+  ): Promise<Selection | undefined> {
+    const matchingResolvers = this.selectionResolvers.filter(
+      (r) => r.sqlTableName === sqlTableName,
+    );
+
+    for (const resolver of matchingResolvers) {
+      const result = await resolver.callback(id, sqlTableName);
+      if (result) {
+        // If we have multiple resolvers for the same table, just return the first one.
+        return result;
+      }
+    }
+
+    return undefined;
+  }
+
+  resolveAndSetSelection(
+    sqlTableName: string,
+    id: number,
+    opts?: SelectionOpts,
+  ): void {
+    this.resolveSelection(sqlTableName, id).then((selection) => {
+      selection && this.setSelection(selection, opts);
+    });
+  }
+
   private setSelection(selection: Selection, opts?: SelectionOpts) {
     this._selection = selection;
     this._pendingScrollId = opts?.pendingScrollId;
@@ -263,18 +298,11 @@ export class SelectionManagerImpl implements SelectionManager {
         });
         break;
       case 'cpu':
-        this.setLegacy(
-          {
-            kind: 'SCHED_SLICE',
-            id: eventId,
-            trackUri,
-          },
-          {
-            clearSearch: false,
-            pendingScrollId: eventId,
-            switchToCurrentSelectionTab: true,
-          },
-        );
+        this.resolveAndSetSelection('sched_slice', eventId, {
+          clearSearch: false,
+          pendingScrollId: eventId,
+          switchToCurrentSelectionTab: true,
+        });
         break;
       case 'log':
         this.setLegacy(
@@ -292,19 +320,11 @@ export class SelectionManagerImpl implements SelectionManager {
       case 'slice':
         // Search results only include slices from the slice table for now.
         // When we include annotations we need to pass the correct table.
-        this.setLegacy(
-          {
-            kind: 'SLICE',
-            id: eventId,
-            trackUri,
-            table: 'slice',
-          },
-          {
-            clearSearch: false,
-            pendingScrollId: eventId,
-            switchToCurrentSelectionTab: true,
-          },
-        );
+        this.resolveAndSetSelection('slice', eventId, {
+          clearSearch: false,
+          pendingScrollId: eventId,
+          switchToCurrentSelectionTab: true,
+        });
         break;
       default:
         assertUnreachable(source);
