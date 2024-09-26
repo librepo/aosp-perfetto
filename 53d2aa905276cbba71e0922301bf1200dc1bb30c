@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4978231e_360f8c12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-26T19:53:38Z",
+      "side": 1,
+      "message": "Steve: I didn\u0027t want to touch too much area selection as we\u0027re going to revisit soon. but this change seems quite self-contained and allows to get rid of some globals.trackManager (and then i can move wattson into plugins/)",
+      "revId": "53d2aa905276cbba71e0922301bf1200dc1bb30c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
