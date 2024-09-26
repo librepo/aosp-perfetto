@@ -1,0 +1,190 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1818dac_96dc1f9f",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-26T15:50:27Z",
+      "side": 1,
+      "message": "Apply same principles here as for the tracks",
+      "range": {
+        "startLine": 115,
+        "startChar": 65,
+        "endLine": 133,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "345607a6_89b7ef8f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "    void PushDimension(Dimension::Integer, int64_t,\n                       std::vector\u003cGlobalArgsTracker::Arg\u003e\u0026) const;\n    void PushDimension(Dimension::String, StringId,\n                       std::vector\u003cGlobalArgsTracker::Arg\u003e\u0026) const;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "    ArgSetId AddDimension(Dimension::Integer, int64_t);\n    ArgSetId AddDimension(Dimension::String, StringId);\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 158,
+                "startChar": 0,
+                "endLine": 159,
+                "endChar": 0
+              },
+              "replacement": "    ArgSetId Digest(const std::vector\u003cGlobalArgsTracker::Arg\u003e\u0026) const;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba6867874b56fdcad2372c01b6f65eceafb41b41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9eb5f8e_12571b87",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-26T15:50:27Z",
+      "side": 1,
+      "message": "Please keep this required for now.",
+      "range": {
+        "startLine": 207,
+        "startChar": 38,
+        "endLine": 207,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1d65d775_02c0d0fd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 207,
+                "startChar": 0,
+                "endLine": 208,
+                "endChar": 0
+              },
+              "replacement": "                      StringId name);\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 213,
+                "startChar": 0,
+                "endLine": 214,
+                "endChar": 0
+              },
+              "replacement": "                      StringId name);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba6867874b56fdcad2372c01b6f65eceafb41b41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1158391f_bf9f2938",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-26T15:50:27Z",
+      "side": 1,
+      "message": "Please mark that this is for asynctracksettracker only",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9549311e_f856123e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 209,
+                "startChar": 0,
+                "endLine": 209,
+                "endChar": 0
+              },
+              "replacement": "  // NOTE:\n  // The below method should only be called by AsyncTrackSetTracker\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba6867874b56fdcad2372c01b6f65eceafb41b41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01dbf6a7_eee27f13",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-26T15:50:27Z",
+      "side": 1,
+      "message": "Remove Legacy for anything used widely.",
+      "range": {
+        "startLine": 215,
+        "startChar": 45,
+        "endLine": 231,
+        "endChar": 48
+      },
+      "revId": "ba6867874b56fdcad2372c01b6f65eceafb41b41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
