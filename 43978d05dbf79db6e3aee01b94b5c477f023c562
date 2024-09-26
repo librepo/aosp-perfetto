@@ -22,6 +22,30 @@
       },
       "revId": "43978d05dbf79db6e3aee01b94b5c477f023c562",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00f98b79_27f4c286",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1499303
+      },
+      "writtenOn": "2024-09-26T00:19:41Z",
+      "side": 1,
+      "message": "You could probably speed it up further by moving the replaces out of the join condition. By doing it in the receive/finsh tables, you\u0027d probably squeeze some more time out.",
+      "parentUuid": "97d18d73_f3799357",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 0
+      },
+      "revId": "43978d05dbf79db6e3aee01b94b5c477f023c562",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
