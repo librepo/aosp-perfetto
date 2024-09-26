@@ -14,6 +14,8 @@
 -- limitations under the License.
 --
 
+INCLUDE PERFETTO MODULE linux.cpu.utilization.thread;
+
 SELECT RUN_METRIC('android/android_cpu.sql');
 
 -- Attaching thread proto with media thread name
@@ -115,6 +117,14 @@ SELECT
 FROM slice
 JOIN trace_trait_table ON slice.name glob  '*' || trace_trait || '*';
 
+-- funtions to get cpu cycles for a timestamp and dur
+CREATE OR REPLACE PERFETTO FUNCTION slice_cpu_cycles_in_interval(ts UINT, dur UINT, utid UINT)
+returns UINT
+AS
+SELECT cast_int!(millicycles) AS millicycles
+FROM cpu_cycles_per_thread_in_interval($ts, $dur)
+WHERE utid = $utid;
+
 -- combine slice and thread info
 DROP VIEW IF EXISTS slice_with_utid;
 CREATE PERFETTO VIEW slice_with_utid AS
@@ -145,6 +155,7 @@ SELECT
   codec_string,
   sum(dur) as cpu_time,
   sum(case when state = 'Running' then dur else 0 end) as cpu_run_ns,
+  sum(case when state = 'Running' and dur > 0 then slice_cpu_cycles_in_interval(ts, dur, utid) else 0 end) as cpu_kcycles,
   thread_name,
   process.name as process_name,
   slice_id,
@@ -164,7 +175,8 @@ SELECT
   AndroidCodecMetrics_Detail(
     'thread_name', thread_name,
     'total_cpu_ns', CAST(cpu_time as INT64),
-    'running_cpu_ns', CAST(cpu_run_ns as INT64)
+    'running_cpu_ns', CAST(cpu_run_ns as INT64),
+    'cpu_kcycles', CAST(cpu_kcycles as INT64)
   ) AS proto
 FROM slice_cpu_running;
 
