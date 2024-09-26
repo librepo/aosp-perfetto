@@ -46,6 +46,30 @@
       },
       "revId": "43978d05dbf79db6e3aee01b94b5c477f023c562",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f86fdeae_095249ca",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2024-09-26T13:04:21Z",
+      "side": 1,
+      "message": "That reduced the time to under 7.\nalso added a drop for the tables at the end",
+      "parentUuid": "00f98b79_27f4c286",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 0
+      },
+      "revId": "43978d05dbf79db6e3aee01b94b5c477f023c562",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
