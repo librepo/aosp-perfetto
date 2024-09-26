@@ -16,6 +16,24 @@
       "message": "-1 we don\u0027t like putting derived tracks like this in trace processor. In C++ we try as much as possible to do the minimal amount of work to expose \n\nPlease add this as a standard library",
       "revId": "73fdb491c86b8d75e79323f9aa62cf88ce340ca0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa3eaa13_017baa6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1868885
+      },
+      "writtenOn": "2024-09-26T05:54:50Z",
+      "side": 1,
+      "message": "If I do the calculation in the stdlib, is there any way to create a regular counter that will get displayed in the UI automatically? Or do I need to add a UI plugin to display it?\n\nAdding a stdlib + UI plugin for this feels a bit overcomplicated to me since it\u0027s such a simple calculation and there\u0027s already precedent of calculating charge from energy and voltage above. Would you mind sharing a bit more of the rationale for why this is preferred?",
+      "parentUuid": "8c02878b_f785a7b9",
+      "revId": "73fdb491c86b8d75e79323f9aa62cf88ce340ca0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
