@@ -34,6 +34,24 @@
       "parentUuid": "8c02878b_f785a7b9",
       "revId": "73fdb491c86b8d75e79323f9aa62cf88ce340ca0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "772693d8_c2020e63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-26T10:11:17Z",
+      "side": 1,
+      "message": "So actually sending my above message was a bit of an accident because I wrote it, thought about it for 5 mins and then took it back (which is why I gave +2). I didn\u0027t think I sent this out.\n\nBut sure, I\u0027m happy to share the rationale for why I was thinking in the first place. It boils down to the fact that the C++ parts of trace processor have poor ownership semantics: people add code here (sometimes thousands of lines of code) and then disappear leaving the day-to-day maintenance burden completely on us. Things change and when something that someone has contributed breaks, it\u0027s rare that they actually are responsive enough to trying to fix it, leaving to us to either fix it ourselves or have to tell people \"sorry we cannot support this feature anymore\" leading to a lot of disappointment all around.\n\nIn general, this is why I am very reluctant to take code in trace processor these days and am pushing people to SQL/plugins where the ownership is a lot clearer and I can be more ruthless on \"sorry, you wrote it, you own it\". I cannot play that game here because you don\u0027t have your own sandbox where you are doing your own thing, everything is comingled and there is a lot of shared-logic: basically there is no clean API boundaries inside trace processor where I can easily disable the code that someone else wrote vs the code that we maintian.\n\nBut OTOH I don\u0027t want to be \"zealous\" about it here: like in this case, you\u0027re correct on both counts: both that it\u0027s simple and that there\u0027s precedent for some other battery counter code which is doing something similar. So in this case, it\u0027s probably fine (which is also why I thought I deleted the above message) but just to keep expectations clear that if you are contributing some non-trivial code in the future, I probably will ask you to do stuff with SQL and UI plugins instead.",
+      "parentUuid": "fa3eaa13_017baa6b",
+      "revId": "73fdb491c86b8d75e79323f9aa62cf88ce340ca0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
