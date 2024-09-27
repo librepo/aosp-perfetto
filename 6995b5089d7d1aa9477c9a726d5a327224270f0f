@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "174c0738_08b97e5d",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-09-27T16:51:21Z",
+      "side": 1,
+      "message": "Got it, thanks for the explanation! I\u0027ve updated this.",
+      "parentUuid": "e9ae48bf_9913cd29",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 0
+      },
+      "revId": "6995b5089d7d1aa9477c9a726d5a327224270f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9b32802_5de913b0",
