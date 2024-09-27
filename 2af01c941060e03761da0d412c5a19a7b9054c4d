@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e122393f_84e9e162",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidDmabuf/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-27T23:14:42Z",
+      "side": 1,
+      "message": "nit: will be neater if we split this up into two lines.",
+      "range": {
+        "startLine": 59,
+        "startChar": 68,
+        "endLine": 62,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f528dd52_410b96e2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidDmabuf/index.ts",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "      const track \u003d new TrackNode({\n        uri,\n        title: \u0027mem.dmabuf.alloc\u0027,\n      });\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2af01c941060e03761da0d412c5a19a7b9054c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53a4d7df_91a5078b",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidDmabuf/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-27T23:14:42Z",
+      "side": 1,
+      "message": "nit: please remove.",
+      "range": {
+        "startLine": 64,
+        "startChar": 3,
+        "endLine": 72,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "614579e4_562788a7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidDmabuf/index.ts",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "2af01c941060e03761da0d412c5a19a7b9054c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
