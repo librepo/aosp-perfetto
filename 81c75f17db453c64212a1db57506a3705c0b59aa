@@ -1,0 +1,173 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ac4410b_987a0eb9",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-27T11:05:26Z",
+      "side": 1,
+      "message": "Is this period needed?",
+      "range": {
+        "startLine": 104,
+        "startChar": 14,
+        "endLine": 104,
+        "endChar": 15
+      },
+      "revId": "81c75f17db453c64212a1db57506a3705c0b59aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f774a8d1_002c3821",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-27T11:05:26Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 145,
+        "startChar": 13,
+        "endLine": 145,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f6c8e05f_e6716bc9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 146,
+                "endChar": 0
+              },
+              "replacement": "-- Associate thread and cpu freq\n"
+            }
+          ]
+        }
+      ],
+      "revId": "81c75f17db453c64212a1db57506a3705c0b59aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1a3b63b_1337c068",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-27T11:05:26Z",
+      "side": 1,
+      "message": "Not needed, you are dropping this above",
+      "range": {
+        "startLine": 147,
+        "startChar": 7,
+        "endLine": 147,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c71d0dba_4873e87f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+              "range": {
+                "startLine": 147,
+                "startChar": 0,
+                "endLine": 148,
+                "endChar": 0
+              },
+              "replacement": "CREATE TABLE _cpu_freq_per_thread_with_id AS\n"
+            }
+          ]
+        }
+      ],
+      "revId": "81c75f17db453c64212a1db57506a3705c0b59aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfd13a86_31566f49",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-27T11:05:26Z",
+      "side": 1,
+      "message": "There is a CL with this exact functionality in review right now, aosp/3284536. Please wait for it to be submitted and use it.",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 12
+      },
+      "revId": "81c75f17db453c64212a1db57506a3705c0b59aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a01144fd_1116d63b",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-27T11:05:26Z",
+      "side": 1,
+      "message": "Uppercase",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4a88ae92_2ff61058",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "CREATE OR REPLACE PERFETTO FUNCTION thread_cycles_in_interval(ts UINT, dur UINT, utid UINT)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "81c75f17db453c64212a1db57506a3705c0b59aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
