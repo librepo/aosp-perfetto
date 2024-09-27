@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a54d9c_deee7cec",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1367,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-09-27T12:44:54Z",
+      "side": 1,
+      "message": "Discussed offline: it\u0027s done this way to avoid emitting messages for data sources that have been registered recently.",
+      "parentUuid": "4a1edf41_6817d37f",
+      "range": {
+        "startLine": 1367,
+        "startChar": 23,
+        "endLine": 1367,
+        "endChar": 42
+      },
+      "revId": "c9a6c8aaabc47aa9f0dc8da152974235c63c970e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a986b5d3_5562b17b",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-09-27T10:51:16Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 1549,
+        "startChar": 44,
+        "endLine": 1549,
+        "endChar": 63
+      },
+      "revId": "c9a6c8aaabc47aa9f0dc8da152974235c63c970e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f5e9510_ec6adeaf",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-09-27T12:44:54Z",
+      "side": 1,
+      "message": "I\u0027ve added comments",
+      "parentUuid": "a986b5d3_5562b17b",
       "range": {
         "startLine": 1549,
         "startChar": 44,
@@ -118,6 +166,30 @@
           ]
         }
       ],
+      "revId": "c9a6c8aaabc47aa9f0dc8da152974235c63c970e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d325aae_dbf1b223",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1581,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-09-27T12:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9491f97_b2363ec9",
+      "range": {
+        "startLine": 1581,
+        "startChar": 9,
+        "endLine": 1581,
+        "endChar": 39
+      },
       "revId": "c9a6c8aaabc47aa9f0dc8da152974235c63c970e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
