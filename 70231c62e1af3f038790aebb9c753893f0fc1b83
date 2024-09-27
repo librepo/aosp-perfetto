@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ade7ce52_70a007a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-27T11:15:56Z",
+      "side": 1,
+      "message": "The logic makes sense but imho the CL is a bit easier to reason and code more future-proof if rather than adding/removing the incremented time, you turn the GetWallTimeMs() call into a private function that does\n\n```\nprivate GetWallTimeMs() {\n  return base::GetWallTimeMs() + advanced_time_for_testing_;\n}\n```\n\n\nBecause that\u0027s the thing that every logic in this code should consistently look at. You are essentially pretending that time moves faster by conditioning the return of GetWallTimeMs",
+      "revId": "70231c62e1af3f038790aebb9c753893f0fc1b83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b77dfe44_6e0c293c",
+        "filename": "include/perfetto/ext/base/unix_task_runner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-27T11:15:56Z",
+      "side": 1,
+      "message": "micro-nit, missing \\n before the comment (but also if this is the only comment in this CL and you have no need to rebase, ignore it, it\u0027s not a big deal)",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f47b7eab_97aaa5e8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/ext/base/unix_task_runner.h",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70231c62e1af3f038790aebb9c753893f0fc1b83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03d3f4a7_8eae4044",
+        "filename": "src/base/test/test_task_runner.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-27T11:15:56Z",
+      "side": 1,
+      "message": "...AndRunUntilIdle? Otherwise from the name I\u0027d expect advances the time, and then Run(), which mean tun until somebody posts a quit closure",
+      "range": {
+        "startLine": 91,
+        "startChar": 21,
+        "endLine": 91,
+        "endChar": 38
+      },
+      "revId": "70231c62e1af3f038790aebb9c753893f0fc1b83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
