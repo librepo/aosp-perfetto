@@ -16,7 +16,8 @@ import {ArrowHeadStyle, drawBezierArrow} from '../base/canvas/bezier_arrow';
 import {Size2D, Point2D, HorizontalBounds} from '../base/geom';
 import {Optional} from '../base/utils';
 import {ALL_CATEGORIES, getFlowCategories} from './flow_events_panel';
-import {Flow, globals} from './globals';
+import {globals} from './globals';
+import {Flow} from 'src/core/flow_types';
 import {RenderedPanelInfo} from './panel_container';
 import {TimeScale} from '../base/time_scale';
 import {TrackNode} from '../public/workspace';
@@ -51,6 +52,7 @@ type VerticalEdgeOrPoint =
  * @param size - The size of the canvas.
  * @param panels - A list of panels and their locations on the canvas.
  */
+// TODO pass trace here
 export function renderFlows(
   ctx: CanvasRenderingContext2D,
   size: Size2D,
@@ -106,8 +108,8 @@ export function renderFlows(
       flow.end.sliceId === globals.state.highlightedSliceId ||
       flow.begin.sliceId === globals.state.highlightedSliceId;
     const focused =
-      flow.id === globals.state.focusedFlowIdLeft ||
-      flow.id === globals.state.focusedFlowIdRight;
+      flow.id === globals.trace.flows.focusedFlowIdLeft ||
+      flow.id === globals.trace.flows.focusedFlowIdRight;
 
     let intensity = DEFAULT_FLOW_INTENSITY;
     let width = DEFAULT_FLOW_WIDTH;
@@ -181,17 +183,17 @@ export function renderFlows(
   };
 
   // Render the connected flows
-  globals.connectedFlows.forEach((flow) => {
+  globals.trace.flows.connectedFlows.forEach((flow) => {
     drawFlow(flow, CONNECTED_FLOW_HUE);
   });
 
   // Render the selected flows
-  globals.selectedFlows.forEach((flow) => {
+  globals.trace.flows.selectedFlows.forEach((flow) => {
     const categories = getFlowCategories(flow);
     for (const cat of categories) {
       if (
-        globals.visibleFlowCategories.get(cat) ||
-        globals.visibleFlowCategories.get(ALL_CATEGORIES)
+        globals.trace.flows.visibleCategories.get(cat) ||
+        globals.trace.flows.visibleCategories.get(ALL_CATEGORIES)
       ) {
         drawFlow(flow, SELECTED_FLOW_HUE);
         break;
