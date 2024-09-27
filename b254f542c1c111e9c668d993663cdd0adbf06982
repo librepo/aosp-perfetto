@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "264bfec1_4881117c",
+        "filename": "ui/src/public/trace.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-27T22:34:56Z",
+      "side": 0,
+      "message": "thanks 😊",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 79
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5239c7f0_23484837",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/trace.ts",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "  // Create a store mounted over the top of this plugin\u0027s persistent state. The\n  // migrate function is called with the current state of the store and should\n  // return the new state.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b254f542c1c111e9c668d993663cdd0adbf06982",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
