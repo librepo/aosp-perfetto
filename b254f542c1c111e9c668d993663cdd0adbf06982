@@ -16,6 +16,108 @@
       "message": "very nice",
       "revId": "b254f542c1c111e9c668d993663cdd0adbf06982",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27f49ae1_38262249",
+        "filename": "ui/src/common/state_serialization.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-27T23:22:35Z",
+      "side": 1,
+      "message": "nit: selMgr here?",
+      "range": {
+        "startLine": 233,
+        "startChar": 14,
+        "endLine": 242,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "588bfd3a_a25b3569",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/common/state_serialization.ts",
+              "range": {
+                "startLine": 229,
+                "startChar": 0,
+                "endLine": 230,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/common/state_serialization.ts",
+              "range": {
+                "startLine": 232,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": "        globals.selectionManager.selectTrackEvent(\n          sel.trackKey,\n          parseInt(sel.eventId),\n        );\n"
+            },
+            {
+              "path": "ui/src/common/state_serialization.ts",
+              "range": {
+                "startLine": 244,
+                "startChar": 0,
+                "endLine": 245,
+                "endChar": 0
+              },
+              "replacement": "        globals.selectionManager.selectLegacy({\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b254f542c1c111e9c668d993663cdd0adbf06982",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "995d8f29_081b1f40",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-27T23:22:35Z",
+      "side": 1,
+      "message": "qq: should this not be just `selectSqlEvent` at this point? Feels like it\u0027s just a beefed up version of that?",
+      "range": {
+        "startLine": 67,
+        "startChar": 35,
+        "endLine": 82,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ee407f74_cd2e7fdf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/selection.ts",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "b254f542c1c111e9c668d993663cdd0adbf06982",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
