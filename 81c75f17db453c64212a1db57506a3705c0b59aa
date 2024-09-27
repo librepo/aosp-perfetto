@@ -227,6 +227,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f23ab118_596e1280",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-27T19:08:35Z",
+      "side": 1,
+      "message": "If you implement as in this CL  you\u0027re going to get integer overflows very quickly: b/369904665.\n\nFor performance: please file a bug with a trace, very hard to debug in a vacuum especially because what you are doing here is to all intents and purposes, identical performance wise to what is implemented in that CL.",
+      "parentUuid": "e3b9e881_a4f76080",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 12
+      },
+      "revId": "81c75f17db453c64212a1db57506a3705c0b59aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a01144fd_1116d63b",
         "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
         "patchSetId": 6
