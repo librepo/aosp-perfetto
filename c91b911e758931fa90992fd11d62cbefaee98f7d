@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fbafffd_c9a3ab1d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/perf/spe.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-09-27T09:30:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ba8e5a9_60bd8fad",
+      "range": {
+        "startLine": 24,
+        "startChar": 32,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "c91b911e758931fa90992fd11d62cbefaee98f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe42f748_7697dfd2",
@@ -72,6 +96,30 @@
       "writtenOn": "2024-09-26T14:25:18Z",
       "side": 1,
       "message": "nit: ws",
+      "range": {
+        "startLine": 273,
+        "startChar": 14,
+        "endLine": 273,
+        "endChar": 15
+      },
+      "revId": "c91b911e758931fa90992fd11d62cbefaee98f7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58689461_712d6cde",
+        "filename": "test/trace_processor/diff_tests/parser/simpleperf/tests.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-09-27T09:30:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe42f748_7697dfd2",
       "range": {
         "startLine": 273,
         "startChar": 14,
