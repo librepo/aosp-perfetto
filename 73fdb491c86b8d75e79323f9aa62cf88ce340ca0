@@ -52,6 +52,24 @@
       "parentUuid": "fa3eaa13_017baa6b",
       "revId": "73fdb491c86b8d75e79323f9aa62cf88ce340ca0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "545bcc6a_a91eb6e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1868885
+      },
+      "writtenOn": "2024-09-27T01:13:48Z",
+      "side": 1,
+      "message": "I was a bit confused by the combination of +2 and the comment, so that explains things :)\n\nThanks a lot for the detailed explanation! That makes sense and I\u0027ll keep it in mind in the future.",
+      "parentUuid": "772693d8_c2020e63",
+      "revId": "73fdb491c86b8d75e79323f9aa62cf88ce340ca0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
