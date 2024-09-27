@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5230200_8252cc04",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2024-09-27T19:02:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ac4410b_987a0eb9",
+      "range": {
+        "startLine": 104,
+        "startChar": 14,
+        "endLine": 104,
+        "endChar": 15
+      },
+      "revId": "81c75f17db453c64212a1db57506a3705c0b59aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f774a8d1_002c3821",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "81c75f17db453c64212a1db57506a3705c0b59aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4521a12_c8cdeab4",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2024-09-27T19:02:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f774a8d1_002c3821",
+      "range": {
+        "startLine": 145,
+        "startChar": 13,
+        "endLine": 145,
+        "endChar": 18
+      },
       "revId": "81c75f17db453c64212a1db57506a3705c0b59aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -106,6 +154,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "beb2d605_d45b53c8",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2024-09-27T19:02:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1a3b63b_1337c068",
+      "range": {
+        "startLine": 147,
+        "startChar": 7,
+        "endLine": 147,
+        "endChar": 17
+      },
+      "revId": "81c75f17db453c64212a1db57506a3705c0b59aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfd13a86_31566f49",
@@ -119,6 +191,30 @@
       "writtenOn": "2024-09-27T11:05:26Z",
       "side": 1,
       "message": "There is a CL with this exact functionality in review right now, aosp/3284536. Please wait for it to be submitted and use it.",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 12
+      },
+      "revId": "81c75f17db453c64212a1db57506a3705c0b59aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b9e881_a4f76080",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2024-09-27T19:02:54Z",
+      "side": 1,
+      "message": "use those were taking a really long time to complete and the results are looking very different when i try megacycles and millicycles.\n\nIs this millicycles or kilocycles?\n\nI will upload another CL using those functions.",
+      "parentUuid": "cfd13a86_31566f49",
       "range": {
         "startLine": 152,
         "startChar": 0,
@@ -166,6 +262,30 @@
           ]
         }
       ],
+      "revId": "81c75f17db453c64212a1db57506a3705c0b59aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8afde063_1e2a849e",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2024-09-27T19:02:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a01144fd_1116d63b",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 6
+      },
       "revId": "81c75f17db453c64212a1db57506a3705c0b59aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
