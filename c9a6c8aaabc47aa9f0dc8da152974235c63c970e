@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "643370d4_ae1822c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-09-27T10:31:51Z",
+      "side": 1,
+      "message": "I removed the std::vector, which was not necessary and replaced with and std::optional",
+      "revId": "c9a6c8aaabc47aa9f0dc8da152974235c63c970e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
