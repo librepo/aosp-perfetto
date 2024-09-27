@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "828e274b_c5608edc",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2019,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-27T10:59:46Z",
+      "side": 1,
+      "message": "maybe factor this as a constant on the top in the anon namespace, so it\u0027s the same for both start and flush?\nBtw 10 might be a bit small, mabye 30-50? a producer itself can have quite some data source these days. I\u0027d propose a democratic upgrade to 32, which sounds always a nice number :D",
+      "range": {
+        "startLine": 2019,
+        "startChar": 21,
+        "endLine": 2019,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "91514fcf_f2e09b4e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tracing/service/tracing_service_impl.cc",
+              "range": {
+                "startLine": 1304,
+                "startChar": 0,
+                "endLine": 1304,
+                "endChar": 0
+              },
+              "replacement": " //\n // The maximum number of data sources to list in the slow_starting_data_sources\n // and last_flush_slow_data_sources events.\n constexpr size_t kMaxListedDataSources \u003d 10;\n"
+            },
+            {
+              "path": "src/tracing/service/tracing_service_impl.cc",
+              "range": {
+                "startLine": 1561,
+                "startChar": 0,
+                "endLine": 1562,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/tracing/service/tracing_service_impl.cc",
+              "range": {
+                "startLine": 2019,
+                "startChar": 0,
+                "endLine": 2020,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "76fd7d0296fe79048df1d3ba8653693da43a7551",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
