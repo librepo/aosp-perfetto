@@ -16,6 +16,110 @@
       "message": "I removed the std::vector, which was not necessary and replaced with and std::optional",
       "revId": "c9a6c8aaabc47aa9f0dc8da152974235c63c970e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "347ff86a_9aa78019",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-27T10:51:16Z",
+      "side": 1,
+      "message": "Thanks a lot, LGTM % small comments",
+      "revId": "c9a6c8aaabc47aa9f0dc8da152974235c63c970e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a1edf41_6817d37f",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1367,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-27T10:51:16Z",
+      "side": 1,
+      "message": "here and below, why do you worry about the detached case (i.e. why do you look at consumer_maybe_null)?\nFeels like your logic holds regardless of detached mode.",
+      "range": {
+        "startLine": 1367,
+        "startChar": 23,
+        "endLine": 1367,
+        "endChar": 42
+      },
+      "revId": "c9a6c8aaabc47aa9f0dc8da152974235c63c970e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a986b5d3_5562b17b",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-27T10:51:16Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1549,
+        "startChar": 44,
+        "endLine": 1549,
+        "endChar": 63
+      },
+      "revId": "c9a6c8aaabc47aa9f0dc8da152974235c63c970e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9491f97_b2363ec9",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1581,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-27T10:51:16Z",
+      "side": 1,
+      "message": "\"failed to start within XXX ms\" is imho more readable to other people who look at the logs",
+      "range": {
+        "startLine": 1581,
+        "startChar": 9,
+        "endLine": 1581,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b874e11f_f59817fc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tracing/service/tracing_service_impl.cc",
+              "range": {
+                "startLine": 1581,
+                "startChar": 0,
+                "endLine": 1583,
+                "endChar": 0
+              },
+              "replacement": "         \"Data source failed to start within %\" PRIu64 \"ms, data_source\u003d\\\"%s\\\", producer\u003d\\\"%s\\\", tsid\u003d%\" PRIu64,\n         ds_instance.data_source_start_timeout_ms,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c9a6c8aaabc47aa9f0dc8da152974235c63c970e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
