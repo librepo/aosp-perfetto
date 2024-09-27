@@ -16,6 +16,230 @@
       "message": "PTAL, thanks!",
       "revId": "02c77fa500e4b0255c81fc1754ca3d14e09844c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fa52727_7b495f7d",
+        "filename": "ui/src/common/state_serialization.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-27T15:57:41Z",
+      "side": 1,
+      "message": "just one method setSelection(),\nwhich can take a selection input (to be resolved), that is either\n- trackuri + id\n- sqlTableName + id\n(see comment in selectionmnager)\n\nin my mind this should become\n.selectTrackEvent(uri, id, [optional] selectionOpts)\n.selectSqlEvent(tableName, id, [optional] selectionOpts)\n.selectArea(start, end, uris)\n\nwhere selectionOpts\n```{\n  autoScroll: boolean;\n  clearSearch: boolean;\n  switchToCurrentSelection: boolean;\n}```\n\n\n\nThere is a difference between\n- The intent to set a selection (intent means \"the core needs to resolve it and do some work\")\n  A. To a track URI + eventid\n  B. To a Sql table + id\n  C. To an area (start, end) + trackUris\n\n- Wanting to set the \"output\" of the selection, like \"trust me, the thing being selected right now is $FatObject\" (which is the thing that hapens in the track onclick handler)",
+      "range": {
+        "startLine": 235,
+        "startChar": 33,
+        "endLine": 235,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "048c9b8e_861051a3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/common/state_serialization.ts",
+              "range": {
+                "startLine": 235,
+                "startChar": 0,
+                "endLine": 236,
+                "endChar": 0
+              },
+              "replacement": "        globals.selectionManager.setSelection({\n          kind: \u0027LEGACY_SCHED_SLICE\u0027,\n          id: sel.id,\n        });\n"
+            },
+            {
+              "path": "ui/src/common/state_serialization.ts",
+              "range": {
+                "startLine": 238,
+                "startChar": 0,
+                "endLine": 239,
+                "endChar": 0
+              },
+              "replacement": "        globals.selectionManager.setSelection({\n          kind: \u0027LEGACY_SLICE\u0027,\n          id: sel.id,\n        });\n"
+            },
+            {
+              "path": "ui/src/common/state_serialization.ts",
+              "range": {
+                "startLine": 241,
+                "startChar": 0,
+                "endLine": 242,
+                "endChar": 0
+              },
+              "replacement": "        globals.selectionManager.setSelection({\n          kind: \u0027LEGACY_THREAD_STATE\u0027,\n          id: sel.id,\n        });\n"
+            }
+          ]
+        }
+      ],
+      "revId": "02c77fa500e4b0255c81fc1754ca3d14e09844c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "025ee1db_22b91cd7",
+        "filename": "ui/src/core_plugins/cpu_slices/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-27T15:57:41Z",
+      "side": 1,
+      "message": "call it ...SqlResolver",
+      "range": {
+        "startLine": 80,
+        "startChar": 18,
+        "endLine": 80,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "63269029_0641bd7c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/cpu_slices/index.ts",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "    ctx.selection.registerSelectionSqlResolver({\n"
+            }
+          ]
+        }
+      ],
+      "revId": "02c77fa500e4b0255c81fc1754ca3d14e09844c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d39b11b_30f6f835",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-27T15:57:41Z",
+      "side": 1,
+      "message": "SqlSelectionResolver",
+      "range": {
+        "startLine": 53,
+        "startChar": 38,
+        "endLine": 53,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d8dada61_ad0ab022",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/selection.ts",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "  registerSelectionResolver(resolver: SqlSelectionResolver): void;\n"
+            },
+            {
+              "path": "ui/src/public/selection.ts",
+              "range": {
+                "startLine": 241,
+                "startChar": 0,
+                "endLine": 242,
+                "endChar": 0
+              },
+              "replacement": "export interface SqlSelectionResolver {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "02c77fa500e4b0255c81fc1754ca3d14e09844c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bafd179_83eac165",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-27T15:57:41Z",
+      "side": 1,
+      "message": "as in the first comment, \nthis should become selectTrackEvent, selectArea, selectTrack,....",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7faeac59_24eee0f8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/selection.ts",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "   * Resolve a selection object for a given table and ID.\n"
+            },
+            {
+              "path": "ui/src/public/selection.ts",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "  resolveSelectionToSelection(\n"
+            },
+            {
+              "path": "ui/src/public/selection.ts",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "   * Resolve a selection object for a given table and ID and select it.\n"
+            },
+            {
+              "path": "ui/src/public/selection.ts",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "  resolveSelectionToSelectionAndSet(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "02c77fa500e4b0255c81fc1754ca3d14e09844c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
