@@ -21,6 +21,8 @@ import {Popup, PopupPosition} from '../widgets/popup';
 import {assertFalse} from '../base/logging';
 import {OmniboxMode} from '../core/omnibox_manager';
 import {AppImpl} from '../core/app_trace_impl';
+import {Trace, TraceAttrs} from '../public/trace';
+import {NUM} from '../trace_processor/query_result';
 
 export const DISMISSED_PANNING_HINT_KEY = 'dismissedPanningHint';
 
@@ -75,12 +77,20 @@ class HelpPanningNotification implements m.ClassComponent {
   }
 }
 
-class TraceErrorIcon implements m.ClassComponent {
+class TraceErrorIcon implements m.ClassComponent<TraceAttrs> {
+  private numErrors = 0;
+
+  constructor({attrs}: m.CVnode<TraceAttrs>) {
+    attrs.trace.engine
+      .query(`SELECT sum(value) as errs FROM stats WHERE severity != 'info'`)
+      .then((result) => (this.numErrors = result.firstRow({errs: NUM}).errs));
+  }
+
   view() {
     if (globals.embeddedMode) return;
 
     const mode = AppImpl.instance.omnibox.mode;
-    const errors = globals.traceErrors;
+    const errors = this.numErrors;
     if (
       (!Boolean(errors) && !globals.metricError) ||
       mode === OmniboxMode.Command
@@ -122,6 +132,7 @@ class TraceErrorIcon implements m.ClassComponent {
 
 export interface TopbarAttrs {
   omnibox: m.Children;
+  trace?: Trace;
 }
 
 export class Topbar implements m.ClassComponent<TopbarAttrs> {
@@ -133,7 +144,7 @@ export class Topbar implements m.ClassComponent<TopbarAttrs> {
       omnibox,
       m(Progress),
       m(HelpPanningNotification),
-      m(TraceErrorIcon),
+      attrs.trace && m(TraceErrorIcon, {trace: attrs.trace}),
     );
   }
 }
