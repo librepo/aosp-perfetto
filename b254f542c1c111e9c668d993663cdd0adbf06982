@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf4302b_d033e6b6",
+        "filename": "ui/src/common/state_serialization.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-28T18:23:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27f49ae1_38262249",
+      "range": {
+        "startLine": 233,
+        "startChar": 14,
+        "endLine": 242,
+        "endChar": 14
+      },
+      "revId": "b254f542c1c111e9c668d993663cdd0adbf06982",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "995d8f29_081b1f40",
@@ -133,6 +157,30 @@
           ]
         }
       ],
+      "revId": "b254f542c1c111e9c668d993663cdd0adbf06982",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e96d8c32_ff95611c",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-28T18:23:59Z",
+      "side": 1,
+      "message": "You\u0027re referring to `selectGenericSlice` right? It\u0027s different enough that it\u0027s probably out of scope for this CL, but it\u0027s definitely on the list of things to tackle.",
+      "parentUuid": "995d8f29_081b1f40",
+      "range": {
+        "startLine": 67,
+        "startChar": 35,
+        "endLine": 82,
+        "endChar": 11
+      },
       "revId": "b254f542c1c111e9c668d993663cdd0adbf06982",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
