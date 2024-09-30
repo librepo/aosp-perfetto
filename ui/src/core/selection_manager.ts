@@ -240,6 +240,9 @@ export class SelectionManagerImpl implements SelectionManager {
 
   selectSqlEvent(sqlTableName: string, id: number, opts?: SelectionOpts): void {
     this.resolveSqlEvent(sqlTableName, id).then((selection) => {
+      if (!selection) {
+        console.warn(`No event found for id ${id} on table  ${sqlTableName}`);
+      }
       selection && this.setSelection(selection, opts);
     });
   }
