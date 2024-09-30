@@ -16,6 +16,46 @@
       "message": "PTAL, rebased given Alexander\u0027s recent changes to sched selection tab.",
       "revId": "b124a04f4df1902812dc3510a64b77fcc0c67bbb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0f63f01_71207bd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-30T15:40:53Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "b124a04f4df1902812dc3510a64b77fcc0c67bbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae2876fb_78700468",
+        "filename": "ui/src/trace_processor/sql_utils/thread_state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-30T15:40:53Z",
+      "side": 1,
+      "message": "What was the reason behind this change? Is it because only the utid was actually being used anyway?",
+      "range": {
+        "startLine": 170,
+        "startChar": 6,
+        "endLine": 170,
+        "endChar": 15
+      },
+      "revId": "b124a04f4df1902812dc3510a64b77fcc0c67bbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
