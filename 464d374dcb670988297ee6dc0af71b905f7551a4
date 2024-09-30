@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1deafd2_ff362090",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/utilization/slice.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-30T13:28:08Z",
+      "side": 1,
+      "message": "Can you please explain why we are going down this route rather than what we did with `thread_slice_cpu_time` in slices.cpu_time? What makes this different enough that we do it a different way?",
+      "range": {
+        "startLine": 21,
+        "startChar": 66,
+        "endLine": 26,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6a63f82e_d2b5ec5e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/utilization/slice.sql",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "--\n-- This is different from `thread_slice_cpu_time` in slices.cpu_time because\n-- that function returns the CPU time of the thread slice, while this function\n-- returns the CPU time of the thread slice *on the CPU that the thread slice\n-- was running on*.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "464d374dcb670988297ee6dc0af71b905f7551a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
