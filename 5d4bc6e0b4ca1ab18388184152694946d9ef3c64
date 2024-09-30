@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b13bec37_4ee49d57",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2024-09-30T23:57:44Z",
+      "side": 1,
+      "message": "ok, i will remove this usage.",
+      "parentUuid": "804d2def_576a76fe",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 94
+      },
+      "revId": "5d4bc6e0b4ca1ab18388184152694946d9ef3c64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57cacc0e_00b04315",
         "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
         "patchSetId": 1
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b91b9aa_2a9a0e4d",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2024-09-30T23:57:44Z",
+      "side": 1,
+      "message": "please see if the below implementation works?",
+      "parentUuid": "57cacc0e_00b04315",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 49
+      },
+      "revId": "5d4bc6e0b4ca1ab18388184152694946d9ef3c64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a134401_46a79853",
         "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
         "patchSetId": 1
@@ -77,6 +125,30 @@
       "writtenOn": "2024-09-30T12:02:46Z",
       "side": 1,
       "message": "`thread_slice` from `slices.with_context` module",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 25
+      },
+      "revId": "5d4bc6e0b4ca1ab18388184152694946d9ef3c64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cf7e075_da59af6a",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2024-09-30T23:57:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a134401_46a79853",
       "range": {
         "startLine": 139,
         "startChar": 0,
@@ -124,6 +196,30 @@
       "side": 1,
       "message": "It is possible that i might be using this in the right way, But like you said. similar to thred_slice in slices.with_context, I am looking for a table that has slice info with cpu cycles spend in that slice dur.\n\nIs it possible to suggest a way here? Other methods i tried using the functions are time consuming as you mentioned, it is creating table for every line.\n\nThanks",
       "parentUuid": "0937b544_5c81e19c",
+      "range": {
+        "startLine": 158,
+        "startChar": 51,
+        "endLine": 158,
+        "endChar": 79
+      },
+      "revId": "5d4bc6e0b4ca1ab18388184152694946d9ef3c64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4d3e876_91887e71",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2024-09-30T23:57:44Z",
+      "side": 1,
+      "message": "Please see if the new implementation works?",
+      "parentUuid": "490be819_6b3f0d89",
       "range": {
         "startLine": 158,
         "startChar": 51,

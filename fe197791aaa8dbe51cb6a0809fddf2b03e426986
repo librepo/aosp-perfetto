@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a12e96e_ec070a49",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2024-09-30T23:57:44Z",
+      "side": 1,
+      "message": "Tring to combine filtered thread_slices with cpu cycle table.",
+      "fixSuggestions": [
+        {
+          "fixId": "1bb071c4_f5696ed6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "-- Tring to combine filtered thread_slices with cpu cycle table.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fe197791aaa8dbe51cb6a0809fddf2b03e426986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
