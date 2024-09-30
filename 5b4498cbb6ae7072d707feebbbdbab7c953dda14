@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "276311c8_dd287649",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1944169
+      },
+      "writtenOn": "2024-09-30T20:43:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "992c8f42_e19aa849",
+      "range": {
+        "startLine": 197,
+        "startChar": 48,
+        "endLine": 197,
+        "endChar": 60
+      },
+      "revId": "5b4498cbb6ae7072d707feebbbdbab7c953dda14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32515876_3e713d72",
@@ -199,6 +223,30 @@
           ]
         }
       ],
+      "revId": "5b4498cbb6ae7072d707feebbbdbab7c953dda14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e6ab950_b2500d65",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1944169
+      },
+      "writtenOn": "2024-09-30T20:43:27Z",
+      "side": 1,
+      "message": "Reworked it to use android.frames tables.",
+      "parentUuid": "32515876_3e713d72",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 305,
+        "endChar": 17
+      },
       "revId": "5b4498cbb6ae7072d707feebbbdbab7c953dda14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -284,6 +332,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89cdcb0b_2a697416",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1944169
+      },
+      "writtenOn": "2024-09-30T20:43:27Z",
+      "side": 1,
+      "message": "Reworked it to integrate with the big table",
+      "parentUuid": "8aeb3d3d_d6ac4fa0",
+      "range": {
+        "startLine": 307,
+        "startChar": 22,
+        "endLine": 307,
+        "endChar": 44
+      },
+      "revId": "5b4498cbb6ae7072d707feebbbdbab7c953dda14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b01414ab_a932c279",
@@ -325,6 +397,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea30a7db_97ecfda5",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1944169
+      },
+      "writtenOn": "2024-09-30T20:43:27Z",
+      "side": 1,
+      "message": "I put the relevant data in the android_input_events table, so it\u0027ll be publicly accessible.",
+      "parentUuid": "b01414ab_a932c279",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 76
+      },
+      "revId": "5b4498cbb6ae7072d707feebbbdbab7c953dda14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68e93e6b_2ee801cb",
@@ -348,6 +444,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e1ed7ca_08e2745e",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1944169
+      },
+      "writtenOn": "2024-09-30T20:43:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68e93e6b_2ee801cb",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 32
+      },
+      "revId": "5b4498cbb6ae7072d707feebbbdbab7c953dda14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "554d75fb_711806e9",
@@ -361,6 +481,30 @@
       "writtenOn": "2024-09-25T10:27:35Z",
       "side": 1,
       "message": "Nit: 2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "5b4498cbb6ae7072d707feebbbdbab7c953dda14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bec075f3_cf1d7767",
+        "filename": "ui/src/plugins/com.google.android.clockwork.InputEvents/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1944169
+      },
+      "writtenOn": "2024-09-30T20:43:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "554d75fb_711806e9",
       "range": {
         "startLine": 1,
         "startChar": 17,
@@ -442,6 +586,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "979f0b66_1f6b8887",
+        "filename": "ui/src/plugins/com.google.android.clockwork.InputEvents/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1944169
+      },
+      "writtenOn": "2024-09-30T20:43:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01df7e60_b2fd0a2e",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 66
+      },
+      "revId": "5b4498cbb6ae7072d707feebbbdbab7c953dda14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f41ff82_27c43030",
@@ -455,6 +623,30 @@
       "writtenOn": "2024-09-25T10:27:35Z",
       "side": 1,
       "message": "I just landed another change (sorry) that changes the way TrackNodes are initialized. The suggestion should be equivalent.\n\n```suggestion\n    const node \u003d new TrackNode({uri, title, sortOrder: 0});\n```\n\nThough, as discussed yesterday, you may not need the sortOrder as it defaults to 0.",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 23
+      },
+      "revId": "5b4498cbb6ae7072d707feebbbdbab7c953dda14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be9bd953_5003df2b",
+        "filename": "ui/src/plugins/com.google.android.clockwork.InputEvents/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1944169
+      },
+      "writtenOn": "2024-09-30T20:43:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f41ff82_27c43030",
       "range": {
         "startLine": 60,
         "startChar": 4,
