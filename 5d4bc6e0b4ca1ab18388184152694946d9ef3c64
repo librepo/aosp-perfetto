@@ -16,6 +16,29 @@
       "message": "the test file: test/trace_processor/diff_tests/metrics/codecs/codec-framedecoder-trace.out\n\ntake a long time to complete.",
       "revId": "5d4bc6e0b4ca1ab18388184152694946d9ef3c64",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57cacc0e_00b04315",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-30T11:49:24Z",
+      "side": 1,
+      "message": "this function is very expensive to run and have to be expensive (it calculates the split of every CPU and does interval intersect each time). Is there a way for you to not run it for every slice?",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 49
+      },
+      "revId": "5d4bc6e0b4ca1ab18388184152694946d9ef3c64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
