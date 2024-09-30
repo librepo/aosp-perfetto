@@ -1,0 +1,114 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "904762cc_ac587eb8",
+        "filename": "ui/src/plugins/org.kernel.SuspendResumeLatency/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-30T09:13:29Z",
+      "side": 1,
+      "message": "I assume the reason for creating this track class (rather than just using AsyncSliceTrack is you\u0027ll be adding to it later?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "e6967e5c062a4398fcb67f9f094635e5a17568cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac6a1b61_c06c95a8",
+        "filename": "ui/src/plugins/org.kernel.SuspendResumeLatency/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-30T09:13:29Z",
+      "side": 1,
+      "message": "I\u0027m not sure `getTrackName` will give you that much TBH. I\u0027d just name the track directly.",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 7
+      },
+      "revId": "e6967e5c062a4398fcb67f9f094635e5a17568cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b61fa06a_a0ce3ef7",
+        "filename": "ui/src/plugins/org.kernel.SuspendResumeLatency/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-30T09:13:29Z",
+      "side": 1,
+      "message": "I\u0027d omit this, I don\u0027t think it does anything.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 24
+      },
+      "revId": "e6967e5c062a4398fcb67f9f094635e5a17568cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4bbc700_ded02163",
+        "filename": "ui/src/plugins/org.kernel.SuspendResumeLatency/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-30T09:13:29Z",
+      "side": 1,
+      "message": "This is the track title that actually shows up on the track, did you want to call it `Suspend/Resume Latency`?\n\nI\u0027m well aware there is duplication here. It will be remedied soon.",
+      "range": {
+        "startLine": 75,
+        "startChar": 13,
+        "endLine": 75,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2461cda7_22ebf82a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/org.kernel.SuspendResumeLatency/index.ts",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "      title: \u0027Suspend/Resume Latency\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e6967e5c062a4398fcb67f9f094635e5a17568cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
