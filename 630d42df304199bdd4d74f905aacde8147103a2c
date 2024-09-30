@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0f00459_5e8b6820",
+        "filename": "ui/src/widgets/basic_table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-30T12:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c357175a_1f80bf45",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 132,
+        "endChar": 6
+      },
+      "revId": "630d42df304199bdd4d74f905aacde8147103a2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf5823b4_b67a0449",
@@ -55,6 +79,30 @@
       "writtenOn": "2024-09-30T08:58:40Z",
       "side": 1,
       "message": "What does this do? I can\u0027t find any reference to it in the rest of the patch? Should it be private?",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 140,
+        "endChar": 12
+      },
+      "revId": "630d42df304199bdd4d74f905aacde8147103a2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf48ff23_7f939279",
+        "filename": "ui/src/widgets/basic_table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-30T12:22:43Z",
+      "side": 1,
+      "message": "Thanks for spotting — it\u0027s a leftover from the old `reorderable_cells.ts`. I removed the logic using it to simplify stuff, but missed this bit.",
+      "parentUuid": "cf5823b4_b67a0449",
       "range": {
         "startLine": 140,
         "startChar": 2,
@@ -88,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e57f508a_cc5ae255",
+        "filename": "ui/src/widgets/basic_table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-30T12:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "398d5e7d_d22e83ad",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 18
+      },
+      "revId": "630d42df304199bdd4d74f905aacde8147103a2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d42cdc4_e11114dc",
@@ -101,6 +173,30 @@
       "writtenOn": "2024-09-30T08:58:40Z",
       "side": 1,
       "message": "Left over from debuggin??",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 46
+      },
+      "revId": "630d42df304199bdd4d74f905aacde8147103a2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a56c9360_4aa7578f",
+        "filename": "ui/src/widgets/basic_table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-30T12:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d42cdc4_e11114dc",
       "range": {
         "startLine": 163,
         "startChar": 0,
@@ -134,6 +230,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd43634c_9437a4ea",
+        "filename": "ui/src/widgets/basic_table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-30T12:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8fa80d8_8bce0291",
+      "range": {
+        "startLine": 174,
+        "startChar": 25,
+        "endLine": 174,
+        "endChar": 33
+      },
+      "revId": "630d42df304199bdd4d74f905aacde8147103a2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d3cb112_9e639dfa",
@@ -147,6 +267,30 @@
       "writtenOn": "2024-09-30T08:58:40Z",
       "side": 1,
       "message": "As above",
+      "range": {
+        "startLine": 216,
+        "startChar": 20,
+        "endLine": 216,
+        "endChar": 23
+      },
+      "revId": "630d42df304199bdd4d74f905aacde8147103a2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ac615c9_cdfea87c",
+        "filename": "ui/src/widgets/basic_table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-30T12:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d3cb112_9e639dfa",
       "range": {
         "startLine": 216,
         "startChar": 20,
