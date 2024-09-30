@@ -1,0 +1,160 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c357175a_1f80bf45",
+        "filename": "ui/src/widgets/basic_table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-30T08:58:40Z",
+      "side": 1,
+      "message": "Private?",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 132,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a500800f_9ea93bac",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/widgets/basic_table.ts",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "  private drag?: {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "630d42df304199bdd4d74f905aacde8147103a2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf5823b4_b67a0449",
+        "filename": "ui/src/widgets/basic_table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-30T08:58:40Z",
+      "side": 1,
+      "message": "What does this do? I can\u0027t find any reference to it in the rest of the patch? Should it be private?",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 140,
+        "endChar": 12
+      },
+      "revId": "630d42df304199bdd4d74f905aacde8147103a2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "398d5e7d_d22e83ad",
+        "filename": "ui/src/widgets/basic_table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-30T08:58:40Z",
+      "side": 1,
+      "message": "Private?",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 18
+      },
+      "revId": "630d42df304199bdd4d74f905aacde8147103a2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d42cdc4_e11114dc",
+        "filename": "ui/src/widgets/basic_table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-30T08:58:40Z",
+      "side": 1,
+      "message": "Left over from debuggin??",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 46
+      },
+      "revId": "630d42df304199bdd4d74f905aacde8147103a2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8fa80d8_8bce0291",
+        "filename": "ui/src/widgets/basic_table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-30T08:58:40Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 174,
+        "startChar": 25,
+        "endLine": 174,
+        "endChar": 33
+      },
+      "revId": "630d42df304199bdd4d74f905aacde8147103a2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d3cb112_9e639dfa",
+        "filename": "ui/src/widgets/basic_table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-30T08:58:40Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 216,
+        "startChar": 20,
+        "endLine": 216,
+        "endChar": 23
+      },
+      "revId": "630d42df304199bdd4d74f905aacde8147103a2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
