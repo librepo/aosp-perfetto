@@ -64,6 +64,30 @@
       },
       "revId": "464d374dcb670988297ee6dc0af71b905f7551a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea471433_124f8ba0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/utilization/slice.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-30T13:34:47Z",
+      "side": 1,
+      "message": "Why is it \"not a good idea\"? If I want to stack rank the top slices using CPU time, I\u0027ll need exactly the table I propose.",
+      "parentUuid": "3d4c608f_c1da0b88",
+      "range": {
+        "startLine": 21,
+        "startChar": 66,
+        "endLine": 26,
+        "endChar": 63
+      },
+      "revId": "464d374dcb670988297ee6dc0af71b905f7551a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
