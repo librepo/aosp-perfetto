@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ea0e19f_6f7d8e5f",
+        "filename": "test/ci/ui_tests.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-30T14:01:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01270ee3_caae2c3a",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 9
+      },
+      "revId": "146d88dc6c87c1857c6355a45b0ea2af5dd4b365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4283fd93_ae95bd7d",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "updated to run this in trace controller when we compute the trac info",
       "parentUuid": "4283fd93_ae95bd7d",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 3
+      },
+      "revId": "146d88dc6c87c1857c6355a45b0ea2af5dd4b365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f120bf58_2163e305",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-30T14:01:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab5f74cd_b29ebdcc",
       "range": {
         "startLine": 83,
         "startChar": 2,
