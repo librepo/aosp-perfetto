@@ -66,6 +66,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a1e093a_a4f69331",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidDmabuf/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-30T10:25:39Z",
+      "side": 1,
+      "message": "I assume lait is referring to:\n\n```\nconst group \u003d getOrCreateGroupForProcess(globals.workspace, upid);\ngroup.addChildInOrder(track);\n```\n\nRight?\n\nI\u0027ve personally got no problem with it either way.",
+      "parentUuid": "a70c2938_ca17557e",
+      "range": {
+        "startLine": 59,
+        "startChar": 68,
+        "endLine": 62,
+        "endChar": 8
+      },
+      "revId": "2af01c941060e03761da0d412c5a19a7b9054c4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53a4d7df_91a5078b",
