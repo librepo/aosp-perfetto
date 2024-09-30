@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0433ac45_1f22cb25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1882967
+      },
+      "writtenOn": "2024-09-30T22:04:47Z",
+      "side": 1,
+      "message": "The current plugin name makes it sound like Wear OS specific. Since this plugin can be used on all the Android devices, shall we pick a generic name instead?",
+      "revId": "7815404c74267143bb08186c3f3f74f29a10f018",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0170b0e6_08078bf3",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
         "patchSetId": 10
