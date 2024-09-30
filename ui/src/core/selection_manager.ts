@@ -30,7 +30,6 @@ import {
 import {raf} from './raf_scheduler';
 import {exists, Optional} from '../base/utils';
 import {TrackManagerImpl} from './track_manager';
-import {SelectionResolver} from './selection_resolver';
 import {Engine} from '../trace_processor/engine';
 import {ScrollHelper} from './scroll_helper';
 import {NoteManagerImpl} from './note_manager';
@@ -52,7 +51,6 @@ const INCOMPLETE_SLICE_DURATION = 30_000n;
 export class SelectionManagerImpl implements SelectionManager {
   private _selection: Selection = {kind: 'empty'};
   private _selectedDetails?: LegacySelectionDetails;
-  private _selectionResolver: SelectionResolver;
   private _pendingScrollId?: number;
   private _aggregationManager: SelectionAggregationManager;
   // Incremented every time _selection changes.
@@ -67,7 +65,6 @@ export class SelectionManagerImpl implements SelectionManager {
     private scrollHelper: ScrollHelper,
     private onSelectionChange: (s: Selection, opts: SelectionOpts) => void,
   ) {
-    this._selectionResolver = new SelectionResolver(engine);
     this._aggregationManager = new SelectionAggregationManager(
       engine.getProxy('SelectionAggregationManager'),
     );
@@ -81,12 +78,25 @@ export class SelectionManagerImpl implements SelectionManager {
     this.setSelection({kind: 'empty'});
   }
 
-  selectTrackEvent(trackUri: string, eventId: number, opts?: SelectionOpts) {
+  async selectTrackEvent(
+    trackUri: string,
+    eventId: number,
+    opts?: SelectionOpts,
+  ) {
+    const details = await this.trackManager
+      .getTrack(trackUri)
+      ?.track.getSelectionDetails?.(eventId);
+
+    if (!details) {
+      throw new Error('Unable to resolve selection details');
+    }
+
     this.setSelection(
       {
         kind: 'single',
         trackUri,
         eventId,
+        details,
       },
       opts,
     );
@@ -222,7 +232,7 @@ export class SelectionManagerImpl implements SelectionManager {
   async resolveSqlEvent(
     sqlTableName: string,
     id: number,
-  ): Promise<Selection | undefined> {
+  ): Promise<{eventId: number; trackUri: string} | undefined> {
     const matchingResolvers = this.selectionResolvers.filter(
       (r) => r.sqlTableName === sqlTableName,
     );
@@ -240,7 +250,8 @@ export class SelectionManagerImpl implements SelectionManager {
 
   selectSqlEvent(sqlTableName: string, id: number, opts?: SelectionOpts): void {
     this.resolveSqlEvent(sqlTableName, id).then((selection) => {
-      selection && this.setSelection(selection, opts);
+      selection &&
+        this.selectTrackEvent(selection.trackUri, selection.eventId, opts);
     });
   }
 
@@ -291,14 +302,10 @@ export class SelectionManagerImpl implements SelectionManager {
     if (!exists(legacySel)) return;
 
     this._limiter.schedule(async () => {
-      const details =
-        await this._selectionResolver?.resolveSelection(legacySel);
       raf.scheduleFullRedraw();
       clearTimeout(clearOnTimeout);
       this._selectedDetails = undefined;
-      if (details == undefined) return;
       if (this._selectionGeneration !== generation) return;
-      this._selectedDetails = details;
       if (exists(legacySel.id) && legacySel.id === this._pendingScrollId) {
         this._pendingScrollId = undefined;
         this.scrollToCurrentSelection();
@@ -352,20 +359,24 @@ export class SelectionManagerImpl implements SelectionManager {
   }
 
   scrollToCurrentSelection() {
-    const selection = this.legacySelection;
-    if (!exists(selection)) return;
-    const uri = selection.trackUri;
-    this.findTimeRangeOfSelection().then((range) => {
-      // The selection changed meanwhile.
-      if (this.legacySelection !== selection) return;
-      this.scrollHelper.scrollTo({
-        time: range ? {...range} : undefined,
-        track: uri ? {uri: uri, expandGroup: true} : undefined,
-      });
+    const uri = (() => {
+      switch (this.selection.kind) {
+        case 'single':
+          return this.selection.trackUri;
+        case 'legacy':
+          return this.selection.legacySelection.trackUri;
+        default:
+          return undefined;
+      }
+    })();
+    const range = this.findTimeRangeOfSelection();
+    this.scrollHelper.scrollTo({
+      time: range ? {...range} : undefined,
+      track: uri ? {uri: uri, expandGroup: true} : undefined,
     });
   }
 
-  async findTimeRangeOfSelection(): Promise<Optional<TimeSpan>> {
+  findTimeRangeOfSelection(): Optional<TimeSpan> {
     const sel = this.selection;
     if (sel.kind === 'area') {
       return new TimeSpan(sel.start, sel.end);
@@ -386,14 +397,8 @@ export class SelectionManagerImpl implements SelectionManager {
         }
       }
     } else if (sel.kind === 'single') {
-      const uri = sel.trackUri;
-      const bounds = await this.trackManager
-        .getTrack(uri)
-        ?.getEventBounds?.(sel.eventId);
-      if (bounds) {
-        return TimeSpan.fromTimeAndDuration(bounds.ts, bounds.dur);
-      }
-      return undefined;
+      const details = sel.details;
+      return TimeSpan.fromTimeAndDuration(details.ts, details.dur);
     }
 
     const legacySel = this.legacySelection;
@@ -401,13 +406,7 @@ export class SelectionManagerImpl implements SelectionManager {
       return undefined;
     }
 
-    if (
-      legacySel.kind === 'SCHED_SLICE' ||
-      legacySel.kind === 'SLICE' ||
-      legacySel.kind === 'THREAD_STATE'
-    ) {
-      return findTimeRangeOfSlice(this._selectedDetails ?? {});
-    } else if (legacySel.kind === 'LOG') {
+    if (legacySel.kind === 'LOG') {
       // TODO(hjd): Make focus selection work for logs.
     } else if (legacySel.kind === 'GENERIC_SLICE') {
       return findTimeRangeOfSlice({
