@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2df124a7_a5dc372d",
+        "filename": "test/ci/ui_tests.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-30T10:30:45Z",
+      "side": 1,
+      "message": "Nit: Out of scope change",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 9
+      },
+      "revId": "146d88dc6c87c1857c6355a45b0ea2af5dd4b365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4283fd93_ae95bd7d",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-30T10:30:45Z",
+      "side": 1,
+      "message": "I\u0027m a little uneasy about running queries in the constructor of a mithril component.\n\nMoreover, I feel like errors are an immutable property of the trace. I think it would be neater to load these errors at trace load time and store them on traceDetails or somewhere similar, right?",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 3
+      },
+      "revId": "146d88dc6c87c1857c6355a45b0ea2af5dd4b365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
