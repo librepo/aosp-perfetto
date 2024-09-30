@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9555191a_a9328d9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-09-30T12:33:38Z",
+      "side": 1,
+      "message": "PTAL, rebased given Alexander\u0027s recent changes to sched selection tab.",
+      "revId": "b124a04f4df1902812dc3510a64b77fcc0c67bbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
