@@ -308,6 +308,43 @@ class LinuxCpu(TestSuite):
           16,291560471712,291,474545040,614400,614400,615792
             """))
 
+  def test_cpu_cycles_per_slice(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_postboot_unlock.pftrace'),
+        query=("""
+             INCLUDE PERFETTO MODULE linux.cpu.utilization.slice;
+             INCLUDE PERFETTO MODULE slices.with_context;
+
+             SELECT
+              slice_id,
+              utid,
+              millicycles,
+              megacycles,
+              runtime,
+              min_freq,
+              max_freq,
+              avg_freq
+             FROM cpu_cycles_per_thread_slice!(
+              (SELECT * FROM thread_slice WHERE id < 200 AND dur > 0));
+             """),
+        out=Csv("""
+          "slice_id","utid","millicycles","megacycles","runtime","min_freq","max_freq","avg_freq"
+          104,14,208156032,0,156744,1328000,1328000,1445528
+          105,14,186738048,0,140616,1328000,1328000,1482048
+          106,14,134220960,0,101070,1328000,1328000,1491344
+          110,17,65111840,0,49030,1328000,1328000,1446929
+          121,17,173136672,0,130374,1328000,1328000,1374100
+          125,6,76508736,0,57612,1328000,1328000,1593932
+          126,6,104396736,0,78612,1328000,1328000,1449954
+          128,6,66787776,0,50292,1328000,1328000,1391412
+          129,6,66787776,0,50292,1328000,1328000,1391412
+          146,24,124492032,0,93744,1328000,1328000,1383244
+          151,26,95329152,0,71784,1328000,1328000,1765354
+          180,42,11475303,0,20751,553000,553000,637516
+          181,42,10395294,0,18798,553000,553000,577516
+          182,42,5940879,0,10743,553000,553000,660097
+            """))
+
   # Test CPU frequency counter grouping.
   def test_cpu_eos_counters_freq(self):
     return DiffTestBlueprint(

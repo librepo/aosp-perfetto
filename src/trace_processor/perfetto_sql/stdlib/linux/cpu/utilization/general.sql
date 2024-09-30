@@ -84,7 +84,8 @@ SELECT
     cpu,
     ucpu,
     freq
-FROM cpu_frequency_counters;
+FROM cpu_frequency_counters
+WHERE freq IS NOT NULL;
 
 CREATE PERFETTO VIEW _sched_without_id AS
 SELECT ts, dur, utid, ucpu
