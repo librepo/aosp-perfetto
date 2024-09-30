@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "809d8c15_28eb78ee",
+        "filename": "ui/src/plugins/org.kernel.SuspendResumeLatency/suspend_resume_details.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-09-30T09:36:51Z",
+      "side": 1,
+      "message": "This will still work for the time being but there\u0027s a new mechanism for this now:\n\n```suggestion\n      globals.selectionManager.selectSqlEvent(\n        \u0027thread_state\u0027,\n        data.sched.threadStateId,\n      );\n```\n\nSoon, it\u0027ll even handle the scrollTo as well, but I\u0027ll change it when the time comes.",
+      "range": {
+        "startLine": 153,
+        "startChar": 6,
+        "endLine": 156,
+        "endChar": 9
+      },
+      "revId": "c1e07044e98b8e26038a746294586c3c77ed4741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
