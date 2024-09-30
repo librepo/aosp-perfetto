@@ -22,8 +22,8 @@ import {TrackDescriptor} from './track';
 export interface SelectionManager {
   readonly selection: Selection;
   readonly legacySelection: LegacySelection | null;
-  findTimeRangeOfSelection(): Promise<Optional<TimeSpan>>;
 
+  findTimeRangeOfSelection(): Optional<TimeSpan>;
   clear(): void;
 
   /**
@@ -89,17 +89,6 @@ export interface SelectionManager {
    * callback is called which can return a selection object or undefined.
    */
   registerSqlSelectionResolver(resolver: SqlSelectionResolver): void;
-
-  /**
-   * Resolve a section object for a given table and ID.
-   *
-   * @param sqlTableName - The name of the SQL table to resolve.
-   * @param id - The ID of the event in that table.
-   */
-  resolveSqlEvent(
-    sqlTableName: string,
-    id: number,
-  ): Promise<Selection | undefined>;
 }
 
 export interface AreaSelectionAggregator {
@@ -137,22 +126,12 @@ export interface LegacySelectionWrapper {
 }
 
 export type LegacySelection = (
-  | SliceSelection
   | HeapProfileSelection
   | CpuProfileSampleSelection
-  | ThreadSliceSelection
-  | ThreadStateSelection
   | PerfSamplesSelection
   | LogSelection
   | GenericSliceSelection
 ) & {trackUri?: string};
-
-export type SelectionKind = LegacySelection['kind']; // 'THREAD_STATE' | 'SLICE' ...
-
-export interface SliceSelection {
-  readonly kind: 'SCHED_SLICE';
-  readonly id: number;
-}
 
 export interface HeapProfileSelection {
   readonly kind: 'HEAP_PROFILE';
@@ -179,17 +158,6 @@ export interface CpuProfileSampleSelection {
   readonly ts: time;
 }
 
-export interface ThreadSliceSelection {
-  readonly kind: 'SLICE';
-  readonly id: number;
-  readonly table?: string;
-}
-
-export interface ThreadStateSelection {
-  readonly kind: 'THREAD_STATE';
-  readonly id: number;
-}
-
 export interface LogSelection {
   readonly kind: 'LOG';
   readonly id: number;
@@ -211,10 +179,24 @@ export interface GenericSliceSelection {
 
 // New Selection types:
 
-export interface SingleSelection {
+export interface SingleSelection extends TrackEventDetails {
   readonly kind: 'single';
   readonly trackUri: string;
   readonly eventId: number;
+}
+
+export interface TrackEventDetails {
+  // ts and dur are required by the core, and must be provided.
+  readonly ts: time;
+  readonly dur: duration;
+
+  // Optional additional information.
+  // TODO(stevegolton): Find an elegant way of moving this information out of
+  // the core.
+  readonly wakeupTs?: time;
+  readonly wakerCpu?: number;
+  readonly utid?: number;
+  readonly tableName?: string;
 }
 
 export interface Area {
@@ -275,5 +257,5 @@ export interface SqlSelectionResolver {
   readonly callback: (
     id: number,
     sqlTable: string,
-  ) => Promise<Selection | undefined>;
+  ) => Promise<{trackUri: string; eventId: number} | undefined>;
 }
