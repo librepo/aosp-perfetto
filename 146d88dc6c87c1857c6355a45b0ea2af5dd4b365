@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01270ee3_caae2c3a",
+        "filename": "test/ci/ui_tests.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-30T13:50:35Z",
+      "side": 1,
+      "message": "Yeah it\u0027s a tiny change didn\u0027t want to send a CL apart. i\u0027ll update the commit message.",
+      "parentUuid": "2df124a7_a5dc372d",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 9
+      },
+      "revId": "146d88dc6c87c1857c6355a45b0ea2af5dd4b365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4283fd93_ae95bd7d",
         "filename": "ui/src/frontend/topbar.ts",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-30T10:30:45Z",
       "side": 1,
       "message": "I\u0027m a little uneasy about running queries in the constructor of a mithril component.\n\nMoreover, I feel like errors are an immutable property of the trace. I think it would be neater to load these errors at trace load time and store them on traceDetails or somewhere similar, right?",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 3
+      },
+      "revId": "146d88dc6c87c1857c6355a45b0ea2af5dd4b365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab5f74cd_b29ebdcc",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-30T13:50:35Z",
+      "side": 1,
+      "message": "updated to run this in trace controller when we compute the trac info",
+      "parentUuid": "4283fd93_ae95bd7d",
       "range": {
         "startLine": 83,
         "startChar": 2,
