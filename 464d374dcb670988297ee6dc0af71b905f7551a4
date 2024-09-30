@@ -40,6 +40,30 @@
       ],
       "revId": "464d374dcb670988297ee6dc0af71b905f7551a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d4c608f_c1da0b88",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu/utilization/slice.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-09-30T13:33:37Z",
+      "side": 1,
+      "message": "There are a lot of slices, it is not a good idea to calculate this for all slices. It has to take a custom table.",
+      "parentUuid": "c1deafd2_ff362090",
+      "range": {
+        "startLine": 21,
+        "startChar": 66,
+        "endLine": 26,
+        "endChar": 63
+      },
+      "revId": "464d374dcb670988297ee6dc0af71b905f7551a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
