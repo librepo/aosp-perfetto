@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0170b0e6_08078bf3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-30T21:33:42Z",
+      "side": 1,
+      "message": "Please expand this with which timestamp this is?",
+      "range": {
+        "startLine": 63,
+        "startChar": 13,
+        "endLine": 64,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e1985c78_c1a4d9fc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "    -- Timestamp of the slice.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "    -- Timestamp of the slice.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7815404c74267143bb08186c3f3f74f29a10f018",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f5e237f_a2417359",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-30T21:33:42Z",
+      "side": 1,
+      "message": "Instead of this, you could just join on thread_slice (from slices.with_context module)",
+      "range": {
+        "startLine": 118,
+        "startChar": 60,
+        "endLine": 124,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fd004e36_815962dc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "INCLUDE PERFETTO MODULE slices.with_context;\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "  thread_slice.utid,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 119,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": "JOIN thread_slice\n  ON deliver_input_slice.track_id \u003d thread_slice.track_id\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7815404c74267143bb08186c3f3f74f29a10f018",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dfb9f27_fec309be",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-09-30T21:33:42Z",
+      "side": 1,
+      "message": "Doing any function calls in a join condition is a really bad idea. Please extract these into select blocks and then join on this separately.",
+      "range": {
+        "startLine": 125,
+        "startChar": 33,
+        "endLine": 127,
+        "endChar": 74
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7b04c28f_3f1153dd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/input.sql",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": "JOIN (\n  SELECT\n    input_event_id,\n    event_seq,\n    event_channel,\n    thread_name\n  FROM _event_seq_to_input_event_id\n  WHERE INSTR(event_channel, process.name) !\u003d 0\n) AS event_seq_to_input_event_id\n  ON event_seq_to_input_event_id.input_event_id \u003d STR_SPLIT(deliver_input_slice.name, \u0027\u003d\u0027, 3)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7815404c74267143bb08186c3f3f74f29a10f018",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
