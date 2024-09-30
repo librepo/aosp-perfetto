@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "bfabd923204d70d350a7ff7faaec5826702a0247",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b98f77_3683df97",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 12663,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-30T19:13:07Z",
+      "side": 1,
+      "message": "Instead of updating the values in Perfetto repo, could we add `ChromeRendererSchedulerState2` to Chrome repo instead (to `base/tracing/...`)?",
+      "revId": "bfabd923204d70d350a7ff7faaec5826702a0247",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f79b1183_ce92785d",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 12665,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-09-30T19:13:07Z",
+      "side": 1,
+      "message": "I\u0027d actually recommend dropping \"PRIORITY_\" here as having a lot of values with the same prefix is bad for readability.",
+      "range": {
+        "startLine": 12665,
+        "startChar": 4,
+        "endLine": 12665,
+        "endChar": 13
+      },
+      "revId": "bfabd923204d70d350a7ff7faaec5826702a0247",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
