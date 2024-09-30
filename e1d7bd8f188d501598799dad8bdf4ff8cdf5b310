@@ -16,6 +16,105 @@
       "message": "PTAL, thanks!",
       "revId": "e1d7bd8f188d501598799dad8bdf4ff8cdf5b310",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7861b066_299159cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-30T20:54:37Z",
+      "side": 1,
+      "message": "big +2 with minor comments/openq",
+      "revId": "e1d7bd8f188d501598799dad8bdf4ff8cdf5b310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59ae97aa_e6d65c88",
+        "filename": "ui/src/core/timeline.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-30T20:54:37Z",
+      "side": 1,
+      "message": "do we need a full redraw? a canvas-only should be enough and avoids jank when moving around the ftrace table.",
+      "range": {
+        "startLine": 151,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1dca18bc_3d278be4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/timeline.ts",
+              "range": {
+                "startLine": 151,
+                "startChar": 0,
+                "endLine": 152,
+                "endChar": 0
+              },
+              "replacement": "    raf.scheduleRedraw();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e1d7bd8f188d501598799dad8bdf4ff8cdf5b310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41365690_1a109be6",
+        "filename": "ui/src/core_plugins/android_log/logs_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-30T20:54:37Z",
+      "side": 1,
+      "message": "shoulnd\u0027t we use undefined here rather than this? it feels more intuitive to me, rather than having to check \"is it defined but IVNALID?\"",
+      "range": {
+        "startLine": 129,
+        "startChar": 59,
+        "endLine": 129,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "97ea0c07_a0baa822",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/android_log/logs_panel.ts",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": "          attrs.trace.timeline.hoverCursorTimestamp \u003d undefined;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e1d7bd8f188d501598799dad8bdf4ff8cdf5b310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

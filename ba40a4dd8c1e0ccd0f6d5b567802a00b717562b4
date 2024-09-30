@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d3dca5c_6a64c1ff",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-09-30T20:54:37Z",
+      "side": 0,
+      "message": "tangentially related (happy if done in another cl): could we also get rid of hoveredNote and turn HoweverNode into: hoveredCursor + the mouse is in the note area? I think that would be funcitonally equivalent to today\u0027s ux without having to plumb two different things",
+      "range": {
+        "startLine": 206,
+        "startChar": 2,
+        "endLine": 206,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d1372344_6f767a25",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/common/state.ts",
+              "range": {
+                "startLine": 205,
+                "startChar": 0,
+                "endLine": 206,
+                "endChar": 0
+              },
+              "replacement": "  hoveredNoteTimestamp?: time;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba40a4dd8c1e0ccd0f6d5b567802a00b717562b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
