@@ -108,6 +108,30 @@
       },
       "revId": "5d4bc6e0b4ca1ab18388184152694946d9ef3c64",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "490be819_6b3f0d89",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2024-09-30T21:20:49Z",
+      "side": 1,
+      "message": "It is possible that i might be using this in the right way, But like you said. similar to thred_slice in slices.with_context, I am looking for a table that has slice info with cpu cycles spend in that slice dur.\n\nIs it possible to suggest a way here? Other methods i tried using the functions are time consuming as you mentioned, it is creating table for every line.\n\nThanks",
+      "parentUuid": "0937b544_5c81e19c",
+      "range": {
+        "startLine": 158,
+        "startChar": 51,
+        "endLine": 158,
+        "endChar": 79
+      },
+      "revId": "5d4bc6e0b4ca1ab18388184152694946d9ef3c64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
