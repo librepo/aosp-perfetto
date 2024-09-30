@@ -50,5 +50,6 @@ perfetto_proto_library("@TYPE@") {
   proto_generators = [ "descriptor" ]
   generate_descriptor = "track_event.descriptor"
   sources = [ "track_event.proto" ]
-  deps = [ ":source_set" ]
+  deps = [ ":lite" ]
+  link_deps = [ ":source_set" ]
 }
