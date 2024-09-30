@@ -56,6 +56,30 @@
       },
       "revId": "b124a04f4df1902812dc3510a64b77fcc0c67bbb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b7ea158_73da8930",
+        "filename": "ui/src/trace_processor/sql_utils/thread_state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-09-30T16:06:09Z",
+      "side": 1,
+      "message": "Only the sched_details_tab wants the thread description, and it is doing its own fetch via `globals.threads` anyway. So we can reduce the size of this object by carrying just the utid.",
+      "parentUuid": "ae2876fb_78700468",
+      "range": {
+        "startLine": 170,
+        "startChar": 6,
+        "endLine": 170,
+        "endChar": 15
+      },
+      "revId": "b124a04f4df1902812dc3510a64b77fcc0c67bbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
