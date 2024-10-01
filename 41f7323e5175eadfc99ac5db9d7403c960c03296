@@ -1,0 +1,337 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a13f35cf_6a5221b8",
+        "filename": "src/trace_processor/forwarding_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-01T15:35:33Z",
+      "side": 1,
+      "message": "Please make consistent",
+      "range": {
+        "startLine": 45,
+        "startChar": 9,
+        "endLine": 45,
+        "endChar": 48
+      },
+      "revId": "41f7323e5175eadfc99ac5db9d7403c960c03296",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14cf4dcb_cbc774a8",
+        "filename": "src/trace_processor/importers/gecko/gecko_event.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-01T15:35:33Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "898f074c_5a2b5ca5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/gecko/gecko_event.h",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": " * Copyright (C) 2024 The Android Open Source Project\n"
+            }
+          ]
+        }
+      ],
+      "revId": "41f7323e5175eadfc99ac5db9d7403c960c03296",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ed1b5d8_1cdf6346",
+        "filename": "src/trace_processor/importers/gecko/gecko_event.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-01T15:35:33Z",
+      "side": 1,
+      "message": "Are you sure about this? Oneof object of type oneof?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 14
+      },
+      "revId": "41f7323e5175eadfc99ac5db9d7403c960c03296",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ba2596c_b9117a9e",
+        "filename": "src/trace_processor/importers/gecko/gecko_trace_parser_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-01T15:35:33Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e9afa7af_c09c7cfd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/gecko/gecko_trace_parser_impl.cc",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": " * Copyright (C) 2024 The Android Open Source Project\n"
+            }
+          ]
+        }
+      ],
+      "revId": "41f7323e5175eadfc99ac5db9d7403c960c03296",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b808bc6a_0475941f",
+        "filename": "src/trace_processor/importers/gecko/gecko_trace_parser_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-01T15:35:33Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "739f7c5a_c9c9f860",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/gecko/gecko_trace_parser_impl.h",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": " * Copyright (C) 2024 The Android Open Source Project\n"
+            }
+          ]
+        }
+      ],
+      "revId": "41f7323e5175eadfc99ac5db9d7403c960c03296",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac6cf224_ff346b82",
+        "filename": "src/trace_processor/importers/gecko/gecko_trace_parser_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-01T15:35:33Z",
+      "side": 1,
+      "message": "ts, I assume? Please write that it\u0027s a ts, or we should just create ts type",
+      "range": {
+        "startLine": 32,
+        "startChar": 23,
+        "endLine": 32,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f66ce149_2808f99e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/gecko/gecko_trace_parser_impl.h",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "  void ParseGeckoEvent(int64_t ts, GeckoEvent) override;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "41f7323e5175eadfc99ac5db9d7403c960c03296",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0e7693a_99d6abc4",
+        "filename": "src/trace_processor/importers/gecko/gecko_trace_tokenizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-01T15:35:33Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "788cb395_a6ddf39f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/gecko/gecko_trace_tokenizer.cc",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": " * Copyright (C) 2024 The Android Open Source Project\n"
+            }
+          ]
+        }
+      ],
+      "revId": "41f7323e5175eadfc99ac5db9d7403c960c03296",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26d3b01f_3eb6dcbc",
+        "filename": "src/trace_processor/importers/gecko/gecko_trace_tokenizer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-01T15:35:33Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d1184c6c_b4df5808",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/gecko/gecko_trace_tokenizer.h",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": " * Copyright (C) 2024 The Android Open Source Project\n"
+            }
+          ]
+        }
+      ],
+      "revId": "41f7323e5175eadfc99ac5db9d7403c960c03296",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d8b4711_55502750",
+        "filename": "test/trace_processor/diff_tests/parser/gecko/tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-01T15:35:33Z",
+      "side": 1,
+      "message": "ws",
+      "range": {
+        "startLine": 45,
+        "startChar": 304,
+        "endLine": 45,
+        "endChar": 312
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "851d6239_d21acbb8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/parser/gecko/tests.py",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "          9,8,\"perfetto::trace_processor::PerfettoSqlEngine::ExecuteInclude(perfetto::trace_processor::PerfettoSqlParser::Include const\u0026, perfetto::trace_processor::PerfettoSqlParser const\u0026)\",\"/usr/local/google/home/lalitm/perfetto/out/linux_clang_release/trace_processor_shell\",\"[NULL]\",\"[NULL]\",0,37020\n"
+            }
+          ]
+        }
+      ],
+      "revId": "41f7323e5175eadfc99ac5db9d7403c960c03296",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
