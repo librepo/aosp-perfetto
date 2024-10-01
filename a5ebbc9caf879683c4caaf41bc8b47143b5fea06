@@ -146,6 +146,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e782303_c92212f4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1965056
+      },
+      "writtenOn": "2024-10-01T21:40:31Z",
+      "side": 1,
+      "message": "I fixed some issues with this table. Please use the updated one below. Mainly, a scheduled job can only be cancelled by the cancel atom. Running jobs always finish (Even if they are cancelled)\n\n```\nCREATE OR REPLACE PERFETTO TABLE JobStarted\nAS\nWITH\n  cte_with_lead AS (\n    SELECT\n      *,\n      LEAD(state, 1)\n        OVER (PARTITION BY job_name, job_id ORDER BY job_name, job_id, ts) AS lead_state,\n      LEAD(ts, 1, TRACE_END())\n        OVER (PARTITION BY job_name, job_id ORDER BY job_name, job_id, ts) AS ts_lead,\n      --- Filter out statsd lossy issue.\n      LEAD(ts, 1)\n        OVER (PARTITION BY job_name, job_id ORDER BY job_name, job_id, ts) IS NULL AS is_end_slice,\n      LEAD(internal_stop_reason, 1, \u0027INTERNAL_STOP_REASON_UNKNOWN\u0027)\n        OVER (\n          PARTITION BY job_name, job_id\n          ORDER BY job_name, job_id, ts\n        ) AS lead_internal_stop_reason,\n      LEAD(public_stop_reason, 1, \u0027PUBLIC_STOP_REASON_UNKNOWN\u0027)\n        OVER (\n          PARTITION BY job_name, job_id\n          ORDER BY job_name, job_id, ts\n        ) AS lead_public_stop_reason\n    FROM JobStates\n  )\nSELECT\n  CASE\n    WHEN substr(job_name, 1, 1) \u003d \u0027@\u0027\n      THEN\n        CASE\n          WHEN substr(STR_SPLIT(job_name, \u0027/\u0027, 1), 1, 3) \u003d \u0027com\u0027 THEN STR_SPLIT(job_name, \u0027/\u0027, 1)\n          ELSE STR_SPLIT(STR_SPLIT(job_name, \u0027/\u0027, 0), \u0027@\u0027, 2)\n          END\n    ELSE STR_SPLIT(job_name, \u0027/\u0027, 0)\n    END AS package_name,\n  CASE\n    WHEN substr(job_name, 1, 1) \u003d \u0027@\u0027 THEN STR_SPLIT(job_name, \u0027@\u0027, 1)\n    ELSE STR_SPLIT(job_name, \u0027/\u0027, 1)\n    END AS job_namespace,\n  ts_lead - ts AS dur,\n  IIF(lead_state \u003d \u0027SCHEDULED\u0027, TRUE, FALSE) AS is_rescheduled,\n  *\nFROM\n  cte_with_lead\nWHERE\n  is_end_slice \u003d FALSE\n  AND (ts_lead - ts) \u003e 0\n  AND state \u003d \u0027STARTED\u0027\n  AND lead_state NOT IN (\u0027STARTED\u0027, \u0027CANCELLED\u0027)\n  ```",
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3079b429_5ba3daca",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
         "patchSetId": 6
