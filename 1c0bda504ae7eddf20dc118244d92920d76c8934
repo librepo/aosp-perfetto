@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f0f43a6_0f3bd23e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-01T14:10:19Z",
+      "side": 1,
+      "message": "Note that you have a bunch of test failures as the Perfetto CI is indicating (https://ci.perfetto.dev/#!/logs/20241001030221--cls-3239234-12--linux-gcc8-x86_64-release)",
+      "revId": "1c0bda504ae7eddf20dc118244d92920d76c8934",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "936bc516_035c81f6",
         "filename": "ui/src/plugins/com.google.android.InputEvents/index.ts",
         "patchSetId": 12
