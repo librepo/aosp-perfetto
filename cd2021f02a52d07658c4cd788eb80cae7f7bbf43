@@ -81,6 +81,30 @@
       },
       "revId": "cd2021f02a52d07658c4cd788eb80cae7f7bbf43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b1ec46d_5351bd0d",
+        "filename": "python/perfetto/batch_trace_processor/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-01T13:16:29Z",
+      "side": 1,
+      "message": "Both of them do ~basically the same thing tbh in terms of running shell.",
+      "parentUuid": "7084ec25_d2d829e9",
+      "range": {
+        "startLine": 183,
+        "startChar": 52,
+        "endLine": 187,
+        "endChar": 77
+      },
+      "revId": "cd2021f02a52d07658c4cd788eb80cae7f7bbf43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
