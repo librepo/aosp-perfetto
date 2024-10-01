@@ -16,6 +16,23 @@
       "message": "ping?",
       "revId": "6b3ebbbfd8db6466fe4dc05fded39321bb5cedf7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b125095_ab3b9405",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-10-01T12:14:10Z",
+      "side": 1,
+      "message": "+Lalit since this seems to change some pbzero gn templates. Not sure of all the implications 😊",
+      "revId": "6b3ebbbfd8db6466fe4dc05fded39321bb5cedf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
