@@ -16,6 +16,87 @@
       "message": "PTANL",
       "revId": "d36dc124ac73eb94681440b7d3cbe575c7d4e775",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fd240dc_84626eac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-01T07:42:22Z",
+      "side": 1,
+      "message": "Very nice!",
+      "revId": "d36dc124ac73eb94681440b7d3cbe575c7d4e775",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb5d0c4f_0e5e570e",
+        "filename": "ui/src/frontend/idle_detector.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-01T07:42:22Z",
+      "side": 1,
+      "message": "Nit: \u003d\u003d\u003d",
+      "range": {
+        "startLine": 73,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d633b0c3_4eb340f3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/idle_detector.ts",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "      reqsPending \u003d\u003d\u003d 0,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d36dc124ac73eb94681440b7d3cbe575c7d4e775",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2eb5968_aa1c610b",
+        "filename": "ui/src/trace_processor/engine.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-01T07:42:22Z",
+      "side": 1,
+      "message": "Nit: You\u0027ve decoupled engine from scheduling redraws in all but name. How about naming this `onResponseMessage` or something, which removes any knowledge of scheduling redraws from the engine?",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 23
+      },
+      "revId": "d36dc124ac73eb94681440b7d3cbe575c7d4e775",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
