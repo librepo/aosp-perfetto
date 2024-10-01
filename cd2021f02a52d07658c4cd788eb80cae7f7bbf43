@@ -16,6 +16,47 @@
       "message": "PTAL!",
       "revId": "cd2021f02a52d07658c4cd788eb80cae7f7bbf43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba18baa1_cacda1f1",
+        "filename": "python/perfetto/batch_trace_processor/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-01T12:58:17Z",
+      "side": 1,
+      "message": "This is fine but this will not do anything for anyone using BTP in Google3 (you have to edit create_load_executor in Google3).",
+      "range": {
+        "startLine": 183,
+        "startChar": 52,
+        "endLine": 187,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "196e8c8c_9c1e76e7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "python/perfetto/batch_trace_processor/api.py",
+              "range": {
+                "startLine": 183,
+                "startChar": 0,
+                "endLine": 184,
+                "endChar": 0
+              },
+              "replacement": "            max_workers\u003dself.platform_delegate.get_max_workers())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cd2021f02a52d07658c4cd788eb80cae7f7bbf43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
