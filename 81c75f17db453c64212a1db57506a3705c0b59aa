@@ -299,6 +299,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3a55191_31864cdf",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-01T12:06:46Z",
+      "side": 1,
+      "message": "aosp/3287297 will calculate the cpu cycles for all intervals",
+      "parentUuid": "da96a7ac_55f779fb",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 12
+      },
+      "revId": "81c75f17db453c64212a1db57506a3705c0b59aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a01144fd_1116d63b",
         "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
         "patchSetId": 6
