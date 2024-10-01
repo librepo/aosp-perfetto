@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9f51b03_2edf442b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/slices/cpu_time.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-01T12:09:36Z",
+      "side": 1,
+      "message": "Can we expose the same columns as below given you are already doing that below.",
+      "range": {
+        "startLine": 35,
+        "startChar": 30,
+        "endLine": 38,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a4b82cc0_436fc3d4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/slices/cpu_time.sql",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "  WHERE utid !\u003d 0 AND dur \u003e 0),\nslice_with_utid_and_upid AS (\n  SELECT\n      id_0 AS id,\n      utid,\n      upid,\n      dur\n  FROM slice_with_utid\n  JOIN thread USING (utid))\nSELECT id, utid, upid, SUM(dur) AS cpu_time\n"
+            }
+          ]
+        }
+      ],
+      "revId": "279aee411e59e96a2f1ed5b4500271955f2e9731",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "169bf281_f6658000",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/slices/cpu_time.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-01T12:09:36Z",
+      "side": 1,
+      "message": "IMO this is an implementation detail and might well change in the future (e.g. when we add Mac/Windows cpu time computation for examlpe).",
+      "range": {
+        "startLine": 41,
+        "startChar": 30,
+        "endLine": 42,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "35f333ed_67144c1a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/slices/cpu_time.sql",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "-- CPU cycles per each slice.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "279aee411e59e96a2f1ed5b4500271955f2e9731",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01a8d0e5_a96d2039",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/slices/cpu_time.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-01T12:09:36Z",
+      "side": 1,
+      "message": "thread_slice_cpu_cycles",
+      "range": {
+        "startLine": 43,
+        "startChar": 21,
+        "endLine": 43,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "14b0ec42_93146738",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/slices/cpu_time.sql",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO VIEW thread_slice_cpu_cycles(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "279aee411e59e96a2f1ed5b4500271955f2e9731",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49c31c69_38e97c7a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/slices/cpu_time.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-01T12:09:36Z",
+      "side": 1,
+      "message": "If you are exposing this, would be good to also expose slice name tbh",
+      "range": {
+        "startLine": 45,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3ed545ad_01b7e139",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/slices/cpu_time.sql",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "  -- Id of a slice.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/slices/cpu_time.sql",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "  -- Name of a slice.\n  name STRING,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/slices/cpu_time.sql",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "  id, name, utid, upid, millicycles, megacycles\n"
+            }
+          ]
+        }
+      ],
+      "revId": "279aee411e59e96a2f1ed5b4500271955f2e9731",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
