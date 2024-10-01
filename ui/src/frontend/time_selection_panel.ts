@@ -184,12 +184,12 @@ export class TimeSelectionPanel implements Panel {
       this.renderSpan(ctx, timescale, size, start, end);
     }
 
-    if (globals.trace.timeline.hoverCursorTimestamp !== undefined) {
+    if (globals.state.hoverCursorTimestamp !== -1n) {
       this.renderHover(
         ctx,
         timescale,
         size,
-        globals.trace.timeline.hoverCursorTimestamp,
+        globals.state.hoverCursorTimestamp,
       );
     }
 

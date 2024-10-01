@@ -16,6 +16,7 @@ import m from 'mithril';
 import {copyToClipboard} from '../../base/clipboard';
 import {Icons} from '../../base/semantic_icons';
 import {time, Time} from '../../base/time';
+import {Actions} from '../../common/actions';
 import {
   setTimestampFormat,
   TimestampFormat,
@@ -48,10 +49,12 @@ export class Timestamp implements m.ClassComponent<TimestampAttrs> {
           Anchor,
           {
             onmouseover: () => {
-              globals.trace.timeline.hoverCursorTimestamp = ts;
+              globals.dispatch(Actions.setHoverCursorTimestamp({ts}));
             },
             onmouseout: () => {
-              globals.trace.timeline.hoverCursorTimestamp = undefined;
+              globals.dispatch(
+                Actions.setHoverCursorTimestamp({ts: Time.INVALID}),
+              );
             },
           },
           attrs.display ?? renderTimestamp(ts),

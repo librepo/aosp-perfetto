@@ -459,11 +459,11 @@ export function renderHoveredCursorVertical(
   timescale: TimeScale,
   size: Size2D,
 ) {
-  if (globals.trace.timeline.hoverCursorTimestamp !== undefined) {
+  if (globals.state.hoverCursorTimestamp !== -1n) {
     drawVerticalLineAtTime(
       ctx,
       timescale,
-      globals.trace.timeline.hoverCursorTimestamp,
+      globals.state.hoverCursorTimestamp,
       size.height,
       `#344596`,
     );
