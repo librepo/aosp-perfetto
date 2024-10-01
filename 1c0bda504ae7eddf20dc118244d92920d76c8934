@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f722a7f8_afbc2516",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-01T09:43:10Z",
+      "side": 1,
+      "message": "LG from the SQL side!",
+      "revId": "1c0bda504ae7eddf20dc118244d92920d76c8934",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "936bc516_035c81f6",
+        "filename": "ui/src/plugins/com.google.android.InputEvents/index.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-01T09:43:10Z",
+      "side": 1,
+      "message": "For Android platform things, we\u0027d use com.android without Google I think.",
+      "revId": "1c0bda504ae7eddf20dc118244d92920d76c8934",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
