@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad583a61_c05c0ad5",
+        "filename": "ui/src/core_plugins/cpu_slices/sched_details_tab.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-10-01T14:42:33Z",
+      "side": 1,
+      "message": "Could we please avoid having plugins to manage this individually? It gets real unfortunate real quick having to reason through the the lifetime of the data here.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 0
+      },
+      "revId": "a82d52e26e3ce4c996a24bb973aa83a44c49629c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
