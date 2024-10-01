@@ -160,6 +160,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de69537c_9bc73bec",
+        "filename": "src/trace_processor/importers/gecko/gecko_event.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-01T16:29:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "04f3ac61_bae2c30f",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 14
+      },
+      "revId": "41f7323e5175eadfc99ac5db9d7403c960c03296",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ba2596c_b9117a9e",
