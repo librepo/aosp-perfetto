@@ -30,12 +30,12 @@ class PerfettoSqlEngineTest : public ::testing::Test {
   PerfettoSqlEngine engine_{&pool_, true};
 };
 
-sql_modules::RegisteredModule CreateTestModule(
+sql_modules::RegisteredPackage CreateTestModule(
     std::vector<std::pair<std::string, std::string>> files) {
-  sql_modules::RegisteredModule result;
+  sql_modules::RegisteredPackage result;
   for (auto& file : files) {
     result.include_key_to_file[file.first] =
-        sql_modules::RegisteredModule::ModuleFile{file.second, false};
+        sql_modules::RegisteredPackage::ModuleFile{file.second, false};
   }
   return result;
 }

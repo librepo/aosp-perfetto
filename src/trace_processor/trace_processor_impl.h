@@ -67,7 +67,11 @@ class TraceProcessorImpl : public TraceProcessor,
   base::Status RegisterMetric(const std::string& path,
                               const std::string& sql) override;
 
-  base::Status RegisterSqlModule(SqlModule sql_module) override;
+  base::Status RegisterSqlPackage(SqlPackage) override;
+
+  base::Status RegisterSqlModule(SqlPackage sql_package) override {
+    return RegisterSqlPackage(sql_package);
+  }
 
   base::Status ExtendMetricsProto(const uint8_t* data, size_t size) override;
 
@@ -117,6 +121,11 @@ class TraceProcessorImpl : public TraceProcessor,
   DescriptorPool pool_;
 
   std::vector<metrics::SqlMetricFile> sql_metrics_;
+
+  // Modules added by user that should be restored when running
+  // RestoreInitialTables()
+  std::vector<SqlPackage> custom_sql_modules_;
+
   std::unordered_map<std::string, std::string> proto_field_to_sql_metric_path_;
   std::unordered_map<std::string, std::string> proto_fn_name_to_path_;
 

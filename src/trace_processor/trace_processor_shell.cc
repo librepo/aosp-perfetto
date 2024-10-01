@@ -1256,8 +1256,9 @@ base::Status IncludeSqlModule(std::string root, bool allow_override) {
         .first->push_back({import_key, file_contents});
   }
   for (auto module_it = modules.GetIterator(); module_it; ++module_it) {
-    auto status = g_tp->RegisterSqlModule(
-        {module_it.key(), module_it.value(), allow_override});
+    auto status = g_tp->RegisterSqlPackage(
+        {/*name=*/module_it.key(), /*files=*/module_it.value(),
+         /*allow_module_override=*/allow_override, /*restore=*/true});
     if (!status.ok())
       return status;
   }
@@ -1292,7 +1293,10 @@ base::Status LoadOverridenStdlib(std::string root) {
     modules.Insert(module, {}).first->push_back({import_key, file_contents});
   }
   for (auto module_it = modules.GetIterator(); module_it; ++module_it) {
-    g_tp->RegisterSqlModule({module_it.key(), module_it.value(), true});
+    g_tp->RegisterSqlPackage({/*name=*/module_it.key(),
+                              /*files=*/module_it.value(),
+                              /*allow_module_override=*/true,
+                              /*restore=*/true});
   }
 
   return base::OkStatus();

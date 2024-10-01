@@ -34,7 +34,7 @@ using NameToModule =
 
 // Map from include key to sql file. Include key is the string used in INCLUDE
 // function.
-struct RegisteredModule {
+struct RegisteredPackage {
   struct ModuleFile {
     std::string sql;
     bool included;

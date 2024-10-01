@@ -196,13 +196,13 @@ class PerfettoSqlEngine {
 
   // Makes new SQL module available to import.
   void RegisterModule(const std::string& name,
-                      sql_modules::RegisteredModule module) {
+                      sql_modules::RegisteredPackage module) {
     modules_.Erase(name);
     modules_.Insert(name, std::move(module));
   }
 
   // Fetches registered SQL module.
-  sql_modules::RegisteredModule* FindModule(const std::string& name) {
+  sql_modules::RegisteredPackage* FindModule(const std::string& name) {
     return modules_.Find(name);
   }
 
@@ -320,13 +320,13 @@ class PerfettoSqlEngine {
   // Given a module and a key, include the correct file(s) from the module.
   // The key can contain a wildcard to include all files in the module with the
   // matching prefix.
-  base::Status IncludeModuleImpl(sql_modules::RegisteredModule& module,
+  base::Status IncludeModuleImpl(sql_modules::RegisteredPackage& module,
                                  const std::string& key,
                                  const PerfettoSqlParser& parser);
 
   // Import a given file.
   base::Status IncludeFileImpl(
-      sql_modules::RegisteredModule::ModuleFile& module,
+      sql_modules::RegisteredPackage::ModuleFile& module,
       const std::string& key,
       const PerfettoSqlParser& parser);
 
@@ -344,7 +344,7 @@ class PerfettoSqlEngine {
   DbSqliteModule::Context* runtime_table_context_ = nullptr;
   DbSqliteModule::Context* static_table_context_ = nullptr;
   DbSqliteModule::Context* static_table_fn_context_ = nullptr;
-  base::FlatHashMap<std::string, sql_modules::RegisteredModule> modules_;
+  base::FlatHashMap<std::string, sql_modules::RegisteredPackage> modules_;
   base::FlatHashMap<std::string, PerfettoSqlPreprocessor::Macro> macros_;
   std::unique_ptr<SqliteEngine> engine_;
 };
