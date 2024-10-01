@@ -229,6 +229,30 @@
       },
       "revId": "e6967e5c062a4398fcb67f9f094635e5a17568cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07b3e155_5192403b",
+        "filename": "ui/src/plugins/org.kernel.SuspendResumeLatency/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1988540
+      },
+      "writtenOn": "2024-10-01T07:58:17Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "143add52_7380905d",
+      "range": {
+        "startLine": 75,
+        "startChar": 13,
+        "endLine": 75,
+        "endChar": 31
+      },
+      "revId": "e6967e5c062a4398fcb67f9f094635e5a17568cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
