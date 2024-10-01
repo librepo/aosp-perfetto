@@ -76,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fbcee76_a2c2f554",
+        "filename": "ui/src/frontend/idle_detector.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-01T10:35:46Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "cb5d0c4f_0e5e570e",
+      "range": {
+        "startLine": 73,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 22
+      },
+      "revId": "d36dc124ac73eb94681440b7d3cbe575c7d4e775",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2eb5968_aa1c610b",
@@ -89,6 +113,30 @@
       "writtenOn": "2024-10-01T07:42:22Z",
       "side": 1,
       "message": "Nit: You\u0027ve decoupled engine from scheduling redraws in all but name. How about naming this `onResponseMessage` or something, which removes any knowledge of scheduling redraws from the engine?",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 23
+      },
+      "revId": "d36dc124ac73eb94681440b7d3cbe575c7d4e775",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03e410d2_264c866d",
+        "filename": "ui/src/trace_processor/engine.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-01T10:35:46Z",
+      "side": 1,
+      "message": "Yeah I\u0027ll be honest I was very torn on the name. This is what I was conflicted about:\n\n- From an engineering cleanliness viewpoint: yes you are right, onReponseMessage is a better name that completely decouples the Engine with \"what shoudl happen when a response is complete\"\n\n- However, from a code readability viewpoint, that layer of indirection adds extra layers of clicks to find out what really happens. if I see \"onResponseMessage\" while looking at the engine code I go \"okay but who uses this? what is this for?\" and I have to use cross-reference or cs to answer that. If I see \"scheduleRedrawFunction\" i go \"oooh I see what this is for\"\n\nHaving said this, I think i\u0027m leaning more towards your way. renamed",
+      "parentUuid": "c2eb5968_aa1c610b",
       "range": {
         "startLine": 126,
         "startChar": 2,
