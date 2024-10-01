@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7084ecc_32fbfb9c",
+        "filename": "ui/src/plugins/org.kernel.SuspendResumeLatency/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1988540
+      },
+      "writtenOn": "2024-10-01T01:21:49Z",
+      "side": 1,
+      "message": "Yep. Added a comment to clarify this.",
+      "parentUuid": "904762cc_ac587eb8",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "e6967e5c062a4398fcb67f9f094635e5a17568cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac6a1b61_c06c95a8",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be934236_a3b9f71a",
+        "filename": "ui/src/plugins/org.kernel.SuspendResumeLatency/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1988540
+      },
+      "writtenOn": "2024-10-01T01:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac6a1b61_c06c95a8",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 7
+      },
+      "revId": "e6967e5c062a4398fcb67f9f094635e5a17568cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b61fa06a_a0ce3ef7",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-09-30T09:13:29Z",
       "side": 1,
       "message": "I\u0027d omit this, I don\u0027t think it does anything.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 24
+      },
+      "revId": "e6967e5c062a4398fcb67f9f094635e5a17568cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b2b3d27_40c227df",
+        "filename": "ui/src/plugins/org.kernel.SuspendResumeLatency/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1988540
+      },
+      "writtenOn": "2024-10-01T01:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b61fa06a_a0ce3ef7",
       "range": {
         "startLine": 68,
         "startChar": 0,
@@ -107,6 +179,30 @@
           ]
         }
       ],
+      "revId": "e6967e5c062a4398fcb67f9f094635e5a17568cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0203517_17262f6a",
+        "filename": "ui/src/plugins/org.kernel.SuspendResumeLatency/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1988540
+      },
+      "writtenOn": "2024-10-01T01:21:49Z",
+      "side": 1,
+      "message": "Waiting on offline discussion before I change this one.",
+      "parentUuid": "b4bbc700_ded02163",
+      "range": {
+        "startLine": 75,
+        "startChar": 13,
+        "endLine": 75,
+        "endChar": 31
+      },
       "revId": "e6967e5c062a4398fcb67f9f094635e5a17568cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
