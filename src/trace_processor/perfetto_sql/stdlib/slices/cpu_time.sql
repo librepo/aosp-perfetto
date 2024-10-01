@@ -13,6 +13,8 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
+INCLUDE PERFETTO MODULE linux.cpu.utilization.slice;
+
 -- TODO(mayzner): Replace with good implementation of interval intersect.
 CREATE PERFETTO MACRO _interval_intersect_partition_utid(
   left_table TableOrSubquery,
@@ -70,3 +72,23 @@ SELECT left_id AS id, SUM(dur) AS cpu_time
 FROM _interval_intersect_partition_utid!(slice_with_utid, sched)
 GROUP BY 1
 ORDER BY 1;
+
+-- CPU cycles per each slice. Alias of `cpu_cycles_per_slice` from
+-- `linux.cpu.utilization.slice` module.
+CREATE PERFETTO VIEW slice_cpu_cycles(
+  -- Id of a slice. Alias of `slice.id`.
+  id INT,
+  -- Id of the thread the slice is running on. Alias of `thread.id`.
+  utid INT,
+  -- Id of the process the slice is running on. Alias of `process.id`.
+  upid INT,
+  -- Sum of CPU millicycles. Null if frequency couldn't be fetched for any
+  -- period during the runtime of the slice.
+  millicycles INT,
+  -- Sum of CPU megacycles. Null if frequency couldn't be fetched for any
+  -- period during the runtime of the slice.
+  megacycles INT
+) AS
+SELECT
+  id, utid, upid, millicycles, megacycles 
+FROM cpu_cycles_per_slice;
