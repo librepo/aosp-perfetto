@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84c05ee6_81755253",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-01T10:58:08Z",
+      "side": 1,
+      "message": "add a comment saying that it can be -1 (or INVALID?) for instant events and things like heap profiles?",
+      "range": {
+        "startLine": 191,
+        "startChar": 16,
+        "endLine": 191,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6d70ab54_76cb1081",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/selection.ts",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 191,
+                "endChar": 0
+              },
+              "replacement": "  // dur can be -1 for instant events.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e2d727728bbcf593954c395e887f78c7892244fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

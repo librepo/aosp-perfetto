@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f85eca0_840a6b50",
+        "filename": "ui/src/core_plugins/thread_state/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-01T10:58:08Z",
+      "side": 0,
+      "message": "is this change intended? (tbh can\u0027t tell why wwe were not jut using thread table, we don\u0027t seem to make any use of the extra kernel flags)",
+      "range": {
+        "startLine": 141,
+        "startChar": 17,
+        "endLine": 141,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8362413f_745b7f86",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/thread_state/index.ts",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "  pluginId: \u0027perfetto.Thread\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b05b609c278f429aef8c32286ffa8c2e1f018f1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
