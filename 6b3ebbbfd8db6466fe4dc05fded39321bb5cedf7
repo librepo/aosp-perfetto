@@ -33,6 +33,69 @@
       "message": "+Lalit since this seems to change some pbzero gn templates. Not sure of all the implications 😊",
       "revId": "6b3ebbbfd8db6466fe4dc05fded39321bb5cedf7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d7e7391_0b6a02a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-01T12:18:11Z",
+      "side": 1,
+      "message": "As it stands, this CL has a bunch of problems which make it not possible to land. The main ones:\n1) Failures on Perfetto CI (ci.perfetto.dev). Right now for example: https://ci.perfetto.dev/#!/logs/20240930082301--cls-3286638-5--linux-gcc8-x86_64-release\n2) The lack of handling of link_deps in our proto template\n3) The use of :lite targets as dependencies instead of @TYPE@ targets causing linking libprotobuf when it should not be linked.",
+      "revId": "6b3ebbbfd8db6466fe4dc05fded39321bb5cedf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6366e100_daeac48b",
+        "filename": "gn/proto_library.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-01T12:18:11Z",
+      "side": 1,
+      "message": "the proto_library macro in Perfetto does not support link_deps so this will fail on standalone builds.",
+      "range": {
+        "startLine": 102,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 15
+      },
+      "revId": "6b3ebbbfd8db6466fe4dc05fded39321bb5cedf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52699fcb_28681847",
+        "filename": "protos/perfetto/config/profiling/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-01T12:18:11Z",
+      "side": 1,
+      "message": "This is incorrect. We should retain @TYPE@: otherwise we would link libprotobuf with use of protozero which we definitely do *not* want to do.",
+      "range": {
+        "startLine": 18,
+        "startChar": 25,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "6b3ebbbfd8db6466fe4dc05fded39321bb5cedf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
