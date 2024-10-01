@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc8815a_65866e98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-01T16:36:32Z",
+      "side": 1,
+      "message": "LG % separating the stuff out.",
+      "revId": "a93b1420c9452900744e44570c7aede9785217bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c812c000_47e76951",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-01T16:36:32Z",
+      "side": 1,
+      "message": "Please move to separate CL.",
+      "range": {
+        "startLine": 266,
+        "startChar": 7,
+        "endLine": 266,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "de1dc253_861ab678",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/trace_processor/basic_types.h",
+              "range": {
+                "startLine": 265,
+                "startChar": 0,
+                "endLine": 289,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a93b1420c9452900744e44570c7aede9785217bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88ef7401_3292d490",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-01T16:36:32Z",
+      "side": 1,
+      "message": "I don\u0027t think we should add this as an option. RestoreInitialTables is totally orthogonal to this, we should always restore modules.",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bca25908_55ef83b0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/trace_processor/basic_types.h",
+              "range": {
+                "startLine": 284,
+                "startChar": 0,
+                "endLine": 287,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a93b1420c9452900744e44570c7aede9785217bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b5c3728_49f1e395",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-01T16:36:32Z",
+      "side": 1,
+      "message": "nit: change.",
+      "range": {
+        "startLine": 66,
+        "startChar": 53,
+        "endLine": 66,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ecc8124f_9084f0f0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/trace_processor/trace_processor.h",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "  virtual base::Status RegisterSqlPackage(SqlPackage sql_package) \u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a93b1420c9452900744e44570c7aede9785217bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e8cb2b8_54cca0d8",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-01T16:36:32Z",
+      "side": 1,
+      "message": "We should just always do this.",
+      "range": {
+        "startLine": 599,
+        "startChar": 3,
+        "endLine": 602,
+        "endChar": 3
+      },
+      "revId": "a93b1420c9452900744e44570c7aede9785217bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a584d2e_28706b6d",
+        "filename": "src/trace_processor/trace_processor_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-01T16:36:32Z",
+      "side": 1,
+      "message": "nit: naming.",
+      "range": {
+        "startLine": 127,
+        "startChar": 26,
+        "endLine": 127,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bf3a15d8_3680fcaa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/trace_processor_impl.h",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cSqlPackage\u003e user_sql_modules_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a93b1420c9452900744e44570c7aede9785217bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
