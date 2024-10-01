@@ -597,6 +597,9 @@ base::Status TraceProcessorImpl::RegisterSqlModule(SqlModule sql_module) {
     new_module.include_key_to_file.Insert(name_and_sql.first,
                                           {name_and_sql.second, false});
   }
+  if (sql_module.restore) {
+    custom_sql_modules_.push_back(SqlModule(sql_module));
+  }
   engine_->RegisterModule(name, std::move(new_module));
   return base::OkStatus();
 }
@@ -1072,6 +1075,11 @@ void TraceProcessorImpl::InitPerfettoSqlEngine() {
 
   // Fill trace bounds table.
   BuildBoundsTable(db, GetTraceTimestampBoundsNs(*context_.storage));
+
+  // Reregister overriden/added custom stdlib modules
+  for (const auto& module : custom_sql_modules_) {
+    RegisterSqlModule(module);
+  }
 }
 
 namespace {

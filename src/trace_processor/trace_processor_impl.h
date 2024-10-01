@@ -117,6 +117,11 @@ class TraceProcessorImpl : public TraceProcessor,
   DescriptorPool pool_;
 
   std::vector<metrics::SqlMetricFile> sql_metrics_;
+
+  // Modules added by user that should be restored when running
+  // RestoreInitialTables()
+  std::vector<SqlModule> custom_sql_modules_;
+
   std::unordered_map<std::string, std::string> proto_field_to_sql_metric_path_;
   std::unordered_map<std::string, std::string> proto_fn_name_to_path_;
 
