@@ -40,6 +40,30 @@
       ],
       "revId": "b05b609c278f429aef8c32286ffa8c2e1f018f1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae136d23_ab5cf77d",
+        "filename": "ui/src/core_plugins/thread_state/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-01T19:25:18Z",
+      "side": 0,
+      "message": "OK you caught me. I snuck in this change that fixes issues with selecting certain slices. It should have been like this from the get-go because, as you mentioned, we don\u0027t use anything from kernel flag table.",
+      "parentUuid": "1f85eca0_840a6b50",
+      "range": {
+        "startLine": 141,
+        "startChar": 17,
+        "endLine": 141,
+        "endChar": 42
+      },
+      "revId": "b05b609c278f429aef8c32286ffa8c2e1f018f1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
