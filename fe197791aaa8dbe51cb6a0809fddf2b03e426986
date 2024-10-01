@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51aa6ea6_71f19f4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-01T15:49:53Z",
+      "side": 1,
+      "message": "Please take a look at aosp/3287297, this should solve the problems of this CL",
+      "revId": "fe197791aaa8dbe51cb6a0809fddf2b03e426986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a12e96e_ec070a49",
         "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
         "patchSetId": 2
