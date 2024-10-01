@@ -205,6 +205,30 @@
       },
       "revId": "e6967e5c062a4398fcb67f9f094635e5a17568cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "143add52_7380905d",
+        "filename": "ui/src/plugins/org.kernel.SuspendResumeLatency/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-01T07:30:11Z",
+      "side": 1,
+      "message": "Sorry, I missed the fact that this was the name of the group, not the track.\n\nIf you want to get it into the misc group, just add the track to the workspace directly and it\u0027ll get sorted into misc tracks after the plugins have run.\n\n```\nctx.workspace.addChildInOrder(track);\n```",
+      "parentUuid": "f0203517_17262f6a",
+      "range": {
+        "startLine": 75,
+        "startChar": 13,
+        "endLine": 75,
+        "endChar": 31
+      },
+      "revId": "e6967e5c062a4398fcb67f9f094635e5a17568cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
