@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22ae82d9_eb617f32",
+        "filename": "gn/proto_library.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1112789
+      },
+      "writtenOn": "2024-10-02T07:20:39Z",
+      "side": 1,
+      "message": "There is  link_deps in\nhttps://cs.android.com/android/platform/superproject/+/android14-qpr3-release:external/perfetto/gn/standalone/proto_library.gni;l\u003d225;drc\u003d7690522fa91dbd1778d14c441cdf049a751a4a4b\n?",
+      "parentUuid": "6366e100_daeac48b",
+      "range": {
+        "startLine": 102,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 15
+      },
+      "revId": "6b3ebbbfd8db6466fe4dc05fded39321bb5cedf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "52699fcb_28681847",
         "filename": "protos/perfetto/config/profiling/BUILD.gn",
         "patchSetId": 5
@@ -88,6 +112,30 @@
       "writtenOn": "2024-10-01T12:18:11Z",
       "side": 1,
       "message": "This is incorrect. We should retain @TYPE@: otherwise we would link libprotobuf with use of protozero which we definitely do *not* want to do.",
+      "range": {
+        "startLine": 18,
+        "startChar": 25,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "6b3ebbbfd8db6466fe4dc05fded39321bb5cedf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21d66e19_5492eb9a",
+        "filename": "protos/perfetto/config/profiling/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1112789
+      },
+      "writtenOn": "2024-10-02T07:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52699fcb_28681847",
       "range": {
         "startLine": 18,
         "startChar": 25,
