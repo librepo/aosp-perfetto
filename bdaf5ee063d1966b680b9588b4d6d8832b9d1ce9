@@ -46,6 +46,30 @@
       },
       "revId": "bdaf5ee063d1966b680b9588b4d6d8832b9d1ce9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98127d57_c553e035",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-10-02T18:05:26Z",
+      "side": 1,
+      "message": "Reverted to PatchSet #5 because of an obscure error with legacy events not having track_ids",
+      "parentUuid": "22592898_01bdd2b0",
+      "range": {
+        "startLine": 562,
+        "startChar": 3,
+        "endLine": 575,
+        "endChar": 3
+      },
+      "revId": "bdaf5ee063d1966b680b9588b4d6d8832b9d1ce9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
