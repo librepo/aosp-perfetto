@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "538b1b4f_99ebd15c",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-02T11:55:34Z",
+      "side": 1,
+      "message": "This is also breaking backcompat.",
+      "range": {
+        "startLine": 278,
+        "startChar": 27,
+        "endLine": 279,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6c07de07_90561884",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/trace_processor/basic_types.h",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 274,
+                "endChar": 0
+              },
+              "replacement": "  // Pairs of strings used for |INCLUDE| with the contents of SQL files being run.\n  // Strings should only contain alphanumeric characters and \u0027.\u0027, where string\n  // before the first dot has to be module name.\n"
+            },
+            {
+              "path": "include/perfetto/trace_processor/basic_types.h",
+              "range": {
+                "startLine": 275,
+                "startChar": 0,
+                "endLine": 279,
+                "endChar": 0
+              },
+              "replacement": "  // It is encouraged that include key should be the path to the SQL file being run,\n  // with slashes replaced by dots and without the SQL extension. For example,\n  // \u0027android/camera/jank.sql\u0027 would be included by \u0027android.camera.jank\u0027.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a00a9edeb35aa04e6dd6796268d4efbbc2062326",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
