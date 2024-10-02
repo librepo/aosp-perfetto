@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd1e937f_5644c0f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-02T09:24:52Z",
+      "side": 1,
+      "message": "https://ci.perfetto.dev (sorry typo). Also if you mark presubmit+1, the CI will post a comment with the result of running the CI and a link to a bunch of bots which are running different targets and logs from them.",
+      "parentUuid": "b9430055_6b3ee47f",
+      "revId": "6b3ebbbfd8db6466fe4dc05fded39321bb5cedf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6366e100_daeac48b",
         "filename": "gn/proto_library.gni",
         "patchSetId": 5
