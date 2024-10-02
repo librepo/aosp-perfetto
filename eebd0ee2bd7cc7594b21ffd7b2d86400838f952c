@@ -1,0 +1,167 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dca77ed1_fb4bb67f",
+        "filename": "ui/src/plugins/dev.perfetto.CpuidleTimeInState/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-02T08:54:51Z",
+      "side": 1,
+      "message": "You might run into issues if you attempt to reuse groups for different traces. (Currently, plugins are reused when you load a second trace without refreshing the UI in between).\n\nPlease just create this group object inside onTraceLoad() instead.",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "11979071_2add9bff",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.CpuidleTimeInState/index.ts",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.CpuidleTimeInState/index.ts",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.CpuidleTimeInState/index.ts",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "    const group \u003d new TrackNode({\n      title: \u0027Cpuidle Time In State\u0027,\n      isSummary: true,\n    });\n    ctx.workspace.addChildInOrder(group);\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.CpuidleTimeInState/index.ts",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "        group,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "eebd0ee2bd7cc7594b21ffd7b2d86400838f952c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2c729e8_63f0de51",
+        "filename": "ui/src/plugins/dev.perfetto.CpuidleTimeInState/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-02T08:54:51Z",
+      "side": 1,
+      "message": "Nit: private",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1318143e_35517cce",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.CpuidleTimeInState/index.ts",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "  private addCounterTrack(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "eebd0ee2bd7cc7594b21ffd7b2d86400838f952c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "464fe7bd_ea2a4e12",
+        "filename": "ui/src/plugins/dev.perfetto.CpuidleTimeInState/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-02T08:54:51Z",
+      "side": 1,
+      "message": "Please avoid adding the group if it doesn\u0027t contain any tracks.",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8f372328_ed7efacb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.CpuidleTimeInState/index.ts",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.CpuidleTimeInState/index.ts",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "\n    if (this.group.children.length \u003e 0) {\n      ctx.workspace.addChildInOrder(this.group);\n    }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "eebd0ee2bd7cc7594b21ffd7b2d86400838f952c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
