@@ -137,7 +137,7 @@ export class TabPanel implements m.ClassComponent<TabPanelAttrs> {
     }
 
     // Show single selection panels if they are registered
-    if (currentSelection.kind === 'single') {
+    if (currentSelection.kind === 'track_event') {
       const detailsPanel = currentSelection.detailsPanel;
       return {
         isLoading: detailsPanel?.isLoading ?? false,

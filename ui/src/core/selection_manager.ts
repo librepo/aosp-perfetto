@@ -21,6 +21,7 @@ import {
   SelectionManager,
   AreaSelectionAggregator,
   SqlSelectionResolver,
+  TrackEventSelection,
 } from '../public/selection';
 import {duration, Time, time, TimeSpan} from '../base/time';
 import {
@@ -89,14 +90,21 @@ export class SelectionManagerImpl implements SelectionManager {
     const details = await trackDescr.track.getSelectionDetails?.(eventId);
     if (!details) throw new Error('Unable to resolve selection details');
 
+    const selection: TrackEventSelection = {
+      ...details,
+      kind: 'track_event',
+      trackUri,
+      eventId,
+    };
+
     const getDetailsPanel = () => {
-      const detailsPanel = trackDescr.detailsPanel?.(eventId);
+      const detailsPanel = trackDescr.detailsPanel?.(selection);
       if (!detailsPanel) return undefined;
 
       const dp = {render: () => detailsPanel?.render(), isLoading: true};
 
       this.limiter.schedule(async () => {
-        await detailsPanel.load?.(eventId);
+        await detailsPanel.load?.(selection);
         dp.isLoading = false;
         raf.scheduleFullRedraw();
       });
@@ -107,7 +115,7 @@ export class SelectionManagerImpl implements SelectionManager {
     this.setSelection(
       {
         ...details,
-        kind: 'single',
+        kind: 'track_event',
         trackUri,
         eventId,
         detailsPanel: getDetailsPanel(),
@@ -347,7 +355,7 @@ export class SelectionManagerImpl implements SelectionManager {
   scrollToCurrentSelection() {
     const uri = (() => {
       switch (this.selection.kind) {
-        case 'single':
+        case 'track_event':
           return this.selection.trackUri;
         case 'legacy':
           return this.selection.legacySelection.trackUri;
@@ -382,7 +390,7 @@ export class SelectionManagerImpl implements SelectionManager {
             assertUnreachable(kind);
         }
       }
-    } else if (sel.kind === 'single') {
+    } else if (sel.kind === 'track_event') {
       return TimeSpan.fromTimeAndDuration(sel.ts, sel.dur);
     }
 
@@ -411,7 +419,7 @@ export class SelectionManagerImpl implements SelectionManager {
 function toLegacySelection(selection: Selection): LegacySelection | null {
   switch (selection.kind) {
     case 'area':
-    case 'single':
+    case 'track_event':
     case 'empty':
     case 'note':
       return null;
