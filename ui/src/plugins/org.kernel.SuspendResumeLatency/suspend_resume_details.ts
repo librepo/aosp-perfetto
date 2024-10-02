@@ -12,9 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {AsyncLimiter} from '../../base/async_limiter';
 import {Duration, duration, Time, time} from '../../base/time';
-import {raf} from '../../core/raf_scheduler';
 import {LONG, NUM, STR_NULL} from '../../trace_processor/query_result';
 import m from 'mithril';
 import {DetailsShell} from '../../widgets/details_shell';
@@ -42,31 +40,21 @@ interface SuspendResumeEventDetails {
 }
 
 export class SuspendResumeDetailsPanel implements TrackSelectionDetailsPanel {
-  private readonly queryLimiter = new AsyncLimiter();
   private readonly engine: Engine;
-  private id?: number;
   private suspendResumeEventDetails?: SuspendResumeEventDetails;
 
   constructor(engine: Engine) {
     this.engine = engine;
   }
 
-  render(id: number): m.Children {
-    if (id !== this.id) {
-      this.id = id;
-      this.queryLimiter.schedule(async () => {
-        this.suspendResumeEventDetails = await loadSuspendResumeEventDetails(
-          this.engine,
-          id,
-        );
-        raf.scheduleFullRedraw();
-      });
-    }
-
-    return this.renderView();
+  async load(id: number) {
+    this.suspendResumeEventDetails = await loadSuspendResumeEventDetails(
+      this.engine,
+      id,
+    );
   }
 
-  private renderView() {
+  render() {
     const eventDetails = this.suspendResumeEventDetails;
     if (eventDetails) {
       const threadInfo = globals.threads.get(eventDetails.utid);
@@ -150,10 +138,7 @@ export class SuspendResumeDetailsPanel implements TrackSelectionDetailsPanel {
     );
 
     if (trackDescriptor) {
-      globals.selectionManager.selectSqlEvent(
-        'thread_state',
-        threadStateId,
-      );
+      globals.selectionManager.selectSqlEvent('thread_state', threadStateId);
       scrollTo({
         track: {uri: trackDescriptor.uri, expandGroup: true},
         time: {start: ts},

@@ -21,8 +21,8 @@ export interface DetailsPanel {
 }
 
 export interface TrackSelectionDetailsPanel {
-  render(id: number): m.Children;
-  isLoading?(): boolean;
+  load(id: number): Promise<void>;
+  render(): m.Children;
 }
 
 // TODO(primiano): rationalize this GenericSliceDetailsTabConfig. it should be

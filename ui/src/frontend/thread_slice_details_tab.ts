@@ -16,7 +16,6 @@ import m from 'mithril';
 import {Icons} from '../base/semantic_icons';
 import {Time, TimeSpan} from '../base/time';
 import {exists} from '../base/utils';
-import {raf} from '../core/raf_scheduler';
 import {Engine} from '../trace_processor/engine';
 import {LONG, LONG_NULL, NUM, STR_NULL} from '../trace_processor/query_result';
 import {Button} from '../widgets/button';
@@ -45,7 +44,6 @@ import {getSqlTableDescription} from './widgets/sql/table/sql_table_registry';
 import {assertExists} from '../base/logging';
 import {Trace} from '../public/trace';
 import {TrackSelectionDetailsPanel} from '../public/details_panel';
-import {AsyncLimiter} from '../base/async_limiter';
 
 interface ContextMenuItem {
   name: string;
@@ -255,30 +253,15 @@ async function getSliceDetails(
 }
 
 export class ThreadSliceDetailsPanel implements TrackSelectionDetailsPanel {
-  private readonly queryLimiter = new AsyncLimiter();
   private sliceDetails?: SliceDetails;
   private breakdownByThreadState?: BreakdownByThreadState;
-  private id?: number;
 
   constructor(
     private readonly trace: Trace,
     private readonly tableName: string,
   ) {}
 
-  render(id: number): m.Children {
-    if (id !== this.id) {
-      this.id = id;
-      this.queryLimiter.schedule(async () => {
-        await this.load(id);
-        raf.scheduleFullRedraw();
-      });
-    }
-
-    return this.renderView();
-  }
-
-  private async load(id: number) {
-    // Start loading the slice details
+  async load(id: number) {
     const {trace, tableName} = this;
     const details = await getSliceDetails(trace.engine, id, tableName);
 
@@ -295,10 +278,9 @@ export class ThreadSliceDetailsPanel implements TrackSelectionDetailsPanel {
     }
 
     this.sliceDetails = details;
-    raf.scheduleFullRedraw();
   }
 
-  private renderView() {
+  render() {
     if (!exists(this.sliceDetails)) {
       return m(DetailsShell, {title: 'Slice', description: 'Loading...'});
     }

@@ -104,7 +104,7 @@ export interface TrackDescriptor {
   readonly pluginId?: string;
 
   // Optional: A details panel to use when this track is selected.
-  readonly detailsPanel?: TrackSelectionDetailsPanel;
+  readonly detailsPanel?: (id: number) => TrackSelectionDetailsPanel;
 }
 
 /**
