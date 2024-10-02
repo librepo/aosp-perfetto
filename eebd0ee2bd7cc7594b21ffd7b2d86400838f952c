@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f0439e_72d72fd1",
+        "filename": "ui/src/plugins/dev.perfetto.CpuidleTimeInState/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-10-02T15:09:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dca77ed1_fb4bb67f",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 5
+      },
+      "revId": "eebd0ee2bd7cc7594b21ffd7b2d86400838f952c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2c729e8_63f0de51",
@@ -109,6 +133,30 @@
           ]
         }
       ],
+      "revId": "eebd0ee2bd7cc7594b21ffd7b2d86400838f952c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dae3cd8a_b46d418d",
+        "filename": "ui/src/plugins/dev.perfetto.CpuidleTimeInState/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-10-02T15:09:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2c729e8_63f0de51",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 17
+      },
       "revId": "eebd0ee2bd7cc7594b21ffd7b2d86400838f952c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -160,6 +208,30 @@
           ]
         }
       ],
+      "revId": "eebd0ee2bd7cc7594b21ffd7b2d86400838f952c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c21cce6_79133059",
+        "filename": "ui/src/plugins/dev.perfetto.CpuidleTimeInState/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-10-02T15:09:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "464fe7bd_ea2a4e12",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 46
+      },
       "revId": "eebd0ee2bd7cc7594b21ffd7b2d86400838f952c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
