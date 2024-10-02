@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ea4f747_55a03888",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-10-02T02:23:26Z",
+      "side": 1,
+      "message": "One note: `getEventsBound`, as well as `getDetailsPanel` belongs on the Track itself rather than TrackDescriptor.",
+      "revId": "43e6d958f50845bb9128ac003a06d719e729c17e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
