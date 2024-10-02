@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "668016ca_e1285852",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-02T13:33:37Z",
+      "side": 1,
+      "message": "Would it be possible for you to wait for aosp/3271596 to land before submitting this? We are making significant changes to tracks and this CL is a very good example of why do we have to make those changes :)",
+      "revId": "c1cb11f5c2e1f9b4621a5a32de57dfcad19a0a5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
