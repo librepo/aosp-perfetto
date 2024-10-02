@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c59e1a4_63860588",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-02T09:46:08Z",
+      "side": 1,
+      "message": "On top of what Lalit wrote, it would be nice if it was clear when one should use \"deps\" vs \"link_deps\" as it\u0027s not clear to me neither from:\n- the code\n- the CL description\n- the bug\n- GN reference @ https://gn.googlesource.com/gn/+/main/docs/reference.md\n\nThe big problem that I have with this CL is that I see people using them arbitrarily in future if there isn\u0027t a clear semantic difference.\nIf you introduce new concepts please make it clear what these concepts are and how they should be used.",
+      "parentUuid": "cd1e937f_5644c0f0",
+      "revId": "6b3ebbbfd8db6466fe4dc05fded39321bb5cedf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6366e100_daeac48b",
         "filename": "gn/proto_library.gni",
         "patchSetId": 5
