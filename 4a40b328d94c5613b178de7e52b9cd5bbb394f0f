@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "677c90b6_ca9827ac",
+        "filename": "src/trace_processor/rpc/rpc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-02T12:35:11Z",
+      "side": 1,
+      "message": "Where is the matching change for this in the RPC protocol?\n\nWe can be a lot more ruthless in deleting stuff there since it\u0027s just the UI which uses it (Python API doesn\u0027t use this method, anyone else has a much higher bar than using TP C++ API).\n\nYou also might need to update the UI.",
+      "range": {
+        "startLine": 412,
+        "startChar": 0,
+        "endLine": 424,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d1f47b81_319c5624",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/rpc/rpc.cc",
+              "range": {
+                "startLine": 329,
+                "startChar": 0,
+                "endLine": 330,
+                "endChar": 0
+              },
+              "replacement": "      base::Status status \u003d RegisterSqlModule(req.register_sql_module_args(),\n                                              resp-\u003eset_register_sql_module_result());\n"
+            },
+            {
+              "path": "src/trace_processor/rpc/rpc.cc",
+              "range": {
+                "startLine": 413,
+                "startChar": 0,
+                "endLine": 414,
+                "endChar": 0
+              },
+              "replacement": "base::Status Rpc::RegisterSqlModule(\n    protozero::ConstBytes bytes,\n    protos::pbzero::RegisterSqlModuleResult* result) {\n"
+            },
+            {
+              "path": "src/trace_processor/rpc/rpc.cc",
+              "range": {
+                "startLine": 422,
+                "startChar": 0,
+                "endLine": 423,
+                "endChar": 0
+              },
+              "replacement": "  base::Status status \u003d trace_processor_-\u003eRegisterSqlPackage(package);\n  if (!status.ok()) {\n    result-\u003eset_error(status.message());\n  }\n  return status;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4a40b328d94c5613b178de7e52b9cd5bbb394f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
