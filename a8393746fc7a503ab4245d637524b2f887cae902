@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31700dec_0f9e9efe",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2024-10-02T19:43:07Z",
+      "side": 1,
+      "message": "This is adding significant delay, But if I dont put this, i dont see some slices that are enclosed within another slice.",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 67
+      },
+      "revId": "a8393746fc7a503ab4245d637524b2f887cae902",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
