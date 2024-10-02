@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9430055_6b3ee47f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-02T09:23:54Z",
+      "side": 1,
+      "message": "https://c.perfetto.dev",
+      "parentUuid": "ae13a676_0094acb9",
+      "revId": "6b3ebbbfd8db6466fe4dc05fded39321bb5cedf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6366e100_daeac48b",
         "filename": "gn/proto_library.gni",
         "patchSetId": 5
@@ -107,6 +125,30 @@
       "side": 1,
       "message": "There is  link_deps in\nhttps://cs.android.com/android/platform/superproject/+/android14-qpr3-release:external/perfetto/gn/standalone/proto_library.gni;l\u003d225;drc\u003d7690522fa91dbd1778d14c441cdf049a751a4a4b\n?",
       "parentUuid": "6366e100_daeac48b",
+      "range": {
+        "startLine": 102,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 15
+      },
+      "revId": "6b3ebbbfd8db6466fe4dc05fded39321bb5cedf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07850d68_3a7dad17",
+        "filename": "gn/proto_library.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-02T09:23:54Z",
+      "side": 1,
+      "message": "Huh I missed that, apologies about that.",
+      "parentUuid": "22ae82d9_eb617f32",
       "range": {
         "startLine": 102,
         "startChar": 6,
