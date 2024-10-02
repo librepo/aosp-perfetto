@@ -12,10 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {globals} from '../../frontend/globals';
 import {NamedRow} from '../../frontend/named_slice_track';
 import {NewTrackArgs} from '../../frontend/track';
-import {SCROLL_JANK_V3_TRACK_KIND} from '../../public/track_kinds';
 import {Slice} from '../../public/track';
 import {
   CustomSqlDetailsPanelConfig,
@@ -25,7 +23,7 @@ import {
 import {JANK_COLOR} from './jank_colors';
 import {ScrollJankV3DetailsPanel} from './scroll_jank_v3_details_panel';
 import {getColorForSlice} from '../../core/colorizer';
-import {ScrollJankPluginState} from './common';
+import {OnSliceClickArgs} from '../../frontend/base_slice_track';
 
 const UNKNOWN_SLICE_NAME = 'Unknown';
 const JANK_SLICE_NAME = ' Jank';
@@ -33,12 +31,6 @@ const JANK_SLICE_NAME = ' Jank';
 export class ScrollJankV3Track extends CustomSqlTableSliceTrack {
   constructor(args: NewTrackArgs) {
     super(args);
-    ScrollJankPluginState.getInstance().registerTrack({
-      kind: SCROLL_JANK_V3_TRACK_KIND,
-      trackUri: this.uri,
-      tableName: this.tableName,
-      detailsPanelConfig: this.getDetailsPanel(),
-    });
   }
 
   getSqlDataSource(): CustomSqlTableDefConfig {
@@ -70,9 +62,6 @@ export class ScrollJankV3Track extends CustomSqlTableSliceTrack {
 
   async onDestroy(): Promise<void> {
     await super.onDestroy();
-    ScrollJankPluginState.getInstance().unregisterTrack(
-      SCROLL_JANK_V3_TRACK_KIND,
-    );
   }
 
   rowToSlice(row: NamedRow): Slice {
@@ -93,19 +82,7 @@ export class ScrollJankV3Track extends CustomSqlTableSliceTrack {
     }
   }
 
-  onUpdatedSlices(slices: Slice[]) {
-    for (const slice of slices) {
-      const currentSelection = globals.selectionManager.legacySelection;
-      const isSelected =
-        currentSelection &&
-        currentSelection.kind === 'GENERIC_SLICE' &&
-        currentSelection.id !== undefined &&
-        currentSelection.id === slice.id;
-
-      const highlighted = globals.state.highlightedSliceId === slice.id;
-      const hasFocus = highlighted || isSelected;
-      slice.isHighlighted = !!hasFocus;
-    }
-    super.onUpdatedSlices(slices);
+  override onSliceClick(args: OnSliceClickArgs<Slice>) {
+    this.trace.selection.selectTrackEvent(this.uri, args.slice.id);
   }
 }
