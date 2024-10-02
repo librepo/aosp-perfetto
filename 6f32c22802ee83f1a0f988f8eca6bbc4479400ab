@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76dcefef_8b05e16b",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-02T19:56:14Z",
+      "side": 0,
+      "message": "I moved this into the WasmEngineProxy ctor. There was 0 reason why this call was separated out and then passed as argument (maybe there was a historical reason, but there is no reason in the current codebase)",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 45
+      },
+      "revId": "6f32c22802ee83f1a0f988f8eca6bbc4479400ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
