@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6778c957_e30a390f",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-02T10:42:26Z",
+      "side": 1,
+      "message": "This is breaking backcompat.",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fbe053df_0ef5e3ed",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/trace_processor/basic_types.h",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 271,
+                "endChar": 0
+              },
+              "replacement": "  // If true, SqlPackage will override registered module with the same name. Can\n  // only be set if enable_dev_features is true, otherwise will throw an error.\n  bool allow_package_override \u003d false;\n\n"
+            },
+            {
+              "path": "include/perfetto/trace_processor/basic_types.h",
+              "range": {
+                "startLine": 280,
+                "startChar": 0,
+                "endLine": 284,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ca6a0a6093da2c9600d49da495ff567e0536dbd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b0f2599_0b10c887",
+        "filename": "src/trace_processor/trace_processor_impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-02T10:42:26Z",
+      "side": 1,
+      "message": "`manually_registered_sql_packages_`. Stdlib for example will not be here.",
+      "range": {
+        "startLine": 123,
+        "startChar": 25,
+        "endLine": 123,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4c7ced5c_c15666bf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/trace_processor_impl.h",
+              "range": {
+                "startLine": 123,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cSqlModule\u003e manually_registered_sql_packages_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ca6a0a6093da2c9600d49da495ff567e0536dbd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
