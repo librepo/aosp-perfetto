@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea64aac0_8221d4ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-02T07:01:29Z",
+      "side": 1,
+      "message": "This is great! Thanks for cleaning up the chrome scroll jank plugin. However, I think this is going to conflict with aosp/3288114 so please can we hold off until this one lands, then you can rebase on top and I\u0027ll do a thorough review.",
+      "revId": "ea209f36e7e73d1fb99c26b1ab22b3f1c77918c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
