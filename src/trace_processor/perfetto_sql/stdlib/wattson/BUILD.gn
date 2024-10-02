@@ -26,6 +26,7 @@ perfetto_sql_source_set("wattson") {
     "curves/idle_attribution.sql",
     "curves/ungrouped.sql",
     "curves/utils.sql",
+    "devfreq.sql",
     "device_infos.sql",
     "system_state.sql",
   ]
