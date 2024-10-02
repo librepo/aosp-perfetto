@@ -16,6 +16,90 @@
       "message": "PTAnL, thanks!",
       "revId": "ca76ff920008a4403657684c2bec3e987294b990",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70677fa6_2db6a39c",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-02T16:20:46Z",
+      "side": 1,
+      "message": "discussed offline: move this to tabpanel so it\u0027s all done in one place rather than splitting it across  places.",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b4ff2724_0cbd34f7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/selection_manager.ts",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/core/selection_manager.ts",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/core/selection_manager.ts",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ca76ff920008a4403657684c2bec3e987294b990",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feee6337_524ddbbd",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-02T16:20:46Z",
+      "side": 1,
+      "message": "discussed offline. rather than exposing this here, can we have all the logic about deflickering and kicking off load in the tabpanel? so it stays in one place?\nThe alternative would be having a CurrentSelectionTabManager in the managers",
+      "range": {
+        "startLine": 187,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 4
+      },
+      "revId": "ca76ff920008a4403657684c2bec3e987294b990",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
