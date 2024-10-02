@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b660aa_48a255e5",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-02T15:08:13Z",
+      "side": 1,
+      "message": "Please extract into a function and use switcheches.",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 290,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "762d0926_dac3142a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.cc",
+              "range": {
+                "startLine": 264,
+                "startChar": 0,
+                "endLine": 273,
+                "endChar": 0
+              },
+              "replacement": "std::optional\u003cstd::string\u003e TrackTracker::GetTrackName(\n    TrackClassification type, uint32_t cpu) {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.cc",
+              "range": {
+                "startLine": 290,
+                "startChar": 0,
+                "endLine": 290,
+                "endChar": 0
+              },
+              "replacement": "  return track_name;\n}\n\nTrackId TrackTracker::InternCpuTrack(TrackClassification type, uint32_t cpu) {\n  auto ucpu \u003d context_-\u003ecpu_tracker-\u003eGetOrCreateCpu(cpu);\n  ArgSetId dims_id \u003d dims_.AddDimension(Dimension::Integer::kUcpu, ucpu.value);\n\n  auto it \u003d tracks_.find({type, dims_id});\n  if (it !\u003d tracks_.end()) {\n    return it-\u003esecond;\n  }\n\n  std::optional\u003cstd::string\u003e track_name \u003d GetTrackName(type, cpu);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "27a5155f732fbcda1bdec0bfa58548c0a2fedfcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbfa028d_a4805659",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-02T15:08:13Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 536,
+        "startChar": 40,
+        "endLine": 566,
+        "endChar": 78
+      },
+      "revId": "27a5155f732fbcda1bdec0bfa58548c0a2fedfcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f93b960f_b61bce7d",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-02T15:08:13Z",
+      "side": 1,
+      "message": "Didn\u0027t we agree this should all live on track_tracker?",
+      "range": {
+        "startLine": 134,
+        "startChar": 54,
+        "endLine": 150,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1b25203b_03a12d23",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "    explicit Dimension(TraceProcessorContext* context);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "27a5155f732fbcda1bdec0bfa58548c0a2fedfcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "188524b8_fc8dd9a9",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-02T15:08:13Z",
+      "side": 1,
+      "message": "Didn\u0027t we agree we would replace this with multiple method instead?",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3fac978a_042c5522",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 151,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 164,
+                "startChar": 0,
+                "endLine": 164,
+                "endChar": 0
+              },
+              "replacement": "    void PushDimension(Dimension::Integer, int64_t, DimensionsVector\u0026) const;\n    void PushDimension(Dimension::String, StringId, DimensionsVector\u0026) const;\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "27a5155f732fbcda1bdec0bfa58548c0a2fedfcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "691dbdc1_163d5136",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-02T15:08:13Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be as we discussed a static method?",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e7f6bf6f_f2e4af55",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "    static ArgSetId AddDimension(Dimension::Integer, int64_t,\n                                 TraceProcessorContext*);\n    static ArgSetId AddDimension(Dimension::String, StringId,\n                                 TraceProcessorContext*);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "27a5155f732fbcda1bdec0bfa58548c0a2fedfcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75e30bf4_b30e04df",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-02T15:08:13Z",
+      "side": 1,
+      "message": "Please use base::FlatHashMap",
+      "range": {
+        "startLine": 453,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7da0055a_f52eaa0e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "#include \"perfetto/base/flat_hash_map.h\"\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 454,
+                "startChar": 0,
+                "endLine": 455,
+                "endChar": 0
+              },
+              "replacement": "  base::FlatHashMap\u003cTrackMapKey, TrackId\u003e tracks_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "27a5155f732fbcda1bdec0bfa58548c0a2fedfcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9238a1ee_98a63ac0",
+        "filename": "src/trace_processor/tables/track_tables.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-02T15:08:13Z",
+      "side": 1,
+      "message": "I\u0027d add a comment here saying these should be looked up in the args table.",
+      "range": {
+        "startLine": 81,
+        "startChar": 27,
+        "endLine": 84,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d38d0bd3_94047d29",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/tables/track_tables.py",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "                      These should be looked up in the args table.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "27a5155f732fbcda1bdec0bfa58548c0a2fedfcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
