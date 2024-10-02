@@ -13,18 +13,16 @@
 // limitations under the License.
 
 import {NewTrackArgs} from '../../frontend/track';
-import {CHROME_TOPLEVEL_SCROLLS_KIND} from '../../public/track_kinds';
 import {
   CustomSqlDetailsPanelConfig,
   CustomSqlTableDefConfig,
   CustomSqlTableSliceTrack,
 } from '../../frontend/tracks/custom_sql_table_slice_track';
-import {ScrollJankPluginState} from './common';
 import {ScrollDetailsPanel} from './scroll_details_panel';
+import {OnSliceClickArgs} from '../../frontend/base_slice_track';
+import {Slice} from '../../public/track';
 
 export class TopLevelScrollTrack extends CustomSqlTableSliceTrack {
-  public static kind = CHROME_TOPLEVEL_SCROLLS_KIND;
-
   getSqlDataSource(): CustomSqlTableDefConfig {
     return {
       columns: [`printf("Scroll %s", CAST(id AS STRING)) AS name`, '*'],
@@ -44,19 +42,10 @@ export class TopLevelScrollTrack extends CustomSqlTableSliceTrack {
 
   constructor(args: NewTrackArgs) {
     super(args);
-
-    ScrollJankPluginState.getInstance().registerTrack({
-      kind: TopLevelScrollTrack.kind,
-      trackUri: this.uri,
-      tableName: this.tableName,
-      detailsPanelConfig: this.getDetailsPanel(),
-    });
   }
 
-  async onDestroy(): Promise<void> {
-    await super.onDestroy();
-    ScrollJankPluginState.getInstance().unregisterTrack(
-      TopLevelScrollTrack.kind,
-    );
+  // TODO(altimin): CustomSqlTableSliceTrack must just go, this is a stop-gap solution until then.
+  override onSliceClick(args: OnSliceClickArgs<Slice>) {
+    this.trace.selection.selectTrackEvent(this.uri, args.slice.id);
   }
 }
