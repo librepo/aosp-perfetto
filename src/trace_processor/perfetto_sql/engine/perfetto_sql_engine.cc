@@ -759,7 +759,7 @@ base::Status PerfettoSqlEngine::ExecuteDropIndex(
 }
 
 base::Status PerfettoSqlEngine::IncludeModuleImpl(
-    sql_modules::RegisteredModule& module,
+    sql_modules::RegisteredPackage& module,
     const std::string& key,
     const PerfettoSqlParser& parser) {
   if (!key.empty() && key.back() == '*') {
@@ -786,7 +786,7 @@ base::Status PerfettoSqlEngine::IncludeModuleImpl(
 }
 
 base::Status PerfettoSqlEngine::IncludeFileImpl(
-    sql_modules::RegisteredModule::ModuleFile& file,
+    sql_modules::RegisteredPackage::ModuleFile& file,
     const std::string& key,
     const PerfettoSqlParser& parser) {
   // INCLUDE is noop for already included files.
