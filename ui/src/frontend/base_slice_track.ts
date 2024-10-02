@@ -21,7 +21,7 @@ import {drawIncompleteSlice, drawTrackHoverTooltip} from '../base/canvas_utils';
 import {cropText} from '../base/string_utils';
 import {colorCompare} from '../public/color';
 import {UNEXPECTED_PINK} from '../core/colorizer';
-import {LegacySelection, SelectionKind} from '../public/selection';
+import {Selection, SelectionKind} from '../public/selection';
 import {featureFlags} from '../core/feature_flags';
 import {raf} from '../core/raf_scheduler';
 import {Track} from '../public/track';
@@ -277,14 +277,24 @@ export abstract class BaseSliceTrack<
     }
   }
 
-  protected isSelectionHandled(selection: LegacySelection): boolean {
+  protected getSelectedId(selection: Selection): number | undefined {
     // TODO(hjd): Remove when updating selection.
-    // We shouldn't know here about THREAD_SLICE. Maybe should be set by
-    // whatever deals with that. Dunno the namespace of selection is weird. For
-    // most cases in non-ambiguous (because most things are a 'slice'). But some
-    // others (e.g. THREAD_SLICE) have their own ID namespace so we need this.
-    const supportedSelectionKinds: SelectionKind[] = ['SCHED_SLICE', 'SLICE'];
-    return supportedSelectionKinds.includes(selection.kind);
+    if (selection.kind === 'legacy') {
+      // We shouldn't know here about THREAD_SLICE. Maybe should be set by
+      // whatever deals with that. Dunno the namespace of selection is weird. For
+      // most cases in non-ambiguous (because most things are a 'slice'). But some
+      // others (e.g. THREAD_SLICE) have their own ID namespace so we need this.
+      const supportedSelectionKinds: SelectionKind[] = ['SCHED_SLICE', 'SLICE'];
+      if (supportedSelectionKinds.includes(selection.legacySelection.kind)) {
+        return selection.legacySelection.id;
+      }
+    }
+    if (selection.kind === 'single') {
+      if (selection.trackUri === this.uri) {
+        return selection.eventId;
+      }
+    }
+    return undefined;
   }
 
   private getTitleFont(): string {
@@ -403,11 +413,7 @@ export abstract class BaseSliceTrack<
       visibleWindow.end.toTime('ceil'),
     );
 
-    let selection = globals.selectionManager.legacySelection;
-    if (!selection || !this.isSelectionHandled(selection)) {
-      selection = null;
-    }
-    const selectedId = selection ? (selection as {id: number}).id : undefined;
+    const selectedId = this.getSelectedId(this.trace.selection.selection);
     if (selectedId === undefined) {
       this.selectedSlice = undefined;
     }

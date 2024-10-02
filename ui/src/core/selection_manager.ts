@@ -352,12 +352,16 @@ export class SelectionManagerImpl implements SelectionManager {
   }
 
   scrollToCurrentSelection() {
-    const selection = this.legacySelection;
-    if (!exists(selection)) return;
-    const uri = selection.trackUri;
+    const selection = this.selection;
+    const uri =
+      selection.kind === 'legacy'
+        ? selection.legacySelection.trackUri
+        : selection.kind === 'single'
+          ? selection.trackUri
+          : undefined;
     this.findTimeRangeOfSelection().then((range) => {
       // The selection changed meanwhile.
-      if (this.legacySelection !== selection) return;
+      if (this.selection !== selection) return;
       this.scrollHelper.scrollTo({
         time: range ? {...range} : undefined,
         track: uri ? {uri: uri, expandGroup: true} : undefined,
