@@ -3,6 +3,64 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47d5e1dd_f6e7268d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-02T12:43:43Z",
+      "side": 1,
+      "message": "There should also be a well worded entry in the changelog for this.",
+      "revId": "4a40b328d94c5613b178de7e52b9cd5bbb394f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43c904d0_73f877cf",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-02T12:43:43Z",
+      "side": 1,
+      "message": "Add a note that it is identical modulo some renaming.",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "687cab9a_c8ffe0f7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/trace_processor/trace_processor.h",
+              "range": {
+                "startLine": 142,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "  // Deprecated. Use |RegisterSqlPackage()| instead. Identical modulo some\n  // renaming.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4a40b328d94c5613b178de7e52b9cd5bbb394f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "677c90b6_ca9827ac",
         "filename": "src/trace_processor/rpc/rpc.cc",
         "patchSetId": 2
