@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a88df28e_9a1cb5f9",
+        "filename": "CHANGELOG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-02T14:00:12Z",
+      "side": 1,
+      "message": "TraceProcessor\u0027s C++ method",
+      "range": {
+        "startLine": 15,
+        "startChar": 14,
+        "endLine": 15,
+        "endChar": 30
+      },
+      "revId": "837fabb6240683891854850e112e189a749acc1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86a2e9d0_63afeaf1",
+        "filename": "CHANGELOG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-02T14:00:12Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 8,
+        "startChar": 23,
+        "endLine": 20,
+        "endChar": 35
+      },
+      "revId": "837fabb6240683891854850e112e189a749acc1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b79e876d_4ade82b4",
+        "filename": "CHANGELOG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-02T14:00:12Z",
+      "side": 1,
+      "message": "`RegisterSqlModule` will be deprecated in v50.0",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 35
+      },
+      "revId": "837fabb6240683891854850e112e189a749acc1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de108108_ae809dea",
+        "filename": "src/trace_processor/rpc/rpc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-02T14:00:12Z",
+      "side": 1,
+      "message": "This is what I was suggesting we change.",
+      "range": {
+        "startLine": 327,
+        "startChar": 19,
+        "endLine": 327,
+        "endChar": 42
+      },
+      "revId": "837fabb6240683891854850e112e189a749acc1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
