@@ -412,14 +412,14 @@ void Rpc::ResetTraceProcessor(const uint8_t* args, size_t len) {
 
 base::Status Rpc::RegisterSqlModule(protozero::ConstBytes bytes) {
   protos::pbzero::RegisterSqlModuleArgs::Decoder args(bytes);
-  SqlModule package;
+  SqlPackage package;
   package.name = args.top_level_package_name().ToStdString();
   package.allow_module_override = args.allow_module_override();
   for (auto it = args.modules(); it; ++it) {
     protos::pbzero::RegisterSqlModuleArgs::Module::Decoder m(*it);
     package.modules.emplace_back(m.name().ToStdString(), m.sql().ToStdString());
   }
-  return trace_processor_->RegisterSqlModule(package);
+  return trace_processor_->RegisterSqlPackage(package);
 }
 
 void Rpc::MaybePrintProgress() {

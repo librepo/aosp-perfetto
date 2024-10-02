@@ -263,7 +263,7 @@ struct PERFETTO_EXPORT_COMPONENT SqlValue {
 };
 
 // Data used to register a new SQL package.
-struct SqlModule {
+struct SqlPackage {
   // Must be unique among modules, or can be used to override existing module if
   // |allow_module_override| is set.
   std::string name;
@@ -280,6 +280,14 @@ struct SqlModule {
 
   // If true, SqlPackage will override registered module with the same name. Can
   // only be set if enable_dev_features is true, otherwise will throw an error.
+  bool allow_module_override = false;
+};
+
+// Deprecated. Use only with |trace_processor->RegisterSqlModule()|. Alias of
+// |SqlPackage|.
+struct SqlModule {
+  std::string name;
+  std::vector<std::pair<std::string, std::string>> modules;
   bool allow_module_override = false;
 };
 
