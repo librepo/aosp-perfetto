@@ -163,7 +163,7 @@ async function maybeOpenCachedTrace(traceUuid: string) {
   // discarding, reloading or pasting a url with a local_cache_key in an empty
   // instance.
   if (curTrace === undefined) {
-    globals.dispatch(Actions.openTraceFromBuffer(maybeTrace));
+    AppImpl.instance.openTraceFromBuffer(maybeTrace);
     return;
   }
 
@@ -200,7 +200,7 @@ async function maybeOpenCachedTrace(traceUuid: string) {
         primary: true,
         action: () => {
           hasOpenedNewTrace = true;
-          globals.dispatch(Actions.openTraceFromBuffer(maybeTrace));
+          AppImpl.instance.openTraceFromBuffer(maybeTrace);
         },
       },
       {text: 'Cancel'},
@@ -228,17 +228,11 @@ function loadTraceFromUrl(url: string) {
     const fileName = url.split('/').pop() ?? 'local_trace.pftrace';
     const request = fetch(url)
       .then((response) => response.blob())
-      .then((blob) => {
-        globals.dispatch(
-          Actions.openTraceFromFile({
-            file: new File([blob], fileName),
-          }),
-        );
-      })
+      .then((b) => AppImpl.instance.openTraceFromFile(new File([b], fileName)))
       .catch((e) => alert(`Could not load local trace ${e}`));
     taskTracker.trackPromise(request, 'Downloading local trace');
   } else {
-    globals.dispatch(Actions.openTraceFromUrl({url}));
+    AppImpl.instance.openTraceFromUrl(url);
   }
 }
 
@@ -253,14 +247,6 @@ function openTraceFromAndroidBugTool() {
   const loadInfo = loadAndroidBugToolInfo();
   taskTracker.trackPromise(loadInfo, 'Loading trace from ABT extension');
   loadInfo
-    .then((info) => {
-      globals.dispatch(
-        Actions.openTraceFromFile({
-          file: info.file,
-        }),
-      );
-    })
-    .catch((e) => {
-      console.error(e);
-    });
+    .then((info) => AppImpl.instance.openTraceFromFile(info.file))
+    .catch((e) => console.error(e));
 }
