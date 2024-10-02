@@ -22,6 +22,30 @@
       },
       "revId": "a82d52e26e3ce4c996a24bb973aa83a44c49629c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d9df0f_ca160fff",
+        "filename": "ui/src/core_plugins/cpu_slices/sched_details_tab.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-02T08:41:13Z",
+      "side": 1,
+      "message": "This was designed to give plugins maximum power to plugins to handle rendering and loading screens however they please, but this also means that they need to do the handle this themselves.\n\nThus, there are two things here that could be considered \u0027too complex\u0027 for the plugins to have to deal with:\n- Async limiting\n- Detecting changes and clearing up old cached data\n\nI personally think async limiting is a crucial part of details panels. There is no upper limit to the rate at which selections can change - just hold enter in a search box for example. Conversely there is no limit to how long queries can take to run for rendering details panels. Thus, we must rate limit request to avoid blocking the UI. However, we could probably centralize this into the selection manager and allow some way for plugins to notify the core that they\u0027re loading (probably using a promise as `isLoading()` isn\u0027t ideal because it needs to be polled).\n\nRe detecting changes and clearing up old cached data, I think agree that it probably makes sense to address this by just creating a new details panel entity for each new selection, but we somehow need to link this up with rate limiting too. We have discussed several ideas offline that I won\u0027t go into detail about here.\n\nIMO these are both out of scope of this CL. I\u0027ll tackle them in upcoming CLs.",
+      "parentUuid": "ad583a61_c05c0ad5",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 0
+      },
+      "revId": "a82d52e26e3ce4c996a24bb973aa83a44c49629c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
