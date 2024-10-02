@@ -138,18 +138,11 @@ export class TabPanel implements m.ClassComponent<TabPanelAttrs> {
 
     // Show single selection panels if they are registered
     if (currentSelection.kind === 'single') {
-      const uri = currentSelection.trackUri;
-
-      if (uri) {
-        const trackDesc = globals.trackManager.getTrack(uri);
-        const panel = trackDesc?.detailsPanel;
-        if (panel) {
-          return {
-            content: panel.render(currentSelection.eventId),
-            isLoading: panel.isLoading?.() ?? false,
-          };
-        }
-      }
+      const detailsPanel = currentSelection.detailsPanel;
+      return {
+        isLoading: detailsPanel?.isLoading ?? false,
+        content: detailsPanel?.render(),
+      };
     }
 
     // Get the first "truthy" details panel
