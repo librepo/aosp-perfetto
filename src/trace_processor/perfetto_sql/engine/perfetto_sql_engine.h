@@ -195,15 +195,15 @@ class PerfettoSqlEngine {
   SqliteEngine* sqlite_engine() { return engine_.get(); }
 
   // Makes new SQL module available to import.
-  void RegisterModule(const std::string& name,
-                      sql_modules::RegisteredModule module) {
-    modules_.Erase(name);
-    modules_.Insert(name, std::move(module));
+  void RegisterPackage(const std::string& name,
+                       sql_modules::RegisteredPackage module) {
+    packages_.Erase(name);
+    packages_.Insert(name, std::move(module));
   }
 
   // Fetches registered SQL module.
-  sql_modules::RegisteredModule* FindModule(const std::string& name) {
-    return modules_.Find(name);
+  sql_modules::RegisteredPackage* FindModule(const std::string& name) {
+    return packages_.Find(name);
   }
 
   // Returns the number of objects (tables, views, functions etc) registered
@@ -317,16 +317,16 @@ class PerfettoSqlEngine {
       const std::vector<sql_argument::ArgumentDefinition>& schema,
       const char* tag) const;
 
-  // Given a module and a key, include the correct file(s) from the module.
+  // Given a package and a key, include the correct file(s) from the package.
   // The key can contain a wildcard to include all files in the module with the
   // matching prefix.
-  base::Status IncludeModuleImpl(sql_modules::RegisteredModule& module,
-                                 const std::string& key,
-                                 const PerfettoSqlParser& parser);
+  base::Status IncludePackageImpl(sql_modules::RegisteredPackage&,
+                                  const std::string& key,
+                                  const PerfettoSqlParser&);
 
-  // Import a given file.
-  base::Status IncludeFileImpl(
-      sql_modules::RegisteredModule::ModuleFile& module,
+  // Include a given module.
+  base::Status IncludeModuleImpl(
+      sql_modules::RegisteredPackage::ModuleFile& module,
       const std::string& key,
       const PerfettoSqlParser& parser);
 
@@ -344,7 +344,7 @@ class PerfettoSqlEngine {
   DbSqliteModule::Context* runtime_table_context_ = nullptr;
   DbSqliteModule::Context* static_table_context_ = nullptr;
   DbSqliteModule::Context* static_table_fn_context_ = nullptr;
-  base::FlatHashMap<std::string, sql_modules::RegisteredModule> modules_;
+  base::FlatHashMap<std::string, sql_modules::RegisteredPackage> packages_;
   base::FlatHashMap<std::string, PerfettoSqlPreprocessor::Macro> macros_;
   std::unique_ptr<SqliteEngine> engine_;
 };

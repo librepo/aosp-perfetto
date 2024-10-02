@@ -696,19 +696,19 @@ base::Status PerfettoSqlEngine::ExecuteInclude(
 
   std::string key = include.key;
   if (key == "*") {
-    for (auto moduleIt = modules_.GetIterator(); moduleIt; ++moduleIt) {
-      RETURN_IF_ERROR(IncludeModuleImpl(moduleIt.value(), key, parser));
+    for (auto moduleIt = packages_.GetIterator(); moduleIt; ++moduleIt) {
+      RETURN_IF_ERROR(IncludePackageImpl(moduleIt.value(), key, parser));
     }
     return base::OkStatus();
   }
 
-  std::string module_name = sql_modules::GetModuleName(key);
+  std::string module_name = sql_modules::GetPackageName(key);
   auto* module = FindModule(module_name);
   if (!module) {
     return base::ErrStatus("INCLUDE: Unknown module name provided - %s",
                            key.c_str());
   }
-  return IncludeModuleImpl(*module, key, parser);
+  return IncludePackageImpl(*module, key, parser);
 }
 
 base::Status PerfettoSqlEngine::ExecuteCreateIndex(
@@ -758,35 +758,34 @@ base::Status PerfettoSqlEngine::ExecuteDropIndex(
   return base::OkStatus();
 }
 
-base::Status PerfettoSqlEngine::IncludeModuleImpl(
-    sql_modules::RegisteredModule& module,
+base::Status PerfettoSqlEngine::IncludePackageImpl(
+    sql_modules::RegisteredPackage& module,
     const std::string& key,
     const PerfettoSqlParser& parser) {
   if (!key.empty() && key.back() == '*') {
     // If the key ends with a wildcard, iterate through all the keys in the
     // module and include matching ones.
     std::string prefix = key.substr(0, key.size() - 1);
-    for (auto fileIt = module.include_key_to_file.GetIterator(); fileIt;
-         ++fileIt) {
+    for (auto fileIt = module.modules.GetIterator(); fileIt; ++fileIt) {
       if (!base::StartsWith(fileIt.key(), prefix))
         continue;
       PERFETTO_TP_TRACE(
           metatrace::Category::QUERY_TIMELINE,
           "Include (expanded from wildcard)",
           [&](metatrace::Record* r) { r->AddArg("Module", fileIt.key()); });
-      RETURN_IF_ERROR(IncludeFileImpl(fileIt.value(), fileIt.key(), parser));
+      RETURN_IF_ERROR(IncludeModuleImpl(fileIt.value(), fileIt.key(), parser));
     }
     return base::OkStatus();
   }
-  auto* module_file = module.include_key_to_file.Find(key);
+  auto* module_file = module.modules.Find(key);
   if (!module_file) {
     return base::ErrStatus("INCLUDE: unknown module '%s'", key.c_str());
   }
-  return IncludeFileImpl(*module_file, key, parser);
+  return IncludeModuleImpl(*module_file, key, parser);
 }
 
-base::Status PerfettoSqlEngine::IncludeFileImpl(
-    sql_modules::RegisteredModule::ModuleFile& file,
+base::Status PerfettoSqlEngine::IncludeModuleImpl(
+    sql_modules::RegisteredPackage::ModuleFile& file,
     const std::string& key,
     const PerfettoSqlParser& parser) {
   // INCLUDE is noop for already included files.
