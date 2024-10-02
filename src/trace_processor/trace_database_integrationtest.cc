@@ -769,7 +769,7 @@ no such column: t)");
 TEST_F(TraceProcessorIntegrationTest, ErrorMessageModule) {
   SqlModule module;
   module.name = "foo";
-  module.files.push_back(std::make_pair("foo.bar", "select t from slice"));
+  module.modules.push_back(std::make_pair("foo.bar", "select t from slice"));
 
   ASSERT_TRUE(Processor()->RegisterSqlModule(module).ok());
 
