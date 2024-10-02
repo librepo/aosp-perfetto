@@ -79,6 +79,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3668b31_f9fa98ec",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-02T17:42:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70677fa6_2db6a39c",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 6
+      },
+      "revId": "ca76ff920008a4403657684c2bec3e987294b990",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "feee6337_524ddbbd",
@@ -92,6 +116,30 @@
       "writtenOn": "2024-10-02T16:20:46Z",
       "side": 1,
       "message": "discussed offline. rather than exposing this here, can we have all the logic about deflickering and kicking off load in the tabpanel? so it stays in one place?\nThe alternative would be having a CurrentSelectionTabManager in the managers",
+      "range": {
+        "startLine": 187,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 4
+      },
+      "revId": "ca76ff920008a4403657684c2bec3e987294b990",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "478041bd_e9d89873",
+        "filename": "ui/src/public/selection.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-02T17:42:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "feee6337_524ddbbd",
       "range": {
         "startLine": 187,
         "startChar": 1,
