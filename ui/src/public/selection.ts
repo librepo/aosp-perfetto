@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import m from 'mithril';
 import {time, duration, TimeSpan} from '../base/time';
 import {Optional} from '../base/utils';
 import {Engine} from '../trace_processor/engine';
@@ -183,6 +184,10 @@ export interface SingleSelection extends TrackEventDetails {
   readonly kind: 'single';
   readonly trackUri: string;
   readonly eventId: number;
+  readonly detailsPanel?: {
+    render: () => m.Children;
+    isLoading: boolean;
+  };
 }
 
 export interface TrackEventDetails {
