@@ -35,6 +35,7 @@ import {ScrollHelper} from './scroll_helper';
 import {NoteManagerImpl} from './note_manager';
 import {SearchResult} from '../public/search';
 import {SelectionAggregationManager} from './selection_aggregation_manager';
+import {AsyncLimiter} from '../base/async_limiter';
 
 const INSTANT_FOCUS_DURATION = 1n;
 const INCOMPLETE_SLICE_DURATION = 30_000n;
@@ -74,18 +75,34 @@ export class SelectionManagerImpl implements SelectionManager {
     this.setSelection({kind: 'empty'});
   }
 
+  private readonly limiter = new AsyncLimiter();
+
   async selectTrackEvent(
     trackUri: string,
     eventId: number,
     opts?: SelectionOpts,
   ) {
-    const details = await this.trackManager
-      .getTrack(trackUri)
-      ?.track.getSelectionDetails?.(eventId);
+    const trackDescr = await this.trackManager.getTrack(trackUri);
+    if (!trackDescr) throw new Error('Unable to resolve track');
 
-    if (!details) {
-      throw new Error('Unable to resolve selection details');
-    }
+    // Selection details are required
+    const details = await trackDescr.track.getSelectionDetails?.(eventId);
+    if (!details) throw new Error('Unable to resolve selection details');
+
+    const getDetailsPanel = () => {
+      const detailsPanel = trackDescr.detailsPanel?.(eventId);
+      if (!detailsPanel) return undefined;
+
+      const dp = {render: () => detailsPanel?.render(), isLoading: true};
+
+      this.limiter.schedule(async () => {
+        await detailsPanel.load?.(eventId);
+        dp.isLoading = false;
+        raf.scheduleFullRedraw();
+      });
+
+      return dp;
+    };
 
     this.setSelection(
       {
@@ -93,6 +110,7 @@ export class SelectionManagerImpl implements SelectionManager {
         kind: 'single',
         trackUri,
         eventId,
+        detailsPanel: getDetailsPanel(),
       },
       opts,
     );
