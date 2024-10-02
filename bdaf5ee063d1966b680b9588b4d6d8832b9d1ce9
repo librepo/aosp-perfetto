@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36e168c6_23fa9e75",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-02T15:32:45Z",
+      "side": 1,
+      "message": "Can we change how this is called to integrate this into the switch?",
+      "range": {
+        "startLine": 562,
+        "startChar": 3,
+        "endLine": 575,
+        "endChar": 3
+      },
+      "revId": "bdaf5ee063d1966b680b9588b4d6d8832b9d1ce9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
