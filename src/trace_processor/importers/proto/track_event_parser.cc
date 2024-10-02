@@ -218,13 +218,6 @@ class TrackEventParser::EventImporter {
 
     RETURN_IF_ERROR(ParseTrackAssociation());
 
-    // Counter-type events don't support arguments (those are on the
-    // CounterDescriptor instead). All they have is a |{double_,}counter_value|.
-    if (event_.type() == TrackEvent::TYPE_COUNTER) {
-      ParseCounterEvent();
-      return base::OkStatus();
-    }
-
     // If we have legacy thread time / instruction count fields, also parse them
     // into the counters tables.
     ParseLegacyThreadTimeAndInstructionsAsCounters();
@@ -239,6 +232,8 @@ class TrackEventParser::EventImporter {
     char phase = static_cast<char>(ParsePhaseOrType());
 
     switch (phase) {
+      case 'C':  // TRACE_EVENT_PHASE_COUNTER.
+        return ParseCounterEvent();
       case 'B':  // TRACE_EVENT_PHASE_BEGIN.
         return ParseThreadBeginEvent();
       case 'E':  // TRACE_EVENT_PHASE_END.
@@ -555,13 +550,15 @@ class TrackEventParser::EventImporter {
         return utid_ ? 'E' : 'e';
       case TrackEvent::TYPE_INSTANT:
         return utid_ ? 'i' : 'n';
+      case TrackEvent::TYPE_COUNTER:
+        return 'C';
       default:
         PERFETTO_ELOG("unexpected event type %d", event_.type());
         return 0;
     }
   }
 
-  void ParseCounterEvent() {
+  base::Status ParseCounterEvent() {
     // Tokenizer ensures that TYPE_COUNTER events are associated with counter
     // tracks and have values.
     PERFETTO_DCHECK(storage_->counter_track_table().FindById(track_id_));
@@ -569,7 +566,9 @@ class TrackEventParser::EventImporter {
                     event_.has_double_counter_value());
 
     context_->event_tracker->PushCounter(
-        ts_, static_cast<double>(event_data_->counter_value), track_id_);
+        ts_, static_cast<double>(event_data_->counter_value), track_id_,
+        [this](BoundInserter* inserter) { ParseTrackEventArgs(inserter); });
+    return base::OkStatus();
   }
 
   void ParseLegacyThreadTimeAndInstructionsAsCounters() {
