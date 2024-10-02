@@ -83,7 +83,7 @@ int main(void) {
                     PerfettoTeProcessScopedFlow(flow_counter)));
     PERFETTO_TE(physics, PERFETTO_TE_COUNTER(),
                 PERFETTO_TE_REGISTERED_TRACK(&mycounter),
-                PERFETTO_TE_INT_COUNTER(79));
+                PERFETTO_TE_INT_COUNTER(79), PERFETTO_TE_ARG_STRING("cntr_arg", "foobar"));
     PERFETTO_TE(physics, PERFETTO_TE_INSTANT("name8"),
                 PERFETTO_TE_NAMED_TRACK("dynamictrack", 2,
                                         PerfettoTeProcessTrackUuid()),

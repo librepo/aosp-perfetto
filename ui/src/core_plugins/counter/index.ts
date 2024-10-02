@@ -203,7 +203,7 @@ class CounterPlugin implements PerfettoPlugin {
             unit,
           },
         }),
-        detailsPanel: new CounterDetailsPanel(ctx.engine, trackId, title),
+        detailsPanel: new CounterDetailsPanel(ctx, ctx.engine, trackId, title),
         getEventBounds: async (id) => {
           return await getCounterEventBounds(ctx.engine, trackId, id);
         },
@@ -282,7 +282,7 @@ class CounterPlugin implements PerfettoPlugin {
           trackId: trackId,
           options: getDefaultCounterOptions(name),
         }),
-        detailsPanel: new CounterDetailsPanel(ctx.engine, trackId, name),
+        detailsPanel: new CounterDetailsPanel(ctx, ctx.engine, trackId, name),
         getEventBounds: async (id) => {
           return await getCounterEventBounds(ctx.engine, trackId, id);
         },
@@ -352,7 +352,7 @@ class CounterPlugin implements PerfettoPlugin {
           trackId: trackId,
           options: getDefaultCounterOptions(name),
         }),
-        detailsPanel: new CounterDetailsPanel(ctx.engine, trackId, name),
+        detailsPanel: new CounterDetailsPanel(ctx, ctx.engine, trackId, name),
         getEventBounds: async (id) => {
           return await getCounterEventBounds(ctx.engine, trackId, id);
         },
@@ -413,7 +413,7 @@ class CounterPlugin implements PerfettoPlugin {
           trackId: trackId,
           options: getDefaultCounterOptions(name),
         }),
-        detailsPanel: new CounterDetailsPanel(ctx.engine, trackId, name),
+        detailsPanel: new CounterDetailsPanel(ctx, ctx.engine, trackId, name),
         getEventBounds: async (id) => {
           return await getCounterEventBounds(ctx.engine, trackId, id);
         },
@@ -456,7 +456,7 @@ class CounterPlugin implements PerfettoPlugin {
             trackId: trackId,
             options: getDefaultCounterOptions(name),
           }),
-          detailsPanel: new CounterDetailsPanel(ctx.engine, trackId, name),
+          detailsPanel: new CounterDetailsPanel(ctx, ctx.engine, trackId, name),
           getEventBounds: async (id) => {
             return await getCounterEventBounds(ctx.engine, trackId, id);
           },
