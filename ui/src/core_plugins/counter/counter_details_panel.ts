@@ -29,7 +29,11 @@ import {GridLayout} from '../../widgets/grid_layout';
 import {Section} from '../../widgets/section';
 import {Tree, TreeNode} from '../../widgets/tree';
 import {Timestamp} from '../../frontend/widgets/timestamp';
+import {hasArgs, renderArguments} from '../../frontend/slice_args';
 import {DurationWidget} from '../../frontend/widgets/duration';
+import {asArgSetId} from '../../trace_processor/sql_utils/core_types';
+import {Arg, getArgs} from '../../trace_processor/sql_utils/args';
+import {Trace} from '../../public/trace';
 
 interface CounterDetails {
   // The "left" timestamp of the counter sample T(N)
@@ -43,10 +47,14 @@ interface CounterDetails {
 
   // The delta between this sample's value and the previous one F(N) - F(N-1)
   delta: number;
+
+  // Args
+  args?: Arg[];
 }
 
 export class CounterDetailsPanel implements TrackSelectionDetailsPanel {
   private readonly queryLimiter = new AsyncLimiter();
+  private readonly trace: Trace;
   private readonly engine: Engine;
   private readonly trackId: number;
   private readonly rootTable: string;
@@ -55,11 +63,13 @@ export class CounterDetailsPanel implements TrackSelectionDetailsPanel {
   private counterDetails?: CounterDetails;
 
   constructor(
+    ctx: Trace,
     engine: Engine,
     trackId: number,
     trackName: string,
     rootTable = 'counter',
   ) {
+    this.trace = ctx;
     this.engine = engine;
     this.trackId = trackId;
     this.trackName = trackName;
@@ -85,7 +95,15 @@ export class CounterDetailsPanel implements TrackSelectionDetailsPanel {
 
   private renderView() {
     const counterInfo = this.counterDetails;
-    if (counterInfo) {
+      if (counterInfo) {
+      const args =
+          hasArgs(counterInfo.args) &&
+          m(
+              Section,
+              {title: 'Arguments'},
+              m(Tree, renderArguments(this.trace, counterInfo.args)),
+          );
+
       return m(
         DetailsShell,
         {title: 'Counter', description: `${this.trackName}`},
@@ -115,6 +133,7 @@ export class CounterDetailsPanel implements TrackSelectionDetailsPanel {
               }),
             ),
           ),
+          args
         ),
       );
     } else {
@@ -140,7 +159,8 @@ async function loadCounterDetails(
         ts as leftTs,
         value,
         LAG(value) OVER (ORDER BY ts) AS prevValue,
-        LEAD(ts) OVER (ORDER BY ts) AS rightTs
+        LEAD(ts) OVER (ORDER BY ts) AS rightTs,
+        arg_set_id AS argSetId
       FROM ${rootTable}
       WHERE track_id = ${trackId}
     )
@@ -153,6 +173,7 @@ async function loadCounterDetails(
     prevValue: NUM_NULL,
     leftTs: LONG,
     rightTs: LONG_NULL,
+    argSetId: NUM_NULL,
   });
   const value = row.value;
   const leftTs = Time.fromRaw(row.leftTs);
@@ -161,5 +182,12 @@ async function loadCounterDetails(
 
   const delta = value - prevValue;
   const duration = rightTs - leftTs;
-  return {ts: leftTs, value, delta, duration};
+  const argSetId = row.argSetId;
+
+    if (argSetId) {
+        const args = await getArgs(engine, asArgSetId(argSetId));
+        return {ts: leftTs, value, delta, duration, args};
+    } else {
+        return {ts: leftTs, value, delta, duration}
+    }
 }
