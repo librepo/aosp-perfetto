@@ -15,7 +15,6 @@
 import {globals} from '../../frontend/globals';
 import {NamedRow} from '../../frontend/named_slice_track';
 import {NewTrackArgs} from '../../frontend/track';
-import {CHROME_EVENT_LATENCY_TRACK_KIND} from '../../public/track_kinds';
 import {Slice} from '../../public/track';
 import {
   CustomSqlDetailsPanelConfig,
@@ -24,8 +23,8 @@ import {
 } from '../../frontend/tracks/custom_sql_table_slice_track';
 import {EventLatencySliceDetailsPanel} from './event_latency_details_panel';
 import {JANK_COLOR} from './jank_colors';
-import {ScrollJankPluginState} from './common';
 import {exists} from '../../base/utils';
+import {OnSliceClickArgs} from '../../frontend/base_slice_track';
 
 export const JANKY_LATENCY_NAME = 'Janky EventLatency';
 
@@ -35,19 +34,6 @@ export class EventLatencyTrack extends CustomSqlTableSliceTrack {
     private baseTable: string,
   ) {
     super(args);
-    ScrollJankPluginState.getInstance().registerTrack({
-      kind: CHROME_EVENT_LATENCY_TRACK_KIND,
-      trackUri: this.uri,
-      tableName: this.tableName,
-      detailsPanelConfig: this.getDetailsPanel(),
-    });
-  }
-
-  async onDestroy(): Promise<void> {
-    await super.onDestroy();
-    ScrollJankPluginState.getInstance().unregisterTrack(
-      CHROME_EVENT_LATENCY_TRACK_KIND,
-    );
   }
 
   getSqlSource(): string {
@@ -74,6 +60,11 @@ export class EventLatencyTrack extends CustomSqlTableSliceTrack {
     } else {
       return baseSlice;
     }
+  }
+
+  // TODO(altimin): CustomSqlTableSliceTrack must just go, this is a stop-gap solution until then.
+  override onSliceClick(args: OnSliceClickArgs<Slice>) {
+    this.trace.selection.selectTrackEvent(this.uri, args.slice.id);
   }
 
   onUpdatedSlices(slices: Slice[]) {

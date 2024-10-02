@@ -12,24 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {v4 as uuidv4} from 'uuid';
+import m from 'mithril';
 import {uuidv4Sql} from '../../base/uuid';
 import {generateSqlWithInternalLayout} from '../../common/internal_layout_utils';
 import {featureFlags} from '../../core/feature_flags';
-import {GenericSliceDetailsTabConfig} from '../../frontend/generic_slice_details_tab';
-import {BottomTabToSCSAdapter} from '../../public/utils';
 import {
   CHROME_EVENT_LATENCY_TRACK_KIND,
   CHROME_TOPLEVEL_SCROLLS_KIND,
-  CHROME_SCROLL_JANK_TRACK_KIND,
-  SCROLL_JANK_V3_TRACK_KIND,
 } from '../../public/track_kinds';
-import {NUM} from '../../trace_processor/query_result';
+import {LONG} from '../../trace_processor/query_result';
 import {Trace} from '../../public/trace';
 import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
-import {Engine} from '../../trace_processor/engine';
-import {ChromeTasksScrollJankTrack} from './chrome_tasks_scroll_jank_track';
-import {ENABLE_CHROME_SCROLL_JANK_PLUGIN} from './common';
 import {EventLatencySliceDetailsPanel} from './event_latency_details_panel';
 import {EventLatencyTrack, JANKY_LATENCY_NAME} from './event_latency_track';
 import {ScrollDetailsPanel} from './scroll_details_panel';
@@ -38,8 +31,14 @@ import {ScrollJankV3Track} from './scroll_jank_v3_track';
 import {TopLevelScrollTrack} from './scroll_track';
 import {ScrollJankCauseMap} from './scroll_jank_cause_map';
 import {TrackNode} from '../../public/workspace';
-import {getOrCreateGroupForThread} from '../../public/standard_groups';
-import {addQueryResultsTab} from '../../public/lib/query_table/query_result_tab';
+import {
+  EVENT_LATENCY_TRACK_URI,
+  JANKS_TRACK_URI,
+  SCROLLS_TRACK_URI,
+} from './selection_utils';
+import {DetailsPanel} from '../../public/details_panel';
+import {Selection} from '../../public/selection';
+import {Duration, Time} from '../../base/time';
 
 const ENABLE_SCROLL_JANK_PLUGIN_V2 = featureFlags.register({
   id: 'enableScrollJankPluginV2',
@@ -48,40 +47,32 @@ const ENABLE_SCROLL_JANK_PLUGIN_V2 = featureFlags.register({
   defaultValue: false,
 });
 
-class ChromeScrollJankPlugin implements PerfettoPlugin {
-  async onTraceLoad(ctx: Trace): Promise<void> {
-    if (ENABLE_CHROME_SCROLL_JANK_PLUGIN.get()) {
-      await this.addChromeScrollJankTrack(ctx);
+class DetailsPanelWrapper implements DetailsPanel {
+  private oldSelection?: Selection;
+  private panel?: DetailsPanel;
 
-      if (!(await isChromeTrace(ctx.engine))) {
-        return;
-      }
+  constructor(
+    private factory: (selection: Selection) => DetailsPanel | undefined,
+  ) {}
 
-      // Initialise the chrome_tasks_delaying_input_processing table. It will be
-      // used in the tracks above.
-      await ctx.engine.query(`
-        INCLUDE PERFETTO MODULE deprecated.v42.common.slices;
-        SELECT RUN_METRIC(
-          'chrome/chrome_tasks_delaying_input_processing.sql',
-          'duration_causing_jank_ms',
-          /* duration_causing_jank_ms = */ '8');`);
-
-      const query = `
-         select
-           s1.full_name,
-           s1.duration_ms,
-           s1.slice_id,
-           s1.thread_dur_ms,
-           s2.id,
-           s2.ts,
-           s2.dur,
-           s2.track_id
-         from chrome_tasks_delaying_input_processing s1
-         join slice s2 on s1.slice_id=s2.id
-         `;
-      addQueryResultsTab(ctx, {query, title: 'Scroll Jank: long tasks'});
+  render(selection: Selection): m.Children {
+    // Detect selection changes, assuming selection is immutable
+    if (selection !== this.oldSelection) {
+      this.oldSelection = selection;
+      this.panel = this.factory(selection);
     }
 
+    return this.panel?.render(selection);
+  }
+
+  // Note: Must be called after render()
+  isLoading(): boolean {
+    return this.panel?.isLoading?.() ?? false;
+  }
+}
+
+class ChromeScrollJankPlugin implements PerfettoPlugin {
+  async onTraceLoad(ctx: Trace): Promise<void> {
     if (ENABLE_SCROLL_JANK_PLUGIN_V2.get()) {
       const group = new TrackNode({
         title: 'Chrome Scroll Jank',
@@ -95,45 +86,6 @@ class ChromeScrollJankPlugin implements PerfettoPlugin {
       ctx.workspace.addChildInOrder(group);
       group.expand();
     }
-  }
-
-  private async addChromeScrollJankTrack(ctx: Trace): Promise<void> {
-    const queryResult = await ctx.engine.query(`
-      select
-        utid,
-        upid
-      from thread
-      where name='CrBrowserMain'
-    `);
-
-    if (queryResult.numRows() === 0) {
-      return;
-    }
-
-    const it = queryResult.firstRow({
-      utid: NUM,
-      upid: NUM,
-    });
-
-    const {upid, utid} = it;
-    const uri = 'perfetto.ChromeScrollJank';
-    const title = 'Scroll Jank causes - long tasks';
-    ctx.tracks.registerTrack({
-      uri,
-      title,
-      tags: {
-        kind: CHROME_SCROLL_JANK_TRACK_KIND,
-        upid,
-        utid,
-      },
-      track: new ChromeTasksScrollJankTrack({
-        trace: ctx,
-        uri,
-      }),
-    });
-    const group = getOrCreateGroupForThread(ctx.workspace, utid);
-    const track = new TrackNode({uri, title});
-    group.addChildInOrder(track);
   }
 
   private async addTopLevelScrollTrack(
@@ -158,27 +110,34 @@ class ChromeScrollJankPlugin implements PerfettoPlugin {
         trace: ctx,
         uri,
       }),
+      getEventBounds: async (id: number) => {
+        const queryResult = await ctx.engine.query(`
+          SELECT ts, dur
+          FROM chrome_scrolls
+          WHERE id = ${id}
+        `);
+
+        const it = queryResult.iter({ts: LONG, dur: LONG});
+        if (!it.valid()) return;
+        return {
+          ts: Time.fromRaw(it.ts),
+          dur: Duration.fromRaw(it.dur),
+        };
+      },
     });
 
     const track = new TrackNode({uri, title});
     group.addChildInOrder(track);
 
     ctx.tabs.registerDetailsPanel(
-      new BottomTabToSCSAdapter({
-        tabFactory: (selection) => {
-          if (
-            selection.kind === 'GENERIC_SLICE' &&
-            selection.detailsPanelConfig.kind === ScrollDetailsPanel.kind
-          ) {
-            const config = selection.detailsPanelConfig.config;
-            return new ScrollDetailsPanel({
-              config: config as GenericSliceDetailsTabConfig,
-              trace: ctx,
-              uuid: uuidv4(),
-            });
-          }
-          return undefined;
-        },
+      new DetailsPanelWrapper((selection) => {
+        if (
+          selection.kind === 'single' &&
+          selection.trackUri === SCROLLS_TRACK_URI
+        ) {
+          return new ScrollDetailsPanel(ctx, selection.eventId);
+        }
+        return undefined;
       }),
     );
   }
@@ -293,28 +252,34 @@ class ChromeScrollJankPlugin implements PerfettoPlugin {
         kind: CHROME_EVENT_LATENCY_TRACK_KIND,
       },
       track: new EventLatencyTrack({trace: ctx, uri}, baseTable),
+      getEventBounds: async (id: number) => {
+        const queryResult = await ctx.engine.query(`
+          SELECT ts, dur
+          FROM slice
+          WHERE id = ${id}
+        `);
+
+        const it = queryResult.iter({ts: LONG, dur: LONG});
+        if (!it.valid()) return;
+        return {
+          ts: Time.fromRaw(it.ts),
+          dur: Duration.fromRaw(it.dur),
+        };
+      },
     });
 
     const track = new TrackNode({uri, title});
     group.addChildInOrder(track);
 
     ctx.tabs.registerDetailsPanel(
-      new BottomTabToSCSAdapter({
-        tabFactory: (selection) => {
-          if (
-            selection.kind === 'GENERIC_SLICE' &&
-            selection.detailsPanelConfig.kind ===
-              EventLatencySliceDetailsPanel.kind
-          ) {
-            const config = selection.detailsPanelConfig.config;
-            return new EventLatencySliceDetailsPanel({
-              config: config as GenericSliceDetailsTabConfig,
-              trace: ctx,
-              uuid: uuidv4(),
-            });
-          }
-          return undefined;
-        },
+      new DetailsPanelWrapper((selection) => {
+        if (
+          selection.kind === 'single' &&
+          selection.trackUri === EVENT_LATENCY_TRACK_URI
+        ) {
+          return new EventLatencySliceDetailsPanel(ctx, selection.eventId);
+        }
+        return undefined;
       }),
     );
   }
@@ -327,58 +292,47 @@ class ChromeScrollJankPlugin implements PerfettoPlugin {
       `INCLUDE PERFETTO MODULE chrome.scroll_jank.scroll_jank_intervals`,
     );
 
-    const uri = 'perfetto.ChromeScrollJank#scrollJankV3';
+    const uri = JANKS_TRACK_URI;
     const title = 'Chrome Scroll Janks';
 
     ctx.tracks.registerTrack({
       uri,
       title,
-      tags: {
-        kind: SCROLL_JANK_V3_TRACK_KIND,
-      },
       track: new ScrollJankV3Track({
         trace: ctx,
         uri,
       }),
+      getEventBounds: async (id: number) => {
+        const queryResult = await ctx.engine.query(`
+          SELECT ts, dur
+          FROM chrome_janky_frame_presentation_intervals
+          WHERE id = ${id}
+        `);
+
+        const it = queryResult.iter({ts: LONG, dur: LONG});
+        if (!it.valid()) return;
+        return {
+          ts: Time.fromRaw(it.ts),
+          dur: Duration.fromRaw(it.dur),
+        };
+      },
     });
 
     const track = new TrackNode({uri, title});
     group.addChildInOrder(track);
 
     ctx.tabs.registerDetailsPanel(
-      new BottomTabToSCSAdapter({
-        tabFactory: (selection) => {
-          if (
-            selection.kind === 'GENERIC_SLICE' &&
-            selection.detailsPanelConfig.kind === ScrollJankV3DetailsPanel.kind
-          ) {
-            const config = selection.detailsPanelConfig.config;
-            return new ScrollJankV3DetailsPanel({
-              config: config as GenericSliceDetailsTabConfig,
-              trace: ctx,
-              uuid: uuidv4(),
-            });
-          }
-          return undefined;
-        },
+      new DetailsPanelWrapper((selection) => {
+        if (
+          selection.kind === 'single' &&
+          selection.trackUri === JANKS_TRACK_URI
+        ) {
+          return new ScrollJankV3DetailsPanel(ctx, selection.eventId);
+        }
+        return undefined;
       }),
     );
   }
-}
-
-async function isChromeTrace(engine: Engine) {
-  const queryResult = await engine.query(`
-      select utid, upid
-      from thread
-      where name='CrBrowserMain'
-      `);
-
-  const it = queryResult.iter({
-    utid: NUM,
-    upid: NUM,
-  });
-
-  return it.valid();
 }
 
 export const plugin: PluginDescriptor = {

@@ -31,8 +31,6 @@ export const CHROME_TOPLEVEL_SCROLLS_KIND =
   'org.chromium.TopLevelScrolls.scrolls';
 export const CHROME_EVENT_LATENCY_TRACK_KIND =
   'org.chromium.ScrollJank.event_latencies';
-export const SCROLL_JANK_V3_TRACK_KIND =
-  'org.chromium.ScrollJank.scroll_jank_v3_track';
 export const CHROME_SCROLL_JANK_TRACK_KIND =
   'org.chromium.ScrollJank.BrowserUIThreadLongTasks';
 export const ANDROID_LOGS_TRACK_KIND = 'AndroidLogTrack';

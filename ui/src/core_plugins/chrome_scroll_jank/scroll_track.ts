@@ -19,8 +19,9 @@ import {
   CustomSqlTableDefConfig,
   CustomSqlTableSliceTrack,
 } from '../../frontend/tracks/custom_sql_table_slice_track';
-import {ScrollJankPluginState} from './common';
 import {ScrollDetailsPanel} from './scroll_details_panel';
+import {OnSliceClickArgs} from '../../frontend/base_slice_track';
+import {Slice} from '../../public/track';
 
 export class TopLevelScrollTrack extends CustomSqlTableSliceTrack {
   public static kind = CHROME_TOPLEVEL_SCROLLS_KIND;
@@ -44,19 +45,10 @@ export class TopLevelScrollTrack extends CustomSqlTableSliceTrack {
 
   constructor(args: NewTrackArgs) {
     super(args);
-
-    ScrollJankPluginState.getInstance().registerTrack({
-      kind: TopLevelScrollTrack.kind,
-      trackUri: this.uri,
-      tableName: this.tableName,
-      detailsPanelConfig: this.getDetailsPanel(),
-    });
   }
 
-  async onDestroy(): Promise<void> {
-    await super.onDestroy();
-    ScrollJankPluginState.getInstance().unregisterTrack(
-      TopLevelScrollTrack.kind,
-    );
+  // TODO(altimin): CustomSqlTableSliceTrack must just go, this is a stop-gap solution until then.
+  override onSliceClick(args: OnSliceClickArgs<Slice>) {
+    this.trace.selection.selectTrackEvent(this.uri, args.slice.id);
   }
 }
