@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "068a5c4d_172a02be",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-02T12:10:14Z",
+      "side": 1,
+      "message": "nit: Package?",
+      "range": {
+        "startLine": 34,
+        "startChar": 31,
+        "endLine": 34,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "32fa73b8_836e339d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine_unittest.cc",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "sql_modules::RegisteredPackage CreateTestPackage(\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine_unittest.cc",
+              "range": {
+                "startLine": 288,
+                "startChar": 0,
+                "endLine": 289,
+                "endChar": 0
+              },
+              "replacement": "      \"foo\", CreateTestPackage(\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine_unittest.cc",
+              "range": {
+                "startLine": 292,
+                "startChar": 0,
+                "endLine": 293,
+                "endChar": 0
+              },
+              "replacement": "      CreateTestPackage(\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine_unittest.cc",
+              "range": {
+                "startLine": 304,
+                "startChar": 0,
+                "endLine": 305,
+                "endChar": 0
+              },
+              "replacement": "      \"foo\", CreateTestPackage({\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine_unittest.cc",
+              "range": {
+                "startLine": 310,
+                "startChar": 0,
+                "endLine": 311,
+                "endChar": 0
+              },
+              "replacement": "      CreateTestPackage(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "86d6439f32cb0292500caf2770b57cb9a696116b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
