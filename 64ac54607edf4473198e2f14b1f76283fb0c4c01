@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44ccff2c_c7c722e0",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-02T18:06:42Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think this comment is accurate. Legacy counters *should* go through the switch below.",
+      "range": {
+        "startLine": 221,
+        "startChar": 50,
+        "endLine": 222,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7744ab40_d5b8c429",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/track_event_parser.cc",
+              "range": {
+                "startLine": 221,
+                "startChar": 0,
+                "endLine": 223,
+                "endChar": 0
+              },
+              "replacement": "    // Non-legacy counters are treated differently.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "64ac54607edf4473198e2f14b1f76283fb0c4c01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d690ec82_354d5add",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-02T18:06:42Z",
+      "side": 1,
+      "message": "I\u0027d consider moving this jsut before the phase so that the thread time and extra ones are still parsed.",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f10e13e3_42ba05ec",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/track_event_parser.cc",
+              "range": {
+                "startLine": 203,
+                "startChar": 0,
+                "endLine": 203,
+                "endChar": 0
+              },
+              "replacement": "    // Non-legacy counters are treated differently. Legacy counters do not have a track_id_ and\n    // should not go through the switch below.\n    if (event_.type() \u003d\u003d TrackEvent::TYPE_COUNTER) {\n      ParseCounterEvent();\n      return base::OkStatus();\n    }\n\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/track_event_parser.cc",
+              "range": {
+                "startLine": 220,
+                "startChar": 0,
+                "endLine": 227,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "64ac54607edf4473198e2f14b1f76283fb0c4c01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
