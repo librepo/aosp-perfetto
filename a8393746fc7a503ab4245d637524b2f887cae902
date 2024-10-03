@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cd774b2_5c62d11a",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2024-10-03T19:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5feb21ae_0553ad7f",
+      "range": {
+        "startLine": 113,
+        "startChar": 6,
+        "endLine": 113,
+        "endChar": 7
+      },
+      "revId": "a8393746fc7a503ab4245d637524b2f887cae902",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50587b39_36f1499a",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-03T11:25:14Z",
       "side": 1,
       "message": "Combine those 3 using WITH if needed. It might also be better to use TABLE, not VIEW, for performance.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 41
+      },
+      "revId": "a8393746fc7a503ab4245d637524b2f887cae902",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41b4fe3a_cc6aabcf",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2024-10-03T19:03:09Z",
+      "side": 1,
+      "message": "TABLE helped a lot now, the metrics are calculated very fast.",
+      "parentUuid": "50587b39_36f1499a",
       "range": {
         "startLine": 94,
         "startChar": 0,
@@ -94,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "689eac2d_7de717ef",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2024-10-03T19:03:09Z",
+      "side": 1,
+      "message": "It is not ok with tables, but JOINS were also not helping\nThanks",
+      "parentUuid": "b54bda6d_e3cf4ecc",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 67
+      },
+      "revId": "a8393746fc7a503ab4245d637524b2f887cae902",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "640fea0b_d44ff432",
@@ -117,6 +189,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23d74918_0df11bc4",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2024-10-03T19:03:09Z",
+      "side": 1,
+      "message": "Was looking for the runtime and the total_time the slice spend on the thread",
+      "parentUuid": "640fea0b_d44ff432",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 56
+      },
+      "revId": "a8393746fc7a503ab4245d637524b2f887cae902",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a81e81e7_7f8e8fb9",
@@ -130,6 +226,30 @@
       "writtenOn": "2024-10-03T11:25:14Z",
       "side": 1,
       "message": "cast_double!",
+      "range": {
+        "startLine": 181,
+        "startChar": 8,
+        "endLine": 181,
+        "endChar": 50
+      },
+      "revId": "a8393746fc7a503ab4245d637524b2f887cae902",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70e40c22_9b5fdcdf",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2024-10-03T19:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a81e81e7_7f8e8fb9",
       "range": {
         "startLine": 181,
         "startChar": 8,
@@ -177,6 +297,30 @@
           ]
         }
       ],
+      "revId": "a8393746fc7a503ab4245d637524b2f887cae902",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44887927_6af77865",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2024-10-03T19:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64fccba1_2db71f08",
+      "range": {
+        "startLine": 232,
+        "startChar": 16,
+        "endLine": 232,
+        "endChar": 18
+      },
       "revId": "a8393746fc7a503ab4245d637524b2f887cae902",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
