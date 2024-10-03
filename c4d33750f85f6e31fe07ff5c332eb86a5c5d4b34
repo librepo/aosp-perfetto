@@ -67,6 +67,30 @@
       ],
       "revId": "c4d33750f85f6e31fe07ff5c332eb86a5c5d4b34",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f30f09b_aec688e9",
+        "filename": "ui/src/core_plugins/heap_profile/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-03T08:45:57Z",
+      "side": 1,
+      "message": "Actually this will slow down trace load a fair amount as it\u0027s walking the object table",
+      "parentUuid": "cd755bc1_80f779fb",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 25
+      },
+      "revId": "c4d33750f85f6e31fe07ff5c332eb86a5c5d4b34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
