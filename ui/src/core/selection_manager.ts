@@ -15,26 +15,22 @@
 import {assertTrue, assertUnreachable} from '../base/logging';
 import {
   Selection,
-  LegacySelection,
   Area,
   SelectionOpts,
   SelectionManager,
   AreaSelectionAggregator,
   SqlSelectionResolver,
 } from '../public/selection';
-import {duration, Time, time, TimeSpan} from '../base/time';
-import {
-  GenericSliceDetailsTabConfig,
-  GenericSliceDetailsTabConfigBase,
-} from '../public/details_panel';
+import {TimeSpan} from '../base/time';
 import {raf} from './raf_scheduler';
-import {exists, Optional} from '../base/utils';
+import {Optional} from '../base/utils';
 import {TrackManagerImpl} from './track_manager';
 import {Engine} from '../trace_processor/engine';
 import {ScrollHelper} from './scroll_helper';
 import {NoteManagerImpl} from './note_manager';
 import {SearchResult} from '../public/search';
 import {SelectionAggregationManager} from './selection_aggregation_manager';
+import {BigintMath} from '../base/bigint_math';
 
 const INSTANT_FOCUS_DURATION = 1n;
 const INCOMPLETE_SLICE_DURATION = 30_000n;
@@ -49,7 +45,6 @@ const INCOMPLETE_SLICE_DURATION = 30_000n;
 //    requires querying the SQL engine, which is an async operation.
 export class SelectionManagerImpl implements SelectionManager {
   private _selection: Selection = {kind: 'empty'};
-  private _selectedDetails?: LegacySelectionDetails;
   private _aggregationManager: SelectionAggregationManager;
   // Incremented every time _selection changes.
   private readonly selectionResolvers = new Array<SqlSelectionResolver>();
@@ -177,60 +172,8 @@ export class SelectionManagerImpl implements SelectionManager {
     });
   }
 
-  // There is no matching addLegacy as we did not support multi-single
-  // selection with the legacy selection system.
-  selectLegacy(legacySelection: LegacySelection, opts?: SelectionOpts): void {
-    this.setSelection(
-      {
-        kind: 'legacy',
-        legacySelection,
-      },
-      opts,
-    );
-  }
-
-  selectGenericSlice(args: {
-    id: number;
-    sqlTableName: string;
-    start: time;
-    duration: duration;
-    trackUri: string;
-    detailsPanelConfig: {
-      kind: string;
-      config: GenericSliceDetailsTabConfigBase;
-    };
-  }): void {
-    const detailsPanelConfig: GenericSliceDetailsTabConfig = {
-      id: args.id,
-      ...args.detailsPanelConfig.config,
-    };
-    this.setSelection({
-      kind: 'legacy',
-      legacySelection: {
-        kind: 'GENERIC_SLICE',
-        id: args.id,
-        sqlTableName: args.sqlTableName,
-        start: args.start,
-        duration: args.duration,
-        trackUri: args.trackUri,
-        detailsPanelConfig: {
-          kind: args.detailsPanelConfig.kind,
-          config: detailsPanelConfig,
-        },
-      },
-    });
-  }
-
   get selection(): Selection {
     return this._selection;
-  }
-
-  get legacySelection(): LegacySelection | null {
-    return toLegacySelection(this._selection);
-  }
-
-  get legacySelectionDetails(): LegacySelectionDetails | undefined {
-    return this._selectedDetails;
   }
 
   registerSqlSelectionResolver(resolver: SqlSelectionResolver): void {
@@ -321,17 +264,32 @@ export class SelectionManagerImpl implements SelectionManager {
       switch (this.selection.kind) {
         case 'track_event':
           return this.selection.trackUri;
-        case 'legacy':
-          return this.selection.legacySelection.trackUri;
+        // TODO(stevegolton): Maybe handle scrolling to area and note selections.
         default:
           return undefined;
       }
     })();
-    const range = this.findTimeRangeOfSelection();
+    const focusRange = this.findFocusRangeOfSelection();
     this.scrollHelper.scrollTo({
-      time: range ? {...range} : undefined,
+      time: focusRange ? {...focusRange} : undefined,
       track: uri ? {uri: uri, expandGroup: true} : undefined,
     });
+  }
+
+  private findFocusRangeOfSelection(): Optional<TimeSpan> {
+    const sel = this.selection;
+    if (sel.kind === 'track_event') {
+      // The focus range of slices is different to that of the actual span
+      if (sel.dur === -1n) {
+        return TimeSpan.fromTimeAndDuration(sel.ts, INCOMPLETE_SLICE_DURATION);
+      } else if (sel.dur === 0n) {
+        return TimeSpan.fromTimeAndDuration(sel.ts, INSTANT_FOCUS_DURATION);
+      } else {
+        return TimeSpan.fromTimeAndDuration(sel.ts, sel.dur);
+      }
+    } else {
+      return this.findTimeRangeOfSelection();
+    }
   }
 
   findTimeRangeOfSelection(): Optional<TimeSpan> {
@@ -355,19 +313,7 @@ export class SelectionManagerImpl implements SelectionManager {
         }
       }
     } else if (sel.kind === 'track_event') {
-      return TimeSpan.fromTimeAndDuration(sel.ts, sel.dur);
-    }
-
-    const legacySel = this.legacySelection;
-    if (!exists(legacySel)) {
-      return undefined;
-    }
-
-    if (legacySel.kind === 'GENERIC_SLICE') {
-      return findTimeRangeOfSlice({
-        ts: legacySel.start,
-        dur: legacySel.duration,
-      });
+      return TimeSpan.fromTimeAndDuration(sel.ts, BigintMath.max(0n, sel.dur));
     }
 
     return undefined;
@@ -376,52 +322,4 @@ export class SelectionManagerImpl implements SelectionManager {
   get aggregation() {
     return this._aggregationManager;
   }
-}
-
-function toLegacySelection(selection: Selection): LegacySelection | null {
-  switch (selection.kind) {
-    case 'area':
-    case 'track_event':
-    case 'empty':
-    case 'note':
-      return null;
-    case 'union':
-      for (const child of selection.selections) {
-        const result = toLegacySelection(child);
-        if (result !== null) {
-          return result;
-        }
-      }
-      return null;
-    case 'legacy':
-      return selection.legacySelection;
-    default:
-      assertUnreachable(selection);
-      return null;
-  }
-}
-
-// Returns the start and end points of a slice-like object If slice is instant
-// or incomplete, dummy time will be returned which instead.
-function findTimeRangeOfSlice(slice: {ts?: time; dur?: duration}): TimeSpan {
-  if (exists(slice.ts) && exists(slice.dur)) {
-    if (slice.dur === -1n) {
-      return TimeSpan.fromTimeAndDuration(slice.ts, INCOMPLETE_SLICE_DURATION);
-    } else if (slice.dur === 0n) {
-      return TimeSpan.fromTimeAndDuration(slice.ts, INSTANT_FOCUS_DURATION);
-    } else {
-      return TimeSpan.fromTimeAndDuration(slice.ts, slice.dur);
-    }
-  } else {
-    // TODO(primiano): unclear why we dont return undefined here.
-    return new TimeSpan(Time.INVALID, Time.INVALID);
-  }
-}
-
-export interface LegacySelectionDetails {
-  ts?: time;
-  dur?: duration;
-  // Additional information for sched selection, used to draw the wakeup arrow.
-  wakeupTs?: time;
-  wakerCpu?: number;
 }
