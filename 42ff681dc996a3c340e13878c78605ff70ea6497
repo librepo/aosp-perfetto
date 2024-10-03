@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e50b3024_598be7b8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_freq.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-03T11:27:22Z",
+      "side": 1,
+      "message": "Please use ucpu rather than CPU if possible",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "42ff681dc996a3c340e13878c78605ff70ea6497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a58b250_67424ce7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_freq_idle.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-03T11:27:22Z",
+      "side": 1,
+      "message": "This is a perfect case for _interval_intersect_single! macro",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 39
+      },
+      "revId": "42ff681dc996a3c340e13878c78605ff70ea6497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
