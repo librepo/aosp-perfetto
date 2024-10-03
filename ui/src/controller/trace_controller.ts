@@ -172,12 +172,15 @@ export class TraceController extends Controller<States> {
         loadTrace(this.engineCfg.source, this.engineCfg.id)
           .then((traceImpl) => {
             this.trace = traceImpl;
-            globals.dispatch(Actions.runControllers({}));
-            AppImpl.instance.setIsLoadingTrace(false);
           })
           .catch((err) => {
             updateStatus(`${err}`);
             throw err;
+          })
+          .finally(() => {
+            globals.dispatch(Actions.runControllers({}));
+            AppImpl.instance.setIsLoadingTrace(false);
+            AppImpl.instance.omnibox.reset();
           });
         break;
 
@@ -345,18 +348,17 @@ export class TraceController extends Controller<States> {
     {
       // Check if we have any ftrace events at all
       const query = `
-        select
-          *
-        from ftrace_event
-        limit 1`;
+          select
+            *
+          from ftrace_event
+          limit 1`;
 
       const res = await engine.query(query);
       publishHasFtrace(res.numRows() > 0);
     }
 
-    const pendingDeeplink = globals.state.pendingDeeplink;
+    const pendingDeeplink = AppImpl.instance.getAndClearInitialRouteArgs();
     if (pendingDeeplink !== undefined) {
-      globals.dispatch(Actions.clearPendingDeeplink({}));
       await selectPendingDeeplink(trace, pendingDeeplink);
       if (
         pendingDeeplink.visStart !== undefined &&
@@ -424,13 +426,13 @@ export class TraceController extends Controller<States> {
     }
 
     const query = `
-      select
-        id,
-        track_id as traceProcessorTrackId,
-        type
-      from slice
-      where ${conditions.join(' and ')}
-    ;`;
+        select
+          id,
+          track_id as traceProcessorTrackId,
+          type
+        from slice
+        where ${conditions.join(' and ')}
+      ;`;
 
     const result = await trace.engine.query(query);
     if (result.numRows() > 0) {
@@ -465,17 +467,17 @@ export class TraceController extends Controller<States> {
   async function listThreads(engine: Engine) {
     updateStatus('Reading thread list');
     const query = `select
-        utid,
-        tid,
-        pid,
-        ifnull(thread.name, '') as threadName,
-        ifnull(
-          case when length(process.name) > 0 then process.name else null end,
-          thread.name) as procName,
-        process.cmdline as cmdline
-        from (select * from thread order by upid) as thread
-        left join (select * from process order by upid) as process
-        using(upid)`;
+          utid,
+          tid,
+          pid,
+          ifnull(thread.name, '') as threadName,
+          ifnull(
+            case when length(process.name) > 0 then process.name else null end,
+            thread.name) as procName,
+          process.cmdline as cmdline
+          from (select * from thread order by upid) as thread
+          left join (select * from process order by upid) as process
+          using(upid)`;
     const result = await engine.query(query);
     const threads: ThreadDesc[] = [];
     const it = result.iter({
@@ -542,21 +544,21 @@ export class TraceController extends Controller<States> {
 
     // Slices overview.
     const sliceResult = await engine.query(`select
-            bucket,
-            upid,
-            ifnull(sum(utid_sum) / cast(${stepSize} as float), 0) as load
-          from thread
-          inner join (
-            select
-              ifnull(cast((ts - ${trace.start})/${stepSize} as int), 0) as bucket,
-              sum(dur) as utid_sum,
-              utid
-            from slice
-            inner join thread_track on slice.track_id = thread_track.id
-            group by bucket, utid
-          ) using(utid)
-          where upid is not null
-          group by bucket, upid`);
+              bucket,
+              upid,
+              ifnull(sum(utid_sum) / cast(${stepSize} as float), 0) as load
+            from thread
+            inner join (
+              select
+                ifnull(cast((ts - ${trace.start})/${stepSize} as int), 0) as bucket,
+                sum(dur) as utid_sum,
+                utid
+              from slice
+              inner join thread_track on slice.track_id = thread_track.id
+              group by bucket, utid
+            ) using(utid)
+            where upid is not null
+            group by bucket, upid`);
 
     const slicesData: {[key: string]: QuantizedLoad[]} = {};
     const it = sliceResult.iter({bucket: LONG, upid: NUM, load: NUM});
@@ -583,50 +585,50 @@ export class TraceController extends Controller<States> {
     // Create the helper tables for all the annotations related data.
     // NULL in min/max means "figure it out per track in the usual way".
     await engine.query(`
-      CREATE TABLE annotation_counter_track(
-        id INTEGER PRIMARY KEY,
-        name STRING,
-        __metric_name STRING,
-        upid INTEGER,
-        min_value DOUBLE,
-        max_value DOUBLE
-      );
-    `);
+        CREATE TABLE annotation_counter_track(
+          id INTEGER PRIMARY KEY,
+          name STRING,
+          __metric_name STRING,
+          upid INTEGER,
+          min_value DOUBLE,
+          max_value DOUBLE
+        );
+      `);
     updateStatus('Creating annotation slice track table');
     await engine.query(`
-      CREATE TABLE annotation_slice_track(
-        id INTEGER PRIMARY KEY,
-        name STRING,
-        __metric_name STRING,
-        upid INTEGER,
-        group_name STRING
-      );
-    `);
+        CREATE TABLE annotation_slice_track(
+          id INTEGER PRIMARY KEY,
+          name STRING,
+          __metric_name STRING,
+          upid INTEGER,
+          group_name STRING
+        );
+      `);
 
     updateStatus('Creating annotation counter table');
     await engine.query(`
-      CREATE TABLE annotation_counter(
-        id BIGINT,
-        track_id INT,
-        ts BIGINT,
-        value DOUBLE,
-        PRIMARY KEY (track_id, ts)
-      ) WITHOUT ROWID;
-    `);
+        CREATE TABLE annotation_counter(
+          id BIGINT,
+          track_id INT,
+          ts BIGINT,
+          value DOUBLE,
+          PRIMARY KEY (track_id, ts)
+        ) WITHOUT ROWID;
+      `);
     updateStatus('Creating annotation slice table');
     await engine.query(`
-      CREATE TABLE annotation_slice(
-        id INTEGER PRIMARY KEY,
-        track_id INT,
-        ts BIGINT,
-        dur BIGINT,
-        thread_dur BIGINT,
-        depth INT,
-        cat STRING,
-        name STRING,
-        UNIQUE(track_id, ts)
-      );
-    `);
+        CREATE TABLE annotation_slice(
+          id INTEGER PRIMARY KEY,
+          track_id INT,
+          ts BIGINT,
+          dur BIGINT,
+          thread_dur BIGINT,
+          depth INT,
+          cat STRING,
+          name STRING,
+          UNIQUE(track_id, ts)
+        );
+      `);
 
     const availableMetrics = [];
     const metricsResult = await engine.query('select name from trace_metrics');
@@ -679,67 +681,67 @@ export class TraceController extends Controller<States> {
           : 'NULL AS group_name';
         if (hasSliceName && hasDur) {
           await engine.query(`
-            INSERT INTO annotation_slice_track(
-              name, __metric_name, upid, group_name)
-            SELECT DISTINCT
-              track_name,
-              '${metric}' as metric_name,
-              ${upidColumnSelect},
-              ${groupNameColumn}
-            FROM ${metric}_event
-            WHERE track_type = 'slice'
-          `);
+              INSERT INTO annotation_slice_track(
+                name, __metric_name, upid, group_name)
+              SELECT DISTINCT
+                track_name,
+                '${metric}' as metric_name,
+                ${upidColumnSelect},
+                ${groupNameColumn}
+              FROM ${metric}_event
+              WHERE track_type = 'slice'
+            `);
           await engine.query(`
-            INSERT INTO annotation_slice(
-              track_id, ts, dur, thread_dur, depth, cat, name
-            )
-            SELECT
-              t.id AS track_id,
-              ts,
-              dur,
-              NULL as thread_dur,
-              0 AS depth,
-              a.track_name as cat,
-              slice_name AS name
-            FROM ${metric}_event a
-            JOIN annotation_slice_track t
-            ON a.track_name = t.name AND t.__metric_name = '${metric}'
-            ORDER BY t.id, ts
-          `);
+              INSERT INTO annotation_slice(
+                track_id, ts, dur, thread_dur, depth, cat, name
+              )
+              SELECT
+                t.id AS track_id,
+                ts,
+                dur,
+                NULL as thread_dur,
+                0 AS depth,
+                a.track_name as cat,
+                slice_name AS name
+              FROM ${metric}_event a
+              JOIN annotation_slice_track t
+              ON a.track_name = t.name AND t.__metric_name = '${metric}'
+              ORDER BY t.id, ts
+            `);
         }
 
         if (hasValue) {
           const minMax = await engine.query(`
-            SELECT
-              IFNULL(MIN(value), 0) as minValue,
-              IFNULL(MAX(value), 0) as maxValue
-            FROM ${metric}_event
-            WHERE ${upidColumnWhere} != 0`);
+              SELECT
+                IFNULL(MIN(value), 0) as minValue,
+                IFNULL(MAX(value), 0) as maxValue
+              FROM ${metric}_event
+              WHERE ${upidColumnWhere} != 0`);
           const row = minMax.firstRow({minValue: NUM, maxValue: NUM});
           await engine.query(`
-            INSERT INTO annotation_counter_track(
-              name, __metric_name, min_value, max_value, upid)
-            SELECT DISTINCT
-              track_name,
-              '${metric}' as metric_name,
-              CASE ${upidColumnWhere} WHEN 0 THEN NULL ELSE ${row.minValue} END,
-              CASE ${upidColumnWhere} WHEN 0 THEN NULL ELSE ${row.maxValue} END,
-              ${upidColumnSelect}
-            FROM ${metric}_event
-            WHERE track_type = 'counter'
-          `);
+              INSERT INTO annotation_counter_track(
+                name, __metric_name, min_value, max_value, upid)
+              SELECT DISTINCT
+                track_name,
+                '${metric}' as metric_name,
+                CASE ${upidColumnWhere} WHEN 0 THEN NULL ELSE ${row.minValue} END,
+                CASE ${upidColumnWhere} WHEN 0 THEN NULL ELSE ${row.maxValue} END,
+                ${upidColumnSelect}
+              FROM ${metric}_event
+              WHERE track_type = 'counter'
+            `);
           await engine.query(`
-            INSERT INTO annotation_counter(id, track_id, ts, value)
-            SELECT
-              -1 as id,
-              t.id AS track_id,
-              ts,
-              value
-            FROM ${metric}_event a
-            JOIN annotation_counter_track t
-            ON a.track_name = t.name AND t.__metric_name = '${metric}'
-            ORDER BY t.id, ts
-          `);
+              INSERT INTO annotation_counter(id, track_id, ts, value)
+              SELECT
+                -1 as id,
+                t.id AS track_id,
+                ts,
+                value
+              FROM ${metric}_event a
+              JOIN annotation_counter_track t
+              ON a.track_name = t.name AND t.__metric_name = '${metric}'
+              ORDER BY t.id, ts
+            `);
         }
       } catch (e) {
         if (e instanceof QueryError) {
@@ -769,12 +771,8 @@ export class TraceController extends Controller<States> {
   }
 
   function updateStatus(msg: string): void {
-    globals.dispatch(
-      Actions.updateStatus({
-        msg,
-        timestamp: Date.now() / 1000,
-      }),
-    );
+    const ShowUntilDismissed = 0;
+    AppImpl.instance.omnibox.showStatusMessage(msg, ShowUntilDismissed);
   }
 
   function zoomPendingDeeplink(
