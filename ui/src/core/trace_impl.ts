@@ -171,8 +171,8 @@ export class TraceImpl implements Trace {
   // we can fork sibling instances (i.e. bound to the same TraceContext) for
   // the various plugins.
   static newInstance(engine: EngineBase, traceInfo: TraceInfo): TraceImpl {
-    const appCtx = AppContext.instance;
     const appImpl = AppImpl.instance;
+    const appCtx = AppContext.instance;
     const traceCtx = new TraceContext(appCtx, engine, traceInfo);
     const traceImpl = new TraceImpl(appImpl, traceCtx);
     appImpl.setActiveTrace(traceImpl, traceCtx);
