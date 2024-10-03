@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "905d075a_bc157900",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_freq.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-10-03T18:28:09Z",
+      "side": 1,
+      "message": "Yes it was created in the previous CL, and this CL prepends some \"dummy\" slices to it so that all CPU frequency counters have the same time range (so we can use interval_intersect instead of SPAN_OUTER_JOIN)",
+      "parentUuid": "925b900f_d4727374",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 4
+      },
+      "revId": "02241e31c75d3f7c06fdafbe21b48da18e32b0cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "951c0dc1_df2fb0a2",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-03T11:28:46Z",
       "side": 1,
       "message": "Can we use ucpu?",
+      "range": {
+        "startLine": 33,
+        "startChar": 15,
+        "endLine": 33,
+        "endChar": 18
+      },
+      "revId": "02241e31c75d3f7c06fdafbe21b48da18e32b0cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea12183_dddbfa96",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_freq.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-10-03T18:28:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "951c0dc1_df2fb0a2",
       "range": {
         "startLine": 33,
         "startChar": 15,
