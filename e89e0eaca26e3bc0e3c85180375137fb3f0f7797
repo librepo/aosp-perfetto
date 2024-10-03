@@ -33,6 +33,24 @@
       "message": "Do we need a schedule redraw here? Things that used to be actions would probably need one now right?",
       "revId": "e89e0eaca26e3bc0e3c85180375137fb3f0f7797",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ebccc0f_798a9867",
+        "filename": "ui/src/trace_processor/engine.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-03T09:07:05Z",
+      "side": 1,
+      "message": "hmm technically yes but I don\u0027t want to add deps from Trace_processor to core.\nIn reality redraws will happen anyways due to the crash dialog.\nHonestly this whole \"failed\" thing is all a bit overdesigned, it\u0027s only designed to makethe square box in the bottom corner of the sidebar red... that usefulness is questionable overall.\ni\u0027ll keep it as is",
+      "parentUuid": "1ec86953_c2c00636",
+      "revId": "e89e0eaca26e3bc0e3c85180375137fb3f0f7797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
