@@ -102,6 +102,10 @@ message TraceProcessorRpc {
     TPM_DISABLE_AND_READ_METATRACE = 9;
     TPM_GET_STATUS = 10;
     TPM_RESET_TRACE_PROCESSOR = 11;
+    TPM_REGISTER_SQL_PACKAGE = 13;
+
+    // Deprecated. Will be removed in v50.0. Use TPM_REGISTER_SQL_PACKAGE
+    // instead.
     TPM_REGISTER_SQL_MODULE = 12;
   }
 
@@ -134,7 +138,7 @@ message TraceProcessorRpc {
     EnableMetatraceArgs enable_metatrace_args = 106;
     // For TPM_RESET_TRACE_PROCESSOR.
     ResetTraceProcessorArgs reset_trace_processor_args = 107;
-    // For TPM_REGISTER_SQL_MODULE.
+    // For TPM_REGISTER_SQL_PACKAGE.
     RegisterSqlModuleArgs register_sql_module_args = 108;
 
     // TraceProcessorMethod response args.
@@ -150,7 +154,7 @@ message TraceProcessorRpc {
     DisableAndReadMetatraceResult metatrace = 209;
     // For TPM_GET_STATUS.
     StatusResult status = 210;
-    // For TPM_REGISTER_SQL_MODULE.
+    // For TPM_REGISTER_SQL_PACKAGE.
     RegisterSqlModuleResult register_sql_module_result = 211;
   }
 

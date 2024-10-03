@@ -261,7 +261,7 @@ export abstract class EngineBase implements Engine, Disposable {
         assertExists(this.pendingReadMetatrace).resolve(metatraceRes);
         this.pendingReadMetatrace = undefined;
         break;
-      case TPM.TPM_REGISTER_SQL_MODULE:
+      case TPM.TPM_REGISTER_SQL_PACKAGE:
         const registerResult = assertExists(rpc.registerSqlModuleResult);
         const res = assertExists(this.pendingRegisterSqlModule);
         if (exists(registerResult.error) && registerResult.error.length > 0) {
@@ -483,7 +483,7 @@ export abstract class EngineBase implements Engine, Disposable {
     const result = defer<void>();
 
     const rpc = TraceProcessorRpc.create();
-    rpc.request = TPM.TPM_REGISTER_SQL_MODULE;
+    rpc.request = TPM.TPM_REGISTER_SQL_PACKAGE;
     const args = (rpc.registerSqlModuleArgs = new RegisterSqlModuleArgs());
     args.topLevelPackageName = p.name;
     args.modules = p.modules;
