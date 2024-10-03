@@ -16,6 +16,74 @@
       "message": "PTAL, thanks!",
       "revId": "b6c064823f50a5572b8ab5f5c77eafe57fa850cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c39808c_1cdf0254",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-03T08:39:50Z",
+      "side": 1,
+      "message": "+2 with one small comment",
+      "revId": "b6c064823f50a5572b8ab5f5c77eafe57fa850cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50d29d58_e32a50e5",
+        "filename": "ui/src/core_plugins/perf_samples_profile/perf_samples_profile_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-03T08:39:50Z",
+      "side": 1,
+      "message": "no need for globals. `this.trace.selection.`.\nBasSliceTrack exposes a `protected trace` which is properly injected.",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1faa8987_eb2bfb8e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/perf_samples_profile/perf_samples_profile_track.ts",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/core_plugins/perf_samples_profile/perf_samples_profile_track.ts",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "    this.trace.selection.selectTrackEvent(this.uri, args.slice.id);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b6c064823f50a5572b8ab5f5c77eafe57fa850cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
