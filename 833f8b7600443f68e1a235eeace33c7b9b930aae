@@ -1,0 +1,178 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f14350fd_8b5201be",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-03T12:12:38Z",
+      "side": 1,
+      "message": "This is breaking backcompat.",
+      "range": {
+        "startLine": 291,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6b74b554_5f134db5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/trace_processor/basic_types.h",
+              "range": {
+                "startLine": 291,
+                "startChar": 0,
+                "endLine": 292,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "833f8b7600443f68e1a235eeace33c7b9b930aae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbebdb36_c45bf3fa",
+        "filename": "protos/perfetto/trace_processor/trace_processor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-03T12:12:38Z",
+      "side": 1,
+      "message": "Please leave a comment.",
+      "range": {
+        "startLine": 90,
+        "startChar": 29,
+        "endLine": 92,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "27750a44_d7608672",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace_processor/trace_processor.proto",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "  // The list of methods that the Trace Processor supports.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "833f8b7600443f68e1a235eeace33c7b9b930aae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3746fd5_77c2484a",
+        "filename": "protos/perfetto/trace_processor/trace_processor.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-03T12:12:38Z",
+      "side": 1,
+      "message": "Please also reserve the name",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d702a497_98d114f8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace_processor/trace_processor.proto",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "    reserved 4, 12, 13;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "833f8b7600443f68e1a235eeace33c7b9b930aae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e1b6d9_877954e3",
+        "filename": "src/trace_processor/trace_processor_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-03T12:12:38Z",
+      "side": 1,
+      "message": "std::move",
+      "range": {
+        "startLine": 101,
+        "startChar": 23,
+        "endLine": 102,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9afcae26_5339ab48",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/trace_processor_impl.h",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "    SqlPackage package \u003d {\n        .name \u003d std::move(module.name),\n        .allow_override \u003d module.allow_override,\n    };\n"
+            },
+            {
+              "path": "src/trace_processor/trace_processor_impl.h",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "833f8b7600443f68e1a235eeace33c7b9b930aae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
