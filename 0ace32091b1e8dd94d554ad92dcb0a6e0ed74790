@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e363273f_96f7e25a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-10-03T10:48:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e0ac4e8_46a40308",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "0ace32091b1e8dd94d554ad92dcb0a6e0ed74790",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdfc89e2_ed80d9b1",
@@ -41,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e81125bb_89914b63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-10-03T10:48:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdfc89e2_ed80d9b1",
+      "revId": "0ace32091b1e8dd94d554ad92dcb0a6e0ed74790",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "771b8c2d_6e5cc598",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-10-03T09:51:34Z",
       "side": 1,
       "message": "Long line?",
+      "range": {
+        "startLine": 230,
+        "startChar": 59,
+        "endLine": 230,
+        "endChar": 67
+      },
+      "revId": "0ace32091b1e8dd94d554ad92dcb0a6e0ed74790",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec898951_5e17b5b4",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-10-03T10:48:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "771b8c2d_6e5cc598",
       "range": {
         "startLine": 230,
         "startChar": 59,
@@ -87,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba4f951_f18670e7",
+        "filename": "ui/src/core_plugins/counter/counter_details_panel.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-10-03T10:48:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f957205_fb2cf502",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 9
+      },
+      "revId": "0ace32091b1e8dd94d554ad92dcb0a6e0ed74790",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e1885be_16f5dfe1",
@@ -100,6 +190,30 @@
       "writtenOn": "2024-10-03T09:51:34Z",
       "side": 1,
       "message": "If you\u0027re passing in trace, don\u0027t pass in engine any more. Trace comes with an engine!",
+      "range": {
+        "startLine": 63,
+        "startChar": 6,
+        "endLine": 63,
+        "endChar": 12
+      },
+      "revId": "0ace32091b1e8dd94d554ad92dcb0a6e0ed74790",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c7f21e_9434cd49",
+        "filename": "ui/src/core_plugins/counter/counter_details_panel.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-10-03T10:48:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e1885be_16f5dfe1",
       "range": {
         "startLine": 63,
         "startChar": 6,
@@ -133,6 +247,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8563ace3_95f43047",
+        "filename": "ui/src/core_plugins/counter/counter_details_panel.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-10-03T10:48:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e707935c_1ea4195e",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 5
+      },
+      "revId": "0ace32091b1e8dd94d554ad92dcb0a6e0ed74790",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55f9d0e1_3118552b",
@@ -156,6 +294,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e7d6656_ddf23f30",
+        "filename": "ui/src/core_plugins/counter/counter_details_panel.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-10-03T10:48:00Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "55f9d0e1_3118552b",
+      "range": {
+        "startLine": 95,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 18
+      },
+      "revId": "0ace32091b1e8dd94d554ad92dcb0a6e0ed74790",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f894db2_e5a453e3",
@@ -169,6 +331,30 @@
       "writtenOn": "2024-10-03T09:51:34Z",
       "side": 1,
       "message": "Don\u0027t check numbers for null like this. Eslint would complain if you ran the presubmit checks.\n\nThe trouble is 0 is also seen as falsy. This has caused real issues in the past.\n\nAlso, go with a ternary to avoid the mutable variable?\n\n```suggestion\nconst args \u003d argSetId !\u003d\u003d null? await getArgs(engine, asArgSetId(argSetId)) : undefined;\n```",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 3
+      },
+      "revId": "0ace32091b1e8dd94d554ad92dcb0a6e0ed74790",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcbeb540_47a65438",
+        "filename": "ui/src/core_plugins/counter/counter_details_panel.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-10-03T10:48:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f894db2_e5a453e3",
       "range": {
         "startLine": 180,
         "startChar": 0,
