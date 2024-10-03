@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdfc89e2_ed80d9b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-03T09:51:34Z",
+      "side": 1,
+      "message": "Please fix the formatting, and run the presubmit checks before uploading.\n\nIn its current state, this patch would make everyone else unable to push their changes using `git cl`.",
+      "revId": "0ace32091b1e8dd94d554ad92dcb0a6e0ed74790",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "771b8c2d_6e5cc598",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-03T09:51:34Z",
+      "side": 1,
+      "message": "Long line?",
+      "range": {
+        "startLine": 230,
+        "startChar": 59,
+        "endLine": 230,
+        "endChar": 67
+      },
+      "revId": "0ace32091b1e8dd94d554ad92dcb0a6e0ed74790",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e1885be_16f5dfe1",
+        "filename": "ui/src/core_plugins/counter/counter_details_panel.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-03T09:51:34Z",
+      "side": 1,
+      "message": "If you\u0027re passing in trace, don\u0027t pass in engine any more. Trace comes with an engine!",
+      "range": {
+        "startLine": 63,
+        "startChar": 6,
+        "endLine": 63,
+        "endChar": 12
+      },
+      "revId": "0ace32091b1e8dd94d554ad92dcb0a6e0ed74790",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e707935c_1ea4195e",
+        "filename": "ui/src/core_plugins/counter/counter_details_panel.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-03T09:51:34Z",
+      "side": 1,
+      "message": "Formatting!",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 5
+      },
+      "revId": "0ace32091b1e8dd94d554ad92dcb0a6e0ed74790",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55f9d0e1_3118552b",
+        "filename": "ui/src/core_plugins/counter/counter_details_panel.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-03T09:51:34Z",
+      "side": 1,
+      "message": "The formatting all over the place here.\n\nCan you please use `git cl` to upload changes, or at least run the presubmit checks manually?\n\nTo fix, run `ui/format-sources`",
+      "range": {
+        "startLine": 95,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 18
+      },
+      "revId": "0ace32091b1e8dd94d554ad92dcb0a6e0ed74790",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f894db2_e5a453e3",
+        "filename": "ui/src/core_plugins/counter/counter_details_panel.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-03T09:51:34Z",
+      "side": 1,
+      "message": "Don\u0027t check numbers for null like this. Eslint would complain if you ran the presubmit checks.\n\nThe trouble is 0 is also seen as falsy. This has caused real issues in the past.\n\nAlso, go with a ternary to avoid the mutable variable?\n\n```suggestion\nconst args \u003d argSetId !\u003d\u003d null? await getArgs(engine, asArgSetId(argSetId)) : undefined;\n```",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 3
+      },
+      "revId": "0ace32091b1e8dd94d554ad92dcb0a6e0ed74790",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
