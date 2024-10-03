@@ -16,6 +16,24 @@
       "message": "tests seem broken from ci.perfetto.dev",
       "revId": "25e08ce9ed5e214f690d0b935317a43b5c739b04",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be559271_dfd34b68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-10-03T22:46:27Z",
+      "side": 1,
+      "message": "Fixed with aosp/3292642",
+      "parentUuid": "64312dd4_1a1287ad",
+      "revId": "25e08ce9ed5e214f690d0b935317a43b5c739b04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
