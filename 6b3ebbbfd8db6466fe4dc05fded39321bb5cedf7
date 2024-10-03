@@ -144,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd9dfe4e_549a012f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-03T09:04:45Z",
+      "side": 1,
+      "message": "\u003e Thanks, but I don\u0027t have permission to mark presubmit+1\n\nregardless of +1 you can always check the state of presubmits by looking up your cl in https://ci.perfetto.dev",
+      "parentUuid": "5afd7d15_8fede462",
+      "revId": "6b3ebbbfd8db6466fe4dc05fded39321bb5cedf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6366e100_daeac48b",
         "filename": "gn/proto_library.gni",
         "patchSetId": 5
