@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6a14a3f_82d5b872",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-03T15:41:27Z",
+      "side": 1,
+      "message": "Nit: showUntilDismissed?",
+      "range": {
+        "startLine": 774,
+        "startChar": 10,
+        "endLine": 774,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9e0f1795_d48df1e9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/controller/trace_controller.ts",
+              "range": {
+                "startLine": 774,
+                "startChar": 0,
+                "endLine": 776,
+                "endChar": 0
+              },
+              "replacement": "    const showUntilDismissed \u003d 0;\n    AppImpl.instance.omnibox.showStatusMessage(msg, showUntilDismissed);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b4cab4984d251c7fe9fb318777573a5d0cf7efca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f65f80b_70254516",
+        "filename": "ui/src/core/omnibox_manager.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-03T15:41:27Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we cancel the old timeout if the previous one is still running?",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b99a33e7_8666eb29",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/omnibox_manager.ts",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "  private _statusMessageTimeoutId?: number;\n"
+            },
+            {
+              "path": "ui/src/core/omnibox_manager.ts",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "    this._statusMessageTimeoutId \u003d setTimeout(() \u003d\u003e {\n"
+            },
+            {
+              "path": "ui/src/core/omnibox_manager.ts",
+              "range": {
+                "startLine": 160,
+                "startChar": 0,
+                "endLine": 160,
+                "endChar": 0
+              },
+              "replacement": "    if (this._statusMessageTimeoutId) {\n      clearTimeout(this._statusMessageTimeoutId);\n      this._statusMessageTimeoutId \u003d undefined;\n    }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b4cab4984d251c7fe9fb318777573a5d0cf7efca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
