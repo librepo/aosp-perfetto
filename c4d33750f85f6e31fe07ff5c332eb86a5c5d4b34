@@ -16,6 +16,57 @@
       "message": "PTAL, thanks!",
       "revId": "c4d33750f85f6e31fe07ff5c332eb86a5c5d4b34",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd755bc1_80f779fb",
+        "filename": "ui/src/core_plugins/heap_profile/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-03T08:36:08Z",
+      "side": 1,
+      "message": "out of curiosity how come you moved this away? Not a big deal but I think before we were creating those tables only when the process group was expanded and the track displayed. Now you are creating all of them upfront, which might slow down trace load a bit.\nTBH should not be a huge deal as usually we have only few processes with heap dumps, so it\u0027s probably fine. but worth keeping in mind for the future",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4693739e_3d4ad31e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/heap_profile/index.ts",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/core_plugins/heap_profile/index.ts",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": "\n  async onTrackLoad(ctx: Trace, track: TrackNode) {\n    const upid \u003d track.uri.split(\u0027/\u0027).pop() as number;\n    const tableName \u003d `_heap_profile_${upid}`;\n\n    createPerfettoTable(\n      ctx.engine,\n      tableName,\n      `\n        with\n          heaps as (select group_concat(distinct heap_name) h from heap_profile_allocation where upid \u003d ${upid}),\n          allocation_tses as (select distinct ts from heap_profile_allocation where upid \u003d ${upid}),\n          graph_tses as (select distinct graph_sample_ts from heap_graph_object where upid \u003d ${upid})\n        select\n          *,\n          0 AS dur,\n          0 AS depth\n        from (\n          select\n            (\n              select a.id\n              from heap_profile_allocation a\n              where a.ts \u003d t.ts\n              order by a.id\n              limit 1\n            ) as id,\n            ts,\n            \u0027heap_profile:\u0027 || (select h from heaps) AS type\n          from allocation_tses t\n          union all\n          select\n            (\n              select o.id\n              from heap_graph_object o\n              where o.graph_sample_ts \u003d g.graph_sample_ts\n              order by o.id\n              limit 1\n            ) as id,\n            graph_sample_ts AS ts,\n            \u0027graph\u0027 AS type\n          from graph_tses g\n        )\n      `,\n    );\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c4d33750f85f6e31fe07ff5c332eb86a5c5d4b34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
