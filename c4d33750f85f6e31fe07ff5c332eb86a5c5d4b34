@@ -139,6 +139,30 @@
       },
       "revId": "c4d33750f85f6e31fe07ff5c332eb86a5c5d4b34",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "923e8eb3_d08c74ae",
+        "filename": "ui/src/core_plugins/heap_profile/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-03T11:15:26Z",
+      "side": 1,
+      "message": "Discussed offline, ignoring for now as there\u0027s no easy way around it.",
+      "parentUuid": "ccc01724_b5d6cdf2",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 25
+      },
+      "revId": "c4d33750f85f6e31fe07ff5c332eb86a5c5d4b34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
