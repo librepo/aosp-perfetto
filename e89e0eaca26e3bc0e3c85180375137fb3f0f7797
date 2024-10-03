@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19fde98b_ae8f9925",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-03T08:49:52Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "e89e0eaca26e3bc0e3c85180375137fb3f0f7797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ec86953_c2c00636",
+        "filename": "ui/src/trace_processor/engine.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-03T08:49:52Z",
+      "side": 1,
+      "message": "Do we need a schedule redraw here? Things that used to be actions would probably need one now right?",
+      "revId": "e89e0eaca26e3bc0e3c85180375137fb3f0f7797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
