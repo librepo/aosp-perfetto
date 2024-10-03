@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5feb21ae_0553ad7f",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-03T11:25:14Z",
+      "side": 1,
+      "message": "ws",
+      "range": {
+        "startLine": 113,
+        "startChar": 6,
+        "endLine": 113,
+        "endChar": 7
+      },
+      "revId": "a8393746fc7a503ab4245d637524b2f887cae902",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50587b39_36f1499a",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-03T11:25:14Z",
+      "side": 1,
+      "message": "Combine those 3 using WITH if needed. It might also be better to use TABLE, not VIEW, for performance.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 41
+      },
+      "revId": "a8393746fc7a503ab4245d637524b2f887cae902",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31700dec_0f9e9efe",
         "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
         "patchSetId": 3
@@ -20,6 +66,117 @@
         "endLine": 158,
         "endChar": 67
       },
+      "revId": "a8393746fc7a503ab4245d637524b2f887cae902",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b54bda6d_e3cf4ecc",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-03T11:25:14Z",
+      "side": 1,
+      "message": "You can do join, not IN.\n\n```\nJOIN cpu_cycles_per_thread_slice b ON sid \u003d b.id\nJOIN codex_slices USING (codec_slice_idx)\nGROUP BY codec_slice_idx, a.thread_name, a.process_name;\n```",
+      "parentUuid": "31700dec_0f9e9efe",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 67
+      },
+      "revId": "a8393746fc7a503ab4245d637524b2f887cae902",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "640fea0b_d44ff432",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-03T11:25:14Z",
+      "side": 1,
+      "message": "Are you sure about the shape here? All of those left joins and complicated queries. You have a table that calculates mcycles and runtime for any thread slice. You can just use table as a basis for all of those analysis.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 56
+      },
+      "revId": "a8393746fc7a503ab4245d637524b2f887cae902",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a81e81e7_7f8e8fb9",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-03T11:25:14Z",
+      "side": 1,
+      "message": "cast_double!",
+      "range": {
+        "startLine": 181,
+        "startChar": 8,
+        "endLine": 181,
+        "endChar": 50
+      },
+      "revId": "a8393746fc7a503ab4245d637524b2f887cae902",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64fccba1_2db71f08",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-03T11:25:14Z",
+      "side": 1,
+      "message": "ws",
+      "range": {
+        "startLine": 232,
+        "startChar": 16,
+        "endLine": 232,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "20b6b269_a1c463c9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+              "range": {
+                "startLine": 232,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": "  \u0027energy_usage\u0027,\n"
+            }
+          ]
+        }
+      ],
       "revId": "a8393746fc7a503ab4245d637524b2f887cae902",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
