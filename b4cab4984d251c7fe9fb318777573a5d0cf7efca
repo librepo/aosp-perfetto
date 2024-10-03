@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a469c765_6621ec4f",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-03T20:56:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6a14a3f_82d5b872",
+      "range": {
+        "startLine": 774,
+        "startChar": 10,
+        "endLine": 774,
+        "endChar": 28
+      },
+      "revId": "b4cab4984d251c7fe9fb318777573a5d0cf7efca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f65f80b_70254516",
@@ -99,6 +123,30 @@
           ]
         }
       ],
+      "revId": "b4cab4984d251c7fe9fb318777573a5d0cf7efca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b7718e5_79871aa5",
+        "filename": "ui/src/core/omnibox_manager.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-03T20:56:07Z",
+      "side": 1,
+      "message": "Ah right. I fixed with my most favourite pattern (generation checks)",
+      "parentUuid": "4f65f80b_70254516",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 19
+      },
       "revId": "b4cab4984d251c7fe9fb318777573a5d0cf7efca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
