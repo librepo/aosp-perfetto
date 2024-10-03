@@ -57,6 +57,30 @@
       ],
       "revId": "1cd0bc608abd5e56ffbfe33fb8e2879346c4ccae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77584d1a_08f66114",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-03T11:23:05Z",
+      "side": 1,
+      "message": "Android log tracks are very custom and I don\u0027t want to go down this rabbit hole yet. This CL literally just removes a bunch of code that didn\u0027t do anything anyway.",
+      "parentUuid": "c7a9bb82_08028e7b",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 56
+      },
+      "revId": "1cd0bc608abd5e56ffbfe33fb8e2879346c4ccae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
