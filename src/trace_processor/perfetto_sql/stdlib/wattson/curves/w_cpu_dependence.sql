@@ -16,7 +16,7 @@
 INCLUDE PERFETTO MODULE wattson.cpu_split;
 
 -- Find the CPU states creating the max vote
-CREATE PERFETTO TABLE _get_max_vote
+CREATE PERFETTO TABLE _w_cpu_dependence
 AS
 WITH max_power_tbl AS (
   SELECT
@@ -37,9 +37,28 @@ WITH max_power_tbl AS (
       static_7
     ) as max_static_vote
   FROM _w_independent_cpus_calc
+  -- _skip_devfreq_for_calc short circuits this table if devfreq is needed
+  JOIN _skip_devfreq_for_calc
 )
 SELECT
-  *,
+  ts,
+  dur,
+  freq_0, idle_0,
+  freq_1, idle_1,
+  freq_2, idle_2,
+  freq_3, idle_3,
+  cpu0_curve,
+  cpu1_curve,
+  cpu2_curve,
+  cpu3_curve,
+  cpu4_curve,
+  cpu5_curve,
+  cpu6_curve,
+  cpu7_curve,
+  l3_hit_count,
+  l3_miss_count,
+  no_static,
+  all_cpu_deep_idle,
   CASE max_static_vote
     WHEN -1 THEN _get_min_freq_vote()
     WHEN static_4 THEN freq_4
@@ -47,7 +66,7 @@ SELECT
     WHEN static_6 THEN freq_6
     WHEN static_7 THEN freq_7
     ELSE 400000
-  END max_freq_vote,
+  END dependent_freq,
   CASE max_static_vote
     WHEN -1 THEN _get_min_policy_vote()
     WHEN static_4 THEN policy_4
@@ -55,6 +74,5 @@ SELECT
     WHEN static_6 THEN policy_6
     WHEN static_7 THEN policy_7
     ELSE 4
-  END max_policy_vote
+  END dependent_policy
 FROM max_power_tbl;
-

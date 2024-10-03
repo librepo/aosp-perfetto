@@ -16,7 +16,42 @@
 INCLUDE PERFETTO MODULE wattson.cpu_split;
 INCLUDE PERFETTO MODULE wattson.curves.utils;
 INCLUDE PERFETTO MODULE wattson.curves.w_cpu_dependence;
+INCLUDE PERFETTO MODULE wattson.curves.w_dsu_dependence;
 INCLUDE PERFETTO MODULE wattson.device_infos;
+
+-- One of the two tables will be empty, depending on whether the device is
+-- dependent on devfreq or a different CPU's frequency
+CREATE PERFETTO VIEW _curves_w_dependencies(
+  ts LONG,
+  dur LONG,
+  freq_0 INT,
+  idle_0 INT,
+  freq_1 INT,
+  idle_1 INT,
+  freq_2 INT,
+  idle_2 INT,
+  freq_3 INT,
+  idle_3 INT,
+  cpu0_curve FLOAT,
+  cpu1_curve FLOAT,
+  cpu2_curve FLOAT,
+  cpu3_curve FLOAT,
+  cpu4_curve FLOAT,
+  cpu5_curve FLOAT,
+  cpu6_curve FLOAT,
+  cpu7_curve FLOAT,
+  l3_hit_count INT,
+  l3_miss_count INT,
+  no_static INT,
+  all_cpu_deep_idle INT,
+  dependent_freq INT,
+  dependent_policy INT
+) AS
+-- Table that is dependent on differet CPU's frequency
+SELECT * FROM _w_cpu_dependence
+UNION ALL
+-- Table that is dependent of devfreq frequency
+SELECT * FROM _w_dsu_dependence;
 
 -- Final table showing the curves per CPU per slice
 CREATE PERFETTO TABLE _system_state_curves
@@ -47,33 +82,33 @@ SELECT
     0,
     base.l3_miss_count * l3_miss_lut.curve_value
   ) as l3_miss_value
-FROM _get_max_vote as base
+FROM _curves_w_dependencies as base
 -- LUT for 2D dependencies
 LEFT JOIN _filtered_curves_2d lut0 ON
   lut0.freq_khz = base.freq_0 AND
-  lut0.other_policy = base.max_policy_vote AND
-  lut0.other_freq_khz = base.max_freq_vote AND
+  lut0.other_policy = base.dependent_policy AND
+  lut0.other_freq_khz = base.dependent_freq AND
   lut0.idle = base.idle_0
 LEFT JOIN _filtered_curves_2d lut1 ON
   lut1.freq_khz = base.freq_1 AND
-  lut1.other_policy = base.max_policy_vote AND
-  lut1.other_freq_khz = base.max_freq_vote AND
+  lut1.other_policy = base.dependent_policy AND
+  lut1.other_freq_khz = base.dependent_freq AND
   lut1.idle = base.idle_1
 LEFT JOIN _filtered_curves_2d lut2 ON
   lut2.freq_khz = base.freq_2 AND
-  lut2.other_policy = base.max_policy_vote AND
-  lut2.other_freq_khz = base.max_freq_vote AND
+  lut2.other_policy = base.dependent_policy AND
+  lut2.other_freq_khz = base.dependent_freq AND
   lut2.idle = base.idle_2
 LEFT JOIN _filtered_curves_2d lut3 ON
   lut3.freq_khz = base.freq_3 AND
-  lut3.other_policy = base.max_policy_vote AND
-  lut3.other_freq_khz = base.max_freq_vote AND
+  lut3.other_policy = base.dependent_policy AND
+  lut3.other_freq_khz = base.dependent_freq AND
   lut3.idle = base.idle_3
 -- LUT for static curve lookup
 LEFT JOIN _filtered_curves_2d static_2d ON
   static_2d.freq_khz = base.freq_0 AND
-  static_2d.other_policy = base.max_policy_vote AND
-  static_2d.other_freq_khz = base.max_freq_vote AND
+  static_2d.other_policy = base.dependent_policy AND
+  static_2d.other_freq_khz = base.dependent_freq AND
   static_2d.idle = 255
 LEFT JOIN _filtered_curves_1d static_1d ON
   static_1d.policy = 0 AND
@@ -82,13 +117,13 @@ LEFT JOIN _filtered_curves_1d static_1d ON
 -- LUT joins for L3 cache
 LEFT JOIN _filtered_curves_l3 l3_hit_lut ON
   l3_hit_lut.freq_khz = base.freq_0 AND
-  l3_hit_lut.other_policy = base.max_policy_vote AND
-  l3_hit_lut.other_freq_khz = base.max_freq_vote AND
+  l3_hit_lut.other_policy = base.dependent_policy AND
+  l3_hit_lut.other_freq_khz = base.dependent_freq AND
   l3_hit_lut.action = 'hit'
 LEFT JOIN _filtered_curves_l3 l3_miss_lut ON
   l3_miss_lut.freq_khz = base.freq_0 AND
-  l3_miss_lut.other_policy = base.max_policy_vote AND
-  l3_miss_lut.other_freq_khz = base.max_freq_vote AND
+  l3_miss_lut.other_policy = base.dependent_policy AND
+  l3_miss_lut.other_freq_khz = base.dependent_freq AND
   l3_miss_lut.action = 'miss';
 
 -- The most basic components of Wattson, all normalized to be in mW on a per
