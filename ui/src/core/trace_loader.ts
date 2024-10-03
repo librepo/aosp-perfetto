@@ -14,15 +14,14 @@
 
 import {assertExists, assertTrue} from '../base/logging';
 import {Duration, time, Time, TimeSpan} from '../base/time';
-import {Actions} from '../common/actions';
 import {cacheTrace} from '../common/cache_manager';
 import {
   getEnabledMetatracingCategories,
   isMetatracingEnabled,
 } from '../common/metatracing';
-import {EngineConfig, PendingDeeplinkState} from '../common/state';
-import {featureFlags, Flag} from '../core/feature_flags';
-import {globals, QuantizedLoad, ThreadDesc} from '../frontend/globals';
+import {PendingDeeplinkState} from '../common/state';
+import {featureFlags, Flag} from './feature_flags';
+import {QuantizedLoad, ThreadDesc} from '../frontend/globals';
 import {
   clearOverviewData,
   publishHasFtrace,
@@ -44,26 +43,23 @@ import {
   STR_NULL,
 } from '../trace_processor/query_result';
 import {WasmEngineProxy} from '../trace_processor/wasm_engine_proxy';
-import {Controller} from './controller';
 import {
   TraceBufferStream,
   TraceFileStream,
   TraceHttpStream,
   TraceStream,
-} from '../core/trace_stream';
-import {decideTracks} from './track_decider';
+} from './trace_stream';
+import {decideTracks} from '../controller/track_decider';
 import {
   deserializeAppStatePhase1,
   deserializeAppStatePhase2,
 } from '../common/state_serialization';
 import {TraceInfo} from '../public/trace_info';
-import {AppImpl} from '../core/app_impl';
-import {raf} from '../core/raf_scheduler';
-import {TraceImpl} from '../core/trace_impl';
-import {SerializedAppState} from '../public/state_serialization_schema';
+import {raf} from './raf_scheduler';
 import {TraceSource} from '../public/trace_source';
-
-type States = 'init' | 'loading_trace' | 'ready';
+import {TraceImpl} from './trace_impl';
+import {SerializedAppState} from '../public/state_serialization_schema';
+import {AppImpl} from './app_impl';
 
 const METRICS = [
   'android_ion',
@@ -153,78 +149,21 @@ async function defineMaxLayoutDepthSqlFunction(engine: Engine): Promise<void> {
   `);
 }
 
-// TraceController handles handshakes with the frontend for everything that
-// concerns a single trace. It owns the WASM trace processor engine, handles
-// tracks data and SQL queries. There is one TraceController instance for each
-// trace opened in the UI (for now only one trace is supported).
-export class TraceController extends Controller<States> {
-  private trace?: TraceImpl = undefined;
+let lastEngineId = 0;
 
-  constructor(private engineCfg: EngineConfig) {
-    super('init');
-  }
-
-  run() {
-    switch (this.state) {
-      case 'init':
-        updateStatus('Opening trace');
-        this.setState('loading_trace');
-        loadTrace(this.engineCfg.source, this.engineCfg.id)
-          .then((traceImpl) => {
-            this.trace = traceImpl;
-          })
-          .catch((err) => {
-            updateStatus(`${err}`);
-            throw err;
-          })
-          .finally(() => {
-            globals.dispatch(Actions.runControllers({}));
-            AppImpl.instance.setIsLoadingTrace(false);
-            AppImpl.instance.omnibox.reset(/* focus= */ false);
-          });
-        break;
-
-      case 'loading_trace':
-        // Stay in this state until loadTrace() returns and marks the engine as
-        // ready.
-        if (this.trace === undefined || AppImpl.instance.isLoadingTrace) {
-          return;
-        }
-        this.setState('ready');
-        break;
-
-      case 'ready':
-        return [];
-
-      default:
-        throw new Error(`unknown state ${this.state}`);
-    }
-    return;
-  }
-
-  onDestroy() {
-    AppImpl.instance.plugins.onTraceClose();
-    AppImpl.instance.closeCurrentTrace();
+export async function loadTrace(traceSource: TraceSource): Promise<TraceImpl> {
+  try {
+    const engine = await createEngine();
+    return await loadTraceIntoEngine(traceSource, engine);
+  } finally {
+    AppImpl.instance.omnibox.reset(/* focus= */ false);
   }
 }
 
-// TODO(primiano): the extra indentation here is purely to help Gerrit diff
-// detection algorithm. It can be re-formatted in the next CL.
-
-async function loadTrace(
-  traceSource: TraceSource,
-  engineId: string,
-): Promise<TraceImpl> {
-  // TODO(primiano): in the next CL remember to invoke here clearState() because
-  // the openActions (which today do that) will be gone.
-  //  globals.dispatch(Actions.clearState({}));
-  const engine = await createEngine(engineId);
-  return await loadTraceIntoEngine(traceSource, engine);
-}
-
-async function createEngine(engineId: string): Promise<EngineBase> {
+async function createEngine(): Promise<EngineBase> {
   // Check if there is any instance of the trace_processor_shell running in
   // HTTP RPC mode (i.e. trace_processor_shell -D).
+  const engineId = `${++lastEngineId}`;
   let useRpc = false;
   if (AppImpl.instance.newEngineMode === 'USE_HTTP_RPC_IF_AVAILABLE') {
     useRpc = (await HttpRpcEngine.checkConnection()).connected;
@@ -255,7 +194,6 @@ async function loadTraceIntoEngine(
   traceSource: TraceSource,
   engine: EngineBase,
 ): Promise<TraceImpl> {
-  AppImpl.instance.setIsLoadingTrace(true);
   let traceStream: TraceStream | undefined;
   let serializedAppState: SerializedAppState | undefined;
   if (traceSource.type === 'FILE') {
@@ -298,15 +236,13 @@ async function loadTraceIntoEngine(
     assertTrue(engine instanceof HttpRpcEngine);
     await engine.restoreInitialTables();
   }
-  for (const p of globals.extraSqlPackages) {
+  for (const p of AppImpl.instance.extraSqlPackages) {
     await engine.registerSqlModules(p);
   }
 
   const traceDetails = await getTraceInfo(engine, traceSource);
-  const trace = TraceImpl.newInstance(engine, traceDetails);
-  await globals.onTraceLoad(trace);
-
-  AppImpl.instance.omnibox.reset();
+  const trace = TraceImpl.createCoreInstance(engine, traceDetails);
+  AppImpl.instance.setActiveTrace(trace);
 
   const visibleTimeSpan = await computeVisibleTime(
     traceDetails.start,

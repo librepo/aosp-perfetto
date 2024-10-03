@@ -22,103 +22,25 @@ import {
   RecordingTarget,
   State,
 } from './state';
-import {SerializedAppState} from '../public/state_serialization_schema';
 
 type StateDraft = Draft<State>;
 
-export interface PostedTrace {
-  buffer: ArrayBuffer;
-  title: string;
-  fileName?: string;
-  url?: string;
-  uuid?: string;
-  localOnly?: boolean;
-  keepApiOpen?: boolean;
-
-  // Allows to pass extra arguments to plugins. This can be read by plugins
-  // onTraceLoad() and can be used to trigger plugin-specific-behaviours (e.g.
-  // allow dashboards like APC to pass extra data to materialize onto tracks).
-  // The format is the following:
-  // pluginArgs: {
-  //   'dev.perfetto.PluginFoo': { 'key1': 'value1', 'key2': 1234 }
-  //   'dev.perfetto.PluginBar': { 'key3': '...', 'key4': ... }
-  // }
-  pluginArgs?: {[pluginId: string]: {[key: string]: unknown}};
-}
-
-export interface PostedScrollToRange {
-  timeStart: number;
-  timeEnd: number;
-  viewPercentage?: number;
-}
-
-function clearTraceState(state: StateDraft) {
-  const nextId = state.nextId;
-  const recordConfig = state.recordConfig;
-  const recordingTarget = state.recordingTarget;
-  const fetchChromeCategories = state.fetchChromeCategories;
-  const extensionInstalled = state.extensionInstalled;
-  const availableAdbDevices = state.availableAdbDevices;
-  const chromeCategories = state.chromeCategories;
-
-  Object.assign(state, createEmptyState());
-  state.nextId = nextId;
-  state.recordConfig = recordConfig;
-  state.recordingTarget = recordingTarget;
-  state.fetchChromeCategories = fetchChromeCategories;
-  state.extensionInstalled = extensionInstalled;
-  state.availableAdbDevices = availableAdbDevices;
-  state.chromeCategories = chromeCategories;
-}
-
-function generateNextId(draft: StateDraft): string {
-  const nextId = String(Number(draft.nextId) + 1);
-  draft.nextId = nextId;
-  return nextId;
-}
-
 export const StateActions = {
-  openTraceFromFile(state: StateDraft, args: {file: File}): void {
-    clearTraceState(state);
-    const id = generateNextId(state);
-    state.engine = {
-      id,
-      source: {type: 'FILE', file: args.file},
-    };
-  },
+  clearState(state: StateDraft, _: {}) {
+    const recordConfig = state.recordConfig;
+    const recordingTarget = state.recordingTarget;
+    const fetchChromeCategories = state.fetchChromeCategories;
+    const extensionInstalled = state.extensionInstalled;
+    const availableAdbDevices = state.availableAdbDevices;
+    const chromeCategories = state.chromeCategories;
 
-  openTraceFromBuffer(state: StateDraft, args: PostedTrace): void {
-    clearTraceState(state);
-    const id = generateNextId(state);
-    state.engine = {
-      id,
-      source: {type: 'ARRAY_BUFFER', ...args},
-    };
-  },
-
-  openTraceFromUrl(
-    state: StateDraft,
-    args: {url: string; serializedAppState?: SerializedAppState},
-  ): void {
-    clearTraceState(state);
-    const id = generateNextId(state);
-    state.engine = {
-      id,
-      source: {
-        type: 'URL',
-        url: args.url,
-        serializedAppState: args.serializedAppState,
-      },
-    };
-  },
-
-  openTraceFromHttpRpc(state: StateDraft, _args: {}): void {
-    clearTraceState(state);
-    const id = generateNextId(state);
-    state.engine = {
-      id,
-      source: {type: 'HTTP_RPC'},
-    };
+    Object.assign(state, createEmptyState());
+    state.recordConfig = recordConfig;
+    state.recordingTarget = recordingTarget;
+    state.fetchChromeCategories = fetchChromeCategories;
+    state.extensionInstalled = extensionInstalled;
+    state.availableAdbDevices = availableAdbDevices;
+    state.chromeCategories = chromeCategories;
   },
 
   requestTrackReload(state: StateDraft, _: {}) {
