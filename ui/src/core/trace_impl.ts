@@ -48,7 +48,7 @@ import {PluginManager} from './plugin_manager';
  * This is the underlying storage for AppImpl, which instead has one instance
  * per trace per plugin.
  */
-export class TraceContext implements Disposable {
+class TraceContext implements Disposable {
   readonly appCtx: AppContext;
   readonly engine: EngineBase;
   readonly omniboxMgr = new OmniboxManagerImpl();
@@ -133,11 +133,6 @@ export class TraceContext implements Disposable {
     }
 
     this.flowMgr.updateFlows(selection);
-
-    // TODO(primiano): this is temporarily necessary until we kill
-    // controllers. The flow controller needs to be re-kicked when we change
-    // the selection.
-    rerunControllersFunction?.();
   }
 
   private onResultStep(searchResult: SearchResult) {
@@ -167,23 +162,25 @@ export class TraceImpl implements Trace {
   private commandMgrProxy: CommandManagerImpl;
   private sidebarProxy: SidebarManagerImpl;
 
-  // This is called by TraceController when loading a new trace, soon after the
+  // This is called by TraceLoader when loading a new trace, soon after the
   // engine has been set up. It obtains a new TraceImpl for the core. From that
   // we can fork sibling instances (i.e. bound to the same TraceContext) for
   // the various plugins.
-  static newInstance(engine: EngineBase, traceInfo: TraceInfo): TraceImpl {
-    const appCtx = AppContext.instance;
+  static createCoreInstance(
+    engine: EngineBase,
+    traceInfo: TraceInfo,
+  ): TraceImpl {
     const appImpl = AppImpl.instance;
-    const traceCtx = new TraceContext(appCtx, engine, traceInfo);
+    const traceCtx = new TraceContext(
+      appImpl.__appCtxForTraceImplCtor,
+      engine,
+      traceInfo,
+    );
     const traceImpl = new TraceImpl(appImpl, traceCtx);
-    appImpl.setActiveTrace(traceImpl, traceCtx);
-
-    // TODO(primiano): remove this injection once we plumb Trace everywhere.
-    setScrollToFunction((x: ScrollToArgs) => traceCtx.scrollHelper.scrollTo(x));
     return traceImpl;
   }
 
-  constructor(appImpl: AppImpl, ctx: TraceContext) {
+  private constructor(appImpl: AppImpl, ctx: TraceContext) {
     const pluginId = appImpl.pluginId;
     this.appImpl = appImpl;
     this.traceCtx = ctx;
@@ -220,6 +217,9 @@ export class TraceImpl implements Trace {
         return disposable;
       },
     });
+
+    // TODO(primiano): remove this injection once we plumb Trace everywhere.
+    setScrollToFunction((x: ScrollToArgs) => ctx.scrollHelper.scrollTo(x));
   }
 
   scrollTo(where: ScrollToArgs): void {
@@ -327,6 +327,12 @@ export class TraceImpl implements Trace {
   scheduleRedraw(): void {
     this.appImpl.scheduleRedraw();
   }
+
+  [Symbol.dispose]() {
+    if (this.pluginId === CORE_PLUGIN_ID) {
+      this.traceCtx[Symbol.dispose]();
+    }
+  }
 }
 
 // Allows to take an existing class instance (`target`) and override some of its
@@ -349,12 +355,4 @@ function createProxy<T extends object>(target: T, overrides: Partial<T>): T {
         : baseValue;
     },
   }) as T;
-}
-
-// TODO(primiano): remove this once we get rid of controllers. This function
-// gets bound to `globals.dispatch(Actions.runControllers({}));` and exists
-// only to avoid a circular dependency between globals.ts and this file.
-let rerunControllersFunction: () => void;
-export function setRerunControllersFunction(f: () => void) {
-  rerunControllersFunction = f;
 }

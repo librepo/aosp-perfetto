@@ -14,7 +14,8 @@
 
 import m from 'mithril';
 import {Time} from '../base/time';
-import {Actions, PostedScrollToRange, PostedTrace} from '../common/actions';
+import {Actions} from '../common/actions';
+import {PostmessageArgs} from '../public/trace_source';
 import {showModal} from '../widgets/modal';
 import {initCssConstants} from './css_constants';
 import {globals} from './globals';
@@ -25,11 +26,17 @@ import {AppImpl} from '../core/app_impl';
 const TRUSTED_ORIGINS_KEY = 'trustedOrigins';
 
 interface PostedTraceWrapped {
-  perfetto: PostedTrace;
+  perfetto: PostmessageArgs;
 }
 
 interface PostedScrollToRangeWrapped {
   perfetto: PostedScrollToRange;
+}
+
+interface PostedScrollToRange {
+  timeStart: number;
+  timeEnd: number;
+  viewPercentage?: number;
 }
 
 // Returns whether incoming traces should be opened automatically or should
@@ -168,7 +175,7 @@ export function postMessageHandler(messageEvent: MessageEvent) {
     return;
   }
 
-  let postedTrace: PostedTrace;
+  let postedTrace: PostmessageArgs;
   let keepApiOpen = false;
   if (isPostedTraceWrapped(messageEvent.data)) {
     postedTrace = sanitizePostedTrace(messageEvent.data.perfetto);
@@ -244,8 +251,8 @@ export function postMessageHandler(messageEvent: MessageEvent) {
   });
 }
 
-function sanitizePostedTrace(postedTrace: PostedTrace): PostedTrace {
-  const result: PostedTrace = {
+function sanitizePostedTrace(postedTrace: PostmessageArgs): PostmessageArgs {
+  const result: PostmessageArgs = {
     title: sanitizeString(postedTrace.title),
     buffer: postedTrace.buffer,
     keepApiOpen: postedTrace.keepApiOpen,

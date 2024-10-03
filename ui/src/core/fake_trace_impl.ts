@@ -45,7 +45,7 @@ export function createFakeTraceImpl(args: FakeTraceImplArgs = {}) {
     uuid: '',
     cached: false,
   };
-  return TraceImpl.newInstance(
+  return TraceImpl.createCoreInstance(
     new FakeEngine(args.allowQueries ?? false),
     fakeTraceInfo,
   );
