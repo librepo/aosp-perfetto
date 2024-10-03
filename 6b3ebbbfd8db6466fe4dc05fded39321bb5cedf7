@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5afd7d15_8fede462",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112789
+      },
+      "writtenOn": "2024-10-03T06:17:08Z",
+      "side": 1,
+      "message": "Thanks, but I don\u0027t have permission to mark presubmit+1\n\nlink_deps itself is already there in chromium\u0027s proto_library template.\nAnd I\u0027ll update the meaning of deps in\nhttps://crrev.com/c/5897794/8/third_party/protobuf/proto_library.gni\nso that we can only use deps in proto_library for dependencies to proto_library.\nAnd the CL doesn\u0027t allow having other type of dependencies in proto_library\u0027s deps as it requires dependencies to have corresponding config defined in the template.",
+      "parentUuid": "5c59e1a4_63860588",
+      "revId": "6b3ebbbfd8db6466fe4dc05fded39321bb5cedf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6366e100_daeac48b",
         "filename": "gn/proto_library.gni",
         "patchSetId": 5
