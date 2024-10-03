@@ -60,70 +60,26 @@ export interface PostedScrollToRange {
   viewPercentage?: number;
 }
 
-function clearTraceState(state: StateDraft) {
-  const nextId = state.nextId;
-  const recordConfig = state.recordConfig;
-  const recordingTarget = state.recordingTarget;
-  const fetchChromeCategories = state.fetchChromeCategories;
-  const extensionInstalled = state.extensionInstalled;
-  const availableAdbDevices = state.availableAdbDevices;
-  const chromeCategories = state.chromeCategories;
-  const newEngineMode = state.newEngineMode;
-
-  Object.assign(state, createEmptyState());
-  state.nextId = nextId;
-  state.recordConfig = recordConfig;
-  state.recordingTarget = recordingTarget;
-  state.fetchChromeCategories = fetchChromeCategories;
-  state.extensionInstalled = extensionInstalled;
-  state.availableAdbDevices = availableAdbDevices;
-  state.chromeCategories = chromeCategories;
-  state.newEngineMode = newEngineMode;
-}
-
-function generateNextId(draft: StateDraft): string {
-  const nextId = String(Number(draft.nextId) + 1);
-  draft.nextId = nextId;
-  return nextId;
-}
-
 let statusTraceEvent: TraceEventScope | undefined;
 
 export const StateActions = {
-  openTraceFromFile(state: StateDraft, args: {file: File}): void {
-    clearTraceState(state);
-    const id = generateNextId(state);
-    state.engine = {
-      id,
-      source: {type: 'FILE', file: args.file},
-    };
-  },
+  clearState(state: StateDraft, _: {}) {
+    const recordConfig = state.recordConfig;
+    const recordingTarget = state.recordingTarget;
+    const fetchChromeCategories = state.fetchChromeCategories;
+    const extensionInstalled = state.extensionInstalled;
+    const availableAdbDevices = state.availableAdbDevices;
+    const chromeCategories = state.chromeCategories;
+    const newEngineMode = state.newEngineMode;
 
-  openTraceFromBuffer(state: StateDraft, args: PostedTrace): void {
-    clearTraceState(state);
-    const id = generateNextId(state);
-    state.engine = {
-      id,
-      source: {type: 'ARRAY_BUFFER', ...args},
-    };
-  },
-
-  openTraceFromUrl(state: StateDraft, args: {url: string}): void {
-    clearTraceState(state);
-    const id = generateNextId(state);
-    state.engine = {
-      id,
-      source: {type: 'URL', url: args.url},
-    };
-  },
-
-  openTraceFromHttpRpc(state: StateDraft, _args: {}): void {
-    clearTraceState(state);
-    const id = generateNextId(state);
-    state.engine = {
-      id,
-      source: {type: 'HTTP_RPC'},
-    };
+    Object.assign(state, createEmptyState());
+    state.recordConfig = recordConfig;
+    state.recordingTarget = recordingTarget;
+    state.fetchChromeCategories = fetchChromeCategories;
+    state.extensionInstalled = extensionInstalled;
+    state.availableAdbDevices = availableAdbDevices;
+    state.chromeCategories = chromeCategories;
+    state.newEngineMode = newEngineMode;
   },
 
   requestTrackReload(state: StateDraft, _: {}) {

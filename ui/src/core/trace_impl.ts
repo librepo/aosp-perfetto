@@ -38,6 +38,7 @@ import {SearchResult} from '../public/search';
 import {PivotTableManager} from './pivot_table_manager';
 import {FlowManager} from './flow_manager';
 import {AppContext, AppImpl, CORE_PLUGIN_ID} from './app_impl';
+import {PluginManager} from './plugin_manager';
 
 /**
  * Handles the per-trace state of the UI
@@ -47,7 +48,7 @@ import {AppContext, AppImpl, CORE_PLUGIN_ID} from './app_impl';
  * This is the underlying storage for AppImpl, which instead has one instance
  * per trace per plugin.
  */
-export class TraceContext implements Disposable {
+class TraceContext implements Disposable {
   readonly appCtx: AppContext;
   readonly engine: EngineBase;
   readonly omniboxMgr = new OmniboxManagerImpl();
@@ -166,23 +167,21 @@ export class TraceImpl implements Trace {
   private commandMgrProxy: CommandManagerImpl;
   private sidebarProxy: SidebarManagerImpl;
 
-  // This is called by TraceController when loading a new trace, soon after the
+  // This is called by TraceLoader when loading a new trace, soon after the
   // engine has been set up. It obtains a new TraceImpl for the core. From that
   // we can fork sibling instances (i.e. bound to the same TraceContext) for
   // the various plugins.
-  static newInstance(engine: EngineBase, traceInfo: TraceInfo): TraceImpl {
-    const appCtx = AppContext.instance;
+  static createCoreInstance(
+    engine: EngineBase,
+    traceInfo: TraceInfo,
+  ): TraceImpl {
     const appImpl = AppImpl.instance;
-    const traceCtx = new TraceContext(appCtx, engine, traceInfo);
+    const traceCtx = new TraceContext(appImpl.__appCtx, engine, traceInfo);
     const traceImpl = new TraceImpl(appImpl, traceCtx);
-    appImpl.setActiveTrace(traceImpl, traceCtx);
-
-    // TODO(primiano): remove this injection once we plumb Trace everywhere.
-    setScrollToFunction((x: ScrollToArgs) => traceCtx.scrollHelper.scrollTo(x));
     return traceImpl;
   }
 
-  constructor(appImpl: AppImpl, ctx: TraceContext) {
+  private constructor(appImpl: AppImpl, ctx: TraceContext) {
     const pluginId = appImpl.pluginId;
     this.appImpl = appImpl;
     this.traceCtx = ctx;
@@ -219,6 +218,9 @@ export class TraceImpl implements Trace {
         return disposable;
       },
     });
+
+    // TODO(primiano): remove this injection once we plumb Trace everywhere.
+    setScrollToFunction((x: ScrollToArgs) => ctx.scrollHelper.scrollTo(x));
   }
 
   scrollTo(where: ScrollToArgs): void {
@@ -319,8 +321,18 @@ export class TraceImpl implements Trace {
     return this.appImpl.omnibox;
   }
 
+  get plugins(): PluginManager {
+    return this.appImpl.plugins;
+  }
+
   scheduleRedraw(): void {
     this.appImpl.scheduleRedraw();
+  }
+
+  [Symbol.dispose]() {
+    if (this.pluginId === CORE_PLUGIN_ID) {
+      this.traceCtx[Symbol.dispose]();
+    }
   }
 }
 

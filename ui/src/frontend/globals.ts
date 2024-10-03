@@ -29,7 +29,6 @@ import {ServiceWorkerController} from './service_worker_controller';
 import {EngineBase} from '../trace_processor/engine';
 import {HttpRpcState} from '../trace_processor/http_rpc_engine';
 import type {Analytics} from './analytics';
-import {SerializedAppState} from '../common/state_serialization_schema';
 import {getServingRoot} from '../base/http_utils';
 import {Workspace} from '../public/workspace';
 import {ratelimit} from './rate_limiters';
@@ -114,9 +113,6 @@ class Globals {
 
     this._currentTraceId = trace.engine.engineId;
   }
-
-  // Used for permalink load by trace_controller.ts.
-  restoreAppStateAfterTraceLoad?: SerializedAppState;
 
   // TODO(hjd): Remove once we no longer need to update UUID on redraw.
   private _publishRedraw?: () => void = undefined;

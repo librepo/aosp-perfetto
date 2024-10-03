@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {SerializedAppState} from '../common/state_serialization_schema';
+
 export interface TraceFileSource {
   type: 'FILE';
   file: File;
@@ -42,6 +44,7 @@ export interface TraceArrayBufferSource {
 export interface TraceUrlSource {
   type: 'URL';
   url: string;
+  serializedAppState?: SerializedAppState;
 }
 
 export interface TraceHttpRpcSource {

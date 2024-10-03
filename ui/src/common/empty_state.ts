@@ -46,7 +46,6 @@ export function keyedMap<T>(
 export function createEmptyState(): State {
   return {
     version: STATE_VERSION,
-    nextId: '-1',
     newEngineMode: 'USE_HTTP_RPC_IF_AVAILABLE',
     queries: {},
 

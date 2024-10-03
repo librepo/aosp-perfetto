@@ -12,26 +12,31 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {assertTrue} from '../base/logging';
+import {assertExists, assertTrue} from '../base/logging';
 import {App} from '../public/app';
-import {TraceContext, TraceImpl} from './trace_impl';
+import {TraceImpl} from './trace_impl';
 import {CommandManagerImpl} from './command_manager';
 import {OmniboxManagerImpl} from './omnibox_manager';
 import {raf} from './raf_scheduler';
 import {SidebarManagerImpl} from './sidebar_manager';
+import {TraceSource} from '../public/trace_source';
+import {PostedTrace} from '../common/actions';
+import {SerializedAppState} from '../common/state_serialization_schema';
 import {PluginManager} from './plugin_manager';
 
 // The pseudo plugin id used for the core instance of AppImpl.
 
 export const CORE_PLUGIN_ID = '__core__';
 
+type LoadTraceFunction = (src: TraceSource) => Promise<TraceImpl>;
+
 /**
  * Handles the global state of the ui, for anything that is not related to a
  * specific trace. This is always available even before a trace is loaded (in
  * contrast to TraceContext, which is bound to the lifetime of a trace).
  * There is only one instance in total of this class (see instance()).
- * This class is not exposed to anybody. Both core and plugins should access
- * this via AppImpl.
+ * This class is only exposed to TraceImpl, nobody else should refer to this
+ * and should use AppImpl instead.
  */
 export class AppContext {
   readonly commandMgr = new CommandManagerImpl();
@@ -39,17 +44,12 @@ export class AppContext {
   readonly sidebarMgr = new SidebarManagerImpl();
   readonly pluginMgr: PluginManager;
 
-  // The most recently created trace context. Can be undefined before any trace
-  // is loaded.
-  private traceCtx?: TraceContext;
+  // TODO(primiano): this injection is needed to avoid circular dependencies
+  // between globals and this file. It can be removed once trace_loader.ts
+  // doesn't make use of globals anymore.
+  loadTraceFunction?: LoadTraceFunction = undefined;
 
-  // There is only one global instance, lazily initialized on the first call.
-  private static _instance: AppContext;
-  static get instance() {
-    return (AppContext._instance = AppContext._instance ?? new AppContext());
-  }
-
-  private constructor() {
+  constructor() {
     this.pluginMgr = new PluginManager({
       forkForPlugin: (p) => AppImpl.instance.forkForPlugin(p),
       get trace() {
@@ -58,23 +58,10 @@ export class AppContext {
     });
   }
 
-  get currentTraceCtx(): TraceContext | undefined {
-    return this.traceCtx;
-  }
-
-  // Called by AppImpl.newTraceInstance().
-  setActiveTrace(traceCtx: TraceContext | undefined) {
-    if (this.traceCtx !== undefined) {
-      // This will trigger the unregistration of trace-scoped commands and
-      // sidebar menuitems (and few similar things).
-      this.traceCtx[Symbol.dispose]();
-    }
-    this.traceCtx = traceCtx;
-  }
-
   // This is set to true when calling loadTrace() and cleared when it resolves.
   isLoadingTrace = false;
 }
+
 /*
  * Every plugin gets its own instance. This is how we keep track
  * what each plugin is doing and how we can blame issues on particular
@@ -96,10 +83,14 @@ export class AppImpl implements App {
   // NOT the only instance, as other AppImpl instance will be created for each
   // plugin.
   private static _instance: AppImpl;
+
+  static initialize() {
+    assertTrue(AppImpl._instance === undefined);
+    AppImpl._instance = new AppImpl(new AppContext(), CORE_PLUGIN_ID);
+  }
+
   static get instance(): AppImpl {
-    AppImpl._instance =
-      AppImpl._instance ?? new AppImpl(AppContext.instance, CORE_PLUGIN_ID);
-    return AppImpl._instance;
+    return assertExists(AppImpl._instance);
   }
 
   get commands(): CommandManagerImpl {
@@ -122,18 +113,8 @@ export class AppImpl implements App {
     return this.currentTrace;
   }
 
-  closeCurrentTrace() {
-    this.currentTrace = undefined;
-    this.appCtx.setActiveTrace(undefined);
-  }
-
   scheduleRedraw(): void {
     raf.scheduleFullRedraw();
-  }
-
-  setActiveTrace(traceImpl: TraceImpl, traceCtx: TraceContext) {
-    this.appCtx.setActiveTrace(traceCtx);
-    this.currentTrace = traceImpl;
   }
 
   forkForPlugin(pluginId: string): AppImpl {
@@ -141,14 +122,64 @@ export class AppImpl implements App {
     return new AppImpl(this.appCtx, pluginId);
   }
 
+  openTraceFromFile(file: File): void {
+    this.loadTrace({type: 'FILE', file});
+  }
+
+  openTraceFromUrl(url: string, serializedAppState?: SerializedAppState) {
+    this.loadTrace({type: 'URL', url, serializedAppState});
+  }
+
+  openTraceFromBuffer(postMessageArgs: PostedTrace): void {
+    this.loadTrace({type: 'ARRAY_BUFFER', ...postMessageArgs});
+  }
+
+  openTraceFromHttpRpc(): void {
+    this.loadTrace({type: 'HTTP_RPC'});
+  }
+
+  setLoadTraceFunction(f: LoadTraceFunction) {
+    this.appCtx.loadTraceFunction = f;
+  }
+
+  private async loadTrace(src: TraceSource) {
+    // TODO clearTraceState DNS
+    assertTrue(this.pluginId === CORE_PLUGIN_ID);
+    this.appCtx.isLoadingTrace = true;
+    this.closeCurrentTrace();
+    try {
+      const loadTrace = assertExists(this.appCtx.loadTraceFunction);
+      this.currentTrace = await loadTrace(src);
+    } finally {
+      this.appCtx.isLoadingTrace = false;
+    }
+    raf.scheduleFullRedraw();
+  }
+
+  closeCurrentTrace() {
+    // This method should be called only on the core instance, plugins don't
+    // have access to openTrace*() methods.
+    assertTrue(this.pluginId === CORE_PLUGIN_ID);
+    this.omnibox.reset();
+
+    if (this.currentTrace === undefined) return;
+
+    this.appCtx.pluginMgr.onTraceClose();
+    // This will trigger the unregistration of trace-scoped commands and
+    // sidebar menuitems (and few similar things).
+    this.currentTrace[Symbol.dispose]();
+    // globals.engines.delete(this.engineId);
+    this.currentTrace = undefined;
+  }
+
   get isLoadingTrace() {
     return this.appCtx.isLoadingTrace;
   }
 
-  // TODO(primiano): this is very temporary and will go away as soon as
-  // TraceController is turned into an async function.
-  setIsLoadingTrace(loading: boolean) {
-    this.appCtx.isLoadingTrace = loading;
-    raf.scheduleFullRedraw();
+  // Nobody other than TraceImpl's constructor should ever refer to this (hence
+  // the mysterious underscore). This is necessary to avoid circular
+  // dependencies between trace_impl.ts and app_impl.ts.
+  get __appCtx() {
+    return this.appCtx;
   }
 }

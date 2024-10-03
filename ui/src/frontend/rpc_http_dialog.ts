@@ -22,6 +22,7 @@ import {showModal} from '../widgets/modal';
 import {Router} from './router';
 import {globals} from './globals';
 import {publishHttpRpcState} from './publish';
+import {AppImpl} from '../core/app_impl';
 
 const CURRENT_API_VERSION =
   TraceProcessorApiVersion.TRACE_PROCESSOR_CURRENT_API_VERSION;
@@ -213,7 +214,7 @@ export async function CheckHttpRpcConnection(): Promise<void> {
     switch (result) {
       case PreloadedDialogResult.Dismissed:
       case PreloadedDialogResult.UseRpcWithPreloadedTrace:
-        globals.dispatch(Actions.openTraceFromHttpRpc({}));
+        AppImpl.instance.openTraceFromHttpRpc();
         return;
       case PreloadedDialogResult.UseRpc:
         // Resetting state is the default.
