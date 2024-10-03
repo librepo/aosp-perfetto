@@ -172,12 +172,15 @@ export class TraceController extends Controller<States> {
         loadTrace(this.engineCfg.source, this.engineCfg.id)
           .then((traceImpl) => {
             this.trace = traceImpl;
-            globals.dispatch(Actions.runControllers({}));
-            AppImpl.instance.setIsLoadingTrace(false);
           })
           .catch((err) => {
             updateStatus(`${err}`);
             throw err;
+          })
+          .finally(() => {
+            globals.dispatch(Actions.runControllers({}));
+            AppImpl.instance.setIsLoadingTrace(false);
+            AppImpl.instance.omnibox.reset(/* focus= */ false);
           });
         break;
 
@@ -354,9 +357,8 @@ export class TraceController extends Controller<States> {
       publishHasFtrace(res.numRows() > 0);
     }
 
-    const pendingDeeplink = globals.state.pendingDeeplink;
+    const pendingDeeplink = AppImpl.instance.getAndClearInitialRouteArgs();
     if (pendingDeeplink !== undefined) {
-      globals.dispatch(Actions.clearPendingDeeplink({}));
       await selectPendingDeeplink(trace, pendingDeeplink);
       if (
         pendingDeeplink.visStart !== undefined &&
@@ -769,12 +771,8 @@ export class TraceController extends Controller<States> {
   }
 
   function updateStatus(msg: string): void {
-    globals.dispatch(
-      Actions.updateStatus({
-        msg,
-        timestamp: Date.now() / 1000,
-      }),
-    );
+    const showUntilDismissed = 0;
+    AppImpl.instance.omnibox.showStatusMessage(msg, showUntilDismissed);
   }
 
   function zoomPendingDeeplink(
