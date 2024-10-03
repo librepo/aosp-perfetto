@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "81fd314f_35d3190c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-03T09:21:16Z",
+      "side": 1,
+      "message": "Our of curiosity, what\u0027s your reason for using \u0027Adds\u0027 / \u0027Creates\u0027, vs \u0027Add\u0027 / \u0027Create\u0027? I usually use the imperative mood for commit messages: `Add an input event plugin`. Most commit messages I\u0027ve seen in perfetto use this same convention too.\n\nIt\u0027s incredibly nitpicky, so not an issue, just thought it was interesting.",
+      "parentUuid": "b36172d6_f892b55c",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "ea8778df7d36dd6bcbe3cff980499d3ab55841ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7deff66e_bbc3357f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 14
