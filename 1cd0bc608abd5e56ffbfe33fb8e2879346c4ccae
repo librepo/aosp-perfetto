@@ -16,6 +16,47 @@
       "message": "PTAL, thanks!",
       "revId": "1cd0bc608abd5e56ffbfe33fb8e2879346c4ccae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7a9bb82_08028e7b",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-03T08:41:33Z",
+      "side": 1,
+      "message": "ehm can we do in this cl?\nAlso can log selection be just a trackEvent case?",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 56
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a5ad5428_5c1c4faf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/selection_manager.ts",
+              "range": {
+                "startLine": 303,
+                "startChar": 0,
+                "endLine": 304,
+                "endChar": 0
+              },
+              "replacement": "        this.selectTrackEvent(trackUri, eventId, {\n          clearSearch: false,\n          scrollToSelection: true,\n          switchToCurrentSelectionTab: true,\n        });\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1cd0bc608abd5e56ffbfe33fb8e2879346c4ccae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
