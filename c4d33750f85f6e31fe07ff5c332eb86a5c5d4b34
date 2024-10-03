@@ -91,6 +91,30 @@
       },
       "revId": "c4d33750f85f6e31fe07ff5c332eb86a5c5d4b34",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5cfeae2_ce62647e",
+        "filename": "ui/src/core_plugins/heap_profile/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-03T09:23:53Z",
+      "side": 1,
+      "message": "I went in this direction so the track and details panel have a common table/id space to work with. Hmm, maybe I need to rethink this...",
+      "parentUuid": "3f30f09b_aec688e9",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 25
+      },
+      "revId": "c4d33750f85f6e31fe07ff5c332eb86a5c5d4b34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
