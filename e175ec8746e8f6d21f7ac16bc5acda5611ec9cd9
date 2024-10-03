@@ -1,0 +1,198 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f3e8fc8_fdc89fed",
+        "filename": "protos/perfetto/trace_processor/trace_processor.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-03T11:18:10Z",
+      "side": 1,
+      "message": "You can remove this now. As I said, anyone who directly uses the RPC protocol has more of a responsibility to keep up.",
+      "range": {
+        "startLine": 105,
+        "startChar": 34,
+        "endLine": 109,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "20d1d024_016c937c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace_processor/trace_processor.proto",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "e175ec8746e8f6d21f7ac16bc5acda5611ec9cd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc993fea_0cf495ee",
+        "filename": "protos/perfetto/trace_processor/trace_processor.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-03T11:18:10Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be changed in name too?",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c07daec8_6d4266db",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace_processor/trace_processor.proto",
+              "range": {
+                "startLine": 142,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "    RegisterSqlPackageArgs register_sql_package_args \u003d 108;\n"
+            },
+            {
+              "path": "protos/perfetto/trace_processor/trace_processor.proto",
+              "range": {
+                "startLine": 158,
+                "startChar": 0,
+                "endLine": 159,
+                "endChar": 0
+              },
+              "replacement": "    RegisterSqlPackageResult register_sql_package_result \u003d 211;\n"
+            },
+            {
+              "path": "protos/perfetto/trace_processor/trace_processor.proto",
+              "range": {
+                "startLine": 342,
+                "startChar": 0,
+                "endLine": 343,
+                "endChar": 0
+              },
+              "replacement": "message RegisterSqlPackageArgs {\n"
+            },
+            {
+              "path": "protos/perfetto/trace_processor/trace_processor.proto",
+              "range": {
+                "startLine": 351,
+                "startChar": 0,
+                "endLine": 352,
+                "endChar": 0
+              },
+              "replacement": "message RegisterSqlPackageResult {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e175ec8746e8f6d21f7ac16bc5acda5611ec9cd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e350a739_68e6672f",
+        "filename": "protos/perfetto/trace_processor/trace_processor.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-03T11:18:10Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 156,
+        "startChar": 30,
+        "endLine": 158,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6134591a_a64b52c3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace_processor/trace_processor.proto",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "    StatusResult status_result \u003d 210;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e175ec8746e8f6d21f7ac16bc5acda5611ec9cd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d5fdede_45953fb0",
+        "filename": "ui/src/trace_processor/engine.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-03T11:18:10Z",
+      "side": 1,
+      "message": "Don\u0027t you have to change the args?",
+      "range": {
+        "startLine": 484,
+        "startChar": 0,
+        "endLine": 491,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "55c12073_8569ebd9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/trace_processor/engine.ts",
+              "range": {
+                "startLine": 490,
+                "startChar": 0,
+                "endLine": 491,
+                "endChar": 0
+              },
+              "replacement": "    args.allowModuleOverride \u003d false;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e175ec8746e8f6d21f7ac16bc5acda5611ec9cd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
