@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b281955b_24dd4413",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-04T14:55:03Z",
+      "side": 1,
+      "message": "How come the change? The previous incarnation should be OK by our eslint rules given that `details` is an object?",
+      "range": {
+        "startLine": 86,
+        "startChar": 9,
+        "endLine": 86,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "71c31659_ad9aec6f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/selection_manager.ts",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "    if (details \u003d\u003d\u003d undefined) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5a905b04f944d2cd5155a71359a0de02bcec0dd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
