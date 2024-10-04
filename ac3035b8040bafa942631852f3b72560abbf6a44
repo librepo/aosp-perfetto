@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3684e8f3_e6319197",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1965056
+      },
+      "writtenOn": "2024-10-04T21:40:07Z",
+      "side": 1,
+      "message": "I think it will be readable if we filter `WHERE state !\u003d CANCELLED` and in line 168 change that to `lead_state IN (\u0027FINISHED\u0027, \u0027SCHEDULED\u0027)` that we know that the job started can end if the state is either FINISHED or SCHEDULED.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "72d0c6f2_001e58c8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 140,
+                "endChar": 0
+              },
+              "replacement": "  WHERE state !\u003d \u0027CANCELLED\u0027\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+              "range": {
+                "startLine": 167,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": "  AND state \u003d \u0027STARTED\u0027;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ac3035b8040bafa942631852f3b72560abbf6a44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -266,6 +266,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "191d5001_c2c00cc7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1965056
+      },
+      "writtenOn": "2024-10-04T21:40:07Z",
+      "side": 1,
+      "message": "No this is just the snap shot of the proc state the app is in at this pushed atom event.",
+      "parentUuid": "02bdedf4_be4bbfda",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 17
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e782303_c92212f4",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
         "patchSetId": 6
@@ -560,6 +584,30 @@
       "side": 1,
       "message": "@sanathku@google.com -- thinking of adding something along the lines of \"This data allows us to view the job scheduler constraint, charging, and screen state changes across a trace\". Anything else I should add?",
       "parentUuid": "c2401e47_e4c1ae84",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 56
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b81344dc_82cdc443",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1965056
+      },
+      "writtenOn": "2024-10-04T21:40:07Z",
+      "side": 1,
+      "message": "Job durations split by charging and screen state",
+      "parentUuid": "7a27867e_4afdc7eb",
       "range": {
         "startLine": 181,
         "startChar": 0,
