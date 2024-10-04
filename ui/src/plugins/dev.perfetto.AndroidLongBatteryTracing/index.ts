@@ -1416,14 +1416,14 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
   }
 
   async addModemDetail(ctx: Trace, features: Set<string>): Promise<void> {
-    if (!features.has('atom.modem_activity_info')) {
-      return;
-    }
     const groupName = 'Modem Detail';
-    await this.addModemActivityInfo(ctx, groupName);
+    if (features.has('atom.modem_activity_info')) {
+      await this.addModemActivityInfo(ctx, groupName);
+    }
     if (features.has('track.ril')) {
       await this.addModemRil(ctx, groupName);
     }
+    await this.addModemTeaData(ctx, groupName);
   }
 
   async addModemActivityInfo(ctx: Trace, groupName: string): Promise<void> {
@@ -1456,6 +1456,33 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
         groupName,
       );
 
+    const e = ctx.engine;
+
+    await e.query(MODEM_RIL_STRENGTH);
+    await e.query(MODEM_RIL_CHANNELS_PREAMBLE);
+
+    rilStrength('LTE', 'rsrp');
+    rilStrength('LTE', 'rssi');
+    rilStrength('NR', 'rsrp');
+    rilStrength('NR', 'rssi');
+
+    this.addSliceTrack(
+      ctx,
+      'Modem channel config',
+      MODEM_RIL_CHANNELS,
+      groupName,
+    );
+
+    this.addSliceTrack(
+      ctx,
+      'Modem cell reselection',
+      MODEM_CELL_RESELECTION,
+      groupName,
+      ['raw_ril'],
+    );
+  }
+
+  async addModemTeaData(ctx: Trace, groupName: string): Promise<void> {
     const e = ctx.engine;
 
     let thrown = false;
@@ -1494,29 +1521,6 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
         );
       }
     }
-
-    await e.query(MODEM_RIL_STRENGTH);
-    await e.query(MODEM_RIL_CHANNELS_PREAMBLE);
-
-    rilStrength('LTE', 'rsrp');
-    rilStrength('LTE', 'rssi');
-    rilStrength('NR', 'rsrp');
-    rilStrength('NR', 'rssi');
-
-    this.addSliceTrack(
-      ctx,
-      'Modem channel config',
-      MODEM_RIL_CHANNELS,
-      groupName,
-    );
-
-    this.addSliceTrack(
-      ctx,
-      'Modem cell reselection',
-      MODEM_CELL_RESELECTION,
-      groupName,
-      ['raw_ril'],
-    );
   }
 
   async addKernelWakelocks(ctx: Trace, features: Set<string>): Promise<void> {
