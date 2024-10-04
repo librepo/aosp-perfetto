@@ -214,6 +214,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92096d9d_26aa18dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112789
+      },
+      "writtenOn": "2024-10-04T09:48:52Z",
+      "side": 1,
+      "message": "I\u0027ll update the explanation for that in\nhttps://crrev.com/c/5897794/11/third_party/protobuf/proto_library.gni\n\nSee the CL description of https://crrev.com/c/5897794 too.",
+      "parentUuid": "fc72b3d7_3d123ecc",
+      "revId": "6b3ebbbfd8db6466fe4dc05fded39321bb5cedf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6366e100_daeac48b",
