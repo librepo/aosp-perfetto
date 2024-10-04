@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import {getColorForSlice} from '../core/colorizer';
+import {TrackEventDetailsPanel} from '../public/details_panel';
 import {Slice} from '../public/track';
 import {STR_NULL} from '../trace_processor/query_result';
 import {
@@ -23,6 +24,7 @@ import {
   SLICE_FLAGS_INCOMPLETE,
   SLICE_FLAGS_INSTANT,
 } from './base_slice_track';
+import {ThreadSliceDetailsPanel} from './thread_slice_details_tab';
 import {NewTrackArgs} from './track';
 import {renderDuration} from './widgets/duration';
 
@@ -67,5 +69,9 @@ export abstract class NamedSliceTrack<
 
   onSliceClick(args: OnSliceClickArgs<SliceType>) {
     this.trace.selection.selectTrackEvent(this.uri, args.slice.id);
+  }
+
+  detailsPanel(): TrackEventDetailsPanel {
+    return new ThreadSliceDetailsPanel(this.trace, 'slice');
   }
 }
