@@ -156,9 +156,6 @@ perfetto_cc_library(
 perfetto_cc_binary(
     name = "proto_filter",
     srcs = [
-        ":include_perfetto_base_base",
-        ":include_perfetto_public_abi_base",
-        ":include_perfetto_public_base",
         ":src_perfetto_cmd_pbtxt_to_pb",
         ":src_protozero_filtering_bytecode_common",
         ":src_protozero_filtering_bytecode_generator",
@@ -360,8 +357,10 @@ perfetto_cc_library(
                ":protos_perfetto_trace_statsd_zero",
                ":protos_perfetto_trace_sys_stats_zero",
                ":protos_perfetto_trace_system_info_zero",
+               ":protos_perfetto_trace_track_event_lite",
                ":protos_perfetto_trace_track_event_zero",
                ":protos_perfetto_trace_translation_zero",
+               ":protos_third_party_chromium_lite",
                ":protos_third_party_pprof_zero",
                ":protos_third_party_simpleperf_zero",
                ":protozero",
@@ -5068,6 +5067,7 @@ perfetto_proto_descriptor(
     name = "protos_perfetto_trace_android_android_track_event_descriptor",
     deps = [
         ":protos_perfetto_trace_android_android_track_event_protos",
+        ":protos_perfetto_trace_track_event_protos",
     ],
     outs = [
         "protos_perfetto_trace_android_android_track_event_descriptor.bin",
@@ -5861,9 +5861,18 @@ perfetto_proto_descriptor(
     name = "protos_perfetto_trace_track_event_descriptor",
     deps = [
         ":protos_perfetto_trace_track_event_protos",
+        ":protos_perfetto_trace_track_event_protos",
     ],
     outs = [
         "protos_perfetto_trace_track_event_descriptor.bin",
+    ],
+)
+
+# GN target: //protos/perfetto/trace/track_event:lite
+perfetto_cc_proto_library(
+    name = "protos_perfetto_trace_track_event_lite",
+    deps = [
+        ":protos_perfetto_trace_track_event_protos",
     ],
 )
 
@@ -5936,9 +5945,18 @@ perfetto_proto_descriptor(
     name = "protos_third_party_chromium_descriptor",
     deps = [
         ":protos_third_party_chromium_protos",
+        ":protos_third_party_chromium_protos",
     ],
     outs = [
         "protos_third_party_chromium_descriptor.bin",
+    ],
+)
+
+# GN target: //protos/third_party/chromium:lite
+perfetto_cc_proto_library(
+    name = "protos_third_party_chromium_lite",
+    deps = [
+        ":protos_third_party_chromium_protos",
     ],
 )
 
@@ -6493,8 +6511,10 @@ perfetto_cc_library(
                ":protos_perfetto_trace_statsd_zero",
                ":protos_perfetto_trace_sys_stats_zero",
                ":protos_perfetto_trace_system_info_zero",
+               ":protos_perfetto_trace_track_event_lite",
                ":protos_perfetto_trace_track_event_zero",
                ":protos_perfetto_trace_translation_zero",
+               ":protos_third_party_chromium_lite",
                ":protos_third_party_pprof_zero",
                ":protos_third_party_simpleperf_zero",
                ":protozero",
@@ -6678,8 +6698,10 @@ perfetto_cc_binary(
                ":protos_perfetto_trace_statsd_zero",
                ":protos_perfetto_trace_sys_stats_zero",
                ":protos_perfetto_trace_system_info_zero",
+               ":protos_perfetto_trace_track_event_lite",
                ":protos_perfetto_trace_track_event_zero",
                ":protos_perfetto_trace_translation_zero",
+               ":protos_third_party_chromium_lite",
                ":protos_third_party_pprof_zero",
                ":protos_third_party_simpleperf_zero",
                ":protozero",
@@ -6934,8 +6956,10 @@ perfetto_cc_binary(
                ":protos_perfetto_trace_statsd_zero",
                ":protos_perfetto_trace_sys_stats_zero",
                ":protos_perfetto_trace_system_info_zero",
+               ":protos_perfetto_trace_track_event_lite",
                ":protos_perfetto_trace_track_event_zero",
                ":protos_perfetto_trace_translation_zero",
+               ":protos_third_party_chromium_lite",
                ":protos_third_party_pprof_zero",
                ":protos_third_party_simpleperf_zero",
                ":protozero",
