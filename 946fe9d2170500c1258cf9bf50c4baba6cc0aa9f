@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d256c5f_32ca57ab",
+        "filename": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-04T03:59:19Z",
+      "side": 1,
+      "message": "This is precisely what is computed by https://perfetto.dev/docs/analysis/stdlib-docs#slices-cpu_time - can you just use `thread_slice_cpu_time` instead, signifcantly simplifying a lot of this logic?",
+      "range": {
+        "startLine": 151,
+        "startChar": 18,
+        "endLine": 152,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "61994899_4f23e739",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/codec_metrics.sql",
+              "range": {
+                "startLine": 151,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "  cpu_time(utid, ts, ts + dur) AS dur,\n  cpu_time(utid, ts, ts + dur, \u0027Running\u0027) AS cpu_run_ns,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "946fe9d2170500c1258cf9bf50c4baba6cc0aa9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
