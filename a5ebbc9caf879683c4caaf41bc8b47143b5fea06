@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37db8a2a_7b5cd615",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-04T21:09:18Z",
+      "side": 1,
+      "message": "Updated! I added a separate sql file for this.",
+      "parentUuid": "d8378100_eff6d20a",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 41
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebc41a26_8283509f",
@@ -75,6 +99,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ff8d1c5_1ae1e8d2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-04T21:09:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebc41a26_8283509f",
+      "range": {
+        "startLine": 44,
+        "startChar": 26,
+        "endLine": 44,
+        "endChar": 53
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "addea9f2_f8bb2779",
@@ -98,6 +146,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbf3eff5_a2a24a56",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-04T21:09:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "addea9f2_f8bb2779",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 40
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c101122_8996dfe8",
@@ -111,6 +183,30 @@
       "writtenOn": "2024-09-24T10:19:46Z",
       "side": 1,
       "message": "Please move it directly to where you are using this table. Also it would be great if you could add a comment for why you are not using interval intersect (or use it if it can be used)",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 44
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6d77985_1e1cb703",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-04T21:09:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c101122_8996dfe8",
       "range": {
         "startLine": 77,
         "startChar": 0,
@@ -146,6 +242,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02bdedf4_be4bbfda",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-04T21:09:18Z",
+      "side": 1,
+      "message": "I don\u0027t believe it maps to a upid/pid. @sanathku@google.com -- can you confirm this?",
+      "parentUuid": "4436c7b1_6009ac1d",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 17
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e782303_c92212f4",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
         "patchSetId": 6
@@ -157,6 +277,24 @@
       "writtenOn": "2024-10-01T21:40:31Z",
       "side": 1,
       "message": "I fixed some issues with this table. Please use the updated one below. Mainly, a scheduled job can only be cancelled by the cancel atom. Running jobs always finish (Even if they are cancelled)\n\n```\nCREATE OR REPLACE PERFETTO TABLE JobStarted\nAS\nWITH\n  cte_with_lead AS (\n    SELECT\n      *,\n      LEAD(state, 1)\n        OVER (PARTITION BY job_name, job_id ORDER BY job_name, job_id, ts) AS lead_state,\n      LEAD(ts, 1, TRACE_END())\n        OVER (PARTITION BY job_name, job_id ORDER BY job_name, job_id, ts) AS ts_lead,\n      --- Filter out statsd lossy issue.\n      LEAD(ts, 1)\n        OVER (PARTITION BY job_name, job_id ORDER BY job_name, job_id, ts) IS NULL AS is_end_slice,\n      LEAD(internal_stop_reason, 1, \u0027INTERNAL_STOP_REASON_UNKNOWN\u0027)\n        OVER (\n          PARTITION BY job_name, job_id\n          ORDER BY job_name, job_id, ts\n        ) AS lead_internal_stop_reason,\n      LEAD(public_stop_reason, 1, \u0027PUBLIC_STOP_REASON_UNKNOWN\u0027)\n        OVER (\n          PARTITION BY job_name, job_id\n          ORDER BY job_name, job_id, ts\n        ) AS lead_public_stop_reason\n    FROM JobStates\n  )\nSELECT\n  CASE\n    WHEN substr(job_name, 1, 1) \u003d \u0027@\u0027\n      THEN\n        CASE\n          WHEN substr(STR_SPLIT(job_name, \u0027/\u0027, 1), 1, 3) \u003d \u0027com\u0027 THEN STR_SPLIT(job_name, \u0027/\u0027, 1)\n          ELSE STR_SPLIT(STR_SPLIT(job_name, \u0027/\u0027, 0), \u0027@\u0027, 2)\n          END\n    ELSE STR_SPLIT(job_name, \u0027/\u0027, 0)\n    END AS package_name,\n  CASE\n    WHEN substr(job_name, 1, 1) \u003d \u0027@\u0027 THEN STR_SPLIT(job_name, \u0027@\u0027, 1)\n    ELSE STR_SPLIT(job_name, \u0027/\u0027, 1)\n    END AS job_namespace,\n  ts_lead - ts AS dur,\n  IIF(lead_state \u003d \u0027SCHEDULED\u0027, TRUE, FALSE) AS is_rescheduled,\n  *\nFROM\n  cte_with_lead\nWHERE\n  is_end_slice \u003d FALSE\n  AND (ts_lead - ts) \u003e 0\n  AND state \u003d \u0027STARTED\u0027\n  AND lead_state NOT IN (\u0027STARTED\u0027, \u0027CANCELLED\u0027)\n  ```",
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab806696_b761ba23",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-04T21:09:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4e782303_c92212f4",
       "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -204,6 +342,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b4fdb42_7099f036",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-04T21:09:18Z",
+      "side": 1,
+      "message": "@sanathku@google.com -- can you check if the comment is correct?",
+      "parentUuid": "3079b429_5ba3daca",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 25
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "125cc169_5b1e71fd",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
         "patchSetId": 6
@@ -215,6 +377,30 @@
       "writtenOn": "2024-09-24T10:19:46Z",
       "side": 1,
       "message": "Why don\u0027t you do it where you create the cte?",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 27
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "103c18bb_79f85b0b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-04T21:09:18Z",
+      "side": 1,
+      "message": "Mainly because of the window functions that we use to determine the initial job state.",
+      "parentUuid": "125cc169_5b1e71fd",
       "range": {
         "startLine": 169,
         "startChar": 0,
@@ -238,6 +424,30 @@
       "writtenOn": "2024-09-24T10:19:46Z",
       "side": 1,
       "message": "Why left join? Is it because you filtered out a bunch of things before? Maybe it would be better to use a normal join (significantly faster) and not filter them out?",
+      "range": {
+        "startLine": 175,
+        "startChar": 18,
+        "endLine": 175,
+        "endChar": 39
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04ff785c_e935d48e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-04T21:09:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "26a6bfc2_92265638",
       "range": {
         "startLine": 175,
         "startChar": 18,
@@ -289,6 +499,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6582c6b_93af7cc2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-04T21:09:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e23a354_91481995",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 72
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2401e47_e4c1ae84",
@@ -325,6 +559,30 @@
       "writtenOn": "2024-09-24T10:19:46Z",
       "side": 1,
       "message": "Can you keep the slice id? This would make it joinable with slice if someone would like to recover more information about this job",
+      "range": {
+        "startLine": 182,
+        "startChar": 22,
+        "endLine": 182,
+        "endChar": 50
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc654ffd_892f8d43",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-04T21:09:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6d89fec_90ba7a62",
       "range": {
         "startLine": 182,
         "startChar": 22,
@@ -386,6 +644,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0efb1b49_3ac0399d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-04T21:09:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d61ea490_fff60340",
+      "range": {
+        "startLine": 194,
+        "startChar": 39,
+        "endLine": 195,
+        "endChar": 18
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67d3cd09_48592592",
@@ -409,6 +691,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e84ee8b0_cd5a1f82",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-04T21:09:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67d3cd09_48592592",
+      "range": {
+        "startLine": 197,
+        "startChar": 37,
+        "endLine": 197,
+        "endChar": 47
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9df7ba5a_bba52443",
@@ -422,6 +728,30 @@
       "writtenOn": "2024-09-24T10:19:46Z",
       "side": 1,
       "message": "Please don\u0027t use star, it makes this test very brittle. And yes, I know this means you have to copy here a long list :)",
+      "range": {
+        "startLine": 1311,
+        "startChar": 15,
+        "endLine": 1311,
+        "endChar": 16
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9834a969_0a495253",
+        "filename": "test/trace_processor/diff_tests/stdlib/android/tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-04T21:09:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9df7ba5a_bba52443",
       "range": {
         "startLine": 1311,
         "startChar": 15,
