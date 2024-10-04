@@ -548,6 +548,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a27867e_4afdc7eb",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-04T21:10:36Z",
+      "side": 1,
+      "message": "@sanathku@google.com -- thinking of adding something along the lines of \"This data allows us to view the job scheduler constraint, charging, and screen state changes across a trace\". Anything else I should add?",
+      "parentUuid": "c2401e47_e4c1ae84",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 56
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6d89fec_90ba7a62",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
         "patchSetId": 6
