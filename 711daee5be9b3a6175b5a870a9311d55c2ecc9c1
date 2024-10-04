@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55315c0d_21677951",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidLongBatteryTracing/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1496,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2024-10-04T14:50:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a8d3603_e6be6b8a",
+      "range": {
+        "startLine": 1494,
+        "startChar": 13,
+        "endLine": 1496,
+        "endChar": 0
+      },
+      "revId": "711daee5be9b3a6175b5a870a9311d55c2ecc9c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15730638_4326edcd",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-04T14:43:09Z",
       "side": 1,
       "message": "not necessary anymore.",
+      "range": {
+        "startLine": 1497,
+        "startChar": 0,
+        "endLine": 1497,
+        "endChar": 18
+      },
+      "revId": "711daee5be9b3a6175b5a870a9311d55c2ecc9c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afcaf3f7_8a997663",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidLongBatteryTracing/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1497,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2024-10-04T14:50:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15730638_4326edcd",
       "range": {
         "startLine": 1497,
         "startChar": 0,
