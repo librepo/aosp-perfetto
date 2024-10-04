@@ -50,6 +50,30 @@
       ],
       "revId": "45ee6192c1a41fa8897b30cab8aa2b9dc842da81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "518d0b03_36e09c67",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/memory/dmabuf.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-10-04T14:33:47Z",
+      "side": 1,
+      "message": "Moving the tid matching to a separate subquery actually improved this step from O(100ms) to O(10ms). Given I want this plugin to run by default I think it\u0027s a good tradeoff",
+      "parentUuid": "ddce2120_5f3388f1",
+      "range": {
+        "startLine": 38,
+        "startChar": 19,
+        "endLine": 42,
+        "endChar": 45
+      },
+      "revId": "45ee6192c1a41fa8897b30cab8aa2b9dc842da81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
