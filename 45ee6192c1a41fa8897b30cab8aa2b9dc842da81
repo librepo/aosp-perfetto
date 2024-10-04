@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddce2120_5f3388f1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/memory/dmabuf.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-04T12:04:41Z",
+      "side": 1,
+      "message": "Is thread_slice really having an impact here?",
+      "range": {
+        "startLine": 38,
+        "startChar": 19,
+        "endLine": 42,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "26b6b6a7_2908105e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/memory/dmabuf.sql",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "  gralloc_slice.utid\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/memory/dmabuf.sql",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "45ee6192c1a41fa8897b30cab8aa2b9dc842da81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
