@@ -40,6 +40,30 @@
       ],
       "revId": "5a905b04f944d2cd5155a71359a0de02bcec0dd1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "194691b0_11c2bb42",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-04T16:21:39Z",
+      "side": 1,
+      "message": "it came up randomly and I can\u0027t explain it... was just easy to fix without worrying too much and make presumit happy.",
+      "parentUuid": "b281955b_24dd4413",
+      "range": {
+        "startLine": 86,
+        "startChar": 9,
+        "endLine": 86,
+        "endChar": 15
+      },
+      "revId": "5a905b04f944d2cd5155a71359a0de02bcec0dd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
