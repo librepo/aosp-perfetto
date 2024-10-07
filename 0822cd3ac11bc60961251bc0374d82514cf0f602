@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d2ca7e7_148eff45",
+        "filename": "ui/build.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-07T16:08:50Z",
+      "side": 1,
+      "message": "can you use walk() like genServiceWorkerManifestJson does?",
+      "range": {
+        "startLine": 476,
+        "startChar": 9,
+        "endLine": 476,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "08e7b47e_53ff844c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/build.js",
+              "range": {
+                "startLine": 460,
+                "startChar": 0,
+                "endLine": 463,
+                "endChar": 0
+              },
+              "replacement": "  const stdlibFiles \u003d [];\n  walk(\n      pjoin(ROOT_DIR, \u0027src/trace_processor/perfetto_sql/stdlib\u0027),\n      (absPath) \u003d\u003e {\n        if (path.extname(absPath) \u003d\u003d\u003d \u0027.sql\u0027) {\n          stdlibFiles.push(absPath);\n        }\n      },\n      /\\.sql$/\n"
+            },
+            {
+              "path": "ui/build.js",
+              "range": {
+                "startLine": 475,
+                "startChar": 0,
+                "endLine": 492,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "0822cd3ac11bc60961251bc0374d82514cf0f602",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7849fcad_10bb4655",
+        "filename": "ui/config/rollup.config.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-07T16:08:50Z",
+      "side": 1,
+      "message": "rather than using this and bundliong this as part of the ui, can we please bundle it as a separate artifact and fetch() it where we need?\nThis means that if the stdlib docs grow over time, they don\u0027t inflate the UI loading time, which is a nice property. \nyou jus tneed to copy the json file into outDistDir, and genServiceWorkerManifestJson should do the right thing there I think",
+      "range": {
+        "startLine": 17,
+        "startChar": 30,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "0822cd3ac11bc60961251bc0374d82514cf0f602",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
