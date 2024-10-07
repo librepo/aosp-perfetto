@@ -118,6 +118,11 @@ class Flags {
 
     this.store.save(this.overrides);
   }
+
+  patchOverride(key: string, state: OverrideState): void {
+    this.overrides[key] = state;
+    this.save();
+  }
 }
 
 export interface Flag {
