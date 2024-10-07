@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4bc380ca_50b15572",
+        "filename": "BUILD",
+        "patchSetId": 12
+      },
+      "lineNbr": 6519,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-07T08:54:10Z",
+      "side": 1,
+      "message": "_lite IS libprotobuf\n\nThis is the way our protob_library.gni works:\n\n\"zero\", \"cpp\", \"ipc\": those use our ouwn internal generator that depend on libprotobuf-compiler ONLY AT BUILD TIME but not at runtime. we generate code that does NOT need libprotobuf (see go/perfetto-libprotobuf)\n\n\"lite\": is the canonical libprotobuf-lite target type",
+      "parentUuid": "b319d250_8051dee1",
+      "range": {
+        "startLine": 6514,
+        "startChar": 57,
+        "endLine": 6519,
+        "endChar": 48
+      },
+      "revId": "bc8e21106047c8016ce2dd652a0449e44919d74c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d436163_31cd9193",
         "filename": "protos/perfetto/trace/android/BUILD.gn",
         "patchSetId": 12
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "If I use @TYPE@ here, I got cyclic dependency error.",
       "parentUuid": "e982679d_3e567ce1",
+      "range": {
+        "startLine": 53,
+        "startChar": 13,
+        "endLine": 53,
+        "endChar": 17
+      },
+      "revId": "bc8e21106047c8016ce2dd652a0449e44919d74c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "500b2641_ce170a92",
+        "filename": "protos/perfetto/trace/track_event/BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-07T08:54:10Z",
+      "side": 1,
+      "message": "why do you need this deps here at all?\nFor sure different types of generator should NOT depend on the libprotobuf-lite gen. THe whole point of \"zero\", \"ipc\", \"cpp\" was to NOT depend on libprotobuf at runtime.",
+      "parentUuid": "892ed610_df8bb9f2",
       "range": {
         "startLine": 53,
         "startChar": 13,
