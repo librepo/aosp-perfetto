@@ -33,6 +33,24 @@
       "message": "LGTM, though tests are failing",
       "revId": "2345346bfbc68bde6fc067ed12cbac5ea3e166dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df1a8a6a_7f0d6cbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-07T14:31:49Z",
+      "side": 1,
+      "message": "fixed.",
+      "parentUuid": "e279e41c_2e6a96bf",
+      "revId": "2345346bfbc68bde6fc067ed12cbac5ea3e166dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
