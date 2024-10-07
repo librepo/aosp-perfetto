@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25582147_6dc42958",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-07T08:39:55Z",
+      "side": 1,
+      "message": "LGTM, though some of the unit tests are failing",
+      "revId": "53ea2ca8c32c763f227a4d951ee51e3e36d1f096",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7b4f6c8_ea480451",
+        "filename": "ui/src/core/trace_impl.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-07T08:39:55Z",
+      "side": 1,
+      "message": "Out of curiosity, what purpose does it serve having this as a separate static method, rather than putting this in the constructor?",
+      "range": {
+        "startLine": 169,
+        "startChar": 9,
+        "endLine": 169,
+        "endChar": 20
+      },
+      "revId": "53ea2ca8c32c763f227a4d951ee51e3e36d1f096",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
