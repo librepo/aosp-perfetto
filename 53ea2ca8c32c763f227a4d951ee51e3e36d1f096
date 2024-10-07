@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d1583f0_44dccfc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-07T10:35:43Z",
+      "side": 1,
+      "message": "sorry fixed unittests, ptanl",
+      "parentUuid": "25582147_6dc42958",
+      "revId": "53ea2ca8c32c763f227a4d951ee51e3e36d1f096",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7b4f6c8_ea480451",
         "filename": "ui/src/core/trace_impl.ts",
         "patchSetId": 5
@@ -31,6 +49,30 @@
       "writtenOn": "2024-10-07T08:39:55Z",
       "side": 1,
       "message": "Out of curiosity, what purpose does it serve having this as a separate static method, rather than putting this in the constructor?",
+      "range": {
+        "startLine": 169,
+        "startChar": 9,
+        "endLine": 169,
+        "endChar": 20
+      },
+      "revId": "53ea2ca8c32c763f227a4d951ee51e3e36d1f096",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65bbe1aa_bb04d930",
+        "filename": "ui/src/core/trace_impl.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-07T10:35:43Z",
+      "side": 1,
+      "message": "because invoking the ctor requires accessing the AppContext (NOT AppImpl), which I don\u0027t want to expose outside.\nIn general I don\u0027t wnat anybody to be able to creaete a TraceImpl (other than tests and traceloader) becuse there is the sutblety of \"the main instane for core\" and the one for plugins (that gets forked off this)\n\nTBH maybe I should rename this to newInstanceForCore to make it explicit?",
+      "parentUuid": "b7b4f6c8_ea480451",
       "range": {
         "startLine": 169,
         "startChar": 9,
