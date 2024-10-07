@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22dd2697_f6f949f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-10-07T15:40:44Z",
+      "side": 1,
+      "message": "Thanks a lot, ship it!\n\nYeah, I\u0027ll clean up scroll jank plugin in the coming weeks.",
+      "revId": "9b768b9cd5885d2f9481aceac112fe132b70d9a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
