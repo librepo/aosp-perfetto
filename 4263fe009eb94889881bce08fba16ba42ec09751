@@ -1,0 +1,429 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2517988c_cf950723",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-10-07T13:51:06Z",
+      "side": 1,
+      "message": "Overall design LGTM. I did a quick local test with one probe on dequeue_task_fair, but didn\u0027t explore the edge cases with concurrent/multiple kprobes.",
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c30f6f2a_a489e8f9",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-10-07T13:51:06Z",
+      "side": 1,
+      "message": "Please add KPROBE_TYPE_UNKNOWN as the 0th sentinel value, to avoid cross-language enum handling quirks.",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ba8f202_215e6ac5",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-10-07T13:51:06Z",
+      "side": 1,
+      "message": "nit: this example doesn\u0027t make sense on the repeated field. Should it be on the \"probe\" field above? And then I believe it should be without the group prefix, just the symbol name?",
+      "range": {
+        "startLine": 36,
+        "startChar": 67,
+        "endLine": 36,
+        "endChar": 74
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf98536f_6097053f",
+        "filename": "protos/perfetto/trace/ftrace/hyp.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-10-07T13:51:06Z",
+      "side": 1,
+      "message": "nit: `git cl format` should remove these proto formatting deltas.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 1
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21d541a3_8e770b6c",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-10-07T13:51:06Z",
+      "side": 1,
+      "message": "optional: I\u0027d use a `using` clause to be consistent with the code immediately above.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 7
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce56aabb_ae167e32",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-10-07T13:51:06Z",
+      "side": 1,
+      "message": "nit: stray reformatting.",
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34e88f4d_7b21e248",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-10-07T13:51:06Z",
+      "side": 1,
+      "message": "optional nit: could we move this to the bottom of the switch statement? Would be closer to order the parsing was added. Currently it looks odd crammed as the second entry.",
+      "range": {
+        "startLine": 770,
+        "startChar": 0,
+        "endLine": 773,
+        "endChar": 7
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12eec16e_2d122ae2",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1595,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-10-07T13:51:06Z",
+      "side": 1,
+      "message": "nit: shouldn\u0027t need an explicit inline declaration, leave it to the compiler. The sched_switch function above is from older days where it was a hot path.",
+      "range": {
+        "startLine": 1595,
+        "startChar": 0,
+        "endLine": 1595,
+        "endChar": 22
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16dde5d8_1df5dae2",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-10-07T13:51:06Z",
+      "side": 1,
+      "message": "Looks like a stray edit? please revert to a single statement.",
+      "range": {
+        "startLine": 728,
+        "startChar": 2,
+        "endLine": 729,
+        "endChar": 80
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4bd0fa8_30cd0a2c",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-10-07T13:51:06Z",
+      "side": 1,
+      "message": "perhaps it would be cleaner if the table exposed a `GetorCreateKprobeEvent` function instead. The muxer doesn\u0027t really need to know about the specifics of kKprobeEventFieldNumber.",
+      "range": {
+        "startLine": 760,
+        "startChar": 33,
+        "endLine": 760,
+        "endChar": 60
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f27330a5_f9b61e1e",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-10-07T13:51:06Z",
+      "side": 1,
+      "message": "Is this extraneous, given the `EnableFtraceEvent` on line 794?",
+      "range": {
+        "startLine": 769,
+        "startChar": 4,
+        "endLine": 769,
+        "endChar": 21
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4c37859_3e74a9da",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-10-07T13:51:06Z",
+      "side": 1,
+      "message": "can we keep this as a DLOG, as I can see this being very spammy for configs that cover a range of kernels/devices, and therefore intentionally specify events that might not exist on all of those devices.",
+      "range": {
+        "startLine": 776,
+        "startChar": 6,
+        "endLine": 776,
+        "endChar": 19
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3077190_801ae41a",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-10-07T13:51:06Z",
+      "side": 1,
+      "message": "is this not part of the constructor as a shorthand to avoid changing unittests?",
+      "range": {
+        "startLine": 865,
+        "startChar": 0,
+        "endLine": 867,
+        "endChar": 3
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b4a7a4_c21b931b",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-10-07T13:51:06Z",
+      "side": 1,
+      "message": "oneline comment saying that the key is the tracefs event id would be useful to the reader.",
+      "range": {
+        "startLine": 98,
+        "startChar": 20,
+        "endLine": 98,
+        "endChar": 28
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a147741_13021542",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-10-07T13:51:06Z",
+      "side": 1,
+      "message": "The kprobe might already exist if there are two concurrent tracing sessions asking for the same kprobe, right? I see that you return `true` to presumably cover that case, but then the TODO is odd.\n\nalso, nit: please format the todos with a username or bug, e.g. TODO(rsavitski)",
+      "range": {
+        "startLine": 160,
+        "startChar": 9,
+        "endLine": 160,
+        "endChar": 13
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2c392aa_6f655518",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-10-07T13:51:06Z",
+      "side": 1,
+      "message": "nit: prefer C++ style comments.",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 3
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbe69f69_cfff3458",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-10-07T13:51:06Z",
+      "side": 1,
+      "message": "Remnants of local edits?",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 17
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca007f0c_21856067",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-10-07T13:51:06Z",
+      "side": 1,
+      "message": "1) these constants seems to only be used in the muxer? Can we move the declaration to that header then.\n2) the names should be `kKprobeGroup` and `kKretprobeGroup`.",
+      "range": {
+        "startLine": 29,
+        "startChar": 27,
+        "endLine": 29,
+        "endChar": 39
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cefe2cf_e04ca6d8",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-10-07T13:51:06Z",
+      "side": 1,
+      "message": "Are we protecting against a specific scenario here? It\u0027s unclear why this is needed. An explicit check against collisions at the callsite might make more sense.",
+      "range": {
+        "startLine": 599,
+        "startChar": 0,
+        "endLine": 600,
+        "endChar": 21
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
