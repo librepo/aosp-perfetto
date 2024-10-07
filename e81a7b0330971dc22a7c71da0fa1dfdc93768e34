@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2a345b6_6cb4bcdf",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-07T13:03:17Z",
+      "side": 1,
+      "message": "Discussed offline",
+      "parentUuid": "23165c72_d2f3a471",
+      "range": {
+        "startLine": 67,
+        "startChar": 43,
+        "endLine": 124,
+        "endChar": 0
+      },
+      "revId": "e81a7b0330971dc22a7c71da0fa1dfdc93768e34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62a290bc_80cbbf11",
@@ -133,6 +157,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0fd6502_eeb1df62",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-07T13:03:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62a290bc_80cbbf11",
+      "range": {
+        "startLine": 87,
+        "startChar": 22,
+        "endLine": 88,
+        "endChar": 46
+      },
+      "revId": "e81a7b0330971dc22a7c71da0fa1dfdc93768e34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7436fc30_53937d36",
@@ -170,6 +218,30 @@
           ]
         }
       ],
+      "revId": "e81a7b0330971dc22a7c71da0fa1dfdc93768e34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d8f41e5_fb72d995",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-07T13:03:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7436fc30_53937d36",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 4
+      },
       "revId": "e81a7b0330971dc22a7c71da0fa1dfdc93768e34",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -215,6 +287,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e5fe7b_488f7fd3",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-07T13:03:17Z",
+      "side": 1,
+      "message": "It is, because I don\u0027t want to have to put a value here. It\u0027s nearly always nullopt, and if i don\u0027t do equality I am expected by the constructor to put the value there.",
+      "parentUuid": "c2e7aa77_524c40e5",
+      "range": {
+        "startLine": 329,
+        "startChar": 41,
+        "endLine": 334,
+        "endChar": 0
+      },
+      "revId": "e81a7b0330971dc22a7c71da0fa1dfdc93768e34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f2da036_6a20fcb4",
@@ -252,6 +348,30 @@
           ]
         }
       ],
+      "revId": "e81a7b0330971dc22a7c71da0fa1dfdc93768e34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71363c19_a49ec35f",
+        "filename": "src/trace_processor/tables/track_tables.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-07T13:03:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f2da036_6a20fcb4",
+      "range": {
+        "startLine": 81,
+        "startChar": 27,
+        "endLine": 84,
+        "endChar": 33
+      },
       "revId": "e81a7b0330971dc22a7c71da0fa1dfdc93768e34",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
