@@ -256,6 +256,7 @@ async function main() {
     generateImports('ui/src/plugins', 'all_plugins.ts');
     compileProtos();
     genVersion();
+    generateStdlibDocs();
 
     const tsProjects = [
       'ui',
@@ -451,6 +452,44 @@ function genVersion() {
   const args =
       [VERSION_SCRIPT, '--ts_out', pjoin(cfg.outGenDir, 'perfetto_version.ts')];
   addTask(exec, [cmd, args]);
+}
+
+function generateStdlibDocs() {
+  const cmd = pjoin(ROOT_DIR, 'tools/gen_stdlib_docs_json.py');
+
+  const stdlibFiles = searchSqlFilesRecursive(
+    pjoin(ROOT_DIR, 'src/trace_processor/perfetto_sql/stdlib'),
+    '.sql',
+  );
+
+  addTask(exec, [
+    cmd,
+    [
+      '--json-out',
+      pjoin(cfg.outGenDir, 'stdlib_docs.json'),
+      ...stdlibFiles,
+    ],
+  ]);
+}
+
+function searchSqlFilesRecursive(dir, ext, fileList = []) {
+  console.log(dir);
+  const files = fs.readdirSync(dir);
+
+  files.forEach(file => {
+      const filePath = path.join(dir, file);
+      const stats = fs.statSync(filePath);
+
+      console.log(filePath, path.extname(filePath));
+
+      if (stats.isDirectory()) {
+          searchSqlFilesRecursive(filePath, ext, fileList);
+      } else if (path.extname(filePath) === ext) {
+          fileList.push(filePath);
+      }
+  });
+
+  return fileList;
 }
 
 function updateSymlinks() {
