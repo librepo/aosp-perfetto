@@ -20,11 +20,14 @@
 #include <memory>
 
 #include "src/tracing/service/clock.h"
+#include "src/tracing/service/random.h"
 
 namespace perfetto::tracing_service {
 
+// Dependencies of TracingServiceImpl. Can be mocked for testing.
 struct Dependencies {
   std::unique_ptr<Clock> clock;
+  std::unique_ptr<Random> random;
 };
 
 }  // namespace perfetto::tracing_service
