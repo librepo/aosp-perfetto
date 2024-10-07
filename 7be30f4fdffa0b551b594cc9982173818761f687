@@ -1,0 +1,92 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8deab6e5_3ae99774",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-07T17:41:25Z",
+      "side": 1,
+      "message": "LG % nit",
+      "revId": "7be30f4fdffa0b551b594cc9982173818761f687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b4b300c_ca66d2bf",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-07T17:41:25Z",
+      "side": 1,
+      "message": "nit: {engine}",
+      "range": {
+        "startLine": 477,
+        "startChar": 37,
+        "endLine": 477,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c1b2211f_64f26b88",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/controller/trace_controller.ts",
+              "range": {
+                "startLine": 317,
+                "startChar": 0,
+                "endLine": 318,
+                "endChar": 0
+              },
+              "replacement": "  await initialiseHelperViews(trace.engine);\n"
+            },
+            {
+              "path": "ui/src/controller/trace_controller.ts",
+              "range": {
+                "startLine": 477,
+                "startChar": 0,
+                "endLine": 479,
+                "endChar": 0
+              },
+              "replacement": "async function initialiseHelperViews(engine: Engine) {\n"
+            },
+            {
+              "path": "ui/src/controller/trace_controller.ts",
+              "range": {
+                "startLine": 547,
+                "startChar": 0,
+                "endLine": 548,
+                "endChar": 0
+              },
+              "replacement": "        AppImpl.instance.addLoadingError(\u0027MetricError: \u0027 + e.message);\n"
+            },
+            {
+              "path": "ui/src/controller/trace_controller.ts",
+              "range": {
+                "startLine": 643,
+                "startChar": 0,
+                "endLine": 644,
+                "endChar": 0
+              },
+              "replacement": "        AppImpl.instance.addLoadingError(\u0027MetricError: \u0027 + e.message);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7be30f4fdffa0b551b594cc9982173818761f687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
