@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b319d250_8051dee1",
+        "filename": "BUILD",
+        "patchSetId": 12
+      },
+      "lineNbr": 6519,
+      "author": {
+        "id": 1112789
+      },
+      "writtenOn": "2024-10-07T06:57:29Z",
+      "side": 1,
+      "message": "This is not libprotobuf?",
+      "parentUuid": "f02ababe_a51b1097",
+      "range": {
+        "startLine": 6514,
+        "startChar": 57,
+        "endLine": 6519,
+        "endChar": 48
+      },
+      "revId": "bc8e21106047c8016ce2dd652a0449e44919d74c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d436163_31cd9193",
         "filename": "protos/perfetto/trace/android/BUILD.gn",
         "patchSetId": 12
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-04T09:55:39Z",
       "side": 1,
       "message": "@TYPE@",
+      "range": {
+        "startLine": 140,
+        "startChar": 27,
+        "endLine": 140,
+        "endChar": 31
+      },
+      "revId": "bc8e21106047c8016ce2dd652a0449e44919d74c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a315fd_763cc923",
+        "filename": "protos/perfetto/trace/android/BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1112789
+      },
+      "writtenOn": "2024-10-07T06:57:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d436163_31cd9193",
       "range": {
         "startLine": 140,
         "startChar": 27,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "892ed610_df8bb9f2",
+        "filename": "protos/perfetto/trace/track_event/BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1112789
+      },
+      "writtenOn": "2024-10-07T06:57:29Z",
+      "side": 1,
+      "message": "If I use @TYPE@ here, I got cyclic dependency error.",
+      "parentUuid": "e982679d_3e567ce1",
+      "range": {
+        "startLine": 53,
+        "startChar": 13,
+        "endLine": 53,
+        "endChar": 17
+      },
+      "revId": "bc8e21106047c8016ce2dd652a0449e44919d74c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8de985b9_0a537b2f",
         "filename": "protos/third_party/chromium/BUILD.gn",
         "patchSetId": 12
@@ -83,6 +155,30 @@
       "writtenOn": "2024-10-04T09:55:39Z",
       "side": 1,
       "message": "I don\u0027t think this should be be here...",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 20
+      },
+      "revId": "bc8e21106047c8016ce2dd652a0449e44919d74c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faedc312_4b513291",
+        "filename": "protos/third_party/chromium/BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1112789
+      },
+      "writtenOn": "2024-10-07T06:57:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8de985b9_0a537b2f",
       "range": {
         "startLine": 15,
         "startChar": 0,
