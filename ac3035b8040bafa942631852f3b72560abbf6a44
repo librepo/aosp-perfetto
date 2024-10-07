@@ -3,6 +3,93 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c3fdce1_b987a016",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/battery/charging_states.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-07T10:57:55Z",
+      "side": 1,
+      "message": "Not needed.",
+      "range": {
+        "startLine": 17,
+        "startChar": 30,
+        "endLine": 17,
+        "endChar": 59
+      },
+      "revId": "ac3035b8040bafa942631852f3b72560abbf6a44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8ff9434_81cbc91b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/battery/charging_states.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-07T10:57:55Z",
+      "side": 1,
+      "message": "-- Device charging state.",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 59
+      },
+      "revId": "ac3035b8040bafa942631852f3b72560abbf6a44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2667299_e2d5ac3e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/battery/charging_states.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-07T10:57:55Z",
+      "side": 1,
+      "message": "If an `id` is joinable with any other table, please mention the most root table at the end of the description comment, like so: \"Alias of `counter.id`\".",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9ecad24d_9d49ef2d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/battery/charging_states.sql",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "  -- Alias of `counter.id`.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ac3035b8040bafa942631852f3b72560abbf6a44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3684e8f3_e6319197",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
         "patchSetId": 9
