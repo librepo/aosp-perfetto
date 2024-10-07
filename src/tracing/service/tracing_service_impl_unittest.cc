@@ -220,8 +220,6 @@ class MockRandom : public tracing_service::Random {
   MOCK_METHOD(double, GetValue, (), (override));
 };
 
-}  // namespace
-
 class TracingServiceImplTest : public testing::Test {
  public:
   TracingServiceImplTest() { InitializeSvcWithOpts({}); }
@@ -286,7 +284,7 @@ class TracingServiceImplTest : public testing::Test {
   MockRandom* mock_random_;  // Owned by svc;
 
   base::TestTaskRunner task_runner;
-  std::unique_ptr<TracingServiceImpl> svc;
+  std::unique_ptr<TracingService> svc;
 };
 
 TEST_F(TracingServiceImplTest, AtMostOneConfig) {
@@ -5835,5 +5833,7 @@ TEST_F(TracingServiceImplTest, DetachDurationTimeoutFreeBuffers) {
   consumer->Attach("mykey");
   task_runner.RunUntilCheckpoint(on_attach_name);
 }
+
+}  // namespace
 
 }  // namespace perfetto
