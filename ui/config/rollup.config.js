@@ -14,6 +14,7 @@
 
 const {uglify} = require('rollup-plugin-uglify');
 const commonjs = require('@rollup/plugin-commonjs');
+const json = require('@rollup/plugin-json');
 const nodeResolve = require('@rollup/plugin-node-resolve');
 const path = require('path');
 const replace = require('rollup-plugin-re');
@@ -58,6 +59,7 @@ function defBundle(tsRoot, bundle, distDir) {
 
       // Translate source maps to point back to the .ts sources.
       sourcemaps(),
+      json(),
     ].concat(maybeUglify()),
     onwarn: function (warning, warn) {
       if (warning.code === 'CIRCULAR_DEPENDENCY') {

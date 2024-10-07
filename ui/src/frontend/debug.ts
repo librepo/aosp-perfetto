@@ -18,6 +18,7 @@ import {Actions} from '../common/actions';
 import {getSchema} from '../common/schema';
 import {raf} from '../core/raf_scheduler';
 import {globals} from './globals';
+import * as stdlib from '../gen/stdlib_docs.json';
 
 declare global {
   interface Window {
@@ -27,6 +28,7 @@ declare global {
     Actions: typeof Actions;
     produce: typeof produce;
     raf: typeof raf;
+    stdlib: typeof stdlib;
   }
 }
 
@@ -37,4 +39,5 @@ export function registerDebugGlobals() {
   window.Actions = Actions;
   window.produce = produce;
   window.raf = raf;
+  window.stdlib = stdlib;
 }
