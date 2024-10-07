@@ -16,6 +16,47 @@
       "message": "PTAL, thanks!",
       "revId": "bd331520cc882007b49aeeb72766d55007fe9658",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3da6019e_3510dd55",
+        "filename": "ui/src/core_plugins/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-07T15:08:26Z",
+      "side": 1,
+      "message": "turn this in a TODO altimin. This code is layered very wrongly.\nbuildScrollOffsetsGraph() should just compute the data, the mitrhil build of the vega should be a mithril component that takes that data as input.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "42de6a35_2fb42e01",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/chrome_scroll_jank/scroll_details_panel.ts",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "  // TODO(altimin): This looks very dodgy!!!!! Remove!!!!\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bd331520cc882007b49aeeb72766d55007fe9658",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
