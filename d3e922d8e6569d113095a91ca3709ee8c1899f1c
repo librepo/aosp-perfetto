@@ -66,6 +66,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5097ef23_4771a195",
+        "filename": "ui/src/core/plugin_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-08T15:13:20Z",
+      "side": 1,
+      "message": "In a nutshell I don\u0027t think pluginId should be load bearing in TraceImpl, then trace_impl.ts would no longer need CORE_PLUGIN_ID. But the change is out side the scope of this CL, so I\u0027ll drop this to avoid blocking.",
+      "parentUuid": "e5b62d1e_45583192",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "d3e922d8e6569d113095a91ca3709ee8c1899f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4be9b361_6fe17eff",

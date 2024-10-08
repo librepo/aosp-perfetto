@@ -46,6 +46,30 @@
       },
       "revId": "96faebf2e2cfd8b444e6681294489638362102a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ff5ecf1_c357c8fb",
+        "filename": "ui/src/core/trace_impl.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-08T15:13:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2831fac3_45416c47",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 179,
+        "endChar": 11
+      },
+      "revId": "96faebf2e2cfd8b444e6681294489638362102a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
