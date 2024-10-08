@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import {THREAD_SLICE_TRACK_KIND} from '../../public/track_kinds';
-import {ThreadSliceDetailsPanel} from '../../frontend/thread_slice_details_tab';
 import {Trace} from '../../public/trace';
 import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 import {getThreadUriPrefix, getTrackName} from '../../public/utils';
@@ -117,7 +116,6 @@ class ThreadSlicesPlugin implements PerfettoPlugin {
           maxDepth,
           tableName,
         ),
-        detailsPanel: () => new ThreadSliceDetailsPanel(ctx, tableName),
       });
       const group = getOrCreateGroupForThread(ctx.workspace, utid);
       const track = new TrackNode({uri, title, sortOrder: 20});

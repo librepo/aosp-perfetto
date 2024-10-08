@@ -25,7 +25,6 @@ import {addSqlTableTab} from '../../frontend/sql_table_tab_interface';
 import {TrackNode} from '../../public/workspace';
 import {getOrCreateGroupForThread} from '../../public/standard_groups';
 import {ThreadStateSelectionAggregator} from './thread_state_selection_aggregator';
-import {ThreadStateDetailsPanel} from './thread_state_details_panel';
 
 function uriForThreadStateTrack(upid: number | null, utid: number): string {
   return `${getThreadUriPrefix(upid, utid)}_state`;
@@ -91,7 +90,6 @@ class ThreadState implements PerfettoPlugin {
           },
           utid,
         ),
-        detailsPanel: ({eventId}) => new ThreadStateDetailsPanel(ctx, eventId),
       });
 
       const group = getOrCreateGroupForThread(ctx.workspace, utid);

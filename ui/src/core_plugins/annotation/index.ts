@@ -139,6 +139,7 @@ class AnnotationPlugin implements PerfettoPlugin {
           trace: ctx,
           uri,
           trackId,
+          trackName: name,
           rootTable: 'annotation_counter',
         }),
       });
