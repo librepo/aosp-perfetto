@@ -87,6 +87,30 @@
       },
       "revId": "d3e922d8e6569d113095a91ca3709ee8c1899f1c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "416c75df_d4375376",
+        "filename": "ui/src/core/trace_impl.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-08T14:51:29Z",
+      "side": 1,
+      "message": "Yeah I had mixed feelings about that TBH. Yes the problem is the fact that Router contains also dependenices on pages (which then depends on AppImpl).\nI like the idea of moving router to base, but then we\u0027d have to split it because the part that depends on pages shouldn\u0027t be there.\nIMHO reouter should be split into:\n- the part that does URL parsing and navigate, which shhould go into base\n- the part used by frontend/index.ts that should stay in frontend (or core, if we fold the two together)\n\nwdyt?",
+      "parentUuid": "4be9b361_6fe17eff",
+      "range": {
+        "startLine": 357,
+        "startChar": 2,
+        "endLine": 357,
+        "endChar": 10
+      },
+      "revId": "d3e922d8e6569d113095a91ca3709ee8c1899f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
