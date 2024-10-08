@@ -22,6 +22,23 @@
       },
       "revId": "f286b0399c686057e4fdae4a1837510813c2099a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5487d349_4eeea069",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-08T08:19:49Z",
+      "side": 1,
+      "message": "Looks like you\u0027ve got some screenshots test issues - there must be some change to the logic that shows the error popup.",
+      "revId": "f286b0399c686057e4fdae4a1837510813c2099a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
