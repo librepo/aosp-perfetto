@@ -405,6 +405,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aecb3eb1_ce883242",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-08T17:23:00Z",
+      "side": 1,
+      "message": "Agreed",
+      "parentUuid": "d4bd0fa8_30cd0a2c",
+      "range": {
+        "startLine": 760,
+        "startChar": 33,
+        "endLine": 760,
+        "endChar": 60
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f27330a5_f9b61e1e",
@@ -418,6 +442,30 @@
       "writtenOn": "2024-10-07T13:51:06Z",
       "side": 1,
       "message": "Is this extraneous, given the `EnableFtraceEvent` on line 794?",
+      "range": {
+        "startLine": 769,
+        "startChar": 4,
+        "endLine": 769,
+        "endChar": 21
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "113998aa_79762eaa",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-08T17:23:00Z",
+      "side": 1,
+      "message": "\u003e Is this extraneous, given the `EnableFtraceEvent` on line 794?\n\nThat\u0027s not called for kprobe_events, right?",
+      "parentUuid": "f27330a5_f9b61e1e",
       "range": {
         "startLine": 769,
         "startChar": 4,
@@ -451,6 +499,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a844cc5e_7e349bf5",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-08T17:23:00Z",
+      "side": 1,
+      "message": "Good idea, agreed.",
+      "parentUuid": "d4c37859_3e74a9da",
+      "range": {
+        "startLine": 776,
+        "startChar": 6,
+        "endLine": 776,
+        "endChar": 19
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3077190_801ae41a",
@@ -464,6 +536,30 @@
       "writtenOn": "2024-10-07T13:51:06Z",
       "side": 1,
       "message": "is this not part of the constructor as a shorthand to avoid changing unittests?",
+      "range": {
+        "startLine": 865,
+        "startChar": 0,
+        "endLine": 867,
+        "endChar": 3
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e01f2753_4c15fb7a",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-08T17:23:00Z",
+      "side": 1,
+      "message": "Basically yes :-).\n\nIs there some value in passing everything through the constructor? (maybe I\u0027m missing something)\n\nI\u0027d argue we should remove the constructor actually (again, unless I\u0027m missing something).",
+      "parentUuid": "c3077190_801ae41a",
       "range": {
         "startLine": 865,
         "startChar": 0,
@@ -534,6 +630,30 @@
       "writtenOn": "2024-10-07T13:51:06Z",
       "side": 1,
       "message": "The kprobe might already exist if there are two concurrent tracing sessions asking for the same kprobe, right? I see that you return `true` to presumably cover that case, but then the TODO is odd.\n\nalso, nit: please format the todos with a username or bug, e.g. TODO(rsavitski)",
+      "range": {
+        "startLine": 160,
+        "startChar": 9,
+        "endLine": 160,
+        "endChar": 13
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd9df997_947d6a11",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-08T17:23:00Z",
+      "side": 1,
+      "message": "\u003e The kprobe might already exist if there are two concurrent tracing sessions asking for the same kprobe, right? I see that you return true to presumably cover that case\n\nExactly.\n\n\u003e but then the TODO is odd.\n\nYeah, I think it\u0027s a leftover from earlier version when we didn\u0027t know how to handle concurrent sessions.\n\nLet\u0027s just remove the TODO.",
+      "parentUuid": "4a147741_13021542",
       "range": {
         "startLine": 160,
         "startChar": 9,
@@ -698,6 +818,30 @@
       "writtenOn": "2024-10-07T13:51:06Z",
       "side": 1,
       "message": "Are we protecting against a specific scenario here? It\u0027s unclear why this is needed. An explicit check against collisions at the callsite might make more sense.",
+      "range": {
+        "startLine": 599,
+        "startChar": 0,
+        "endLine": 600,
+        "endChar": 21
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7490a06_784b8372",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-08T17:23:00Z",
+      "side": 1,
+      "message": "I suppose this happens if the caller does;\n\n`table-\u003eGetOrCreateEvent(\"kprobe/fuse_write\");`\n\nand then\n\n`table-\u003eGetOrCreateKprobeEvent(\"kprobe/fuse_write\");`\n\nGood point, we should add protection in the caller. FtraceConfigMuxer should not call `GetOrCreateEvent(\"kprobe/...`.\n\nBut I think having this protection here still makes sense (see the comments on the interface of this method).",
+      "parentUuid": "8cefe2cf_e04ca6d8",
       "range": {
         "startLine": 599,
         "startChar": 0,
