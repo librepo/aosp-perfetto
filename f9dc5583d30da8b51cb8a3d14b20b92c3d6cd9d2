@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5aed210b_52041714",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-08T18:18:18Z",
+      "side": 1,
+      "message": "Thank you so much for this!\n\nI\u0027ve been meaning to do this for some time (http://b/224979159).\n\nWe were discussing another option at the time. Instead of adding the name to `Track`, we discussed adding a new `NamedTrack`, that inherits from Track, but extends it with a name.\n\nThe advantage would be that ProcessTrack and ThreadTrack (that inherit from Track), would not get these useless fields.\n\nWDYT @etiennep@google.com? What\u0027s you use case?\n\nI honestly could go both ways. If you think this CL approach is the best, LGTM",
+      "revId": "f9dc5583d30da8b51cb8a3d14b20b92c3d6cd9d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "254bb8bd_b7e2f630",
         "filename": "include/perfetto/tracing/track.h",
         "patchSetId": 4
@@ -31,6 +48,30 @@
       "writtenOn": "2024-10-08T14:52:33Z",
       "side": 1,
       "message": "Do you think it would make sense to add ^ internal::Fnv1a(name.value) here?",
+      "range": {
+        "startLine": 113,
+        "startChar": 32,
+        "endLine": 113,
+        "endChar": 59
+      },
+      "revId": "f9dc5583d30da8b51cb8a3d14b20b92c3d6cd9d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3dbba87_ff1ccbf0",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-08T18:18:18Z",
+      "side": 1,
+      "message": "Right, we need `^ internal::Fnv1a(name.value)`.\n\nWhat you have makes sense to me.",
+      "parentUuid": "254bb8bd_b7e2f630",
       "range": {
         "startLine": 113,
         "startChar": 32,
