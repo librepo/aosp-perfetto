@@ -13,15 +13,15 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {Actions} from '../common/actions';
-import {tryGetTrace} from '../common/cache_manager';
+import {tryGetTrace} from '../core/cache_manager';
 import {showModal} from '../widgets/modal';
 import {loadPermalink} from './permalink';
 import {loadAndroidBugToolInfo} from './android_bug_tool';
-import {globals} from './globals';
-import {Route, Router} from './router';
+import {Route} from './router';
 import {taskTracker} from './task_tracker';
 import {AppImpl} from '../core/app_impl';
+import {Actions} from '../common/actions';
+import {globals} from './globals';
 
 function getCurrentTraceUrl(): undefined | string {
   const source = AppImpl.instance.trace?.traceInfo.source;
@@ -57,7 +57,7 @@ export function maybeOpenTraceFromRoute(route: Route) {
     // Handles backwards compatibility for old URLs (linked from various docs),
     // generated before we switched URL scheme. e.g., 'record?p=power' vs
     // 'record/power'. See b/191255021#comment2.
-    Router.navigate(`#!/record/${route.args.p}`);
+    AppImpl.instance.navigate(`#!/record/${route.args.p}`);
     return;
   }
 
@@ -134,7 +134,7 @@ async function maybeOpenCachedTrace(traceUuid: string) {
   const maybeTrace = await tryGetTrace(traceUuid);
 
   const navigateToOldTraceUuid = () =>
-    Router.navigate(`#!/viewer?local_cache_key=${curCacheUuid}`);
+    AppImpl.instance.navigate(`#!/viewer?local_cache_key=${curCacheUuid}`);
 
   if (!maybeTrace) {
     showModal({
