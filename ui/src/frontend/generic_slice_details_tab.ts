@@ -39,7 +39,7 @@ export class GenericSliceDetailsTab implements TrackEventDetailsPanel {
   constructor(
     private readonly trace: Trace,
     private readonly sqlTableName: string,
-    private readonly id: number,
+    private readonly id: bigint,
     private readonly title: string,
     private readonly columns?: Columns,
   ) {}

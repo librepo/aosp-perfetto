@@ -28,7 +28,7 @@ export class PageLoadDetailsPanel implements TrackEventDetailsPanel {
 
   constructor(
     private readonly trace: Trace,
-    id: number,
+    id: bigint,
   ) {
     this.data = new Details(this.trace, 'chrome_page_loads', id, {
       'Navigation start': d.Timestamp('navigation_start_ts'),

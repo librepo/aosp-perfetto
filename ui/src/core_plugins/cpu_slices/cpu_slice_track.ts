@@ -35,7 +35,7 @@ import {LONG, NUM} from '../../trace_processor/query_result';
 import {uuidv4Sql} from '../../base/uuid';
 import {TrackMouseEvent, TrackRenderContext} from '../../public/track';
 import {TrackEventDetails} from '../../public/selection';
-import {asSchedSqlId} from '../../trace_processor/sql_utils/core_types';
+import {asSchedSqlId, asUtid} from '../../trace_processor/sql_utils/core_types';
 import {
   getSched,
   getSchedWakeupInfo,
@@ -47,7 +47,7 @@ export interface Data extends TrackData {
   ids: Float64Array;
   startQs: BigInt64Array;
   endQs: BigInt64Array;
-  utids: Uint32Array;
+  utids: BigInt64Array;
   flags: Uint8Array;
   lastRowId: number;
 }
@@ -61,7 +61,7 @@ const CPU_SLICE_FLAGS_REALTIME = 2;
 
 export class CpuSliceTrack implements Track {
   private mousePos?: Point2D;
-  private utidHoveredInThisTrack = -1;
+  private utidHoveredInThisTrack = -1n;
   private fetcher = new TimelineFetcher<Data>(this.onBoundsChange.bind(this));
 
   private lastRowId = -1;
@@ -133,14 +133,14 @@ export class CpuSliceTrack implements Track {
       ids: new Float64Array(numRows),
       startQs: new BigInt64Array(numRows),
       endQs: new BigInt64Array(numRows),
-      utids: new Uint32Array(numRows),
+      utids: new BigInt64Array(numRows),
       flags: new Uint8Array(numRows),
     };
 
     const it = queryRes.iter({
       tsQ: LONG,
       tsEndQ: LONG,
-      utid: NUM,
+      utid: LONG,
       id: NUM,
       isIncomplete: NUM,
       isRealtime: NUM,
@@ -241,7 +241,7 @@ export class CpuSliceTrack implements Track {
       // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
       const pid = threadInfo && threadInfo.pid ? threadInfo.pid : -1;
 
-      const isHovering = globals.state.hoveredUtid !== -1;
+      const isHovering = globals.state.hoveredUtid !== -1n;
       const isThreadHovered = globals.state.hoveredUtid === utid;
       const isProcessHovered = globals.state.hoveredPid === pid;
       const colorScheme = colorForThread(threadInfo);
@@ -316,7 +316,10 @@ export class CpuSliceTrack implements Track {
     const selection = globals.selectionManager.selection;
     if (selection.kind === 'track_event') {
       if (selection.trackUri === this.uri) {
-        const [startIndex, endIndex] = searchEq(data.ids, selection.eventId);
+        const [startIndex, endIndex] = searchEq(
+          data.ids,
+          Number(selection.eventId),
+        );
         if (startIndex !== endIndex) {
           const tStart = Time.fromRaw(data.startQs[startIndex]);
           const tEnd = Time.fromRaw(data.endQs[startIndex]);
@@ -406,12 +409,14 @@ export class CpuSliceTrack implements Track {
     this.mousePos = {x, y};
     if (data === undefined) return;
     if (y < MARGIN_TOP || y > MARGIN_TOP + RECT_HEIGHT) {
-      this.utidHoveredInThisTrack = -1;
-      globals.dispatch(Actions.setHoveredUtidAndPid({utid: -1, pid: -1}));
+      this.utidHoveredInThisTrack = -1n;
+      globals.dispatch(
+        Actions.setHoveredUtidAndPid({utid: asUtid(-1n), pid: -1}),
+      );
       return;
     }
     const t = timescale.pxToHpTime(x);
-    let hoveredUtid = -1;
+    let hoveredUtid = -1n;
 
     for (let i = 0; i < data.startQs.length; i++) {
       const tStart = Time.fromRaw(data.startQs[i]);
@@ -427,13 +432,18 @@ export class CpuSliceTrack implements Track {
     // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
     const hoveredPid = threadInfo ? (threadInfo.pid ? threadInfo.pid : -1) : -1;
     globals.dispatch(
-      Actions.setHoveredUtidAndPid({utid: hoveredUtid, pid: hoveredPid}),
+      Actions.setHoveredUtidAndPid({
+        utid: asUtid(hoveredUtid),
+        pid: hoveredPid,
+      }),
     );
   }
 
   onMouseOut() {
-    this.utidHoveredInThisTrack = -1;
-    globals.dispatch(Actions.setHoveredUtidAndPid({utid: -1, pid: -1}));
+    this.utidHoveredInThisTrack = -1n;
+    globals.dispatch(
+      Actions.setHoveredUtidAndPid({utid: asUtid(-1n), pid: -1}),
+    );
     this.mousePos = undefined;
   }
 
@@ -444,14 +454,14 @@ export class CpuSliceTrack implements Track {
     const index = search(data.startQs, time.toTime());
     const id = index === -1 ? undefined : data.ids[index];
     // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
-    if (!id || this.utidHoveredInThisTrack === -1) return false;
+    if (!id || this.utidHoveredInThisTrack === -1n) return false;
 
-    this.trace.selection.selectTrackEvent(this.uri, id);
+    this.trace.selection.selectTrackEvent(this.uri, BigInt(id));
     return true;
   }
 
   async getSelectionDetails?(
-    eventId: number,
+    eventId: bigint,
   ): Promise<TrackEventDetails | undefined> {
     const sched = await getSched(this.trace.engine, asSchedSqlId(eventId));
     if (sched === undefined) {

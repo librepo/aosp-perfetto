@@ -18,7 +18,7 @@ import {
   MetricHandler,
   JankType,
 } from './metricUtils';
-import {NUM} from '../../../trace_processor/query_result';
+import {LONG, NUM} from '../../../trace_processor/query_result';
 import {Trace} from '../../../public/trace';
 import {SimpleSliceTrackConfig} from '../../../frontend/simple_slice_track';
 
@@ -147,7 +147,7 @@ class PinCujScopedJank implements MetricHandler {
       return;
     }
     const row = queryResult.firstRow({
-      slice_id: NUM,
+      slice_id: LONG,
       track_id: NUM,
     });
     focusOnSlice(ctx, row.slice_id);

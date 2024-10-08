@@ -133,7 +133,7 @@ export const filterVisibleSlicesForTesting = filterVisibleSlices;
 // If you need temporally overlapping slices, look at AsyncSliceTrack, which
 // merges several tracks into one visual track.
 export const BASE_ROW = {
-  id: NUM, // The slice ID, for selection / lookups.
+  id: LONG, // The slice ID, for selection / lookups.
   ts: LONG, // True ts in nanoseconds.
   dur: LONG, // True duration in nanoseconds. -1 = incomplete, 0 = instant.
   tsQ: LONG, // Quantized start time in nanoseconds.
@@ -813,7 +813,7 @@ export abstract class BaseSliceTrack<
     if (slice === lastHoveredSlice) return;
 
     if (this.hoveredSlice === undefined) {
-      globals.dispatch(Actions.setHighlightedSliceId({sliceId: -1}));
+      globals.dispatch(Actions.setHighlightedSliceId({sliceId: -1n}));
       this.onSliceOut({slice: assertExists(lastHoveredSlice)});
       this.hoverTooltip = [];
       this.hoverPos = undefined;
@@ -956,7 +956,7 @@ export abstract class BaseSliceTrack<
   }
 
   async getSelectionDetails(
-    id: number,
+    id: bigint,
   ): Promise<TrackEventDetails | undefined> {
     const query = `
       SELECT

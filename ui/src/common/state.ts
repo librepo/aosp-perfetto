@@ -15,6 +15,7 @@
 import {time} from '../base/time';
 import {RecordConfig} from '../controller/record_config_types';
 import {TraceSource} from '../public/trace_source';
+import {Utid} from '../trace_processor/sql_utils/core_types';
 
 /**
  * A plain js object, holding objects of type |Class| keyed by string id.
@@ -99,7 +100,8 @@ export const MAX_TIME = 180;
 // 59. Deprecate old area selection type.
 // 60. Deprecate old note selection type.
 // 61. Remove params/state from TrackState.
-export const STATE_VERSION = 61;
+// 62. Use bigints for all ids.
+export const STATE_VERSION = 62;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
@@ -183,10 +185,10 @@ export interface State {
   sidebarVisible: boolean;
 
   // Hovered and focused events
-  hoveredUtid: number;
+  hoveredUtid: Utid;
   hoveredPid: number;
   hoveredNoteTimestamp: time;
-  highlightedSliceId: number;
+  highlightedSliceId: bigint;
 
   /**
    * Trace recording

@@ -15,6 +15,7 @@
 import {time, duration, TimeSpan} from '../base/time';
 import {Optional} from '../base/utils';
 import {Engine} from '../trace_processor/engine';
+import {Upid, Utid} from '../trace_processor/sql_utils/core_types';
 import {ColumnDef, Sorting, ThreadStateExtra} from './aggregation';
 import {TrackDescriptor} from './track';
 
@@ -33,7 +34,7 @@ export interface SelectionManager {
    */
   selectTrackEvent(
     trackUri: string,
-    eventId: number,
+    eventId: bigint,
     opts?: SelectionOpts,
   ): void;
 
@@ -44,7 +45,7 @@ export interface SelectionManager {
    * @param id - The ID of the event in that table.
    * @param opts - Additional options.
    */
-  selectSqlEvent(sqlTableName: string, id: number, opts?: SelectionOpts): void;
+  selectSqlEvent(sqlTableName: string, id: bigint, opts?: SelectionOpts): void;
 
   /**
    * Create an area selection for the purposes of aggregation.
@@ -96,7 +97,7 @@ export interface SelectionOpts {
 export interface TrackEventSelection extends TrackEventDetails {
   readonly kind: 'track_event';
   readonly trackUri: string;
-  readonly eventId: number;
+  readonly eventId: bigint;
 }
 
 export interface TrackEventDetails {
@@ -110,8 +111,8 @@ export interface TrackEventDetails {
   // the core.
   readonly wakeupTs?: time;
   readonly wakerCpu?: number;
-  readonly upid?: number;
-  readonly utid?: number;
+  readonly upid?: Upid;
+  readonly utid?: Utid;
   readonly tableName?: string;
   readonly profileType?: ProfileType;
   readonly interactionType?: string;
@@ -173,7 +174,7 @@ export function profileType(s: string): ProfileType {
 export interface SqlSelectionResolver {
   readonly sqlTableName: string;
   readonly callback: (
-    id: number,
+    id: bigint,
     sqlTable: string,
-  ) => Promise<{trackUri: string; eventId: number} | undefined>;
+  ) => Promise<{trackUri: string; eventId: bigint} | undefined>;
 }

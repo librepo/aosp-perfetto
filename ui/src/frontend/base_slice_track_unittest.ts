@@ -22,7 +22,7 @@ function slice(start: number, duration: number, depth: number = 0): Slice {
   const durNs = Time.fromRaw(BigInt(duration));
   const endNs = Time.fromRaw(startNs + durNs);
   return {
-    id: 42,
+    id: 42n,
     startNs,
     endNs,
     durNs,

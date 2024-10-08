@@ -199,7 +199,7 @@ export function deserializeAppStatePhase2(appState: SerializedAppState): void {
     const selMgr = globals.selectionManager;
     switch (sel.kind) {
       case 'TRACK_EVENT':
-        selMgr.selectTrackEvent(sel.trackKey, parseInt(sel.eventId));
+        selMgr.selectTrackEvent(sel.trackKey, BigInt(sel.eventId));
         break;
       case 'LEGACY_SCHED_SLICE':
         selMgr.selectSqlEvent('sched_slice', sel.id);

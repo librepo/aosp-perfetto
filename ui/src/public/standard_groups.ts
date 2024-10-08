@@ -23,7 +23,7 @@ import {TrackNode, TrackNodeArgs, Workspace} from './workspace';
  */
 export function getOrCreateGroupForProcess(
   workspace: Workspace,
-  upid: number,
+  upid: bigint,
 ): TrackNode {
   return getOrCreateGroup(workspace, `process${upid}`, {
     title: `Process ${upid}`,
@@ -40,7 +40,7 @@ export function getOrCreateGroupForProcess(
  */
 export function getOrCreateGroupForThread(
   workspace: Workspace,
-  utid: number,
+  utid: bigint,
 ): TrackNode {
   return getOrCreateGroup(workspace, `thread${utid}`, {
     title: `Thread ${utid}`,

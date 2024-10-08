@@ -257,7 +257,7 @@ export class CpuFreqTrack implements Track {
 
     const color = colorForCpu(this.config.cpu);
     let saturation = 45;
-    if (globals.state.hoveredUtid !== -1) {
+    if (globals.state.hoveredUtid !== -1n) {
       saturation = 0;
     }
 

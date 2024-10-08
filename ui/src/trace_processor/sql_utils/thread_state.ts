@@ -14,7 +14,7 @@
 
 import {duration, Time, time} from '../../base/time';
 import {Engine} from '../engine';
-import {LONG, NUM, NUM_NULL, STR_NULL} from '../query_result';
+import {LONG, LONG_NULL, NUM_NULL, STR_NULL} from '../query_result';
 import {
   constraintsToQuerySuffix,
   fromNumNull,
@@ -137,7 +137,7 @@ export async function getThreadStateFromConstraints(
     FROM thread_state
     ${constraintsToQuerySuffix(constraints)}`);
   const it = query.iter({
-    threadStateSqlId: NUM,
+    threadStateSqlId: LONG,
     schedSqlId: NUM_NULL,
     ts: LONG,
     dur: LONG,
@@ -145,9 +145,9 @@ export async function getThreadStateFromConstraints(
     state: STR_NULL,
     blockedFunction: STR_NULL,
     ioWait: NUM_NULL,
-    utid: NUM,
-    wakerUtid: NUM_NULL,
-    wakerId: NUM_NULL,
+    utid: LONG,
+    wakerUtid: LONG_NULL,
+    wakerId: LONG_NULL,
     wakerInterruptCtx: NUM_NULL,
   });
 
@@ -179,7 +179,7 @@ export async function getThreadStateFromConstraints(
 
 export async function getThreadState(
   engine: Engine,
-  id: number,
+  id: bigint,
 ): Promise<ThreadState | undefined> {
   const result = await getThreadStateFromConstraints(engine, {
     filters: [`id=${id}`],

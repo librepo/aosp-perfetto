@@ -79,14 +79,14 @@ export function isSliceish(row: Row): row is Row & Sliceish {
 }
 
 // Attempts to extract a slice ID from a row, or undefined if none can be found
-export function getSliceId(row: Row): number | undefined {
+export function getSliceId(row: Row): bigint | undefined {
   if (hasType(row) && row.type.includes('slice')) {
     if (hasId(row)) {
-      return Number(row.id);
+      return BigInt(row.id);
     }
   } else {
     if (hasSliceId(row)) {
-      return Number(row.slice_id);
+      return BigInt(row.slice_id);
     }
   }
   return undefined;
@@ -161,7 +161,7 @@ class QueryTableRow implements m.ClassComponent<QueryTableRowAttrs> {
   }
 
   private selectSlice(
-    sliceId: number,
+    sliceId: bigint,
     _trackUuid: string,
     switchToCurrentSelectionTab: boolean,
   ) {

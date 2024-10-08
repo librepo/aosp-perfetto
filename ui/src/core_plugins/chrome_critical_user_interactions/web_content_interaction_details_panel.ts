@@ -31,7 +31,7 @@ import {duration, Time, time} from '../../base/time';
 import {asUpid, Upid} from '../../trace_processor/sql_utils/core_types';
 import {DurationWidget} from '../../frontend/widgets/duration';
 import {Timestamp} from '../../frontend/widgets/timestamp';
-import {LONG, NUM, STR} from '../../trace_processor/query_result';
+import {LONG, STR} from '../../trace_processor/query_result';
 import {DetailsShell} from '../../widgets/details_shell';
 import {GridLayout, GridLayoutColumn} from '../../widgets/grid_layout';
 import {Section} from '../../widgets/section';
@@ -53,7 +53,7 @@ export class WebContentInteractionPanel implements TrackEventDetailsPanel {
 
   constructor(
     private readonly trace: Trace,
-    private readonly id: number,
+    private readonly id: bigint,
   ) {}
 
   async load() {
@@ -73,7 +73,7 @@ export class WebContentInteractionPanel implements TrackEventDetailsPanel {
       dur: LONG,
       interactionType: STR,
       totalDurationMs: LONG,
-      upid: NUM,
+      upid: LONG,
     });
 
     this.data = {
@@ -91,7 +91,7 @@ export class WebContentInteractionPanel implements TrackEventDetailsPanel {
     details['Interaction'] = this.data.interactionType;
     details['Timestamp'] = m(Timestamp, {ts: this.data.ts});
     details['Duration'] = m(DurationWidget, {dur: this.data.dur});
-    details['Renderer Upid'] = this.data.upid;
+    details['Renderer Upid'] = `${this.data.upid}`;
     details['Total duration of all events'] = m(DurationWidget, {
       dur: this.data.totalDurationMs,
     });

@@ -21,7 +21,8 @@ import {
 import {TrackNode} from '../../public/workspace';
 import {globals} from '../../frontend/globals';
 import {getOrCreateGroupForProcess} from '../../public/standard_groups';
-import {NUM} from '../../trace_processor/query_result';
+import {LONG} from '../../trace_processor/query_result';
+import {asUpid} from '../../trace_processor/sql_utils/core_types';
 
 class AndroidDmabuf implements PerfettoPlugin {
   async onTraceLoad(ctx: Trace): Promise<void> {
@@ -35,9 +36,9 @@ class AndroidDmabuf implements PerfettoPlugin {
     const pids = await e.query(
       `SELECT DISTINCT upid FROM _android_memory_cumulative_dmabuf`,
     );
-    const it = pids.iter({upid: NUM});
+    const it = pids.iter({upid: LONG});
     for (; it.valid(); it.next()) {
-      const upid = it.upid;
+      const upid = asUpid(it.upid);
       const uri = `/android_process_dmabuf_${upid}`;
       const config: SimpleCounterTrackConfig = {
         data: {

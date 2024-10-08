@@ -59,7 +59,7 @@ export class CriticalUserInteractionTrack extends CustomSqlTableSliceTrack {
   }
 
   async getSelectionDetails(
-    id: number,
+    id: bigint,
   ): Promise<TrackEventDetails | undefined> {
     const query = `
       SELECT

@@ -16,11 +16,18 @@ import {COUNTER_TRACK_KIND} from '../../public/track_kinds';
 import {Trace} from '../../public/trace';
 import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 import {ThreadSliceTrack} from '../../frontend/thread_slice_track';
-import {NUM, NUM_NULL, STR, STR_NULL} from '../../trace_processor/query_result';
+import {
+  LONG,
+  NUM,
+  NUM_NULL,
+  STR,
+  STR_NULL,
+} from '../../trace_processor/query_result';
 import {TraceProcessorCounterTrack} from '../counter/trace_processor_counter_track';
 import {THREAD_SLICE_TRACK_KIND} from '../../public/track_kinds';
 import {TrackNode, type TrackNodeContainer} from '../../public/workspace';
 import {getOrCreateGroupForProcess} from '../../public/standard_groups';
+import {asUpid} from '../../trace_processor/sql_utils/core_types';
 
 class AnnotationPlugin implements PerfettoPlugin {
   async onTraceLoad(ctx: Trace): Promise<void> {
@@ -44,7 +51,7 @@ class AnnotationPlugin implements PerfettoPlugin {
     const it = result.iter({
       id: NUM,
       name: STR,
-      upid: NUM,
+      upid: LONG,
       groupName: STR_NULL,
     });
 
@@ -60,7 +67,7 @@ class AnnotationPlugin implements PerfettoPlugin {
         tags: {
           kind: THREAD_SLICE_TRACK_KIND,
           scope: 'annotation',
-          upid,
+          upid: asUpid(upid),
         },
         chips: ['metric'],
         track: new ThreadSliceTrack(
@@ -91,7 +98,7 @@ class AnnotationPlugin implements PerfettoPlugin {
           container = existingGroup;
         }
       } else {
-        if (upid !== 0) {
+        if (upid !== 0n) {
           container = getOrCreateGroupForProcess(ctx.workspace, upid);
         } else {
           container = ctx.workspace;
@@ -119,7 +126,7 @@ class AnnotationPlugin implements PerfettoPlugin {
       name: STR,
       minValue: NUM_NULL,
       maxValue: NUM_NULL,
-      upid: NUM,
+      upid: LONG,
     });
 
     for (; counterIt.valid(); counterIt.next()) {
@@ -132,7 +139,7 @@ class AnnotationPlugin implements PerfettoPlugin {
         tags: {
           kind: COUNTER_TRACK_KIND,
           scope: 'annotation',
-          upid,
+          upid: asUpid(upid),
         },
         chips: ['metric'],
         track: new TraceProcessorCounterTrack({

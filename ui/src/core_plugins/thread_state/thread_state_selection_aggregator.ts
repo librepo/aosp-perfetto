@@ -21,10 +21,11 @@ import {NUM, NUM_NULL, STR_NULL} from '../../trace_processor/query_result';
 import {AreaSelectionAggregator} from '../../public/selection';
 import {translateState} from '../../trace_processor/sql_utils/thread_state';
 import {TrackDescriptor} from '../../public/track';
+import {Utid} from '../../trace_processor/sql_utils/core_types';
 
 export class ThreadStateSelectionAggregator implements AreaSelectionAggregator {
   readonly id = 'thread_state_aggregation';
-  private utids?: number[];
+  private utids?: Utid[];
 
   setThreadStateUtids(tracks: ReadonlyArray<TrackDescriptor>) {
     this.utids = [];

@@ -44,8 +44,9 @@ import {getOrCreateGroupForProcess} from '../../public/standard_groups';
 import {TrackNode} from '../../public/workspace';
 import {createPerfettoTable} from '../../trace_processor/sql_utils';
 import {TrackEventDetailsPanel} from '../../public/details_panel';
+import {asUpid, Upid} from '../../trace_processor/sql_utils/core_types';
 
-function getUriForTrack(upid: number): string {
+function getUriForTrack(upid: Upid): string {
   return `/process_${upid}/heap_profile`;
 }
 
@@ -62,8 +63,8 @@ class HeapProfilePlugin implements PerfettoPlugin {
       union
       select distinct upid from heap_graph_object
     `);
-    for (const it = result.iter({upid: NUM}); it.valid(); it.next()) {
-      const upid = it.upid;
+    for (const it = result.iter({upid: LONG}); it.valid(); it.next()) {
+      const upid = asUpid(it.upid);
       const uri = getUriForTrack(upid);
       const title = 'Heap Profile';
       const tableName = `_heap_profile_${upid}`;
@@ -154,10 +155,10 @@ async function selectFirstHeapProfile(ctx: Trace) {
   `;
   const profile = await ctx.engine.query(query);
   if (profile.numRows() !== 1) return;
-  const row = profile.firstRow({ts: LONG, type: STR, upid: NUM});
-  const upid = row.upid;
+  const row = profile.firstRow({ts: LONG, type: STR, upid: LONG});
+  const upid = asUpid(row.upid);
 
-  ctx.selection.selectTrackEvent(getUriForTrack(upid), 0);
+  ctx.selection.selectTrackEvent(getUriForTrack(upid), 0n);
 }
 
 interface Props {
@@ -172,7 +173,7 @@ class HeapProfileFlamegraphDetailsPanel implements TrackEventDetailsPanel {
   constructor(
     private trace: Trace,
     private heapGraphIncomplete: boolean,
-    private upid: number,
+    private upid: Upid,
   ) {}
 
   async load(sel: TrackEventSelection) {
@@ -242,7 +243,7 @@ class HeapProfileFlamegraphDetailsPanel implements TrackEventDetailsPanel {
 function flamegraphAttrs(
   engine: Engine,
   ts: time,
-  upid: number,
+  upid: Upid,
   type: ProfileType,
 ): QueryFlamegraphAttrs {
   switch (type) {
@@ -329,7 +330,7 @@ function flamegraphAttrs(
 function flamegraphAttrsForHeapProfile(
   engine: Engine,
   ts: time,
-  upid: number,
+  upid: Upid,
   metrics: {name: string; unit: string; columnName: string}[],
 ) {
   return {
@@ -384,7 +385,7 @@ function flamegraphAttrsForHeapProfile(
 function flamegraphAttrsForHeapGraph(
   engine: Engine,
   ts: time,
-  upid: number,
+  upid: Upid,
 ): QueryFlamegraphAttrs {
   return {
     engine,
@@ -505,11 +506,7 @@ function getFlamegraphTitle(type: ProfileType) {
   }
 }
 
-async function downloadPprof(
-  engine: Engine | undefined,
-  upid: number,
-  ts: time,
-) {
+async function downloadPprof(engine: Engine | undefined, upid: Upid, ts: time) {
   if (engine === undefined) {
     return;
   }

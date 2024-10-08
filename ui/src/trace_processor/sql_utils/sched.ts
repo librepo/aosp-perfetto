@@ -15,7 +15,7 @@
 import {assertTrue} from '../../base/logging';
 import {duration, Time, time} from '../../base/time';
 import {Engine} from '../engine';
-import {LONG, NUM, NUM_NULL, STR_NULL} from '../query_result';
+import {LONG, LONG_NULL, NUM, STR_NULL} from '../query_result';
 import {constraintsToQuerySuffix, SQLConstraints} from '../sql_utils';
 import {
   asSchedSqlId,
@@ -76,14 +76,14 @@ export async function getSchedFromConstraints(
     FROM sched
     ${constraintsToQuerySuffix(constraints)}`);
   const it = query.iter({
-    schedSqlId: NUM,
-    threadStateSqlId: NUM_NULL,
+    schedSqlId: LONG,
+    threadStateSqlId: LONG_NULL,
     ts: LONG,
     dur: LONG,
     cpu: NUM,
     priority: NUM,
     endState: STR_NULL,
-    utid: NUM,
+    utid: LONG,
   });
 
   const result: Sched[] = [];

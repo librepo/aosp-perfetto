@@ -18,7 +18,12 @@ import {Engine} from '../../trace_processor/engine';
 import {TrackEventDetailsPanel} from '../../public/details_panel';
 import {Trace} from '../../public/trace';
 import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
-import {NUM, NUM_NULL, STR_NULL} from '../../trace_processor/query_result';
+import {
+  LONG,
+  LONG_NULL,
+  NUM_NULL,
+  STR_NULL,
+} from '../../trace_processor/query_result';
 import {CpuProfileTrack} from './cpu_profile_track';
 import {getThreadUriPrefix} from '../../public/utils';
 import {exists} from '../../base/utils';
@@ -34,6 +39,7 @@ import {TrackEventSelection} from '../../public/selection';
 import {getOrCreateGroupForThread} from '../../public/standard_groups';
 import {TrackNode} from '../../public/workspace';
 import {time} from '../../base/time';
+import {asUpid, asUtid, Utid} from '../../trace_processor/sql_utils/core_types';
 
 class CpuProfile implements PerfettoPlugin {
   async onTraceLoad(ctx: Trace): Promise<void> {
@@ -53,16 +59,16 @@ class CpuProfile implements PerfettoPlugin {
     `);
 
     const it = result.iter({
-      utid: NUM,
-      upid: NUM_NULL,
+      utid: LONG,
+      upid: LONG_NULL,
       tid: NUM_NULL,
       threadName: STR_NULL,
     });
     for (; it.valid(); it.next()) {
-      const utid = it.utid;
-      const upid = it.upid;
+      const utid = asUtid(it.utid);
+      const upid = asUpid(it.upid ?? undefined);
       const threadName = it.threadName;
-      const uri = `${getThreadUriPrefix(upid, utid)}_cpu_samples`;
+      const uri = `${getThreadUriPrefix(it.upid, utid)}_cpu_samples`;
       const title = `${threadName} (CPU Stack Samples)`;
       ctx.tracks.registerTrack({
         uri,
@@ -102,7 +108,7 @@ class CpuProfileSampleFlamegraphDetailsPanel implements TrackEventDetailsPanel {
   constructor(
     private engine: Engine,
     private ts: time,
-    utid: number,
+    utid: Utid,
   ) {
     this.flamegraphAttrs = {
       engine: this.engine,

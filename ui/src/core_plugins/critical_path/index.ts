@@ -77,7 +77,7 @@ const sliceColumns = {ts: 'ts', dur: 'dur', name: 'name'};
 
 const sliceColumnNames = ['id', 'utid', 'ts', 'dur', 'name', 'table_name'];
 
-function getFirstUtidOfSelectionOrVisibleWindow(trace: Trace): number {
+function getFirstUtidOfSelectionOrVisibleWindow(trace: Trace): Utid {
   const selection = trace.selection.selection;
   if (selection.kind === 'area') {
     for (const trackDesc of selection.tracks) {
@@ -90,7 +90,7 @@ function getFirstUtidOfSelectionOrVisibleWindow(trace: Trace): number {
     }
   }
 
-  return 0;
+  return asUtid(0n);
 }
 
 function showModalErrorAreaSelectionRequired() {
@@ -217,7 +217,7 @@ class CriticalPath implements PerfettoPlugin {
       callback: async () => {
         const trackUtid = getFirstUtidOfSelectionOrVisibleWindow(ctx);
         const window = await getTimeSpanOfSelectionOrVisibleWindow(ctx);
-        if (trackUtid === 0) {
+        if (trackUtid === 0n) {
           return showModalErrorAreaSelectionRequired();
         }
         await ctx.engine.query(
@@ -259,7 +259,7 @@ class CriticalPath implements PerfettoPlugin {
       callback: async () => {
         const trackUtid = getFirstUtidOfSelectionOrVisibleWindow(ctx);
         const window = await getTimeSpanOfSelectionOrVisibleWindow(ctx);
-        if (trackUtid === 0) {
+        if (trackUtid === 0n) {
           return showModalErrorAreaSelectionRequired();
         }
         await ctx.engine.query(
@@ -293,7 +293,7 @@ class CriticalPath implements PerfettoPlugin {
       callback: async () => {
         const trackUtid = getFirstUtidOfSelectionOrVisibleWindow(ctx);
         const window = await getTimeSpanOfSelectionOrVisibleWindow(ctx);
-        if (trackUtid === 0) {
+        if (trackUtid === 0n) {
           return showModalErrorAreaSelectionRequired();
         }
         addQueryResultsTab(ctx, {

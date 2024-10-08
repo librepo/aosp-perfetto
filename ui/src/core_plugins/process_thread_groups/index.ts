@@ -19,7 +19,8 @@ import {
   getOrCreateGroupForThread,
 } from '../../public/standard_groups';
 import {TrackNode} from '../../public/workspace';
-import {NUM, STR, STR_NULL} from '../../trace_processor/query_result';
+import {LONG, NUM, STR, STR_NULL} from '../../trace_processor/query_result';
+import {asUtid} from '../../trace_processor/sql_utils/core_types';
 
 function stripPathFromExecutable(path: string) {
   if (path[0] === '/') {
@@ -40,8 +41,8 @@ function getThreadDisplayName(threadName: string | undefined, tid: number) {
 // This plugin is responsible for organizing all process and thread groups
 // including the kernel groups, sorting, and adding summary tracks.
 class ProcessThreadGroupsPlugin implements PerfettoPlugin {
-  private readonly processGroups = new Map<number, TrackNode>();
-  private readonly threadGroups = new Map<number, TrackNode>();
+  private readonly processGroups = new Map<bigint, TrackNode>();
+  private readonly threadGroups = new Map<bigint, TrackNode>();
 
   async onTraceLoad(ctx: Trace): Promise<void> {
     await this.addProcessAndThreadGroups(ctx);
@@ -95,8 +96,8 @@ class ProcessThreadGroupsPlugin implements PerfettoPlugin {
     `);
 
     const it = result.iter({
-      utid: NUM,
-      upid: NUM,
+      utid: LONG,
+      upid: LONG,
     });
 
     // Not applying kernel thread grouping.
@@ -118,7 +119,7 @@ class ProcessThreadGroupsPlugin implements PerfettoPlugin {
 
     // Set the group for all kernel threads (including kthreadd itself).
     for (; it.valid(); it.next()) {
-      const {utid} = it;
+      const utid = asUtid(it.utid);
 
       const threadGroup = getOrCreateGroupForThread(ctx.workspace, utid);
       threadGroup.headless = true;
@@ -209,7 +210,7 @@ class ProcessThreadGroupsPlugin implements PerfettoPlugin {
 
     const it = result.iter({
       kind: STR,
-      uid: NUM,
+      uid: LONG,
       id: NUM,
       name: STR_NULL,
     });
@@ -303,9 +304,9 @@ class ProcessThreadGroupsPlugin implements PerfettoPlugin {
   `);
 
     const it = result.iter({
-      utid: NUM,
+      utid: LONG,
       tid: NUM,
-      upid: NUM,
+      upid: LONG,
       threadName: STR_NULL,
     });
     for (; it.valid(); it.next()) {

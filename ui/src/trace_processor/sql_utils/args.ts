@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {Engine} from '../engine';
-import {LONG_NULL, NUM, NUM_NULL, STR, STR_NULL} from '../query_result';
+import {LONG, LONG_NULL, NUM_NULL, STR, STR_NULL} from '../query_result';
 import {ArgSetId, ArgsId, asArgId} from './core_types';
 
 export type ArgValue = bigint | string | number | boolean | null;
@@ -54,7 +54,7 @@ export async function getArgs(
     WHERE arg_set_id = ${argSetId}
     ORDER BY id`);
   const it = query.iter({
-    id: NUM,
+    id: LONG,
     type: STR,
     flatKey: STR,
     key: STR,

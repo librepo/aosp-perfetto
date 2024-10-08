@@ -18,6 +18,7 @@ import {hasArgs, renderArguments} from '../../../frontend/slice_args';
 import {getSlice, SliceDetails} from '../../../trace_processor/sql_utils/slice';
 import {
   asSliceSqlId,
+  asUtid,
   Utid,
 } from '../../../trace_processor/sql_utils/core_types';
 import {
@@ -58,10 +59,16 @@ function sqlValueToNumber(value?: ColumnType): number | undefined {
   return value;
 }
 
+function sqlValueToBigInt(value?: ColumnType): bigint | undefined {
+  if (typeof value === 'number') return BigInt(value);
+  if (typeof value !== 'bigint') return undefined;
+  return value;
+}
+
 function sqlValueToUtid(value?: ColumnType): Utid | undefined {
-  if (typeof value === 'bigint') return Number(value) as Utid;
+  if (typeof value === 'bigint') return asUtid(value);
   if (typeof value !== 'number') return undefined;
-  return value as Utid;
+  return asUtid(BigInt(value));
 }
 
 function renderTreeContents(dict: {[key: string]: m.Child}): m.Child[] {
@@ -95,11 +102,11 @@ export class DebugSliceDetailsPanel implements TrackEventDetailsPanel {
   constructor(
     private readonly trace: Trace,
     private readonly tableName: string,
-    private readonly eventId: number,
+    private readonly eventId: bigint,
   ) {}
 
   private async maybeLoadThreadState(
-    id: number | undefined,
+    id: bigint | undefined,
     ts: time,
     dur: duration,
     table: string | undefined,
@@ -139,7 +146,7 @@ export class DebugSliceDetailsPanel implements TrackEventDetailsPanel {
   }
 
   private async maybeLoadSlice(
-    id: number | undefined,
+    id: bigint | undefined,
     ts: time,
     dur: duration,
     table: string | undefined,
@@ -216,7 +223,7 @@ export class DebugSliceDetailsPanel implements TrackEventDetailsPanel {
     }
 
     this.threadState = await this.maybeLoadThreadState(
-      sqlValueToNumber(this.data.args['id']),
+      sqlValueToBigInt(this.data.args['id']),
       this.data.ts,
       this.data.dur,
       sqlValueToReadableString(this.data.args['table_name']),
@@ -224,8 +231,8 @@ export class DebugSliceDetailsPanel implements TrackEventDetailsPanel {
     );
 
     this.slice = await this.maybeLoadSlice(
-      sqlValueToNumber(this.data.args['id']) ??
-        sqlValueToNumber(this.data.args['slice_id']),
+      sqlValueToBigInt(this.data.args['id']) ??
+        sqlValueToBigInt(this.data.args['slice_id']),
       this.data.ts,
       this.data.dur,
       sqlValueToReadableString(this.data.args['table_name']),

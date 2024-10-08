@@ -239,7 +239,7 @@ export class SliceIdColumn extends TableColumn {
     }
 
     return m(SliceRef, {
-      id: asSliceSqlId(Number(id)),
+      id: asSliceSqlId(id),
       name: `${id}`,
       ts: Time.fromRaw(ts),
       dur: dur,
@@ -384,7 +384,7 @@ export class SchedIdColumn extends TableColumn {
     }
 
     return m(SchedRef, {
-      id: asSchedSqlId(Number(id)),
+      id: asSchedSqlId(id),
       ts: Time.fromRaw(ts),
       dur: dur,
       cpu: Number(cpu),
@@ -470,10 +470,10 @@ export class ThreadStateIdColumn extends TableColumn {
     }
 
     return m(ThreadStateRef, {
-      id: asThreadStateSqlId(Number(id)),
+      id: asThreadStateSqlId(id),
       ts: Time.fromRaw(ts),
       dur: dur,
-      utid: asUtid(Number(utid)),
+      utid: asUtid(utid),
       name: `${id}`,
       switchToCurrentSelectionTab: false,
     });
@@ -563,7 +563,7 @@ export class ThreadColumn extends TableColumn {
           }),
         ),
       },
-      threadRefMenuItems({utid: asUtid(Number(utid)), name, tid}),
+      threadRefMenuItems({utid: asUtid(utid), name, tid}),
       m(MenuDivider),
       m(
         MenuItem,
@@ -664,7 +664,7 @@ export class ThreadIdColumn extends TableColumn {
       },
 
       showThreadDetailsMenuItem(
-        asUtid(Number(utid)),
+        asUtid(utid),
         rawTid === null ? undefined : Number(rawTid),
       ),
       getStandardContextMenuItems(utid, this.utid, manager),
@@ -824,7 +824,7 @@ export class ProcessColumn extends TableColumn {
           }),
         ),
       },
-      processRefMenuItems({upid: asUpid(Number(upid)), name, pid}),
+      processRefMenuItems({upid: asUpid(upid), name, pid}),
       m(MenuDivider),
       m(
         MenuItem,
@@ -925,7 +925,7 @@ export class ProcessIdColumn extends TableColumn {
       },
 
       showProcessDetailsMenuItem(
-        asUpid(Number(upid)),
+        asUpid(upid),
         rawPid === null ? undefined : Number(rawPid),
       ),
       getStandardContextMenuItems(upid, this.upid, manager),

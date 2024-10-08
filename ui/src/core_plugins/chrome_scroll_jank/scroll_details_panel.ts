@@ -70,7 +70,7 @@ interface Metrics {
 
 interface JankSliceDetails {
   cause: string;
-  id: number;
+  id: bigint;
   ts: time;
   dur?: duration;
   delayVsync?: number;
@@ -86,7 +86,7 @@ export class ScrollDetailsPanel implements TrackEventDetailsPanel {
 
   constructor(
     private readonly trace: Trace,
-    private readonly id: number,
+    private readonly id: bigint,
   ) {}
 
   async load() {
@@ -197,7 +197,7 @@ export class ScrollDetailsPanel implements TrackEventDetailsPanel {
       `);
 
       const it = queryResult.iter({
-        id: NUM,
+        id: LONG,
         ts: LONG,
         dur: LONG_NULL,
         cause: STR,

@@ -215,7 +215,7 @@ export class Details {
   constructor(
     private trace: Trace,
     private sqlTable: string,
-    private id: number,
+    private id: bigint,
     schema: {[key: string]: ValueDesc},
   ) {
     this.dataController = new DataController(
@@ -469,7 +469,7 @@ class DataController {
   constructor(
     private trace: Trace,
     private sqlTable: string,
-    private id: number,
+    private id: bigint,
     public sqlIdRefRenderers: {[table: string]: SqlIdRefRenderer},
   ) {}
 
@@ -521,7 +521,7 @@ class DataController {
         );
       } else {
         data.argSets.push(
-          await getArgs(this.trace.engine, asArgSetId(Number(argSetId))),
+          await getArgs(this.trace.engine, asArgSetId(BigInt(argSetId))),
         );
       }
     }

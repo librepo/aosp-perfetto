@@ -136,7 +136,7 @@ export class CounterDetailsPanel implements TrackEventDetailsPanel {
 async function loadCounterDetails(
   engine: Engine,
   trackId: number,
-  id: number,
+  id: bigint,
   rootTable: string,
 ): Promise<CounterDetails> {
   const query = `
@@ -160,7 +160,7 @@ async function loadCounterDetails(
     prevValue: NUM_NULL,
     leftTs: LONG,
     rightTs: LONG_NULL,
-    argSetId: NUM_NULL,
+    argSetId: LONG_NULL,
   });
   const value = row.value;
   const leftTs = Time.fromRaw(row.leftTs);

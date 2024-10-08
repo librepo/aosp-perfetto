@@ -61,6 +61,7 @@ import {TraceImpl} from '../core/trace_impl';
 import {SerializedAppState} from '../public/state_serialization_schema';
 import {TraceSource} from '../public/trace_source';
 import {RouteArgs} from '../core/route_schema';
+import {asUtid} from '../trace_processor/sql_utils/core_types';
 
 type States = 'init' | 'loading_trace' | 'ready';
 
@@ -427,7 +428,7 @@ async function selectInitialRouteArgs(trace: TraceImpl, args: RouteArgs) {
   const result = await trace.engine.query(query);
   if (result.numRows() > 0) {
     const row = result.firstRow({
-      id: NUM,
+      id: LONG,
       traceProcessorTrackId: NUM,
       type: STR,
     });
@@ -471,7 +472,7 @@ async function listThreads(engine: Engine) {
   const result = await engine.query(query);
   const threads: ThreadDesc[] = [];
   const it = result.iter({
-    utid: NUM,
+    utid: LONG,
     tid: NUM,
     pid: NUM_NULL,
     threadName: STR,
@@ -479,7 +480,7 @@ async function listThreads(engine: Engine) {
     cmdline: STR_NULL,
   });
   for (; it.valid(); it.next()) {
-    const utid = it.utid;
+    const utid = asUtid(it.utid);
     const tid = it.tid;
     const pid = it.pid === null ? undefined : it.pid;
     const threadName = it.threadName;

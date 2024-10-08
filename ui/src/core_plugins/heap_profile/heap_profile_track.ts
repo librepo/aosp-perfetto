@@ -73,7 +73,7 @@ export class HeapProfileTrack extends BaseSliceTrack<
   }
 
   async getSelectionDetails(
-    id: number,
+    id: bigint,
   ): Promise<TrackEventDetails | undefined> {
     const query = `
       SELECT

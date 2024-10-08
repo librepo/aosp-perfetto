@@ -26,7 +26,7 @@ import d = DetailsSchema;
 export class ChromeTasksDetailsPanel implements TrackEventDetailsPanel {
   private readonly data: Details;
 
-  constructor(trace: Trace, eventId: number) {
+  constructor(trace: Trace, eventId: bigint) {
     this.data = new Details(trace, 'chrome_tasks', eventId, {
       'Task name': 'name',
       'Start time': d.Timestamp('ts'),
