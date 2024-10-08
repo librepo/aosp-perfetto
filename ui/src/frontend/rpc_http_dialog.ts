@@ -22,7 +22,6 @@ import {showModal} from '../widgets/modal';
 import {Router} from './router';
 import {globals} from './globals';
 import {publishHttpRpcState} from './publish';
-import {AppImpl} from '../core/app_impl';
 
 const CURRENT_API_VERSION =
   TraceProcessorApiVersion.TRACE_PROCESSOR_CURRENT_API_VERSION;
@@ -162,7 +161,7 @@ export async function CheckHttpRpcConnection(): Promise<void> {
   const tpStatus = assertExists(state.status);
 
   function forceWasm() {
-    AppImpl.instance.newEngineMode = 'FORCE_BUILTIN_WASM';
+    globals.dispatch(Actions.setNewEngineMode({mode: 'FORCE_BUILTIN_WASM'}));
   }
 
   // Check short version:
