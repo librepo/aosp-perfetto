@@ -21,7 +21,6 @@ import {raf} from '../core/raf_scheduler';
 import {VERSION} from '../gen/perfetto_version';
 import {getCurrentModalKey, showModal} from '../widgets/modal';
 import {globals} from './globals';
-import {Router} from './router';
 import {AppImpl} from '../core/app_impl';
 
 const MODAL_KEY = 'crash_modal';
@@ -529,7 +528,7 @@ function showNewerStateError() {
       {
         text: 'Take me to the flags page',
         primary: true,
-        action: () => Router.navigate('#!/flags/releaseChannel'),
+        action: () => AppImpl.instance.navigate('#!/flags/releaseChannel'),
       },
     ],
   });

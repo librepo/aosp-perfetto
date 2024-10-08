@@ -22,8 +22,8 @@ import {
   disableMetatracingAndGetTrace,
   enableMetatracing,
   isMetatracingEnabled,
-} from '../common/metatracing';
-import {Engine, EngineMode} from 'src/trace_processor/engine';
+} from '../core/metatracing';
+import {Engine, EngineMode} from '../trace_processor/engine';
 import {featureFlags} from '../core/feature_flags';
 import {raf} from '../core/raf_scheduler';
 import {SCM_REVISION, VERSION} from '../gen/perfetto_version';
@@ -32,7 +32,6 @@ import {Animation} from './animation';
 import {downloadData, downloadUrl} from './download_utils';
 import {globals} from './globals';
 import {toggleHelp} from './help_modal';
-import {Router} from './router';
 import {
   createTraceLink,
   isDownloadable,
@@ -379,52 +378,52 @@ function convertTraceToJson(e: Event) {
 
 function navigateRecord(e: Event) {
   e.preventDefault();
-  Router.navigate('#!/record');
+  AppImpl.instance.navigate('#!/record');
 }
 
 function navigateWidgets(e: Event) {
   e.preventDefault();
-  Router.navigate('#!/widgets');
+  AppImpl.instance.navigate('#!/widgets');
 }
 
 function navigatePlugins(e: Event) {
   e.preventDefault();
-  Router.navigate('#!/plugins');
+  AppImpl.instance.navigate('#!/plugins');
 }
 
 function navigateQuery(e: Event) {
   e.preventDefault();
-  Router.navigate('#!/query');
+  AppImpl.instance.navigate('#!/query');
 }
 
 function navigateInsights(e: Event) {
   e.preventDefault();
-  Router.navigate('#!/insights');
+  AppImpl.instance.navigate('#!/insights');
 }
 
 function navigateViz(e: Event) {
   e.preventDefault();
-  Router.navigate('#!/viz');
+  AppImpl.instance.navigate('#!/viz');
 }
 
 function navigateFlags(e: Event) {
   e.preventDefault();
-  Router.navigate('#!/flags');
+  AppImpl.instance.navigate('#!/flags');
 }
 
 function navigateMetrics(e: Event) {
   e.preventDefault();
-  Router.navigate('#!/metrics');
+  AppImpl.instance.navigate('#!/metrics');
 }
 
 function navigateInfo(e: Event) {
   e.preventDefault();
-  Router.navigate('#!/info');
+  AppImpl.instance.navigate('#!/info');
 }
 
 function navigateViewer(e: Event) {
   e.preventDefault();
-  Router.navigate('#!/viewer');
+  AppImpl.instance.navigate('#!/viewer');
 }
 
 function handleShareTrace(e: Event) {
