@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "638f4a2f_31beb311",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-10-08T02:34:30Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "339361e7e1981b2597647c7674fe96a6e3b68114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e69de668_cefe8f8d",
+        "filename": "ui/src/core/feature_flags.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-10-08T02:34:30Z",
+      "side": 1,
+      "message": "Probably worth adding a comment here?",
+      "revId": "339361e7e1981b2597647c7674fe96a6e3b68114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21b7ef1f_110047bb",
+        "filename": "ui/src/core_plugins/chrome_scroll_jank/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-10-08T02:34:30Z",
+      "side": 1,
+      "message": "Let\u0027s add a target date here?",
+      "range": {
+        "startLine": 36,
+        "startChar": 69,
+        "endLine": 37,
+        "endChar": 10
+      },
+      "revId": "339361e7e1981b2597647c7674fe96a6e3b68114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
