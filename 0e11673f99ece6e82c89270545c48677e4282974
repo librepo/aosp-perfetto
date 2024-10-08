@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a523ae5e_27a882fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-08T08:51:43Z",
+      "side": 1,
+      "message": "Instead of doing this I think we should be converting your int64 ids into uint32 ids everywhere. There is an assumption throughout the analysis stack that id \u003d uint32. Breaking that will lead to more pain and subtle problems than just hacking things here and there (plus it\u0027s a good assumption that allows for a lot of optimization and one which I want to keep).",
+      "revId": "0e11673f99ece6e82c89270545c48677e4282974",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
