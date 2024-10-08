@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0b44d3f_d0f2959b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3658293
+      },
+      "writtenOn": "2024-10-08T09:16:52Z",
+      "side": 1,
+      "message": "Unlock bypass frp",
+      "revId": "ff9059c1c3bfb6f9370f5a9d18d2241d32863277",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
