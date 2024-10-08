@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "561725d0_705f523b",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-08T16:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d59efbf_d42e14aa",
+      "range": {
+        "startLine": 21,
+        "startChar": 75,
+        "endLine": 21,
+        "endChar": 76
+      },
+      "revId": "e5239e81addc76c5030c418bd2d7eb4ac4b8a6bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a799548_9ade4e2a",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-08T15:58:24Z",
       "side": 1,
       "message": "Please don\u0027t abbreviate this way",
+      "range": {
+        "startLine": 49,
+        "startChar": 17,
+        "endLine": 49,
+        "endChar": 21
+      },
+      "revId": "e5239e81addc76c5030c418bd2d7eb4ac4b8a6bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27923f97_f4dba860",
+        "filename": "src/trace_processor/importers/art_method/art_method_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-08T16:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a799548_9ade4e2a",
       "range": {
         "startLine": 49,
         "startChar": 17,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fa18684_049a89aa",
+        "filename": "src/trace_processor/importers/perf_text/perf_text_sample_line_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-08T16:12:48Z",
+      "side": 1,
+      "message": "Does it matter? This is a private function very far down the chain of anything anyone will read.",
+      "parentUuid": "782c7bb9_fde24b22",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 14
+      },
+      "revId": "e5239e81addc76c5030c418bd2d7eb4ac4b8a6bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ed287da_72207098",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-10-08T15:58:24Z",
       "side": 1,
       "message": "Please rename variables to something nicer.",
+      "range": {
+        "startLine": 76,
+        "startChar": 21,
+        "endLine": 76,
+        "endChar": 22
+      },
+      "revId": "e5239e81addc76c5030c418bd2d7eb4ac4b8a6bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5187353_1f4412ad",
+        "filename": "src/trace_processor/importers/perf_text/perf_text_sample_line_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-08T16:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ed287da_72207098",
       "range": {
         "startLine": 76,
         "startChar": 21,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "873805ca_c6d2ac5e",
+        "filename": "src/trace_processor/importers/perf_text/perf_text_sample_line_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-08T16:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ff10ccc_a457ef37",
+      "range": {
+        "startLine": 88,
+        "startChar": 29,
+        "endLine": 88,
+        "endChar": 32
+      },
+      "revId": "e5239e81addc76c5030c418bd2d7eb4ac4b8a6bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72d1b10c_f4dbad8e",
@@ -146,6 +266,30 @@
       "writtenOn": "2024-10-08T15:58:24Z",
       "side": 1,
       "message": "Not finished",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 25
+      },
+      "revId": "e5239e81addc76c5030c418bd2d7eb4ac4b8a6bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59b157da_c0a3cdae",
+        "filename": "src/trace_processor/importers/perf_text/perf_text_sample_line_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-08T16:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72d1b10c_f4dbad8e",
       "range": {
         "startLine": 35,
         "startChar": 0,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba963064_1f3728c7",
+        "filename": "src/trace_processor/importers/perf_text/perf_text_sample_line_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-08T16:12:48Z",
+      "side": 1,
+      "message": "Added to the comment.",
+      "parentUuid": "0f0b8695_0bac75cf",
+      "range": {
+        "startLine": 41,
+        "startChar": 54,
+        "endLine": 41,
+        "endChar": 58
+      },
+      "revId": "e5239e81addc76c5030c418bd2d7eb4ac4b8a6bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "429478f9_6237b14d",
@@ -202,6 +370,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31f1ac65_88d9dac9",
+        "filename": "src/trace_processor/importers/perf_text/perf_text_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-08T16:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "429478f9_6237b14d",
+      "range": {
+        "startLine": 47,
+        "startChar": 17,
+        "endLine": 47,
+        "endChar": 21
+      },
+      "revId": "e5239e81addc76c5030c418bd2d7eb4ac4b8a6bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af175d33_e3386492",
@@ -215,6 +407,30 @@
       "writtenOn": "2024-10-08T15:58:24Z",
       "side": 1,
       "message": "nothing in string utils does that? If not, maybe it would be better to add it there?",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 17
+      },
+      "revId": "e5239e81addc76c5030c418bd2d7eb4ac4b8a6bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1881aa8_b60f2dea",
+        "filename": "src/trace_processor/importers/perf_text/perf_text_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-08T16:12:48Z",
+      "side": 1,
+      "message": "There is no function in string_utils but I don\u0027t want to move this there. Clearly no one else has a use for this as there would be otherwise. There is a cost to abstracting things like this too early.",
+      "parentUuid": "af175d33_e3386492",
       "range": {
         "startLine": 51,
         "startChar": 12,
@@ -266,6 +482,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f62035e_693df997",
+        "filename": "src/trace_processor/importers/perf_text/perf_text_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-08T16:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "591d9427_019d8d9e",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 12
+      },
+      "revId": "e5239e81addc76c5030c418bd2d7eb4ac4b8a6bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d779ced8_49209389",
@@ -307,6 +547,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "229bc37f_01b1d7e7",
+        "filename": "src/trace_processor/importers/perf_text/perf_text_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-08T16:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d779ced8_49209389",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 14
+      },
+      "revId": "e5239e81addc76c5030c418bd2d7eb4ac4b8a6bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7b04e16_4b9983e9",
@@ -320,6 +584,30 @@
       "writtenOn": "2024-10-08T15:58:24Z",
       "side": 1,
       "message": "Please don\u0027t use star",
+      "range": {
+        "startLine": 30,
+        "startChar": 17,
+        "endLine": 30,
+        "endChar": 18
+      },
+      "revId": "e5239e81addc76c5030c418bd2d7eb4ac4b8a6bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc3077e8_317dee61",
+        "filename": "test/trace_processor/diff_tests/parser/perf_text/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-08T16:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7b04e16_4b9983e9",
       "range": {
         "startLine": 30,
         "startChar": 17,
