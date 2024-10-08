@@ -16,6 +16,47 @@
       "message": "PTAL, thanks!",
       "revId": "36ebd1c6b6c5f2176745069e4c1ea6c0ed65e4c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b918db7_9149b1af",
+        "filename": "ui/src/public/lib/stdlib_docs.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-08T13:58:19Z",
+      "side": 1,
+      "message": "stdlib (at this point it\u0027s a custom word mapping to Perfetto Sql Standard library) or full name",
+      "range": {
+        "startLine": 17,
+        "startChar": 13,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c5995416_dfc8f025",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/lib/stdlib_docs.ts",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "// Fetch the stdlib docs\n"
+            }
+          ]
+        }
+      ],
+      "revId": "36ebd1c6b6c5f2176745069e4c1ea6c0ed65e4c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
