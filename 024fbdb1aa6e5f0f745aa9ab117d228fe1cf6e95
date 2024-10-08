@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "454d2520_d2e20086",
+        "filename": "CHANGELOG",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-08T07:43:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1a1f256_287047ce",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 34
+      },
+      "revId": "024fbdb1aa6e5f0f745aa9ab117d228fe1cf6e95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "785a723b_07090e25",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-07T19:04:02Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 72
+      },
+      "revId": "024fbdb1aa6e5f0f745aa9ab117d228fe1cf6e95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "273c33c3_eb982e8f",
+        "filename": "CHANGELOG",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-08T07:43:28Z",
+      "side": 1,
+      "message": "Ack, though as discussed I think this still belongs here for the benefit of plugin developers.",
+      "parentUuid": "785a723b_07090e25",
       "range": {
         "startLine": 43,
         "startChar": 0,
