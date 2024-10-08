@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e70f0d3a_9b2a035e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-08T08:49:56Z",
+      "side": 1,
+      "message": "ids being uint32 allows for serious optimization everywhere in trace processor. If you need an efficient way to convert int64 -\u003e uint32, please implement some new C++ operator to do that conversion. I cannot accept this CL as it is, it would increase the memory use of all tracks, even ones with a lot of slices.",
+      "revId": "5155ee1fed351a90802250bdac80ac48b38b7291",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
