@@ -20,6 +20,7 @@ import {
   getEnabledMetatracingCategories,
   isMetatracingEnabled,
 } from '../common/metatracing';
+import {pluginManager} from '../common/plugins';
 import {EngineConfig, PendingDeeplinkState} from '../common/state';
 import {featureFlags, Flag} from '../core/feature_flags';
 import {globals, QuantizedLoad, ThreadDesc} from '../frontend/globals';
@@ -196,7 +197,7 @@ export class TraceController extends Controller<States> {
   }
 
   onDestroy() {
-    AppImpl.instance.plugins.onTraceClose();
+    pluginManager.onTraceClose();
     AppImpl.instance.closeCurrentTrace();
     globals.engines.delete(this.engineId);
   }
@@ -311,7 +312,7 @@ export class TraceController extends Controller<States> {
       deserializeAppStatePhase1(globals.restoreAppStateAfterTraceLoad, trace);
     }
 
-    await AppImpl.instance.plugins.onTraceLoad(trace, (id) => {
+    await pluginManager.onTraceLoad(trace, (id) => {
       this.updateStatus(`Running plugin: ${id}`);
     });
 
@@ -382,7 +383,7 @@ export class TraceController extends Controller<States> {
       globals.restoreAppStateAfterTraceLoad = undefined;
     }
 
-    await AppImpl.instance.plugins.onTraceReady();
+    await pluginManager.onTraceReady();
 
     return engineMode;
   }
