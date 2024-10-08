@@ -57,6 +57,30 @@
       ],
       "revId": "36ebd1c6b6c5f2176745069e4c1ea6c0ed65e4c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fcd2081_ba411615",
+        "filename": "ui/src/public/lib/stdlib_docs.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-08T14:27:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b918db7_9149b1af",
+      "range": {
+        "startLine": 17,
+        "startChar": 13,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "36ebd1c6b6c5f2176745069e4c1ea6c0ed65e4c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
