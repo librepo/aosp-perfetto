@@ -17,7 +17,12 @@ import {TrackData} from '../../common/track_data';
 import {PERF_SAMPLES_PROFILE_TRACK_KIND} from '../../public/track_kinds';
 import {Trace} from '../../public/trace';
 import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
-import {NUM, NUM_NULL, STR_NULL} from '../../trace_processor/query_result';
+import {
+  LONG,
+  LONG_NULL,
+  NUM,
+  STR_NULL,
+} from '../../trace_processor/query_result';
 import {
   QueryFlamegraph,
   QueryFlamegraphAttrs,
@@ -37,12 +42,13 @@ import {
 } from '../../public/standard_groups';
 import {TrackNode} from '../../public/workspace';
 import {time} from '../../base/time';
+import {asUpid, asUtid, Upid} from '../../trace_processor/sql_utils/core_types';
 
 export interface Data extends TrackData {
   tsStarts: BigInt64Array;
 }
 
-function makeUriForProc(upid: number) {
+function makeUriForProc(upid: Upid) {
   return `/process_${upid}/perf_samples_profile`;
 }
 
@@ -54,8 +60,8 @@ class PerfSamplesProfilePlugin implements PerfettoPlugin {
       join thread using (utid)
       where callsite_id is not null and upid is not null
     `);
-    for (const it = pResult.iter({upid: NUM}); it.valid(); it.next()) {
-      const upid = it.upid;
+    for (const it = pResult.iter({upid: LONG}); it.valid(); it.next()) {
+      const upid = asUpid(it.upid);
       const uri = makeUriForProc(upid);
       const title = `Process Callstacks`;
       ctx.tracks.registerTrack({
@@ -146,27 +152,29 @@ class PerfSamplesProfilePlugin implements PerfettoPlugin {
     `);
     for (
       const it = tResult.iter({
-        utid: NUM,
+        utid: LONG,
         tid: NUM,
         threadName: STR_NULL,
-        upid: NUM_NULL,
+        upid: LONG_NULL,
       });
       it.valid();
       it.next()
     ) {
-      const {threadName, utid, tid, upid} = it;
+      const {threadName, tid} = it;
+      const utid = asUtid(it.utid);
+      const upid = asUpid(it.upid ?? undefined);
       const title =
         threadName === null
           ? `Thread Callstacks ${tid}`
           : `${threadName} Callstacks ${tid}`;
-      const uri = `${getThreadUriPrefix(upid, utid)}_perf_samples_profile`;
+      const uri = `${getThreadUriPrefix(it.upid, utid)}_perf_samples_profile`;
       ctx.tracks.registerTrack({
         uri,
         title,
         tags: {
           kind: PERF_SAMPLES_PROFILE_TRACK_KIND,
           utid,
-          upid: upid ?? undefined,
+          upid,
         },
         track: new ThreadPerfSamplesProfileTrack(
           {
@@ -253,8 +261,8 @@ async function selectPerfSample(ctx: Trace) {
     limit 1
   `);
   if (profile.numRows() !== 1) return;
-  const row = profile.firstRow({upid: NUM});
-  const upid = row.upid;
+  const row = profile.firstRow({upid: LONG});
+  const upid = asUpid(row.upid);
 
   // Create an area selection over the first process with a perf samples track
   ctx.selection.selectArea({

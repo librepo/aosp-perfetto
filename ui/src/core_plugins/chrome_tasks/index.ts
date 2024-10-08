@@ -14,7 +14,12 @@
 
 import {addSqlTableTab} from '../../frontend/sql_table_tab_interface';
 import {asUtid} from '../../trace_processor/sql_utils/core_types';
-import {NUM, NUM_NULL, STR_NULL} from '../../trace_processor/query_result';
+import {
+  LONG,
+  NUM,
+  NUM_NULL,
+  STR_NULL,
+} from '../../trace_processor/query_result';
 import {Trace} from '../../public/trace';
 import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 import {ChromeTasksDetailsPanel} from './details';
@@ -89,7 +94,7 @@ class ChromeTasksPlugin implements PerfettoPlugin {
       threadRank: NUM,
       threadName: STR_NULL,
       tid: NUM_NULL,
-      utid: NUM,
+      utid: LONG,
     });
 
     const group = new TrackNode({title: 'Chrome Tasks', isSummary: true});

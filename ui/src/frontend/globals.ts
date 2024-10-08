@@ -32,19 +32,20 @@ import {Workspace} from '../public/workspace';
 import {TraceImpl} from '../core/trace_impl';
 import {AppImpl} from '../core/app_impl';
 import {createFakeTraceImpl} from '../core/fake_trace_impl';
+import {Utid} from '../trace_processor/sql_utils/core_types';
 
 type DispatchMultiple = (actions: DeferredAction[]) => void;
 type TrackDataStore = Map<string, {}>;
 
 export interface ThreadDesc {
-  utid: number;
+  utid: Utid;
   tid: number;
   threadName: string;
   pid?: number;
   procName?: string;
   cmdline?: string;
 }
-type ThreadMap = Map<number, ThreadDesc>;
+type ThreadMap = Map<bigint, ThreadDesc>;
 
 /**
  * Global accessors for state/dispatch in the frontend.
@@ -113,7 +114,7 @@ class Globals {
     // initialize() is only called ever once. (But then i'm going to kill this
     // entire file soon).
     this._trackDataStore = new Map<string, {}>();
-    this._threadMap = new Map<number, ThreadDesc>();
+    this._threadMap = new Map<bigint, ThreadDesc>();
   }
 
   get root() {

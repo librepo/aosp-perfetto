@@ -35,7 +35,7 @@ import {Trace} from '../../public/trace';
 interface Data {
   name: string;
   // Jank ID.
-  id: number;
+  id: bigint;
   // Timestamp of the beginning of this slice in nanoseconds.
   ts: time;
   // Duration of this slice in nanoseconds.
@@ -43,7 +43,7 @@ interface Data {
   // The number of frames that were delayed due to the jank.
   delayedVsyncCount: number;
   // Slice ID of the corresponding EventLatency slice.
-  eventLatencyId: number;
+  eventLatencyId: bigint;
   // The stage of EventLatency that is the cause of jank.
   jankCause: string;
   // Where possible, the subcause of jank.
@@ -53,7 +53,7 @@ interface Data {
 
 async function getSliceDetails(
   engine: Engine,
-  id: number,
+  id: bigint,
 ): Promise<SliceDetails | undefined> {
   return getSlice(engine, asSliceSqlId(id));
 }
@@ -80,7 +80,7 @@ export class ScrollJankV3DetailsPanel implements TrackEventDetailsPanel {
   // Link to the scroll jank cause stage of the associated EventLatencyTrack
   // slice. May be unknown.
   private causeSliceDetails?: {
-    id: number;
+    id: bigint;
     ts: time;
     dur: duration;
   };
@@ -88,14 +88,14 @@ export class ScrollJankV3DetailsPanel implements TrackEventDetailsPanel {
   // Link to the scroll jank sub-cause stage of the associated EventLatencyTrack
   // slice. Does not apply to all causes.
   private subcauseSliceDetails?: {
-    id: number;
+    id: bigint;
     ts: time;
     dur: duration;
   };
 
   constructor(
     private readonly trace: Trace,
-    private readonly id: number,
+    private readonly id: bigint,
   ) {}
 
   async load() {
@@ -118,11 +118,11 @@ export class ScrollJankV3DetailsPanel implements TrackEventDetailsPanel {
 
     const iter = queryResult.firstRow({
       name: STR,
-      id: NUM,
+      id: LONG,
       ts: LONG,
       dur: LONG,
       delayedVsyncCount: NUM,
-      eventLatencyId: NUM,
+      eventLatencyId: LONG,
       causeOfJank: STR,
       subcauseOfJank: STR,
     });
@@ -182,7 +182,7 @@ export class ScrollJankV3DetailsPanel implements TrackEventDetailsPanel {
           FROM descendant_slice(${this.data.eventLatencyId})
           WHERE name = "${this.data.jankCause}"
         `)
-        ).iter({id: NUM, ts: LONG, dur: LONG});
+        ).iter({id: LONG, ts: LONG, dur: LONG});
 
         if (it.valid()) {
           this.causeSliceDetails = {
@@ -200,7 +200,7 @@ export class ScrollJankV3DetailsPanel implements TrackEventDetailsPanel {
           FROM descendant_slice(${this.data.eventLatencyId})
           WHERE name = "${this.data.jankSubcause}"
         `)
-        ).iter({id: NUM, ts: LONG, dur: LONG});
+        ).iter({id: LONG, ts: LONG, dur: LONG});
 
         if (it.valid()) {
           this.subcauseSliceDetails = {
@@ -258,7 +258,7 @@ export class ScrollJankV3DetailsPanel implements TrackEventDetailsPanel {
       if (exists(this.data.jankyFrames)) {
         details['Janky Frame Count'] = this.data.jankyFrames;
       }
-      details['Original Event Latency'] = this.data.eventLatencyId;
+      details['Original Event Latency'] = `${this.data.eventLatencyId}`;
       details['SQL ID'] = m(SqlRef, {
         table: 'chrome_janky_frame_presentation_intervals',
         id: this.data.id,

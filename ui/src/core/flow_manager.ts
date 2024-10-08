@@ -90,7 +90,7 @@ export class FlowManager {
     const flows: Flow[] = [];
 
     const it = result.iter({
-      beginSliceId: NUM,
+      beginSliceId: LONG,
       beginTrackId: NUM,
       beginSliceName: STR_NULL,
       beginSliceChromeCustomName: STR_NULL,
@@ -100,7 +100,7 @@ export class FlowManager {
       beginDepth: NUM,
       beginThreadName: STR_NULL,
       beginProcessName: STR_NULL,
-      endSliceId: NUM,
+      endSliceId: LONG,
       endTrackId: NUM,
       endSliceName: STR_NULL,
       endSliceChromeCustomName: STR_NULL,
@@ -203,9 +203,9 @@ export class FlowManager {
     // which has at least  one flow {begin,end}ing in one of its slices.
     interface Info {
       siblingTrackIds: number[];
-      sliceIds: number[];
+      sliceIds: bigint[];
       nodes: Array<{
-        sliceId: number;
+        sliceId: bigint;
         depth: number;
       }>;
     }
@@ -294,10 +294,10 @@ export class FlowManager {
 
       // Create the sliceId -> new depth map:
       const it = r.iter({
-        id: NUM,
+        id: LONG,
         depth: NUM,
       });
-      const sliceIdToDepth = new Map<number, number>();
+      const sliceIdToDepth = new Map<bigint, number>();
       for (; it.valid(); it.next()) {
         sliceIdToDepth.set(it.id, it.depth);
       }
@@ -440,10 +440,10 @@ export class FlowManager {
     if (this._curSelection?.kind === 'track_event') {
       const sliceId = this._curSelection.eventId;
       for (const flow of connectedFlows) {
-        if (flow.begin.sliceId === sliceId) {
+        if (BigInt(flow.begin.sliceId) === sliceId) {
           this._focusedFlowIdRight = flow.id;
         }
-        if (flow.end.sliceId === sliceId) {
+        if (BigInt(flow.end.sliceId) === sliceId) {
           this._focusedFlowIdLeft = flow.id;
         }
       }
@@ -469,7 +469,7 @@ export class FlowManager {
     // TODO(b/155483804): This is a hack as annotation slices don't contain
     // flows. We should tidy this up when fixing this bug.
     if (selection.kind === 'track_event' && selection.tableName === 'slice') {
-      this.sliceSelected(selection.eventId);
+      this.sliceSelected(Number(selection.eventId));
     } else {
       this.setConnectedFlows([]);
     }
@@ -488,14 +488,14 @@ export class FlowManager {
       return;
     }
     const sliceId = currentSelection.eventId;
-    if (sliceId === -1) {
+    if (sliceId === -1n) {
       return;
     }
 
     const boundFlows = this._connectedFlows.filter(
       (flow) =>
-        (flow.begin.sliceId === sliceId && direction === 'Forward') ||
-        (flow.end.sliceId === sliceId && direction === 'Backward'),
+        (BigInt(flow.begin.sliceId) === sliceId && direction === 'Forward') ||
+        (BigInt(flow.end.sliceId) === sliceId && direction === 'Backward'),
     );
 
     if (direction === 'Backward') {
@@ -527,7 +527,7 @@ export class FlowManager {
         ? this._focusedFlowIdLeft
         : this._focusedFlowIdRight;
 
-    if (sliceId === -1 || flowId === -1) {
+    if (sliceId === -1n || flowId === -1) {
       return;
     }
 
@@ -542,7 +542,7 @@ export class FlowManager {
             ?.tags?.trackIds?.includes(flowPoint.trackId);
         });
         if (track) {
-          this.selectionMgr.selectSqlEvent('slice', flowPoint.sliceId, {
+          this.selectionMgr.selectSqlEvent('slice', BigInt(flowPoint.sliceId), {
             scrollToSelection: true,
           });
         }

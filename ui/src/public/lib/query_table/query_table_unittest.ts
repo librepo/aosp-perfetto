@@ -18,20 +18,20 @@ describe('getSliceId', () => {
   test('get slice_id if present when no other clues are available', () => {
     expect(getSliceId({})).toBe(undefined);
     expect(getSliceId({id: 123})).toBe(undefined);
-    expect(getSliceId({slice_id: 456})).toBe(456);
-    expect(getSliceId({id: 123, slice_id: 456})).toBe(456);
+    expect(getSliceId({slice_id: 456})).toBe(456n);
+    expect(getSliceId({id: 123, slice_id: 456})).toBe(456n);
 
     expect(getSliceId({type: 'foo'})).toBe(undefined);
     expect(getSliceId({type: 'foo', id: 123})).toBe(undefined);
-    expect(getSliceId({type: 'foo', slice_id: 456})).toBe(456);
-    expect(getSliceId({type: 'foo', id: 123, slice_id: 456})).toBe(456);
+    expect(getSliceId({type: 'foo', slice_id: 456})).toBe(456n);
+    expect(getSliceId({type: 'foo', id: 123, slice_id: 456})).toBe(456n);
   });
 
   test('get id if present when row looks like a slice', () => {
     expect(getSliceId({type: 'slice'})).toBe(undefined);
-    expect(getSliceId({type: 'slice', id: 123})).toBe(123);
+    expect(getSliceId({type: 'slice', id: 123})).toBe(123n);
     expect(getSliceId({type: 'slice', slice_id: 456})).toBe(undefined);
-    expect(getSliceId({type: 'slice', id: 123, slice_id: 456})).toBe(123);
+    expect(getSliceId({type: 'slice', id: 123, slice_id: 456})).toBe(123n);
   });
 });
 

@@ -19,6 +19,7 @@ import {
   autosaveConfigStore,
   recordTargetStore,
 } from '../frontend/record_config';
+import {asUtid} from '../trace_processor/sql_utils/core_types';
 import {State, STATE_VERSION} from './state';
 
 const AUTOLOAD_STARTED_CONFIG_FLAG = featureFlags.register({
@@ -56,10 +57,10 @@ export function createEmptyState(): State {
 
     perfDebug: false,
     sidebarVisible: true,
-    hoveredUtid: -1,
+    hoveredUtid: asUtid(-1n),
     hoveredPid: -1,
     hoveredNoteTimestamp: Time.INVALID,
-    highlightedSliceId: -1,
+    highlightedSliceId: -1n,
 
     recordingInProgress: false,
     recordingCancelled: false,

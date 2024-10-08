@@ -125,7 +125,7 @@ export async function getEventLatencyCauseTracks(
 
 async function getChromeCauseTracks(
   engine: Engine,
-  eventLatencySliceId: number,
+  eventLatencySliceId: bigint,
   processName: CauseProcess,
   threadName: CauseThread,
 ): Promise<EventLatencyCauseThreadTracks[]> {

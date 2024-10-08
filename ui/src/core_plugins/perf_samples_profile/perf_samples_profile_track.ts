@@ -23,6 +23,7 @@ import {NAMED_ROW, NamedRow} from '../../frontend/named_slice_track';
 import {getColorForSample} from '../../core/colorizer';
 import {ProfileType, TrackEventDetails} from '../../public/selection';
 import {assertExists} from '../../base/logging';
+import {Upid, Utid} from '../../trace_processor/sql_utils/core_types';
 
 interface PerfSampleRow extends NamedRow {
   callsiteId: number;
@@ -62,7 +63,7 @@ abstract class BasePerfSamplesProfileTrack extends BaseSliceTrack<
 export class ProcessPerfSamplesProfileTrack extends BasePerfSamplesProfileTrack {
   constructor(
     args: NewTrackArgs,
-    private upid: number,
+    private upid: Upid,
   ) {
     super(args);
   }
@@ -84,7 +85,7 @@ export class ProcessPerfSamplesProfileTrack extends BasePerfSamplesProfileTrack 
   }
 
   async getSelectionDetails(
-    id: number,
+    id: bigint,
   ): Promise<TrackEventDetails | undefined> {
     const details = await super.getSelectionDetails(id);
     if (details === undefined) return undefined;
@@ -99,7 +100,7 @@ export class ProcessPerfSamplesProfileTrack extends BasePerfSamplesProfileTrack 
 export class ThreadPerfSamplesProfileTrack extends BasePerfSamplesProfileTrack {
   constructor(
     args: NewTrackArgs,
-    private utid: number,
+    private utid: Utid,
   ) {
     super(args);
   }
@@ -120,7 +121,7 @@ export class ThreadPerfSamplesProfileTrack extends BasePerfSamplesProfileTrack {
   }
 
   async getSelectionDetails(
-    id: number,
+    id: bigint,
   ): Promise<TrackEventDetails | undefined> {
     const details = await super.getSelectionDetails(id);
     if (details === undefined) return undefined;

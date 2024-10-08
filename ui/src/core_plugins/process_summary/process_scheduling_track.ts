@@ -30,6 +30,7 @@ import {LONG, NUM, QueryResult} from '../../trace_processor/query_result';
 import {uuidv4Sql} from '../../base/uuid';
 import {TrackMouseEvent, TrackRenderContext} from '../../public/track';
 import {Point2D} from '../../base/geom';
+import {asUtid} from '../../trace_processor/sql_utils/core_types';
 
 export const PROCESS_SCHEDULING_TRACK_KIND = 'ProcessSchedulingTrack';
 
@@ -44,7 +45,7 @@ interface Data extends TrackData {
   // Slices are stored in a columnar fashion. All fields have the same length.
   starts: BigInt64Array;
   ends: BigInt64Array;
-  utids: Uint32Array;
+  utids: BigInt64Array;
   cpus: Uint32Array;
 }
 
@@ -56,7 +57,7 @@ export interface Config {
 
 export class ProcessSchedulingTrack implements Track {
   private mousePos?: Point2D;
-  private utidHoveredInThisTrack = -1;
+  private utidHoveredInThisTrack = -1n;
   private fetcher = new TimelineFetcher(this.onBoundsChange.bind(this));
   private cpuCount: number;
   private engine: Engine;
@@ -144,14 +145,14 @@ export class ProcessSchedulingTrack implements Track {
       starts: new BigInt64Array(numRows),
       ends: new BigInt64Array(numRows),
       cpus: new Uint32Array(numRows),
-      utids: new Uint32Array(numRows),
+      utids: new BigInt64Array(numRows),
     };
 
     const it = queryRes.iter({
       ts: LONG,
       dur: LONG,
       cpu: NUM,
-      utid: NUM,
+      utid: LONG,
     });
 
     for (let row = 0; it.valid(); it.next(), row++) {
@@ -220,7 +221,7 @@ export class ProcessSchedulingTrack implements Track {
       // Cull slices that lie completely outside the visible window
       if (!visibleWindow.overlaps(tStart, tEnd)) continue;
 
-      const utid = data.utids[i];
+      const utid = asUtid(data.utids[i]);
       const cpu = data.cpus[i];
 
       const rectStart = Math.floor(timescale.timeToPx(tStart));
@@ -231,7 +232,7 @@ export class ProcessSchedulingTrack implements Track {
       // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
       const pid = (threadInfo ? threadInfo.pid : -1) || -1;
 
-      const isHovering = globals.state.hoveredUtid !== -1;
+      const isHovering = globals.state.hoveredUtid !== -1n;
       const isThreadHovered = globals.state.hoveredUtid === utid;
       const isProcessHovered = globals.state.hoveredPid === pid;
       const colorScheme = colorForThread(threadInfo);
@@ -268,8 +269,10 @@ export class ProcessSchedulingTrack implements Track {
     this.mousePos = {x, y};
     if (data === undefined) return;
     if (y < MARGIN_TOP || y > MARGIN_TOP + RECT_HEIGHT) {
-      this.utidHoveredInThisTrack = -1;
-      globals.dispatch(Actions.setHoveredUtidAndPid({utid: -1, pid: -1}));
+      this.utidHoveredInThisTrack = -1n;
+      globals.dispatch(
+        Actions.setHoveredUtidAndPid({utid: asUtid(-1n), pid: -1}),
+      );
       return;
     }
 
@@ -279,12 +282,14 @@ export class ProcessSchedulingTrack implements Track {
 
     const [i, j] = searchRange(data.starts, t, searchEq(data.cpus, cpu));
     if (i === j || i >= data.starts.length || t > data.ends[i]) {
-      this.utidHoveredInThisTrack = -1;
-      globals.dispatch(Actions.setHoveredUtidAndPid({utid: -1, pid: -1}));
+      this.utidHoveredInThisTrack = -1n;
+      globals.dispatch(
+        Actions.setHoveredUtidAndPid({utid: asUtid(-1n), pid: -1}),
+      );
       return;
     }
 
-    const utid = data.utids[i];
+    const utid = asUtid(data.utids[i]);
     this.utidHoveredInThisTrack = utid;
     const threadInfo = globals.threads.get(utid);
     // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
@@ -293,8 +298,10 @@ export class ProcessSchedulingTrack implements Track {
   }
 
   onMouseOut() {
-    this.utidHoveredInThisTrack = -1;
-    globals.dispatch(Actions.setHoveredUtidAndPid({utid: -1, pid: -1}));
+    this.utidHoveredInThisTrack = -1n;
+    globals.dispatch(
+      Actions.setHoveredUtidAndPid({utid: asUtid(-1n), pid: -1}),
+    );
     this.mousePos = undefined;
   }
 }

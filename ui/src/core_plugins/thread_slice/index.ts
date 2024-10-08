@@ -17,15 +17,22 @@ import {ThreadSliceDetailsPanel} from '../../frontend/thread_slice_details_tab';
 import {Trace} from '../../public/trace';
 import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 import {getThreadUriPrefix, getTrackName} from '../../public/utils';
-import {NUM, NUM_NULL, STR_NULL} from '../../trace_processor/query_result';
+import {
+  LONG,
+  LONG_NULL,
+  NUM,
+  NUM_NULL,
+  STR_NULL,
+} from '../../trace_processor/query_result';
 import {ThreadSliceTrack} from '../../frontend/thread_slice_track';
 import {removeFalsyValues} from '../../base/array_utils';
 import {getOrCreateGroupForThread} from '../../public/standard_groups';
 import {TrackNode} from '../../public/workspace';
+import {asUpid, asUtid} from '../../trace_processor/sql_utils/core_types';
 
 function uriForSliceTrack(
-  upid: number | null,
-  utid: number,
+  upid: bigint | null,
+  utid: bigint,
   trackId: number,
 ): string {
   return `${getThreadUriPrefix(upid, utid)}_slice_${trackId}`;
@@ -61,14 +68,14 @@ class ThreadSlicesPlugin implements PerfettoPlugin {
       where s.track_count = 1
   `);
     const it = result.iter({
-      utid: NUM,
+      utid: LONG,
       trackId: NUM,
       trackName: STR_NULL,
       isDefaultTrackForScope: NUM_NULL,
       tid: NUM_NULL,
       threadName: STR_NULL,
       maxDepth: NUM,
-      upid: NUM_NULL,
+      upid: LONG_NULL,
       isMainThread: NUM_NULL,
       isKernelThread: NUM,
     });
@@ -100,8 +107,8 @@ class ThreadSlicesPlugin implements PerfettoPlugin {
         tags: {
           trackIds: [trackId],
           kind: THREAD_SLICE_TRACK_KIND,
-          utid,
-          upid: upid ?? undefined,
+          utid: asUtid(utid),
+          upid: asUpid(upid ?? undefined),
           ...(isDefaultTrackForScope === 1 && {isDefaultTrackForScope: true}),
           ...(isKernelThread === 1 && {kernelThread: true}),
         },
@@ -126,7 +133,7 @@ class ThreadSlicesPlugin implements PerfettoPlugin {
 
     ctx.selection.registerSqlSelectionResolver({
       sqlTableName: tableName,
-      callback: async (id: number) => {
+      callback: async (id: bigint) => {
         const result = await ctx.engine.query(`
           select
             tt.utid as utid,
@@ -144,8 +151,8 @@ class ThreadSlicesPlugin implements PerfettoPlugin {
         }
 
         const {upid, utid, trackId} = result.firstRow({
-          upid: NUM_NULL,
-          utid: NUM,
+          upid: LONG_NULL,
+          utid: LONG,
           trackId: NUM,
         });
 

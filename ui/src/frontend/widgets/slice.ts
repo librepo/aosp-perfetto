@@ -95,7 +95,7 @@ sqlIdRegistry['slice'] = createSqlIdRefRenderer<{
   async (engine, id) => {
     return {
       id,
-      slice: await getSlice(engine, asSliceSqlId(Number(id))),
+      slice: await getSlice(engine, asSliceSqlId(id)),
     };
   },
   ({id, slice}) => ({

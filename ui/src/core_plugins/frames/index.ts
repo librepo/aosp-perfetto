@@ -21,11 +21,18 @@ import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 import {getOrCreateGroupForProcess} from '../../public/standard_groups';
 import {getTrackName} from '../../public/utils';
 import {TrackNode} from '../../public/workspace';
-import {NUM, NUM_NULL, STR, STR_NULL} from '../../trace_processor/query_result';
+import {
+  LONG,
+  NUM,
+  NUM_NULL,
+  STR,
+  STR_NULL,
+} from '../../trace_processor/query_result';
 import {ActualFramesTrack} from './actual_frames_track';
 import {ExpectedFramesTrack} from './expected_frames_track';
 import {FrameSelectionAggregator} from './frame_selection_aggregator';
 import {ThreadSliceDetailsPanel} from '../../frontend/thread_slice_details_tab';
+import {asUpid} from '../../trace_processor/sql_utils/core_types';
 
 class FramesPlugin implements PerfettoPlugin {
   async onTraceLoad(ctx: Trace): Promise<void> {
@@ -52,7 +59,7 @@ class FramesPlugin implements PerfettoPlugin {
     `);
 
     const it = result.iter({
-      upid: NUM,
+      upid: LONG,
       trackName: STR_NULL,
       trackIds: STR,
       processName: STR_NULL,
@@ -61,7 +68,7 @@ class FramesPlugin implements PerfettoPlugin {
     });
 
     for (; it.valid(); it.next()) {
-      const upid = it.upid;
+      const upid = asUpid(it.upid);
       const trackName = it.trackName;
       const rawTrackIds = it.trackIds;
       const trackIds = rawTrackIds.split(',').map((v) => Number(v));
@@ -111,7 +118,7 @@ class FramesPlugin implements PerfettoPlugin {
     `);
 
     const it = result.iter({
-      upid: NUM,
+      upid: LONG,
       trackName: STR_NULL,
       trackIds: STR,
       processName: STR_NULL,
@@ -119,7 +126,7 @@ class FramesPlugin implements PerfettoPlugin {
       maxDepth: NUM_NULL,
     });
     for (; it.valid(); it.next()) {
-      const upid = it.upid;
+      const upid = asUpid(it.upid);
       const trackName = it.trackName;
       const rawTrackIds = it.trackIds;
       const trackIds = rawTrackIds.split(',').map((v) => Number(v));

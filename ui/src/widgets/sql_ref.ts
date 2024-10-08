@@ -25,7 +25,7 @@ export interface SqlRefAttrs {
   table: string;
   // The ID of our row.
   // If not provided, `table[Unknown]` is shown with no popup menu.
-  id?: number;
+  id?: bigint;
 }
 
 export class SqlRef implements m.ClassComponent<SqlRefAttrs> {

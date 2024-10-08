@@ -23,6 +23,7 @@ import {NAMED_ROW, NamedRow} from '../../frontend/named_slice_track';
 import {NewTrackArgs} from '../../frontend/track';
 import {NUM} from '../../trace_processor/query_result';
 import {Slice} from '../../public/track';
+import {Utid} from '../../trace_processor/sql_utils/core_types';
 
 interface CpuProfileRow extends NamedRow {
   callsiteId: number;
@@ -31,7 +32,7 @@ interface CpuProfileRow extends NamedRow {
 export class CpuProfileTrack extends BaseSliceTrack<Slice, CpuProfileRow> {
   constructor(
     args: NewTrackArgs,
-    private utid: number,
+    private utid: Utid,
   ) {
     super(args);
   }
@@ -73,7 +74,7 @@ export class CpuProfileTrack extends BaseSliceTrack<Slice, CpuProfileRow> {
   }
 
   async getSelectionDetails(
-    id: number,
+    id: bigint,
   ): Promise<TrackEventDetails | undefined> {
     const baseDetails = await super.getSelectionDetails(id);
     if (baseDetails === undefined) return undefined;

@@ -24,6 +24,7 @@ import {
 } from './state';
 import {SerializedAppState} from '../public/state_serialization_schema';
 import {PostedTrace} from '../public/trace_source';
+import {Utid} from '../trace_processor/sql_utils/core_types';
 
 type StateDraft = Draft<State>;
 
@@ -181,12 +182,12 @@ export const StateActions = {
     state.sidebarVisible = args.visible;
   },
 
-  setHoveredUtidAndPid(state: StateDraft, args: {utid: number; pid: number}) {
+  setHoveredUtidAndPid(state: StateDraft, args: {utid: Utid; pid: number}) {
     state.hoveredPid = args.pid;
     state.hoveredUtid = args.utid;
   },
 
-  setHighlightedSliceId(state: StateDraft, args: {sliceId: number}) {
+  setHighlightedSliceId(state: StateDraft, args: {sliceId: bigint}) {
     state.highlightedSliceId = args.sliceId;
   },
 

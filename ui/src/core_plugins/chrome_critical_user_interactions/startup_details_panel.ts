@@ -40,7 +40,7 @@ export class StartupDetailsPanel implements TrackEventDetailsPanel {
 
   constructor(
     private readonly trace: Trace,
-    private readonly id: number,
+    private readonly id: bigint,
   ) {}
 
   async load() {
@@ -65,7 +65,7 @@ export class StartupDetailsPanel implements TrackEventDetailsPanel {
       startupBeginTs: LONG,
       durTofirstVisibleContent: LONG,
       launchCause: STR_NULL,
-      upid: NUM,
+      upid: LONG,
     });
 
     this.data = {
@@ -85,7 +85,7 @@ export class StartupDetailsPanel implements TrackEventDetailsPanel {
     const details: {[key: string]: m.Child} = {};
     if (this.data === undefined) return details;
     details['Activity ID'] = this.data.startupId;
-    details['Browser Upid'] = this.data.upid;
+    details['Browser Upid'] = `${this.data.upid}`;
     details['Startup Event'] = this.data.eventName;
     details['Startup Timestamp'] = m(Timestamp, {ts: this.data.startupBeginTs});
     details['Duration to First Visible Content'] = m(DurationWidget, {

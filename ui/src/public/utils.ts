@@ -22,12 +22,12 @@ import {TimeSpan} from '../base/time';
 export function getTrackName(
   args: Partial<{
     name: string | null;
-    utid: number | null;
+    utid: bigint | null;
     processName: string | null;
     pid: number | null;
     threadName: string | null;
     tid: number | null;
-    upid: number | null;
+    upid: bigint | null;
     userName: string | null;
     uid: number | null;
     kind: string;
@@ -153,7 +153,7 @@ export function getThreadOrProcUri(
   }
 }
 
-export function getThreadUriPrefix(upid: number | null, utid: number): string {
+export function getThreadUriPrefix(upid: bigint | null, utid: bigint): string {
   if (exists(upid)) {
     return `/process_${upid}/thread_${utid}`;
   } else {

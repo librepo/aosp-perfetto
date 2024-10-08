@@ -16,7 +16,13 @@ import {THREAD_STATE_TRACK_KIND} from '../../public/track_kinds';
 import {Trace} from '../../public/trace';
 import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 import {getThreadUriPrefix, getTrackName} from '../../public/utils';
-import {NUM, NUM_NULL, STR_NULL} from '../../trace_processor/query_result';
+import {
+  LONG,
+  LONG_NULL,
+  NUM,
+  NUM_NULL,
+  STR_NULL,
+} from '../../trace_processor/query_result';
 import {ThreadStateTrack} from './thread_state_track';
 import {removeFalsyValues} from '../../base/array_utils';
 import {getThreadStateTable} from './table';
@@ -26,8 +32,9 @@ import {TrackNode} from '../../public/workspace';
 import {getOrCreateGroupForThread} from '../../public/standard_groups';
 import {ThreadStateSelectionAggregator} from './thread_state_selection_aggregator';
 import {ThreadStateDetailsPanel} from './thread_state_details_panel';
+import {asUpid, asUtid} from '../../trace_processor/sql_utils/core_types';
 
-function uriForThreadStateTrack(upid: number | null, utid: number): string {
+function uriForThreadStateTrack(upid: bigint | null, utid: bigint): string {
   return `${getThreadUriPrefix(upid, utid)}_state`;
 }
 
@@ -55,8 +62,8 @@ class ThreadState implements PerfettoPlugin {
     `);
 
     const it = result.iter({
-      utid: NUM,
-      upid: NUM_NULL,
+      utid: LONG,
+      upid: LONG_NULL,
       tid: NUM_NULL,
       threadName: STR_NULL,
       isMainThread: NUM_NULL,
@@ -77,8 +84,8 @@ class ThreadState implements PerfettoPlugin {
         title,
         tags: {
           kind: THREAD_STATE_TRACK_KIND,
-          utid,
-          upid: upid ?? undefined,
+          utid: asUtid(utid),
+          upid: asUpid(upid ?? undefined),
           ...(isKernelThread === 1 && {kernelThread: true}),
         },
         chips: removeFalsyValues([
@@ -89,7 +96,7 @@ class ThreadState implements PerfettoPlugin {
             trace: ctx,
             uri,
           },
-          utid,
+          asUtid(utid),
         ),
         detailsPanel: ({eventId}) => new ThreadStateDetailsPanel(ctx, eventId),
       });
@@ -112,7 +119,7 @@ class ThreadState implements PerfettoPlugin {
 
     ctx.selection.registerSqlSelectionResolver({
       sqlTableName: 'thread_state',
-      callback: async (id: number) => {
+      callback: async (id: bigint) => {
         const result = await ctx.engine.query(`
           select
             thread_state.utid,
@@ -124,8 +131,8 @@ class ThreadState implements PerfettoPlugin {
         `);
 
         const {upid, utid} = result.firstRow({
-          upid: NUM_NULL,
-          utid: NUM,
+          upid: LONG_NULL,
+          utid: LONG,
         });
 
         return {
