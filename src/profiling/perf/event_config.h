@@ -139,6 +139,7 @@ class EventConfig {
   bool sample_callstacks() const { return user_frames_ || kernel_frames_; }
   bool user_frames() const { return user_frames_; }
   bool kernel_frames() const { return kernel_frames_; }
+  uint32_t unwind_mode() const { return unwind_mode_; }
   const TargetFilter& filter() const { return target_filter_; }
   perf_event_attr* perf_attr() const {
     return const_cast<perf_event_attr*>(&perf_event_attr_);
@@ -165,6 +166,7 @@ class EventConfig {
               std::vector<PerfCounter> follower_events,
               bool user_frames,
               bool kernel_frames,
+              uint32_t unwind_mode,
               TargetFilter target_filter,
               uint32_t ring_buffer_pages,
               uint32_t read_tick_period_ms,
@@ -192,6 +194,9 @@ class EventConfig {
 
   // If true, include kernel frames in sampled callstacks.
   const bool kernel_frames_;
+
+  // Userspace unwinding mode.
+  const uint32_t unwind_mode_;
 
   // Parsed allow/deny-list for filtering samples.
   const TargetFilter target_filter_;

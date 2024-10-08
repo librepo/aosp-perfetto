@@ -89,7 +89,9 @@ class Unwinder {
 
   ~Unwinder() { PERFETTO_DCHECK_THREAD(thread_checker_); }
 
-  void PostStartDataSource(DataSourceInstanceID ds_id, bool kernel_frames);
+  void PostStartDataSource(DataSourceInstanceID ds_id,
+                           bool kernel_frames,
+                           uint32_t unwind_mode);
   void PostAdoptProcDescriptors(DataSourceInstanceID ds_id,
                                 pid_t pid,
                                 base::ScopedFile maps_fd,
@@ -247,6 +249,8 @@ class Unwinder {
   QueueFootprintTracker footprint_tracker_;
   std::map<DataSourceInstanceID, DataSourceState> data_sources_;
   LazyKernelSymbolizer kernel_symbolizer_;
+  // Userspace unwinding mode, use UNWIND_DWARF(libunwindstack) by default.
+  uint32_t unwind_mode_ = 2;
 
   PERFETTO_THREAD_CHECKER(thread_checker_)
 };
