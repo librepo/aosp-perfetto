@@ -197,6 +197,11 @@ export class AppImpl implements App {
     raf.scheduleFullRedraw();
   }
 
+  navigate(newHash: string) {
+    assertTrue(newHash.startsWith('#!'));
+    window.location.hash = newHash;
+  }
+
   get rootUrl() {
     return this.appCtx.initArgs.rootUrl;
   }

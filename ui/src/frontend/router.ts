@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {assertExists, assertTrue} from '../base/logging';
+import {assertExists} from '../base/logging';
 import {PageAttrs} from './pages';
 import {RouteArgs, ROUTE_SCHEMA} from '../public/route_schema';
 
@@ -143,11 +143,6 @@ export class Router {
       component = assertExists(this.routes[DEFAULT_ROUTE]);
     }
     return m(component, {subpage: route.subpage});
-  }
-
-  static navigate(newHash: string) {
-    assertTrue(newHash.startsWith(ROUTE_PREFIX));
-    window.location.hash = newHash;
   }
 
   // Breaks down a fragment into a Route object.

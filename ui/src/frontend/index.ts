@@ -23,7 +23,7 @@ import {defer} from '../base/deferred';
 import {addErrorHandler, reportError} from '../base/logging';
 import {Store} from '../base/store';
 import {Actions, DeferredAction, StateActions} from '../common/actions';
-import {traceEvent} from '../common/metatracing';
+import {traceEvent} from '../core/metatracing';
 import {State} from '../common/state';
 import {initController, runControllers} from '../controller';
 import {isGetCategoriesResponse} from '../controller/chrome_proxy_record_controller';
@@ -411,7 +411,8 @@ function maybeChangeRpcPortFromFragment() {
           {
             text: 'Take me to the flags page',
             primary: true,
-            action: () => Router.navigate('#!/flags/cspAllowAnyWebsocketPort'),
+            action: () =>
+              AppImpl.instance.navigate('#!/flags/cspAllowAnyWebsocketPort'),
           },
         ],
       });
