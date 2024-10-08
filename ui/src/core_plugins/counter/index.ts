@@ -18,6 +18,7 @@ import {
   LONG_NULL,
   NUM,
   STR,
+  LONG,
 } from '../../trace_processor/query_result';
 import {Trace} from '../../public/trace';
 import {COUNTER_TRACK_KIND} from '../../public/track_kinds';
@@ -33,6 +34,7 @@ import {
   getOrCreateGroupForThread,
 } from '../../public/standard_groups';
 import {CounterSelectionAggregator} from './counter_selection_aggregator';
+import {asUpid, asUtid} from '../../trace_processor/sql_utils/core_types';
 
 const NETWORK_TRACK_REGEX = new RegExp('^.* (Received|Transmitted)( KB)?$');
 const ENTITY_RESIDENCY_REGEX = new RegExp('^Entity residency:');
@@ -277,13 +279,13 @@ class CounterPlugin implements PerfettoPlugin {
       trackId: NUM,
       endTs: LONG_NULL,
       trackName: STR_NULL,
-      utid: NUM,
-      upid: NUM_NULL,
+      utid: LONG,
+      upid: LONG_NULL,
       tid: NUM_NULL,
       threadName: STR_NULL,
     });
     for (; it.valid(); it.next()) {
-      const utid = it.utid;
+      const utid = asUtid(it.utid);
       const upid = it.upid;
       const tid = it.tid;
       const trackId = it.trackId;
@@ -306,7 +308,7 @@ class CounterPlugin implements PerfettoPlugin {
           kind,
           trackIds: [trackId],
           utid,
-          upid: upid ?? undefined,
+          upid: asUpid(upid ?? undefined),
           scope: 'thread',
         },
         track: new TraceProcessorCounterTrack({
@@ -338,7 +340,7 @@ class CounterPlugin implements PerfettoPlugin {
     const it = result.iter({
       trackId: NUM,
       trackName: STR_NULL,
-      upid: NUM,
+      upid: LONG,
       pid: NUM_NULL,
       processName: STR_NULL,
     });
@@ -346,7 +348,7 @@ class CounterPlugin implements PerfettoPlugin {
       const trackId = it.trackId;
       const pid = it.pid;
       const trackName = it.trackName;
-      const upid = it.upid;
+      const upid = asUpid(it.upid);
       const processName = it.processName;
       const kind = COUNTER_TRACK_KIND;
       const name = getTrackName({

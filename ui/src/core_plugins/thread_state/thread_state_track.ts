@@ -27,6 +27,7 @@ import {NUM_NULL, STR} from '../../trace_processor/query_result';
 import {Slice} from '../../public/track';
 import {translateState} from '../../trace_processor/sql_utils/thread_state';
 import {TrackEventDetails} from '../../public/selection';
+import {Utid} from '../../trace_processor/sql_utils/core_types';
 
 export const THREAD_STATE_ROW = {
   ...BASE_ROW,
@@ -41,7 +42,7 @@ export class ThreadStateTrack extends BaseSliceTrack<Slice, ThreadStateRow> {
 
   constructor(
     args: NewTrackArgs,
-    private utid: number,
+    private utid: Utid,
   ) {
     super(args);
   }
@@ -89,7 +90,7 @@ export class ThreadStateTrack extends BaseSliceTrack<Slice, ThreadStateRow> {
 
   // Add utid to selection details
   override async getSelectionDetails(
-    id: number,
+    id: bigint,
   ): Promise<TrackEventDetails | undefined> {
     const details = await super.getSelectionDetails(id);
     return details && {...details, utid: this.utid};

@@ -241,7 +241,7 @@ export class SchedSliceDetailsPanel implements TrackEventDetailsPanel {
       }),
       m(TreeNode, {
         left: 'SQL ID',
-        right: m(SqlRef, {table: 'sched', id: data.sched.id}),
+        right: m(SqlRef, {table: 'sched', id: BigInt(data.sched.id)}),
       }),
       ...extras,
     ];
@@ -265,7 +265,7 @@ export class SchedSliceDetailsPanel implements TrackEventDetailsPanel {
     if (trackDescriptor && data.sched.threadStateId) {
       globals.selectionManager.selectSqlEvent(
         'thread_state',
-        data.sched.threadStateId,
+        BigInt(data.sched.threadStateId),
       );
       scrollTo({
         track: {uri: trackDescriptor.uri, expandGroup: true},

@@ -22,6 +22,7 @@ import {HighPrecisionTimeSpan} from '../base/high_precision_time_span';
 import {ColorScheme} from './color_scheme';
 import {TrackEventDetailsPanel} from './details_panel';
 import {TrackEventDetails, TrackEventSelection} from './selection';
+import {Upid, Utid} from '../trace_processor/sql_utils/core_types';
 
 export interface TrackManager {
   /**
@@ -189,7 +190,7 @@ export interface Track {
   /**
    * Optional: Get details of a track event given by eventId on this track.
    */
-  getSelectionDetails?(eventId: number): Promise<TrackEventDetails | undefined>;
+  getSelectionDetails?(eventId: bigint): Promise<TrackEventDetails | undefined>;
 }
 
 // An set of key/value pairs describing a given track. These are used for
@@ -203,6 +204,7 @@ export type TrackTags = Partial<WellKnownTrackTags> & {
     | undefined
     | string
     | number
+    | bigint
     | boolean
     | ReadonlyArray<string>
     | ReadonlyArray<number>;
@@ -225,10 +227,10 @@ interface WellKnownTrackTags {
   cpu: number;
 
   // Optional: The UTID associated with this track.
-  utid: number;
+  utid: Utid;
 
   // Optional: The UPID associated with this track.
-  upid: number;
+  upid: Upid;
 
   // Used for sorting and grouping
   scope: string;
@@ -240,7 +242,7 @@ interface WellKnownTrackTags {
 export interface Slice {
   // These properties are updated only once per query result when the Slice
   // object is created and don't change afterwards.
-  readonly id: number;
+  readonly id: bigint;
   readonly startNs: time;
   readonly endNs: time;
   readonly durNs: duration;

@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {LONG, LONG_NULL, NUM} from '../../trace_processor/query_result';
+import {LONG, LONG_NULL} from '../../trace_processor/query_result';
 import {
   BaseCounterTrack,
   BaseCounterTrackArgs,
@@ -64,7 +64,7 @@ export class TraceProcessorCounterTrack extends BaseCounterTrack {
 
     this.engine.query(query).then((result) => {
       const it = result.iter({
-        id: NUM,
+        id: LONG,
       });
       if (!it.valid()) {
         return;
@@ -81,7 +81,7 @@ export class TraceProcessorCounterTrack extends BaseCounterTrack {
   // however, we make the assumption that `rootTable` has an id column, as we
   // need it ot make selections in `onMouseClick` above. Whether or not we
   // SHOULD assume `rootTable` has an id column is another matter...
-  async getSelectionDetails(id: number): Promise<TrackEventDetails> {
+  async getSelectionDetails(id: bigint): Promise<TrackEventDetails> {
     const query = `
       WITH 
         CTE AS (

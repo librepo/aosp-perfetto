@@ -59,7 +59,7 @@ export class ThreadStateDetailsPanel implements TrackEventDetailsPanel {
 
   constructor(
     private readonly trace: Trace,
-    private readonly id: number,
+    private readonly id: bigint,
   ) {}
 
   async load() {
@@ -134,14 +134,14 @@ export class ThreadStateDetailsPanel implements TrackEventDetailsPanel {
     );
   }
 
-  private renderLoadingText() {
+  private renderLoadingText(): m.Children {
     if (!this.state) {
       return 'Loading';
     }
-    return this.id;
+    return `${this.id}`;
   }
 
-  private renderTree(state: ThreadState) {
+  private renderTree(state: ThreadState): m.Children {
     const thread = state.thread;
     const process = state.thread?.process;
     return m(

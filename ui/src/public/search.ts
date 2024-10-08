@@ -17,7 +17,7 @@ import {time} from '../base/time';
 export type SearchSource = 'cpu' | 'log' | 'slice' | 'track';
 
 export interface SearchResult {
-  eventId: number;
+  eventId: bigint;
   ts: time;
   trackUri: string;
   source: SearchSource;

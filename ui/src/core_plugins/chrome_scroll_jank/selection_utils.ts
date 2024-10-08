@@ -23,7 +23,7 @@ export const JANKS_TRACK_URI = 'perfetto.ChromeScrollJank#scrollJankV3';
 
 export function renderSliceRef(args: {
   trace: Trace;
-  id: number;
+  id: bigint;
   trackUri: string;
   title: m.Children;
 }) {

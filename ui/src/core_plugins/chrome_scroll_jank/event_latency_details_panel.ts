@@ -35,7 +35,7 @@ import {
   widgetColumn,
 } from '../../frontend/tables/table';
 import {TreeTable, TreeTableAttrs} from '../../frontend/widgets/treetable';
-import {LONG, NUM, STR} from '../../trace_processor/query_result';
+import {LONG, STR} from '../../trace_processor/query_result';
 import {DetailsShell} from '../../widgets/details_shell';
 import {GridLayout, GridLayoutColumn} from '../../widgets/grid_layout';
 import {Section} from '../../widgets/section';
@@ -107,7 +107,7 @@ export class EventLatencySliceDetailsPanel implements TrackEventDetailsPanel {
   private jankySlice?: {
     ts: time;
     dur: duration;
-    id: number;
+    id: bigint;
     causeOfJank: string;
   };
 
@@ -131,7 +131,7 @@ export class EventLatencySliceDetailsPanel implements TrackEventDetailsPanel {
 
   constructor(
     private readonly trace: Trace,
-    private readonly id: number,
+    private readonly id: bigint,
   ) {
     this.tracksByTrackId = new Map<number, string>();
     this.trace.tracks.getAllTracks().forEach((td) => {
@@ -188,7 +188,7 @@ export class EventLatencySliceDetailsPanel implements TrackEventDetailsPanel {
       FROM chrome_janky_frame_presentation_intervals
       WHERE event_latency_id = ${this.topEventLatencyId}`)
     ).iter({
-      id: NUM,
+      id: LONG,
       ts: LONG,
       dur: LONG,
       causeOfJank: STR,
@@ -377,8 +377,8 @@ export class EventLatencySliceDetailsPanel implements TrackEventDetailsPanel {
     );
   }
 
-  private async getOldestAncestorSliceId(): Promise<number> {
-    let eventLatencyId = -1;
+  private async getOldestAncestorSliceId(): Promise<bigint> {
+    let eventLatencyId = -1n;
     if (!this.sliceDetails) return eventLatencyId;
     const queryResult = await this.trace.engine.query(`
       SELECT
@@ -388,7 +388,7 @@ export class EventLatencySliceDetailsPanel implements TrackEventDetailsPanel {
     `);
 
     const it = queryResult.iter({
-      id: NUM,
+      id: LONG,
     });
 
     for (; it.valid(); it.next()) {

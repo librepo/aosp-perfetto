@@ -82,7 +82,7 @@ export class ThreadSliceTrack extends NamedSliceTrack<Slice, ThreadSliceRow> {
   }
 
   async getSelectionDetails(
-    id: number,
+    id: bigint,
   ): Promise<TrackEventDetails | undefined> {
     const baseDetails = await super.getSelectionDetails(id);
     if (!baseDetails) return undefined;

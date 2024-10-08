@@ -107,8 +107,8 @@ export function renderFlows(
     }
 
     const highlighted =
-      flow.end.sliceId === globals.state.highlightedSliceId ||
-      flow.begin.sliceId === globals.state.highlightedSliceId;
+      BigInt(flow.end.sliceId) === globals.state.highlightedSliceId ||
+      BigInt(flow.begin.sliceId) === globals.state.highlightedSliceId;
     const focused =
       flow.id === globals.trace.flows.focusedFlowIdLeft ||
       flow.id === globals.trace.flows.focusedFlowIdRight;

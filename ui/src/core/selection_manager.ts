@@ -70,7 +70,7 @@ export class SelectionManagerImpl implements SelectionManager {
 
   async selectTrackEvent(
     trackUri: string,
-    eventId: number,
+    eventId: bigint,
     opts?: SelectionOpts,
   ) {
     const details = await this.trackManager
@@ -181,8 +181,8 @@ export class SelectionManagerImpl implements SelectionManager {
 
   async resolveSqlEvent(
     sqlTableName: string,
-    id: number,
-  ): Promise<{eventId: number; trackUri: string} | undefined> {
+    id: bigint,
+  ): Promise<{eventId: bigint; trackUri: string} | undefined> {
     const matchingResolvers = this.selectionResolvers.filter(
       (r) => r.sqlTableName === sqlTableName,
     );
@@ -198,7 +198,7 @@ export class SelectionManagerImpl implements SelectionManager {
     return undefined;
   }
 
-  selectSqlEvent(sqlTableName: string, id: number, opts?: SelectionOpts): void {
+  selectSqlEvent(sqlTableName: string, id: bigint, opts?: SelectionOpts): void {
     this.resolveSqlEvent(sqlTableName, id).then((selection) => {
       selection &&
         this.selectTrackEvent(selection.trackUri, selection.eventId, opts);

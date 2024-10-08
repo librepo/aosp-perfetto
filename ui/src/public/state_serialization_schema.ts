@@ -35,9 +35,9 @@ const SELECTION_SCHEMA = z.discriminatedUnion('kind', [
     trackKey: z.string(),
     eventId: z.string(),
   }),
-  z.object({kind: z.literal('LEGACY_SLICE'), id: z.number()}),
-  z.object({kind: z.literal('LEGACY_SCHED_SLICE'), id: z.number()}),
-  z.object({kind: z.literal('LEGACY_THREAD_STATE'), id: z.number()}),
+  z.object({kind: z.literal('LEGACY_SLICE'), id: z.bigint()}),
+  z.object({kind: z.literal('LEGACY_SCHED_SLICE'), id: z.bigint()}),
+  z.object({kind: z.literal('LEGACY_THREAD_STATE'), id: z.bigint()}),
   z.object({
     kind: z.literal('LEGACY_HEAP_PROFILE'),
     id: z.number(),

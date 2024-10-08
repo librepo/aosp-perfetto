@@ -97,7 +97,7 @@ export function renderProcessRef(info: ProcessInfo): m.Children {
 }
 
 sqlIdRegistry['process'] = createSqlIdRefRenderer<ProcessInfo>(
-  async (engine, id) => await getProcessInfo(engine, asUpid(Number(id))),
+  async (engine, id) => await getProcessInfo(engine, asUpid(id)),
   (data: ProcessInfo) => ({
     value: renderProcessRef(data),
   }),

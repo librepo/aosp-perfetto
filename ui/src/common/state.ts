@@ -15,6 +15,7 @@
 import {time} from '../base/time';
 import {RecordConfig} from '../controller/record_config_types';
 import {TraceSource} from '../public/trace_source';
+import {Utid} from '../trace_processor/sql_utils/core_types';
 
 /**
  * A plain js object, holding objects of type |Class| keyed by string id.
@@ -183,10 +184,10 @@ export interface State {
   sidebarVisible: boolean;
 
   // Hovered and focused events
-  hoveredUtid: number;
+  hoveredUtid: Utid;
   hoveredPid: number;
   hoveredNoteTimestamp: time;
-  highlightedSliceId: number;
+  highlightedSliceId: bigint;
 
   /**
    * Trace recording

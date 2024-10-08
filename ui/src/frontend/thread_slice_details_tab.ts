@@ -202,7 +202,7 @@ function getSliceContextMenuItems(slice: SliceDetails) {
 
 async function getAnnotationSlice(
   engine: Engine,
-  id: number,
+  id: bigint,
 ): Promise<SliceDetails | undefined> {
   const query = await engine.query(`
     SELECT
@@ -218,7 +218,7 @@ async function getAnnotationSlice(
     where id = ${id}`);
 
   const it = query.firstRow({
-    id: NUM,
+    id: LONG,
     name: STR_NULL,
     ts: LONG,
     dur: LONG,
@@ -243,7 +243,7 @@ async function getAnnotationSlice(
 
 async function getSliceDetails(
   engine: Engine,
-  id: number,
+  id: bigint,
   table: string,
 ): Promise<SliceDetails | undefined> {
   if (table === 'annotation_slice') {

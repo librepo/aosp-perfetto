@@ -12,9 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Duration, duration, Time, time} from '../../base/time';
-import {LONG, NUM, STR_NULL} from '../../trace_processor/query_result';
 import m from 'mithril';
+import {Duration, duration, Time, time} from '../../base/time';
+import {LONG, STR_NULL} from '../../trace_processor/query_result';
 import {DetailsShell} from '../../widgets/details_shell';
 import {GridLayout} from '../../widgets/grid_layout';
 import {Section} from '../../widgets/section';
@@ -28,16 +28,17 @@ import {Engine} from '../../trace_processor/engine';
 import {TrackEventDetailsPanel} from '../../public/details_panel';
 import {THREAD_STATE_TRACK_KIND} from '../../public/track_kinds';
 import {TrackEventSelection} from '../../public/selection';
+import {asUtid, Utid} from '../../trace_processor/sql_utils/core_types';
 
 interface SuspendResumeEventDetails {
   ts: time;
   dur: duration;
-  utid: number;
+  utid: Utid;
   event_type: string;
   device_name: string;
   driver_name: string;
   callback_phase: string;
-  thread_state_id: number;
+  thread_state_id: bigint;
 }
 
 export class SuspendResumeDetailsPanel implements TrackEventDetailsPanel {
@@ -126,7 +127,7 @@ export class SuspendResumeDetailsPanel implements TrackEventDetailsPanel {
     return this.suspendResumeEventDetails === undefined;
   }
 
-  goToThread(utid: number, ts: time, threadStateId: number) {
+  goToThread(utid: Utid, ts: time, threadStateId: bigint) {
     const threadInfo = globals.threads.get(utid);
     if (threadInfo === undefined) {
       return;
@@ -150,7 +151,7 @@ export class SuspendResumeDetailsPanel implements TrackEventDetailsPanel {
 
 async function loadSuspendResumeEventDetails(
   engine: Engine,
-  id: number,
+  id: bigint,
 ): Promise<SuspendResumeEventDetails> {
   const suspendResumeDetailsQuery = `
         SELECT ts,
@@ -170,7 +171,7 @@ async function loadSuspendResumeEventDetails(
   const suspendResumeEventRow = suspendResumeDetailsResult.iter({
     ts: LONG,
     dur: LONG,
-    utid: NUM,
+    utid: LONG,
     event_type: STR_NULL,
     device_name: STR_NULL,
     driver_name: STR_NULL,
@@ -180,12 +181,12 @@ async function loadSuspendResumeEventDetails(
     return {
       ts: Time.fromRaw(0n),
       dur: Duration.fromRaw(0n),
-      utid: 0,
+      utid: asUtid(0n),
       event_type: 'Error',
       device_name: 'Error',
       driver_name: 'Error',
       callback_phase: 'Error',
-      thread_state_id: 0,
+      thread_state_id: 0n,
     };
   }
 
@@ -197,10 +198,10 @@ async function loadSuspendResumeEventDetails(
               AND t.ts + t.dur > ${suspendResumeEventRow.ts};
   `;
   const threadStateResult = await engine.query(threadStateQuery);
-  let threadStateId = 0;
+  let threadStateId = 0n;
   if (threadStateResult.numRows() > 0) {
     const threadStateRow = threadStateResult.firstRow({
-      threadStateId: NUM,
+      threadStateId: LONG,
     });
     threadStateId = threadStateRow.threadStateId;
   }
@@ -208,7 +209,7 @@ async function loadSuspendResumeEventDetails(
   return {
     ts: Time.fromRaw(suspendResumeEventRow.ts),
     dur: Duration.fromRaw(suspendResumeEventRow.dur),
-    utid: suspendResumeEventRow.utid,
+    utid: asUtid(suspendResumeEventRow.utid),
     event_type:
       suspendResumeEventRow.event_type !== null
         ? suspendResumeEventRow.event_type

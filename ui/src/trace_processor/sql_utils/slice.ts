@@ -15,7 +15,7 @@
 import {duration, Time, time} from '../../base/time';
 import {exists} from '../../base/utils';
 import {Engine} from '../engine';
-import {LONG, LONG_NULL, NUM, NUM_NULL, STR, STR_NULL} from '../query_result';
+import {LONG, LONG_NULL, NUM, STR, STR_NULL} from '../query_result';
 import {constraintsToQuerySuffix, SQLConstraints} from '../sql_utils';
 import {
   asArgSetId,
@@ -80,7 +80,7 @@ async function getUtidAndUpid(
         WHERE id = ${sqlTrackId};
     `)
     ).firstRow({
-      utid: NUM,
+      utid: LONG,
     }).utid;
     result.utid = asUtid(utid);
   } else if (hasUpid) {
@@ -91,7 +91,7 @@ async function getUtidAndUpid(
         WHERE id = ${sqlTrackId};
     `)
     ).firstRow({
-      upid: NUM,
+      upid: LONG,
     }).upid;
     result.upid = asUpid(upid);
   }
@@ -119,17 +119,17 @@ export async function getSliceFromConstraints(
     FROM slice
     ${constraintsToQuerySuffix(constraints)}`);
   const it = query.iter({
-    id: NUM,
+    id: LONG,
     name: STR,
     ts: LONG,
     dur: LONG,
     trackId: NUM,
     depth: NUM,
-    parentId: NUM_NULL,
+    parentId: LONG_NULL,
     threadDur: LONG_NULL,
     threadTs: LONG_NULL,
     category: STR_NULL,
-    argSetId: NUM,
+    argSetId: LONG,
     absTime: STR_NULL,
   });
 
@@ -208,7 +208,7 @@ export async function getDescendantSliceTree(
     ],
     orderBy: ['ts', 'depth'],
   });
-  const slices: {[key: SliceSqlId]: SliceTreeNode} = Object.fromEntries(
+  const slices: Map<SliceSqlId, SliceTreeNode> = new Map(
     descendants.map((slice) => [
       slice.id,
       {
@@ -219,10 +219,10 @@ export async function getDescendantSliceTree(
   );
   for (const [_, slice] of Object.entries(slices)) {
     if (slice.parentId !== undefined) {
-      const parent = slices[slice.parentId];
+      const parent = slices.get(slice.parentId);
       slice.parent = parent;
-      parent.children.push(slice);
+      parent!.children.push(slice);
     }
   }
-  return slices[id];
+  return slices.get(id);
 }

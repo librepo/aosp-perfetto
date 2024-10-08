@@ -33,7 +33,7 @@ import {TimelineImpl} from './timeline';
 import {TrackManagerImpl} from './track_manager';
 
 export interface SearchResults {
-  eventIds: Float64Array;
+  eventIds: BigInt64Array;
   tses: BigInt64Array;
   utids: Float64Array;
   trackUris: string[];
@@ -276,7 +276,7 @@ export class SearchManagerImpl {
     `);
 
     const searchResults: SearchResults = {
-      eventIds: new Float64Array(0),
+      eventIds: new BigInt64Array(0),
       tses: new BigInt64Array(0),
       utids: new Float64Array(0),
       sources: [],
@@ -297,19 +297,19 @@ export class SearchManagerImpl {
     }
 
     const rows = res.numRows();
-    searchResults.eventIds = new Float64Array(
+    searchResults.eventIds = new BigInt64Array(
       searchResults.totalResults + rows,
     );
     searchResults.tses = new BigInt64Array(searchResults.totalResults + rows);
     searchResults.utids = new Float64Array(searchResults.totalResults + rows);
     for (let i = 0; i < searchResults.totalResults; ++i) {
-      searchResults.eventIds[i] = -1;
+      searchResults.eventIds[i] = -1n;
       searchResults.tses[i] = -1n;
       searchResults.utids[i] = -1;
     }
 
     const it = res.iter({
-      sliceId: NUM,
+      sliceId: LONG,
       ts: LONG,
       source: STR,
       sourceId: NUM,

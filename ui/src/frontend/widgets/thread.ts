@@ -101,7 +101,7 @@ export function renderThreadRef(info: {
 }
 
 sqlIdRegistry['thread'] = createSqlIdRefRenderer<ThreadInfo>(
-  async (engine, id) => await getThreadInfo(engine, asUtid(Number(id))),
+  async (engine, id) => await getThreadInfo(engine, asUtid(id)),
   (data: ThreadInfo) => ({
     value: renderThreadRef(data),
   }),

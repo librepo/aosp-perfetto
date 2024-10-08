@@ -18,7 +18,14 @@ import {ASYNC_SLICE_TRACK_KIND} from '../../public/track_kinds';
 import {Trace} from '../../public/trace';
 import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 import {getThreadUriPrefix, getTrackName} from '../../public/utils';
-import {NUM, NUM_NULL, STR, STR_NULL} from '../../trace_processor/query_result';
+import {
+  LONG,
+  LONG_NULL,
+  NUM,
+  NUM_NULL,
+  STR,
+  STR_NULL,
+} from '../../trace_processor/query_result';
 import {AsyncSliceTrack} from './async_slice_track';
 import {
   getOrCreateGroupForProcess,
@@ -26,6 +33,12 @@ import {
 } from '../../public/standard_groups';
 import {exists} from '../../base/utils';
 import {ThreadSliceDetailsPanel} from '../../frontend/thread_slice_details_tab';
+import {
+  asUpid,
+  asUtid,
+  Upid,
+  Utid,
+} from '../../trace_processor/sql_utils/core_types';
 
 class AsyncSlicePlugin implements PerfettoPlugin {
   private readonly trackIdsToUris = new Map<number, string>();
@@ -40,7 +53,7 @@ class AsyncSlicePlugin implements PerfettoPlugin {
 
     ctx.selection.registerSqlSelectionResolver({
       sqlTableName: 'slice',
-      callback: async (id: number) => {
+      callback: async (id: bigint) => {
         // Locate the track for a given id in the slice table
         const result = await ctx.engine.query(`
           select
@@ -165,7 +178,7 @@ class AsyncSlicePlugin implements PerfettoPlugin {
     `);
 
     const it = result.iter({
-      upid: NUM,
+      upid: LONG,
       parentId: NUM_NULL,
       trackName: STR_NULL,
       trackIds: STR,
@@ -176,11 +189,11 @@ class AsyncSlicePlugin implements PerfettoPlugin {
 
     const trackMap = new Map<
       number,
-      {parentId: number | null; upid: number; trackNode: TrackNode}
+      {parentId: number | null; upid: Upid; trackNode: TrackNode}
     >();
 
     for (; it.valid(); it.next()) {
-      const upid = it.upid;
+      const upid = asUpid(it.upid);
       const trackName = it.trackName;
       const rawTrackIds = it.trackIds;
       const trackIds = rawTrackIds.split(',').map((v) => Number(v));
@@ -253,9 +266,9 @@ class AsyncSlicePlugin implements PerfettoPlugin {
     `);
 
     const it = result.iter({
-      utid: NUM,
+      utid: LONG,
       parentId: NUM_NULL,
-      upid: NUM_NULL,
+      upid: LONG_NULL,
       trackName: STR_NULL,
       trackIds: STR,
       maxDepth: NUM,
@@ -267,7 +280,7 @@ class AsyncSlicePlugin implements PerfettoPlugin {
 
     const trackMap = new Map<
       number,
-      {parentId: number | null; utid: number; trackNode: TrackNode}
+      {parentId: number | null; utid: Utid; trackNode: TrackNode}
     >();
 
     for (; it.valid(); it.next()) {
@@ -300,8 +313,8 @@ class AsyncSlicePlugin implements PerfettoPlugin {
           trackIds,
           kind: ASYNC_SLICE_TRACK_KIND,
           scope: 'thread',
-          utid,
-          upid: upid ?? undefined,
+          utid: asUtid(utid),
+          upid: asUpid(upid ?? undefined),
         },
         chips: removeFalsyValues([
           isKernelThread === 0 && isMainThread === 1 && 'main thread',
@@ -311,7 +324,7 @@ class AsyncSlicePlugin implements PerfettoPlugin {
       });
       const track = new TrackNode({uri, title, sortOrder: 20});
       trackIds.forEach((id) => {
-        trackMap.set(id, {trackNode: track, parentId, utid});
+        trackMap.set(id, {trackNode: track, parentId, utid: asUtid(utid)});
         this.trackIdsToUris.set(id, uri);
       });
     }
