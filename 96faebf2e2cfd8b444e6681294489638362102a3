@@ -22,6 +22,30 @@
       },
       "revId": "96faebf2e2cfd8b444e6681294489638362102a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2831fac3_45416c47",
+        "filename": "ui/src/core/trace_impl.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-08T11:09:11Z",
+      "side": 1,
+      "message": "to avoid circular deps in next cp.\nbecause it goes:\nAppImpl -\u003e loadTrace -\u003e TraceImplcreateInstance -\u003e AppImpl",
+      "parentUuid": "5687bea2_ffec9c73",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 179,
+        "endChar": 11
+      },
+      "revId": "96faebf2e2cfd8b444e6681294489638362102a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

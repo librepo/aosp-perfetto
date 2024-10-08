@@ -44,6 +44,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5b62d1e_45583192",
+        "filename": "ui/src/core/plugin_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-08T11:09:11Z",
+      "side": 1,
+      "message": "I need a place that is neither trace_impl.ts nor app_impl.ts to avoid circular import deps. Feel free to suggest any other place.\nCould move it into public/plugins.ts but it shoudlnt\u0027 really be needed by plugins.\nI just wanted to avoid creating a -ts file just for a constant.",
+      "parentUuid": "e298e58c_8d5f15b5",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "d3e922d8e6569d113095a91ca3709ee8c1899f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4be9b361_6fe17eff",
         "filename": "ui/src/core/trace_impl.ts",
         "patchSetId": 2
