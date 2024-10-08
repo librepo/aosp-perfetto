@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd6a3f76_2317a3fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-08T16:08:41Z",
+      "side": 1,
+      "message": "Sorry I\u0027m going to stand my ground here. This is a design decision which will fundamentally shape the performance of all plugins going forward. I don\u0027t want to get bugs filed against trace processor complaining \"why are joins on ids slow\" and I have to explain there are two classes of ids and int64 ids are slow. It\u0027s not possible to make this join efficient in the general case.\n\nHappy to escalate as much as is necessary here.",
+      "parentUuid": "7cd9c6c4_33603ef0",
+      "revId": "0e11673f99ece6e82c89270545c48677e4282974",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "663f847f_80f6b864",
         "filename": "ui/src/core_plugins/annotation/index.ts",
         "patchSetId": 3
