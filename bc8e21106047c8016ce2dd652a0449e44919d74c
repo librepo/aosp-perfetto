@@ -264,6 +264,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad2e9ce9_ff13d10c",
+        "filename": "protos/perfetto/trace/track_event/BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-08T08:55:03Z",
+      "side": 1,
+      "message": "dep on zero is still not correct but fine to unblock you. Can you just leave a TODO for me to remove that once the source set stuff is more mature?",
+      "parentUuid": "3ade6e82_632dbfce",
+      "range": {
+        "startLine": 53,
+        "startChar": 13,
+        "endLine": 53,
+        "endChar": 17
+      },
+      "revId": "bc8e21106047c8016ce2dd652a0449e44919d74c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8de985b9_0a537b2f",
         "filename": "protos/third_party/chromium/BUILD.gn",
         "patchSetId": 12
