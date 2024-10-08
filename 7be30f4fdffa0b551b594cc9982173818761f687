@@ -87,6 +87,30 @@
       ],
       "revId": "7be30f4fdffa0b551b594cc9982173818761f687",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84858163_07e8dca1",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-08T08:42:50Z",
+      "side": 1,
+      "message": "? I need trace here, not just engine, for `trace.addLoadingError` below",
+      "parentUuid": "3b4b300c_ca66d2bf",
+      "range": {
+        "startLine": 477,
+        "startChar": 37,
+        "endLine": 477,
+        "endChar": 42
+      },
+      "revId": "7be30f4fdffa0b551b594cc9982173818761f687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

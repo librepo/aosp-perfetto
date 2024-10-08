@@ -39,6 +39,24 @@
       "message": "Looks like you\u0027ve got some screenshots test issues - there must be some change to the logic that shows the error popup.",
       "revId": "f286b0399c686057e4fdae4a1837510813c2099a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59eba14b_a996ccb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-08T08:42:50Z",
+      "side": 1,
+      "message": "Ehm I\u0027m an idiot.\nI added at last minute a spurious call to     `trace.addLoadingError` to check if everything was working in case of an error... and of course I forgot to remove it before uploading.\n\nGood things we have these tests :)",
+      "parentUuid": "5487d349_4eeea069",
+      "revId": "f286b0399c686057e4fdae4a1837510813c2099a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
