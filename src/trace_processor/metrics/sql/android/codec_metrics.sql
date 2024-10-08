@@ -152,43 +152,43 @@ WITH
     SELECT MIN(ts) AS ts
     FROM codec_slice_cpu_running
     WHERE codec_string glob "CCodecBufferChannel::queue" || '*'
-  ),
-  end_ts AS (
-    SELECT MAX(max_ts) as ts
-    FROM codec_slice_cpu_running
-    WHERE codec_string glob "CCodecBufferChannel::onWorkDone" || '*'
   )
 SELECT d.name, d.ts, dur, drain_w, idx
 FROM drain_in_watts d
 JOIN power_rail_name_mapping p ON (d.name = p.name)
 JOIN start_ts
-JOIN end_ts
-WHERE d.ts >= start_ts.ts AND d.ts <= end_ts.ts;
-
--- Get the total energy for the time of run.
-CREATE OR REPLACE PERFETTO FUNCTION get_energy_duration()
-RETURNS DOUBLE AS
-SELECT  CAST(((MAx(ts + dur) - MIN(ts)) / 1e6) AS INT64) AS total_duration_ms
-FROM mapped_drain_in_watts;
+WHERE d.ts >= start_ts.ts;
 
 -- Get the subssytem based power breakdown
 DROP TABLE IF EXISTS mapped_drain_in_watts_with_subsystem;
 CREATE PERFETTO TABLE mapped_drain_in_watts_with_subsystem AS
 WITH
    total_duration_ms AS (
-     SELECT CAST(((MAx(ts + dur) - MIN(ts)) / 1e6) AS INT64) AS total_dur FROM mapped_drain_in_watts
+     SELECT
+       CAST(((MAX(ts + dur) - MIN(ts)) / 1e6) AS INT64) AS total_dur
+     FROM mapped_drain_in_watts
    ),
    total_energy AS (
-     SELECT cast_double!(SUM((dur * drain_w) / 1e9)) AS total_joules FROM mapped_drain_in_watts
+     SELECT cast_double!(SUM(drain_w * (dur / 1e9))) AS total_joules
+     FROM mapped_drain_in_watts
+     JOIN total_duration_ms
+   ),
+   total_power AS (
+     SELECT (total_joules / (total_dur / 1000)) AS total_watts
+     FROM total_energy
+     JOIN total_duration_ms
    )
 SELECT
-  SUM((dur * drain_w) / 1e9) AS joules_subsystem,
+  cast_double!(SUM((dur * drain_w) / 1e9)) AS joules_subsystem,
   total_dur,
   total_joules,
+  total_watts,
+  cast_double!(SUM(drain_w * (dur / 1e9)) / SUM(dur / 1e9)) AS total_subsystem_power,
   subsystem
 FROM mapped_drain_in_watts
 JOIN total_duration_ms
 JOIN total_energy
+JOIN total_power
 JOIN power_counters USING(name)
 GROUP BY subsystem;
 
@@ -237,9 +237,11 @@ SELECT AndroidCodecMetrics(
         SELECT RepeatedField (
           AndroidCodecMetrics_EnergyBreakdown (
             'subsystem', subsystem,
-            'energy', CAST((joules_subsystem) AS DOUBLE)
+            'energy', joules_subsystem,
+            'power', total_subsystem_power
           )
         ) FROM mapped_drain_in_watts_with_subsystem
-     )
+      ),
+      'power', (SELECT total_watts FROM mapped_drain_in_watts_with_subsystem)
   )
 );
