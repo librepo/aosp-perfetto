@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7cd9c6c4_33603ef0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-10-08T16:05:39Z",
+      "side": 1,
+      "message": "I don\u0027t think that it\u0027s a good idea — the problem is that in case of tracing complex system / operations, the most practical way of connecting various parts together is just generating a random int64 bit ID and plumbing it to all of the various parts of the system. \n\nHaving a translation layer of \"real\" int64 to int32s is really inconvenient, especially given that there might be multiple tables / concepts which reference this ids (we\u0027ll have to have a separate translation table). Also, I think that we have too many ids in the stdlib already and we should not add having more, especially if they refer to the same object.\n\nThe minor gains in performance do not offset massive readability and convenience losses here, IMO. We should have optimisations for cases where ids are contiguous, but we should support int64s as well.",
+      "parentUuid": "a523ae5e_27a882fd",
+      "revId": "0e11673f99ece6e82c89270545c48677e4282974",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "663f847f_80f6b864",
         "filename": "ui/src/core_plugins/annotation/index.ts",
         "patchSetId": 3
