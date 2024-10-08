@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b180b83d_9708d6bc",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-10-08T15:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c30f6f2a_a489e8f9",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ba8f202_215e6ac5",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-07T13:51:06Z",
       "side": 1,
       "message": "nit: this example doesn\u0027t make sense on the repeated field. Should it be on the \"probe\" field above? And then I believe it should be without the group prefix, just the symbol name?",
+      "range": {
+        "startLine": 36,
+        "startChar": 67,
+        "endLine": 36,
+        "endChar": 74
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f97038a_d5700962",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-10-08T15:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ba8f202_215e6ac5",
       "range": {
         "startLine": 36,
         "startChar": 67,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "571fd75e_73f6709b",
+        "filename": "protos/perfetto/trace/ftrace/hyp.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-10-08T15:42:06Z",
+      "side": 1,
+      "message": "Handy! Thanks!",
+      "parentUuid": "cf98536f_6097053f",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 1
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21d541a3_8e770b6c",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-10-07T13:51:06Z",
       "side": 1,
       "message": "optional: I\u0027d use a `using` clause to be consistent with the code immediately above.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 7
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b30b400d_e3796f84",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-10-08T15:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21d541a3_8e770b6c",
       "range": {
         "startLine": 109,
         "startChar": 0,
@@ -127,6 +223,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "660d7e5c_feda6e00",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-10-08T15:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce56aabb_ae167e32",
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34e88f4d_7b21e248",
@@ -140,6 +254,30 @@
       "writtenOn": "2024-10-07T13:51:06Z",
       "side": 1,
       "message": "optional nit: could we move this to the bottom of the switch statement? Would be closer to order the parsing was added. Currently it looks odd crammed as the second entry.",
+      "range": {
+        "startLine": 770,
+        "startChar": 0,
+        "endLine": 773,
+        "endChar": 7
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f9cb89e_1a27efe8",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-10-08T15:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34e88f4d_7b21e248",
       "range": {
         "startLine": 770,
         "startChar": 0,
@@ -173,6 +311,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0ac325c_a851751f",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1595,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-10-08T15:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12eec16e_2d122ae2",
+      "range": {
+        "startLine": 1595,
+        "startChar": 0,
+        "endLine": 1595,
+        "endChar": 22
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16dde5d8_1df5dae2",
@@ -186,6 +348,30 @@
       "writtenOn": "2024-10-07T13:51:06Z",
       "side": 1,
       "message": "Looks like a stray edit? please revert to a single statement.",
+      "range": {
+        "startLine": 728,
+        "startChar": 2,
+        "endLine": 729,
+        "endChar": 80
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfcabf00_6961edf9",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-10-08T15:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16dde5d8_1df5dae2",
       "range": {
         "startLine": 728,
         "startChar": 2,
@@ -311,6 +497,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e10c11c2_b4f26976",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-10-08T15:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1b4a7a4_c21b931b",
+      "range": {
+        "startLine": 98,
+        "startChar": 20,
+        "endLine": 98,
+        "endChar": 28
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a147741_13021542",
@@ -357,6 +567,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b03e0fb_4998f771",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-10-08T15:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2c392aa_6f655518",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 3
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbe69f69_cfff3458",
@@ -380,6 +614,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dada1fe_c125edcd",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-10-08T15:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbe69f69_cfff3458",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 17
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca007f0c_21856067",
@@ -393,6 +651,30 @@
       "writtenOn": "2024-10-07T13:51:06Z",
       "side": 1,
       "message": "1) these constants seems to only be used in the muxer? Can we move the declaration to that header then.\n2) the names should be `kKprobeGroup` and `kKretprobeGroup`.",
+      "range": {
+        "startLine": 29,
+        "startChar": 27,
+        "endLine": 29,
+        "endChar": 39
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e2ee3c5_cda1cf17",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-10-08T15:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca007f0c_21856067",
       "range": {
         "startLine": 29,
         "startChar": 27,
