@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a99e185_c95c4928",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-08T09:55:59Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "dcda4233430530e04ed3e806de9b1dbfaa6f3a4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe3dd089_dc094e83",
+        "filename": "ui/src/plugins/dev.perfettoDeeplinkQuerystring/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-08T09:55:59Z",
+      "side": 1,
+      "message": "Out of curiosity, why do we need to remember the args at activation time? can\u0027t we just look them up within the onTraceReady hook?",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 55
+      },
+      "revId": "dcda4233430530e04ed3e806de9b1dbfaa6f3a4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
