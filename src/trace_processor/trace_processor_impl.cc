@@ -965,6 +965,7 @@ void TraceProcessorImpl::InitPerfettoSqlEngine() {
   RegisterStaticTable(storage->mutable_android_key_events_table());
   RegisterStaticTable(storage->mutable_android_motion_events_table());
   RegisterStaticTable(storage->mutable_android_input_event_dispatch_table());
+  RegisterStaticTable(storage->mutable_android_camera_session_stats());
 
   RegisterStaticTable(storage->mutable_vulkan_memory_allocations_table());
 

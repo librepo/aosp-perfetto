@@ -29,6 +29,7 @@ from python.generators.trace_processor_table.public import ColumnFlag
 from python.generators.trace_processor_table.public import CppColumnType
 from python.generators.trace_processor_table.public import CppDouble
 from python.generators.trace_processor_table.public import CppInt32
+from python.generators.trace_processor_table.public import CppUint64
 from python.generators.trace_processor_table.public import CppInt64
 from python.generators.trace_processor_table.public import CppOptional
 from python.generators.trace_processor_table.public import CppSelfTableId

@@ -246,8 +246,49 @@ ANDROID_INPUT_EVENT_DISPATCH_TABLE = Table(
                 'The id of the window to which the event was dispatched.',
         }))
 
+ANDROID_CAMERA_SESSION_STATS_TABLE = Table(
+    python_module=__file__,
+    class_name='AndroidCameraSessionStatsTable',
+    sql_name='__intrinsic_android_camera_session_stats',
+    columns=[
+        C('session_id', CppInt64()),
+        C('input_node_id', CppInt64()),
+        C('input_id', CppInt64()),
+        C('output_node_id', CppInt64()),
+        C('output_id', CppInt64()),
+        C('direction', CppUint32()),
+    ],
+    tabledoc=TableDoc(
+        doc=
+            '''
+                Contains records of Android input events being dispatched to input windows
+                by the Android Framework.
+            ''',
+        group='Android',
+        columns={
+            'session_id':
+            '''
+                    Session id.
+            ''',
+            'input_node_id':
+                ColumnDoc(
+                    doc='The id of the input node.'),
+            'input_id':
+                ColumnDoc(
+                    doc='The id of the input port'),
+            'output_node_id':
+                '''
+                    The id of output node.
+                ''',
+            'output_id':
+                'The id of the output port.',
+            'direction':
+                'Direction of edge, whether from out to in (0) or in to out (1).',
+        }))
+
 # Keep this list sorted.
 ALL_TABLES = [
+    ANDROID_CAMERA_SESSION_STATS_TABLE,
     ANDROID_LOG_TABLE,
     ANDROID_DUMPSTATE_TABLE,
     ANDROID_GAME_INTERVENTION_LIST_TABLE,

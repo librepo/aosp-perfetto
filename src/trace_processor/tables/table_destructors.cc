@@ -44,6 +44,7 @@ AndroidLogTable::~AndroidLogTable() = default;
 AndroidKeyEventsTable::~AndroidKeyEventsTable() = default;
 AndroidMotionEventsTable::~AndroidMotionEventsTable() = default;
 AndroidInputEventDispatchTable::~AndroidInputEventDispatchTable() = default;
+AndroidCameraSessionStatsTable::~AndroidCameraSessionStatsTable() = default;
 
 // counter_tables_py.h
 CounterTable::~CounterTable() = default;

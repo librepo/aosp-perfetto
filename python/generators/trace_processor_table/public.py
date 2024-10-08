@@ -144,6 +144,9 @@ class Table:
 class CppInt64(CppColumnType):
   """Represents the int64_t C++ type."""
 
+@dataclass(frozen=True)
+class CppUint64(CppColumnType):
+  """Represents the uint64_t C++ type."""
 
 @dataclass(frozen=True)
 class CppUint32(CppColumnType):

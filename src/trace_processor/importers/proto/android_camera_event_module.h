@@ -53,6 +53,7 @@ class AndroidCameraEventModule : public ProtoImporterModule {
 
  private:
   void InsertCameraFrameSlice(protozero::ConstBytes bytes);
+  void InsertCameraSessionStats(protozero::ConstBytes bytes);
 
   TraceProcessorContext* context_;
 };

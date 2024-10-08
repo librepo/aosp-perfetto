@@ -38,6 +38,7 @@ AndroidCameraEventModule::AndroidCameraEventModule(
     TraceProcessorContext* context)
     : context_(context) {
   RegisterForField(TracePacket::kAndroidCameraFrameEventFieldNumber, context);
+  RegisterForField(TracePacket::kAndroidCameraSessionStatsFieldNumber, context);
 }
 
 AndroidCameraEventModule::~AndroidCameraEventModule() = default;
@@ -65,11 +66,58 @@ void AndroidCameraEventModule::ParseTracePacketData(
     int64_t /*ts*/,
     const TracePacketData&,
     uint32_t field_id) {
-  if (field_id != TracePacket::kAndroidCameraFrameEventFieldNumber) {
-    return;
+  switch (field_id) {
+    case TracePacket::kAndroidCameraFrameEventFieldNumber:
+      InsertCameraFrameSlice(decoder.android_camera_frame_event());
+      return;
+    case TracePacket::kAndroidCameraSessionStatsFieldNumber:
+      InsertCameraSessionStats(decoder.android_camera_session_stats());
+      return;
+    default:
+      PERFETTO_DLOG("Field id: %" PRIu32 " not registered", field_id);
   }
-  InsertCameraFrameSlice(decoder.android_camera_frame_event());
 }
+
+void AndroidCameraEventModule::InsertCameraSessionStats(
+    protozero::ConstBytes bytes) {
+  const auto android_camera_session_stats =
+      protos::pbzero::AndroidCameraSessionStats::Decoder(bytes);
+
+  const auto graph =
+      protos::pbzero::AndroidCameraSessionStats_CameraGraph::Decoder(android_camera_session_stats.graph());
+
+  for (auto it = graph.edges(); it; ++it) {
+    protos::pbzero::AndroidCameraSessionStats_CameraGraph_CameraEdge::Decoder edge(*it);
+      context_->storage->mutable_android_camera_session_stats()->Insert(
+         {static_cast<int64_t>(android_camera_session_stats.session_id()),
+          edge.input_node_id(),
+          edge.input_id(),
+          edge.output_node_id(),
+          edge.output_id(),
+          0});
+  }
+
+  for (auto it = graph.nodes(); it; ++it) {
+    protos::pbzero::AndroidCameraSessionStats_CameraGraph_CameraNode::Decoder node(*it);
+    int64_t node_id = node.node_id();
+    for (auto i = node.input_ids(); i; ++i) {
+      for (auto j = node.output_ids(); j; ++j) {
+        context_->storage->mutable_android_camera_session_stats()->Insert(
+           {static_cast<int64_t>(android_camera_session_stats.session_id()),
+            node_id,
+            *i,
+            node_id,
+            *j,
+            1});
+
+      }
+    }
+  }
+
+  PERFETTO_DLOG("Zim in insert camera");
+  return;
+}
+
 
 void AndroidCameraEventModule::InsertCameraFrameSlice(
     protozero::ConstBytes bytes) {

@@ -542,6 +542,13 @@ class TraceStorage {
     return &android_input_event_dispatch_table_;
   }
 
+  const tables::AndroidCameraSessionStatsTable& android_camera_session_stats() const {
+    return android_camera_session_stats_;
+  }
+  tables::AndroidCameraSessionStatsTable* mutable_android_camera_session_stats() {
+    return &android_camera_session_stats_;
+  }
+
   const StatsMap& stats() const { return stats_; }
 
   const tables::MetadataTable& metadata_table() const {
@@ -1148,6 +1155,8 @@ class TraceStorage {
   tables::CpuFreqTable cpu_freq_table_{&string_pool_};
 
   tables::AndroidLogTable android_log_table_{&string_pool_};
+
+  tables::AndroidCameraSessionStatsTable android_camera_session_stats_{&string_pool_};
 
   tables::AndroidDumpstateTable android_dumpstate_table_{&string_pool_};
 
