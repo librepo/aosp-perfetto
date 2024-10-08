@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e298e58c_8d5f15b5",
+        "filename": "ui/src/core/plugin_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-08T11:06:22Z",
+      "side": 1,
+      "message": "What\u0027s this got to do with plugin_manager? I don\u0027t feel like this is the best place for this const.",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "64b17e01_550edca2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/plugin_manager.ts",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "d3e922d8e6569d113095a91ca3709ee8c1899f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4be9b361_6fe17eff",
+        "filename": "ui/src/core/trace_impl.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-08T11:06:22Z",
+      "side": 1,
+      "message": "It feels very weird to me that the app instance is being used for navigation. IMO the router should be agnostic of anything app/trace related. What circular dep are you trying to fix?\n\nIf it\u0027s because of the fact that router.ts imports pages.ts which references AppImpl, just move the trace related page type/function out into something that router doesn\u0027t depend on, surely?\n\nIn fact, router.ts should probably be moved to base/ IMO",
+      "range": {
+        "startLine": 357,
+        "startChar": 2,
+        "endLine": 357,
+        "endChar": 10
+      },
+      "revId": "d3e922d8e6569d113095a91ca3709ee8c1899f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

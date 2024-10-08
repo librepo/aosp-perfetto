@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5687bea2_ffec9c73",
+        "filename": "ui/src/core/trace_impl.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-08T11:06:22Z",
+      "side": 1,
+      "message": "Out of curiosity, why do we need to pass this in now?",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 179,
+        "endChar": 11
+      },
+      "revId": "96faebf2e2cfd8b444e6681294489638362102a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
