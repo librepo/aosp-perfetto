@@ -14,7 +14,6 @@
 
 import m from 'mithril';
 import {classNames} from '../base/classnames';
-import {raf} from '../core/raf_scheduler';
 import {globals} from './globals';
 import {taskTracker} from './task_tracker';
 import {Popup, PopupPosition} from '../widgets/popup';
@@ -63,7 +62,6 @@ class HelpPanningNotification implements m.ClassComponent {
           onclick: () => {
             globals.showPanningHint = false;
             localStorage.setItem(DISMISSED_PANNING_HINT_KEY, 'true');
-            raf.scheduleFullRedraw();
           },
         },
         'Dismiss',

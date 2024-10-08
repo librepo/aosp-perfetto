@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import m from 'mithril';
+
 export class DragGestureHandler implements Disposable {
   private readonly boundOnMouseDown = this.onMouseDown.bind(this);
   private readonly boundOnMouseMove = this.onMouseMove.bind(this);
@@ -34,6 +36,7 @@ export class DragGestureHandler implements Disposable {
     document.body.addEventListener('mousemove', this.boundOnMouseMove);
     document.body.addEventListener('mouseup', this.boundOnMouseUp);
     this.pendingMouseDownEvent = e;
+    m.redraw();
   }
 
   // We don't start the drag gesture on mouse down, instead we wait until
@@ -65,6 +68,7 @@ export class DragGestureHandler implements Disposable {
         e.clientY - this.clientRect!.top,
       );
     }
+    m.redraw();
   }
 
   private onMouseUp() {
@@ -74,6 +78,7 @@ export class DragGestureHandler implements Disposable {
     if (!this.pendingMouseDownEvent) {
       this.onDragFinished();
     }
+    m.redraw();
   }
 
   get isDragging() {

@@ -106,6 +106,7 @@ export class ViewerPage implements m.ClassComponent<PageWithTraceAttrs> {
   }
 
   oncreate(vnode: m.CVnodeDOM<PageWithTraceAttrs>) {
+    raf.scheduleRedraw();
     const panZoomElRaw = findRef(vnode.dom, this.PAN_ZOOM_CONTENT_REF);
     const panZoomEl = toHTMLElement(assertExists(panZoomElRaw));
 
@@ -232,9 +233,12 @@ export class ViewerPage implements m.ClassComponent<PageWithTraceAttrs> {
         // timeline.
         globals.timeline.deselectArea();
         // Full redraw to color track shell.
-        raf.scheduleFullRedraw();
       },
     });
+  }
+
+  onupdate() {
+    raf.scheduleRedraw();
   }
 
   onremove() {

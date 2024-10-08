@@ -22,7 +22,6 @@ import {
   getDefaultDetailsHeight,
 } from './drag_handle';
 import {globals} from './globals';
-import {raf} from '../core/raf_scheduler';
 import {TraceAttrs} from '../public/trace';
 import {Monitor} from '../base/monitor';
 import {AsyncLimiter} from '../base/async_limiter';
@@ -168,7 +167,6 @@ export class TabPanel implements m.ClassComponent<TabPanelAttrs> {
       this.limiter.schedule(async () => {
         await detailsPanel?.load?.(currentSelection);
         renderable.isLoading = false;
-        raf.scheduleFullRedraw();
       });
 
       this.trackEventDetailsPanel = renderable;
@@ -274,7 +272,6 @@ class FadeIn implements m.ClassComponent {
   oncreate(_: m.VnodeDOM) {
     setTimeout(() => {
       this.show = true;
-      raf.scheduleFullRedraw();
     }, FADE_TIME_MS);
   }
 

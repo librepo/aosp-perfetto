@@ -19,7 +19,6 @@ import {AggregateData, Column, ColumnDef, Sorting} from '../public/aggregation';
 import {AreaSelection, AreaSelectionAggregator} from '../public/selection';
 import {Engine} from '../trace_processor/engine';
 import {NUM} from '../trace_processor/query_result';
-import {raf} from './raf_scheduler';
 
 export class SelectionAggregationManager {
   private engine: Engine;
@@ -47,7 +46,6 @@ export class SelectionAggregationManager {
           this._aggregatedData.set(aggr.id, data);
         }
       }
-      raf.scheduleFullRedraw();
     });
   }
 
@@ -59,7 +57,6 @@ export class SelectionAggregationManager {
       this._currentArea = undefined;
       this._aggregatedData.clear();
       this._sorting.clear();
-      raf.scheduleFullRedraw();
     });
   }
 

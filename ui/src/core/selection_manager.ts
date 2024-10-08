@@ -22,7 +22,6 @@ import {
   SqlSelectionResolver,
 } from '../public/selection';
 import {TimeSpan} from '../base/time';
-import {raf} from './raf_scheduler';
 import {exists, Optional} from '../base/utils';
 import {TrackManagerImpl} from './track_manager';
 import {Engine} from '../trace_processor/engine';
@@ -209,8 +208,6 @@ export class SelectionManagerImpl implements SelectionManager {
     this._selection = selection;
 
     this.onSelectionChange(selection, opts ?? {});
-
-    raf.scheduleFullRedraw();
 
     if (opts?.scrollToSelection) {
       this.scrollToCurrentSelection();

@@ -25,7 +25,6 @@ import {
 } from '../common/metatracing';
 import {Engine, EngineMode} from 'src/trace_processor/engine';
 import {featureFlags} from '../core/feature_flags';
-import {raf} from '../core/raf_scheduler';
 import {SCM_REVISION, VERSION} from '../gen/perfetto_version';
 import {showModal} from '../widgets/modal';
 import {Animation} from './animation';
@@ -697,7 +696,7 @@ class HiringBanner implements m.ClassComponent {
 }
 
 export class Sidebar implements m.ClassComponent<OptionalTraceAttrs> {
-  private _redrawWhileAnimating = new Animation(() => raf.scheduleFullRedraw());
+  private _redrawWhileAnimating = new Animation(() => {});
   view({attrs}: m.CVnode<OptionalTraceAttrs>) {
     if (globals.hideSidebar) return null;
     const vdomSections = [];
@@ -781,7 +780,6 @@ export class Sidebar implements m.ClassComponent<OptionalTraceAttrs> {
             {
               onclick: () => {
                 section.expanded = !section.expanded;
-                raf.scheduleFullRedraw();
               },
             },
             m('h1', {title: section.summary}, section.title),

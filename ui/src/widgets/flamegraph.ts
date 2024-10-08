@@ -19,7 +19,7 @@ import {Monitor} from '../base/monitor';
 import {Button, ButtonBar} from './button';
 import {EmptyState} from './empty_state';
 import {Popup, PopupPosition} from './popup';
-import {scheduleFullRedraw} from './raf';
+
 import {Select} from './select';
 import {Spinner} from './spinner';
 import {TagInput} from './tag_input';
@@ -241,7 +241,7 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
       m(
         '.canvas-container[ref=canvas-container]',
         {
-          onscroll: () => scheduleFullRedraw(),
+          onscroll: () => {}, // Registering an event will trigger redraws
         },
         m(
           Popup,
@@ -264,7 +264,6 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
         m(`canvas[ref=canvas]`, {
           style: `height:${canvasHeight}px; width:100%`,
           onmousemove: ({offsetX, offsetY}: MouseEvent) => {
-            scheduleFullRedraw();
             this.hoveredX = offsetX;
             this.hoveredY = offsetY;
             if (this.tooltipPos?.state === 'CLICK') {
@@ -302,7 +301,6 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
             ) {
               this.tooltipPos = undefined;
             }
-            scheduleFullRedraw();
           },
           onclick: ({offsetX, offsetY}: MouseEvent) => {
             const renderNode = this.renderNodes?.find((n) =>
@@ -327,7 +325,6 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
                 state: 'CLICK',
               };
             }
-            scheduleFullRedraw();
           },
           ondblclick: ({offsetX, offsetY}: MouseEvent) => {
             const renderNode = this.renderNodes?.find((n) =>
@@ -339,7 +336,6 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
               return;
             }
             this.zoomRegion = renderNode?.source;
-            scheduleFullRedraw();
           },
         }),
       ),
@@ -493,7 +489,6 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
           onchange: (e: Event) => {
             const el = e.target as HTMLSelectElement;
             attrs.onMetricChange(el.value);
-            scheduleFullRedraw();
           },
         },
         attrs.metrics.map((x) => {
@@ -508,7 +503,6 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
             value: this.rawFilterText,
             onChange: (value: string) => {
               self.rawFilterText = value;
-              scheduleFullRedraw();
             },
             onTagAdd: (tag: string) => {
               self.rawFilters = addFilter(
@@ -519,7 +513,6 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
               self.attrs.onFiltersChanged(
                 computeFilters(self.switchState, self.rawFilters),
               );
-              scheduleFullRedraw();
             },
             onTagRemove(index: number) {
               const filters = Array.from(self.rawFilters);
@@ -528,7 +521,6 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
               self.attrs.onFiltersChanged(
                 computeFilters(self.switchState, self.rawFilters),
               );
-              scheduleFullRedraw();
             },
             onfocus() {
               self.filterFocus = true;
@@ -551,7 +543,6 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
           self.attrs.onFiltersChanged(
             computeFilters(self.switchState, self.rawFilters),
           );
-          scheduleFullRedraw();
         },
         disabled: hasPivot(this.rawFilters),
       }),
@@ -603,7 +594,6 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
         computeFilters(this.switchState, this.rawFilters),
       );
       this.tooltipPos = undefined;
-      scheduleFullRedraw();
     };
 
     const percent = displayPercentage(
@@ -659,7 +649,6 @@ export class Flamegraph implements m.ClassComponent<FlamegraphAttrs> {
           label: 'Zoom',
           onclick: () => {
             this.zoomRegion = node.source;
-            scheduleFullRedraw();
           },
         }),
         m(Button, {

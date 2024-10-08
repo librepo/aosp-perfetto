@@ -12,8 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {raf} from '../core/raf_scheduler';
-
 export interface WorkspaceManager {
   // This is the same of ctx.workspace, exposed for consistency also here.
   readonly currentWorkspace: Workspace;
@@ -110,7 +108,6 @@ export abstract class TrackNodeContainer {
   addChildLast(child: TrackNode): void {
     this.adopt(child);
     this._children.push(child);
-    raf.scheduleFullRedraw();
   }
 
   /**
@@ -121,7 +118,6 @@ export abstract class TrackNodeContainer {
   addChildFirst(child: TrackNode): void {
     this.adopt(child);
     this._children.unshift(child);
-    raf.scheduleFullRedraw();
   }
 
   /**
@@ -140,7 +136,6 @@ export abstract class TrackNodeContainer {
     this.adopt(child);
 
     this._children.splice(indexOfReference, 0, child);
-    raf.scheduleFullRedraw();
   }
 
   /**
@@ -159,7 +154,6 @@ export abstract class TrackNodeContainer {
     this.adopt(child);
 
     this._children.splice(indexOfReference + 1, 0, child);
-    raf.scheduleFullRedraw();
   }
 
   /**
@@ -171,7 +165,6 @@ export abstract class TrackNodeContainer {
     this._children = this.children.filter((x) => child !== x);
     child.parent = undefined;
     child.id && this.tracksById.delete(child.id);
-    raf.scheduleFullRedraw();
   }
 
   /**
@@ -189,7 +182,6 @@ export abstract class TrackNodeContainer {
   clear(): void {
     this._children = [];
     this.tracksById.clear();
-    raf.scheduleFullRedraw();
   }
 
   /**
@@ -396,7 +388,6 @@ export class TrackNode extends TrackNodeContainer {
    */
   expand(): void {
     this._collapsed = false;
-    raf.scheduleFullRedraw();
   }
 
   /**
@@ -405,7 +396,6 @@ export class TrackNode extends TrackNodeContainer {
    */
   collapse(): void {
     this._collapsed = true;
-    raf.scheduleFullRedraw();
   }
 
   /**
@@ -413,7 +403,6 @@ export class TrackNode extends TrackNodeContainer {
    */
   toggleCollapsed(): void {
     this._collapsed = !this._collapsed;
-    raf.scheduleFullRedraw();
   }
 
   /**
@@ -478,7 +467,6 @@ export class Workspace extends TrackNodeContainer {
     // TODO(stevegolton): Check if the track exists in this workspace first
     // otherwise we might get surprises.
     this.pinnedTracks.push(track);
-    raf.scheduleFullRedraw();
   }
 
   /**
@@ -486,7 +474,6 @@ export class Workspace extends TrackNodeContainer {
    */
   unpinTrack(track: TrackNode): void {
     this.pinnedTracks = this.pinnedTracks.filter((t) => t !== track);
-    raf.scheduleFullRedraw();
   }
 
   /**

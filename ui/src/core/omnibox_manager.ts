@@ -14,7 +14,6 @@
 
 import {Optional} from '../base/utils';
 import {OmniboxManager, PromptOption} from '../public/omnibox';
-import {raf} from './raf_scheduler';
 
 export enum OmniboxMode {
   Search,
@@ -82,7 +81,6 @@ export class OmniboxManagerImpl implements OmniboxManager {
   focus(cursorPlacement?: number): void {
     this._focusOmniboxNextRender = true;
     this._pendingCursorPlacement = cursorPlacement;
-    raf.scheduleFullRedraw();
   }
 
   clearFocusFlag(): void {
@@ -95,7 +93,6 @@ export class OmniboxManagerImpl implements OmniboxManager {
     this._focusOmniboxNextRender = focus;
     this._omniboxSelectionIndex = 0;
     this.rejectPendingPrompt();
-    raf.scheduleFullRedraw();
   }
 
   showStatusMessage(msg: string, durationMs = 2000) {
@@ -103,11 +100,11 @@ export class OmniboxManagerImpl implements OmniboxManager {
     const generation = ++this._statusMessageGeneration;
     const prevMode = this._mode;
     this._mode = OmniboxMode.StatusMessage;
-    raf.scheduleFullRedraw();
+
     if (durationMs === 0) return; // Don't auto-reset
     setTimeout(() => {
       if (this._statusMessageGeneration !== generation) return;
-      raf.scheduleFullRedraw();
+
       this._statusMessage = '';
       if (this._mode === OmniboxMode.StatusMessage) {
         this._mode = prevMode;
@@ -135,7 +132,6 @@ export class OmniboxManagerImpl implements OmniboxManager {
     });
 
     this._focusOmniboxNextRender = true;
-    raf.scheduleFullRedraw();
 
     return promise;
   }
@@ -160,7 +156,6 @@ export class OmniboxManagerImpl implements OmniboxManager {
   reset(focus = true): void {
     this.setMode(defaultMode, focus);
     this._omniboxSelectionIndex = 0;
-    raf.scheduleFullRedraw();
   }
 
   private rejectPendingPrompt() {

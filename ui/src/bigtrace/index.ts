@@ -19,7 +19,6 @@ import {defer} from '../base/deferred';
 import {reportError, addErrorHandler, ErrorDetails} from '../base/logging';
 import {initLiveReloadIfLocalhost} from '../core/live_reload';
 import {raf} from '../core/raf_scheduler';
-import {setScheduleFullRedraw} from '../widgets/raf';
 
 function getRoot() {
   // Works out the root directory where the content should be served from
@@ -70,9 +69,6 @@ function setupContentSecurityPolicy() {
 }
 
 function main() {
-  // Wire up raf for widgets.
-  setScheduleFullRedraw(() => raf.scheduleFullRedraw());
-
   setupContentSecurityPolicy();
 
   // Load the css. The load is asynchronous and the CSS is not ready by the time

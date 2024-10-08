@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {raf} from '../core/raf_scheduler';
 import {Engine, EngineAttrs} from '../trace_processor/engine';
 import {PageWithTraceAttrs} from './pages';
 import {QueryResult, UNKNOWN} from '../trace_processor/query_result';
@@ -102,8 +101,6 @@ class StatsSection implements m.ClassComponent<StatsSectionAttrs> {
         data.push(pickFields(it, statsSpec));
       }
       this.data = data;
-
-      raf.scheduleFullRedraw();
     });
   }
 
@@ -194,7 +191,6 @@ class TraceMetadata implements m.ClassComponent<EngineAttrs> {
         tableRows.push(pickFields(it, traceMetadataRowSpec));
       }
       this.data = tableRows;
-      raf.scheduleFullRedraw();
     });
   }
 
@@ -272,7 +268,6 @@ class AndroidGameInterventionList implements m.ClassComponent<EngineAttrs> {
         data.push(pickFields(it, androidGameInterventionRowSpec));
       }
       this.data = data;
-      raf.scheduleFullRedraw();
     });
   }
 
@@ -386,7 +381,6 @@ class PackageListSection implements m.ClassComponent<EngineAttrs> {
     }
 
     this.packageList = packageList;
-    raf.scheduleFullRedraw();
   }
 
   view() {

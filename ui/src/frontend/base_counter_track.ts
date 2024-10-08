@@ -415,8 +415,6 @@ export abstract class BaseCounterTrack implements Track {
       displayValueRange: [0, 0],
     };
     this.hover = undefined;
-
-    raf.scheduleFullRedraw();
   }
 
   // A method to render a context menu corresponding to switching the rendering

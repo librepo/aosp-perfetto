@@ -35,7 +35,6 @@ import {Button} from '../../widgets/button';
 import {Intent} from '../../widgets/common';
 import {getCurrentTrace} from '../../frontend/sidebar';
 import {convertTraceToPprofAndDownload} from '../../frontend/trace_converter';
-import {raf} from '../../core/raf_scheduler';
 import {globals} from '../../frontend/globals';
 import {Modal} from '../../widgets/modal';
 import {Router} from '../../frontend/router';
@@ -228,7 +227,6 @@ class HeapProfileFlamegraphDetailsPanel implements TrackEventDetailsPanel {
                 intent: Intent.Primary,
                 onclick: () => {
                   downloadPprof(this.trace.engine, this.upid, ts);
-                  raf.scheduleFullRedraw();
                 },
               }),
           ],
@@ -548,7 +546,6 @@ function maybeShowModal(type: ProfileType, heapGraphIncomplete: boolean) {
         text: 'Skip',
         action: () => {
           globals.dispatch(Actions.dismissFlamegraphModal({}));
-          raf.scheduleFullRedraw();
         },
       },
     ],
