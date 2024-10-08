@@ -16,6 +16,108 @@
       "message": "PTAnL, thanks!",
       "revId": "18d31bc3a675a4a6dc03b986e7a3745928aa415e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d0e037f_c2e242d2",
+        "filename": "ui/build.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-08T10:04:38Z",
+      "side": 1,
+      "message": "imho i\u0027d just do this inline where you need it. you are creating a function that is used only in one place. but not too strong on this. jus tnever a fun of \"this function is used only in one place\" (if you feel is a common pattern, then refactor also other usages).",
+      "range": {
+        "startLine": 848,
+        "startChar": 9,
+        "endLine": 848,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "525c5f98_254b64fc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/build.js",
+              "range": {
+                "startLine": 462,
+                "startChar": 0,
+                "endLine": 463,
+                "endChar": 0
+              },
+              "replacement": "    walk(stdlibDir)\n"
+            },
+            {
+              "path": "ui/build.js",
+              "range": {
+                "startLine": 845,
+                "startChar": 0,
+                "endLine": 857,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "18d31bc3a675a4a6dc03b986e7a3745928aa415e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "727b8df7_968675bd",
+        "filename": "ui/src/frontend/stdlib_docs.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-08T10:04:38Z",
+      "side": 1,
+      "message": "AppImpl.instance.rootUrl :)",
+      "range": {
+        "startLine": 19,
+        "startChar": 30,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "118d3551_16b03424",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/stdlib_docs.ts",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "import {AppImpl} from \u0027./app_impl\u0027;\n"
+            },
+            {
+              "path": "ui/src/frontend/stdlib_docs.ts",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "  const resp \u003d await fetch(`${AppImpl.instance.rootUrl}/stdlib_docs.json`);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "18d31bc3a675a4a6dc03b986e7a3745928aa415e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
