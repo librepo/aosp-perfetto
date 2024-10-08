@@ -191,6 +191,41 @@ struct PERFETTO_EXPORT_COMPONENT ThreadTrack : public Track {
 // A track for recording counter values with the TRACE_COUNTER macro. Counter
 // tracks can optionally be given units and other metadata. See
 // /protos/perfetto/trace/track_event/counter_descriptor.proto for details.
+class PERFETTO_EXPORT_COMPONENT NamedTrack : public Track {
+  // A random value mixed into named track uuids to avoid collisions with
+  // other types of tracks.
+  static constexpr uint64_t kCounterMagic = 0xCD571EC5EAD37024ul;
+
+ public:
+  NamedTrack(DynamicString name, Track parent = MakeProcessTrack())
+      : Track(internal::Fnv1a(name.value, name.length), parent),
+        static_name_(nullptr),
+        dynamic_name_(name) {}
+
+  constexpr NamedTrack(StaticString name, Track parent = MakeProcessTrack())
+      : Track(internal::Fnv1a(name.value), parent), static_name_(name) {}
+
+  // Construct a track using |ptr| as identifier within thread-scope.
+  // Shorthand for `Track::FromPointer(ptr, ThreadTrack::Current())`
+  // Usage: TRACE_EVENT_BEGIN("...", "...", perfetto::Track::ThreadScoped(this))
+  template <class TrackEventName>
+  static Track ThreadScoped(TrackEventName name, Track parent = Track()) {
+    if (parent.uuid == 0)
+      return NamedTrack(name, ThreadTrack::Current());
+    return NamedTrack(name, parent);
+  }
+
+  void Serialize(protos::pbzero::TrackDescriptor*) const;
+  protos::gen::TrackDescriptor Serialize() const;
+
+ private:
+  StaticString static_name_;
+  DynamicString dynamic_name_;
+};
+
+// A track for recording counter values with the TRACE_COUNTER macro. Counter
+// tracks can optionally be given units and other metadata. See
+// /protos/perfetto/trace/track_event/counter_descriptor.proto for details.
 class PERFETTO_EXPORT_COMPONENT CounterTrack : public Track {
   // A random value mixed into counter track uuids to avoid collisions with
   // other types of tracks.
