@@ -904,6 +904,8 @@ message AndroidCodecMetrics {
     optional string subsystem = 1;
     // energy consumed by this system
     optional double energy = 2;
+    // power for this run
+    optional double power = 3;
   }
 
   // have the energy usage for the codec running time
@@ -914,6 +916,8 @@ message AndroidCodecMetrics {
     optional int64 duration = 2;
     // enery breakdown by subsystem
     repeated EnergyBreakdown subsystem = 3;
+    // power for this subsystem
+    optional double power = 4;
   }
 
   repeated CpuUsage cpu_usage = 1;

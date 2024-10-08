@@ -360,8 +360,8 @@ avgFreqKhze
 threads (2(.perfetto.protos.AndroidCpuMetric.ThreadRthreads>
 core (2*.perfetto.protos.AndroidCpuMetric.CoreDataRcoreK
 	core_type (2..perfetto.protos.AndroidCpuMetric.CoreTypeDataRcoreTypeJ
-‘	
-3protos/perfetto/metrics/android/codec_metrics.protoperfetto.protos0protos/perfetto/metrics/android/cpu_metric.proto"–
+½	
+3protos/perfetto/metrics/android/codec_metrics.protoperfetto.protos0protos/perfetto/metrics/android/cpu_metric.proto"Â
 AndroidCodecMetricsJ
 	cpu_usage (2-.perfetto.protos.AndroidCodecMetrics.CpuUsageRcpuUsageY
 codec_function (22.perfetto.protos.AndroidCodecMetrics.CodecFunctionRcodecFunctionS
@@ -385,14 +385,16 @@ threadName"
 thread_cpu_ns (RthreadCpuNs
 num_threads (R
 numThreadsK
-	core_data (2..perfetto.protos.AndroidCpuMetric.CoreTypeDataRcoreDataJG
+	core_data (2..perfetto.protos.AndroidCpuMetric.CoreTypeDataRcoreDataJ]
 EnergyBreakdown
 	subsystem (	R	subsystem
-energy (Renergy 
+energy (Renergy
+power (Rpower¶
 EnergyUsage!
 total_energy (RtotalEnergy
 duration (RdurationR
-	subsystem (24.perfetto.protos.AndroidCodecMetrics.EnergyBreakdownR	subsystem
+	subsystem (24.perfetto.protos.AndroidCodecMetrics.EnergyBreakdownR	subsystem
+power (Rpower
 ò
 3protos/perfetto/metrics/android/camera_metric.protoperfetto.protos"©
 AndroidCameraMetricQ
