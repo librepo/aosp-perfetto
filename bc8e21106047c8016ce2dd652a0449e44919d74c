@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec3b8cdd_29415a43",
+        "filename": "BUILD",
+        "patchSetId": 12
+      },
+      "lineNbr": 6519,
+      "author": {
+        "id": 1112789
+      },
+      "writtenOn": "2024-10-08T06:36:12Z",
+      "side": 1,
+      "message": "OK, I changed to use `:zero` target. and dependency to `:lite` targets were removed.",
+      "parentUuid": "4bc380ca_50b15572",
+      "range": {
+        "startLine": 6514,
+        "startChar": 57,
+        "endLine": 6519,
+        "endChar": 48
+      },
+      "revId": "bc8e21106047c8016ce2dd652a0449e44919d74c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d436163_31cd9193",
@@ -204,6 +228,30 @@
       "side": 1,
       "message": "I removed this line and everything built succesfully?",
       "parentUuid": "500b2641_ce170a92",
+      "range": {
+        "startLine": 53,
+        "startChar": 13,
+        "endLine": 53,
+        "endChar": 17
+      },
+      "revId": "bc8e21106047c8016ce2dd652a0449e44919d74c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ade6e82_632dbfce",
+        "filename": "protos/perfetto/trace/track_event/BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1112789
+      },
+      "writtenOn": "2024-10-08T06:36:12Z",
+      "side": 1,
+      "message": "To propagate imported proto deps, some kind of dependency to above target is necessary.\nWithout this, I got file not found error like below with https://crrev.com/c/5897794 when we run this action remotely.\n```\n$ SISO_LIMITS\u003dfastlocal\u003d0 RBE_exec_strategy\u003dremote SISO_EXPERIMENTS\u003dno-fallback autoninja -C out/Default/ chrome                                                               \nuse SISO_LIMITS\u003dfastlocal\u003d0                                                                              \nninja: Entering directory `out/Default/\u0027                                                                 \nreapi instance: projects/rbe-chrome-untrusted/instances/default_instance                                                                                                                                           \n 3.38s load siso config                                                                                  \nSISO_EXPERIMENTS\u003dno-fallback enabled                                                                     \n 4.95s Regenerating ninja files                                                                                                                                                                                    \n 1.88s reloading                                                                                         \n 1.54s schedule pending:58684+ready:8164 (node:294195 edge:66848)                                                                                                                                                  \npre:0 local:0 remote:0                                                                                                                                                                                             \npre:45 local:1 remote:4 386.8/s cache:99.90%                                                             \nFAILED: 9d1973bf-6339-4b98-a670-5a8f66b5a5b9 \"./gen/third_party/perfetto/protos/perfetto/trace/android/android_track_event.descriptor\" ACTION //third_party/perfetto/protos/perfetto/trace/android:android_track_ev\nent_descriptor_gen(//build/toolchain/linux:clang_x64)                                                                                                                                                              \nerr: remote-exec f79d5722b600a9166ed68971ada8335cc1879eec9368d95886e8c0516e46673f/355 failed no-fallback: exit\u003d1                         \nsiso_rule:proto/protoc_wrapper                                                                           \ndigest:f79d5722b600a9166ed68971ada8335cc1879eec9368d95886e8c0516e46673f/355                              \n\"__third_party_perfetto_protos_perfetto_trace_android_android_track_event_descriptor_gen___build_toolchain_linux_clang_x64__rule\" \"./gen/third_party/perfetto/protos/perfetto/trace/android/android_track_event.des\ncriptor\"                                                                                                                                                                                                           \npython3 ../../tools/protoc_wrapper/protoc_wrapper.py protos/perfetto/trace/android/android_track_event.proto --protoc ./protoc --proto-in-dir ../../third_party/perfetto/ --exclude-imports --descriptor-set-out ge\nn/third_party/perfetto/protos/perfetto/trace/android/android_track_event.descriptor --descriptor-set-dependency-file gen/third_party/perfetto/protos/perfetto/trace/android/android_track_event.descriptor.d\nstdout:                                                                                                                                                                                                            \nprotos/perfetto/trace/track_event/track_event.proto: File not found.                                     \nprotos/perfetto/trace/android/android_track_event.proto:19:1: Import \"protos/perfetto/trace/track_event/track_event.proto\" was not found or had errors.\nprotos/perfetto/trace/android/android_track_event.proto:26:10: \"TrackEvent\" is not defined.              \nprotos/perfetto/trace/android/android_track_event.proto: \"TrackEvent\" is not defined.                    \nprotos/perfetto/trace/android/android_track_event.proto: \"TrackEvent\" is not defined.                                                                                                                              \nTraceback (most recent call last):                                                                       \n  File \"/b/f/w/out/Default/../../tools/protoc_wrapper/protoc_wrapper.py\", line 216, in \u003cmodule\u003e                                                                                                                    \n    main(sys.argv[1:])                                                                                                                                                                                             \n  File \"/b/f/w/out/Default/../../tools/protoc_wrapper/protoc_wrapper.py\", line 191, in main                                                                                                                        \n    with open(options.descriptor_set_dependency_file, \u0027rb\u0027) as f:                                                                                                                                                  \nFileNotFoundError: [Errno 2] No such file or directory: \u0027gen/third_party/perfetto/protos/perfetto/trace/android/android_track_event.descriptor.d\u0027                                                                  \nbuild failed: 1 steps failed: remote-exec f79d5722b600a9166ed68971ada8335cc1879eec9368d95886e8c0516e46673f/355 failed no-fallback: exit\u003d1                                                                          \nlocal:3177 remote:10 cache:8787 fallback:0 retry:0 skip:9787                                             \nreapi: ops: 9225(err:101) / r:27188(err:5) 2.44GiB / w:6295(err:1) 132.99MiB                                                                                                                                       \nfs: ops: 579523(err:242065) / r:195107(err:0) 9.35GiB / w:21278(err:360) 2.51GiB                                                                                                                                   \n44.16s Build Failure: 11974 done 1 failed 45087 remaining - 271.16/s                                     \n 1 steps failed: remote-exec f79d5722b600a9166ed68971ada8335cc1879eec9368d95886e8c0516e46673f/355 failed no-fallback: exit\u003d1\nsee ./out/Default/siso_output for command line and output                                                                                                                                                          \n or ./out/Default/siso.INFO                                                                              \nuse ./out/Default/siso_failed_commands.sh to re-run failed commands           \n```\n\nBut I changed to use `:zero` target to avoid runtime library dependency from `:lite` target.",
+      "parentUuid": "f54f944b_adc64a33",
       "range": {
         "startLine": 53,
         "startChar": 13,

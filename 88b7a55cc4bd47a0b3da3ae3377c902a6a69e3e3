@@ -39,6 +39,30 @@
       },
       "revId": "88b7a55cc4bd47a0b3da3ae3377c902a6a69e3e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e6f4575_d67ac3e5",
+        "filename": "protos/perfetto/trace/android/BUILD.gn",
+        "patchSetId": 14
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1112789
+      },
+      "writtenOn": "2024-10-08T06:36:12Z",
+      "side": 1,
+      "message": "Without this, I got file not found error when we run the action remoetely.\nThis is necessary to propagate input deps of imported protos from `android_track_event.proto`.",
+      "parentUuid": "39a9ac82_878f57ca",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 36
+      },
+      "revId": "88b7a55cc4bd47a0b3da3ae3377c902a6a69e3e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
