@@ -98,7 +98,7 @@ int SliceMipmapOperator::Create(sqlite3* db,
   }
   do {
     auto id =
-        static_cast<uint32_t>(sqlite3_column_int64(res->stmt.sqlite_stmt(), 0));
+        static_cast<int64_t>(sqlite3_column_int64(res->stmt.sqlite_stmt(), 0));
     int64_t ts = sqlite3_column_int64(res->stmt.sqlite_stmt(), 1);
     int64_t dur = sqlite3_column_int64(res->stmt.sqlite_stmt(), 2);
     auto depth =

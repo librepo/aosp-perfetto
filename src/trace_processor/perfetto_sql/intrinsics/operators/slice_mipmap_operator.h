@@ -53,7 +53,7 @@ namespace perfetto::trace_processor {
 struct SliceMipmapOperator : sqlite::Module<SliceMipmapOperator> {
   struct Slice {
     int64_t dur;
-    uint32_t id;
+    int64_t id;
     uint32_t idx;
   };
   struct Agg {
@@ -80,7 +80,7 @@ struct SliceMipmapOperator : sqlite::Module<SliceMipmapOperator> {
     struct Result {
       int64_t timestamp;
       int64_t dur;
-      uint32_t id;
+      int64_t id;
       uint32_t depth;
     };
     std::vector<Result> results;
