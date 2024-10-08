@@ -29,6 +29,8 @@
 
 #include "protos/perfetto/trace/trace.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
+#include "src/trace_processor/importers/perf_text/perf_text_event.h"
+#include "src/trace_processor/importers/perf_text/perf_text_sample_line_parser.h"
 
 namespace perfetto::trace_processor {
 namespace {
@@ -131,6 +133,8 @@ const char* TraceTypeToString(TraceType trace_type) {
       return "gecko";
     case kArtMethodTraceType:
       return "art_method";
+    case kPerfTextTraceType:
+      return "perf_text";
     case kUnknownTraceType:
       return "unknown";
   }
@@ -213,6 +217,10 @@ TraceType GuessTraceType(const uint8_t* data, size_t size) {
   if (AndroidLogEvent::IsAndroidLogcat(data, size)) {
     return kAndroidLogcatTraceType;
   }
+
+  // Perf text format.
+  if (perf_text_importer::IsPerfTextFormatTrace(data, size))
+    return kPerfTextTraceType;
 
   // Systrace with no header or leading HTML.
   if (base::StartsWith(start, " "))
