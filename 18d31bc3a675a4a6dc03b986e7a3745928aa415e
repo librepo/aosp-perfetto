@@ -69,6 +69,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "403de7ab_5d630a37",
+        "filename": "ui/build.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-08T10:33:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7d0e037f_c2e242d2",
+      "range": {
+        "startLine": 848,
+        "startChar": 9,
+        "endLine": 848,
+        "endChar": 27
+      },
+      "revId": "18d31bc3a675a4a6dc03b986e7a3745928aa415e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "727b8df7_968675bd",
@@ -116,6 +140,30 @@
           ]
         }
       ],
+      "revId": "18d31bc3a675a4a6dc03b986e7a3745928aa415e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aae0d79_0b5b7cea",
+        "filename": "ui/src/frontend/stdlib_docs.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-08T10:33:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "727b8df7_968675bd",
+      "range": {
+        "startLine": 19,
+        "startChar": 30,
+        "endLine": 19,
+        "endChar": 37
+      },
       "revId": "18d31bc3a675a4a6dc03b986e7a3745928aa415e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
