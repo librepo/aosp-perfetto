@@ -41,6 +41,11 @@ protos::gen::TrackDescriptor Track::Serialize() const {
   desc.set_uuid(uuid);
   if (parent_uuid)
     desc.set_parent_uuid(parent_uuid);
+  if (static_name) {
+    desc.set_static_name(static_name.value);
+  } else if (dynamic_name) {
+    desc.set_name(dynamic_name.value);
+  }
   return desc;
 }
 
@@ -119,11 +124,6 @@ void ThreadTrack::Serialize(protos::pbzero::TrackDescriptor* desc) const {
 protos::gen::TrackDescriptor CounterTrack::Serialize() const {
   auto desc = Track::Serialize();
   auto* counter = desc.mutable_counter();
-  if (static_name_) {
-    desc.set_static_name(static_name_.value);
-  } else {
-    desc.set_name(dynamic_name_.value);
-  }
 
   if (category_)
     counter->add_categories(category_);
