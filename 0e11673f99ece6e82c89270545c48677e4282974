@@ -54,6 +54,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e87c7499_ce4a9ee1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-10-09T17:10:37Z",
+      "side": 1,
+      "message": "Abandoning this per chat with Lalit.\n\nI\u0027ll look into solving this in trace processor by converting random int64s to uint32s at trace parsing time.",
+      "revId": "0e11673f99ece6e82c89270545c48677e4282974",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "663f847f_80f6b864",
