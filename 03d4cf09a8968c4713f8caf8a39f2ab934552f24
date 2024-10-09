@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c6354d0_12eb4edf",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-09T10:34:26Z",
+      "side": 1,
+      "message": "this.adopt(child) has side effects, so if we abort after this we could leave ourselves in a mess. Whatsmore, we need to find the index after the adopt() in case the two nodes have the same parent, as then the adopt() can change change the order.\n\nThough, given this is an exceptional circumstance, I suppose it doesn\u0027t matter if we leave ourselves in a mess. Though I\u0027d rather not.\n\nI\u0027m not too worried about performance for this particular bit of code, especially as were still O(N).",
+      "parentUuid": "120d5d78_b7a8ccfb",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 54
+      },
+      "revId": "03d4cf09a8968c4713f8caf8a39f2ab934552f24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b43f8cf6_180d7976",
         "filename": "ui/src/public/workspace.ts",
         "patchSetId": 4
