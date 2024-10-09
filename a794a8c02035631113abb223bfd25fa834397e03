@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b12df05b_727ebc95",
+        "filename": "test/trace_processor/diff_tests/parser/perf_text/tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-09T11:53:55Z",
+      "side": 1,
+      "message": "Please find part of the result where parent_id is not always null",
+      "range": {
+        "startLine": 60,
+        "startChar": 13,
+        "endLine": 60,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "52d060e1_e0640d70",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/parser/perf_text/tests.py",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "          0,\"[NULL]\",\"[kernel.kallsyms]\",\"[kernel.kallsyms]\",58096,58096\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a794a8c02035631113abb223bfd25fa834397e03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
