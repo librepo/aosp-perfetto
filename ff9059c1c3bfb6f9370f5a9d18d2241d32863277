@@ -16,6 +16,23 @@
       "message": "Unlock bypass frp",
       "revId": "ff9059c1c3bfb6f9370f5a9d18d2241d32863277",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94eb7a4c_041f8b8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-09T11:40:09Z",
+      "side": 1,
+      "message": "Same comments of the other cls:\n1. copyright headers missing\n2. Why is this not plumbed via initops?",
+      "revId": "ff9059c1c3bfb6f9370f5a9d18d2241d32863277",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
