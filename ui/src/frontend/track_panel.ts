@@ -51,6 +51,7 @@ interface TrackPanelAttrs {
   readonly revealOnCreate?: boolean;
   readonly topOffsetPx: number;
   readonly reorderable?: boolean;
+  readonly reorderNamespace?: string;
 }
 
 export class TrackPanel implements Panel {
@@ -84,6 +85,7 @@ export class TrackPanel implements Panel {
       revealOnCreate,
       topOffsetPx,
       reorderable = false,
+      reorderNamespace,
     } = this.attrs;
 
     const buttons = [
@@ -117,6 +119,7 @@ export class TrackPanel implements Panel {
       highlight: isHighlighted(node),
       isSummary: node.isSummary,
       reorderable,
+      reorderNamespace,
       onToggleCollapsed: () => {
         node.hasChildren && node.toggleCollapsed();
       },
@@ -149,14 +152,14 @@ export class TrackPanel implements Panel {
         const targetNode = node.workspace?.getTrackById(nodeId);
         if (targetNode !== undefined) {
           // Insert the target node before this one
-          targetNode.parent?.addChildBefore(targetNode, node);
+          node.parent?.addChildBefore(targetNode, node);
         }
       },
       onMoveAfter: (nodeId: string) => {
         const targetNode = node.workspace?.getTrackById(nodeId);
         if (targetNode !== undefined) {
           // Insert the target node after this one
-          targetNode.parent?.addChildAfter(targetNode, node);
+          node.parent?.addChildAfter(targetNode, node);
         }
       },
     });

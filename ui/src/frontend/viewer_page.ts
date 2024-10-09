@@ -280,6 +280,7 @@ export class ViewerPage implements m.ClassComponent<PageWithTraceAttrs> {
               const tr = globals.trackManager.getTrackRenderer(trackNode.uri);
               return new TrackPanel({
                 reorderable: true,
+                reorderNamespace: 'pinned',
                 node: trackNode,
                 trackRenderer: tr,
                 revealOnCreate: true,
@@ -288,6 +289,8 @@ export class ViewerPage implements m.ClassComponent<PageWithTraceAttrs> {
               });
             } else {
               return new TrackPanel({
+                reorderable: true,
+                reorderNamespace: 'pinned',
                 node: trackNode,
                 revealOnCreate: true,
                 indentationLevel: 0,
@@ -424,6 +427,8 @@ function renderTrackPanel(
     tr = globals.trackManager.getTrackRenderer(trackNode.uri);
   }
   return new TrackPanel({
+    reorderable: true,
+    reorderNamespace: 'scrolling',
     node: trackNode,
     trackRenderer: tr,
     indentationLevel: indent,

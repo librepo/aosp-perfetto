@@ -126,6 +126,9 @@ export interface TrackComponentAttrs {
   // Whether the shell should be draggable and emit drag/drop events.
   readonly reorderable?: boolean;
 
+  // Tracks can only be reordered within the same namespace.
+  readonly reorderNamespace?: string;
+
   // Mouse events.
   readonly onTrackContentMouseMove?: (
     pos: Point2D,
@@ -227,12 +230,13 @@ export class TrackWidget implements m.ClassComponent<TrackComponentAttrs> {
       collapsible,
       collapsed,
       reorderable = false,
+      reorderNamespace = 'default',
       onMoveAfter = () => {},
       onMoveBefore = () => {},
     } = attrs;
 
     return m(
-      `.pf-track-shell[data-track-node-id=${id}]`,
+      `.pf-track-shell[data-track-node-id=${id}][data-track-reorder-namespace=${reorderNamespace}]`,
       {
         className: classNames(collapsible && 'pf-clickable'),
         onclick: (e: MouseEvent) => {
@@ -245,10 +249,13 @@ export class TrackWidget implements m.ClassComponent<TrackComponentAttrs> {
         },
         draggable: reorderable,
         ondragstart: (e: DragEvent) => {
-          e.dataTransfer?.setData('text/plain', id);
+          e.dataTransfer?.setData(reorderNamespace, id);
         },
         ondragover: (e: DragEvent) => {
           if (!reorderable) {
+            return;
+          }
+          if (!e.dataTransfer?.types.includes(reorderNamespace)) {
             return;
           }
           const target = e.currentTarget as HTMLElement;
@@ -265,6 +272,9 @@ export class TrackWidget implements m.ClassComponent<TrackComponentAttrs> {
           if (!reorderable) {
             return;
           }
+          if (!e.dataTransfer?.types.includes(reorderNamespace)) {
+            return;
+          }
           const target = e.currentTarget as HTMLElement;
           const related = e.relatedTarget as HTMLElement | null;
           if (related && !target.contains(related)) {
@@ -276,7 +286,10 @@ export class TrackWidget implements m.ClassComponent<TrackComponentAttrs> {
           if (!reorderable) {
             return;
           }
-          const id = e.dataTransfer?.getData('text/plain');
+          if (!e.dataTransfer?.types.includes(reorderNamespace)) {
+            return;
+          }
+          const id = e.dataTransfer?.getData(reorderNamespace);
           const target = e.currentTarget as HTMLElement;
           const threshold = target.offsetHeight / 2;
           if (id !== undefined) {
