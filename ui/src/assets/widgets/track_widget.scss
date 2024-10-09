@@ -13,6 +13,7 @@
 // limitations under the License.
 
 @use "sass:math";
+@import "theme";
 
 .pf-track {
   --text-color-dark: hsl(213, 22%, 30%);
@@ -161,4 +162,11 @@
       );
     }
   }
+}
+
+.pf-track-crash-popup {
+  font-family: $pf-font;
+  display: flex;
+  flex-direction: column;
+  row-gap: 6px;
 }
