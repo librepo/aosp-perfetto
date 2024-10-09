@@ -16,6 +16,23 @@
       "message": "Steve: PTAL. I\u0027m not happy with this CL but also this unblocks some folk on Discord who are using global tracks with nesting. If you have some time, happy to discuss this more on how we can generalise.",
       "revId": "bbecf27e9110ac4308f913ab2452d112a4cdf862",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "544fe3e6_efa25a16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-09T10:24:55Z",
+      "side": 1,
+      "message": "I think this is fine to get folks unblocked. Let\u0027s discuss later how we want to tackle this in a more generic way.",
+      "revId": "bbecf27e9110ac4308f913ab2452d112a4cdf862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
