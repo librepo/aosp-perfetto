@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de5ae3c0_e639a76c",
+        "filename": "src/tracing/service/tracing_service_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3507,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-09T11:34:02Z",
+      "side": 1,
+      "message": "{} or it stays uninitialized",
+      "range": {
+        "startLine": 3507,
+        "startChar": 25,
+        "endLine": 3507,
+        "endChar": 26
+      },
+      "revId": "f68b1f5fefbf2845898625403a8dbdab04a8dc5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
