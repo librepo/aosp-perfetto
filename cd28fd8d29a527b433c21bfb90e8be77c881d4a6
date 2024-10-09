@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6db51cb3_66e655f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-09T12:26:03Z",
+      "side": 1,
+      "message": "PTAL, thanks!",
+      "revId": "cd28fd8d29a527b433c21bfb90e8be77c881d4a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b67a7dd9_d5caa5a2",
+        "filename": "ui/src/core_plugins/cpu_profile/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-09T12:26:03Z",
+      "side": 1,
+      "message": "@lalitm@google.com the actual track we end up selecting is fairly arbitrary, open to suggestions about which track we should prefer.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 11
+      },
+      "revId": "cd28fd8d29a527b433c21bfb90e8be77c881d4a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
