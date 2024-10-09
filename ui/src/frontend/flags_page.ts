@@ -16,8 +16,8 @@ import m from 'mithril';
 import {channelChanged, getNextChannel, setChannel} from '../common/channels';
 import {featureFlags, Flag, OverrideState} from '../core/feature_flags';
 import {raf} from '../core/raf_scheduler';
-import {PageAttrs} from './pages';
-import {Router} from './router';
+import {PageAttrs} from '../base/router';
+import {Router} from '../base/router';
 
 const RELEASE_PROCESS_URL =
   'https://perfetto.dev/docs/visualization/perfetto-ui-release-process';
