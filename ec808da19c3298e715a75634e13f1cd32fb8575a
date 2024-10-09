@@ -90,6 +90,30 @@
       ],
       "revId": "ec808da19c3298e715a75634e13f1cd32fb8575a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcfc6056_5924ca44",
+        "filename": "ui/src/widgets/track_widget.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-09T16:56:08Z",
+      "side": 1,
+      "message": "Done, see updated \u0027after\u0027 screenshot.",
+      "parentUuid": "e39c6d68_efacede3",
+      "range": {
+        "startLine": 63,
+        "startChar": 56,
+        "endLine": 72,
+        "endChar": 22
+      },
+      "revId": "ec808da19c3298e715a75634e13f1cd32fb8575a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
