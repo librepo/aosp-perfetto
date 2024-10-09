@@ -107,6 +107,13 @@ trace.add_atrace_end(ts=265, pid=APP_PID, tid=APP_TID)
 trace.add_atrace_begin(ts=270, pid=APP_PID, tid=APP_TID, buf='VerifyClass dl')
 trace.add_atrace_end(ts=275, pid=APP_PID, tid=APP_TID)
 
+# classInitialization slices within the startup.
+trace.add_atrace_begin(ts=276, pid=APP_PID, tid=APP_TID, buf='Landroid/s1')
+trace.add_atrace_end(ts=277, pid=APP_PID, tid=APP_TID)
+
+trace.add_atrace_begin(ts=278, pid=APP_PID, tid=APP_TID, buf='Landroid/s2')
+trace.add_atrace_end(ts=279, pid=APP_PID, tid=APP_TID)
+
 # VerifyClass slice outside the startup.
 trace.add_atrace_begin(ts=55, pid=APP_PID, tid=APP_TID, buf='VerifyClass xf')
 trace.add_atrace_end(ts=65, pid=APP_PID, tid=APP_TID)
