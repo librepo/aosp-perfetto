@@ -62,8 +62,8 @@ export class CrashButton implements m.ClassComponent<CrashButtonAttrs> {
 
   private renderErrorMessage(error: Error): m.Children {
     return m(
-      '',
-      'This track has crashed',
+      '.pf-track-crash-popup',
+      'Oops, this track has crashed!',
       m(Button, {
         label: 'Re-raise exception',
         intent: Intent.Primary,
