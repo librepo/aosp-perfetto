@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e9cfcec_bc23aaa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-09T15:48:39Z",
+      "side": 1,
+      "message": "Looks like the CI has broken, something to do with the idle detection perhaps?",
+      "revId": "38ab5f54707472378b6cdad2530e94c344b4322d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bad2bbf_ca4b87f8",
         "filename": "ui/src/core/app_impl.ts",
         "patchSetId": 6
