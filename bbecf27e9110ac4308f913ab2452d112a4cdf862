@@ -33,6 +33,24 @@
       "message": "I think this is fine to get folks unblocked. Let\u0027s discuss later how we want to tackle this in a more generic way.",
       "revId": "bbecf27e9110ac4308f913ab2452d112a4cdf862",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c7684ec_a495c164",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-09T10:26:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "af84630c_a45b132d",
+      "revId": "bbecf27e9110ac4308f913ab2452d112a4cdf862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
