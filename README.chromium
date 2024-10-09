@@ -1,6 +1,7 @@
 Name: Perfetto
 URL: https://android.googlesource.com/platform/external/perfetto/
-Version: unknown
+Version: N/A
+Revision: DEPS
 License: Apache2
 License File: LICENSE
 Security Critical: yes
