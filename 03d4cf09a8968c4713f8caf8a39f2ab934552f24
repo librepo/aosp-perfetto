@@ -16,6 +16,80 @@
       "message": "PTAL, thanks!",
       "revId": "03d4cf09a8968c4713f8caf8a39f2ab934552f24",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "120d5d78_b7a8ccfb",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-09T10:22:41Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this just be assertTrue(indexOfReference !\u003d\u003d -1) below? That would be more efficient?",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 54
+      },
+      "revId": "03d4cf09a8968c4713f8caf8a39f2ab934552f24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b43f8cf6_180d7976",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-09T10:22:41Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this just be `assertTrue(indexOfReference !\u003d\u003d -1)` below? That would be more efficient?",
+      "range": {
+        "startLine": 155,
+        "startChar": 40,
+        "endLine": 157,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ca4f8202_4c690d51",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/workspace.ts",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/public/workspace.ts",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "03d4cf09a8968c4713f8caf8a39f2ab934552f24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
