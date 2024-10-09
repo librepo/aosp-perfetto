@@ -81,6 +81,30 @@
       },
       "revId": "ad884ffc2ee7592997267c57261b17769a5d74d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f630c49_7a392567",
+        "filename": "ui/src/base/router.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-09T12:51:30Z",
+      "side": 1,
+      "message": "Discussed offline with Steve. for now we decided to move into core/router. There are few places (in lib/ and core_plugin) that depend on it, and the reality is that... they shouldn\u0027t . that info should just be injected via pages.\nI\u0027ll clean them later, for now this is a good compromise.",
+      "parentUuid": "2a44e063_39f05554",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 63
+      },
+      "revId": "ad884ffc2ee7592997267c57261b17769a5d74d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
