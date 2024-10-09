@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93b16295_9b1d383d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-09T18:12:40Z",
+      "side": 1,
+      "message": "This CL is just for review and comments. Please have a play with the CI build and let me know what you think of the UX.\n\n@lalitm mentioned putting it behind a command, or perhaps a flag? Let me know what you think about that too.",
+      "revId": "584e41fa174157d8016f47fbe016dae364003153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
