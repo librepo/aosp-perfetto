@@ -14,7 +14,6 @@
 
 import {DetailsPanel} from '../public/details_panel';
 import {TabDescriptor, TabManager} from '../public/tab';
-import {raf} from './raf_scheduler';
 
 export interface ResolvedTab {
   uri: string;
@@ -79,7 +78,6 @@ export class TabManagerImpl implements TabManager, Disposable {
       }
     }
     this._currentTab = uri;
-    raf.scheduleFullRedraw();
   }
 
   // Hide a tab in the tab bar pick a new tab to show.
@@ -111,7 +109,6 @@ export class TabManagerImpl implements TabManager, Disposable {
       // Otherwise just remove the tab
       this._openTabs = this._openTabs.filter((x) => x !== uri);
     }
-    raf.scheduleFullRedraw();
   }
 
   toggleTab(uri: string): void {

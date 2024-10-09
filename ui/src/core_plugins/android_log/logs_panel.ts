@@ -14,7 +14,6 @@
 
 import m from 'mithril';
 import {time, Time, TimeSpan} from '../../base/time';
-import {raf} from '../../core/raf_scheduler';
 import {DetailsShell} from '../../widgets/details_shell';
 import {Timestamp} from '../../frontend/widgets/timestamp';
 import {Engine} from '../../trace_processor/engine';
@@ -145,8 +144,6 @@ export class LogPanel implements m.ClassComponent<LogPanelAttrs> {
         visibleSpan,
         this.pagination,
       );
-
-      raf.scheduleFullRedraw();
     });
   }
 

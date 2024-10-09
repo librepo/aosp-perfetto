@@ -19,7 +19,6 @@ import {MetricVisualisation} from '../public/plugin';
 import {PerfettoPlugin, PluginDescriptor} from '../public/plugin';
 import {Flag, featureFlags} from './feature_flags';
 import {assertExists} from '../base/logging';
-import {raf} from './raf_scheduler';
 import {defaultPlugins} from './default_plugins';
 import {TraceImpl} from './trace_impl';
 
@@ -141,8 +140,6 @@ export class PluginManager {
     }
 
     this._plugins.set(id, pluginDetails);
-
-    raf.scheduleFullRedraw();
   }
 
   /**
@@ -235,7 +232,6 @@ export class PluginManager {
 async function doPluginTraceReady(pluginDetails: PluginDetails): Promise<void> {
   const {plugin, trace: traceContext} = pluginDetails;
   await Promise.resolve(plugin.onTraceReady?.(assertExists(traceContext)));
-  raf.scheduleFullRedraw();
 }
 
 async function doPluginTraceLoad(
@@ -251,8 +247,6 @@ async function doPluginTraceLoad(
   await Promise.resolve(plugin.onTraceLoad?.(trace));
   const loadTime = performance.now() - startTime;
   pluginDetails.previousOnTraceLoadTimeMillis = loadTime;
-
-  raf.scheduleFullRedraw();
 }
 
 async function doPluginTraceUnload(

@@ -14,7 +14,6 @@
 
 import {assertExists, assertTrue} from '../../base/logging';
 import {currentDateHourAndMinute} from '../../base/time';
-import {raf} from '../../core/raf_scheduler';
 import {globals} from '../../frontend/globals';
 import {autosaveConfigStore} from '../../frontend/record_config';
 import {
@@ -290,7 +289,6 @@ export class RecordingPageController {
     }
     this.setState(state);
     globals.dispatch(Actions.setRecordingStatus({status: undefined}));
-    raf.scheduleFullRedraw();
   }
 
   maybeClearRecordingState(tracingSessionWrapper: TracingSessionWrapper): void {
@@ -386,11 +384,10 @@ export class RecordingPageController {
 
     if (!this.target) {
       this.setState(RecordingState.NO_TARGET);
-      raf.scheduleFullRedraw();
+
       return;
     }
     this.setState(RecordingState.TARGET_SELECTED);
-    raf.scheduleFullRedraw();
 
     this.tracingSessionWrapper = this.createTracingSessionWrapper(this.target);
     this.tracingSessionWrapper.fetchTargetInfo();
@@ -477,7 +474,6 @@ export class RecordingPageController {
     // We redraw if:
     // 1. We received a correct buffer usage value.
     // 2. We receive a RecordingError.
-    raf.scheduleFullRedraw();
   }
 
   initFactories() {
@@ -524,7 +520,6 @@ export class RecordingPageController {
     // If the change happens for an existing target, the controller keeps the
     // currently selected target in focus.
     if (this.target && allTargets.includes(this.target)) {
-      raf.scheduleFullRedraw();
       return;
     }
     // If the change happens to a new target or the controller does not have a
@@ -545,7 +540,6 @@ export class RecordingPageController {
     globals.dispatch(Actions.setRecordingStatus({status: undefined}));
     // Redrawing because this method has changed the RecordingState, which will
     // affect the display of the record_page.
-    raf.scheduleFullRedraw();
   }
 
   private setState(state: RecordingState) {

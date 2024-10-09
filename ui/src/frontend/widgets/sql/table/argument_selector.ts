@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {raf} from '../../../../core/raf_scheduler';
 import {Spinner} from '../../../../widgets/spinner';
 import {
   TableColumn,
@@ -22,7 +21,6 @@ import {
   TableManager,
 } from './column';
 import {TextInput} from '../../../../widgets/text_input';
-import {scheduleFullRedraw} from '../../../../widgets/raf';
 import {hasModKey, modKey} from '../../../../base/hotkeys';
 import {MenuItem} from '../../../../widgets/menu';
 import {uuidv4} from '../../../../base/uuid';
@@ -49,7 +47,6 @@ export class ArgumentSelector
 
   private async load(attrs: ArgumentSelectorAttrs) {
     this.columns = await attrs.columnSet.discover(attrs.tableManager);
-    raf.scheduleFullRedraw();
   }
 
   view({attrs}: m.Vnode<ArgumentSelectorAttrs>) {
@@ -82,7 +79,6 @@ export class ArgumentSelector
           oninput: (event: Event) => {
             const eventTarget = event.target as HTMLTextAreaElement;
             this.searchText = eventTarget.value;
-            scheduleFullRedraw();
           },
           onkeydown: (event: KeyboardEvent) => {
             if (filtered.length === 0) return;

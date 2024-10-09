@@ -21,7 +21,6 @@ import {
   TimestampFormat,
   timestampFormat,
 } from '../../core/timestamp_format';
-import {raf} from '../../core/raf_scheduler';
 import {Anchor} from '../../widgets/anchor';
 import {MenuDivider, MenuItem, PopupMenu2} from '../../widgets/menu';
 import {globals} from '../globals';
@@ -95,7 +94,6 @@ export function menuItemForFormat(
     active: value === timestampFormat(),
     onclick: () => {
       setTimestampFormat(value);
-      raf.scheduleFullRedraw();
     },
   });
 }

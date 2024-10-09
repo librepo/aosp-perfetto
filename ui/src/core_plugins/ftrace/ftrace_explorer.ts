@@ -26,7 +26,6 @@ import {Timestamp} from '../../frontend/widgets/timestamp';
 import {FtraceFilter, FtraceStat} from './common';
 import {Engine} from '../../trace_processor/engine';
 import {LONG, NUM, STR, STR_NULL} from '../../trace_processor/query_result';
-import {raf} from '../../core/raf_scheduler';
 import {AsyncLimiter} from '../../base/async_limiter';
 import {Monitor} from '../../base/monitor';
 import {Button} from '../../widgets/button';
@@ -175,7 +174,6 @@ export class FtraceExplorer implements m.ClassComponent<FtraceExplorerAttrs> {
         this.pagination.count,
         attrs.filterStore.state,
       );
-      raf.scheduleFullRedraw();
     });
   }
 

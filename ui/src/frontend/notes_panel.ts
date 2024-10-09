@@ -124,7 +124,6 @@ export class NotesPanel implements Panel {
               globals.workspace.pinnedTracks.forEach((t) =>
                 globals.workspace.unpinTrack(t),
               );
-              raf.scheduleFullRedraw();
             },
             title: 'Clear all pinned tracks',
             icon: 'clear_all',

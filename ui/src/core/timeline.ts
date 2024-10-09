@@ -93,7 +93,6 @@ export class TimelineImpl implements Timeline {
       `Impossible select area: start [${start}] >= end [${end}]`,
     );
     this._selectedArea = {start, end, trackUris: tracks};
-    raf.scheduleFullRedraw();
   }
 
   deselectArea() {

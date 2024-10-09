@@ -14,7 +14,6 @@
 
 import m from 'mithril';
 import {SortDirection} from '../base/comparison_utils';
-import {raf} from '../core/raf_scheduler';
 
 export interface RegularPopupMenuItem {
   itemType: 'regular';
@@ -130,7 +129,6 @@ export class PopupMenuButton implements m.ClassComponent<PopupMenuButtonAttrs> {
     } else {
       popupHolder.clear();
     }
-    raf.scheduleFullRedraw();
   }
 
   renderItem(item: PopupMenuItem): m.Child {
@@ -160,7 +158,6 @@ export class PopupMenuButton implements m.ClassComponent<PopupMenuButtonAttrs> {
                 } else {
                   this.expandedGroups.add(item.itemId);
                 }
-                raf.scheduleFullRedraw();
               },
             },
             // Show text with up/down arrow, depending on expanded state.

@@ -17,7 +17,6 @@ import {App} from '../public/app';
 import {TraceImpl} from './trace_impl';
 import {CommandManagerImpl} from './command_manager';
 import {OmniboxManagerImpl} from './omnibox_manager';
-import {raf} from './raf_scheduler';
 import {SidebarManagerImpl} from './sidebar_manager';
 import {PluginManager} from './plugin_manager';
 import {NewEngineMode} from '../trace_processor/engine';
@@ -139,9 +138,7 @@ export class AppImpl implements App {
     return this.currentTrace;
   }
 
-  scheduleRedraw(): void {
-    raf.scheduleFullRedraw();
-  }
+  scheduleRedraw(): void {}
 
   forkForPlugin(pluginId: string): AppImpl {
     assertTrue(pluginId != CORE_PLUGIN_ID);
@@ -194,7 +191,6 @@ export class AppImpl implements App {
   // TraceController is turned into an async function.
   setIsLoadingTrace(loading: boolean) {
     this.appCtx.isLoadingTrace = loading;
-    raf.scheduleFullRedraw();
   }
 
   get rootUrl() {

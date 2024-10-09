@@ -16,7 +16,6 @@ import m from 'mithril';
 import {Brand} from '../../../../base/brand';
 import {Time} from '../../../../base/time';
 import {exists} from '../../../../base/utils';
-import {raf} from '../../../../core/raf_scheduler';
 import {Engine} from '../../../../trace_processor/engine';
 import {Row} from '../../../../trace_processor/query_result';
 import {
@@ -560,7 +559,6 @@ class DataController {
     }
 
     this.data = data;
-    raf.scheduleFullRedraw();
   }
 
   // Add a given expression to the list of expressions to fetch and return its

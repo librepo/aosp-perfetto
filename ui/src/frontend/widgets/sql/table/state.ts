@@ -24,7 +24,6 @@ import {
   tableColumnId,
 } from './column';
 import {buildSqlQuery} from './query_builder';
-import {raf} from '../../../../core/raf_scheduler';
 import {SortDirection} from '../../../../base/comparison_utils';
 import {assertTrue} from '../../../../base/logging';
 import {SqlTableDescription} from './table_description';
@@ -331,9 +330,6 @@ export class SqlTableState {
       this.rowCount = undefined;
     }
 
-    // Run a delayed UI update to avoid flickering if the query returns quickly.
-    raf.scheduleDelayedFullRedraw();
-
     if (!filtersMatch) {
       this.rowCount = await this.loadRowCount();
     }
@@ -343,8 +339,6 @@ export class SqlTableState {
     // If the request has changed since we started loading the data, do not update the state.
     if (this.request !== request) return;
     this.data = data;
-
-    raf.scheduleFullRedraw();
   }
 
   getTotalRowCount(): number | undefined {
@@ -444,7 +438,6 @@ export class SqlTableState {
       --toIndex;
     }
     this.columns.splice(toIndex, 0, column);
-    raf.scheduleFullRedraw();
   }
 
   getSelectedColumns(): TableColumn[] {

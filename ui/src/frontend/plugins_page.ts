@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {raf} from '../core/raf_scheduler';
 import {Button} from '../widgets/button';
 import {exists} from '../base/utils';
 import {PluginDescriptor} from '../public/plugin';
@@ -43,7 +42,6 @@ export class PluginsPage implements m.ClassComponent<PageAttrs> {
           onclick: async () => {
             for (const plugin of registeredPlugins) {
               await pluginManager.disablePlugin(plugin.pluginId);
-              raf.scheduleFullRedraw();
             }
           },
         }),
@@ -53,7 +51,6 @@ export class PluginsPage implements m.ClassComponent<PageAttrs> {
           onclick: async () => {
             for (const plugin of registeredPlugins) {
               await pluginManager.enablePlugin(plugin.pluginId);
-              raf.scheduleFullRedraw();
             }
           },
         }),
@@ -62,7 +59,6 @@ export class PluginsPage implements m.ClassComponent<PageAttrs> {
           label: 'Restore Defaults',
           onclick: async () => {
             await pluginManager.restoreDefaults();
-            raf.scheduleFullRedraw();
           },
         }),
       ),
@@ -108,7 +104,6 @@ function renderPluginRow(plugin: PluginDescriptor): m.Children {
         } else {
           await pluginManager.enablePlugin(pluginId);
         }
-        raf.scheduleFullRedraw();
       },
     }),
     exists(loadTime) ? m('span', `${loadTime.toFixed(1)} ms`) : m('span', `-`),

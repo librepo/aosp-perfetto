@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {raf} from '../core/raf_scheduler';
 import {Editor} from '../widgets/editor';
 import {VegaView} from '../widgets/vega_view';
 import {PageWithTraceAttrs} from './pages';
@@ -41,7 +40,6 @@ export class VizPage implements m.ClassComponent<PageWithTraceAttrs> {
       m(Editor, {
         onUpdate: (text: string) => {
           SPEC = text;
-          raf.scheduleFullRedraw();
         },
       }),
     );

@@ -31,7 +31,6 @@ import {RECORDING_V2_FLAG, featureFlags} from '../core/feature_flags';
 import {initLiveReload} from '../core/live_reload';
 import {raf} from '../core/raf_scheduler';
 import {initWasm} from '../trace_processor/wasm_engine_proxy';
-import {setScheduleFullRedraw} from '../widgets/raf';
 import {UiMain} from './ui_main';
 import {initCssConstants} from './css_constants';
 import {registerDebugGlobals} from './debug';
@@ -86,7 +85,7 @@ function setExtensionAvailability(available: boolean) {
 }
 
 function routeChange(route: Route) {
-  raf.scheduleFullRedraw();
+  m.redraw();
   maybeOpenTraceFromRoute(route);
   if (route.fragment) {
     // This needs to happen after the next redraw call. It's not enough
@@ -214,9 +213,6 @@ function main() {
     clearState: () => globals.dispatch(Actions.clearState({})),
   });
 
-  // Wire up raf for widgets.
-  setScheduleFullRedraw(() => raf.scheduleFullRedraw());
-
   // Load the css. The load is asynchronous and the CSS is not ready by the time
   // appendChild returns.
   const cssLoadPromise = defer<void>();
@@ -265,9 +261,7 @@ function main() {
   globals.serviceWorkerController.install();
 
   globals.store.subscribe(scheduleRafAndRunControllersOnStateChange);
-  globals.publishRedraw = () => raf.scheduleFullRedraw();
-
-  setupExtentionPort(extensionLocalChannel);
+  globals.publishRedraw = () => setupExtentionPort(extensionLocalChannel);
 
   // Put debug variables in the global scope for better debugging.
   registerDebugGlobals();
@@ -312,10 +306,6 @@ function onCssLoaded() {
     '/widgets': WidgetsPage,
   });
   router.onRouteChanged = routeChange;
-
-  raf.domRedraw = () => {
-    m.render(document.body, m(UiMain, router.resolve()));
-  };
 
   if (
     (location.origin.startsWith('http://localhost:') ||
@@ -369,7 +359,7 @@ function onCssLoaded() {
   });
 
   // Force one initial render to get everything in place
-  m.render(document.body, m(UiMain, router.resolve()));
+  m.mount(document.body, {view: () => m(UiMain, router.resolve())});
 
   // TODO(primiano): this injection is to break a cirular dependency. See
   // comment in sql_table_tab_interface.ts. Remove once we add an extension
@@ -439,7 +429,6 @@ function scheduleRafAndRunControllersOnStateChange(
 ) {
   // Only redraw if something actually changed
   if (oldState !== store.state) {
-    raf.scheduleFullRedraw();
   }
   // Run in a separate task to avoid avoid reentry.
   setTimeout(runControllers, 0);
