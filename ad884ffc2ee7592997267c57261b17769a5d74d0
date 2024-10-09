@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c30363c8_d98fbe88",
+        "filename": "ui/src/base/router.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-09T11:19:47Z",
+      "side": 1,
+      "message": "Should base depending on public be allowed? I thought it was only allowed the other way around?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "78bca66a_3bc1bfb6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/base/router.ts",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "import {RouteArgs, ROUTE_SCHEMA} from \u0027../public/route_schema/route_schema\u0027;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ad884ffc2ee7592997267c57261b17769a5d74d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
