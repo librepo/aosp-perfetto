@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e39c6d68_efacede3",
+        "filename": "ui/src/widgets/track_widget.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-09T14:59:58Z",
+      "side": 1,
+      "message": "Can we also mention if this is a plugin track (if it is?)",
+      "range": {
+        "startLine": 63,
+        "startChar": 56,
+        "endLine": 72,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5a90940e_d57dbb80",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/widgets/track_widget.ts",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "import {clamp} from \u0027../base/math_utils\u0027;\n"
+            },
+            {
+              "path": "ui/src/widgets/track_widget.ts",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "ui/src/widgets/track_widget.ts",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/widgets/track_widget.ts",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/widgets/track_widget.ts",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "  readonly error?: Error;\n"
+            },
+            {
+              "path": "ui/src/widgets/track_widget.ts",
+              "range": {
+                "startLine": 323,
+                "startChar": 0,
+                "endLine": 324,
+                "endChar": 0
+              },
+              "replacement": "          attrs.error \u0026\u0026\n            m(\n              Popup,\n              {\n                trigger: m(Button, {\n                  icon: Icons.Crashed,\n                  compact: true,\n                }),\n              },\n              m(\n                \u0027.pf-track-crash-popup\u0027,\n                \u0027Oops, this track has crashed!\u0027,\n                m(Button, {\n                  label: \u0027Re-raise exception\u0027,\n                  intent: Intent.Primary,\n                  className: Popup.DISMISS_POPUP_GROUP_CLASS,\n                  onclick: () \u003d\u003e {\n                    throw attrs.error;\n                  },\n                }),\n              ),\n            ),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ec808da19c3298e715a75634e13f1cd32fb8575a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
