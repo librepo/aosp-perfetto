@@ -39,6 +39,30 @@
       },
       "revId": "cd28fd8d29a527b433c21bfb90e8be77c881d4a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79bd4747_2c376455",
+        "filename": "ui/src/core_plugins/cpu_profile/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-09T12:39:30Z",
+      "side": 1,
+      "message": "Can we pick the one with the most samples? And really we should be picking the process track rather than the thread track.",
+      "parentUuid": "b67a7dd9_d5caa5a2",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 11
+      },
+      "revId": "cd28fd8d29a527b433c21bfb90e8be77c881d4a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
