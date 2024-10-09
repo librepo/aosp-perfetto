@@ -40,6 +40,30 @@
       ],
       "revId": "ad884ffc2ee7592997267c57261b17769a5d74d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a44e063_39f05554",
+        "filename": "ui/src/base/router.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-09T11:44:30Z",
+      "side": 1,
+      "message": "ah I didn\u0027t  realize about this.\nMaybe i\u0027ll just move the router to core/ then.\nwell spotted.\nAlso we shoudl improve the deps cehcker. today it\u0027s based on negative patterns that are to coomplicated. it should be based purely on allowlist",
+      "parentUuid": "c30363c8_d98fbe88",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 63
+      },
+      "revId": "ad884ffc2ee7592997267c57261b17769a5d74d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
