@@ -135,6 +135,30 @@
       },
       "revId": "d3e922d8e6569d113095a91ca3709ee8c1899f1c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36eb39a0_9d90932c",
+        "filename": "ui/src/core/trace_impl.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-09T10:58:46Z",
+      "side": 1,
+      "message": "Addressed this after offline chat. moved back to Router and just split pieces from router to avoid circ deps.",
+      "parentUuid": "416c75df_d4375376",
+      "range": {
+        "startLine": 357,
+        "startChar": 2,
+        "endLine": 357,
+        "endChar": 10
+      },
+      "revId": "d3e922d8e6569d113095a91ca3709ee8c1899f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
