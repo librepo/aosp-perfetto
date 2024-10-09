@@ -44,6 +44,8 @@ $pf-minimal-background-disabled: none;
 
 $pf-colour-thin-border: #aaa;
 
+$pf-focus-color: #64b5f6;
+
 @mixin focus {
-  outline: 2px auto #64b5f6;
+  outline: 2px auto $pf-focus-color;
 }
