@@ -20,7 +20,6 @@ import {Trace} from '../../public/trace';
 import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 import {NUM, NUM_NULL, STR_NULL} from '../../trace_processor/query_result';
 import {CpuProfileTrack} from './cpu_profile_track';
-import {getThreadUriPrefix} from '../../public/utils';
 import {exists} from '../../base/utils';
 import {
   metricsFromTableOrSubquery,
@@ -62,7 +61,7 @@ class CpuProfile implements PerfettoPlugin {
       const utid = it.utid;
       const upid = it.upid;
       const threadName = it.threadName;
-      const uri = `${getThreadUriPrefix(upid, utid)}_cpu_samples`;
+      const uri = makeCpuSampleTrackUri(utid);
       const title = `${threadName} (CPU Stack Samples)`;
       ctx.tracks.registerTrack({
         uri,
@@ -94,6 +93,32 @@ class CpuProfile implements PerfettoPlugin {
       group.addChildInOrder(track);
     }
   }
+  async onTraceReady(ctx: Trace): Promise<void> {
+    await selectPerfSample(ctx);
+  }
+}
+
+function makeCpuSampleTrackUri(utid: number): string {
+  return `thread${utid}.cpu_samples`;
+}
+
+async function selectPerfSample(ctx: Trace) {
+  const profile = await assertExists(ctx.engine).query(`
+    select distinct
+      utid
+    from cpu_profile_stack_sample
+    where utid != 0
+    limit 1
+  `);
+  if (profile.numRows() === 0) return;
+  const {utid} = profile.firstRow({utid: NUM});
+
+  // Create an area selection over the first process with a perf samples track
+  ctx.selection.selectArea({
+    start: ctx.traceInfo.start,
+    end: ctx.traceInfo.end,
+    trackUris: [makeCpuSampleTrackUri(utid)],
+  });
 }
 
 class CpuProfileSampleFlamegraphDetailsPanel implements TrackEventDetailsPanel {
