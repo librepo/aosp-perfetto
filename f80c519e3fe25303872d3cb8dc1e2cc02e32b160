@@ -16,6 +16,29 @@
       "message": "PTAL thanks!",
       "revId": "f80c519e3fe25303872d3cb8dc1e2cc02e32b160",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d4dcda1_2bedadab",
+        "filename": "test/trace_processor/diff_tests/parser/gecko/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-09T11:50:30Z",
+      "side": 1,
+      "message": "Please find something where parent_id is not always null",
+      "range": {
+        "startLine": 60,
+        "startChar": 15,
+        "endLine": 60,
+        "endChar": 26
+      },
+      "revId": "f80c519e3fe25303872d3cb8dc1e2cc02e32b160",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
