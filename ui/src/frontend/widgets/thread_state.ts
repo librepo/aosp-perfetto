@@ -58,7 +58,7 @@ export class ThreadStateRef implements m.ClassComponent<ThreadStateRefAttrs> {
 
           globals.selectionManager.selectSqlEvent(
             'thread_state',
-            vnode.attrs.id,
+            {id: vnode.attrs.id},
             {
               switchToCurrentSelectionTab:
                 vnode.attrs.switchToCurrentSelectionTab,

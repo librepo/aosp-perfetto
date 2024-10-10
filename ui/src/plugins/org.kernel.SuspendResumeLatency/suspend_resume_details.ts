@@ -140,7 +140,9 @@ export class SuspendResumeDetailsPanel implements TrackEventDetailsPanel {
     );
 
     if (trackDescriptor) {
-      globals.selectionManager.selectSqlEvent('thread_state', threadStateId);
+      globals.selectionManager.selectSqlEvent('thread_state', {
+        id: threadStateId,
+      });
       scrollTo({
         track: {uri: trackDescriptor.uri, expandGroup: true},
         time: {start: ts},
