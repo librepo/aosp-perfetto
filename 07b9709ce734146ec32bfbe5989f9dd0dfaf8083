@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05948487_b8527638",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1010334
+      },
+      "writtenOn": "2024-10-10T21:21:21Z",
+      "side": 1,
+      "message": "they should match \"L%;\" as in artmetric: https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:benchmark/benchmark-macro/src/main/java/androidx/benchmark/macro/Metric.kt;l\u003d725;drc\u003d70c6a61a8a85a6e84aacd409a72f8f5841a09510",
+      "revId": "07b9709ce734146ec32bfbe5989f9dd0dfaf8083",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd7fe25_f52a69f0",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1010334
+      },
+      "writtenOn": "2024-10-10T21:21:21Z",
+      "side": 1,
+      "message": "is this just reporting the sum? suggest also considering the count - it\u0027s a strong indicator of how many classes are loaded without pre-initialization via .art file",
+      "revId": "07b9709ce734146ec32bfbe5989f9dd0dfaf8083",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e938cf8_4ffc058b",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1010334
+      },
+      "writtenOn": "2024-10-10T21:21:21Z",
+      "side": 1,
+      "message": "most classes with initialization won\u0027t start with \"android\" and often not \"com\" either, instead look for \"L%;`\"\n\nif you want a more conservative match, the vast majority of these would have a slash in them, e.g. `LQ0/N;` (that\u0027s an obfuscated one, but even obfuscated classes typically have package names)",
+      "range": {
+        "startLine": 245,
+        "startChar": 59,
+        "endLine": 245,
+        "endChar": 67
+      },
+      "revId": "07b9709ce734146ec32bfbe5989f9dd0dfaf8083",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "262e77b3_3cc3d8a2",
+        "filename": "test/trace_processor/diff_tests/metrics/startup/android_startup_attribution.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1010334
+      },
+      "writtenOn": "2024-10-10T21:21:21Z",
+      "side": 1,
+      "message": "class init slices will start with an L and end with a semicolon, e.g. `Lkotlin/text/MatchResult;`",
+      "fixSuggestions": [
+        {
+          "fixId": "cb52b197_5fee8a60",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/metrics/startup/android_startup_attribution.py",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "# class init slices within the startup.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "07b9709ce734146ec32bfbe5989f9dd0dfaf8083",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
