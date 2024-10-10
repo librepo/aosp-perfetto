@@ -16,6 +16,23 @@
       "message": "I think a bunch of diff tests are failing: can you PTAL?",
       "revId": "974700e53c6883d795c700b0e281fc5511c08c6e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56a400ee_86229077",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-10-10T15:17:46Z",
+      "side": 1,
+      "message": "Should we check this in?",
+      "revId": "974700e53c6883d795c700b0e281fc5511c08c6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
