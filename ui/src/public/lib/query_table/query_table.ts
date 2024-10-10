@@ -165,9 +165,13 @@ class QueryTableRow implements m.ClassComponent<QueryTableRowAttrs> {
     _trackUuid: string,
     switchToCurrentSelectionTab: boolean,
   ) {
-    globals.selectionManager.selectSqlEvent('slice', sliceId, {
-      switchToCurrentSelectionTab,
-    });
+    globals.selectionManager.selectSqlEvent(
+      'slice',
+      {id: sliceId},
+      {
+        switchToCurrentSelectionTab,
+      },
+    );
   }
 }
 

@@ -46,7 +46,7 @@ export function goToSchedSlice(cpu: number, id: SchedSqlId, ts: time) {
   if (trackUri === undefined) {
     return;
   }
-  globals.selectionManager.selectSqlEvent('sched_slice', id);
+  globals.selectionManager.selectSqlEvent('sched_slice', {id});
   scrollTo({
     track: {uri: trackUri, expandGroup: true},
     time: {start: ts},
@@ -65,7 +65,7 @@ export class SchedRef implements m.ClassComponent<SchedRefAttrs> {
 
           globals.selectionManager.selectSqlEvent(
             'sched_slice',
-            vnode.attrs.id,
+            {id: vnode.attrs.id},
             {
               switchToCurrentSelectionTab:
                 vnode.attrs.switchToCurrentSelectionTab ?? true,

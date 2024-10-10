@@ -41,10 +41,14 @@ export interface SelectionManager {
    * Select a track event via a sql table name + id.
    *
    * @param sqlTableName - The name of the SQL table to resolve.
-   * @param id - The ID of the event in that table.
+   * @param event - Some key properties about the event.
    * @param opts - Additional options.
    */
-  selectSqlEvent(sqlTableName: string, id: number, opts?: SelectionOpts): void;
+  selectSqlEvent(
+    sqlTableName: string,
+    event: Partial<EventLike>,
+    opts?: SelectionOpts,
+  ): Promise<boolean>;
 
   /**
    * Create an area selection for the purposes of aggregation.
@@ -170,10 +174,16 @@ export function profileType(s: string): ProfileType {
   throw new Error('Unknown type ${s}');
 }
 
+export interface EventLike {
+  readonly id: number;
+  readonly ts: time;
+  readonly dur: duration;
+}
+
 export interface SqlSelectionResolver {
   readonly sqlTableName: string;
   readonly callback: (
-    id: number,
+    slice: Partial<EventLike>,
     sqlTable: string,
   ) => Promise<{trackUri: string; eventId: number} | undefined>;
 }

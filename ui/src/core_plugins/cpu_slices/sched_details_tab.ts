@@ -264,10 +264,9 @@ export class SchedSliceDetailsPanel implements TrackEventDetailsPanel {
     );
 
     if (trackDescriptor && data.sched.threadStateId) {
-      globals.selectionManager.selectSqlEvent(
-        'thread_state',
-        data.sched.threadStateId,
-      );
+      globals.selectionManager.selectSqlEvent('thread_state', {
+        id: data.sched.threadStateId,
+      });
       scrollTo({
         track: {uri: trackDescriptor.uri, expandGroup: true},
         time: {start: data.sched.ts},

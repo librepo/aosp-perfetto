@@ -62,7 +62,11 @@ export function addAndPinSliceTrack(
  * Retrieves the track key and scrolls to the desired slice
  */
 export function focusOnSlice(ctx: Trace, sqlSliceId: number) {
-  ctx.selection.selectSqlEvent('slice', sqlSliceId, {
-    scrollToSelection: true,
-  });
+  ctx.selection.selectSqlEvent(
+    'slice',
+    {id: sqlSliceId},
+    {
+      scrollToSelection: true,
+    },
+  );
 }
