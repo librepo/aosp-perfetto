@@ -68,8 +68,8 @@ def main():
   modules = defaultdict(list)
   # Add documentation from each file
   for path, sql in sql_outputs.items():
-    module_name = path.split("/")[0]
-    import_key = path.split(".sql")[0].replace("/", ".")
+    package = path.split("/")[0]
+    module_name = path.split(".sql")[0].replace("/", ".")
 
     docs = parse_file(path, sql)
 
@@ -83,9 +83,9 @@ def main():
       return 1
 
     file_dict = {
-        'import_key':
-            import_key,
-        'imports': [{
+        'module_name':
+            module_name,
+        'tables/views': [{
             'name': table.name,
             'desc': table.desc,
             'summary_desc': table.desc.split('\n\n')[0].replace('\n', ' '),
@@ -141,7 +141,7 @@ def main():
             },
         } for macro in docs.macros],
     }
-    modules[module_name].append(file_dict)
+    modules[package].append(file_dict)
 
   indent = None if args.minify else 4
 
