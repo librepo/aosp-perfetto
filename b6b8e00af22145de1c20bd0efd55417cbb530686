@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c2ab6f8_42569070",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-10-10T13:43:35Z",
+      "side": 1,
+      "message": "NamedTrack",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "b6b8e00af22145de1c20bd0efd55417cbb530686",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4beab954_a3c79b7d",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-10-10T13:43:35Z",
+      "side": 1,
+      "message": "Add a comment about the ID generation and when you may want to pass custom IDs.\n\nDo we really want to *always* include the track name into the ID generation of the track?",
+      "revId": "b6b8e00af22145de1c20bd0efd55417cbb530686",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
