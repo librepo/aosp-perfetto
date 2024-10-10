@@ -509,3 +509,9 @@ class AndroidMetrics(TestSuite):
           }
         }
         """))
+
+  def test_wattson_jank_cuj_rails_output(self):
+    return DiffTestBlueprint(
+        trace=DataPath('wattson_jank_cuj.pb'),
+        query=Metric("wattson_jank_cuj_rails"),
+        out=Path('wattson_jank_cuj_rails.out'))

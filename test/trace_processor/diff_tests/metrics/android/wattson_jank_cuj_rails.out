@@ -1,0 +1,126 @@
+wattson_jank_cuj_rails {
+  metric_version: 3
+  period_info {
+    period_id: 3
+    period_dur: 1033882989
+    cpu_subsystem {
+      estimated_mw: 588.551453
+      policy0 {
+        estimated_mw: 206.885727
+        cpu0 {
+          estimated_mw: 48.200874
+        }
+        cpu1 {
+          estimated_mw: 52.758167
+        }
+        cpu2 {
+          estimated_mw: 54.796875
+        }
+        cpu3 {
+          estimated_mw: 51.129807
+        }
+      }
+      policy4 {
+        estimated_mw: 238.698257
+        cpu4 {
+          estimated_mw: 136.624969
+        }
+        cpu5 {
+          estimated_mw: 102.073280
+        }
+      }
+      policy6 {
+        estimated_mw: 124.599953
+        cpu6 {
+          estimated_mw: 59.473373
+        }
+        cpu7 {
+          estimated_mw: 65.126579
+        }
+      }
+      dsu_scu {
+        estimated_mw: 18.367506
+      }
+    }
+  }
+  period_info {
+    period_id: 4
+    period_dur: 1102956461
+    cpu_subsystem {
+      estimated_mw: 495.969849
+      policy0 {
+        estimated_mw: 176.800064
+        cpu0 {
+          estimated_mw: 46.978123
+        }
+        cpu1 {
+          estimated_mw: 38.306576
+        }
+        cpu2 {
+          estimated_mw: 42.787342
+        }
+        cpu3 {
+          estimated_mw: 48.728027
+        }
+      }
+      policy4 {
+        estimated_mw: 196.383987
+        cpu4 {
+          estimated_mw: 97.974754
+        }
+        cpu5 {
+          estimated_mw: 98.409233
+        }
+      }
+      policy6 {
+        estimated_mw: 104.246399
+        cpu6 {
+          estimated_mw: 45.691574
+        }
+        cpu7 {
+          estimated_mw: 58.554829
+        }
+      }
+      dsu_scu {
+        estimated_mw: 18.539404
+      }
+    }
+  }
+  period_info {
+    period_id: 5
+    period_dur: 918050
+    cpu_subsystem {
+      estimated_mw: 193.804443
+      policy0 {
+        estimated_mw: 150.933533
+        cpu0 {
+          estimated_mw: 81.160004
+        }
+        cpu1 {
+          estimated_mw: 33.024807
+        }
+        cpu2 {
+          estimated_mw: 18.854155
+        }
+        cpu3 {
+          estimated_mw: 17.894569
+        }
+      }
+      policy4 {
+        estimated_mw: 33.230911
+        cpu4 {
+          estimated_mw: 28.510000
+        }
+        cpu5 {
+          estimated_mw: 4.720912
+        }
+      }
+      policy6 {
+        estimated_mw: 0.000000
+      }
+      dsu_scu {
+        estimated_mw: 9.640000
+      }
+    }
+  }
+}
