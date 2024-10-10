@@ -20,6 +20,7 @@ import {
   SelectionManager,
   AreaSelectionAggregator,
   SqlSelectionResolver,
+  EventLike,
 } from '../public/selection';
 import {TimeSpan} from '../base/time';
 import {raf} from './raf_scheduler';
@@ -78,7 +79,7 @@ export class SelectionManagerImpl implements SelectionManager {
       ?.track.getSelectionDetails?.(eventId);
 
     if (!exists(details)) {
-      throw new Error('Unable to resolve selection details');
+      return false;
     }
 
     this.setSelection(
@@ -90,6 +91,8 @@ export class SelectionManagerImpl implements SelectionManager {
       },
       opts,
     );
+
+    return true;
   }
 
   selectNote(args: {id: string}, opts?: SelectionOpts) {
@@ -181,14 +184,14 @@ export class SelectionManagerImpl implements SelectionManager {
 
   async resolveSqlEvent(
     sqlTableName: string,
-    id: number,
+    event: Partial<EventLike>,
   ): Promise<{eventId: number; trackUri: string} | undefined> {
     const matchingResolvers = this.selectionResolvers.filter(
       (r) => r.sqlTableName === sqlTableName,
     );
 
     for (const resolver of matchingResolvers) {
-      const result = await resolver.callback(id, sqlTableName);
+      const result = await resolver.callback(event, sqlTableName);
       if (result) {
         // If we have multiple resolvers for the same table, just return the first one.
         return result;
@@ -198,11 +201,14 @@ export class SelectionManagerImpl implements SelectionManager {
     return undefined;
   }
 
-  selectSqlEvent(sqlTableName: string, id: number, opts?: SelectionOpts): void {
-    this.resolveSqlEvent(sqlTableName, id).then((selection) => {
-      selection &&
-        this.selectTrackEvent(selection.trackUri, selection.eventId, opts);
-    });
+  async selectSqlEvent(
+    sqlTableName: string,
+    event: Partial<EventLike>,
+    opts?: SelectionOpts,
+  ) {
+    const details = await this.resolveSqlEvent(sqlTableName, event);
+    details && this.selectTrackEvent(details.trackUri, details.eventId, opts);
+    return exists(details);
   }
 
   private setSelection(selection: Selection, opts?: SelectionOpts) {
@@ -235,11 +241,15 @@ export class SelectionManagerImpl implements SelectionManager {
         });
         break;
       case 'cpu':
-        this.selectSqlEvent('sched_slice', eventId, {
-          clearSearch: false,
-          scrollToSelection: true,
-          switchToCurrentSelectionTab: true,
-        });
+        this.selectSqlEvent(
+          'sched_slice',
+          {id: eventId},
+          {
+            clearSearch: false,
+            scrollToSelection: true,
+            switchToCurrentSelectionTab: true,
+          },
+        );
         break;
       case 'log':
         // TODO(stevegolton): Get log selection working.
@@ -247,11 +257,15 @@ export class SelectionManagerImpl implements SelectionManager {
       case 'slice':
         // Search results only include slices from the slice table for now.
         // When we include annotations we need to pass the correct table.
-        this.selectSqlEvent('slice', eventId, {
-          clearSearch: false,
-          scrollToSelection: true,
-          switchToCurrentSelectionTab: true,
-        });
+        this.selectSqlEvent(
+          'slice',
+          {id: eventId},
+          {
+            clearSearch: false,
+            scrollToSelection: true,
+            switchToCurrentSelectionTab: true,
+          },
+        );
         break;
       default:
         assertUnreachable(source);

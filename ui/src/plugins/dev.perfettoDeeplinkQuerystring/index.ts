@@ -19,11 +19,13 @@
 
 import {Trace} from '../../public/trace';
 import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
-import {NUM, STR} from '../../trace_processor/query_result';
 import {addQueryResultsTab} from '../../public/lib/query_table/query_result_tab';
-import {Time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {RouteArgs} from '../../public/route_schema';
 import {App} from '../../public/app';
+import {exists} from '../../base/utils';
+
+// ?tableName=thread_state&ts=39978672284068&dur=18995809
 
 class DeeplinkQuerystring implements PerfettoPlugin {
   private routeArgsForFirstTrace?: RouteArgs;
@@ -73,50 +75,24 @@ function zoomPendingDeeplink(trace: Trace, visStart: string, visEnd: string) {
 }
 
 async function selectInitialRouteArgs(trace: Trace, args: RouteArgs) {
-  const conditions = [];
-  const {ts, dur} = args;
+  const {tableName = 'slice', ts, dur} = args;
 
-  if (ts !== undefined) {
-    conditions.push(`ts = ${ts}`);
-  }
-  if (dur !== undefined) {
-    conditions.push(`dur = ${dur}`);
-  }
-
-  if (conditions.length === 0) {
+  // We need at least a ts
+  if (!exists(ts)) {
     return;
   }
 
-  const query = `
-      select
-        id,
-        track_id as traceProcessorTrackId,
-        type
-      from slice
-      where ${conditions.join(' and ')}
-    ;`;
-
-  const result = await trace.engine.query(query);
-  if (result.numRows() > 0) {
-    const row = result.firstRow({
-      id: NUM,
-      traceProcessorTrackId: NUM,
-      type: STR,
-    });
-
-    const id = row.traceProcessorTrackId;
-    const track = trace.workspace.flatTracks.find(
-      (t) =>
-        t.uri && trace.tracks.getTrack(t.uri)?.tags?.trackIds?.includes(id),
-    );
-    if (track === undefined) {
-      return;
-    }
-    trace.selection.selectSqlEvent('slice', row.id, {
+  await trace.selection.selectSqlEvent(
+    tableName,
+    {
+      ts: Time.fromRaw(ts ? BigInt(ts) : undefined),
+      dur: Duration.fromRaw(dur ? BigInt(dur) : undefined),
+    },
+    {
       scrollToSelection: true,
       switchToCurrentSelectionTab: false,
-    });
-  }
+    },
+  );
 }
 
 export const plugin: PluginDescriptor = {

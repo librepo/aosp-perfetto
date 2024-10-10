@@ -542,9 +542,13 @@ export class FlowManager {
             ?.tags?.trackIds?.includes(flowPoint.trackId);
         });
         if (track) {
-          this.selectionMgr.selectSqlEvent('slice', flowPoint.sliceId, {
-            scrollToSelection: true,
-          });
+          this.selectionMgr.selectSqlEvent(
+            'slice',
+            {id: flowPoint.sliceId},
+            {
+              scrollToSelection: true,
+            },
+          );
         }
       }
     }
