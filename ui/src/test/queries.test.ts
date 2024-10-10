@@ -34,7 +34,7 @@ test('omnibox query', async () => {
   await omnibox.press(':');
   await pth.waitForPerfettoIdle();
   await omnibox.fill(
-    'select id, ts, dur, name, track_id from slices limit 100',
+    'select id, type, ts, dur, name, track_id from slices limit 100',
   );
   await pth.waitForPerfettoIdle();
   await omnibox.press('Enter');

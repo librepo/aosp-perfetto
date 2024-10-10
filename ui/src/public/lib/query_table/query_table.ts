@@ -13,10 +13,8 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {BigintMath} from '../../../base/bigint_math';
 import {copyToClipboard} from '../../../base/clipboard';
 import {isString} from '../../../base/object_utils';
-import {Time} from '../../../base/time';
 import {QueryResponse} from './queries';
 import {Row} from '../../../trace_processor/query_result';
 import {Anchor} from '../../../widgets/anchor';
@@ -26,7 +24,6 @@ import {DetailsShell} from '../../../widgets/details_shell';
 import {downloadData} from '../../../frontend/download_utils';
 import {globals} from '../../../frontend/globals';
 import {Router} from '../../../core/router';
-import {scrollTo} from '../../scroll_helper';
 
 interface QueryTableRowAttrs {
   row: Row;
@@ -141,33 +138,13 @@ class QueryTableRow implements m.ClassComponent<QueryTableRowAttrs> {
     row: Row & Sliceish,
     switchToCurrentSelectionTab: boolean,
   ) {
-    const trackId = Number(row.track_id);
-    const sliceStart = Time.fromRaw(BigInt(row.ts));
-    // row.dur can be negative. Clamp to 1ns.
-    const sliceDur = BigintMath.max(BigInt(row.dur), 1n);
-    const trackUri = globals.trackManager.findTrack((td) =>
-      td.tags?.trackIds?.includes(trackId),
-    )?.uri;
-    if (trackUri !== undefined) {
-      scrollTo({
-        track: {uri: trackUri, expandGroup: true},
-        time: {start: sliceStart, end: Time.add(sliceStart, sliceDur)},
+    const sliceId = getSliceId(row);
+    if (sliceId !== undefined) {
+      globals.selectionManager.selectSqlEvent('slice', sliceId, {
+        switchToCurrentSelectionTab,
+        scrollToSelection: true,
       });
-      const sliceId = getSliceId(row);
-      if (sliceId !== undefined) {
-        this.selectSlice(sliceId, trackUri, switchToCurrentSelectionTab);
-      }
     }
-  }
-
-  private selectSlice(
-    sliceId: number,
-    _trackUuid: string,
-    switchToCurrentSelectionTab: boolean,
-  ) {
-    globals.selectionManager.selectSqlEvent('slice', sliceId, {
-      switchToCurrentSelectionTab,
-    });
   }
 }
 
