@@ -110,6 +110,30 @@
       ],
       "revId": "4199bfa7b019aa0530b7966570ba4a459f85bad5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ade784d_d3e11713",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidDmabuf/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-10-10T13:02:30Z",
+      "side": 1,
+      "message": "Not sure how much of a difference it makes, changed it to something simpler. Let me know if you also want the queries themselves to be separate",
+      "parentUuid": "aa15456c_d16bff79",
+      "range": {
+        "startLine": 34,
+        "startChar": 46,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "4199bfa7b019aa0530b7966570ba4a459f85bad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
