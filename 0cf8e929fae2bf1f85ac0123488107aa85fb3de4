@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3515127_c67ee90c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/devfreq.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-10T10:07:21Z",
+      "side": 1,
+      "message": "Please use counter_leading_intervals! function. It is a lot more powerful than this operation and should be faster. Also removes counters that should be skipped (are the same than previous value)",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 23
+      },
+      "revId": "0cf8e929fae2bf1f85ac0123488107aa85fb3de4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
