@@ -60,7 +60,8 @@ class CpuSlices implements PerfettoPlugin {
 
     ctx.selection.registerSqlSelectionResolver({
       sqlTableName: 'sched_slice',
-      callback: async (id: number) => {
+      callback: async ({id}) => {
+        if (id === undefined) return undefined;
         const result = await ctx.engine.query(`
           select
             cpu

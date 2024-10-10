@@ -22,6 +22,7 @@ import {ThreadSliceTrack} from '../../frontend/thread_slice_track';
 import {removeFalsyValues} from '../../base/array_utils';
 import {getOrCreateGroupForThread} from '../../public/standard_groups';
 import {TrackNode} from '../../public/workspace';
+import {exists} from '../../base/utils';
 
 function uriForSliceTrack(
   upid: number | null,
@@ -126,31 +127,47 @@ class ThreadSlicesPlugin implements PerfettoPlugin {
 
     ctx.selection.registerSqlSelectionResolver({
       sqlTableName: tableName,
-      callback: async (id: number) => {
+      callback: async ({id, ts, dur}) => {
+        const conditions = [];
+
+        if (exists(id)) {
+          conditions.push(`slice.id = ${id}`);
+        }
+
+        if (exists(ts)) {
+          conditions.push(`slice.ts = ${ts}`);
+        }
+
+        if (exists(dur)) {
+          conditions.push(`slice.dur = ${dur}`);
+        }
+
         const result = await ctx.engine.query(`
           select
             tt.utid as utid,
             t.upid as upid,
-            track_id as trackId
+            track_id as trackId,
+            slice.id as eventId
           from
             slice
             join thread_track tt on slice.track_id = tt.id
             join _threads_with_kernel_flag t using(utid)
-          where slice.id = ${id}
+          where ${conditions.join(' AND ')}
         `);
 
         if (result.numRows() === 0) {
           return undefined;
         }
 
-        const {upid, utid, trackId} = result.firstRow({
+        const {upid, utid, trackId, eventId} = result.firstRow({
           upid: NUM_NULL,
           utid: NUM,
           trackId: NUM,
+          eventId: NUM,
         });
 
         return {
-          eventId: id,
+          eventId,
           trackUri: uriForSliceTrack(upid, utid, trackId),
         };
       },

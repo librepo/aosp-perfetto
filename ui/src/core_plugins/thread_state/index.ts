@@ -26,6 +26,7 @@ import {TrackNode} from '../../public/workspace';
 import {getOrCreateGroupForThread} from '../../public/standard_groups';
 import {ThreadStateSelectionAggregator} from './thread_state_selection_aggregator';
 import {ThreadStateDetailsPanel} from './thread_state_details_panel';
+import {exists} from '../../base/utils';
 
 function uriForThreadStateTrack(upid: number | null, utid: number): string {
   return `${getThreadUriPrefix(upid, utid)}_state`;
@@ -112,24 +113,40 @@ class ThreadState implements PerfettoPlugin {
 
     ctx.selection.registerSqlSelectionResolver({
       sqlTableName: 'thread_state',
-      callback: async (id: number) => {
+      callback: async ({id, ts, dur}) => {
+        const conditions = [];
+
+        if (exists(id)) {
+          conditions.push(`thread_state.id = ${id}`);
+        }
+
+        if (exists(ts)) {
+          conditions.push(`thread_state.ts = ${ts}`);
+        }
+
+        if (exists(dur)) {
+          conditions.push(`thread_state.dur = ${dur}`);
+        }
+
         const result = await ctx.engine.query(`
           select
             thread_state.utid,
-            thread.upid
+            thread.upid,
+            thread_state.id as eventId
           from
             thread_state
             join thread on thread_state.utid = thread.id
-          where thread_state.id = ${id}
+          where ${conditions.join(' AND ')}
         `);
 
-        const {upid, utid} = result.firstRow({
+        const {upid, utid, eventId} = result.firstRow({
           upid: NUM_NULL,
           utid: NUM,
+          eventId: NUM,
         });
 
         return {
-          eventId: id,
+          eventId,
           trackUri: uriForThreadStateTrack(upid, utid),
         };
       },

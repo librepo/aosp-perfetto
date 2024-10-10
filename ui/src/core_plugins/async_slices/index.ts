@@ -41,7 +41,8 @@ class AsyncSlicePlugin implements PerfettoPlugin {
 
     ctx.selection.registerSqlSelectionResolver({
       sqlTableName: 'slice',
-      callback: async (id: number) => {
+      callback: async ({id}) => {
+        if (id === undefined) return undefined;
         // Locate the track for a given id in the slice table
         const result = await ctx.engine.query(`
           select

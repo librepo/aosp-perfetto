@@ -203,13 +203,13 @@ export function deserializeAppStatePhase2(
         selMgr.selectTrackEvent(sel.trackKey, parseInt(sel.eventId));
         break;
       case 'LEGACY_SCHED_SLICE':
-        selMgr.selectSqlEvent('sched_slice', sel.id);
+        selMgr.selectSqlEvent('sched_slice', {id: sel.id});
         break;
       case 'LEGACY_SLICE':
-        selMgr.selectSqlEvent('slice', sel.id);
+        selMgr.selectSqlEvent('slice', {id: sel.id});
         break;
       case 'LEGACY_THREAD_STATE':
-        selMgr.selectSqlEvent('thread_slice', sel.id);
+        selMgr.selectSqlEvent('thread_slice', {id: sel.id});
         break;
     }
   }
