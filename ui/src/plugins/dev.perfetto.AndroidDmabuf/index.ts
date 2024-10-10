@@ -12,16 +12,19 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Trace} from '../../public/trace';
-import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
+import {globals} from '../../frontend/globals';
 import {
   SimpleCounterTrack,
   SimpleCounterTrackConfig,
 } from '../../frontend/simple_counter_track';
+import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
+import {
+  getOrCreateGroupForProcess,
+  getOrCreateGroupForThread,
+} from '../../public/standard_groups';
+import {Trace} from '../../public/trace';
 import {TrackNode} from '../../public/workspace';
-import {globals} from '../../frontend/globals';
-import {getOrCreateGroupForProcess} from '../../public/standard_groups';
-import {NUM} from '../../trace_processor/query_result';
+import {NUM, STR} from '../../trace_processor/query_result';
 
 class AndroidDmabuf implements PerfettoPlugin {
   async onTraceLoad(ctx: Trace): Promise<void> {
@@ -29,19 +32,31 @@ class AndroidDmabuf implements PerfettoPlugin {
     await e.query(`INCLUDE PERFETTO MODULE android.memory.dmabuf`);
     await e.query(`
       CREATE PERFETTO TABLE _android_memory_cumulative_dmabuf AS
-      SELECT upid, ts, SUM(buf_size) OVER(PARTITION BY upid ORDER BY ts) AS value
-      FROM android_dmabuf_allocs`);
+      WITH allocs AS (
+        SELECT
+          CASE WHEN upid IS NOT NULL THEN 'upid' ELSE 'utid' END AS id_type,
+          COALESCE(upid, utid) AS id,
+          ts,
+          buf_size
+        FROM android_dmabuf_allocs
+      )
+      SELECT
+        id_type,
+        id,
+        ts,
+        SUM(buf_size) OVER(PARTITION BY id_type, id ORDER BY ts) AS value
+      FROM allocs;`);
 
     const pids = await e.query(
-      `SELECT DISTINCT upid FROM _android_memory_cumulative_dmabuf`,
+      `SELECT DISTINCT id_type, id FROM _android_memory_cumulative_dmabuf`,
     );
-    const it = pids.iter({upid: NUM});
+    const it = pids.iter({id_type: STR, id: NUM});
     for (; it.valid(); it.next()) {
-      const upid = it.upid;
-      const uri = `/android_process_dmabuf_${upid}`;
+      const uri = `/android_process_dmabuf_${it.id_type}_${it.id}`;
       const config: SimpleCounterTrackConfig = {
         data: {
-          sqlSource: `SELECT ts, value FROM _android_memory_cumulative_dmabuf WHERE upid = ${upid}`,
+          sqlSource: `SELECT ts, value FROM _android_memory_cumulative_dmabuf
+               WHERE id_type = '${it.id_type}' AND id = ${it.id}`,
           columns: ['ts', 'value'],
         },
         columns: {ts: 'ts', value: 'value'},
@@ -52,10 +67,16 @@ class AndroidDmabuf implements PerfettoPlugin {
         title: `dmabuf allocs`,
         track: new SimpleCounterTrack(ctx, {trackUri: uri}, config),
       });
-      const track = new TrackNode({uri, title: 'mem.dmabuf.alloc'});
-      getOrCreateGroupForProcess(globals.workspace, upid).addChildInOrder(
-        track,
-      );
+      const track = new TrackNode({uri, title: 'dmabuf allocs'});
+      if (it.id_type === 'upid') {
+        getOrCreateGroupForProcess(globals.workspace, it.id).addChildInOrder(
+          track,
+        );
+      } else {
+        getOrCreateGroupForThread(globals.workspace, it.id).addChildInOrder(
+          track,
+        );
+      }
     }
   }
 }
