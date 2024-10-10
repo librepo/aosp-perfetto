@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a3c35ab_cd583766",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-10-10T19:32:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c2ab6f8_42569070",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "b6b8e00af22145de1c20bd0efd55417cbb530686",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4beab954_a3c79b7d",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-10-10T13:43:35Z",
       "side": 1,
       "message": "Add a comment about the ID generation and when you may want to pass custom IDs.\n\nDo we really want to *always* include the track name into the ID generation of the track?",
+      "revId": "b6b8e00af22145de1c20bd0efd55417cbb530686",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a00d6ac_4170a318",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-10-10T19:32:13Z",
+      "side": 1,
+      "message": "Done for comment.\n\n\u003e Do we really want to always include the track name into the ID generation of the track?\n\nI think yes; I don\u0027t see a use case for not using name to differentiate tracks.\nGiven we didn\u0027t have this API before, we can always set track descriptor like we currently do.",
+      "parentUuid": "4beab954_a3c79b7d",
       "revId": "b6b8e00af22145de1c20bd0efd55417cbb530686",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
