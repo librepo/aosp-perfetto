@@ -1,0 +1,115 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa15456c_d16bff79",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidDmabuf/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-10T10:47:20Z",
+      "side": 1,
+      "message": "Instead of this, can we not just return utid and upid both and then rely on upid null to decide what to do below? Feels like that would be alot cleaner?",
+      "range": {
+        "startLine": 34,
+        "startChar": 46,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a430ca41_bfddf177",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidDmabuf/index.ts",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidDmabuf/index.ts",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "        upid,\n        utid,\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidDmabuf/index.ts",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "        SUM(buf_size) OVER(PARTITION BY upid, utid ORDER BY ts) AS value\n      FROM android_dmabuf_allocs;`);\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidDmabuf/index.ts",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "      `SELECT DISTINCT upid, utid FROM _android_memory_cumulative_dmabuf`,\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidDmabuf/index.ts",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "    const it \u003d pids.iter({upid: NUM, utid: NUM});\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidDmabuf/index.ts",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "      const uri \u003d `/android_process_dmabuf_${it.upid}_${it.utid}`;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidDmabuf/index.ts",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "               WHERE upid \u003d ${it.upid} AND utid \u003d ${it.utid}`,\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidDmabuf/index.ts",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "      if (it.upid !\u003d\u003d 0) {\n        getOrCreateGroupForProcess(globals.workspace, it.upid).addChildInOrder(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4199bfa7b019aa0530b7966570ba4a459f85bad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
