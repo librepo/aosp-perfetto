@@ -50,6 +50,30 @@
       ],
       "revId": "a7b705031ab9ca57d4c6e784933e5d410d5e462c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf0aa102_701dd1ab",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-11T18:37:45Z",
+      "side": 1,
+      "message": "We have to keep PerfettoTeHlExtraNamedTrack anyway for backwards compatibility, so we might as well use it. WDYT?",
+      "parentUuid": "c6fb8920_99585cbe",
+      "range": {
+        "startLine": 330,
+        "startChar": 8,
+        "endLine": 330,
+        "endChar": 31
+      },
+      "revId": "a7b705031ab9ca57d4c6e784933e5d410d5e462c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
