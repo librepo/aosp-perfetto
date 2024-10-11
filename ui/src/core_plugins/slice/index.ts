@@ -12,12 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {addSqlTableTab} from '../../frontend/sql_table_tab_interface';
 import {sqlTableRegistry} from '../../frontend/widgets/sql/table/sql_table_registry';
 import {Trace} from '../../public/trace';
 import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 import {getSliceTable} from './table';
 import {AsyncAndThreadSliceSelectionAggregator} from './async_and_thread_slice_selection_aggregator';
+import {extensions} from '../../public/lib/extensions';
 
 class SlicePlugin implements PerfettoPlugin {
   async onTraceLoad(ctx: Trace) {
@@ -30,7 +30,7 @@ class SlicePlugin implements PerfettoPlugin {
       id: 'perfetto.ShowTable.slice',
       name: 'Open table: slice',
       callback: () => {
-        addSqlTableTab(ctx, {
+        extensions.addSqlTableTab(ctx, {
           table: getSliceTable(),
         });
       },
