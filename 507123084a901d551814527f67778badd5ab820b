@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "267b6c35_b382ef18",
+        "filename": "src/tracing/service/clock.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-11T18:10:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "327aaa14_3247b86e",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 38
+      },
+      "revId": "507123084a901d551814527f67778badd5ab820b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acf7f752_a7319606",
@@ -54,6 +78,24 @@
       "writtenOn": "2024-10-09T11:38:23Z",
       "side": 1,
       "message": "nit: copyright header missing\n```suggestion\n/*\n * Copyright (C) 2024 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */\n \n #ifndef SRC_TRACING_SERVICE_CLOCK_H_\n```",
+      "revId": "507123084a901d551814527f67778badd5ab820b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fafd3c9c_e4577135",
+        "filename": "src/tracing/service/clock.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-11T18:10:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acf7f752_a7319606",
       "revId": "507123084a901d551814527f67778badd5ab820b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -95,6 +137,30 @@
           ]
         }
       ],
+      "revId": "507123084a901d551814527f67778badd5ab820b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fd28e2b_4aca95e2",
+        "filename": "src/tracing/service/tracing_service_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-11T18:10:01Z",
+      "side": 1,
+      "message": "I added a new struct for all the testing dependencies",
+      "parentUuid": "f5890247_5f58dde0",
+      "range": {
+        "startLine": 315,
+        "startChar": 63,
+        "endLine": 315,
+        "endChar": 68
+      },
       "revId": "507123084a901d551814527f67778badd5ab820b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
