@@ -16,6 +16,47 @@
       "message": "PTAL, thanks!",
       "revId": "e097f28ca1de4d79d96038555f47af59442baab5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc9a7970_5d8b611a",
+        "filename": "ui/src/core_plugins/async_slices/async_slice_track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-11T10:54:07Z",
+      "side": 1,
+      "message": "In a followup are we going to call this slicetrack instead?",
+      "range": {
+        "startLine": 33,
+        "startChar": 13,
+        "endLine": 33,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7e4f5c73_1f02f598",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/async_slices/async_slice_track.ts",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "// TODO(b/280451111): Rename to ThreadSliceTrack.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e097f28ca1de4d79d96038555f47af59442baab5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
