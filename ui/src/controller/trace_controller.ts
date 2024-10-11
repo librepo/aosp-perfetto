@@ -299,7 +299,7 @@ async function loadTraceIntoEngine(
     await engine.restoreInitialTables();
   }
   for (const p of globals.extraSqlPackages) {
-    await engine.registerSqlPackages(p);
+    await engine.registerSqlModules(p);
   }
 
   const traceDetails = await getTraceInfo(engine, traceSource);
