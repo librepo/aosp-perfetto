@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a2bfab2_a2b67189",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-11T00:39:28Z",
+      "side": 1,
+      "message": "Specifically I\u0027d make the dimension \"device_name\" actually as that\u0027s an accurate reflection of what\u0027s the proto says.",
+      "parentUuid": "b009c020_387f8247",
+      "range": {
+        "startLine": 848,
+        "startChar": 0,
+        "endLine": 864,
+        "endChar": 1
+      },
+      "revId": "4d484ea54adf39d938d07867dbf8a48c1e8c8aa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d8d1e20_4eb4ad0a",
         "filename": "src/trace_processor/importers/common/track_tracker.h",
         "patchSetId": 3
