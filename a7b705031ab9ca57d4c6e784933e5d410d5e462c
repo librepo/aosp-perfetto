@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6fb8920_99585cbe",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-10-11T13:57:44Z",
+      "side": 1,
+      "message": "Will you re-implement PERFETTO_TE_NAMED_TRACK with this?",
+      "range": {
+        "startLine": 330,
+        "startChar": 8,
+        "endLine": 330,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3d9e52fe_fc5abfb4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/public/te_macros.h",
+              "range": {
+                "startLine": 323,
+                "startChar": 0,
+                "endLine": 338,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "include/perfetto/public/te_macros.h",
+              "range": {
+                "startLine": 344,
+                "startChar": 0,
+                "endLine": 354,
+                "endChar": 0
+              },
+              "replacement": "  PERFETTO_I_TE_EXTRA(                                                        \\\n      PerfettoTeHlExtraProtoTrack,                                            \\\n      {{PERFETTO_TE_HL_EXTRA_TYPE_PROTO_TRACK},                               \\\n       PerfettoTeCounterTrackUuid(NAME, PARENT_UUID),                          \\\n       PERFETTO_I_TE_COMPOUND_LITERAL_ARRAY(                                   \\\n           struct PerfettoTeHlProtoField*,                                     \\\n           {PERFETTO_TE_PROTO_FIELD_VARINT(                                   \\\n                perfetto_protos_TrackDescriptor_parent_uuid_field_number,      \\\n                PARENT_UUID),                                                 \\\n            PERFETTO_TE_PROTO_FIELD_CSTR(                                     \\\n                perfetto_protos_TrackDescriptor_name_field_number, NAME),     \\\n            PERFETTO_TE_PROTO_FIELD_BYTES(                                    \\\n                perfetto_protos_TrackDescriptor_counter_field_number,          \\\n                PERFETTO_NULL, 0),                                            \\\n            PERFETTO_NULL})})\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a7b705031ab9ca57d4c6e784933e5d410d5e462c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
