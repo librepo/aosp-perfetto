@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58ad7ed5_a60f23cd",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1010334
+      },
+      "writtenOn": "2024-10-11T00:57:36Z",
+      "side": 1,
+      "message": "I agree that it\u0027s unfortunate the slice is not more specifically named. Originally it was, but it had to be reverted as the string construction overhead was too high...\n\nThough actually looking more closely at that bug, it may not have been necessary: b/277031237#comment6\n\nSee sample trace here https://ui.perfetto.dev/#!/?s\u003ddd9c608e9c45d9d870ab9f2e0a6bd2b0d35a05e1\n\n1) `L%/%;` is unfortunately the best we can do there in strictness today. It\u0027s only a risk if classes are in the top level package, which is weird enough to not bother supporting. Note the above trace is minified.\n\n2) process/thread is only constrained by any java threads, as any process could (and will) hit class init on any arbitrary thread, app process or not\n\n3) again, there aren\u0027t any constraints. These sometimes can be reentrant, sometimes have no parent, and (mostly) have no children.\n\nAn ideal long term fix would be to move ART to a different more specific slice name.",
+      "parentUuid": "7219fe42_2fa4657e",
+      "range": {
+        "startLine": 245,
+        "startChar": 59,
+        "endLine": 245,
+        "endChar": 67
+      },
+      "revId": "07b9709ce734146ec32bfbe5989f9dd0dfaf8083",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "262e77b3_3cc3d8a2",
         "filename": "test/trace_processor/diff_tests/metrics/startup/android_startup_attribution.py",
         "patchSetId": 4
