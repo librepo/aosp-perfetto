@@ -57,6 +57,30 @@
       },
       "revId": "38ab5f54707472378b6cdad2530e94c344b4322d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b86f8296_5867333a",
+        "filename": "ui/src/core/app_impl.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-11T08:28:10Z",
+      "side": 1,
+      "message": "Oh sorry leftover from previous PS. removed.",
+      "parentUuid": "0bad2bbf_ca4b87f8",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 3
+      },
+      "revId": "38ab5f54707472378b6cdad2530e94c344b4322d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
