@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include <cstdint>
 #include <limits>
 
 #include <stdint.h>
@@ -177,7 +178,7 @@ std::optional<SliceId> SliceTracker::StartSlice(
 
   SliceId id = inserter();
   tables::SliceTable::RowReference ref = *slices->FindById(id);
-  if (depth >= std::numeric_limits<uint8_t>::max()) {
+  if (depth >= std::numeric_limits<uint16_t>::max()) {
     auto parent_name = context_->storage->GetString(
         parent_ref->name().value_or(kNullStringId));
     auto name =
