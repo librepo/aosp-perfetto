@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e203fda_1e2f40ee",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-11T10:56:17Z",
+      "side": 1,
+      "message": "Ack let\u0027s switch to your suggestion then. Shame but it is what it is. (note that for GLOB, you want `L*/*;` instead",
+      "parentUuid": "58ad7ed5_a60f23cd",
+      "range": {
+        "startLine": 245,
+        "startChar": 59,
+        "endLine": 245,
+        "endChar": 67
+      },
+      "revId": "07b9709ce734146ec32bfbe5989f9dd0dfaf8083",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "262e77b3_3cc3d8a2",
         "filename": "test/trace_processor/diff_tests/metrics/startup/android_startup_attribution.py",
         "patchSetId": 4
