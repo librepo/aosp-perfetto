@@ -22,6 +22,30 @@
       },
       "revId": "e14a77c8713efe356c4861b86929d903b826bb33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e99c2e_49b1366a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-11T18:38:00Z",
+      "side": 1,
+      "message": "For counters, we can use:\n```\n    PERFETTO_TE(\n        cat, PERFETTO_TE_COUNTER(),\n        PERFETTO_TE_PROTO_TRACK(\n            PerfettoTeCounterTrackUuid(\"counter_name\",\n                                       PerfettoTeProcessTrackUuid()),\n            PERFETTO_TE_PROTO_FIELD_CSTR(\n                perfetto_protos_TrackDescriptor_atrace_name_field_number,\n                \"counter_name\"),\n            PERFETTO_TE_PROTO_FIELD_BYTES(\n                perfetto_protos_TrackDescriptor_counter_field_number,\n                PERFETTO_NULL, 0)), PERFETTO_TE_INT_COUNTER(42));\n```\n\nFor async tracks, we can use:\n\n```\n    PERFETTO_TE(\n        cat, PERFETTO_TE_INSTANT(\"event_name\"),\n        PERFETTO_TE_PROTO_TRACK(\n            PerfettoTeNamedTrackUuid(\"track_name\", 1,\n                                     PerfettoTeProcessTrackUuid()),\n            PERFETTO_TE_PROTO_FIELD_CSTR(\n                perfetto_protos_TrackDescriptor_atrace_name_field_number,\n                \"track_name\"),\n            PERFETTO_TE_PROTO_FIELD_VARINT(\n                perfetto_protos_TrackDescriptor_parent_uuid_field_number,\n                PerfettoTeProcessTrackUuid())));\n```",
+      "parentUuid": "ef3d5eea_820563f9",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "e14a77c8713efe356c4861b86929d903b826bb33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
