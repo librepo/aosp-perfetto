@@ -57,6 +57,30 @@
       ],
       "revId": "e097f28ca1de4d79d96038555f47af59442baab5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f59a299b_012a21a8",
+        "filename": "ui/src/core_plugins/async_slices/async_slice_track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-11T11:36:50Z",
+      "side": 1,
+      "message": "Affirmative. Tracks will be cleared up in following CLs.",
+      "parentUuid": "fc9a7970_5d8b611a",
+      "range": {
+        "startLine": 33,
+        "startChar": 13,
+        "endLine": 33,
+        "endChar": 28
+      },
+      "revId": "e097f28ca1de4d79d96038555f47af59442baab5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
