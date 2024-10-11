@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7219fe42_2fa4657e",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-11T00:32:08Z",
+      "side": 1,
+      "message": "I feel quite uncomfortable with such a lax matching rule tbh. I can easily imagine someone adding another similar slice and that happens to occur during a startup. To be clear, the function you are using here (dur_sum_slice_proto_for_launch) does not restrict the thread/process it is considering, only that the slice during the startup on any other process.\n\nI\u0027d feel more comfortable if there were one or more of the following rules:\n1) A stricter glob (along the lines of the conservative match Chris described)\n2) A restriction on the process/thread this slice is happening\n3) A restriction on the name of the parent slice or some potential child slice this slice should have.\n4) Something else I\u0027m not thinking of which would narrow down the potential slices which could be matched.",
+      "parentUuid": "3e938cf8_4ffc058b",
+      "range": {
+        "startLine": 245,
+        "startChar": 59,
+        "endLine": 245,
+        "endChar": 67
+      },
+      "revId": "07b9709ce734146ec32bfbe5989f9dd0dfaf8083",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "262e77b3_3cc3d8a2",
         "filename": "test/trace_processor/diff_tests/metrics/startup/android_startup_attribution.py",
         "patchSetId": 4
