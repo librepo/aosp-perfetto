@@ -7,6 +7,7 @@ syntax = "proto2";
 import public "protos/perfetto/trace/track_event/track_event.proto";
 import public "protos/perfetto/trace/track_event/debug_annotation.proto";
 import public "protos/perfetto/trace/track_event/source_location.proto";
+import public "protos/perfetto/trace/track_event/options.proto";
 
 package perfetto.protos;
 
@@ -827,7 +828,8 @@ message EventLatency {
   repeated string high_latency_stage = 3;
   // This is same as LatencyInfo's trace_id, using the name event_latency_id to
   // move away from the generic trace_id name used at other places as well.
-  optional int64 event_latency_id = 4;
+  optional int64 event_latency_id = 4
+      [(perfetto).id_namespace = "chrome.latency_info_id"];
   // This is set only for scroll updates and is based on the
   // Event.ScrollJank.DelayedFramesPercentage.FixedWindow metric.
   optional bool is_janky_scrolled_frame = 5;
@@ -1213,7 +1215,8 @@ message TabSwitchMeasurement {
 // All values are in physical screen pixels.
 message ScrollDeltas {
   // The trace_id of the current input.
-  optional int64 trace_id = 1;
+  optional int64 trace_id = 1
+      [(perfetto).id_namespace = "chrome.latency_info_id"];
   // The original delta for current input. That is, this is the delta that
   // the Browser receives from Android, but already scaled to the device's
   // screen.
@@ -1991,7 +1994,8 @@ message MainFramePipeline {
 }
 
 message ChromeLatencyInfo2 {
-  optional int64 trace_id = 1;
+  optional int64 trace_id = 1
+      [(perfetto).id_namespace = "chrome.latency_info_id"];
 
   // NEXT ID: 15
   // All step are optional but the enum is ordered (not by number) below in the
@@ -2139,7 +2143,8 @@ message ChromeLatencyInfo2 {
 
   // `trace_id` values corresponding to inputs that were coalesced/combined into
   // the input for this `ChromeLatencyInfo`.
-  repeated int64 coalesced_trace_ids = 10;
+  repeated int64 coalesced_trace_ids = 10
+      [(perfetto).id_namespace = "chrome.latency_info_id"];
 }
 
 message EventTiming {

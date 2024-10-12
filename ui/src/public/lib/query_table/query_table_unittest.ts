@@ -32,7 +32,7 @@ describe('getSliceId', () => {
     expect(getSliceId({type: 'slice', id: 123})).toBe(123);
     expect(getSliceId({type: 'slice', slice_id: 456})).toBe(undefined);
     expect(getSliceId({type: 'slice', id: 123, slice_id: 456})).toBe(123);
-  });
+   });
 });
 
 test('isSliceish', () => {

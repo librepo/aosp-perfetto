@@ -6616,7 +6616,7 @@ message FileDescriptorProto {
   repeated FieldDescriptorProto extension = 7;
 
   reserved 6;
-  reserved 8;
+  optional FieldOptions options = 8;
   reserved 9;
   reserved 12;
 }
@@ -6681,15 +6681,25 @@ message UninterpretedOption {
 }
 
 message FieldOptions {
+  reserved 1;
   // The packed option can be enabled for repeated primitive fields to enable
   // a more efficient representation on the wire. Rather than repeatedly
   // writing the tag and type for each element, the entire array is encoded as
   // a single length-delimited blob. In proto3, only explicit setting it to
   // false will avoid using packed encoding.
   optional bool packed = 2;
-
+  reserved 6;
+  reserved 5;
+  reserved 15;
+  reserved 3;
+  reserved 10;
   // The parser stores options it doesn't recognize here. See above.
   repeated UninterpretedOption uninterpreted_option = 999;
+
+  // Clients can define custom options in extensions of this message. See above.
+  extensions 1000 to max;
+
+  reserved 4;
 }
 
 // Describes a field within a message.

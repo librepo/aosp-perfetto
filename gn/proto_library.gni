@@ -279,7 +279,7 @@ template("perfetto_proto_library") {
   if (defined(invoker.import_dirs)) {
     import_dirs_ = invoker.import_dirs
   } else {
-    import_dirs_ = []
+    import_dirs_ = [ "${perfetto_protobuf_src_dir}" ]
   }
 
   vars_to_forward = [

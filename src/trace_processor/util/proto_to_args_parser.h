@@ -281,10 +281,24 @@ class ProtoToArgsParser {
                                 const protozero::Field& field,
                                 Delegate& delegate);
 
+  base::Status ParseIntField(int64_t value,
+                             const FieldDescriptor& desciptor,
+                             Delegate& delegate);
+
+  base::Status ParseUnsignedIntField(uint64_t value,
+                                     const FieldDescriptor& desciptor,
+                                     Delegate& delegate);
+
+  // Condenses a random int64 id into a uint32_t id on per-namespace basis.
+  uint32_t TranslateId(const std::string& id_namespace, int64_t raw_id);
+
   std::unordered_map<std::string, ParsingOverrideForField> field_overrides_;
   std::unordered_map<std::string, ParsingOverrideForType> type_overrides_;
   const DescriptorPool& pool_;
   Key key_prefix_;
+  // A map from raw id to condensed id for each namespace.
+  std::unordered_map<std::string, std::unordered_map<int64_t, uint32_t>>
+      namespaced_id_translations_;
 };
 
 }  // namespace util
