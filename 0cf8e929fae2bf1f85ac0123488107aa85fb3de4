@@ -22,6 +22,67 @@
       },
       "revId": "0cf8e929fae2bf1f85ac0123488107aa85fb3de4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70fd5980_b6740b07",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/devfreq.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-12T01:58:13Z",
+      "side": 1,
+      "message": "Is there a reason this needs to be Wattson specific? Any reason not to put this in the Linux package as a general purpose thing which can be queried?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3c0a0ef4_75024c7b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/wattson/devfreq.sql",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "-- ARM DSU device frequency counters\nCREATE PERFETTO TABLE _devfreq_dsu_counter AS\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/wattson/devfreq.sql",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "  cast_int!(value) AS dsu_freq\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/wattson/devfreq.sql",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "WHERE t.name \u003d \"dsu\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0cf8e929fae2bf1f85ac0123488107aa85fb3de4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
