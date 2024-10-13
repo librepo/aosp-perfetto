@@ -28,7 +28,7 @@
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
-#include "protos/perfetto/trace/clock_snapshot.pbzero.h"
+#include "protos/perfetto/common/builtin_clock.pbzero.h"
 #include "src/trace_processor/importers/common/mapping_tracker.h"
 #include "src/trace_processor/importers/common/stack_profile_tracker.h"
 #include "src/trace_processor/importers/common/virtual_memory_mapping.h"
@@ -67,7 +67,7 @@ base::Status GeckoTraceTokenizer::NotifyEndOfFile() {
         "(e.g. jq) to understand the source of the error.");
   }
   context_->clock_tracker->SetTraceTimeClock(
-      protos::pbzero::ClockSnapshot::Clock::MONOTONIC);
+      protos::pbzero::BUILTIN_CLOCK_MONOTONIC_COARSE);
 
   DummyMemoryMapping* dummy_mapping = nullptr;
   base::FlatHashMap<std::string, DummyMemoryMapping*> mappings;
@@ -147,10 +147,9 @@ base::Status GeckoTraceTokenizer::NotifyEndOfFile() {
                     context_->storage->InternString(t["name"].asCString())}});
         added_metadata = true;
       }
-      ASSIGN_OR_RETURN(
-          int64_t converted,
-          context_->clock_tracker->ToTraceTime(
-              protos::pbzero::ClockSnapshot::Clock::MONOTONIC, ts));
+      ASSIGN_OR_RETURN(int64_t converted,
+                       context_->clock_tracker->ToTraceTime(
+                           protos::pbzero::BUILTIN_CLOCK_MONOTONIC_RAW, ts));
       context_->sorter->PushGeckoEvent(
           converted, GeckoEvent{GeckoEvent::StackSample{
                          t["tid"].asUInt(), callsites[stack_idx].id}});
