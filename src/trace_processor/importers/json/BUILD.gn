@@ -45,7 +45,7 @@ source_set("full") {
     "../../tables",
     "../../types",
     "../common",
-    "../systrace:full",
+    "../systrace",
     "../systrace:systrace_line",
   ]
   if (enable_perfetto_trace_processor_json) {

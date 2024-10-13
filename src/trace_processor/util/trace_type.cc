@@ -17,6 +17,7 @@
 #include "src/trace_processor/util/trace_type.h"
 
 #include <algorithm>
+#include <array>
 #include <cctype>
 #include <cstddef>
 #include <cstdint>
@@ -33,14 +34,21 @@
 
 namespace perfetto::trace_processor {
 namespace {
+
 // Fuchsia traces have a magic number as documented here:
 // https://fuchsia.googlesource.com/fuchsia/+/HEAD/docs/development/tracing/trace-format/README.md#magic-number-record-trace-info-type-0
-constexpr char kFuchsiaMagic[] = {'\x10', '\x00', '\x04', '\x46',
-                                  '\x78', '\x54', '\x16', '\x00'};
-constexpr char kPerfMagic[] = {'P', 'E', 'R', 'F', 'I', 'L', 'E', '2'};
-constexpr char kZipMagic[] = {'P', 'K', '\x03', '\x04'};
-constexpr char kGzipMagic[] = {'\x1f', '\x8b'};
-constexpr char kArtMethodStreamingMagic[] = {'S', 'L', 'O', 'W'};
+constexpr std::array kFuchsiaMagic = {'\x10', '\x00', '\x04', '\x46',
+                                      '\x78', '\x54', '\x16', '\x00'};
+constexpr std::array kPerfMagic = {'P', 'E', 'R', 'F', 'I', 'L', 'E', '2'};
+constexpr std::array kZipMagic = {'P', 'K', '\x03', '\x04'};
+constexpr std::array kGzipMagic = {'\x1f', '\x8b'};
+constexpr std::array kArtMethodStreamingMagic = {'S', 'L', 'O', 'W'};
+constexpr std::array kTarMagic = {'u', 's', 't', 'a', 'r', '\0'};
+constexpr std::array kTarGnuMagic = {
+    'u', 's', 't', 'a', 'r', '\040', '\040', '\0',
+};
+
+constexpr size_t kTarOffset = 257u;
 
 constexpr uint8_t kTracePacketTag =
     protozero::proto_utils::MakeTagLengthDelimited(
@@ -59,11 +67,13 @@ std::string RemoveWhitespace(std::string str) {
 }
 
 template <size_t N>
-bool MatchesMagic(const uint8_t* data, size_t size, const char (&magic)[N]) {
+bool MatchesMagic(const uint8_t* data,
+                  size_t size,
+                  const std::array<char, N>& magic) {
   if (size < N) {
     return false;
   }
-  return memcmp(data, magic, N) == 0;
+  return memcmp(data, magic.data(), N) == 0;
 }
 
 bool IsProtoTraceWithSymbols(const uint8_t* ptr, size_t size) {
@@ -134,6 +144,8 @@ const char* TraceTypeToString(TraceType trace_type) {
       return "art_method";
     case kPerfTextTraceType:
       return "perf_text";
+    case kTarFile:
+      return "tar";
     case kUnknownTraceType:
       return "unknown";
   }
@@ -163,6 +175,13 @@ TraceType GuessTraceType(const uint8_t* data, size_t size) {
 
   if (MatchesMagic(data, size, kArtMethodStreamingMagic)) {
     return kArtMethodTraceType;
+  }
+
+  if (kTarOffset + kTarMagic.size() <= size) {
+    if (MatchesMagic(data + kTarOffset, size - kTarOffset, kTarMagic) ||
+        MatchesMagic(data + kTarOffset, size - kTarOffset, kTarGnuMagic)) {
+      return kTarFile;
+    }
   }
 
   std::string start(reinterpret_cast<const char*>(data),
