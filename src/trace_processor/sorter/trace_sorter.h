@@ -103,8 +103,22 @@ class TraceSorter {
     kDefault,
     kFullSort,
   };
+  enum class EventHandling {
+    // Indicates that events should be sorted and pushed to the parsing stage.
+    kSortAndPush,
 
-  TraceSorter(TraceProcessorContext* context, SortingMode sorting_mode);
+    // Indicates that events should be sorted but then dropped before pushing
+    // to the parsing stage.
+    kSortAndDrop,
+
+    // Indicates that the events should be dropped as soon as they enter the
+    // sorter.
+    kDrop,
+  };
+
+  TraceSorter(TraceProcessorContext*,
+              SortingMode,
+              EventHandling = EventHandling::kSortAndPush);
 
   ~TraceSorter();
 
@@ -118,6 +132,9 @@ class TraceSorter {
       int64_t timestamp,
       AndroidLogEvent event,
       std::optional<MachineId> machine_id = std::nullopt) {
+    if (PERFETTO_UNLIKELY(event_handling_ == EventHandling::kDrop)) {
+      return;
+    }
     TraceTokenBuffer::Id id = token_buffer_.Append(std::move(event));
     AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kAndroidLogEvent,
                          id, machine_id);
@@ -127,6 +144,9 @@ class TraceSorter {
       int64_t timestamp,
       perf_importer::Record record,
       std::optional<MachineId> machine_id = std::nullopt) {
+    if (PERFETTO_UNLIKELY(event_handling_ == EventHandling::kDrop)) {
+      return;
+    }
     TraceTokenBuffer::Id id = token_buffer_.Append(std::move(record));
     AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kPerfRecord, id,
                          machine_id);
@@ -136,6 +156,9 @@ class TraceSorter {
       int64_t timestamp,
       TraceBlobView record,
       std::optional<MachineId> machine_id = std::nullopt) {
+    if (PERFETTO_UNLIKELY(event_handling_ == EventHandling::kDrop)) {
+      return;
+    }
     TraceTokenBuffer::Id id = token_buffer_.Append(std::move(record));
     AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kSpeRecord, id,
                          machine_id);
@@ -145,6 +168,9 @@ class TraceSorter {
       int64_t timestamp,
       instruments_importer::Row row,
       std::optional<MachineId> machine_id = std::nullopt) {
+    if (PERFETTO_UNLIKELY(event_handling_ == EventHandling::kDrop)) {
+      return;
+    }
     TraceTokenBuffer::Id id = token_buffer_.Append(std::move(row));
     AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kInstrumentsRow, id,
                          machine_id);
@@ -154,6 +180,9 @@ class TraceSorter {
       int64_t timestamp,
       TracePacketData data,
       std::optional<MachineId> machine_id = std::nullopt) {
+    if (PERFETTO_UNLIKELY(event_handling_ == EventHandling::kDrop)) {
+      return;
+    }
     TraceTokenBuffer::Id id = token_buffer_.Append(std::move(data));
     AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kTracePacket, id,
                          machine_id);
@@ -164,6 +193,9 @@ class TraceSorter {
       RefPtr<PacketSequenceStateGeneration> state,
       TraceBlobView tbv,
       std::optional<MachineId> machine_id = std::nullopt) {
+    if (PERFETTO_UNLIKELY(event_handling_ == EventHandling::kDrop)) {
+      return;
+    }
     PushTracePacket(timestamp,
                     TracePacketData{std::move(tbv), std::move(state)},
                     machine_id);
@@ -172,6 +204,9 @@ class TraceSorter {
   inline void PushJsonValue(int64_t timestamp,
                             std::string json_value,
                             std::optional<int64_t> dur = std::nullopt) {
+    if (PERFETTO_UNLIKELY(event_handling_ == EventHandling::kDrop)) {
+      return;
+    }
     if (dur.has_value()) {
       // We need to account for slices with duration by sorting them first: this
       // requires us to use the slower comparator which takes this into account.
@@ -191,11 +226,17 @@ class TraceSorter {
 
   inline void PushFuchsiaRecord(int64_t timestamp,
                                 FuchsiaRecord fuchsia_record) {
+    if (PERFETTO_UNLIKELY(event_handling_ == EventHandling::kDrop)) {
+      return;
+    }
     TraceTokenBuffer::Id id = token_buffer_.Append(std::move(fuchsia_record));
     AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kFuchsiaRecord, id);
   }
 
   inline void PushSystraceLine(SystraceLine systrace_line) {
+    if (PERFETTO_UNLIKELY(event_handling_ == EventHandling::kDrop)) {
+      return;
+    }
     TraceTokenBuffer::Id id = token_buffer_.Append(std::move(systrace_line));
     AppendNonFtraceEvent(systrace_line.ts,
                          TimestampedEvent::Type::kSystraceLine, id);
@@ -205,6 +246,9 @@ class TraceSorter {
       int64_t timestamp,
       TrackEventData track_event,
       std::optional<MachineId> machine_id = std::nullopt) {
+    if (PERFETTO_UNLIKELY(event_handling_ == EventHandling::kDrop)) {
+      return;
+    }
     TraceTokenBuffer::Id id = token_buffer_.Append(std::move(track_event));
     AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kTrackEvent, id,
                          machine_id);
@@ -215,6 +259,9 @@ class TraceSorter {
                            TraceBlobView tbv,
                            RefPtr<PacketSequenceStateGeneration> state,
                            std::optional<MachineId> machine_id = std::nullopt) {
+    if (PERFETTO_UNLIKELY(event_handling_ == EventHandling::kDrop)) {
+      return;
+    }
     TraceTokenBuffer::Id id =
         token_buffer_.Append(TracePacketData{std::move(tbv), std::move(state)});
     auto* queue = GetQueue(cpu + 1, machine_id);
@@ -229,6 +276,9 @@ class TraceSorter {
       TraceBlobView tbv,
       RefPtr<PacketSequenceStateGeneration> state,
       std::optional<MachineId> machine_id = std::nullopt) {
+    if (PERFETTO_UNLIKELY(event_handling_ == EventHandling::kDrop)) {
+      return;
+    }
     TraceTokenBuffer::Id id =
         token_buffer_.Append(TracePacketData{std::move(tbv), std::move(state)});
     auto* queue = GetQueue(cpu + 1, machine_id);
@@ -242,6 +292,9 @@ class TraceSorter {
                                           uint32_t pid,
                                           uint32_t tid,
                                           uint32_t callsite_id) {
+    if (PERFETTO_UNLIKELY(event_handling_ == EventHandling::kDrop)) {
+      return;
+    }
     TraceTokenBuffer::Id id = token_buffer_.Append(
         LegacyV8CpuProfileEvent{session_id, pid, tid, callsite_id});
     AppendNonFtraceEvent(timestamp,
@@ -250,12 +303,18 @@ class TraceSorter {
 
   inline void PushGeckoEvent(int64_t timestamp,
                              const gecko_importer::GeckoEvent& event) {
+    if (PERFETTO_UNLIKELY(event_handling_ == EventHandling::kDrop)) {
+      return;
+    }
     TraceTokenBuffer::Id id = token_buffer_.Append(event);
     AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kGeckoEvent, id);
   }
 
   inline void PushArtMethodEvent(int64_t timestamp,
                                  const art_method::ArtMethodEvent& event) {
+    if (PERFETTO_UNLIKELY(event_handling_ == EventHandling::kDrop)) {
+      return;
+    }
     TraceTokenBuffer::Id id = token_buffer_.Append(event);
     AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kArtMethodEvent,
                          id);
@@ -264,6 +323,9 @@ class TraceSorter {
   inline void PushPerfTextEvent(
       int64_t timestamp,
       const perf_text_importer::PerfTextEvent& event) {
+    if (PERFETTO_UNLIKELY(event_handling_ == EventHandling::kDrop)) {
+      return;
+    }
     TraceTokenBuffer::Id id = token_buffer_.Append(event);
     AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kPerfTextEvent, id);
   }
@@ -273,6 +335,9 @@ class TraceSorter {
       int64_t timestamp,
       InlineSchedSwitch inline_sched_switch,
       std::optional<MachineId> machine_id = std::nullopt) {
+    if (PERFETTO_UNLIKELY(event_handling_ == EventHandling::kDrop)) {
+      return;
+    }
     // TODO(rsavitski): if a trace has a mix of normal & "compact" events
     // (being pushed through this function), the ftrace batches will no longer
     // be fully sorted by timestamp. In such situations, we will have to sort
@@ -293,6 +358,9 @@ class TraceSorter {
       int64_t timestamp,
       InlineSchedWaking inline_sched_waking,
       std::optional<MachineId> machine_id = std::nullopt) {
+    if (PERFETTO_UNLIKELY(event_handling_ == EventHandling::kDrop)) {
+      return;
+    }
     TraceTokenBuffer::Id id =
         token_buffer_.Append(std::move(inline_sched_waking));
     auto* queue = GetQueue(cpu + 1, machine_id);
@@ -559,9 +627,8 @@ class TraceSorter {
   // max(e.ts for e appended to the sorter)
   int64_t append_max_ts_ = 0;
 
-  // Used for performance tests. True when setting
-  // TRACE_PROCESSOR_SORT_ONLY=1.
-  bool bypass_next_stage_for_testing_ = false;
+  // How events pushed into the sorter should be handled.
+  EventHandling event_handling_ = EventHandling::kSortAndPush;
 
   // max(e.ts for e pushed to next stage)
   int64_t latest_pushed_event_ts_ = std::numeric_limits<int64_t>::min();
