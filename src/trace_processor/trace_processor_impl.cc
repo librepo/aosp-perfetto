@@ -68,6 +68,7 @@
 #include "src/trace_processor/importers/proto/additional_modules.h"
 #include "src/trace_processor/importers/proto/content_analyzer.h"
 #include "src/trace_processor/importers/systrace/systrace_trace_parser.h"
+#include "src/trace_processor/importers/tar/tar_trace_reader.h"
 #include "src/trace_processor/importers/zip/zip_trace_reader.h"
 #include "src/trace_processor/iterator_impl.h"
 #include "src/trace_processor/metrics/all_chrome_metrics.descriptor.h"
@@ -456,6 +457,9 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
           kPerfTextTraceType);
   context_.perf_text_parser =
       std::make_unique<perf_text_importer::PerfTextTraceParserImpl>(&context_);
+
+  context_.reader_registry->RegisterTraceReader<tar_importer::TarTraceReader>(
+      kTarFile);
 
   if (context_.config.analyze_trace_proto_content) {
     context_.content_analyzer =

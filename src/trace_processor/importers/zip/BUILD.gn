@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-source_set("full") {
+source_set("zip") {
   sources = [
     "zip_trace_reader.cc",
     "zip_trace_reader.h",

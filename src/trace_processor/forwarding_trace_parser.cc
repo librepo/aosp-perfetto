@@ -69,6 +69,7 @@ std::optional<TraceSorter::SortingMode> GetMinimumSortingMode(
     case kGeckoTraceType:
     case kArtMethodTraceType:
     case kPerfTextTraceType:
+    case kTarFile:
       return TraceSorter::SortingMode::kFullSort;
 
     case kProtoTraceType:

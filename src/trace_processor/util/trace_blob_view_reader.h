@@ -17,6 +17,7 @@
 #ifndef SRC_TRACE_PROCESSOR_UTIL_TRACE_BLOB_VIEW_READER_H_
 #define SRC_TRACE_PROCESSOR_UTIL_TRACE_BLOB_VIEW_READER_H_
 
+#include <algorithm>
 #include <cstddef>
 #include <cstdint>
 #include <cstdio>
@@ -86,6 +87,20 @@ class TraceBlobViewReader {
           reader_->SliceOff(file_offset(), delta);
       if (PERFETTO_LIKELY(tbv)) {
         PERFETTO_CHECK(MaybeAdvance(delta));
+      }
+      return tbv;
+    }
+
+    // Tries to read as many as `size` bytes from the iterator without making
+    // any copies. Returns a TraceBlobView containing at most `size` bytes
+    // without copying and std::nullopt otherwise. If std::nullopt is returned,
+    // the state of the iterator is not changed.
+    std::optional<TraceBlobView> MaybeReadWithoutCopy(size_t size) {
+      size_t remaining = iter_->end_offset() - iter_->start_offset;
+      size_t n = std::min(size, remaining);
+      std::optional<TraceBlobView> tbv = reader_->SliceOff(file_offset(), n);
+      if (PERFETTO_LIKELY(tbv)) {
+        PERFETTO_CHECK(MaybeAdvance(n));
       }
       return tbv;
     }
