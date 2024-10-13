@@ -34,6 +34,7 @@ export const defaultPlugins = [
   'dev.perfetto.BookmarkletApi',
   'dev.perfetto.DeeplinkQuerystring',
   'dev.perfetto.LargeScreensPerf',
+  'dev.perfetto.MultiTraceOpen',
   'dev.perfetto.PinAndroidPerfMetrics',
   'dev.perfetto.PinSysUITracks',
   'dev.perfetto.RestorePinnedTrack',
