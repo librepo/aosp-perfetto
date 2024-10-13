@@ -258,10 +258,11 @@ perfetto_cc_library(
         ":src_trace_processor_importers_proto_proto_importer_module",
         ":src_trace_processor_importers_proto_winscope_full",
         ":src_trace_processor_importers_syscalls_full",
-        ":src_trace_processor_importers_systrace_full",
+        ":src_trace_processor_importers_systrace_systrace",
         ":src_trace_processor_importers_systrace_systrace_line",
         ":src_trace_processor_importers_systrace_systrace_parser",
-        ":src_trace_processor_importers_zip_full",
+        ":src_trace_processor_importers_tar_tar",
+        ":src_trace_processor_importers_zip_zip",
         ":src_trace_processor_lib",
         ":src_trace_processor_metatrace",
         ":src_trace_processor_metrics_metrics",
@@ -2190,9 +2191,9 @@ perfetto_filegroup(
     ],
 )
 
-# GN target: //src/trace_processor/importers/systrace:full
+# GN target: //src/trace_processor/importers/systrace:systrace
 perfetto_filegroup(
-    name = "src_trace_processor_importers_systrace_full",
+    name = "src_trace_processor_importers_systrace_systrace",
     srcs = [
         "src/trace_processor/importers/systrace/systrace_line_parser.cc",
         "src/trace_processor/importers/systrace/systrace_line_parser.h",
@@ -2220,9 +2221,18 @@ perfetto_filegroup(
     ],
 )
 
-# GN target: //src/trace_processor/importers/zip:full
+# GN target: //src/trace_processor/importers/tar:tar
 perfetto_filegroup(
-    name = "src_trace_processor_importers_zip_full",
+    name = "src_trace_processor_importers_tar_tar",
+    srcs = [
+        "src/trace_processor/importers/tar/tar_trace_reader.cc",
+        "src/trace_processor/importers/tar/tar_trace_reader.h",
+    ],
+)
+
+# GN target: //src/trace_processor/importers/zip:zip
+perfetto_filegroup(
+    name = "src_trace_processor_importers_zip_zip",
     srcs = [
         "src/trace_processor/importers/zip/zip_trace_reader.cc",
         "src/trace_processor/importers/zip/zip_trace_reader.h",
@@ -6466,10 +6476,11 @@ perfetto_cc_library(
         ":src_trace_processor_importers_proto_proto_importer_module",
         ":src_trace_processor_importers_proto_winscope_full",
         ":src_trace_processor_importers_syscalls_full",
-        ":src_trace_processor_importers_systrace_full",
+        ":src_trace_processor_importers_systrace_systrace",
         ":src_trace_processor_importers_systrace_systrace_line",
         ":src_trace_processor_importers_systrace_systrace_parser",
-        ":src_trace_processor_importers_zip_full",
+        ":src_trace_processor_importers_tar_tar",
+        ":src_trace_processor_importers_zip_zip",
         ":src_trace_processor_lib",
         ":src_trace_processor_metatrace",
         ":src_trace_processor_metrics_metrics",
@@ -6671,10 +6682,11 @@ perfetto_cc_binary(
         ":src_trace_processor_importers_proto_proto_importer_module",
         ":src_trace_processor_importers_proto_winscope_full",
         ":src_trace_processor_importers_syscalls_full",
-        ":src_trace_processor_importers_systrace_full",
+        ":src_trace_processor_importers_systrace_systrace",
         ":src_trace_processor_importers_systrace_systrace_line",
         ":src_trace_processor_importers_systrace_systrace_parser",
-        ":src_trace_processor_importers_zip_full",
+        ":src_trace_processor_importers_tar_tar",
+        ":src_trace_processor_importers_zip_zip",
         ":src_trace_processor_lib",
         ":src_trace_processor_metatrace",
         ":src_trace_processor_metrics_metrics",
@@ -6933,10 +6945,11 @@ perfetto_cc_binary(
         ":src_trace_processor_importers_proto_proto_importer_module",
         ":src_trace_processor_importers_proto_winscope_full",
         ":src_trace_processor_importers_syscalls_full",
-        ":src_trace_processor_importers_systrace_full",
+        ":src_trace_processor_importers_systrace_systrace",
         ":src_trace_processor_importers_systrace_systrace_line",
         ":src_trace_processor_importers_systrace_systrace_parser",
-        ":src_trace_processor_importers_zip_full",
+        ":src_trace_processor_importers_tar_tar",
+        ":src_trace_processor_importers_zip_zip",
         ":src_trace_processor_lib",
         ":src_trace_processor_metatrace",
         ":src_trace_processor_metrics_metrics",

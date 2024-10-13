@@ -36,7 +36,7 @@ source_set("systrace_parser") {
   ]
 }
 
-source_set("full") {
+source_set("systrace") {
   sources = [
     "systrace_line_parser.cc",
     "systrace_line_parser.h",
@@ -63,7 +63,7 @@ perfetto_unittest_source_set("unittests") {
   testonly = true
   sources = [ "systrace_parser_unittest.cc" ]
   deps = [
-    ":full",
+    ":systrace",
     ":systrace_line",
     ":systrace_parser",
     "../../../../gn:default_deps",

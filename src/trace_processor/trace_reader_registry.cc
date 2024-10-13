@@ -54,6 +54,7 @@ bool RequiresZlibSupport(TraceType type) {
     case kGeckoTraceType:
     case kArtMethodTraceType:
     case kPerfTextTraceType:
+    case kTarFile:
       return false;
   }
   PERFETTO_FATAL("For GCC");
