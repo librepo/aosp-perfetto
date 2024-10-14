@@ -44,6 +44,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "223b6be5_256146dd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/battery/charging_states.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1965056
+      },
+      "writtenOn": "2024-10-14T17:09:52Z",
+      "side": 1,
+      "message": "This was based on the initial change suggested by your team. If counter id is the same as the ROW_NUMBER(), we should try that.",
+      "parentUuid": "53501f86_d9f6105c",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 31
+      },
+      "revId": "cee3d1a7c2d3ecbe35e41a70ceba143aeb08a74b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd85da6e_6dbde7e6",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
         "patchSetId": 11
@@ -89,6 +113,30 @@
           ]
         }
       ],
+      "revId": "cee3d1a7c2d3ecbe35e41a70ceba143aeb08a74b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30c32c4a_7f0dfaed",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1965056
+      },
+      "writtenOn": "2024-10-14T17:09:52Z",
+      "side": 1,
+      "message": "This was based on the initial change suggested by your team. If counter id is the same as the ROW_NUMBER(), we should try that.",
+      "parentUuid": "dd85da6e_6dbde7e6",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 29
+      },
       "revId": "cee3d1a7c2d3ecbe35e41a70ceba143aeb08a74b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -150,6 +198,30 @@
           ]
         }
       ],
+      "revId": "cee3d1a7c2d3ecbe35e41a70ceba143aeb08a74b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b06eec1_fc57f3ae",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1965056
+      },
+      "writtenOn": "2024-10-14T17:09:52Z",
+      "side": 1,
+      "message": "That is from battery stats, right? We have lot more JobScheduler state information from the JobScheduler state atom.",
+      "parentUuid": "bea2dbc7_f24c7c33",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 51
+      },
       "revId": "cee3d1a7c2d3ecbe35e41a70ceba143aeb08a74b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
