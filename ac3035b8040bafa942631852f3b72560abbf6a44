@@ -47,6 +47,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5799de0_28176d25",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/battery/charging_states.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-14T16:10:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8ff9434_81cbc91b",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 59
+      },
+      "revId": "ac3035b8040bafa942631852f3b72560abbf6a44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd367d01_b42cc27c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/battery/charging_states.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-14T16:10:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c3fdce1_b987a016",
+      "range": {
+        "startLine": 17,
+        "startChar": 30,
+        "endLine": 17,
+        "endChar": 59
+      },
+      "revId": "ac3035b8040bafa942631852f3b72560abbf6a44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2667299_e2d5ac3e",
@@ -84,6 +132,30 @@
           ]
         }
       ],
+      "revId": "ac3035b8040bafa942631852f3b72560abbf6a44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf380a77_b8a8a080",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/battery/charging_states.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-14T16:10:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2667299_e2d5ac3e",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 39
+      },
       "revId": "ac3035b8040bafa942631852f3b72560abbf6a44",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -135,6 +207,30 @@
           ]
         }
       ],
+      "revId": "ac3035b8040bafa942631852f3b72560abbf6a44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "897646ed_bed517f8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-14T16:10:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3684e8f3_e6319197",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 18
+      },
       "revId": "ac3035b8040bafa942631852f3b72560abbf6a44",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
