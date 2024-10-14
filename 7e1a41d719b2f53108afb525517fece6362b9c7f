@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ed38037_f618578f",
+        "filename": "src/trace_processor/importers/art_method/art_method_tokenizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-14T12:08:04Z",
+      "side": 1,
+      "message": "Please add a comment about why exactly 6. What does it mean. The same about `\u003e2` and `else` branches.",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 27
+      },
+      "revId": "7e1a41d719b2f53108afb525517fece6362b9c7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
