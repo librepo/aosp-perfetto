@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae45a81b_3c8d9822",
+        "filename": "src/trace_processor/sorter/trace_sorter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-10-14T16:06:39Z",
+      "side": 1,
+      "message": "\u003e \u003e Please add a comment for why does this option exist.\n\u003e \n\u003e Done.\n\u003e \n\u003e \u003e Instead of storing a TimestampedEvent::Type in the Queue you could store a \"vtable like\" pointer that you would use during extract. Would even have the nice side effect that you do not need to keep adding case statements to all the switches when you add new events.\n\u003e \n\u003e We cannot do this. We only use 6 bits right now (by using bit packing). Doing what you suggest would blow up memory use.\nYou can still store that info in 6 bits 😊 I might send you a cl one of these days.",
+      "parentUuid": "a7df7daf_2f4db797",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 28
+      },
+      "revId": "1b779de67e6d14b2986fec5b118f220275b9ede9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7df97bee_34c7831b",
