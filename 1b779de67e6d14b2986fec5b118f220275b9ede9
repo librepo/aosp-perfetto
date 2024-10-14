@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b28289a0_44e86559",
+        "filename": "src/trace_processor/sorter/trace_sorter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-14T12:13:18Z",
+      "side": 1,
+      "message": "Please add a comment for why does this option exist.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 28
+      },
+      "revId": "1b779de67e6d14b2986fec5b118f220275b9ede9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7df97bee_34c7831b",
+        "filename": "src/trace_processor/sorter/trace_sorter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-14T12:13:18Z",
+      "side": 1,
+      "message": "I\u0027m not sure I like it. I can see people very easily adding a new `Push{sth}` function and ignoring this if condition. Is there any other way of doing it? Maybe we should add it to `Append` functions",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 5
+      },
+      "revId": "1b779de67e6d14b2986fec5b118f220275b9ede9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
