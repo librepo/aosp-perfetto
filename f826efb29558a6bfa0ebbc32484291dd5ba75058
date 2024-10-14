@@ -57,6 +57,30 @@
       ],
       "revId": "f826efb29558a6bfa0ebbc32484291dd5ba75058",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c53f59_15ce562d",
+        "filename": "python/perfetto/trace_processor/shell.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2024-10-14T13:31:29Z",
+      "side": 1,
+      "message": "Good point! I redirected the output into a temp file to avoid this issue.",
+      "parentUuid": "8ad38afd_78d67307",
+      "range": {
+        "startLine": 60,
+        "startChar": 31,
+        "endLine": 62,
+        "endChar": 49
+      },
+      "revId": "f826efb29558a6bfa0ebbc32484291dd5ba75058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
