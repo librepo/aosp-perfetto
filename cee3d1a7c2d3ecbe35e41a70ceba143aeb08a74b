@@ -248,6 +248,30 @@
       },
       "revId": "cee3d1a7c2d3ecbe35e41a70ceba143aeb08a74b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed189c9d_ace67be3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-14T20:27:08Z",
+      "side": 1,
+      "message": "@sanathku@google.com -- from what I see, the android_job_scheduler_events table gives us a filtered view of the jobs in a trace with \n\n```WHERE\n  process.name \u003d \u0027system_server\u0027\n  AND slice.name GLOB \u0027*job*\u0027\n  AND process_track.name \u003d \u0027JobScheduler\u0027;```\n \nWe could potentially make the android_job_scheduler_states table the defacto table and add the job_service_name as a field. The user would then just need to add the aforementioned filters into their query (along with the other aspects) to get essentially the same info. What do you think of this approach?",
+      "parentUuid": "5c99a701_ffe5f86b",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 51
+      },
+      "revId": "cee3d1a7c2d3ecbe35e41a70ceba143aeb08a74b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
