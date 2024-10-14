@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "818b8721_4b94f212",
+        "filename": "src/trace_processor/importers/android_bugreport/android_bugreport_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-14T10:59:27Z",
+      "side": 1,
+      "message": "Can we separate out the changes to this file? I really don\u0027t think it fits with everything else in this CL and there\u0027s a lot of random changes here.",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 53,
+        "endChar": 1
+      },
+      "revId": "ee88a0f9409c000bae941fbfc13aae77e13ad16a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbd47570_5e854d98",
+        "filename": "src/trace_processor/importers/android_bugreport/android_bugreport_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-14T10:59:27Z",
+      "side": 1,
+      "message": "unordered_set?",
+      "range": {
+        "startLine": 81,
+        "startChar": 7,
+        "endLine": 81,
+        "endChar": 10
+      },
+      "revId": "ee88a0f9409c000bae941fbfc13aae77e13ad16a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91f0786d_0b2c933a",
+        "filename": "src/trace_processor/importers/archive/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-14T10:59:27Z",
+      "side": 1,
+      "message": "Please just call this archive.",
+      "range": {
+        "startLine": 15,
+        "startChar": 7,
+        "endLine": 15,
+        "endChar": 11
+      },
+      "revId": "ee88a0f9409c000bae941fbfc13aae77e13ad16a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b2751ae_c5396818",
+        "filename": "src/trace_processor/importers/archive/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-14T10:59:27Z",
+      "side": 1,
+      "message": "Why does this target need to exist?",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "ee88a0f9409c000bae941fbfc13aae77e13ad16a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41144459_f2d87fa3",
+        "filename": "src/trace_processor/importers/archive/combined_trace_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-14T10:59:27Z",
+      "side": 1,
+      "message": "While I\u0027m pro the idea of extracting the common code between zip and tar, I\u0027m very sure this is not how we should do it. This is going to be a very fragile boundary when all we really need is some code which sorts the entries. Most of the rest of the stuff is very trivial and does not need to be shared.",
+      "range": {
+        "startLine": 32,
+        "startChar": 28,
+        "endLine": 66,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "75558d10_2cdb4a76",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/archive/combined_trace_parser.h",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "#include \"src/trace_processor/importers/common/trace_parser.h\"\n"
+            },
+            {
+              "path": "src/trace_processor/importers/archive/combined_trace_parser.h",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ee88a0f9409c000bae941fbfc13aae77e13ad16a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97f59b7b_cf7482f6",
+        "filename": "src/trace_processor/importers/archive/combined_trace_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-14T10:59:27Z",
+      "side": 1,
+      "message": "base::FlatHashMap",
+      "range": {
+        "startLine": 70,
+        "startChar": 7,
+        "endLine": 70,
+        "endChar": 10
+      },
+      "revId": "ee88a0f9409c000bae941fbfc13aae77e13ad16a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
