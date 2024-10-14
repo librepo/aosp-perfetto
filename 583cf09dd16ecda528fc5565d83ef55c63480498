@@ -34,6 +34,24 @@
       "parentUuid": "1a24e379_a5f27e0b",
       "revId": "583cf09dd16ecda528fc5565d83ef55c63480498",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b14e87ba_40b53cc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-14T20:58:55Z",
+      "side": 1,
+      "message": "\u003e If we have 2 machines with 8 cores each, M1 and M2, would the displayed CPU number in the CPU tracks for M2 be [kMaxCpusPerMachine .. (kMaxCpusPerMachine + 8)] i.e., [4096, 4104] on the UI?\n\nYou need to join in the UI on the `cpu` table to recover the actual cpu number. You shouldn\u0027t show ucpu directly.\n\n\u003e Is sufficient for our use case here?\n\nYes the code snippet you have should be sufficient.",
+      "parentUuid": "7b417fbe_d09879b0",
+      "revId": "583cf09dd16ecda528fc5565d83ef55c63480498",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
