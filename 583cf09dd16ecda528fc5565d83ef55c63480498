@@ -16,6 +16,24 @@
       "message": "Please use ucpu (https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/export_json_unittest.cc;l\u003d412?q\u003df:external%2Fperfetto%20f:trace_processor%20ucpu) to make it work with multimachine/multi trace situations",
       "revId": "583cf09dd16ecda528fc5565d83ef55c63480498",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b417fbe_d09879b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1988540
+      },
+      "writtenOn": "2024-10-14T20:20:37Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused. I understand the use case for ucpu to distinguish between CPUs for multiple machines - it seems like \n`cpu \u003d ucpu % kMaxCpusPerMachine`\n\nIf we have 2 machines with 8 cores each, M1 and M2, would the displayed CPU number in the CPU tracks for M2 be [kMaxCpusPerMachine .. (kMaxCpusPerMachine + 8)] i.e., [4096, 4104] on the UI? And I\u0027m guessing\n\n```\nauto ucpu \u003d context_.cpu_tracker-\u003eGetOrCreateCpu(cpu);\ninserter-\u003eAddArg(cpu_id_, Variadic::UnsignedInteger(ucpu.value));\n```\n\nIs sufficient for our use case here?",
+      "parentUuid": "1a24e379_a5f27e0b",
+      "revId": "583cf09dd16ecda528fc5565d83ef55c63480498",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
