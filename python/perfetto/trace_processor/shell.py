@@ -58,8 +58,8 @@ def load_shell(bin_path: str,
   p = subprocess.Popen(
       tp_exec + args,
       stdin=subprocess.DEVNULL,
-      stdout=subprocess.DEVNULL,
-      stderr=None if verbose else subprocess.DEVNULL)
+      stdout=subprocess.PIPE,
+      stderr=None if verbose else subprocess.PIPE)
 
   success = False
   for _ in range(load_timeout + 1):
@@ -72,10 +72,10 @@ def load_shell(bin_path: str,
       time.sleep(1)
 
   if not success:
-    raise PerfettoException(
-        "Trace processor failed to start. Try rerunning with "
-        "verbose=True in TraceProcessorConfig for more detailed "
-        "information and file a bug at https://goto.google.com/perfetto-bug "
-        "or https://github.com/google/perfetto/issues if necessary.")
+    p.kill()
+    stdout = p.stdout.read().decode("utf-8")
+    stderr = p.stderr.read().decode("utf-8")
+    raise PerfettoException("Trace processor failed to start.\n"
+                            f"stdout: {stdout}\nstderr: {stderr}\n")
 
   return url, p
