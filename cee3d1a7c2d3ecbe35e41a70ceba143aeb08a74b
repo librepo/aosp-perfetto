@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53501f86_d9f6105c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/battery/charging_states.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-14T16:14:29Z",
+      "side": 1,
+      "message": "Any reason why this not the counter id instead?",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "89065265_f38e7050",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/battery/charging_states.sql",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "WITH\n  _counter AS (\n    SELECT counter.id, ts, 0 AS track_id, value\n    FROM counter\n    JOIN counter_track\n      ON counter_track.id \u003d counter.track_id\n    WHERE counter_track.name \u003d \u0027BatteryStatus\u0027\n  )\nSELECT\n  ROW_NUMBER() OVER () AS id,\n  ts,\n  dur,\n  CASE\n    value\n    -- 0 and 1 are both \u0027Unknown\u0027\n    WHEN 2 THEN \u0027Charging\u0027\n    WHEN 3 THEN \u0027Discharging\u0027\n    -- special case when charger is present but battery isn\u0027t charging\n    WHEN 4 THEN \u0027Not charging\u0027\n    WHEN 5 THEN \u0027Full\u0027\n    ELSE \u0027Unknown\u0027\n    END AS charging_state\nFROM counter_leading_intervals !(_counter)\nWHERE dur \u003e 0\nUNION\nSELECT TRACE_START(), TRACE_DUR(), \u0027Unknown\u0027\nWHERE NOT EXISTS (\n  SELECT * FROM _counter\n) AND TRACE_DUR() \u003e 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cee3d1a7c2d3ecbe35e41a70ceba143aeb08a74b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd85da6e_6dbde7e6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-14T16:14:29Z",
+      "side": 1,
+      "message": "Any reason why is this not counter id?",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "658db2bd_2e59c3b9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "WITH _screen_state_span AS (\nSELECT *\nFROM counter_leading_intervals!((\n  SELECT counter.id, ts, 0 AS track_id, value\n  FROM counter\n  JOIN counter_track ON counter_track.id \u003d counter.track_id\n  WHERE name \u003d \u0027ScreenState\u0027\n))\n)\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "  CASE value\n    WHEN 1 THEN \u0027Screen off\u0027\n    WHEN 2 THEN \u0027Screen on\u0027\n    WHEN 3 THEN \u0027Always-on display (doze)\u0027\n    ELSE \u0027Unknown\u0027\n    END AS screen_state\nFROM _screen_state_span\nWHERE dur \u003e 0\nUNION\nSELECT TRACE_START(), TRACE_DUR(), \u0027unknown\u0027\nWHERE NOT EXISTS (\n  SELECT * FROM _screen_state_span\n) AND TRACE_DUR() \u003e 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cee3d1a7c2d3ecbe35e41a70ceba143aeb08a74b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bea2dbc7_f24c7c33",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-14T16:14:29Z",
+      "side": 1,
+      "message": "How come we are not using https://perfetto.dev/docs/analysis/stdlib-docs#android-job_scheduler here btw?",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "90c43852_7bc63653",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+              "range": {
+                "startLine": 176,
+                "startChar": 0,
+                "endLine": 190,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+              "range": {
+                "startLine": 300,
+                "startChar": 0,
+                "endLine": 301,
+                "endChar": 0
+              },
+              "replacement": "        (android_charging_states,\n        _screen_states,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+              "range": {
+                "startLine": 304,
+                "startChar": 0,
+                "endLine": 306,
+                "endChar": 0
+              },
+              "replacement": "  JOIN android_charging_states c ON c.id \u003d ii.id_0\n  JOIN _screen_states s ON s.id \u003d ii.id_1\n  JOIN _job_constraints js ON js.id \u003d ii.id_2;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cee3d1a7c2d3ecbe35e41a70ceba143aeb08a74b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
