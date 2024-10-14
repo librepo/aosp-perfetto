@@ -376,6 +376,22 @@ export class UiMainPerTrace implements m.ClassComponent {
         },
         defaultHotkey: 'Mod+A',
       },
+      {
+        id: 'perfetto.ConvertSelectionToArea',
+        name: 'Convert the current selection to an area selection',
+        callback: () => {
+          const range = trace.selection.findTimeRangeOfSelection();
+          if (range) {
+            trace.selection.selectArea({
+              start: range.start,
+              end: range.end,
+              trackUris: [],
+            });
+          }
+        },
+        // TODO(stevegolton): Decide on a sensible hotkey for this.
+        // defaultHotkey: 'L',
+      },
     ];
 
     // Register each command with the command manager
