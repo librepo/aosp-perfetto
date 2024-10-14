@@ -40,6 +40,30 @@
       ],
       "revId": "5056b3582bd8637903ec0dbe6e87e4b09469506c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9845e84_c2658f25",
+        "filename": "python/perfetto/trace_processor/shell.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2024-10-14T13:36:20Z",
+      "side": 1,
+      "message": "According to the docs (https://docs.python.org/3/library/tempfile.html#tempfile.TemporaryFile): It will be destroyed as soon as it is closed (including an implicit close when the object is garbage collected).\n\nSo when the TP exits, the handle will be closed, and the file deleted.",
+      "parentUuid": "ec7d0f65_52b0e414",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 40
+      },
+      "revId": "5056b3582bd8637903ec0dbe6e87e4b09469506c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
