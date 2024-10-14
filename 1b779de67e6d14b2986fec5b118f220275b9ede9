@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7df7daf_2f4db797",
+        "filename": "src/trace_processor/sorter/trace_sorter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-14T15:37:23Z",
+      "side": 1,
+      "message": "\u003e Please add a comment for why does this option exist.\n\nDone.\n\n\u003e Instead of storing a TimestampedEvent::Type in the Queue you could store a \"vtable like\" pointer that you would use during extract. Would even have the nice side effect that you do not need to keep adding case statements to all the switches when you add new events.\n\nWe cannot do this. We only use 6 bits right now (by using bit packing). Doing what you suggest would blow up memory use.",
+      "parentUuid": "4b97aa00_9c66d803",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 28
+      },
+      "revId": "1b779de67e6d14b2986fec5b118f220275b9ede9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7df97bee_34c7831b",
@@ -61,6 +85,30 @@
       "writtenOn": "2024-10-14T12:13:18Z",
       "side": 1,
       "message": "I\u0027m not sure I like it. I can see people very easily adding a new `Push{sth}` function and ignoring this if condition. Is there any other way of doing it? Maybe we should add it to `Append` functions",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 5
+      },
+      "revId": "1b779de67e6d14b2986fec5b118f220275b9ede9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9e7e472_f3ce5c08",
+        "filename": "src/trace_processor/sorter/trace_sorter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-14T15:37:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7df97bee_34c7831b",
       "range": {
         "startLine": 196,
         "startChar": 0,
