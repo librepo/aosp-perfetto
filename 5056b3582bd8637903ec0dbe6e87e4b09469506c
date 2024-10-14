@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec7d0f65_52b0e414",
+        "filename": "python/perfetto/trace_processor/shell.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-14T13:32:46Z",
+      "side": 1,
+      "message": "Who is going to close these files? Right now these will be dangling no? Should we not tie them to the lifetime of trace processor?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2ebefa2c_dedfb920",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "python/perfetto/trace_processor/shell.py",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "  # We need to use TemporaryFile because the subprocess will be killed if the\n  # process is still running when the script exits.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5056b3582bd8637903ec0dbe6e87e4b09469506c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
