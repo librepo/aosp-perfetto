@@ -13,6 +13,8 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
+INCLUDE PERFETTO MODULE intervals.intersect;
+
 -- Compute the distribution of the overlap of the given intervals over time.
 --
 -- Each interval is a (ts, dur) pair and the overlap represented as a (ts, value)
@@ -139,6 +141,36 @@ AS (
       NULL AS dur
     FROM _roots_without_children
     JOIN _roots USING(root_id)
+);
+
+CREATE OR REPLACE
+  PERFETTO
+    MACRO
+      _intervals_intersect_root_and_children(
+        children_table TableOrSubQuery, roots_table TableOrSubQuery, key ColumnName)
+RETURNS TableOrSubQuery
+AS (
+  WITH
+    _roots AS (
+      SELECT * FROM $roots_table WHERE dur > 0 ORDER BY ts
+    ),
+    _children AS (
+      SELECT * FROM $children_table WHERE dur > 0 ORDER BY ts
+    )
+    SELECT
+      ii.ts,
+      ii.dur,
+      _children.id,
+      IIF(_children.parent_id IS NULL, id_1, _children.parent_id) AS parent_id,
+      _roots.id AS root_id,
+      _roots.ts AS root_ts,
+      _roots.dur AS root_dur,
+      ii.$key
+    FROM _interval_intersect!((_children, _roots), ($key)) ii
+    JOIN _children
+      ON _children.id = id_0
+    JOIN _roots
+      ON _roots.id = id_1
 );
 
 -- Partition and flatten a hierarchy of intervals into non-overlapping intervals where

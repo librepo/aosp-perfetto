@@ -12,52 +12,85 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {LONG} from '../../trace_processor/query_result';
-import {Trace} from '../../public/trace';
-import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 import {
-  SimpleSliceTrack,
-  SimpleSliceTrackConfig,
+    SimpleSliceTrack,
+    SimpleSliceTrackConfig,
 } from '../../frontend/simple_slice_track';
-import {TrackNode} from '../../public/workspace';
-import {DebugSliceDetailsPanel} from '../../public/lib/debug_tracks/details_tab';
+import { DebugSliceDetailsPanel } from '../../public/lib/debug_tracks/details_tab';
+import { PerfettoPlugin, PluginDescriptor } from '../../public/plugin';
+import { Trace } from '../../public/trace';
+import { TrackNode } from '../../public/workspace';
+import { LONG } from '../../trace_processor/query_result';
+
 class AndroidStartup implements PerfettoPlugin {
-  async onTraceLoad(ctx: Trace): Promise<void> {
-    const e = ctx.engine;
-    await e.query(`include perfetto module android.startup.startups;`);
+    async onTraceLoad(ctx: Trace): Promise<void> {
+        const e = ctx.engine;
+        await e.query(
+            `include perfetto module android.startup.startup_breakdowns;`,
+        );
 
-    const cnt = await e.query('select count() cnt from android_startups');
-    if (cnt.firstRow({cnt: LONG}).cnt === 0n) {
-      return;
-    }
+        const cnt = await e.query('select count() cnt from android_startups');
+        if (cnt.firstRow({ cnt: LONG }).cnt === 0n) {
+            return;
+        }
 
-    const config: SimpleSliceTrackConfig = {
-      data: {
-        sqlSource: `
+        const trackSource = `
           SELECT l.ts AS ts, l.dur AS dur, l.package AS name
           FROM android_startups l
-        `,
-        columns: ['ts', 'dur', 'name'],
-      },
-      columns: {ts: 'ts', dur: 'dur', name: 'name'},
-      argColumns: [],
-    };
-    const uri = `/android_startups`;
-    const title = 'Android App Startups';
-    const track = new SimpleSliceTrack(ctx, {trackUri: uri}, config);
-    ctx.tracks.registerTrack({
-      uri,
-      title: 'Android App Startups',
-      track,
-      detailsPanel: ({eventId}) =>
-        new DebugSliceDetailsPanel(ctx, track.sqlTableName, eventId),
-    });
-    const trackNode = new TrackNode({title, uri});
-    ctx.workspace.addChildInOrder(trackNode);
-  }
+    `;
+
+        const trackBreakdownSource = `
+        SELECT
+          ts,
+          dur,
+          reason AS name
+          FROM _startup_thread_states_and_slices_breakdown
+    `;
+
+        const trackNode = this.loadStartupTrack(
+            ctx,
+            trackSource,
+            `/android_startups`,
+            'Android App Startups',
+        );
+        const trackBreakdownNode = this.loadStartupTrack(
+            ctx,
+            trackBreakdownSource,
+            `/android_startups_breakdown`,
+            'Android App Startups Breakdown',
+        );
+
+        ctx.workspace.addChildInOrder(trackNode);
+        trackNode.addChildLast(trackBreakdownNode);
+    }
+
+    private loadStartupTrack(
+        ctx: Trace,
+        sqlSource: string,
+        uri: string,
+        title: string,
+    ): TrackNode {
+        const config: SimpleSliceTrackConfig = {
+            data: {
+                sqlSource,
+                columns: ['ts', 'dur', 'name'],
+            },
+            columns: { ts: 'ts', dur: 'dur', name: 'name' },
+            argColumns: [],
+        };
+        const track = new SimpleSliceTrack(ctx, { trackUri: uri }, config);
+        ctx.tracks.registerTrack({
+            uri,
+            title,
+            track,
+            detailsPanel: ({ eventId }) =>
+                new DebugSliceDetailsPanel(ctx, track.sqlTableName, eventId),
+        });
+        return new TrackNode({ title, uri });
+    }
 }
 
 export const plugin: PluginDescriptor = {
-  pluginId: 'dev.perfetto.AndroidStartup',
-  plugin: AndroidStartup,
+    pluginId: 'dev.perfetto.AndroidStartup',
+    plugin: AndroidStartup,
 };

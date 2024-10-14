@@ -92,3 +92,27 @@ UNION ALL
 SELECT
   id, type, ts, dur, track_id, category, name, depth, parent_id, arg_set_id, thread_ts, thread_dur
 FROM descendant_slice($slice_id);
+
+CREATE OR REPLACE
+  PERFETTO MACRO _slice_remove_nulls_and_reparent(slice_table TableOrSubQuery, column_name ColumnName)
+RETURNS TableOrSubQuery
+AS (
+  SELECT
+    id,
+    parent_id,
+    depth,
+    $column_name
+  FROM (SELECT * FROM $slice_table)
+  WHERE depth = 0 AND name IS NOT NULL
+  UNION ALL
+  SELECT
+    child.id,
+    anc.id AS parent_id,
+    MAX(IIF(parent.name IS NULL, 0, anc.depth)) AS depth,
+    child.name
+  FROM (SELECT * FROM $slice_table WHERE $column_name IS NOT NULL) child
+  JOIN ancestor_slice(child.id) anc
+  LEFT JOIN (SELECT * FROM $slice_table WHERE $column_name IS NOT NULL) parent
+    ON parent.id = anc.id
+  GROUP BY child.id
+);
