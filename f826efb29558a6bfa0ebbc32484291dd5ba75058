@@ -16,6 +16,47 @@
       "message": "PTAL!",
       "revId": "f826efb29558a6bfa0ebbc32484291dd5ba75058",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ad38afd_78d67307",
+        "filename": "python/perfetto/trace_processor/shell.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-14T13:00:04Z",
+      "side": 1,
+      "message": "Doing this is very risky as you can cause a deadlock of trace processor if no is reading the pipe on the Python side (see https://docs.python.org/3/library/subprocess.html#subprocess.Popen.stderr for info).",
+      "range": {
+        "startLine": 60,
+        "startChar": 31,
+        "endLine": 62,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "94e81861_b48bfc4b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "python/perfetto/trace_processor/shell.py",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "      stdin\u003dsubprocess.PIPE,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f826efb29558a6bfa0ebbc32484291dd5ba75058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
