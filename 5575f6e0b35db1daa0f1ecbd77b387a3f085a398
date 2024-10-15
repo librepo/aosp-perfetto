@@ -105,6 +105,30 @@
       },
       "revId": "5575f6e0b35db1daa0f1ecbd77b387a3f085a398",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ddf1f0e_d86640f2",
+        "filename": "ui/src/core/load_trace.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-15T20:49:45Z",
+      "side": 1,
+      "message": "We could, but then we would have to trust all plugins to do this consistently.\n\nI think that the way I\u0027m doing it here is the correct way - that is let the trace start up normally then apply the state from the permalink. What\u0027s being bought into question is whether the onTraceReady() name is a bit confusing now.\n\nAFAICT, no plugins currently do anything in their onTraceReady hooks that would would be affected by the permalink state getting restored afterward, so this is purely a naming thing.",
+      "parentUuid": "98f590da_ebf993ce",
+      "range": {
+        "startLine": 291,
+        "startChar": 22,
+        "endLine": 291,
+        "endChar": 34
+      },
+      "revId": "5575f6e0b35db1daa0f1ecbd77b387a3f085a398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
