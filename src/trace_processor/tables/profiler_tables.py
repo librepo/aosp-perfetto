@@ -286,7 +286,7 @@ PERF_SAMPLE_TABLE = Table(
 INSTRUMENTS_SAMPLE_TABLE = Table(
     python_module=__file__,
     class_name='InstrumentsSampleTable',
-    sql_name='instruments_sample',
+    sql_name='__intrinsic_instruments_sample',
     columns=[
         C('ts', CppInt64(), flags=ColumnFlag.SORTED),
         C('utid', CppUint32()),
