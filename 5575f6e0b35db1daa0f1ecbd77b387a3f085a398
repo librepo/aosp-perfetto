@@ -16,6 +16,47 @@
       "message": "PTAL, thanks!",
       "revId": "5575f6e0b35db1daa0f1ecbd77b387a3f085a398",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61ada97b_a5e26a5b",
+        "filename": "ui/src/core/load_trace.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-15T16:09:49Z",
+      "side": 1,
+      "message": "hmm don\u0027t we need this to happen after the deserialization so the track list / workspace is restored properly?\n\nTBH it\u0027s unclear (as in: i don\u0027t remember) what\u0027s today the inherent dependency between onTraceReady and app restore.",
+      "range": {
+        "startLine": 291,
+        "startChar": 22,
+        "endLine": 291,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "397d71d1_f62a8c41",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/load_trace.ts",
+              "range": {
+                "startLine": 290,
+                "startChar": 0,
+                "endLine": 290,
+                "endChar": 0
+              },
+              "replacement": "\n  if (serializedAppState !\u003d\u003d undefined) {\n    // Wait that plugins have completed their actions and then proceed with\n    // the final phase of app state restore.\n    // TODO(primiano): this can probably be removed once we refactor tracks\n    // to be URI based and can deal with non-existing URIs.\n    deserializeAppStatePhase2(serializedAppState, trace);\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5575f6e0b35db1daa0f1ecbd77b387a3f085a398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
