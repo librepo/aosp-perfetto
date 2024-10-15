@@ -1,0 +1,298 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "151c8537_c3e00c53",
+        "filename": "protos/perfetto/metrics/android/android_blocking_calls_cuj_per_frame_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-10-15T08:59:49Z",
+      "side": 1,
+      "message": "nit: probably wrong comment?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 52
+      },
+      "revId": "813c21b2973666cc86888cf446c0480007c2febb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f09eda1b_31b09588",
+        "filename": "protos/perfetto/metrics/android/android_blocking_calls_cuj_per_frame_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-10-15T08:59:49Z",
+      "side": 1,
+      "message": "we were talking about aggregating per cuj name right? IF that\u0027s the case, we probably don\u0027t want to have begin/end vsync here",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 33
+      },
+      "revId": "813c21b2973666cc86888cf446c0480007c2febb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab03f6e0_84be5622",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-10-15T08:59:49Z",
+      "side": 1,
+      "message": "nit: Per frame ...",
+      "range": {
+        "startLine": 345,
+        "startChar": 5,
+        "endLine": 345,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cbeb6655_1065bf17",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/metrics/metrics.proto",
+              "range": {
+                "startLine": 345,
+                "startChar": 0,
+                "endLine": 346,
+                "endChar": 0
+              },
+              "replacement": "  // Blocking calls (e.g. binder calls) per frame for CUJs (important UI transitions).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "813c21b2973666cc86888cf446c0480007c2febb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7577fd7d_e02a44cf",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-10-15T08:59:49Z",
+      "side": 1,
+      "message": "very nit: indentation",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 4
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "057847b0_88957d18",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "  SELECT ts, dur, CAST(STR_SPLIT(layer_name, \u0027#\u0027, 1) AS INTEGER) AS layer_id,\n         CAST(name AS INTEGER) AS vsync\n"
+            }
+          ]
+        }
+      ],
+      "revId": "813c21b2973666cc86888cf446c0480007c2febb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "add35ff0_a36e8a3c",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-10-15T08:59:49Z",
+      "side": 1,
+      "message": "nit: let\u0027s try to be explicit and write all the fields we need here (it makes it easier to follow the query)",
+      "range": {
+        "startLine": 105,
+        "startChar": 25,
+        "endLine": 105,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5dce6bd5_0f34ce2b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": "SELECT blocking_calls_cuj.id,\n       blocking_calls_cuj.slice_id,\n       blocking_calls_cuj.name,\n       blocking_calls_cuj.ts,\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "       blocking_calls_cuj.cuj_id,\n       blocking_calls_cuj.cuj_name,\n       blocking_calls_cuj.process_name,\n       blocking_calls_cuj.upid,\n       blocking_calls_cuj.utid,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "813c21b2973666cc86888cf446c0480007c2febb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f62c660_38a00124",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-10-15T08:59:49Z",
+      "side": 1,
+      "message": "nit: maybe `ts_end_frame_scoped`",
+      "range": {
+        "startLine": 106,
+        "startChar": 64,
+        "endLine": 106,
+        "endChar": 70
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4aa3108f_0b758c04",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "       MAX(a.ts_frame_end, cuj_frame_boundary.ts_end) AS ts_end_actual,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "813c21b2973666cc86888cf446c0480007c2febb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59eaffa3_dbba57a4",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-10-15T08:59:49Z",
+      "side": 1,
+      "message": "instead of this, I wonder if it\u0027s just easier to create an intermediate table of blocking calls capped by the frame boundaries (as we are doing with blocking calls and cuj boundaries in the other metric). The end result should be the same, but it\u0027s probably a bit easier to understand?\n\nSo.. I think the sql could be simplified a bit by using the following tables instead:\n\n- cuj: id, name, ts, dur (already available)\n- blocking_calls_per_frame: frame_id, blocking_call_name, ts, dur (where ts and dur needs to be capped by the frame boundaries)\n- frames_per_cuj: cuj_id, frame_id\n\nWe shouldn\u0027t need to cap the blocking calls further on CUJ boundaries, as we\u0027re already using frame boundaries to define when a CUJ ends",
+      "range": {
+        "startLine": 107,
+        "startChar": 7,
+        "endLine": 109,
+        "endChar": 11
+      },
+      "revId": "813c21b2973666cc86888cf446c0480007c2febb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd82bd11_aea1cbfd",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-10-15T08:59:49Z",
+      "side": 1,
+      "message": "do we need to define those tables here? can we define them using `with` above?",
+      "range": {
+        "startLine": 141,
+        "startChar": 5,
+        "endLine": 152,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c82524e1_3efecfef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 132,
+                "endChar": 0
+              },
+              "replacement": "WITH\n  -- Aggregate the count and sum for each blocking call by grouping on CUJ name, blocking call name vsync ID.\n  blocking_calls_per_frame_boundary AS (\n    SELECT CAST(COUNT(*) AS FLOAT) as cnt, SUM(dur_in_frame) as total_dur, MAX(dur_in_frame) as max_dur_ns, cuj_name, upid, process_name, name\n    FROM blocking_calls_cuj_frame_boundary\n    group by cuj_name, name, vsync\n  ),\n  -- Calculate the total number of frames for all CUJs across all instances(eg. multiple\n  -- instances for the same CUJ).\n  frame_boundary_per_cuj AS (\n    SELECT COUNT(*) as frame_cnt, cuj_name FROM android_jank_cuj_main_thread_frame_boundary a JOIN android_jank_cuj c ON a.cuj_id \u003d c.cuj_id GROUP BY cuj_name\n  )\n"
+            },
+            {
+              "path": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": "  CAST(SUM(cnt)/frame_cnt AS FLOAT) as mean_cnt,\n  MAX(cnt) as max_cnt,\n  SUM(total_dur)/frame_cnt as mean_dur_ns,\n  MAX(max_dur_ns) as max_dur_ns,\n  name,\n  upid,\n  a.cuj_name,\n  process_name\nFROM blocking_calls_per_frame_boundary a JOIN frame_boundary_per_cuj b\nON a.cuj_name \u003d b.cuj_name\ngroup by a.cuj_name, name;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "813c21b2973666cc86888cf446c0480007c2febb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
