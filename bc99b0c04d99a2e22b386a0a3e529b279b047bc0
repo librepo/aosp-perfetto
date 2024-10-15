@@ -16,6 +16,23 @@
       "message": "PTAL, thanks!",
       "revId": "bc99b0c04d99a2e22b386a0a3e529b279b047bc0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdea4695_5adaf43e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-15T16:10:39Z",
+      "side": 1,
+      "message": "it\u0027s okay (if someboyd really complains we can figure out some surgery to add backwards compat... but I woulnd\u0027t bother. it\u0027s a self-solving issue over longer time)",
+      "revId": "bc99b0c04d99a2e22b386a0a3e529b279b047bc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
