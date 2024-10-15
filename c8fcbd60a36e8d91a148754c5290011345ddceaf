@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caf92207_aea85abc",
+        "filename": "src/tracing/service/clock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-15T16:44:49Z",
+      "side": 1,
+      "message": "You\u0027re right. There is a minor advantage to the current implementation: if you add a method, you have to change the mock. Otherwise, the mock could silently call the real object which might not be desirable in general.\n\nAgain, not a big deal, keeping as is for now.",
+      "parentUuid": "b89a8bcb_74b76ae7",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 15
+      },
+      "revId": "c8fcbd60a36e8d91a148754c5290011345ddceaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2722de09_c5b62131",
@@ -83,6 +107,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d1ed6e1_942b7e48",
+        "filename": "src/tracing/service/dependencies.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-15T16:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2722de09_c5b62131",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "c8fcbd60a36e8d91a148754c5290011345ddceaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bf88d65_0d56b847",
@@ -96,6 +144,30 @@
       "writtenOn": "2024-10-15T16:17:33Z",
       "side": 1,
       "message": "imho it\u0027s a bit more maintainable I think if you initialize these in dependencies.h directly rather than here. but also not a big deal again, so feel free to ignore.",
+      "range": {
+        "startLine": 338,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 62
+      },
+      "revId": "c8fcbd60a36e8d91a148754c5290011345ddceaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dea121b_c720be1a",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-15T16:44:49Z",
+      "side": 1,
+      "message": "I think it becomes *a little bit* more complicated with the Random dependency in the next cl, I\u0027ll keep it this way for now.",
+      "parentUuid": "6bf88d65_0d56b847",
       "range": {
         "startLine": 338,
         "startChar": 0,
