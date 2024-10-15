@@ -1,0 +1,109 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b89a8bcb_74b76ae7",
+        "filename": "src/tracing/service/clock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-15T16:17:33Z",
+      "side": 1,
+      "message": "this is fine, but honestly I would have folded everything into a single class (Clock) without abstract methods, and just added a comment saying \"overridden in tests\". but not a big deal and not worth spinning a new PS.",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4a16f065_8ba83310",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tracing/service/clock.h",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "c8fcbd60a36e8d91a148754c5290011345ddceaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2722de09_c5b62131",
+        "filename": "src/tracing/service/dependencies.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-15T16:17:33Z",
+      "side": 1,
+      "message": "add a comment saying: overriden in tests",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5f1f28b3_2c0607ef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tracing/service/dependencies.h",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "  // Overridden in tests.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c8fcbd60a36e8d91a148754c5290011345ddceaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bf88d65_0d56b847",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-15T16:17:33Z",
+      "side": 1,
+      "message": "imho it\u0027s a bit more maintainable I think if you initialize these in dependencies.h directly rather than here. but also not a big deal again, so feel free to ignore.",
+      "range": {
+        "startLine": 338,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 62
+      },
+      "revId": "c8fcbd60a36e8d91a148754c5290011345ddceaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
