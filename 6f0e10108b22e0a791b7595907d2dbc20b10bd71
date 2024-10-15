@@ -1,0 +1,151 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86264aa3_c62cddc6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-15T16:26:30Z",
+      "side": 1,
+      "message": "Can we improve this message a bit to better explain what is happening here? If I read this my first reaction is \"aren\u0027t we already doing this\". Some indication of the focus on track_event would be good.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "6f0e10108b22e0a791b7595907d2dbc20b10bd71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62548604_c6aa727b",
+        "filename": "src/trace_processor/importers/common/async_track_set_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-15T16:26:30Z",
+      "side": 1,
+      "message": "Can we not just do this now?",
+      "range": {
+        "startLine": 185,
+        "startChar": 34,
+        "endLine": 186,
+        "endChar": 67
+      },
+      "revId": "6f0e10108b22e0a791b7595907d2dbc20b10bd71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90eac7c6_735da410",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-15T16:26:30Z",
+      "side": 1,
+      "message": "Here and below: uhhhhhhhh assignment + return in the same statement is super weird. Not sure why you are doing this?",
+      "range": {
+        "startLine": 530,
+        "startChar": 0,
+        "endLine": 534,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dd0576f8_59fe5e05",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.cc",
+              "range": {
+                "startLine": 530,
+                "startChar": 0,
+                "endLine": 535,
+                "endChar": 0
+              },
+              "replacement": "  TrackId track_id \u003d context_-\u003estorage-\u003emutable_cpu_counter_track_table()\n                         -\u003eInsert(row)\n                         .id;\n  tracks_[{classification, dims_id}] \u003d track_id;\n  return track_id;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.cc",
+              "range": {
+                "startLine": 557,
+                "startChar": 0,
+                "endLine": 561,
+                "endChar": 0
+              },
+              "replacement": "  TrackId track_id \u003d context_-\u003estorage-\u003emutable_irq_counter_track_table()\n                         -\u003eInsert(row)\n                         .id;\n  tracks_[{type, dims_id}] \u003d track_id;\n  return track_id;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.cc",
+              "range": {
+                "startLine": 582,
+                "startChar": 0,
+                "endLine": 586,
+                "endChar": 0
+              },
+              "replacement": "  TrackId track_id \u003d context_-\u003estorage-\u003emutable_softirq_counter_track_table()\n                         -\u003eInsert(row)\n                         .id;\n  tracks_[{type, dims_id}] \u003d track_id;\n  return track_id;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.cc",
+              "range": {
+                "startLine": 606,
+                "startChar": 0,
+                "endLine": 610,
+                "endChar": 0
+              },
+              "replacement": "  TrackId track_id \u003d context_-\u003estorage-\u003emutable_gpu_counter_track_table()\n                         -\u003eInsert(row)\n                         .id;\n  tracks_[{type, dims_id}] \u003d track_id;\n  return track_id;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.cc",
+              "range": {
+                "startLine": 639,
+                "startChar": 0,
+                "endLine": 642,
+                "endChar": 0
+              },
+              "replacement": "  TrackId track_id \u003d context_-\u003estorage-\u003emutable_energy_counter_track_table()\n                         -\u003eInsert(row)\n                         .id;\n  tracks_[key] \u003d track_id;\n  return track_id;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.cc",
+              "range": {
+                "startLine": 673,
+                "startChar": 0,
+                "endLine": 677,
+                "endChar": 0
+              },
+              "replacement": "  TrackId track_id \u003d\n      context_-\u003estorage-\u003emutable_energy_per_uid_counter_track_table()\n          -\u003eInsert(row)\n          .id;\n  tracks_[key] \u003d track_id;\n  return track_id;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.cc",
+              "range": {
+                "startLine": 692,
+                "startChar": 0,
+                "endLine": 696,
+                "endChar": 0
+              },
+              "replacement": "  TrackId track_id \u003d context_-\u003estorage-\u003emutable_linux_device_track_table()\n                         -\u003eInsert(row)\n                         .id;\n  tracks_[{TrackClassification::kLinuxDevice, dims_id}] \u003d track_id;\n  return track_id;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6f0e10108b22e0a791b7595907d2dbc20b10bd71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
