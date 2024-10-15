@@ -40,6 +40,7 @@ TRACK_TABLE = Table(
         C('machine_id', CppOptional(CppTableId(MACHINE_TABLE))),
         C("classification", CppString(), flags=ColumnFlag.HIDDEN),
         C("dimensions", CppOptional(CppUint32()), flags=ColumnFlag.HIDDEN),
+        C("metadata", CppOptional(CppUint32()), flags=ColumnFlag.HIDDEN),
     ],
     wrapping_sql_view=WrappingSqlView('track'),
     tabledoc=TableDoc(
@@ -84,6 +85,13 @@ TRACK_TABLE = Table(
                       Dimensions of the track classification, used to
                       associate the track with certain properties (like CPU or
                       thread id). Join with `args` table to recover the values.
+                    ''',
+                    joinable='args.arg_set_id'),
+            'metadata':
+                ColumnDoc(
+                    doc='''
+                      Additional information about the track, that are not used
+                      for identifying a track. Join with `args` table to recover the values.
                     ''',
                     joinable='args.arg_set_id'),
         }))
