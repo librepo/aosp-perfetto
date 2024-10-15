@@ -399,15 +399,13 @@ export class UiMainPerTrace implements m.ClassComponent {
   }
 
   private renderOmnibox(): m.Children {
-    const omnibox = AppImpl.instance.omnibox;
-    const omniboxMode = omnibox.mode;
-    const statusMessage = omnibox.statusMessage;
-    if (statusMessage !== '') {
+    const omniboxMode = AppImpl.instance.omnibox.mode;
+    if (omniboxMode === OmniboxMode.StatusMessage) {
       return m(
         `.omnibox.message-mode`,
         m(`input[readonly][disabled][ref=omnibox]`, {
           value: '',
-          placeholder: statusMessage,
+          placeholder: AppImpl.instance.omnibox.statusMessage,
         }),
       );
     } else if (omniboxMode === OmniboxMode.Command) {
