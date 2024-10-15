@@ -57,6 +57,30 @@
       ],
       "revId": "5575f6e0b35db1daa0f1ecbd77b387a3f085a398",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13c1d246_ecb89165",
+        "filename": "ui/src/core/load_trace.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-15T19:58:25Z",
+      "side": 1,
+      "message": "It\u0027s a tricky one. This is where some plugins do an automatic selection on startup, so it makes sense that the permalink is restored after this so we don\u0027t immediately wipe out the restored selection from the permalink.\n\nOn the other hand I get that it could be confusing that stuff happens after onTraceReady. Though, the tracklist is not stored in the permalink any more, only the pinned tracks, so the damage is limited.\n\nI\u0027m not entirely sure what\u0027s best here, but we need to find a way of restoring the selection from the permalink without it immediately getting wiped.",
+      "parentUuid": "61ada97b_a5e26a5b",
+      "range": {
+        "startLine": 291,
+        "startChar": 22,
+        "endLine": 291,
+        "endChar": 34
+      },
+      "revId": "5575f6e0b35db1daa0f1ecbd77b387a3f085a398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
