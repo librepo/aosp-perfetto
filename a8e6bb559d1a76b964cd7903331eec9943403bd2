@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31731817_d4f59d55",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/devfreq.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-15T19:30:49Z",
+      "side": 1,
+      "message": "Anything stopping us from making this public? Seems a simple and well comtained enough table?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "976783d0_469af258",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/devfreq.sql",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO FUNCTION get_devfreq_counters(device STRING)\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/devfreq.sql",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO TABLE devfreq_dsu_counter AS\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/devfreq.sql",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "FROM get_devfreq_counters(\"dsufreq\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a8e6bb559d1a76b964cd7903331eec9943403bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
