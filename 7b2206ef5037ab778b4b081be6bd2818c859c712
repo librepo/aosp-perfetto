@@ -39,6 +39,30 @@
       },
       "revId": "7b2206ef5037ab778b4b081be6bd2818c859c712",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7275ec4_f544bb8d",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-15T10:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b207ef7_0a7ca76e",
+      "range": {
+        "startLine": 79,
+        "startChar": 9,
+        "endLine": 79,
+        "endChar": 18
+      },
+      "revId": "7b2206ef5037ab778b4b081be6bd2818c859c712",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
