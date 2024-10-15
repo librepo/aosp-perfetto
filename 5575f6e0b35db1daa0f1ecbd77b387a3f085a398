@@ -81,6 +81,30 @@
       },
       "revId": "5575f6e0b35db1daa0f1ecbd77b387a3f085a398",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98f590da_ebf993ce",
+        "filename": "ui/src/core/load_trace.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-15T20:04:59Z",
+      "side": 1,
+      "message": "Can we change the code which does auto-selection to check if some selection already exists and if does, we don\u0027t do anything?",
+      "parentUuid": "13c1d246_ecb89165",
+      "range": {
+        "startLine": 291,
+        "startChar": 22,
+        "endLine": 291,
+        "endChar": 34
+      },
+      "revId": "5575f6e0b35db1daa0f1ecbd77b387a3f085a398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
