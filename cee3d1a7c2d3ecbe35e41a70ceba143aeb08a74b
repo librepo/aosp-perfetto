@@ -143,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "545e4273_1066bd63",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-15T10:24:44Z",
+      "side": 1,
+      "message": "Counter id is not the same as ROW_NUMBER(), but the way your query is structured it is guaranteed to be unique, which is enough to be able to use interval intersect efficiently. It should also still be sorted, so `CREATE PERFETTO TABLE` will recognise this value to be `id` and should provide efficient joins on this column.",
+      "parentUuid": "30c32c4a_7f0dfaed",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "cee3d1a7c2d3ecbe35e41a70ceba143aeb08a74b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bea2dbc7_f24c7c33",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
         "patchSetId": 11
