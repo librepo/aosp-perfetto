@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f4d5d0f_b8a17936",
+        "filename": "src/trace_processor/forwarding_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-15T10:34:03Z",
+      "side": 1,
+      "message": "```suggestion\nif (reader_){\n  status \u003d reader_-\u003eNotifyEndOfFile();\n  context_-\u003etrace_file_tracker-\u003eDoneParsing(file_id_, trace_size_);\n  return status;\n}\nreturn base::OkStatus();\n```",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 16
+      },
+      "revId": "6633bae312e1aec8e48bc7081b6cc4d83b972024",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
