@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12fc98a8_9877ff2c",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-15T19:29:23Z",
+      "side": 1,
+      "message": "@mayzner@google.com is it right that `kLinuxDevice` is a classification? That feels more like a dimension to me. I\u0027d think that `kLinuxDeviceFrequency` is more appropriate as a classification name.",
+      "range": {
+        "startLine": 149,
+        "startChar": 27,
+        "endLine": 152,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dbf88ac1_fbcad430",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "    // Linux device tracks. These are tracks for devices managed by a Linux\n    // driver.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cbb5dbd60440924b80830f1dc6095b4b3298cf95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8c63263_869d153f",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3719,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-15T19:29:23Z",
+      "side": 1,
+      "message": "This should be:\n```\ndims_builder.AppendDimension(device_name_id_, device_name);\n```\n\nWhere device_name_id_ was created in the constructor by interning \"device_name\" string.",
+      "range": {
+        "startLine": 3718,
+        "startChar": 59,
+        "endLine": 3719,
+        "endChar": 41
+      },
+      "revId": "cbb5dbd60440924b80830f1dc6095b4b3298cf95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
