@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36f202a9_d25a3f3e",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-15T13:03:06Z",
+      "side": 0,
+      "message": "Json:minimal should still be exposed?",
+      "range": {
+        "startLine": 179,
+        "startChar": 6,
+        "endLine": 179,
+        "endChar": 31
+      },
+      "revId": "692321f26216e7db4f04c9c19149a21082f854d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
