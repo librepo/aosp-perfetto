@@ -769,6 +769,29 @@ class TrackEvent(TestSuite):
         13000,"slice4"
         """))
 
+  def test_track_event_tracks_ordering(self):
+    return DiffTestBlueprint(
+        trace=Path('track_event_tracks_ordering.textproto'),
+        query="""
+        SELECT id, name, parent_id FROM track
+        """,
+        out=Csv("""
+        "id","name","parent_id"
+        0,"[NULL]","[NULL]"
+        1,"[NULL]",0
+        2,"[NULL]",0
+        3,"async",0
+        4,"async2",0
+        5,"async3",2
+        6,"[NULL]",0
+        7,"[NULL]","[NULL]"
+        8,"[NULL]",7
+        9,"Default Track","[NULL]"
+        10,"[NULL]","[NULL]"
+        11,"[NULL]","[NULL]"
+        12,"event_and_track_async3",0
+        """))
+
   def test_track_event_tracks_machine_id(self):
     return DiffTestBlueprint(
         trace=Path('track_event_tracks.textproto'),
