@@ -16,6 +16,29 @@
       "message": "PTAL, thanks!",
       "revId": "ab66017ce8e167970050a4ae4cd9e59f5b13a401",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea012133_43de5e09",
+        "filename": "ui/src/core_plugins/track_utils/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-10-16T17:29:04Z",
+      "side": 1,
+      "message": "Is there a reason why this filter exists only on \"find\", but not on \"pin\"?\n\n(Asking as I see different results — e.g. 3 results for pin and 2 for find on the example Chrome trace for \"CrBrowserMain\").",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 45
+      },
+      "revId": "ab66017ce8e167970050a4ae4cd9e59f5b13a401",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
