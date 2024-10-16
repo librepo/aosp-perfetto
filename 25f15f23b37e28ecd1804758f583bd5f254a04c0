@@ -1,0 +1,154 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba2f733b_8c04703e",
+        "filename": "ui/src/plugins/wattson/estimate_aggregator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-10-16T22:03:19Z",
+      "side": 1,
+      "message": "This file corresponds to user-selection of Wattson tracks, different from the other files in this patch which correspond to user-selections of thread/process/package.\n\nI think this one can be `Total power`? @saravanak@google.com",
+      "fixSuggestions": [
+        {
+          "fixId": "08e37888_ffb70562",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/wattson/estimate_aggregator.ts",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": "        title: \u0027Total power (estimated mW)\u0027,\n"
+            },
+            {
+              "path": "ui/src/plugins/wattson/estimate_aggregator.ts",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "        title: \u0027Total energy (estimated mWs)\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "25f15f23b37e28ecd1804758f583bd5f254a04c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df50dba4_7e6b504a",
+        "filename": "ui/src/plugins/wattson/package_aggregator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-10-16T22:03:19Z",
+      "side": 1,
+      "message": "This should be updated to `active_mws`",
+      "fixSuggestions": [
+        {
+          "fixId": "d312162e_d2b4da81",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/wattson/package_aggregator.ts",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "    return {column: \u0027active_mws\u0027, direction: \u0027DESC\u0027};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "25f15f23b37e28ecd1804758f583bd5f254a04c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e42a8ec_0efed204",
+        "filename": "ui/src/plugins/wattson/process_aggregator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-10-16T22:03:19Z",
+      "side": 1,
+      "message": "This should be `active_mws`",
+      "fixSuggestions": [
+        {
+          "fixId": "4184ee1f_987fe35d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/wattson/process_aggregator.ts",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "    return {column: \u0027active_mws\u0027, direction: \u0027DESC\u0027};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "25f15f23b37e28ecd1804758f583bd5f254a04c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceca8e93_7e83d15c",
+        "filename": "ui/src/plugins/wattson/thread_aggregator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-10-16T22:03:19Z",
+      "side": 1,
+      "message": "This should be `active_mws`",
+      "fixSuggestions": [
+        {
+          "fixId": "15e65719_d0ce8a89",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/wattson/thread_aggregator.ts",
+              "range": {
+                "startLine": 200,
+                "startChar": 0,
+                "endLine": 201,
+                "endChar": 0
+              },
+              "replacement": "    return {column: \u0027active_mws\u0027, direction: \u0027DESC\u0027};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "25f15f23b37e28ecd1804758f583bd5f254a04c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
