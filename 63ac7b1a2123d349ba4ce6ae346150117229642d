@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22b002d1_03e19176",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-16T10:33:11Z",
+      "side": 1,
+      "message": "unwind_mode?",
+      "range": {
+        "startLine": 387,
+        "startChar": 12,
+        "endLine": 387,
+        "endChar": 73
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5c92ace3_48047b64",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/event_config.cc",
+              "range": {
+                "startLine": 387,
+                "startChar": 0,
+                "endLine": 388,
+                "endChar": 0
+              },
+              "replacement": "    switch (static_cast\u003cint\u003e(unwind_mode)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "63ac7b1a2123d349ba4ce6ae346150117229642d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4479f857_2bee7b49",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-16T10:33:11Z",
+      "side": 1,
+      "message": "If we have unwind_mode, do we need to pass user_frames anymore? Feels like that would strictly supersede? Having more booleans just increases state space and chance of things going wrong.",
+      "range": {
+        "startLine": 539,
+        "startChar": 6,
+        "endLine": 539,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "826498fd_e049164a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/event_config.cc",
+              "range": {
+                "startLine": 377,
+                "startChar": 0,
+                "endLine": 378,
+                "endChar": 0
+              },
+              "replacement": "  uint32_t unwind_mode \u003d protos::gen::PerfEventConfig::UNWIND_UNKNOWN;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "63ac7b1a2123d349ba4ce6ae346150117229642d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
