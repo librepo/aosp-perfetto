@@ -129,6 +129,30 @@
       },
       "revId": "5575f6e0b35db1daa0f1ecbd77b387a3f085a398",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b434565a_770aaa25",
+        "filename": "ui/src/core/load_trace.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-16T10:34:13Z",
+      "side": 1,
+      "message": "So one way or another we have to trust plugins to not step on the other.",
+      "parentUuid": "8ddf1f0e_d86640f2",
+      "range": {
+        "startLine": 291,
+        "startChar": 22,
+        "endLine": 291,
+        "endChar": 34
+      },
+      "revId": "5575f6e0b35db1daa0f1ecbd77b387a3f085a398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
