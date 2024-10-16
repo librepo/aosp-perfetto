@@ -63,6 +63,30 @@
       },
       "revId": "cbb5dbd60440924b80830f1dc6095b4b3298cf95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f045ea4a_7ab67616",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3719,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-10-16T00:00:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8c63263_869d153f",
+      "range": {
+        "startLine": 3718,
+        "startChar": 59,
+        "endLine": 3719,
+        "endChar": 41
+      },
+      "revId": "cbb5dbd60440924b80830f1dc6095b4b3298cf95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
