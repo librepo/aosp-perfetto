@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dd95d07_074721df",
+        "filename": "src/tracing/service/tracing_service_impl_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5984,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-10-16T17:06:19Z",
+      "side": 1,
+      "message": "The reason to extend the anonymous namespace is to hide `TracingServiceImplTest` class, since it is no longer needed to be public and a friend to a `TracingServiceImpl`, right?",
+      "revId": "d0f9f1e858d3000426bc51164721b86c7318e908",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
