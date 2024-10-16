@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5a13ab7_3fe1df31",
+        "filename": "ui/src/plugins/wattson/process_aggregator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-10-16T17:37:17Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "9851df2923b4ac1891e8b029c8b55a451936c8b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b37be7b1_df0efa25",
+        "filename": "ui/src/plugins/wattson/thread_aggregator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-10-16T17:37:17Z",
+      "side": 1,
+      "message": "I think this will double count `idle_cost_mws` because currently `runtime_mws` includes `idle_cost_mws`.\n\nIf we exclude `swapper` (idle thread) cost from `runtime_mws`, then I think this patch should work. If I understand correctly, that should be the intent of `runtime_mws` and `total_mws`. I can try and test it out.",
+      "fixSuggestions": [
+        {
+          "fixId": "67267b75_9f275cb0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/wattson/thread_aggregator.ts",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "        ROUND(SUM(total_pws) / 1000000000, 2) as total_mws,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9851df2923b4ac1891e8b029c8b55a451936c8b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
