@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b89babc_5a5c56d3",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3704,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-10-16T16:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec7c4622_11ffa7b7",
+      "range": {
+        "startLine": 3702,
+        "startChar": 69,
+        "endLine": 3704,
+        "endChar": 72
+      },
+      "revId": "4823f6171741d6375fa368516c8f7a2dd081fcb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab157bca_fd7fee27",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-16T11:13:13Z",
       "side": 1,
       "message": "can you inline this?",
+      "range": {
+        "startLine": 3707,
+        "startChar": 0,
+        "endLine": 3707,
+        "endChar": 36
+      },
+      "revId": "4823f6171741d6375fa368516c8f7a2dd081fcb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a206d7af_30f6c4ba",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3707,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-10-16T16:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab157bca_fd7fee27",
       "range": {
         "startLine": 3707,
         "startChar": 0,
@@ -88,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9ff9e21_d49488de",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3708,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-10-16T16:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57b5b310_f9039780",
+      "range": {
+        "startLine": 3708,
+        "startChar": 0,
+        "endLine": 3708,
+        "endChar": 43
+      },
+      "revId": "4823f6171741d6375fa368516c8f7a2dd081fcb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af9c39d8_9c3fd0f6",
@@ -111,6 +183,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cff5033_3d3f070e",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3710,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-10-16T16:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af9c39d8_9c3fd0f6",
+      "range": {
+        "startLine": 3710,
+        "startChar": 58,
+        "endLine": 3710,
+        "endChar": 64
+      },
+      "revId": "4823f6171741d6375fa368516c8f7a2dd081fcb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "053b2f50_4c814359",
@@ -124,6 +220,30 @@
       "writtenOn": "2024-10-16T13:56:51Z",
       "side": 1,
       "message": "nit: inline?",
+      "range": {
+        "startLine": 3723,
+        "startChar": 0,
+        "endLine": 3725,
+        "endChar": 65
+      },
+      "revId": "4823f6171741d6375fa368516c8f7a2dd081fcb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acfa432b_1c6f3ab9",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3725,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-10-16T16:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "053b2f50_4c814359",
       "range": {
         "startLine": 3723,
         "startChar": 0,
