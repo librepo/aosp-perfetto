@@ -300,26 +300,20 @@ base::Status ProtoToArgsParser::ParseSimpleField(
   switch (descriptor.type()) {
     case FieldDescriptorProto::TYPE_INT32:
     case FieldDescriptorProto::TYPE_SFIXED32:
-      delegate.AddInteger(key_prefix_, field.as_int32());
-      return base::OkStatus();
+      return ParseIntField(field.as_int32(), descriptor, delegate);
     case FieldDescriptorProto::TYPE_SINT32:
-      delegate.AddInteger(key_prefix_, field.as_sint32());
-      return base::OkStatus();
+      return ParseIntField(field.as_sint32(), descriptor, delegate);
     case FieldDescriptorProto::TYPE_INT64:
     case FieldDescriptorProto::TYPE_SFIXED64:
-      delegate.AddInteger(key_prefix_, field.as_int64());
-      return base::OkStatus();
+      return ParseIntField(field.as_int64(), descriptor, delegate);
     case FieldDescriptorProto::TYPE_SINT64:
-      delegate.AddInteger(key_prefix_, field.as_sint64());
-      return base::OkStatus();
+      return ParseIntField(field.as_sint64(), descriptor, delegate);
     case FieldDescriptorProto::TYPE_UINT32:
     case FieldDescriptorProto::TYPE_FIXED32:
-      delegate.AddUnsignedInteger(key_prefix_, field.as_uint32());
-      return base::OkStatus();
+      return ParseUnsignedIntField(field.as_uint32(), descriptor, delegate);
     case FieldDescriptorProto::TYPE_UINT64:
     case FieldDescriptorProto::TYPE_FIXED64:
-      delegate.AddUnsignedInteger(key_prefix_, field.as_uint64());
-      return base::OkStatus();
+      return ParseUnsignedIntField(field.as_uint64(), descriptor, delegate);
     case FieldDescriptorProto::TYPE_BOOL:
       delegate.AddBoolean(key_prefix_, field.as_bool());
       return base::OkStatus();
@@ -364,6 +358,30 @@ base::Status ProtoToArgsParser::ParseSimpleField(
   }
 }
 
+base::Status ProtoToArgsParser::ParseIntField(int64_t value,
+                                              const FieldDescriptor& descriptor,
+                                              Delegate& delegate) {
+  if (auto id_namespace = descriptor.option_id_namespace()) {
+    delegate.AddInteger(key_prefix_, TranslateId(*id_namespace, value));
+    return base::OkStatus();
+  }
+  delegate.AddInteger(key_prefix_, value);
+  return base::OkStatus();
+}
+
+base::Status ProtoToArgsParser::ParseUnsignedIntField(
+    uint64_t value,
+    const FieldDescriptor& descriptor,
+    Delegate& delegate) {
+  if (auto id_namespace = descriptor.option_id_namespace()) {
+    delegate.AddInteger(
+        key_prefix_, TranslateId(*id_namespace, static_cast<int64_t>(value)));
+    return base::OkStatus();
+  }
+  delegate.AddUnsignedInteger(key_prefix_, value);
+  return base::OkStatus();
+}
+
 ProtoToArgsParser::ScopedNestedKeyContext ProtoToArgsParser::EnterArray(
     size_t index) {
   ScopedNestedKeyContext context(key_prefix_);
@@ -377,6 +395,18 @@ ProtoToArgsParser::ScopedNestedKeyContext ProtoToArgsParser::EnterDictionary(
   AppendProtoType(key_prefix_.key, name);
   AppendProtoType(key_prefix_.flat_key, name);
   return context;
+}
+
+uint32_t ProtoToArgsParser::TranslateId(const std::string& id_namespace,
+                                        int64_t id) {
+  auto& map = namespaced_id_translations_[id_namespace];
+  auto it = map.find(id);
+  if (it == map.end()) {
+    uint32_t new_id = static_cast<uint32_t>(map.size());
+    map[id] = new_id;
+    return new_id;
+  }
+  return it->second;
 }
 
 }  // namespace util

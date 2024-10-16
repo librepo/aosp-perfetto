@@ -28,12 +28,17 @@
 #include "perfetto/protozero/proto_decoder.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "protos/perfetto/common/descriptor.pbzero.h"
+#include "protos/perfetto/trace/track_event/options.pbzero.h"
 #include "protos/perfetto/trace_processor/trace_processor.pbzero.h"
 #include "src/trace_processor/util/status_macros.h"
 
 namespace perfetto {
 namespace trace_processor {
 namespace {
+
+// See https://github.com/protocolbuffers/protobuf/blob/main/docs/options.md.
+constexpr uint32_t kPerfettoOptionsFieldId = 1156;
+
 FieldDescriptor CreateFieldFromDecoder(
     const protos::pbzero::FieldDescriptorProto::Decoder& f_decoder,
     bool is_extension) {
@@ -48,13 +53,28 @@ FieldDescriptor CreateFieldFromDecoder(
           ? static_cast<uint32_t>(f_decoder.type())
           : static_cast<uint32_t>(FieldDescriptorProto::TYPE_MESSAGE);
   protos::pbzero::FieldOptions::Decoder opt(f_decoder.options());
+
+  std::optional<std::string> option_id_namespace;
+  opt.Reset();
+  for (protozero::Field f = opt.ReadField(); f.valid(); f = opt.ReadField()) {
+    if (f.id() != kPerfettoOptionsFieldId)
+      continue;
+
+    protos::pbzero::PerfettoTrackEventArgsOptions::Decoder track_event_options(
+        f.data(), f.size());
+
+    if (track_event_options.has_id_namespace()) {
+      option_id_namespace = track_event_options.id_namespace().ToStdString();
+    }
+  }
+
   return FieldDescriptor(
       base::StringView(f_decoder.name()).ToStdString(),
       static_cast<uint32_t>(f_decoder.number()), type, std::move(type_name),
       std::vector<uint8_t>(f_decoder.options().data,
                            f_decoder.options().data + f_decoder.options().size),
       f_decoder.label() == FieldDescriptorProto::LABEL_REPEATED, opt.packed(),
-      is_extension);
+      is_extension, std::move(option_id_namespace));
 }
 
 base::Status CheckExtensionField(const ProtoDescriptor& proto_descriptor,
@@ -445,7 +465,8 @@ FieldDescriptor::FieldDescriptor(std::string name,
                                  std::vector<uint8_t> options,
                                  bool is_repeated,
                                  bool is_packed,
-                                 bool is_extension)
+                                 bool is_extension,
+                                 std::optional<std::string> option_id_namespace)
     : name_(std::move(name)),
       number_(number),
       type_(type),
@@ -453,7 +474,8 @@ FieldDescriptor::FieldDescriptor(std::string name,
       options_(std::move(options)),
       is_repeated_(is_repeated),
       is_packed_(is_packed),
-      is_extension_(is_extension) {}
+      is_extension_(is_extension),
+      option_id_namespace_(std::move(option_id_namespace)) {}
 
 }  // namespace trace_processor
 }  // namespace perfetto
