@@ -129,9 +129,10 @@ export class WattsonThreadSelectionAggregator
       -- Grouped again by UTID, but this time to make it CPU agnostic
       CREATE VIEW ${this.id} AS
       SELECT
-        ROUND(SUM(total_pws) / ${duration}, 2) as avg_mw,
-        ROUND(SUM(total_pws) / 1000000000, 2) as total_mws,
+        ROUND(SUM(total_pws) / ${duration}, 2) as runtime_mw,
+        ROUND(SUM(total_pws) / 1000000000, 2) - COALESCE(idle_cost_mws, 0) as runtime_mws,
         COALESCE(idle_cost_mws, 0) as idle_cost_mws,
+        ROUND(SUM(total_pws) / 1000000000, 2) as total_mws,
         thread_name,
         utid,
         tid,
@@ -167,17 +168,17 @@ export class WattsonThreadSelectionAggregator
         columnId: 'pid',
       },
       {
-        title: 'Average power (estimated mW)',
+        title: 'Runtime power (estimated mW)',
         kind: 'NUMBER',
         columnConstructor: Float64Array,
-        columnId: 'avg_mw',
+        columnId: 'runtime_mw',
         sum: true,
       },
       {
-        title: 'Total energy (estimated mWs)',
+        title: 'Runtime energy (estimated mWs)',
         kind: 'NUMBER',
         columnConstructor: Float64Array,
-        columnId: 'total_mws',
+        columnId: 'runtime_mws',
         sum: true,
       },
       {
@@ -185,6 +186,13 @@ export class WattsonThreadSelectionAggregator
         kind: 'NUMBER',
         columnConstructor: Float64Array,
         columnId: 'idle_cost_mws',
+        sum: true,
+      },
+      {
+        title: 'Total Energy (estimated mWs)',
+        kind: 'NUMBER',
+        columnConstructor: Float64Array,
+        columnId: 'total_mws',
         sum: true,
       },
     ];
