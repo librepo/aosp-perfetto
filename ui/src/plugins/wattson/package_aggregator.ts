@@ -51,8 +51,8 @@ export class WattsonPackageSelectionAggregator
       -- Grouped by UID and made CPU agnostic
       CREATE VIEW ${this.id} AS
       SELECT
-        ROUND(SUM(total_pws) / ${duration}, 2) as avg_mw,
-        ROUND(SUM(total_pws) / 1000000000, 2) as total_mws,
+        ROUND(SUM(total_pws) / ${duration}, 2) as runtime_mw,
+        ROUND(SUM(total_pws) / 1000000000, 2) as runtime_mws,
         ROUND(SUM(dur) / 1000000.0, 2) as dur_ms,
         uid,
         package_name
@@ -84,17 +84,17 @@ export class WattsonPackageSelectionAggregator
         columnId: 'dur_ms',
       },
       {
-        title: 'Average power (estimated mW)',
+        title: 'Runtime power (estimated mW)',
         kind: 'NUMBER',
         columnConstructor: Float64Array,
-        columnId: 'avg_mw',
+        columnId: 'runtime_mw',
         sum: true,
       },
       {
-        title: 'Total energy (estimated mWs)',
+        title: 'Runtime energy (estimated mWs)',
         kind: 'NUMBER',
         columnConstructor: Float64Array,
-        columnId: 'total_mws',
+        columnId: 'runtime_mws',
         sum: true,
       },
     ];
