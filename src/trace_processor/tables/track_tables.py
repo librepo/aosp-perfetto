@@ -37,7 +37,8 @@ TRACK_TABLE = Table(
         C("name", CppString()),
         C("parent_id", CppOptional(CppSelfTableId())),
         C("source_arg_set_id", CppOptional(CppUint32())),
-        C('machine_id', CppOptional(CppTableId(MACHINE_TABLE))),
+        C("data_type", CppString()),
+        C("machine_id", CppOptional(CppTableId(MACHINE_TABLE))),
         C("classification", CppString(), flags=ColumnFlag.HIDDEN),
         C("dimensions", CppOptional(CppUint32()), flags=ColumnFlag.HIDDEN),
     ],
@@ -69,6 +70,11 @@ TRACK_TABLE = Table(
                       track orginated from atrace, Chrome tracepoints etc.
                     ''',
                     joinable='args.arg_set_id'),
+            'data_type':
+                '''
+                  What is the type of the data on this track. For example: 
+                  "slice" or "counter".
+                ''',
             'machine_id':
                 '''
                   Machine identifier, non-null for tracks on a remote machine.
