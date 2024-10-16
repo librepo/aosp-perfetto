@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79149191_c3e4fabe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-10-16T19:05:41Z",
+      "side": 1,
+      "message": "Hey Lalit,\n\nthis is an alternative approach for solving the same problem as aosp/3297522 tried to do.",
+      "revId": "a4773ca0bd82f4a0883cea07852c8f652c8a484e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
