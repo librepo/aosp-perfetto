@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b917b0_7401e7dc",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-16T13:46:36Z",
+      "side": 1,
+      "message": "The fact we allow passing dimension here is so so counter intuitive: I look at this and I cannot at a glance understanding why I\u0027m allowed to provide both utid and dimensions. Can we please remove this?",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5f00ebe5_04e6935f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 228,
+                "startChar": 0,
+                "endLine": 229,
+                "endChar": 0
+              },
+              "replacement": "  // Interns a thread track into the storage. The dimensions are used to\n  // identify the track.\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 245,
+                "startChar": 0,
+                "endLine": 246,
+                "endChar": 0
+              },
+              "replacement": "  // Interns a process track into the storage. The dimensions are used to\n  // identify the track.\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 260,
+                "startChar": 0,
+                "endLine": 261,
+                "endChar": 0
+              },
+              "replacement": "  // Interns a global track keyed by track type + CPU into the storage. The\n  // dimensions are used to identify the track.\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 266,
+                "startChar": 0,
+                "endLine": 267,
+                "endChar": 0
+              },
+              "replacement": "  // Interns a given GPU track into the storage. The dimensions are used to\n  // identify the track.\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 274,
+                "startChar": 0,
+                "endLine": 275,
+                "endChar": 0
+              },
+              "replacement": "  // Interns a GPU work period track into the storage. The dimensions are used\n  // to identify the track.\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/track_tracker.h",
+              "range": {
+                "startLine": 314,
+                "startChar": 0,
+                "endLine": 316,
+                "endChar": 0
+              },
+              "replacement": "  // Interns a track associated with a Linux device (where a Linux device implies\n  // a kernel-level device managed by a Linux driver). The dimensions are used to\n  // identify the track.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a0fe5a4223e55842b14dd728e9097027bc8c6b94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
