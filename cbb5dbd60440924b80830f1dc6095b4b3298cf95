@@ -44,6 +44,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35e1cf64_1f6bdabe",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-16T11:13:13Z",
+      "side": 1,
+      "message": "kLinuxDevice is used for an old track that will have to have it\u0027s classification changed in the future. Sam is only adding kLinuxDeviceFrequency (which tbf could be just kFreq), which I believe is fine.",
+      "parentUuid": "12fc98a8_9877ff2c",
+      "range": {
+        "startLine": 149,
+        "startChar": 27,
+        "endLine": 152,
+        "endChar": 0
+      },
+      "revId": "cbb5dbd60440924b80830f1dc6095b4b3298cf95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8c63263_869d153f",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
         "patchSetId": 4

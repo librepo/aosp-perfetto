@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab157bca_fd7fee27",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3707,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-16T11:13:13Z",
+      "side": 1,
+      "message": "can you inline this?",
+      "range": {
+        "startLine": 3707,
+        "startChar": 0,
+        "endLine": 3707,
+        "endChar": 36
+      },
+      "revId": "4823f6171741d6375fa368516c8f7a2dd081fcb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
