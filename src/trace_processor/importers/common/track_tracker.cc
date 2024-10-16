@@ -271,31 +271,25 @@ TrackId TrackTracker::InternCounterTrack(TrackClassification classification,
 
 TrackId TrackTracker::InternProcessTrack(TrackClassification classification,
                                          UniquePid upid,
-                                         std::optional<Dimensions> dims,
                                          StringId name) {
-  Dimensions dims_id =
-      dims ? *dims : SingleDimension(upid_id_, Variadic::Integer(upid));
+  Dimensions dims_id = SingleDimension(upid_id_, Variadic::Integer(upid));
 
   auto it = tracks_.Find({classification, dims_id});
   if (it)
     return *it;
 
-  TrackId track_id = CreateProcessTrack(classification, upid, dims, name);
+  TrackId track_id =
+      CreateProcessTrack(classification, upid, std::nullopt, name);
   tracks_[{classification, dims_id}] = track_id;
   return track_id;
 }
 
-TrackId TrackTracker::InternProcessTrack(UniquePid upid,
-                                         std::optional<Dimensions> dims) {
-  return InternProcessTrack(TrackTracker::TrackClassification::kProcess, upid,
-                            dims);
+TrackId TrackTracker::InternProcessTrack(UniquePid upid) {
+  return InternProcessTrack(TrackTracker::TrackClassification::kProcess, upid);
 }
 
-TrackId TrackTracker::InternProcessCounterTrack(
-    UniquePid upid,
-    std::optional<Dimensions> dims) {
-  Dimensions dims_id =
-      dims ? *dims : SingleDimension(upid_id_, Variadic::Integer(upid));
+TrackId TrackTracker::InternProcessCounterTrack(UniquePid upid) {
+  Dimensions dims_id = SingleDimension(upid_id_, Variadic::Integer(upid));
 
   auto it = tracks_.Find({TrackClassification::kUnknown, dims_id});
   if (it) {
@@ -340,28 +334,23 @@ TrackId TrackTracker::InternProcessCounterTrack(StringId raw_name,
   return track_id;
 }
 
-TrackId TrackTracker::InternThreadTrack(UniqueTid utid,
-                                        std::optional<Dimensions> dims) {
-  Dimensions dims_id =
-      dims ? *dims : SingleDimension(utid_id_, Variadic::Integer(utid));
+TrackId TrackTracker::InternThreadTrack(UniqueTid utid) {
+  Dimensions dims = SingleDimension(utid_id_, Variadic::Integer(utid));
 
-  auto it = tracks_.Find({TrackClassification::kThread, dims_id});
+  auto it = tracks_.Find({TrackClassification::kThread, dims});
   if (it)
     return *it;
   TrackId track_id =
-      CreateThreadTrack(TrackClassification::kThread, utid, dims_id);
-  tracks_[{TrackClassification::kThread, dims_id}] = track_id;
+      CreateThreadTrack(TrackClassification::kThread, utid, dims);
+  tracks_[{TrackClassification::kThread, dims}] = track_id;
   return track_id;
 }
 
-TrackId TrackTracker::InternThreadCounterTrack(StringId name,
-                                               UniqueTid utid,
-                                               std::optional<Dimensions> dims) {
+TrackId TrackTracker::InternThreadCounterTrack(StringId name, UniqueTid utid) {
   TrackMapKey key;
   key.classification = TrackClassification::kUnknown;
   key.name = name;
-  key.dimensions =
-      dims ? *dims : SingleDimension(utid_id_, Variadic::Integer(utid));
+  key.dimensions = SingleDimension(utid_id_, Variadic::Integer(utid));
 
   auto it = tracks_.Find(key);
   if (it) {
