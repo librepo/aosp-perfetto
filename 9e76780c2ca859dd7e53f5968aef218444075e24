@@ -1,0 +1,40 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07ce3379_6849f4e0",
+        "filename": "ui/src/plugins/wattson/estimate_aggregator.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1965265
+      },
+      "writtenOn": "2024-10-16T23:38:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdae8e04_ad8e419e",
+      "revId": "9e76780c2ca859dd7e53f5968aef218444075e24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9138d8c6_03b1fc9b",
+        "filename": "ui/src/plugins/wattson/estimate_aggregator.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1965265
+      },
+      "writtenOn": "2024-10-16T23:38:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdae8e04_ad8e419e",
+      "revId": "9e76780c2ca859dd7e53f5968aef218444075e24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
