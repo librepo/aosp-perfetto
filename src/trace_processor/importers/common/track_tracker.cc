@@ -128,6 +128,8 @@ inline std::optional<std::string> GetCpuCounterTrackName(
 
 TrackTracker::TrackTracker(TraceProcessorContext* context)
     : source_key_(context->storage->InternString("source")),
+      slice_id_(context->storage->InternString("slice")),
+      counter_id_(context->storage->InternString("counter")),
       trace_id_key_(context->storage->InternString("trace_id")),
       trace_id_is_process_scoped_key_(
           context->storage->InternString("trace_id_is_process_scoped")),
@@ -152,6 +154,7 @@ TrackId TrackTracker::CreateTrack(TrackClassification classification,
   if (dimensions) {
     row.dimensions = dimensions->arg_set_id;
   }
+  row.data_type = slice_id_;
   row.machine_id = context_->machine_id();
   row.name = name;
 
@@ -167,6 +170,7 @@ TrackId TrackTracker::CreateCounterTrack(TrackClassification classification,
   if (dimensions) {
     row.dimensions = dimensions->arg_set_id;
   }
+  row.data_type = counter_id_;
   row.machine_id = context_->machine_id();
   row.name = name;
 
@@ -186,6 +190,7 @@ TrackId TrackTracker::CreateProcessTrack(TrackClassification classification,
   row.classification = context_->storage->InternString(
       GetClassification(classification).c_str());
   row.machine_id = context_->machine_id();
+  row.data_type = slice_id_;
 
   return context_->storage->mutable_process_track_table()->Insert(row).id;
 }
@@ -200,6 +205,7 @@ TrackId TrackTracker::CreateProcessCounterTrack(
   tables::ProcessCounterTrackTable::Row row;
   row.upid = upid;
   row.machine_id = context_->machine_id();
+  row.data_type = counter_id_;
   row.dimensions = dims_id.arg_set_id;
   row.classification = context_->storage->InternString(
       GetClassification(classification).c_str());
@@ -219,6 +225,7 @@ TrackId TrackTracker::CreateThreadTrack(TrackClassification classification,
   row.utid = utid;
   row.classification = context_->storage->InternString(
       GetClassification(classification).c_str());
+  row.data_type = slice_id_;
   row.dimensions = dims_id.arg_set_id;
   row.machine_id = context_->machine_id();
 
@@ -236,6 +243,7 @@ TrackId TrackTracker::CreateThreadCounterTrack(
   tables::ThreadCounterTrackTable::Row row(name);
   row.utid = utid;
   row.machine_id = context_->machine_id();
+  row.data_type = counter_id_;
   row.dimensions = dims_id.arg_set_id;
   row.classification = context_->storage->InternString(
       GetClassification(classification).c_str());
@@ -333,6 +341,7 @@ TrackId TrackTracker::InternProcessCounterTrack(StringId raw_name,
   row.classification = context_->storage->InternString(
       GetClassification(key.classification).c_str());
   row.dimensions = key.dimensions->arg_set_id;
+  row.data_type = counter_id_;
   TrackId track_id =
       context_->storage->mutable_process_counter_track_table()->Insert(row).id;
 
@@ -389,6 +398,7 @@ TrackId TrackTracker::InternCpuTrack(TrackClassification type, uint32_t cpu) {
   row.classification =
       context_->storage->InternString(GetClassification(type).c_str());
   row.dimensions = dims_id.arg_set_id;
+  row.data_type = slice_id_;
   if (std::optional<std::string> track_name = GetCpuTrackName(type, cpu)) {
     row.name = context_->storage->InternString(track_name.value().c_str());
   }
@@ -444,6 +454,7 @@ TrackId TrackTracker::InternGpuTrack(const tables::GpuTrackTable::Row& row) {
       std::string(GetClassification(TrackClassification::kUnknown)).c_str());
   row_copy.dimensions = dims_id.arg_set_id;
   row_copy.machine_id = context_->machine_id();
+  row_copy.data_type = slice_id_;
 
   TrackId track_id =
       context_->storage->mutable_gpu_track_table()->Insert(row_copy).id;
@@ -470,6 +481,7 @@ TrackId TrackTracker::InternGlobalCounterTrack(TrackTracker::Group group,
   row.unit = unit;
   row.description = description;
   row.machine_id = context_->machine_id();
+  row.data_type = counter_id_;
   row.classification = context_->storage->InternString(
       GetClassification(TrackClassification::kUnknown).c_str());
 
@@ -510,6 +522,7 @@ TrackId TrackTracker::InternCpuCounterTrack(TrackClassification type,
   row.classification =
       context_->storage->InternString(GetClassification(type).c_str());
   row.dimensions = dims_id.arg_set_id;
+  row.data_type = counter_id_;
   if (key.name) {
     row.name = *key.name;
   }
@@ -547,6 +560,7 @@ TrackId TrackTracker::LegacyInternCpuIdleStateTrack(uint32_t cpu,
   row.classification = context_->storage->InternString(
       GetClassification(classification).c_str());
   row.dimensions = dims_id.arg_set_id;
+  row.data_type = counter_id_;
 
   TrackId track_id =
       context_->storage->mutable_cpu_counter_track_table()->Insert(row).id;
@@ -570,6 +584,7 @@ TrackId TrackTracker::LegacyInternIrqCounterTrack(TrackClassification type,
   row.classification =
       context_->storage->InternString(GetClassification(type).c_str());
   row.dimensions = dims_id.arg_set_id;
+  row.data_type = counter_id_;
 
   if (type == TrackTracker::TrackClassification::kIrqCount)
     row.name = context_->storage->InternString("num_irq");
@@ -595,6 +610,7 @@ TrackId TrackTracker::LegacyInternSoftirqCounterTrack(TrackClassification type,
   row.classification =
       context_->storage->InternString(GetClassification(type).c_str());
   row.dimensions = dims_id.arg_set_id;
+  row.data_type = counter_id_;
 
   if (type == TrackTracker::TrackClassification::kSoftirqCount)
     row.name = context_->storage->InternString("num_softirq");
@@ -621,6 +637,7 @@ TrackId TrackTracker::InternGpuCounterTrack(TrackClassification type,
   row.dimensions = dims_id.arg_set_id;
   row.classification =
       context_->storage->InternString(GetClassification(type).c_str());
+  row.data_type = counter_id_;
   if (type == TrackTracker::TrackClassification::kGpuFrequency)
     row.name = context_->storage->InternString("gpufreq");
 
@@ -657,6 +674,7 @@ TrackId TrackTracker::LegacyInternLegacyEnergyCounterTrack(
   row.dimensions = dims_id.arg_set_id;
   row.classification = context_->storage->InternString(
       GetClassification(TrackClassification::kUnknown).c_str());
+  row.data_type = counter_id_;
 
   TrackId track_id =
       context_->storage->mutable_energy_counter_track_table()->Insert(row).id;
@@ -693,6 +711,7 @@ TrackId TrackTracker::LegacyInternLegacyEnergyPerUidCounterTrack(
   row.dimensions = dims_id.arg_set_id;
   row.classification = context_->storage->InternString(
       GetClassification(TrackClassification::kUnknown).c_str());
+  row.data_type = counter_id_;
 
   TrackId track_id =
       context_->storage->mutable_energy_per_uid_counter_track_table()
@@ -735,6 +754,7 @@ TrackId TrackTracker::LegacyCreateGpuCounterTrack(StringId name,
       GetClassification(TrackClassification::kUnknown).c_str());
   row.dimensions =
       SingleDimension(gpu_id_, Variadic::Integer(gpu_id)).arg_set_id;
+  row.data_type = counter_id_;
 
   return context_->storage->mutable_gpu_counter_track_table()->Insert(row).id;
 }
@@ -759,6 +779,7 @@ TrackId TrackTracker::LegacyCreatePerfCounterTrack(
   row.classification = context_->storage->InternString(
       GetClassification(TrackClassification::kUnknown).c_str());
   row.machine_id = context_->machine_id();
+  row.data_type = counter_id_;
   return context_->storage->mutable_perf_counter_track_table()->Insert(row).id;
 }
 
@@ -797,6 +818,7 @@ TrackId TrackTracker::LegacyInternGpuWorkPeriodTrack(
       GetClassification(TrackClassification::kUnknown).c_str());
   row_copy.dimensions = dims_id.arg_set_id;
   row_copy.machine_id = context_->machine_id();
+  row_copy.data_type = slice_id_;
 
   TrackId track_id = context_->storage->mutable_gpu_work_period_track_table()
                          ->Insert(row_copy)
@@ -850,15 +872,15 @@ TrackId TrackTracker::LegacyInternLegacyChromeAsyncTrack(
 
   // Legacy async tracks are always drawn in the context of a process, even if
   // the ID's scope is global.
-  tables::ProcessTrackTable::Row track(name);
-  track.upid = upid;
-  track.classification = context_->storage->InternString(
+  tables::ProcessTrackTable::Row row(name);
+  row.upid = upid;
+  row.classification = context_->storage->InternString(
       GetClassification(TrackClassification::kUnknown).c_str());
-  track.dimensions = dims_id.arg_set_id;
-  track.machine_id = context_->machine_id();
+  row.dimensions = dims_id.arg_set_id;
+  row.machine_id = context_->machine_id();
+  row.data_type = slice_id_;
 
-  TrackId id =
-      context_->storage->mutable_process_track_table()->Insert(track).id;
+  TrackId id = context_->storage->mutable_process_track_table()->Insert(row).id;
   tracks_[key] = id;
 
   context_->args_tracker->AddArgsTo(id)

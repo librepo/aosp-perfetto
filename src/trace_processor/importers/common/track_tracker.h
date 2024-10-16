@@ -516,6 +516,8 @@ class TrackTracker {
   base::FlatHashMap<TrackMapKey, TrackId, MapHasher> tracks_;
 
   const StringId source_key_ = kNullStringId;
+  const StringId slice_id_ = kNullStringId;
+  const StringId counter_id_ = kNullStringId;
   const StringId trace_id_key_ = kNullStringId;
   const StringId trace_id_is_process_scoped_key_ = kNullStringId;
   const StringId source_scope_key_ = kNullStringId;
