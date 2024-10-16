@@ -213,6 +213,10 @@ class TrackTracker {
                       std::optional<Dimensions>,
                       StringId name);
 
+  TrackId InternCounterTrack(TrackClassification,
+                             std::optional<Dimensions>,
+                             StringId name);
+
   // Interns a unique track into the storage.
   TrackId InternGlobalTrack(TrackClassification);
 
