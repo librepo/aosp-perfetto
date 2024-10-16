@@ -48,6 +48,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fdae8e04_ad8e419e",
+        "filename": "ui/src/plugins/wattson/estimate_aggregator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2024-10-16T22:27:27Z",
+      "side": 1,
+      "message": "For the Wattson track selection, we should just call it power and energy? And drop Total?",
+      "parentUuid": "ba2f733b_8c04703e",
+      "revId": "25f15f23b37e28ecd1804758f583bd5f254a04c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df50dba4_7e6b504a",
         "filename": "ui/src/plugins/wattson/package_aggregator.ts",
         "patchSetId": 5
