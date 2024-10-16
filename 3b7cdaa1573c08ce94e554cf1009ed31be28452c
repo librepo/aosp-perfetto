@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db27c2c0_14c2bf54",
+        "filename": "python/generators/trace_processor_table/public.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-16T18:00:39Z",
+      "side": 1,
+      "message": "uint64 is very intentionally not supported (it breaks horribly going through SQLite). Please cast to int64",
+      "range": {
+        "startLine": 145,
+        "startChar": 40,
+        "endLine": 149,
+        "endChar": 41
+      },
+      "revId": "3b7cdaa1573c08ce94e554cf1009ed31be28452c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
