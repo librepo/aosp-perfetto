@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec7c4622_11ffa7b7",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3704,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-16T13:56:51Z",
+      "side": 1,
+      "message": "nit: just `event(blob)`",
+      "range": {
+        "startLine": 3702,
+        "startChar": 69,
+        "endLine": 3704,
+        "endChar": 72
+      },
+      "revId": "4823f6171741d6375fa368516c8f7a2dd081fcb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab157bca_fd7fee27",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
         "patchSetId": 5
@@ -19,6 +42,93 @@
         "startChar": 0,
         "endLine": 3707,
         "endChar": 36
+      },
+      "revId": "4823f6171741d6375fa368516c8f7a2dd081fcb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b5b310_f9039780",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3708,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-16T13:56:51Z",
+      "side": 1,
+      "message": "This can be a `constexpr char kDevfreqPrefix[]` instead.",
+      "range": {
+        "startLine": 3708,
+        "startChar": 0,
+        "endLine": 3708,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a00a9aff_166f57e0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+              "range": {
+                "startLine": 3708,
+                "startChar": 0,
+                "endLine": 3709,
+                "endChar": 0
+              },
+              "replacement": "  constexpr char delimiter[] \u003d \"devfreq_\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4823f6171741d6375fa368516c8f7a2dd081fcb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af9c39d8_9c3fd0f6",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3710,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-16T13:56:51Z",
+      "side": 1,
+      "message": "Why not add this below? Feels a bit weird to add this before the lookup of the prefix.",
+      "range": {
+        "startLine": 3710,
+        "startChar": 58,
+        "endLine": 3710,
+        "endChar": 64
+      },
+      "revId": "4823f6171741d6375fa368516c8f7a2dd081fcb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "053b2f50_4c814359",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3725,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-16T13:56:51Z",
+      "side": 1,
+      "message": "nit: inline?",
+      "range": {
+        "startLine": 3723,
+        "startChar": 0,
+        "endLine": 3725,
+        "endChar": 65
       },
       "revId": "4823f6171741d6375fa368516c8f7a2dd081fcb0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
