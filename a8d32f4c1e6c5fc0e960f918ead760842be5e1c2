@@ -16,6 +16,24 @@
       "message": "Chris, Thanks for the change!\n\nI\u0027m torn on what\u0027s clearer -- \"runtime\" or \"active\". Leaning towards active.\n\nAlso, for the new column, the \"total\" listed under the title will not match the \"total\" of \"runtime/active energy\". Which will be confusing. I\u0027m thinking one way to handle that is to list a negative number for \"swapper\" thread under \"idle transition cost\" because the values listed for other threads are \"borrowed\" from swapper. That way, the total of \"swapper\" would be time swapper spends in idle states and not the transitions. And the total of the total will now match the total of \"active energy\".\n\nMaybe for now, let\u0027s drop the new column from this change and just do the title renames. And then when you add the new column in a separate change, we can do the negative values, etc.",
       "revId": "a8d32f4c1e6c5fc0e960f918ead760842be5e1c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09f8e4cd_076a7b78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1965265
+      },
+      "writtenOn": "2024-10-16T20:28:43Z",
+      "side": 1,
+      "message": "sgtm.  Changes made to \"active\" and total removed from this change.",
+      "parentUuid": "b27af376_aebf6171",
+      "revId": "a8d32f4c1e6c5fc0e960f918ead760842be5e1c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
