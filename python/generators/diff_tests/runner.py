@@ -28,8 +28,8 @@ from google.protobuf import text_format, message_factory, descriptor_pool
 from python.generators.diff_tests.testing import TestCase, TestType, BinaryProto
 from python.generators.diff_tests.utils import (
     ColorFormatter, create_message_factory, get_env, get_trace_descriptor_path,
-    read_all_tests, serialize_python_trace, serialize_textproto_trace,
-    modify_trace)
+    read_all_tests, read_descriptor, serialize_python_trace,
+    serialize_textproto_trace, modify_trace)
 
 ROOT_DIR = os.path.dirname(
     os.path.dirname(
@@ -322,6 +322,15 @@ class TestCaseRunner:
       proto = create_message_factory([self.trace_descriptor_path] +
                                      extension_descriptor_paths,
                                      'perfetto.protos.Trace')()
+
+      if self.test.blueprint.trace.prepend_extension_descriptors:
+        for extension_descriptor_path in extension_descriptor_paths:
+          with open(extension_descriptor_path, 'rb') as f:
+            descriptor = f.read()
+          descriptor_packet = proto.packet.add()
+          descriptor_packet.extension_descriptor.extension_set.ParseFromString(
+              descriptor)
+
       text_format.Merge(self.test.blueprint.trace.contents, proto)
       gen_trace_file.write(proto.SerializeToString())
       gen_trace_file.flush()

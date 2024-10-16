@@ -17,6 +17,7 @@
 syntax = "proto2";
 
 import public "protos/perfetto/trace/track_event/track_event.proto";
+import "protos/perfetto/trace/track_event/options.proto";
 import "protos/perfetto/trace/track_event/debug_annotation.proto";
 
 package perfetto.protos;
@@ -33,11 +34,17 @@ message TestExtension {
     optional string omitted_extension_for_testing = 9902;
     optional TestExtensionChild nested_message_extension_for_testing = 9903;
     optional uint32 uint_extension_for_testing = 9904;
+    optional int64 id_extension_for_testing = 9906
+        [(perfetto).id_namespace = "perfetto.test.TrackEvent"];
   }
 }
 
 message TestExtensionChild {
   optional string child_field_for_testing = 1;
+
+  optional int64 id = 2 [(perfetto).id_namespace = "perfetto.test.TrackEvent"];
+  repeated int64 repeated_id = 3
+      [(perfetto).id_namespace = "perfetto.test.TrackEvent"];
 
   repeated DebugAnnotation debug_annotations = 99;
 }
