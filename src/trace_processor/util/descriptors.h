@@ -37,14 +37,16 @@ namespace trace_processor {
 
 class FieldDescriptor {
  public:
-  FieldDescriptor(std::string name,
-                  uint32_t number,
-                  uint32_t type,
-                  std::string raw_type_name,
-                  std::vector<uint8_t>,
-                  bool is_repeated,
-                  bool is_packed,
-                  bool is_extension = false);
+  FieldDescriptor(
+      std::string name,
+      uint32_t number,
+      uint32_t type,
+      std::string raw_type_name,
+      std::vector<uint8_t>,
+      bool is_repeated,
+      bool is_packed,
+      bool is_extension = false,
+      std::optional<std::string> option_id_namespace = std::nullopt);
 
   const std::string& name() const { return name_; }
   uint32_t number() const { return number_; }
@@ -54,6 +56,10 @@ class FieldDescriptor {
   bool is_repeated() const { return is_repeated_; }
   bool is_packed() const { return is_packed_; }
   bool is_extension() const { return is_extension_; }
+  // See PerfettoTrackEventArgsOptions.id_namespace proto.
+  std::optional<std::string> option_id_namespace() const {
+    return option_id_namespace_;
+  }
 
   const std::vector<uint8_t>& options() const { return options_; }
   std::vector<uint8_t>* mutable_options() { return &options_; }
@@ -72,6 +78,7 @@ class FieldDescriptor {
   bool is_repeated_;
   bool is_packed_;
   bool is_extension_;
+  std::optional<std::string> option_id_namespace_;
 };
 
 class ProtoDescriptor {
