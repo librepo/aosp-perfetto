@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6e1c6ae_a18a9922",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/devfreq.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-16T00:02:34Z",
+      "side": 1,
+      "message": "Can we also indicate what sort of data source we need to enable to make this even appear? i.e. which ftrace event or Perfetto data source?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2f50c739_f5da9a4d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/devfreq.sql",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "-- ARM DSU device frequency counters. This requires the \"devfreq\" category to be enabled.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "71d55dc68eb0ba2deb7e6362bcce86cf4a4b261e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
