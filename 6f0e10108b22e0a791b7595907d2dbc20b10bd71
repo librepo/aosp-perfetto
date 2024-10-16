@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "291ae598_1cfaf7d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-16T13:43:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86264aa3_c62cddc6",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "6f0e10108b22e0a791b7595907d2dbc20b10bd71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62548604_c6aa727b",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-15T16:26:30Z",
       "side": 1,
       "message": "Can we not just do this now?",
+      "range": {
+        "startLine": 185,
+        "startChar": 34,
+        "endLine": 186,
+        "endChar": 67
+      },
+      "revId": "6f0e10108b22e0a791b7595907d2dbc20b10bd71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e880388_7ba33780",
+        "filename": "src/trace_processor/importers/common/async_track_set_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-16T13:43:01Z",
+      "side": 1,
+      "message": "I\u0027d rather not do it here as I don\u0027t know enough about async track set tracker here. I will cleanup all of this during fixit",
+      "parentUuid": "62548604_c6aa727b",
       "range": {
         "startLine": 185,
         "startChar": 34,
@@ -144,6 +192,30 @@
           ]
         }
       ],
+      "revId": "6f0e10108b22e0a791b7595907d2dbc20b10bd71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b320b2f8_50d1a1b8",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-16T13:43:01Z",
+      "side": 1,
+      "message": "Discussed offline, done",
+      "parentUuid": "90eac7c6_735da410",
+      "range": {
+        "startLine": 530,
+        "startChar": 0,
+        "endLine": 534,
+        "endChar": 21
+      },
       "revId": "6f0e10108b22e0a791b7595907d2dbc20b10bd71",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
