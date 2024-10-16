@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd051d9_8dbd2671",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/devfreq.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-10-16T16:04:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "760a561e_b60d3a06",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 10
+      },
+      "revId": "7b121d37227ac9d68f630ff1bc836ae384d2d3ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee7840d1_bc8f198e",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-16T11:17:04Z",
       "side": 1,
       "message": "Please always list all columns you want to test in a diff tests, to make tests less brittle",
+      "range": {
+        "startLine": 55,
+        "startChar": 19,
+        "endLine": 55,
+        "endChar": 20
+      },
+      "revId": "7b121d37227ac9d68f630ff1bc836ae384d2d3ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aa3564c_ff7da224",
+        "filename": "test/trace_processor/diff_tests/stdlib/linux/tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-10-16T16:04:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee7840d1_bc8f198e",
       "range": {
         "startLine": 55,
         "startChar": 19,
