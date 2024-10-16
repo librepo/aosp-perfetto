@@ -373,11 +373,15 @@ std::optional<EventConfig> EventConfig::Create(
   // Callstack sampling.
   bool user_frames = false;
   bool kernel_frames = false;
+  // use libunwindstack by default.
+  uint32_t unwind_mode = protos::gen::PerfEventConfig::UNWIND_DWARF;
+
   TargetFilter target_filter;
   bool legacy_config = pb_config.all_cpus();  // all_cpus was mandatory before
   if (pb_config.has_callstack_sampling() || legacy_config) {
     user_frames = true;
-
+    unwind_mode =
+        static_cast<uint32_t>(pb_config.callstack_sampling().user_frames());
     // Userspace callstacks.
     using protos::gen::PerfEventConfig;
     switch (static_cast<int>(pb_config.callstack_sampling().user_frames())) {
@@ -390,6 +394,9 @@ std::optional<EventConfig> EventConfig::Create(
         user_frames = false;
         break;
       case PerfEventConfig::UNWIND_DWARF:
+        user_frames = true;
+        break;
+      case PerfEventConfig::UNWIND_FRAME_POINTER:
         user_frames = true;
         break;
       default:
@@ -529,7 +536,7 @@ std::optional<EventConfig> EventConfig::Create(
 
   return EventConfig(
       raw_ds_config, pe, std::move(pe_followers), timebase_event, followers,
-      user_frames, kernel_frames, std::move(target_filter),
+      user_frames, kernel_frames, unwind_mode, std::move(target_filter),
       ring_buffer_pages.value(), read_tick_period_ms, samples_per_tick_limit,
       remote_descriptor_timeout_ms, pb_config.unwind_state_clear_period_ms(),
       max_enqueued_footprint_bytes, pb_config.target_installed_by());
@@ -542,6 +549,7 @@ EventConfig::EventConfig(const DataSourceConfig& raw_ds_config,
                          std::vector<PerfCounter> follower_events,
                          bool user_frames,
                          bool kernel_frames,
+                         uint32_t unwind_mode,
                          TargetFilter target_filter,
                          uint32_t ring_buffer_pages,
                          uint32_t read_tick_period_ms,
@@ -556,6 +564,7 @@ EventConfig::EventConfig(const DataSourceConfig& raw_ds_config,
       follower_events_(std::move(follower_events)),
       user_frames_(user_frames),
       kernel_frames_(kernel_frames),
+      unwind_mode_(unwind_mode),
       target_filter_(std::move(target_filter)),
       ring_buffer_pages_(ring_buffer_pages),
       read_tick_period_ms_(read_tick_period_ms),
