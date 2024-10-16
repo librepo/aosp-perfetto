@@ -90,6 +90,30 @@
       ],
       "revId": "a0fe5a4223e55842b14dd728e9097027bc8c6b94",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7f4b552_a65cf2bb",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-16T14:55:20Z",
+      "side": 1,
+      "message": "So, if you built your own dimensions, it\u0027s fine and we will use it for dimensions. If you didn\u0027t, it\u0027s fine and we will create one. I think this is as flexible as it get while being clear. What is the alternative you are proposing: we can either only have utid (and have to create custom function whenever someone wants to add any other dimension) or have both. We can\u0027t (or shouldn\u0027t, if it\u0027s possible) deduce the utid from dimensions and we need utid to push this data into utid col.",
+      "parentUuid": "e5b917b0_7401e7dc",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 0
+      },
+      "revId": "a0fe5a4223e55842b14dd728e9097027bc8c6b94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
