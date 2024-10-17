@@ -21,7 +21,7 @@ import {
 } from '../../frontend/base_slice_track';
 import {NewTrackArgs} from '../../frontend/track';
 import {NAMED_ROW, NamedRow} from '../../frontend/named_slice_track';
-import {getColorForSample} from '../../core/colorizer';
+import {getColorForSample} from '../../public/lib/colorizer';
 import {
   ProfileType,
   TrackEventDetails,

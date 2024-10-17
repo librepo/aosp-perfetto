@@ -139,7 +139,7 @@ export class AppImpl implements App {
     return this.currentTrace;
   }
 
-  scheduleRedraw(): void {
+  scheduleFullRedraw(): void {
     raf.scheduleFullRedraw();
   }
 
