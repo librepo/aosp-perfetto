@@ -177,6 +177,30 @@
       },
       "revId": "5575f6e0b35db1daa0f1ecbd77b387a3f085a398",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42292478_38766589",
+        "filename": "ui/src/core/load_trace.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-17T13:13:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "548b9e31_b9eb5c26",
+      "range": {
+        "startLine": 291,
+        "startChar": 22,
+        "endLine": 291,
+        "endChar": 34
+      },
+      "revId": "5575f6e0b35db1daa0f1ecbd77b387a3f085a398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
