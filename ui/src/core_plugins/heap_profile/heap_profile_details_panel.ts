@@ -21,7 +21,6 @@ import {
   QueryFlamegraphAttrs,
   metricsFromTableOrSubquery,
 } from '../../core/query_flamegraph';
-import {raf} from '../../core/raf_scheduler';
 import {Router} from '../../core/router';
 import {globals} from '../../frontend/globals';
 import {getCurrentTrace} from '../../frontend/sidebar';
@@ -78,7 +77,7 @@ export class HeapProfileFlamegraphDetailsPanel
 
     return m(
       '.flamegraph-profile',
-      maybeShowModal(type, this.heapGraphIncomplete),
+      maybeShowModal(this.trace, type, this.heapGraphIncomplete),
       m(
         DetailsShell,
         {
@@ -109,7 +108,7 @@ export class HeapProfileFlamegraphDetailsPanel
                 intent: Intent.Primary,
                 onclick: () => {
                   downloadPprof(this.trace.engine, this.upid, ts);
-                  raf.scheduleFullRedraw();
+                  this.trace.scheduleFullRedraw();
                 },
               }),
           ],
@@ -405,7 +404,11 @@ async function downloadPprof(
   }
 }
 
-function maybeShowModal(type: ProfileType, heapGraphIncomplete: boolean) {
+function maybeShowModal(
+  trace: Trace,
+  type: ProfileType,
+  heapGraphIncomplete: boolean,
+) {
   if (type !== ProfileType.JAVA_HEAP_GRAPH || !heapGraphIncomplete) {
     return undefined;
   }
@@ -429,7 +432,7 @@ function maybeShowModal(type: ProfileType, heapGraphIncomplete: boolean) {
         text: 'Skip',
         action: () => {
           globals.dispatch(Actions.dismissFlamegraphModal({}));
-          raf.scheduleFullRedraw();
+          trace.scheduleFullRedraw();
         },
       },
     ],
