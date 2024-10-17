@@ -54,6 +54,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f1fa732_f97eff3c",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1006203
+      },
+      "writtenOn": "2024-10-17T23:53:31Z",
+      "side": 1,
+      "message": "this function is used by `EventConfig::Create` which is static.",
+      "parentUuid": "dc6ef82e_09bb84d7",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 0
+      },
+      "revId": "1da4d11bf6da89450ebef7d1031a0b8fb780ea69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73c1839d_2002166e",
         "filename": "src/profiling/perf/perf_producer.cc",
         "patchSetId": 5
@@ -89,6 +113,30 @@
           ]
         }
       ],
+      "revId": "1da4d11bf6da89450ebef7d1031a0b8fb780ea69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fb943a7_a8333e45",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1006203
+      },
+      "writtenOn": "2024-10-17T23:53:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73c1839d_2002166e",
+      "range": {
+        "startLine": 504,
+        "startChar": 41,
+        "endLine": 504,
+        "endChar": 70
+      },
       "revId": "1da4d11bf6da89450ebef7d1031a0b8fb780ea69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -130,6 +178,30 @@
           ]
         }
       ],
+      "revId": "1da4d11bf6da89450ebef7d1031a0b8fb780ea69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3f20ebf_d4c9b1ce",
+        "filename": "src/profiling/perf/unwinding.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1006203
+      },
+      "writtenOn": "2024-10-17T23:53:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3dba9ea_523f0e30",
+      "range": {
+        "startLine": 251,
+        "startChar": 42,
+        "endLine": 253,
+        "endChar": 28
+      },
       "revId": "1da4d11bf6da89450ebef7d1031a0b8fb780ea69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
