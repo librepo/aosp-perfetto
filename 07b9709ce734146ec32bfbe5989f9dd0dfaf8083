@@ -172,6 +172,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c031d5c4_c1e503e7",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-10-17T05:35:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cd7fe25_f52a69f0",
+      "revId": "07b9709ce734146ec32bfbe5989f9dd0dfaf8083",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "262e77b3_3cc3d8a2",
