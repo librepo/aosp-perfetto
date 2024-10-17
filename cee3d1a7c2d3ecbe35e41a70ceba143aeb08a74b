@@ -320,6 +320,30 @@
       },
       "revId": "cee3d1a7c2d3ecbe35e41a70ceba143aeb08a74b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b11f8d5_967dec7b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-17T12:09:05Z",
+      "side": 1,
+      "message": "I\u0027m fine with having both in thea same or different file but documenting the difference is *really* important. Try to put yourself in the shoes of someone querying a trace without having all the context: it would be very confusing to see two similar named tables with very different data with no explanations of why.",
+      "parentUuid": "03b95daa_713e4d8c",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 51
+      },
+      "revId": "cee3d1a7c2d3ecbe35e41a70ceba143aeb08a74b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
