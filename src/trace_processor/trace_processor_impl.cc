@@ -552,6 +552,8 @@ base::Status TraceProcessorImpl::NotifyEndOfFile() {
                    GetTraceTimestampBoundsNs(*context_.storage));
 
   TraceProcessorStorageImpl::DestroyContext();
+
+  IncludePrelude();
   return base::OkStatus();
 }
 
@@ -935,7 +937,6 @@ void TraceProcessorImpl::InitPerfettoSqlEngine() {
   RegisterStaticTable(storage->mutable_process_track_table());
   RegisterStaticTable(storage->mutable_cpu_track_table());
   RegisterStaticTable(storage->mutable_gpu_track_table());
-  RegisterStaticTable(storage->mutable_uid_track_table());
   RegisterStaticTable(storage->mutable_gpu_work_period_track_table());
 
   RegisterStaticTable(storage->mutable_counter_table());
@@ -1082,13 +1083,8 @@ void TraceProcessorImpl::InitPerfettoSqlEngine() {
   }
 
   // Import prelude package.
-  {
-    auto result = engine_->Execute(SqlSource::FromTraceProcessorImplementation(
-        "INCLUDE PERFETTO MODULE prelude.*"));
-    if (!result.status().ok()) {
-      PERFETTO_FATAL("Failed to import prelude: %s",
-                     result.status().c_message());
-    }
+  if (notify_eof_called_) {
+    IncludePrelude();
   }
 
   for (const auto& metric : sql_metrics_) {
@@ -1103,6 +1099,14 @@ void TraceProcessorImpl::InitPerfettoSqlEngine() {
   // Reregister manually added stdlib packages.
   for (const auto& package : manually_registered_sql_packages_) {
     RegisterSqlPackage(package);
+  }
+}
+
+void TraceProcessorImpl::IncludePrelude() {
+  auto result = engine_->Execute(SqlSource::FromTraceProcessorImplementation(
+      "INCLUDE PERFETTO MODULE prelude.*"));
+  if (!result.status().ok()) {
+    PERFETTO_FATAL("Failed to import prelude: %s", result.status().c_message());
   }
 }
 
