@@ -1,0 +1,115 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d12cfa1_ec83661d",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-17T12:02:06Z",
+      "side": 1,
+      "message": "I\u0027d rather have an C++ enum here instead of relying on a random constant like this. This can easily go wrong with future changes.",
+      "range": {
+        "startLine": 391,
+        "startChar": 23,
+        "endLine": 391,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "658b47ec_b3fc6a7d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/unwinding.cc",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/profiling/perf/unwinding.cc",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "                                   bool kernel_frames) {\n"
+            },
+            {
+              "path": "src/profiling/perf/unwinding.cc",
+              "range": {
+                "startLine": 303,
+                "startChar": 0,
+                "endLine": 305,
+                "endChar": 0
+              },
+              "replacement": "      CompletedSample unwound_sample \u003d\n          UnwindSample(entry.sample, opt_user_state);\n"
+            },
+            {
+              "path": "src/profiling/perf/unwinding.cc",
+              "range": {
+                "startLine": 339,
+                "startChar": 0,
+                "endLine": 341,
+                "endChar": 0
+              },
+              "replacement": "                                       UnwindingMetadata* opt_user_state) {\n"
+            },
+            {
+              "path": "src/profiling/perf/unwinding.cc",
+              "range": {
+                "startLine": 381,
+                "startChar": 0,
+                "endLine": 383,
+                "endChar": 0
+              },
+              "replacement": "                         \u0026overlay_memory]() -\u003e UnwindResult {\n"
+            },
+            {
+              "path": "src/profiling/perf/unwinding.cc",
+              "range": {
+                "startLine": 391,
+                "startChar": 0,
+                "endLine": 402,
+                "endChar": 0
+              },
+              "replacement": "    unwindstack::Unwinder unwinder(kUnwindingMaxFrames, \u0026unwind_state-\u003efd_maps,\n                                   regs_copy.get(), overlay_memory);\n"
+            },
+            {
+              "path": "src/profiling/perf/unwinding.cc",
+              "range": {
+                "startLine": 403,
+                "startChar": 0,
+                "endLine": 405,
+                "endChar": 0
+              },
+              "replacement": "    unwinder.SetJitDebug(unwind_state-\u003eGetJitDebug(regs_copy-\u003eArch()));\n    unwinder.SetDexFiles(unwind_state-\u003eGetDexFiles(regs_copy-\u003eArch()));\n"
+            },
+            {
+              "path": "src/profiling/perf/unwinding.cc",
+              "range": {
+                "startLine": 406,
+                "startChar": 0,
+                "endLine": 411,
+                "endChar": 0
+              },
+              "replacement": "    unwinder.Unwind(/*initial_map_names_to_skip\u003d*/nullptr,\n                    /*map_suffixes_to_ignore\u003d*/nullptr);\n    return {unwinder.LastErrorCode(), unwinder.warnings(),\n            unwinder.ConsumeFrames()};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "901d23866b6165401d9fdb29e16a8dc21386e26a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
