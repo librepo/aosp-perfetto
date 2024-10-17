@@ -63,7 +63,7 @@ class GlobalArgsTracker {
                 "Args must be trivially destructible");
 
   struct ArgHasher {
-    uint64_t operator()(const Arg& arg) const noexcept {
+    uint64_t operator()(const CompactArg& arg) const noexcept {
       base::Hasher hash;
       hash.Update(arg.key.raw_id());
       // We don't hash arg.flat_key because it's a subsequence of arg.key.
@@ -101,7 +101,7 @@ class GlobalArgsTracker {
 
   // Assumes that the interval [begin, end) of |args| has args with the same key
   // grouped together.
-  ArgSetId AddArgSet(const Arg* args, uint32_t begin, uint32_t end) {
+  ArgSetId AddArgSet(const CompactArg* args, uint32_t begin, uint32_t end) {
     base::SmallVector<uint32_t, 64> valid_indexes;
 
     // TODO(eseckler): Also detect "invalid" key combinations in args sets (e.g.
