@@ -1,0 +1,88 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "848d246a_39f480cf",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-17T23:57:36Z",
+      "side": 1,
+      "message": "I\u0027d turn this into a switch so if more modes are added in the future it will throw a compiler error.",
+      "range": {
+        "startLine": 392,
+        "startChar": 0,
+        "endLine": 412,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9c28dbb5_2254ebfc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/unwinding.cc",
+              "range": {
+                "startLine": 393,
+                "startChar": 0,
+                "endLine": 404,
+                "endChar": 0
+              },
+              "replacement": "    switch (unwind_mode) {\n      case UnwindMode::kFramePointer: {\n        FramePointerUnwinder unwinder(kUnwindingMaxFrames,\n                                      \u0026unwind_state-\u003efd_maps, regs_copy.get(),\n                                      overlay_memory, sample.stack.size());\n        unwinder.Unwind();\n        return {unwinder.LastErrorCode(), unwinder.warnings(),\n                unwinder.ConsumeFrames()};\n      }\n      case UnwindMode::kDefault: {\n        unwindstack::Unwinder unwinder(kUnwindingMaxFrames,\n                                       \u0026unwind_state-\u003efd_maps, regs_copy.get(),\n                                       overlay_memory);\n"
+            },
+            {
+              "path": "src/profiling/perf/unwinding.cc",
+              "range": {
+                "startLine": 405,
+                "startChar": 0,
+                "endLine": 407,
+                "endChar": 0
+              },
+              "replacement": "        unwinder.SetJitDebug(unwind_state-\u003eGetJitDebug(regs_copy-\u003eArch()));\n        unwinder.SetDexFiles(unwind_state-\u003eGetDexFiles(regs_copy-\u003eArch()));\n"
+            },
+            {
+              "path": "src/profiling/perf/unwinding.cc",
+              "range": {
+                "startLine": 408,
+                "startChar": 0,
+                "endLine": 412,
+                "endChar": 0
+              },
+              "replacement": "        unwinder.Unwind(/*initial_map_names_to_skip\u003d*/nullptr,\n                        /*map_suffixes_to_ignore\u003d*/nullptr);\n        return {unwinder.LastErrorCode(), unwinder.warnings(),\n                unwinder.ConsumeFrames()};\n      }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a0ade39df7a2b3305ffd3d550e990819409a3787",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3375e4e8_579ce89e",
+        "filename": "src/profiling/perf/unwinding.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-17T23:57:36Z",
+      "side": 1,
+      "message": "nit: comment is out of date.",
+      "range": {
+        "startLine": 253,
+        "startChar": 42,
+        "endLine": 254,
+        "endChar": 75
+      },
+      "revId": "a0ade39df7a2b3305ffd3d550e990819409a3787",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
