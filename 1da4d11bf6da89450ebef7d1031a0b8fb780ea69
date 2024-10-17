@@ -1,0 +1,137 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc6ef82e_09bb84d7",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-17T21:21:38Z",
+      "side": 1,
+      "message": "This can be private and the implementation can live in the C++ file?",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "00440ab8_1468109a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/event_config.h",
+              "range": {
+                "startLine": 128,
+                "startChar": 0,
+                "endLine": 144,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/profiling/perf/event_config.h",
+              "range": {
+                "startLine": 179,
+                "startChar": 0,
+                "endLine": 179,
+                "endChar": 0
+              },
+              "replacement": "  static bool IsUserFramesEnabled(const uint32_t unwind_mode) {\n    using protos::gen::PerfEventConfig;\n    switch (unwind_mode) {\n      case PerfEventConfig::UNWIND_UNKNOWN:\n      // default to true, both for backwards compatibility and because it\u0027s\n      // almost always what the user wants.\n      case PerfEventConfig::UNWIND_DWARF:\n      case PerfEventConfig::UNWIND_FRAME_POINTER:\n        return true;\n      case PerfEventConfig::UNWIND_SKIP:\n        return false;\n      default:\n        return false;\n    }\n  }\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1da4d11bf6da89450ebef7d1031a0b8fb780ea69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73c1839d_2002166e",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-17T21:21:38Z",
+      "side": 1,
+      "message": "We should convert to the proto enum to C++ enum here.",
+      "range": {
+        "startLine": 504,
+        "startChar": 41,
+        "endLine": 504,
+        "endChar": 70
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "462d9aab_37827cff",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/perf_producer.cc",
+              "range": {
+                "startLine": 503,
+                "startChar": 0,
+                "endLine": 505,
+                "endChar": 0
+              },
+              "replacement": "  unwinding_worker_-\u003ePostStartDataSource(\n      ds_id, ds.event_config.kernel_frames(),\n      static_cast\u003cunwindstack::Unwinder::FrameType\u003e(\n          ds.event_config.unwind_mode()));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1da4d11bf6da89450ebef7d1031a0b8fb780ea69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3dba9ea_523f0e30",
+        "filename": "src/profiling/perf/unwinding.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-17T21:21:38Z",
+      "side": 1,
+      "message": "Instead of this, can we have a new enum here with two options: kFramePointer, kUnwindStack: the caller function can be translated to the enum.",
+      "range": {
+        "startLine": 251,
+        "startChar": 42,
+        "endLine": 253,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "397fa9d4_3b500704",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/unwinding.h",
+              "range": {
+                "startLine": 251,
+                "startChar": 0,
+                "endLine": 252,
+                "endChar": 0
+              },
+              "replacement": "  KernelSymbolMap kernel_symbol_map_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1da4d11bf6da89450ebef7d1031a0b8fb780ea69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
