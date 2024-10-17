@@ -90,17 +90,10 @@ class TrackTracker {
     // Append custom dimension. Only use if none of the other Append functions
     // are suitable.
     void AppendDimension(StringId key, Variadic val) {
-      GlobalArgsTracker::Arg arg;
+      GlobalArgsTracker::Arg& arg = args_[count_args++];
       arg.flat_key = key;
       arg.key = key;
       arg.value = val;
-
-      // Those will not be used.
-      arg.row = std::numeric_limits<uint32_t>::max();
-      arg.column = nullptr;
-
-      args_[count_args] = std::move(arg);
-      count_args++;
     }
 
     // Build to fetch the `Dimensions` value of the Appended dimensions. Pushes
