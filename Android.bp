@@ -10934,6 +10934,7 @@ filegroup {
         "src/base/flat_set_unittest.cc",
         "src/base/getopt_compat_unittest.cc",
         "src/base/hash_unittest.cc",
+        "src/base/intrusive_tree_unittest.cc",
         "src/base/logging_unittest.cc",
         "src/base/metatrace_unittest.cc",
         "src/base/no_destructor_unittest.cc",
@@ -15029,6 +15030,11 @@ filegroup {
     ],
 }
 
+// GN: //third_party/bsd_tree:bsd_tree
+filegroup {
+    name: "perfetto_third_party_bsd_tree_bsd_tree",
+}
+
 // GN: [//protos/perfetto/trace:non_minimal_source_set, //protos/perfetto/trace:minimal_source_set]
 java_library {
     name: "perfetto_trace_java_protos",
@@ -15796,6 +15802,7 @@ cc_test {
         ":perfetto_src_tracing_test_test_support",
         ":perfetto_src_tracing_unittests",
         ":perfetto_test_sanitizers_unittests",
+        ":perfetto_third_party_bsd_tree_bsd_tree",
     ],
     shared_libs: [
         "libbase",
