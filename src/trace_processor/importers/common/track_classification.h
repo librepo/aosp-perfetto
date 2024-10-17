@@ -18,6 +18,7 @@
 #define SRC_TRACE_PROCESSOR_IMPORTERS_COMMON_TRACK_CLASSIFICATION_H_
 
 #include <cstddef>
+#include "perfetto/base/logging.h"
 
 namespace perfetto::trace_processor {
 
@@ -175,6 +176,7 @@ static inline const char* TrackClassificationToString(
     case TrackClassification::kUnknown:
       return "N/A";
   }
+  PERFETTO_FATAL("For GCC");
 }
 
 }  // namespace perfetto::trace_processor
