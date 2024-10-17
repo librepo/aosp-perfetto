@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb8e2689_b75e820b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-10-17T05:08:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "05948487_b8527638",
+      "revId": "07b9709ce734146ec32bfbe5989f9dd0dfaf8083",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cd7fe25_f52a69f0",
@@ -185,6 +203,24 @@
           ]
         }
       ],
+      "revId": "07b9709ce734146ec32bfbe5989f9dd0dfaf8083",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4388e36_d55d633e",
+        "filename": "test/trace_processor/diff_tests/metrics/startup/android_startup_attribution.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-10-17T05:08:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "262e77b3_3cc3d8a2",
       "revId": "07b9709ce734146ec32bfbe5989f9dd0dfaf8083",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
