@@ -231,6 +231,12 @@ class TraceStorage {
   virtual StringId InternString(base::StringView str) {
     return string_pool_.InternString(str);
   }
+  virtual StringId InternString(const char* str) {
+    return InternString(base::StringView(str));
+  }
+  virtual StringId InternString(const std::string& str) {
+    return InternString(base::StringView(str));
+  }
 
   // Example usage: SetStats(stats::android_log_num_failed, 42);
   void SetStats(size_t key, int64_t value) {
