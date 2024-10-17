@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed912104_d8359221",
+        "filename": "ui/src/core/timeline.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-17T14:27:26Z",
+      "side": 1,
+      "message": "add a TODO to either move these (tid and pid) to the extension or, pragmatically, just remove this feature altogether. I think this can be moved to an internal implementation detail of the sched tracks, nobody else needs to know. \ntoday the overview track does, but I am quite sure nobody even realized that when you highlight a thread in sched tracks, that highlights also the track down there.",
+      "fixSuggestions": [
+        {
+          "fixId": "5b3cce8f_5afadbf6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/timeline.ts",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "  // TODO(b/151110691): Add tests for these methods.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7a2af7ddd9613d2f4c9af1ecf0c3b6121a8d57f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
