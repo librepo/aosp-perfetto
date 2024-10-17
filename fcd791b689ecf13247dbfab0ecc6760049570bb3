@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9df384f4_689da863",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-10-17T02:11:28Z",
+      "side": 1,
+      "message": "I think the new `test/data/ui-screenshots/wattson.test.ts/wattson-aggregations/wattson-estimate-aggr.png.sha256`, `test/data/ui-screenshots/wattson.test.ts/sched-aggregations/sched-aggr-thread.png.sha256`, and `test/data/ui-screenshots/wattson.test.ts/sched-aggregations/sched-aggr-process.png.sha256` files need to go in this patchset to pass Perfetto CI. Then I believe it should be good to go",
+      "revId": "fcd791b689ecf13247dbfab0ecc6760049570bb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
