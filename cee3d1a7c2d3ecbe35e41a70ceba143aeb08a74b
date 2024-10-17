@@ -296,6 +296,30 @@
       },
       "revId": "cee3d1a7c2d3ecbe35e41a70ceba143aeb08a74b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03b95daa_713e4d8c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1965056
+      },
+      "writtenOn": "2024-10-17T03:56:47Z",
+      "side": 1,
+      "message": "The JobScheduler atom method for deriving job states is relatively new, it\u0027s unclear whether the trace config generating this data is as widely enabled as battery stats. \n\nAlso atom traces are more accurate and contain more data. Maybe we should keep both these tables. So that if the statsd config ATOM_SCHEDULED_JOB_STATE_CHANGED is enabled, then the users can use this table, if not then use the existing one. Maybe we should put this code in job_scheduler.sql and document the differences\n?",
+      "parentUuid": "ed189c9d_ace67be3",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 51
+      },
+      "revId": "cee3d1a7c2d3ecbe35e41a70ceba143aeb08a74b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

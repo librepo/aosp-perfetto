@@ -438,6 +438,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eaa4e90a_8494667a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1965056
+      },
+      "writtenOn": "2024-10-17T03:56:47Z",
+      "side": 1,
+      "message": "I don\u0027t think the AI generated one is correct\n\nWhen both a tag and a namespace are present, the job name format is @\u003cNamespace\u003e@\u003cTag\u003e:\u003cPackageName\u003e\nWhen a tag is present but a namespace is not, the job name format is \u003cTag\u003e:\u003cPackageName\u003e\nWhen a tag is not present but a namespace is enabled, the job name format is @\u003cNamespace\u003e@\u003cPackageName\u003e/\u003cClassname\u003e\nWhen both a tag and a namespace are enabled, the job name format is @\u003cNamespace\u003e@\u003cTag\u003e:\u003cPackageName\u003e",
+      "parentUuid": "f6f1cf01_32a3b3f1",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 25
+      },
+      "revId": "a5ebbc9caf879683c4caaf41bc8b47143b5fea06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "125cc169_5b1e71fd",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
         "patchSetId": 6
