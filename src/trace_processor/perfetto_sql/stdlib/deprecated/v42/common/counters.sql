@@ -50,7 +50,7 @@ SELECT
   value,
   track.id AS track_id,
   track.name AS track_name,
-  track.source_arg_set_id AS track_arg_set_id,
+  track.arg_set_id AS track_arg_set_id,
   counter.arg_set_id AS arg_set_id
 FROM counter
 JOIN counter_track track ON track.id = counter.track_id

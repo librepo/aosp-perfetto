@@ -190,9 +190,7 @@ class ArgsTracker {
   }
 
   BoundInserter AddArgsTo(TrackId id) {
-    auto* table = context_->storage->mutable_track_table();
-    uint32_t row = table->FindById(id)->ToRowNumber().row_number();
-    return BoundInserter(this, table->mutable_source_arg_set_id(), row);
+    return AddArgsTo(context_->storage->mutable_track_table(), id);
   }
 
   BoundInserter AddArgsTo(VulkanAllocId id) {
