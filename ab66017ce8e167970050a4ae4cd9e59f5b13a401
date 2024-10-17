@@ -63,6 +63,30 @@
       },
       "revId": "ab66017ce8e167970050a4ae4cd9e59f5b13a401",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ee863ef_3f06fbfb",
+        "filename": "ui/src/core_plugins/track_utils/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-10-17T11:02:33Z",
+      "side": 1,
+      "message": "It feels that the distinction is superfluous here — it\u0027s really, really difficult for the user to understand what is going on here. \n\nI would recommend making these to functions behave the same, because in both of these cases the key question is what does user perceive as a track.",
+      "parentUuid": "4667ef43_362eea60",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 45
+      },
+      "revId": "ab66017ce8e167970050a4ae4cd9e59f5b13a401",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
