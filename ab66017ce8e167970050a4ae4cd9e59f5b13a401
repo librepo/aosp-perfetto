@@ -39,6 +39,30 @@
       },
       "revId": "ab66017ce8e167970050a4ae4cd9e59f5b13a401",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4667ef43_362eea60",
+        "filename": "ui/src/core_plugins/track_utils/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-17T09:08:46Z",
+      "side": 1,
+      "message": "It more more out of necessity than what makes the most sense to the user.\n\n\"Find\" creates a track selection under the hood to locate and scroll to the track. Track selections work with URIs, so it makes no sense to list tracks without a URI.\n\n\"Pin\" works directly on track nodes (i.e. ids), so we can pin a track without a URI.\n\nIt might make sense to filter out tracks without URIs for pinning as well. I\u0027m not sure any users will want to pin a track if it has no data on it!",
+      "parentUuid": "ea012133_43de5e09",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 45
+      },
+      "revId": "ab66017ce8e167970050a4ae4cd9e59f5b13a401",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
