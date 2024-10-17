@@ -31,6 +31,7 @@
 #include "perfetto/tracing/core/data_source_config.h"
 
 #include "protos/perfetto/common/perf_events.gen.h"
+#include "protos/perfetto/config/profiling/perf_event_config.gen.h"
 
 namespace perfetto {
 namespace protos {
@@ -124,6 +125,22 @@ class EventConfig {
       std::optional<ProcessSharding> process_sharding,
       tracepoint_id_fn_t tracepoint_id_lookup);
 
+  static bool IsUserFramesEnabled(const uint32_t unwind_mode) {
+    using protos::gen::PerfEventConfig;
+    switch (unwind_mode) {
+      case PerfEventConfig::UNWIND_UNKNOWN:
+      // default to true, both for backwards compatibility and because it's
+      // almost always what the user wants.
+      case PerfEventConfig::UNWIND_DWARF:
+      case PerfEventConfig::UNWIND_FRAME_POINTER:
+        return true;
+      case PerfEventConfig::UNWIND_SKIP:
+        return false;
+      default:
+        return false;
+    }
+  }
+
   uint32_t ring_buffer_pages() const { return ring_buffer_pages_; }
   uint32_t read_tick_period_ms() const { return read_tick_period_ms_; }
   uint64_t samples_per_tick_limit() const { return samples_per_tick_limit_; }
@@ -136,9 +153,10 @@ class EventConfig {
   uint64_t max_enqueued_footprint_bytes() const {
     return max_enqueued_footprint_bytes_;
   }
-  bool sample_callstacks() const { return user_frames_ || kernel_frames_; }
-  bool user_frames() const { return user_frames_; }
+  bool sample_callstacks() const { return user_frames() || kernel_frames_; }
+  bool user_frames() const { return IsUserFramesEnabled(unwind_mode_); }
   bool kernel_frames() const { return kernel_frames_; }
+  uint32_t unwind_mode() const { return unwind_mode_; }
   const TargetFilter& filter() const { return target_filter_; }
   perf_event_attr* perf_attr() const {
     return const_cast<perf_event_attr*>(&perf_event_attr_);
@@ -163,8 +181,8 @@ class EventConfig {
               std::vector<perf_event_attr> pe_followers,
               const PerfCounter& timebase_event,
               std::vector<PerfCounter> follower_events,
-              bool user_frames,
               bool kernel_frames,
+              uint32_t unwind_mode,
               TargetFilter target_filter,
               uint32_t ring_buffer_pages,
               uint32_t read_tick_period_ms,
@@ -187,11 +205,11 @@ class EventConfig {
   // Timebase event, which are already described by |perf_event_followers_|.
   std::vector<PerfCounter> follower_events_;
 
-  // If true, include userspace frames in sampled callstacks.
-  const bool user_frames_;
-
   // If true, include kernel frames in sampled callstacks.
   const bool kernel_frames_;
+
+  // Userspace unwinding mode.
+  const uint32_t unwind_mode_;
 
   // Parsed allow/deny-list for filtering samples.
   const TargetFilter target_filter_;
