@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d200bf79_1492a7b1",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-17T15:20:28Z",
+      "side": 1,
+      "message": "Fixed both in next patchset",
+      "parentUuid": "cc4207d0_c73c87a5",
+      "range": {
+        "startLine": 40,
+        "startChar": 54,
+        "endLine": 46,
+        "endChar": 6
+      },
+      "revId": "23ded15317d0a032bb91c63091629a689252b3d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c802f050_f9e9f268",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-17T15:19:50Z",
       "side": 1,
       "message": "This should not be there yet.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 55
+      },
+      "revId": "23ded15317d0a032bb91c63091629a689252b3d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e59a9587_dfdab0d8",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-17T15:20:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c802f050_f9e9f268",
       "range": {
         "startLine": 72,
         "startChar": 0,
