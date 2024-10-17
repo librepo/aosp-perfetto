@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f57a6dc9_d93936e4",
+        "filename": "src/trace_processor/importers/proto/pixel_modem_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-17T15:39:49Z",
+      "side": 1,
+      "message": "nit: base::IntToHexString does exactly this.",
+      "range": {
+        "startLine": 107,
+        "startChar": 80,
+        "endLine": 112,
+        "endChar": 68
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "53ad3e86_9c846708",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pixel_modem_parser.cc",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": "        inserter-\u003eAddArg(token_id_hex_,\n                         Variadic::String(context_-\u003estorage-\u003eInternString(\n                             IntToHexString(detokenized_str.token()))));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "289ddd6483093f3d2cd08315bd5227e5b9cd4bd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
