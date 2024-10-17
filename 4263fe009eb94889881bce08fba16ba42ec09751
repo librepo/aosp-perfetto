@@ -476,6 +476,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c91f3069_0e98141d",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-10-17T01:48:51Z",
+      "side": 1,
+      "message": "Ah, got thrown off by indendation.",
+      "parentUuid": "113998aa_79762eaa",
+      "range": {
+        "startLine": 769,
+        "startChar": 4,
+        "endLine": 769,
+        "endChar": 21
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4c37859_3e74a9da",
@@ -560,6 +584,30 @@
       "side": 1,
       "message": "Basically yes :-).\n\nIs there some value in passing everything through the constructor? (maybe I\u0027m missing something)\n\nI\u0027d argue we should remove the constructor actually (again, unless I\u0027m missing something).",
       "parentUuid": "c3077190_801ae41a",
+      "range": {
+        "startLine": 865,
+        "startChar": 0,
+        "endLine": 867,
+        "endChar": 3
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8da86ff9_4646fae8",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-10-17T01:48:51Z",
+      "side": 1,
+      "message": "Speaking generally, having a complete constructor means it\u0027s harder to forget to initialise something, and sometimes helps with creating test instantiations.\n\nBut I also understand how much unittest fixups this constructor pulls into the patch.\n\nFine to keep as is for this patch, we can clean this up later.",
+      "parentUuid": "e01f2753_4c15fb7a",
       "range": {
         "startLine": 865,
         "startChar": 0,
@@ -842,6 +890,30 @@
       "side": 1,
       "message": "I suppose this happens if the caller does;\n\n`table-\u003eGetOrCreateEvent(\"kprobe/fuse_write\");`\n\nand then\n\n`table-\u003eGetOrCreateKprobeEvent(\"kprobe/fuse_write\");`\n\nGood point, we should add protection in the caller. FtraceConfigMuxer should not call `GetOrCreateEvent(\"kprobe/...`.\n\nBut I think having this protection here still makes sense (see the comments on the interface of this method).",
       "parentUuid": "8cefe2cf_e04ca6d8",
+      "range": {
+        "startLine": 599,
+        "startChar": 0,
+        "endLine": 600,
+        "endChar": 21
+      },
+      "revId": "4263fe009eb94889881bce08fba16ba42ec09751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5de1e9d7_57f92282",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-10-17T01:48:51Z",
+      "side": 1,
+      "message": "Hmm, it still feels like we shouldn\u0027t get to a situation where we\u0027re getting a conflict. But fine to keep as is.",
+      "parentUuid": "e7490a06_784b8372",
       "range": {
         "startLine": 599,
         "startChar": 0,
