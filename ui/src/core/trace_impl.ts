@@ -357,8 +357,8 @@ export class TraceImpl implements Trace {
     return this.appImpl.rootUrl;
   }
 
-  scheduleRedraw(): void {
-    this.appImpl.scheduleRedraw();
+  scheduleFullRedraw(): void {
+    this.appImpl.scheduleFullRedraw();
   }
 
   [Symbol.dispose]() {
