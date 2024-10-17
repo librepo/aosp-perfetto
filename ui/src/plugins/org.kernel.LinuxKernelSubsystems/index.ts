@@ -39,7 +39,7 @@ class LinuxKernelSubsystems implements PerfettoPlugin {
     const result = await ctx.engine.query(`
       select
         t.id as trackId,
-        extract_arg(t.dimensions, 'linux_device_name') as deviceName
+        extract_arg(t.dimension_arg_set_id, 'linux_device_name') as deviceName
       from track t
       join _slice_track_summary using (id)
       where classification = 'linux_rpm'
