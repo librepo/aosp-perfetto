@@ -804,7 +804,7 @@ class JsonExporter {
       const auto& track_table = storage_->track_table();
 
       auto track_row_ref = *track_table.FindById(track_id);
-      auto track_args_id = track_row_ref.source_arg_set_id();
+      auto track_args_id = track_row_ref.arg_set_id();
       const Json::Value* track_args = nullptr;
       bool legacy_chrome_track = false;
       bool is_child_track = false;

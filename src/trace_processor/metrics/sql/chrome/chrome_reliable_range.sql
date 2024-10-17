@@ -36,10 +36,10 @@ CREATE PERFETTO VIEW chrome_event_stats_per_thread
 AS
 SELECT
   COUNT(*) AS cnt, CAST(COUNT(*) AS DOUBLE) / (MAX(ts + dur) - MIN(ts)) AS rate, utid
-FROM thread_track
+FROM thread_track tt
 JOIN slice
-  ON thread_track.id = slice.track_id
-WHERE EXTRACT_ARG(source_arg_set_id, 'source') = 'descriptor'
+  ON tt.id = slice.track_id
+WHERE EXTRACT_ARG(tt.arg_set_id, 'source') = 'descriptor'
 GROUP BY utid;
 
 DROP VIEW IF EXISTS chrome_event_cnt_cutoff;
@@ -88,11 +88,11 @@ AS
 SELECT
   utid,
   MIN(ts) AS start,
-  MAX(IFNULL(EXTRACT_ARG(source_arg_set_id, 'has_first_packet_on_sequence'), 0))
+  MAX(IFNULL(EXTRACT_ARG(tt.arg_set_id, 'has_first_packet_on_sequence'), 0))
   AS has_first_packet_on_sequence
-FROM thread_track
+FROM thread_track tt
 JOIN slice
-  ON thread_track.id = slice.track_id
+  ON tt.id = slice.track_id
 WHERE
   utid IN (
     SELECT utid
