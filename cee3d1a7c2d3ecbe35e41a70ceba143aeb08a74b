@@ -167,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "646e2b06_c3ac60f1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1965056
+      },
+      "writtenOn": "2024-10-17T15:02:41Z",
+      "side": 1,
+      "message": "Acknowledged. Please make this change as suggested",
+      "parentUuid": "545e4273_1066bd63",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "cee3d1a7c2d3ecbe35e41a70ceba143aeb08a74b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bea2dbc7_f24c7c33",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
         "patchSetId": 11
