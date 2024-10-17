@@ -14,7 +14,7 @@
 
 import {assertExists} from '../../base/logging';
 import {TrackEventDetails, TrackEventSelection} from '../../public/selection';
-import {getColorForSample} from '../../core/colorizer';
+import {getColorForSample} from '../../public/lib/colorizer';
 import {
   BaseSliceTrack,
   OnSliceClickArgs,
