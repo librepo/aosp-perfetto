@@ -64,6 +64,7 @@ PixelModemParser::PixelModemParser(TraceProcessorContext* context)
       detokenizer_(pigweed::CreateNullDetokenizer()),
       template_id_(context->storage->InternString("raw_template")),
       token_id_(context->storage->InternString("token_id")),
+      token_id_hex_(context->storage->InternString("token_id_hex")),
       packet_timestamp_id_(context->storage->InternString("packet_ts")) {}
 
 PixelModemParser::~PixelModemParser() = default;
@@ -104,6 +105,11 @@ base::Status PixelModemParser::ParseEvent(int64_t ts,
                          Variadic::String(context_->storage->InternString(
                              detokenized_str.template_str().c_str())));
         inserter->AddArg(token_id_, Variadic::Integer(detokenized_str.token()));
+        char hex[9];
+        snprintf(hex, 9, "%08x", detokenized_str.token());
+        inserter->AddArg(
+            token_id_hex_,
+            Variadic::String(context_->storage->InternString(hex)));
         inserter->AddArg(packet_timestamp_id_,
                          Variadic::UnsignedInteger(trace_packet_ts));
         auto pw_args = detokenized_str.args();
