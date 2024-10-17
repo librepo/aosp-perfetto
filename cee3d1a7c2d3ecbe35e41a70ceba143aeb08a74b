@@ -344,6 +344,30 @@
       },
       "revId": "cee3d1a7c2d3ecbe35e41a70ceba143aeb08a74b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8edfa763_35ae93b4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1965056
+      },
+      "writtenOn": "2024-10-17T15:01:03Z",
+      "side": 1,
+      "message": "Agreed. Lydia, please document both these tables appropriately including which config needs to be enabled and how to get successful output from the query.",
+      "parentUuid": "7b11f8d5_967dec7b",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 51
+      },
+      "revId": "cee3d1a7c2d3ecbe35e41a70ceba143aeb08a74b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
