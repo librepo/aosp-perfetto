@@ -2,7 +2,8 @@ Unreleased:
   Tracing service and probes:
     *
   SQL Standard library:
-    *
+    * Rename `source_arg_set_id` to `arg_set_id` on all `track` table and
+      child tables. This better reflects the type of args inside the column.
   Trace Processor:
     *
   UI:
