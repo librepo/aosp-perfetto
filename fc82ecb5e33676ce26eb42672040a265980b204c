@@ -16,6 +16,24 @@
       "message": "Looks good to me, but the tests are still failing. Might be better off checking it out (on a linux machine) and rebaselining there",
       "revId": "fc82ecb5e33676ce26eb42672040a265980b204c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d8b5909_ec5c2e3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-10-18T21:09:14Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with \u0027how to check out\u0027. It seems in the worst case I might have to upload each diff individually. Is there a better way?",
+      "parentUuid": "a2402026_f9a74416",
+      "revId": "fc82ecb5e33676ce26eb42672040a265980b204c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
