@@ -40,6 +40,30 @@
       ],
       "revId": "b13ac103d381966a8257a0ae8ed88da44a314ffc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5994f58d_a1ba6160",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2024-10-18T11:13:25Z",
+      "side": 1,
+      "message": "Thanks, done!",
+      "parentUuid": "557ca1e4_51ff9e6e",
+      "range": {
+        "startLine": 170,
+        "startChar": 17,
+        "endLine": 171,
+        "endChar": 61
+      },
+      "revId": "b13ac103d381966a8257a0ae8ed88da44a314ffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
