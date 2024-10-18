@@ -16,6 +16,149 @@
       "message": "Thanks both!",
       "revId": "9894069013d4b8acd7609aee35674ea238c2565d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6612cedf_f25f5900",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidDesktopMode/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T20:42:44Z",
+      "side": 1,
+      "message": "As I said previously, can we please have this query as a table inside of go/perfetto-stdlib. We really want to avoid having big queries like this in the UI: it makes it really hard to answer anyone who asks \"how do I query the same data as in this track programatically\".",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "de828ce5_cb2e53c3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidDesktopMode/index.ts",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "const QUERY \u003d `SELECT * FROM desktop_mode_windows`;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9894069013d4b8acd7609aee35674ea238c2565d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cff12e07_eb7ded21",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidDesktopMode/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T20:42:44Z",
+      "side": 1,
+      "message": "```\nifnull(a.ts, trace_start()) as add_ts,\nifnull(r.ts, trace_end()) as remove_ts,\nifnull(r.instance_id, a.instance_id) as instance_id\n```",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 76
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4577ebeb_b053cc2e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidDesktopMode/index.ts",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "  SELECT * FROM dw_statsd_events_add\n  UNION\n  SELECT * FROM dw_statsd_events_remove),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9894069013d4b8acd7609aee35674ea238c2565d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df5b228c_15d9718b",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidDesktopMode/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T20:42:44Z",
+      "side": 1,
+      "message": "`ifnull(p.package_name, dw.uid)`",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4818ad2f_fd1ed84a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidDesktopMode/index.ts",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "  IIF(p.package_name IS NULL, \u0027uid\u003d\u0027 || dw.uid, p.package_name) AS name,\n  IIF(p.package_name IS NULL, \u0027uid\u003d\u0027 || dw.uid, p.package_name) AS category\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidDesktopMode/index.ts",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "const COLUMNS \u003d [\u0027id\u0027, \u0027ts\u0027, \u0027dur\u0027, \u0027name\u0027, \u0027category\u0027];\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidDesktopMode/index.ts",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "      columns: {ts: \u0027ts\u0027, dur: \u0027dur\u0027, name: \u0027name\u0027, category: \u0027category\u0027},\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9894069013d4b8acd7609aee35674ea238c2565d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
