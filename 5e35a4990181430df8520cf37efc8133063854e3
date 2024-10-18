@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26a9f204_5eb92128",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2024-10-18T07:46:27Z",
+      "side": 1,
+      "message": "Does it mean it was broken for Eos? Also not sure what you mean by \"CPU0123 calculations that were suspended.\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "5e35a4990181430df8520cf37efc8133063854e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
