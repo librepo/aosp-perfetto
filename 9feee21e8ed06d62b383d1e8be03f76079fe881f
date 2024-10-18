@@ -1,0 +1,126 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f915d775_912444fa",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler.sql",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T21:32:40Z",
+      "side": 1,
+      "message": "A few points\n\n1) As below on separating sentences into paragraphs.\n2) Also here and below: please surround table names in `` to make syntax highlighting work in the Perfetto UI\n3) Please leave a comment on what atrace category we should enable to make events show up here.\n4) When referencing a table, please also reference the module it lives in\n\nAlso I\u0027d maybe be a bit more opinionated here and say:\n\u003e prefer `android_job_scheduler_states` if the `ATOM_SCHEDULED_JOB_STATE_CHANGED` atom is available in the trace.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f1e2309e_f006e5a8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler.sql",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "-- All scheduled jobs and their latencies. This differs from\n-- `android_job_scheduler_states` since this table is populated through ATrace as opposed to the\n-- `ScheduledJobStateChanged` atom and does not include the constraint, screen, or charging state\n-- changes for each job in a trace.\nCREATE PERFETTO TABLE `android_job_scheduler_events` (\n  -- ID of the scheduled job assigned by the app developer.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler.sql",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "  -- UID of the process running the scheduled job.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler.sql",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "  -- Thread track ID of the job scheduler event slice.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler.sql",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "  -- Slice ID of the job scheduler event slice.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler.sql",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "  -- Duration of the scheduled job in nanoseconds.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9feee21e8ed06d62b383d1e8be03f76079fe881f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25229bfd_f84172fd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 12
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T21:32:40Z",
+      "side": 1,
+      "message": "Please separate this into paragraphs so this is easier to read.",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8644175f_eca0b801",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+              "range": {
+                "startLine": 195,
+                "startChar": 0,
+                "endLine": 203,
+                "endChar": 0
+              },
+              "replacement": "-- This table returns the constraint, charging, and screen state changes that a\n-- job will go through in a single trace. Values from this table are derived\n-- from the ScheduledJobStateChanged atom. This differs from the\n-- android_job_scheduler_events table which is derived from ATrace\n-- (atrace_apps). To populate this table, enable the Statsd Tracing Config with\n-- the ATOM_SCHEDULED_JOB_STATE_CHANGED push atom id.\n-- https://perfetto.dev/docs/reference/trace-config-proto#statsdtracingconfig\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9feee21e8ed06d62b383d1e8be03f76079fe881f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
