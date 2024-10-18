@@ -16,7 +16,6 @@
 import os
 import subprocess
 import sys
-import tempfile
 import time
 from typing import List, Optional
 from urllib import request, error
@@ -56,13 +55,11 @@ def load_shell(bin_path: str,
   if extra_flags:
     args.extend(extra_flags)
 
-  temp_stdout = tempfile.TemporaryFile()
-  temp_stderr = tempfile.TemporaryFile()
   p = subprocess.Popen(
       tp_exec + args,
       stdin=subprocess.DEVNULL,
-      stdout=temp_stdout,
-      stderr=None if verbose else temp_stderr)
+      stdout=subprocess.DEVNULL,
+      stderr=None if verbose else subprocess.DEVNULL)
 
   success = False
   for _ in range(load_timeout + 1):
@@ -75,12 +72,10 @@ def load_shell(bin_path: str,
       time.sleep(1)
 
   if not success:
-    p.kill()
-    temp_stdout.seek(0)
-    stdout = temp_stdout.read().decode("utf-8")
-    temp_stderr.seek(0)
-    stderr = temp_stderr.read().decode("utf-8")
-    raise PerfettoException("Trace processor failed to start.\n"
-                            f"stdout: {stdout}\nstderr: {stderr}\n")
+    raise PerfettoException(
+        "Trace processor failed to start. Try rerunning with "
+        "verbose=True in TraceProcessorConfig for more detailed "
+        "information and file a bug at https://goto.google.com/perfetto-bug "
+        "or https://github.com/google/perfetto/issues if necessary.")
 
   return url, p
