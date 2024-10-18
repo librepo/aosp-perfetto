@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15d329ea_58cb03aa",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_split.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2024-10-18T07:45:17Z",
+      "side": 1,
+      "message": "How well does this line up with the kernel suspend/resume traces? I\u0027m wondering if this is android\u0027s notion of suspended vs the kernel\u0027s notion.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 43
+      },
+      "revId": "43dae4c340ff8591be9dc7fa94d9f72153d9c157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
