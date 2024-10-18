@@ -143,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f52999d7_8dbc8f4a",
+        "filename": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1029226
+      },
+      "writtenOn": "2024-10-18T17:09:43Z",
+      "side": 1,
+      "message": "ah got it, thanks.",
+      "parentUuid": "e8a86e0f_99b1e3fc",
+      "range": {
+        "startLine": 22,
+        "startChar": 55,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "53d2d4fdbb2c318b771db59b588323bf101ecc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4901be5_77c9b05b",
         "filename": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
         "patchSetId": 1
