@@ -119,6 +119,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8a86e0f_99b1e3fc",
+        "filename": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T16:45:51Z",
+      "side": 1,
+      "message": "The table might be empty but it will always be present. The left join below takes care of the \"package list is not present case\"",
+      "parentUuid": "7a3e37e4_35a7ad18",
+      "range": {
+        "startLine": 22,
+        "startChar": 55,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "53d2d4fdbb2c318b771db59b588323bf101ecc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4901be5_77c9b05b",
         "filename": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
         "patchSetId": 1
@@ -472,6 +496,30 @@
       "side": 1,
       "message": "After I wrote this I thought the same, but this does seem to work (as in, only selects the first row for the instance id). Maybe a quirk of sqlite? I don\u0027t know. But perhaps better to be explicit, so I\u0027ll add some aggregation.",
       "parentUuid": "20b08f63_e477d678",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 24
+      },
+      "revId": "53d2d4fdbb2c318b771db59b588323bf101ecc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0913418a_77ed9e94",
+        "filename": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T16:45:51Z",
+      "side": 1,
+      "message": "Yeah it\u0027ll work, just SQLite does not define which row you\u0027ll get. Indeed that\u0027s a quirk of SQLite.",
+      "parentUuid": "7f58bdab_af2b8d12",
       "range": {
         "startLine": 71,
         "startChar": 0,
