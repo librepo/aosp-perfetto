@@ -22,6 +22,30 @@
       },
       "revId": "5e35a4990181430df8520cf37efc8133063854e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c6c987d_f7f1d034",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-10-18T15:34:01Z",
+      "side": 1,
+      "message": "It was broken for devices where CPU0123 had a 2D dependency AND if CPU0123 were suspended. Only had a test for Eos suspend, so subsequent patch adds a test for trace with Oriole suspended.",
+      "parentUuid": "26a9f204_5eb92128",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "5e35a4990181430df8520cf37efc8133063854e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
