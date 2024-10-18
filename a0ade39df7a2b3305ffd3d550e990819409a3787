@@ -62,6 +62,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3c9bef8_f20e72e4",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1006203
+      },
+      "writtenOn": "2024-10-18T03:13:39Z",
+      "side": 1,
+      "message": "looks better, thx for the suggestion.",
+      "parentUuid": "848d246a_39f480cf",
+      "range": {
+        "startLine": 392,
+        "startChar": 0,
+        "endLine": 412,
+        "endChar": 5
+      },
+      "revId": "a0ade39df7a2b3305ffd3d550e990819409a3787",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3375e4e8_579ce89e",
@@ -75,6 +99,30 @@
       "writtenOn": "2024-10-17T23:57:36Z",
       "side": 1,
       "message": "nit: comment is out of date.",
+      "range": {
+        "startLine": 253,
+        "startChar": 42,
+        "endLine": 254,
+        "endChar": 75
+      },
+      "revId": "a0ade39df7a2b3305ffd3d550e990819409a3787",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "303246ce_b787c09c",
+        "filename": "src/profiling/perf/unwinding.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1006203
+      },
+      "writtenOn": "2024-10-18T03:13:39Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "3375e4e8_579ce89e",
       "range": {
         "startLine": 253,
         "startChar": 42,
