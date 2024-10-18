@@ -16,6 +16,146 @@
       "message": "https://screenshot.googleplex.com/75mwnzQyEnYyBGw",
       "revId": "cd5d9ed0bd9095c769b54af4bced3924eebc5a32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b8fe75_c1e4a4f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T13:36:53Z",
+      "side": 1,
+      "message": "c",
+      "revId": "cd5d9ed0bd9095c769b54af4bced3924eebc5a32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ee91098_c135161e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/startup_breakdowns.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T13:36:53Z",
+      "side": 1,
+      "message": "Some extra commentary about the table, what events you should enable to get the data to show up etc would be good.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d22e14df_f7bd3f53",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/startup/startup_breakdowns.sql",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": "-- Blended thread state and slice breakdown blocking app startups. This table is used to generate\n-- the startup_breakdown_by_process_name and startup_breakdown_by_process_type tables.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cd5d9ed0bd9095c769b54af4bced3924eebc5a32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec891a36_d98f1ea6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/startup_breakdowns.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T13:36:53Z",
+      "side": 1,
+      "message": "I\u0027d just call this \"opinionated breakdown\" or similar to indicate it\u0027s our best guess at what is causing the problem.",
+      "range": {
+        "startLine": 131,
+        "startChar": 38,
+        "endLine": 131,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5b77edd3_73a714ce",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/startup/startup_breakdowns.sql",
+              "range": {
+                "startLine": 131,
+                "startChar": 0,
+                "endLine": 132,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO TABLE android_startup_breakdown(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cd5d9ed0bd9095c769b54af4bced3924eebc5a32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25dec3eb_3fb81c26",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T13:36:53Z",
+      "side": 1,
+      "message": "We want both. IWYU rules.",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 27,
+        "endChar": 68
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0439dd77_f8302fa6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidStartup/index.ts",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "      `include perfetto module android.startup.startup_breakdowns;\n      include perfetto module android.startup.startup_partitions;`,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cd5d9ed0bd9095c769b54af4bced3924eebc5a32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
