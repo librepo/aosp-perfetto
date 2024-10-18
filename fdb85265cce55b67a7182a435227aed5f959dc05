@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d71a6e24_1404c862",
+        "filename": "third_party/bsd_tree/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T00:22:38Z",
+      "side": 1,
+      "message": "Putting this in a folder called third_party will cause a nightmare when we try to roll into Google3. Can we please instead put this in buildtools?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 52
+      },
+      "revId": "fdb85265cce55b67a7182a435227aed5f959dc05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec1f9e8e_7aa35be4",
+        "filename": "third_party/bsd_tree/LICENSE",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T00:22:38Z",
+      "side": 1,
+      "message": "This needs to go in the root license directory.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 58
+      },
+      "revId": "fdb85265cce55b67a7182a435227aed5f959dc05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
