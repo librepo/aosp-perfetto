@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27fc80b0_be0ceb5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1029226
+      },
+      "writtenOn": "2024-10-18T16:44:05Z",
+      "side": 1,
+      "message": "Thanks Lalit!",
+      "revId": "53d2d4fdbb2c318b771db59b588323bf101ecc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8de7f4b_36ab6767",
@@ -48,6 +65,30 @@
       "writtenOn": "2024-10-18T16:11:03Z",
       "side": 1,
       "message": "Not necesssary, package_list table will always be there.",
+      "range": {
+        "startLine": 22,
+        "startChar": 55,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "53d2d4fdbb2c318b771db59b588323bf101ecc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a3e37e4_35a7ad18",
+        "filename": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1029226
+      },
+      "writtenOn": "2024-10-18T16:44:05Z",
+      "side": 1,
+      "message": "Hm, until recently Traceur only added the package_list data source conditionally on a particular tag (I sent a change so it is now always there), but figured this would cover both cases. Maybe it\u0027s possible the package_list might get overwritten if the buffer it\u0027s added to overflows?\n\nBut if you tell me to not worry about it, then I\u0027ll remove this 😊",
+      "parentUuid": "c8de7f4b_36ab6767",
       "range": {
         "startLine": 22,
         "startChar": 55,
@@ -271,6 +312,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8b9e693_60aabc45",
+        "filename": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1029226
+      },
+      "writtenOn": "2024-10-18T16:44:05Z",
+      "side": 1,
+      "message": "ah ok, sure.",
+      "parentUuid": "c4901be5_77c9b05b",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 12
+      },
+      "revId": "53d2d4fdbb2c318b771db59b588323bf101ecc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e88a31c_6d4d5719",
         "filename": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
         "patchSetId": 1
@@ -312,6 +377,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f3cf1f7_29667c2e",
+        "filename": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1029226
+      },
+      "writtenOn": "2024-10-18T16:44:05Z",
+      "side": 1,
+      "message": "oh, neat! At least I showed from first principles ;-)",
+      "parentUuid": "3e88a31c_6d4d5719",
+      "range": {
+        "startLine": 28,
+        "startChar": 23,
+        "endLine": 62,
+        "endChar": 52
+      },
+      "revId": "53d2d4fdbb2c318b771db59b588323bf101ecc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20b08f63_e477d678",
         "filename": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
         "patchSetId": 1
@@ -347,6 +436,30 @@
           ]
         }
       ],
+      "revId": "53d2d4fdbb2c318b771db59b588323bf101ecc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f58bdab_af2b8d12",
+        "filename": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1029226
+      },
+      "writtenOn": "2024-10-18T16:44:05Z",
+      "side": 1,
+      "message": "After I wrote this I thought the same, but this does seem to work (as in, only selects the first row for the instance id). Maybe a quirk of sqlite? I don\u0027t know. But perhaps better to be explicit, so I\u0027ll add some aggregation.",
+      "parentUuid": "20b08f63_e477d678",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 24
+      },
       "revId": "53d2d4fdbb2c318b771db59b588323bf101ecc81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -408,6 +521,30 @@
           ]
         }
       ],
+      "revId": "53d2d4fdbb2c318b771db59b588323bf101ecc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8397da30_a7024749",
+        "filename": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1029226
+      },
+      "writtenOn": "2024-10-18T16:44:05Z",
+      "side": 1,
+      "message": "As comment above.",
+      "parentUuid": "46efe100_c95dde3e",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 2
+      },
       "revId": "53d2d4fdbb2c318b771db59b588323bf101ecc81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
