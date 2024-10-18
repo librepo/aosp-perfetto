@@ -33,6 +33,24 @@
       "message": "UI side LGTM",
       "revId": "9abf1b4774d4cdb16dfe09b0bab67a3b6ac19f3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec085c7_a0bae888",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T11:02:23Z",
+      "side": 1,
+      "message": "So:\n1) This table was only used by a single event and tbh the design was suboptimal in any case. The naming did not reflect the true contents of table.\n2) This is quite a new piece of code, the newer it is, the less fallout there is if we change how something works (because less people depend on it.\n3) The author is still quite active and will be happy to make any downstream changes.\n4) I just don\u0027t want to have the cognitive complexity to think about this type of track. And I don\u0027t think we want to confuse users with having two ways to do things either\n5) Hopefully it will act as a call to action for adding this type of data to stdlib 😊",
+      "parentUuid": "70b30f01_0b32d98e",
+      "revId": "9abf1b4774d4cdb16dfe09b0bab67a3b6ac19f3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
