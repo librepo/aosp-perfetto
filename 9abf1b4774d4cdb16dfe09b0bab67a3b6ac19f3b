@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70b30f01_0b32d98e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-18T10:16:28Z",
+      "side": 1,
+      "message": "Generally LTGTM, thanks for doing this!\n\nShouldn\u0027t we expose this table as view in prelude? I feel weird about just removing core tables like that, especially as the cost of keeping this as a view is very small.",
+      "revId": "9abf1b4774d4cdb16dfe09b0bab67a3b6ac19f3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
