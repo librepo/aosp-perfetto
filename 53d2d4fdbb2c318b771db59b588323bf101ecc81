@@ -1,0 +1,398 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a66219_31534a18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T16:11:03Z",
+      "side": 1,
+      "message": "Just a drive-by as I noticed this CL in the CI 😊",
+      "revId": "53d2d4fdbb2c318b771db59b588323bf101ecc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8de7f4b_36ab6767",
+        "filename": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T16:11:03Z",
+      "side": 1,
+      "message": "Not necesssary, package_list table will always be there.",
+      "range": {
+        "startLine": 22,
+        "startChar": 55,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "53d2d4fdbb2c318b771db59b588323bf101ecc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4901be5_77c9b05b",
+        "filename": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T16:11:03Z",
+      "side": 1,
+      "message": "here and below: in the UI, we generally like table names to be small not big. Makes it easier to distinguish between table names and keywords.",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e695f709_dd79013d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "WITH\n  ATOMS AS (\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "      AND slice.name \u003d \u0027atom_819\u0027\n  ),\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "    FROM args\n  ),\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "    JOIN ATOM_VALUE av ON a.arg_set_id \u003d av.arg_set_id\n  ),\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "    SELECT name, ts, int_value AS type\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "    WHERE flat_key \u003d \u0027field_1\u0027\n  ),\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "    SELECT name, ts, int_value AS instance_id\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "    WHERE flat_key \u003d \u0027field_2\u0027\n  ),\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "    SELECT name, ts, int_value AS uid\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "    WHERE flat_key \u003d \u0027field_3\u0027\n  ),\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "    JOIN DW_STATSD_EVENTS_INSTANCE_ID instance_id ON type.ts \u003d instance_id.ts\n  ),\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "    JOIN DW_STATSD_EVENTS_UID uid ON t.ts \u003d uid.ts\n  ),\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "    WHERE type \u003d 1\n  ),\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "    WHERE type \u003d 2\n  ),\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "    GROUP BY instance_id\n  ),\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "      IIF(a.instance_id IS NULL, r.instance_id, a.instance_id) AS instance_id,\n      IIF(a.uid IS NULL, r.uid, a.uid) AS uid\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "    FULL JOIN DW_STATSD_EVENTS_REMOVE_BY_INSTANCE r ON a.instance_id \u003d r.instance_id\n  ),\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "      instance_id NOT IN (SELECT instance_id FROM DW_WINDOWS)\n  )\n"
+            }
+          ]
+        }
+      ],
+      "revId": "53d2d4fdbb2c318b771db59b588323bf101ecc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e88a31c_6d4d5719",
+        "filename": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T16:11:03Z",
+      "side": 1,
+      "message": "This whole thing can be written so much simpler:\n```\ninclude perfetto module android.statsd;\n\nselect ts, extract_arg(arg_set_id, \u0027field_1\u0027) as type, extract_arg(arg_set_id, \u0027field_2\u0027) as instance_id, extract_arg(arg_set_id, \u0027field_3\u0027) as uid\nfrom android_statsd_atoms;\n```\n\nWould also be good if this lived in go/perfetto-stdlib and was just imported here. Would let your write go/bigtrace queries without copy/pasting.",
+      "range": {
+        "startLine": 28,
+        "startChar": 23,
+        "endLine": 62,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0cedf89c_4204c89c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "  WITH\n    ATOMS AS (\n      SELECT *\n      FROM slice\n      JOIN track ON slice.track_id \u003d track.id\n      WHERE\n        track.name \u003d \u0027Statsd Atoms\u0027\n        AND slice.name \u003d \u0027atom_819\u0027\n    ),\n    ATOM_VALUE AS (\n      SELECT arg_set_id, flat_key, int_value\n      FROM args\n    ),\n    DW_STATSD_EVENTS AS (\n      SELECT name, ts, flat_key, int_value\n      FROM ATOMS a\n      JOIN ATOM_VALUE av ON a.arg_set_id \u003d av.arg_set_id\n    ),\n    DW_STATSD_EVENTS_TYPE AS (\n      SELECT name, ts, int_value AS type\n      FROM DW_STATSD_EVENTS\n      WHERE flat_key \u003d \u0027field_1\u0027\n    ),\n    DW_STATSD_EVENTS_INSTANCE_ID AS (\n      SELECT name, ts, int_value AS instance_id\n      FROM DW_STATSD_EVENTS\n      WHERE flat_key \u003d \u0027field_2\u0027\n    ),\n    DW_STATSD_EVENTS_UID AS (\n      SELECT name, ts, int_value AS uid\n      FROM DW_STATSD_EVENTS\n      WHERE flat_key \u003d \u0027field_3\u0027\n    ),\n    DW_STATSD_EVENTS_EVENT_AND_INSTANCE AS (\n      SELECT type.name, type.ts, type, instance_id\n      FROM DW_STATSD_EVENTS_TYPE type\n      JOIN DW_STATSD_EVENTS_INSTANCE_ID instance_id ON type.ts \u003d instance_id.ts\n    ),\n    DW_STATSD_EVENTS_EVENT_AND_INSTANCE_AND_UID AS (\n      SELECT t.name, t.ts, type, instance_id, uid\n      FROM DW_STATSD_EVENTS_EVENT_AND_INSTANCE t\n      JOIN DW_STATSD_EVENTS_UID uid ON t.ts \u003d uid.ts\n    ),\n    DW_STATSD_EVENTS_ADD_BY_INSTANCE AS (\n      SELECT *\n      FROM DW_STATSD_EVENTS_EVENT_AND_INSTANCE_AND_UID\n      WHERE type \u003d 1\n    ),\n    DW_STATSD_EVENTS_REMOVE_BY_INSTANCE AS (\n      SELECT * FROM DW_STATSD_EVENTS_EVENT_AND_INSTANCE_AND_UID\n      WHERE type \u003d 2\n    ),\n    DW_STATSD_EVENTS_UPDATE_BY_INSTANCE AS (\n      SELECT * FROM DW_STATSD_EVENTS_EVENT_AND_INSTANCE_AND_UID\n      WHERE type \u003d 3\n      GROUP BY instance_id\n    ),\n    DW_WINDOWS AS (\n      SELECT\n        IIF(a.ts IS NULL, trace_start(), a.ts) AS add_ts,\n        IIF(r.ts IS NULL, trace_end(), r.ts) AS remove_ts,\n        IIF(a.instance_id IS NULL, r.instance_id, a.instance_id) AS instance_id,\n        IIF(a.uid IS NULL, r.uid, a.uid) AS uid\n      FROM DW_STATSD_EVENTS_ADD_BY_INSTANCE a\n      FULL JOIN DW_STATSD_EVENTS_REMOVE_BY_INSTANCE r ON a.instance_id \u003d r.instance_id\n    ),\n    DW_WINDOWS_WITH_UPDATE_EVENTS AS (\n      SELECT * FROM DW_WINDOWS\n      UNION\n      SELECT trace_start(), trace_end(), instance_id, uid\n      FROM DW_STATSD_EVENTS_UPDATE_BY_INSTANCE\n      WHERE\n        instance_id NOT IN (SELECT instance_id FROM DW_WINDOWS)\n    )\n"
+            }
+          ]
+        }
+      ],
+      "revId": "53d2d4fdbb2c318b771db59b588323bf101ecc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b08f63_e477d678",
+        "filename": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T16:11:03Z",
+      "side": 1,
+      "message": "If you\u0027re grouping by instance_id you need some sort of aggregation on the columns otherwise you\u0027ll just undefined data out.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0deac029_579c7ea9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "    SELECT name, ts, type, instance_id, uid\n    FROM DW_STATSD_EVENTS_EVENT_AND_INSTANCE_AND_UID\n"
+            }
+          ]
+        }
+      ],
+      "revId": "53d2d4fdbb2c318b771db59b588323bf101ecc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46efe100_c95dde3e",
+        "filename": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T16:11:03Z",
+      "side": 1,
+      "message": "Why do we need both options? package_list table should always be present.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c6e2b958_b5d2a89d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "const QUERY \u003d\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 134,
+                "endChar": 0
+              },
+              "replacement": "      packageListAvailable ? QUERY : QUERY_WITHOUT_PACKAGES,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "53d2d4fdbb2c318b771db59b588323bf101ecc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
