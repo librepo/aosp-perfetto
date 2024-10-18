@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a9697fb_73b00df9",
+        "filename": "src/traced/probes/power/linux_power_sysfs_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-10-18T06:04:19Z",
+      "side": 1,
+      "message": "Unrelated to this change, typo fix.",
+      "revId": "a706bd6ffc129e2d2e3ad0fa1ccfc021f63adcc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
