@@ -66,6 +66,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8b919e7_c1e28f6b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/battery/charging_states.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-18T21:25:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "223b6be5_256146dd",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 31
+      },
+      "revId": "cee3d1a7c2d3ecbe35e41a70ceba143aeb08a74b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd85da6e_6dbde7e6",
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "Acknowledged. Please make this change as suggested",
       "parentUuid": "545e4273_1066bd63",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "cee3d1a7c2d3ecbe35e41a70ceba143aeb08a74b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ce5d752_dcb3f030",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-18T21:25:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "646e2b06_c3ac60f1",
       "range": {
         "startLine": 21,
         "startChar": 6,
@@ -384,6 +432,30 @@
       "side": 1,
       "message": "Agreed. Lydia, please document both these tables appropriately including which config needs to be enabled and how to get successful output from the query.",
       "parentUuid": "7b11f8d5_967dec7b",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 51
+      },
+      "revId": "cee3d1a7c2d3ecbe35e41a70ceba143aeb08a74b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f3811a3_a854a201",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-18T21:25:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8edfa763_35ae93b4",
       "range": {
         "startLine": 189,
         "startChar": 0,
