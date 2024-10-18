@@ -15,6 +15,11 @@
 --
 
 -- All scheduled jobs and their latencies.
+-- This differs from android_job_scheduler_states since this
+-- table is populated through ATrace as opposed to the
+-- ScheduledJobStateChanged atom and does not
+-- include the constraint, screen, or charging state changes for
+-- each job in a trace.
 CREATE PERFETTO TABLE android_job_scheduler_events (
   -- Id of the scheduled job assigned by the app developer.
   job_id INT,
