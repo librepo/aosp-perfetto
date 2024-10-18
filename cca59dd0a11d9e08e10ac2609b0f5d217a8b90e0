@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85c6f5ca_d3445dc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T14:58:54Z",
+      "side": 1,
+      "message": "Holding off on reviewing this until I see the UI parts.",
+      "revId": "cca59dd0a11d9e08e10ac2609b0f5d217a8b90e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
