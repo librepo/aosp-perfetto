@@ -76,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45061b67_cde16d8b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/startup_breakdowns.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-10-18T13:49:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ee91098_c135161e",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 66
+      },
+      "revId": "cd5d9ed0bd9095c769b54af4bced3924eebc5a32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec891a36_d98f1ea6",
@@ -117,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "101e4e46_375e8936",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/startup_breakdowns.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-10-18T13:49:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec891a36_d98f1ea6",
+      "range": {
+        "startLine": 131,
+        "startChar": 38,
+        "endLine": 131,
+        "endChar": 62
+      },
+      "revId": "cd5d9ed0bd9095c769b54af4bced3924eebc5a32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25dec3eb_3fb81c26",
@@ -154,6 +202,30 @@
           ]
         }
       ],
+      "revId": "cd5d9ed0bd9095c769b54af4bced3924eebc5a32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b8dad2_80be76c5",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-10-18T13:49:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25dec3eb_3fb81c26",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 27,
+        "endChar": 68
+      },
       "revId": "cd5d9ed0bd9095c769b54af4bced3924eebc5a32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
