@@ -30,7 +30,6 @@ import {Spinner} from '../widgets/spinner';
 import {VegaView} from '../widgets/vega_view';
 import {PageWithTraceAttrs} from './pages';
 import {assertExists} from '../base/logging';
-import {AppImpl} from '../core/app_impl';
 
 type Format = 'json' | 'prototext' | 'proto';
 const FORMATS: Format[] = ['json', 'prototext', 'proto'];
@@ -82,9 +81,7 @@ class MetricsController {
   }
 
   get visualisations(): MetricVisualisation[] {
-    return AppImpl.instance.plugins
-      .metricVisualisations()
-      .filter((v) => v.metric === this.selected);
+    throw new Error('Not implemented');
   }
 
   set selected(metric: string | undefined) {

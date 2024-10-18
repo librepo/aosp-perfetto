@@ -13,19 +13,18 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {raf} from '../core/raf_scheduler';
 import {Button} from '../widgets/button';
 import {exists} from '../base/utils';
-import {PluginDescriptor} from '../public/plugin';
 import {defaultPlugins} from '../core/default_plugins';
 import {Intent} from '../widgets/common';
 import {PageAttrs} from '../core/router';
 import {AppImpl} from '../core/app_impl';
+import {PluginContainer} from '../core/plugin_manager';
 
 export class PluginsPage implements m.ClassComponent<PageAttrs> {
   view() {
     const pluginManager = AppImpl.instance.plugins;
-    const registeredPlugins = pluginManager.getRegisteredPlugins();
+    const plugins = pluginManager.plugins;
     return m(
       '.pf-plugins-page',
       m('h1', 'Plugins'),
@@ -39,57 +38,37 @@ export class PluginsPage implements m.ClassComponent<PageAttrs> {
         '.pf-plugins-topbar',
         m(Button, {
           intent: Intent.Primary,
-          label: 'Disable All',
-          onclick: async () => {
-            for (const plugin of registeredPlugins) {
-              await pluginManager.disablePlugin(plugin.pluginId);
-              raf.scheduleFullRedraw();
-            }
-          },
-        }),
-        m(Button, {
-          intent: Intent.Primary,
-          label: 'Enable All',
-          onclick: async () => {
-            for (const plugin of registeredPlugins) {
-              await pluginManager.enablePlugin(plugin.pluginId);
-              raf.scheduleFullRedraw();
-            }
-          },
-        }),
-        m(Button, {
-          intent: Intent.Primary,
           label: 'Restore Defaults',
           onclick: async () => {
-            await pluginManager.restoreDefaults();
-            raf.scheduleFullRedraw();
+            for (const plugin of plugins) {
+              pluginManager.resetPlugin(plugin.desc.pluginId);
+            }
           },
         }),
       ),
       m(
         '.pf-plugins-grid',
-        [
-          m('span', 'Plugin'),
-          m('span', 'Default?'),
-          m('span', 'Enabled?'),
-          m('span', 'Active?'),
-          m('span', 'Control'),
-          m('span', 'Load Time'),
-        ],
-        registeredPlugins.map((plugin) => renderPluginRow(plugin)),
+        m('span', 'Plugin'),
+        m('span', 'Default?'),
+        m('span', 'Enabled?'),
+        m('span', 'Active?'),
+        m('span', 'Control'),
+        m('span', 'Reset'),
+        m('span', 'Load Time'),
+        plugins.map((plugin) => renderPluginRow(plugin)),
       ),
     );
   }
 }
 
-function renderPluginRow(plugin: PluginDescriptor): m.Children {
+function renderPluginRow(plugin: PluginContainer): m.Children {
   const pluginManager = AppImpl.instance.plugins;
-  const pluginId = plugin.pluginId;
+
+  const pluginId = plugin.desc.pluginId;
   const isDefault = defaultPlugins.includes(pluginId);
-  const pluginDetails = pluginManager.plugins.get(pluginId);
-  const isActive = pluginManager.isActive(pluginId);
-  const isEnabled = pluginManager.isEnabled(pluginId);
-  const loadTime = pluginDetails?.previousOnTraceLoadTimeMillis;
+  const isActive = plugin.active;
+  const isEnabled = plugin.flag.get();
+  const loadTime = plugin.lastLoadTimeMs;
   return [
     m('span', pluginId),
     m('span', isDefault ? 'Yes' : 'No'),
@@ -102,13 +81,19 @@ function renderPluginRow(plugin: PluginDescriptor): m.Children {
     m(Button, {
       label: isEnabled ? 'Disable' : 'Enable',
       intent: Intent.Primary,
-      onclick: async () => {
+      onclick: () => {
         if (isEnabled) {
-          await pluginManager.disablePlugin(pluginId);
+          pluginManager.disablePlugin(pluginId);
         } else {
-          await pluginManager.enablePlugin(pluginId);
+          pluginManager.enablePlugin(pluginId);
         }
-        raf.scheduleFullRedraw();
+      },
+    }),
+    m(Button, {
+      label: 'Reset',
+      intent: Intent.Primary,
+      onclick: () => {
+        pluginManager.resetPlugin(pluginId);
       },
     }),
     exists(loadTime) ? m('span', `${loadTime.toFixed(1)} ms`) : m('span', `-`),
