@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61ee3190_45ca84f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T10:50:59Z",
+      "side": 1,
+      "message": "Please see the part revert at aosp/3296574: this was failing the Chrome autoroll. I see this CL is just the previous one with no changes: this will just fail the autoroll again.",
+      "revId": "b60e66ede2276dd2470cb5d95c1a9a1cda057b7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
