@@ -16,6 +16,24 @@
       "message": "Is this failed because of the proto change? If so, could you help to correct that? The clean build on my system buils everything fine.\nThanks",
       "revId": "9cb27a3444f7c8c4096b8e915fce2f77cb3f66f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73791bc0_c83ad933",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T11:08:54Z",
+      "side": 1,
+      "message": "You need to run `tools/gen_all \u003cout directory\u003e`",
+      "parentUuid": "0465558a_14182791",
+      "revId": "9cb27a3444f7c8c4096b8e915fce2f77cb3f66f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
