@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "557ca1e4_51ff9e6e",
+        "filename": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T11:00:38Z",
+      "side": 1,
+      "message": "https://source.corp.google.com/h/android/platform/superproject/main/+/main:external/perfetto/include/perfetto/protozero/proto_utils.h;l\u003d174?q\u003df:perfetto%20f:proto%20zigzag%20lang:cc\u0026sq\u003drepo:android%2Fplatform%2Fsuperproject%2Fmain%20b:main might be more readable.",
+      "range": {
+        "startLine": 170,
+        "startChar": 17,
+        "endLine": 171,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4572f037_1515131b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/pigweed_detokenizer.cc",
+              "range": {
+                "startLine": 169,
+                "startChar": 0,
+                "endLine": 172,
+                "endChar": 0
+              },
+              "replacement": "      int64_t value \u003d protozero::proto_utils::ZigZagDecode64(raw);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b13ac103d381966a8257a0ae8ed88da44a314ffc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
