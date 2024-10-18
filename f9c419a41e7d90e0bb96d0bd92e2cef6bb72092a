@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67aeadaf_474a277c",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-18T16:35:23Z",
+      "side": 1,
+      "message": "shouldn\u0027t we keep this but mark as [deprecated\u003dtrue]?\nIsn\u0027t this going to cause failures if anybody is using it today?\nI thought that\u0027s the way we deal with tehse these days.",
+      "range": {
+        "startLine": 444,
+        "startChar": 12,
+        "endLine": 444,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d87e5cf0_aed0a38c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/config/trace_config.proto",
+              "range": {
+                "startLine": 441,
+                "startChar": 0,
+                "endLine": 445,
+                "endChar": 0
+              },
+              "replacement": "  // DEPRECATED, was allow_user_build_tracing. No longer needed as we\n  // unconditionally allow tracing on user builds.\n  optional bool allow_user_build_tracing \u003d 19 [deprecated \u003d true];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f9c419a41e7d90e0bb96d0bd92e2cef6bb72092a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
