@@ -40,6 +40,30 @@
       ],
       "revId": "f9c419a41e7d90e0bb96d0bd92e2cef6bb72092a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d3c0343_19877946",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T16:43:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67aeadaf_474a277c",
+      "range": {
+        "startLine": 444,
+        "startChar": 12,
+        "endLine": 444,
+        "endChar": 36
+      },
+      "revId": "f9c419a41e7d90e0bb96d0bd92e2cef6bb72092a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
