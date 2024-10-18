@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ceab03e_18326c47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-18T16:38:42Z",
+      "side": 1,
+      "message": "Exciting! LG with a minor comment on my side and Lalit\u0027s comments addressed",
+      "revId": "53d2d4fdbb2c318b771db59b588323bf101ecc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8de7f4b_36ab6767",
@@ -387,6 +404,47 @@
                 "endChar": 0
               },
               "replacement": "      packageListAvailable ? QUERY : QUERY_WITHOUT_PACKAGES,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "53d2d4fdbb2c318b771db59b588323bf101ecc81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfdeac35_5f6c5d52",
+        "filename": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-18T16:38:42Z",
+      "side": 1,
+      "message": "maybe call it AndroidDesktopMode so it\u0027s more clear what this is about?",
+      "range": {
+        "startLine": 167,
+        "startChar": 26,
+        "endLine": 167,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fdbd423c_ffc4c938",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.DesktopMode/index.ts",
+              "range": {
+                "startLine": 167,
+                "startChar": 0,
+                "endLine": 168,
+                "endChar": 0
+              },
+              "replacement": "  pluginId: \u0027dev.perfetto.AndroidDesktopMode\u0027,\n"
             }
           ]
         }
