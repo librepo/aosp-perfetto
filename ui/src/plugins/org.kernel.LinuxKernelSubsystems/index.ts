@@ -43,7 +43,7 @@ class LinuxKernelSubsystems implements PerfettoPlugin {
       from track t
       join _slice_track_summary using (id)
       where classification = 'linux_rpm'
-      order by t.deviceName;
+      order by deviceName;
     `);
 
     const it = result.iter({
