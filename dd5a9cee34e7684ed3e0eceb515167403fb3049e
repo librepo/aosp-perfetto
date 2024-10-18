@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e43272b_d624f8b9",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T11:11:56Z",
+      "side": 1,
+      "message": "Because of C++ typing, I cannot. However, I have moved under if.",
+      "parentUuid": "d640fcda_096cd9bc",
+      "range": {
+        "startLine": 252,
+        "startChar": 40,
+        "endLine": 252,
+        "endChar": 77
+      },
+      "revId": "dd5a9cee34e7684ed3e0eceb515167403fb3049e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "397207ec_d6119bfd",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-18T10:38:39Z",
       "side": 1,
       "message": "I\u0027m not sure I agree with that. I think if someone Interns a less standard track they should be aware that it\u0027s less standard by adding dimensions in the obscure way. I\u0027m afraid people will use this one for virtually everything.\n\nIf you strongly disagree, at least add a comment that this is to be used when no other intern function fits.",
+      "range": {
+        "startLine": 148,
+        "startChar": 10,
+        "endLine": 148,
+        "endChar": 36
+      },
+      "revId": "dd5a9cee34e7684ed3e0eceb515167403fb3049e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbf2d4e4_33447440",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T11:11:56Z",
+      "side": 1,
+      "message": "I do feel strongly, the InternTrack method is too much ceremony for something which feels very simple to me. I might rename this later but for now I want this.",
+      "parentUuid": "397207ec_d6119bfd",
       "range": {
         "startLine": 148,
         "startChar": 10,

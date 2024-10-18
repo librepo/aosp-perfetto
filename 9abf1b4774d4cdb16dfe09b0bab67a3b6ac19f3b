@@ -22,6 +22,30 @@
       },
       "revId": "9abf1b4774d4cdb16dfe09b0bab67a3b6ac19f3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a18089bc_7ea2d68b",
+        "filename": "src/trace_processor/tables/track_tables.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-18T11:11:56Z",
+      "side": 0,
+      "message": "No for similar reasons as previous CL (though in this case, it\u0027s actually because the project which uses this got shut down in a half-finished so likely no one cares about this table at all: we could probably rip out the parsing code altogether but that feels like overkill).",
+      "parentUuid": "9841a676_6b0c7304",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 35
+      },
+      "revId": "9abf1b4774d4cdb16dfe09b0bab67a3b6ac19f3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
