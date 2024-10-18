@@ -39,7 +39,7 @@ TRACK_TABLE = Table(
         C("source_arg_set_id", CppOptional(CppUint32())),
         C('machine_id', CppOptional(CppTableId(MACHINE_TABLE))),
         C("classification", CppString()),
-        C("dimension_arg_set_id", CppOptional(CppUint32())),
+        C("dimension_arg_set_id", CppOptional(CppUint32()))
     ],
     wrapping_sql_view=WrappingSqlView('track'),
     tabledoc=TableDoc(
@@ -89,7 +89,7 @@ TRACK_TABLE = Table(
                       Join with the `args` table or use the `EXTRACT_ARG` helper
                       function to expand the args.
                     ''',
-                    joinable='args.arg_set_id'),
+                    joinable='args.arg_set_id')
         }))
 
 PROCESS_TRACK_TABLE = Table(
