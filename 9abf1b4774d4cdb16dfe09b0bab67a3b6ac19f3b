@@ -16,6 +16,23 @@
       "message": "Generally LTGTM, thanks for doing this!\n\nShouldn\u0027t we expose this table as view in prelude? I feel weird about just removing core tables like that, especially as the cost of keeping this as a view is very small.",
       "revId": "9abf1b4774d4cdb16dfe09b0bab67a3b6ac19f3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30dba9ba_d71bb2b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-18T10:51:01Z",
+      "side": 1,
+      "message": "UI side LGTM",
+      "revId": "9abf1b4774d4cdb16dfe09b0bab67a3b6ac19f3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
