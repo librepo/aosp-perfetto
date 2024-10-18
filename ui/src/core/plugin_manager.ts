@@ -13,32 +13,20 @@
 // limitations under the License.
 
 import {Registry} from '../base/registry';
-import {Trace} from '../public/trace';
 import {App} from '../public/app';
-import {MetricVisualisation} from '../public/plugin';
-import {PerfettoPlugin, PluginDescriptor} from '../public/plugin';
-import {Flag, featureFlags} from './feature_flags';
-import {assertExists} from '../base/logging';
-import {raf} from './raf_scheduler';
+import {
+  MetricVisualisation,
+  PerfettoPlugin,
+  PluginDescriptor,
+} from '../public/plugin';
+import {Trace} from '../public/trace';
 import {defaultPlugins} from './default_plugins';
+import {featureFlags, Flag} from './feature_flags';
+import {raf} from './raf_scheduler';
 import {TraceImpl} from './trace_impl';
 
 // The pseudo plugin id used for the core instance of AppImpl.
 export const CORE_PLUGIN_ID = '__core__';
-
-// 'Static' registry of all known plugins.
-export class PluginRegistry extends Registry<PluginDescriptor> {
-  constructor() {
-    super((info) => info.pluginId);
-  }
-}
-
-export interface PluginDetails {
-  plugin: PerfettoPlugin;
-  app: App;
-  trace?: Trace;
-  previousOnTraceLoadTimeMillis?: number;
-}
 
 function makePlugin(info: PluginDescriptor): PerfettoPlugin {
   const {plugin} = info;
@@ -59,141 +47,112 @@ export interface PluginAppInterface {
   get trace(): TraceImpl | undefined;
 }
 
+export interface PluginContainer {
+  readonly desc: PluginDescriptor;
+  readonly flag: Flag;
+  readonly plugin: PerfettoPlugin;
+  active: boolean;
+  lastLoadTimeMs?: number;
+  app?: App;
+  trace?: Trace;
+}
+
+/**
+ * Holds references to all plugins
+ */
 export class PluginManager {
-  private registry = new PluginRegistry();
-  private _plugins = new Map<string, PluginDetails>();
-  private flags = new Map<string, Flag>();
   private _needsRestart = false;
+  private readonly registry = new Registry<PluginContainer>(
+    (x) => x.desc.pluginId,
+  );
+  private orderedPlugins: ReadonlyArray<PluginContainer> = [];
 
-  constructor(private app: PluginAppInterface) {}
-
-  get plugins(): Map<string, PluginDetails> {
-    return this._plugins;
+  get needsRestart() {
+    return this._needsRestart;
   }
 
-  // Must only be called once on startup
-  async initialize(): Promise<void> {
+  constructor(private readonly app: PluginAppInterface) {}
+
+  registerPlugin(desc: PluginDescriptor) {
+    const flagId = `plugin_${desc.pluginId}`;
+    const name = `Plugin: ${desc.pluginId}`;
+    const flag = featureFlags.register({
+      id: flagId,
+      name,
+      description: `Overrides '${desc.pluginId}' plugin.`,
+      defaultValue: defaultPlugins.includes(desc.pluginId),
+    });
+    this.registry.register({
+      desc,
+      flag,
+      active: false,
+      plugin: makePlugin(desc),
+    });
+  }
+
+  get plugins() {
+    return this.registry.valuesAsArray();
+  }
+
+  enablePlugin(id: string) {
+    this.registry.get(id).flag.set(true);
+    this._needsRestart = true;
+    raf.scheduleFullRedraw();
+  }
+
+  disablePlugin(id: string) {
+    this.registry.get(id).flag.set(false);
+    this._needsRestart = true;
+    raf.scheduleFullRedraw();
+  }
+
+  resetPlugin(id: string) {
+    this.registry.get(id).flag.reset();
+    this._needsRestart = true;
+    raf.scheduleFullRedraw();
+  }
+
+  // Must only be called once on startup TODO(stevegolton): Let's try to find a
+  // way to do this in the constructor. Initializes all flags, constructs all
+  // plugins, creates app contexts for all plugins and activates all plugins.
+  initialize(overrides: ReadonlyArray<string> = []) {
     // Check if any plugins in defaultPlugins are not registered
     const badDefaults = defaultPlugins.filter((id) => !this.registry.has(id));
     if (badDefaults.length > 0) {
       throw new Error(`Missing defaults: ${badDefaults}`);
     }
-
-    for (const {pluginId} of this.registry.values()) {
-      const flagId = `plugin_${pluginId}`;
-      const name = `Plugin: ${pluginId}`;
-      const flag = featureFlags.register({
-        id: flagId,
-        name,
-        description: `Overrides '${pluginId}' plugin.`,
-        defaultValue: defaultPlugins.includes(pluginId),
+    // Create a list of all plugins in dependency order
+    const orderedPlugins: Array<PluginContainer> = [];
+    const addPlugin = (p: PluginContainer, stack: string[] = []) => {
+      if (orderedPlugins.includes(p)) {
+        return;
+      }
+      if (stack.includes(p.desc.pluginId)) {
+        throw new Error(
+          `Cyclic plugin dependency detected: ${stack.concat(p.desc.pluginId).join(' -> ')}`,
+        );
+      }
+      stack.push(p.desc.pluginId);
+      // Add all deps first
+      p.desc.dependencies?.forEach((d) => {
+        addPlugin(this.registry.get(d), stack);
       });
-      this.flags.set(pluginId, flag);
-      if (flag.get()) {
-        await this.activatePlugin(pluginId);
-      }
-    }
+      orderedPlugins.push(p);
+      stack.pop();
+    };
+    this.orderedPlugins = orderedPlugins;
+    this.registry
+      .valuesAsArray()
+      .filter((p) => p.flag.get() || overrides.includes(p.desc.pluginId))
+      .forEach((p) => addPlugin(p));
+    this.orderedPlugins.forEach((p) => {
+      const app = this.app.forkForPlugin(p.desc.pluginId);
+      p.plugin.onActivate?.(app);
+      p.active = true;
+      p.app = app;
+    });
   }
 
-  registerPlugin(descriptor: PluginDescriptor) {
-    this.registry.register(descriptor);
-  }
-
-  /**
-   * Enable plugin flag - i.e. configure a plugin to start on boot.
-   * @param id The ID of the plugin.
-   */
-  async enablePlugin(id: string): Promise<void> {
-    const flag = this.flags.get(id);
-    if (flag) {
-      flag.set(true);
-    }
-    await this.activatePlugin(id);
-  }
-
-  /**
-   * Disable plugin flag - i.e. configure a plugin not to start on boot.
-   * @param id The ID of the plugin.
-   */
-  async disablePlugin(id: string): Promise<void> {
-    const flag = this.flags.get(id);
-    if (flag) {
-      flag.set(false);
-    }
-    this._needsRestart = true;
-  }
-
-  /**
-   * Start a plugin just for this session. This setting is not persisted.
-   * @param id The ID of the plugin to start.
-   */
-  async activatePlugin(id: string): Promise<void> {
-    if (this.isActive(id)) {
-      return;
-    }
-
-    const pluginInfo = this.registry.get(id);
-    const plugin = makePlugin(pluginInfo);
-
-    const app = this.app.forkForPlugin(id);
-
-    plugin.onActivate?.(app);
-
-    const pluginDetails: PluginDetails = {plugin, app};
-
-    // If a trace is already loaded when plugin is activated, make sure to
-    // call onTraceLoad().
-    const maybeTrace = this.app.trace;
-    if (maybeTrace !== undefined) {
-      await doPluginTraceLoad(pluginDetails, maybeTrace);
-      await doPluginTraceReady(pluginDetails);
-    }
-
-    this._plugins.set(id, pluginDetails);
-
-    raf.scheduleFullRedraw();
-  }
-
-  /**
-   * Restore all plugins enable/disabled flags to their default values.
-   * Also activates new plugins to match flag settings.
-   */
-  async restoreDefaults(): Promise<void> {
-    for (const plugin of this.registry.values()) {
-      const pluginId = plugin.pluginId;
-      const flag = assertExists(this.flags.get(pluginId));
-      flag.reset();
-      if (flag.get()) {
-        await this.activatePlugin(plugin.pluginId);
-      } else {
-        this._needsRestart = true;
-      }
-    }
-  }
-
-  getRegisteredPlugins(): ReadonlyArray<PluginDescriptor> {
-    return this.registry.valuesAsArray();
-  }
-
-  hasPlugin(pluginId: string): boolean {
-    return this.registry.has(pluginId);
-  }
-
-  isActive(pluginId: string): boolean {
-    return this.getPluginContext(pluginId) !== undefined;
-  }
-
-  isEnabled(pluginId: string): boolean {
-    return Boolean(this.flags.get(pluginId)?.get());
-  }
-
-  getPluginContext(pluginId: string): PluginDetails | undefined {
-    return this._plugins.get(pluginId);
-  }
-
-  // NOTE: here we take as argument the TraceImpl for the core. This is because
-  // we pass it to doPluginTraceLoad() which uses to call forkForPlugin(id) and
-  // derive a per-plugin instance.
   async onTraceLoad(
     traceCore: TraceImpl,
     beforeEach?: (id: string) => void,
@@ -203,77 +162,37 @@ export class PluginManager {
     // Running in parallel will have very little performance benefit assuming
     // most plugins use the same engine, which can only process one query at a
     // time.
-    for (const [id, plugin] of this._plugins.entries()) {
-      beforeEach?.(id);
-      await doPluginTraceLoad(plugin, traceCore);
+    for (const p of this.orderedPlugins) {
+      beforeEach?.(p.desc.pluginId);
+      const trace = traceCore.forkForPlugin(p.desc.pluginId);
+      p.trace = trace;
+
+      const before = performance.now();
+      await p.plugin.onTraceLoad?.(trace);
+      p.lastLoadTimeMs = performance.now() - before;
     }
   }
 
   async onTraceReady(): Promise<void> {
-    const pluginsShuffled = Array.from(this._plugins.values())
-      .map((plugin) => ({plugin, sort: Math.random()}))
-      .sort((a, b) => a.sort - b.sort);
-
-    for (const {plugin} of pluginsShuffled) {
-      await doPluginTraceReady(plugin);
+    for (const p of this.orderedPlugins) {
+      if (p.trace) {
+        await p.plugin.onTraceReady?.(p.trace);
+      }
     }
   }
 
-  onTraceClose() {
-    for (const pluginDetails of this._plugins.values()) {
-      doPluginTraceUnload(pluginDetails);
-    }
+  async onTraceClose() {
+    console.log('unloading trace');
   }
 
   metricVisualisations(): MetricVisualisation[] {
-    return Array.from(this._plugins.values()).flatMap((ctx) => {
+    return Array.from(this.orderedPlugins.values()).flatMap((ctx) => {
       const tracePlugin = ctx.plugin;
-      if (tracePlugin.metricVisualisations) {
+      if (tracePlugin.metricVisualisations && ctx.app) {
         return tracePlugin.metricVisualisations(ctx.app);
       } else {
         return [];
       }
     });
-  }
-
-  get needsRestart() {
-    return this._needsRestart;
-  }
-}
-
-async function doPluginTraceReady(pluginDetails: PluginDetails): Promise<void> {
-  const {plugin, trace: traceContext} = pluginDetails;
-  await Promise.resolve(plugin.onTraceReady?.(assertExists(traceContext)));
-  raf.scheduleFullRedraw();
-}
-
-async function doPluginTraceLoad(
-  pluginDetails: PluginDetails,
-  traceCore: TraceImpl,
-): Promise<void> {
-  const {plugin} = pluginDetails;
-  const trace = traceCore.forkForPlugin(pluginDetails.app.pluginId);
-
-  pluginDetails.trace = trace;
-
-  const startTime = performance.now();
-  await Promise.resolve(plugin.onTraceLoad?.(trace));
-  const loadTime = performance.now() - startTime;
-  pluginDetails.previousOnTraceLoadTimeMillis = loadTime;
-
-  raf.scheduleFullRedraw();
-}
-
-async function doPluginTraceUnload(
-  pluginDetails: PluginDetails,
-): Promise<void> {
-  const {trace, plugin} = pluginDetails;
-
-  if (trace) {
-    plugin.onTraceUnload && (await plugin.onTraceUnload(trace));
-    pluginDetails.trace = undefined;
-    // All the disposable resources created by plugins are appeneded to the
-    // per-trace (not per-plugin) trash. There is no need of per-plugin dispose
-    // call.
   }
 }

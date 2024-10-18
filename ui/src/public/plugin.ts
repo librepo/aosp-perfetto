@@ -61,11 +61,15 @@ export interface PluginDescriptor {
   // A unique string for your plugin. To ensure the name is unique you
   // may wish to use a URL with reversed components in the manner of
   // Java package names.
-  pluginId: string;
+  readonly pluginId: string;
 
   // The plugin factory used to instantiate the plugin object, or if this is
   // an actual plugin implementation, it's just used as-is.
-  plugin: PluginFactory;
+  readonly plugin: PluginFactory;
+
+  // A list of plugin IDs this plugin depends on. These plugins will be started
+  // up before this one.
+  readonly dependencies?: ReadonlyArray<string>;
 }
 
 export interface MetricVisualisation {
