@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50ddd169_f6623b4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1029226
+      },
+      "writtenOn": "2024-10-19T10:03:40Z",
+      "side": 1,
+      "message": "thanks lalit! Will move it to the standard library in the next patchset!",
+      "revId": "7a3cac4822c088f3e85a8f8501ce99b3e3c2d400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
