@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00310344_d6618c5b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/desktop_mode.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-19T12:12:46Z",
+      "side": 1,
+      "message": "I\u0027d add a note here saying this will be the start of the trace if no open even was avaialbel.",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "632aacf7_2e9206e0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/desktop_mode.sql",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "-- Window add timestamp. Will be the start of the trace if no add event found.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/desktop_mode.sql",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "-- Window remove timestamp. Will be the end of the trace if no remove event found.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f34675d9d69e4c7e8ab99e4e9b3b34a873d8520e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a40e0745_d62c52f2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/desktop_mode.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-19T12:12:46Z",
+      "side": 1,
+      "message": "Ditto: I\u0027d comment saying the end will be end of trace if not present.",
+      "range": {
+        "startLine": 22,
+        "startChar": 11,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b374affd_efc6340d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/desktop_mode.sql",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "-- Window add timestamp.\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/desktop_mode.sql",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "-- Window remove timestamp.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f34675d9d69e4c7e8ab99e4e9b3b34a873d8520e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2801c47c_2571b8df",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/desktop_mode.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-19T12:12:46Z",
+      "side": 1,
+      "message": "As an FYI, most things in trace processor prefer the use of `ts` and `dur` instead of start/end timestamps. Phrasing it that way automatically makes a bunch of functions/operators work which would not work otherwise. Up to you if you want to change but I would suggest it if possib.e",
+      "range": {
+        "startLine": 20,
+        "startChar": 52,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e224435f_274d6414",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/desktop_mode.sql",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO TABLE android_desktop_mode_windows_with_durations (\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f34675d9d69e4c7e8ab99e4e9b3b34a873d8520e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5323a36c_2c680a2c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/desktop_mode.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-19T12:12:46Z",
+      "side": 1,
+      "message": "I\u0027d also add the unfiddled timestamps: often it\u0027s very useful to know the actual timestamps in the trace not the ones fudged to start/end of trace.",
+      "fixSuggestions": [
+        {
+          "fixId": "39e588d3_fcf4a2fe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/desktop_mode.sql",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "uid INT,\n-- Window title\ntitle STRING\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/desktop_mode.sql",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "      extract_arg(arg_set_id, \u0027field_3\u0027) AS uid,\n      extract_arg(arg_set_id, \u0027field_4\u0027) AS title\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/desktop_mode.sql",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "    SELECT instance_id, min(uid) AS uid, min(title) AS title FROM atoms\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/desktop_mode.sql",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "      ifnull(a.uid, r.uid) AS uid,\n      ifnull(a.title, r.title) AS title\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/desktop_mode.sql",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "    SELECT trace_start(), trace_end(), instance_id, uid, title\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f34675d9d69e4c7e8ab99e4e9b3b34a873d8520e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
