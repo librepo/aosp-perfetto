@@ -688,6 +688,16 @@ void TracingMuxerImpl::TracingSessionImpl::Start() {
       [muxer, session_id] { muxer->StartTracingSession(session_id); });
 }
 
+void TracingMuxerImpl::TracingSessionImpl::Clone(const TracingSession& other) {
+  auto* muxer = muxer_;
+  auto session_id = session_id_;
+  auto other_session_id =
+      static_cast<const TracingSessionImpl*>(&other)->session_id_;
+  muxer->task_runner_->PostTask([muxer, session_id, other_session_id] {
+    muxer->CloneTracingSession(session_id, other_session_id);
+  });
+}
+
 // Can be called from any thread.
 void TracingMuxerImpl::TracingSessionImpl::ChangeTraceConfig(
     const TraceConfig& cfg) {
@@ -1925,6 +1935,19 @@ void TracingMuxerImpl::StartTracingSession(TracingSessionGlobalID session_id) {
   }
 
   // TODO implement support for the deferred-start + fast-triggering case.
+}
+
+void TracingMuxerImpl::CloneTracingSession(
+    TracingSessionGlobalID session_id,
+    TracingSessionGlobalID other_session_id) {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+
+  auto* consumer = FindConsumer(session_id);
+
+  if (!consumer)
+    return;
+
+  consumer->service_->CloneSession(other_session_id, {false, false});
 }
 
 void TracingMuxerImpl::ChangeTracingSessionConfig(
