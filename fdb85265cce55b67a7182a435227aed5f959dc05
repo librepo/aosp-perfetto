@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91886119_4125514a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-20T22:21:01Z",
+      "side": 1,
+      "message": "Okay I think I have a better version: aosp/3314006",
+      "revId": "fdb85265cce55b67a7182a435227aed5f959dc05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d71a6e24_1404c862",
@@ -14,6 +31,30 @@
       "writtenOn": "2024-10-18T00:22:38Z",
       "side": 1,
       "message": "Putting this in a folder called third_party will cause a nightmare when we try to roll into Google3. Can we please instead put this in buildtools?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 52
+      },
+      "revId": "fdb85265cce55b67a7182a435227aed5f959dc05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "716ec04b_086dfa97",
+        "filename": "third_party/bsd_tree/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-20T22:21:01Z",
+      "side": 1,
+      "message": "this is what I wanted to find out with this CL. can we talk offline on why is that?\n\nThat\u0027s the guidance I got from open-source-licensing@",
+      "parentUuid": "d71a6e24_1404c862",
       "range": {
         "startLine": 1,
         "startChar": 0,
