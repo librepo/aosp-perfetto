@@ -431,6 +431,7 @@ class FtraceParser {
   const StringId suspend_resume_callback_phase_arg_name_;
   const StringId suspend_resume_event_type_arg_name_;
   const StringId device_name_id_;
+  const StringId interconnect_id_;
 
   std::vector<StringId> syscall_arg_name_ids_;
 
