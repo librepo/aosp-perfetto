@@ -42,7 +42,8 @@ MetadataModule::MetadataModule(TraceProcessorContext* context)
     : context_(context),
       producer_name_key_id_(context_->storage->InternString("producer_name")),
       trusted_producer_uid_key_id_(
-          context_->storage->InternString("trusted_producer_uid")) {
+          context_->storage->InternString("trusted_producer_uid")),
+      trace_triggers_id_(context_->storage->InternString("Trace Triggers")) {
   RegisterForField(TracePacket::kUiStateFieldNumber, context);
   RegisterForField(TracePacket::kTriggerFieldNumber, context);
   RegisterForField(TracePacket::kChromeTriggerFieldNumber, context);
@@ -104,8 +105,9 @@ void MetadataModule::ParseTracePacketData(
 void MetadataModule::ParseTrigger(int64_t ts, ConstBytes blob) {
   protos::pbzero::Trigger::Decoder trigger(blob.data, blob.size);
   StringId cat_id = kNullStringId;
-  TrackId track_id =
-      context_->track_tracker->InternGlobalTrack(TrackClassification::kTrigger);
+  TrackId track_id = context_->track_tracker->InternGlobalTrack(
+      TrackClassification::kTrigger,
+      TrackTracker::LegacyExplicitName{trace_triggers_id_});
   StringId name_id = context_->storage->InternString(trigger.trigger_name());
   context_->slice_tracker->Scoped(
       ts, track_id, cat_id, name_id,

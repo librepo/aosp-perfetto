@@ -465,7 +465,8 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
           context->storage->InternString("callback_phase")),
       suspend_resume_event_type_arg_name_(
           context->storage->InternString("event_type")),
-      device_name_id_(context->storage->InternString("device_name")) {
+      device_name_id_(context->storage->InternString("device_name")),
+      interconnect_id_(context_->storage->InternString("Interconnect Events")) {
   // Build the lookup table for the strings inside ftrace events (e.g. the
   // name of ftrace event fields and the names of their args).
   for (size_t i = 0; i < GetDescriptorsSize(); i++) {
@@ -1871,7 +1872,8 @@ void FtraceParser::ParseLwisTracingMarkWrite(int64_t timestamp,
 void FtraceParser::ParseGoogleIccEvent(int64_t timestamp, ConstBytes blob) {
   protos::pbzero::GoogleIccEventFtraceEvent::Decoder evt(blob.data, blob.size);
   TrackId track_id = context_->track_tracker->InternGlobalTrack(
-      TrackClassification::kInterconnect);
+      TrackClassification::kInterconnect,
+      TrackTracker::LegacyExplicitName{interconnect_id_});
   StringId slice_name_id =
       context_->storage->InternString(base::StringView(evt.event()));
   context_->slice_tracker->Scoped(timestamp, track_id, google_icc_event_id_,
@@ -1881,7 +1883,8 @@ void FtraceParser::ParseGoogleIccEvent(int64_t timestamp, ConstBytes blob) {
 void FtraceParser::ParseGoogleIrmEvent(int64_t timestamp, ConstBytes blob) {
   protos::pbzero::GoogleIrmEventFtraceEvent::Decoder evt(blob.data, blob.size);
   TrackId track_id = context_->track_tracker->InternGlobalTrack(
-      TrackClassification::kInterconnect);
+      TrackClassification::kInterconnect,
+      TrackTracker::LegacyExplicitName{interconnect_id_});
   StringId slice_name_id =
       context_->storage->InternString(base::StringView(evt.event()));
   context_->slice_tracker->Scoped(timestamp, track_id, google_irm_event_id_,
@@ -3629,7 +3632,8 @@ void FtraceParser::ParseRpmStatus(int64_t ts, protozero::ConstBytes blob) {
   StringId device_name_string_id = context_->storage->InternString(device_name);
   TrackId track_id = context_->track_tracker->InternSingleDimensionTrack(
       TrackClassification::kLinuxRuntimePowerManagement, linux_device_name_id_,
-      Variadic::String(device_name_string_id), device_name_string_id);
+      Variadic::String(device_name_string_id),
+      TrackTracker::LegacyExplicitName{device_name_string_id});
 
   // A `runtime_status` event implies a potential change in state. Hence, if an
   // active slice exists for this device, end that slice.
@@ -3779,7 +3783,7 @@ void FtraceParser::ParseDeviceFrequency(int64_t ts,
     TrackTracker::Dimensions dims_id = std::move(dims_builder).Build();
 
     TrackId track_id = context_->track_tracker->InternCounterTrack(
-        TrackClassification::kLinuxDeviceFrequency, dims_id, device_name);
+        TrackClassification::kLinuxDeviceFrequency, dims_id);
     context_->event_tracker->PushCounter(ts, static_cast<double>(event.freq()),
                                          track_id);
   }
