@@ -154,8 +154,11 @@ void MaliGpuEventTracker::ParseMaliGpuIrqEvent(int64_t ts,
   // Since these events are called from an interrupt context they cannot be
   // associated to a single process or thread. Add to a custom Mali Irq track
   // instead.
+  StringId track_name = context_->storage->InternString(
+      base::StackString<255>("Mali Irq Cpu %u", cpu).c_str());
   TrackId track_id = context_->track_tracker->InternCpuTrack(
-      TrackClassification::kMaliIrqCpu, cpu);
+      TrackClassification::kMaliIrqCpu, cpu,
+      TrackTracker::LegacyExplicitName{track_name});
 
   switch (field_id) {
     case FtraceEvent::kMaliMaliCSFINTERRUPTSTARTFieldNumber: {
