@@ -12,7 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {TrackNode, TrackNodeArgs, Workspace} from './workspace';
+import {
+  TrackNode,
+  TrackNodeArgs,
+  TrackNodeContainer,
+  Workspace,
+} from './workspace';
 
 /**
  * Gets or creates a group for a given process given the normal grouping
@@ -66,16 +71,16 @@ export function getOrCreateUserInteractionGroup(
 // Internal utility function to avoid duplicating the logic to get or create a
 // group by ID.
 function getOrCreateGroup(
-  workspace: Workspace,
+  container: TrackNodeContainer,
   id: string,
   args?: Omit<Partial<TrackNodeArgs>, 'id'>,
 ): TrackNode {
-  const group = workspace.getTrackById(id);
+  const group = container.getTrackById(id);
   if (group) {
     return group;
   } else {
     const group = new TrackNode({id, ...args});
-    workspace.addChildInOrder(group);
+    container.addChildInOrder(group);
     return group;
   }
 }
