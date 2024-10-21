@@ -56,6 +56,13 @@ class TextProto:
 
 
 @dataclass
+class InputTextProto(TextProto):
+  # If set to True, the test runner will append a packet with all
+  # extension descriptors to the input text proto.
+  prepend_extension_descriptors: bool = False
+
+
+@dataclass
 class BinaryProto:
   message_type: str
   contents: str

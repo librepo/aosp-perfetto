@@ -801,6 +801,11 @@ def create_proto_modules(blueprint: Blueprint, gn: GnParser,
   # genrules can be sandboxed.
 
   for proto_dep in target.proto_deps().union(target.transitive_proto_deps()):
+    # Ignore the source_set proto modules. In most cases they won't be reached
+    # as we don't generate targets for source_sets. This case is for the
+    # cases where a non-source_set proto depends on a source_set proto.
+    if proto_dep.proto_plugin == 'source_set':
+      continue
     tool_files.add(":" + label_to_module_name(proto_dep.name))
 
   filegroup_module = Module('filegroup', target_module_name, target.name)

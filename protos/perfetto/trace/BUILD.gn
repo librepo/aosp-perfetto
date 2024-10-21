@@ -110,6 +110,7 @@ perfetto_proto_library("non_minimal_@TYPE@") {
   ]
   sources = proto_sources_non_minimal
   public_deps = [ "track_event:@TYPE@" ]
+  import_dirs = [ "${perfetto_protobuf_src_dir}" ]
 }
 
 perfetto_proto_library("minimal_@TYPE@") {
@@ -136,6 +137,7 @@ perfetto_proto_library("test_extensions_descriptor") {
   generate_descriptor = "test_extensions.descriptor"
   sources = [ "test_extensions.proto" ]
   link_deps = [ "track_event:source_set" ]
+  import_dirs = [ "${perfetto_protobuf_src_dir}" ]
 }
 
 if (enable_perfetto_merged_protos_check) {
