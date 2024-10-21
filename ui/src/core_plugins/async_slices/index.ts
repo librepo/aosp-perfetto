@@ -112,7 +112,8 @@ class AsyncSlicePlugin implements PerfettoPlugin {
           and classification not in (
             'linux_rpm',
             'irq_counter',
-            'softirq_counter'
+            'softirq_counter',
+            'android_energy_estimation_breakdown'
           )
         group by parent_id, name
       ),
