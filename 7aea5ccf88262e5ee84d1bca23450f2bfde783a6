@@ -22,6 +22,30 @@
       },
       "revId": "7aea5ccf88262e5ee84d1bca23450f2bfde783a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ebb23d_5c6d19f0",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3781,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-21T12:10:41Z",
+      "side": 1,
+      "message": "We cannot because we are using InternCounterTrack below.",
+      "parentUuid": "c07a74ea_da0f2068",
+      "range": {
+        "startLine": 3778,
+        "startChar": 13,
+        "endLine": 3781,
+        "endChar": 69
+      },
+      "revId": "7aea5ccf88262e5ee84d1bca23450f2bfde783a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
