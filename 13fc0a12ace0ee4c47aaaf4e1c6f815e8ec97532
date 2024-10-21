@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22a82b96_383109ab",
+        "filename": "ui/src/core_plugins/example_traces/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-21T16:18:44Z",
+      "side": 1,
+      "message": "Thank you for calling this analytics. Logging was too vague!",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 15
+      },
+      "revId": "13fc0a12ace0ee4c47aaaf4e1c6f815e8ec97532",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

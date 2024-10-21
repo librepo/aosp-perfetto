@@ -22,6 +22,30 @@
       },
       "revId": "bd63e0a479e295cb2f6fa8964470b27ff5d2d169",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84e8c22a_d383983f",
+        "filename": "ui/src/frontend/help_modal.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-21T16:18:44Z",
+      "side": 0,
+      "message": "Could it have been a hack for embedded mode?",
+      "parentUuid": "42d81ba1_c830cc37",
+      "range": {
+        "startLine": 79,
+        "startChar": 33,
+        "endLine": 79,
+        "endChar": 53
+      },
+      "revId": "bd63e0a479e295cb2f6fa8964470b27ff5d2d169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
