@@ -97,14 +97,16 @@ class AsyncSlicePlugin implements PerfettoPlugin {
     const suspendResumeLatencyTrackName = 'Suspend/Resume Latency';
     const rawGlobalAsyncTracks = await engine.query(`
       include perfetto module graphs.search;
+      include perfetto module viz.summary.tracks;
 
       with global_tracks_grouped as (
         select
           parent_id,
           name,
           group_concat(id) as trackIds,
-          count() as trackCount
-        from track t
+          count() as trackCount,
+          max(order_id) as order_id
+        from _all_tracks_ordered t
         join _slice_track_summary using (id)
         where
           t.type in ('__intrinsic_track', 'gpu_track', '__intrinsic_cpu_track')
@@ -134,23 +136,31 @@ class AsyncSlicePlugin implements PerfettoPlugin {
           )
         ) g
         join track t on g.node_id = t.id
+      ),
+      all_tracks AS (
+        select
+          t.name as name,
+          t.parent_id as parentId,
+          t.trackIds as trackIds,
+          t.order_id
+          __max_layout_depth(t.trackCount, t.trackIds) as maxDepth
+        from global_tracks_grouped t
+        union all
+        select
+          t.name as name,
+          t.parent_id as parentId,
+          cast_string!(t.id) as trackIds,
+          o.order_id as order_id,
+          NULL as maxDepth
+        from intermediate_groups t
+        left join _slice_track_summary s using (id)
+        join _all_tracks_ordered o using (id)
+        where s.id is null
+        order by name
       )
-      select
-        t.name as name,
-        t.parent_id as parentId,
-        t.trackIds as trackIds,
-        __max_layout_depth(t.trackCount, t.trackIds) as maxDepth
-      from global_tracks_grouped t
-      union all
-      select
-        t.name as name,
-        t.parent_id as parentId,
-        cast_string!(t.id) as trackIds,
-        NULL as maxDepth
-      from intermediate_groups t
-      left join _slice_track_summary s using (id)
-      where s.id is null
-      order by name
+      SELECT name, parentId, trackIds, maxDepth
+      FROM all_tracks
+      ORDER by parent_id, order_id
     `);
     const it = rawGlobalAsyncTracks.iter({
       name: STR_NULL,

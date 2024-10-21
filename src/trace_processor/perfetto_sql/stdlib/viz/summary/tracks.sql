@@ -41,3 +41,69 @@ SELECT
 FROM process_track
 JOIN _slice_track_summary USING (id)
 GROUP BY upid, parent_id, name;
+
+CREATE PERFETTO VIEW _all_track_unordered AS
+  SELECT
+  t.id,
+  t.parent_id,
+  t.name,
+  EXTRACT_ARG(t.source_arg_set_id, 'child_ordering') AS ordering,
+  EXTRACT_ARG(parent_t.source_arg_set_id, 'child_ordering') AS parent_ordering,
+  EXTRACT_ARG(t.source_arg_set_id, 'visualization_order_z_index') AS z_index,
+  EXTRACT_ARG(t.source_arg_set_id, 'visualization_order_z_index') IS NULL AS no_z_index
+FROM track t
+JOIN track parent_t ON t.parent_id = parent_t.id;
+
+CREATE PERFETTO TABLE _all_tracks_ordered AS
+WITH lexicographic_and_none AS (
+  SELECT 
+    id, parent_id, name, 
+    ROW_NUMBER() OVER (ORDER BY parent_id, name) AS order_id
+  FROM _all_track_unordered
+  WHERE parent_ordering = "lexicographic" OR parent_ordering IS NULL
+),
+explicit AS (
+SELECT 
+  id, parent_id, name, 
+  ROW_NUMBER() OVER (ORDER BY parent_id, no_z_index, z_index) AS order_id
+FROM _all_track_unordered
+WHERE parent_ordering = "explicit"
+),
+slice_chronological AS (
+  SELECT 
+    t.*, 
+    min(ts) AS min_ts
+  FROM _all_track_unordered t
+  JOIN slice s on t.id = s.track_id
+  WHERE parent_ordering = "chronological"
+  GROUP BY track_id
+),
+counter_chronological AS (
+  SELECT 
+    t.*, 
+    min(ts) AS min_ts
+  FROM _all_track_unordered t
+  JOIN counter s on t.id = s.track_id
+  WHERE parent_ordering = "chronological"
+  GROUP BY track_id
+),
+chronological AS (
+  SELECT 
+    id, parent_id, name, 
+    ROW_NUMBER() OVER (ORDER BY parent_id, min_ts) AS order_id
+  FROM (SELECT * FROM slice_chronological UNION SELECT * FROM counter_chronological)
+),
+all_tracks AS (
+  SELECT id, parent_id, name, order_id
+  FROM lexicographic_and_none
+  UNION
+  SELECT id, parent_id, name, order_id
+  FROM explicit
+  UNION
+  SELECT id, parent_id, name, order_id
+  FROM chronological
+)
+SELECT t.*, order_id
+FROM all_tracks all_t
+JOIN track t USING (id)
+ORDER BY parent_id, order_id;
