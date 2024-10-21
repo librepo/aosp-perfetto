@@ -44,7 +44,7 @@ void GpuWorkPeriodTracker::ParseGpuWorkPeriodEvent(int64_t timestamp,
   dims_builder.AppendGpu(evt.gpu_id());
   dims_builder.AppendUid(static_cast<int32_t>(evt.uid()));
   TrackId track_id = context_->track_tracker->InternTrack(
-      TrackClassification::kAndroidGpuWorkPeriod,
+      track_classification::android_gpu_work_period,
       std::move(dims_builder).Build());
 
   const auto duration =

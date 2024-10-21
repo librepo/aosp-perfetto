@@ -253,7 +253,7 @@ TEST_F(ExportJsonTest, StorageWithThreadName) {
 
 TEST_F(ExportJsonTest, SystemEventsIgnored) {
   TrackId track = context_.track_tracker->InternProcessTrack(
-      TrackClassification::kUnknown, 0);
+      track_classification::unknown, 0);
   context_.args_tracker->Flush();  // Flush track args.
 
   // System events have no category.
@@ -770,8 +770,8 @@ TEST_F(ExportJsonTest, InstantEvent) {
 
   // Global legacy track.
   TrackId track = context_.track_tracker->InternGlobalTrack(
-      TrackClassification::kChromeLegacyGlobalInstant, TrackTracker::AutoName(),
-      [this](ArgsTracker::BoundInserter& inserter) {
+      track_classification::legacy_chrome_global_instants,
+      TrackTracker::AutoName(), [this](ArgsTracker::BoundInserter& inserter) {
         inserter.AddArg(
             context_.storage->InternString("source"),
             Variadic::String(context_.storage->InternString("chrome")));
@@ -1815,7 +1815,7 @@ TEST_F(ExportJsonTest, MemorySnapshotOsDumpEvent) {
 
   UniquePid upid = context_.process_tracker->GetOrCreateProcess(kProcessID);
   TrackId track = context_.track_tracker->InternProcessTrack(
-      TrackClassification::kTrackEvent, upid);
+      track_classification::track_event, upid);
   StringId level_of_detail_id =
       context_.storage->InternString(base::StringView(kLevelOfDetail));
   auto snapshot_id = context_.storage->mutable_memory_snapshot_table()
@@ -1937,7 +1937,7 @@ TEST_F(ExportJsonTest, MemorySnapshotChromeDumpEvent) {
   UniquePid os_upid =
       context_.process_tracker->GetOrCreateProcess(kOsProcessID);
   TrackId track = context_.track_tracker->InternProcessTrack(
-      TrackClassification::kTrackEvent, os_upid);
+      track_classification::track_event, os_upid);
   StringId level_of_detail_id =
       context_.storage->InternString(base::StringView(kLevelOfDetail));
   auto snapshot_id = context_.storage->mutable_memory_snapshot_table()

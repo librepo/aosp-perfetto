@@ -24,7 +24,6 @@
 
 #include "perfetto/base/compiler.h"
 #include "perfetto/base/logging.h"
-#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/string_view.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/cpu_tracker.h"
@@ -65,42 +64,44 @@ const char* GetNameForGroup(TrackTracker::Group group) {
   PERFETTO_FATAL("For GCC");
 }
 
-bool IsLegacyStringIdNameAllowed(TrackClassification classification) {
+bool IsLegacyStringIdNameAllowed(
+    track_classification::TrackClassification classification) {
   // **DO NOT** add new values here. Use TrackTracker::AutoName instead.
   return classification ==
-             TrackClassification::kAndroidEnergyEstimationBreakdown ||
-         classification ==
-             TrackClassification::kAndroidEnergyEstimationBreakdownPerUid ||
-         classification == TrackClassification::kUnknown;
+             track_classification::android_energy_estimation_breakdown ||
+         classification == track_classification::
+                               android_energy_estimation_breakdown_per_uid ||
+         classification == track_classification::unknown;
 }
 
-bool IsLegacyCharArrayNameAllowed(TrackClassification classification) {
+bool IsLegacyCharArrayNameAllowed(
+    track_classification::TrackClassification classification) {
   // **DO NOT** add new values here. Use TrackTracker::AutoName instead.
-  return classification == TrackClassification::kTrigger ||
-         classification == TrackClassification::kInterconnect ||
-         classification == TrackClassification::kLinuxRuntimePowerManagement ||
-         classification == TrackClassification::kIrqCpu ||
-         classification == TrackClassification::kSoftirqCpu ||
-         classification == TrackClassification::kNapiGroCpu ||
-         classification == TrackClassification::kFuncgraphCpu ||
-         classification == TrackClassification::kMaliIrqCpu ||
-         classification == TrackClassification::kPkvmHypervisor ||
-         classification == TrackClassification::kCpuFrequency ||
-         classification == TrackClassification::kCpuFrequencyThrottle ||
-         classification == TrackClassification::kCpuIdle ||
-         classification == TrackClassification::kUserTime ||
-         classification == TrackClassification::kSystemModeTime ||
-         classification == TrackClassification::kCpuIdleTime ||
-         classification == TrackClassification::kIoWaitTime ||
-         classification == TrackClassification::kIrqTime ||
-         classification == TrackClassification::kSoftIrqTime ||
-         classification == TrackClassification::kIrqCounter ||
-         classification == TrackClassification::kSoftirqCounter ||
-         classification == TrackClassification::kCpuUtilization ||
-         classification == TrackClassification::kCpuCapacity ||
-         classification == TrackClassification::kCpuNumberRunning ||
-         classification == TrackClassification::kCpuMaxFrequencyLimit ||
-         classification == TrackClassification::kCpuMinFrequencyLimit;
+  return classification == track_classification::triggers ||
+         classification == track_classification::interconnect_events ||
+         classification == track_classification::linux_rpm ||
+         classification == track_classification::cpu_irq ||
+         classification == track_classification::cpu_softirq ||
+         classification == track_classification::cpu_napi_gro ||
+         classification == track_classification::cpu_funcgraph ||
+         classification == track_classification::cpu_mali_irq ||
+         classification == track_classification::pkvm_hypervisor ||
+         classification == track_classification::cpu_frequency ||
+         classification == track_classification::cpu_frequency_throttle ||
+         classification == track_classification::cpu_idle ||
+         classification == track_classification::cpu_user_time ||
+         classification == track_classification::cpu_system_mode_time ||
+         classification == track_classification::cpu_idleTime ||
+         classification == track_classification::cpu_io_wait_time ||
+         classification == track_classification::cpu_irq_time ||
+         classification == track_classification::cpu_softirq_time ||
+         classification == track_classification::irq_counter ||
+         classification == track_classification::softirq_counter ||
+         classification == track_classification::cpu_utilization ||
+         classification == track_classification::cpu_capacity ||
+         classification == track_classification::cpu_nr_running ||
+         classification == track_classification::cpu_max_frequency_limit ||
+         classification == track_classification::cpu_min_frequency_limit;
 }
 
 }  // namespace
@@ -124,12 +125,13 @@ TrackTracker::TrackTracker(TraceProcessorContext* context)
       name_id_(context->storage->InternString("name")),
       context_(context) {}
 
-TrackId TrackTracker::CreateTrack(TrackClassification classification,
-                                  std::optional<Dimensions> dimensions,
-                                  const TrackName& name) {
+TrackId TrackTracker::CreateTrack(
+    track_classification::TrackClassification classification,
+    std::optional<Dimensions> dimensions,
+    const TrackName& name) {
   tables::TrackTable::Row row(StringIdFromTrackName(classification, name));
   row.classification = context_->storage->InternString(
-      TrackClassificationToString(classification));
+      track_classification::ToString(classification));
   if (dimensions) {
     row.dimension_arg_set_id = dimensions->arg_set_id;
   }
@@ -138,13 +140,14 @@ TrackId TrackTracker::CreateTrack(TrackClassification classification,
   return context_->storage->mutable_track_table()->Insert(row).id;
 }
 
-TrackId TrackTracker::CreateCounterTrack(TrackClassification classification,
-                                         std::optional<Dimensions> dimensions,
-                                         const TrackName& name) {
+TrackId TrackTracker::CreateCounterTrack(
+    track_classification::TrackClassification classification,
+    std::optional<Dimensions> dimensions,
+    const TrackName& name) {
   tables::CounterTrackTable::Row row(
       StringIdFromTrackName(classification, name));
   row.classification = context_->storage->InternString(
-      TrackClassificationToString(classification));
+      track_classification::ToString(classification));
   if (dimensions) {
     row.dimension_arg_set_id = dimensions->arg_set_id;
   }
@@ -153,10 +156,11 @@ TrackId TrackTracker::CreateCounterTrack(TrackClassification classification,
   return context_->storage->mutable_counter_track_table()->Insert(row).id;
 }
 
-TrackId TrackTracker::CreateProcessTrack(TrackClassification classification,
-                                         UniquePid upid,
-                                         std::optional<Dimensions> dims,
-                                         const TrackName& name) {
+TrackId TrackTracker::CreateProcessTrack(
+    track_classification::TrackClassification classification,
+    UniquePid upid,
+    std::optional<Dimensions> dims,
+    const TrackName& name) {
   Dimensions dims_id =
       dims ? *dims : SingleDimension(upid_id_, Variadic::Integer(upid));
 
@@ -165,14 +169,14 @@ TrackId TrackTracker::CreateProcessTrack(TrackClassification classification,
   row.upid = upid;
   row.dimension_arg_set_id = dims_id.arg_set_id;
   row.classification = context_->storage->InternString(
-      TrackClassificationToString(classification));
+      track_classification::ToString(classification));
   row.machine_id = context_->machine_id();
 
   return context_->storage->mutable_process_track_table()->Insert(row).id;
 }
 
 TrackId TrackTracker::CreateProcessCounterTrack(
-    TrackClassification classification,
+    track_classification::TrackClassification classification,
     UniquePid upid,
     std::optional<Dimensions> dims,
     const TrackName& name) {
@@ -185,23 +189,24 @@ TrackId TrackTracker::CreateProcessCounterTrack(
   row.machine_id = context_->machine_id();
   row.dimension_arg_set_id = dims_id.arg_set_id;
   row.classification = context_->storage->InternString(
-      TrackClassificationToString(classification));
+      track_classification::ToString(classification));
 
   return context_->storage->mutable_process_counter_track_table()
       ->Insert(row)
       .id;
 }
 
-TrackId TrackTracker::CreateThreadTrack(TrackClassification classification,
-                                        UniqueTid utid,
-                                        const TrackName& name) {
+TrackId TrackTracker::CreateThreadTrack(
+    track_classification::TrackClassification classification,
+    UniqueTid utid,
+    const TrackName& name) {
   Dimensions dims_id = SingleDimension(utid_id_, Variadic::Integer(utid));
 
   tables::ThreadTrackTable::Row row(
       StringIdFromTrackName(classification, name));
   row.utid = utid;
   row.classification = context_->storage->InternString(
-      TrackClassificationToString(classification));
+      track_classification::ToString(classification));
   row.dimension_arg_set_id = dims_id.arg_set_id;
   row.machine_id = context_->machine_id();
 
@@ -209,7 +214,7 @@ TrackId TrackTracker::CreateThreadTrack(TrackClassification classification,
 }
 
 TrackId TrackTracker::CreateThreadCounterTrack(
-    TrackClassification classification,
+    track_classification::TrackClassification classification,
     UniqueTid utid,
     const TrackName& name) {
   Dimensions dims_id = SingleDimension(utid_id_, Variadic::Integer(utid));
@@ -220,17 +225,18 @@ TrackId TrackTracker::CreateThreadCounterTrack(
   row.machine_id = context_->machine_id();
   row.dimension_arg_set_id = dims_id.arg_set_id;
   row.classification = context_->storage->InternString(
-      TrackClassificationToString(classification));
+      track_classification::ToString(classification));
 
   return context_->storage->mutable_thread_counter_track_table()
       ->Insert(row)
       .id;
 }
 
-TrackId TrackTracker::InternTrack(TrackClassification classification,
-                                  std::optional<Dimensions> dimensions,
-                                  const TrackName& name,
-                                  const SetArgsCallback& callback) {
+TrackId TrackTracker::InternTrack(
+    track_classification::TrackClassification classification,
+    std::optional<Dimensions> dimensions,
+    const TrackName& name,
+    const SetArgsCallback& callback) {
   auto* it = tracks_.Find({classification, dimensions});
   if (it)
     return *it;
@@ -244,9 +250,10 @@ TrackId TrackTracker::InternTrack(TrackClassification classification,
   return id;
 }
 
-TrackId TrackTracker::InternCounterTrack(TrackClassification classification,
-                                         std::optional<Dimensions> dimensions,
-                                         const TrackName& name) {
+TrackId TrackTracker::InternCounterTrack(
+    track_classification::TrackClassification classification,
+    std::optional<Dimensions> dimensions,
+    const TrackName& name) {
   auto* it = tracks_.Find({classification, dimensions});
   if (it)
     return *it;
@@ -256,9 +263,10 @@ TrackId TrackTracker::InternCounterTrack(TrackClassification classification,
   return id;
 }
 
-TrackId TrackTracker::InternProcessTrack(TrackClassification classification,
-                                         UniquePid upid,
-                                         const TrackName& name) {
+TrackId TrackTracker::InternProcessTrack(
+    track_classification::TrackClassification classification,
+    UniquePid upid,
+    const TrackName& name) {
   Dimensions dims_id = SingleDimension(upid_id_, Variadic::Integer(upid));
 
   auto* it = tracks_.Find({classification, dims_id});
@@ -279,7 +287,7 @@ TrackId TrackTracker::LegacyInternProcessCounterTrack(StringId raw_name,
       context_->process_track_translation_table->TranslateName(raw_name);
 
   TrackMapKey key;
-  key.classification = TrackClassification::kUnknown;
+  key.classification = track_classification::unknown;
 
   DimensionsBuilder dims_builder = CreateDimensionsBuilder();
   dims_builder.AppendUpid(upid);
@@ -297,7 +305,7 @@ TrackId TrackTracker::LegacyInternProcessCounterTrack(StringId raw_name,
   row.description = description;
   row.machine_id = context_->machine_id();
   row.classification = context_->storage->InternString(
-      TrackClassificationToString(key.classification));
+      track_classification::ToString(key.classification));
   row.dimension_arg_set_id = key.dimensions->arg_set_id;
   TrackId track_id =
       context_->storage->mutable_process_counter_track_table()->Insert(row).id;
@@ -309,19 +317,19 @@ TrackId TrackTracker::LegacyInternProcessCounterTrack(StringId raw_name,
 TrackId TrackTracker::InternThreadTrack(UniqueTid utid, const TrackName& name) {
   Dimensions dims = SingleDimension(utid_id_, Variadic::Integer(utid));
 
-  auto* it = tracks_.Find({TrackClassification::kThread, dims});
+  auto* it = tracks_.Find({track_classification::thread, dims});
   if (it)
     return *it;
   TrackId track_id =
-      CreateThreadTrack(TrackClassification::kThread, utid, name);
-  tracks_[{TrackClassification::kThread, dims}] = track_id;
+      CreateThreadTrack(track_classification::thread, utid, name);
+  tracks_[{track_classification::thread, dims}] = track_id;
   return track_id;
 }
 
 TrackId TrackTracker::LegacyInternThreadCounterTrack(StringId name,
                                                      UniqueTid utid) {
   TrackMapKey key;
-  key.classification = TrackClassification::kUnknown;
+  key.classification = track_classification::unknown;
 
   DimensionsBuilder dims_builder = CreateDimensionsBuilder();
   dims_builder.AppendUtid(utid);
@@ -333,15 +341,16 @@ TrackId TrackTracker::LegacyInternThreadCounterTrack(StringId name,
     return *it;
   }
 
-  TrackId track_id = CreateThreadCounterTrack(TrackClassification::kUnknown,
+  TrackId track_id = CreateThreadCounterTrack(track_classification::unknown,
                                               utid, LegacyStringIdName{name});
   tracks_[key] = track_id;
   return track_id;
 }
 
-TrackId TrackTracker::InternCpuTrack(TrackClassification classification,
-                                     uint32_t cpu,
-                                     const TrackName& name) {
+TrackId TrackTracker::InternCpuTrack(
+    track_classification::TrackClassification classification,
+    uint32_t cpu,
+    const TrackName& name) {
   auto ucpu = context_->cpu_tracker->GetOrCreateCpu(cpu);
   Dimensions dims_id = SingleDimension(ucpu_id_, Variadic::Integer(ucpu.value));
 
@@ -354,7 +363,7 @@ TrackId TrackTracker::InternCpuTrack(TrackClassification classification,
   row.ucpu = ucpu;
   row.machine_id = context_->machine_id();
   row.classification = context_->storage->InternString(
-      TrackClassificationToString(classification));
+      track_classification::ToString(classification));
   row.dimension_arg_set_id = dims_id.arg_set_id;
 
   TrackId track_id =
@@ -363,9 +372,10 @@ TrackId TrackTracker::InternCpuTrack(TrackClassification classification,
   return track_id;
 }
 
-TrackId TrackTracker::InternGlobalTrack(TrackClassification classification,
-                                        const TrackName& name,
-                                        const SetArgsCallback& callback) {
+TrackId TrackTracker::InternGlobalTrack(
+    track_classification::TrackClassification classification,
+    const TrackName& name,
+    const SetArgsCallback& callback) {
   return InternTrack(classification, std::nullopt, name, callback);
 }
 
@@ -380,7 +390,7 @@ TrackId TrackTracker::LegacyInternGpuTrack(
   Dimensions dims_id = std::move(dims_builder).Build();
 
   TrackMapKey key;
-  key.classification = TrackClassification::kUnknown;
+  key.classification = track_classification::unknown;
   key.dimensions = dims_id;
 
   auto* it = tracks_.Find(key);
@@ -389,7 +399,7 @@ TrackId TrackTracker::LegacyInternGpuTrack(
 
   auto row_copy = row;
   row_copy.classification = context_->storage->InternString(
-      TrackClassificationToString(TrackClassification::kUnknown));
+      track_classification::ToString(track_classification::unknown));
   row_copy.dimension_arg_set_id = dims_id.arg_set_id;
   row_copy.machine_id = context_->machine_id();
 
@@ -405,7 +415,7 @@ TrackId TrackTracker::LegacyInternGlobalCounterTrack(TrackTracker::Group group,
                                                      StringId unit,
                                                      StringId description) {
   TrackMapKey key;
-  key.classification = TrackClassification::kUnknown;
+  key.classification = track_classification::unknown;
   key.dimensions = SingleDimension(name_id_, Variadic::String(name));
 
   auto* it = tracks_.Find(key);
@@ -419,7 +429,7 @@ TrackId TrackTracker::LegacyInternGlobalCounterTrack(TrackTracker::Group group,
   row.description = description;
   row.machine_id = context_->machine_id();
   row.classification = context_->storage->InternString(
-      TrackClassificationToString(TrackClassification::kUnknown));
+      track_classification::ToString(track_classification::unknown));
 
   TrackId track =
       context_->storage->mutable_counter_track_table()->Insert(row).id;
@@ -433,9 +443,10 @@ TrackId TrackTracker::LegacyInternGlobalCounterTrack(TrackTracker::Group group,
   return track;
 }
 
-TrackId TrackTracker::InternCpuCounterTrack(TrackClassification classification,
-                                            uint32_t cpu,
-                                            const TrackName& name) {
+TrackId TrackTracker::InternCpuCounterTrack(
+    track_classification::TrackClassification classification,
+    uint32_t cpu,
+    const TrackName& name) {
   auto ucpu = context_->cpu_tracker->GetOrCreateCpu(cpu);
   StringId name_id = StringIdFromTrackName(classification, name);
 
@@ -456,7 +467,7 @@ TrackId TrackTracker::InternCpuCounterTrack(TrackClassification classification,
   row.ucpu = ucpu;
   row.machine_id = context_->machine_id();
   row.classification = context_->storage->InternString(
-      TrackClassificationToString(classification));
+      track_classification::ToString(classification));
   row.dimension_arg_set_id = key.dimensions->arg_set_id;
 
   TrackId track_id =
@@ -475,7 +486,8 @@ TrackId TrackTracker::LegacyInternCpuIdleStateTrack(uint32_t cpu,
   dims_builder.AppendUcpu(ucpu);
   Dimensions dims_id = std::move(dims_builder).Build();
 
-  TrackClassification classification = TrackClassification::kCpuIdleState;
+  track_classification::TrackClassification classification =
+      track_classification::cpu_idleState;
 
   auto* it = tracks_.Find({classification, dims_id});
   if (it) {
@@ -490,7 +502,7 @@ TrackId TrackTracker::LegacyInternCpuIdleStateTrack(uint32_t cpu,
   row.ucpu = ucpu;
   row.machine_id = context_->machine_id();
   row.classification = context_->storage->InternString(
-      TrackClassificationToString(classification));
+      track_classification::ToString(classification));
   row.dimension_arg_set_id = dims_id.arg_set_id;
 
   TrackId track_id =
@@ -499,9 +511,10 @@ TrackId TrackTracker::LegacyInternCpuIdleStateTrack(uint32_t cpu,
   return track_id;
 }
 
-TrackId TrackTracker::InternGpuCounterTrack(TrackClassification classification,
-                                            uint32_t gpu_id,
-                                            const TrackName& name) {
+TrackId TrackTracker::InternGpuCounterTrack(
+    track_classification::TrackClassification classification,
+    uint32_t gpu_id,
+    const TrackName& name) {
   Dimensions dims_id = SingleDimension(gpu_id_, Variadic::Integer(gpu_id));
 
   auto* it = tracks_.Find({classification, dims_id});
@@ -515,8 +528,8 @@ TrackId TrackTracker::InternGpuCounterTrack(TrackClassification classification,
   row.machine_id = context_->machine_id();
   row.dimension_arg_set_id = dims_id.arg_set_id;
   row.classification = context_->storage->InternString(
-      TrackClassificationToString(classification));
-  if (classification == TrackClassification::kGpuFrequency)
+      track_classification::ToString(classification));
+  if (classification == track_classification::gpu_frequency)
     row.name = context_->storage->InternString("gpufreq");
 
   TrackId track_id =
@@ -536,7 +549,7 @@ TrackId TrackTracker::LegacyCreateGpuCounterTrack(StringId name,
   row.unit = unit;
   row.machine_id = context_->machine_id();
   row.classification = context_->storage->InternString(
-      TrackClassificationToString(TrackClassification::kUnknown));
+      track_classification::ToString(track_classification::unknown));
   row.dimension_arg_set_id =
       SingleDimension(gpu_id_, Variadic::Integer(gpu_id)).arg_set_id;
 
@@ -562,7 +575,7 @@ TrackId TrackTracker::LegacyCreatePerfCounterTrack(
   row.is_timebase = is_timebase;
   row.dimension_arg_set_id = dims_id.arg_set_id;
   row.classification = context_->storage->InternString(
-      TrackClassificationToString(TrackClassification::kUnknown));
+      track_classification::ToString(track_classification::unknown));
   row.machine_id = context_->machine_id();
   return context_->storage->mutable_perf_counter_track_table()->Insert(row).id;
 }
@@ -575,7 +588,7 @@ TrackId TrackTracker::InternTrackForGroup(TrackTracker::Group group) {
   }
 
   StringId name_id = context_->storage->InternString(GetNameForGroup(group));
-  TrackId track_id = InternTrack(TrackClassification::kUnknown, std::nullopt,
+  TrackId track_id = InternTrack(track_classification::unknown, std::nullopt,
                                  LegacyStringIdName{name_id});
   group_track_ids_[group_idx] = track_id;
   return track_id;
@@ -598,7 +611,7 @@ TrackId TrackTracker::LegacyInternLegacyChromeAsyncTrack(
       context_->process_track_translation_table->TranslateName(raw_name);
 
   TrackMapKey key;
-  key.classification = TrackClassification::kUnknown;
+  key.classification = track_classification::unknown;
   key.dimensions = std::move(dims_builder).Build();
 
   auto* it = tracks_.Find(key);
@@ -620,7 +633,7 @@ TrackId TrackTracker::LegacyInternLegacyChromeAsyncTrack(
   tables::ProcessTrackTable::Row track(name);
   track.upid = upid;
   track.classification = context_->storage->InternString(
-      TrackClassificationToString(TrackClassification::kUnknown));
+      track_classification::ToString(track_classification::unknown));
   track.dimension_arg_set_id = key.dimensions->arg_set_id;
   track.machine_id = context_->machine_id();
 
@@ -639,7 +652,7 @@ TrackId TrackTracker::LegacyInternLegacyChromeAsyncTrack(
 }
 
 StringId TrackTracker::StringIdFromTrackName(
-    TrackClassification classification,
+    track_classification::TrackClassification classification,
     const TrackTracker::TrackName& name) {
   switch (name.index()) {
     case base::variant_index<TrackName, AutoName>():

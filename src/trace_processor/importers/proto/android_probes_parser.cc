@@ -213,7 +213,7 @@ void AndroidProbesParser::ParseEnergyBreakdown(int64_t ts, ConstBytes blob) {
   auto ordinal = energy_consumer_specs->ordinal;
 
   TrackId energy_track = context_->track_tracker->InternSingleDimensionTrack(
-      TrackClassification::kAndroidEnergyEstimationBreakdown,
+      track_classification::android_energy_estimation_breakdown,
       energy_consumer_id_, Variadic::Integer(consumer_id),
       TrackTracker::LegacyStringIdName{consumer_name},
       [&](ArgsTracker::BoundInserter& inserter) {
@@ -238,7 +238,7 @@ void AndroidProbesParser::ParseEnergyBreakdown(int64_t ts, ConstBytes blob) {
     builder.AppendDimension(energy_consumer_id_,
                             Variadic::Integer(consumer_id));
     TrackId energy_uid_track = context_->track_tracker->InternTrack(
-        TrackClassification::kAndroidEnergyEstimationBreakdownPerUid,
+        track_classification::android_energy_estimation_breakdown_per_uid,
         std::move(builder).Build(),
         TrackTracker::LegacyStringIdName{consumer_name});
     context_->event_tracker->PushCounter(

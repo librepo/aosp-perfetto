@@ -184,7 +184,7 @@ class TrackTracker {
 
   // Interns track into TrackTable. If the track created with below arguments
   // already exists, returns the TrackTable::Id of the track.
-  TrackId InternTrack(TrackClassification,
+  TrackId InternTrack(track_classification::TrackClassification,
                       std::optional<Dimensions>,
                       const TrackName& = AutoName(),
                       const SetArgsCallback& callback = {});
@@ -192,23 +192,24 @@ class TrackTracker {
   // Interns a track with the given classification and one dimension into the
   // `track` table. This is useful when interning global tracks which have a
   // single uncommon dimension attached to them.
-  TrackId InternSingleDimensionTrack(TrackClassification classification,
-                                     StringId key,
-                                     const Variadic& value,
-                                     const TrackName& name = AutoName(),
-                                     const SetArgsCallback& callback = {}) {
+  TrackId InternSingleDimensionTrack(
+      track_classification::TrackClassification classification,
+      StringId key,
+      const Variadic& value,
+      const TrackName& name = AutoName(),
+      const SetArgsCallback& callback = {}) {
     return InternTrack(classification, SingleDimension(key, value), name,
                        callback);
   }
 
   // Interns counter track into TrackTable. If the track created with below
   // arguments already exists, returns the TrackTable::Id of the track.
-  TrackId InternCounterTrack(TrackClassification,
+  TrackId InternCounterTrack(track_classification::TrackClassification,
                              std::optional<Dimensions>,
                              const TrackName& = AutoName());
 
   // Interns a unique track into the storage.
-  TrackId InternGlobalTrack(TrackClassification,
+  TrackId InternGlobalTrack(track_classification::TrackClassification,
                             const TrackName& = AutoName(),
                             const SetArgsCallback& callback = {});
 
@@ -216,22 +217,22 @@ class TrackTracker {
   TrackId InternThreadTrack(UniqueTid, const TrackName& = AutoName());
 
   // Interns a process track into the storage.
-  TrackId InternProcessTrack(TrackClassification,
+  TrackId InternProcessTrack(track_classification::TrackClassification,
                              UniquePid,
                              const TrackName& = AutoName());
 
   // Interns a global track keyed by track type + CPU into the storage.
-  TrackId InternCpuTrack(TrackClassification,
+  TrackId InternCpuTrack(track_classification::TrackClassification,
                          uint32_t cpu,
                          const TrackName& = AutoName());
 
   // Interns a counter track associated with a cpu into the storage.
-  TrackId InternCpuCounterTrack(TrackClassification,
+  TrackId InternCpuCounterTrack(track_classification::TrackClassification,
                                 uint32_t cpu,
                                 const TrackName& = AutoName());
 
   // Interns a counter track associated with a GPU into the storage.
-  TrackId InternGpuCounterTrack(TrackClassification,
+  TrackId InternGpuCounterTrack(track_classification::TrackClassification,
                                 uint32_t gpu_id,
                                 const TrackName& = AutoName());
 
@@ -276,7 +277,7 @@ class TrackTracker {
   friend class TrackEventTracker;
 
   struct TrackMapKey {
-    TrackClassification classification;
+    track_classification::TrackClassification classification;
     std::optional<Dimensions> dimensions;
 
     bool operator==(const TrackMapKey& k) const {
@@ -297,34 +298,37 @@ class TrackTracker {
   static constexpr size_t kGroupCount =
       static_cast<uint32_t>(Group::kSizeSentinel);
 
-  TrackId CreateTrack(TrackClassification,
+  TrackId CreateTrack(track_classification::TrackClassification,
                       std::optional<Dimensions>,
                       const TrackName&);
 
-  TrackId CreateCounterTrack(TrackClassification,
+  TrackId CreateCounterTrack(track_classification::TrackClassification,
                              std::optional<Dimensions>,
                              const TrackName&);
 
-  TrackId CreateThreadTrack(TrackClassification, UniqueTid, const TrackName&);
+  TrackId CreateThreadTrack(track_classification::TrackClassification,
+                            UniqueTid,
+                            const TrackName&);
 
-  TrackId CreateThreadCounterTrack(TrackClassification,
+  TrackId CreateThreadCounterTrack(track_classification::TrackClassification,
                                    UniqueTid,
                                    const TrackName&);
 
-  TrackId CreateProcessTrack(TrackClassification,
+  TrackId CreateProcessTrack(track_classification::TrackClassification,
                              UniquePid,
                              std::optional<Dimensions>,
                              const TrackName&);
 
-  TrackId CreateProcessCounterTrack(TrackClassification,
+  TrackId CreateProcessCounterTrack(track_classification::TrackClassification,
                                     UniquePid,
                                     std::optional<Dimensions>,
                                     const TrackName&);
 
   TrackId InternTrackForGroup(Group);
 
-  StringId StringIdFromTrackName(TrackClassification classification,
-                                 const TrackTracker::TrackName& name);
+  StringId StringIdFromTrackName(
+      track_classification::TrackClassification classification,
+      const TrackTracker::TrackName& name);
 
   Dimensions SingleDimension(StringId key, const Variadic& val) {
     std::array args{GlobalArgsTracker::CompactArg{key, key, val}};

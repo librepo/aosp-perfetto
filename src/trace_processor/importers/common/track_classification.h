@@ -17,10 +17,10 @@
 #ifndef SRC_TRACE_PROCESSOR_IMPORTERS_COMMON_TRACK_CLASSIFICATION_H_
 #define SRC_TRACE_PROCESSOR_IMPORTERS_COMMON_TRACK_CLASSIFICATION_H_
 
+#include <array>
 #include <cstddef>
-#include "perfetto/base/logging.h"
 
-namespace perfetto::trace_processor {
+namespace perfetto::trace_processor::track_classification {
 
 // The classification of a track indicates the "type of data" the track
 // contains.
@@ -29,158 +29,59 @@ namespace perfetto::trace_processor {
 // classification and a set of dimensions: classifications allow identifying a
 // set of tracks with the same type of data within the whole universe of tracks
 // while dimensions allow distinguishing between different tracks in that set.
-enum class TrackClassification : size_t {
-  // Global tracks, unique per trace.
-  kTrigger,
-  kInterconnect,
-  kChromeLegacyGlobalInstant,
+#define PERFETTO_TRACK_CLASSIFICATION(F)         \
+  F(android_energy_estimation_breakdown_per_uid) \
+  F(android_energy_estimation_breakdown)         \
+  F(android_gpu_work_period)                     \
+  F(android_lmk)                                 \
+  F(chrome_process_instant)                      \
+  F(cpu_capacity)                                \
+  F(cpu_frequency_throttle)                      \
+  F(cpu_frequency)                               \
+  F(cpu_funcgraph)                               \
+  F(cpu_idle_state)                              \
+  F(cpu_idle)                                    \
+  F(cpu_idleTime)                                \
+  F(cpu_io_wait_time)                            \
+  F(cpu_irq_time)                                \
+  F(cpu_irq)                                     \
+  F(cpu_mali_irq)                                \
+  F(cpu_max_frequency_limit)                     \
+  F(cpu_min_frequency_limit)                     \
+  F(cpu_napi_gro)                                \
+  F(cpu_nice_user_time)                          \
+  F(cpu_nr_running)                              \
+  F(cpu_softirq_time)                            \
+  F(cpu_softirq)                                 \
+  F(cpu_system_mode_time)                        \
+  F(cpu_user_time)                               \
+  F(cpu_utilization)                             \
+  F(gpu_frequency)                               \
+  F(interconnect_events)                         \
+  F(irq_counter)                                 \
+  F(legacy_chrome_global_instants)               \
+  F(linux_device_frequency)                      \
+  F(linux_rpm)                                   \
+  F(pkvm_hypervisor)                             \
+  F(softirq_counter)                             \
+  F(thread)                                      \
+  F(track_event)                                 \
+  F(triggers)                                    \
+  F(unknown)
 
-  // General tracks.
-  kThread,
-  kChromeProcessInstant,
-  kTrackEvent,
-
-  // Gpu tracks.
-  kGpuFrequency,
-
-  // Cpu tracks.
-  kIrqCpu,
-  kSoftirqCpu,
-  kNapiGroCpu,
-  kMaliIrqCpu,
-  kFuncgraphCpu,
-  kPkvmHypervisor,
-
-  // Cpu counter tracks.
-  kCpuFrequency,
-  kCpuFrequencyThrottle,
-  kCpuMaxFrequencyLimit,
-  kCpuMinFrequencyLimit,
-
-  kCpuIdle,
-  kCpuIdleState,
-  kCpuUtilization,
-  kCpuCapacity,
-  kCpuNumberRunning,
-
-  // Time CPU spent in state.
-  kUserTime,
-  kNiceUserTime,
-  kSystemModeTime,
-  kIoWaitTime,
-  kIrqTime,
-  kSoftIrqTime,
-  kCpuIdleTime,
-
-  // Android begin.
-  // Energy estimation.
-  kAndroidEnergyEstimationBreakdown,
-  kAndroidEnergyEstimationBreakdownPerUid,
-  // GPU Work period from Android kernels.
-  kAndroidGpuWorkPeriod,
-  // Per-process LMK track.
-  kAndroidLmk,
-  // Android end.
-
-  // Linux begin.
-  kIrqCounter,
-  kSoftirqCounter,
-  kLinuxRuntimePowerManagement,
-  kLinuxDeviceFrequency,
-  // Linux end.
-
-  // Not set. Legacy, never use for new tracks.
-  // If set the classification can't be used to decide the tracks and
-  // dimensions + name should be used instead. Strongly discouraged.
-  kUnknown,
-
-  // Keep last and equal to max value.
-  kMax = kUnknown,
+#define PERFETTO_TRACK_CLASSIFICATION_ENUM(name) name,
+enum TrackClassification : size_t {
+  PERFETTO_TRACK_CLASSIFICATION(PERFETTO_TRACK_CLASSIFICATION_ENUM)
 };
 
-static inline const char* TrackClassificationToString(
-    TrackClassification type) {
-  switch (type) {
-    case TrackClassification::kTrigger:
-      return "triggers";
-    case TrackClassification::kInterconnect:
-      return "interconnect_events";
-    case TrackClassification::kChromeLegacyGlobalInstant:
-      return "legacy_chrome_global_instants";
-    case TrackClassification::kThread:
-      return "thread";
-    case TrackClassification::kChromeProcessInstant:
-      return "chrome_process_instant";
-    case TrackClassification::kLinuxRuntimePowerManagement:
-      return "linux_rpm";
-    case TrackClassification::kLinuxDeviceFrequency:
-      return "linux_device_frequency";
-    case TrackClassification::kTrackEvent:
-      return "track_event";
-    case TrackClassification::kIrqCounter:
-      return "irq_counter";
-    case TrackClassification::kSoftirqCounter:
-      return "softirq_counter";
-    case TrackClassification::kGpuFrequency:
-      return "gpu_frequency";
-    case TrackClassification::kFuncgraphCpu:
-      return "cpu_funcgraph";
-    case TrackClassification::kIrqCpu:
-      return "cpu_irq";
-    case TrackClassification::kIrqTime:
-      return "cpu_irq_time";
-    case TrackClassification::kMaliIrqCpu:
-      return "cpu_mali_irq";
-    case TrackClassification::kNapiGroCpu:
-      return "cpu_napi_gro";
-    case TrackClassification::kSoftirqCpu:
-      return "cpu_softirq";
-    case TrackClassification::kSoftIrqTime:
-      return "cpu_softirq_time";
-    case TrackClassification::kPkvmHypervisor:
-      return "pkvm_hypervisor";
-    case TrackClassification::kCpuFrequency:
-      return "cpu_frequency";
-    case TrackClassification::kCpuFrequencyThrottle:
-      return "cpu_frequency_throttle";
-    case TrackClassification::kCpuMinFrequencyLimit:
-      return "cpu_min_frequency_limit";
-    case TrackClassification::kCpuMaxFrequencyLimit:
-      return "cpu_max_frequency_limit";
-    case TrackClassification::kCpuCapacity:
-      return "cpu_capacity";
-    case TrackClassification::kCpuIdle:
-      return "cpu_idle";
-    case TrackClassification::kCpuIdleTime:
-      return "cpu_idle_time";
-    case TrackClassification::kCpuIdleState:
-      return "cpu_idle_state";
-    case TrackClassification::kIoWaitTime:
-      return "cpu_io_wait_time";
-    case TrackClassification::kCpuNumberRunning:
-      return "cpu_nr_running";
-    case TrackClassification::kCpuUtilization:
-      return "cpu_utilization";
-    case TrackClassification::kSystemModeTime:
-      return "cpu_system_mode_time";
-    case TrackClassification::kUserTime:
-      return "cpu_user_time";
-    case TrackClassification::kNiceUserTime:
-      return "cpu_nice_user_time";
-    case TrackClassification::kAndroidEnergyEstimationBreakdown:
-      return "android_energy_estimation_breakdown";
-    case TrackClassification::kAndroidEnergyEstimationBreakdownPerUid:
-      return "android_energy_estimation_breakdown_per_uid";
-    case TrackClassification::kAndroidGpuWorkPeriod:
-      return "android_gpu_work_period";
-    case TrackClassification::kAndroidLmk:
-      return "android_lmk";
-    case TrackClassification::kUnknown:
-      return "N/A";
-  }
-  PERFETTO_FATAL("For GCC");
+#define PERFETTO_TRACK_CLASSIFICATION_STR(name) #name,
+constexpr std::array kTrackClassificationStr{
+    PERFETTO_TRACK_CLASSIFICATION(PERFETTO_TRACK_CLASSIFICATION_STR)};
+
+constexpr const char* ToString(TrackClassification c) {
+  return kTrackClassificationStr[c];
 }
 
-}  // namespace perfetto::trace_processor
+}  // namespace perfetto::trace_processor::track_classification
 
 #endif  // SRC_TRACE_PROCESSOR_IMPORTERS_COMMON_TRACK_CLASSIFICATION_H_

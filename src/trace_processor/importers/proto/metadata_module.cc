@@ -105,7 +105,7 @@ void MetadataModule::ParseTrigger(int64_t ts, ConstBytes blob) {
   protos::pbzero::Trigger::Decoder trigger(blob.data, blob.size);
   StringId cat_id = kNullStringId;
   TrackId track_id = context_->track_tracker->InternGlobalTrack(
-      TrackClassification::kTrigger,
+      track_classification::triggers,
       TrackTracker::LegacyCharArrayName("Trace Triggers"));
   StringId name_id = context_->storage->InternString(trigger.trigger_name());
   context_->slice_tracker->Scoped(
@@ -128,8 +128,8 @@ void MetadataModule::ParseTrigger(int64_t ts, ConstBytes blob) {
 void MetadataModule::ParseChromeTrigger(int64_t ts, ConstBytes blob) {
   protos::pbzero::ChromeTrigger::Decoder trigger(blob.data, blob.size);
   StringId cat_id = kNullStringId;
-  TrackId track_id =
-      context_->track_tracker->InternGlobalTrack(TrackClassification::kTrigger);
+  TrackId track_id = context_->track_tracker->InternGlobalTrack(
+      track_classification::triggers);
   StringId name_id;
   if (trigger.has_trigger_name()) {
     name_id = context_->storage->InternString(trigger.trigger_name());

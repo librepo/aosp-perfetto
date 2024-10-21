@@ -172,7 +172,7 @@ TrackId TrackEventTracker::CreateTrackFromResolved(
             return it->second;
           }
           TrackId id = context_->track_tracker->CreateThreadTrack(
-              TrackClassification::kTrackEvent, track.utid(),
+              track_classification::track_event, track.utid(),
               TrackTracker::AutoName());
           thread_tracks_[track.utid()] = id;
           return id;
@@ -181,7 +181,7 @@ TrackId TrackEventTracker::CreateTrackFromResolved(
       }
       case ResolvedDescriptorTrack::Scope::kProcess:
         return context_->track_tracker->InternProcessTrack(
-            TrackClassification::kTrackEvent, track.upid());
+            track_classification::track_event, track.upid());
       case ResolvedDescriptorTrack::Scope::kGlobal:
         // Will be handled below.
         break;
@@ -192,15 +192,15 @@ TrackId TrackEventTracker::CreateTrackFromResolved(
     switch (track.scope()) {
       case ResolvedDescriptorTrack::Scope::kThread:
         return context_->track_tracker->CreateThreadCounterTrack(
-            TrackClassification::kTrackEvent, track.utid(),
+            track_classification::track_event, track.utid(),
             TrackTracker::AutoName());
       case ResolvedDescriptorTrack::Scope::kProcess:
         return context_->track_tracker->CreateProcessCounterTrack(
-            TrackClassification::kTrackEvent, track.upid(), std::nullopt,
+            track_classification::track_event, track.upid(), std::nullopt,
             TrackTracker::AutoName());
       case ResolvedDescriptorTrack::Scope::kGlobal:
         return context_->track_tracker->CreateCounterTrack(
-            TrackClassification::kTrackEvent, std::nullopt,
+            track_classification::track_event, std::nullopt,
             TrackTracker::AutoName());
     }
   }
@@ -208,17 +208,17 @@ TrackId TrackEventTracker::CreateTrackFromResolved(
   switch (track.scope()) {
     case ResolvedDescriptorTrack::Scope::kThread: {
       return context_->track_tracker->CreateThreadTrack(
-          TrackClassification::kTrackEvent, track.utid(),
+          track_classification::track_event, track.utid(),
           TrackTracker::AutoName());
     }
     case ResolvedDescriptorTrack::Scope::kProcess: {
       return context_->track_tracker->CreateProcessTrack(
-          TrackClassification::kTrackEvent, track.upid(), std::nullopt,
+          track_classification::track_event, track.upid(), std::nullopt,
           TrackTracker::AutoName());
     }
     case ResolvedDescriptorTrack::Scope::kGlobal: {
       return context_->track_tracker->CreateTrack(
-          TrackClassification::kTrackEvent, std::nullopt,
+          track_classification::track_event, std::nullopt,
           TrackTracker::AutoName());
     }
   }
