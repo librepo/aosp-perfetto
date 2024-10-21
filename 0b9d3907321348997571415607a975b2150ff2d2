@@ -16,6 +16,64 @@
       "message": "PTAnL, thanks!",
       "revId": "0b9d3907321348997571415607a975b2150ff2d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1caf0f51_5f8e26ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-21T21:57:33Z",
+      "side": 1,
+      "message": "LG % tiny comment thanks",
+      "revId": "0b9d3907321348997571415607a975b2150ff2d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b5c2837_4346baf1",
+        "filename": "ui/src/public/route_schema.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-21T21:57:33Z",
+      "side": 1,
+      "message": "just `table`?",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e4eee909_707318e4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/route_schema.ts",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "    table: z.string().optional().catch(undefined),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0b9d3907321348997571415607a975b2150ff2d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
