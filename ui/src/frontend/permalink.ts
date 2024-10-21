@@ -206,7 +206,9 @@ export async function loadPermalink(gcsFileName: string): Promise<void> {
     }
   }
   if (permalink.traceUrl) {
-    AppImpl.instance.openTraceFromUrl(permalink.traceUrl, serializedAppState);
+    globals.dispatch(
+      Actions.openTraceFromUrl({url: permalink.traceUrl, serializedAppState}),
+    );
   }
 
   if (error) {

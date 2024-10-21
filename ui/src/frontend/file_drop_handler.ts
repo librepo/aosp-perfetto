@@ -12,7 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {AppImpl} from '../core/app_impl';
+import {Actions} from '../common/actions';
+import {globals} from './globals';
 
 let lastDragTarget: EventTarget | null = null;
 
@@ -42,7 +43,7 @@ export function installFileDropHandler() {
       const file = evt.dataTransfer.files[0];
       // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
       if (file) {
-        AppImpl.instance.openTraceFromFile(file);
+        globals.dispatch(Actions.openTraceFromFile({file}));
       }
     }
     evt.preventDefault();

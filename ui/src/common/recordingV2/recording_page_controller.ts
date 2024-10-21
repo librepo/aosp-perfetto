@@ -14,7 +14,6 @@
 
 import {assertExists, assertTrue} from '../../base/logging';
 import {currentDateHourAndMinute} from '../../base/time';
-import {AppImpl} from '../../core/app_impl';
 import {raf} from '../../core/raf_scheduler';
 import {globals} from '../../frontend/globals';
 import {autosaveConfigStore} from '../../frontend/record_config';
@@ -307,11 +306,13 @@ export class RecordingPageController {
     if (this.tracingSessionWrapper !== tracingSessionWrapper) {
       return;
     }
-    AppImpl.instance.openTraceFromBuffer({
-      title: 'Recorded trace',
-      buffer: trace.buffer,
-      fileName: `trace_${currentDateHourAndMinute()}${TRACE_SUFFIX}`,
-    });
+    globals.dispatch(
+      Actions.openTraceFromBuffer({
+        title: 'Recorded trace',
+        buffer: trace.buffer,
+        fileName: `trace_${currentDateHourAndMinute()}${TRACE_SUFFIX}`,
+      }),
+    );
     this.clearRecordingState();
   }
 
