@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30ffe80d_39e1958f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1965056
+      },
+      "writtenOn": "2024-10-21T19:37:50Z",
+      "side": 1,
+      "message": "This table without slicing by charging and screen state is beneficial. Can we remove the prefix _ and call this android_job_scheduler_states and the one below to android_job_scheduler_states_sliced_by_screen_charging_states or something close to that?",
+      "range": {
+        "startLine": 176,
+        "startChar": 22,
+        "endLine": 176,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "14d3d65e_19393006",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+              "range": {
+                "startLine": 176,
+                "startChar": 0,
+                "endLine": 177,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO TABLE android_job_scheduler_states AS\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+              "range": {
+                "startLine": 212,
+                "startChar": 0,
+                "endLine": 213,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO TABLE android_job_scheduler_states_sliced(\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+              "range": {
+                "startLine": 322,
+                "startChar": 0,
+                "endLine": 323,
+                "endChar": 0
+              },
+              "replacement": "        android_job_scheduler_states),\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+              "range": {
+                "startLine": 326,
+                "startChar": 0,
+                "endLine": 327,
+                "endChar": 0
+              },
+              "replacement": "  JOIN android_job_scheduler_states js ON js.id \u003d ii.id_1;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d0a83929d809fe65ec945c8095f18ed3dda9ebe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
