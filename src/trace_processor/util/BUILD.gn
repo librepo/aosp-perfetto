@@ -135,6 +135,7 @@ source_set("descriptors") {
     ":util",
     "../../../gn:default_deps",
     "../../../protos/perfetto/common:zero",
+    "../../../protos/perfetto/trace/track_event:options_zero",
     "../../../protos/perfetto/trace_processor:zero",
     "../../base",
     "../../protozero",

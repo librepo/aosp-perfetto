@@ -364,6 +364,7 @@ perfetto_cc_library(
                ":protos_perfetto_trace_statsd_zero",
                ":protos_perfetto_trace_sys_stats_zero",
                ":protos_perfetto_trace_system_info_zero",
+               ":protos_perfetto_trace_track_event_options_zero",
                ":protos_perfetto_trace_track_event_zero",
                ":protos_perfetto_trace_translation_zero",
                ":protos_third_party_pprof_zero",
@@ -4126,6 +4127,7 @@ perfetto_proto_library(
         ":protos_perfetto_trace_statsd_protos",
         ":protos_perfetto_trace_sys_stats_protos",
         ":protos_perfetto_trace_system_info_protos",
+        ":protos_perfetto_trace_track_event_options_protos",
         ":protos_perfetto_trace_track_event_protos",
         ":protos_perfetto_trace_translation_protos",
     ],
@@ -4228,6 +4230,7 @@ perfetto_proto_library(
     name = "chromium_proto",
     visibility = PERFETTO_CONFIG.public_visibility,
     deps = [
+        ":protos_perfetto_trace_track_event_options_protos",
         ":protos_perfetto_trace_track_event_protos",
         ":protos_third_party_chromium_protos",
     ],
@@ -5147,8 +5150,9 @@ perfetto_proto_library(
         PERFETTO_CONFIG.proto_library_visibility,
     ],
     deps = [
+        ":protos_perfetto_trace_track_event_options_protos",
         ":protos_perfetto_trace_track_event_protos",
-    ],
+    ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto,
     exports = [
         ":protos_perfetto_trace_track_event_protos",
     ],
@@ -5530,8 +5534,9 @@ perfetto_proto_library(
         ":protos_perfetto_trace_chrome_protos",
         ":protos_perfetto_trace_gpu_protos",
         ":protos_perfetto_trace_profiling_protos",
+        ":protos_perfetto_trace_track_event_options_protos",
         ":protos_perfetto_trace_track_event_protos",
-    ],
+    ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto,
 )
 
 # GN target: //protos/perfetto/trace/interned_data:zero
@@ -5546,6 +5551,7 @@ perfetto_cc_protozero_library(
         ":protos_perfetto_trace_gpu_zero",
         ":protos_perfetto_trace_interned_data_protos",
         ":protos_perfetto_trace_profiling_zero",
+        ":protos_perfetto_trace_track_event_options_source_set",
         ":protos_perfetto_trace_track_event_zero",
     ],
 )
@@ -5651,9 +5657,10 @@ perfetto_proto_library(
         ":protos_perfetto_trace_statsd_protos",
         ":protos_perfetto_trace_sys_stats_protos",
         ":protos_perfetto_trace_system_info_protos",
+        ":protos_perfetto_trace_track_event_options_protos",
         ":protos_perfetto_trace_track_event_protos",
         ":protos_perfetto_trace_translation_protos",
-    ],
+    ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto,
     exports = [
         ":protos_perfetto_trace_track_event_protos",
     ],
@@ -5695,6 +5702,7 @@ perfetto_cc_protozero_library(
         ":protos_perfetto_trace_statsd_zero",
         ":protos_perfetto_trace_sys_stats_zero",
         ":protos_perfetto_trace_system_info_zero",
+        ":protos_perfetto_trace_track_event_options_source_set",
         ":protos_perfetto_trace_track_event_zero",
         ":protos_perfetto_trace_translation_zero",
     ],
@@ -5916,6 +5924,7 @@ perfetto_cc_protozero_library(
 perfetto_cc_protocpp_library(
     name = "protos_perfetto_trace_track_event_cpp",
     deps = [
+        ":protos_perfetto_trace_track_event_options_source_set",
         ":protos_perfetto_trace_track_event_protos",
     ],
 )
@@ -5928,6 +5937,27 @@ perfetto_proto_descriptor(
     ],
     outs = [
         "protos_perfetto_trace_track_event_descriptor.bin",
+    ],
+)
+
+# GN target: //protos/perfetto/trace/track_event:options_source_set
+perfetto_proto_library(
+    name = "protos_perfetto_trace_track_event_options_protos",
+    srcs = [
+        "protos/perfetto/trace/track_event/options.proto",
+    ],
+    visibility = [
+        PERFETTO_CONFIG.proto_library_visibility,
+    ],
+    deps = [
+    ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto,
+)
+
+# GN target: //protos/perfetto/trace/track_event:options_zero
+perfetto_cc_protozero_library(
+    name = "protos_perfetto_trace_track_event_options_zero",
+    deps = [
+        ":protos_perfetto_trace_track_event_options_protos",
     ],
 )
 
@@ -5966,12 +5996,16 @@ perfetto_proto_library(
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
     ],
+    deps = [
+        ":protos_perfetto_trace_track_event_options_protos",
+    ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto,
 )
 
 # GN target: //protos/perfetto/trace/track_event:zero
 perfetto_cc_protozero_library(
     name = "protos_perfetto_trace_track_event_zero",
     deps = [
+        ":protos_perfetto_trace_track_event_options_source_set",
         ":protos_perfetto_trace_track_event_protos",
     ],
 )
@@ -6016,8 +6050,9 @@ perfetto_proto_library(
         PERFETTO_CONFIG.proto_library_visibility,
     ],
     deps = [
+        ":protos_perfetto_trace_track_event_options_protos",
         ":protos_perfetto_trace_track_event_protos",
-    ],
+    ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto,
     exports = [
         ":protos_perfetto_trace_track_event_protos",
     ],
@@ -6563,6 +6598,7 @@ perfetto_cc_library(
                ":protos_perfetto_trace_statsd_zero",
                ":protos_perfetto_trace_sys_stats_zero",
                ":protos_perfetto_trace_system_info_zero",
+               ":protos_perfetto_trace_track_event_options_zero",
                ":protos_perfetto_trace_track_event_zero",
                ":protos_perfetto_trace_translation_zero",
                ":protos_third_party_pprof_zero",
@@ -6753,6 +6789,7 @@ perfetto_cc_binary(
                ":protos_perfetto_trace_statsd_zero",
                ":protos_perfetto_trace_sys_stats_zero",
                ":protos_perfetto_trace_system_info_zero",
+               ":protos_perfetto_trace_track_event_options_zero",
                ":protos_perfetto_trace_track_event_zero",
                ":protos_perfetto_trace_translation_zero",
                ":protos_third_party_pprof_zero",
@@ -7014,6 +7051,7 @@ perfetto_cc_binary(
                ":protos_perfetto_trace_statsd_zero",
                ":protos_perfetto_trace_sys_stats_zero",
                ":protos_perfetto_trace_system_info_zero",
+               ":protos_perfetto_trace_track_event_options_zero",
                ":protos_perfetto_trace_track_event_zero",
                ":protos_perfetto_trace_translation_zero",
                ":protos_third_party_pprof_zero",

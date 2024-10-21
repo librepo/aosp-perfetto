@@ -96,7 +96,6 @@ def create_metrics_message_factory(metrics_descriptor_paths):
   return create_message_factory(metrics_descriptor_paths,
                                 'perfetto.protos.TraceMetrics')
 
-
 def read_descriptor(file_name):
   with open(file_name, 'rb') as f:
     contents = f.read()

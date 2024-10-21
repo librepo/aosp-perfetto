@@ -1,0 +1,40 @@
+/*
+ * Copyright (C) 2024 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+
+import "google/protobuf/descriptor.proto";
+
+package perfetto.protos;
+
+message PerfettoTrackEventArgsOptions {
+  // Can be applied to an int (typically int64) argument to specify that it is a
+  // unique id in the given namespace. When encountering this field, it will map
+  // the values into a uint32_t, which then can be used as a unique id in
+  // stdlib.
+  //
+  // Useful for the cases when the emitter uses a random int64 value to connect
+  // a number of different events together and wants to use it as a unique id in
+  // PerfettoSQL / stdlib (which supports only uint32 ids). This option will
+  // instruct the parser to map the values into a uint32_t as parse time.
+  optional string id_namespace = 1;
+}
+
+extend google.protobuf.FieldOptions {
+  // 1156 is the custom options field number reserved for Perfetto:
+  // https://github.com/protocolbuffers/protobuf/blob/main/docs/options.md#existing-registered-extensions
+  optional PerfettoTrackEventArgsOptions perfetto = 1156;
+}

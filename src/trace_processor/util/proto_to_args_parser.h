@@ -20,6 +20,7 @@
 #include <functional>
 
 #include "perfetto/base/status.h"
+#include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/protozero/field.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "src/trace_processor/util/descriptors.h"
@@ -245,6 +246,12 @@ class ProtoToArgsParser {
                                  ParsingOverrideForType parsing_override);
 
  private:
+  struct FieldOptions {
+    explicit FieldOptions(const std::vector<uint8_t>& data);
+
+    std::optional<std::string> id_namespace;
+  };
+
   base::Status ParseField(const FieldDescriptor& field_descriptor,
                           int repeated_field_number,
                           protozero::Field field,
@@ -278,13 +285,29 @@ class ProtoToArgsParser {
                                     int* unknown_extensions);
 
   base::Status ParseSimpleField(const FieldDescriptor& desciptor,
+                                const FieldOptions& options,
                                 const protozero::Field& field,
                                 Delegate& delegate);
+
+  base::Status ParseIntField(int64_t value,
+                             const FieldOptions& options,
+                             Delegate& delegate);
+
+  base::Status ParseUnsignedIntField(uint64_t value,
+                                     const FieldOptions& options,
+                                     Delegate& delegate);
+
+  // Condenses a random int64 id into a uint32_t id on per-namespace basis.
+  // See PerfettoTrackEventArgsOptions.id_namespace for more details.
+  uint32_t TranslateId(const std::string& id_namespace, int64_t raw_id);
 
   std::unordered_map<std::string, ParsingOverrideForField> field_overrides_;
   std::unordered_map<std::string, ParsingOverrideForType> type_overrides_;
   const DescriptorPool& pool_;
   Key key_prefix_;
+  // A map from raw id to condensed id for each namespace.
+  base::FlatHashMap<std::string, base::FlatHashMap<int64_t, uint32_t>>
+      namespaced_id_translations_;
 };
 
 }  // namespace util
