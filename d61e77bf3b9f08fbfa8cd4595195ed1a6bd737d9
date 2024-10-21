@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23716e8a_ec32e95f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-21T12:06:08Z",
+      "side": 1,
+      "message": "PTAL: lost your +2 because of a file change.",
+      "revId": "d61e77bf3b9f08fbfa8cd4595195ed1a6bd737d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
