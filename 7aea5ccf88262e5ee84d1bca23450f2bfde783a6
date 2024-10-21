@@ -46,6 +46,30 @@
       },
       "revId": "7aea5ccf88262e5ee84d1bca23450f2bfde783a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4875a51_dfd15b02",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3781,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-21T13:09:25Z",
+      "side": 1,
+      "message": "Shouldn\u0027t intern counter track have exactly the same API?",
+      "parentUuid": "63ebb23d_5c6d19f0",
+      "range": {
+        "startLine": 3778,
+        "startChar": 13,
+        "endLine": 3781,
+        "endChar": 69
+      },
+      "revId": "7aea5ccf88262e5ee84d1bca23450f2bfde783a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
