@@ -33,6 +33,24 @@
       "message": "shouldn\u0027t reorderNamespace just be the workspace (or workspace ID, if we have any) they belong to?",
       "revId": "584e41fa174157d8016f47fbe016dae364003153",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d11d904_2c8dcf22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-21T13:13:12Z",
+      "side": 1,
+      "message": "There is an edge-case where there is currently no way for users to insert tracks into parent tracks (groups) if those groups are empty. This is because there is no \u0027insert as child\u0027 mechanism in the drag drop implementation. Tracks may only be arranged before and after others.\n\nThis is an edge case, but one that is likely to come up if the mechanism is in general use.\n\nIn an attempt to only release features that are fully working, I\u0027ll park this one for a while as it\u0027s not currently the highest priority.",
+      "parentUuid": "93b16295_9b1d383d",
+      "revId": "584e41fa174157d8016f47fbe016dae364003153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
