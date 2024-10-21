@@ -37,6 +37,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe67433d_339749f0",
+        "filename": "src/trace_processor/importers/ftrace/gpu_work_period_tracker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-21T11:14:34Z",
+      "side": 1,
+      "message": "I don\u0027t like that we started to push nulls into non optional type. You wanted to have non optional name to always have a name, but this doesn\u0027t fix anything.",
+      "range": {
+        "startLine": 48,
+        "startChar": 39,
+        "endLine": 48,
+        "endChar": 52
+      },
+      "revId": "63855625fa6910f95c0df1a17385acbf80126d30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50fb85d6_b5ff659d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/gpu/work_period.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-21T11:14:34Z",
+      "side": 1,
+      "message": "Joinable with `track.id`.",
+      "range": {
+        "startLine": 21,
+        "startChar": 30,
+        "endLine": 21,
+        "endChar": 38
+      },
+      "revId": "63855625fa6910f95c0df1a17385acbf80126d30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7dcddcc_c721ffd5",
+        "filename": "ui/src/plugins/com.android.GpuWorkPeriod/index.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-21T11:14:34Z",
+      "side": 1,
+      "message": "can we just depend on track in the UI? I find this solution slightly messy and, considering most of similar example will be able to depend on track, there is no big reason to do it this way. (I don\u0027t know how to state it but I would like to have less dependencies)",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 40
+      },
+      "revId": "63855625fa6910f95c0df1a17385acbf80126d30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd275478_b2e61219",
         "filename": "ui/src/public/standard_groups.ts",
         "patchSetId": 13
