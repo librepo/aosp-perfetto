@@ -16,6 +16,24 @@
       "message": "This is very cool! Moving primiano@ to reviewer per Steve\u0027s comment.\n\nI\u0027m having a bit of trouble following in the CL and I\u0027m curious, the two tables I\u0027m familiar with using here are \u0027slice\u0027 and \u0027thread_state\u0027 (this is basically adding support for thread_state from our discussion in b/366076732). \n\nAre there other tables that this change gives us access to for deeplinking purposes too? Or just these two for now?",
       "revId": "354fde749d7cbfec1caa013dd3c4dfb9f79376f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b2a478e_37bf2c36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-21T14:05:46Z",
+      "side": 1,
+      "message": "For now I think it\u0027s just slice and thread_state but I think we can register resolvers for other tables. @stevegolton@google.com to confirm",
+      "parentUuid": "b33f5777_462fc56e",
+      "revId": "354fde749d7cbfec1caa013dd3c4dfb9f79376f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
