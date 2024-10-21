@@ -336,8 +336,10 @@ TrackId TrackTracker::InternThreadTrack(UniqueTid utid) {
   return track_id;
 }
 
-TrackId TrackTracker::LegacyInternThreadCounterTrack(StringId name,
-                                                     UniqueTid utid) {
+TrackId TrackTracker::InternThreadCounterTrack(
+    TrackClassification classification,
+    UniqueTid utid,
+    StringId name) {
   TrackMapKey key;
   key.classification = TrackClassification::kUnknown;
 

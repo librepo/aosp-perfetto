@@ -1922,7 +1922,7 @@ void FtraceParser::ParseIonHeapGrowOrShrink(int64_t timestamp,
   // TODO(b/121331269): these should really be instant events.
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
   track = context_->track_tracker->LegacyInternThreadCounterTrack(
-      change_name_id, utid);
+      TrackClassification::kIonChange, utid, change_name_id);
   context_->event_tracker->PushCounter(
       timestamp, static_cast<double>(change_bytes), track);
 

@@ -188,6 +188,11 @@ class TrackTracker {
   // Interns a counter track associated with a GPU into the storage.
   TrackId InternGpuCounterTrack(TrackClassification, uint32_t gpu_id);
 
+  // Interns a counter track associated with a thread into the storage.
+  TrackId InternThreadCounterTrack(TrackClassification,
+                                   UniqueTid,
+                                   StringId name);
+
   // Everything below this point are legacy functions and should no longer be
   // used.
 
@@ -208,8 +213,6 @@ class TrackTracker {
                                        tables::PerfSessionTable::Id,
                                        uint32_t cpu,
                                        bool is_timebase);
-
-  TrackId LegacyInternThreadCounterTrack(StringId name, UniqueTid);
 
   TrackId LegacyInternGpuTrack(const tables::GpuTrackTable::Row&);
 
