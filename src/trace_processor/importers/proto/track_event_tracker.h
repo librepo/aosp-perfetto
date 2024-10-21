@@ -39,6 +39,13 @@ class TrackEventTracker {
   // Data from TrackDescriptor proto used to reserve a track before interning it
   // with |TrackTracker|.
   struct DescriptorTrackReservation {
+    // Maps to TrackDescriptor::ChildTracksOrdering proto values
+    enum class ChildTracksOrdering {
+      kUnknown = 0,
+      kLexicographic = 1,
+      kChronological = 2,
+      kExplicit = 3,
+    };
     struct CounterDetails {
       StringId category = kNullStringId;
       int64_t unit_multiplier = 1;
@@ -64,6 +71,10 @@ class TrackEventTracker {
 
     // For counter tracks.
     std::optional<CounterDetails> counter_details;
+
+    // For UI visualisation
+    ChildTracksOrdering ordering = ChildTracksOrdering::kUnknown;
+    std::optional<int32_t> visualization_order_z_index;
 
     // Whether |other| is a valid descriptor for this track reservation. A track
     // should always remain nested underneath its original parent.
@@ -210,6 +221,11 @@ class TrackEventTracker {
   const StringId is_root_in_scope_key_ = kNullStringId;
   const StringId category_key_ = kNullStringId;
   const StringId has_first_packet_on_sequence_key_id_ = kNullStringId;
+  const StringId child_ordering_key_ = kNullStringId;
+  const StringId explicit_id_ = kNullStringId;
+  const StringId lexicographic_id_ = kNullStringId;
+  const StringId chronological_id_ = kNullStringId;
+  const StringId visualization_order_z_index_key_ = kNullStringId;
 
   const StringId descriptor_source_ = kNullStringId;
 
