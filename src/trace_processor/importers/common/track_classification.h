@@ -82,6 +82,8 @@ enum class TrackClassification : size_t {
   kAndroidEnergyEstimationBreakdownPerUid,
   // GPU Work period from Android kernels.
   kAndroidGpuWorkPeriod,
+  // Per-process LMK track.
+  kAndroidLmk,
   // Android end.
 
   // Linux begin.
@@ -183,6 +185,8 @@ static inline const char* TrackClassificationToString(
       return "android_energy_estimation_breakdown_per_uid";
     case TrackClassification::kAndroidGpuWorkPeriod:
       return "android_gpu_work_period";
+    case TrackClassification::kAndroidLmk:
+      return "android_lmk";
     case TrackClassification::kUnknown:
       return "N/A";
   }
