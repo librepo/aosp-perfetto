@@ -62,6 +62,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abd56719_4137203d",
+        "filename": "src/trace_processor/importers/common/async_track_set_tracker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-21T12:17:15Z",
+      "side": 1,
+      "message": "We are calling CreateTrack not InternTrack",
+      "parentUuid": "885e5661_5ae87066",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 48
+      },
+      "revId": "8cbfb8e5f43f8dea1df1d1d81f2c4b82e1692101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21a646fe_523c492b",
@@ -75,6 +99,30 @@
       "writtenOn": "2024-10-21T11:48:23Z",
       "side": 1,
       "message": "Add a comment here for how to use TrackName. And maybe callback should be in front of TrackName, as I hope for it to be used more often than TrackName (which is an issue when we depend on default values).",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 61
+      },
+      "revId": "8cbfb8e5f43f8dea1df1d1d81f2c4b82e1692101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "590097d0_db18472c",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-21T12:17:15Z",
+      "side": 1,
+      "message": "Done. And yeah that makes sense but I don\u0027t want to change that right now as it will cause a ton of merge conflicts for later CLs. I\u0027ll make everything consistent later and part of that I\u0027ll do the move.",
+      "parentUuid": "21a646fe_523c492b",
       "range": {
         "startLine": 185,
         "startChar": 0,
