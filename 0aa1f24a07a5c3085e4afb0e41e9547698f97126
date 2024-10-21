@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d23f0bd_927e4773",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-21T11:41:48Z",
+      "side": 1,
+      "message": "@primiano@google.com This is somewhat a WIP CL, but I wanted to get some early feedback on whether you think this is the correct approach (% extension API I\u0027ve commented on below).",
+      "revId": "0aa1f24a07a5c3085e4afb0e41e9547698f97126",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48b659b2_9ed610be",
+        "filename": "ui/src/plugins/dev.perfetto.ExampleNestedTracks/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-21T11:41:48Z",
+      "side": 1,
+      "message": "@primiano@google.com I\u0027m struggling to get the abstract base class technique we were discussing working TBH, so using this as a placeholder. Let me know if we can land this as-is or whether you\u0027d like me to get it working before landing.",
+      "range": {
+        "startLine": 72,
+        "startChar": 51,
+        "endLine": 72,
+        "endChar": 56
+      },
+      "revId": "0aa1f24a07a5c3085e4afb0e41e9547698f97126",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
