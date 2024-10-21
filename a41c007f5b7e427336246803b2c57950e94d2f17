@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef2e3ecc_b33f3d59",
+        "filename": "src/base/intrusive_tree.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-10-21T08:23:35Z",
+      "side": 1,
+      "message": "what about `T\u0026` ?",
+      "range": {
+        "startLine": 135,
+        "startChar": 14,
+        "endLine": 135,
+        "endChar": 16
+      },
+      "revId": "a41c007f5b7e427336246803b2c57950e94d2f17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c303b9a_1e7b5e96",
+        "filename": "src/base/intrusive_tree.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-10-21T08:23:35Z",
+      "side": 1,
+      "message": "what about returning `Iterator`?",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 10
+      },
+      "revId": "a41c007f5b7e427336246803b2c57950e94d2f17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10515fbe_96e7a1e9",
+        "filename": "src/base/intrusive_tree.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-10-21T08:23:35Z",
+      "side": 1,
+      "message": "could we return an Iterator pointing to the next element? Same as the STL containers do. It\u0027d be handy in the protovm when we need to convert an IndexedRepeatedField to MappedRepeatedField, i.e. extract from one map and insert into another.",
+      "range": {
+        "startLine": 196,
+        "startChar": 2,
+        "endLine": 196,
+        "endChar": 6
+      },
+      "revId": "a41c007f5b7e427336246803b2c57950e94d2f17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75b2631e_545642f3",
+        "filename": "src/base/intrusive_tree.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-10-21T08:23:35Z",
+      "side": 1,
+      "message": "`T\u0026`?",
+      "range": {
+        "startLine": 196,
+        "startChar": 14,
+        "endLine": 196,
+        "endChar": 16
+      },
+      "revId": "a41c007f5b7e427336246803b2c57950e94d2f17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "532afdd1_f9abe4ef",
+        "filename": "src/base/intrusive_tree.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-10-21T08:23:35Z",
+      "side": 1,
+      "message": "Nice! Thus T can have multiple RBNode members and we could insert it into different maps using different keys",
+      "range": {
+        "startLine": 208,
+        "startChar": 2,
+        "endLine": 213,
+        "endChar": 3
+      },
+      "revId": "a41c007f5b7e427336246803b2c57950e94d2f17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
