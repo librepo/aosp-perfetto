@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {NUM, STR_NULL} from '../../trace_processor/query_result';
-import {AsyncSliceTrack} from '../../core_plugins/async_slices/async_slice_track';
+import {AsyncSliceTrack} from '../dev.perfetto.AsyncSlices/async_slice_track';
 import {NewTrackArgs} from '../../frontend/track';
 import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 import {Trace} from '../../public/trace';
@@ -33,6 +33,10 @@ class SuspendResumeSliceTrack extends AsyncSliceTrack {
 
   onSliceClick(args: OnSliceClickArgs<Slice>) {
     this.trace.selection.selectTrackEvent(this.uri, args.slice.id);
+  }
+
+  override detailsPanel() {
+    return new SuspendResumeDetailsPanel(this.trace);
   }
 }
 
@@ -81,7 +85,6 @@ class SuspendResumeLatency implements PerfettoPlugin {
         kind: SLICE_TRACK_KIND,
       },
       track: new SuspendResumeSliceTrack({uri, trace: ctx}, maxDepth, trackIds),
-      detailsPanel: () => new SuspendResumeDetailsPanel(ctx),
     });
 
     // Display the track in the UI.
