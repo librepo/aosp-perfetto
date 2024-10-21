@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8670ada9_02dd0378",
+        "filename": "src/trace_processor/importers/common/track_classification.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-21T12:07:17Z",
+      "side": 1,
+      "message": "This is necessary to distinguish it from the actual irq slice tracks.",
+      "parentUuid": "fb576f3f_99641cec",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 18
+      },
+      "revId": "13e55bba42e6a0095c7457a1f4cbec91e4c9cdac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55c92f64_7fc0887d",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-21T11:19:25Z",
       "side": 1,
       "message": "Hmm, are all of those includes needed for this change? I\u0027m slightly surprised and don\u0027t see the immediate reason for them.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "13e55bba42e6a0095c7457a1f4cbec91e4c9cdac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "586909a1_50ef6947",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-21T12:07:17Z",
+      "side": 1,
+      "message": "They were missing before. I\u0027m adding headers for IWYU while I\u0027m here.",
+      "parentUuid": "55c92f64_7fc0887d",
       "range": {
         "startLine": 19,
         "startChar": 0,
