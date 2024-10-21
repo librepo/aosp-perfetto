@@ -177,7 +177,8 @@ TrackId TrackEventTracker::CreateTrackFromResolved(
         return context_->track_tracker->InternThreadTrack(track.utid());
       }
       case ResolvedDescriptorTrack::Scope::kProcess:
-        return context_->track_tracker->InternProcessTrack(track.upid());
+        return context_->track_tracker->InternProcessTrack(
+            TrackClassification::kProcess, track.upid());
       case ResolvedDescriptorTrack::Scope::kGlobal:
         // Will be handled below.
         break;
