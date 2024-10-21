@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc6a177_2928cf52",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-21T11:25:45Z",
+      "side": 1,
+      "message": "I\u0027d rather see this as optional. The fact that names are inherently optional are implementation detail + in the future we want to introduce nullability in the string columns, so this will require further work. Plus, this way we can\u0027t see from the schema easily if this can be null or not. Please mark this as optional, here and below.",
+      "range": {
+        "startLine": 140,
+        "startChar": 22,
+        "endLine": 140,
+        "endChar": 51
+      },
+      "revId": "f0ceadf94a3ade286cdd4eae472f4caea77cd5ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
