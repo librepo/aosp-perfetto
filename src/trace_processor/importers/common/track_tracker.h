@@ -239,12 +239,6 @@ class TrackTracker {
                                        uint32_t cpu,
                                        bool is_timebase);
 
-  // Interns a Fuchsia async track into the storage.
-  // TODO(mayzner): Remove when all usages migrated to new track design.
-  TrackId LegacyInternFuchsiaAsyncTrack(StringId name,
-                                        uint32_t upid,
-                                        int64_t correlation_id);
-
  private:
   friend class AsyncTrackSetTracker;
   friend class TrackEventTracker;
