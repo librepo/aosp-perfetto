@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f1c3f6_0e4e6a90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-21T12:31:17Z",
+      "side": 1,
+      "message": "I\u0027m keeping myself focused on only what\u0027s necessary right now. While yes nice to have I need to find a trace, write the test etc which is defocusing.",
+      "parentUuid": "3a3733b5_36ad9cec",
+      "revId": "13e55bba42e6a0095c7457a1f4cbec91e4c9cdac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb576f3f_99641cec",
