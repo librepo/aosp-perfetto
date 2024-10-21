@@ -47,4 +47,8 @@ export interface App {
    * Navigate to a new page.
    */
   navigate(newHash: string): void;
+
+  registerExtension(name: string, extension: unknown): void;
+
+  getExtension<T>(name: string): T;
 }

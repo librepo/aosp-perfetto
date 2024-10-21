@@ -370,6 +370,14 @@ export class TraceImpl implements Trace {
   navigate(newHash: string): void {
     this.appImpl.navigate(newHash);
   }
+
+  registerExtension(name: string, ext: unknown): void {
+    this.appImpl.registerExtension(name, ext);
+  }
+
+  getExtension<T>(name: string): T {
+    return this.appImpl.getExtension<T>(name);
+  }
 }
 
 // A convenience interface to inject the App in Mithril components.

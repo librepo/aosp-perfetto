@@ -53,6 +53,7 @@ export class AppContext {
   readonly omniboxMgr = new OmniboxManagerImpl();
   readonly sidebarMgr = new SidebarManagerImpl();
   readonly pluginMgr: PluginManager;
+  readonly extensions = new Map<string, unknown>();
   newEngineMode: NewEngineMode = 'USE_HTTP_RPC_IF_AVAILABLE';
   initialRouteArgs: RouteArgs;
   isLoadingTrace = false; // Set when calling openTrace().
@@ -252,5 +253,13 @@ export class AppImpl implements App {
 
   navigate(newHash: string): void {
     Router.navigate(newHash);
+  }
+
+  registerExtension(name: string, ext: unknown): void {
+    this.appCtx.extensions.set(name, ext);
+  }
+
+  getExtension<T>(name: string): T {
+    return this.appCtx.extensions.get(name) as T;
   }
 }

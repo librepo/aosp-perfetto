@@ -19,6 +19,7 @@ import {
   SimpleSliceTrackConfig,
 } from '../../frontend/simple_slice_track';
 import {TrackNode} from '../../public/workspace';
+import {ExampleGroupApi} from '../dev.perfetto.ExampleGroups';
 
 class Plugin implements PerfettoPlugin {
   async onTraceLoad(ctx: Trace): Promise<void> {
@@ -68,7 +69,9 @@ class Plugin implements PerfettoPlugin {
     const track121 = new TrackNode({uri, title: '1.2.1'});
     const track21 = new TrackNode({uri, title: '2.1'});
 
-    ctx.workspace.addChildInOrder(trackRoot);
+    const ext = ctx.getExtension<ExampleGroupApi>('group');
+    ext.addTrack(trackRoot);
+
     trackRoot.addChildLast(track1);
     trackRoot.addChildLast(track2);
     track1.addChildLast(track11);
@@ -81,4 +84,5 @@ class Plugin implements PerfettoPlugin {
 export const plugin: PluginDescriptor = {
   pluginId: 'dev.perfetto.ExampleNestedTracks',
   plugin: Plugin,
+  dependencies: ['dev.perfetto.ExampleGroups'],
 };
