@@ -1,0 +1,195 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad30c671_4cc4e7a6",
+        "filename": "src/base/intrusive_tree.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-21T01:16:57Z",
+      "side": 1,
+      "message": "So one thing I\u0027ve learned over time is that when doing templated classes like this, it\u0027s really good for binary size reasons if we can split this into a base class (which is non templated) and a derived class which is. I feel like it would not be too much effort to do that for this class, can we try that if possible? (I actually really wish we had done this for FlatHashMap, I think it would probably saved 10s of KB of binary size just by itself).",
+      "range": {
+        "startLine": 96,
+        "startChar": 60,
+        "endLine": 98,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f84ec8f4_c8a8a6fa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/base/intrusive_tree.h",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "template \u003ctypename T\u003e\nclass IntrusiveTreeBase {\n"
+            },
+            {
+              "path": "src/base/intrusive_tree.h",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/base/intrusive_tree.h",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "  using value_type \u003d T;  // for std::iterator_traits\n"
+            },
+            {
+              "path": "src/base/intrusive_tree.h",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 160,
+                "endChar": 0
+              },
+              "replacement": " protected:\n  IntrusiveTreeBase() \u003d default;\n  ~IntrusiveTreeBase() \u003d default;\n\n  // T is the class that has one or more IntrusiveTreeNode as fiels.\n  // Traits defines the key type, getter and offset between node and T.\n  // Traits is separate to allow the same T to be part of different trees (which\n  // necessitate a different Traits, at very least for the offset).\n  template \u003ctypename T, typename Traits\u003e\n  class Impl : public IntrusiveTreeBase\u003cT\u003e {\n   public:\n    using Key \u003d typename Traits::KeyType;\n\n    bool Insert(T* entry) {\n      // The insertion preamble is inlined because it\u0027s few instructions and\n      // out-lining it would require std::function indirections for getting the\n      // key and the comparator.\n      int comp \u003d 0;\n      internal::RBNode* tmp \u003d root_;\n      internal::RBNode* parent \u003d nullptr;\n      internal::RBNode* const entry_node \u003d nodeof(entry);\n      while (tmp) {\n        parent \u003d tmp;\n        comp \u003d key_compare(entry_node, parent);\n        if (comp \u003c 0) {\n          tmp \u003d tmp-\u003eleft;\n        } else if (comp \u003e 0) {\n          tmp \u003d tmp-\u003eright;\n        } else {\n          return false;  // The key exists already.\n        }\n      }  // while(tmp)\n      entry_node-\u003eleft \u003d entry_node-\u003eright \u003d nullptr;\n      entry_node-\u003eparent \u003d parent;\n      entry_node-\u003ecolor \u003d internal::RBColor::RED;\n      if (parent) {\n        if (comp \u003c 0) {\n          PERFETTO_DCHECK(parent-\u003eleft \u003d\u003d nullptr);\n          parent-\u003eleft \u003d entry_node;\n        } else {\n          PERFETTO_DCHECK(parent-\u003eright \u003d\u003d nullptr);\n          parent-\u003eright \u003d entry_node;\n        }\n"
+            },
+            {
+              "path": "src/base/intrusive_tree.h",
+              "range": {
+                "startLine": 161,
+                "startChar": 0,
+                "endLine": 162,
+                "endChar": 0
+              },
+              "replacement": "        root_ \u003d nodeof(entry);\n"
+            },
+            {
+              "path": "src/base/intrusive_tree.h",
+              "range": {
+                "startLine": 163,
+                "startChar": 0,
+                "endLine": 177,
+                "endChar": 0
+              },
+              "replacement": "      internal::RBInsertColor(\u0026root_, entry_node);\n      return true;\n"
+            },
+            {
+              "path": "src/base/intrusive_tree.h",
+              "range": {
+                "startLine": 178,
+                "startChar": 0,
+                "endLine": 181,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/base/intrusive_tree.h",
+              "range": {
+                "startLine": 182,
+                "startChar": 0,
+                "endLine": 193,
+                "endChar": 0
+              },
+              "replacement": "    const T* Find(const Key\u0026 key) const {\n      internal::RBNode* tmp \u003d root_;\n      while (tmp) {\n        int comp \u003d\n            internal::KeyCompare\u003cTraits\u003e(key, Traits::GetKey(*entryof(tmp)));\n        if (comp \u003c 0) {\n          tmp \u003d tmp-\u003eleft;\n        } else if (comp \u003e 0) {\n          tmp \u003d tmp-\u003eright;\n        } else {\n          return entryof(tmp);\n        }\n"
+            },
+            {
+              "path": "src/base/intrusive_tree.h",
+              "range": {
+                "startLine": 194,
+                "startChar": 0,
+                "endLine": 194,
+                "endChar": 0
+              },
+              "replacement": "      return nullptr;\n"
+            },
+            {
+              "path": "src/base/intrusive_tree.h",
+              "range": {
+                "startLine": 195,
+                "startChar": 0,
+                "endLine": 197,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/base/intrusive_tree.h",
+              "range": {
+                "startLine": 198,
+                "startChar": 0,
+                "endLine": 205,
+                "endChar": 0
+              },
+              "replacement": "    bool Remove(const Key\u0026 key) {\n      const T* entry \u003d Find(key);\n      if (entry \u003d\u003d nullptr)\n        return false;\n      Remove(const_cast\u003cT*\u003e(entry));\n      return true;\n    }\n"
+            },
+            {
+              "path": "src/base/intrusive_tree.h",
+              "range": {
+                "startLine": 206,
+                "startChar": 0,
+                "endLine": 207,
+                "endChar": 0
+              },
+              "replacement": "    void Remove(T* entry) { internal::RBRemove(\u0026root_, nodeof(entry)); }\n"
+            },
+            {
+              "path": "src/base/intrusive_tree.h",
+              "range": {
+                "startLine": 208,
+                "startChar": 0,
+                "endLine": 214,
+                "endChar": 0
+              },
+              "replacement": "    Iterator begin() const {\n      const internal::RBNode* node \u003d root_;\n      while (node \u0026\u0026 node-\u003eleft)\n        node \u003d node-\u003eleft;\n      return Iterator(node);\n    }\n"
+            },
+            {
+              "path": "src/base/intrusive_tree.h",
+              "range": {
+                "startLine": 215,
+                "startChar": 0,
+                "endLine": 216,
+                "endChar": 0
+              },
+              "replacement": "    Iterator end() const { return Iterator(nullptr); }\n"
+            },
+            {
+              "path": "src/base/intrusive_tree.h",
+              "range": {
+                "startLine": 217,
+                "startChar": 0,
+                "endLine": 234,
+                "endChar": 0
+              },
+              "replacement": "   private:\n    static constexpr size_t off_ \u003d Traits::NodeOffset();\n    static internal::RBNode* nodeof(T* t) {\n      PERFETTO_DCHECK(t !\u003d nullptr);\n      return reinterpret_cast\u003cinternal::RBNode*\u003e(reinterpret_cast\u003cintptr_t\u003e(t) +\n                                                 off_);\n    }\n    static const T* entryof(const internal::RBNode* n) {\n      PERFETTO_DCHECK(n !\u003d nullptr);\n      return reinterpret_cast\u003cT*\u003e(reinterpret_cast\u003cintptr_t\u003e(n) - off_);\n    }\n    static int key_compare(const internal::RBNode* node_a,\n                           const internal::RBNode* node_b) {\n      auto* a \u003d entryof(node_a);\n      auto* b \u003d entryof(node_b);\n      return internal::KeyCompare\u003cTraits\u003e(Traits::GetKey(*a),\n                                          Traits::GetKey(*b));\n    }\n"
+            },
+            {
+              "path": "src/base/intrusive_tree.h",
+              "range": {
+                "startLine": 235,
+                "startChar": 0,
+                "endLine": 236,
+                "endChar": 0
+              },
+              "replacement": "    internal::RBNode* root_ \u003d nullptr;\n  };\n"
+            }
+          ]
+        }
+      ],
+      "revId": "73dd8ec1a5ca47c68ca0900e5e1b77779c503da6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
