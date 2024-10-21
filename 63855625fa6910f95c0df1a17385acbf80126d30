@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c9a2873_fa38cf34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-21T10:22:45Z",
+      "side": 1,
+      "message": "UI part LGTM",
+      "revId": "63855625fa6910f95c0df1a17385acbf80126d30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "194477c8_9250f8a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-21T10:22:45Z",
+      "side": 1,
+      "message": "UI part LGTM!",
+      "revId": "63855625fa6910f95c0df1a17385acbf80126d30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd275478_b2e61219",
+        "filename": "ui/src/public/standard_groups.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-21T10:22:45Z",
+      "side": 1,
+      "message": "This change makes sense so it\u0027s no big deal, but why in this CL?",
+      "range": {
+        "startLine": 74,
+        "startChar": 13,
+        "endLine": 74,
+        "endChar": 31
+      },
+      "revId": "63855625fa6910f95c0df1a17385acbf80126d30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
