@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c07a74ea_da0f2068",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3781,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-21T11:32:01Z",
+      "side": 1,
+      "message": "InternSingleDimensionTrack?",
+      "range": {
+        "startLine": 3778,
+        "startChar": 13,
+        "endLine": 3781,
+        "endChar": 69
+      },
+      "revId": "7aea5ccf88262e5ee84d1bca23450f2bfde783a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
