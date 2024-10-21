@@ -1,0 +1,88 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "885e5661_5ae87066",
+        "filename": "src/trace_processor/importers/common/async_track_set_tracker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-21T11:48:23Z",
+      "side": 1,
+      "message": "SingleDimensionTrack?",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "293dbb71_feb6f3b4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/async_track_set_tracker.cc",
+              "range": {
+                "startLine": 186,
+                "startChar": 0,
+                "endLine": 187,
+                "endChar": 0
+              },
+              "replacement": "      TrackTracker::DimensionsBuilder dims_builder \u003d\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/async_track_set_tracker.cc",
+              "range": {
+                "startLine": 188,
+                "startChar": 0,
+                "endLine": 189,
+                "endChar": 0
+              },
+              "replacement": "      dims_builder.AppendName(set.global_track_name);\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/async_track_set_tracker.cc",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 192,
+                "endChar": 0
+              },
+              "replacement": "          TrackClassification::kUnknown, std::move(dims_builder).Build(),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8cbfb8e5f43f8dea1df1d1d81f2c4b82e1692101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21a646fe_523c492b",
+        "filename": "src/trace_processor/importers/common/track_tracker.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-21T11:48:23Z",
+      "side": 1,
+      "message": "Add a comment here for how to use TrackName. And maybe callback should be in front of TrackName, as I hope for it to be used more often than TrackName (which is an issue when we depend on default values).",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 61
+      },
+      "revId": "8cbfb8e5f43f8dea1df1d1d81f2c4b82e1692101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
