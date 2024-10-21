@@ -16,6 +16,24 @@
       "message": "Can this change be reverted? This introduced UBSan failures in Chromium and I believe is actually not legal in C++. (Though the spec text is kinda ambiguous and should probably be written better. If it were legal, a lot of weird things would happen.)\n\nhttps://ci.chromium.org/ui/labs/p/chromium/inv/build-8733493340740338033/test/ninja%3A%2F%2Fthird_party%2Fperfetto%3Aperfetto_unittests%2FExportJsonTest.StorageWithListArgs/variant/1ca38ed05f7bcb2c?resultId\u003d05422345-00352\u0026topPanelExpanded\u003d1\n\nThe problem is `args.data() + end` might be the one-past-the-end pointer, and you\u0027re not allowed to upcast that because there isn\u0027t actually an object there.\n\nOr if we want to fix forward, one way to resolve it would be to make these `void*` instead of `CompactArg*`.",
       "revId": "63c8749609501fcd00f332be116b8f4b897c4694",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2d20026_34f5731e",
+        "filename": "src/trace_processor/importers/common/global_args_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-21T19:58:37Z",
+      "side": 1,
+      "message": "Thanks for letting me know. Please see aosp/3316030 for the fix forward.",
+      "parentUuid": "3587c1ea_2f13960e",
+      "revId": "63c8749609501fcd00f332be116b8f4b897c4694",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
