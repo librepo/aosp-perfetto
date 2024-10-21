@@ -190,6 +190,30 @@
       ],
       "revId": "73dd8ec1a5ca47c68ca0900e5e1b77779c503da6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6815ec8b_4ae150bd",
+        "filename": "src/base/intrusive_tree.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-21T02:13:35Z",
+      "side": 1,
+      "message": "That\u0027s usually what I do but you can\u0027t do much more than this for 2 reasons:\n\n1. If you split this, in order to type erase it you need to pass the comparator over as a std::funcion. This is because you need somhow to type-erase the \"what\u0027s the index key\" and \"hwat\u0027s the offset of the node\".\nIMHO that ends up generating code that is way slower and way bigger than the current one. If you look at what this does, 50% of it is just casting, the rest is a standard binary search to figure out the insert/removal position. The rest happens in the .cc file\n\nThe only other thing I could outline by the look of it is the Iterator::operator++ .\n\nFlatHashMap has a somewhat similar issue. If you want to outline it, you need to type-erase it. But then the impl it\u0027s full of operator-new (which is type dependent), destructor calls, hasher. Probably the only thing could be outlined there is the loop that does the insertion probing",
+      "parentUuid": "ad30c671_4cc4e7a6",
+      "range": {
+        "startLine": 96,
+        "startChar": 60,
+        "endLine": 98,
+        "endChar": 21
+      },
+      "revId": "73dd8ec1a5ca47c68ca0900e5e1b77779c503da6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
