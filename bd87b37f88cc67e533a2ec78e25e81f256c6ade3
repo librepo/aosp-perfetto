@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63670286_0530296b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 14
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1965056
+      },
+      "writtenOn": "2024-10-22T15:54:26Z",
+      "side": 1,
+      "message": "NIT: typo",
+      "range": {
+        "startLine": 196,
+        "startChar": 55,
+        "endLine": 196,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9d0cc639_047d0690",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+              "range": {
+                "startLine": 196,
+                "startChar": 0,
+                "endLine": 197,
+                "endChar": 0
+              },
+              "replacement": "-- (`android.job_scheduler_states`) by only having job constraint information.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bd87b37f88cc67e533a2ec78e25e81f256c6ade3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
