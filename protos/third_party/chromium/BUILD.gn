@@ -11,6 +11,11 @@ perfetto_proto_library("@TYPE@") {
   proto_generators = [ "descriptor" ]
   sources = chrome_track_event_sources
   generate_descriptor = "chrome_track_event.descriptor"
+
+  # TODO(lalitm): remove this target when we found better way to propagate
+  # indirect input deps.
+  deps = [ ":lite" ]
+
   link_deps = [ ":source_set" ]
 
   # When rolled into Chrome, extension descriptor is going to be linked into
