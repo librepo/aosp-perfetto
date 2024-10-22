@@ -16,6 +16,24 @@
       "message": "Please add a comment for why this change is safe now? Usually it is a good idea to have two patch sets - first one with the raw reapply, second with fix. I understand that the commit below fixes is but it should be stated in the description.",
       "revId": "313f5b7b863a8de66bc59d6e8656d458df69a2ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed71efa_c0e8c702",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-10-22T16:54:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82443d16_393df8f6",
+      "revId": "313f5b7b863a8de66bc59d6e8656d458df69a2ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
