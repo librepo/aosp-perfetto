@@ -97,14 +97,16 @@ class AsyncSlicePlugin implements PerfettoPlugin {
     const suspendResumeLatencyTrackName = 'Suspend/Resume Latency';
     const rawGlobalAsyncTracks = await engine.query(`
       include perfetto module graphs.search;
+      include perfetto module viz.summary.tracks;
 
       with global_tracks_grouped as (
         select
           parent_id,
           name,
           group_concat(id) as trackIds,
-          count() as trackCount
-        from track t
+          count() as trackCount,
+          min(order_id) as order_id
+        from _all_tracks_ordered t
         join _slice_track_summary using (id)
         where
           t.type in ('__intrinsic_track', 'gpu_track', '__intrinsic_cpu_track')
@@ -117,6 +119,7 @@ class AsyncSlicePlugin implements PerfettoPlugin {
             'android_energy_estimation_breakdown_per_uid'
           )
         group by parent_id, name
+        order by parent_id, order_id
       ),
       intermediate_groups as (
         select
