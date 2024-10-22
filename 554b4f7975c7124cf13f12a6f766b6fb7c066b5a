@@ -1,0 +1,317 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe08812d_50c12b1e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-22T14:33:59Z",
+      "side": 1,
+      "message": "To be clear, parent_id is going to go away with follow up CLs and be restricted to track_event only. So can we do something very specialized for global tracks (given that\u0027s all you\u0027ve implemented on UI side anyway?) instead of the more general solution.",
+      "range": {
+        "startLine": 18,
+        "startChar": 21,
+        "endLine": 18,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d9294bf7_6d6d0119",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "FROM track t;\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "    id, name,\n    ROW_NUMBER() OVER (ORDER BY name) AS order_id\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "  WHERE ordering \u003d \"lexicographic\" OR ordering IS NULL\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "  id, name,\n  ROW_NUMBER() OVER (ORDER BY no_z_index, z_index) AS order_id\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "WHERE ordering \u003d \"explicit\"\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "  WHERE ordering \u003d \"chronological\"\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "  WHERE ordering \u003d \"chronological\"\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "    id, name,\n    ROW_NUMBER() OVER (ORDER BY min_ts) AS order_id\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "  SELECT id, name, order_id\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "  SELECT id, name, order_id\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "  SELECT id, name, order_id\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "ORDER BY order_id;\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "GROUP BY utid, t.name\nORDER BY utid, order_id;\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "GROUP BY upid, t.name\nORDER BY upid, order_id;"
+            }
+          ]
+        }
+      ],
+      "revId": "554b4f7975c7124cf13f12a6f766b6fb7c066b5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1448cd9_6e8b1a6a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-22T14:33:59Z",
+      "side": 1,
+      "message": "Can we separate this out into a second view to avoid double extract_arg?",
+      "range": {
+        "startLine": 25,
+        "startChar": 77,
+        "endLine": 26,
+        "endChar": 87
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f153df48_060b3982",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "  t.parent_id,\n  t.name,\n  EXTRACT_ARG(t.source_arg_set_id, \u0027child_ordering\u0027) AS ordering,\n  EXTRACT_ARG(parent_t.source_arg_set_id, \u0027child_ordering\u0027) AS parent_ordering,\nFROM track t\nLEFT JOIN track parent_t ON t.parent_id \u003d parent_t.id;\n\nCREATE PERFETTO VIEW _all_track_unordered_with_z_index AS\n  SELECT\n  t.id,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "FROM _all_track_unordered t\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "FROM _all_track_unordered_with_z_index\n"
+            }
+          ]
+        }
+      ],
+      "revId": "554b4f7975c7124cf13f12a6f766b6fb7c066b5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "777cd3e7_4f8d187b",
+        "filename": "ui/src/plugins/dev.perfetto.AsyncSlices/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-22T14:33:59Z",
+      "side": 1,
+      "message": "The fact that if multiple tracks with the same name will pick the minimum is a reasonable choice but also not super clear to someone using it. Should we enforce instead that they should all be the same?",
+      "range": {
+        "startLine": 107,
+        "startChar": 32,
+        "endLine": 108,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "81c747aa_f6ae4d7f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AsyncSlices/index.ts",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "          count(distinct id) as trackCount,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "554b4f7975c7124cf13f12a6f766b6fb7c066b5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
