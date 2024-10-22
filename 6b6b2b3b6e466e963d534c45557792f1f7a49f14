@@ -46,6 +46,30 @@
       },
       "revId": "6b6b2b3b6e466e963d534c45557792f1f7a49f14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26687e22_12ea2184",
+        "filename": "docs/design-docs/protozero.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1959887
+      },
+      "writtenOn": "2024-10-22T19:20:25Z",
+      "side": 1,
+      "message": "meant to comment on the line\n```bash tools/install-build-deps``` .",
+      "parentUuid": "7c300368_7bd6a951",
+      "range": {
+        "startLine": 69,
+        "startChar": 6,
+        "endLine": 69,
+        "endChar": 10
+      },
+      "revId": "6b6b2b3b6e466e963d534c45557792f1f7a49f14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
