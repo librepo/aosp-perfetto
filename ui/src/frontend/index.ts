@@ -68,7 +68,7 @@ import {
   addDebugCounterTrack,
   addDebugSliceTrack,
 } from '../public/lib/debug_tracks/debug_tracks';
-import {addVisualisedArgTracks} from './visualized_args_tracks';
+import {addVisualisedArgTracks} from './visualised_args_tracks';
 import {addQueryResultsTab} from '../public/lib/query_table/query_result_tab';
 
 const EXTENSION_ID = 'lfmkphfpdbjijhpomgecfikhfohaoine';
