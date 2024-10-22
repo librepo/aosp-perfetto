@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a975692_495bd153",
+        "filename": "docs/design-docs/protozero.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1959887
+      },
+      "writtenOn": "2024-10-22T19:17:12Z",
+      "side": 1,
+      "message": "should this be python instead?",
+      "range": {
+        "startLine": 69,
+        "startChar": 6,
+        "endLine": 69,
+        "endChar": 10
+      },
+      "revId": "6b6b2b3b6e466e963d534c45557792f1f7a49f14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
