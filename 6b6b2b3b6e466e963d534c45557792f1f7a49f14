@@ -70,6 +70,151 @@
       },
       "revId": "6b6b2b3b6e466e963d534c45557792f1f7a49f14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d86ab0d8_7be1615f",
+        "filename": "docs/design-docs/protozero.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1959887
+      },
+      "writtenOn": "2024-10-22T19:50:10Z",
+      "side": 1,
+      "message": "same comment as above",
+      "range": {
+        "startLine": 81,
+        "startChar": 6,
+        "endLine": 81,
+        "endChar": 10
+      },
+      "revId": "6b6b2b3b6e466e963d534c45557792f1f7a49f14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ce015d7_5772b776",
+        "filename": "docs/design-docs/protozero.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1959887
+      },
+      "writtenOn": "2024-10-22T19:50:10Z",
+      "side": 1,
+      "message": "did you mean to define the `test_msg.proto` somewhere?",
+      "range": {
+        "startLine": 91,
+        "startChar": 30,
+        "endLine": 91,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cbd00c75_0bd9cb30",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/design-docs/protozero.md",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "5. Put your `.proto` file in `test_msg.proto` and edit it to your liking.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6b6b2b3b6e466e963d534c45557792f1f7a49f14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abb30bbe_6064d41b",
+        "filename": "docs/design-docs/protozero.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1959887
+      },
+      "writtenOn": "2024-10-22T19:50:10Z",
+      "side": 1,
+      "message": "it probably depends on the environment being used. for me without bash this line would work. \n\nAlso get ```Missing input file.``` after running this command",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dec4f973_f604b35b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "docs/design-docs/protozero.md",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "   ```m\n"
+            },
+            {
+              "path": "docs/design-docs/protozero.md",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "   ```m\n"
+            },
+            {
+              "path": "docs/design-docs/protozero.md",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "   ```m\n"
+            },
+            {
+              "path": "docs/design-docs/protozero.md",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "   ```m\n"
+            },
+            {
+              "path": "docs/design-docs/protozero.md",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "   ```m\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6b6b2b3b6e466e963d534c45557792f1f7a49f14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
