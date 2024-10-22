@@ -13,15 +13,14 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {stringifyJsonWithBigints} from '../../../base/json_utils';
 import {DetailsShell} from '../../../widgets/details_shell';
 import {Spinner} from '../../../widgets/spinner';
-import {VegaView} from '../../../widgets/vega_view';
 import {Filter, filterTitle} from '../../widgets/sql/table/column';
 import {HistogramState} from './state';
 import {Trace} from '../../../public/trace';
 import {addEphemeralTab} from '../../../common/add_ephemeral_tab';
 import {Tab} from '../../../public/tab';
+import {Histogram} from './histogram';
 
 interface HistogramTabConfig {
   columnTitle: string; // Human readable column name (ex: Duration)
@@ -65,37 +64,16 @@ export class HistogramTab implements Tab {
         title: this.getTitle(),
         description: this.getDescription(),
       },
-      m(
-        '.histogram',
-        m(VegaView, {
-          spec: `
-            {
-              "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-              "mark": "bar",
-              "data": {
-                "values": ${stringifyJsonWithBigints(data.rows)}
-              },
-              "encoding": {
-                "${data.chartConfig.binAxis}": {
-                  "bin": ${data.chartConfig.isBinned},
-                  "field": "${this.config.sqlColumn}",
-                  "type": "${data.chartConfig.binAxisType}",
-                  "title": "${this.config.columnTitle}",
-                  "sort": ${data.chartConfig.sort},
-                  "axis": {
-                    "labelLimit": ${data.chartConfig.labelLimit}
-                  }
-                },
-                "${data.chartConfig.countAxis}": {
-                  "aggregate": "count",
-                  "title": "Count"
-                }
-              }
-            }
-          `,
-          data: {},
-        }),
-      ),
+      m(Histogram, {
+        sqlColumn: this.config.sqlColumn,
+        columnTitle: this.config.columnTitle,
+        binAxisType: data.chartConfig.binAxisType,
+        binAxis: data.chartConfig.binAxis,
+        countAxis: data.chartConfig.countAxis,
+        sort: data.chartConfig.sort,
+        isBinned: data.chartConfig.isBinned,
+        labelLimit: data.chartConfig.labelLimit,
+      }),
     );
   }
 

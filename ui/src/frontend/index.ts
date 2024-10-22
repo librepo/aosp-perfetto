@@ -1,4 +1,4 @@
-// Copyright (C) 2018 The Android Open Source Project
+// Copyright (C) 2024 The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -36,6 +36,7 @@ import {UiMain} from './ui_main';
 import {initCssConstants} from './css_constants';
 import {registerDebugGlobals} from './debug';
 import {maybeShowErrorDialog} from './error_dialog';
+import {ExplorePage} from './explore_page';
 import {installFileDropHandler} from './file_drop_handler';
 import {FlagsPage} from './flags_page';
 import {globals} from './globals';
@@ -306,6 +307,7 @@ function onCssLoaded() {
 
   const router = new Router({
     '/': HomePage,
+    '/explore': ExplorePage,
     '/flags': FlagsPage,
     '/info': pageWithTrace(TraceInfoPage),
     '/insights': pageWithTrace(InsightsPage),

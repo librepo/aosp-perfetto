@@ -15,7 +15,7 @@ import {raf} from '../../../core/raf_scheduler';
 import {Engine} from '../../../trace_processor/engine';
 import {Row} from '../../../trace_processor/query_result';
 
-interface ChartConfig {
+export interface ChartConfig {
   binAxisType: 'nominal' | 'quantitative';
   binAxis: 'x' | 'y';
   countAxis: 'x' | 'y';
