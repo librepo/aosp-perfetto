@@ -14,12 +14,15 @@
 
 import {assertExists, assertTrue} from '../base/logging';
 import {time, Time, TimeSpan} from '../base/time';
-import {cacheTrace} from './cache_manager';
+import {Actions} from '../common/actions';
+import {cacheTrace} from '../core/cache_manager';
 import {
   getEnabledMetatracingCategories,
   isMetatracingEnabled,
-} from './metatracing';
-import {featureFlags, Flag} from './feature_flags';
+} from '../core/metatracing';
+import {EngineConfig} from '../common/state';
+import {featureFlags, Flag} from '../core/feature_flags';
+import {globals} from '../frontend/globals';
 import {Engine, EngineBase} from '../trace_processor/engine';
 import {HttpRpcEngine} from '../trace_processor/http_rpc_engine';
 import {
@@ -32,25 +35,28 @@ import {
   STR_NULL,
 } from '../trace_processor/query_result';
 import {WasmEngineProxy} from '../trace_processor/wasm_engine_proxy';
+import {Controller} from './controller';
 import {
   TraceBufferStream,
   TraceFileStream,
   TraceHttpStream,
   TraceStream,
 } from '../core/trace_stream';
-import {decideTracks} from './track_decider';
+import {decideTracks} from '../core/track_decider';
 import {
   deserializeAppStatePhase1,
   deserializeAppStatePhase2,
-} from './state_serialization';
+} from '../core/state_serialization';
 import {TraceInfo} from '../public/trace_info';
-import {AppImpl} from './app_impl';
-import {raf} from './raf_scheduler';
-import {TraceImpl} from './trace_impl';
+import {AppImpl} from '../core/app_impl';
+import {raf} from '../core/raf_scheduler';
+import {TraceImpl} from '../core/trace_impl';
 import {SerializedAppState} from '../public/state_serialization_schema';
 import {TraceSource} from '../public/trace_source';
 import {ThreadDesc} from '../public/threads';
 import {Router} from '../core/router';
+
+type States = 'init' | 'loading_trace' | 'ready';
 
 const METRICS = [
   'android_ion',
@@ -140,26 +146,80 @@ async function defineMaxLayoutDepthSqlFunction(engine: Engine): Promise<void> {
   `);
 }
 
-let lastEngineId = 0;
+// TraceController handles handshakes with the frontend for everything that
+// concerns a single trace. It owns the WASM trace processor engine, handles
+// tracks data and SQL queries. There is one TraceController instance for each
+// trace opened in the UI (for now only one trace is supported).
+export class TraceController extends Controller<States> {
+  private trace?: TraceImpl = undefined;
 
-export async function loadTrace(
-  app: AppImpl,
-  traceSource: TraceSource,
-): Promise<TraceImpl> {
-  updateStatus(app, 'Opening trace');
-  const engineId = `${++lastEngineId}`;
-  const engine = await createEngine(app, engineId);
-  return await loadTraceIntoEngine(app, traceSource, engine);
+  constructor(private engineCfg: EngineConfig) {
+    super('init');
+  }
+
+  run() {
+    switch (this.state) {
+      case 'init':
+        updateStatus('Opening trace');
+        this.setState('loading_trace');
+        loadTrace(this.engineCfg.source, this.engineCfg.id)
+          .then((traceImpl) => {
+            this.trace = traceImpl;
+          })
+          .catch((err) => {
+            updateStatus(`${err}`);
+            throw err;
+          })
+          .finally(() => {
+            globals.dispatch(Actions.runControllers({}));
+            AppImpl.instance.setIsLoadingTrace(false);
+            AppImpl.instance.omnibox.reset(/* focus= */ false);
+          });
+        break;
+
+      case 'loading_trace':
+        // Stay in this state until loadTrace() returns and marks the engine as
+        // ready.
+        if (this.trace === undefined || AppImpl.instance.isLoadingTrace) {
+          return;
+        }
+        this.setState('ready');
+        break;
+
+      case 'ready':
+        return [];
+
+      default:
+        throw new Error(`unknown state ${this.state}`);
+    }
+    return;
+  }
+
+  onDestroy() {
+    AppImpl.instance.plugins.onTraceClose();
+    AppImpl.instance.closeCurrentTrace();
+  }
 }
 
-async function createEngine(
-  app: AppImpl,
+// TODO(primiano): the extra indentation here is purely to help Gerrit diff
+// detection algorithm. It can be re-formatted in the next CL.
+
+async function loadTrace(
+  traceSource: TraceSource,
   engineId: string,
-): Promise<EngineBase> {
+): Promise<TraceImpl> {
+  // TODO(primiano): in the next CL remember to invoke here clearState() because
+  // the openActions (which today do that) will be gone.
+  //  globals.dispatch(Actions.clearState({}));
+  const engine = await createEngine(engineId);
+  return await loadTraceIntoEngine(traceSource, engine);
+}
+
+async function createEngine(engineId: string): Promise<EngineBase> {
   // Check if there is any instance of the trace_processor_shell running in
   // HTTP RPC mode (i.e. trace_processor_shell -D).
   let useRpc = false;
-  if (app.newEngineMode === 'USE_HTTP_RPC_IF_AVAILABLE') {
+  if (AppImpl.instance.newEngineMode === 'USE_HTTP_RPC_IF_AVAILABLE') {
     useRpc = (await HttpRpcEngine.checkConnection()).connected;
   }
   let engine;
@@ -185,10 +245,10 @@ async function createEngine(
 }
 
 async function loadTraceIntoEngine(
-  app: AppImpl,
   traceSource: TraceSource,
   engine: EngineBase,
 ): Promise<TraceImpl> {
+  AppImpl.instance.setIsLoadingTrace(true);
   let traceStream: TraceStream | undefined;
   let serializedAppState: SerializedAppState | undefined;
   if (traceSource.type === 'FILE') {
@@ -223,7 +283,7 @@ async function loadTraceIntoEngine(
         status += `${Math.round(res.bytesRead / 1e6)} MB`;
       }
       status += ` - ${Math.ceil(res.bytesRead / elapsed / 1e6)} MB/s`;
-      updateStatus(app, status);
+      updateStatus(status);
       if (res.eof) break;
     }
     await engine.notifyEof();
@@ -231,13 +291,17 @@ async function loadTraceIntoEngine(
     assertTrue(engine instanceof HttpRpcEngine);
     await engine.restoreInitialTables();
   }
-  for (const p of app.extraSqlPackages) {
+  for (const p of globals.extraSqlPackages) {
     await engine.registerSqlPackages(p);
   }
 
   const traceDetails = await getTraceInfo(engine, traceSource);
-  const trace = TraceImpl.createInstanceForCore(app, engine, traceDetails);
-  app.setActiveTrace(trace);
+  const trace = TraceImpl.createInstanceForCore(
+    AppImpl.instance,
+    engine,
+    traceDetails,
+  );
+  AppImpl.instance.setActiveTrace(trace);
 
   const visibleTimeSpan = await computeVisibleTime(
     traceDetails.start,
@@ -253,7 +317,7 @@ async function loadTraceIntoEngine(
 
   // Make sure the helper views are available before we start adding tracks.
   await initialiseHelperViews(trace);
-  await includeSummaryTables(trace);
+  await includeSummaryTables(engine);
 
   await defineMaxLayoutDepthSqlFunction(engine);
 
@@ -261,11 +325,11 @@ async function loadTraceIntoEngine(
     deserializeAppStatePhase1(serializedAppState, trace);
   }
 
-  await app.plugins.onTraceLoad(trace, (id) => {
-    updateStatus(app, `Running plugin: ${id}`);
+  await AppImpl.instance.plugins.onTraceLoad(trace, (id) => {
+    updateStatus(`Running plugin: ${id}`);
   });
 
-  updateStatus(app, 'Loading tracks');
+  updateStatus('Loading tracks');
   await decideTracks(trace);
 
   decideTabs(trace);
@@ -309,7 +373,7 @@ function decideTabs(trace: TraceImpl) {
 }
 
 async function listThreads(trace: TraceImpl) {
-  updateStatus(trace, 'Reading thread list');
+  updateStatus('Reading thread list');
   const query = `select
         utid,
         tid,
@@ -346,7 +410,7 @@ async function listThreads(trace: TraceImpl) {
 
 async function initialiseHelperViews(trace: TraceImpl) {
   const engine = trace.engine;
-  updateStatus(trace, 'Creating annotation counter track table');
+  updateStatus('Creating annotation counter track table');
   // Create the helper tables for all the annotations related data.
   // NULL in min/max means "figure it out per track in the usual way".
   await engine.query(`
@@ -359,7 +423,7 @@ async function initialiseHelperViews(trace: TraceImpl) {
         max_value DOUBLE
       );
     `);
-  updateStatus(trace, 'Creating annotation slice track table');
+  updateStatus('Creating annotation slice track table');
   await engine.query(`
       CREATE TABLE annotation_slice_track(
         id INTEGER PRIMARY KEY,
@@ -370,7 +434,7 @@ async function initialiseHelperViews(trace: TraceImpl) {
       );
     `);
 
-  updateStatus(trace, 'Creating annotation counter table');
+  updateStatus('Creating annotation counter table');
   await engine.query(`
       CREATE TABLE annotation_counter(
         id BIGINT,
@@ -380,7 +444,7 @@ async function initialiseHelperViews(trace: TraceImpl) {
         PRIMARY KEY (track_id, ts)
       ) WITHOUT ROWID;
     `);
-  updateStatus(trace, 'Creating annotation slice table');
+  updateStatus('Creating annotation slice table');
   await engine.query(`
       CREATE TABLE annotation_slice(
         id INTEGER PRIMARY KEY,
@@ -407,7 +471,7 @@ async function initialiseHelperViews(trace: TraceImpl) {
       continue;
     }
 
-    updateStatus(trace, `Computing ${metric} metric`);
+    updateStatus(`Computing ${metric} metric`);
 
     try {
       // We don't care about the actual result of metric here as we are just
@@ -422,7 +486,7 @@ async function initialiseHelperViews(trace: TraceImpl) {
       }
     }
 
-    updateStatus(trace, `Inserting data for ${metric} metric`);
+    updateStatus(`Inserting data for ${metric} metric`);
     try {
       const result = await engine.query(`pragma table_info(${metric}_event)`);
       let hasSliceName = false;
@@ -519,27 +583,26 @@ async function initialiseHelperViews(trace: TraceImpl) {
   }
 }
 
-async function includeSummaryTables(trace: TraceImpl) {
-  const engine = trace.engine;
-  updateStatus(trace, 'Creating slice summaries');
+async function includeSummaryTables(engine: Engine) {
+  updateStatus('Creating slice summaries');
   await engine.query(`include perfetto module viz.summary.slices;`);
 
-  updateStatus(trace, 'Creating counter summaries');
+  updateStatus('Creating counter summaries');
   await engine.query(`include perfetto module viz.summary.counters;`);
 
-  updateStatus(trace, 'Creating thread summaries');
+  updateStatus('Creating thread summaries');
   await engine.query(`include perfetto module viz.summary.threads;`);
 
-  updateStatus(trace, 'Creating processes summaries');
+  updateStatus('Creating processes summaries');
   await engine.query(`include perfetto module viz.summary.processes;`);
 
-  updateStatus(trace, 'Creating track summaries');
+  updateStatus('Creating track summaries');
   await engine.query(`include perfetto module viz.summary.tracks;`);
 }
 
-function updateStatus(traceOrApp: TraceImpl | AppImpl, msg: string): void {
+function updateStatus(msg: string): void {
   const showUntilDismissed = 0;
-  traceOrApp.omnibox.showStatusMessage(msg, showUntilDismissed);
+  AppImpl.instance.omnibox.showStatusMessage(msg, showUntilDismissed);
 }
 
 async function computeFtraceBounds(engine: Engine): Promise<TimeSpan | null> {
