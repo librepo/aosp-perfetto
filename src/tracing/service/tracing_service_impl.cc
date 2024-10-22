@@ -4335,10 +4335,11 @@ void TracingServiceImpl::ConsumerEndpointImpl::NotifyOnTracingDisabled(
     const std::string& error) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
-  task_runner_->PostTask([weak_this, error /* deliberate copy */] {
-    if (weak_this)
-      weak_this->consumer_->OnTracingDisabled(error);
-  });
+  task_runner_->PostTask(
+      [weak_this = std::move(weak_this), error /* deliberate copy */] {
+        if (weak_this)
+          weak_this->consumer_->OnTracingDisabled(error);
+      });
 }
 
 void TracingServiceImpl::ConsumerEndpointImpl::EnableTracing(
@@ -4416,7 +4417,7 @@ void TracingServiceImpl::ConsumerEndpointImpl::Detach(const std::string& key) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   bool success = service_->DetachConsumer(this, key);
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
-  task_runner_->PostTask([weak_this, success] {
+  task_runner_->PostTask([weak_this = std::move(weak_this), success] {
     if (weak_this)
       weak_this->consumer_->OnDetach(success);
   });
@@ -4450,10 +4451,11 @@ void TracingServiceImpl::ConsumerEndpointImpl::GetTraceStats() {
     stats = service_->GetTraceStats(session);
   }
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
-  task_runner_->PostTask([weak_this, success, stats] {
-    if (weak_this)
-      weak_this->consumer_->OnTraceStats(success, stats);
-  });
+  task_runner_->PostTask(
+      [weak_this = std::move(weak_this), success, stats = std::move(stats)] {
+        if (weak_this)
+          weak_this->consumer_->OnTraceStats(success, stats);
+      });
 }
 
 void TracingServiceImpl::ConsumerEndpointImpl::ObserveEvents(
@@ -4535,7 +4537,7 @@ TracingServiceImpl::ConsumerEndpointImpl::AddObservableEvents() {
   if (!observable_events_) {
     observable_events_.reset(new ObservableEvents());
     auto weak_this = weak_ptr_factory_.GetWeakPtr();
-    task_runner_->PostTask([weak_this] {
+    task_runner_->PostTask([weak_this = std::move(weak_this)] {
       if (!weak_this)
         return;
 
