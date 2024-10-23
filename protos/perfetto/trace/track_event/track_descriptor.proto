@@ -122,5 +122,8 @@ message TrackDescriptor {
 
   // Only makes sense if the parent tracks has `child_ordering` set to
   // `EXPLICIT`. Lowest value has the highest priority.
+  // As tracks with the same name under the same `parent_uuid` are grouped
+  // together in the UI, the `visualization_order_z_index` of the grouped track
+  // would be the minimum `visualization_order_z_index` of grouped tracks.
   optional int32 visualization_order_z_index = 12;
 }
