@@ -53,7 +53,6 @@ bool RequiresZlibSupport(TraceType type) {
     case kAndroidDumpstateTraceType:
     case kGeckoTraceType:
     case kArtMethodTraceType:
-    case kPerfTextTraceType:
       return false;
   }
   PERFETTO_FATAL("For GCC");
