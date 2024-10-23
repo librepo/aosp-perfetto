@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d52eb6fe_7d052dde",
+        "filename": "docs/design-docs/protozero.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-23T14:02:33Z",
+      "side": 1,
+      "message": "`bash` is just an annotation for markdown, it doesn\u0027t show up in the rendered documentation.",
+      "parentUuid": "26687e22_12ea2184",
+      "range": {
+        "startLine": 69,
+        "startChar": 6,
+        "endLine": 69,
+        "endChar": 10
+      },
+      "revId": "6b6b2b3b6e466e963d534c45557792f1f7a49f14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d86ab0d8_7be1615f",
@@ -85,6 +109,30 @@
       "writtenOn": "2024-10-22T19:50:10Z",
       "side": 1,
       "message": "same comment as above",
+      "range": {
+        "startLine": 81,
+        "startChar": 6,
+        "endLine": 81,
+        "endChar": 10
+      },
+      "revId": "6b6b2b3b6e466e963d534c45557792f1f7a49f14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ae2bc23_4b77c177",
+        "filename": "docs/design-docs/protozero.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-23T14:02:33Z",
+      "side": 1,
+      "message": "`bash` is just an annotation for markdown, it doesn\u0027t show up in the rendered documentation.",
+      "parentUuid": "d86ab0d8_7be1615f",
       "range": {
         "startLine": 81,
         "startChar": 6,
@@ -132,6 +180,30 @@
           ]
         }
       ],
+      "revId": "6b6b2b3b6e466e963d534c45557792f1f7a49f14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf63626b_72293aa8",
+        "filename": "docs/design-docs/protozero.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-23T14:02:33Z",
+      "side": 1,
+      "message": "I reworded this and merged it with the step below.",
+      "parentUuid": "1ce015d7_5772b776",
+      "range": {
+        "startLine": 91,
+        "startChar": 30,
+        "endLine": 91,
+        "endChar": 44
+      },
       "revId": "6b6b2b3b6e466e963d534c45557792f1f7a49f14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -213,6 +285,30 @@
           ]
         }
       ],
+      "revId": "6b6b2b3b6e466e963d534c45557792f1f7a49f14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b32eb7e1_0a0dd0ba",
+        "filename": "docs/design-docs/protozero.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-23T14:02:33Z",
+      "side": 1,
+      "message": "`bash` is just an annotation for markdown, it doesn\u0027t show up in the rendered documentation.",
+      "parentUuid": "abb30bbe_6064d41b",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 10
+      },
       "revId": "6b6b2b3b6e466e963d534c45557792f1f7a49f14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
