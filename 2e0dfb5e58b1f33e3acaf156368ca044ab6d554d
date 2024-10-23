@@ -22,6 +22,30 @@
       },
       "revId": "2e0dfb5e58b1f33e3acaf156368ca044ab6d554d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccfe55d9_85c97ad6",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 17995,
+      "author": {
+        "id": 1952666
+      },
+      "writtenOn": "2024-10-23T20:57:51Z",
+      "side": 1,
+      "message": "Hi Lalit, I updated bp.extras but got an error from running `tools/gen_android_bp` saying file test/data/android_log_ring_buffer_mode.pb should exist. This file doesn\u0027t exist in codelab too. May I know how to run the `tools/gen_android_bp`?\n```\njinghuanwen@jinghuanwen:/external/aosp-main-with-phones/external/perfetto$ tools/gen_android_bp \nTraceback (most recent call last):\n  File \"/external/aosp-main-with-phones/external/perfetto/tools/gen_android_bp\", line 264, in \u003cmodule\u003e\n    (\u0027data\u0027, set(enumerate_data_deps())),\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/external/aosp-main-with-phones/external/perfetto/tools/gen_android_bp\", line 219, in enumerate_data_deps\n    assert os.path.exists(line), \u0027file %s should exist\u0027 % line\n           ^^^^^^^^^^^^^^^^^^^^\nAssertionError: file test/data/android_log_ring_buffer_mode.pb should exist\n```",
+      "parentUuid": "8a5eef90_9f339bc7",
+      "range": {
+        "startLine": 17987,
+        "startChar": 1,
+        "endLine": 17995,
+        "endChar": 0
+      },
+      "revId": "2e0dfb5e58b1f33e3acaf156368ca044ab6d554d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
