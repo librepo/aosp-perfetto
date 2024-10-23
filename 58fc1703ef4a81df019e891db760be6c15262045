@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3940958f_3b5f35f6",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-23T15:00:00Z",
+      "side": 1,
+      "message": "Good to know -- thanks!",
+      "parentUuid": "c93a7e18_3205a152",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "58fc1703ef4a81df019e891db760be6c15262045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10379415_c7fd4a2b",
@@ -72,6 +96,30 @@
       "writtenOn": "2024-10-23T10:19:52Z",
       "side": 1,
       "message": "As above",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "58fc1703ef4a81df019e891db760be6c15262045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe635af3_3a0dcdfe",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-23T15:00:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10379415_c7fd4a2b",
       "range": {
         "startLine": 1,
         "startChar": 17,
