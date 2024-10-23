@@ -16,6 +16,70 @@
       "message": "LGTM!",
       "revId": "58fc1703ef4a81df019e891db760be6c15262045",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c93a7e18_3205a152",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-23T10:19:52Z",
+      "side": 1,
+      "message": "I think this year is supposed to be more of a year of the creation rather than the year of last edit. I\u0027m not sure though, this is just how we usually use it.",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "521b9a6c_0186bbb7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/index.ts",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "// Copyright (C) 2023 The Android Open Source Project\n"
+            }
+          ]
+        }
+      ],
+      "revId": "58fc1703ef4a81df019e891db760be6c15262045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10379415_c7fd4a2b",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-23T10:19:52Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "58fc1703ef4a81df019e891db760be6c15262045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
