@@ -16,6 +16,24 @@
       "message": "Please see the part revert at aosp/3296574: this was failing the Chrome autoroll. I see this CL is just the previous one with no changes: this will just fail the autoroll again.",
       "revId": "b60e66ede2276dd2470cb5d95c1a9a1cda057b7d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3652946_8988fd39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112789
+      },
+      "writtenOn": "2024-10-23T08:09:28Z",
+      "side": 1,
+      "message": "Thanks, I changed to use proto_deps with inputs config to avoid the build failure.",
+      "parentUuid": "61ee3190_45ca84f5",
+      "revId": "b60e66ede2276dd2470cb5d95c1a9a1cda057b7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
