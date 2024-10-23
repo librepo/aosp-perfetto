@@ -1,0 +1,88 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eafac973_2a4ff605",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 15232,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-23T20:50:09Z",
+      "side": 1,
+      "message": "`sibling_order_z_index`",
+      "range": {
+        "startLine": 15232,
+        "startChar": 17,
+        "endLine": 15232,
+        "endChar": 44
+      },
+      "revId": "fa28bb0ef96bf6e49a3677be2f383eab75ec01f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbe6d7b9_56f7cc61",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-23T20:50:09Z",
+      "side": 1,
+      "message": "nit: if const, none of these \u003d kNullStringId are needed.",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "40eba604_d6e55f64",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/track_event_tracker.h",
+              "range": {
+                "startLine": 219,
+                "startChar": 0,
+                "endLine": 229,
+                "endChar": 0
+              },
+              "replacement": "  const StringId source_key_;\n  const StringId source_id_key_;\n  const StringId is_root_in_scope_key_;\n  const StringId category_key_;\n  const StringId has_first_packet_on_sequence_key_id_;\n  const StringId child_ordering_key_;\n  const StringId explicit_id_;\n  const StringId lexicographic_id_;\n  const StringId chronological_id_;\n  const StringId visualization_order_z_index_key_;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/track_event_tracker.h",
+              "range": {
+                "startLine": 230,
+                "startChar": 0,
+                "endLine": 231,
+                "endChar": 0
+              },
+              "replacement": "  const StringId descriptor_source_;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/track_event_tracker.h",
+              "range": {
+                "startLine": 232,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": "  const StringId default_descriptor_track_name_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fa28bb0ef96bf6e49a3677be2f383eab75ec01f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
