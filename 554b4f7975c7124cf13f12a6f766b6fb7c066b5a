@@ -214,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63b870e2_756dc8e7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-23T12:22:02Z",
+      "side": 1,
+      "message": "It\u0027s not all I\u0027ve implemented. I also modified `_thread_track_summary_by_utid_and_name` and it\u0027s process equivalent below to use `_all_tracks_ordered` and I ordered by it.",
+      "parentUuid": "fe08812d_50c12b1e",
+      "range": {
+        "startLine": 18,
+        "startChar": 21,
+        "endLine": 18,
+        "endChar": 41
+      },
+      "revId": "554b4f7975c7124cf13f12a6f766b6fb7c066b5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1448cd9_6e8b1a6a",
         "filename": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
         "patchSetId": 2
@@ -273,6 +297,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce34a49_33dc79d6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/viz/summary/tracks.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-23T12:22:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1448cd9_6e8b1a6a",
+      "range": {
+        "startLine": 25,
+        "startChar": 77,
+        "endLine": 26,
+        "endChar": 87
+      },
+      "revId": "554b4f7975c7124cf13f12a6f766b6fb7c066b5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "777cd3e7_4f8d187b",
@@ -310,6 +358,30 @@
           ]
         }
       ],
+      "revId": "554b4f7975c7124cf13f12a6f766b6fb7c066b5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bac0e81a_aa3dc5e6",
+        "filename": "ui/src/plugins/dev.perfetto.AsyncSlices/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-23T12:22:02Z",
+      "side": 1,
+      "message": "On SQL level or C++? It feels weird to do it on SQL/UI level, but it\u0027s a lot of random plumbing for C++. I\u0027m not sure it\u0027s worth it.",
+      "parentUuid": "777cd3e7_4f8d187b",
+      "range": {
+        "startLine": 107,
+        "startChar": 32,
+        "endLine": 108,
+        "endChar": 35
+      },
       "revId": "554b4f7975c7124cf13f12a6f766b6fb7c066b5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
