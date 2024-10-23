@@ -1266,14 +1266,14 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
   async addAtomCounters(ctx: Trace): Promise<void> {
     const e = ctx.engine;
 
-    try {
-      await e.query(
-        `INCLUDE PERFETTO MODULE
+    // try {
+    await e.query(
+      `INCLUDE PERFETTO MODULE
             google3.wireless.android.telemetry.trace_extractor.modules.atom_counters_slices`,
-      );
-    } catch (e) {
-      return;
-    }
+    );
+    // } catch (e) {
+    //   return;
+    // }
 
     const counters = await e.query(
       `select distinct ui_group, ui_name, ui_unit, counter_name
@@ -1303,6 +1303,59 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
          where counter_name = '${countersIt.counter_name}'`,
         countersIt.ui_group,
         opts,
+      );
+    }
+  }
+
+  async addAtomSlices(ctx: Trace): Promise<void> {
+    const e = ctx.engine;
+
+    try {
+      await e.query(
+        `INCLUDE PERFETTO MODULE
+            google3.wireless.android.telemetry.trace_extractor.modules.atom_counters_slices`,
+      );
+    } catch (e) {
+      return;
+    }
+
+    const sliceTracks = await e.query(
+      `select distinct atom, ui_group, ui_name
+      from atom_slices
+       where ui_name is not null`,
+    );
+    const slicesIt = sliceTracks.iter({
+      atom: 'str',
+      ui_group: 'str',
+      ui_name: 'str',
+    });
+    for (; slicesIt.valid(); slicesIt.next()) {
+      const sliceArgs = await e.query(
+        `select distinct field from atom_slices
+        where atom = '${slicesIt.atom}'`,
+      );
+
+      const sliceArgsIt = sliceArgs.iter({
+        field: 'str',
+      });
+      const args = [];
+      for (; sliceArgsIt.valid(); sliceArgsIt.next()) {
+        args.push(sliceArgsIt.field);
+      }
+
+      function argSql(arg: string) {
+        return `max(case when field = '${arg}' then ifnull(string_value, int_value) end) as ${arg}`;
+      }
+
+      this.addSliceTrack(
+        ctx,
+        slicesIt.ui_name,
+        `select ts, dur, slice_name as name, ${args.map((a) => argSql(a)).join(', ')}
+         from atom_slices
+         where atom = '${slicesIt.atom}'
+         group by ts, dur, name`,
+        slicesIt.ui_group,
+        args,
       );
     }
   }
@@ -1823,13 +1876,14 @@ class AndroidLongBatteryTracing implements PerfettoPlugin {
 
     await ctx.engine.query(PACKAGE_LOOKUP);
     await this.addNetworkSummary(ctx, features);
+    await this.addBluetooth(ctx, features);
     await this.addAtomCounters(ctx);
+    await this.addAtomSlices(ctx);
     await this.addModemDetail(ctx, features);
     await this.addKernelWakelocks(ctx, features);
     await this.addWakeups(ctx, features);
     await this.addDeviceState(ctx, features);
     await this.addHighCpu(ctx, features);
-    await this.addBluetooth(ctx, features);
     await this.addContainedTraces(ctx, containedTraces);
   }
 
