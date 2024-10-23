@@ -40,6 +40,30 @@
       ],
       "revId": "bd87b37f88cc67e533a2ec78e25e81f256c6ade3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a9d9d20_d9dbe248",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 14
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-23T15:13:20Z",
+      "side": 1,
+      "message": "Fixed!",
+      "parentUuid": "63670286_0530296b",
+      "range": {
+        "startLine": 196,
+        "startChar": 55,
+        "endLine": 196,
+        "endChar": 64
+      },
+      "revId": "bd87b37f88cc67e533a2ec78e25e81f256c6ade3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
