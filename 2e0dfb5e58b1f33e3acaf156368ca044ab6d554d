@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a5eef90_9f339bc7",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 17995,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-23T17:28:07Z",
+      "side": 1,
+      "message": "THis has to live in bp.extras and then run tools/gen_android_bp to regen this file.",
+      "range": {
+        "startLine": 17987,
+        "startChar": 1,
+        "endLine": 17995,
+        "endChar": 0
+      },
+      "revId": "2e0dfb5e58b1f33e3acaf156368ca044ab6d554d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
