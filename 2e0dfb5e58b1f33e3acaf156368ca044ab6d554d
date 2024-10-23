@@ -46,6 +46,30 @@
       },
       "revId": "2e0dfb5e58b1f33e3acaf156368ca044ab6d554d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b75fbd34_2ba4f9a9",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 17995,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-23T21:04:59Z",
+      "side": 1,
+      "message": "You should run `tools/install-build-deps`",
+      "parentUuid": "ccfe55d9_85c97ad6",
+      "range": {
+        "startLine": 17987,
+        "startChar": 1,
+        "endLine": 17995,
+        "endChar": 0
+      },
+      "revId": "2e0dfb5e58b1f33e3acaf156368ca044ab6d554d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
