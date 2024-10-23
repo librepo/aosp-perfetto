@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "805f99e0_8661c849",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1006203
+      },
+      "writtenOn": "2024-10-23T16:15:59Z",
+      "side": 1,
+      "message": "Apologies for the failed CI tests. I built and tested everything in the AOSP environment but forgot to verify the tests in a non-AOSP environment. It seems I don’t have permission to trigger the ‘Perfetto CI’ job. @lalitm@google.com, could you please help by launching it again? Thanks!",
+      "revId": "5ed29720a09602d766abf4f28296f4c1c268d91b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
