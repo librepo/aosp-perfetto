@@ -13,95 +13,41 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {stringifyJsonWithBigints} from '../../../base/json_utils';
 import {DetailsShell} from '../../../widgets/details_shell';
-import {Spinner} from '../../../widgets/spinner';
-import {VegaView} from '../../../widgets/vega_view';
-import {Filter, filterTitle} from '../../widgets/sql/table/column';
-import {HistogramState} from './state';
+import {filterTitle} from '../../widgets/sql/table/column';
 import {Trace} from '../../../public/trace';
 import {addEphemeralTab} from '../../../common/add_ephemeral_tab';
 import {Tab} from '../../../public/tab';
+import {Histogram, HistogramConfig} from './histogram';
 
-interface HistogramTabConfig {
-  columnTitle: string; // Human readable column name (ex: Duration)
-  sqlColumn: string; // SQL column name (ex: dur)
-  filters?: Filter[]; // Filters applied to SQL table
-  tableDisplay?: string; // Human readable table name (ex: slices)
-  query: string; // SQL query for the underlying data
-  aggregationType?: 'nominal' | 'quantitative'; // Aggregation type.
-}
-
-export function addHistogramTab(
-  config: HistogramTabConfig,
-  trace: Trace,
-): void {
+export function addHistogramTab(config: HistogramConfig, trace: Trace): void {
   addEphemeralTab('histogramTab', new HistogramTab(trace, config));
 }
 
 export class HistogramTab implements Tab {
-  private state: HistogramState;
+  private histogramView: Histogram;
 
   constructor(
     trace: Trace,
-    private readonly config: HistogramTabConfig,
+    private readonly config: HistogramConfig,
   ) {
-    this.state = new HistogramState(
-      trace.engine,
-      config.query,
-      config.sqlColumn,
-      config.aggregationType,
-    );
+    this.histogramView = new Histogram(trace, config);
   }
 
   render() {
-    const data = this.state.data;
-    if (data === undefined) {
-      return m(Spinner);
-    }
     return m(
       DetailsShell,
       {
         title: this.getTitle(),
         description: this.getDescription(),
       },
-      m(
-        '.histogram',
-        m(VegaView, {
-          spec: `
-            {
-              "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-              "mark": "bar",
-              "data": {
-                "values": ${stringifyJsonWithBigints(data.rows)}
-              },
-              "encoding": {
-                "${data.chartConfig.binAxis}": {
-                  "bin": ${data.chartConfig.isBinned},
-                  "field": "${this.config.sqlColumn}",
-                  "type": "${data.chartConfig.binAxisType}",
-                  "title": "${this.config.columnTitle}",
-                  "sort": ${data.chartConfig.sort},
-                  "axis": {
-                    "labelLimit": ${data.chartConfig.labelLimit}
-                  }
-                },
-                "${data.chartConfig.countAxis}": {
-                  "aggregate": "count",
-                  "title": "Count"
-                }
-              }
-            }
-          `,
-          data: {},
-        }),
-      ),
+      this.histogramView.render(),
     );
   }
 
   getTitle(): string {
     return `${this.toTitleCase(this.config.columnTitle)} ${
-      this.state.data?.chartConfig.binAxisType === 'quantitative'
+      this.histogramView.state.data?.chartConfig.binAxisType === 'quantitative'
         ? 'Histogram'
         : 'Counts'
     }`;
@@ -129,6 +75,6 @@ export class HistogramTab implements Tab {
   }
 
   isLoading(): boolean {
-    return this.state.data === undefined;
+    return this.histogramView.state.data === undefined;
   }
 }
