@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d44e1d3d_b3283047",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-10-24T21:32:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f03bb082_70e9cf37",
+      "revId": "6457e2052863ff6691064a98624b8f62e71a47fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87c86dbd_bbab913e",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-10-24T14:05:12Z",
       "side": 1,
       "message": "I would also specify that `const TracingSession\u0026 other` needs to be a tracing session obtained from the same `BackendType` as this tracing session.",
+      "revId": "6457e2052863ff6691064a98624b8f62e71a47fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45c859f0_f3d69214",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-10-24T21:32:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87c86dbd_bbab913e",
       "revId": "6457e2052863ff6691064a98624b8f62e71a47fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -140,6 +176,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad499f4f_2a305723",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-10-24T21:32:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78495b92_e2baffe4",
+      "range": {
+        "startLine": 362,
+        "startChar": 32,
+        "endLine": 362,
+        "endChar": 46
+      },
+      "revId": "6457e2052863ff6691064a98624b8f62e71a47fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4179d9a7_ebffcf8b",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-10-24T21:32:40Z",
+      "side": 1,
+      "message": "That\u0027s not true unfortunately:\nhttps://source.chromium.org/chromium/chromium/src/+/main:chrome/browser/ash/login/ash_hud_login_browsertest.cc;l\u003d231;drc\u003d664f796e3615c214741c76b169128b836c3d8cea;bpv\u003d1;bpt\u003d1\nhttps://source.chromium.org/chromium/chromium/src/+/main:content/browser/tracing/tracing_scenario_unittest.cc;l\u003d112;drc\u003d664f796e3615c214741c76b169128b836c3d8cea;bpv\u003d1;bpt\u003d1\n\nMaybe this wasn\u0027t the case last time a new function was added.",
+      "parentUuid": "d531b071_2cee1c88",
+      "range": {
+        "startLine": 362,
+        "startChar": 74,
+        "endLine": 362,
+        "endChar": 78
+      },
+      "revId": "6457e2052863ff6691064a98624b8f62e71a47fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "094355bf_c77a3df9",
@@ -153,6 +237,24 @@
       "writtenOn": "2024-10-24T14:05:12Z",
       "side": 1,
       "message": "I think we should check that `static_cast\u003cconst TracingSessionImpl*\u003e(\u0026other)-\u003ebackend_type_` is equal to `this-\u003ebackend_type_`.\n\nThe eventual failure should be returned in the PostTask below.",
+      "revId": "6457e2052863ff6691064a98624b8f62e71a47fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4fcba08_d1b7c855",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-10-24T21:32:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "094355bf_c77a3df9",
       "revId": "6457e2052863ff6691064a98624b8f62e71a47fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
