@@ -51,6 +51,24 @@
       ],
       "revId": "2293e922c3b10b43dee0dc674ab2b808a98de30c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b28b52_361db651",
+        "filename": "ui/src/frontend/recording/android_settings.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1029226
+      },
+      "writtenOn": "2024-10-24T11:18:47Z",
+      "side": 1,
+      "message": "Neat, thanks! And fixed some lint errors too!",
+      "parentUuid": "16958ba2_5aa49953",
+      "revId": "2293e922c3b10b43dee0dc674ab2b808a98de30c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
