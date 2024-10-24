@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68ccb5c7_3a341fdf",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-24T16:09:55Z",
+      "side": 1,
+      "message": "This type assertion is unexpected!",
+      "range": {
+        "startLine": 102,
+        "startChar": 18,
+        "endLine": 102,
+        "endChar": 54
+      },
+      "revId": "84ce5297447dd38cef37f34f8ac1c8ecf8a7a27e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7839a98b_8fc5a73b",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-24T16:09:55Z",
+      "side": 1,
+      "message": "When would we expect this to ever be false. Surely typescript will check this for us?\n\nCouldn\u0027t these three lines just be replaced with:\n```\nthis.trace \u003d AppImpl.instance.trace;\n```",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "850afca9_ffe2b565",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/ui_main.ts",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "84ce5297447dd38cef37f34f8ac1c8ecf8a7a27e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
