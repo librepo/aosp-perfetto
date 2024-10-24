@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ecee32c_0cedc535",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-24T16:18:10Z",
+      "side": 1,
+      "message": "you are right this is completely useless. I copied it over while moving code, but it was wrong back then. thanks for catching it.",
+      "parentUuid": "68ccb5c7_3a341fdf",
+      "range": {
+        "startLine": 102,
+        "startChar": 18,
+        "endLine": 102,
+        "endChar": 54
+      },
+      "revId": "84ce5297447dd38cef37f34f8ac1c8ecf8a7a27e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7839a98b_8fc5a73b",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "84ce5297447dd38cef37f34f8ac1c8ecf8a7a27e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e674418_b00f9f9b",
+        "filename": "ui/src/frontend/ui_main.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-24T16:18:10Z",
+      "side": 1,
+      "message": "This is useless, removed. I think at some point AppImpl.trace was returning a Trace not TraceImpl (I think was an early attempt to use just Trace from core as well, but then it failed because core code want to access methods that make no sense to expose on public/Trace), but then I changed it and forgot to update here.",
+      "parentUuid": "7839a98b_8fc5a73b",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 66
+      },
       "revId": "84ce5297447dd38cef37f34f8ac1c8ecf8a7a27e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
