@@ -73,6 +73,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "301cf822_a726997d",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1963,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-24T14:05:12Z",
+      "side": 1,
+      "message": "`other_session_id` is an integer of type `TracingSessionGlobalID`, which is unique in the scope of this TracingMuxerImpl.\n\nCloneSession accepts a `TracingSessionID`, which is a different integer (its scope is the tracing service).\n\nThe problem is that a consumer with an active tracing session doesn\u0027t have a direct way of knowing its TracingSessionID.\n\nThe only ways of finding out a tracing session id are:\n\n* The consumer can list all tracing sessions with QueryServiceState.\n* If the tracing session receives a CLONE_SNAPSHOT trigger, the consumer will receive an ObservableEvent of type CloneTriggerHit, with its tracing session id.\n\nNone of these work for this use case.\n\nWe should probably extend the protocol between the service and the consumer to include this info. Maybe the tracing service could send an ObservableEvent when its knows the TracingSessionId. (I can help with this).\n\nWDYT?\n\nAlso @eseckler@google.com maybe you have a better idea",
+      "range": {
+        "startLine": 1963,
+        "startChar": 35,
+        "endLine": 1963,
+        "endChar": 51
+      },
+      "revId": "51705c1a3fe0b9a86cdf93bd6cc3fc47c1a54b10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e753afb_9b429b22",
         "filename": "src/tracing/internal/tracing_muxer_impl.h",
         "patchSetId": 5

@@ -1,6 +1,57 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "177baf1b_6a0a049a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-24T14:05:12Z",
+      "side": 1,
+      "message": "Thanks a lot for working on this!\n\nOnly minor comments, I guess the only real problem is obtaining a TracingSessionId from a TracingSession, as discussed below",
+      "revId": "6457e2052863ff6691064a98624b8f62e71a47fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f03bb082_70e9cf37",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-24T14:05:12Z",
+      "side": 1,
+      "message": "We should add tests in `src/tracing/test/api_integrationtest.cc`",
+      "revId": "6457e2052863ff6691064a98624b8f62e71a47fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87c86dbd_bbab913e",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-24T14:05:12Z",
+      "side": 1,
+      "message": "I would also specify that `const TracingSession\u0026 other` needs to be a tracing session obtained from the same `BackendType` as this tracing session.",
+      "revId": "6457e2052863ff6691064a98624b8f62e71a47fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89a2e093_ebe44244",
@@ -38,6 +89,70 @@
           ]
         }
       ],
+      "revId": "6457e2052863ff6691064a98624b8f62e71a47fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78495b92_e2baffe4",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-24T14:05:12Z",
+      "side": 1,
+      "message": "Passing a TracingSession is fine for the current use case with chrome.\n\nI have two other use cases in mind:\n\n* You\u0027re a consumer, connected to the SystemBackend. You can clone tracing session started by others. You don\u0027t necessarily have a TracingSession object for those, you just have an id.\n* I\u0027m planning on adding a way to clone sessions by name. Again, in that case we don\u0027t need a TracingSession object, you can just pass a string.\n\nWe don\u0027t need to implement these use cases right now, obviously, but I\u0027d like the shape of the API to support this.\n\nHow about we accept a\n```\nstruct CloneTraceArgs {\n  const TracingSession* tracing_session;\n}\n```\n\nas a first arg, so that in the future we can add other options?",
+      "range": {
+        "startLine": 362,
+        "startChar": 32,
+        "endLine": 362,
+        "endChar": 46
+      },
+      "revId": "6457e2052863ff6691064a98624b8f62e71a47fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d531b071_2cee1c88",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-24T14:05:12Z",
+      "side": 1,
+      "message": "I believe we\u0027re fine in this case, nobody outside of the perfetto inherits from `TracingSession`.\n\nYou\u0027re right, technically someone could, but we\u0027ve added functions to this file in the past without any problem.",
+      "parentUuid": "89a2e093_ebe44244",
+      "range": {
+        "startLine": 362,
+        "startChar": 74,
+        "endLine": 362,
+        "endChar": 78
+      },
+      "revId": "6457e2052863ff6691064a98624b8f62e71a47fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "094355bf_c77a3df9",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-24T14:05:12Z",
+      "side": 1,
+      "message": "I think we should check that `static_cast\u003cconst TracingSessionImpl*\u003e(\u0026other)-\u003ebackend_type_` is equal to `this-\u003ebackend_type_`.\n\nThe eventual failure should be returned in the PostTask below.",
       "revId": "6457e2052863ff6691064a98624b8f62e71a47fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
