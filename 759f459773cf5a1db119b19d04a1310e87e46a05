@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b32fb06f_c81c12d5",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidLongBatteryTracing/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1320,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-24T13:40:19Z",
+      "side": 1,
+      "message": "What\u0027s the trycatch for? I.e. what are you expecting to fail, and why is it OK to ignore it?",
+      "range": {
+        "startLine": 1313,
+        "startChar": 4,
+        "endLine": 1320,
+        "endChar": 5
+      },
+      "revId": "759f459773cf5a1db119b19d04a1310e87e46a05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "313f309a_61445f6e",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidLongBatteryTracing/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-24T13:40:19Z",
+      "side": 1,
+      "message": "Is there any way to combine this query with the outer one? I\u0027d worry about how the performance would scale running 1 query per track if we ever get into the position where we have a lot of tracks here.",
+      "range": {
+        "startLine": 1331,
+        "startChar": 6,
+        "endLine": 1334,
+        "endChar": 0
+      },
+      "revId": "759f459773cf5a1db119b19d04a1310e87e46a05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
