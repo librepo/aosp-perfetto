@@ -20,6 +20,7 @@ import {showModal} from '../widgets/modal';
 import {globals} from './globals';
 import {utf8Decode} from '../base/string_utils';
 import {convertToJson} from './trace_converter';
+import {defer} from '../base/deferred';
 
 const CTRACE_HEADER = 'TRACE:\n';
 
@@ -172,14 +173,14 @@ function openBufferWithLegacyTraceViewer(
   });
 }
 
-export function openInOldUIWithSizeCheck(trace: Blob) {
+export async function openInOldUIWithSizeCheck(trace: Blob): Promise<void> {
   // Perfetto traces smaller than 50mb can be safely opened in the legacy UI.
   if (trace.size < 1024 * 1024 * 50) {
-    convertToJson(trace, openBufferWithLegacyTraceViewer);
-    return;
+    return await convertToJson(trace, openBufferWithLegacyTraceViewer);
   }
 
   // Give the user the option to truncate larger perfetto traces.
+  const promise = defer<void>();
   const size = Math.round(trace.size / (1024 * 1024));
   showModal({
     title: 'Legacy UI may fail to open this trace',
@@ -215,7 +216,7 @@ export function openInOldUIWithSizeCheck(trace: Blob) {
             trace,
             openBufferWithLegacyTraceViewer,
             /* truncate*/ 'start',
-          ),
+          ).then(() => promise.resolve()),
       },
       {
         text: 'Open end of trace',
@@ -225,11 +226,11 @@ export function openInOldUIWithSizeCheck(trace: Blob) {
             trace,
             openBufferWithLegacyTraceViewer,
             /* truncate*/ 'end',
-          ),
+          ).then(() => promise.resolve()),
       },
     ],
   });
-  return;
+  return promise;
 }
 
 // TraceViewer method that we wire up to trigger the file load.
