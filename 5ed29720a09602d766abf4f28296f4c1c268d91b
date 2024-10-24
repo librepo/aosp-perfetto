@@ -16,6 +16,23 @@
       "message": "Apologies for the failed CI tests. I built and tested everything in the AOSP environment but forgot to verify the tests in a non-AOSP environment. It seems I don’t have permission to trigger the ‘Perfetto CI’ job. @lalitm@google.com, could you please help by launching it again? Thanks!",
       "revId": "5ed29720a09602d766abf4f28296f4c1c268d91b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37b4fac2_8f7900eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1006203
+      },
+      "writtenOn": "2024-10-24T15:58:06Z",
+      "side": 1,
+      "message": "\u003e Presubmit finished: 1 failed, 12 skipped, 51 passed (13 new).\n\u003e Check out your Presubmit results in [Checks tab](https://android-review.googlesource.com/c/platform/external/perfetto/+/3297215/12?tab\u003dchecks\u0026forceReload\u003dtrue\u0026checksPatchset\u003d12\u0026attempt\u003d).\n\nThe link seems to be google internal only. @lalitm@google.com do you mind to share some error detailed info? thank you for the help!",
+      "revId": "5ed29720a09602d766abf4f28296f4c1c268d91b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
