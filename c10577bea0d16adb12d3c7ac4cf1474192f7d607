@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "056a10a9_645d84c7",
+        "filename": "Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 17994,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-24T21:28:29Z",
+      "side": 1,
+      "message": "The CI is complaining: there is a missing new line here.",
+      "revId": "c10577bea0d16adb12d3c7ac4cf1474192f7d607",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
