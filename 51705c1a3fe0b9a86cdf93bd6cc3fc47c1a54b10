@@ -96,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70830688_81499615",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1963,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-10-24T14:15:33Z",
+      "side": 1,
+      "message": "Ah! That seems problematic, yes 😊\n\nAn ObservableEvent would make sense. I\u0027m assuming there aren\u0027t any security concerns with knowing the full ID.\n\nFor Chrome, we could also work around this by first triggering a CLONE_SNAPSHOT trigger and then observing the response, and passing that ID into the SDK. But this feels really cumbersome and hacky 😊\n\nExtending the service with a new observable events seems the better option for Chrome\u0027s use case (in-app tracing via Chrome\u0027s own tracing service), also because we don\u0027t have to support older service versions.",
+      "parentUuid": "301cf822_a726997d",
+      "range": {
+        "startLine": 1963,
+        "startChar": 35,
+        "endLine": 1963,
+        "endChar": 51
+      },
+      "revId": "51705c1a3fe0b9a86cdf93bd6cc3fc47c1a54b10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e753afb_9b429b22",
         "filename": "src/tracing/internal/tracing_muxer_impl.h",
         "patchSetId": 5
