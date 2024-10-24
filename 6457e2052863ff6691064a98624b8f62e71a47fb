@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89a2e093_ebe44244",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-10-24T13:29:02Z",
+      "side": 1,
+      "message": "This will probably break on chrome roll since Chrome has testing overrides of TracingSession? Perfetto doesn\u0027t have a presubmit of chrome build right?\nI can add an empty impl with a todo to remove once overriden in embedders.",
+      "range": {
+        "startLine": 362,
+        "startChar": 74,
+        "endLine": 362,
+        "endChar": 78
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ce963fad_b8962e15",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/tracing/tracing.h",
+              "range": {
+                "startLine": 362,
+                "startChar": 0,
+                "endLine": 363,
+                "endChar": 0
+              },
+              "replacement": "  virtual void CloneTrace(const TracingSession\u0026 other,\n                          CloneTraceCallback) \u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6457e2052863ff6691064a98624b8f62e71a47fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
