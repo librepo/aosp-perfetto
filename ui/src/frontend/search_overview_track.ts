@@ -15,6 +15,7 @@
 import {AsyncLimiter} from '../base/async_limiter';
 import {AsyncDisposableStack} from '../base/disposable_stack';
 import {Size2D} from '../base/geom';
+import {assertTrue} from '../base/logging';
 import {Duration, Time, TimeSpan, duration, time} from '../base/time';
 import {TimeScale} from '../base/time_scale';
 import {calculateResolution} from '../common/resolution';
@@ -23,59 +24,60 @@ import {LONG, NUM} from '../trace_processor/query_result';
 import {escapeSearchQuery} from '../trace_processor/query_utils';
 import {createVirtualTable} from '../trace_processor/sql_utils';
 
-export interface SearchOverviewTrack extends AsyncDisposable {
-  render(ctx: CanvasRenderingContext2D, size: Size2D): void;
-}
-
 interface SearchSummary {
   tsStarts: BigInt64Array;
   tsEnds: BigInt64Array;
   count: Uint8Array;
 }
 
-/**
- * This function describes a pseudo-track that renders the search overview
- * blobs.
- *
- * @returns A new search overview renderer.
- */
-export async function createSearchOverviewTrack(
-  trace: TraceImpl,
-): Promise<SearchOverviewTrack> {
-  const trash = new AsyncDisposableStack();
-  const engine = trace.engine;
-  const searchManager = trace.search;
-  const timeline = trace.timeline;
-  trash.use(
-    await createVirtualTable(engine, 'search_summary_window', 'window'),
-  );
-  trash.use(
-    await createVirtualTable(
-      engine,
-      'search_summary_sched_span',
-      'span_join(sched PARTITIONED cpu, search_summary_window)',
-    ),
-  );
-  trash.use(
-    await createVirtualTable(
-      engine,
-      'search_summary_slice_span',
-      'span_join(slice PARTITIONED track_id, search_summary_window)',
-    ),
-  );
+export class SearchOverviewTrack implements AsyncDisposable {
+  private trash = new AsyncDisposableStack();
+  private trace: TraceImpl;
+  private initialized = false;
+  private previousResolution: duration | undefined;
+  private previousSpan: TimeSpan | undefined;
+  private previousSearchGeneration = 0;
+  private searchSummary: SearchSummary | undefined;
+  private limiter = new AsyncLimiter();
 
-  let previousResolution: duration;
-  let previousSpan: TimeSpan;
-  let previousSearchGeneration = 0;
-  let searchSummary: SearchSummary | undefined;
-  const limiter = new AsyncLimiter();
+  constructor(trace: TraceImpl) {
+    this.trace = trace;
+    this.initAsync().then(() => (this.initialized = true));
+  }
 
-  async function update(
+  render(ctx: CanvasRenderingContext2D, size: Size2D) {
+    this.maybeUpdate(size);
+    this.renderSearchOverview(ctx, size);
+  }
+
+  private async initAsync() {
+    const engine = this.trace.engine;
+    this.trash.use(
+      await createVirtualTable(engine, 'search_summary_window', 'window'),
+    );
+    this.trash.use(
+      await createVirtualTable(
+        engine,
+        'search_summary_sched_span',
+        'span_join(sched PARTITIONED cpu, search_summary_window)',
+      ),
+    );
+    this.trash.use(
+      await createVirtualTable(
+        engine,
+        'search_summary_slice_span',
+        'span_join(slice PARTITIONED track_id, search_summary_window)',
+      ),
+    );
+  }
+
+  private async update(
     search: string,
     start: time,
     end: time,
     resolution: duration,
   ): Promise<SearchSummary> {
+    assertTrue(this.initialized);
     const searchLiteral = escapeSearchQuery(search);
 
     const resolutionScalingFactor = 10n;
@@ -83,6 +85,7 @@ export async function createSearchOverviewTrack(
     start = Time.quantFloor(start, quantum);
 
     const windowDur = Duration.max(Time.diff(end, start), 1n);
+    const engine = this.trace.engine;
     await engine.query(`update search_summary_window set
       window_start=${start},
       window_dur=${windowDur},
@@ -133,8 +136,10 @@ export async function createSearchOverviewTrack(
     return summary;
   }
 
-  function maybeUpdate(size: Size2D) {
-    if (!searchManager.hasResults) {
+  private async maybeUpdate(size: Size2D) {
+    const searchManager = this.trace.search;
+    const timeline = this.trace.timeline;
+    if (!this.initialized || !searchManager.hasResults) {
       return;
     }
     const newSpan = timeline.visibleWindow;
@@ -142,9 +147,9 @@ export async function createSearchOverviewTrack(
     const newResolution = calculateResolution(newSpan, size.width);
     const newTimeSpan = newSpan.toTimeSpan();
     if (
-      previousSpan?.containsSpan(newTimeSpan.start, newTimeSpan.end) &&
-      previousResolution === newResolution &&
-      previousSearchGeneration === newSearchGeneration
+      this.previousSpan?.containsSpan(newTimeSpan.start, newTimeSpan.end) &&
+      this.previousResolution === newResolution &&
+      this.previousSearchGeneration === newSearchGeneration
     ) {
       return;
     }
@@ -153,12 +158,12 @@ export async function createSearchOverviewTrack(
     // that is not easily available here.
     // N.B. Timestamps can be negative.
     const {start, end} = newTimeSpan.pad(newTimeSpan.duration);
-    previousSpan = new TimeSpan(start, end);
-    previousResolution = newResolution;
-    previousSearchGeneration = newSearchGeneration;
+    this.previousSpan = new TimeSpan(start, end);
+    this.previousResolution = newResolution;
+    this.previousSearchGeneration = newSearchGeneration;
     const search = searchManager.searchText;
     if (search === '') {
-      searchSummary = {
+      this.searchSummary = {
         tsStarts: new BigInt64Array(0),
         tsEnds: new BigInt64Array(0),
         count: new Uint8Array(0),
@@ -166,32 +171,32 @@ export async function createSearchOverviewTrack(
       return;
     }
 
-    limiter.schedule(async () => {
-      const summary = await update(
+    this.limiter.schedule(async () => {
+      const summary = await this.update(
         searchManager.searchText,
         start,
         end,
         newResolution,
       );
-      searchSummary = summary;
+      this.searchSummary = summary;
     });
   }
 
-  function renderSearchOverview(
+  private renderSearchOverview(
     ctx: CanvasRenderingContext2D,
     size: Size2D,
   ): void {
-    const visibleWindow = timeline.visibleWindow;
+    const visibleWindow = this.trace.timeline.visibleWindow;
     const timescale = new TimeScale(visibleWindow, {
       left: 0,
       right: size.width,
     });
 
-    if (!searchSummary) return;
+    if (!this.searchSummary) return;
 
-    for (let i = 0; i < searchSummary.tsStarts.length; i++) {
-      const tStart = Time.fromRaw(searchSummary.tsStarts[i]);
-      const tEnd = Time.fromRaw(searchSummary.tsEnds[i]);
+    for (let i = 0; i < this.searchSummary.tsStarts.length; i++) {
+      const tStart = Time.fromRaw(this.searchSummary.tsStarts[i]);
+      const tEnd = Time.fromRaw(this.searchSummary.tsEnds[i]);
       if (!visibleWindow.overlaps(tStart, tEnd)) {
         continue;
       }
@@ -205,11 +210,11 @@ export async function createSearchOverviewTrack(
         size.height,
       );
     }
-    const results = searchManager.searchResults;
+    const results = this.trace.search.searchResults;
     if (results === undefined) {
       return;
     }
-    const index = searchManager.resultIndex;
+    const index = this.trace.search.resultIndex;
     if (index !== -1 && index < results.tses.length) {
       const start = results.tses[index];
       if (start !== -1n) {
@@ -231,13 +236,7 @@ export async function createSearchOverviewTrack(
     ctx.restore();
   }
 
-  return {
-    render(ctx: CanvasRenderingContext2D, size: Size2D) {
-      maybeUpdate(size);
-      renderSearchOverview(ctx, size);
-    },
-    async [Symbol.asyncDispose](): Promise<void> {
-      return await trash.asyncDispose();
-    },
-  };
+  async [Symbol.asyncDispose](): Promise<void> {
+    return await this.trash.asyncDispose();
+  }
 }
