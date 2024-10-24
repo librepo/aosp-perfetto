@@ -6372,6 +6372,33 @@ TEST_P(PerfettoApiTest, SystemDisconnectWhileStopping) {
   data_source->handle_stop_asynchronously = false;
 }
 
+TEST_P(PerfettoApiTest, CloneSession) {
+  auto* tracing_session = NewTraceWithCategories({"cat"});
+  tracing_session->get()->StartBlocking();
+
+  TRACE_EVENT_BEGIN("test", "TestEvent");
+  TRACE_EVENT_END("test");
+
+  TestTracingSessionHandle* other_tracing_session = &sessions_.back();
+  other_tracing_session->session =
+      perfetto::Tracing::NewTrace(/*backend_type=*/GetParam());
+
+  WaitableTestEvent cloned;
+  other_tracing_session->get()->CloneTrace(
+      {tracing_session->get()},
+      [&](perfetto::TracingSession::CloneTraceCallbackArgs) {
+        cloned.Notify();
+      });
+  cloned.Wait();
+
+  std::vector<char> raw_trace =
+      StopSessionAndReturnBytes(other_tracing_session);
+  std::string trace(raw_trace.data(), raw_trace.size());
+  EXPECT_THAT(trace, HasSubstr("TestEvent"));
+
+  tracing_session->get()->StopBlocking();
+}
+
 class PerfettoStartupTracingApiTest : public PerfettoApiTest {
  public:
   using SetupStartupTracingOpts = perfetto::Tracing::SetupStartupTracingOpts;

@@ -169,6 +169,9 @@ class TracingMuxerImpl : public TracingMuxer {
                            const std::shared_ptr<TraceConfig>&,
                            base::ScopedFile trace_fd = base::ScopedFile());
   void StartTracingSession(TracingSessionGlobalID);
+  void CloneTracingSession(TracingSessionGlobalID,
+                           TracingSessionGlobalID,
+                           TracingSession::CloneTraceCallback);
   void ChangeTracingSessionConfig(TracingSessionGlobalID, const TraceConfig&);
   void StopTracingSession(TracingSessionGlobalID);
   void DestroyTracingSession(TracingSessionGlobalID);
@@ -362,6 +365,9 @@ class TracingMuxerImpl : public TracingMuxer {
     // An internal callback used to implement StopBlocking().
     std::function<void()> blocking_stop_complete_callback_;
 
+    // Callback for a pending call to CloneTrace().
+    TracingSession::CloneTraceCallback clone_trace_callback_;
+
     // Callback passed to ReadTrace().
     std::function<void(TracingSession::ReadTraceCallbackArgs)>
         read_trace_callback_;
@@ -377,6 +383,8 @@ class TracingMuxerImpl : public TracingMuxer {
     using DataSourceHandle = std::pair<std::string, std::string>;
     std::map<DataSourceHandle, bool> data_source_states_;
 
+    TracingSessionID tracing_session_id_ = 0;
+
     std::unique_ptr<ConsumerEndpoint> service_;  // Keep before last.
     PERFETTO_THREAD_CHECKER(thread_checker_)     // Keep last.
   };
@@ -390,6 +398,7 @@ class TracingMuxerImpl : public TracingMuxer {
     void Setup(const TraceConfig&, int fd) override;
     void Start() override;
     void StartBlocking() override;
+    void CloneTrace(CloneTraceArgs args, CloneTraceCallback) override;
     void SetOnStartCallback(std::function<void()>) override;
     void SetOnErrorCallback(std::function<void(TracingError)>) override;
     void Stop() override;
