@@ -594,6 +594,10 @@ void TracingMuxerImpl::ConsumerImpl::OnObservableEvents(
           ObservableEvents::DATA_SOURCE_INSTANCE_STATE_STARTED;
     }
   }
+  if (events.tracing_session_id() != 0) {
+    tracing_session_id_ =
+        static_cast<TracingSessionID>(events.tracing_session_id());
+  }
 
   if (events.instance_state_changes_size() ||
       events.all_data_sources_started()) {

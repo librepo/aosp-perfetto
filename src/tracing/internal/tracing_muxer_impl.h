@@ -377,6 +377,8 @@ class TracingMuxerImpl : public TracingMuxer {
     using DataSourceHandle = std::pair<std::string, std::string>;
     std::map<DataSourceHandle, bool> data_source_states_;
 
+    TracingSessionID tracing_session_id_ = 0;
+
     std::unique_ptr<ConsumerEndpoint> service_;  // Keep before last.
     PERFETTO_THREAD_CHECKER(thread_checker_)     // Keep last.
   };
