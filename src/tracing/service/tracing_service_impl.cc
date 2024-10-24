@@ -4503,6 +4503,8 @@ void TracingServiceImpl::ConsumerEndpointImpl::OnAllDataSourcesStarted() {
   }
   auto* observable_events = AddObservableEvents();
   observable_events->set_all_data_sources_started(true);
+  observable_events->set_tracing_session_id(
+      static_cast<int64_t>(tracing_session_id_));
 }
 
 void TracingServiceImpl::ConsumerEndpointImpl::NotifyCloneSnapshotTrigger(
