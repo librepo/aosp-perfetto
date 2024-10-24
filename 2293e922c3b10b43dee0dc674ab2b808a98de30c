@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f14d903_4d37a0d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-24T11:02:35Z",
+      "side": 1,
+      "message": "OOoh this is very very nice. thanks so much!\nLGTM",
+      "revId": "2293e922c3b10b43dee0dc674ab2b808a98de30c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16958ba2_5aa49953",
+        "filename": "ui/src/frontend/recording/android_settings.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-24T11:02:35Z",
+      "side": 1,
+      "message": "stray spaces?\nIf you run \"ui/format-sources\" it should fix it for you",
+      "fixSuggestions": [
+        {
+          "fixId": "945390c7_12331f16",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/recording/android_settings.ts",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 274,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "2293e922c3b10b43dee0dc674ab2b808a98de30c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
