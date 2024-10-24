@@ -70,5 +70,6 @@ message ObservableEvents {
 
   repeated DataSourceInstanceStateChange instance_state_changes = 1;
   optional bool all_data_sources_started = 2;
+  optional int64 tracing_session_id = 4;
   optional CloneTriggerHit clone_trigger_hit = 3;
 }
