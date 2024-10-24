@@ -43,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bbc53d22_cbd67564",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-24T17:44:52Z",
+      "side": 1,
+      "message": "\u003e I\u0027m not a huge fan of this approach. I believe the previous incarnation (regardless of whether we use a class or not) was a lot more elegant as the track object never even exists unless the necessary tables have been created.\n\nMy problem with that is that it just moves the problem elsewhere. somewhere necessarily need to have the logic \"if the async stuff is not finished, do nothing\". This approach encapsulates it in the same mithril component that has the business logic. the existing approach (before this cl) moves this responsibility elsewhere, and it\u0027s quite fiddly to handle it properly (because now I would have to write an object that wraps a promise, and keeps returning once it has been resolved... which feels overkill)\n  \n\u003e I never liked the idea of creating the track object from a mithril component which can be arbitrarily created and destroyed at any time. But if we absolutely have to, we should keep track of whether we\u0027re initializing in the mithril component rather than push that messiness down into the track.\n\nIt feels a general problem that we have. There are two aspects here:\n1. The vdom is syncrhonous, and we have this problem in many places that we want to do something that is async, so we need to wait for it, and we need to deal with the case \"for few render cycles, there will be no data yet\"\n\n2. mithril components getting destroyed an recreated. To be honest so far all the use-cases I have seen are tied to the lifecycle of the Trace object, so the WeakMap approach worked well. What didn\u0027t work here, is that I didn\u0027t think about the time window when the Promise is resolved.\n\nWe could imporve that weak map and make it a WeakMap\u003cTrace, PromiseWrapper\u003e... I was about to do that first, but then I feel that PromiseWrapper just makes the code harder to read. And instead having the OverviewTrack mithril component dealing with the \"async not finished yet\" is not surprising, because we do that all over the places in our codebase.",
+      "parentUuid": "e9fe975c_e91f5843",
+      "revId": "1d786236dd91533a688b7b95b1d03f20187888d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1eb17c3_e52b8545",
         "filename": "ui/src/frontend/search_overview_track.ts",
         "patchSetId": 1
