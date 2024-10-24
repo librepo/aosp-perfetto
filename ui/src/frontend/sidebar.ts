@@ -17,7 +17,6 @@ import {assertExists, assertTrue} from '../base/logging';
 import {isString} from '../base/object_utils';
 import {getCurrentChannel} from '../core/channels';
 import {TRACE_SUFFIX} from '../common/constants';
-import {ConversionJobStatus} from '../common/conversion_jobs';
 import {
   disableMetatracingAndGetTrace,
   enableMetatracing,
@@ -47,7 +46,6 @@ import {formatHotkey} from '../base/hotkeys';
 import {SidebarMenuItem} from '../public/sidebar';
 import {AppImpl} from '../core/app_impl';
 import {Trace} from '../public/trace';
-import {Router} from '../core/router';
 
 const GITILES_URL =
   'https://android.googlesource.com/platform/external/perfetto';
@@ -105,10 +103,9 @@ function shouldShowHiringBanner(): boolean {
 
 interface SectionItem {
   t: string;
-  a: string | ((e: Event) => void);
+  a: string | (() => void | Promise<void>);
   i: string;
-  title?: string;
-  isPending?: () => boolean;
+  tooltip?: string;
   isVisible?: () => boolean;
   internalUserOnly?: boolean;
   checkDownloadDisabled?: boolean;
@@ -143,10 +140,7 @@ function insertSidebarMenuitems(
         : cmd.name;
       return {
         t: cmd.name,
-        a: (e: Event) => {
-          e.preventDefault();
-          cmd.callback();
-        },
+        a: cmd.callback,
         i: item.icon,
         title,
       };
@@ -161,16 +155,20 @@ function getSections(trace?: Trace): Section[] {
       expanded: true,
       items: [
         ...insertSidebarMenuitems('navigation'),
-        {t: 'Record new trace', a: navigateRecord, i: 'fiber_smart_record'},
+        {
+          t: 'Record new trace',
+          a: '#!/record',
+          i: 'fiber_smart_record',
+        },
         {
           t: 'Widgets',
-          a: navigateWidgets,
+          a: '#!/widgets',
           i: 'widgets',
           isVisible: () => WIDGETS_PAGE_IN_NAV_FLAG.get(),
         },
         {
           t: 'Plugins',
-          a: navigatePlugins,
+          a: '#!/plugins',
           i: 'extension',
           isVisible: () => PLUGINS_PAGE_IN_NAV_FLAG.get(),
         },
@@ -184,37 +182,34 @@ function getSections(trace?: Trace): Section[] {
       hideIfNoTraceLoaded: true,
       appendOpenedTraceTitle: true,
       items: [
-        {t: 'Show timeline', a: navigateViewer, i: 'line_style'},
+        {t: 'Show timeline', a: '#!/viewer', i: 'line_style'},
         {
           t: 'Share',
-          a: handleShareTrace,
+          a: shareTrace,
           i: 'share',
           internalUserOnly: true,
-          isPending: () =>
-            globals.getConversionJobStatus('create_permalink') ===
-            ConversionJobStatus.InProgress,
         },
         {
           t: 'Download',
-          a: (e: Event) => trace && downloadTrace(e, trace),
+          a: () => trace && downloadTrace(trace),
           i: 'file_download',
           checkDownloadDisabled: true,
         },
-        {t: 'Query (SQL)', a: navigateQuery, i: 'database'},
+        {t: 'Query (SQL)', a: '#!/query', i: 'database'},
         {
           t: 'Insights',
-          a: navigateInsights,
+          a: '#!/insights',
           i: 'insights',
           isVisible: () => INSIGHTS_PAGE_IN_NAV_FLAG.get(),
         },
         {
           t: 'Viz',
-          a: navigateViz,
+          a: '#!/viz',
           i: 'area_chart',
           isVisible: () => VIZ_PAGE_IN_NAV_FLAG.get(),
         },
-        {t: 'Metrics', a: navigateMetrics, i: 'speed'},
-        {t: 'Info and stats', a: navigateInfo, i: 'info'},
+        {t: 'Metrics', a: '#!/metrics', i: 'speed'},
+        {t: 'Info and stats', a: '#!/info', i: 'info'},
       ],
     },
 
@@ -226,30 +221,21 @@ function getSections(trace?: Trace): Section[] {
       items: [
         {
           t: 'Switch to legacy UI',
-          a: openCurrentTraceWithOldUI,
+          a: openCurrentTraceWithOldUI, // TODO this DNS
           i: 'filter_none',
-          isPending: () =>
-            globals.getConversionJobStatus('open_in_legacy') ===
-            ConversionJobStatus.InProgress,
         },
         {
           t: 'Convert to .json',
-          a: convertTraceToJson,
+          a: convertTraceToJson, // TODO this DNS
           i: 'file_download',
-          isPending: () =>
-            globals.getConversionJobStatus('convert_json') ===
-            ConversionJobStatus.InProgress,
           checkDownloadDisabled: true,
         },
 
         {
           t: 'Convert to .systrace',
-          a: convertTraceToSystrace,
+          a: convertTraceToSystrace, // TODO this DNS
           i: 'file_download',
           isVisible: () => Boolean(trace?.traceInfo.hasFtrace),
-          isPending: () =>
-            globals.getConversionJobStatus('convert_systrace') ===
-            ConversionJobStatus.InProgress,
           checkDownloadDisabled: true,
         },
       ],
@@ -267,9 +253,9 @@ function getSections(trace?: Trace): Section[] {
       expanded: true,
       summary: 'Documentation & Bugs',
       items: [
-        {t: 'Keyboard shortcuts', a: openHelp, i: 'help'},
+        {t: 'Keyboard shortcuts', a: toggleHelp, i: 'help'},
         {t: 'Documentation', a: 'https://perfetto.dev/docs', i: 'find_in_page'},
-        {t: 'Flags', a: navigateFlags, i: 'emoji_flags'},
+        {t: 'Flags', a: '#!/flags', i: 'emoji_flags'},
         {
           t: 'Report a bug',
           a: getBugReportUrl(),
@@ -279,13 +265,13 @@ function getSections(trace?: Trace): Section[] {
           ? [
               {
                 t: 'Record metatrace',
-                a: (e: Event) => recordMetatrace(e, trace.engine),
+                a: () => recordMetatrace(trace.engine),
                 i: 'fiber_smart_record',
                 checkMetatracingDisabled: true,
               },
               {
                 t: 'Finalise metatrace',
-                a: (e: Event) => finaliseMetatrace(e, trace.engine),
+                a: () => finaliseMetatrace(trace.engine),
                 i: 'file_download',
                 checkMetatracingEnabled: true,
               },
@@ -294,11 +280,6 @@ function getSections(trace?: Trace): Section[] {
       ],
     },
   ];
-}
-
-function openHelp(e: Event) {
-  e.preventDefault();
-  toggleHelp();
 }
 
 function downloadTraceFromUrl(url: string): Promise<File> {
@@ -335,8 +316,7 @@ export async function getCurrentTrace(): Promise<Blob> {
   }
 }
 
-function openCurrentTraceWithOldUI(e: Event) {
-  e.preventDefault();
+function openCurrentTraceWithOldUI() {
   assertTrue(isTraceLoaded());
   AppImpl.instance.analytics.logEvent(
     'Trace Actions',
@@ -352,91 +332,23 @@ function openCurrentTraceWithOldUI(e: Event) {
     });
 }
 
-function convertTraceToSystrace(e: Event) {
-  e.preventDefault();
+async function convertTraceToSystrace() {
   assertTrue(isTraceLoaded());
   AppImpl.instance.analytics.logEvent('Trace Actions', 'Convert to .systrace');
   if (!isTraceLoaded()) return;
-  getCurrentTrace()
-    .then((file) => {
-      convertTraceToSystraceAndDownload(file);
-    })
-    .catch((error) => {
-      throw new Error(`Failed to get current trace ${error}`);
-    });
+  const file = await getCurrentTrace();
+  return convertTraceToSystraceAndDownload(file);
 }
 
-function convertTraceToJson(e: Event) {
-  e.preventDefault();
+async function convertTraceToJson() {
   assertTrue(isTraceLoaded());
   AppImpl.instance.analytics.logEvent('Trace Actions', 'Convert to .json');
   if (!isTraceLoaded()) return;
-  getCurrentTrace()
-    .then((file) => {
-      convertTraceToJsonAndDownload(file);
-    })
-    .catch((error) => {
-      throw new Error(`Failed to get current trace ${error}`);
-    });
+  const file = await getCurrentTrace();
+  return convertTraceToJsonAndDownload(file);
 }
 
-function navigateRecord(e: Event) {
-  e.preventDefault();
-  Router.navigate('#!/record');
-}
-
-function navigateWidgets(e: Event) {
-  e.preventDefault();
-  Router.navigate('#!/widgets');
-}
-
-function navigatePlugins(e: Event) {
-  e.preventDefault();
-  Router.navigate('#!/plugins');
-}
-
-function navigateQuery(e: Event) {
-  e.preventDefault();
-  Router.navigate('#!/query');
-}
-
-function navigateInsights(e: Event) {
-  e.preventDefault();
-  Router.navigate('#!/insights');
-}
-
-function navigateViz(e: Event) {
-  e.preventDefault();
-  Router.navigate('#!/viz');
-}
-
-function navigateFlags(e: Event) {
-  e.preventDefault();
-  Router.navigate('#!/flags');
-}
-
-function navigateMetrics(e: Event) {
-  e.preventDefault();
-  Router.navigate('#!/metrics');
-}
-
-function navigateInfo(e: Event) {
-  e.preventDefault();
-  Router.navigate('#!/info');
-}
-
-function navigateViewer(e: Event) {
-  e.preventDefault();
-  Router.navigate('#!/viewer');
-}
-
-function handleShareTrace(e: Event) {
-  e.preventDefault();
-  shareTrace();
-}
-
-function downloadTrace(e: Event, trace: Trace) {
-  e.preventDefault();
+function downloadTrace(trace: Trace) {
   if (!isDownloadable() || !isTraceLoaded()) return;
   AppImpl.instance.analytics.logEvent('Trace Actions', 'Download trace');
 
@@ -476,8 +388,7 @@ function highPrecisionTimersAvailable(): boolean {
   );
 }
 
-function recordMetatrace(e: Event, engine: Engine) {
-  e.preventDefault();
+function recordMetatrace(engine: Engine) {
   AppImpl.instance.analytics.logEvent('Trace Actions', 'Record metatrace');
 
   if (!highPrecisionTimersAvailable()) {
@@ -514,8 +425,7 @@ Alternatively, connect to a trace_processor_shell --httpd instance.
   }
 }
 
-async function finaliseMetatrace(e: Event, engine: Engine) {
-  e.preventDefault();
+async function finaliseMetatrace(engine: Engine) {
   AppImpl.instance.analytics.logEvent('Trace Actions', 'Finalise metatrace');
 
   const jsEvents = disableMetatracingAndGetTrace();
@@ -701,10 +611,53 @@ class HiringBanner implements m.ClassComponent {
 
 export class Sidebar implements m.ClassComponent<OptionalTraceAttrs> {
   private _redrawWhileAnimating = new Animation(() => raf.scheduleFullRedraw());
+
+  private _asyncJobPending = new Set<string>();
+  private _onClickHandlers = new Map<string, Function>();
+
   view({attrs}: m.CVnode<OptionalTraceAttrs>) {
     if (AppImpl.instance.sidebar.sidebarHidden) return null;
+
+    // The code below iterates through the sections and SectionActions provided
+    // by getSections() and creates the onClick handlers for the items where
+    // a (async)function is provided.
+    // What we want to achieve here is the following:
+    // - We want to allow plugins that contribute to the sidebar to just specify
+    //   async functions as actions for a sidebar menu.
+    // - When they do that, we want to render a spinner, next to the menu item,
+    //   until the promise is resolved.
+    // - [Minor] we want to call e.preventDefault() to override the behaviour of
+    //   the <a href='#'> which gets rendered for accessibility reasons.
+    const sections = getSections(attrs.trace);
+    for (const section of sections) {
+      for (const item of section.items) {
+        const itemId = item.t;
+        // We call this on every render pass. Don't re-create wrappers on each
+        // render cycle if we did it already.
+        if (this._onClickHandlers.has(itemId)) continue;
+
+        if (typeof item.a !== 'function') continue;
+        const onClickHandler = (e: Event) => {
+          e.preventDefault(); // Make the <a href="#"> a no-op.
+          const res = (item.a as Function)();
+          if (res instanceof Promise) {
+            if (this._asyncJobPending.has(itemId)) {
+              return; // Don't queue up another action if not yet finished.
+            }
+            this._asyncJobPending.add(itemId);
+            raf.scheduleFullRedraw();
+            res.finally(() => {
+              this._asyncJobPending.delete(itemId);
+              raf.scheduleFullRedraw();
+            });
+          }
+        };
+        this._onClickHandlers.set(itemId, onClickHandler);
+      }
+    }
+
     const vdomSections = [];
-    for (const section of getSections(attrs.trace)) {
+    for (const section of sections) {
       if (section.hideIfNoTraceLoaded && !isTraceLoaded()) continue;
       const vdomItems = [];
       for (const item of section.items) {
@@ -713,14 +666,14 @@ export class Sidebar implements m.ClassComponent<OptionalTraceAttrs> {
         }
         let css = '';
         let attrs = {
-          onclick: typeof item.a === 'function' ? item.a : null,
+          onclick: this._onClickHandlers.get(item.t),
           href: isString(item.a) ? item.a : '#',
-          target: isString(item.a) ? '_blank' : null,
+          target: isString(item.a) && !item.a.startsWith('#') ? '_blank' : null,
           disabled: false,
           id: item.t.toLowerCase().replace(/[^\w]/g, '_'),
         };
-        if (item.isPending && item.isPending()) {
-          attrs.onclick = (e) => e.preventDefault();
+
+        if (this._asyncJobPending.has(item.t)) {
           css = '.pending';
         }
         if (item.internalUserOnly && !globals.isInternalUser) {
@@ -748,7 +701,7 @@ export class Sidebar implements m.ClassComponent<OptionalTraceAttrs> {
         }
         if (item.checkDownloadDisabled && !isDownloadable()) {
           attrs = {
-            onclick: (e) => {
+            onclick: (e: Event) => {
               e.preventDefault();
               alert('Can not download external trace.');
             },
@@ -763,7 +716,7 @@ export class Sidebar implements m.ClassComponent<OptionalTraceAttrs> {
             'li',
             m(
               `a${css}`,
-              {...attrs, title: item.title},
+              {...attrs, title: item.tooltip},
               m('i.material-icons', item.i),
               item.t,
             ),
