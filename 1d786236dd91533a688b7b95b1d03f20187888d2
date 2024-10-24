@@ -1,0 +1,108 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aaac13d_c2586d3a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-24T11:57:03Z",
+      "side": 1,
+      "message": "Please can you separate out stylistic changes from bugfixes so we can discuss them separately.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 56
+      },
+      "revId": "1d786236dd91533a688b7b95b1d03f20187888d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9fe975c_e91f5843",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-24T11:57:03Z",
+      "side": 1,
+      "message": "I\u0027m not a huge fan of this approach. I believe the previous incarnation (regardless of whether we use a class or not) was a lot more elegant as the track object never even exists unless the necessary tables have been created.\n\nI never liked the idea of creating the track object from a mithril component which can be arbitrarily created and destroyed at any time. But if we absolutely have to, we should keep track of whether we\u0027re initializing in the mithril component rather than push that messiness down into the track.",
+      "revId": "1d786236dd91533a688b7b95b1d03f20187888d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1eb17c3_e52b8545",
+        "filename": "ui/src/frontend/search_overview_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-24T11:57:03Z",
+      "side": 1,
+      "message": "Some of these should be readonly",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 39
+      },
+      "revId": "1d786236dd91533a688b7b95b1d03f20187888d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58fa1d22_9f64c814",
+        "filename": "ui/src/frontend/search_overview_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-24T11:57:03Z",
+      "side": 1,
+      "message": "I don\u0027t think this needs to be async",
+      "range": {
+        "startLine": 139,
+        "startChar": 10,
+        "endLine": 139,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cc21f938_1c70c04a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/search_overview_track.ts",
+              "range": {
+                "startLine": 139,
+                "startChar": 0,
+                "endLine": 140,
+                "endChar": 0
+              },
+              "replacement": "  private maybeUpdate(size: Size2D) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1d786236dd91533a688b7b95b1d03f20187888d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
