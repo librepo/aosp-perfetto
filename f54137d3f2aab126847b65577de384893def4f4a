@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d7f474_ee620586",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-25T16:28:34Z",
+      "side": 1,
+      "message": "I just did console.time(\u0027sidebar\u0027) and then console.timeEnd(\u0027sidebar\u0027) when the map is empty (on the first iteration)",
+      "parentUuid": "9e782371_037cb37a",
+      "range": {
+        "startLine": 651,
+        "startChar": 46,
+        "endLine": 652,
+        "endChar": 64
+      },
+      "revId": "f54137d3f2aab126847b65577de384893def4f4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29d11fe5_275a0af5",
