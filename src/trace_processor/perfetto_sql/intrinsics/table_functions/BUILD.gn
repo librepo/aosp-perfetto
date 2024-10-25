@@ -23,6 +23,8 @@ source_set("table_functions") {
     "ancestor.h",
     "connected_flow.cc",
     "connected_flow.h",
+    "default_args.cc",
+    "default_args.h",
     "descendant.cc",
     "descendant.h",
     "dfs_weight_bounded.cc",
@@ -57,11 +59,13 @@ source_set("table_functions") {
     "../../../db/column",
     "../../../importers/proto:full",
     "../../../importers/proto:minimal",
+    "../../../importers/proto/winscope:gen_cc_winscope_descriptor",
     "../../../sqlite",
     "../../../storage",
     "../../../tables",
     "../../../types",
     "../../../util",
+    "../../../util:descriptors",
     "../../engine",
   ]
   public_deps = [ ":interface" ]
