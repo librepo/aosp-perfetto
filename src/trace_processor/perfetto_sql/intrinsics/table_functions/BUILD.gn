@@ -23,6 +23,8 @@ source_set("table_functions") {
     "ancestor.h",
     "connected_flow.cc",
     "connected_flow.h",
+    "default_args.cc",
+    "default_args.h",
     "descendant.cc",
     "descendant.h",
     "dfs_weight_bounded.cc",
