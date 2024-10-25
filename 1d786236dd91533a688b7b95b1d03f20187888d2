@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da56c311_f8925835",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-25T16:08:00Z",
+      "side": 1,
+      "message": "it\u0027s not a big change TBH, mind if i keep in the same cl?",
+      "parentUuid": "5aaac13d_c2586d3a",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 56
+      },
+      "revId": "1d786236dd91533a688b7b95b1d03f20187888d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9fe975c_e91f5843",
@@ -100,6 +124,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "511cf938_bd165ca6",
+        "filename": "ui/src/frontend/search_overview_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-25T16:08:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1eb17c3_e52b8545",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 39
+      },
+      "revId": "1d786236dd91533a688b7b95b1d03f20187888d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adbe73ec_f1d70a90",
@@ -113,6 +161,30 @@
       "writtenOn": "2024-10-25T15:20:30Z",
       "side": 1,
       "message": "Discussed offline - maybe just do this in the first call to update().",
+      "range": {
+        "startLine": 53,
+        "startChar": 16,
+        "endLine": 53,
+        "endChar": 25
+      },
+      "revId": "1d786236dd91533a688b7b95b1d03f20187888d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fa90842_1360d8e7",
+        "filename": "ui/src/frontend/search_overview_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-25T16:08:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adbe73ec_f1d70a90",
       "range": {
         "startLine": 53,
         "startChar": 16,
@@ -160,6 +232,30 @@
           ]
         }
       ],
+      "revId": "1d786236dd91533a688b7b95b1d03f20187888d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0587a582_6486078a",
+        "filename": "ui/src/frontend/search_overview_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-25T16:08:00Z",
+      "side": 1,
+      "message": "Yeah. leftover from some previous patchset. Done",
+      "parentUuid": "58fa1d22_9f64c814",
+      "range": {
+        "startLine": 139,
+        "startChar": 10,
+        "endLine": 139,
+        "endChar": 15
+      },
       "revId": "1d786236dd91533a688b7b95b1d03f20187888d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
