@@ -37,6 +37,7 @@ INPUTMETHOD_CLIENTS_TABLE = Table(
         columns={
             'ts': 'The timestamp the dump was triggered',
             'arg_set_id': 'Extra args parsed from the proto message',
+            'arg_set_id': 'Extra args parsed from the proto message',
         }))
 
 INPUTMETHOD_MANAGER_SERVICE_TABLE = Table(
