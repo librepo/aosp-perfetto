@@ -412,3 +412,38 @@ class PerfettoTable(TestSuite):
         "MAX(id)"
         20745
         """))
+
+  def test_default_args(self):
+    return DiffTestBlueprint(
+        trace=DataPath('surfaceflinger_layers.textproto'),
+        query="""
+        SELECT flat_key, key
+          from default_args('surfaceflinger_layers_snapshot') AS sfl
+        WHERE sfl.arg_set_id=196 ORDER BY key
+        """,
+        out=Csv("""
+        "flat_key","key"
+        displays.dpi_x,displays[0].dpi_x
+        displays.dpi_y,displays[0].dpi_y
+        displays.is_virtual,displays[0].is_virtual
+        displays.layer_stack,displays[0].layer_stack
+        displays.layer_stack_space_rect.left,displays[0].layer_stack_space_rect.left
+        displays.layer_stack_space_rect.top,displays[0].layer_stack_space_rect.top
+        displays.transform.dsdx,displays[0].transform.dsdx
+        displays.transform.dsdy,displays[0].transform.dsdy
+        displays.transform.dtdx,displays[0].transform.dtdx
+        displays.transform.dtdy,displays[0].transform.dtdy
+        displays.transform.type,displays[0].transform.type
+        displays.dpi_x,displays[1].dpi_x
+        displays.dpi_y,displays[1].dpi_y
+        displays.layer_stack,displays[1].layer_stack
+        displays.layer_stack_space_rect.left,displays[1].layer_stack_space_rect.left
+        displays.layer_stack_space_rect.top,displays[1].layer_stack_space_rect.top
+        displays.transform.dsdx,displays[1].transform.dsdx
+        displays.transform.dsdy,displays[1].transform.dsdy
+        displays.transform.dtdx,displays[1].transform.dtdx
+        displays.transform.dtdy,displays[1].transform.dtdy
+        displays.transform.type,displays[1].transform.type
+        hwc_blob,hwc_blob
+        missed_entries,missed_entries
+        """))
