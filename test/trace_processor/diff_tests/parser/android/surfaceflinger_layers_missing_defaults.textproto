@@ -1,0 +1,164 @@
+packet {
+  clock_snapshot {
+    primary_trace_clock: BUILTIN_CLOCK_BOOTTIME
+    clocks {
+      clock_id: 6
+      timestamp: 0
+    }
+    clocks {
+      clock_id: 2
+      timestamp: 1682359234732002451
+    }
+    clocks {
+      clock_id: 4
+      timestamp: 0
+    }
+    clocks {
+      clock_id: 1
+      timestamp: 1682359234732002451
+    }
+    clocks {
+      clock_id: 3
+      timestamp: 0
+    }
+    clocks {
+      clock_id: 5
+      timestamp: 0
+    }
+  }
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 1
+}
+
+packet {
+  timestamp: 2749500341063
+  timestamp_clock_id: 3
+  surfaceflinger_layers_snapshot {
+    elapsed_realtime_nanos: 2749500341063
+    where: "bufferLatched"
+    layers {
+      layers {
+        id: 3
+        name: "Display 0 name=\"Built-in Screen\"#3"
+        children: 4
+        children: 35
+        children: 43
+        children: 45
+        children: 44
+        children: 77
+        children: 87
+        type: "Layer"
+        corner_radius: 0.50000
+        curr_frame: 1
+        crop {
+          right: -1
+          bottom: -1
+        }
+        is_opaque: true
+        invalidate: true
+        dataspace: "BT709 sRGB Full range"
+        pixel_format: "Unknown/None"
+        color {
+          r: -1.000000
+          g: -1.000000
+          b: -1.000000
+          a: 1.000000
+        }
+        requested_color {
+          r: -1.000000
+          g: -1.000000
+          b: -1.000000
+          a: 1.000000
+        }
+        flags: 2
+        transform {
+          type: 0
+          dsdx: 1
+          dtdx: 0
+          dtdy: 0
+          dsdy: 1
+        }
+        requested_transform {
+          type: 0
+          dsdx: 1
+          dtdx: 0
+          dtdy: 0
+          dsdy: 1
+        }
+        buffer_transform {
+          type: 0
+          dsdx: 1
+          dtdx: 0
+          dtdy: 0
+          dsdy: 1
+        }
+        queued_frames: 0
+        is_protected: true
+        source_bounds {
+          left: -10800.000000
+          top: -24000.000000
+          right: 10800.000000
+          bottom: 24000.000000
+        }
+        bounds {
+          left: -10800.000000
+          top: -24000.000000
+          right: 10800.000000
+          bottom: 24000.000000
+        }
+        screen_bounds {
+          left: -10800.000000
+          top: -24000.000000
+          right: 10800.000000
+          bottom: 24000.000000
+        }
+        owner_uid: 1000
+        destination_frame {
+          right: -1
+          bottom: -1
+        }
+        shadow_radius: 0.500000
+        z: 1
+      }
+    }
+    displays {
+      id: 4619827677550801152
+      name: "Common Panel"
+      size {
+        w: 1080
+        h: 2400
+      }
+      layer_stack_space_rect {
+        left: -1080
+        top: -2400
+        right: 1080
+        bottom: 2400
+      }
+      transform {
+        type: 0
+        dsdx: 1
+        dtdx: 0
+        dtdy: 0
+        dsdy: 1
+      }
+      is_virtual: true
+    }
+    displays {
+      id: 4619827677550801153
+      name: "Common Panel"
+      size {
+        w: 1080
+        h: 2400
+      }
+      layer_stack_space_rect {
+        right: 1080
+        bottom: 2400
+      }
+      layer_stack: 1
+    }
+    vsync_id: 24767
+  }
+  trusted_uid: 1000
+  trusted_packet_sequence_id: 2
+  trusted_pid: 592
+}
