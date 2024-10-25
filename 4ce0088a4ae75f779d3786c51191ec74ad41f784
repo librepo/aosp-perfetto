@@ -1,0 +1,178 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94243e05_d21fa64f",
+        "filename": "ui/src/frontend/widgets/charts/histogram/histogram.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-25T11:50:30Z",
+      "side": 1,
+      "message": "I\u0027m slightly surprised that this isn\u0027t a Mithril class component. I.e. something that implements m.ClassComponent\u003c\u003e. There\u0027s nothing wrong with this, but widgets usually are class components is all.\n\nDid you do this because of the typescript issue w.r.t. attrs typing?\n\nI\u0027m not saying there\u0027s anything necessarily wrong with this approach, and I\u0027m not sure it\u0027s really a problem, just a bit surprising.",
+      "range": {
+        "startLine": 32,
+        "startChar": 13,
+        "endLine": 32,
+        "endChar": 22
+      },
+      "revId": "4ce0088a4ae75f779d3786c51191ec74ad41f784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1f443fc_de42adde",
+        "filename": "ui/src/frontend/widgets/charts/histogram/histogram.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-25T11:50:30Z",
+      "side": 1,
+      "message": "Nit: private readonly",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a92c56a8_ae3bc6a3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/widgets/charts/histogram/histogram.ts",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "  private readonly state: HistogramState;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4ce0088a4ae75f779d3786c51191ec74ad41f784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41f832db_8d02dd4b",
+        "filename": "ui/src/frontend/widgets/charts/histogram/histogram.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-25T11:50:30Z",
+      "side": 1,
+      "message": "Seeing as this spec is JSON and we\u0027re running in javascript, I wonder if we couldn\u0027t build this JSON object in Javascript which would give us compile time syntax checking, then run JSON.stringify() when passing to the spec.\n\nThis is just an idea though, feel free to ignore.",
+      "range": {
+        "startLine": 64,
+        "startChar": 15,
+        "endLine": 87,
+        "endChar": 9
+      },
+      "revId": "4ce0088a4ae75f779d3786c51191ec74ad41f784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66ec2778_28bb5c83",
+        "filename": "ui/src/frontend/widgets/charts/histogram/tab.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-25T11:50:30Z",
+      "side": 1,
+      "message": "readonly",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "4ce0088a4ae75f779d3786c51191ec74ad41f784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2924c03_67730bd4",
+        "filename": "ui/src/frontend/widgets/charts/histogram/tab.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-25T11:50:30Z",
+      "side": 1,
+      "message": "Nit: private",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5b87f0a1_49585a6a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/widgets/charts/histogram/tab.ts",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "  private getDescription(): string {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4ce0088a4ae75f779d3786c51191ec74ad41f784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4967d18_cacfdff9",
+        "filename": "ui/src/frontend/widgets/charts/histogram/tab.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-25T11:50:30Z",
+      "side": 1,
+      "message": "Nit: private \u0026 maybe an external function as well seeing as it doesn\u0027t use `this`",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 13
+      },
+      "revId": "4ce0088a4ae75f779d3786c51191ec74ad41f784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
