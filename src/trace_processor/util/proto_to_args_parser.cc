@@ -16,9 +16,9 @@
 
 #include "src/trace_processor/util/proto_to_args_parser.h"
 
-#include <stdint.h>
-
 #include "perfetto/base/status.h"
+#include "perfetto/ext/base/string_utils.h"
+#include "perfetto/protozero/field.h"
 #include "perfetto/protozero/proto_decoder.h"
 #include "perfetto/protozero/proto_utils.h"
 #include "protos/perfetto/common/descriptor.pbzero.h"
@@ -88,10 +88,11 @@ base::Status ProtoToArgsParser::ParseMessage(
     const std::string& type,
     const std::vector<uint32_t>* allowed_fields,
     Delegate& delegate,
-    int* unknown_extensions) {
+    int* unknown_extensions,
+    bool add_defaults) {
   ScopedNestedKeyContext key_context(key_prefix_);
   return ParseMessageInternal(key_context, cb, type, allowed_fields, delegate,
-                              unknown_extensions);
+                              unknown_extensions, add_defaults);
 }
 
 base::Status ProtoToArgsParser::ParseMessageInternal(
@@ -100,7 +101,8 @@ base::Status ProtoToArgsParser::ParseMessageInternal(
     const std::string& type,
     const std::vector<uint32_t>* allowed_fields,
     Delegate& delegate,
-    int* unknown_extensions) {
+    int* unknown_extensions,
+    bool add_defaults) {
   if (auto override_result =
           MaybeApplyOverrideForType(type, key_context, cb, delegate)) {
     return override_result.value();
@@ -116,6 +118,7 @@ base::Status ProtoToArgsParser::ParseMessageInternal(
   std::unordered_map<size_t, int> repeated_field_index;
   bool empty_message = true;
   protozero::ProtoDecoder decoder(cb);
+  std::set<std::string_view> existing_fields;
   for (protozero::Field f = decoder.ReadField(); f.valid();
        f = decoder.ReadField()) {
     empty_message = false;
@@ -126,6 +129,10 @@ base::Status ProtoToArgsParser::ParseMessageInternal(
       }
       // Unknown field, possibly an unknown extension.
       continue;
+    }
+
+    if (add_defaults) {
+      existing_fields.insert(field->name());
     }
 
     // If allowlist is not provided, reflect all fields. Otherwise, check if the
@@ -143,12 +150,13 @@ base::Status ProtoToArgsParser::ParseMessageInternal(
     // Packed fields need to be handled specially because
     if (field->is_packed()) {
       RETURN_IF_ERROR(ParsePackedField(*field, repeated_field_index, f,
-                                       delegate, unknown_extensions));
+                                       delegate, unknown_extensions,
+                                       add_defaults));
       continue;
     }
 
     RETURN_IF_ERROR(ParseField(*field, repeated_field_index[f.id()], f,
-                               delegate, unknown_extensions));
+                               delegate, unknown_extensions, add_defaults));
     if (field->is_repeated()) {
       repeated_field_index[f.id()]++;
     }
@@ -157,8 +165,40 @@ base::Status ProtoToArgsParser::ParseMessageInternal(
   if (empty_message) {
     delegate.AddNull(key_prefix_);
   }
+  if (add_defaults) {
+    for (const auto& [id, field] : descriptor.fields()) {
+      const std::string& field_name = field.name();
+      bool is_allowed =
+          !allowed_fields ||
+          std::find(allowed_fields->begin(), allowed_fields->end(),
+                    field.number()) != allowed_fields->end();
+      if (!is_allowed) {
+        continue;
+      }
+      bool field_exists =
+          existing_fields.find(field_name) != existing_fields.cend();
+      if (field_exists) {
+        continue;
+      }
+      RETURN_IF_ERROR(IterateDescriptorAndAddDefaults(field, delegate));
+    }
+  }
 
   return base::OkStatus();
+}
+
+base::Status ProtoToArgsParser::IterateDescriptorAndAddDefaults(
+    const FieldDescriptor& field_descriptor,
+    Delegate& delegate) {
+  std::string prefix_part = field_descriptor.name();
+  // In the args table we build up message1.message2.field1 as the column
+  // name. This will append the ".field1" suffix to |key_prefix| and then
+  // remove it when it goes out of scope.
+  ScopedNestedKeyContext key_context(key_prefix_);
+  AppendProtoType(key_prefix_.flat_key, field_descriptor.name());
+  AppendProtoType(key_prefix_.key, prefix_part);
+
+  return AddDefault(field_descriptor, delegate);
 }
 
 base::Status ProtoToArgsParser::ParseField(
@@ -166,7 +206,8 @@ base::Status ProtoToArgsParser::ParseField(
     int repeated_field_number,
     protozero::Field field,
     Delegate& delegate,
-    int* unknown_extensions) {
+    int* unknown_extensions,
+    bool add_defaults) {
   std::string prefix_part = field_descriptor.name();
   if (field_descriptor.is_repeated()) {
     std::string number = std::to_string(repeated_field_number);
@@ -197,7 +238,7 @@ base::Status ProtoToArgsParser::ParseField(
       protos::pbzero::FieldDescriptorProto::TYPE_MESSAGE) {
     return ParseMessageInternal(key_context, field.as_bytes(),
                                 field_descriptor.resolved_type_name(), nullptr,
-                                delegate, unknown_extensions);
+                                delegate, unknown_extensions, add_defaults);
   }
   return ParseSimpleField(field_descriptor, field, delegate);
 }
@@ -207,7 +248,8 @@ base::Status ProtoToArgsParser::ParsePackedField(
     std::unordered_map<size_t, int>& repeated_field_index,
     protozero::Field field,
     Delegate& delegate,
-    int* unknown_extensions) {
+    int* unknown_extensions,
+    bool add_defaults) {
   using FieldDescriptorProto = protos::pbzero::FieldDescriptorProto;
   using PWT = protozero::proto_utils::ProtoWireType;
 
@@ -225,7 +267,7 @@ base::Status ProtoToArgsParser::ParsePackedField(
     protozero::Field f;
     f.initialize(field.id(), static_cast<uint8_t>(wire_type), new_value, 0);
     return ParseField(field_descriptor, repeated_field_index[field.id()]++, f,
-                      delegate, unknown_extensions);
+                      delegate, unknown_extensions, add_defaults);
   };
 
   const uint8_t* data = field.as_bytes().data;
@@ -358,7 +400,7 @@ base::Status ProtoToArgsParser::ParseSimpleField(
     default:
       return base::ErrStatus(
           "Tried to write value of type field %s (in proto type "
-          "%s) which has type enum %d",
+          "%s) which has type enum %u",
           descriptor.name().c_str(), descriptor.resolved_type_name().c_str(),
           descriptor.type());
   }
@@ -377,6 +419,86 @@ ProtoToArgsParser::ScopedNestedKeyContext ProtoToArgsParser::EnterDictionary(
   AppendProtoType(key_prefix_.key, name);
   AppendProtoType(key_prefix_.flat_key, name);
   return context;
+}
+
+base::Status ProtoToArgsParser::AddDefault(const FieldDescriptor& descriptor,
+                                           Delegate& delegate) {
+  using FieldDescriptorProto = protos::pbzero::FieldDescriptorProto;
+  if (descriptor.is_repeated()) {
+    delegate.AddNull(key_prefix_);
+    return base::OkStatus();
+  }
+  auto default_value = descriptor.default_value();
+  switch (descriptor.type()) {
+    case FieldDescriptorProto::TYPE_INT32:
+    case FieldDescriptorProto::TYPE_SFIXED32:
+    case FieldDescriptorProto::TYPE_ENUM:
+      delegate.AddInteger(
+          key_prefix_,
+          base::StringToInt32(default_value.size() > 0 ? default_value : "0")
+              .value());
+      return base::OkStatus();
+    case FieldDescriptorProto::TYPE_SINT32:
+      delegate.AddInteger(
+          key_prefix_, protozero::proto_utils::ZigZagDecode(
+                           base::StringToInt64(
+                               default_value.size() > 0 ? default_value : "0")
+                               .value()));
+      return base::OkStatus();
+    case FieldDescriptorProto::TYPE_INT64:
+    case FieldDescriptorProto::TYPE_SFIXED64:
+      delegate.AddInteger(
+          key_prefix_,
+          base::StringToInt64(default_value.size() > 0 ? default_value : "0")
+              .value());
+      return base::OkStatus();
+    case FieldDescriptorProto::TYPE_SINT64:
+      delegate.AddInteger(
+          key_prefix_, protozero::proto_utils::ZigZagDecode(
+                           base::StringToInt64(
+                               default_value.size() > 0 ? default_value : "0")
+                               .value()));
+      return base::OkStatus();
+    case FieldDescriptorProto::TYPE_UINT32:
+    case FieldDescriptorProto::TYPE_FIXED32:
+      delegate.AddUnsignedInteger(
+          key_prefix_,
+          base::StringToUInt32(default_value.size() > 0 ? default_value : "0")
+              .value());
+      return base::OkStatus();
+    case FieldDescriptorProto::TYPE_UINT64:
+    case FieldDescriptorProto::TYPE_FIXED64:
+      delegate.AddUnsignedInteger(
+          key_prefix_,
+          base::StringToUInt64(default_value.size() > 0 ? default_value : "0")
+              .value());
+      return base::OkStatus();
+    case FieldDescriptorProto::TYPE_BOOL:
+      delegate.AddBoolean(key_prefix_, default_value == "true");
+      return base::OkStatus();
+    case FieldDescriptorProto::TYPE_DOUBLE:
+    case FieldDescriptorProto::TYPE_FLOAT:
+      delegate.AddDouble(
+          key_prefix_,
+          base::StringToDouble(default_value.size() > 0 ? default_value : "0")
+              .value());
+      return base::OkStatus();
+    case FieldDescriptorProto::TYPE_BYTES:
+      delegate.AddBytes(key_prefix_, protozero::ConstBytes{});
+      return base::OkStatus();
+    case FieldDescriptorProto::TYPE_STRING:
+      delegate.AddString(key_prefix_, default_value);
+      return base::OkStatus();
+    case FieldDescriptorProto::TYPE_MESSAGE:
+      delegate.AddNull(key_prefix_);
+      return base::OkStatus();
+    default:
+      return base::ErrStatus(
+          "Tried to write default value of type field %s (in proto type "
+          "%s) which has type enum %u",
+          descriptor.name().c_str(), descriptor.resolved_type_name().c_str(),
+          descriptor.type());
+  }
 }
 
 }  // namespace util
