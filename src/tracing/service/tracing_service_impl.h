@@ -237,6 +237,7 @@ class TracingServiceImpl : public TracingService {
     void OnDataSourceInstanceStateChange(const ProducerEndpointImpl&,
                                          const DataSourceInstance&);
     void OnAllDataSourcesStarted();
+    void OnSessionInitialized();
 
     base::WeakPtr<ConsumerEndpointImpl> GetWeakPtr() {
       return weak_ptr_factory_.GetWeakPtr();

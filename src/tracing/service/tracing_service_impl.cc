@@ -580,6 +580,7 @@ bool TracingServiceImpl::AttachConsumer(ConsumerEndpointImpl* consumer,
   }
 
   consumer->tracing_session_id_ = tracing_session->id;
+  consumer->OnSessionInitialized();
   tracing_session->consumer_maybe_null = consumer;
   tracing_session->detach_key.clear();
   return true;
@@ -1064,6 +1065,7 @@ base::Status TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
   UpdateMemoryGuardrail();
 
   consumer->tracing_session_id_ = tsid;
+  consumer->OnSessionInitialized();
 
   // Setup the data sources on the producers without starting them.
   for (const TraceConfig::DataSource& cfg_data_source : cfg.data_sources()) {
@@ -4281,6 +4283,7 @@ base::Status TracingServiceImpl::FinishCloneSession(
                 static_cast<int>(consumer->uid_), src_tsid, tsid);
 
   consumer->tracing_session_id_ = tsid;
+  consumer->OnSessionInitialized();
   cloned_session->final_flush_outcome = final_flush_outcome
                                             ? TraceStats::FINAL_FLUSH_SUCCEEDED
                                             : TraceStats::FINAL_FLUSH_FAILED;
@@ -4496,6 +4499,15 @@ void TracingServiceImpl::ConsumerEndpointImpl::OnDataSourceInstanceStateChange(
   }
 }
 
+void TracingServiceImpl::ConsumerEndpointImpl::OnSessionInitialized() {
+  if (!(observable_events_mask_ & ObservableEvents::TYPE_SESSION_INITIALIZED)) {
+    return;
+  }
+  auto* observable_events = AddObservableEvents();
+  observable_events->set_tracing_session_id(
+      static_cast<int64_t>(tracing_session_id_));
+}
+
 void TracingServiceImpl::ConsumerEndpointImpl::OnAllDataSourcesStarted() {
   if (!(observable_events_mask_ &
         ObservableEvents::TYPE_ALL_DATA_SOURCES_STARTED)) {
@@ -4625,8 +4637,9 @@ void TracingServiceImpl::ConsumerEndpointImpl::QueryCapabilities(
   caps.add_observable_events(ObservableEvents::TYPE_DATA_SOURCES_INSTANCES);
   caps.add_observable_events(ObservableEvents::TYPE_ALL_DATA_SOURCES_STARTED);
   caps.add_observable_events(ObservableEvents::TYPE_CLONE_TRIGGER_HIT);
+  caps.add_observable_events(ObservableEvents::TYPE_SESSION_INITIALIZED);
   static_assert(
-      ObservableEvents::Type_MAX == ObservableEvents::TYPE_CLONE_TRIGGER_HIT,
+      ObservableEvents::Type_MAX == ObservableEvents::TYPE_SESSION_INITIALIZED,
       "");
   callback(caps);
 }

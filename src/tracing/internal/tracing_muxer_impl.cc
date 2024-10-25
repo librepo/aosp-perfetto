@@ -424,7 +424,8 @@ void TracingMuxerImpl::ConsumerImpl::OnConnect() {
 
   // Observe data source instance events so we get notified when tracing starts.
   service_->ObserveEvents(ObservableEvents::TYPE_DATA_SOURCES_INSTANCES |
-                          ObservableEvents::TYPE_ALL_DATA_SOURCES_STARTED);
+                          ObservableEvents::TYPE_ALL_DATA_SOURCES_STARTED |
+                          ObservableEvents::TYPE_SESSION_INITIALIZED);
 
   // If the API client configured and started tracing before we connected,
   // tell the backend about it now.
@@ -442,6 +443,11 @@ void TracingMuxerImpl::ConsumerImpl::OnConnect() {
     query_service_state_callback_ = nullptr;
     muxer_->QueryServiceState(session_id_, std::move(callback));
   }
+  if (session_id_to_clone_) {
+    service_->CloneSession(session_id_to_clone_, {false, false});
+    session_id_to_clone_ = 0;
+  }
+
   if (stop_pending_)
     muxer_->StopTracingSession(session_id_);
 }
@@ -594,6 +600,10 @@ void TracingMuxerImpl::ConsumerImpl::OnObservableEvents(
           ObservableEvents::DATA_SOURCE_INSTANCE_STATE_STARTED;
     }
   }
+  if (events.tracing_session_id() != 0) {
+    tracing_session_id_ =
+        static_cast<TracingSessionID>(events.tracing_session_id());
+  }
 
   if (events.instance_state_changes_size() ||
       events.all_data_sources_started()) {
@@ -613,9 +623,17 @@ void TracingMuxerImpl::ConsumerImpl::OnObservableEvents(
 }
 
 void TracingMuxerImpl::ConsumerImpl::OnSessionCloned(
-    const OnSessionClonedArgs&) {
-  // CloneSession is not exposed in the SDK. This should never happen.
-  PERFETTO_DCHECK(false);
+    const OnSessionClonedArgs& args) {
+  if (!clone_trace_callback_)
+    return;
+  TracingSession::CloneTraceCallbackArgs callback_arg{};
+  callback_arg.success = args.success;
+  callback_arg.error = std::move(args.error);
+  callback_arg.uuid_msb = args.uuid.msb();
+  callback_arg.uuid_lsb = args.uuid.lsb();
+  muxer_->task_runner_->PostTask(
+      std::bind(std::move(clone_trace_callback_), std::move(callback_arg)));
+  clone_trace_callback_ = nullptr;
 }
 
 void TracingMuxerImpl::ConsumerImpl::OnTraceStats(
@@ -686,6 +704,27 @@ void TracingMuxerImpl::TracingSessionImpl::Start() {
   auto session_id = session_id_;
   muxer->task_runner_->PostTask(
       [muxer, session_id] { muxer->StartTracingSession(session_id); });
+}
+
+void TracingMuxerImpl::TracingSessionImpl::CloneTrace(CloneTraceArgs args,
+                                                      CloneTraceCallback cb) {
+  PERFETTO_CHECK(static_cast<const TracingSessionImpl*>(args.tracing_session)
+                     ->backend_type_ == backend_type_);
+  if (static_cast<const TracingSessionImpl*>(args.tracing_session)
+          ->backend_type_ != backend_type_) {
+    CloneTraceCallbackArgs callback_args;
+    callback_args.success = false;
+    callback_args.error = "BackendType mismatch";
+    cb(callback_args);
+    return;
+  }
+  auto* muxer = muxer_;
+  auto session_id = session_id_;
+  auto other_session_id =
+      static_cast<const TracingSessionImpl*>(args.tracing_session)->session_id_;
+  muxer->task_runner_->PostTask([muxer, session_id, other_session_id, cb] {
+    muxer->CloneTracingSession(session_id, other_session_id, std::move(cb));
+  });
 }
 
 // Can be called from any thread.
@@ -1925,6 +1964,31 @@ void TracingMuxerImpl::StartTracingSession(TracingSessionGlobalID session_id) {
   }
 
   // TODO implement support for the deferred-start + fast-triggering case.
+}
+
+void TracingMuxerImpl::CloneTracingSession(
+    TracingSessionGlobalID session_id,
+    TracingSessionGlobalID other_session_id,
+    TracingSession::CloneTraceCallback callback) {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  auto* consumer = FindConsumer(session_id);
+  auto* other_consumer = FindConsumer(other_session_id);
+  if (!consumer || !other_consumer ||
+      other_consumer->tracing_session_id_ == 0) {
+    TracingSession::CloneTraceCallbackArgs callback_arg{};
+    callback_arg.success = false;
+    callback(callback_arg);
+    return;
+  }
+  PERFETTO_DCHECK(!consumer->clone_trace_callback_);
+  consumer->clone_trace_callback_ = std::move(callback);
+  if (!consumer->connected_) {
+    consumer->session_id_to_clone_ = other_consumer->tracing_session_id_;
+    return;
+  }
+  consumer->session_id_to_clone_ = 0;
+  consumer->service_->CloneSession(other_consumer->tracing_session_id_,
+                                   {false, false});
 }
 
 void TracingMuxerImpl::ChangeTracingSessionConfig(
