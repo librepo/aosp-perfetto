@@ -81,3 +81,38 @@ class SurfaceFlingerLayers(TestSuite):
         2,1,"surfaceflinger_layer"
         3,1,"surfaceflinger_layer"
         """))
+
+  def test_default_args(self):
+    return DiffTestBlueprint(
+        trace=Path('surfaceflinger_layers.textproto'),
+        query="""
+        SELECT flat_key, key, int_value, string_value, real_value
+          from default_args('surfaceflinger_layers_snapshot') AS sfl
+        WHERE sfl.arg_set_id=196 ORDER BY key
+        """,
+        out=Csv("""
+        "flat_key","key","int_value","string_value","real_value"
+        displays.dpi_x,displays[0].dpi_x,[NULL],[NULL],0.000000
+        displays.dpi_y,displays[0].dpi_y,[NULL],[NULL],0.000000
+        displays.is_virtual,displays[0].is_virtual,0,[NULL],[NULL]
+        displays.layer_stack,displays[0].layer_stack,0,[NULL],[NULL]
+        displays.layer_stack_space_rect.left,displays[0].layer_stack_space_rect.left,0,[NULL],[NULL]
+        displays.layer_stack_space_rect.top,displays[0].layer_stack_space_rect.top,0,[NULL],[NULL]
+        displays.transform.dsdx,displays[0].transform.dsdx,[NULL],[NULL],0.000000
+        displays.transform.dsdy,displays[0].transform.dsdy,[NULL],[NULL],0.000000
+        displays.transform.dtdx,displays[0].transform.dtdx,[NULL],[NULL],0.000000
+        displays.transform.dtdy,displays[0].transform.dtdy,[NULL],[NULL],0.000000
+        displays.transform.type,displays[0].transform.type,0,[NULL],[NULL]
+        displays.dpi_x,displays[1].dpi_x,[NULL],[NULL],0.000000
+        displays.dpi_y,displays[1].dpi_y,[NULL],[NULL],0.000000
+        displays.layer_stack,displays[1].layer_stack,0,[NULL],[NULL]
+        displays.layer_stack_space_rect.left,displays[1].layer_stack_space_rect.left,0,[NULL],[NULL]
+        displays.layer_stack_space_rect.top,displays[1].layer_stack_space_rect.top,0,[NULL],[NULL]
+        displays.transform.dsdx,displays[1].transform.dsdx,[NULL],[NULL],0.000000
+        displays.transform.dsdy,displays[1].transform.dsdy,[NULL],[NULL],0.000000
+        displays.transform.dtdx,displays[1].transform.dtdx,[NULL],[NULL],0.000000
+        displays.transform.dtdy,displays[1].transform.dtdy,[NULL],[NULL],0.000000
+        displays.transform.type,displays[1].transform.type,0,[NULL],[NULL]
+        hwc_blob,hwc_blob,[NULL],[NULL],[NULL]
+        missed_entries,missed_entries,0,[NULL],[NULL]
+        """))
