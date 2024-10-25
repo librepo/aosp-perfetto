@@ -33,6 +33,24 @@
       "message": "I think we now need to note that this will only succeed once all data sources were started.\n\nFWIW Daniele and I were chatting about this yesterday, and were wondering if it would be more fool-proof to annotate sessions with a client-provided identifier/name (unique_session_name or similar), and use this to identify the session to clone to the service. I think the naming (and identifying by name) could in theory be mostly handled by the muxer, if we keep the chosen name as a property of the session object... so API-wise this wouldn\u0027t be incompatible (and could maybe be a follow-up change?).",
       "revId": "449ac8f89debd1858810492d586a41683ebb66ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b65a8b9b_7222a93a",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-10-25T13:15:22Z",
+      "side": 1,
+      "message": "Actually, I can emit the event as soon as EnableTracing is called (see latest patchset).\n\nBut it would be nice to annotate sessions with a client-provided identifier/name. Maybe can we do this as a follow-up to unblock session cloning today?",
+      "parentUuid": "91b21d3e_02624a86",
+      "revId": "449ac8f89debd1858810492d586a41683ebb66ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
