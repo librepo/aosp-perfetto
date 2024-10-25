@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e782371_037cb37a",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-25T16:27:05Z",
+      "side": 1,
+      "message": "180us to create 12 functions? That has to be wrong... What\u0027s the resolution of your timer?\n\nRunning it 1000 times takes 2-3ms for me. So that\u0027s 2-3us per cycle.",
+      "parentUuid": "ae9f097c_b526cfcc",
+      "range": {
+        "startLine": 651,
+        "startChar": 46,
+        "endLine": 652,
+        "endChar": 64
+      },
+      "revId": "f54137d3f2aab126847b65577de384893def4f4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29d11fe5_275a0af5",
         "filename": "ui/src/frontend/sidebar.ts",
         "patchSetId": 4
@@ -160,6 +184,30 @@
       "side": 1,
       "message": "I actually need it, because some places early-out with a \u0027return\u0027.\nBUt you made me realize that I did forget an await behind the \"return await createPermalink\"",
       "parentUuid": "0deefcac_460a77f6",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 12
+      },
+      "revId": "f54137d3f2aab126847b65577de384893def4f4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d702775c_545b0359",
+        "filename": "ui/src/frontend/trace_attrs.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-25T16:27:05Z",
+      "side": 1,
+      "message": "Ahh, missed that.",
+      "parentUuid": "e1d7d4b2_20cf9452",
       "range": {
         "startLine": 42,
         "startChar": 7,
