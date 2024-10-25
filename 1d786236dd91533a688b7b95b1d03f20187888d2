@@ -59,6 +59,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "639b506e_fb6bb62f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-25T15:20:30Z",
+      "side": 1,
+      "message": "Discussed offline. ACK",
+      "parentUuid": "bbc53d22_cbd67564",
+      "revId": "1d786236dd91533a688b7b95b1d03f20187888d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1eb17c3_e52b8545",
@@ -77,6 +95,29 @@
         "startChar": 2,
         "endLine": 41,
         "endChar": 39
+      },
+      "revId": "1d786236dd91533a688b7b95b1d03f20187888d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adbe73ec_f1d70a90",
+        "filename": "ui/src/frontend/search_overview_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-25T15:20:30Z",
+      "side": 1,
+      "message": "Discussed offline - maybe just do this in the first call to update().",
+      "range": {
+        "startLine": 53,
+        "startChar": 16,
+        "endLine": 53,
+        "endChar": 25
       },
       "revId": "1d786236dd91533a688b7b95b1d03f20187888d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
