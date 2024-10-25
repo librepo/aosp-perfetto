@@ -40,6 +40,9 @@ message ObservableEvents {
     // the consumer after |stop_delay_ms|.
     TYPE_CLONE_TRIGGER_HIT = 4;
 
+    // When a tracing session is initialized and has a tracing session id.
+    TYPE_SESSION_INITIALIZED = 8;
+
     // Note: internally these are used as OR flags. Next values: 4, 8, 16, ...
 
     // TODO(eseckler): Extend this for producer & data source registrations.
@@ -70,5 +73,6 @@ message ObservableEvents {
 
   repeated DataSourceInstanceStateChange instance_state_changes = 1;
   optional bool all_data_sources_started = 2;
+  optional int64 tracing_session_id = 4;
   optional CloneTriggerHit clone_trigger_hit = 3;
 }
