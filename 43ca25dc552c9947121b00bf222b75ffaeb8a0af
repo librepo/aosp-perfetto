@@ -22,6 +22,129 @@
       },
       "revId": "43ca25dc552c9947121b00bf222b75ffaeb8a0af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4df08435_66534cfa",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-25T18:20:19Z",
+      "side": 1,
+      "message": "discussed offline, jsut make it a std::string",
+      "range": {
+        "startLine": 205,
+        "startChar": 9,
+        "endLine": 205,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a20f6b07_a2120bec",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/ext/tracing/core/tracing_service.h",
+              "range": {
+                "startLine": 205,
+                "startChar": 0,
+                "endLine": 206,
+                "endChar": 0
+              },
+              "replacement": "    std::string unique_session_name;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "43ca25dc552c9947121b00bf222b75ffaeb8a0af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "502a469e_f3caf469",
+        "filename": "src/tracing/service/tracing_service_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-25T18:20:19Z",
+      "side": 1,
+      "message": "just `const std::string\u0026` should be enough here if you make that change",
+      "range": {
+        "startLine": 764,
+        "startChar": 6,
+        "endLine": 764,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "352c4332_59af25c1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tracing/service/tracing_service_impl.h",
+              "range": {
+                "startLine": 764,
+                "startChar": 0,
+                "endLine": 765,
+                "endChar": 0
+              },
+              "replacement": "      const std::string\u0026 unique_session_name);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "43ca25dc552c9947121b00bf222b75ffaeb8a0af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8881fef_f6478afd",
+        "filename": "src/tracing/test/mock_consumer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-25T18:20:19Z",
+      "side": 1,
+      "message": "`args{};`? don\u0027t remember if every member is initialized already (in which case is superfluous) or not, check.",
+      "range": {
+        "startLine": 82,
+        "startChar": 41,
+        "endLine": 82,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c7c2e008_1df3446a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tracing/test/mock_consumer.cc",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "  ConsumerEndpoint::CloneSessionArgs args \u003d {tsid};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "43ca25dc552c9947121b00bf222b75ffaeb8a0af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
