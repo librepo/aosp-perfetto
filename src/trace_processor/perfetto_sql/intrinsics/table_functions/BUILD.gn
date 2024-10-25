@@ -23,6 +23,8 @@ source_set("table_functions") {
     "ancestor.h",
     "connected_flow.cc",
     "connected_flow.h",
+    "proto_to_args_with_defaults.cc",
+    "proto_to_args_with_defaults.h",
     "descendant.cc",
     "descendant.h",
     "dfs_weight_bounded.cc",
@@ -62,6 +64,7 @@ source_set("table_functions") {
     "../../../tables",
     "../../../types",
     "../../../util",
+    "../../../util:descriptors",
     "../../engine",
   ]
   public_deps = [ ":interface" ]
