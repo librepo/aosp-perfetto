@@ -73,7 +73,7 @@ class InputMethodManagerService(TestSuite):
         query="""
         INCLUDE PERFETTO MODULE android.winscope.inputmethod;
         SELECT COUNT(*) FROM android_inputmethod_manager_service
-        WHERE base64_proto IS NOT NULL AND base64_proto_id IS NOT NULL
+        WHERE base64_proto IS NOT NULL and base64_proto_id IS NOT NULL
         """,
         out=Csv("""
         "COUNT(*)"
