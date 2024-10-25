@@ -16,6 +16,24 @@
       "message": "The CI is complaining: there is a missing new line here.",
       "revId": "c10577bea0d16adb12d3c7ac4cf1474192f7d607",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4c22b36_8bb7ea55",
+        "filename": "Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 17994,
+      "author": {
+        "id": 1952666
+      },
+      "writtenOn": "2024-10-25T00:38:45Z",
+      "side": 1,
+      "message": "I run `tools/gen_android_bp --check-only` locally and no errors. I\u0027ve manually removed the line at the end of the file. May I know where is the missing new line exactly?",
+      "parentUuid": "056a10a9_645d84c7",
+      "revId": "c10577bea0d16adb12d3c7ac4cf1474192f7d607",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
