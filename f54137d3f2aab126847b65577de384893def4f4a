@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae9f097c_b526cfcc",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-25T15:52:10Z",
+      "side": 1,
+      "message": "AFAIk it\u0027s quite wasteful to re-create functions on every render cycle. They invalidate all code caches and prevents jit, it\u0027s actually one of the worse things you can do to a runtime engine.\nAlso I think it causes VDOM-\u003eDOM propagations on every render cycle . if you generate a new onclick() handler every time, then (I think) mithril needs to propagate back to the dom.onclick, because cannot tell that the two functions are the same.\n\nEDIT: I timed it with performance.time and takes 0.18 ms on my laptop... honestly I wouldn\u0027t just throw them away. Little things like this add up (and the sidebar is there 100% of the times).",
+      "parentUuid": "4d9240b0_9bba4a3f",
+      "range": {
+        "startLine": 651,
+        "startChar": 46,
+        "endLine": 652,
+        "endChar": 64
+      },
+      "revId": "f54137d3f2aab126847b65577de384893def4f4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29d11fe5_275a0af5",
@@ -75,6 +99,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfaef3d6_16fc3ea4",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-25T15:52:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29d11fe5_275a0af5",
+      "range": {
+        "startLine": 658,
+        "startChar": 33,
+        "endLine": 658,
+        "endChar": 41
+      },
+      "revId": "f54137d3f2aab126847b65577de384893def4f4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0deefcac_460a77f6",
@@ -88,6 +136,30 @@
       "writtenOn": "2024-10-25T11:38:43Z",
       "side": 1,
       "message": "I don\u0027t think you need the async unless you\u0027re using await in the function body. The Promise return type will be inferred from the return statement.",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 12
+      },
+      "revId": "f54137d3f2aab126847b65577de384893def4f4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1d7d4b2_20cf9452",
+        "filename": "ui/src/frontend/trace_attrs.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-25T15:52:10Z",
+      "side": 1,
+      "message": "I actually need it, because some places early-out with a \u0027return\u0027.\nBUt you made me realize that I did forget an await behind the \"return await createPermalink\"",
+      "parentUuid": "0deefcac_460a77f6",
       "range": {
         "startLine": 42,
         "startChar": 7,
