@@ -54,6 +54,7 @@
 #include "src/trace_processor/types/variadic.h"
 #include "src/trace_processor/util/status_macros.h"
 #include "src/trace_processor/util/trace_type.h"
+#include "src/trace_processor/util/descriptors.h"
 
 namespace perfetto::trace_processor {
 
@@ -152,6 +153,8 @@ void TraceProcessorStorageImpl::DestroyContext() {
   // kernel version (inside system_info_tracker) to know how to textualise
   // sched_switch.prev_state bitflags.
   context.system_info_tracker = std::move(context_.system_info_tracker);
+  // "default_args" requires proto descriptors.
+  context.descriptor_pool_ = std::move(context_.descriptor_pool_);
 
   context_ = std::move(context);
 
