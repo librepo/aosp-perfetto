@@ -1,0 +1,299 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fe1209f_92fd8057",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-25T18:29:12Z",
+      "side": 1,
+      "message": "what if we had only --clone and one could specify a number of a string? Seems a little bit easier to grasp\n\nI know that leaves the ambiguity for \"what if one creates a unique_session_name called 42\" but imho that\u0027s unlikely (and we could also force disambiguation with quotes, with something like `perfetto --clone \u0027\"42\"\u0027`)\n\nI would still leave the rest of the code as you have in your cl (with clone_tsid_ and clone_name_) just do something like \"first try to parse as integer, if it fails, assume it\u0027s clone-by-name\".\n\nHaving said this, i\u0027m not super strong on this, so feel free to keep this as if you feel strongly about keeping them separate.",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f8ade5b0_51d2086a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.cc",
+              "range": {
+                "startLine": 195,
+                "startChar": 0,
+                "endLine": 200,
+                "endChar": 0
+              },
+              "replacement": "  --clone TSID|NAME        : Creates a read-only clone of an existing tracing\n                             session, identified by its ID or unique_session_name\n                             in the config (see --query).\n"
+            },
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.cc",
+              "range": {
+                "startLine": 260,
+                "startChar": 0,
+                "endLine": 261,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.cc",
+              "range": {
+                "startLine": 301,
+                "startChar": 0,
+                "endLine": 302,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.cc",
+              "range": {
+                "startLine": 403,
+                "startChar": 0,
+                "endLine": 408,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.cc",
+              "range": {
+                "startLine": 593,
+                "startChar": 0,
+                "endLine": 600,
+                "endChar": 0
+              },
+              "replacement": "  if (clone_for_bugreport_ \u0026\u0026 !clone_tsid_) {\n    PERFETTO_ELOG(\"--clone-for-bugreport requires --clone\");\n"
+            },
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.cc",
+              "range": {
+                "startLine": 638,
+                "startChar": 0,
+                "endLine": 639,
+                "endChar": 0
+              },
+              "replacement": "    if (trace_config_raw.empty() \u0026\u0026 !clone_tsid_) {\n"
+            },
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.cc",
+              "range": {
+                "startLine": 662,
+                "startChar": 0,
+                "endLine": 663,
+                "endChar": 0
+              },
+              "replacement": "  } else if (will_trace_or_trigger \u0026\u0026 !clone_tsid_) {\n"
+            },
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.cc",
+              "range": {
+                "startLine": 991,
+                "startChar": 0,
+                "endLine": 992,
+                "endChar": 0
+              },
+              "replacement": "  if (clone_tsid_) {\n"
+            },
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.cc",
+              "range": {
+                "startLine": 1068,
+                "startChar": 0,
+                "endLine": 1069,
+                "endChar": 0
+              },
+              "replacement": "  if (clone_tsid_.has_value()) {\n"
+            },
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.cc",
+              "range": {
+                "startLine": 1077,
+                "startChar": 0,
+                "endLine": 1080,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.cc",
+              "range": {
+                "startLine": 1361,
+                "startChar": 0,
+                "endLine": 1363,
+                "endChar": 0
+              },
+              "replacement": "  PERFETTO_DLOG(\"Cloned tracing session %\" PRIu64 \", success\u003d%d\",\n                clone_tsid_.value_or(0), args.success);\n"
+            },
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.cc",
+              "range": {
+                "startLine": 1369,
+                "startChar": 0,
+                "endLine": 1370,
+                "endChar": 0
+              },
+              "replacement": "      name \u003d \"unknown\";\n"
+            },
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.cc",
+              "range": {
+                "startLine": 1375,
+                "startChar": 0,
+                "endLine": 1376,
+                "endChar": 0
+              },
+              "replacement": "  // This is used with --save-all-for-bugreport, to pause all cloning threads,\n"
+            },
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.cc",
+              "range": {
+                "startLine": 1541,
+                "startChar": 0,
+                "endLine": 1542,
+                "endChar": 0
+              },
+              "replacement": "  if (tsid) {\n    ArgsAppend(\u0026cmdline, std::to_string(tsid));\n  } else {\n    ArgsAppend(\u0026cmdline, trigger_name);\n  }\n"
+            },
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.cc",
+              "range": {
+                "startLine": 1681,
+                "startChar": 0,
+                "endLine": 1682,
+                "endChar": 0
+              },
+              "replacement": "    if (it-\u003etsid) {\n      ArgsAppend(\u0026cmdline, std::to_string(it-\u003etsid));\n    } else {\n      ArgsAppend(\u0026cmdline, it-\u003efname);\n    }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5446f7a70690d390222c7b2f7332a076274a7def",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1a75fe3_dfc5152a",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-25T18:29:12Z",
+      "side": 1,
+      "message": "I think the code below becomes a bit easier to reason about if here you do:\n\nconst `bool is_clone \u003d clone_tsid_ || !clone_name_.empty()` and use it below.\nIt\u0027s otherwise too easy to mix up the tsid || empty() vs \u0026\u0026 !empty()",
+      "range": {
+        "startLine": 598,
+        "startChar": 29,
+        "endLine": 598,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ee76bcc2_618123d2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.cc",
+              "range": {
+                "startLine": 598,
+                "startChar": 0,
+                "endLine": 599,
+                "endChar": 0
+              },
+              "replacement": "  const bool is_clone \u003d clone_tsid_ || !clone_name_.empty();\n  if (clone_for_bugreport_ \u0026\u0026 !is_clone) {\n"
+            },
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.cc",
+              "range": {
+                "startLine": 638,
+                "startChar": 0,
+                "endLine": 639,
+                "endChar": 0
+              },
+              "replacement": "    if (trace_config_raw.empty() \u0026\u0026 !is_clone) {\n"
+            },
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.cc",
+              "range": {
+                "startLine": 662,
+                "startChar": 0,
+                "endLine": 663,
+                "endChar": 0
+              },
+              "replacement": "  } else if (will_trace_or_trigger \u0026\u0026 !is_clone) {\n"
+            },
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.cc",
+              "range": {
+                "startLine": 991,
+                "startChar": 0,
+                "endLine": 992,
+                "endChar": 0
+              },
+              "replacement": "  const bool is_clone \u003d clone_tsid_ || !clone_name_.empty();\n  if (is_clone) {\n"
+            },
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.cc",
+              "range": {
+                "startLine": 1068,
+                "startChar": 0,
+                "endLine": 1069,
+                "endChar": 0
+              },
+              "replacement": "  if (is_clone) {\n"
+            },
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.cc",
+              "range": {
+                "startLine": 1077,
+                "startChar": 0,
+                "endLine": 1078,
+                "endChar": 0
+              },
+              "replacement": "    if (is_clone) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5446f7a70690d390222c7b2f7332a076274a7def",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f525bdcc_ddddcb14",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-25T18:29:12Z",
+      "side": 1,
+      "message": "else?",
+      "range": {
+        "startLine": 1076,
+        "startChar": 5,
+        "endLine": 1077,
+        "endChar": 4
+      },
+      "revId": "5446f7a70690d390222c7b2f7332a076274a7def",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
