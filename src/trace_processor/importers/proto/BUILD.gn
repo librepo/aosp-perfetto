@@ -268,6 +268,12 @@ perfetto_cc_proto_descriptor("gen_cc_config_descriptor") {
   descriptor_target = "../../../../protos/perfetto/config:descriptor"
 }
 
+perfetto_cc_proto_descriptor("gen_cc_winscope_descriptor") {
+  descriptor_name = "winscope.descriptor"
+  descriptor_target =
+      "../../../../protos/perfetto/trace/android:winscope_descriptor"
+}
+
 source_set("unittests") {
   testonly = true
   sources = [
