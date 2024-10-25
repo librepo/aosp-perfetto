@@ -289,13 +289,13 @@ class AndroidInputEvent(TestSuite):
         query="""
         INCLUDE PERFETTO MODULE android.input;
         SELECT COUNT(*) FROM android_key_events
-        WHERE base64_proto IS NOT NULL
+        WHERE base64_proto IS NOT NULL and base64_proto_id IS NOT NULL
         UNION ALL
         SELECT COUNT(*) FROM android_motion_events
-        WHERE base64_proto IS NOT NULL
+        WHERE base64_proto IS NOT NULL and base64_proto_id IS NOT NULL
         UNION ALL
         SELECT COUNT(*) FROM android_input_event_dispatch
-        WHERE base64_proto IS NOT NULL
+        WHERE base64_proto IS NOT NULL and base64_proto_id IS NOT NULL
         """,
         out=Csv("""
         "COUNT(*)"

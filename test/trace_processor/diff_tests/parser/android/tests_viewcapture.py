@@ -86,7 +86,7 @@ class ViewCapture(TestSuite):
         query="""
         INCLUDE PERFETTO MODULE android.winscope.viewcapture;
         SELECT COUNT(*) FROM android_viewcapture
-        WHERE base64_proto IS NOT NULL
+        WHERE base64_proto IS NOT NULL and base64_proto_id IS NOT NULL
         """,
         out=Csv("""
         "COUNT(*)"

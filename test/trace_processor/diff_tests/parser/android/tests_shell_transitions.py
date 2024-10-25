@@ -79,7 +79,7 @@ class ShellTransitions(TestSuite):
         trace=Path('shell_transitions.textproto'),
         query="""
         SELECT COUNT(*) FROM window_manager_shell_transitions
-        WHERE base64_proto IS NOT NULL
+        WHERE base64_proto IS NOT NULL and base64_proto_id IS NOT NULL
         """,
         out=Csv("""
         "COUNT(*)"
@@ -107,7 +107,7 @@ class ShellTransitions(TestSuite):
         trace=Path('shell_handlers.textproto'),
         query="""
         SELECT COUNT(*) FROM window_manager_shell_transition_handlers
-        WHERE base64_proto IS NOT NULL
+        WHERE base64_proto IS NOT NULL and base64_proto_id IS NOT NULL
         """,
         out=Csv("""
         "COUNT(*)"

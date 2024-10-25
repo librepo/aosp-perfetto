@@ -70,7 +70,7 @@ class WindowManager(TestSuite):
         query="""
         INCLUDE PERFETTO MODULE android.winscope.windowmanager;
         SELECT COUNT(*) FROM android_windowmanager
-        WHERE base64_proto IS NOT NULL
+        WHERE base64_proto IS NOT NULL and base64_proto_id IS NOT NULL
         """,
         out=Csv("""
         "COUNT(*)"
