@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d9240b0_9bba4a3f",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-25T11:38:43Z",
+      "side": 1,
+      "message": "Nit: This looks a bit like premature optimisation to me. Does it really make a noticeable difference? I would rather create a function every time and avoid the extra member variable.",
+      "range": {
+        "startLine": 651,
+        "startChar": 46,
+        "endLine": 652,
+        "endChar": 64
+      },
+      "revId": "f54137d3f2aab126847b65577de384893def4f4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29d11fe5_275a0af5",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-25T11:38:43Z",
+      "side": 1,
+      "message": "I think you can avoid this type assertion if you create a local variable for this action above, and capture that one instead of action.\n\nSay:\n\n```\nconst action \u003d item.a;\nif (typeof action !\u003d\u003d \u0027function\u0027) continue;\nconst onClickHandler \u003d (e: Event) \u003d\u003e {\n  action();\n  ...\n```",
+      "range": {
+        "startLine": 658,
+        "startChar": 33,
+        "endLine": 658,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "250172af_bfa409a2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/sidebar.ts",
+              "range": {
+                "startLine": 655,
+                "startChar": 0,
+                "endLine": 656,
+                "endChar": 0
+              },
+              "replacement": "        const action \u003d item.a;\n        if (typeof action !\u003d\u003d \u0027function\u0027) continue;\n"
+            },
+            {
+              "path": "ui/src/frontend/sidebar.ts",
+              "range": {
+                "startLine": 658,
+                "startChar": 0,
+                "endLine": 659,
+                "endChar": 0
+              },
+              "replacement": "          const res \u003d action();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f54137d3f2aab126847b65577de384893def4f4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0deefcac_460a77f6",
+        "filename": "ui/src/frontend/trace_attrs.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-25T11:38:43Z",
+      "side": 1,
+      "message": "I don\u0027t think you need the async unless you\u0027re using await in the function body. The Promise return type will be inferred from the return statement.",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 12
+      },
+      "revId": "f54137d3f2aab126847b65577de384893def4f4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eadfe8d_1dd76dbd",
+        "filename": "ui/src/frontend/trace_converter.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-25T11:38:43Z",
+      "side": 1,
+      "message": "This is nice!",
+      "range": {
+        "startLine": 73,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 13
+      },
+      "revId": "f54137d3f2aab126847b65577de384893def4f4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
