@@ -238,10 +238,12 @@ RETURNS TABLE(
   slice_dur INT,
   -- Name of the thread with the slice.
   thread_name STRING,
+  -- Utid of the thread with the slice.
+  utid  INT,
   -- Arg set id.
   arg_set_id INT
 ) AS
-SELECT slice_id, slice_name, slice_ts, slice_dur, thread_name, arg_set_id
+SELECT slice_id, slice_name, slice_ts, slice_dur, thread_name, utid, arg_set_id
 FROM android_thread_slices_for_all_startups
 WHERE startup_id = $startup_id AND slice_name GLOB $slice_name;
 
