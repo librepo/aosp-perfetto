@@ -44,10 +44,11 @@ RETURNS STRING AS
   SELECT SUBSTRING(CAST(($ns + 0.0) / 1e6 AS STRING), 1, 6);
 
 CREATE OR REPLACE PERFETTO FUNCTION get_main_thread_time_for_launch_in_runnable_state(
-  startup_id LONG, num_threads INT)
+  startup_id LONG, num_threads INT, upid INT)
 RETURNS PROTO AS
   SELECT RepeatedField(AndroidStartupMetric_TraceThreadSection(
     'start_timestamp', ts, 'end_timestamp', ts + dur,
+    'thread_utid', utid, 'process_upid', $upid,
     'thread_name', thread_name))
   FROM (
     SELECT ts, dur, utid, thread_name
@@ -58,10 +59,11 @@ RETURNS PROTO AS
     LIMIT $num_threads);
 
 CREATE OR REPLACE PERFETTO FUNCTION get_main_thread_time_for_launch_and_state(
-  startup_id LONG, state STRING, num_threads INT)
+  startup_id LONG, state STRING, num_threads INT, upid INT)
 RETURNS PROTO AS
   SELECT RepeatedField(AndroidStartupMetric_TraceThreadSection(
     'start_timestamp', ts, 'end_timestamp', ts + dur,
+    'thread_utid', utid, 'process_upid', $upid,
     'thread_name', thread_name))
   FROM (
     SELECT ts, dur, utid, thread_name
@@ -72,10 +74,11 @@ RETURNS PROTO AS
     LIMIT $num_threads);
 
 CREATE OR REPLACE PERFETTO FUNCTION get_main_thread_time_for_launch_state_and_io_wait(
-  startup_id INT, state STRING, io_wait BOOL, num_threads INT)
+  startup_id INT, state STRING, io_wait BOOL, num_threads INT, upid INT)
 RETURNS PROTO AS
   SELECT RepeatedField(AndroidStartupMetric_TraceThreadSection(
     'start_timestamp', ts, 'end_timestamp', ts + dur,
+    'thread_utid', utid, 'process_upid', $upid,
     'thread_name', thread_name))
   FROM (
     SELECT ts, dur, utid, thread_name
@@ -87,10 +90,11 @@ RETURNS PROTO AS
     LIMIT $num_threads);
 
 CREATE OR REPLACE PERFETTO FUNCTION get_thread_time_for_launch_state_and_thread(
-  startup_id INT, state STRING, thread_name STRING, num_threads INT)
+  startup_id INT, state STRING, thread_name STRING, num_threads INT, upid INT)
 RETURNS PROTO AS
   SELECT RepeatedField(AndroidStartupMetric_TraceThreadSection(
     'start_timestamp', ts, 'end_timestamp', ts + dur,
+    'thread_utid', utid, 'process_upid', $upid,
     'thread_name', thread_name))
   FROM (
     SELECT ts, dur, utid, thread_name
@@ -101,15 +105,17 @@ RETURNS PROTO AS
     LIMIT $num_threads);
 
 CREATE OR REPLACE PERFETTO FUNCTION get_missing_baseline_profile_for_launch(
-  startup_id LONG, pkg_name STRING)
+  startup_id LONG, pkg_name STRING, upid INT)
 RETURNS PROTO AS
   SELECT RepeatedField(AndroidStartupMetric_TraceSliceSection(
+    'thread_utid', utid,
+    'process_upid', $upid,
     'start_timestamp', slice_ts,
     'end_timestamp', slice_ts + slice_dur,
     'slice_id', slice_id,
     'slice_name', slice_name))
   FROM (
-    SELECT slice_ts, slice_dur, slice_id, slice_name
+    SELECT utid, slice_ts, slice_dur, slice_id, slice_name
     FROM ANDROID_SLICES_FOR_STARTUP_AND_SLICE_NAME($startup_id,
       "location=* status=* filter=* reason=*")
     WHERE
@@ -122,15 +128,17 @@ RETURNS PROTO AS
     ORDER BY slice_dur DESC
     LIMIT 1);
 
-CREATE OR REPLACE PERFETTO FUNCTION get_run_from_apk(startup_id LONG)
+CREATE OR REPLACE PERFETTO FUNCTION get_run_from_apk(startup_id LONG, upid INT)
 RETURNS PROTO AS
   SELECT RepeatedField(AndroidStartupMetric_TraceSliceSection(
+    'thread_utid', utid,
+    'process_upid', $upid,
     'start_timestamp', slice_ts,
     'end_timestamp', slice_ts + slice_dur,
     'slice_id', slice_id,
     'slice_name', slice_name))
   FROM (
-    SELECT slice_ts, slice_dur, slice_id, slice_name
+    SELECT utid, slice_ts, slice_dur, slice_id, slice_name
     FROM android_thread_slices_for_all_startups
     WHERE
       startup_id = $startup_id AND is_main_thread AND
@@ -140,15 +148,18 @@ RETURNS PROTO AS
     ORDER BY slice_dur DESC
     LIMIT 1);
 
-CREATE OR REPLACE PERFETTO FUNCTION get_unlock_running_during_launch_slice(startup_id LONG)
+CREATE OR REPLACE PERFETTO FUNCTION get_unlock_running_during_launch_slice(startup_id LONG,
+  upid INT)
 RETURNS PROTO AS
   SELECT RepeatedField(AndroidStartupMetric_TraceSliceSection(
+    'thread_utid', utid,
+    'process_upid', $upid,
     'start_timestamp', slice_ts,
     'end_timestamp', slice_ts + slice_dur,
     'slice_id', slice_id,
     'slice_name', slice_name))
   FROM (
-    SELECT slice.ts as slice_ts, slice.dur as slice_dur,
+    SELECT utid, slice.ts as slice_ts, slice.dur as slice_dur,
       slice.id as slice_id, slice.name as slice_name
     FROM slice, android_startups launches
     JOIN thread_track ON slice.track_id = thread_track.id
@@ -161,15 +172,18 @@ RETURNS PROTO AS
     AND (slice.ts + slice.dur) <= launches.ts_end
     LIMIT 1);
 
-CREATE OR REPLACE PERFETTO FUNCTION get_gc_activity(startup_id LONG, num_slices INT)
+CREATE OR REPLACE PERFETTO FUNCTION get_gc_activity(startup_id LONG, num_slices INT,
+  upid INT)
 RETURNS PROTO  AS
   SELECT RepeatedField(AndroidStartupMetric_TraceSliceSection(
+    'thread_utid', utid,
+    'process_upid', $upid,
     'start_timestamp', slice_ts,
     'end_timestamp', slice_ts + slice_dur,
     'slice_id', slice_id,
     'slice_name', slice_name))
   FROM (
-    SELECT slice_ts, slice_dur, slice_id, slice_name
+    SELECT utid, slice_ts, slice_dur, slice_id, slice_name
     FROM android_thread_slices_for_all_startups slice
     WHERE
       slice.startup_id = $startup_id AND
@@ -182,15 +196,17 @@ RETURNS PROTO  AS
     LIMIT $num_slices);
 
 CREATE OR REPLACE PERFETTO FUNCTION get_dur_on_main_thread_for_startup_and_slice(
-  startup_id LONG, slice_name STRING, num_slices INT)
+  startup_id LONG, slice_name STRING, num_slices INT, upid INT)
 RETURNS PROTO AS
   SELECT RepeatedField(AndroidStartupMetric_TraceSliceSection(
+    'thread_utid', utid,
+    'process_upid', $upid,
     'start_timestamp', slice_ts,
     'end_timestamp', slice_ts + slice_dur,
     'slice_id', slice_id,
     'slice_name', slice_name))
   FROM (
-    SELECT slice_ts, slice_dur, slice_id, slice_name
+    SELECT utid, slice_ts, slice_dur, slice_id, slice_name
     FROM android_thread_slices_for_all_startups l
     WHERE startup_id = $startup_id
       AND slice_name GLOB $slice_name
@@ -198,16 +214,18 @@ RETURNS PROTO AS
     LIMIT $num_slices);
 
 CREATE OR REPLACE PERFETTO FUNCTION get_main_thread_binder_transactions_blocked(
-  startup_id LONG, threshold DOUBLE, num_slices INT)
+  startup_id LONG, threshold DOUBLE, num_slices INT, upid INT)
 RETURNS PROTO AS
   SELECT RepeatedField(AndroidStartupMetric_TraceSliceSection(
+    'thread_utid', utid,
+    'process_upid', $upid,
     'start_timestamp', slice_ts, 'end_timestamp', slice_ts + slice_dur,
     'slice_id', slice_id, 'slice_name', slice_name))
   FROM (
-    SELECT request.slice_ts as slice_ts, request.slice_dur as slice_dur,
+    SELECT request.utid as utid, request.slice_ts as slice_ts, request.slice_dur as slice_dur,
       request.id as slice_id, request.slice_name as slice_name
     FROM (
-      SELECT slice_id as id, slice_dur, thread_name, process.name as process,
+      SELECT utid, slice_id as id, slice_dur, thread_name, process.name as process,
         s.arg_set_id, is_main_thread,
         slice_ts, s.utid, slice_name
       FROM android_thread_slices_for_all_startups s
@@ -225,13 +243,16 @@ RETURNS PROTO AS
     LIMIT $num_slices);
 
 CREATE OR REPLACE PERFETTO FUNCTION get_slices_concurrent_to_launch(
-  startup_id INT, slice_glob STRING, num_slices INT)
+  startup_id INT, slice_glob STRING, num_slices INT, upid INT)
 RETURNS PROTO AS
   SELECT RepeatedField(AndroidStartupMetric_TraceSliceSection(
+    'thread_utid', utid,
+    'process_upid', $upid,
     'start_timestamp', ts, 'end_timestamp', ts + dur,
     'slice_id', id, 'slice_name', name))
   FROM (
-    SELECT s.ts as ts, dur, id, name FROM slice s
+    SELECT t.utid as utid, s.ts as ts, dur, s.id, s.name FROM slice s
+    JOIN thread_track t ON s.track_id = t.id
     JOIN (
       SELECT ts, ts_end
       FROM android_startups
@@ -243,13 +264,15 @@ RETURNS PROTO AS
     ORDER BY dur DESC LIMIT $num_slices);
 
 CREATE OR REPLACE PERFETTO FUNCTION get_slices_for_startup_and_slice_name(
-  startup_id INT, slice_name STRING, num_slices INT)
+  startup_id INT, slice_name STRING, num_slices INT, upid int)
 RETURNS PROTO AS
   SELECT RepeatedField(AndroidStartupMetric_TraceSliceSection(
+    'thread_utid', utid,
+    'process_upid', $upid,
     'start_timestamp', slice_ts, 'end_timestamp', slice_ts + slice_dur,
     'slice_id', slice_id, 'slice_name', slice_name))
   FROM (
-    SELECT slice_ts, slice_dur, slice_id, slice_name
+    SELECT utid, slice_ts, slice_dur, slice_id, slice_name
     FROM android_thread_slices_for_all_startups
     WHERE startup_id = $startup_id AND slice_name GLOB $slice_name
     ORDER BY slice_dur DESC
@@ -295,7 +318,8 @@ RETURNS PROTO AS
             'unit', 'TRUE_OR_FALSE') as expected_val,
           AndroidStartupMetric_ActualValue(
             'value', TRUE) as actual_val,
-          get_missing_baseline_profile_for_launch(launch.startup_id, launch.package)
+          get_missing_baseline_profile_for_launch(launch.startup_id, launch.package,
+            (SELECT upid FROM android_startup_processes WHERE launch.startup_id = startup_id))
             as trace_slices,
           NULL as trace_threads,
           NULL as extra
@@ -313,7 +337,9 @@ RETURNS PROTO AS
             'unit', 'TRUE_OR_FALSE') as expected_val,
           AndroidStartupMetric_ActualValue(
             'value', TRUE) as actual_val,
-          get_run_from_apk(launch.startup_id) as trace_slices,
+          get_run_from_apk(launch.startup_id,
+            (SELECT upid FROM android_startup_processes WHERE launch.startup_id = startup_id))
+            as trace_slices,
           NULL as trace_threads,
           NULL as extra
         FROM android_startups launch
@@ -330,7 +356,9 @@ RETURNS PROTO AS
             'unit', 'TRUE_OR_FALSE') as expected_val,
           AndroidStartupMetric_ActualValue(
             'value', TRUE) as actual_val,
-          get_unlock_running_during_launch_slice(launch.startup_id) as trace_slices,
+          get_unlock_running_during_launch_slice(launch.startup_id,
+            (SELECT upid FROM android_startup_processes WHERE launch.startup_id = startup_id))
+            as trace_slices,
           NULL as trace_threads,
           NULL as extra
         FROM android_startups launch
@@ -364,7 +392,9 @@ RETURNS PROTO AS
             'unit', 'TRUE_OR_FALSE') as expected_val,
           AndroidStartupMetric_ActualValue(
             'value', TRUE) as actual_val,
-          get_gc_activity(launch.startup_id, 1) as trace_slices,
+          get_gc_activity(launch.startup_id, 1,
+            (SELECT upid FROM android_startup_processes WHERE launch.startup_id = startup_id))
+            as trace_slices,
           NULL as trace_threads,
           NULL as extra
         FROM android_startups launch
@@ -421,7 +451,9 @@ RETURNS PROTO AS
               main_thread_time_for_launch_in_runnable_state(launch.startup_id) * 100 / launch.dur,
             'dur', main_thread_time_for_launch_in_runnable_state(launch.startup_id)) as actual_val,
           NULL as trace_slices,
-          get_main_thread_time_for_launch_in_runnable_state(launch.startup_id, 3) as trace_threads,
+          get_main_thread_time_for_launch_in_runnable_state(launch.startup_id, 3,
+            (SELECT upid FROM android_startup_processes WHERE launch.startup_id = startup_id))
+            as trace_threads,
           NULL as extra
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id
@@ -440,7 +472,9 @@ RETURNS PROTO AS
           AndroidStartupMetric_ActualValue(
             'value', main_thread_time_for_launch_and_state(launch.startup_id, 'S')) as actual_val,
           NULL as trace_slices,
-          get_main_thread_time_for_launch_and_state(launch.startup_id, 'S', 3) as trace_threads,
+          get_main_thread_time_for_launch_and_state(launch.startup_id, 'S', 3,
+            (SELECT upid FROM android_startup_processes WHERE launch.startup_id = startup_id))
+            as trace_threads,
           NULL as extra
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id
@@ -461,7 +495,9 @@ RETURNS PROTO AS
               launch.startup_id, 'D*', TRUE)) as actual_val,
           NULL as trace_slices,
           get_main_thread_time_for_launch_state_and_io_wait(
-            launch.startup_id, 'D*', TRUE, 3) as trace_threads,
+            launch.startup_id, 'D*', TRUE, 3,
+            (SELECT upid FROM android_startup_processes WHERE launch.startup_id = startup_id))
+            as trace_threads,
           NULL as extra
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id
@@ -482,7 +518,8 @@ RETURNS PROTO AS
               launch.startup_id, 'OpenDexFilesFromOat*') * 100 / launch.dur,
             'dur', android_sum_dur_on_main_thread_for_startup_and_slice(
               launch.startup_id, 'OpenDexFilesFromOat*')) as actual_val,
-          get_dur_on_main_thread_for_startup_and_slice(launch.startup_id, 'OpenDexFilesFromOat*', 3)
+          get_dur_on_main_thread_for_startup_and_slice(launch.startup_id, 'OpenDexFilesFromOat*', 3,
+            (SELECT upid FROM android_startup_processes WHERE launch.startup_id = startup_id))
             as trace_slices,
           NULL as trace_threads,
           NULL as extra
@@ -504,7 +541,8 @@ RETURNS PROTO AS
           AndroidStartupMetric_ActualValue(
             'value', android_sum_dur_for_startup_and_slice(
               launch.startup_id, 'bindApplication')) as actual_val,
-          get_dur_on_main_thread_for_startup_and_slice(launch.startup_id, 'bindApplication', 3)
+          get_dur_on_main_thread_for_startup_and_slice(launch.startup_id, 'bindApplication', 3,
+            (SELECT upid FROM android_startup_processes WHERE launch.startup_id = startup_id))
             as trace_slices,
           NULL as trace_threads,
           NULL as extra
@@ -525,7 +563,8 @@ RETURNS PROTO AS
           AndroidStartupMetric_ActualValue(
             'value', android_sum_dur_for_startup_and_slice(
               launch.startup_id, 'inflate')) as actual_val,
-          get_dur_on_main_thread_for_startup_and_slice(launch.startup_id, 'inflate', 3)
+          get_dur_on_main_thread_for_startup_and_slice(launch.startup_id, 'inflate', 3,
+            (SELECT upid FROM android_startup_processes WHERE launch.startup_id = startup_id))
             as trace_slices,
           NULL as trace_threads,
           NULL as extra
@@ -547,7 +586,9 @@ RETURNS PROTO AS
             'value', android_sum_dur_for_startup_and_slice(
               launch.startup_id, 'ResourcesManager#getResources')) as actual_val,
           get_dur_on_main_thread_for_startup_and_slice(
-            launch.startup_id, 'ResourcesManager#getResources', 3) as trace_slices,
+            launch.startup_id, 'ResourcesManager#getResources', 3,
+            (SELECT upid FROM android_startup_processes WHERE launch.startup_id = startup_id))
+            as trace_slices,
           NULL as trace_threads,
           NULL as extra
         FROM android_startups launch
@@ -570,7 +611,8 @@ RETURNS PROTO AS
               launch.startup_id, 'VerifyClass*') * 100 / launch.dur,
             'dur', android_sum_dur_for_startup_and_slice(
               launch.startup_id, 'VerifyClass*')) as actual_val,
-          get_dur_on_main_thread_for_startup_and_slice(launch.startup_id, 'VerifyClass*', 3)
+          get_dur_on_main_thread_for_startup_and_slice(launch.startup_id, 'VerifyClass*', 3,
+            (SELECT upid FROM android_startup_processes WHERE launch.startup_id = startup_id))
             as trace_slices,
           NULL as trace_threads,
           NULL as extra
@@ -592,7 +634,9 @@ RETURNS PROTO AS
             'value',
               main_thread_time_for_launch_in_runnable_state(launch.startup_id)) as actual_val,
           NULL as trace_slices,
-          get_main_thread_time_for_launch_in_runnable_state(launch.startup_id, 3) as trace_threads,
+          get_main_thread_time_for_launch_in_runnable_state(launch.startup_id, 3,
+            (SELECT upid FROM android_startup_processes WHERE launch.startup_id = startup_id))
+            as trace_threads,
           NULL as extra
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id AND
@@ -614,7 +658,9 @@ RETURNS PROTO AS
               launch.startup_id, 'Running', 'Jit thread pool')) as actual_val,
           NULL as trace_slices,
           get_thread_time_for_launch_state_and_thread(
-            launch.startup_id, 'Running', 'Jit thread pool', 3) as trace_threads,
+            launch.startup_id, 'Running', 'Jit thread pool', 3,
+            (SELECT upid FROM android_startup_processes WHERE launch.startup_id = startup_id))
+            as trace_threads,
           NULL as extra
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id
@@ -638,7 +684,8 @@ RETURNS PROTO AS
               launch.startup_id, 'Lock contention on*') * 100 / launch.dur,
             'dur', android_sum_dur_on_main_thread_for_startup_and_slice(
               launch.startup_id, 'Lock contention on*')) as actual_val,
-          get_dur_on_main_thread_for_startup_and_slice(launch.startup_id, 'Lock contention on*', 3)
+          get_dur_on_main_thread_for_startup_and_slice(launch.startup_id, 'Lock contention on*', 3,
+            (SELECT upid FROM android_startup_processes WHERE launch.startup_id = startup_id))
             as trace_slices,
           NULL as trace_threads,
           NULL as extra
@@ -664,7 +711,9 @@ RETURNS PROTO AS
             'dur', android_sum_dur_on_main_thread_for_startup_and_slice(
               launch.startup_id, 'Lock contention on a monitor*')) as actual_val,
           get_dur_on_main_thread_for_startup_and_slice(
-            launch.startup_id, 'Lock contention on a monitor*', 3) as trace_slices,
+            launch.startup_id, 'Lock contention on a monitor*', 3,
+            (SELECT upid FROM android_startup_processes WHERE launch.startup_id = startup_id))
+            as trace_slices,
           NULL as trace_threads,
           NULL as extra
         FROM android_startups launch
@@ -687,7 +736,8 @@ RETURNS PROTO AS
             'value', (SELECT COUNT(1)
               FROM ANDROID_SLICES_FOR_STARTUP_AND_SLICE_NAME(launch.startup_id, 'JIT compiling*')
               WHERE thread_name = 'Jit thread pool')) as actual_val,
-          get_slices_for_startup_and_slice_name(launch.startup_id, 'JIT compiling*', 3)
+          get_slices_for_startup_and_slice_name(launch.startup_id, 'JIT compiling*', 3,
+            (SELECT upid FROM android_startup_processes WHERE launch.startup_id = startup_id))
             as trace_slices,
           NULL as traced_threads,
           NULL as extra
@@ -710,7 +760,8 @@ RETURNS PROTO AS
           AndroidStartupMetric_ActualValue(
             'value', count_slices_concurrent_to_launch(launch.startup_id,
               'Broadcast dispatched*')) as actual_val,
-          get_slices_concurrent_to_launch(launch.startup_id, 'Broadcast dispatched*', 3)
+          get_slices_concurrent_to_launch(launch.startup_id, 'Broadcast dispatched*', 3,
+            (SELECT upid FROM android_startup_processes WHERE launch.startup_id = startup_id))
             as trace_slices,
           NULL as trace_threads,
           NULL as extra
@@ -732,7 +783,8 @@ RETURNS PROTO AS
           AndroidStartupMetric_ActualValue(
             'value', count_slices_concurrent_to_launch(launch.startup_id,
               'broadcastReceiveReg*')) as actual_val,
-          get_slices_concurrent_to_launch(launch.startup_id, 'broadcastReceiveReg*', 3)
+          get_slices_concurrent_to_launch(launch.startup_id, 'broadcastReceiveReg*', 3,
+            (SELECT upid FROM android_startup_processes WHERE launch.startup_id = startup_id))
             as trace_slices,
           NULL as trace_threads,
           NULL as extra
@@ -778,7 +830,9 @@ RETURNS PROTO AS
             'unit', 'TRUE_OR_FALSE') as expected_val,
           AndroidStartupMetric_ActualValue(
             'value', TRUE) as actual_val,
-          get_main_thread_binder_transactions_blocked(launch.startup_id, 2e7, 3) as trace_slices,
+          get_main_thread_binder_transactions_blocked(launch.startup_id, 2e7, 3,
+            (SELECT upid FROM android_startup_processes WHERE launch.startup_id = startup_id))
+            as trace_slices,
           NULL as trace_threads,
           NULL as extra
         FROM android_startups launch
