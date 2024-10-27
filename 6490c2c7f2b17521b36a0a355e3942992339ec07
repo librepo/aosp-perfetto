@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd721e9c_99df4b90",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-27T23:04:55Z",
+      "side": 1,
+      "message": "I feel like we\u0027ve discussed several times now at this point that upid and utid are absolutely *not* API and should not be depended upn in metrics. Not sure why we are back here...",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3beef824_3aac4306",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/metrics/android/startup_metric.proto",
+              "range": {
+                "startLine": 353,
+                "startChar": 0,
+                "endLine": 354,
+                "endChar": 0
+              },
+              "replacement": "    optional uint32 process_id \u003d 5;\n"
+            },
+            {
+              "path": "protos/perfetto/metrics/android/startup_metric.proto",
+              "range": {
+                "startLine": 355,
+                "startChar": 0,
+                "endLine": 356,
+                "endChar": 0
+              },
+              "replacement": "    optional uint32 thread_id \u003d 6;\n"
+            },
+            {
+              "path": "protos/perfetto/metrics/android/startup_metric.proto",
+              "range": {
+                "startLine": 364,
+                "startChar": 0,
+                "endLine": 365,
+                "endChar": 0
+              },
+              "replacement": "    optional uint32 thread_id \u003d 3;\n"
+            },
+            {
+              "path": "protos/perfetto/metrics/android/startup_metric.proto",
+              "range": {
+                "startLine": 368,
+                "startChar": 0,
+                "endLine": 369,
+                "endChar": 0
+              },
+              "replacement": "    optional uint32 process_id \u003d 5;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6490c2c7f2b17521b36a0a355e3942992339ec07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
