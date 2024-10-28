@@ -224,6 +224,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c79efa3_991a469a",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-28T17:51:30Z",
+      "side": 1,
+      "message": "You\u0027re right, I didn\u0027t expect this.\n\nThis is kind of a problem, because the tracing.h header is exposed to everyone, not just to chromium.\n\nOn the other hand, we need to be able to add methods to these objects in order to evolve the API, so I guess if someone inherits from this, they need to update their source code as well.\n\nThanks!",
+      "parentUuid": "4179d9a7_ebffcf8b",
+      "range": {
+        "startLine": 362,
+        "startChar": 74,
+        "endLine": 362,
+        "endChar": 78
+      },
+      "revId": "6457e2052863ff6691064a98624b8f62e71a47fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "094355bf_c77a3df9",

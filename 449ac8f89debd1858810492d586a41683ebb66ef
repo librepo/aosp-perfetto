@@ -51,6 +51,24 @@
       "parentUuid": "91b21d3e_02624a86",
       "revId": "449ac8f89debd1858810492d586a41683ebb66ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd52b538_7f6dd746",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-28T17:51:30Z",
+      "side": 1,
+      "message": "Sending an event on EnableTracing could work, but it\u0027s still asynchronous (you could theoretically try to clone a tracing session while its tracing_session_id_ is still 0). Also it gets slightly more complicated because EnableTracing is not the only function that can change the association between a consumer and a tracing_session_id.\n\nHow about for now we only offer an API that allows you to clone based on the unique_session_name, based on https://r.android.com/3320133?",
+      "parentUuid": "b65a8b9b_7222a93a",
+      "revId": "449ac8f89debd1858810492d586a41683ebb66ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
