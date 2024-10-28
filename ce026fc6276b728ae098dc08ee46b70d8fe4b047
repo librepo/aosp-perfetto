@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5701021b_2be4aab2",
+        "filename": "src/trace_processor/metrics/sql/android/startup/slow_start_reasons.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-28T15:15:03Z",
+      "side": 1,
+      "message": "Is there are reason we are passing this in rather than just doing this in the function?",
+      "range": {
+        "startLine": 834,
+        "startChar": 80,
+        "endLine": 835,
+        "endChar": 93
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f4948aa1_cfadb595",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/metrics/sql/android/startup/slow_start_reasons.sql",
+              "range": {
+                "startLine": 834,
+                "startChar": 0,
+                "endLine": 835,
+                "endChar": 0
+              },
+              "replacement": "          get_main_thread_binder_transactions_blocked(launch.startup_id,\n            threshold_binder_transactions_blocked_ns(), 3,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ce026fc6276b728ae098dc08ee46b70d8fe4b047",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
