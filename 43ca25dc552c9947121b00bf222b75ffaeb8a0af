@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9d37c71_ba080a00",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-28T13:03:57Z",
+      "side": 1,
+      "message": "Done, good idea, thanks!",
+      "parentUuid": "4df08435_66534cfa",
+      "range": {
+        "startLine": 205,
+        "startChar": 9,
+        "endLine": 205,
+        "endChar": 20
+      },
+      "revId": "43ca25dc552c9947121b00bf222b75ffaeb8a0af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "502a469e_f3caf469",
@@ -106,6 +130,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c95b1cd_d5fecc60",
+        "filename": "src/tracing/service/tracing_service_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-28T13:03:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "502a469e_f3caf469",
+      "range": {
+        "startLine": 764,
+        "startChar": 6,
+        "endLine": 764,
+        "endChar": 22
+      },
+      "revId": "43ca25dc552c9947121b00bf222b75ffaeb8a0af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8881fef_f6478afd",
@@ -143,6 +191,30 @@
           ]
         }
       ],
+      "revId": "43ca25dc552c9947121b00bf222b75ffaeb8a0af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0f481ff_044a3af9",
+        "filename": "src/tracing/test/mock_consumer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-28T13:03:57Z",
+      "side": 1,
+      "message": "Yeah, every member is initialized already",
+      "parentUuid": "c8881fef_f6478afd",
+      "range": {
+        "startLine": 82,
+        "startChar": 41,
+        "endLine": 82,
+        "endChar": 42
+      },
       "revId": "43ca25dc552c9947121b00bf222b75ffaeb8a0af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
