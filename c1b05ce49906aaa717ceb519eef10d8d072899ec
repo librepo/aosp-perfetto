@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c55f890_8e7c98f6",
+        "filename": "protos/perfetto/trace/track_event/options.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-28T18:51:39Z",
+      "side": 1,
+      "message": "If this is registered for Perfetto, shouldn\u0027t we multiplex our other extensions as well? Why is this just for track_event?",
+      "range": {
+        "startLine": 36,
+        "startChar": 37,
+        "endLine": 39,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3f20cc21_0a4df5cf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace/track_event/options.proto",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "// 1156 is the custom options field number reserved for Perfetto:\n// https://github.com/protocolbuffers/protobuf/blob/main/docs/options.md#existing-registered-extensions\n"
+            },
+            {
+              "path": "protos/perfetto/trace/track_event/options.proto",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "c1b05ce49906aaa717ceb519eef10d8d072899ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7288ded7_69a709ea",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-28T18:51:39Z",
+      "side": 1,
+      "message": "Why do we need this? I think maybe this also clashes with aosp/3319896 which is solving the problem in a different way?",
+      "range": {
+        "startLine": 803,
+        "startChar": 77,
+        "endLine": 808,
+        "endChar": 14
+      },
+      "revId": "c1b05ce49906aaa717ceb519eef10d8d072899ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
