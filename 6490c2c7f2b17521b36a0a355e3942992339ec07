@@ -70,6 +70,30 @@
       ],
       "revId": "6490c2c7f2b17521b36a0a355e3942992339ec07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a87066_8204b08a",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-10-28T05:30:41Z",
+      "side": 1,
+      "message": "Done, switching from upid to pid and utid to tid.",
+      "parentUuid": "cd721e9c_99df4b90",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 37
+      },
+      "revId": "6490c2c7f2b17521b36a0a355e3942992339ec07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
