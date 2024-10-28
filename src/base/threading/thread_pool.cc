@@ -16,7 +16,6 @@
 
 #include "perfetto/ext/base/threading/thread_pool.h"
 #include <mutex>
-#include <thread>
 
 namespace perfetto {
 namespace base {
@@ -47,7 +46,7 @@ void ThreadPool::PostTask(std::function<void()> fn) {
   thread_waiter_.notify_one();
 }
 
-void ThreadPool::RunThreadLoop() {
+void ThreadPool::RunThreadLoop() NO_THREAD_SAFETY_ANALYSIS {
   for (;;) {
     std::function<void()> fn;
     {
@@ -57,8 +56,9 @@ void ThreadPool::RunThreadLoop() {
       }
       if (pending_tasks_.empty()) {
         thread_waiting_count_++;
-        thread_waiter_.wait(
-            guard, [this]() { return quit_ || !pending_tasks_.empty(); });
+        thread_waiter_.wait(guard, [this]() NO_THREAD_SAFETY_ANALYSIS {
+          return quit_ || !pending_tasks_.empty();
+        });
         thread_waiting_count_--;
         continue;
       }
