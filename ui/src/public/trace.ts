@@ -64,6 +64,10 @@ export interface Trace extends App {
 
   // Trace scoped disposables. Will be destroyed when the trace is unloaded.
   readonly trash: DisposableStack;
+
+  // Optional hook that plugins can set which is called once all the plugins
+  // have had their onTraceLoad() hooks called.
+  onTraceReady?: () => Promise<void> | void;
 }
 
 /**
