@@ -16,6 +16,98 @@
       "message": "PTAnL, thanks!",
       "revId": "940ee30944dcc03cf81bf4c53fe5d6676fa7611b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3524047a_f4a86208",
+        "filename": "ui/src/core/trace_impl.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-28T17:11:08Z",
+      "side": 1,
+      "message": "I think this can be `(unknown) \u003d\u003e void | Promise\u003cvoid\u003e`?",
+      "range": {
+        "startLine": 73,
+        "startChar": 64,
+        "endLine": 73,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "88d1df66_e734553f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/trace_impl.ts",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "  readonly eventListeners \u003d new Map\u003ckeyof EventListeners, Array\u003cFunction\u003e\u003e();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "940ee30944dcc03cf81bf4c53fe5d6676fa7611b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6565e17b_1420e007",
+        "filename": "ui/src/core/trace_impl.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-28T17:11:08Z",
+      "side": 1,
+      "message": "I think here you can use getOrCreate from base/utils.ts,\n\nconst listners \u003d getOrCreate(this.traceCtx.eventListeners, event, () \u003d\u003e [])",
+      "range": {
+        "startLine": 384,
+        "startChar": 20,
+        "endLine": 388,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0d534f0b_ccf9025f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/trace_impl.ts",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "import {getOrCreate} from \u0027../base/utils\u0027;\n"
+            },
+            {
+              "path": "ui/src/core/trace_impl.ts",
+              "range": {
+                "startLine": 384,
+                "startChar": 0,
+                "endLine": 389,
+                "endChar": 0
+              },
+              "replacement": "    const listeners \u003d getOrCreate(this.traceCtx.eventListeners, event, () \u003d\u003e []);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "940ee30944dcc03cf81bf4c53fe5d6676fa7611b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
