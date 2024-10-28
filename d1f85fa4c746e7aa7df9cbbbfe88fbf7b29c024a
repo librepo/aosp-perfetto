@@ -57,6 +57,30 @@
       ],
       "revId": "d1f85fa4c746e7aa7df9cbbbfe88fbf7b29c024a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f07f0b41_d320f3e4",
+        "filename": "ui/src/core/trace_impl.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-28T12:04:40Z",
+      "side": 1,
+      "message": "My original reason was pure laziness: Ideally you want at least the use() and defer() (and maybe adopt()), methods of the DisposableStack exposed.\n\nYou raise a very good point though, perhaps we don\u0027t want to expose destructive methods such as dispose() and move() as we don\u0027t want plugins to call these.\n\nPerhaps we need a new interface called ReadonlyDisposableStack that just implements the append-only methods.",
+      "parentUuid": "b7116437_8a7101cc",
+      "range": {
+        "startLine": 379,
+        "startChar": 6,
+        "endLine": 379,
+        "endChar": 11
+      },
+      "revId": "d1f85fa4c746e7aa7df9cbbbfe88fbf7b29c024a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
