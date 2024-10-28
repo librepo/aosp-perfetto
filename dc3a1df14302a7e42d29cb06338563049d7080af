@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "230116e1_c2b2c3ab",
+        "filename": "protos/perfetto/config/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-28T15:15:41Z",
+      "side": 1,
+      "message": "This is making the codebase very very messy now. Can we change the template to do this inside instead of poulluting the codebase like this?",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 38
+      },
+      "revId": "dc3a1df14302a7e42d29cb06338563049d7080af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
