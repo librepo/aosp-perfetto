@@ -81,6 +81,30 @@
       },
       "revId": "d1f85fa4c746e7aa7df9cbbbfe88fbf7b29c024a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99282492_ad7fa2d5",
+        "filename": "ui/src/core/trace_impl.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-28T14:29:40Z",
+      "side": 1,
+      "message": "I think I\u0027ll leave it for now. Might address in a followup.",
+      "parentUuid": "f07f0b41_d320f3e4",
+      "range": {
+        "startLine": 379,
+        "startChar": 6,
+        "endLine": 379,
+        "endChar": 11
+      },
+      "revId": "d1f85fa4c746e7aa7df9cbbbfe88fbf7b29c024a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
