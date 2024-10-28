@@ -16,6 +16,138 @@
       "message": "PTAL, thanks!",
       "revId": "3725c4131aa9076ba9add0fcd91e7ac11f0ee623",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2a70ee4_6340236e",
+        "filename": "ui/src/plugins/dev.perfetto.BookmarkletApi/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-28T20:04:54Z",
+      "side": 1,
+      "message": "i would put it in a static field of the class, feels it belongs there as it\u0027s used entirely within that class",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "eacda859_7c11cbbb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.BookmarkletApi/index.ts",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.BookmarkletApi/index.ts",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "  static bookmarkletPluginCtx: App;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.BookmarkletApi/index.ts",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "    BookmarkletApi.bookmarkletPluginCtx \u003d pluginCtx;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.BookmarkletApi/index.ts",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "      window.ctx \u003d BookmarkletApi.bookmarkletPluginCtx;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3725c4131aa9076ba9add0fcd91e7ac11f0ee623",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeec46b6_b2806492",
+        "filename": "ui/src/public/plugin.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-28T20:04:54Z",
+      "side": 1,
+      "message": "add a comment that explains that PluginDescriptor is the interface of the static interface, while PerfettoPlugin is the itnerface of the instance.\n\nAlso given nobody will actually import/depend on PluginDescriptor, I would probably rename it to PerfettoPluginStatic so it\u0027s more evident what the relationship is",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5f0b30ae_01af0bda",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/plugin.ts",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "/**\n * A plugin descriptor is used to register a plugin with the perfetto UI.\n *\n * The id is used to identify the plugin and is used in the URL to activate\n * the plugin.\n *\n * The onActivate callback is called when the plugin is activated.\n *\n * The constructor is used to create a new instance of the plugin.\n *\n * The plugin is passed a trace object which it can use to register\n * metric visualisations.\n */\n"
+            },
+            {
+              "path": "ui/src/public/plugin.ts",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "/**\n * A plugin is a class that can be registered with the perfetto UI.\n *\n * The onTraceLoad callback is called when a trace is loaded.\n *\n * The metricVisualisations method is used to register metric visualisations\n * with the trace.\n */\n"
+            },
+            {
+              "path": "ui/src/public/plugin.ts",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "/**\n * A metric visualisation is a vega or vega-lite visualisation spec.\n *\n * The data from the metric under path will be exposed as a\n * datasource named \"metric\" in Vega(-Lite)\n */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3725c4131aa9076ba9add0fcd91e7ac11f0ee623",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
