@@ -16,6 +16,47 @@
       "message": "PTAL, thanks!",
       "revId": "d1f85fa4c746e7aa7df9cbbbfe88fbf7b29c024a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7116437_8a7101cc",
+        "filename": "ui/src/core/trace_impl.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-28T11:59:04Z",
+      "side": 1,
+      "message": "q: what\u0027s the advantage of exposing the full DisposableStack rather than just the an appendDisposable(disposable:Disposable) method?",
+      "range": {
+        "startLine": 379,
+        "startChar": 6,
+        "endLine": 379,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2a6e2f35_6f73d6ce",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/trace_impl.ts",
+              "range": {
+                "startLine": 379,
+                "startChar": 0,
+                "endLine": 379,
+                "endChar": 0
+              },
+              "replacement": "  // Expose the trash to the plugins so they can dispose of things when the\n  // trace is unloaded.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d1f85fa4c746e7aa7df9cbbbfe88fbf7b29c024a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
