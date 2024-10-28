@@ -16,6 +16,23 @@
       "message": "PTAL, thanks!",
       "revId": "ef4d2aabfff1e9dd9ddcae86b0dae1f55570d7e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c6be3bd_98977bf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-28T14:37:12Z",
+      "side": 1,
+      "message": "TBH some of those seemed fine, it\u0027s th epoint of having a class. but i won\u0027t argue much as it\u0027s not a big deal either way",
+      "revId": "ef4d2aabfff1e9dd9ddcae86b0dae1f55570d7e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
