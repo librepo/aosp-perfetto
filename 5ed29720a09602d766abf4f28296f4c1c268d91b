@@ -85,6 +85,23 @@
       "message": "We just need someone else to review.",
       "revId": "5ed29720a09602d766abf4f28296f4c1c268d91b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0478928_2fd6905a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1006203
+      },
+      "writtenOn": "2024-10-28T16:37:03Z",
+      "side": 1,
+      "message": "Hi @rsavitski@google.com and @ktimofeev@google.com, would you mind taking a look when it’s convenient for you? Thank you!",
+      "revId": "5ed29720a09602d766abf4f28296f4c1c268d91b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
