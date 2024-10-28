@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8162a247_5c1e4edf",
+        "filename": "ui/src/core/trace_impl.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-28T17:28:59Z",
+      "side": 1,
+      "message": "The callback type could be any of the types in `EventListeners`, but there\u0027s no value in trying to type it here as we need to downcast in the getter anyway",
+      "parentUuid": "3524047a_f4a86208",
+      "range": {
+        "startLine": 73,
+        "startChar": 64,
+        "endLine": 73,
+        "endChar": 71
+      },
+      "revId": "940ee30944dcc03cf81bf4c53fe5d6676fa7611b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6565e17b_1420e007",
@@ -106,6 +130,30 @@
           ]
         }
       ],
+      "revId": "940ee30944dcc03cf81bf4c53fe5d6676fa7611b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eefc582_62d37ce8",
+        "filename": "ui/src/core/trace_impl.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-28T17:28:59Z",
+      "side": 1,
+      "message": "Nice! Done.",
+      "parentUuid": "6565e17b_1420e007",
+      "range": {
+        "startLine": 384,
+        "startChar": 20,
+        "endLine": 388,
+        "endChar": 5
+      },
       "revId": "940ee30944dcc03cf81bf4c53fe5d6676fa7611b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
