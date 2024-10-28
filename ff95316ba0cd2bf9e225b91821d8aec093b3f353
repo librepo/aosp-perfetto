@@ -16,6 +16,47 @@
       "message": "PTAL, thanks!",
       "revId": "ff95316ba0cd2bf9e225b91821d8aec093b3f353",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65a9337c_1d49a037",
+        "filename": "ui/src/public/trace.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-28T12:10:19Z",
+      "side": 1,
+      "message": "a getter seems a bit weird as an API tbh.\nAlso imho this should support append semantics, as I can foresee big plugins that are made of several files to stomp on each other, because different files in the same plugin end up setting this (and clearing the other file)\n\ncould this be either:\n\n`addOnTraceReady(() \u003d\u003e P\u003cvoid\u003e | void)`\n\nor\n\n`addEventListener(\u0027traceready\u0027, (trace) \u003d\u003e P\u003cvoid\u003e | void)`",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b4934869_b63766ae",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/trace.ts",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "  onTraceReady?: () \u003d\u003e Promise\u003cvoid\u003e| void;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff95316ba0cd2bf9e225b91821d8aec093b3f353",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
