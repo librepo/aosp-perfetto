@@ -182,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1de560bb_3bdd0f3a",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-28T13:04:06Z",
+      "side": 1,
+      "message": "I think I prefer keeping it as it is, it\u0027s clearer.",
+      "parentUuid": "2fe1209f_92fd8057",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 71
+      },
+      "revId": "5446f7a70690d390222c7b2f7332a076274a7def",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1a75fe3_dfc5152a",
@@ -273,6 +297,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4df5e5f_f5b51f01",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-28T13:04:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1a75fe3_dfc5152a",
+      "range": {
+        "startLine": 598,
+        "startChar": 29,
+        "endLine": 598,
+        "endChar": 66
+      },
+      "revId": "5446f7a70690d390222c7b2f7332a076274a7def",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f525bdcc_ddddcb14",
@@ -286,6 +334,30 @@
       "writtenOn": "2024-10-25T18:29:12Z",
       "side": 1,
       "message": "else?",
+      "range": {
+        "startLine": 1076,
+        "startChar": 5,
+        "endLine": 1077,
+        "endChar": 4
+      },
+      "revId": "5446f7a70690d390222c7b2f7332a076274a7def",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9aae706_5da1ce1a",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-28T13:04:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f525bdcc_ddddcb14",
       "range": {
         "startLine": 1076,
         "startChar": 5,
