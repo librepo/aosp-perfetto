@@ -116,6 +116,7 @@ template("protozero_library") {
                              "generate_descriptor",
                              "propagate_imports_configs",
                              "import_dirs",
+                             "proto_deps",
                            ])
   }
 }
@@ -325,7 +326,7 @@ template("perfetto_proto_library") {
         deps = deps_
         propagate_imports_configs = propagate_imports_configs_
         import_dirs = import_dirs_
-        forward_variables_from(invoker, vars_to_forward)
+        forward_variables_from(invoker, vars_to_forward + [ "proto_deps" ])
       }
     } else if (gen_type == "cpp") {
       protozero_cpp_library(target_name_) {
@@ -357,7 +358,7 @@ template("perfetto_proto_library") {
         cc_generator_options = "lite=true:"
         propagate_imports_configs = propagate_imports_configs_
         import_dirs = import_dirs_
-        forward_variables_from(invoker, vars_to_forward)
+        forward_variables_from(invoker, vars_to_forward + [ "proto_deps" ])
       }
     } else if (gen_type == "descriptor") {
       proto_library(target_name_) {

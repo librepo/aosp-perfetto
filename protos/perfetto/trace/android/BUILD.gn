@@ -58,6 +58,21 @@ perfetto_proto_library("winscope_regular_@TYPE@") {
   ]
 }
 
+config("winscope_extensions_descriptor_inputs_config") {
+  inputs = []
+  if (build_with_chromium) {
+    inputs += [ "../../../../../protobuf/src/google/protobuf/descriptor.proto" ]
+  } else {
+    inputs += [
+      "../../../../buildtools/protobuf/src/google/protobuf/descriptor.proto",
+    ]
+  }
+}
+
+group("winscope_extensions_descriptor_inputs") {
+  public_configs = [ ":winscope_descriptor_inputs_config" ]
+}
+
 # Winscope messages added to TracePacket as extensions
 perfetto_proto_library("winscope_extensions_@TYPE@") {
   proto_generators = [
@@ -108,11 +123,81 @@ perfetto_proto_library("winscope_extensions_@TYPE@") {
     "winscope_extensions_impl.proto",
   ]
   import_dirs = [ "${perfetto_protobuf_src_dir}" ]
+
+  # TODO(lalitm): remove this target when we found better way to propagate
+  # indirect input deps.
+  proto_deps = [ ":winscope_extensions_descriptor_inputs" ]
 }
 
 static_library("perfetto_winscope_extensions_zero") {
   complete_static_lib = true
   deps = [ ":winscope_extensions_zero" ]
+}
+
+config("winscope_descriptor_inputs_config") {
+  inputs = [
+    "../../common/protolog_common.proto",
+    "android_input_event.proto",
+    "app/statusbarmanager.proto",
+    "app/window_configuration.proto",
+    "content/activityinfo.proto",
+    "content/configuration.proto",
+    "content/locale.proto",
+    "graphics/pixelformat.proto",
+    "graphics/point.proto",
+    "graphics/rect.proto",
+    "inputmethodeditor.proto",
+    "inputmethodservice/inputmethodservice.proto",
+    "inputmethodservice/softinputwindow.proto",
+    "privacy.proto",
+    "protolog.proto",
+    "server/animationadapter.proto",
+    "server/inputmethod/inputmethodmanagerservice.proto",
+    "server/surfaceanimator.proto",
+    "server/windowcontainerthumbnail.proto",
+    "server/windowmanagerservice.proto",
+    "shell_transition.proto",
+    "surfaceflinger_common.proto",
+    "surfaceflinger_layers.proto",
+    "surfaceflinger_transactions.proto",
+    "typedef.proto",
+    "view/display.proto",
+    "view/displaycutout.proto",
+    "view/displayinfo.proto",
+    "view/enums.proto",
+    "view/imefocuscontroller.proto",
+    "view/imeinsetssourceconsumer.proto",
+    "view/inputmethod/editorinfo.proto",
+    "view/inputmethod/inputconnection.proto",
+    "view/inputmethod/inputmethodmanager.proto",
+    "view/insetsanimationcontrolimpl.proto",
+    "view/insetscontroller.proto",
+    "view/insetssource.proto",
+    "view/insetssourceconsumer.proto",
+    "view/insetssourcecontrol.proto",
+    "view/insetsstate.proto",
+    "view/remote_animation_target.proto",
+    "view/surface.proto",
+    "view/surfacecontrol.proto",
+    "view/viewrootimpl.proto",
+    "view/windowlayoutparams.proto",
+    "viewcapture.proto",
+    "windowmanager.proto",
+    "winscope_extensions_impl.proto",
+    "winscope_extensions.proto",
+  ]
+
+  if (build_with_chromium) {
+    inputs += [ "../../../../../protobuf/src/google/protobuf/descriptor.proto" ]
+  } else {
+    inputs += [
+      "../../../../buildtools/protobuf/src/google/protobuf/descriptor.proto",
+    ]
+  }
+}
+
+group("winscope_descriptor_inputs") {
+  public_configs = [ ":winscope_descriptor_inputs_config" ]
 }
 
 perfetto_proto_library("winscope_descriptor") {
@@ -122,6 +207,11 @@ perfetto_proto_library("winscope_descriptor") {
     ":winscope_extensions_source_set",
     ":winscope_regular_source_set",
   ]
+
+  # TODO(lalitm): remove this target when we found better way to propagate
+  # indirect input deps.
+  proto_deps = [ ":winscope_descriptor_inputs" ]
+
   sources = [ "winscope.proto" ]
   import_dirs = [ "${perfetto_protobuf_src_dir}" ]
 }

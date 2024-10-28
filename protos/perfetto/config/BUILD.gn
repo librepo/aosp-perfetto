@@ -48,9 +48,61 @@ perfetto_proto_library("@TYPE@") {
   ]
 }
 
+config("descriptor_inputs_config") {
+  inputs = [
+    "../common/android_log_constants.proto",
+    "../common/builtin_clock.proto",
+    "../common/perf_events.proto",
+    "../common/protolog_common.proto",
+    "../common/sys_stats_counters.proto",
+    "android/android_game_intervention_list_config.proto",
+    "android/android_input_event_config.proto",
+    "android/android_log_config.proto",
+    "android/android_polled_state_config.proto",
+    "android/android_sdk_sysprop_guard_config.proto",
+    "android/android_system_property_config.proto",
+    "android/network_trace_config.proto",
+    "android/packages_list_config.proto",
+    "android/pixel_modem_config.proto",
+    "android/protolog_config.proto",
+    "android/surfaceflinger_layers_config.proto",
+    "android/surfaceflinger_transactions_config.proto",
+    "android/windowmanager_config.proto",
+    "chrome/chrome_config.proto",
+    "chrome/v8_config.proto",
+    "data_source_config.proto",
+    "etw/etw_config.proto",
+    "ftrace/ftrace_config.proto",
+    "gpu/gpu_counter_config.proto",
+    "gpu/vulkan_memory_config.proto",
+    "inode_file/inode_file_config.proto",
+    "interceptor_config.proto",
+    "interceptors/console_config.proto",
+    "power/android_power_config.proto",
+    "process_stats/process_stats_config.proto",
+    "profiling/heapprofd_config.proto",
+    "profiling/java_hprof_config.proto",
+    "profiling/perf_event_config.proto",
+    "statsd/atom_ids.proto",
+    "statsd/statsd_tracing_config.proto",
+    "sys_stats/sys_stats_config.proto",
+    "system_info/system_info.proto",
+    "test_config.proto",
+    "track_event/track_event_config.proto",
+  ]
+}
+
+group("descriptor_inputs") {
+  public_configs = [ ":descriptor_inputs_config" ]
+}
+
 perfetto_proto_library("descriptor") {
   proto_generators = [ "descriptor" ]
   generate_descriptor = "config.descriptor"
   link_deps = [ ":source_set" ]
   sources = [ "trace_config.proto" ]
+
+  # TODO(lalitm): remove this target when we found better way to propagate
+  # indirect input deps.
+  proto_deps = [ ":descriptor_inputs" ]
 }

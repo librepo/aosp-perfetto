@@ -24,6 +24,83 @@ perfetto_proto_library("@TYPE@") {
   sources = [ "metrics.proto" ]
 }
 
+config("descriptor_inputs_config") {
+  inputs = [
+    "android/ad_services_metric.proto",
+    "android/android_anomaly_metric.proto",
+    "android/android_blocking_call.proto",
+    "android/android_blocking_calls_cuj_metric.proto",
+    "android/android_blocking_calls_unagg.proto",
+    "android/android_boot_unagg.proto",
+    "android/android_boot.proto",
+    "android/android_broadcasts_metric.proto",
+    "android/android_frame_timeline_metric.proto",
+    "android/android_garbage_collection_unagg_metric.proto",
+    "android/android_oom_adjuster_metric.proto",
+    "android/android_sysui_notifications_blocking_calls_metric.proto",
+    "android/anr_metric.proto",
+    "android/app_process_starts_metric.proto",
+    "android/auto_metric.proto",
+    "android/batt_metric.proto",
+    "android/binder_metric.proto",
+    "android/camera_metric.proto",
+    "android/camera_unagg_metric.proto",
+    "android/codec_metrics.proto",
+    "android/cpu_metric.proto",
+    "android/display_metrics.proto",
+    "android/dma_heap_metric.proto",
+    "android/dvfs_metric.proto",
+    "android/fastrpc_metric.proto",
+    "android/g2d_metric.proto",
+    "android/gpu_metric.proto",
+    "android/hwcomposer.proto",
+    "android/hwui_metric.proto",
+    "android/io_metric.proto",
+    "android/io_unagg_metric.proto",
+    "android/ion_metric.proto",
+    "android/irq_runtime_metric.proto",
+    "android/jank_cuj_metric.proto",
+    "android/java_heap_class_stats.proto",
+    "android/java_heap_histogram.proto",
+    "android/java_heap_stats.proto",
+    "android/lmk_metric.proto",
+    "android/lmk_reason_metric.proto",
+    "android/mem_metric.proto",
+    "android/mem_unagg_metric.proto",
+    "android/monitor_contention_agg_metric.proto",
+    "android/monitor_contention_metric.proto",
+    "android/multiuser_metric.proto",
+    "android/network_metric.proto",
+    "android/package_list.proto",
+    "android/powrails_metric.proto",
+    "android/process_metadata.proto",
+    "android/profiler_smaps.proto",
+    "android/rt_runtime_metric.proto",
+    "android/simpleperf.proto",
+    "android/startup_metric.proto",
+    "android/surfaceflinger.proto",
+    "android/sysui_notif_shade_list_builder_metric.proto",
+    "android/sysui_slice_performance_statistical_data.proto",
+    "android/sysui_update_notif_on_ui_mode_changed_metric.proto",
+    "android/task_names.proto",
+    "android/trace_quality.proto",
+    "android/unsymbolized_frames.proto",
+    "android/wattson_in_time_period.proto",
+    "android/wattson_tasks_attribution.proto",
+  ]
+
+  if (build_with_chromium) {
+    inputs += [ "../../../../protobuf/src/google/protobuf/descriptor.proto" ]
+  } else {
+    inputs +=
+        [ "../../../buildtools/protobuf/src/google/protobuf/descriptor.proto" ]
+  }
+}
+
+group("descriptor_inputs") {
+  public_configs = [ ":descriptor_inputs_config" ]
+}
+
 perfetto_proto_library("custom_options_@TYPE@") {
   proto_generators = [
     "lite",
@@ -31,6 +108,10 @@ perfetto_proto_library("custom_options_@TYPE@") {
   ]
   sources = [ "custom_options.proto" ]
   import_dirs = [ "${perfetto_protobuf_src_dir}" ]
+
+  # TODO(lalitm): remove this target when we found better way to propagate
+  # indirect input deps.
+  proto_deps = [ ":descriptor_inputs" ]
 }
 
 perfetto_proto_library("descriptor") {
@@ -38,4 +119,8 @@ perfetto_proto_library("descriptor") {
   generate_descriptor = "metrics.descriptor"
   link_deps = [ ":source_set" ]
   sources = [ "metrics.proto" ]
+
+  # TODO(lalitm): remove this target when we found better way to propagate
+  # indirect input deps.
+  proto_deps = [ ":descriptor_inputs" ]
 }
