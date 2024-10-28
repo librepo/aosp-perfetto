@@ -57,6 +57,30 @@
       ],
       "revId": "ff95316ba0cd2bf9e225b91821d8aec093b3f353",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b8876a_6c2ee6ef",
+        "filename": "ui/src/public/trace.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-28T17:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65a9337c_1d49a037",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 14
+      },
+      "revId": "ff95316ba0cd2bf9e225b91821d8aec093b3f353",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
