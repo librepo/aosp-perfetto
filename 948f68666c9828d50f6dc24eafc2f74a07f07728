@@ -83,6 +83,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0556048_0c9de6ea",
+        "filename": "ui/src/core/plugin_manager.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-28T14:29:14Z",
+      "side": 1,
+      "message": "I think it makes sense to group the two properties into one. Then we can never get in the state where one is undefined while the other isn\u0027t.\n\nThinking about it now, we probably don\u0027t even need to keep track of trace anymore, as it was only used for passing to onTraceReady, but after future changes we don\u0027t even need to do this. Thus, I\u0027ll probably just remove this soon anyway.",
+      "parentUuid": "52ca294e_2f7d4b44",
+      "revId": "948f68666c9828d50f6dc24eafc2f74a07f07728",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2ac878a_ed745e0f",
@@ -140,6 +158,30 @@
           ]
         }
       ],
+      "revId": "948f68666c9828d50f6dc24eafc2f74a07f07728",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7532f769_d0caff37",
+        "filename": "ui/src/core/plugin_manager.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-28T14:29:14Z",
+      "side": 1,
+      "message": "As per comment above, we probably don\u0027t need to keep track of this trace object anyway so I\u0027ll probably remove it in a follow up CL.",
+      "parentUuid": "e2ac878a_ed745e0f",
+      "range": {
+        "startLine": 149,
+        "startChar": 10,
+        "endLine": 149,
+        "endChar": 15
+      },
       "revId": "948f68666c9828d50f6dc24eafc2f74a07f07728",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
