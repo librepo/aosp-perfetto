@@ -162,7 +162,7 @@ export class PluginManager {
       if (activePlugin) {
         const traceContext = activePlugin.traceContext;
         if (traceContext) {
-          await activePlugin.pluginInstance?.onTraceReady?.(traceContext.trace);
+          await traceContext.trace.onTraceReady?.();
         }
       }
     }
