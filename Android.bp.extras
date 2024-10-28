@@ -18,6 +18,7 @@ java_library {
     srcs: [
         "protos/perfetto/config/perfetto_config.proto",
     ],
+    sdk_version: "current",
 }
 
 java_library_host {
