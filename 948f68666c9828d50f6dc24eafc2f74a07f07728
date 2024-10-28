@@ -16,6 +16,132 @@
       "message": "PTAL, thanks!",
       "revId": "948f68666c9828d50f6dc24eafc2f74a07f07728",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52ca294e_2f7d4b44",
+        "filename": "ui/src/core/plugin_manager.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-28T12:05:29Z",
+      "side": 1,
+      "message": "can this be folded into ActivePluiginContext?\nDoesn\u0027t feel there is a storng need for this separate interface",
+      "fixSuggestions": [
+        {
+          "fixId": "8936a741_458653b0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/plugin_manager.ts",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/core/plugin_manager.ts",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 152,
+                "endChar": 0
+              },
+              "replacement": "        activePlugin.trace \u003d trace;\n        activePlugin.loadTimeMs \u003d loadTimeMs;\n"
+            },
+            {
+              "path": "ui/src/core/plugin_manager.ts",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "          activePlugin.trace \u003d undefined;\n          activePlugin.loadTimeMs \u003d undefined;\n"
+            },
+            {
+              "path": "ui/src/core/plugin_manager.ts",
+              "range": {
+                "startLine": 163,
+                "startChar": 0,
+                "endLine": 166,
+                "endChar": 0
+              },
+              "replacement": "        if (activePlugin.trace) {\n          await activePlugin.pluginInstance?.onTraceReady?.(activePlugin.trace);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "948f68666c9828d50f6dc24eafc2f74a07f07728",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2ac878a_ed745e0f",
+        "filename": "ui/src/core/plugin_manager.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-28T12:05:29Z",
+      "side": 1,
+      "message": "shuldn\u0027t this be set before we call onTraceLoad?\nTrying to think if there is any chacne any code in onTraceLoad might end up calling back somehow into PluginManager and expect the trace to be set here. (can\u0027t see a concrete one though)",
+      "range": {
+        "startLine": 149,
+        "startChar": 10,
+        "endLine": 149,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1e61c24c_e1e63311",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/plugin_manager.ts",
+              "range": {
+                "startLine": 146,
+                "startChar": 0,
+                "endLine": 148,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/core/plugin_manager.ts",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "          loadTimeMs: 0,\n"
+            },
+            {
+              "path": "ui/src/core/plugin_manager.ts",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 152,
+                "endChar": 0
+              },
+              "replacement": "        await activePlugin.pluginInstance.onTraceLoad?.(trace);\n        const loadTimeMs \u003d performance.now() - before;\n        activePlugin.traceContext.loadTimeMs \u003d loadTimeMs;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "948f68666c9828d50f6dc24eafc2f74a07f07728",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
