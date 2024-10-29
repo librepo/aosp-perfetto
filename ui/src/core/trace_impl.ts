@@ -43,6 +43,8 @@ import {ThreadDesc, ThreadMap} from '../public/threads';
 import {RouteArgs} from '../public/route_schema';
 import {CORE_PLUGIN_ID} from './plugin_manager';
 import {Analytics} from '../public/analytics';
+import {SqlStdlib} from '../public/sql_stdlib';
+import {DocsSchemaType, SqlStdlibImpl} from './sql_stdlib_impl';
 
 /**
  * Handles the per-trace state of the UI
@@ -70,18 +72,25 @@ class TraceContext implements Disposable {
   readonly pivotTableMgr;
   readonly threads = new Map<number, ThreadDesc>();
   readonly trash = new DisposableStack();
+  readonly stdlib: SqlStdlib;
 
   // List of errors that were encountered while loading the trace by the TS
   // code. These are on top of traceInfo.importErrors, which is a summary of
   // what TraceProcessor reports on the stats table at import time.
   readonly loadingErrors: string[] = [];
 
-  constructor(gctx: AppContext, engine: EngineBase, traceInfo: TraceInfo) {
+  constructor(
+    gctx: AppContext,
+    engine: EngineBase,
+    traceInfo: TraceInfo,
+    docs: DocsSchemaType,
+  ) {
     this.appCtx = gctx;
     this.engine = engine;
     this.trash.use(engine);
     this.traceInfo = traceInfo;
     this.timeline = new TimelineImpl(traceInfo);
+    this.stdlib = new SqlStdlibImpl(docs);
 
     this.scrollHelper = new ScrollHelper(
       this.traceInfo,
@@ -179,11 +188,13 @@ export class TraceImpl implements Trace {
     appImpl: AppImpl,
     engine: EngineBase,
     traceInfo: TraceInfo,
+    stdlibDocsJson: DocsSchemaType,
   ): TraceImpl {
     const traceCtx = new TraceContext(
       appImpl.__appCtxForTraceImplCtor,
       engine,
       traceInfo,
+      stdlibDocsJson,
     );
     const traceImpl = new TraceImpl(appImpl, traceCtx);
     return traceImpl;
@@ -261,6 +272,10 @@ export class TraceImpl implements Trace {
     }
     const pluginArgs = traceSource.pluginArgs;
     return (pluginArgs ?? {})[this.pluginId];
+  }
+
+  get stdlib() {
+    return this.traceCtx.stdlib;
   }
 
   get engine() {

@@ -25,6 +25,7 @@ import {ScrollToArgs} from './scroll_helper';
 import {NoteManager} from './note';
 import {ThreadMap} from './threads';
 import {DisposableStack} from '../base/disposable_stack';
+import {SqlStdlib} from './sql_stdlib';
 
 /**
  * The main API endpoint to interact programmaticaly with the UI and alter its
@@ -44,6 +45,7 @@ export interface Trace extends App {
   readonly workspace: Workspace;
   readonly workspaces: WorkspaceManager;
   readonly traceInfo: TraceInfo;
+  readonly stdlib: SqlStdlib;
 
   // TODO(primiano): move this to a lib/ extension (or core_plugins/thread/)
   // once we have an intra-plugin dep system. The thread concept doesn't belong
