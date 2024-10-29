@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6458e70_de525b2b",
+        "filename": "ui/src/core/plugin_manager.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-29T13:36:10Z",
+      "side": 1,
+      "message": "can we call it PluginTraceCOntext? technically there is another TracContext in trace_impl.ts, and the name collision is a little bit confusing",
+      "range": {
+        "startLine": 57,
+        "startChar": 17,
+        "endLine": 57,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e9987505_8102fcd3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/plugin_manager.ts",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "  traceContext?: PluginTraceContext;\n"
+            },
+            {
+              "path": "ui/src/core/plugin_manager.ts",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "export interface PluginTraceContext {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "319d148dc4fcd5df643167ef2e028aee2ec33b6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef641463_f59da8ec",
+        "filename": "ui/src/core/plugin_manager.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-29T13:36:10Z",
+      "side": 1,
+      "message": "shoul we  also store the Trace instance here?",
+      "range": {
+        "startLine": 60,
+        "startChar": 17,
+        "endLine": 60,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "85da4396_d7593fcc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/plugin_manager.ts",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "  readonly trace: Trace;\n"
+            },
+            {
+              "path": "ui/src/core/plugin_manager.ts",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 121,
+                "endChar": 0
+              },
+              "replacement": "          trace,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "319d148dc4fcd5df643167ef2e028aee2ec33b6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
