@@ -23,6 +23,7 @@
 #include "perfetto/base/time.h"
 #include "perfetto/ext/base/event_fd.h"
 #include "perfetto/ext/base/scoped_file.h"
+#include "perfetto/ext/base/thread_annotations.h"
 #include "perfetto/ext/base/thread_checker.h"
 
 #include <chrono>
@@ -87,8 +88,8 @@ class UnixTaskRunner : public TaskRunner {
 
  private:
   void WakeUp();
-  void UpdateWatchTasksLocked();
-  int GetDelayMsToNextTaskLocked() const;
+  void UpdateWatchTasksLocked() EXCLUSIVE_LOCKS_REQUIRED(lock_);
+  int GetDelayMsToNextTaskLocked() const EXCLUSIVE_LOCKS_REQUIRED(lock_);
   void RunImmediateAndDelayedTask();
   void PostFileDescriptorWatches(uint64_t windows_wait_result);
   void RunFileDescriptorWatch(PlatformHandle);
@@ -105,14 +106,13 @@ class UnixTaskRunner : public TaskRunner {
   std::vector<struct pollfd> poll_fds_;
 #endif
 
-  // --- Begin lock-protected members ---
-
   std::mutex lock_;
 
-  std::deque<std::function<void()>> immediate_tasks_;
-  std::multimap<TimeMillis, std::function<void()>> delayed_tasks_;
-  bool quit_ = false;
-  TimeMillis advanced_time_for_testing_ = TimeMillis(0);
+  std::deque<std::function<void()>> immediate_tasks_ GUARDED_BY(lock_);
+  std::multimap<TimeMillis, std::function<void()>> delayed_tasks_
+      GUARDED_BY(lock_);
+  bool quit_ GUARDED_BY(lock_) = false;
+  TimeMillis advanced_time_for_testing_ GUARDED_BY(lock_) = TimeMillis(0);
 
   struct WatchTask {
     std::function<void()> callback;
@@ -126,10 +126,8 @@ class UnixTaskRunner : public TaskRunner {
 #endif
   };
 
-  std::map<PlatformHandle, WatchTask> watch_tasks_;
-  bool watch_tasks_changed_ = false;
-
-  // --- End lock-protected members ---
+  std::map<PlatformHandle, WatchTask> watch_tasks_ GUARDED_BY(lock_);
+  bool watch_tasks_changed_ GUARDED_BY(lock_) = false;
 };
 
 }  // namespace base
