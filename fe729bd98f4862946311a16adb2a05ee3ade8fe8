@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ed1b8e_4856e893",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_rail_relations.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-29T14:35:37Z",
+      "side": 1,
+      "message": "Please use id here. As in above CL.",
+      "range": {
+        "startLine": 55,
+        "startChar": 34,
+        "endLine": 55,
+        "endChar": 42
+      },
+      "revId": "fe729bd98f4862946311a16adb2a05ee3ade8fe8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
