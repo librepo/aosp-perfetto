@@ -24,8 +24,9 @@ import {App} from './app';
  * On trace load, the core will create a new class instance by calling new on
  * this constructor and then call its onTraceLoad() function.
  */
-export interface PluginDescriptorStatic<T extends PerfettoPlugin> {
+export interface PerfettoPluginStatic<T extends PerfettoPlugin> {
   readonly id: string;
+  readonly dependencies?: ReadonlyArray<PerfettoPluginStatic<PerfettoPlugin>>;
   onActivate?(app: App): void;
   metricVisualisations?(): MetricVisualisation[];
   new (trace: Trace): T;
@@ -70,4 +71,8 @@ export interface MetricVisualisation {
   // [ {"name": "a"}, {"name": "b"}, {"name": "c"} ]
   // And pass that to the vega(-lite) visualisation.
   path: string[];
+}
+
+export interface PluginManager {
+  getPlugin<T extends PerfettoPlugin>(plugin: PerfettoPluginStatic<T>): T;
 }
