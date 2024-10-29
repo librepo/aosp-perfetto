@@ -24,6 +24,7 @@
 #include "perfetto/base/platform_handle.h"
 #include "perfetto/ext/base/circular_queue.h"
 #include "perfetto/ext/base/event_fd.h"
+#include "perfetto/ext/base/thread_annotations.h"
 
 namespace perfetto {
 namespace base {
@@ -167,8 +168,8 @@ class Channel {
 
  private:
   std::mutex mutex_;
-  base::CircularQueue<T> elements_;
-  bool is_closed_ = false;
+  base::CircularQueue<T> elements_ GUARDED_BY(mutex_);
+  bool is_closed_ GUARDED_BY(mutex_) = false;
 
   base::EventFd read_fd_;
   base::EventFd write_fd_;
