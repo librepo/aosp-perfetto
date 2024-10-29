@@ -22,6 +22,30 @@
       },
       "revId": "dc3a1df14302a7e42d29cb06338563049d7080af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9009e76a_730466a1",
+        "filename": "protos/perfetto/config/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1112789
+      },
+      "writtenOn": "2024-10-29T08:17:11Z",
+      "side": 1,
+      "message": "I added imported_sources to the perfetto_proto_library template to simplify BUILD.gn files.",
+      "parentUuid": "230116e1_c2b2c3ab",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 38
+      },
+      "revId": "dc3a1df14302a7e42d29cb06338563049d7080af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
