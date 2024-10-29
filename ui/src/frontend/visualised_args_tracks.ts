@@ -15,9 +15,10 @@
 import {uuidv4} from '../base/uuid';
 import {NUM} from '../trace_processor/query_result';
 import {globals} from './globals';
-import {VisualisedArgsTrack} from './visualized_args_track';
+import {VisualisedArgsTrack} from './visualised_args_track';
 import {TrackNode} from '../public/workspace';
 import {Trace} from '../public/trace';
+import {SLICE_TRACK_KIND} from '../public/track_kinds';
 
 const VISUALISED_ARGS_SLICE_TRACK_URI_PREFIX = 'perfetto.VisualisedArgs';
 
@@ -84,7 +85,7 @@ export async function addVisualisedArgTracks(trace: Trace, argName: string) {
       const trackDescriptor = globals.trackManager.getTrack(trackNode.uri);
       return (
         trackDescriptor &&
-        trackDescriptor.tags?.kind === 'ThreadSliceTrack' &&
+        trackDescriptor.tags?.kind === SLICE_TRACK_KIND &&
         trackDescriptor.tags?.trackIds?.includes(trackId)
       );
     });
