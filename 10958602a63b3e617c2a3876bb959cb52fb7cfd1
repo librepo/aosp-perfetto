@@ -22,6 +22,30 @@
       },
       "revId": "10958602a63b3e617c2a3876bb959cb52fb7cfd1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13421ae1_e092577c",
+        "filename": "ui/src/base/fuzzy.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-29T12:23:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca789434_0d6749c3",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 67
+      },
+      "revId": "10958602a63b3e617c2a3876bb959cb52fb7cfd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
