@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aeb4ff3_85358ede",
+        "filename": "ui/src/core/plugin_manager.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-29T13:56:35Z",
+      "side": 1,
+      "message": "Oh yeah, I think I\u0027ll just move the type inline to avoid having to think up another name. There\u0027s not reason for this interface to be exported anyway.",
+      "parentUuid": "f6458e70_de525b2b",
+      "range": {
+        "startLine": 57,
+        "startChar": 17,
+        "endLine": 57,
+        "endChar": 29
+      },
+      "revId": "319d148dc4fcd5df643167ef2e028aee2ec33b6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef641463_f59da8ec",
@@ -99,6 +123,30 @@
           ]
         }
       ],
+      "revId": "319d148dc4fcd5df643167ef2e028aee2ec33b6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82c50cbb_3c57712c",
+        "filename": "ui/src/core/plugin_manager.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-29T13:56:35Z",
+      "side": 1,
+      "message": "I don\u0027t think we have any reason to hand on to it here.",
+      "parentUuid": "ef641463_f59da8ec",
+      "range": {
+        "startLine": 60,
+        "startChar": 17,
+        "endLine": 60,
+        "endChar": 29
+      },
       "revId": "319d148dc4fcd5df643167ef2e028aee2ec33b6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
