@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8327d0e5_b5cd155e",
+        "filename": "ui/src/plugins/dev.perfetto.ThreadState/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-29T11:46:46Z",
+      "side": 1,
+      "message": "I don\u0027t think this belongs in the thread_state plugin.\n\nPlease can you move it back to the AndroidPerf plugin and find a way to access the getThreadStateTable() definitions another way. I think @altimin should be able to advise here.",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 7
+      },
+      "revId": "9b979aa7380909cfae9ec8c72332e1f18b753698",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
