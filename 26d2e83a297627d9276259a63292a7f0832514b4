@@ -69,6 +69,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc5e3d4_29f12fb3",
+        "filename": "ui/src/plugins/dev.perfetto.Thread/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-29T15:54:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb832ac5_a2737426",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 23
+      },
+      "revId": "26d2e83a297627d9276259a63292a7f0832514b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f1816aa_23e741aa",
@@ -106,6 +130,30 @@
           ]
         }
       ],
+      "revId": "26d2e83a297627d9276259a63292a7f0832514b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a22c713a_357c6c54",
+        "filename": "ui/src/plugins/org.kernel.SuspendResumeLatency/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-29T15:54:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f1816aa_23e741aa",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 38
+      },
       "revId": "26d2e83a297627d9276259a63292a7f0832514b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
