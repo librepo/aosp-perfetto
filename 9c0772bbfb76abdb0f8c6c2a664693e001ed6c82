@@ -22,6 +22,30 @@
       },
       "revId": "9c0772bbfb76abdb0f8c6c2a664693e001ed6c82",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d483868_6a20e70e",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_tasks_attribution.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-10-29T17:49:10Z",
+      "side": 1,
+      "message": "This table doesn\u0027t have `id` column or anything similar to distinguish different rows.",
+      "parentUuid": "8097f9ec_e2df6892",
+      "range": {
+        "startLine": 28,
+        "startChar": 34,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "9c0772bbfb76abdb0f8c6c2a664693e001ed6c82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
