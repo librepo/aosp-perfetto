@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85c54719_91fce645",
+        "filename": "ui/src/core/plugin_manager.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-29T15:54:12Z",
+      "side": 1,
+      "message": "Refactored for clarity",
+      "parentUuid": "91bce4c9_6c64c75c",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 17
+      },
+      "revId": "0a5771fc62de7c727c591bb8b3be5f0bf6ac9e14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44c9b737_73c00bb4",
@@ -129,6 +153,30 @@
           ]
         }
       ],
+      "revId": "0a5771fc62de7c727c591bb8b3be5f0bf6ac9e14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "423d528a_919b74a2",
+        "filename": "ui/src/public/plugin.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-29T15:54:12Z",
+      "side": 1,
+      "message": "Sure. I misread you comment of the previous CL",
+      "parentUuid": "44c9b737_73c00bb4",
+      "range": {
+        "startLine": 77,
+        "startChar": 46,
+        "endLine": 77,
+        "endChar": 68
+      },
       "revId": "0a5771fc62de7c727c591bb8b3be5f0bf6ac9e14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
