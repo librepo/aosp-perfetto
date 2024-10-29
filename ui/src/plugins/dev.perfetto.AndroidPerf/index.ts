@@ -160,34 +160,6 @@ class AndroidPerf implements PerfettoPlugin {
     });
 
     ctx.commands.registerCommand({
-      id: 'dev.perfetto.AndroidPerf#SchedLatencyInSelectedWindow',
-      name: 'Top 50 sched latency in selected time window',
-      callback: async () => {
-        const window = await getTimeSpanOfSelectionOrVisibleWindow(ctx);
-        addQueryResultsTab(ctx, {
-          title: 'top 50 sched latency slice in selcted time window',
-          query: `SELECT
-            ts.*,
-            t.tid,
-            t.name AS thread_name,
-            tt.id AS track_id,
-            p.name AS process_name
-          FROM thread_state ts
-          LEFT JOIN thread_track tt
-           USING (utid)
-          LEFT JOIN thread t
-           USING (utid)
-          LEFT JOIN process p
-           USING (upid)
-          WHERE ts.state IN ('R', 'R+')
-           AND ts.ts >= ${window.start} and ts.ts < ${window.end}
-          ORDER BY dur DESC
-          LIMIT 50`,
-        });
-      },
-    });
-
-    ctx.commands.registerCommand({
       id: 'dev.perfetto.AndroidPerf#AppProcessStarts',
       name: 'Add tracks: app process starts',
       callback: async () => {

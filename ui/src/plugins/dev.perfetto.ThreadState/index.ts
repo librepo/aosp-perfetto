@@ -20,6 +20,7 @@ import {NUM, NUM_NULL, STR_NULL} from '../../trace_processor/query_result';
 import {ThreadStateTrack} from './thread_state_track';
 import {removeFalsyValues} from '../../base/array_utils';
 import {getThreadStateTable} from './table';
+import {getTimeSpanOfSelectionOrVisibleWindow} from '../../public/utils';
 import {sqlTableRegistry} from '../../frontend/widgets/sql/table/sql_table_registry';
 import {TrackNode} from '../../public/workspace';
 import {getOrCreateGroupForThread} from '../../public/standard_groups';
@@ -104,6 +105,27 @@ class ThreadState implements PerfettoPlugin {
       callback: () => {
         extensions.addSqlTableTab(ctx, {
           table: getThreadStateTable(),
+        });
+      },
+    });
+
+    ctx.commands.registerCommand({
+      id: 'perfetto.ShowTable.sched_latency_in_selected_time_window',
+      name: 'Open thread_state table to check sched latency in selected time window',
+      callback: async () => {
+        const window = await getTimeSpanOfSelectionOrVisibleWindow(ctx);
+        extensions.addSqlTableTab(ctx, {
+          table: getThreadStateTable(),
+            filters: [
+              {
+                op: (cols) => `${cols[0]} >= ${window.start} AND ${cols[0]} < ${window.end}`,
+                columns: ['ts'],
+              },
+              {
+                op: (cols) => `${cols[0]} IN ('R', 'R+')`,
+                columns: ['state'],
+              },
+            ],
         });
       },
     });
