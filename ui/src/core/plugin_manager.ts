@@ -169,8 +169,7 @@ export class PluginManagerImpl {
   getPlugin<T extends PerfettoPlugin>(
     pluginDescriptor: PluginDescriptor<T>,
   ): T {
-    const plugin = this.registry.tryGet(pluginDescriptor.id)?.traceContext
-      ?.instance;
-    return plugin as T;
+    return this.registry.tryGet(pluginDescriptor.id)?.traceContext
+      ?.instance as T;
   }
 }
