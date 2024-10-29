@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8097f9ec_e2df6892",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_tasks_attribution.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-29T14:34:27Z",
+      "side": 1,
+      "message": "It would be better to use id here, not _auto_id. It\u0027s better to hide auto id as an implementation detail. Here and below.",
+      "range": {
+        "startLine": 28,
+        "startChar": 34,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "9c0772bbfb76abdb0f8c6c2a664693e001ed6c82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
