@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1339e2fd_fb1ffe38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-29T14:24:38Z",
+      "side": 1,
+      "message": "Very nice, few comments bu tlooks great overall",
+      "revId": "26d2e83a297627d9276259a63292a7f0832514b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb832ac5_a2737426",
+        "filename": "ui/src/plugins/dev.perfetto.Thread/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-29T14:24:38Z",
+      "side": 1,
+      "message": "can we use assertExists, so if somebody holds it wrong we get a crash? The ! feels an assertExist which fails silently (which is bad)",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a0722245_c41aaad5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.Thread/index.ts",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": "import {assertExists} from \u0027../../common/asserts\u0027;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.Thread/index.ts",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "    return assertExists(this.threads);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "26d2e83a297627d9276259a63292a7f0832514b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f1816aa_23e741aa",
+        "filename": "ui/src/plugins/org.kernel.SuspendResumeLatency/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-29T14:24:38Z",
+      "side": 1,
+      "message": "just do in one line? you don\u0027t seem to need tp here",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4d1b07e9_85b1b042",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/org.kernel.SuspendResumeLatency/index.ts",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "    const threads \u003d ctx.plugins.getPlugin(ThreadPlugin).getThreadMap();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "26d2e83a297627d9276259a63292a7f0832514b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
