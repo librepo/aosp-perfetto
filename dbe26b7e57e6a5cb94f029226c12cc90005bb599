@@ -16,6 +16,23 @@
       "message": "PTAL, thanks!",
       "revId": "dbe26b7e57e6a5cb94f029226c12cc90005bb599",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec4c20a_135cc470",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-29T14:12:34Z",
+      "side": 1,
+      "message": "As much as I prefer way more british english to american, the convention in this company (and in tech in general) is to use american english when it comes to code / classes / file names. I think it\u0027s simply predicated on the fact that people from all over the world tend to work on projects, and american english tends to be the one that is statistically speaking more used.",
+      "revId": "dbe26b7e57e6a5cb94f029226c12cc90005bb599",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
