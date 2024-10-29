@@ -16,6 +16,23 @@
       "message": "PTAnL, thanks!",
       "revId": "1d7bb1e484dfc5eefe34370b5f3d3e1aaa9322c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ef07a28_627f5ace",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-29T16:41:06Z",
+      "side": 1,
+      "message": "Much better thanks!.\nNote seems to be called still PluginDescriptorStatic (just checkin if you lost something while rebasing)",
+      "revId": "1d7bb1e484dfc5eefe34370b5f3d3e1aaa9322c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
