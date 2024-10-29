@@ -74,6 +74,29 @@
       },
       "revId": "375b80c1030335bea0db7aa341ee76d4a24635d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70e8a863_4a5da91b",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-29T14:47:24Z",
+      "side": 1,
+      "message": "Right, CI is failing because some tests use this function multiple times.\n\nLet\u0027s just not use this function on the CloneSession test and manually build a config there.",
+      "range": {
+        "startLine": 830,
+        "startChar": 4,
+        "endLine": 830,
+        "endChar": 48
+      },
+      "revId": "375b80c1030335bea0db7aa341ee76d4a24635d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
