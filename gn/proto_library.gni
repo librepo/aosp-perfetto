@@ -116,6 +116,7 @@ template("protozero_library") {
                              "generate_descriptor",
                              "propagate_imports_configs",
                              "import_dirs",
+                             "proto_deps",
                            ])
   }
 }
@@ -299,6 +300,17 @@ template("perfetto_proto_library") {
   foreach(gen_type, proto_generators) {
     target_name_ = string_replace(target_name, expansion_token, gen_type)
 
+    config("${target_name_}_perfetto_proto_library_input_config") {
+      if (defined(invoker.imported_sources)) {
+        inputs = invoker.imported_sources
+      }
+    }
+
+    group("${target_name_}_perfetto_proto_library_input") {
+      public_configs =
+          [ ":${target_name_}_perfetto_proto_library_input_config" ]
+    }
+
     # Translate deps from xxx:@TYPE@ to xxx:lite/zero.
     deps_ = []
     if (defined(invoker.deps)) {
@@ -316,6 +328,11 @@ template("perfetto_proto_library") {
       }
     }
     deps_ += public_deps_
+    proto_deps_ = []
+    proto_deps_ = [ ":${target_name_}_perfetto_proto_library_input" ]
+    if (defined(invoker.proto_deps)) {
+      proto_deps_ += invoker.proto_deps
+    }
 
     if (gen_type == "zero") {
       protozero_library(target_name_) {
@@ -325,6 +342,7 @@ template("perfetto_proto_library") {
         deps = deps_
         propagate_imports_configs = propagate_imports_configs_
         import_dirs = import_dirs_
+        proto_deps = proto_deps_
         forward_variables_from(invoker, vars_to_forward)
       }
     } else if (gen_type == "cpp") {
@@ -357,6 +375,7 @@ template("perfetto_proto_library") {
         cc_generator_options = "lite=true:"
         propagate_imports_configs = propagate_imports_configs_
         import_dirs = import_dirs_
+        proto_deps = proto_deps_
         forward_variables_from(invoker, vars_to_forward)
       }
     } else if (gen_type == "descriptor") {
@@ -369,7 +388,8 @@ template("perfetto_proto_library") {
             rebase_path(invoker.generate_descriptor, proto_path)
         deps = deps_
         import_dirs = import_dirs_
-        forward_variables_from(invoker, vars_to_forward + [ "proto_deps" ])
+        proto_deps = proto_deps_
+        forward_variables_from(invoker, vars_to_forward)
       }
 
       # Not needed for descriptor proto_library target.
