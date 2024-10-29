@@ -32,6 +32,7 @@ export function initializeAppImplForTesting(): AppImpl {
   if (!appImplInitialized) {
     appImplInitialized = true;
     AppImpl.initialize({
+      defaultPluginIds: [],
       rootUrl: getServingRoot(), // NOTE: will be '' in unittests.
       initialRouteArgs: {},
       clearState: () => {},

@@ -39,6 +39,8 @@ export interface AppInitArgs {
   // TODO(primiano): remove once State is gone.
   // This maps to globals.dispatch(Actions.clearState({})),
   clearState: () => void;
+
+  defaultPluginIds: ReadonlyArray<string>;
 }
 
 /**
@@ -81,12 +83,15 @@ export class AppContext {
     // allowed to be empty only in unittests, because there there is no bundle
     // hence no concrete root.
     assertTrue(this.initArgs.rootUrl !== '' || typeof jest !== 'undefined');
-    this.pluginMgr = new PluginManagerImpl({
-      forkForPlugin: (p) => AppImpl.instance.forkForPlugin(p),
-      get trace() {
-        return AppImpl.instance.trace;
+    this.pluginMgr = new PluginManagerImpl(
+      {
+        forkForPlugin: (p) => AppImpl.instance.forkForPlugin(p),
+        get trace() {
+          return AppImpl.instance.trace;
+        },
       },
-    });
+      initArgs.defaultPluginIds,
+    );
   }
 }
 

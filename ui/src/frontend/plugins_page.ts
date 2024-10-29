@@ -15,7 +15,7 @@
 import m from 'mithril';
 import {Button} from '../widgets/button';
 import {exists} from '../base/utils';
-import {defaultPlugins} from '../core/default_plugins';
+import {defaultPlugins} from './default_plugins';
 import {Intent} from '../widgets/common';
 import {PageAttrs} from '../core/router';
 import {AppImpl} from '../core/app_impl';
@@ -91,7 +91,7 @@ export class PluginsPage implements m.ClassComponent<PageAttrs> {
 
   private renderPluginRow(plugin: PluginWrapper): m.Children {
     const pluginId = plugin.desc.id;
-    const isDefault = defaultPlugins.includes(pluginId);
+    const isDefault = defaultPlugins.includes(plugin.desc);
     const isActive = plugin.active;
     const isEnabled = plugin.enableFlag.get();
     const loadTime = plugin.traceContext?.loadTimeMs;

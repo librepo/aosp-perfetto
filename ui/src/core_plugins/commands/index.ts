@@ -94,7 +94,7 @@ order by total_self_size desc
 limit 100;`;
 
 export default class implements PerfettoPlugin {
-  static readonly id = 'perfetto.CoreCommands';
+  static readonly id = 'dev.perfetto.CoreCommands';
   static onActivate(ctx: App) {
     ctx.commands.registerCommand({
       id: 'perfetto.CoreCommands#ToggleLeftSidebar',

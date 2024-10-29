@@ -70,6 +70,7 @@ import {
 } from '../public/lib/debug_tracks/debug_tracks';
 import {addVisualizedArgTracks} from './visualized_args_tracks';
 import {addQueryResultsTab} from '../public/lib/query_table/query_result_tab';
+import {defaultPlugins} from './default_plugins';
 
 const EXTENSION_ID = 'lfmkphfpdbjijhpomgecfikhfohaoine';
 
@@ -218,6 +219,7 @@ function main() {
     rootUrl: getServingRoot(),
     initialRouteArgs: Router.parseUrl(window.location.href).args,
     clearState: () => globals.dispatch(Actions.clearState({})),
+    defaultPluginIds: defaultPlugins.map((p) => p.id),
   });
 
   // Wire up raf for widgets.

@@ -21,7 +21,6 @@ import {
   PerfettoPluginStatic,
 } from '../public/plugin';
 import {Trace} from '../public/trace';
-import {defaultPlugins} from './default_plugins';
 import {featureFlags, Flag} from './feature_flags';
 import {TraceImpl} from './trace_impl';
 
@@ -70,7 +69,10 @@ export class PluginManagerImpl {
   private readonly registry = new Registry<PluginWrapper>((x) => x.desc.id);
   private orderedPlugins: Array<PluginWrapper> = [];
 
-  constructor(private readonly app: PluginAppInterface) {}
+  constructor(
+    private readonly app: PluginAppInterface,
+    private readonly defaultPlugins: ReadonlyArray<string>,
+  ) {}
 
   registerPlugin(desc: PerfettoPluginStatic<PerfettoPlugin>) {
     const flagId = `plugin_${desc.id}`;
@@ -79,7 +81,7 @@ export class PluginManagerImpl {
       id: flagId,
       name,
       description: `Overrides '${desc.id}' plugin.`,
-      defaultValue: defaultPlugins.includes(desc.id),
+      defaultValue: this.defaultPlugins.includes(desc.id),
     });
     this.registry.register({
       desc,

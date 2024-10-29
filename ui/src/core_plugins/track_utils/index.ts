@@ -20,7 +20,7 @@ import {getTimeSpanOfSelectionOrVisibleWindow} from '../../public/utils';
 import {exists} from '../../base/utils';
 
 export default class implements PerfettoPlugin {
-  static readonly id = 'perfetto.TrackUtils';
+  static readonly id = 'dev.perfetto.TrackUtils';
   async onTraceLoad(ctx: Trace): Promise<void> {
     ctx.commands.registerCommand({
       id: 'perfetto.RunQueryInSelectedTimeWindow',

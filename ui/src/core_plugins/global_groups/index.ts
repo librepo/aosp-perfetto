@@ -50,7 +50,7 @@ const MISC_GROUP = 'Misc Global Tracks';
 
 // This plugin is responsible for organizing all the global tracks.
 export default class implements PerfettoPlugin {
-  static readonly id = 'perfetto.GlobalGroups';
+  static readonly id = 'dev.perfetto.GlobalGroups';
   async onTraceLoad(trace: Trace): Promise<void> {
     trace.addEventListener('traceready', () => {
       groupGlobalIonTracks(trace);
