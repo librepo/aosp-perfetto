@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91bce4c9_6c64c75c",
+        "filename": "ui/src/core/plugin_manager.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-29T14:21:18Z",
+      "side": 1,
+      "message": "honestly I find this coding style very hard to read and reason about, you have a mixture of private member fields, member functions, nested functions that refer to the member fields, intermediate variables, and functional programming in the midle.\n\nI think this code would be way clearer if:\n\nYou have a function that has a clear responsibility: given a set of unordered plugins, return the ordered set following dependencies.\n\nWhen it comes so that function, maybe either use recursion, or a loop with a stack. it\u0027s imho very unusual to see both recursion and a stack mixed together (mainly because recursion is implicitly a stack).\n\nI\u0027ve not checked this, but the AI came up with a function that looks quite nice: https://chatgpt.com/share/6720ef1b-0124-8010-b97f-6076c1d4406e",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8173b308_3b87895f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/plugin_manager.ts",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "  private orderedPlugins: PluginWrapper[] \u003d [];\n"
+            },
+            {
+              "path": "ui/src/core/plugin_manager.ts",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/core/plugin_manager.ts",
+              "range": {
+                "startLine": 119,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "      .forEach((p) \u003d\u003e this.addPlugin(p));\n"
+            },
+            {
+              "path": "ui/src/core/plugin_manager.ts",
+              "range": {
+                "startLine": 178,
+                "startChar": 0,
+                "endLine": 178,
+                "endChar": 0
+              },
+              "replacement": "\n  private addPlugin(p: PluginWrapper, stack: string[] \u003d []) {\n    if (this.orderedPlugins.includes(p)) {\n      return;\n    }\n    if (stack.includes(p.desc.id)) {\n      const cycle \u003d stack.concat(p.desc.id);\n      throw new Error(\n        `Cyclic plugin dependency detected: ${cycle.join(\u0027 -\u003e \u0027)}`,\n      );\n    }\n    stack.push(p.desc.id);\n    // Add all deps first\n    p.desc.dependencies?.forEach((d) \u003d\u003e {\n      this.addPlugin(this.registry.get(d.id), stack);\n    });\n    this.orderedPlugins.push(p);\n    stack.pop();\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0a5771fc62de7c727c591bb8b3be5f0bf6ac9e14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44c9b737_73c00bb4",
+        "filename": "ui/src/public/plugin.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-29T14:21:18Z",
+      "side": 1,
+      "message": "why not just PerfettoPluginStatic? seems more consistent as they refer to the same class, just static vs instance.",
+      "range": {
+        "startLine": 77,
+        "startChar": 46,
+        "endLine": 77,
+        "endChar": 68
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "da1efdb5_cbe6277d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/plugin.ts",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "export interface PerfettoPluginStatic\u003cT extends PerfettoPlugin\u003e {\n"
+            },
+            {
+              "path": "ui/src/public/plugin.ts",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "  readonly dependencies?: ReadonlyArray\u003cPerfettoPluginStatic\u003cPerfettoPlugin\u003e\u003e;\n"
+            },
+            {
+              "path": "ui/src/public/plugin.ts",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "  getPlugin\u003cT extends PerfettoPlugin\u003e(plugin: PerfettoPluginStatic\u003cT\u003e): T;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0a5771fc62de7c727c591bb8b3be5f0bf6ac9e14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
