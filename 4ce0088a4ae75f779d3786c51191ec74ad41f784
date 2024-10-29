@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a31cbab7_b6c4e5cf",
+        "filename": "ui/src/frontend/widgets/charts/histogram/histogram.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-29T19:06:45Z",
+      "side": 1,
+      "message": "Ended up changing the widget to be a class component. I\u0027m not exactly sure why I had the TypeScript errors but they\u0027re now resolved.",
+      "parentUuid": "94243e05_d21fa64f",
+      "range": {
+        "startLine": 32,
+        "startChar": 13,
+        "endLine": 32,
+        "endChar": 22
+      },
+      "revId": "4ce0088a4ae75f779d3786c51191ec74ad41f784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1f443fc_de42adde",
@@ -65,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eece318_3aabd54a",
+        "filename": "ui/src/frontend/widgets/charts/histogram/histogram.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-29T19:06:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1f443fc_de42adde",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 7
+      },
+      "revId": "4ce0088a4ae75f779d3786c51191ec74ad41f784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41f832db_8d02dd4b",
@@ -88,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d82ce3_84a8c78f",
+        "filename": "ui/src/frontend/widgets/charts/histogram/histogram.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-29T19:06:45Z",
+      "side": 1,
+      "message": "Acknowledged -- I\u0027ll be creating a more generalized chart config in a later CL and include this.",
+      "parentUuid": "41f832db_8d02dd4b",
+      "range": {
+        "startLine": 64,
+        "startChar": 15,
+        "endLine": 87,
+        "endChar": 9
+      },
+      "revId": "4ce0088a4ae75f779d3786c51191ec74ad41f784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66ec2778_28bb5c83",
@@ -101,6 +173,30 @@
       "writtenOn": "2024-10-25T11:50:30Z",
       "side": 1,
       "message": "readonly",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "4ce0088a4ae75f779d3786c51191ec74ad41f784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a13df2b4_0f96bfa6",
+        "filename": "ui/src/frontend/widgets/charts/histogram/tab.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-29T19:06:45Z",
+      "side": 1,
+      "message": "Acknowledged -- ended up removing this line since it was no longer needed once the Histogram widget became a class component.",
+      "parentUuid": "66ec2778_28bb5c83",
       "range": {
         "startLine": 28,
         "startChar": 10,
@@ -152,6 +248,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "998f3655_99d7ba2d",
+        "filename": "ui/src/frontend/widgets/charts/histogram/tab.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-29T19:06:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2924c03_67730bd4",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "4ce0088a4ae75f779d3786c51191ec74ad41f784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4967d18_cacfdff9",
@@ -165,6 +285,30 @@
       "writtenOn": "2024-10-25T11:50:30Z",
       "side": 1,
       "message": "Nit: private \u0026 maybe an external function as well seeing as it doesn\u0027t use `this`",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 13
+      },
+      "revId": "4ce0088a4ae75f779d3786c51191ec74ad41f784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48c9e654_39b651b4",
+        "filename": "ui/src/frontend/widgets/charts/histogram/tab.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-29T19:06:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4967d18_cacfdff9",
       "range": {
         "startLine": 67,
         "startChar": 2,
