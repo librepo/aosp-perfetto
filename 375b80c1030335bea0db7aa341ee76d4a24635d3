@@ -16,6 +16,64 @@
       "message": "PTAnL?",
       "revId": "375b80c1030335bea0db7aa341ee76d4a24635d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48e8bb81_241380d0",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-29T14:42:52Z",
+      "side": 1,
+      "message": "I would add a comment like:\n\n// Tracing session to clone. Its config needs to have a `unique_session_name`",
+      "fixSuggestions": [
+        {
+          "fixId": "b413a9f0_b83045ca",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/tracing/tracing.h",
+              "range": {
+                "startLine": 358,
+                "startChar": 0,
+                "endLine": 358,
+                "endChar": 0
+              },
+              "replacement": "    // Tracing session to clone. Its config needs to have a\n    // `unique_session_name`.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "375b80c1030335bea0db7aa341ee76d4a24635d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a6e02ae_8e3c86ec",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1979,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-10-29T14:42:52Z",
+      "side": 1,
+      "message": "I would address the case where unique_session_name is empty like the `!consumer || !other_consumer` case.",
+      "range": {
+        "startLine": 1979,
+        "startChar": 2,
+        "endLine": 1979,
+        "endChar": 81
+      },
+      "revId": "375b80c1030335bea0db7aa341ee76d4a24635d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
