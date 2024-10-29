@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3662e84d_d741d16f",
+        "filename": "ui/src/core/plugin_manager.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-29T18:54:53Z",
+      "side": 1,
+      "message": "Out of curiosity, how come this is injected in now, rather than importing it directly in this file?\n\nI think it makes sense e.g. making the plugin manager easier to unit test, but that\u0027s unrelated.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 59
+      },
+      "revId": "7497c380c32a1bea44552639e1f0d789d751706e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bef6d21_61a1fb01",
+        "filename": "ui/src/frontend/default_plugins.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-29T18:54:53Z",
+      "side": 1,
+      "message": "I realise this is orthogonal to this CL, but this statement can be removed now :)",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c922045e_7e741227",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/default_plugins.ts",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "7497c380c32a1bea44552639e1f0d789d751706e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
