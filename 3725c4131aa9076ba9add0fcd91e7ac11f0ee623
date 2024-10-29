@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5df7ac96_e5978738",
+        "filename": "ui/src/plugins/dev.perfetto.BookmarkletApi/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-29T11:41:35Z",
+      "side": 1,
+      "message": "Sort of agree but there is a small problem:\n\nIdeally we want to remove the class name as we don\u0027t need it for the default export:\n\n```\nexport default class implements PerfettoPlugin {\n```\n\nHowever this brings up the problem of how we address static variable within the instance method onTraceLoad()\n\n```\nexport default class implements PerfettoPlugin {\n  static bookmarkletPluginCtx: App;\n\n  async onTraceLoad(trace: Trace): Promise\u003cvoid\u003e {\n    window.ctx \u003d trace;\n    trace.trash.defer(() \u003d\u003e {\n      window.ctx \u003d ???.bookmarkletPluginCtx; // \u003c-- here\n    });\n  }\n}\n\n```\n\nI think I\u0027ll just make an exception and name this class. That\u0027s probably the best way.",
+      "parentUuid": "b2a70ee4_6340236e",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "3725c4131aa9076ba9add0fcd91e7ac11f0ee623",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aeec46b6_b2806492",
@@ -146,6 +170,30 @@
           ]
         }
       ],
+      "revId": "3725c4131aa9076ba9add0fcd91e7ac11f0ee623",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e38235ca_52cf9411",
+        "filename": "ui/src/public/plugin.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-29T11:41:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aeec46b6_b2806492",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 61
+      },
       "revId": "3725c4131aa9076ba9add0fcd91e7ac11f0ee623",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
