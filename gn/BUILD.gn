@@ -171,6 +171,17 @@ config("asan_instrumentation") {
   }
 }
 
+config("thread_safety_analysis") {
+  #TODO(ktimofeev): enable for all `is_clang` builds.
+  if (perfetto_build_standalone && is_clang) {
+    cflags = [
+      "-Wthread-safety",
+      "-Wno-thread-safety-negative",
+    ]
+    defines = [ "_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS=1" ]
+  }
+}
+
 if (perfetto_root_path != "//") {
   config("gtest_and_gmock_embedder_config") {
     include_dirs = [
