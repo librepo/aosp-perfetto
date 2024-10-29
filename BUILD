@@ -5102,6 +5102,7 @@ perfetto_proto_library(
         PERFETTO_CONFIG.proto_library_visibility,
     ],
     deps = [
+        ":protos_perfetto_metrics_android_protos",
     ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto,
 )
 
