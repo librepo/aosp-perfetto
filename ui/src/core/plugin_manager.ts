@@ -62,8 +62,9 @@ export interface TraceContext {
   readonly loadTimeMs: number;
 }
 
-export class PluginManager {
+export class PluginManagerImpl {
   private readonly registry = new Registry<PluginWrapper>((x) => x.desc.id);
+  private orderedPlugins: Array<PluginWrapper> = [];
 
   constructor(private readonly app: PluginAppInterface) {}
 
@@ -89,15 +90,37 @@ export class PluginManager {
    * the current flag setting.
    */
   activatePlugins(enableOverrides: ReadonlyArray<string> = []) {
+    // Create a list of all plugins in dependency order
+    const addPlugin = (p: PluginWrapper, stack: string[] = []) => {
+      if (this.orderedPlugins.includes(p)) {
+        return;
+      }
+      if (stack.includes(p.desc.id)) {
+        const cycle = stack.concat(p.desc.id);
+        throw new Error(
+          `Cyclic plugin dependency detected: ${cycle.join(' -> ')}`,
+        );
+      }
+      stack.push(p.desc.id);
+      // Add all deps first
+      p.desc.dependencies?.forEach((d) => {
+        addPlugin(this.registry.get(d.id), stack);
+      });
+      this.orderedPlugins.push(p);
+      stack.pop();
+    };
+
     this.registry
       .valuesAsArray()
       .filter((p) => p.enableFlag.get() || enableOverrides.includes(p.desc.id))
-      .forEach((p) => {
-        if (p.active) return;
-        const app = this.app.forkForPlugin(p.desc.id);
-        p.desc.onActivate?.(app);
-        p.active = true;
-      });
+      .forEach((p) => addPlugin(p));
+
+    this.orderedPlugins.forEach((p) => {
+      if (p.active) return;
+      const app = this.app.forkForPlugin(p.desc.id);
+      p.desc.onActivate?.(app);
+      p.active = true;
+    });
   }
 
   async onTraceLoad(
@@ -109,7 +132,7 @@ export class PluginManager {
     // Running in parallel will have very little performance benefit assuming
     // most plugins use the same engine, which can only process one query at a
     // time.
-    for (const p of this.registry.values()) {
+    for (const p of this.orderedPlugins) {
       if (p.active) {
         beforeEach?.(p.desc.id);
         const trace = traceCore.forkForPlugin(p.desc.id);
@@ -143,7 +166,10 @@ export class PluginManager {
     return this.registry.tryGet(id);
   }
 
-  getPlugin(id: string): PerfettoPlugin | undefined {
-    return this.registry.tryGet(id)?.traceContext?.instance;
+  getPlugin<T extends PerfettoPlugin>(
+    pluginDescriptor: PluginDescriptorStatic<T>,
+  ): T {
+    return this.registry.tryGet(pluginDescriptor.id)?.traceContext
+      ?.instance as T;
   }
 }
