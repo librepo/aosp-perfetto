@@ -65,7 +65,10 @@ source_set("base") {
   if (enable_perfetto_ipc) {
     sources += [ "unix_socket.h" ]
   }
-  public_configs = [ "../../../../gn:asan_instrumentation" ]
+  public_configs = [
+    "../../../../gn:asan_instrumentation",
+    "../../../../gn:thread_safety_analysis",
+  ]
   public_deps = [ "../../base" ]
 }
 
