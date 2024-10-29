@@ -22,6 +22,30 @@
       },
       "revId": "fe729bd98f4862946311a16adb2a05ee3ade8fe8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8c83e44_16e577f0",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_rail_relations.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-10-29T17:49:02Z",
+      "side": 1,
+      "message": "This table doesn\u0027t have `id` column or anything similar to distinguish different rows.",
+      "parentUuid": "09ed1b8e_4856e893",
+      "range": {
+        "startLine": 55,
+        "startChar": 34,
+        "endLine": 55,
+        "endChar": 42
+      },
+      "revId": "fe729bd98f4862946311a16adb2a05ee3ade8fe8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
