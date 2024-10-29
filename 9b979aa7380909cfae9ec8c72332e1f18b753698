@@ -22,6 +22,30 @@
       },
       "revId": "9b979aa7380909cfae9ec8c72332e1f18b753698",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2c30abe_427b1645",
+        "filename": "ui/src/plugins/dev.perfetto.ThreadState/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2024-10-29T12:25:46Z",
+      "side": 1,
+      "message": "ok, let me check with @altimin and then update the patch later",
+      "parentUuid": "8327d0e5_b5cd155e",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 7
+      },
+      "revId": "9b979aa7380909cfae9ec8c72332e1f18b753698",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
