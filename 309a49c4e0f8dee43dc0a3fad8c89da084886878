@@ -16,6 +16,23 @@
       "message": "I really don\u0027t like where this is going.\nOnce more time, despite my several requests on the other CL, I still cannot understand what\u0027s the plan / vision / way of doing things this CL is trying to shoot for.\nWhere can I read what\u0027s the plan here? I keep seeing cls that just move things form one variable to the other and, from my viewpoint, makes build files harder to reason about.",
       "revId": "309a49c4e0f8dee43dc0a3fad8c89da084886878",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ca9c897_db8a7290",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-29T15:38:02Z",
+      "side": 1,
+      "message": "please hold off on this. I\u0027m rewriting all of this to actually be maintainable.",
+      "revId": "309a49c4e0f8dee43dc0a3fad8c89da084886878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
