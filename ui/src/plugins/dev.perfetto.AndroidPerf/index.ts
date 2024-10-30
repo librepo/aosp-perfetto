@@ -14,48 +14,48 @@
 
 import {addDebugSliceTrack} from '../../public/debug_tracks';
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {getTimeSpanOfSelectionOrVisibleWindow} from '../../public/utils';
 import {addQueryResultsTab} from '../../public/lib/query_table/query_result_tab';
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.AndroidPerf';
-  async addAppProcessStartsDebugTrack(
-    ctx: Trace,
-    reason: string,
-    sliceName: string,
-  ): Promise<void> {
-    const sliceColumns = [
-      'id',
-      'ts',
-      'dur',
-      'reason',
-      'process_name',
-      'intent',
-      'table_name',
-    ];
-    await addDebugSliceTrack(
-      ctx,
-      {
-        sqlSource: `
-                    SELECT
-                      start_id AS id,
-                      proc_start_ts AS ts,
-                      total_dur AS dur,
-                      reason,
-                      process_name,
-                      intent,
-                      'slice' AS table_name
-                    FROM android_app_process_starts
-                    WHERE reason = '${reason}'
-                 `,
-        columns: sliceColumns,
-      },
-      'app_' + sliceName + '_start reason: ' + reason,
-      {ts: 'ts', dur: 'dur', name: sliceName},
-      sliceColumns,
-    );
-  }
+async function addAppProcessStartsDebugTrack(
+  ctx: Trace,
+  reason: string,
+  sliceName: string,
+): Promise<void> {
+  const sliceColumns = [
+    'id',
+    'ts',
+    'dur',
+    'reason',
+    'process_name',
+    'intent',
+    'table_name',
+  ];
+  await addDebugSliceTrack(
+    ctx,
+    {
+      sqlSource: `
+                  SELECT
+                    start_id AS id,
+                    proc_start_ts AS ts,
+                    total_dur AS dur,
+                    reason,
+                    process_name,
+                    intent,
+                    'slice' AS table_name
+                  FROM android_app_process_starts
+                  WHERE reason = '${reason}'
+               `,
+      columns: sliceColumns,
+    },
+    'app_' + sliceName + '_start reason: ' + reason,
+    {ts: 'ts', dur: 'dur', name: sliceName},
+    sliceColumns,
+  );
+}
+
+export default {
+  id: 'dev.perfetto.AndroidPerf',
 
   async onTraceLoad(ctx: Trace): Promise<void> {
     ctx.commands.registerCommand({
@@ -198,7 +198,7 @@ export default class implements PerfettoPlugin {
 
         const startReason = ['activity', 'service', 'broadcast', 'provider'];
         for (const reason of startReason) {
-          await this.addAppProcessStartsDebugTrack(ctx, reason, 'process_name');
+          await addAppProcessStartsDebugTrack(ctx, reason, 'process_name');
         }
       },
     });
@@ -213,9 +213,9 @@ export default class implements PerfettoPlugin {
 
         const startReason = ['activity', 'service', 'broadcast'];
         for (const reason of startReason) {
-          await this.addAppProcessStartsDebugTrack(ctx, reason, 'intent');
+          await addAppProcessStartsDebugTrack(ctx, reason, 'intent');
         }
       },
     });
-  }
-}
+  },
+};

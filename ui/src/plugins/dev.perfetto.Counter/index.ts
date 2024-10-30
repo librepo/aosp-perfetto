@@ -21,7 +21,6 @@ import {
 } from '../../trace_processor/query_result';
 import {Trace} from '../../public/trace';
 import {COUNTER_TRACK_KIND} from '../../public/track_kinds';
-import {PerfettoPlugin} from '../../public/plugin';
 import {getThreadUriPrefix, getTrackName} from '../../public/utils';
 import {CounterOptions} from '../../frontend/base_counter_track';
 import {TraceProcessorCounterTrack} from './trace_processor_counter_track';
@@ -110,24 +109,25 @@ function getDefaultCounterOptions(name: string): Partial<CounterOptions> {
   return options;
 }
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.Counter';
+export default {
+  id: 'dev.perfetto.Counter',
   async onTraceLoad(ctx: Trace): Promise<void> {
-    await this.addCounterTracks(ctx);
-    await this.addGpuFrequencyTracks(ctx);
-    await this.addCpuFreqLimitCounterTracks(ctx);
-    await this.addCpuTimeCounterTracks(ctx);
-    await this.addCpuPerfCounterTracks(ctx);
-    await this.addThreadCounterTracks(ctx);
-    await this.addProcessCounterTracks(ctx);
+    await addCounterTracks(ctx);
+    await addGpuFrequencyTracks(ctx);
+    await addCpuFreqLimitCounterTracks(ctx);
+    await addCpuTimeCounterTracks(ctx);
+    await addCpuPerfCounterTracks(ctx);
+    await addThreadCounterTracks(ctx);
+    await addProcessCounterTracks(ctx);
 
     ctx.selection.registerAreaSelectionAggreagtor(
       new CounterSelectionAggregator(),
     );
-  }
+  },
+};
 
-  private async addCounterTracks(ctx: Trace) {
-    const result = await ctx.engine.query(`
+async function addCounterTracks(ctx: Trace) {
+  const result = await ctx.engine.query(`
       select name, id, unit
       from (
         select name, id, unit
@@ -143,44 +143,44 @@ export default class implements PerfettoPlugin {
       order by name
     `);
 
-    // Add global or GPU counter tracks that are not bound to any pid/tid.
-    const it = result.iter({
-      name: STR,
-      unit: STR_NULL,
-      id: NUM,
-    });
+  // Add global or GPU counter tracks that are not bound to any pid/tid.
+  const it = result.iter({
+    name: STR,
+    unit: STR_NULL,
+    id: NUM,
+  });
 
-    for (; it.valid(); it.next()) {
-      const trackId = it.id;
-      const title = it.name;
-      const unit = it.unit ?? undefined;
+  for (; it.valid(); it.next()) {
+    const trackId = it.id;
+    const title = it.name;
+    const unit = it.unit ?? undefined;
 
-      const uri = `/counter_${trackId}`;
-      ctx.tracks.registerTrack({
+    const uri = `/counter_${trackId}`;
+    ctx.tracks.registerTrack({
+      uri,
+      title,
+      tags: {
+        kind: COUNTER_TRACK_KIND,
+        trackIds: [trackId],
+      },
+      track: new TraceProcessorCounterTrack({
+        trace: ctx,
         uri,
-        title,
-        tags: {
-          kind: COUNTER_TRACK_KIND,
-          trackIds: [trackId],
+        trackId,
+        trackName: title,
+        options: {
+          ...getDefaultCounterOptions(title),
+          unit,
         },
-        track: new TraceProcessorCounterTrack({
-          trace: ctx,
-          uri,
-          trackId,
-          trackName: title,
-          options: {
-            ...getDefaultCounterOptions(title),
-            unit,
-          },
-        }),
-      });
-      const track = new TrackNode({uri, title});
-      ctx.workspace.addChildInOrder(track);
-    }
+      }),
+    });
+    const track = new TrackNode({uri, title});
+    ctx.workspace.addChildInOrder(track);
   }
+}
 
-  async addCpuFreqLimitCounterTracks(ctx: Trace): Promise<void> {
-    const cpuFreqLimitCounterTracksSql = `
+async function addCpuFreqLimitCounterTracks(ctx: Trace): Promise<void> {
+  const cpuFreqLimitCounterTracksSql = `
       select name, id
       from cpu_counter_track
       join _counter_track_summary using (id)
@@ -188,75 +188,75 @@ export default class implements PerfettoPlugin {
       order by name asc
     `;
 
-    this.addCpuCounterTracks(ctx, cpuFreqLimitCounterTracksSql, 'cpuFreqLimit');
-  }
+  addCpuCounterTracks(ctx, cpuFreqLimitCounterTracksSql, 'cpuFreqLimit');
+}
 
-  async addCpuTimeCounterTracks(ctx: Trace): Promise<void> {
-    const cpuTimeCounterTracksSql = `
+async function addCpuTimeCounterTracks(ctx: Trace): Promise<void> {
+  const cpuTimeCounterTracksSql = `
       select name, id
       from cpu_counter_track
       join _counter_track_summary using (id)
       where name glob "cpu.times.*"
       order by name asc
     `;
-    this.addCpuCounterTracks(ctx, cpuTimeCounterTracksSql, 'cpuTime');
-  }
+  addCpuCounterTracks(ctx, cpuTimeCounterTracksSql, 'cpuTime');
+}
 
-  async addCpuPerfCounterTracks(ctx: Trace): Promise<void> {
-    // Perf counter tracks are bound to CPUs, follow the scheduling and
-    // frequency track naming convention ("Cpu N ...").
-    // Note: we might not have a track for a given cpu if no data was seen from
-    // it. This might look surprising in the UI, but placeholder tracks are
-    // wasteful as there's no way of collapsing global counter tracks at the
-    // moment.
-    const addCpuPerfCounterTracksSql = `
+async function addCpuPerfCounterTracks(ctx: Trace): Promise<void> {
+  // Perf counter tracks are bound to CPUs, follow the scheduling and
+  // frequency track naming convention ("Cpu N ...").
+  // Note: we might not have a track for a given cpu if no data was seen from
+  // it. This might look surprising in the UI, but placeholder tracks are
+  // wasteful as there's no way of collapsing global counter tracks at the
+  // moment.
+  const addCpuPerfCounterTracksSql = `
       select printf("Cpu %u %s", cpu, name) as name, id
       from perf_counter_track as pct
       join _counter_track_summary using (id)
       order by perf_session_id asc, pct.name asc, cpu asc
     `;
-    this.addCpuCounterTracks(ctx, addCpuPerfCounterTracksSql, 'cpuPerf');
-  }
+  addCpuCounterTracks(ctx, addCpuPerfCounterTracksSql, 'cpuPerf');
+}
 
-  async addCpuCounterTracks(
-    ctx: Trace,
-    sql: string,
-    scope: string,
-  ): Promise<void> {
-    const result = await ctx.engine.query(sql);
+async function addCpuCounterTracks(
+  ctx: Trace,
+  sql: string,
+  scope: string,
+): Promise<void> {
+  const result = await ctx.engine.query(sql);
 
-    const it = result.iter({
-      name: STR,
-      id: NUM,
-    });
+  const it = result.iter({
+    name: STR,
+    id: NUM,
+  });
 
-    for (; it.valid(); it.next()) {
-      const name = it.name;
-      const trackId = it.id;
-      const uri = `counter.cpu.${trackId}`;
-      ctx.tracks.registerTrack({
+  for (; it.valid(); it.next()) {
+    const name = it.name;
+    const trackId = it.id;
+    const uri = `counter.cpu.${trackId}`;
+    ctx.tracks.registerTrack({
+      uri,
+      title: name,
+      tags: {
+        kind: COUNTER_TRACK_KIND,
+        trackIds: [trackId],
+        scope,
+      },
+      track: new TraceProcessorCounterTrack({
+        trace: ctx,
         uri,
-        title: name,
-        tags: {
-          kind: COUNTER_TRACK_KIND,
-          trackIds: [trackId],
-          scope,
-        },
-        track: new TraceProcessorCounterTrack({
-          trace: ctx,
-          uri,
-          trackId: trackId,
-          trackName: name,
-          options: getDefaultCounterOptions(name),
-        }),
-      });
-      const trackNode = new TrackNode({uri, title: name, sortOrder: -20});
-      ctx.workspace.addChildInOrder(trackNode);
-    }
+        trackId: trackId,
+        trackName: name,
+        options: getDefaultCounterOptions(name),
+      }),
+    });
+    const trackNode = new TrackNode({uri, title: name, sortOrder: -20});
+    ctx.workspace.addChildInOrder(trackNode);
   }
+}
 
-  async addThreadCounterTracks(ctx: Trace): Promise<void> {
-    const result = await ctx.engine.query(`
+async function addThreadCounterTracks(ctx: Trace): Promise<void> {
+  const result = await ctx.engine.query(`
       select
         thread_counter_track.name as trackName,
         utid,
@@ -272,59 +272,59 @@ export default class implements PerfettoPlugin {
       where thread_counter_track.name != 'thread_time'
     `);
 
-    const it = result.iter({
-      startTs: LONG_NULL,
-      trackId: NUM,
-      endTs: LONG_NULL,
-      trackName: STR_NULL,
-      utid: NUM,
-      upid: NUM_NULL,
-      tid: NUM_NULL,
-      threadName: STR_NULL,
+  const it = result.iter({
+    startTs: LONG_NULL,
+    trackId: NUM,
+    endTs: LONG_NULL,
+    trackName: STR_NULL,
+    utid: NUM,
+    upid: NUM_NULL,
+    tid: NUM_NULL,
+    threadName: STR_NULL,
+  });
+  for (; it.valid(); it.next()) {
+    const utid = it.utid;
+    const upid = it.upid;
+    const tid = it.tid;
+    const trackId = it.trackId;
+    const trackName = it.trackName;
+    const threadName = it.threadName;
+    const kind = COUNTER_TRACK_KIND;
+    const name = getTrackName({
+      name: trackName,
+      utid,
+      tid,
+      kind,
+      threadName,
+      threadTrack: true,
     });
-    for (; it.valid(); it.next()) {
-      const utid = it.utid;
-      const upid = it.upid;
-      const tid = it.tid;
-      const trackId = it.trackId;
-      const trackName = it.trackName;
-      const threadName = it.threadName;
-      const kind = COUNTER_TRACK_KIND;
-      const name = getTrackName({
-        name: trackName,
-        utid,
-        tid,
+    const uri = `${getThreadUriPrefix(upid, utid)}_counter_${trackId}`;
+    ctx.tracks.registerTrack({
+      uri,
+      title: name,
+      tags: {
         kind,
-        threadName,
-        threadTrack: true,
-      });
-      const uri = `${getThreadUriPrefix(upid, utid)}_counter_${trackId}`;
-      ctx.tracks.registerTrack({
+        trackIds: [trackId],
+        utid,
+        upid: upid ?? undefined,
+        scope: 'thread',
+      },
+      track: new TraceProcessorCounterTrack({
+        trace: ctx,
         uri,
-        title: name,
-        tags: {
-          kind,
-          trackIds: [trackId],
-          utid,
-          upid: upid ?? undefined,
-          scope: 'thread',
-        },
-        track: new TraceProcessorCounterTrack({
-          trace: ctx,
-          uri,
-          trackId: trackId,
-          trackName: name,
-          options: getDefaultCounterOptions(name),
-        }),
-      });
-      const group = getOrCreateGroupForThread(ctx.workspace, utid);
-      const track = new TrackNode({uri, title: name, sortOrder: 30});
-      group.addChildInOrder(track);
-    }
+        trackId: trackId,
+        trackName: name,
+        options: getDefaultCounterOptions(name),
+      }),
+    });
+    const group = getOrCreateGroupForThread(ctx.workspace, utid);
+    const track = new TrackNode({uri, title: name, sortOrder: 30});
+    group.addChildInOrder(track);
   }
+}
 
-  async addProcessCounterTracks(ctx: Trace): Promise<void> {
-    const result = await ctx.engine.query(`
+async function addProcessCounterTracks(ctx: Trace): Promise<void> {
+  const result = await ctx.engine.query(`
     select
       process_counter_track.id as trackId,
       process_counter_track.name as trackName,
@@ -335,83 +335,82 @@ export default class implements PerfettoPlugin {
     join _counter_track_summary using (id)
     join process using(upid);
   `);
-    const it = result.iter({
-      trackId: NUM,
-      trackName: STR_NULL,
-      upid: NUM,
-      pid: NUM_NULL,
-      processName: STR_NULL,
+  const it = result.iter({
+    trackId: NUM,
+    trackName: STR_NULL,
+    upid: NUM,
+    pid: NUM_NULL,
+    processName: STR_NULL,
+  });
+  for (let i = 0; it.valid(); ++i, it.next()) {
+    const trackId = it.trackId;
+    const pid = it.pid;
+    const trackName = it.trackName;
+    const upid = it.upid;
+    const processName = it.processName;
+    const kind = COUNTER_TRACK_KIND;
+    const name = getTrackName({
+      name: trackName,
+      upid,
+      pid,
+      kind,
+      processName,
+      ...(exists(trackName) && {trackName}),
     });
-    for (let i = 0; it.valid(); ++i, it.next()) {
-      const trackId = it.trackId;
-      const pid = it.pid;
-      const trackName = it.trackName;
-      const upid = it.upid;
-      const processName = it.processName;
-      const kind = COUNTER_TRACK_KIND;
-      const name = getTrackName({
-        name: trackName,
-        upid,
-        pid,
+    const uri = `/process_${upid}/counter_${trackId}`;
+    ctx.tracks.registerTrack({
+      uri,
+      title: name,
+      tags: {
         kind,
-        processName,
-        ...(exists(trackName) && {trackName}),
-      });
-      const uri = `/process_${upid}/counter_${trackId}`;
-      ctx.tracks.registerTrack({
+        trackIds: [trackId],
+        upid,
+        scope: 'process',
+      },
+      track: new TraceProcessorCounterTrack({
+        trace: ctx,
         uri,
-        title: name,
-        tags: {
-          kind,
-          trackIds: [trackId],
-          upid,
-          scope: 'process',
-        },
-        track: new TraceProcessorCounterTrack({
-          trace: ctx,
-          uri,
-          trackId: trackId,
-          trackName: name,
-          options: getDefaultCounterOptions(name),
-        }),
-      });
-      const group = getOrCreateGroupForProcess(ctx.workspace, upid);
-      const track = new TrackNode({uri, title: name, sortOrder: 20});
-      group.addChildInOrder(track);
-    }
+        trackId: trackId,
+        trackName: name,
+        options: getDefaultCounterOptions(name),
+      }),
+    });
+    const group = getOrCreateGroupForProcess(ctx.workspace, upid);
+    const track = new TrackNode({uri, title: name, sortOrder: 20});
+    group.addChildInOrder(track);
   }
+}
 
-  private async addGpuFrequencyTracks(ctx: Trace) {
-    const engine = ctx.engine;
+async function addGpuFrequencyTracks(ctx: Trace) {
+  const engine = ctx.engine;
 
-    const result = await engine.query(`
+  const result = await engine.query(`
       select id, gpu_id as gpuId
       from gpu_counter_track
       join _counter_track_summary using (id)
       where name = 'gpufreq'
     `);
-    const it = result.iter({id: NUM, gpuId: NUM});
-    for (; it.valid(); it.next()) {
-      const uri = `/gpu_frequency_${it.gpuId}`;
-      const name = `Gpu ${it.gpuId} Frequency`;
-      ctx.tracks.registerTrack({
+  const it = result.iter({id: NUM, gpuId: NUM});
+  for (; it.valid(); it.next()) {
+    const uri = `/gpu_frequency_${it.gpuId}`;
+    const name = `Gpu ${it.gpuId} Frequency`;
+    ctx.tracks.registerTrack({
+      uri,
+      title: name,
+      tags: {
+        kind: COUNTER_TRACK_KIND,
+        trackIds: [it.id],
+        scope: 'gpuFreq',
+      },
+      track: new TraceProcessorCounterTrack({
+        trace: ctx,
         uri,
-        title: name,
-        tags: {
-          kind: COUNTER_TRACK_KIND,
-          trackIds: [it.id],
-          scope: 'gpuFreq',
-        },
-        track: new TraceProcessorCounterTrack({
-          trace: ctx,
-          uri,
-          trackId: it.id,
-          trackName: name,
-          options: getDefaultCounterOptions(name),
-        }),
-      });
-      const track = new TrackNode({uri, title: name, sortOrder: -20});
-      ctx.workspace.addChildInOrder(track);
-    }
+        trackId: it.id,
+        trackName: name,
+        options: getDefaultCounterOptions(name),
+      }),
+    });
+    const track = new TrackNode({uri, title: name, sortOrder: -20});
+    ctx.workspace.addChildInOrder(track);
   }
 }

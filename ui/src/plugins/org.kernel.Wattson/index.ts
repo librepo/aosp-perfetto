@@ -17,7 +17,6 @@ import {
   CounterOptions,
 } from '../../frontend/base_counter_track';
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {CPUSS_ESTIMATE_TRACK_KIND} from '../../public/track_kinds';
 import {TrackNode} from '../../public/workspace';
 import {WattsonEstimateSelectionAggregator} from './estimate_aggregator';
@@ -27,8 +26,8 @@ import {WattsonThreadSelectionAggregator} from './thread_aggregator';
 import {Engine} from '../../trace_processor/engine';
 import {NUM} from '../../trace_processor/query_result';
 
-export default class implements PerfettoPlugin {
-  static readonly id = `org.kernel.Wattson`;
+export default {
+  id: `org.kernel.Wattson`,
 
   async onTraceLoad(ctx: Trace): Promise<void> {
     // Short circuit if Wattson is not supported for this Perfetto trace
@@ -87,8 +86,8 @@ export default class implements PerfettoPlugin {
     ctx.selection.registerAreaSelectionAggreagtor(
       new WattsonProcessSelectionAggregator(),
     );
-  }
-}
+  },
+};
 
 class CpuSubsystemEstimateTrack extends BaseCounterTrack {
   readonly queryKey: string;

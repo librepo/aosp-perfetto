@@ -15,19 +15,15 @@
 import {Trace} from '../../public/trace';
 import {App} from '../../public/app';
 import {MetricVisualisation} from '../../public/plugin';
-import {PerfettoPlugin} from '../../public/plugin';
-import {createStore, Store} from '../../base/store';
 
 interface State {
   foo: string;
 }
 
 // SKELETON: Rename this class to match your plugin.
-export default class implements PerfettoPlugin {
+export default {
   // SKELETON: Update pluginId to match the directory of the plugin.
-  static readonly id = 'com.example.Skeleton';
-
-  private store: Store<State> = createStore({foo: 'foo'});
+  id: 'com.example.Skeleton',
 
   /**
    * This hook is called when the plugin is activated manually, or when the UI
@@ -38,9 +34,9 @@ export default class implements PerfettoPlugin {
    * This hook should be used for adding commands that don't depend on the
    * trace.
    */
-  static onActivate(_: App): void {
+  onActivate(_: App): void {
     //
-  }
+  },
 
   /**
    * This hook is called as the trace is loading. At this point the trace is
@@ -51,11 +47,12 @@ export default class implements PerfettoPlugin {
    * guarantee those tracks will have been added yet.
    */
   async onTraceLoad(ctx: Trace): Promise<void> {
-    this.store = ctx.mountStore((_: unknown): State => {
+    const store = ctx.mountStore((_: unknown): State => {
       return {foo: 'bar'};
     });
+    ctx.trash.use(store);
 
-    this.store.edit((state) => {
+    store.edit((state) => {
       state.foo = 'baz';
     });
 
@@ -97,9 +94,9 @@ export default class implements PerfettoPlugin {
     ctx.addEventListener('traceready', async () => {
       console.log('onTraceReady called');
     });
-  }
+  },
 
-  static metricVisualisations(): MetricVisualisation[] {
+  metricVisualisations(): MetricVisualisation[] {
     return [];
-  }
-}
+  },
+};

@@ -17,11 +17,10 @@ import {
   addDebugSliceTrack,
 } from '../../public/lib/debug_tracks/debug_tracks';
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {exists} from '../../base/utils';
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.DebugTracks';
+export default {
+  id: 'dev.perfetto.DebugTracks',
   async onTraceLoad(ctx: Trace): Promise<void> {
     ctx.commands.registerCommand({
       id: 'perfetto.DebugTracks#addDebugSliceTrack',
@@ -62,8 +61,8 @@ export default class implements PerfettoPlugin {
         }
       },
     });
-  }
-}
+  },
+};
 
 // If arg is a string, return it, otherwise prompt the user for a string. An
 // exception is thrown if the prompt is cancelled, so this function handles this

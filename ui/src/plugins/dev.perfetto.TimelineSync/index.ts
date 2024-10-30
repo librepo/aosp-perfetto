@@ -14,7 +14,6 @@
 
 import m from 'mithril';
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {Time, TimeSpan} from '../../base/time';
 import {redrawModal, showModal} from '../../widgets/modal';
 import {assertExists} from '../../base/logging';
@@ -39,8 +38,7 @@ type SessionId = number;
  * their durations don't match. The initial viewport bound for each trace is
  * selected when the enable command is called.
  */
-export default class implements PerfettoPlugin {
-  static readonly id = PLUGIN_ID;
+class TimelineSync {
   private _chan?: BroadcastChannel;
   private _ctx?: Trace;
   private _traceLoadTime = 0;
@@ -64,7 +62,7 @@ export default class implements PerfettoPlugin {
     ViewportBoundsSnapshot
   >();
 
-  async onTraceLoad(ctx: Trace) {
+  constructor(ctx: Trace) {
     ctx.commands.registerCommand({
       id: `dev.perfetto.SplitScreen#enableTimelineSync`,
       name: 'Enable timeline sync with other Perfetto UI tabs',
@@ -454,3 +452,10 @@ interface ClientInfo {
   lastHeartbeat: number; // Datetime.now() of the last MSG_ADVERTISE.
   traceLoadTime: number; // Datetime.now() of the onTraceLoad().
 }
+
+export default {
+  id: PLUGIN_ID,
+  onTraceLoad: async (trace: Trace) => {
+    new TimelineSync(trace);
+  },
+};

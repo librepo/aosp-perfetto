@@ -15,16 +15,15 @@
 import {asUtid} from '../../trace_processor/sql_utils/core_types';
 import {NUM, NUM_NULL, STR_NULL} from '../../trace_processor/query_result';
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {chromeTasksTable} from './table';
 import {ChromeTasksThreadTrack} from './track';
 import {TrackNode} from '../../public/workspace';
 import {extensions} from '../../public/lib/extensions';
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'org.chromium.ChromeTasks';
+export default {
+  id: 'org.chromium.ChromeTasks',
   async onTraceLoad(ctx: Trace) {
-    await this.createTracks(ctx);
+    await createTracks(ctx);
 
     ctx.commands.registerCommand({
       id: 'org.chromium.ChromeTasks.ShowChromeTasksTable',
@@ -34,11 +33,12 @@ export default class implements PerfettoPlugin {
           table: chromeTasksTable,
         }),
     });
-  }
+  },
+};
 
-  async createTracks(ctx: Trace) {
-    const it = (
-      await ctx.engine.query(`
+async function createTracks(ctx: Trace) {
+  const it = (
+    await ctx.engine.query(`
       INCLUDE PERFETTO MODULE chrome.tasks;
 
       with relevant_threads as (
@@ -78,30 +78,29 @@ export default class implements PerfettoPlugin {
       join process using (upid)
       order by processRank, upid, threadRank, utid
     `)
-    ).iter({
-      processRank: NUM,
-      processName: STR_NULL,
-      pid: NUM_NULL,
-      upid: NUM,
-      threadRank: NUM,
-      threadName: STR_NULL,
-      tid: NUM_NULL,
-      utid: NUM,
-    });
+  ).iter({
+    processRank: NUM,
+    processName: STR_NULL,
+    pid: NUM_NULL,
+    upid: NUM,
+    threadRank: NUM,
+    threadName: STR_NULL,
+    tid: NUM_NULL,
+    utid: NUM,
+  });
 
-    const group = new TrackNode({title: 'Chrome Tasks', isSummary: true});
-    for (; it.valid(); it.next()) {
-      const utid = it.utid;
-      const uri = `org.chromium.ChromeTasks#thread.${utid}`;
-      const title = `${it.threadName} ${it.tid}`;
-      ctx.tracks.registerTrack({
-        uri,
-        track: new ChromeTasksThreadTrack(ctx, uri, asUtid(utid)),
-        title,
-      });
-      const track = new TrackNode({uri, title});
-      group.addChildInOrder(track);
-      ctx.workspace.addChildInOrder(group);
-    }
+  const group = new TrackNode({title: 'Chrome Tasks', isSummary: true});
+  for (; it.valid(); it.next()) {
+    const utid = it.utid;
+    const uri = `org.chromium.ChromeTasks#thread.${utid}`;
+    const title = `${it.threadName} ${it.tid}`;
+    ctx.tracks.registerTrack({
+      uri,
+      track: new ChromeTasksThreadTrack(ctx, uri, asUtid(utid)),
+      title,
+    });
+    const track = new TrackNode({uri, title});
+    group.addChildInOrder(track);
+    ctx.workspace.addChildInOrder(group);
   }
 }

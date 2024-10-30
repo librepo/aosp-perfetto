@@ -14,7 +14,6 @@
 
 import {TrackNode} from '../../public/workspace';
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {TrackDescriptor} from '../../public/track';
 
 const PLUGIN_ID = 'dev.perfetto.RestorePinnedTrack';
@@ -27,29 +26,32 @@ const SAVED_TRACKS_KEY = `${PLUGIN_ID}#savedPerfettoTracks`;
  * and group name. When no match is found for a saved track, it tries again
  * without numbers.
  */
-export default class implements PerfettoPlugin {
-  static readonly id = PLUGIN_ID;
-  private ctx!: Trace;
 
-  async onTraceLoad(ctx: Trace): Promise<void> {
-    this.ctx = ctx;
+export default {
+  id: PLUGIN_ID,
+  async onTraceLoad(ctx: Trace) {
+    const srt = new SaveRestoreTracks(ctx);
     ctx.commands.registerCommand({
       id: `${PLUGIN_ID}#save`,
       name: 'Save: Pinned tracks',
       callback: () => {
-        this.saveTracks();
+        srt.saveTracks();
       },
     });
     ctx.commands.registerCommand({
       id: `${PLUGIN_ID}#restore`,
       name: 'Restore: Pinned tracks',
       callback: () => {
-        this.restoreTracks();
+        srt.restoreTracks();
       },
     });
-  }
+  },
+};
 
-  private saveTracks() {
+class SaveRestoreTracks {
+  constructor(private readonly ctx: Trace) {}
+
+  saveTracks() {
     const workspace = this.ctx.workspace;
     const pinnedTracks = workspace.pinnedTracks;
     const tracksToSave: SavedPinnedTrack[] = pinnedTracks.map((track) =>
@@ -61,7 +63,7 @@ export default class implements PerfettoPlugin {
     };
   }
 
-  private restoreTracks() {
+  restoreTracks() {
     const savedState = this.savedState;
     if (!savedState) {
       alert('No saved tracks. Use the Save command first');

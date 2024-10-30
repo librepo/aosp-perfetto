@@ -13,12 +13,11 @@
 // limitations under the License.
 
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {CriticalUserInteractionTrack} from './critical_user_interaction_track';
 import {TrackNode} from '../../public/workspace';
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'org.chromium.CriticalUserInteraction';
+export default {
+  id: 'org.chromium.CriticalUserInteraction',
   async onTraceLoad(ctx: Trace): Promise<void> {
     ctx.commands.registerCommand({
       id: 'perfetto.CriticalUserInteraction.AddInteractionTrack',
@@ -44,5 +43,5 @@ export default class implements PerfettoPlugin {
         uri: CriticalUserInteractionTrack.kind,
       }),
     });
-  }
-}
+  },
+};

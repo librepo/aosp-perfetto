@@ -14,30 +14,30 @@
 
 import {NUM, STR_NULL} from '../../trace_processor/query_result';
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {AsyncSliceTrack} from '../dev.perfetto.AsyncSlices/async_slice_track';
 import {SLICE_TRACK_KIND} from '../../public/track_kinds';
 import {TrackNode} from '../../public/workspace';
 
 // This plugin renders visualizations of subsystems of the Linux kernel.
-export default class implements PerfettoPlugin {
-  static readonly id = 'org.kernel.LinuxKernelSubsystems';
+export default {
+  id: 'org.kernel.LinuxKernelSubsystems',
   async onTraceLoad(ctx: Trace): Promise<void> {
     const kernel = new TrackNode({
       title: 'Linux Kernel',
       isSummary: true,
     });
-    const rpm = await this.addRpmTracks(ctx);
+    const rpm = await addRpmTracks(ctx);
     if (rpm.hasChildren) {
       ctx.workspace.addChildInOrder(kernel);
       kernel.addChildInOrder(rpm);
     }
-  }
+  },
+};
 
-  // Add tracks to visualize the runtime power state transitions for Linux
-  // kernel devices (devices managed by Linux drivers).
-  async addRpmTracks(ctx: Trace) {
-    const result = await ctx.engine.query(`
+// Add tracks to visualize the runtime power state transitions for Linux
+// kernel devices (devices managed by Linux drivers).
+async function addRpmTracks(ctx: Trace) {
+  const result = await ctx.engine.query(`
       select
         t.id as trackId,
         extract_arg(t.dimension_arg_set_id, 'linux_device_name') as deviceName
@@ -47,39 +47,38 @@ export default class implements PerfettoPlugin {
       order by deviceName;
     `);
 
-    const it = result.iter({
-      deviceName: STR_NULL,
-      trackId: NUM,
-    });
-    const rpm = new TrackNode({
-      title: 'Runtime Power Management',
-      isSummary: true,
-    });
-    for (; it.valid(); it.next()) {
-      const trackId = it.trackId;
-      const title = it.deviceName ?? `${trackId}`;
+  const it = result.iter({
+    deviceName: STR_NULL,
+    trackId: NUM,
+  });
+  const rpm = new TrackNode({
+    title: 'Runtime Power Management',
+    isSummary: true,
+  });
+  for (; it.valid(); it.next()) {
+    const trackId = it.trackId;
+    const title = it.deviceName ?? `${trackId}`;
 
-      const uri = `/linux/rpm/${title}`;
-      ctx.tracks.registerTrack({
-        uri,
-        title,
-        track: new AsyncSliceTrack(
-          {
-            trace: ctx,
-            uri,
-          },
-          0,
-          [trackId],
-        ),
-        tags: {
-          kind: SLICE_TRACK_KIND,
-          trackIds: [trackId],
-          groupName: `Linux Kernel Devices`,
+    const uri = `/linux/rpm/${title}`;
+    ctx.tracks.registerTrack({
+      uri,
+      title,
+      track: new AsyncSliceTrack(
+        {
+          trace: ctx,
+          uri,
         },
-      });
-      const track = new TrackNode({uri, title});
-      rpm.addChildInOrder(track);
-    }
-    return rpm;
+        0,
+        [trackId],
+      ),
+      tags: {
+        kind: SLICE_TRACK_KIND,
+        trackIds: [trackId],
+        groupName: `Linux Kernel Devices`,
+      },
+    });
+    const track = new TrackNode({uri, title});
+    rpm.addChildInOrder(track);
   }
+  return rpm;
 }

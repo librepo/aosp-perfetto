@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import {MetricVisualisation} from '../../public/plugin';
-import {PerfettoPlugin} from '../../public/plugin';
 
 const SPEC = `
 {
@@ -32,10 +31,10 @@ const SPEC = `
 }
 `;
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.AndroidBinderVizPlugin';
+export default {
+  id: 'dev.perfetto.AndroidBinderVizPlugin',
 
-  static metricVisualisations(): MetricVisualisation[] {
+  metricVisualisations(): MetricVisualisation[] {
     return [
       {
         metric: 'android_binder',
@@ -43,5 +42,5 @@ export default class implements PerfettoPlugin {
         path: ['android_binder', 'unaggregated_txn_breakdown'],
       },
     ];
-  }
-}
+  },
+};

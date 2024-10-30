@@ -17,7 +17,6 @@ import {
   EXPECTED_FRAMES_SLICE_TRACK_KIND,
 } from '../../public/track_kinds';
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {getOrCreateGroupForProcess} from '../../public/standard_groups';
 import {getTrackName} from '../../public/utils';
 import {TrackNode} from '../../public/workspace';
@@ -26,19 +25,20 @@ import {ActualFramesTrack} from './actual_frames_track';
 import {ExpectedFramesTrack} from './expected_frames_track';
 import {FrameSelectionAggregator} from './frame_selection_aggregator';
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.Frames';
+export default {
+  id: 'dev.perfetto.Frames',
   async onTraceLoad(ctx: Trace): Promise<void> {
-    this.addExpectedFrames(ctx);
-    this.addActualFrames(ctx);
+    addExpectedFrames(ctx);
+    addActualFrames(ctx);
     ctx.selection.registerAreaSelectionAggreagtor(
       new FrameSelectionAggregator(),
     );
-  }
+  },
+};
 
-  async addExpectedFrames(ctx: Trace): Promise<void> {
-    const {engine} = ctx;
-    const result = await engine.query(`
+async function addExpectedFrames(ctx: Trace): Promise<void> {
+  const {engine} = ctx;
+  const result = await engine.query(`
       select
         upid,
         t.name as trackName,
@@ -51,52 +51,52 @@ export default class implements PerfettoPlugin {
       where t.name = "Expected Timeline"
     `);
 
-    const it = result.iter({
-      upid: NUM,
-      trackName: STR_NULL,
-      trackIds: STR,
-      processName: STR_NULL,
-      pid: NUM_NULL,
-      maxDepth: NUM,
+  const it = result.iter({
+    upid: NUM,
+    trackName: STR_NULL,
+    trackIds: STR,
+    processName: STR_NULL,
+    pid: NUM_NULL,
+    maxDepth: NUM,
+  });
+
+  for (; it.valid(); it.next()) {
+    const upid = it.upid;
+    const trackName = it.trackName;
+    const rawTrackIds = it.trackIds;
+    const trackIds = rawTrackIds.split(',').map((v) => Number(v));
+    const processName = it.processName;
+    const pid = it.pid;
+    const maxDepth = it.maxDepth;
+
+    const title = getTrackName({
+      name: trackName,
+      upid,
+      pid,
+      processName,
+      kind: 'ExpectedFrames',
     });
 
-    for (; it.valid(); it.next()) {
-      const upid = it.upid;
-      const trackName = it.trackName;
-      const rawTrackIds = it.trackIds;
-      const trackIds = rawTrackIds.split(',').map((v) => Number(v));
-      const processName = it.processName;
-      const pid = it.pid;
-      const maxDepth = it.maxDepth;
-
-      const title = getTrackName({
-        name: trackName,
+    const uri = `/process_${upid}/expected_frames`;
+    ctx.tracks.registerTrack({
+      uri,
+      title,
+      track: new ExpectedFramesTrack(ctx, maxDepth, uri, trackIds),
+      tags: {
+        trackIds,
         upid,
-        pid,
-        processName,
-        kind: 'ExpectedFrames',
-      });
-
-      const uri = `/process_${upid}/expected_frames`;
-      ctx.tracks.registerTrack({
-        uri,
-        title,
-        track: new ExpectedFramesTrack(ctx, maxDepth, uri, trackIds),
-        tags: {
-          trackIds,
-          upid,
-          kind: EXPECTED_FRAMES_SLICE_TRACK_KIND,
-        },
-      });
-      const group = getOrCreateGroupForProcess(ctx.workspace, upid);
-      const track = new TrackNode({uri, title, sortOrder: -50});
-      group.addChildInOrder(track);
-    }
+        kind: EXPECTED_FRAMES_SLICE_TRACK_KIND,
+      },
+    });
+    const group = getOrCreateGroupForProcess(ctx.workspace, upid);
+    const track = new TrackNode({uri, title, sortOrder: -50});
+    group.addChildInOrder(track);
   }
+}
 
-  async addActualFrames(ctx: Trace): Promise<void> {
-    const {engine} = ctx;
-    const result = await engine.query(`
+async function addActualFrames(ctx: Trace): Promise<void> {
+  const {engine} = ctx;
+  const result = await engine.query(`
       select
         upid,
         t.name as trackName,
@@ -109,51 +109,50 @@ export default class implements PerfettoPlugin {
       where t.name = "Actual Timeline"
     `);
 
-    const it = result.iter({
-      upid: NUM,
-      trackName: STR_NULL,
-      trackIds: STR,
-      processName: STR_NULL,
-      pid: NUM_NULL,
-      maxDepth: NUM_NULL,
-    });
-    for (; it.valid(); it.next()) {
-      const upid = it.upid;
-      const trackName = it.trackName;
-      const rawTrackIds = it.trackIds;
-      const trackIds = rawTrackIds.split(',').map((v) => Number(v));
-      const processName = it.processName;
-      const pid = it.pid;
-      const maxDepth = it.maxDepth;
+  const it = result.iter({
+    upid: NUM,
+    trackName: STR_NULL,
+    trackIds: STR,
+    processName: STR_NULL,
+    pid: NUM_NULL,
+    maxDepth: NUM_NULL,
+  });
+  for (; it.valid(); it.next()) {
+    const upid = it.upid;
+    const trackName = it.trackName;
+    const rawTrackIds = it.trackIds;
+    const trackIds = rawTrackIds.split(',').map((v) => Number(v));
+    const processName = it.processName;
+    const pid = it.pid;
+    const maxDepth = it.maxDepth;
 
-      if (maxDepth === null) {
-        // If there are no slices in this track, skip it.
-        continue;
-      }
-
-      const kind = 'ActualFrames';
-      const title = getTrackName({
-        name: trackName,
-        upid,
-        pid,
-        processName,
-        kind,
-      });
-
-      const uri = `/process_${upid}/actual_frames`;
-      ctx.tracks.registerTrack({
-        uri,
-        title,
-        track: new ActualFramesTrack(ctx, maxDepth, uri, trackIds),
-        tags: {
-          upid,
-          trackIds,
-          kind: ACTUAL_FRAMES_SLICE_TRACK_KIND,
-        },
-      });
-      const group = getOrCreateGroupForProcess(ctx.workspace, upid);
-      const track = new TrackNode({uri, title, sortOrder: -50});
-      group.addChildInOrder(track);
+    if (maxDepth === null) {
+      // If there are no slices in this track, skip it.
+      continue;
     }
+
+    const kind = 'ActualFrames';
+    const title = getTrackName({
+      name: trackName,
+      upid,
+      pid,
+      processName,
+      kind,
+    });
+
+    const uri = `/process_${upid}/actual_frames`;
+    ctx.tracks.registerTrack({
+      uri,
+      title,
+      track: new ActualFramesTrack(ctx, maxDepth, uri, trackIds),
+      tags: {
+        upid,
+        trackIds,
+        kind: ACTUAL_FRAMES_SLICE_TRACK_KIND,
+      },
+    });
+    const group = getOrCreateGroupForProcess(ctx.workspace, upid);
+    const track = new TrackNode({uri, title, sortOrder: -50});
+    group.addChildInOrder(track);
   }
 }

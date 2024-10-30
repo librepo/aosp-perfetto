@@ -12,52 +12,49 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {createStore, Store} from '../../base/store';
 import {exists} from '../../base/utils';
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {addQueryResultsTab} from '../../public/lib/query_table/query_result_tab';
 
 interface State {
   counter: number;
 }
 
+function migrate(initialState: unknown): State {
+  if (
+    exists(initialState) &&
+    typeof initialState === 'object' &&
+    'counter' in initialState &&
+    typeof initialState.counter === 'number'
+  ) {
+    return {counter: initialState.counter};
+  } else {
+    return {counter: 0};
+  }
+}
+
 // This example plugin shows using state that is persisted in the
 // permalink.
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.ExampleState';
-  private store: Store<State> = createStore({counter: 0});
-
-  private migrate(initialState: unknown): State {
-    if (
-      exists(initialState) &&
-      typeof initialState === 'object' &&
-      'counter' in initialState &&
-      typeof initialState.counter === 'number'
-    ) {
-      return {counter: initialState.counter};
-    } else {
-      return {counter: 0};
-    }
-  }
+export default {
+  id: 'dev.perfetto.ExampleState',
 
   async onTraceLoad(ctx: Trace): Promise<void> {
-    this.store = ctx.mountStore((init: unknown) => this.migrate(init));
-    ctx.trash.use(this.store);
+    const store = ctx.mountStore((init: unknown) => migrate(init));
+    ctx.trash.use(store);
 
     ctx.commands.registerCommand({
       id: 'dev.perfetto.ExampleState#ShowCounter',
       name: 'Show ExampleState counter',
       callback: () => {
-        const counter = this.store.state.counter;
+        const counter = store.state.counter;
         addQueryResultsTab(ctx, {
           query: `SELECT ${counter} as counter;`,
           title: `Show counter ${counter}`,
         });
-        this.store.edit((draft) => {
+        store.edit((draft) => {
           ++draft.counter;
         });
       },
     });
-  }
-}
+  },
+};

@@ -13,11 +13,10 @@
 // limitations under the License.
 
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {addDebugCounterTrack} from '../../public/lib/debug_tracks/debug_tracks';
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'com.google.PixelMemory';
+export default {
+  id: 'com.google.PixelMemory',
 
   async onTraceLoad(ctx: Trace): Promise<void> {
     ctx.commands.registerCommand({
@@ -59,5 +58,5 @@ export default class implements PerfettoPlugin {
         );
       },
     });
-  }
-}
+  },
+};

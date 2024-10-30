@@ -15,12 +15,11 @@
 import {Trace} from '../../public/trace';
 import {App} from '../../public/app';
 import {addDebugSliceTrack} from '../../public/debug_tracks';
-import {PerfettoPlugin} from '../../public/plugin';
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.Chaos';
+export default {
+  id: 'dev.perfetto.Chaos',
 
-  static onActivate(ctx: App): void {
+  onActivate(ctx: App): void {
     ctx.commands.registerCommand({
       id: 'dev.perfetto.Chaos#CrashNow',
       name: 'Chaos: crash now',
@@ -28,7 +27,7 @@ export default class implements PerfettoPlugin {
         throw new Error('Manual crash from dev.perfetto.Chaos#CrashNow');
       },
     });
-  }
+  },
 
   async onTraceLoad(ctx: Trace): Promise<void> {
     ctx.commands.registerCommand({
@@ -67,5 +66,5 @@ export default class implements PerfettoPlugin {
         );
       },
     });
-  }
-}
+  },
+};

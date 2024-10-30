@@ -16,7 +16,6 @@ import m from 'mithril';
 import {FtraceExplorer, FtraceExplorerCache} from './ftrace_explorer';
 import {Engine} from '../../trace_processor/engine';
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {NUM} from '../../trace_processor/query_result';
 import {FtraceFilter, FtracePluginState} from './common';
 import {FtraceRawTrack} from './ftrace_track';
@@ -31,8 +30,8 @@ const DEFAULT_STATE: FtracePluginState = {
   },
 };
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.Ftrace';
+export default {
+  id: 'dev.perfetto.Ftrace',
   async onTraceLoad(ctx: Trace): Promise<void> {
     const store = ctx.mountStore<FtracePluginState>((init: unknown) => {
       if (
@@ -54,7 +53,7 @@ export default class implements PerfettoPlugin {
     );
     ctx.trash.use(filterStore);
 
-    const cpus = await this.lookupCpuCores(ctx.engine);
+    const cpus = await lookupCpuCores(ctx.engine);
     const group = new TrackNode({
       title: 'Ftrace Events',
       sortOrder: -5,
@@ -111,20 +110,20 @@ export default class implements PerfettoPlugin {
         ctx.tabs.showTab(ftraceTabUri);
       },
     });
+  },
+};
+
+async function lookupCpuCores(engine: Engine): Promise<number[]> {
+  const query = 'select distinct cpu from ftrace_event order by cpu';
+
+  const result = await engine.query(query);
+  const it = result.iter({cpu: NUM});
+
+  const cpuCores: number[] = [];
+
+  for (; it.valid(); it.next()) {
+    cpuCores.push(it.cpu);
   }
 
-  private async lookupCpuCores(engine: Engine): Promise<number[]> {
-    const query = 'select distinct cpu from ftrace_event order by cpu';
-
-    const result = await engine.query(query);
-    const it = result.iter({cpu: NUM});
-
-    const cpuCores: number[] = [];
-
-    for (; it.valid(); it.next()) {
-      cpuCores.push(it.cpu);
-    }
-
-    return cpuCores;
-  }
+  return cpuCores;
 }

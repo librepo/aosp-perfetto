@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {METRIC_HANDLERS} from './handlers/handlerRegistry';
 import {MetricData, MetricHandlerMatch} from './handlers/metricUtils';
 import {PLUGIN_ID} from './pluginId';
@@ -51,12 +50,12 @@ let metrics: string[];
  * the regression, the user will not have to manually search for the
  * slices related to the regressed metric
  */
-export default class implements PerfettoPlugin {
-  static readonly id = PLUGIN_ID;
+export default {
+  id: PLUGIN_ID,
 
-  static onActivate(): void {
+  onActivate(): void {
     metrics = getMetricsFromHash();
-  }
+  },
 
   async onTraceLoad(ctx: Trace) {
     ctx.addEventListener('traceready', () => {
@@ -67,53 +66,52 @@ export default class implements PerfettoPlugin {
           metric = prompt('Metrics names (separated by comma)', '');
           if (metric === null) return;
           const metricList = metric.split(',');
-          this.callHandlers(metricList, ctx);
+          callHandlers(metricList, ctx);
         },
       });
       if (metrics.length !== 0) {
-        this.callHandlers(metrics, ctx);
+        callHandlers(metrics, ctx);
       }
     });
+  },
+};
+
+async function callHandlers(metricsList: string[], ctx: Trace) {
+  // List of metrics that actually match some handler
+  const metricsToShow: MetricHandlerMatch[] = getMetricsToShow(metricsList);
+
+  if (metricsToShow.length === 0) {
+    return;
   }
 
-  private async callHandlers(metricsList: string[], ctx: Trace) {
-    // List of metrics that actually match some handler
-    const metricsToShow: MetricHandlerMatch[] =
-      this.getMetricsToShow(metricsList);
-
-    if (metricsToShow.length === 0) {
-      return;
-    }
-
-    await ctx.engine.query(JANK_CUJ_QUERY_PRECONDITIONS);
-    for (const {metricData, metricHandler} of metricsToShow) {
-      metricHandler.addMetricTrack(metricData, ctx);
-    }
+  await ctx.engine.query(JANK_CUJ_QUERY_PRECONDITIONS);
+  for (const {metricData, metricHandler} of metricsToShow) {
+    metricHandler.addMetricTrack(metricData, ctx);
   }
+}
 
-  private getMetricsToShow(metricList: string[]): MetricHandlerMatch[] {
-    const sortedMetricList = [...metricList].sort();
-    const validMetrics: MetricHandlerMatch[] = [];
-    const alreadyMatchedMetricData: Set<string> = new Set();
-    for (const metric of sortedMetricList) {
-      for (const metricHandler of METRIC_HANDLERS) {
-        const metricData = metricHandler.match(metric);
-        if (!metricData) continue;
-        const jsonMetricData = this.metricDataToJson(metricData);
-        if (!alreadyMatchedMetricData.has(jsonMetricData)) {
-          alreadyMatchedMetricData.add(jsonMetricData);
-          validMetrics.push({
-            metricData: metricData,
-            metricHandler: metricHandler,
-          });
-        }
+function getMetricsToShow(metricList: string[]): MetricHandlerMatch[] {
+  const sortedMetricList = [...metricList].sort();
+  const validMetrics: MetricHandlerMatch[] = [];
+  const alreadyMatchedMetricData: Set<string> = new Set();
+  for (const metric of sortedMetricList) {
+    for (const metricHandler of METRIC_HANDLERS) {
+      const metricData = metricHandler.match(metric);
+      if (!metricData) continue;
+      const jsonMetricData = metricDataToJson(metricData);
+      if (!alreadyMatchedMetricData.has(jsonMetricData)) {
+        alreadyMatchedMetricData.add(jsonMetricData);
+        validMetrics.push({
+          metricData: metricData,
+          metricHandler: metricHandler,
+        });
       }
     }
-    return validMetrics;
   }
+  return validMetrics;
+}
 
-  private metricDataToJson(metricData: MetricData): string {
-    // Used to have a deterministic keys order.
-    return JSON.stringify(metricData, Object.keys(metricData).sort());
-  }
+function metricDataToJson(metricData: MetricData): string {
+  // Used to have a deterministic keys order.
+  return JSON.stringify(metricData, Object.keys(metricData).sort());
 }

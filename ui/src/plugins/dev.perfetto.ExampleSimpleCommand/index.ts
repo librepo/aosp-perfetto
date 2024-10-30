@@ -13,16 +13,15 @@
 // limitations under the License.
 
 import {App} from '../../public/app';
-import {PerfettoPlugin} from '../../public/plugin';
 
 // This is just an example plugin, used to prove that the plugin system works.
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.ExampleSimpleCommand';
-  static onActivate(ctx: App): void {
+export default {
+  id: 'dev.perfetto.ExampleSimpleCommand',
+  onActivate(ctx: App): void {
     ctx.commands.registerCommand({
       id: 'dev.perfetto.ExampleSimpleCommand#LogHelloWorld',
       name: 'Log "Hello, world!"',
       callback: () => console.log('Hello, world!'),
     });
-  }
-}
+  },
+};

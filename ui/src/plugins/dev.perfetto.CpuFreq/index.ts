@@ -15,12 +15,11 @@
 import {TrackNode} from '../../public/workspace';
 import {CPU_FREQ_TRACK_KIND} from '../../public/track_kinds';
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {NUM, NUM_NULL} from '../../trace_processor/query_result';
 import {CpuFreqTrack} from './cpu_freq_track';
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.CpuFreq';
+export default {
+  id: 'dev.perfetto.CpuFreq',
   async onTraceLoad(ctx: Trace): Promise<void> {
     const {engine} = ctx;
 
@@ -89,5 +88,5 @@ export default class implements PerfettoPlugin {
         ctx.workspace.addChildInOrder(trackNode);
       }
     }
-  }
-}
+  },
+};

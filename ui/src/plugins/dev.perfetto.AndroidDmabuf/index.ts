@@ -16,7 +16,6 @@ import {
   SimpleCounterTrack,
   SimpleCounterTrackConfig,
 } from '../../frontend/simple_counter_track';
-import {PerfettoPlugin} from '../../public/plugin';
 import {
   getOrCreateGroupForProcess,
   getOrCreateGroupForThread,
@@ -37,8 +36,8 @@ function registerAllocsTrack(
   });
 }
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.AndroidDmabuf';
+export default {
+  id: 'dev.perfetto.AndroidDmabuf',
   async onTraceLoad(ctx: Trace): Promise<void> {
     const e = ctx.engine;
     await e.query(`INCLUDE PERFETTO MODULE android.memory.dmabuf`);
@@ -84,5 +83,5 @@ export default class implements PerfettoPlugin {
         );
       }
     }
-  }
-}
+  },
+};

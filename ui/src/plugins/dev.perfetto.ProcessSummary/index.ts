@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {getThreadOrProcUri} from '../../public/utils';
 import {NUM, NUM_NULL, STR} from '../../trace_processor/query_result';
 import {
@@ -30,21 +29,22 @@ import ThreadPlugin from '../dev.perfetto.Thread';
 
 // This plugin is responsible for adding summary tracks for process and thread
 // groups.
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.ProcessSummary';
-  static readonly dependencies = [ThreadPlugin];
+export default {
+  id: 'dev.perfetto.ProcessSummary',
+  dependencies: [ThreadPlugin],
 
   async onTraceLoad(ctx: Trace): Promise<void> {
-    await this.addProcessTrackGroups(ctx);
-    await this.addKernelThreadSummary(ctx);
-  }
+    await addProcessTrackGroups(ctx);
+    await addKernelThreadSummary(ctx);
+  },
+};
 
-  private async addProcessTrackGroups(ctx: Trace): Promise<void> {
-    const threads = ctx.plugins.getPlugin(ThreadPlugin).getThreadMap();
+async function addProcessTrackGroups(ctx: Trace): Promise<void> {
+  const threads = ctx.plugins.getPluginApi(ThreadPlugin).getThreadMap();
 
-    const cpuCount = Math.max(...ctx.traceInfo.cpus, -1) + 1;
+  const cpuCount = Math.max(...ctx.traceInfo.cpus, -1) + 1;
 
-    const result = await ctx.engine.query(`
+  const result = await ctx.engine.query(`
       INCLUDE PERFETTO MODULE android.process_metadata;
 
       select *
@@ -89,82 +89,82 @@ export default class implements PerfettoPlugin {
       )
   `);
 
-    const it = result.iter({
-      upid: NUM_NULL,
-      utid: NUM_NULL,
-      pid: NUM_NULL,
-      tid: NUM_NULL,
-      hasSched: NUM_NULL,
-      isDebuggable: NUM_NULL,
-      chromeProcessLabels: STR,
-    });
-    for (; it.valid(); it.next()) {
-      const upid = it.upid;
-      const utid = it.utid;
-      const pid = it.pid;
-      const tid = it.tid;
-      const hasSched = Boolean(it.hasSched);
-      const isDebuggable = Boolean(it.isDebuggable);
-      const subtitle = it.chromeProcessLabels;
+  const it = result.iter({
+    upid: NUM_NULL,
+    utid: NUM_NULL,
+    pid: NUM_NULL,
+    tid: NUM_NULL,
+    hasSched: NUM_NULL,
+    isDebuggable: NUM_NULL,
+    chromeProcessLabels: STR,
+  });
+  for (; it.valid(); it.next()) {
+    const upid = it.upid;
+    const utid = it.utid;
+    const pid = it.pid;
+    const tid = it.tid;
+    const hasSched = Boolean(it.hasSched);
+    const isDebuggable = Boolean(it.isDebuggable);
+    const subtitle = it.chromeProcessLabels;
 
-      // Group by upid if present else by utid.
-      const pidForColor = pid ?? tid ?? upid ?? utid ?? 0;
-      const uri = getThreadOrProcUri(upid, utid);
+    // Group by upid if present else by utid.
+    const pidForColor = pid ?? tid ?? upid ?? utid ?? 0;
+    const uri = getThreadOrProcUri(upid, utid);
 
-      const chips: string[] = [];
-      isDebuggable && chips.push('debuggable');
+    const chips: string[] = [];
+    isDebuggable && chips.push('debuggable');
 
-      if (hasSched) {
-        const config: ProcessSchedulingTrackConfig = {
-          pidForColor,
-          upid,
-          utid,
-        };
+    if (hasSched) {
+      const config: ProcessSchedulingTrackConfig = {
+        pidForColor,
+        upid,
+        utid,
+      };
 
-        ctx.tracks.registerTrack({
-          uri,
-          title: `${upid === null ? tid : pid} schedule`,
-          tags: {
-            kind: PROCESS_SCHEDULING_TRACK_KIND,
-          },
-          chips,
-          track: new ProcessSchedulingTrack(ctx, config, cpuCount, threads),
-          subtitle,
-        });
-      } else {
-        const config: ProcessSummaryTrackConfig = {
-          pidForColor,
-          upid,
-          utid,
-        };
+      ctx.tracks.registerTrack({
+        uri,
+        title: `${upid === null ? tid : pid} schedule`,
+        tags: {
+          kind: PROCESS_SCHEDULING_TRACK_KIND,
+        },
+        chips,
+        track: new ProcessSchedulingTrack(ctx, config, cpuCount, threads),
+        subtitle,
+      });
+    } else {
+      const config: ProcessSummaryTrackConfig = {
+        pidForColor,
+        upid,
+        utid,
+      };
 
-        ctx.tracks.registerTrack({
-          uri,
-          title: `${upid === null ? tid : pid} summary`,
-          tags: {
-            kind: PROCESS_SUMMARY_TRACK,
-          },
-          chips,
-          track: new ProcessSummaryTrack(ctx.engine, config),
-          subtitle,
-        });
-      }
+      ctx.tracks.registerTrack({
+        uri,
+        title: `${upid === null ? tid : pid} summary`,
+        tags: {
+          kind: PROCESS_SUMMARY_TRACK,
+        },
+        chips,
+        track: new ProcessSummaryTrack(ctx.engine, config),
+        subtitle,
+      });
     }
   }
+}
 
-  private async addKernelThreadSummary(ctx: Trace): Promise<void> {
-    const {engine} = ctx;
+async function addKernelThreadSummary(ctx: Trace): Promise<void> {
+  const {engine} = ctx;
 
-    // Identify kernel threads if this is a linux system trace, and sufficient
-    // process information is available. Kernel threads are identified by being
-    // children of kthreadd (always pid 2).
-    // The query will return the kthreadd process row first, which must exist
-    // for any other kthreads to be returned by the query.
-    // TODO(rsavitski): figure out how to handle the idle process (swapper),
-    // which has pid 0 but appears as a distinct process (with its own comm) on
-    // each cpu. It'd make sense to exclude its thread state track, but still
-    // put process-scoped tracks in this group.
-    const result = await engine.query(`
+  // Identify kernel threads if this is a linux system trace, and sufficient
+  // process information is available. Kernel threads are identified by being
+  // children of kthreadd (always pid 2).
+  // The query will return the kthreadd process row first, which must exist
+  // for any other kthreads to be returned by the query.
+  // TODO(rsavitski): figure out how to handle the idle process (swapper),
+  // which has pid 0 but appears as a distinct process (with its own comm) on
+  // each cpu. It'd make sense to exclude its thread state track, but still
+  // put process-scoped tracks in this group.
+  const result = await engine.query(`
       select
         t.utid, p.upid, (case p.pid when 2 then 1 else 0 end) isKthreadd
       from
@@ -181,29 +181,28 @@ export default class implements PerfettoPlugin {
       order by isKthreadd desc
     `);
 
-    const it = result.iter({
-      utid: NUM,
-      upid: NUM,
-    });
+  const it = result.iter({
+    utid: NUM,
+    upid: NUM,
+  });
 
-    // Not applying kernel thread grouping.
-    if (!it.valid()) {
-      return;
-    }
-
-    const config: ProcessSummaryTrackConfig = {
-      pidForColor: 2,
-      upid: it.upid,
-      utid: it.utid,
-    };
-
-    ctx.tracks.registerTrack({
-      uri: '/kernel',
-      title: `Kernel thread summary`,
-      tags: {
-        kind: PROCESS_SUMMARY_TRACK,
-      },
-      track: new ProcessSummaryTrack(ctx.engine, config),
-    });
+  // Not applying kernel thread grouping.
+  if (!it.valid()) {
+    return;
   }
+
+  const config: ProcessSummaryTrackConfig = {
+    pidForColor: 2,
+    upid: it.upid,
+    utid: it.utid,
+  };
+
+  ctx.tracks.registerTrack({
+    uri: '/kernel',
+    title: `Kernel thread summary`,
+    tags: {
+      kind: PROCESS_SUMMARY_TRACK,
+    },
+    track: new ProcessSummaryTrack(ctx.engine, config),
+  });
 }
