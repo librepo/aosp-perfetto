@@ -95,6 +95,18 @@ config("extra_warnings") {
       # codebase cleanup.
       "-Wno-switch-default",
     ]
+
+    # Enable Thread Safety Analysis.
+    if (perfetto_build_standalone) {
+      defines = [
+        "PERFETTO_ENABLE_THREAD_SAFETY_ANNOTATIONS=1",
+        "_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS=1",
+      ]
+      cflags += [
+        "-Wthread-safety",
+        "-Wno-thread-safety-negative",
+      ]
+    }
   } else if (is_gcc) {
     # Use return std::move(...) for compatibility with old GCC compilers.
     cflags_cc = [ "-Wno-redundant-move" ]
@@ -121,6 +133,16 @@ config("extra_warnings") {
     # enough to handle this.
     cflags_cc += [ "-Wno-nonnull" ]
   }
+}
+
+config("thread_safety_analysis") {
+  #  if (is_clang) {
+  #    cflags = [
+  #      "-Wthread-safety",
+  #      "-Wno-thread-safety-negative",
+  #    ]
+  #    defines = [ "_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS=1" ]
+  #  }
 }
 
 config("no_exceptions") {

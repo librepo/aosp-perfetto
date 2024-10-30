@@ -65,6 +65,7 @@ declare_args() {
 default_configs = [
   "//gn/standalone:default",
   "//gn/standalone:extra_warnings",
+  "//gn/standalone:thread_safety_analysis",
   "//gn/standalone:no_exceptions",
   "//gn/standalone:no_rtti",
   "//gn/standalone:visibility_hidden",

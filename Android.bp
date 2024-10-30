@@ -2068,11 +2068,13 @@ cc_library_static {
 cc_defaults {
     name: "perfetto_defaults",
     cflags: [
+        "-D_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS=1-DPERFETTO_ENABLE_THREAD_SAFETY_ANNOTATIONS=1",
         "-O2",
         "-Wno-error=return-type",
         "-Wno-sign-compare",
         "-Wno-sign-promo",
         "-Wno-unused-parameter",
+        "-Wthread-safety",
         "-fvisibility=hidden",
     ],
     include_dirs: [

@@ -1225,6 +1225,9 @@ def create_blueprint_for_targets(gn: GnParser, targets: List[str]):
       '-Wno-unused-parameter',
       '-fvisibility=hidden',
       '-O2',
+      '-Wthread-safety',
+      '-D_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS=1'
+      '-DPERFETTO_ENABLE_THREAD_SAFETY_ANNOTATIONS=1',
   ])
   defaults.user_debug_flag = True
   defaults.lto = True
