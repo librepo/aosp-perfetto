@@ -40,6 +40,30 @@
       ],
       "revId": "e70fa7c794d970f61b2e643c720c9675f92be17a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0719e618_2db22f7b",
+        "filename": "src/base/unix_task_runner.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-10-30T23:19:12Z",
+      "side": 1,
+      "message": "Yes, we can annotate this method with `PERFETTO_NO_THREAD_SAFETY_ANALYSIS` and keep the behaviour change free here and fix the issue in the follow-up CL.\n\nHowever, I\u0027d rather mention in the CL description that we \"... also fix an issue found by the introduced static analysis\" instead, since we also slightly change the code in `watchdog_posix.cc` (even though the behaviour is the same).\n\nWDYT?",
+      "parentUuid": "c9bdb83c_f0960468",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 3
+      },
+      "revId": "e70fa7c794d970f61b2e643c720c9675f92be17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
