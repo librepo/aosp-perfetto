@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c0ea73_88aadf62",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/layout_functions.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-30T11:56:00Z",
+      "side": 1,
+      "message": "Please write the function name first. Like `FUNC: ts cannot be negative`. Here and below.",
+      "range": {
+        "startLine": 153,
+        "startChar": 28,
+        "endLine": 153,
+        "endChar": 31
+      },
+      "revId": "5fb20bc65a358eece3b7b45baefd2118bc0c179b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
