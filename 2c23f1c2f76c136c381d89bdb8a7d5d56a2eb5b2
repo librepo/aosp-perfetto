@@ -135,6 +135,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "daea2b36_3efdc726",
+        "filename": "ui/src/core/load_trace.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-30T17:19:15Z",
+      "side": 1,
+      "message": "It won\u0027t be the stdlib in the future, we should not limit ourselves in thinking.",
+      "parentUuid": "14c542a3_2382cf58",
+      "range": {
+        "startLine": 213,
+        "startChar": 8,
+        "endLine": 213,
+        "endChar": 18
+      },
+      "revId": "2c23f1c2f76c136c381d89bdb8a7d5d56a2eb5b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "103d2b53_a6b6b056",
         "filename": "ui/src/core/sql_stdlib_impl.ts",
         "patchSetId": 6

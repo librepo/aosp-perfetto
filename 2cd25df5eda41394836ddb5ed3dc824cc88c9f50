@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcdeec09_877db475",
+        "filename": "ui/src/core/fake_trace_impl.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-30T17:19:15Z",
+      "side": 1,
+      "message": "no sql modules",
+      "range": {
+        "startLine": 71,
+        "startChar": 18,
+        "endLine": 72,
+        "endChar": 25
+      },
+      "revId": "2cd25df5eda41394836ddb5ed3dc824cc88c9f50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
