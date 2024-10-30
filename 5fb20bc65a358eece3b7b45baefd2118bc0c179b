@@ -22,6 +22,30 @@
       },
       "revId": "5fb20bc65a358eece3b7b45baefd2118bc0c179b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95204526_f08deb21",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/layout_functions.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-30T13:29:11Z",
+      "side": 1,
+      "message": "It seems it\u0027s automatically prepended when I tested it, so adding it here resulted in the name being repeated.",
+      "parentUuid": "18c0ea73_88aadf62",
+      "range": {
+        "startLine": 153,
+        "startChar": 28,
+        "endLine": 153,
+        "endChar": 31
+      },
+      "revId": "5fb20bc65a358eece3b7b45baefd2118bc0c179b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
