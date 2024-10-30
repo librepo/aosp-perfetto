@@ -94,6 +94,15 @@ config("extra_warnings") {
       # TODO(primiano): -Wswitch-default could be useful but will require a mass
       # codebase cleanup.
       "-Wno-switch-default",
+
+      # thread safety analysis
+      "-Wthread-safety",
+      "-Wno-thread-safety-negative",
+    ]
+
+    defines = [
+      # thread safety analysis
+      "_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS=1",
     ]
   } else if (is_gcc) {
     # Use return std::move(...) for compatibility with old GCC compilers.
@@ -121,6 +130,16 @@ config("extra_warnings") {
     # enough to handle this.
     cflags_cc += [ "-Wno-nonnull" ]
   }
+}
+
+config("thread_safety_analysis") {
+  #  if (is_clang) {
+  #    cflags = [
+  #      "-Wthread-safety",
+  #      "-Wno-thread-safety-negative",
+  #    ]
+  #    defines = [ "_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS=1" ]
+  #  }
 }
 
 config("no_exceptions") {
