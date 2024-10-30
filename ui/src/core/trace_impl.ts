@@ -43,6 +43,8 @@ import {RouteArgs} from '../public/route_schema';
 import {CORE_PLUGIN_ID} from './plugin_manager';
 import {Analytics} from '../public/analytics';
 import {getOrCreate} from '../base/utils';
+import {SqlModules} from '../public/sql_modules';
+import {SqlModulesJsonSchemaType, SqlModulesImpl} from './sql_modules_impl';
 
 /**
  * Handles the per-trace state of the UI
@@ -70,18 +72,25 @@ class TraceContext implements Disposable {
   readonly pivotTableMgr;
   readonly trash = new DisposableStack();
   readonly eventListeners = new Map<keyof EventListeners, Array<unknown>>();
+  readonly sqlModules: SqlModules;
 
   // List of errors that were encountered while loading the trace by the TS
   // code. These are on top of traceInfo.importErrors, which is a summary of
   // what TraceProcessor reports on the stats table at import time.
   readonly loadingErrors: string[] = [];
 
-  constructor(gctx: AppContext, engine: EngineBase, traceInfo: TraceInfo) {
+  constructor(
+    gctx: AppContext,
+    engine: EngineBase,
+    traceInfo: TraceInfo,
+    docs: SqlModulesJsonSchemaType,
+  ) {
     this.appCtx = gctx;
     this.engine = engine;
     this.trash.use(engine);
     this.traceInfo = traceInfo;
     this.timeline = new TimelineImpl(traceInfo);
+    this.sqlModules = new SqlModulesImpl(docs);
 
     this.scrollHelper = new ScrollHelper(
       this.traceInfo,
@@ -179,11 +188,13 @@ export class TraceImpl implements Trace {
     appImpl: AppImpl,
     engine: EngineBase,
     traceInfo: TraceInfo,
+    sqlModulesJsonDocs: SqlModulesJsonSchemaType,
   ): TraceImpl {
     const traceCtx = new TraceContext(
       appImpl.__appCtxForTraceImplCtor,
       engine,
       traceInfo,
+      sqlModulesJsonDocs,
     );
     const traceImpl = new TraceImpl(appImpl, traceCtx);
     return traceImpl;
@@ -261,6 +272,10 @@ export class TraceImpl implements Trace {
     }
     const pluginArgs = traceSource.pluginArgs;
     return (pluginArgs ?? {})[this.pluginId];
+  }
+
+  get sqlModulesSchema() {
+    return this.traceCtx.sqlModules;
   }
 
   get engine() {

@@ -64,10 +64,12 @@ export function createFakeTraceImpl(args: FakeTraceImplArgs = {}) {
     uuid: '',
     cached: false,
   };
+
   return TraceImpl.createInstanceForCore(
     AppImpl.instance,
     new FakeEngine(args.allowQueries ?? false),
     fakeTraceInfo,
+    /* no sql modules*/ [],
   );
 }
 
