@@ -15,26 +15,13 @@
 import {assertExists} from '../base/logging';
 import {Registry} from '../base/registry';
 import {App} from '../public/app';
-import {
-  MetricVisualisation,
-  PerfettoPlugin,
-  PerfettoPluginStatic,
-} from '../public/plugin';
-import {Trace} from '../public/trace';
+import {MetricVisualisation, PerfettoPlugin} from '../public/plugin';
 import {defaultPlugins} from './default_plugins';
 import {featureFlags, Flag} from './feature_flags';
 import {TraceImpl} from './trace_impl';
 
 // The pseudo plugin id used for the core instance of AppImpl.
 export const CORE_PLUGIN_ID = '__core__';
-
-function makePlugin(
-  desc: PerfettoPluginStatic<PerfettoPlugin>,
-  trace: Trace,
-): PerfettoPlugin {
-  const PluginClass = desc;
-  return new PluginClass(trace);
-}
 
 // This interface injects AppImpl's methods into PluginManager to avoid
 // circular dependencies between PluginManager and AppImpl.
@@ -46,7 +33,7 @@ export interface PluginAppInterface {
 // Contains information about a plugin.
 export interface PluginWrapper {
   // A reference to the plugin descriptor
-  readonly desc: PerfettoPluginStatic<PerfettoPlugin>;
+  readonly desc: PerfettoPlugin<unknown>;
 
   // The feature flag used to allow users to change whether this plugin should
   // be enabled or not.
@@ -59,7 +46,7 @@ export interface PluginWrapper {
   // plugin data
   traceContext?: {
     // The concrete plugin instance, created on trace load.
-    readonly instance: PerfettoPlugin;
+    readonly instance?: unknown;
 
     // How long it took for the plugin's onTraceLoad() function to run.
     readonly loadTimeMs: number;
@@ -72,7 +59,7 @@ export class PluginManagerImpl {
 
   constructor(private readonly app: PluginAppInterface) {}
 
-  registerPlugin(desc: PerfettoPluginStatic<PerfettoPlugin>) {
+  registerPlugin(desc: PerfettoPlugin<unknown>) {
     const flagId = `plugin_${desc.id}`;
     const name = `Plugin: ${desc.id}`;
     const flag = featureFlags.register({
@@ -122,8 +109,7 @@ export class PluginManagerImpl {
         beforeEach?.(p.desc.id);
         const trace = traceCore.forkForPlugin(p.desc.id);
         const before = performance.now();
-        const instance = makePlugin(p.desc, trace);
-        await instance.onTraceLoad?.(trace);
+        const instance = await p.desc.onTraceLoad?.(trace);
         const loadTimeMs = performance.now() - before;
         p.traceContext = {
           instance,
@@ -151,9 +137,7 @@ export class PluginManagerImpl {
     return this.registry.tryGet(id);
   }
 
-  getPlugin<T extends PerfettoPlugin>(
-    pluginDescriptor: PerfettoPluginStatic<T>,
-  ): T {
+  getPlugin<T>(pluginDescriptor: PerfettoPlugin<T>): T {
     const plugin = this.registry.get(pluginDescriptor.id);
     return assertExists(plugin.traceContext).instance as T;
   }

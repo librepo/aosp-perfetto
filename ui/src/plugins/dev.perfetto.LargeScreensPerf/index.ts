@@ -13,10 +13,9 @@
 // limitations under the License.
 
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.LargeScreensPerf';
+export default {
+  id: 'dev.perfetto.LargeScreensPerf',
   async onTraceLoad(ctx: Trace): Promise<void> {
     ctx.commands.registerCommand({
       id: 'dev.perfetto.LargeScreensPerf#PinUnfoldLatencyTracks',
@@ -40,5 +39,5 @@ export default class implements PerfettoPlugin {
         });
       },
     });
-  }
-}
+  },
+};

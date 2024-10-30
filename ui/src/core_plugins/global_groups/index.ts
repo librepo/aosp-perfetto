@@ -12,7 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {PerfettoPlugin} from '../../public/plugin';
 import {Trace} from '../../public/trace';
 import {TrackNode} from '../../public/workspace';
 
@@ -49,8 +48,8 @@ const CHROME_TRACK_GROUP = 'Chrome Global Tracks';
 const MISC_GROUP = 'Misc Global Tracks';
 
 // This plugin is responsible for organizing all the global tracks.
-export default class implements PerfettoPlugin {
-  static readonly id = 'perfetto.GlobalGroups';
+export default {
+  id: 'perfetto.GlobalGroups',
   async onTraceLoad(trace: Trace): Promise<void> {
     trace.addEventListener('traceready', () => {
       groupGlobalIonTracks(trace);
@@ -90,8 +89,8 @@ export default class implements PerfettoPlugin {
         rootLevelChildren[0].expand();
       }
     });
-  }
-}
+  },
+};
 
 function groupGlobalIonTracks(trace: Trace): void {
   const ionTracks: TrackNode[] = [];

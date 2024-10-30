@@ -13,31 +13,31 @@
 // limitations under the License.
 
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {addDebugSliceTrack} from '../../public/debug_tracks';
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.AndroidNetwork';
-  // Adds a debug track using the provided query and given columns. The columns
-  // must be start with ts, dur, and a name column. The name column and all
-  // following columns are shown as arguments in slice details.
-  async addSimpleTrack(
-    ctx: Trace,
-    trackName: string,
-    tableOrQuery: string,
-    columns: string[],
-  ): Promise<void> {
-    await addDebugSliceTrack(
-      ctx,
-      {
-        sqlSource: `SELECT ${columns.join(',')} FROM ${tableOrQuery}`,
-        columns: columns,
-      },
-      trackName,
-      {ts: columns[0], dur: columns[1], name: columns[2]},
-      columns.slice(2),
-    );
-  }
+// Adds a debug track using the provided query and given columns. The columns
+// must be start with ts, dur, and a name column. The name column and all
+// following columns are shown as arguments in slice details.
+async function addSimpleTrack(
+  ctx: Trace,
+  trackName: string,
+  tableOrQuery: string,
+  columns: string[],
+): Promise<void> {
+  await addDebugSliceTrack(
+    ctx,
+    {
+      sqlSource: `SELECT ${columns.join(',')} FROM ${tableOrQuery}`,
+      columns: columns,
+    },
+    trackName,
+    {ts: columns[0], dur: columns[1], name: columns[2]},
+    columns.slice(2),
+  );
+}
+
+export default {
+  id: 'dev.perfetto.AndroidNetwork',
 
   async onTraceLoad(ctx: Trace): Promise<void> {
     ctx.commands.registerCommand({
@@ -50,7 +50,7 @@ export default class implements PerfettoPlugin {
         }
 
         await ctx.engine.query(`SELECT IMPORT('android.battery_stats');`);
-        await this.addSimpleTrack(
+        await addSimpleTrack(
           ctx,
           track,
           `(SELECT *
@@ -89,7 +89,7 @@ export default class implements PerfettoPlugin {
 
         // The first group column is used for the slice name.
         const groupCols = groupby.replaceAll(' ', '').split(',');
-        await this.addSimpleTrack(
+        await addSimpleTrack(
           ctx,
           trackName ?? 'Network Activity',
           `android_network_activity_${suffix}`,
@@ -97,5 +97,5 @@ export default class implements PerfettoPlugin {
         );
       },
     });
-  }
-}
+  },
+};

@@ -15,7 +15,6 @@
 import {TrackData} from '../../common/track_data';
 import {PERF_SAMPLES_PROFILE_TRACK_KIND} from '../../public/track_kinds';
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {NUM, NUM_NULL, STR_NULL} from '../../trace_processor/query_result';
 import {assertExists} from '../../base/logging';
 import {
@@ -37,8 +36,8 @@ function makeUriForProc(upid: number) {
   return `/process_${upid}/perf_samples_profile`;
 }
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.PerfSamplesProfile';
+export default {
+  id: 'dev.perfetto.PerfSamplesProfile',
   async onTraceLoad(ctx: Trace): Promise<void> {
     const pResult = await ctx.engine.query(`
       select distinct upid
@@ -119,8 +118,8 @@ export default class implements PerfettoPlugin {
     ctx.addEventListener('traceready', async () => {
       await selectPerfSample(ctx);
     });
-  }
-}
+  },
+};
 
 async function selectPerfSample(ctx: Trace) {
   const profile = await assertExists(ctx.engine).query(`

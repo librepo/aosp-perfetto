@@ -16,28 +16,14 @@ import {Trace} from './trace';
 import {App} from './app';
 
 /**
- * This interface defines the shape of the plugins's class constructor (i.e. the
- * the constructor and all static members of the plugin's class.
- *
- * This class constructor is registered with the core.
- *
- * On trace load, the core will create a new class instance by calling new on
- * this constructor and then call its onTraceLoad() function.
+ * This interface defines the shape of the a perfetto plugin.
  */
-export interface PerfettoPluginStatic<T extends PerfettoPlugin> {
+export interface PerfettoPlugin<T> {
   readonly id: string;
-  readonly dependencies?: ReadonlyArray<PerfettoPluginStatic<PerfettoPlugin>>;
+  readonly dependencies?: ReadonlyArray<PerfettoPlugin<unknown>>;
   onActivate?(app: App): void;
+  onTraceLoad?(ctx: Trace): Promise<T>;
   metricVisualisations?(): MetricVisualisation[];
-  new (trace: Trace): T;
-}
-
-/**
- * This interface defines the shape of a plugin's trace-scoped instance, which
- * is created from the class constructor above at trace load time.
- */
-export interface PerfettoPlugin {
-  onTraceLoad?(ctx: Trace): Promise<void>;
 }
 
 export interface MetricVisualisation {
@@ -74,5 +60,5 @@ export interface MetricVisualisation {
 }
 
 export interface PluginManager {
-  getPlugin<T extends PerfettoPlugin>(plugin: PerfettoPluginStatic<T>): T;
+  getPlugin<T>(plugin: PerfettoPlugin<T>): T;
 }

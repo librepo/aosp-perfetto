@@ -14,13 +14,12 @@
 
 import {OmniboxMode} from '../../core/omnibox_manager';
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {AppImpl} from '../../core/app_impl';
 import {getTimeSpanOfSelectionOrVisibleWindow} from '../../public/utils';
 import {exists} from '../../base/utils';
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'perfetto.TrackUtils';
+export default {
+  id: 'perfetto.TrackUtils',
   async onTraceLoad(ctx: Trace): Promise<void> {
     ctx.commands.registerCommand({
       id: 'perfetto.RunQueryInSelectedTimeWindow',
@@ -83,5 +82,5 @@ export default class implements PerfettoPlugin {
         id && ctx.workspace.getTrackById(id)?.pin();
       },
     });
-  }
-}
+  },
+};

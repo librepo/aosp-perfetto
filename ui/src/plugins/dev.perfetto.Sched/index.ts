@@ -15,14 +15,13 @@
 import {sqlTableRegistry} from '../../frontend/widgets/sql/table/sql_table_registry';
 import {TrackNode} from '../../public/workspace';
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {ActiveCPUCountTrack, CPUType} from './active_cpu_count';
 import {RunnableThreadCountTrack} from './runnable_thread_count';
 import {getSchedTable} from './table';
 import {extensions} from '../../public/lib/extensions';
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.Sched';
+export default {
+  id: 'dev.perfetto.Sched',
   async onTraceLoad(ctx: Trace) {
     const runnableThreadCountUri = `/runnable_thread_count`;
     ctx.tracks.registerTrack({
@@ -79,8 +78,8 @@ export default class implements PerfettoPlugin {
         });
       },
     });
-  }
-}
+  },
+};
 
 function uriForActiveCPUCountTrack(cpuType?: CPUType): string {
   const prefix = `/active_cpus`;

@@ -15,7 +15,6 @@
 import {NUM, STR_NULL} from '../../trace_processor/query_result';
 import {AsyncSliceTrack} from '../dev.perfetto.AsyncSlices/async_slice_track';
 import {NewTrackArgs} from '../../frontend/track';
-import {PerfettoPlugin} from '../../public/plugin';
 import {Trace} from '../../public/trace';
 import {TrackNode} from '../../public/workspace';
 import {SLICE_TRACK_KIND} from '../../public/track_kinds';
@@ -47,9 +46,9 @@ class SuspendResumeSliceTrack extends AsyncSliceTrack {
   }
 }
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'org.kernel.SuspendResumeLatency';
-  static readonly dependencies = [ThreadPlugin];
+export default {
+  id: 'org.kernel.SuspendResumeLatency',
+  dependencies: [ThreadPlugin],
 
   async onTraceLoad(ctx: Trace): Promise<void> {
     const threads = ctx.plugins.getPlugin(ThreadPlugin).getThreadMap();
@@ -106,5 +105,5 @@ export default class implements PerfettoPlugin {
     // Display the track in the UI.
     const track = new TrackNode({uri, title: displayName});
     ctx.workspace.addChildInOrder(track);
-  }
-}
+  },
+};

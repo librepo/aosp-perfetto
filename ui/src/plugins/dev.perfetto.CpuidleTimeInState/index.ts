@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {CounterOptions} from '../../frontend/base_counter_track';
 import {TrackNode} from '../../public/workspace';
 import {
@@ -21,37 +20,37 @@ import {
   SimpleCounterTrackConfig,
 } from '../../frontend/simple_counter_track';
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.CpuidleTimeInState';
-  private addCounterTrack(
-    ctx: Trace,
-    name: string,
-    query: string,
-    group?: TrackNode,
-    options?: Partial<CounterOptions>,
-  ): void {
-    const config: SimpleCounterTrackConfig = {
-      data: {
-        sqlSource: query,
-        columns: ['ts', 'value'],
-      },
-      columns: {ts: 'ts', value: 'value'},
-      options,
-    };
+function addCounterTrack(
+  ctx: Trace,
+  name: string,
+  query: string,
+  group?: TrackNode,
+  options?: Partial<CounterOptions>,
+): void {
+  const config: SimpleCounterTrackConfig = {
+    data: {
+      sqlSource: query,
+      columns: ['ts', 'value'],
+    },
+    columns: {ts: 'ts', value: 'value'},
+    options,
+  };
 
-    const uri = `/cpuidle_time_in_state_${name}`;
-    ctx.tracks.registerTrack({
-      uri,
-      title: name,
-      track: new SimpleCounterTrack(ctx, {trackUri: uri}, config),
-    });
-    const track = new TrackNode({uri, title: name});
+  const uri = `/cpuidle_time_in_state_${name}`;
+  ctx.tracks.registerTrack({
+    uri,
+    title: name,
+    track: new SimpleCounterTrack(ctx, {trackUri: uri}, config),
+  });
+  const track = new TrackNode({uri, title: name});
 
-    if (group) {
-      group.addChildInOrder(track);
-    }
+  if (group) {
+    group.addChildInOrder(track);
   }
+}
 
+export default {
+  id: 'dev.perfetto.CpuidleTimeInState',
   async onTraceLoad(ctx: Trace): Promise<void> {
     const group = new TrackNode({
       title: 'Cpuidle Time In State',
@@ -65,14 +64,14 @@ export default class implements PerfettoPlugin {
     );
     const it = result.iter({state_name: 'str'});
     for (; it.valid(); it.next()) {
-      this.addCounterTrack(
+      addCounterTrack(
         ctx,
         it.state_name,
         `select
-            ts,
-            idle_percentage as value
-        from cpu_idle_time_in_state_counters
-        where state_name='${it.state_name}'`,
+              ts,
+              idle_percentage as value
+          from cpu_idle_time_in_state_counters
+          where state_name='${it.state_name}'`,
         group,
         {unit: 'percent'},
       );
@@ -80,5 +79,5 @@ export default class implements PerfettoPlugin {
     if (group.hasChildren) {
       ctx.workspace.addChildInOrder(group);
     }
-  }
-}
+  },
+};

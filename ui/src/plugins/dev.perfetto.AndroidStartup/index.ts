@@ -14,14 +14,13 @@
 
 import {LONG} from '../../trace_processor/query_result';
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {
   SimpleSliceTrack,
   SimpleSliceTrackConfig,
 } from '../../frontend/simple_slice_track';
 import {TrackNode} from '../../public/workspace';
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.AndroidStartup';
+export default {
+  id: 'dev.perfetto.AndroidStartup',
   async onTraceLoad(ctx: Trace): Promise<void> {
     const e = ctx.engine;
     await e.query(`
@@ -46,13 +45,13 @@ export default class implements PerfettoPlugin {
           FROM android_startup_opinionated_breakdown
     `;
 
-    const trackNode = this.loadStartupTrack(
+    const trackNode = loadStartupTrack(
       ctx,
       trackSource,
       `/android_startups`,
       'Android App Startups',
     );
-    const trackBreakdownNode = this.loadStartupTrack(
+    const trackBreakdownNode = loadStartupTrack(
       ctx,
       trackBreakdownSource,
       `/android_startups_breakdown`,
@@ -61,29 +60,29 @@ export default class implements PerfettoPlugin {
 
     ctx.workspace.addChildInOrder(trackNode);
     trackNode.addChildLast(trackBreakdownNode);
-  }
+  },
+};
 
-  private loadStartupTrack(
-    ctx: Trace,
-    sqlSource: string,
-    uri: string,
-    title: string,
-  ): TrackNode {
-    const config: SimpleSliceTrackConfig = {
-      data: {
-        sqlSource,
-        columns: ['ts', 'dur', 'name'],
-      },
-      columns: {ts: 'ts', dur: 'dur', name: 'name'},
-      argColumns: [],
-    };
-    const track = new SimpleSliceTrack(ctx, {trackUri: uri}, config);
-    ctx.tracks.registerTrack({
-      uri,
-      title,
-      track,
-    });
-    // Needs a sort order lower than 'Ftrace Events' so that it is prioritized in the UI.
-    return new TrackNode({title, uri, sortOrder: -6});
-  }
+function loadStartupTrack(
+  ctx: Trace,
+  sqlSource: string,
+  uri: string,
+  title: string,
+): TrackNode {
+  const config: SimpleSliceTrackConfig = {
+    data: {
+      sqlSource,
+      columns: ['ts', 'dur', 'name'],
+    },
+    columns: {ts: 'ts', dur: 'dur', name: 'name'},
+    argColumns: [],
+  };
+  const track = new SimpleSliceTrack(ctx, {trackUri: uri}, config);
+  ctx.tracks.registerTrack({
+    uri,
+    title,
+    track,
+  });
+  // Needs a sort order lower than 'Ftrace Events' so that it is prioritized in the UI.
+  return new TrackNode({title, uri, sortOrder: -6});
 }

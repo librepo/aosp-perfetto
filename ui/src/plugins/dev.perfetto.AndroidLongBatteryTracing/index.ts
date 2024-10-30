@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {Engine} from '../../trace_processor/engine';
 import {
   SimpleSliceTrack,
@@ -1100,8 +1099,7 @@ const BT_ACTIVITY = `
   from step2
 `;
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.AndroidLongBatteryTracing';
+class Plugin {
   private readonly groups = new Map<string, TrackNode>();
 
   private addTrack(ctx: Trace, track: TrackNode, groupName?: string): void {
@@ -1906,8 +1904,12 @@ export default class implements PerfettoPlugin {
     await this.addHighCpu(ctx, features);
     await this.addContainedTraces(ctx, containedTraces);
   }
-
-  async onTraceLoad(ctx: Trace): Promise<void> {
-    await this.addTracks(ctx);
-  }
 }
+
+export default {
+  id: 'dev.perfetto.AndroidLongBatteryTracing',
+  async onTraceLoad(ctx: Trace) {
+    const plugin = new Plugin();
+    await plugin.addTracks(ctx);
+  },
+};

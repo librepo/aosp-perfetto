@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import {LONG} from '../../trace_processor/query_result';
-import {PerfettoPlugin} from '../../public/plugin';
 import {Trace} from '../../public/trace';
 import {
   SimpleSliceTrack,
@@ -22,8 +21,8 @@ import {
 import {TrackNode} from '../../public/workspace';
 import {getOrCreateUserInteractionGroup} from '../../public/standard_groups';
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'com.android.InputEvents';
+export default {
+  id: 'com.android.InputEvents',
 
   async onTraceLoad(ctx: Trace): Promise<void> {
     const cnt = await ctx.engine.query(`
@@ -65,5 +64,5 @@ export default class implements PerfettoPlugin {
     const node = new TrackNode({uri, title});
     const group = getOrCreateUserInteractionGroup(ctx.workspace);
     group.addChildInOrder(node);
-  }
-}
+  },
+};

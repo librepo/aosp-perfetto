@@ -14,7 +14,6 @@
 
 import {Trace} from '../../public/trace';
 import {App} from '../../public/app';
-import {PerfettoPlugin} from '../../public/plugin';
 
 declare global {
   interface Window {
@@ -22,19 +21,20 @@ declare global {
   }
 }
 
-export default class Plugin implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.BookmarkletApi';
-  static bookmarkletPluginCtx: App;
+let bookmarkletPluginCtx: App;
 
-  static onActivate(pluginCtx: App): void {
-    this.bookmarkletPluginCtx = pluginCtx;
+export default {
+  id: 'dev.perfetto.BookmarkletApi',
+
+  onActivate(pluginCtx: App): void {
+    bookmarkletPluginCtx = pluginCtx;
     window.ctx = pluginCtx;
-  }
+  },
 
   async onTraceLoad(trace: Trace): Promise<void> {
     window.ctx = trace;
     trace.trash.defer(() => {
-      window.ctx = Plugin.bookmarkletPluginCtx;
+      window.ctx = bookmarkletPluginCtx;
     });
-  }
-}
+  },
+};

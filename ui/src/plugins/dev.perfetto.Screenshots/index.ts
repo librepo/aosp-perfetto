@@ -15,11 +15,10 @@
 import {TrackNode} from '../../public/workspace';
 import {NUM} from '../../trace_processor/query_result';
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {ScreenshotsTrack} from './screenshots_track';
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.Screenshots';
+export default {
+  id: 'dev.perfetto.Screenshots',
   async onTraceLoad(ctx: Trace): Promise<void> {
     const res = await ctx.engine.query(`
       INCLUDE PERFETTO MODULE android.screenshots;
@@ -46,5 +45,5 @@ export default class implements PerfettoPlugin {
       const trackNode = new TrackNode({uri, title, sortOrder: -60});
       ctx.workspace.addChildInOrder(trackNode);
     }
-  }
-}
+  },
+};

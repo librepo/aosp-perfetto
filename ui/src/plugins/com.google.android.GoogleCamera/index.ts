@@ -13,17 +13,16 @@
 // limitations under the License.
 
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import * as cameraConstants from './googleCameraConstants';
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'com.google.android.GoogleCamera';
+export default {
+  id: 'com.google.android.GoogleCamera',
   async onTraceLoad(ctx: Trace): Promise<void> {
     ctx.commands.registerCommand({
       id: 'com.google.android.GoogleCamera#LoadGoogleCameraStartupView',
       name: 'Load google camera startup view',
       callback: () => {
-        this.loadGCAStartupView(ctx);
+        loadGCAStartupView(ctx);
       },
     });
 
@@ -40,23 +39,23 @@ export default class implements PerfettoPlugin {
         ) {
           return item.trim();
         });
-        this.pinTracks(ctx, trackNameList);
+        pinTracks(ctx, trackNameList);
       },
     });
-  }
+  },
+};
 
-  private loadGCAStartupView(ctx: Trace) {
-    this.pinTracks(ctx, cameraConstants.MAIN_THREAD_TRACK);
-    this.pinTracks(ctx, cameraConstants.STARTUP_RELATED_TRACKS);
-  }
+function loadGCAStartupView(ctx: Trace) {
+  pinTracks(ctx, cameraConstants.MAIN_THREAD_TRACK);
+  pinTracks(ctx, cameraConstants.STARTUP_RELATED_TRACKS);
+}
 
-  private pinTracks(ctx: Trace, trackNames: ReadonlyArray<string>) {
-    ctx.workspace.flatTracks.forEach((track) => {
-      trackNames.forEach((trackName) => {
-        if (track.title.match(trackName)) {
-          track.pin();
-        }
-      });
+function pinTracks(ctx: Trace, trackNames: ReadonlyArray<string>) {
+  ctx.workspace.flatTracks.forEach((track) => {
+    trackNames.forEach((trackName) => {
+      if (track.title.match(trackName)) {
+        track.pin();
+      }
     });
-  }
+  });
 }

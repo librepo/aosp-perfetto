@@ -16,7 +16,6 @@ import {removeFalsyValues} from '../../base/array_utils';
 import {TrackNode} from '../../public/workspace';
 import {SLICE_TRACK_KIND} from '../../public/track_kinds';
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {getThreadUriPrefix, getTrackName} from '../../public/utils';
 import {NUM, NUM_NULL, STR, STR_NULL} from '../../trace_processor/query_result';
 import {AsyncSliceTrack} from './async_slice_track';
@@ -31,14 +30,14 @@ import {sqlTableRegistry} from '../../frontend/widgets/sql/table/sql_table_regis
 import {getSliceTable} from './table';
 import {extensions} from '../../public/lib/extensions';
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.AsyncSlices';
+export default {
+  id: 'dev.perfetto.AsyncSlices',
   async onTraceLoad(ctx: Trace): Promise<void> {
     const trackIdsToUris = new Map<number, string>();
 
-    await this.addGlobalAsyncTracks(ctx, trackIdsToUris);
-    await this.addProcessAsyncSliceTracks(ctx, trackIdsToUris);
-    await this.addThreadAsyncSliceTracks(ctx, trackIdsToUris);
+    await addGlobalAsyncTracks(ctx, trackIdsToUris);
+    await addProcessAsyncSliceTracks(ctx, trackIdsToUris);
+    await addThreadAsyncSliceTracks(ctx, trackIdsToUris);
 
     ctx.selection.registerSqlSelectionResolver({
       sqlTableName: 'slice',
@@ -87,17 +86,18 @@ export default class implements PerfettoPlugin {
         });
       },
     });
-  }
+  },
+};
 
-  async addGlobalAsyncTracks(
-    ctx: Trace,
-    trackIdsToUris: Map<number, string>,
-  ): Promise<void> {
-    const {engine} = ctx;
-    // TODO(stevegolton): The track exclusion logic is currently a hack. This will be replaced
-    // by a mechanism for more specific plugins to override tracks from more generic plugins.
-    const suspendResumeLatencyTrackName = 'Suspend/Resume Latency';
-    const rawGlobalAsyncTracks = await engine.query(`
+async function addGlobalAsyncTracks(
+  ctx: Trace,
+  trackIdsToUris: Map<number, string>,
+): Promise<void> {
+  const {engine} = ctx;
+  // TODO(stevegolton): The track exclusion logic is currently a hack. This will be replaced
+  // by a mechanism for more specific plugins to override tracks from more generic plugins.
+  const suspendResumeLatencyTrackName = 'Suspend/Resume Latency';
+  const rawGlobalAsyncTracks = await engine.query(`
       include perfetto module graphs.search;
       include perfetto module viz.summary.tracks;
 
@@ -161,73 +161,73 @@ export default class implements PerfettoPlugin {
       where s.id is null
       order by name
     `);
-    const it = rawGlobalAsyncTracks.iter({
-      name: STR_NULL,
-      parentId: NUM_NULL,
-      trackIds: STR,
-      maxDepth: NUM_NULL,
+  const it = rawGlobalAsyncTracks.iter({
+    name: STR_NULL,
+    parentId: NUM_NULL,
+    trackIds: STR,
+    maxDepth: NUM_NULL,
+  });
+
+  // Create a map of track nodes by id
+  const trackMap = new Map<
+    number,
+    {parentId: number | null; trackNode: TrackNode}
+  >();
+
+  for (; it.valid(); it.next()) {
+    const rawName = it.name === null ? undefined : it.name;
+    const title = getTrackName({
+      name: rawName,
+      kind: SLICE_TRACK_KIND,
     });
+    const rawTrackIds = it.trackIds;
+    const trackIds = rawTrackIds.split(',').map((v) => Number(v));
+    const maxDepth = it.maxDepth;
 
-    // Create a map of track nodes by id
-    const trackMap = new Map<
-      number,
-      {parentId: number | null; trackNode: TrackNode}
-    >();
-
-    for (; it.valid(); it.next()) {
-      const rawName = it.name === null ? undefined : it.name;
-      const title = getTrackName({
-        name: rawName,
-        kind: SLICE_TRACK_KIND,
+    if (maxDepth === null) {
+      assertTrue(trackIds.length == 1);
+      const trackNode = new TrackNode({title, sortOrder: -25});
+      trackMap.set(trackIds[0], {parentId: it.parentId, trackNode});
+    } else {
+      const uri = `/async_slices_${rawName}_${it.parentId}`;
+      ctx.tracks.registerTrack({
+        uri,
+        title,
+        tags: {
+          trackIds,
+          kind: SLICE_TRACK_KIND,
+          scope: 'global',
+        },
+        track: new AsyncSliceTrack({trace: ctx, uri}, maxDepth, trackIds),
       });
-      const rawTrackIds = it.trackIds;
-      const trackIds = rawTrackIds.split(',').map((v) => Number(v));
-      const maxDepth = it.maxDepth;
-
-      if (maxDepth === null) {
-        assertTrue(trackIds.length == 1);
-        const trackNode = new TrackNode({title, sortOrder: -25});
-        trackMap.set(trackIds[0], {parentId: it.parentId, trackNode});
-      } else {
-        const uri = `/async_slices_${rawName}_${it.parentId}`;
-        ctx.tracks.registerTrack({
-          uri,
-          title,
-          tags: {
-            trackIds,
-            kind: SLICE_TRACK_KIND,
-            scope: 'global',
-          },
-          track: new AsyncSliceTrack({trace: ctx, uri}, maxDepth, trackIds),
-        });
-        const trackNode = new TrackNode({
-          uri,
-          title,
-          sortOrder: it.parentId === undefined ? -25 : 0,
-        });
-        trackIds.forEach((id) => {
-          trackMap.set(id, {parentId: it.parentId, trackNode});
-          trackIdsToUris.set(id, uri);
-        });
-      }
+      const trackNode = new TrackNode({
+        uri,
+        title,
+        sortOrder: it.parentId === undefined ? -25 : 0,
+      });
+      trackIds.forEach((id) => {
+        trackMap.set(id, {parentId: it.parentId, trackNode});
+        trackIdsToUris.set(id, uri);
+      });
     }
-
-    // Attach track nodes to parents / or the workspace if they have no parent
-    trackMap.forEach(({parentId, trackNode}) => {
-      if (exists(parentId)) {
-        const parent = assertExists(trackMap.get(parentId));
-        parent.trackNode.addChildInOrder(trackNode);
-      } else {
-        ctx.workspace.addChildInOrder(trackNode);
-      }
-    });
   }
 
-  async addProcessAsyncSliceTracks(
-    ctx: Trace,
-    trackIdsToUris: Map<number, string>,
-  ): Promise<void> {
-    const result = await ctx.engine.query(`
+  // Attach track nodes to parents / or the workspace if they have no parent
+  trackMap.forEach(({parentId, trackNode}) => {
+    if (exists(parentId)) {
+      const parent = assertExists(trackMap.get(parentId));
+      parent.trackNode.addChildInOrder(trackNode);
+    } else {
+      ctx.workspace.addChildInOrder(trackNode);
+    }
+  });
+}
+
+async function addProcessAsyncSliceTracks(
+  ctx: Trace,
+  trackIdsToUris: Map<number, string>,
+): Promise<void> {
+  const result = await ctx.engine.query(`
       select
         upid,
         t.name as trackName,
@@ -241,75 +241,75 @@ export default class implements PerfettoPlugin {
       where t.name is null or t.name not glob "* Timeline"
     `);
 
-    const it = result.iter({
-      upid: NUM,
-      parentId: NUM_NULL,
-      trackName: STR_NULL,
-      trackIds: STR,
-      processName: STR_NULL,
-      pid: NUM_NULL,
-      maxDepth: NUM,
+  const it = result.iter({
+    upid: NUM,
+    parentId: NUM_NULL,
+    trackName: STR_NULL,
+    trackIds: STR,
+    processName: STR_NULL,
+    pid: NUM_NULL,
+    maxDepth: NUM,
+  });
+
+  const trackMap = new Map<
+    number,
+    {parentId: number | null; upid: number; trackNode: TrackNode}
+  >();
+
+  for (; it.valid(); it.next()) {
+    const upid = it.upid;
+    const trackName = it.trackName;
+    const rawTrackIds = it.trackIds;
+    const trackIds = rawTrackIds.split(',').map((v) => Number(v));
+    const processName = it.processName;
+    const pid = it.pid;
+    const maxDepth = it.maxDepth;
+
+    const kind = SLICE_TRACK_KIND;
+    const title = getTrackName({
+      name: trackName,
+      upid,
+      pid,
+      processName,
+      kind,
     });
 
-    const trackMap = new Map<
-      number,
-      {parentId: number | null; upid: number; trackNode: TrackNode}
-    >();
-
-    for (; it.valid(); it.next()) {
-      const upid = it.upid;
-      const trackName = it.trackName;
-      const rawTrackIds = it.trackIds;
-      const trackIds = rawTrackIds.split(',').map((v) => Number(v));
-      const processName = it.processName;
-      const pid = it.pid;
-      const maxDepth = it.maxDepth;
-
-      const kind = SLICE_TRACK_KIND;
-      const title = getTrackName({
-        name: trackName,
+    const uri = `/process_${upid}/async_slices_${rawTrackIds}`;
+    ctx.tracks.registerTrack({
+      uri,
+      title,
+      tags: {
+        trackIds,
+        kind: SLICE_TRACK_KIND,
+        scope: 'process',
         upid,
-        pid,
-        processName,
-        kind,
-      });
-
-      const uri = `/process_${upid}/async_slices_${rawTrackIds}`;
-      ctx.tracks.registerTrack({
-        uri,
-        title,
-        tags: {
-          trackIds,
-          kind: SLICE_TRACK_KIND,
-          scope: 'process',
-          upid,
-        },
-        track: new AsyncSliceTrack({trace: ctx, uri}, maxDepth, trackIds),
-      });
-      const track = new TrackNode({uri, title, sortOrder: 30});
-      trackIds.forEach((id) => {
-        trackMap.set(id, {trackNode: track, parentId: it.parentId, upid});
-        trackIdsToUris.set(id, uri);
-      });
-    }
-
-    // Attach track nodes to parents / or the workspace if they have no parent
-    trackMap.forEach((t) => {
-      const parent = exists(t.parentId) && trackMap.get(t.parentId);
-      if (parent !== false && parent !== undefined) {
-        parent.trackNode.addChildInOrder(t.trackNode);
-      } else {
-        const processGroup = getOrCreateGroupForProcess(ctx.workspace, t.upid);
-        processGroup.addChildInOrder(t.trackNode);
-      }
+      },
+      track: new AsyncSliceTrack({trace: ctx, uri}, maxDepth, trackIds),
+    });
+    const track = new TrackNode({uri, title, sortOrder: 30});
+    trackIds.forEach((id) => {
+      trackMap.set(id, {trackNode: track, parentId: it.parentId, upid});
+      trackIdsToUris.set(id, uri);
     });
   }
 
-  async addThreadAsyncSliceTracks(
-    ctx: Trace,
-    trackIdsToUris: Map<number, string>,
-  ): Promise<void> {
-    const result = await ctx.engine.query(`
+  // Attach track nodes to parents / or the workspace if they have no parent
+  trackMap.forEach((t) => {
+    const parent = exists(t.parentId) && trackMap.get(t.parentId);
+    if (parent !== false && parent !== undefined) {
+      parent.trackNode.addChildInOrder(t.trackNode);
+    } else {
+      const processGroup = getOrCreateGroupForProcess(ctx.workspace, t.upid);
+      processGroup.addChildInOrder(t.trackNode);
+    }
+  });
+}
+
+async function addThreadAsyncSliceTracks(
+  ctx: Trace,
+  trackIdsToUris: Map<number, string>,
+): Promise<void> {
+  const result = await ctx.engine.query(`
       include perfetto module viz.summary.slices;
       include perfetto module viz.summary.threads;
       include perfetto module viz.threads;
@@ -330,79 +330,78 @@ export default class implements PerfettoPlugin {
       join thread using (utid)
     `);
 
-    const it = result.iter({
-      utid: NUM,
-      parentId: NUM_NULL,
-      upid: NUM_NULL,
-      trackName: STR_NULL,
-      trackIds: STR,
-      maxDepth: NUM,
-      isMainThread: NUM_NULL,
-      isKernelThread: NUM,
-      threadName: STR_NULL,
-      tid: NUM_NULL,
+  const it = result.iter({
+    utid: NUM,
+    parentId: NUM_NULL,
+    upid: NUM_NULL,
+    trackName: STR_NULL,
+    trackIds: STR,
+    maxDepth: NUM,
+    isMainThread: NUM_NULL,
+    isKernelThread: NUM,
+    threadName: STR_NULL,
+    tid: NUM_NULL,
+  });
+
+  const trackMap = new Map<
+    number,
+    {parentId: number | null; utid: number; trackNode: TrackNode}
+  >();
+
+  for (; it.valid(); it.next()) {
+    const {
+      utid,
+      parentId,
+      upid,
+      trackName,
+      isMainThread,
+      isKernelThread,
+      maxDepth,
+      threadName,
+      tid,
+    } = it;
+    const rawTrackIds = it.trackIds;
+    const trackIds = rawTrackIds.split(',').map((v) => Number(v));
+    const title = getTrackName({
+      name: trackName,
+      utid,
+      tid,
+      threadName,
+      kind: 'Slices',
     });
 
-    const trackMap = new Map<
-      number,
-      {parentId: number | null; utid: number; trackNode: TrackNode}
-    >();
-
-    for (; it.valid(); it.next()) {
-      const {
+    const uri = `/${getThreadUriPrefix(upid, utid)}_slice_${rawTrackIds}`;
+    ctx.tracks.registerTrack({
+      uri,
+      title,
+      tags: {
+        trackIds,
+        kind: SLICE_TRACK_KIND,
+        scope: 'thread',
         utid,
-        parentId,
-        upid,
-        trackName,
-        isMainThread,
-        isKernelThread,
-        maxDepth,
-        threadName,
-        tid,
-      } = it;
-      const rawTrackIds = it.trackIds;
-      const trackIds = rawTrackIds.split(',').map((v) => Number(v));
-      const title = getTrackName({
-        name: trackName,
-        utid,
-        tid,
-        threadName,
-        kind: 'Slices',
-      });
-
-      const uri = `/${getThreadUriPrefix(upid, utid)}_slice_${rawTrackIds}`;
-      ctx.tracks.registerTrack({
-        uri,
-        title,
-        tags: {
-          trackIds,
-          kind: SLICE_TRACK_KIND,
-          scope: 'thread',
-          utid,
-          upid: upid ?? undefined,
-          ...(isKernelThread === 1 && {kernelThread: true}),
-        },
-        chips: removeFalsyValues([
-          isKernelThread === 0 && isMainThread === 1 && 'main thread',
-        ]),
-        track: new AsyncSliceTrack({trace: ctx, uri}, maxDepth, trackIds),
-      });
-      const track = new TrackNode({uri, title, sortOrder: 20});
-      trackIds.forEach((id) => {
-        trackMap.set(id, {trackNode: track, parentId, utid});
-        trackIdsToUris.set(id, uri);
-      });
-    }
-
-    // Attach track nodes to parents / or the workspace if they have no parent
-    trackMap.forEach((t) => {
-      const parent = exists(t.parentId) && trackMap.get(t.parentId);
-      if (parent !== false && parent !== undefined) {
-        parent.trackNode.addChildInOrder(t.trackNode);
-      } else {
-        const group = getOrCreateGroupForThread(ctx.workspace, t.utid);
-        group.addChildInOrder(t.trackNode);
-      }
+        upid: upid ?? undefined,
+        ...(isKernelThread === 1 && {kernelThread: true}),
+      },
+      chips: removeFalsyValues([
+        isKernelThread === 0 && isMainThread === 1 && 'main thread',
+      ]),
+      track: new AsyncSliceTrack({trace: ctx, uri}, maxDepth, trackIds),
+    });
+    const track = new TrackNode({uri, title, sortOrder: 20});
+    trackIds.forEach((id) => {
+      trackMap.set(id, {trackNode: track, parentId, utid});
+      trackIdsToUris.set(id, uri);
     });
   }
+
+  // Attach track nodes to parents / or the workspace if they have no parent
+  trackMap.forEach((t) => {
+    const parent = exists(t.parentId) && trackMap.get(t.parentId);
+    if (parent !== false && parent !== undefined) {
+      parent.trackNode.addChildInOrder(t.trackNode);
+    } else {
+      const group = getOrCreateGroupForThread(ctx.workspace, t.utid);
+      group.addChildInOrder(t.trackNode);
+    }
+  });
 }

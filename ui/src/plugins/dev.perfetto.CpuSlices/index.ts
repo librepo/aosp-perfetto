@@ -15,7 +15,6 @@
 import {CPU_SLICE_TRACK_KIND} from '../../public/track_kinds';
 import {Engine} from '../../trace_processor/engine';
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {NUM, STR_NULL} from '../../trace_processor/query_result';
 import {CpuSliceTrack} from './cpu_slice_track';
 import {TrackNode} from '../../public/workspace';
@@ -27,9 +26,9 @@ function uriForSchedTrack(cpu: number): string {
   return `/sched_cpu${cpu}`;
 }
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.CpuSlices';
-  static readonly dependencies = [ThreadPlugin];
+export default {
+  id: 'dev.perfetto.CpuSlices',
+  dependencies: [ThreadPlugin],
 
   async onTraceLoad(ctx: Trace): Promise<void> {
     ctx.selection.registerAreaSelectionAggreagtor(
@@ -40,7 +39,7 @@ export default class implements PerfettoPlugin {
     );
 
     const cpus = ctx.traceInfo.cpus;
-    const cpuToClusterType = await this.getAndroidCpuClusterTypes(ctx.engine);
+    const cpuToClusterType = await getAndroidCpuClusterTypes(ctx.engine);
 
     for (const cpu of cpus) {
       const size = cpuToClusterType.get(cpu);
@@ -82,32 +81,32 @@ export default class implements PerfettoPlugin {
         };
       },
     });
-  }
+  },
+};
 
-  async getAndroidCpuClusterTypes(
-    engine: Engine,
-  ): Promise<Map<number, string>> {
-    const cpuToClusterType = new Map<number, string>();
-    await engine.query(`
+async function getAndroidCpuClusterTypes(
+  engine: Engine,
+): Promise<Map<number, string>> {
+  const cpuToClusterType = new Map<number, string>();
+  await engine.query(`
       include perfetto module android.cpu.cluster_type;
     `);
-    const result = await engine.query(`
+  const result = await engine.query(`
       select cpu, cluster_type as clusterType
       from android_cpu_cluster_mapping
     `);
 
-    const it = result.iter({
-      cpu: NUM,
-      clusterType: STR_NULL,
-    });
+  const it = result.iter({
+    cpu: NUM,
+    clusterType: STR_NULL,
+  });
 
-    for (; it.valid(); it.next()) {
-      const clusterType = it.clusterType;
-      if (clusterType !== null) {
-        cpuToClusterType.set(it.cpu, clusterType);
-      }
+  for (; it.valid(); it.next()) {
+    const clusterType = it.clusterType;
+    if (clusterType !== null) {
+      cpuToClusterType.set(it.cpu, clusterType);
     }
-
-    return cpuToClusterType;
   }
+
+  return cpuToClusterType;
 }

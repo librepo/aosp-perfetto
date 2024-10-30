@@ -14,7 +14,6 @@
 
 import {HEAP_PROFILE_TRACK_KIND} from '../../public/track_kinds';
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {LONG, NUM, STR} from '../../trace_processor/query_result';
 import {HeapProfileTrack} from './heap_profile_track';
 import {getOrCreateGroupForProcess} from '../../public/standard_groups';
@@ -25,8 +24,8 @@ function getUriForTrack(upid: number): string {
   return `/process_${upid}/heap_profile`;
 }
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.HeapProfile';
+export default {
+  id: 'dev.perfetto.HeapProfile',
   async onTraceLoad(ctx: Trace): Promise<void> {
     const it = await ctx.engine.query(`
       select value from stats
@@ -110,8 +109,8 @@ export default class implements PerfettoPlugin {
     ctx.addEventListener('traceready', async () => {
       await selectFirstHeapProfile(ctx);
     });
-  }
-}
+  },
+};
 
 async function selectFirstHeapProfile(ctx: Trace) {
   const query = `

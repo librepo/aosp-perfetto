@@ -14,12 +14,11 @@
 
 import {sqlTableRegistry} from '../../frontend/widgets/sql/table/sql_table_registry';
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {getProcessTable} from './table';
 import {extensions} from '../../public/lib/extensions';
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.Process';
+export default {
+  id: 'dev.perfetto.Process',
   async onTraceLoad(ctx: Trace) {
     sqlTableRegistry['process'] = getProcessTable();
     ctx.commands.registerCommand({
@@ -31,5 +30,5 @@ export default class implements PerfettoPlugin {
         });
       },
     });
-  }
-}
+  },
+};

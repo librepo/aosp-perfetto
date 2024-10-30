@@ -13,15 +13,14 @@
 // limitations under the License.
 
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {
   SimpleSliceTrack,
   SimpleSliceTrackConfig,
 } from '../../frontend/simple_slice_track';
 import {TrackNode} from '../../public/workspace';
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.ExampleNestedTracks';
+export default {
+  id: 'dev.perfetto.ExampleNestedTracks',
   async onTraceLoad(ctx: Trace): Promise<void> {
     const traceStartTime = ctx.traceInfo.start;
     const traceDur = ctx.traceInfo.end - ctx.traceInfo.start;
@@ -57,24 +56,24 @@ export default class implements PerfettoPlugin {
       track,
     });
 
-    this.addNestedTracks(ctx, uri);
-  }
+    addNestedTracks(ctx, uri);
+  },
+};
 
-  private addNestedTracks(ctx: Trace, uri: string): void {
-    const trackRoot = new TrackNode({uri, title: 'Root'});
-    const track1 = new TrackNode({uri, title: '1'});
-    const track2 = new TrackNode({uri, title: '2'});
-    const track11 = new TrackNode({uri, title: '1.1'});
-    const track12 = new TrackNode({uri, title: '1.2'});
-    const track121 = new TrackNode({uri, title: '1.2.1'});
-    const track21 = new TrackNode({uri, title: '2.1'});
+function addNestedTracks(ctx: Trace, uri: string): void {
+  const trackRoot = new TrackNode({uri, title: 'Root'});
+  const track1 = new TrackNode({uri, title: '1'});
+  const track2 = new TrackNode({uri, title: '2'});
+  const track11 = new TrackNode({uri, title: '1.1'});
+  const track12 = new TrackNode({uri, title: '1.2'});
+  const track121 = new TrackNode({uri, title: '1.2.1'});
+  const track21 = new TrackNode({uri, title: '2.1'});
 
-    ctx.workspace.addChildInOrder(trackRoot);
-    trackRoot.addChildLast(track1);
-    trackRoot.addChildLast(track2);
-    track1.addChildLast(track11);
-    track1.addChildLast(track12);
-    track12.addChildLast(track121);
-    track2.addChildLast(track21);
-  }
+  ctx.workspace.addChildInOrder(trackRoot);
+  trackRoot.addChildLast(track1);
+  trackRoot.addChildLast(track2);
+  track1.addChildLast(track11);
+  track1.addChildLast(track12);
+  track12.addChildLast(track121);
+  track2.addChildLast(track21);
 }

@@ -15,7 +15,6 @@
 import {SimpleSliceTrackConfig} from '../../frontend/simple_slice_track';
 import {addDebugSliceTrack} from '../../public/debug_tracks';
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {addAndPinSliceTrack} from './trackUtils';
 import {addQueryResultsTab} from '../../public/lib/query_table/query_result_tab';
 
@@ -215,8 +214,8 @@ const BLOCKING_CALLS_DURING_CUJS_COLUMNS = [
   'table_name',
 ];
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.AndroidCujs';
+export default {
+  id: 'dev.perfetto.AndroidCujs',
   async onTraceLoad(ctx: Trace): Promise<void> {
     ctx.commands.registerCommand({
       id: 'dev.perfetto.AndroidCujs#PinJankCUJs',
@@ -286,5 +285,5 @@ export default class implements PerfettoPlugin {
         );
       },
     });
-  }
-}
+  },
+};

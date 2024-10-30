@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import {NUM, STR} from '../../trace_processor/query_result';
-import {PerfettoPlugin} from '../../public/plugin';
 import {Trace} from '../../public/trace';
 import {TrackNode} from '../../public/workspace';
 import {SLICE_TRACK_KIND} from '../../public/track_kinds';
@@ -22,8 +21,8 @@ import {
   SimpleSliceTrackConfig,
 } from '../../frontend/simple_slice_track';
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'com.android.GpuWorkPeriod';
+export default {
+  id: 'com.android.GpuWorkPeriod',
 
   async onTraceLoad(ctx: Trace): Promise<void> {
     const {engine} = ctx;
@@ -92,5 +91,5 @@ export default class implements PerfettoPlugin {
       }
       workPeriod.addChildInOrder(new TrackNode({title: packageName, uri}));
     }
-  }
-}
+  },
+};

@@ -18,7 +18,6 @@
 // once the trace has loaded.
 
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {addQueryResultsTab} from '../../public/lib/query_table/query_result_tab';
 import {Time} from '../../base/time';
 import {RouteArgs} from '../../public/route_schema';
@@ -40,12 +39,12 @@ let routeArgsForFirstTrace: RouteArgs | undefined;
  * columns, and SQL resolvers must be available for those tables (usually from
  * plugins).
  */
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.DeeplinkQuerystring';
+export default {
+  id: 'dev.perfetto.DeeplinkQuerystring',
 
-  static onActivate(app: App): void {
+  onActivate(app: App): void {
     routeArgsForFirstTrace = app.initialRouteArgs;
-  }
+  },
 
   async onTraceLoad(trace: Trace) {
     trace.addEventListener('traceready', async () => {
@@ -71,8 +70,8 @@ export default class implements PerfettoPlugin {
         });
       }
     });
-  }
-}
+  },
+};
 
 function zoomPendingDeeplink(trace: Trace, visStart: string, visEnd: string) {
   const visualStart = Time.fromRaw(BigInt(visStart));

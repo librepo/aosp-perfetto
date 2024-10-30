@@ -14,12 +14,10 @@
 
 import {sqlTableRegistry} from '../../frontend/widgets/sql/table/sql_table_registry';
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
 import {getThreadTable} from './table';
 import {extensions} from '../../public/lib/extensions';
-import {ThreadDesc, ThreadMap} from '../dev.perfetto.Thread/threads';
+import {ThreadDesc} from '../dev.perfetto.Thread/threads';
 import {NUM, NUM_NULL, STR, STR_NULL} from '../../trace_processor/query_result';
-import {assertExists} from '../../base/logging';
 
 async function listThreads(trace: Trace) {
   const query = `select
@@ -56,9 +54,8 @@ async function listThreads(trace: Trace) {
   return threads;
 }
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'dev.perfetto.Thread';
-  private threads?: ThreadMap;
+export default {
+  id: 'dev.perfetto.Thread',
 
   async onTraceLoad(ctx: Trace) {
     sqlTableRegistry['thread'] = getThreadTable();
@@ -71,10 +68,11 @@ export default class implements PerfettoPlugin {
         });
       },
     });
-    this.threads = await listThreads(ctx);
-  }
-
-  getThreadMap() {
-    return assertExists(this.threads);
-  }
-}
+    const threads = await listThreads(ctx);
+    return {
+      getThreadMap() {
+        return threads;
+      },
+    };
+  },
+};

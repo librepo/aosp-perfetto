@@ -19,7 +19,6 @@ import {globals} from '../../frontend/globals';
 import {openInOldUIWithSizeCheck} from '../../frontend/legacy_trace_viewer';
 import {Trace} from '../../public/trace';
 import {App} from '../../public/app';
-import {PerfettoPlugin} from '../../public/plugin';
 import {
   isLegacyTrace,
   openFileWithLegacyTraceViewer,
@@ -93,9 +92,9 @@ group by
 order by total_self_size desc
 limit 100;`;
 
-export default class implements PerfettoPlugin {
-  static readonly id = 'perfetto.CoreCommands';
-  static onActivate(ctx: App) {
+export default {
+  id: 'perfetto.CoreCommands',
+  onActivate(ctx: App) {
     ctx.commands.registerCommand({
       id: 'perfetto.CoreCommands#ToggleLeftSidebar',
       name: 'Toggle left sidebar',
@@ -155,7 +154,7 @@ export default class implements PerfettoPlugin {
       group: 'navigation',
       icon: 'filter_none',
     });
-  }
+  },
 
   async onTraceLoad(ctx: Trace): Promise<void> {
     ctx.commands.registerCommand({
@@ -308,8 +307,8 @@ export default class implements PerfettoPlugin {
         }
       },
     });
-  }
-}
+  },
+};
 
 function promptForTimestamp(message: string): time | undefined {
   const tsStr = window.prompt(message);
