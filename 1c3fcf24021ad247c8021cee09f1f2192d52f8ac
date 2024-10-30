@@ -39,6 +39,30 @@
       },
       "revId": "1c3fcf24021ad247c8021cee09f1f2192d52f8ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f782a92_896f61d4",
+        "filename": "gn/proto_library.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-30T21:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0176b9a6_5160ca56",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "1c3fcf24021ad247c8021cee09f1f2192d52f8ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
