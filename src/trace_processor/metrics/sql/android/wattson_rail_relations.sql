@@ -358,4 +358,3 @@ SELECT
     'dsu_scu', AndroidWattsonDsuScuEstimate('estimated_mw', dsu_scu_mw)
   ) as proto
 FROM components_w_sum;
-
