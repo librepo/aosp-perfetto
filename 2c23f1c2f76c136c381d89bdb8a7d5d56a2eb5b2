@@ -1,0 +1,531 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c09f0e_456d2cde",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-30T16:01:01Z",
+      "side": 1,
+      "message": "Please improve this description. Right now this does not tell me anything. It\u0027s important in these foundational early CLs you explain a bit more motivation/explanations for things.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "2c23f1c2f76c136c381d89bdb8a7d5d56a2eb5b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63b100c4_4afd6bce",
+        "filename": "ui/src/core/load_trace.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-30T16:01:01Z",
+      "side": 1,
+      "message": "Please remove the references to `stdlib` in all the schema functions/classes. It should be referred to as \"sqlModules\" instead as that\u0027s really what it will cover in the future.",
+      "range": {
+        "startLine": 213,
+        "startChar": 8,
+        "endLine": 213,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "56913ca9_6f06d237",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/load_trace.ts",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "import {DOCS_SCHEMA} from \u0027./sql_modules_impl\u0027;\n"
+            },
+            {
+              "path": "ui/src/core/load_trace.ts",
+              "range": {
+                "startLine": 210,
+                "startChar": 0,
+                "endLine": 214,
+                "endChar": 0
+              },
+              "replacement": "  // Fetch the sql modules docs\n  const sqlModulesJsonResp \u003d await fetch(`${app.rootUrl}/sql_modules_docs.json`);\n  const sqlModulesJson \u003d await sqlModulesJsonResp.json();\n  const sqlModulesDocs \u003d DOCS_SCHEMA.parse(sqlModulesJson);\n"
+            },
+            {
+              "path": "ui/src/core/load_trace.ts",
+              "range": {
+                "startLine": 220,
+                "startChar": 0,
+                "endLine": 221,
+                "endChar": 0
+              },
+              "replacement": "    sqlModulesDocs,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2c23f1c2f76c136c381d89bdb8a7d5d56a2eb5b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "103d2b53_a6b6b056",
+        "filename": "ui/src/core/sql_stdlib_impl.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-30T16:01:01Z",
+      "side": 1,
+      "message": "AS above: all the variables/functions/classes should be renamed.",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9c597838_004e78a3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Implementation of SqlStdlib.\n */\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Implementation of StdlibPackage.\n */\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Implementation of StdlibModule.\n */\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Implementation of StdlibMacro.\n */\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Implementation of StdlibTableFunction.\n */\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 159,
+                "startChar": 0,
+                "endLine": 159,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Implementation of StdlibFunction.\n */\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 180,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Implementation of StdlibTable.\n */\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 195,
+                "startChar": 0,
+                "endLine": 195,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Implementation of StdlibColumn.\n */\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 207,
+                "startChar": 0,
+                "endLine": 207,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Implementation of StdlibFunctionArg.\n */\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 279,
+                "startChar": 0,
+                "endLine": 279,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Schema for the docs.json file.\n */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2c23f1c2f76c136c381d89bdb8a7d5d56a2eb5b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0189e2ae_7b8d5bdf",
+        "filename": "ui/src/core/sql_stdlib_impl.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-30T16:01:01Z",
+      "side": 1,
+      "message": "These is a really undescriptive name. It doesn\u0027t communicate any information about what it\u0027s doing. Please improve.",
+      "range": {
+        "startLine": 280,
+        "startChar": 12,
+        "endLine": 280,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0daa5944_ff7d2d6b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "  constructor(docs: SqlStdlibDocsSchemaType) {\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "  constructor(docs: SqlStdlibPackageSchemaType) {\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": "  constructor(docs: SqlStdlibModuleSchemaType) {\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "  constructor(docs: SqlStdlibMacroSchemaType) {\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "  constructor(docs: SqlStdlibTableFunctionSchemaType) {\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 167,
+                "startChar": 0,
+                "endLine": 168,
+                "endChar": 0
+              },
+              "replacement": "  constructor(docs: SqlStdlibFunctionSchemaType) {\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 185,
+                "startChar": 0,
+                "endLine": 186,
+                "endChar": 0
+              },
+              "replacement": "  constructor(docs: SqlStdlibDataObjectSchemaType) {\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 200,
+                "startChar": 0,
+                "endLine": 201,
+                "endChar": 0
+              },
+              "replacement": "  constructor(docs: SqlStdlibArgOrColSchemaType) {\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 212,
+                "startChar": 0,
+                "endLine": 213,
+                "endChar": 0
+              },
+              "replacement": "  constructor(docs: SqlStdlibArgOrColSchemaType) {\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 219,
+                "startChar": 0,
+                "endLine": 220,
+                "endChar": 0
+              },
+              "replacement": "const ARG_OR_COL_SCHEMA \u003d z.object\u003cSqlStdlibArgOrColSchemaType\u003e({\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 224,
+                "startChar": 0,
+                "endLine": 225,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 226,
+                "startChar": 0,
+                "endLine": 227,
+                "endChar": 0
+              },
+              "replacement": "const DATA_OBJECT_SCHEMA \u003d z.object\u003cSqlStdlibDataObjectSchemaType\u003e({\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 233,
+                "startChar": 0,
+                "endLine": 234,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 235,
+                "startChar": 0,
+                "endLine": 236,
+                "endChar": 0
+              },
+              "replacement": "const FUNCTION_SCHEMA \u003d z.object\u003cSqlStdlibFunctionSchemaType\u003e({\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 243,
+                "startChar": 0,
+                "endLine": 244,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 245,
+                "startChar": 0,
+                "endLine": 246,
+                "endChar": 0
+              },
+              "replacement": "const TABLE_FUNCTION_SCHEMA \u003d z.object\u003cSqlStdlibTableFunctionSchemaType\u003e({\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 252,
+                "startChar": 0,
+                "endLine": 253,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 254,
+                "startChar": 0,
+                "endLine": 255,
+                "endChar": 0
+              },
+              "replacement": "const MACRO_SCHEMA \u003d z.object\u003cSqlStdlibMacroSchemaType\u003e({\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 262,
+                "startChar": 0,
+                "endLine": 263,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 264,
+                "startChar": 0,
+                "endLine": 265,
+                "endChar": 0
+              },
+              "replacement": "const MODULE_SCHEMA \u003d z.object\u003cSqlStdlibModuleSchemaType\u003e({\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 272,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 273,
+                "startChar": 0,
+                "endLine": 274,
+                "endChar": 0
+              },
+              "replacement": "const PACKAGE_SCHEMA \u003d z.object\u003cSqlStdlibPackageSchemaType\u003e({\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 277,
+                "startChar": 0,
+                "endLine": 278,
+                "endChar": 0
+              },
+              "replacement": "\nexport const SQL_STDLIB_DOCS_SCHEMA \u003d z.array(PACKAGE_SCHEMA);\nexport type SqlStdlibDocsSchemaType \u003d z.infer\u003ctypeof SQL_STDLIB_DOCS_SCHEMA\u003e;\n"
+            },
+            {
+              "path": "ui/src/core/sql_stdlib_impl.ts",
+              "range": {
+                "startLine": 279,
+                "startChar": 0,
+                "endLine": 281,
+                "endChar": 0
+              },
+              "replacement": "export type SqlStdlibArgOrColSchemaType \u003d z.infer\u003ctypeof ARG_OR_COL_SCHEMA\u003e;\nexport type SqlStdlibDataObjectSchemaType \u003d z.infer\u003ctypeof DATA_OBJECT_SCHEMA\u003e;\nexport type SqlStdlibFunctionSchemaType \u003d z.infer\u003ctypeof FUNCTION_SCHEMA\u003e;\nexport type SqlStdlibTableFunctionSchemaType \u003d\n    z.infer\u003ctypeof TABLE_FUNCTION_SCHEMA\u003e;\nexport type SqlStdlibMacroSchemaType \u003d z.infer\u003ctypeof MACRO_SCHEMA\u003e;\nexport type SqlStdlibModuleSchemaType \u003d z.infer\u003ctypeof MODULE_SCHEMA\u003e;\nexport type SqlStdlibPackageSchemaType \u003d z.infer\u003ctypeof PACKAGE_SCHEMA\u003e;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2c23f1c2f76c136c381d89bdb8a7d5d56a2eb5b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc0e66ec_3a2c38cf",
+        "filename": "ui/src/core/trace_impl.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-30T16:01:01Z",
+      "side": 1,
+      "message": "sqlModuleSchema",
+      "range": {
+        "startLine": 275,
+        "startChar": 3,
+        "endLine": 279,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8df6bc7f_709ce13d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/trace_impl.ts",
+              "range": {
+                "startLine": 268,
+                "startChar": 0,
+                "endLine": 269,
+                "endChar": 0
+              },
+              "replacement": "  get sqlModule(): {[key: string]: unknown} | undefined {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2c23f1c2f76c136c381d89bdb8a7d5d56a2eb5b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
