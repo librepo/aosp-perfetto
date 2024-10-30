@@ -16,6 +16,23 @@
       "message": "+nuskos@ since eseckler@ is OOO",
       "revId": "e38d84ad9f9b46eb43900d96feb89619149f1a77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c06cd14_331c5462",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-10-30T13:00:48Z",
+      "side": 1,
+      "message": "Actually nuskos@ is also OOO, +primiano@",
+      "revId": "e38d84ad9f9b46eb43900d96feb89619149f1a77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
