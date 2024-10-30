@@ -123,6 +123,16 @@ config("extra_warnings") {
   }
 }
 
+config("thread_safety_analysis") {
+  if (is_clang) {
+    cflags = [
+      "-Wthread-safety",
+      "-Wno-thread-safety-negative",
+    ]
+    defines = [ "_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS=1" ]
+  }
+}
+
 config("no_exceptions") {
   # Exceptions are disabled by default on Windows (Use /EHsc to enable them).
   if (!is_win) {
