@@ -16,6 +16,24 @@
       "message": "Thanks, but this has error like below in chromium tree.\n```\nERROR at //third_party/perfetto/gn/proto_library.gni:321:27: No value named \"descriptor_root_source\" in scope \"invoker\"\n      sources \u003d [ invoker.descriptor_root_source ]\n                          ^---------------------\nSee //third_party/perfetto/protos/perfetto/config/chrome/BUILD.gn:18:1: whence it was called.\nperfetto_proto_library(\"scenario_descriptor\") {\n^----------------------------------------------\nSee //components/tracing/BUILD.gn:115:5: which caused the file to be included.\n```",
       "revId": "1a84585cad22ee4abbb4e2943ee96851abca5208",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f530f4c_b007eea2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-30T12:28:07Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "24f0ff8b_83c2fcf1",
+      "revId": "1a84585cad22ee4abbb4e2943ee96851abca5208",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
