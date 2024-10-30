@@ -115,6 +115,7 @@ target_host_supported = [
 ]
 
 target_vendor_available = [
+    '//:libperfetto_c',
     '//:libperfetto_client_experimental',
 ]
 
