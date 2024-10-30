@@ -46,6 +46,111 @@
       },
       "revId": "e14a77c8713efe356c4861b86929d903b826bb33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51c7ec99_f8eb8d2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-10-30T10:17:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c2e99c2e_49b1366a",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "e14a77c8713efe356c4861b86929d903b826bb33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94a77d4b_a3e7855f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-10-30T10:17:01Z",
+      "side": 1,
+      "message": "Not sure why it complains about field reuse? https://ci.android.com/builds/pending/P83644528/aosp_cf_riscv64_phone-trunk_staging-userdebug/latest/view/logs%2Fbuild_error.log",
+      "revId": "e14a77c8713efe356c4861b86929d903b826bb33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e2766a4_5512bab8",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 15081,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-10-30T10:17:01Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 15081,
+        "startChar": 12,
+        "endLine": 15081,
+        "endChar": 14
+      },
+      "revId": "e14a77c8713efe356c4861b86929d903b826bb33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c127a8e7_140d9ce5",
+        "filename": "protos/perfetto/trace/track_event/track_descriptor.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-10-30T10:17:01Z",
+      "side": 1,
+      "message": "nit: Next id: 12",
+      "range": {
+        "startLine": 40,
+        "startChar": 12,
+        "endLine": 40,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7473421c_6f15adf6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/trace/track_event/track_descriptor.proto",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "// Next id: 12.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e14a77c8713efe356c4861b86929d903b826bb33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
