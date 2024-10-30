@@ -33,6 +33,47 @@
       "message": "Actually nuskos@ is also OOO, +primiano@",
       "revId": "e38d84ad9f9b46eb43900d96feb89619149f1a77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1c699d1_d8877b6a",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-30T15:38:15Z",
+      "side": 1,
+      "message": "are you sure you want this? You might not always have the TracingSesison* of the thing you want to clone.\nWhy can\u0027t you just pass the unique session name here?",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3ab6f843_c0bd261f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/tracing/tracing.h",
+              "range": {
+                "startLine": 358,
+                "startChar": 0,
+                "endLine": 360,
+                "endChar": 0
+              },
+              "replacement": "    // Tracing session to clone.\n    std::string tracing_session_name;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e38d84ad9f9b46eb43900d96feb89619149f1a77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
