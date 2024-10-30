@@ -355,38 +355,64 @@ FROM thread_state;
 
 -- Contains the span join of the first waiters in the |android_monitor_contention_chain| with their
 -- blocking_thread thread state.
-
+--
 -- Note that we only span join the duration where the lock was actually held and contended.
 -- This can be less than the duration the lock was 'waited on' when a different waiter acquired the
 -- lock earlier than the first waiter.
---
--- @column parent_id Id of slice blocking the blocking_thread.
--- @column blocking_method Name of the method holding the lock.
--- @column blocked_methhod Name of the method trying to acquire the lock.
--- @column short_blocking_method Blocking_method without arguments and return types.
--- @column short_blocked_method Blocked_method without arguments and return types.
--- @column blocking_src File location of blocking_method in form <filename:linenumber>.
--- @column blocked_src File location of blocked_method in form <filename:linenumber>.
--- @column waiter_count Zero indexed number of threads trying to acquire the lock.
--- @column blocking_utid Utid of thread holding the lock.
--- @column blocking_thread_name Thread name of thread holding the lock.
--- @column upid Upid of process experiencing lock contention.
--- @column process_name Process name of process experiencing lock contention.
--- @column id Slice id of lock contention.
--- @column ts Timestamp of lock contention start.
--- @column dur Wall clock duration of lock contention.
--- @column monotonic_dur Monotonic clock duration of lock contention.
--- @column track_id Thread track id of blocked thread.
--- @column is_blocked_main_thread Whether the blocked thread is the main thread.
--- @column is_blocking_main_thread Whether the blocking thread is the main thread.
--- @column binder_reply_id Slice id of binder reply slice if lock contention was part of a binder txn.
--- @column binder_reply_ts Timestamp of binder reply slice if lock contention was part of a binder txn.
--- @column binder_reply_tid Tid of binder reply slice if lock contention was part of a binder txn.
--- @column blocking_utid Utid of the blocking |thread_state|.
--- @column ts Timestamp of the blocking |thread_state|.
--- @column state Thread state of the blocking thread.
--- @column blocked_function Blocked kernel function of the blocking thread.
-CREATE VIRTUAL TABLE android_monitor_contention_chain_thread_state
+CREATE VIRTUAL TABLE android_monitor_contention_chain_thread_state(
+-- Id of slice blocking the blocking_thread.
+parent_id INT,
+-- Name of the method holding the lock.
+blocking_method INT,
+-- Name of the method trying to acquire the lock.
+blocked_methhod INT,
+-- Blocking_method without arguments and return types.
+short_blocking_method INT,
+-- Blocked_method without arguments and return types.
+short_blocked_method INT,
+-- File location of blocking_method in form <filename:linenumber>.
+blocking_src INT,
+-- File location of blocked_method in form <filename:linenumber>.
+blocked_src INT,
+-- Zero indexed number of threads trying to acquire the lock.
+waiter_count INT,
+-- Utid of thread holding the lock.
+blocking_utid INT,
+-- Thread name of thread holding the lock.
+blocking_thread_name INT,
+-- Upid of process experiencing lock contention.
+upid INT,
+-- Process name of process experiencing lock contention.
+process_name STRING,
+-- Slice id of lock contention.
+id INT,
+-- Timestamp of lock contention start.
+ts INT,
+-- Wall clock duration of lock contention.
+dur INT,
+-- Monotonic clock duration of lock contention.
+monotonic_dur INT,
+-- Thread track id of blocked thread.
+track_id INT,
+-- Whether the blocked thread is the main thread.
+is_blocked_main_thread INT,
+-- Whether the blocking thread is the main thread.
+is_blocking_main_thread INT,
+-- Slice id of binder reply slice if lock contention was part of a binder txn.
+binder_reply_id INT,
+-- Timestamp of binder reply slice if lock contention was part of a binder txn.
+binder_reply_ts INT,
+-- Tid of binder reply slice if lock contention was part of a binder txn.
+binder_reply_tid INT,
+-- Utid of the blocking |thread_state|.
+blocking_utid INT,
+-- Timestamp of the blocking |thread_state|.
+ts INT,
+-- Thread state of the blocking thread.
+state STRING,
+-- Blocked kernel function of the blocking thread.
+blocked_function INT
+)
 USING
   SPAN_JOIN(_first_blocked_contention PARTITIONED blocking_utid,
             _blocking_thread_state PARTITIONED blocking_utid);
