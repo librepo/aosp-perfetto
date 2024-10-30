@@ -57,6 +57,29 @@
       ],
       "revId": "544a9e8a3b69c4ed35595cda8f547613cfca1be4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e91ed8ba_6dc8ce85",
+        "filename": "ui/src/frontend/explore_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-30T17:20:17Z",
+      "side": 1,
+      "message": "Is there a specific reason you\u0027re not this over scheduleFullRedraw() here?",
+      "range": {
+        "startLine": 126,
+        "startChar": 14,
+        "endLine": 126,
+        "endChar": 39
+      },
+      "revId": "544a9e8a3b69c4ed35595cda8f547613cfca1be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
