@@ -80,6 +80,169 @@
       },
       "revId": "544a9e8a3b69c4ed35595cda8f547613cfca1be4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c176a4c7_cfeec471",
+        "filename": "ui/src/frontend/explore_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-30T17:29:20Z",
+      "side": 1,
+      "message": "If you take a local copy of this variable here\n\n```\nconst sqlTableState \u003d this.state.sqlTableState;\nif (sqlTableState !\u003d\u003d undefined) {\n...\n```\n\nThen you won\u0027t need the `!` later on in the onclick callbacks.\n\nAlso instead of the `!` notation, we tend to use assertExists() instead.",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2b7f006b_98a68355",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/explore_page.ts",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 134,
+                "endChar": 0
+              },
+              "replacement": "    const sqlTableState \u003d this.state.sqlTableState;\n    if (sqlTableState \u003d\u003d\u003d undefined) return;\n"
+            },
+            {
+              "path": "ui/src/frontend/explore_page.ts",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "    const range \u003d sqlTableState.getDisplayedRange();\n    const rowCount \u003d sqlTableState.getTotalRowCount();\n"
+            },
+            {
+              "path": "ui/src/frontend/explore_page.ts",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 146,
+                "endChar": 0
+              },
+              "replacement": "        disabled: !sqlTableState.canGoBack(),\n        onclick: () \u003d\u003e sqlTableState.goBack(),\n"
+            },
+            {
+              "path": "ui/src/frontend/explore_page.ts",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "        disabled: !sqlTableState.canGoForward(),\n        onclick: () \u003d\u003e sqlTableState.goForward(),\n"
+            },
+            {
+              "path": "ui/src/frontend/explore_page.ts",
+              "range": {
+                "startLine": 162,
+                "startChar": 0,
+                "endLine": 163,
+                "endChar": 0
+              },
+              "replacement": "        state: sqlTableState,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "544a9e8a3b69c4ed35595cda8f547613cfca1be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2dd6145_3b578405",
+        "filename": "ui/src/frontend/explore_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-30T17:29:20Z",
+      "side": 1,
+      "message": "I think just `navigation` would work here, no? You don\u0027t need to destructure",
+      "range": {
+        "startLine": 158,
+        "startChar": 17,
+        "endLine": 158,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1826c674_09cb0915",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/explore_page.ts",
+              "range": {
+                "startLine": 158,
+                "startChar": 0,
+                "endLine": 159,
+                "endChar": 0
+              },
+              "replacement": "        buttons: navigation,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "544a9e8a3b69c4ed35595cda8f547613cfca1be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e819f75_8f3bb4f2",
+        "filename": "ui/src/frontend/explore_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-30T17:29:20Z",
+      "side": 1,
+      "message": "Nit: Perhaps a short circuit would be cleaner here:\n\n```\nthis.state.selectedTable \u0026\u0026 this.renderSqlTable(),\n```",
+      "range": {
+        "startLine": 171,
+        "startChar": 6,
+        "endLine": 171,
+        "endChar": 76
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1f335e66_92e40445",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/explore_page.ts",
+              "range": {
+                "startLine": 171,
+                "startChar": 0,
+                "endLine": 172,
+                "endChar": 0
+              },
+              "replacement": "      this.state.selectedTable \u0026\u0026 this.renderSqlTable(),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "544a9e8a3b69c4ed35595cda8f547613cfca1be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
