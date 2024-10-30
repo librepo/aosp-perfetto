@@ -246,6 +246,9 @@ declare_args() {
   enable_perfetto_x64_cpu_opt =
       current_cpu == "x64" && is_linux && !is_wasm &&
       perfetto_build_standalone && !is_perfetto_build_generator
+
+  # Enables complie-time thread safety analysis.
+  perfetto_thread_safety_annotations = is_clang && perfetto_build_standalone
 }
 
 declare_args() {
