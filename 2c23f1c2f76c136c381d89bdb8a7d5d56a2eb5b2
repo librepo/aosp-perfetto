@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "517a958d_7323de60",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-30T16:48:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39c09f0e_456d2cde",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "2c23f1c2f76c136c381d89bdb8a7d5d56a2eb5b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63b100c4_4afd6bce",
@@ -81,6 +105,30 @@
           ]
         }
       ],
+      "revId": "2c23f1c2f76c136c381d89bdb8a7d5d56a2eb5b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14c542a3_2382cf58",
+        "filename": "ui/src/core/load_trace.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-10-30T16:48:04Z",
+      "side": 1,
+      "message": "I\u0027d rather define this is sqlStdlib. But sqlModules is confusing too me, it doesn\u0027t automatically map for me to the stdlib.",
+      "parentUuid": "63b100c4_4afd6bce",
+      "range": {
+        "startLine": 213,
+        "startChar": 8,
+        "endLine": 213,
+        "endChar": 18
+      },
       "revId": "2c23f1c2f76c136c381d89bdb8a7d5d56a2eb5b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
