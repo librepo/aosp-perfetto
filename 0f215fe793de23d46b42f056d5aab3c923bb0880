@@ -1,0 +1,144 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f531554e_5da0bb8e",
+        "filename": "ui/src/core/sql_modules_impl.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-30T17:33:59Z",
+      "side": 1,
+      "message": "All below needs to be renamed.",
+      "range": {
+        "startLine": 57,
+        "startChar": 13,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "0f215fe793de23d46b42f056d5aab3c923bb0880",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e248e099_dace1d55",
+        "filename": "ui/src/core/trace_impl.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-30T17:33:59Z",
+      "side": 1,
+      "message": "Just SqlModulesSchema?",
+      "range": {
+        "startLine": 86,
+        "startChar": 10,
+        "endLine": 86,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "668b20a3_9489e2a6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/trace_impl.ts",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "    sqlModules: SqlModules,\n"
+            },
+            {
+              "path": "ui/src/core/trace_impl.ts",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "    this.sqlModules \u003d sqlModules;\n"
+            },
+            {
+              "path": "ui/src/core/trace_impl.ts",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 192,
+                "endChar": 0
+              },
+              "replacement": "    sqlModules: SqlModules,\n"
+            },
+            {
+              "path": "ui/src/core/trace_impl.ts",
+              "range": {
+                "startLine": 197,
+                "startChar": 0,
+                "endLine": 198,
+                "endChar": 0
+              },
+              "replacement": "      sqlModules,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0f215fe793de23d46b42f056d5aab3c923bb0880",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6269f6a5_984c5876",
+        "filename": "ui/src/core/trace_impl.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-30T17:33:59Z",
+      "side": 1,
+      "message": "sqlModules?",
+      "range": {
+        "startLine": 277,
+        "startChar": 6,
+        "endLine": 277,
+        "endChar": 22
+      },
+      "revId": "0f215fe793de23d46b42f056d5aab3c923bb0880",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dff59c1_1783a7bb",
+        "filename": "ui/src/public/sql_modules.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-30T17:33:59Z",
+      "side": 1,
+      "message": "Comments here would be useful.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 1
+      },
+      "revId": "0f215fe793de23d46b42f056d5aab3c923bb0880",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
