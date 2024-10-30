@@ -47,6 +47,7 @@ import {TraceImpl} from './trace_impl';
 import {SerializedAppState} from '../public/state_serialization_schema';
 import {TraceSource} from '../public/trace_source';
 import {Router} from '../core/router';
+import {DOCS_SCHEMA} from './sql_stdlib_impl';
 
 const ENABLE_CHROME_RELIABLE_RANGE_ZOOM_FLAG = featureFlags.register({
   id: 'enableChromeReliableRangeZoom',
@@ -206,8 +207,18 @@ async function loadTraceIntoEngine(
     await engine.registerSqlPackages(p);
   }
 
+  // Fetch the stdlib docs
+  const stdlibJsonResp = await fetch(`${app.rootUrl}/stdlib_docs.json`);
+  const stdlibJson = await stdlibJsonResp.json();
+  const stdlibDocs = DOCS_SCHEMA.parse(stdlibJson);
+
   const traceDetails = await getTraceInfo(engine, traceSource);
-  const trace = TraceImpl.createInstanceForCore(app, engine, traceDetails);
+  const trace = TraceImpl.createInstanceForCore(
+    app,
+    engine,
+    traceDetails,
+    stdlibDocs,
+  );
   app.setActiveTrace(trace);
 
   const visibleTimeSpan = await computeVisibleTime(
