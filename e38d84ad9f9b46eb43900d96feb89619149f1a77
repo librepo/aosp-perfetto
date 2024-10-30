@@ -74,6 +74,30 @@
       ],
       "revId": "e38d84ad9f9b46eb43900d96feb89619149f1a77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5da52f3c_cef0d52b",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-10-30T17:12:16Z",
+      "side": 1,
+      "message": "We have a tracing session where this will be used in chrome.\nI don\u0027t mind passing a string; we can\u0027t check that the backend matches in the wrapper in that case (I think that would translate into a session not found error then).",
+      "parentUuid": "c1c699d1_d8877b6a",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 42
+      },
+      "revId": "e38d84ad9f9b46eb43900d96feb89619149f1a77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
