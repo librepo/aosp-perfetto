@@ -118,7 +118,7 @@ Please specify "ORDER BY ts" in the window clause.
   // interleave, so set initial value to "query".
   LastCall last_call_ = LastCall::kQuery;
 
-  int64_t last_seen_ts_ = 0;
+  int64_t last_seen_ts_ = INT64_MIN;
   std::vector<bool> is_depth_busy_;
   // A list of currently open slices, ordered by end timestamp (ascending).
   std::priority_queue<SliceEnd, std::vector<SliceEnd>, SliceEndGreater>
