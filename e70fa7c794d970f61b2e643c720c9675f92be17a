@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9bdb83c_f0960468",
+        "filename": "src/base/unix_task_runner.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-30T23:02:48Z",
+      "side": 1,
+      "message": "It\u0027s great we found this! Would it be possible to pull this out into a separate CL so we keep this CL completely behaviour change free?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d99f7664_cef8a7ac",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/base/unix_task_runner.cc",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "  quit_ \u003d false;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e70fa7c794d970f61b2e643c720c9675f92be17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
