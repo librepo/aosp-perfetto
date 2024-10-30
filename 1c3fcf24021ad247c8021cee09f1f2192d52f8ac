@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46947c46_2c543420",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-30T18:32:33Z",
+      "side": 1,
+      "message": "Wow really impressive. thanks so much, looks much cleaner now",
+      "revId": "1c3fcf24021ad247c8021cee09f1f2192d52f8ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0176b9a6_5160ca56",
+        "filename": "gn/proto_library.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-30T18:32:33Z",
+      "side": 1,
+      "message": "if this is not a copy-paste error can you add a comment explaining that this is deliberate (and why)? otherwise next time i open this file I\u0027ll go \"oh this looks like a bug\"",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "1c3fcf24021ad247c8021cee09f1f2192d52f8ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
