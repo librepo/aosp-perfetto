@@ -17,7 +17,6 @@ import {classNames} from '../base/classnames';
 import {Hotkey, Platform} from '../base/hotkeys';
 import {isString} from '../base/object_utils';
 import {Icons} from '../base/semantic_icons';
-import {raf} from '../core/raf_scheduler';
 import {Anchor} from '../widgets/anchor';
 import {Button} from '../widgets/button';
 import {Callout} from '../widgets/callout';
@@ -310,7 +309,6 @@ function PortalButton() {
           intent: Intent.Primary,
           onclick: () => {
             portalOpen = !portalOpen;
-            raf.scheduleFullRedraw();
           },
         }),
         portalOpen &&
@@ -362,7 +360,6 @@ function ControlledPopup() {
           label: 'Close Popup',
           onclick: () => {
             popupOpen = !popupOpen;
-            raf.scheduleFullRedraw();
           },
         }),
       );
@@ -498,7 +495,6 @@ class WidgetShowcase implements m.ClassComponent<WidgetShowcaseAttrs> {
       label: key,
       onchange: () => {
         this.optValues[key] = !Boolean(this.optValues[key]);
-        raf.scheduleFullRedraw();
       },
     });
   }
@@ -512,7 +508,6 @@ class WidgetShowcase implements m.ClassComponent<WidgetShowcaseAttrs> {
         value: this.optValues[key],
         oninput: (e: Event) => {
           this.optValues[key] = (e.target as HTMLInputElement).value;
-          raf.scheduleFullRedraw();
         },
       }),
     );
@@ -530,7 +525,6 @@ class WidgetShowcase implements m.ClassComponent<WidgetShowcaseAttrs> {
           this.optValues[key] = Number.parseInt(
             (e.target as HTMLInputElement).value,
           );
-          raf.scheduleFullRedraw();
         },
       }),
     );
@@ -550,7 +544,6 @@ class WidgetShowcase implements m.ClassComponent<WidgetShowcaseAttrs> {
           onchange: (e: Event) => {
             const el = e.target as HTMLSelectElement;
             this.optValues[key] = el.value;
-            raf.scheduleFullRedraw();
           },
         },
         optionElements,
@@ -642,14 +635,12 @@ function TagInputDemo() {
         onTagAdd: (tag) => {
           tags.push(tag);
           tagInputValue = '';
-          raf.scheduleFullRedraw();
         },
         onChange: (value) => {
           tagInputValue = value;
         },
         onTagRemove: (index) => {
           tags.splice(index, 1);
-          raf.scheduleFullRedraw();
         },
       });
     },
@@ -666,7 +657,6 @@ function SegmentedButtonsDemo({attrs}: {attrs: {}}) {
         selectedOption: selectedIdx,
         onOptionSelected: (num) => {
           selectedIdx = num;
-          raf.scheduleFullRedraw();
         },
       });
     },
@@ -854,7 +844,6 @@ export class WidgetsPage implements m.ClassComponent<PageAttrs> {
               diffs.forEach(({id, checked}) => {
                 options[id] = checked;
               });
-              raf.scheduleFullRedraw();
             },
             ...rest,
           }),
@@ -881,7 +870,6 @@ export class WidgetsPage implements m.ClassComponent<PageAttrs> {
               diffs.forEach(({id, checked}) => {
                 options[id] = checked;
               });
-              raf.scheduleFullRedraw();
             },
             ...rest,
           }),
@@ -1285,7 +1273,6 @@ export class WidgetsPage implements m.ClassComponent<PageAttrs> {
                 offset: rowOffset,
                 rows,
               };
-              raf.scheduleFullRedraw();
             },
           };
           return m(VirtualTable, attrs);
@@ -1414,7 +1401,7 @@ class ModalShowcase implements m.ClassComponent {
         },
         view: function (vnode: m.Vnode<{}, {progress: number}>) {
           vnode.state.progress = (vnode.state.progress + 1) % 100;
-          raf.scheduleFullRedraw();
+
           return m(
             'div',
             m('div', 'You should see an animating progress bar'),

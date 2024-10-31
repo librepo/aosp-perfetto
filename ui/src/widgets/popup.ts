@@ -19,7 +19,6 @@ import {MountOptions, Portal, PortalAttrs} from './portal';
 import {classNames} from '../base/classnames';
 import {findRef, isOrContains, toHTMLElement} from '../base/dom_utils';
 import {assertExists} from '../base/logging';
-import {scheduleFullRedraw} from './raf';
 
 type CustomModifier = Modifier<'sameWidth', {}>;
 type ExtendedModifiers = StrictModifiers | CustomModifier;
@@ -315,6 +314,7 @@ export class Popup implements m.ClassComponent<PopupAttrs> {
   private handleDocMouseDown = (e: Event) => {
     if (this.closeOnOutsideClick && !this.eventInPopupOrTrigger(e)) {
       this.closePopup();
+      m.redraw();
     }
   };
 
@@ -326,6 +326,7 @@ export class Popup implements m.ClassComponent<PopupAttrs> {
     if (!nextGroupElement) {
       if (this.closeOnEscape && e.key === 'Escape') {
         this.closePopup();
+        m.redraw();
       }
     }
   };
@@ -345,6 +346,7 @@ export class Popup implements m.ClassComponent<PopupAttrs> {
     }
     if (target.closest(`.${Popup.DISMISS_POPUP_GROUP_CLASS}`)) {
       this.closePopup();
+      m.redraw();
     }
   };
 
@@ -352,13 +354,11 @@ export class Popup implements m.ClassComponent<PopupAttrs> {
     if (this.isOpen) {
       this.isOpen = false;
       this.onChange(this.isOpen);
-      scheduleFullRedraw();
     }
   }
 
   private togglePopup() {
     this.isOpen = !this.isOpen;
     this.onChange(this.isOpen);
-    scheduleFullRedraw();
   }
 }

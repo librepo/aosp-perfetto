@@ -30,7 +30,6 @@ import {
   EXTENSION_URL,
 } from '../common/recordingV2/recording_utils';
 import {targetFactoryRegistry} from '../common/recordingV2/target_factory_registry';
-import {raf} from '../core/raf_scheduler';
 import {globals} from './globals';
 import {PageAttrs} from '../core/router';
 import {recordConfigStore} from './record_config';
@@ -523,7 +522,7 @@ function recordMenu(routePage: string) {
         controller.getState() > RecordingState.TARGET_INFO_DISPLAYED
           ? 'disabled'
           : '',
-      onclick: () => raf.scheduleFullRedraw(),
+      onclick: () => {},
     },
     m('header', 'Trace config'),
     m(

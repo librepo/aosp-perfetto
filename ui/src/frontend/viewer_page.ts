@@ -238,9 +238,12 @@ export class ViewerPage implements m.ClassComponent<PageWithTraceAttrs> {
         // timeline.
         attrs.trace.timeline.deselectArea();
         // Full redraw to color track shell.
-        raf.scheduleFullRedraw();
       },
     });
+  }
+
+  onupdate() {
+    raf.scheduleRedraw();
   }
 
   onremove() {

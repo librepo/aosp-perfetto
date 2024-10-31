@@ -144,8 +144,6 @@ export class LogPanel implements m.ClassComponent<LogPanelAttrs> {
         visibleSpan,
         this.pagination,
       );
-
-      attrs.trace.scheduleFullRedraw();
     });
   }
 

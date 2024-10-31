@@ -14,7 +14,6 @@
 
 import {Registry} from '../base/registry';
 import {SidebarManager, SidebarMenuItem} from '../public/sidebar';
-import {raf} from './raf_scheduler';
 
 export class SidebarManagerImpl implements SidebarManager {
   private _sidebarHidden = false;
@@ -34,6 +33,5 @@ export class SidebarManagerImpl implements SidebarManager {
 
   set sidebarHidden(value: boolean) {
     this._sidebarHidden = value;
-    raf.scheduleFullRedraw();
   }
 }

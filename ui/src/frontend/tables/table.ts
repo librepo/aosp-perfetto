@@ -22,7 +22,6 @@ import {
   SortDirection,
   withDirection,
 } from '../../base/comparison_utils';
-import {raf} from '../../core/raf_scheduler';
 import {
   menuItem,
   PopupMenuButton,
@@ -136,13 +135,11 @@ export class TableData<T> {
     if (this._sortingInfo !== undefined) {
       this.reorder(this._sortingInfo);
     }
-    raf.scheduleFullRedraw();
   }
 
   resetOrder() {
     this.permutation = range(this.data.length);
     this._sortingInfo = undefined;
-    raf.scheduleFullRedraw();
   }
 
   get sortingInfo(): SortingInfo<T> | undefined {
@@ -157,7 +154,6 @@ export class TableData<T> {
         info.direction,
       ),
     );
-    raf.scheduleFullRedraw();
   }
 }
 

@@ -16,7 +16,6 @@ import m from 'mithril';
 import {Icons} from '../base/semantic_icons';
 import {assertTrue} from '../base/logging';
 import {Icon} from '../widgets/icon';
-import {raf} from '../core/raf_scheduler';
 import {z} from 'zod';
 
 const QUERY_HISTORY_KEY = 'queryHistory';
@@ -75,7 +74,6 @@ export class HistoryItemComponent
                 vnode.attrs.index,
                 !vnode.attrs.entry.starred,
               );
-              raf.scheduleFullRedraw();
             },
           },
           m(Icon, {icon: Icons.Star, filled: vnode.attrs.entry.starred}),
@@ -99,7 +97,6 @@ export class HistoryItemComponent
           {
             onclick: () => {
               queryHistoryStorage.remove(vnode.attrs.index);
-              raf.scheduleFullRedraw();
             },
           },
           m(Icon, {icon: 'delete'}),

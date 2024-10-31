@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {raf} from '../core/raf_scheduler';
 import {Button} from '../widgets/button';
 import {MenuItem, PopupMenu2} from '../widgets/menu';
 import {DEFAULT_DETAILS_CONTENT_HEIGHT} from './css_constants';
@@ -141,7 +140,6 @@ export class DragHandle implements m.ClassComponent<DragHandleAttrs> {
       this.previousHeight = this.height;
       this.resize(0);
     }
-    raf.scheduleFullRedraw();
   }
 
   onupdate({attrs}: m.CVnodeDOM<DragHandleAttrs>) {
@@ -161,7 +159,6 @@ export class DragHandle implements m.ClassComponent<DragHandleAttrs> {
     this.isClosed = newHeight <= 0;
     this.isFullscreen = newHeight >= this.fullscreenHeight;
     this.resize(newHeight);
-    raf.scheduleFullRedraw();
   }
 
   onDragStart(_x: number, _y: number) {
@@ -229,7 +226,6 @@ export class DragHandle implements m.ClassComponent<DragHandleAttrs> {
             // Ensure fullscreenHeight is up to date.
             this.fullscreenHeight = getFullScreenHeight();
             this.resize(this.fullscreenHeight);
-            raf.scheduleFullRedraw();
           },
           title: 'Open fullscreen',
           disabled: this.isFullscreen,

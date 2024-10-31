@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 import {defer} from '../base/deferred';
-import {scheduleFullRedraw} from './raf';
+
 import {Icon} from './icon';
 
 // This module deals with modal dialogs. Unlike most components, here we want to
@@ -94,7 +94,6 @@ export class Modal implements m.ClassComponent<ModalAttrs> {
       // in turn will: (1) call the user's original attrs.onClose; (2) resolve
       // the promise returned by showModal().
       vnode.attrs.onClose();
-      scheduleFullRedraw();
     }
   }
 
@@ -223,7 +222,7 @@ export async function showModal(userAttrs: ModalAttrs): Promise<void> {
     },
   };
   currentModal = attrs;
-  scheduleFullRedraw();
+
   return returnedClosePromise;
 }
 
@@ -232,7 +231,6 @@ export async function showModal(userAttrs: ModalAttrs): Promise<void> {
 // evident why a redraw is requested.
 export function redrawModal() {
   if (currentModal !== undefined) {
-    scheduleFullRedraw();
   }
 }
 
@@ -251,7 +249,6 @@ export function closeModal(key?: string) {
     return;
   }
   currentModal = undefined;
-  scheduleFullRedraw();
 }
 
 export function getCurrentModalKey(): string | undefined {

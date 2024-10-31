@@ -151,6 +151,7 @@ export class Router {
   static navigate(newHash: string) {
     assertTrue(newHash.startsWith(ROUTE_PREFIX));
     window.location.hash = newHash;
+    m.redraw();
   }
 
   // Breaks down a fragment into a Route object.

@@ -19,7 +19,6 @@
 // Design doc: http://go/perfetto-offline.
 
 import {reportError} from '../base/logging';
-import {raf} from '../core/raf_scheduler';
 
 // We use a dedicated |caches| object to share a global boolean beween the main
 // thread and the SW. SW cannot use local-storage or anything else other than
@@ -74,11 +73,9 @@ export class ServiceWorkerController {
       }
       this.install();
     }
-    raf.scheduleFullRedraw();
   }
 
   onStateChange(sw: ServiceWorker) {
-    raf.scheduleFullRedraw();
     if (sw.state === 'installing') {
       this._installing = true;
     } else if (sw.state === 'activated') {

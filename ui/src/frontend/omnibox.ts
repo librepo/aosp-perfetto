@@ -17,7 +17,6 @@ import {classNames} from '../base/classnames';
 import {FuzzySegment} from '../base/fuzzy';
 import {isString} from '../base/object_utils';
 import {exists} from '../base/utils';
-import {raf} from '../core/raf_scheduler';
 import {EmptyState} from '../widgets/empty_state';
 import {KeycapGlyph} from '../widgets/hotkey_glyphs';
 import {Popup} from '../widgets/popup';
@@ -343,7 +342,7 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
 
   private close(attrs: OmniboxAttrs): void {
     const {onClose = () => {}} = attrs;
-    raf.scheduleFullRedraw();
+
     onClose();
   }
 

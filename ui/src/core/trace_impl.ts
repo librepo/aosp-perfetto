@@ -353,10 +353,6 @@ export class TraceImpl implements Trace {
     return this.appImpl.rootUrl;
   }
 
-  scheduleFullRedraw(): void {
-    this.appImpl.scheduleFullRedraw();
-  }
-
   [Symbol.dispose]() {
     if (this.pluginId === CORE_PLUGIN_ID) {
       this.traceCtx[Symbol.dispose]();

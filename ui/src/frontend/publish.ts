@@ -23,7 +23,6 @@ export function publishTrackData(args: {id: string; data: {}}) {
 
 export function publishHttpRpcState(httpRpcState: HttpRpcState) {
   globals.httpRpcState = httpRpcState;
-  raf.scheduleFullRedraw();
 }
 
 export function publishBufferUsage(args: {percentage: number}) {

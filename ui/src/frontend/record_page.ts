@@ -35,7 +35,6 @@ import {
   RecordConfig,
 } from '../controller/record_config_types';
 import {featureFlags} from '../core/feature_flags';
-import {raf} from '../core/raf_scheduler';
 import {globals} from './globals';
 import {PageAttrs} from '../core/router';
 import {
@@ -164,7 +163,6 @@ function onTargetChange(target: string) {
 
   globals.dispatch(Actions.setRecordingTarget({target: recordingTarget}));
   recordTargetStore.save(target);
-  raf.scheduleFullRedraw();
 }
 
 function Instructions(cssClass: string) {
@@ -208,7 +206,6 @@ export function loadConfigButton(
       disabled: loadedConfigEqual(configType, globals.state.lastLoadedConfig),
       onclick: () => {
         globals.dispatch(Actions.setRecordConfig({config, configType}));
-        raf.scheduleFullRedraw();
       },
     },
     m('i.material-icons', 'file_upload'),
@@ -251,7 +248,6 @@ export function displayRecordConfigs() {
                     configType: {type: 'NAMED', name: item.title},
                   }),
                 );
-                raf.scheduleFullRedraw();
               }
             },
           },
@@ -264,7 +260,6 @@ export function displayRecordConfigs() {
             title: 'Remove configuration',
             onclick: () => {
               recordConfigStore.delete(item.key);
-              raf.scheduleFullRedraw();
             },
           },
           m('i.material-icons', 'delete'),
@@ -299,7 +294,6 @@ export function Configurations(cssClass: string) {
         placeholder: 'Title for config',
         oninput() {
           ConfigTitleState.setTitle(this.value);
-          raf.scheduleFullRedraw();
         },
       }),
       m(
@@ -315,7 +309,6 @@ export function Configurations(cssClass: string) {
               globals.state.recordConfig,
               ConfigTitleState.getTitle(),
             );
-            raf.scheduleFullRedraw();
             ConfigTitleState.clearTitle();
           },
         },
@@ -338,7 +331,6 @@ export function Configurations(cssClass: string) {
                   configType: {type: 'NONE'},
                 }),
               );
-              raf.scheduleFullRedraw();
             }
           },
         },
@@ -590,7 +582,6 @@ function StopCancelButtons() {
 
 function onStartRecordingPressed() {
   location.href = '#!/record/instructions';
-  raf.scheduleFullRedraw();
   autosaveConfigStore.save(globals.state.recordConfig);
 
   const target = globals.state.recordingTarget;
@@ -691,7 +682,6 @@ export async function updateAvailableAdbDevices(
     Actions.setAvailableAdbDevices({devices: availableAdbDevices}),
   );
   selectAndroidDeviceIfAvailable(availableAdbDevices, recordingTarget);
-  raf.scheduleFullRedraw();
   return availableAdbDevices;
 }
 
@@ -840,7 +830,6 @@ function recordMenu(routePage: string) {
     '.record-menu',
     {
       class: recInProgress ? 'disabled' : '',
-      onclick: () => raf.scheduleFullRedraw(),
     },
     m('header', 'Trace config'),
     m(
