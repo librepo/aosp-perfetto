@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be16d6a2_96ed9c94",
+        "filename": "gn/standalone/BUILD.gn",
+        "patchSetId": 21
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-10-31T13:59:12Z",
+      "side": 1,
+      "message": "It seems we need this flag for our build, if we remove it the following compilation error happens: https://paste.googleplex.com/4775622768590848, see ci errors for aosp/3327762.\nThis flag is also mentioned as required here: https://libcxx.llvm.org/UserDocumentation.html#id5\n\n```\nLibc++ Configuration Macros\nLibc++ provides a number of configuration macros that can be used by developers to enable or disable extended libc++ behavior.\n\n[...]\n\n_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS:\nThis macro is used to enable -Wthread-safety annotations on libc++’s std::mutex and std::lock_guard. By default, these annotations are disabled and must be manually enabled by the user.\n```\n\nI have no idea how does Chromium handle this. Is it possible that they have their own concurrency lib?",
+      "parentUuid": "d6755014_9126b054",
+      "range": {
+        "startLine": 100,
+        "startChar": 33,
+        "endLine": 100,
+        "endChar": 59
+      },
+      "revId": "e70fa7c794d970f61b2e643c720c9675f92be17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df5a1907_6000890f",
         "filename": "include/perfetto/ext/base/waitable_event.h",
         "patchSetId": 21
@@ -88,6 +112,30 @@
           ]
         }
       ],
+      "revId": "e70fa7c794d970f61b2e643c720c9675f92be17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ecc91ed_bc496d8c",
+        "filename": "include/perfetto/ext/base/waitable_event.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-10-31T13:59:12Z",
+      "side": 1,
+      "message": "Seems like the current include order is an opposite, see e.g: https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/include/perfetto/ext/base/unix_task_runner.h?q\u003dinclude%2Fperfetto%2Fext%2Fbase%2Funix_task_runner.h\n\n(plus, `git cl format` did the formatting for this CL)",
+      "parentUuid": "df5a1907_6000890f",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 45
+      },
       "revId": "e70fa7c794d970f61b2e643c720c9675f92be17a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -229,6 +277,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3fbd017_b5ab0fa9",
+        "filename": "src/base/unix_task_runner.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-10-31T13:59:12Z",
+      "side": 1,
+      "message": "Here is the CL with a fix: http://aosp/3327757.",
+      "parentUuid": "acfcbcb0_24da90a7",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 3
+      },
+      "revId": "e70fa7c794d970f61b2e643c720c9675f92be17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31f638ec_757f7723",
@@ -270,6 +342,24 @@
           ]
         }
       ],
+      "revId": "e70fa7c794d970f61b2e643c720c9675f92be17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "549744d1_5183a0ad",
+        "filename": "src/base/watchdog_posix.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-10-31T13:59:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "31f638ec_757f7723",
       "revId": "e70fa7c794d970f61b2e643c720c9675f92be17a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
