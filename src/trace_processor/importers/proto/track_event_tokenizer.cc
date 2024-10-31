@@ -132,10 +132,7 @@ ModuleResult TrackEventTokenizer::TokenizeTrackDescriptorPacket(
         PERFETTO_FATAL("Unsupported ChildTracksOrdering");
     }
   }
-
-  if (track.has_sibling_order_rank()) {
-    reservation.sibling_order_rank = track.sibling_order_rank();
-  }
+  reservation.sibling_order_rank = track.sibling_order_rank();
 
   if (track.has_name())
     reservation.name = context_->storage->InternString(track.name());

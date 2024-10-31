@@ -74,7 +74,7 @@ class TrackEventTracker {
 
     // For UI visualisation
     ChildTracksOrdering ordering = ChildTracksOrdering::kUnknown;
-    std::optional<int32_t> sibling_order_rank;
+    int32_t sibling_order_rank = 0;
 
     // Whether |other| is a valid descriptor for this track reservation. A track
     // should always remain nested underneath its original parent.

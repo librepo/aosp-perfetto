@@ -166,11 +166,8 @@ std::optional<TrackId> TrackEventTracker::GetDescriptorTrackImpl(
     case DescriptorTrackReservation::ChildTracksOrdering::kUnknown:
       break;
   }
-
-  if (reservation.sibling_order_rank) {
-    args.AddArg(sibling_order_rank_key_,
-                Variadic::Integer(*reservation.sibling_order_rank));
-  }
+  args.AddArg(sibling_order_rank_key_,
+              Variadic::Integer(reservation.sibling_order_rank));
 
   auto row_ref = *context_->storage->mutable_track_table()->FindById(track_id);
   if (parent_id) {
