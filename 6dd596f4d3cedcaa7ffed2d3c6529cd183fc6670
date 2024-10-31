@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dabbd88c_a715705d",
+        "filename": "ui/src/frontend/tickmark_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-31T16:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eebfb3b3_ac97b761",
+      "range": {
+        "startLine": 38,
+        "startChar": 14,
+        "endLine": 38,
+        "endChar": 21
+      },
+      "revId": "6dd596f4d3cedcaa7ffed2d3c6529cd183fc6670",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dfa0640_d467a8f2",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "6dd596f4d3cedcaa7ffed2d3c6529cd183fc6670",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2cad56e_c3a1ac5f",
+        "filename": "ui/src/frontend/time_axis_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-31T16:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dfa0640_d467a8f2",
+      "range": {
+        "startLine": 36,
+        "startChar": 14,
+        "endLine": 36,
+        "endChar": 21
+      },
       "revId": "6dd596f4d3cedcaa7ffed2d3c6529cd183fc6670",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
