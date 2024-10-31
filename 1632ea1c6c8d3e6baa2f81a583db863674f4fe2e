@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "358c1d4b_870bc606",
+        "filename": "ui/src/core/trace_impl.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-31T15:40:01Z",
+      "side": 1,
+      "message": "Why don\u0027t we just show the modal here instead of distributing a magic string around the codebase?",
+      "range": {
+        "startLine": 274,
+        "startChar": 4,
+        "endLine": 275,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "54cfe730_5dd99aef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/trace_impl.ts",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "import {EventListeners, Trace, TraceError} from \u0027../public/trace\u0027;\n"
+            },
+            {
+              "path": "ui/src/core/trace_impl.ts",
+              "range": {
+                "startLine": 274,
+                "startChar": 0,
+                "endLine": 275,
+                "endChar": 0
+              },
+              "replacement": "    throw new TraceError(`Cannot getTraceFile(${src.type}) (ERR:trace_src)`);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1632ea1c6c8d3e6baa2f81a583db863674f4fe2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc664024_8e03ed1a",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-31T15:40:01Z",
+      "side": 1,
+      "message": "This would be more friendly if it returned Promise\u003cBlob | undefined\u003e surely? Why do I have to call another function before calling this one to be sure it\u0027s going to work?",
+      "range": {
+        "startLine": 305,
+        "startChar": 22,
+        "endLine": 305,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c895f243_9140757d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/sidebar.ts",
+              "range": {
+                "startLine": 305,
+                "startChar": 0,
+                "endLine": 308,
+                "endChar": 0
+              },
+              "replacement": "export async function getCurrentTrace(): Promise\u003cBlob|undefined\u003e {\n  if (!isTraceLoaded()) return undefined;\n  return AppImpl.instance.trace!.getTraceFile();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1632ea1c6c8d3e6baa2f81a583db863674f4fe2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
