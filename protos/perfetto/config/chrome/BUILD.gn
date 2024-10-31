@@ -15,7 +15,7 @@
 import("../../../../gn/perfetto.gni")
 import("../../../../gn/proto_library.gni")
 
-perfetto_proto_library("scenario_descriptor") {
+perfetto_proto_library("scenario_@TYPE@") {
   proto_generators = []
   deps = [ "../config:@TYPE@" ]
   sources = [ "scenario_config.proto" ]
