@@ -94,7 +94,7 @@ export class ViewerPage implements m.ClassComponent<PageWithTraceAttrs> {
   private overviewTimelinePanel: OverviewTimelinePanel;
   private timeAxisPanel = new TimeAxisPanel();
   private timeSelectionPanel = new TimeSelectionPanel();
-  private notesPanel = new NotesPanel();
+  private notesPanel: NotesPanel;
   private tickmarkPanel: TickmarkPanel;
   private timelineWidthPx?: number;
 
@@ -103,6 +103,7 @@ export class ViewerPage implements m.ClassComponent<PageWithTraceAttrs> {
   constructor(vnode: m.CVnode<PageWithTraceAttrs>) {
     this.tickmarkPanel = new TickmarkPanel(vnode.attrs.trace);
     this.overviewTimelinePanel = new OverviewTimelinePanel(vnode.attrs.trace);
+    this.notesPanel = new NotesPanel(vnode.attrs.trace);
   }
 
   oncreate({dom, attrs}: m.CVnodeDOM<PageWithTraceAttrs>) {

@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {assertExists, assertTrue} from '../base/logging';
 import {isString} from '../base/object_utils';
 import {getCurrentChannel} from '../core/channels';
 import {TRACE_SUFFIX} from '../common/constants';
@@ -31,12 +30,7 @@ import {Animation} from './animation';
 import {downloadData, downloadUrl} from './download_utils';
 import {globals} from './globals';
 import {toggleHelp} from './help_modal';
-import {
-  createTraceLink,
-  isDownloadable,
-  isTraceLoaded,
-  shareTrace,
-} from './trace_attrs';
+import {createTraceLink, shareTrace} from './trace_share_utils';
 import {
   convertTraceToJsonAndDownload,
   convertTraceToSystraceAndDownload,
@@ -115,9 +109,7 @@ interface SectionItem {
   tooltip?: string;
   isVisible?: () => boolean;
   internalUserOnly?: boolean;
-  checkDownloadDisabled?: boolean;
-  checkMetatracingEnabled?: boolean;
-  checkMetatracingDisabled?: boolean;
+  disabled?: string; // If !undefined provides the reason why it's disabled.
 }
 
 interface Section {
@@ -125,7 +117,6 @@ interface Section {
   summary: string;
   items: SectionItem[];
   expanded?: boolean;
-  hideIfNoTraceLoaded?: boolean;
   appendOpenedTraceTitle?: boolean;
 }
 
@@ -155,6 +146,9 @@ function insertSidebarMenuitems(
 }
 
 function getSections(trace?: Trace): Section[] {
+  const downloadDisabled = trace?.traceInfo.downloadable
+    ? undefined
+    : 'Cannot download external trace';
   return [
     {
       title: 'Navigation',
@@ -181,29 +175,25 @@ function getSections(trace?: Trace): Section[] {
         },
       ],
     },
-    {
+
+    trace && {
       title: 'Current Trace',
       summary: 'Actions on the current trace',
       expanded: true,
-      hideIfNoTraceLoaded: true,
       appendOpenedTraceTitle: true,
       items: [
         {t: 'Show timeline', a: '#!/viewer', i: 'line_style'},
         {
           t: 'Share',
-          a: shareTrace,
+          a: async () => await shareTrace(trace),
           i: 'share',
           internalUserOnly: true,
         },
         {
           t: 'Download',
-          a: () => {
-            if (trace) {
-              downloadTrace(trace);
-            }
-          },
+          a: () => downloadTrace(trace),
           i: 'file_download',
-          checkDownloadDisabled: true,
+          disabled: downloadDisabled,
         },
         {
           t: 'Query (SQL)',
@@ -233,30 +223,30 @@ function getSections(trace?: Trace): Section[] {
       ],
     },
 
-    {
+    trace && {
       title: 'Convert trace',
       summary: 'Convert to other formats',
       expanded: true,
-      hideIfNoTraceLoaded: true,
       items: [
         {
           t: 'Switch to legacy UI',
-          a: openCurrentTraceWithOldUI,
+          a: async () => await openCurrentTraceWithOldUI(trace),
           i: 'filter_none',
+          disabled: downloadDisabled,
         },
         {
           t: 'Convert to .json',
-          a: convertTraceToJson,
+          a: async () => await convertTraceToJson(trace),
           i: 'file_download',
-          checkDownloadDisabled: true,
+          disabled: downloadDisabled,
         },
 
         {
           t: 'Convert to .systrace',
-          a: convertTraceToSystrace,
+          a: async () => await convertTraceToSystrace(trace),
           i: 'file_download',
           isVisible: () => Boolean(trace?.traceInfo.hasFtrace),
-          checkDownloadDisabled: true,
+          disabled: downloadDisabled,
         },
       ],
     },
@@ -283,88 +273,47 @@ function getSections(trace?: Trace): Section[] {
         },
         ...(trace
           ? [
-              {
-                t: 'Record metatrace',
-                a: () => recordMetatrace(trace.engine),
-                i: 'fiber_smart_record',
-                checkMetatracingDisabled: true,
-              },
-              {
-                t: 'Finalise metatrace',
-                a: () => finaliseMetatrace(trace.engine),
-                i: 'file_download',
-                checkMetatracingEnabled: true,
-              },
+              isMetatracingEnabled()
+                ? {
+                    t: 'Finalise metatrace',
+                    a: () => finaliseMetatrace(trace.engine),
+                    i: 'file_download',
+                  }
+                : {
+                    t: 'Record metatrace',
+                    a: () => recordMetatrace(trace.engine),
+                    i: 'fiber_smart_record',
+                  },
             ]
           : []),
       ],
     },
-  ];
+  ].filter((s) => s !== undefined); // Remove undefined entries due `trace &&`.
 }
 
-function downloadTraceFromUrl(url: string): Promise<File> {
-  return m.request({
-    method: 'GET',
-    url,
-    // TODO(hjd): Once mithril is updated we can use responseType here rather
-    // than using config and remove the extract below.
-    config: (xhr) => {
-      xhr.responseType = 'blob';
-      xhr.onprogress = (progress) => {
-        const percent = ((100 * progress.loaded) / progress.total).toFixed(1);
-        const msg = `Downloading trace ${percent}%`;
-        AppImpl.instance.omnibox.showStatusMessage(msg);
-      };
-    },
-    extract: (xhr) => {
-      return xhr.response;
-    },
-  });
-}
-
-export async function getCurrentTrace(): Promise<Blob> {
-  // Caller must check engine exists.
-  const src = assertExists(AppImpl.instance.trace?.traceInfo.source);
-  if (src.type === 'ARRAY_BUFFER') {
-    return new Blob([src.buffer]);
-  } else if (src.type === 'FILE') {
-    return src.file;
-  } else if (src.type === 'URL') {
-    return await downloadTraceFromUrl(src.url);
-  } else {
-    throw new Error(`Loading to catapult from source with type ${src.type}`);
-  }
-}
-
-async function openCurrentTraceWithOldUI(): Promise<void> {
-  assertTrue(isTraceLoaded());
+async function openCurrentTraceWithOldUI(trace: Trace): Promise<void> {
   AppImpl.instance.analytics.logEvent(
     'Trace Actions',
     'Open current trace in legacy UI',
   );
-  if (!isTraceLoaded()) return;
-  const file = await getCurrentTrace();
+  const file = await trace.getTraceFile();
   await openInOldUIWithSizeCheck(file);
 }
 
-async function convertTraceToSystrace(): Promise<void> {
-  assertTrue(isTraceLoaded());
+async function convertTraceToSystrace(trace: Trace): Promise<void> {
   AppImpl.instance.analytics.logEvent('Trace Actions', 'Convert to .systrace');
-  if (!isTraceLoaded()) return;
-  const file = await getCurrentTrace();
+  const file = await trace.getTraceFile();
   await convertTraceToSystraceAndDownload(file);
 }
 
-async function convertTraceToJson(): Promise<void> {
-  assertTrue(isTraceLoaded());
+async function convertTraceToJson(trace: Trace): Promise<void> {
   AppImpl.instance.analytics.logEvent('Trace Actions', 'Convert to .json');
-  if (!isTraceLoaded()) return;
-  const file = await getCurrentTrace();
+  const file = await trace.getTraceFile();
   await convertTraceToJsonAndDownload(file);
 }
 
 function downloadTrace(trace: Trace) {
-  if (!isDownloadable() || !isTraceLoaded()) return;
+  if (!trace.traceInfo.downloadable) return;
   AppImpl.instance.analytics.logEvent('Trace Actions', 'Download trace');
 
   let url = '';
@@ -629,10 +578,10 @@ export class Sidebar implements m.ClassComponent<OptionalTraceAttrs> {
   private _asyncJobPending = new Set<string>();
 
   view({attrs}: m.CVnode<OptionalTraceAttrs>) {
+    const trace = attrs.trace;
     if (AppImpl.instance.sidebar.sidebarHidden) return null;
     const vdomSections = [];
-    for (const section of getSections(attrs.trace)) {
-      if (section.hideIfNoTraceLoaded && !isTraceLoaded()) continue;
+    for (const section of getSections(trace)) {
       const vdomItems = [];
       for (const item of section.items) {
         if (item.isVisible !== undefined && !item.isVisible()) {
@@ -653,31 +602,11 @@ export class Sidebar implements m.ClassComponent<OptionalTraceAttrs> {
         if (item.internalUserOnly && !globals.isInternalUser) {
           continue;
         }
-        if (item.checkMetatracingEnabled || item.checkMetatracingDisabled) {
-          if (
-            item.checkMetatracingEnabled === true &&
-            !isMetatracingEnabled()
-          ) {
-            continue;
-          }
-          if (
-            item.checkMetatracingDisabled === true &&
-            isMetatracingEnabled()
-          ) {
-            continue;
-          }
-          if (
-            item.checkMetatracingDisabled &&
-            !highPrecisionTimersAvailable()
-          ) {
-            attrs.disabled = true;
-          }
-        }
-        if (item.checkDownloadDisabled && !isDownloadable()) {
+        if (item.disabled !== undefined) {
           attrs = {
             onclick: (e: Event) => {
               e.preventDefault();
-              alert('Can not download external trace.');
+              alert(item.disabled);
             },
             href: '#',
             target: null,

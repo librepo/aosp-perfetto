@@ -29,7 +29,6 @@ import {assertUnreachable} from '../base/logging';
 import {DetailsPanel} from '../public/details_panel';
 import {TimeScale} from '../base/time_scale';
 import {canvasClip} from '../base/canvas_utils';
-import {isTraceLoaded} from './trace_attrs';
 import {Selection} from '../public/selection';
 import {Trace} from '../public/trace';
 
@@ -60,6 +59,8 @@ export class NotesPanel implements Panel {
   private timescale?: TimeScale; // The timescale from the last render()
   private hoveredX: null | number = null;
   private mouseDragging = false;
+
+  constructor(_unused: Trace) {}
 
   render(): m.Children {
     const allCollapsed = globals.workspace.flatTracks.every((n) => n.collapsed);
@@ -95,61 +96,60 @@ export class NotesPanel implements Panel {
           globals.timeline.hoveredNoteTimestamp = undefined;
         },
       },
-      isTraceLoaded() &&
-        m(
-          ButtonBar,
-          {className: 'pf-toolbar'},
-          m(Button, {
-            onclick: (e: Event) => {
-              e.preventDefault();
-              if (allCollapsed) {
-                globals.commandManager.runCommand(
-                  'perfetto.CoreCommands#ExpandAllGroups',
-                );
-              } else {
-                globals.commandManager.runCommand(
-                  'perfetto.CoreCommands#CollapseAllGroups',
-                );
-              }
-            },
-            title: allCollapsed ? 'Expand all' : 'Collapse all',
-            icon: allCollapsed ? 'unfold_more' : 'unfold_less',
-            compact: true,
-          }),
-          m(Button, {
-            onclick: (e: Event) => {
-              e.preventDefault();
-              globals.workspace.pinnedTracks.forEach((t) =>
-                globals.workspace.unpinTrack(t),
+      m(
+        ButtonBar,
+        {className: 'pf-toolbar'},
+        m(Button, {
+          onclick: (e: Event) => {
+            e.preventDefault();
+            if (allCollapsed) {
+              globals.commandManager.runCommand(
+                'perfetto.CoreCommands#ExpandAllGroups',
               );
-              raf.scheduleFullRedraw();
-            },
-            title: 'Clear all pinned tracks',
-            icon: 'clear_all',
-            compact: true,
-          }),
-          // TODO(stevegolton): Re-introduce this when we fix track filtering
-          // m(TextInput, {
-          //   placeholder: 'Filter tracks...',
-          //   title:
-          //     'Track filter - enter one or more comma-separated search terms',
-          //   value: globals.state.trackFilterTerm,
-          //   oninput: (e: Event) => {
-          //     const filterTerm = (e.target as HTMLInputElement).value;
-          //     globals.dispatch(Actions.setTrackFilterTerm({filterTerm}));
-          //   },
-          // }),
-          // m(Button, {
-          //   type: 'reset',
-          //   icon: 'backspace',
-          //   onclick: () => {
-          //     globals.dispatch(
-          //       Actions.setTrackFilterTerm({filterTerm: undefined}),
-          //     );
-          //   },
-          //   title: 'Clear track filter',
-          // }),
-        ),
+            } else {
+              globals.commandManager.runCommand(
+                'perfetto.CoreCommands#CollapseAllGroups',
+              );
+            }
+          },
+          title: allCollapsed ? 'Expand all' : 'Collapse all',
+          icon: allCollapsed ? 'unfold_more' : 'unfold_less',
+          compact: true,
+        }),
+        m(Button, {
+          onclick: (e: Event) => {
+            e.preventDefault();
+            globals.workspace.pinnedTracks.forEach((t) =>
+              globals.workspace.unpinTrack(t),
+            );
+            raf.scheduleFullRedraw();
+          },
+          title: 'Clear all pinned tracks',
+          icon: 'clear_all',
+          compact: true,
+        }),
+        // TODO(stevegolton): Re-introduce this when we fix track filtering
+        // m(TextInput, {
+        //   placeholder: 'Filter tracks...',
+        //   title:
+        //     'Track filter - enter one or more comma-separated search terms',
+        //   value: globals.state.trackFilterTerm,
+        //   oninput: (e: Event) => {
+        //     const filterTerm = (e.target as HTMLInputElement).value;
+        //     globals.dispatch(Actions.setTrackFilterTerm({filterTerm}));
+        //   },
+        // }),
+        // m(Button, {
+        //   type: 'reset',
+        //   icon: 'backspace',
+        //   onclick: () => {
+        //     globals.dispatch(
+        //       Actions.setTrackFilterTerm({filterTerm: undefined}),
+        //     );
+        //   },
+        //   title: 'Clear track filter',
+        // }),
+      ),
     );
   }
 
