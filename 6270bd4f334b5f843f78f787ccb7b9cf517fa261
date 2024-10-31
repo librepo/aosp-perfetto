@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65303c99_23ae1350",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_histogram_summaries.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2024-10-31T16:46:18Z",
+      "side": 1,
+      "message": "very often count and sum of the histogram records is useful too. it would be good to add them to the metric if possible.\n\nfor example count of number of frames, or count of number of dropped frames. avg and percentile are less useful for these types of metrics.",
+      "revId": "6270bd4f334b5f843f78f787ccb7b9cf517fa261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d96a4ab1_2c543ce9",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_histogram_summaries.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2024-10-31T16:46:18Z",
+      "side": 1,
+      "message": "FYI, not all histograms as value histograms. Some histograms are enums just recorded with counts on buckets. some histograms are sparse, like enums but the buckets are bounded by int64. avg, and percentile does not make sense for these histograms.\n\ni see that the histograms table does not contain any indication of the histogram type or units.",
+      "revId": "6270bd4f334b5f843f78f787ccb7b9cf517fa261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
