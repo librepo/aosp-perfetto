@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da4d88b6_c1edf2aa",
+        "filename": "ui/src/frontend/explore_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-31T20:47:51Z",
+      "side": 1,
+      "message": "Acknowledged -- thanks for this! I\u0027ll write tests in a follow up CL.",
+      "parentUuid": "c2dc80fe_c7911547",
+      "range": {
+        "startLine": 15,
+        "startChar": 24,
+        "endLine": 17,
+        "endChar": 38
+      },
+      "revId": "544a9e8a3b69c4ed35595cda8f547613cfca1be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdffbbfc_6e6fe277",
@@ -72,6 +96,30 @@
       "writtenOn": "2024-10-30T17:32:27Z",
       "side": 1,
       "message": "Nit: private",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 33
+      },
+      "revId": "544a9e8a3b69c4ed35595cda8f547613cfca1be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abf0f433_5ac40c39",
+        "filename": "ui/src/frontend/explore_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-31T20:47:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdffbbfc_6e6fe277",
       "range": {
         "startLine": 57,
         "startChar": 2,
@@ -105,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c21cb1dc_e2a2b0e0",
+        "filename": "ui/src/frontend/explore_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-31T20:47:51Z",
+      "side": 1,
+      "message": "Ah, I ended up removing this. I initially thought that I needed to redraw once the table state was ready but it looks like there\u0027s already a redraw call whenever the table is loaded/reloaded.",
+      "parentUuid": "e91ed8ba_6dc8ce85",
+      "range": {
+        "startLine": 126,
+        "startChar": 14,
+        "endLine": 126,
+        "endChar": 39
+      },
+      "revId": "544a9e8a3b69c4ed35595cda8f547613cfca1be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f310374f_cd6a5137",
@@ -118,6 +190,30 @@
       "writtenOn": "2024-10-30T17:32:27Z",
       "side": 1,
       "message": "Nit: private",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 132,
+        "endChar": 16
+      },
+      "revId": "544a9e8a3b69c4ed35595cda8f547613cfca1be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba3faf91_408b7b3f",
+        "filename": "ui/src/frontend/explore_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-31T20:47:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f310374f_cd6a5137",
       "range": {
         "startLine": 132,
         "startChar": 2,
@@ -209,6 +305,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45019e3f_1cf907ef",
+        "filename": "ui/src/frontend/explore_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-31T20:47:51Z",
+      "side": 1,
+      "message": "Done -- that\u0027s good to know, thanks!",
+      "parentUuid": "c176a4c7_cfeec471",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 32
+      },
+      "revId": "544a9e8a3b69c4ed35595cda8f547613cfca1be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2dd6145_3b578405",
@@ -250,6 +370,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80ff13bf_4b1348fe",
+        "filename": "ui/src/frontend/explore_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-31T20:47:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2dd6145_3b578405",
+      "range": {
+        "startLine": 158,
+        "startChar": 17,
+        "endLine": 158,
+        "endChar": 32
+      },
+      "revId": "544a9e8a3b69c4ed35595cda8f547613cfca1be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e819f75_8f3bb4f2",
@@ -287,6 +431,30 @@
           ]
         }
       ],
+      "revId": "544a9e8a3b69c4ed35595cda8f547613cfca1be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a1d1533_db6ee260",
+        "filename": "ui/src/frontend/explore_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-10-31T20:47:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e819f75_8f3bb4f2",
+      "range": {
+        "startLine": 171,
+        "startChar": 6,
+        "endLine": 171,
+        "endChar": 76
+      },
       "revId": "544a9e8a3b69c4ed35595cda8f547613cfca1be4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
