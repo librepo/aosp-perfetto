@@ -302,38 +302,9 @@ function getSections(trace?: Trace): Section[] {
   ];
 }
 
-function downloadTraceFromUrl(url: string): Promise<File> {
-  return m.request({
-    method: 'GET',
-    url,
-    // TODO(hjd): Once mithril is updated we can use responseType here rather
-    // than using config and remove the extract below.
-    config: (xhr) => {
-      xhr.responseType = 'blob';
-      xhr.onprogress = (progress) => {
-        const percent = ((100 * progress.loaded) / progress.total).toFixed(1);
-        const msg = `Downloading trace ${percent}%`;
-        AppImpl.instance.omnibox.showStatusMessage(msg);
-      };
-    },
-    extract: (xhr) => {
-      return xhr.response;
-    },
-  });
-}
-
 export async function getCurrentTrace(): Promise<Blob> {
-  // Caller must check engine exists.
-  const src = assertExists(AppImpl.instance.trace?.traceInfo.source);
-  if (src.type === 'ARRAY_BUFFER') {
-    return new Blob([src.buffer]);
-  } else if (src.type === 'FILE') {
-    return src.file;
-  } else if (src.type === 'URL') {
-    return await downloadTraceFromUrl(src.url);
-  } else {
-    throw new Error(`Loading to catapult from source with type ${src.type}`);
-  }
+  // Caller must check that the trace exists.
+  return assertExists(AppImpl.instance.trace).getTraceFile();
 }
 
 async function openCurrentTraceWithOldUI(): Promise<void> {

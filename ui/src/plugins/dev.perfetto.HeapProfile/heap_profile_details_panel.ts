@@ -20,7 +20,6 @@ import {
   QueryFlamegraphAttrs,
   metricsFromTableOrSubquery,
 } from '../../public/lib/query_flamegraph';
-import {getCurrentTrace} from '../../frontend/sidebar';
 import {convertTraceToPprofAndDownload} from '../../frontend/trace_converter';
 import {Timestamp} from '../../frontend/widgets/timestamp';
 import {TrackEventDetailsPanel} from '../../public/details_panel';
@@ -105,7 +104,7 @@ export class HeapProfileFlamegraphDetailsPanel
                 icon: 'file_download',
                 intent: Intent.Primary,
                 onclick: () => {
-                  downloadPprof(this.trace.engine, this.upid, ts);
+                  downloadPprof(this.trace, this.upid, ts);
                   this.trace.scheduleFullRedraw();
                 },
               }),
@@ -418,20 +417,13 @@ function getFlamegraphTitle(type: ProfileType) {
   }
 }
 
-async function downloadPprof(
-  engine: Engine | undefined,
-  upid: number,
-  ts: time,
-) {
-  if (engine === undefined) {
-    return;
-  }
+async function downloadPprof(trace: Trace, upid: number, ts: time) {
   try {
-    const pid = await engine.query(
+    const pid = await trace.engine.query(
       `select pid from process where upid = ${upid}`,
     );
-    const trace = await getCurrentTrace();
-    convertTraceToPprofAndDownload(trace, pid.firstRow({pid: NUM}).pid, ts);
+    const blob = await trace.getTraceFile();
+    convertTraceToPprofAndDownload(blob, pid.firstRow({pid: NUM}).pid, ts);
   } catch (error) {
     throw new Error(`Failed to get current trace ${error}`);
   }

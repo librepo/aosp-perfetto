@@ -80,6 +80,11 @@ export function maybeShowErrorDialog(err: ErrorDetails) {
     return;
   }
 
+  if (err.message.includes('(ERR:trace_src)')) {
+    showTraceSourceIssue(err.message);
+    return;
+  }
+
   // This is only for older version of the UI and for ease of tracking across
   // cherry-picks. Newer versions don't have this exception anymore.
   if (err.message.includes('State hash does not match')) {
@@ -462,6 +467,21 @@ export function showIssueParsingTheTracedResponse(message: string): void {
       'A problem was encountered while connecting to' +
       ' the Perfetto tracing service',
     content: m('div', m('span', message), m('br')),
+  });
+}
+
+export function showTraceSourceIssue(message: string): void {
+  showModal({
+    title: 'This feature is not available with the current trace source',
+    content: m(
+      'div',
+      m(
+        'div',
+        'The feature you just tried to use is not available when ' +
+          'the trace is loaded using Trace Processor HTTP+RPC mode.',
+      ),
+      m('pre', message),
+    ),
   });
 }
 

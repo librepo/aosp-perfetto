@@ -57,6 +57,14 @@ export interface Trace extends App {
   // Create a store mounted over the top of this plugin's persistent state.
   mountStore<T>(migrate: Migrate<T>): Store<T>;
 
+  // Returns the blob of the current trace file.
+  // If the trace is opened from a file or postmessage, the blob is returned
+  // immediately. If the trace is opened from URL, this causes a re-download of
+  // the trace. If the trace is opened via HTTP+RPC this will fail with a modal
+  // error dialog that tells the user that the feature is not available (see
+  // `ERR:trace_src` in codesearch).
+  getTraceFile(): Promise<Blob>;
+
   // When the trace is opened via postMessage deep-linking, returns the sub-set
   // of postMessageData.pluginArgs[pluginId] for the current plugin. If not
   // present returns undefined.
