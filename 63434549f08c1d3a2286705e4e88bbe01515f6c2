@@ -16,6 +16,47 @@
       "message": "PTAL",
       "revId": "63434549f08c1d3a2286705e4e88bbe01515f6c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4830f08_569ad540",
+        "filename": "protos/perfetto/config/data_source_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-31T15:36:01Z",
+      "side": 1,
+      "message": "Can we call this ChromiumSystemMetrics? Calling it just \"SystemMetrics\" is generic to the point of being very confusing.",
+      "range": {
+        "startLine": 211,
+        "startChar": 11,
+        "endLine": 211,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ccbeca9d_c805e7d8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/config/data_source_config.proto",
+              "range": {
+                "startLine": 211,
+                "startChar": 0,
+                "endLine": 212,
+                "endChar": 0
+              },
+              "replacement": "  optional ChromiumSystemMetricsConfig chrome_system_metrics \u003d 125 [lazy \u003d true];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "63434549f08c1d3a2286705e4e88bbe01515f6c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
