@@ -176,6 +176,30 @@
       },
       "revId": "b4c205698fbcdfcfc93d857362bb73151de3a0dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faa3882e_0ef348ec",
+        "filename": "protos/perfetto/metrics/android/wattson_in_time_period.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-10-31T20:09:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61527539_4b1ae51c",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 10
+      },
+      "revId": "b4c205698fbcdfcfc93d857362bb73151de3a0dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
