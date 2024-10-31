@@ -267,6 +267,7 @@ export class ViewerPage implements m.ClassComponent<PageWithTraceAttrs> {
         m(
           '.pf-timeline-header',
           m(PanelContainer, {
+            trace: attrs.trace,
             className: 'header-panel-container',
             panels: removeFalsyValues([
               OVERVIEW_PANEL_FLAG.get() && this.overviewTimelinePanel,
@@ -279,6 +280,7 @@ export class ViewerPage implements m.ClassComponent<PageWithTraceAttrs> {
           m('.scrollbar-spacer-vertical'),
         ),
         m(PanelContainer, {
+          trace: attrs.trace,
           className: 'pinned-panel-container',
           panels: attrs.trace.workspace.pinnedTracks.map((trackNode) => {
             if (trackNode.uri) {
@@ -307,6 +309,7 @@ export class ViewerPage implements m.ClassComponent<PageWithTraceAttrs> {
             renderOverlay(attrs.trace, ctx, size, panels),
         }),
         m(PanelContainer, {
+          trace: attrs.trace,
           className: 'scrolling-panel-container',
           panels: scrollingPanels,
           onPanelStackResize: (width) => {
