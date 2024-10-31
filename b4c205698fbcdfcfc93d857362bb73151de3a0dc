@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6032eeb_e1b4759b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2024-10-31T00:22:06Z",
+      "side": 1,
+      "message": "power model version",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "b4c205698fbcdfcfc93d857362bb73151de3a0dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "920154a0_f2db5b8a",
         "filename": "protos/perfetto/metrics/android/wattson_in_time_period.proto",
         "patchSetId": 1
