@@ -22,6 +22,30 @@
       },
       "revId": "bdb2bd3b477a8a1581b40731f221f39c5a716a65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d5ad8bf_f9cc8852",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_trace_threads.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-10-31T22:25:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0c50665e_21a7b361",
+      "range": {
+        "startLine": 62,
+        "startChar": 9,
+        "endLine": 62,
+        "endChar": 31
+      },
+      "revId": "bdb2bd3b477a8a1581b40731f221f39c5a716a65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
