@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d814aff_9ddb5fbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-31T15:10:54Z",
+      "side": 1,
+      "message": "Looks good % a few comments",
+      "revId": "0f215fe793de23d46b42f056d5aab3c923bb0880",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd899e50_88e3a88a",
+        "filename": "ui/src/core/load_trace.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-31T15:10:54Z",
+      "side": 1,
+      "message": "This feels a little confusing, was this a vscode rename artifact?",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 58
+      },
+      "revId": "0f215fe793de23d46b42f056d5aab3c923bb0880",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "594a39d9_faf31cc8",
+        "filename": "ui/src/core/load_trace.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-31T15:10:54Z",
+      "side": 1,
+      "message": "I think this logic is fairly specific to stdlib json docs loading. I reckon it would make more sense being moved into sql_modules_impl.ts. Perhaps export an async function in there called downloadAndCreatSqlModules() which performs the fetch and returns a SqlModulesImpl instance.\n\nIt could even be a static function on the SqlModulesImpl if you were that way inclined.\n\nThe point is, knowledge of where and how to fetch and parse the docs doesn\u0027t seem like it belongs here.",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 71
+      },
+      "revId": "0f215fe793de23d46b42f056d5aab3c923bb0880",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f531554e_5da0bb8e",
@@ -19,6 +82,227 @@
         "startChar": 13,
         "endLine": 57,
         "endChar": 30
+      },
+      "revId": "0f215fe793de23d46b42f056d5aab3c923bb0880",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0556ccf2_e210c0bb",
+        "filename": "ui/src/core/sql_modules_impl.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-31T15:10:54Z",
+      "side": 1,
+      "message": "Could these be readonly?",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 23
+      },
+      "revId": "0f215fe793de23d46b42f056d5aab3c923bb0880",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57a15d7a_33c83deb",
+        "filename": "ui/src/core/sql_modules_impl.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-31T15:10:54Z",
+      "side": 1,
+      "message": "Ultranit: I think we generally prefer a black newline between methods. I thought we had a prettier rule for this TBH.",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 10
+      },
+      "revId": "0f215fe793de23d46b42f056d5aab3c923bb0880",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b77c25f9_9240d448",
+        "filename": "ui/src/core/sql_modules_impl.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-31T15:10:54Z",
+      "side": 1,
+      "message": "Style-nit: flatmap would possibly be more concise here",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e5d36015_156ef798",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/sql_modules_impl.ts",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "    return this.modules.flatMap(module \u003d\u003e module.dataObjects).map(obj \u003d\u003e obj.name);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0f215fe793de23d46b42f056d5aab3c923bb0880",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc94094c_f9ed94cf",
+        "filename": "ui/src/core/sql_modules_impl.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-31T15:10:54Z",
+      "side": 1,
+      "message": "Most of these member variables including below could be readonly",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "32b1161a_346cbf53",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/sql_modules_impl.ts",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "  readonly name: string;\n  readonly modules: SqlModule[];\n"
+            },
+            {
+              "path": "ui/src/core/sql_modules_impl.ts",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "  readonly includeKey: string;\n  readonly dataObjects: SqlTable[];\n  readonly functions: SqlFunction[];\n  readonly tableFunctions: SqlTableFunction[];\n  readonly macros: SqlMacro[];\n"
+            },
+            {
+              "path": "ui/src/core/sql_modules_impl.ts",
+              "range": {
+                "startLine": 119,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": "  readonly name: string;\n  readonly summaryDesc: string;\n  readonly description: string;\n  readonly args: SqlArgument[];\n  readonly returnType: string;\n"
+            },
+            {
+              "path": "ui/src/core/sql_modules_impl.ts",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "  readonly name: string;\n  readonly summaryDesc: string;\n  readonly description: string;\n  readonly args: SqlArgument[];\n  readonly returnCols: SqlColumn[];\n"
+            },
+            {
+              "path": "ui/src/core/sql_modules_impl.ts",
+              "range": {
+                "startLine": 160,
+                "startChar": 0,
+                "endLine": 166,
+                "endChar": 0
+              },
+              "replacement": "  readonly name: string;\n  readonly summaryDesc: string;\n  readonly description: string;\n  readonly args: SqlArgument[];\n  readonly returnType: string;\n  readonly returnDesc: string;\n"
+            },
+            {
+              "path": "ui/src/core/sql_modules_impl.ts",
+              "range": {
+                "startLine": 181,
+                "startChar": 0,
+                "endLine": 184,
+                "endChar": 0
+              },
+              "replacement": "  readonly name: string;\n  readonly description: string;\n  readonly columns: SqlColumn[];\n"
+            },
+            {
+              "path": "ui/src/core/sql_modules_impl.ts",
+              "range": {
+                "startLine": 196,
+                "startChar": 0,
+                "endLine": 199,
+                "endChar": 0
+              },
+              "replacement": "  readonly name: string;\n  readonly type: string;\n  readonly description: string;\n"
+            },
+            {
+              "path": "ui/src/core/sql_modules_impl.ts",
+              "range": {
+                "startLine": 208,
+                "startChar": 0,
+                "endLine": 211,
+                "endChar": 0
+              },
+              "replacement": "  readonly name: string;\n  readonly description: string;\n  readonly type: string;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0f215fe793de23d46b42f056d5aab3c923bb0880",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b0ae2ff_61adc47b",
+        "filename": "ui/src/core/sql_modules_impl.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-31T15:10:54Z",
+      "side": 1,
+      "message": "Style-nit: Stuff these simple array-array transforms could be one-liners with .map()",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 5
       },
       "revId": "0f215fe793de23d46b42f056d5aab3c923bb0880",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -114,6 +398,57 @@
         "endLine": 277,
         "endChar": 22
       },
+      "revId": "0f215fe793de23d46b42f056d5aab3c923bb0880",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74606a66_d27c47ee",
+        "filename": "ui/src/public/sql_modules.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-10-31T15:10:54Z",
+      "side": 1,
+      "message": "Most (all?) of these methods/properties could be readonly.",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e522fe13_16e40cea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/sql_modules.ts",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "  listTables: () \u003d\u003e string[];\n  getTable: (tableName: string) \u003d\u003e SqlTable | undefined;\n"
+            },
+            {
+              "path": "ui/src/public/sql_modules.ts",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "  listTables: () \u003d\u003e string[];\n  getTable: (tableName: string) \u003d\u003e SqlTable | undefined;\n"
+            }
+          ]
+        }
+      ],
       "revId": "0f215fe793de23d46b42f056d5aab3c923bb0880",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
