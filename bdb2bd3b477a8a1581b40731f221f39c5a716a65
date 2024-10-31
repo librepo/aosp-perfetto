@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c50665e_21a7b361",
+        "filename": "src/trace_processor/metrics/sql/android/wattson_trace_threads.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2024-10-31T00:21:36Z",
+      "side": 1,
+      "message": "Rename to `idle_transitions_mws`. I think that fits better with the rest of the fields naming style in the metrics.\n\nWe don\u0027t say estimate_cost_mws",
+      "range": {
+        "startLine": 62,
+        "startChar": 9,
+        "endLine": 62,
+        "endChar": 31
+      },
+      "revId": "bdb2bd3b477a8a1581b40731f221f39c5a716a65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
