@@ -1,6 +1,97 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1cc8814_a45170e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-31T09:16:58Z",
+      "side": 1,
+      "message": "Really great work. few minor comments",
+      "revId": "e70fa7c794d970f61b2e643c720c9675f92be17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6755014_9126b054",
+        "filename": "gn/standalone/BUILD.gn",
+        "patchSetId": 21
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-31T09:16:58Z",
+      "side": 1,
+      "message": "I think this is actually not needed:\n\n1. I checked what chromium does, and I don\u0027t see it mentioned anywhere https://source.chromium.org/search?q\u003dLIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS%20-f:third_party\u0026ss\u003dchromium\n\n\n2. I checked the libcxx code and these days it seems used only by some libcxx tests:\nhttps://source.chromium.org/search?q\u003dTHREAD_SAFETY_ANNOTATIONS%20f:%5Ethird_party%2Flibc%2B%2B%20-f:%2Ftest%2F\u0026ss\u003dchromium\n\nCan you please remove it? I want to avoid as much as possible -Ddefines in our compiler cmdline because they are brittle, as discussed offline",
+      "range": {
+        "startLine": 100,
+        "startChar": 33,
+        "endLine": 100,
+        "endChar": 59
+      },
+      "revId": "e70fa7c794d970f61b2e643c720c9675f92be17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df5a1907_6000890f",
+        "filename": "include/perfetto/ext/base/waitable_event.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-31T09:16:58Z",
+      "side": 1,
+      "message": "small nit, the include order should be\n\n```\n1. #include \"the_header_for_this_cc_file.h\" // Only for .cc files\n\\n\n2. #include \u003cc_style_headers.h\u003e  // e.g. \u003csys/types.h\u003e\n\\n\n3. #include \u003ccpp_style_headers\u003e  // e.g. \u003cstring\u003e\n\\n\n4. #include \"perfetto/our_headers.h\"\n\\n\n5. #include \"perfetto/gen/headers.pbzero.h\". // protobuf autogen headers\n```",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "57aa93ae_704219e9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/ext/base/waitable_event.h",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "include/perfetto/ext/base/waitable_event.h",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "#include \"perfetto/base/thread_annotations.h\"\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e70fa7c794d970f61b2e643c720c9675f92be17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9bdb83c_f0960468",
@@ -110,6 +201,75 @@
         "endLine": 59,
         "endChar": 3
       },
+      "revId": "e70fa7c794d970f61b2e643c720c9675f92be17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acfcbcb0_24da90a7",
+        "filename": "src/base/unix_task_runner.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-31T09:16:58Z",
+      "side": 1,
+      "message": "yeah +1 to what Lalit said.\nRemember when doing these changes that CLs like this always have a change to get reverted due to some weird build issue in some other repo.\nIf that happen we don\u0027t want to accidentally lose the production fix.",
+      "parentUuid": "4b5a53ec_28afe6e1",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 3
+      },
+      "revId": "e70fa7c794d970f61b2e643c720c9675f92be17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31f638ec_757f7723",
+        "filename": "src/base/watchdog_posix.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-31T09:16:58Z",
+      "side": 1,
+      "message": "nit: when you do these things I find more readable if you add a comment on the closing curly brace like this\n\n```\n}  // lock_guard(mutex)\n\n```\n\n\nsame below",
+      "fixSuggestions": [
+        {
+          "fixId": "a950f7f3_975cd957",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/base/watchdog_posix.cc",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 272,
+                "endChar": 0
+              },
+              "replacement": "    }  // lock_guard(mutex)\n"
+            },
+            {
+              "path": "src/base/watchdog_posix.cc",
+              "range": {
+                "startLine": 295,
+                "startChar": 0,
+                "endLine": 296,
+                "endChar": 0
+              },
+              "replacement": "    }  // lock_guard(mutex)\n"
+            }
+          ]
+        }
+      ],
       "revId": "e70fa7c794d970f61b2e643c720c9675f92be17a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
