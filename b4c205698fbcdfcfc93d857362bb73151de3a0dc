@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "920154a0_f2db5b8a",
+        "filename": "protos/perfetto/metrics/android/wattson_in_time_period.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2024-10-31T00:19:16Z",
+      "side": 1,
+      "message": "Change to:\n\nEach version increment means power model has been updated and estimates might change for the exact same input. Don\u0027t compare estimates across different power model versions.\n\nI want this to capture all change that\u0027ll significantly change the estimate when run on the exact same input. For example, we might realize we need to handle some hardware quirks (say, change idle offset) or specifics that we don\u0027t model today (thermal, etc). Or we might just update the power curves themselves.",
+      "range": {
+        "startLine": 24,
+        "startChar": 40,
+        "endLine": 24,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "480b48be_97fd9fdc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/metrics/android/wattson_in_time_period.proto",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "  // Each version increment means power model has been updated and estimates\n  // might change for the exact same input. Don\u0027t compare estimates across\n  // different power model versions.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b4c205698fbcdfcfc93d857362bb73151de3a0dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f0830b2_9d7965b0",
+        "filename": "protos/perfetto/metrics/android/wattson_in_time_period.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2024-10-31T00:19:16Z",
+      "side": 1,
+      "message": "We might also want to add a power model name in the future to expose which power curve we are using for this estimate. Eg: bouncy ball or PCMark or something else.",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a8765fbc_af96f8ff",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/metrics/android/wattson_in_time_period.proto",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "  optional string power_model_name \u003d 4;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b4c205698fbcdfcfc93d857362bb73151de3a0dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
