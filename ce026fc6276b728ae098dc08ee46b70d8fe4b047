@@ -40,6 +40,30 @@
       ],
       "revId": "ce026fc6276b728ae098dc08ee46b70d8fe4b047",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd18b31_940f5bb4",
+        "filename": "src/trace_processor/metrics/sql/android/startup/slow_start_reasons.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-10-31T19:23:19Z",
+      "side": 1,
+      "message": "Hi Lalit,\n  I decided to pass in the pid to:\n  1. avoid having to specify tables like launches and slices which also has a startup_id column.\n  2. work with diff tests(unlock \u0026 broadcast_multiple) that don\u0027t have android_startup_processes.startup_id value\n  \n  Converted the 1 group by including android_startup_processes in the queries.",
+      "parentUuid": "5701021b_2be4aab2",
+      "range": {
+        "startLine": 834,
+        "startChar": 80,
+        "endLine": 835,
+        "endChar": 93
+      },
+      "revId": "ce026fc6276b728ae098dc08ee46b70d8fe4b047",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
