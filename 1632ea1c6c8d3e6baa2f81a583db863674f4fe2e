@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dc2a84f_7e17a45f",
+        "filename": "ui/src/core/trace_impl.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-31T19:03:15Z",
+      "side": 1,
+      "message": "removed magic modal.",
+      "parentUuid": "358c1d4b_870bc606",
+      "range": {
+        "startLine": 274,
+        "startChar": 4,
+        "endLine": 275,
+        "endChar": 3
+      },
+      "revId": "1632ea1c6c8d3e6baa2f81a583db863674f4fe2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc664024_8e03ed1a",
@@ -89,6 +113,30 @@
           ]
         }
       ],
+      "revId": "1632ea1c6c8d3e6baa2f81a583db863674f4fe2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7951f651_cd49cf14",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-31T19:03:15Z",
+      "side": 1,
+      "message": "overhauled.",
+      "parentUuid": "bc664024_8e03ed1a",
+      "range": {
+        "startLine": 305,
+        "startChar": 22,
+        "endLine": 305,
+        "endChar": 37
+      },
       "revId": "1632ea1c6c8d3e6baa2f81a583db863674f4fe2e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

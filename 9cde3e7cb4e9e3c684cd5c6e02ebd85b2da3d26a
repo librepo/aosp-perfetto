@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fd00224_072831ee",
+        "filename": "ui/src/frontend/notes_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-31T19:03:15Z",
+      "side": 0,
+      "message": "not needed anymore because these days we only show notes_panel (and the whole viewer page that contains it) only when the trace is loaded.",
+      "range": {
+        "startLine": 98,
+        "startChar": 6,
+        "endLine": 98,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6f472a18_5f44dd4d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/notes_panel.ts",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "9cde3e7cb4e9e3c684cd5c6e02ebd85b2da3d26a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
