@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "288fc812_e78ca8b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-10-31T09:26:40Z",
+      "side": 1,
+      "message": "Hey let me discuss this with Daniele (he is out until next week) as he owns the SDK",
+      "revId": "62381342c09fd895c5a1347e7a9a177a265accb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
