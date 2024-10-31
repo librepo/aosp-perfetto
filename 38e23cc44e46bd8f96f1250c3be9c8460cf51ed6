@@ -16,6 +16,24 @@
       "message": "This still breaks chromium build in autoroller?\nhttps://chromium-review.googlesource.com/c/chromium/src/+/5981801",
       "revId": "38e23cc44e46bd8f96f1250c3be9c8460cf51ed6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00388aa8_b4b04c4a",
+        "filename": "protos/perfetto/config/chrome/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-10-31T13:31:07Z",
+      "side": 1,
+      "message": "Fixing in aosp/3327759",
+      "parentUuid": "829420cc_aac8d586",
+      "revId": "38e23cc44e46bd8f96f1250c3be9c8460cf51ed6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
