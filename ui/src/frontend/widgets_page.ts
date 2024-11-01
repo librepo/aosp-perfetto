@@ -58,6 +58,11 @@ import {SegmentedButtons} from '../widgets/segmented_buttons';
 import {MiddleEllipsis} from '../widgets/middle_ellipsis';
 import {Chip, ChipBar} from '../widgets/chip';
 import {TrackWidget} from '../widgets/track_widget';
+import {assertExists} from '../base/logging';
+import {
+  DeclarativeCanvasRenderer,
+  shape,
+} from '../widgets/declarative_canvas_renderer';
 
 const DATA_ENGLISH_LETTER_FREQUENCY = {
   table: [
@@ -1382,6 +1387,123 @@ export class WidgetsPage implements m.ClassComponent<PageAttrs> {
           error: false,
           multipleTracks: false,
           reorderable: false,
+        },
+      }),
+      m(WidgetShowcase, {
+        label: 'Declarative Canvas API',
+        description: `Allows rendering canvas objects and defining event
+          handlers and cursors in a declaraitve manner. Click and drag the boxes
+          to interact.`,
+        renderWidget: () => m(DeclarativeCanvasAPIDemo),
+      }),
+    );
+  }
+}
+
+class DeclarativeCanvasAPIDemo implements m.ClassComponent {
+  private readonly canvasSize = {width: 500, height: 500};
+  private sceneManager!: DeclarativeCanvasRenderer;
+  private ctx!: CanvasRenderingContext2D;
+  private redBoxPos = {x: 10, y: 10};
+  private blueBoxPos = {x: 200, y: 80};
+
+  view(): m.Children {
+    return m('canvas', {
+      style: {
+        width: `${this.canvasSize.width}px`,
+        height: `${this.canvasSize.height}px`,
+      },
+    });
+  }
+
+  oncreate(vnode: m.VnodeDOM<{}, this>) {
+    const canvasElement = vnode.dom as HTMLCanvasElement;
+    this.ctx = assertExists(canvasElement.getContext('2d'));
+    this.sceneManager = new DeclarativeCanvasRenderer(canvasElement);
+
+    const dpr = window.devicePixelRatio;
+    canvasElement.width = this.canvasSize.width * dpr;
+    canvasElement.height = this.canvasSize.height * dpr;
+
+    this.ctx.scale(dpr, dpr);
+
+    this.renderCanvas();
+  }
+
+  onupdate(_: m.VnodeDOM<{}, this>) {
+    this.renderCanvas();
+  }
+
+  onremove(_: m.VnodeDOM<{}, this>) {
+    this.sceneManager[Symbol.dispose]();
+  }
+
+  private renderCanvas(): void {
+    this.ctx.clearRect(0, 0, this.canvasSize.width, this.canvasSize.height);
+    this.sceneManager.render(
+      this.ctx,
+      this.canvasSize,
+      shape({
+        position: this.redBoxPos,
+        size: {width: 100, height: 100},
+        cursor: 'grab',
+        render: (ctx, size) => {
+          ctx.fillStyle = 'red';
+          ctx.fillRect(0, 0, size.width, size.height);
+          ctx.fillStyle = 'white';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = '16px sans-serif';
+          ctx.fillText('Drag me!', size.width / 2, size.height / 2);
+        },
+        ondrag: {
+          cursor: 'grabbing',
+          callback: (e) => {
+            this.redBoxPos = e.deltaSinceLastEvent.add(this.redBoxPos);
+            raf.scheduleFullRedraw();
+          },
+        },
+      }),
+      shape({
+        position: this.blueBoxPos,
+        size: {width: 150, height: 150},
+        cursor: 'pointer',
+        render: (ctx, size) => {
+          ctx.fillStyle = 'blue';
+          ctx.fillRect(0, 0, size.width, size.height);
+          ctx.fillStyle = 'white';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = '16px sans-serif';
+          ctx.fillText('Drag or click me!', size.width / 2, size.height / 2);
+        },
+        ondrag: {
+          cursor: 'grabbing',
+          minDistance: 3,
+          callback: (e) => {
+            this.blueBoxPos = e.deltaSinceLastEvent.add(this.blueBoxPos);
+            raf.scheduleFullRedraw();
+          },
+        },
+        onclick: () => {
+          window.alert('You clicked on the blue box');
+        },
+      }),
+      shape({
+        position: {x: 100, y: 300},
+        size: {width: 150, height: 75},
+        cursor: 'pointer',
+        render: (ctx, size) => {
+          ctx.fillStyle = 'green';
+          ctx.fillRect(0, 0, size.width, size.height);
+          ctx.fillStyle = 'white';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = '16px sans-serif';
+          ctx.fillText('Click me!', size.width / 2, size.height / 2);
+        },
+        onclick: () => {
+          window.alert('You clicked on the green box');
         },
       }),
     );
