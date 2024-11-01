@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d99000f8_4574f7c4",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 28
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-11-01T15:35:15Z",
+      "side": 1,
+      "message": "Yes, it is defined as \n`use_custom_libcxx \u003d is_linux \u0026\u0026 is_hermetic_clang \u0026\u0026 !is_wasm`",
+      "parentUuid": "7e52a77d_c0baf5b6",
+      "range": {
+        "startLine": 253,
+        "startChar": 6,
+        "endLine": 253,
+        "endChar": 23
+      },
+      "revId": "6dd9c8b72f2a44c7c4619aae5a64b26c6a878904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e200b220_7af814ed",
@@ -78,6 +102,30 @@
           ]
         }
       ],
+      "revId": "6dd9c8b72f2a44c7c4619aae5a64b26c6a878904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b102f0d_2d9d839a",
+        "filename": "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-11-01T15:35:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e200b220_7af814ed",
+      "range": {
+        "startLine": 50,
+        "startChar": 72,
+        "endLine": 50,
+        "endChar": 73
+      },
       "revId": "6dd9c8b72f2a44c7c4619aae5a64b26c6a878904",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
