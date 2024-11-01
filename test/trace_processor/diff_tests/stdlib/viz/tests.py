@@ -20,10 +20,155 @@ from python.generators.diff_tests.testing import TestSuite
 
 
 class Viz(TestSuite):
+  chronological_trace = TextProto(r"""
+        packet {
+          track_descriptor {
+            uuid: 1
+            name: "Root Chronological"
+            child_ordering: 2
+          }
+        }
+        packet {
+          track_descriptor {
+            uuid: 11
+            name: "A"
+            parent_uuid: 1
+          }
+        }
+        packet {
+          timestamp: 220
+          trusted_packet_sequence_id: 3903809
+          track_event {
+            type: TYPE_SLICE_BEGIN
+            track_uuid: 11
+            name: "A1"
+          }
+        }
+        packet {
+          timestamp: 230
+          trusted_packet_sequence_id: 3903809
+          track_event {
+            type: TYPE_SLICE_END
+            track_uuid: 11
+          }
+        }
+        packet {
+          track_descriptor {
+            uuid: 12
+            name: "B"
+            parent_uuid: 1
+          }
+        }
+        packet {
+          timestamp: 210
+          trusted_packet_sequence_id: 3903809
+          track_event {
+            type: TYPE_SLICE_BEGIN
+            track_uuid: 12
+            name: "B"
+          }
+        }
+        packet {
+          timestamp: 240
+          trusted_packet_sequence_id: 3903809
+          track_event {
+            type: TYPE_SLICE_END
+            track_uuid: 12
+          }
+        }
+        """)
 
-  def test_track_event_tracks_ordering(self):
+  explicit_trace = TextProto(r"""
+        packet {
+          track_descriptor {
+            uuid: 2
+            name: "Root Explicit"
+            child_ordering: 3
+          }
+        }
+        packet {
+          track_descriptor {
+            uuid: 110
+            name: "B"
+            parent_uuid: 2
+            sibling_order_rank: 1
+          }
+        }
+        packet {
+          track_descriptor {
+            uuid: 120
+            name: "A"
+            parent_uuid: 2
+            sibling_order_rank: 100
+          }
+        }
+        packet {
+          track_descriptor {
+            uuid: 130
+            name: "C"
+            parent_uuid: 2
+            sibling_order_rank: -100
+          }
+        }
+        packet {
+          timestamp: 220
+          trusted_packet_sequence_id: 3903809
+          track_event {
+            type: TYPE_SLICE_BEGIN
+            track_uuid: 110
+            name: "1"
+          }
+        }
+        packet {
+          timestamp: 230
+          trusted_packet_sequence_id: 3903809
+          track_event {
+            type: TYPE_SLICE_END
+            track_uuid: 110
+          }
+        }
+        packet {
+          timestamp: 230
+          trusted_packet_sequence_id: 3903809
+          track_event {
+            type: TYPE_SLICE_BEGIN
+            track_uuid: 120
+            name: "2"
+          }
+        }
+        packet {
+          timestamp: 240
+          trusted_packet_sequence_id: 3903809
+          track_event {
+            type: TYPE_SLICE_END
+            track_uuid: 120
+          }
+        }
+        packet {
+          timestamp: 225
+          trusted_packet_sequence_id: 3903809
+          track_event {
+            type: TYPE_SLICE_BEGIN
+            track_uuid: 130
+            name: "3"
+          }
+        }
+        packet {
+          timestamp: 235
+          trusted_packet_sequence_id: 3903809
+          track_event {
+            type: TYPE_SLICE_END
+            track_uuid: 130
+          }
+        }
+          """)
+
+  both_trace = TextProto(
+      f"""{chronological_trace.contents}\n{explicit_trace.contents}""")
+
+  def test_track_event_tracks_chronological(self):
     return DiffTestBlueprint(
-        trace=Path('track_event_tracks_ordering.textproto'),
+        trace=self.chronological_trace,
         query="""
         SELECT
           id,
@@ -34,20 +179,59 @@ class Viz(TestSuite):
         """,
         out=Csv("""
         "id","parent_id","ordering","rank"
-        0,"[NULL]","explicit",-10
+        0,"[NULL]","chronological","[NULL]"
         1,0,"[NULL]","[NULL]"
-        2,0,"[NULL]",5
-        3,0,"[NULL]",-5
-        4,"[NULL]","chronological","[NULL]"
-        5,4,"[NULL]","[NULL]"
-        6,4,"[NULL]","[NULL]"
-        7,4,"[NULL]","[NULL]"
-        8,0,"[NULL]",-5
-        9,"[NULL]","lexicographic","[NULL]"
-        10,9,"[NULL]","[NULL]"
-        11,9,"[NULL]","[NULL]"
-        12,9,"[NULL]","[NULL]"
-        13,9,"[NULL]","[NULL]"
+        2,0,"[NULL]","[NULL]"
+        """))
+
+  def test_all_tracks_ordered_chronological(self):
+    return DiffTestBlueprint(
+        trace=self.chronological_trace,
+        query="""
+        INCLUDE PERFETTO MODULE viz.summary.tracks;
+        SELECT id, order_id
+        FROM _track_event_tracks_ordered
+        ORDER BY id;
+        """,
+        out=Csv("""
+        "id","order_id"
+        1,2
+        2,1
+        """))
+
+  def test_track_event_tracks_explicit(self):
+    return DiffTestBlueprint(
+        trace=self.explicit_trace,
+        query="""
+        SELECT
+          id,
+          parent_id,
+          EXTRACT_ARG(source_arg_set_id, 'child_ordering') AS ordering,
+          EXTRACT_ARG(source_arg_set_id, 'sibling_order_rank') AS rank
+        FROM track;
+        """,
+        out=Csv("""
+        "id","parent_id","ordering","rank"
+        0,"[NULL]","explicit","[NULL]"
+        1,0,"[NULL]",1
+        2,0,"[NULL]",100
+        3,0,"[NULL]",-100
+        """))
+
+  def test_all_tracks_ordered_explicit(self):
+    return DiffTestBlueprint(
+        trace=self.explicit_trace,
+        query="""
+        INCLUDE PERFETTO MODULE viz.summary.tracks;
+        SELECT id, order_id
+        FROM _track_event_tracks_ordered
+        ORDER BY id;
+        """,
+        out=Csv("""
+        "id","order_id"
+        1,2
+        2,3
+        3,1
         """))
 
   def test_all_tracks_ordered(self):
@@ -72,4 +256,44 @@ class Viz(TestSuite):
         11,2
         12,4
         13,3
+        """))
+
+  def test_track_event_tracks_both(self):
+    return DiffTestBlueprint(
+        trace=self.both_trace,
+        query="""
+        SELECT
+          id,
+          parent_id,
+          EXTRACT_ARG(source_arg_set_id, 'child_ordering') AS ordering,
+          EXTRACT_ARG(source_arg_set_id, 'sibling_order_rank') AS rank
+        FROM track;
+        """,
+        out=Csv("""
+        "id","parent_id","ordering","rank"
+        0,"[NULL]","chronological","[NULL]"
+        1,0,"[NULL]","[NULL]"
+        2,0,"[NULL]","[NULL]"
+        3,"[NULL]","explicit","[NULL]"
+        4,3,"[NULL]",1
+        5,3,"[NULL]",-100
+        6,3,"[NULL]",100
+        """))
+
+  def test_all_tracks_ordered_both(self):
+    return DiffTestBlueprint(
+        trace=self.both_trace,
+        query="""
+        INCLUDE PERFETTO MODULE viz.summary.tracks;
+        SELECT id, order_id
+        FROM _track_event_tracks_ordered
+        ORDER BY id;
+        """,
+        out=Csv("""
+        "id","order_id"
+        1,2
+        2,1
+        4,2
+        5,1
+        6,3
         """))
