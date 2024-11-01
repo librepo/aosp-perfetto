@@ -139,6 +139,30 @@
       },
       "revId": "1632ea1c6c8d3e6baa2f81a583db863674f4fe2e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb7fc36e_f02053d5",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-01T08:58:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7951f651_cd49cf14",
+      "range": {
+        "startLine": 305,
+        "startChar": 22,
+        "endLine": 305,
+        "endChar": 37
+      },
+      "revId": "1632ea1c6c8d3e6baa2f81a583db863674f4fe2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

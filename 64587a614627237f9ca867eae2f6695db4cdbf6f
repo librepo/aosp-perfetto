@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "182449f2_65083a1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-01T08:58:12Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "64587a614627237f9ca867eae2f6695db4cdbf6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3497434a_88028e08",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-01T08:58:12Z",
+      "side": 1,
+      "message": "Since you filter away undefined values below you could use a short circuit here too: `trace \u0026\u0026 isMetatracingEnabled() ...`",
+      "range": {
+        "startLine": 274,
+        "startChar": 8,
+        "endLine": 275,
+        "endChar": 13
+      },
+      "revId": "64587a614627237f9ca867eae2f6695db4cdbf6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
