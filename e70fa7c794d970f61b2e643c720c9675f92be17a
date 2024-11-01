@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b408e0ac_18fc8235",
+        "filename": "gn/standalone/BUILD.gn",
+        "patchSetId": 21
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-11-01T01:00:07Z",
+      "side": 1,
+      "message": "As we discussed in chat, I\u0027ve add this define to `buildtools/libcxx_config/__config_site` and updated the `perfetto_thread_safety_annotations` value.",
+      "parentUuid": "be16d6a2_96ed9c94",
+      "range": {
+        "startLine": 100,
+        "startChar": 33,
+        "endLine": 100,
+        "endChar": 59
+      },
+      "revId": "e70fa7c794d970f61b2e643c720c9675f92be17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df5a1907_6000890f",
