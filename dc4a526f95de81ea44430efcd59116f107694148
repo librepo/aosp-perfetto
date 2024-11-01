@@ -1,0 +1,126 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a03c265_9c333d08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-01T09:27:29Z",
+      "side": 1,
+      "message": "Looks good in general. The allowlist is much more comprehensive than the denylist.\n\nHowever, I can\u0027t help but get the feeling the nodejs typescript lib would be a much better tool for managing these types of deps (perhaps even an eslint plugin?) Is there any compelling reason we\u0027re using python and regexes here aside from that\u0027s what we\u0027ve always used?",
+      "revId": "dc4a526f95de81ea44430efcd59116f107694148",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33988a3f_b9637405",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-01T09:27:29Z",
+      "side": 1,
+      "message": "Does this plugin actually depend on AndroidCujs or is this leftover testing?",
+      "range": {
+        "startLine": 57,
+        "startChar": 34,
+        "endLine": 57,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9c931f8d_d4708a06",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "  static readonly dependencies \u003d [AndroidCujsPlugin.id];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dc4a526f95de81ea44430efcd59116f107694148",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33dd7ee3_cfaa1b3a",
+        "filename": "ui/src/plugins/org.kernel.LinuxKernelSubsystems/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-01T09:27:29Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 26,
+        "startChar": 34,
+        "endLine": 26,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f3dc5073_e0f8f1cb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/org.kernel.LinuxKernelSubsystems/index.ts",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "  static readonly dependencies \u003d [AsyncSlicesPlugin.id];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dc4a526f95de81ea44430efcd59116f107694148",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c8d2c5_fa16fd78",
+        "filename": "ui/src/plugins/org.kernel.SuspendResumeLatency/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-01T09:27:29Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 53,
+        "startChar": 48,
+        "endLine": 53,
+        "endChar": 65
+      },
+      "revId": "dc4a526f95de81ea44430efcd59116f107694148",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
