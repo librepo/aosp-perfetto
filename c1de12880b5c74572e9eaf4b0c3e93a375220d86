@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05817f09_5482c33b",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-01T15:12:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93f24a6f_a9b5a0f0",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 23
+      },
+      "revId": "c1de12880b5c74572e9eaf4b0c3e93a375220d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65848bdc_985ac82b",
@@ -78,6 +102,30 @@
       "writtenOn": "2024-11-01T13:32:21Z",
       "side": 1,
       "message": "I\u0027m not convinced this needed to change",
+      "range": {
+        "startLine": 329,
+        "startChar": 4,
+        "endLine": 331,
+        "endChar": 30
+      },
+      "revId": "c1de12880b5c74572e9eaf4b0c3e93a375220d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "361dff69_f1f1eaf6",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-01T15:12:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65848bdc_985ac82b",
       "range": {
         "startLine": 329,
         "startChar": 4,
@@ -125,6 +173,30 @@
           ]
         }
       ],
+      "revId": "c1de12880b5c74572e9eaf4b0c3e93a375220d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4f19b99_778bb990",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-01T15:12:35Z",
+      "side": 1,
+      "message": "Totally agree but I think the fact that we are splitting logic between the two is problematic as-is. There is a bunch of very subtle coupling today and I think when there is coupling it\u0027s better to be explicit than implicit.\n\nI think your approach will solve this anyway so keeping this for now.",
+      "parentUuid": "ba229bad_0862dc8f",
+      "range": {
+        "startLine": 228,
+        "startChar": 12,
+        "endLine": 242,
+        "endChar": 13
+      },
       "revId": "c1de12880b5c74572e9eaf4b0c3e93a375220d86",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
