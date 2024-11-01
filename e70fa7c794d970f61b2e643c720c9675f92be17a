@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7db7edaf_1ff092ad",
+        "filename": "gn/standalone/BUILD.gn",
+        "patchSetId": 21
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-01T13:02:58Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "be16d6a2_96ed9c94",
+      "range": {
+        "startLine": 100,
+        "startChar": 33,
+        "endLine": 100,
+        "endChar": 59
+      },
+      "revId": "e70fa7c794d970f61b2e643c720c9675f92be17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df5a1907_6000890f",

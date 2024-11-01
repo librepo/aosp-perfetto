@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86be8f50_5dcfc60e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-01T13:02:58Z",
+      "side": 1,
+      "message": "great, thanks so much",
+      "revId": "6dd9c8b72f2a44c7c4619aae5a64b26c6a878904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e52a77d_c0baf5b6",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 28
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-01T13:02:58Z",
+      "side": 1,
+      "message": "technically also is_clang",
+      "range": {
+        "startLine": 253,
+        "startChar": 6,
+        "endLine": 253,
+        "endChar": 23
+      },
+      "revId": "6dd9c8b72f2a44c7c4619aae5a64b26c6a878904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e200b220_7af814ed",
+        "filename": "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-01T13:02:58Z",
+      "side": 1,
+      "message": "they seem enalbed in bazel which might create problems. if it works, leave it.\nif you see problem in google3 or bazel, find a way to disable in the build generator (weird that it propagated as a 1 here)",
+      "range": {
+        "startLine": 50,
+        "startChar": 72,
+        "endLine": 50,
+        "endChar": 73
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e1a7087e_f8da9a43",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/base/build_configs/bazel/perfetto_build_flags.h",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "#define PERFETTO_BUILDFLAG_DEFINE_PERFETTO_THREAD_SAFETY_ANNOTATIONS() (0)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6dd9c8b72f2a44c7c4619aae5a64b26c6a878904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
