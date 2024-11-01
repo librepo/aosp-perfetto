@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19d2170e_89297f52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112789
+      },
+      "writtenOn": "2024-11-01T04:10:43Z",
+      "side": 1,
+      "message": "Thanks, but this sitll shows error like below in chromium?\n```\n$ gn gen out/Default/\nERROR at //third_party/perfetto/gn/proto_library.gni:303:19: Unable to load \"/usr/local/google/home/tikuta/chromium/src/third_party/perfetto/protos/perfetto/config/config/BUILD.gn\".\n        deps +\u003d [ mapped_dep ]\n                  ^---------\n```",
+      "revId": "d3f2374153f0f1175b4f1e111838b03520da45ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
