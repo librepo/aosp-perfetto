@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77e6e615_ee7ab8e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969731
+      },
+      "writtenOn": "2024-11-01T06:24:36Z",
+      "side": 1,
+      "message": "Done. I missed to run tools/gen_android_bp.",
+      "parentUuid": "4db0dabb_85924758",
+      "revId": "6270bd4f334b5f843f78f787ccb7b9cf517fa261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65303c99_23ae1350",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "OK to add sum, and count is already there in the next line (is that what you mean?).",
       "parentUuid": "65303c99_23ae1350",
+      "revId": "6270bd4f334b5f843f78f787ccb7b9cf517fa261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f38db910_2a9f996e",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_histogram_summaries.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1969731
+      },
+      "writtenOn": "2024-11-01T06:24:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c79384eb_c6aabd48",
       "revId": "6270bd4f334b5f843f78f787ccb7b9cf517fa261",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
