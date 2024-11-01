@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4db0dabb_85924758",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969731
+      },
+      "writtenOn": "2024-11-01T00:15:27Z",
+      "side": 1,
+      "message": "BTW, does anyone know why this did not pass the treehugger build? Is there anything I also need to modify?",
+      "revId": "6270bd4f334b5f843f78f787ccb7b9cf517fa261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65303c99_23ae1350",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_histogram_summaries.sql",
         "patchSetId": 1
@@ -20,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c79384eb_c6aabd48",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_histogram_summaries.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1969731
+      },
+      "writtenOn": "2024-11-01T00:15:27Z",
+      "side": 1,
+      "message": "OK to add sum, and count is already there in the next line (is that what you mean?).",
+      "parentUuid": "65303c99_23ae1350",
+      "revId": "6270bd4f334b5f843f78f787ccb7b9cf517fa261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d96a4ab1_2c543ce9",
         "filename": "src/trace_processor/metrics/sql/chrome/chrome_histogram_summaries.sql",
         "patchSetId": 1
@@ -31,6 +66,24 @@
       "writtenOn": "2024-10-31T16:46:18Z",
       "side": 1,
       "message": "FYI, not all histograms as value histograms. Some histograms are enums just recorded with counts on buckets. some histograms are sparse, like enums but the buckets are bounded by int64. avg, and percentile does not make sense for these histograms.\n\ni see that the histograms table does not contain any indication of the histogram type or units.",
+      "revId": "6270bd4f334b5f843f78f787ccb7b9cf517fa261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42bba627_a5cc2fd1",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_histogram_summaries.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1969731
+      },
+      "writtenOn": "2024-11-01T00:15:27Z",
+      "side": 1,
+      "message": "Yes, it is unfortunate that the histogram data has such types. So the user needs to understand what the histogram value means. But thanks for pointing it.",
+      "parentUuid": "d96a4ab1_2c543ce9",
       "revId": "6270bd4f334b5f843f78f787ccb7b9cf517fa261",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
