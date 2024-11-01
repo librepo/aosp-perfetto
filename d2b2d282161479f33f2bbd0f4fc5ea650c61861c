@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4d22483_4238b06e",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/default_args.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1895271
+      },
+      "writtenOn": "2024-11-01T16:58:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "672f4e6c_39d8d1a7",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 236,
+        "endChar": 5
+      },
+      "revId": "d2b2d282161479f33f2bbd0f4fc5ea650c61861c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92db0aee_af4d3bf2",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-01T16:31:34Z",
       "side": 1,
       "message": "const std::vector\u003cRow\u003e\u0026",
+      "range": {
+        "startLine": 367,
+        "startChar": 20,
+        "endLine": 367,
+        "endChar": 37
+      },
+      "revId": "d2b2d282161479f33f2bbd0f4fc5ea650c61861c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b15afc19_ed54dfb9",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/default_args.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1895271
+      },
+      "writtenOn": "2024-11-01T16:58:14Z",
+      "side": 1,
+      "message": "but we do `emplace_back` in `IterateDefaults`?",
+      "parentUuid": "92db0aee_af4d3bf2",
       "range": {
         "startLine": 367,
         "startChar": 20,
