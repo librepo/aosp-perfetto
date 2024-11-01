@@ -131,9 +131,14 @@ function drawIBar(
   ctx.fillText(label, xPosLabel, yMid);
 }
 
+// export interface TimeSelectionPanelAttrs {
+//   selectionTimeRange?: {start: time; end: time};
+// }
+
 export class TimeSelectionPanel implements Panel {
   readonly kind = 'panel';
   readonly selectable = false;
+  // private readonly attrs: TimeSelectionPanelAttrs;
 
   render(): m.Children {
     return m('.time-selection-panel');
@@ -172,25 +177,25 @@ export class TimeSelectionPanel implements Panel {
       }
     }
 
-    const localArea = globals.timeline.selectedArea;
-    const selection = globals.selectionManager.selection;
-    if (localArea !== undefined) {
-      const start = Time.min(localArea.start, localArea.end);
-      const end = Time.max(localArea.start, localArea.end);
+    const selection = globals.trace.selection.selection;
+    if (selection.kind === 'area') {
+      const start = Time.min(selection.start, selection.end);
+      const end = Time.max(selection.start, selection.end);
       this.renderSpan(ctx, timescale, size, start, end);
-    } else {
-      if (selection.kind === 'area') {
-        const start = Time.min(selection.start, selection.end);
-        const end = Time.max(selection.start, selection.end);
+    } else if (selection.kind === 'track_event') {
+      const start = selection.ts;
+      const end = Time.add(selection.ts, selection.dur);
+      if (end > start) {
         this.renderSpan(ctx, timescale, size, start, end);
-      } else if (selection.kind === 'track_event') {
-        const start = selection.ts;
-        const end = Time.add(selection.ts, selection.dur);
-        if (end > start) {
-          this.renderSpan(ctx, timescale, size, start, end);
-        }
       }
     }
+
+    // const selectionTimeSpan = this.attrs.selectionTimeRange;
+    // if (selectionTimeSpan) {
+    //   const start = Time.min(selectionTimeSpan.start, selectionTimeSpan.end);
+    //   const end = Time.max(selectionTimeSpan.start, selectionTimeSpan.end);
+    //   this.renderSpan(ctx, timescale, size, start, end);
+    // }
 
     if (globals.trace.timeline.hoverCursorTimestamp !== undefined) {
       this.renderHover(
