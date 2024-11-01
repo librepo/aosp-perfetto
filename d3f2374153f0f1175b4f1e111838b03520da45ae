@@ -34,6 +34,24 @@
       "parentUuid": "19d2170e_89297f52",
       "revId": "d3f2374153f0f1175b4f1e111838b03520da45ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2833bf03_2ff2840e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112789
+      },
+      "writtenOn": "2024-11-01T04:30:00Z",
+      "side": 1,
+      "message": "There are other errors like\n```\n$ gn gen out/Default/\nERROR Unresolved dependencies.\n//third_party/perfetto/protos/perfetto/config:descriptor_gen(//build/toolchain/linux:clang_x64)\n  needs //third_party/perfetto/protos/perfetto/config:source_set_input_config(//build/toolchain/linux:clang_x64)\n//third_party/perfetto/protos/perfetto/config/chrome:scenario_descriptor_gen(//build/toolchain/linux:clang_x64)\n  needs //third_party/perfetto/protos/perfetto/config/chrome:scenario_source_set_input_config(//build/toolchain/linux:clang_x64)\n//third_party/perfetto/protos/perfetto/metrics:descriptor_gen(//build/toolchain/linux:clang_x64)\n  needs //third_party/perfetto/protos/perfetto/metrics:source_set_input_config(//build/toolchain/linux:clang_x64)\n//third_party/perfetto/protos/perfetto/metrics/chrome:descriptor_gen(//build/toolchain/linux:clang_x64)\n  needs //third_party/perfetto/protos/perfetto/metrics/chrome:source_set_input_config(//build/toolchain/linux:clang_x64)\n//third_party/perfetto/protos/perfetto/metrics/webview:descriptor_gen(//build/toolchain/linux:clang_x64)\n  needs //third_party/perfetto/protos/perfetto/metrics/webview:source_set_input_config(//build/toolchain/linux:clang_x64)\n//third_party/perfetto/protos/perfetto/trace:descriptor_gen(//build/toolchain/linux:clang_x64)\n  needs //third_party/perfetto/protos/perfetto/trace:source_set_input_config(//build/toolchain/linux:clang_x64)\n//third_party/perfetto/protos/perfetto/trace:test_extensions_descriptor_gen(//build/toolchain/linux:clang_x64)\n  needs //third_party/perfetto/protos/perfetto/trace:test_extensions_source_set_input_config(//build/toolchain/linux:clang_x64)\n//third_party/perfetto/protos/perfetto/trace/android:android_track_event_descriptor_gen(//build/toolchain/linux:clang_x64)\n  needs //third_party/perfetto/protos/perfetto/trace/android:android_track_event_source_set_input_config(//build/toolchain/linux:clang_x64)\n//third_party/perfetto/protos/perfetto/trace/android:winscope_descriptor_gen(//build/toolchain/linux:clang_x64)\n  needs //third_party/perfetto/protos/perfetto/trace/android:winscope_source_set_input_config(//build/toolchain/linux:clang_x64)\n//third_party/perfetto/protos/perfetto/trace/track_event:descriptor_gen(//build/toolchain/linux:clang_x64)\n  needs //third_party/perfetto/protos/perfetto/trace/track_event:source_set_input_config(//build/toolchain/linux:clang_x64)\n//third_party/perfetto/protos/perfetto/trace_processor:stack_descriptor_gen(//build/toolchain/linux:clang_x64)\n  needs //third_party/perfetto/protos/perfetto/trace_processor:stack_source_set_input_config(//build/toolchain/linux:clang_x64)\n//third_party/perfetto/protos/third_party/chromium:descriptor_gen(//build/toolchain/linux:clang_x64)\n  needs //third_party/perfetto/protos/third_party/chromium:source_set_input_config(//build/toolchain/linux:clang_x64)\n//third_party/perfetto/protos/third_party/pprof:descriptor_gen(//build/toolchain/linux:clang_x64)\n  needs //third_party/perfetto/protos/third_party/pprof:source_set_input_config(//build/toolchain/linux:clang_x64)\n//third_party/perfetto/src/protozero:testing_messages_descriptor_gen(//build/toolchain/linux:clang_x64)\n  needs //third_party/perfetto/src/protozero:testing_messages_source_set_input_config(//build/toolchain/linux:clang_x64)\n```",
+      "parentUuid": "c2a10986_5c6a1e1a",
+      "revId": "d3f2374153f0f1175b4f1e111838b03520da45ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
