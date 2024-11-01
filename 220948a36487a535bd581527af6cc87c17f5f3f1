@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6521b568_9e8295da",
+        "filename": "ui/src/test/track_event_ordered_tracks.test.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-01T17:17:23Z",
+      "side": 1,
+      "message": "What about lexicographical?",
+      "range": {
+        "startLine": 34,
+        "startChar": 70,
+        "endLine": 39,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ec0854e5_4174c9a4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/test/track_event_ordered_tracks.test.ts",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "  await pth.toggleTrackGroup(pth.locateTrackGroup(\u0027Root Chronological\u0027));\n  await pth.toggleTrackGroup(pth.locateTrackGroup(\u0027Root Explicit\u0027));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "220948a36487a535bd581527af6cc87c17f5f3f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
