@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import m from 'mithril';
+import m, {Vnode} from 'mithril';
 import {findRef, toHTMLElement} from '../base/dom_utils';
 import {assertExists, assertFalse} from '../base/logging';
 import {
@@ -24,20 +24,14 @@ import {
   runningStatStr,
 } from '../core/perf';
 import {raf} from '../core/raf_scheduler';
-import {SimpleResizeObserver} from '../base/resize_observer';
+
 import {canvasClip} from '../base/canvas_utils';
-import {
-  SELECTION_STROKE_COLOR,
-  TOPBAR_HEIGHT,
-  TRACK_SHELL_WIDTH,
-} from './css_constants';
 import {Bounds2D, Size2D, VerticalBounds} from '../base/geom';
 import {VirtualCanvas} from './virtual_canvas';
 import {DisposableStack} from '../base/disposable_stack';
-import {TimeScale} from '../base/time_scale';
 import {TrackNode} from '../public/workspace';
 import {HTMLAttrs} from '../widgets/common';
-import {TraceImpl, TraceImplAttrs} from '../core/trace_impl';
+import {TraceImplAttrs} from '../core/trace_impl';
 
 const CANVAS_OVERDRAW_PX = 100;
 
@@ -64,9 +58,12 @@ export interface PanelGroup {
 export type PanelOrGroup = Panel | PanelGroup;
 
 export interface PanelContainerAttrs extends TraceImplAttrs {
-  panels: PanelOrGroup[];
-  className?: string;
-  onPanelStackResize?: (width: number, height: number) => void;
+  readonly panels: PanelOrGroup[];
+  readonly className?: string;
+  readonly panelStackRef?: string;
+
+  onPanelStackResize?(width: number, height: number): void;
+  onPanelsUpdated?(panels: ReadonlyArray<RenderedPanelInfo>): void;
 
   // Called after all panels have been rendered to the canvas, to give the
   // caller the opportunity to render an overlay on top of the panels.
@@ -81,28 +78,23 @@ export interface PanelContainerAttrs extends TraceImplAttrs {
 }
 
 interface PanelInfo {
-  trackNode?: TrackNode; // Can be undefined for singleton panels.
-  panel: Panel;
-  height: number;
-  width: number;
-  clientX: number;
-  clientY: number;
+  readonly panel: Panel;
+  readonly height: number;
+  readonly width: number;
+  readonly clientX: number;
+  readonly clientY: number;
 }
 
 export interface RenderedPanelInfo {
-  panel: Panel;
-  rect: Bounds2D;
+  readonly panel: Panel;
+  readonly rect: Bounds2D;
 }
 
 export class PanelContainer
   implements m.ClassComponent<PanelContainerAttrs>, PerfStatsSource
 {
-  private readonly trace: TraceImpl;
-
-  // These values are updated with proper values in oncreate.
-  // Y position of the panel container w.r.t. the client
-  private panelContainerTop = 0;
-  private panelContainerHeight = 0;
+  private readonly trash = new DisposableStack();
+  private readonly OVERLAY_REF = 'overlay';
 
   // Updated every render cycle in the view() hook
   private panelById = new Map<string, Panel>();
@@ -117,120 +109,20 @@ export class PanelContainer
     renderStats: new RunningStatistics(10),
   };
 
-  private ctx?: CanvasRenderingContext2D;
+  private attrs: PanelContainerAttrs;
 
-  private readonly trash = new DisposableStack();
-
-  private readonly OVERLAY_REF = 'overlay';
-  private readonly PANEL_STACK_REF = 'panel-stack';
-
-  constructor({attrs}: m.CVnode<PanelContainerAttrs>) {
-    this.trace = attrs.trace;
-    const onRedraw = () => this.renderCanvas(attrs);
-    raf.addRedrawCallback(onRedraw);
-    this.trash.defer(() => {
-      raf.removeRedrawCallback(onRedraw);
-    });
-
+  constructor({attrs}: Vnode<PanelContainerAttrs>) {
+    // Attrs are initialized here so that they're always defined. They will be
+    // overwritten in the view() hook anyway.
+    this.attrs = attrs;
     perfDisplay.addContainer(this);
     this.trash.defer(() => {
       perfDisplay.removeContainer(this);
     });
   }
 
-  getPanelsInRegion(
-    startX: number,
-    endX: number,
-    startY: number,
-    endY: number,
-  ): Panel[] {
-    const minX = Math.min(startX, endX);
-    const maxX = Math.max(startX, endX);
-    const minY = Math.min(startY, endY);
-    const maxY = Math.max(startY, endY);
-    const panels: Panel[] = [];
-    for (let i = 0; i < this.panelInfos.length; i++) {
-      const pos = this.panelInfos[i];
-      const realPosX = pos.clientX - TRACK_SHELL_WIDTH;
-      if (
-        realPosX + pos.width >= minX &&
-        realPosX <= maxX &&
-        pos.clientY + pos.height >= minY &&
-        pos.clientY <= maxY &&
-        pos.panel.selectable
-      ) {
-        panels.push(pos.panel);
-      }
-    }
-    return panels;
-  }
-
-  // This finds the tracks covered by the in-progress area selection. When
-  // editing areaY is not set, so this will not be used.
-  handleAreaSelection() {
-    const area = this.trace.timeline.selectedArea;
-    if (
-      area === undefined ||
-      this.trace.timeline.areaY.start === undefined ||
-      this.trace.timeline.areaY.end === undefined ||
-      this.panelInfos.length === 0
-    ) {
-      return;
-    }
-    // Only get panels from the current panel container if the selection began
-    // in this container.
-    const panelContainerTop = this.panelInfos[0].clientY;
-    const panelContainerBottom =
-      this.panelInfos[this.panelInfos.length - 1].clientY +
-      this.panelInfos[this.panelInfos.length - 1].height;
-    if (
-      this.trace.timeline.areaY.start + TOPBAR_HEIGHT < panelContainerTop ||
-      this.trace.timeline.areaY.start + TOPBAR_HEIGHT > panelContainerBottom
-    ) {
-      return;
-    }
-
-    // TODO(stevegolton): We shouldn't know anything about visible time scale
-    // right now, that's a job for our parent, but we can put one together so we
-    // don't have to refactor this entire bit right now...
-
-    const visibleTimeScale = new TimeScale(this.trace.timeline.visibleWindow, {
-      left: 0,
-      right: this.virtualCanvas!.size.width - TRACK_SHELL_WIDTH,
-    });
-
-    // The Y value is given from the top of the pan and zoom region, we want it
-    // from the top of the panel container. The parent offset corrects that.
-    const panels = this.getPanelsInRegion(
-      visibleTimeScale.timeToPx(area.start),
-      visibleTimeScale.timeToPx(area.end),
-      this.trace.timeline.areaY.start + TOPBAR_HEIGHT,
-      this.trace.timeline.areaY.end + TOPBAR_HEIGHT,
-    );
-    // Get the track ids from the panels.
-    const trackUris: string[] = [];
-    for (const panel of panels) {
-      if (panel.trackNode) {
-        if (panel.trackNode.hasChildren) {
-          const groupNode = panel.trackNode;
-          // Select a track group and all child tracks if it is collapsed
-          if (groupNode.collapsed) {
-            for (const track of groupNode.flatTracks) {
-              track.uri && trackUris.push(track.uri);
-            }
-          }
-        } else {
-          panel.trackNode.uri && trackUris.push(panel.trackNode.uri);
-        }
-      }
-    }
-    this.trace.timeline.selectArea(area.start, area.end, trackUris);
-  }
-
-  private virtualCanvas?: VirtualCanvas;
-
   oncreate(vnode: m.CVnodeDOM<PanelContainerAttrs>) {
-    const {dom, attrs} = vnode;
+    const {dom} = vnode;
 
     const overlayElement = toHTMLElement(
       assertExists(findRef(dom, this.OVERLAY_REF)),
@@ -240,13 +132,17 @@ export class PanelContainer
       overdrawPx: CANVAS_OVERDRAW_PX,
     });
     this.trash.use(virtualCanvas);
-    this.virtualCanvas = virtualCanvas;
 
     const ctx = virtualCanvas.canvasElement.getContext('2d');
     if (!ctx) {
       throw Error('Cannot create canvas context');
     }
-    this.ctx = ctx;
+
+    const onRedraw = () => this.renderCanvas(ctx, virtualCanvas);
+    raf.addRedrawCallback(onRedraw);
+    this.trash.defer(() => {
+      raf.removeRedrawCallback(onRedraw);
+    });
 
     virtualCanvas.setCanvasResizeListener((canvas, width, height) => {
       const dpr = window.devicePixelRatio;
@@ -255,24 +151,10 @@ export class PanelContainer
     });
 
     virtualCanvas.setLayoutShiftListener(() => {
-      this.renderCanvas(vnode.attrs);
+      this.renderCanvas(ctx, virtualCanvas);
     });
 
     this.onupdate(vnode);
-
-    const panelStackElement = toHTMLElement(
-      assertExists(findRef(dom, this.PANEL_STACK_REF)),
-    );
-
-    // Listen for when the panel stack changes size
-    this.trash.use(
-      new SimpleResizeObserver(panelStackElement, () => {
-        attrs.onPanelStackResize?.(
-          panelStackElement.clientWidth,
-          panelStackElement.clientHeight,
-        );
-      }),
-    );
   }
 
   onremove() {
@@ -313,7 +195,10 @@ export class PanelContainer
     return this.renderPanel(node, panelId);
   }
 
-  view({attrs}: m.CVnode<PanelContainerAttrs>) {
+  view(vnode: m.CVnode<PanelContainerAttrs>) {
+    // Cache attrs for this render cycle, avoids passing around attrs to every
+    // function that needs them.
+    const attrs = vnode.attrs;
     this.panelById.clear();
     const children = attrs.panels.map((panel, index) =>
       this.renderTree(panel, `${index}`),
@@ -324,7 +209,7 @@ export class PanelContainer
       {className: attrs.className},
       m(
         '.pf-panel-stack',
-        {ref: this.PANEL_STACK_REF},
+        {ref: attrs.panelStackRef},
         m('.pf-overlay', {ref: this.OVERLAY_REF}),
         children,
       ),
@@ -338,11 +223,6 @@ export class PanelContainer
   private readPanelRectsFromDom(dom: Element): void {
     this.panelInfos = [];
 
-    const panels = assertExists(findRef(dom, this.PANEL_STACK_REF));
-    const domRect = panels.getBoundingClientRect();
-    this.panelContainerTop = domRect.y;
-    this.panelContainerHeight = domRect.height;
-
     dom.querySelectorAll('.pf-panel').forEach((panelElement) => {
       const panelHTMLElement = toHTMLElement(panelElement);
       const panelId = assertExists(panelHTMLElement.dataset.panelId);
@@ -351,7 +231,6 @@ export class PanelContainer
       // NOTE: the id can be undefined for singletons like overview timeline.
       const rect = panelElement.getBoundingClientRect();
       this.panelInfos.push({
-        trackNode: panel.trackNode,
         height: rect.height,
         width: rect.width,
         clientX: rect.x,
@@ -361,12 +240,7 @@ export class PanelContainer
     });
   }
 
-  private renderCanvas(attrs: PanelContainerAttrs) {
-    if (!this.ctx) return;
-    if (!this.virtualCanvas) return;
-
-    const ctx = this.ctx;
-    const vc = this.virtualCanvas;
+  private renderCanvas(ctx: CanvasRenderingContext2D, vc: VirtualCanvas) {
     const redrawStart = debugNow();
 
     ctx.resetTransform();
@@ -376,11 +250,7 @@ export class PanelContainer
     ctx.scale(dpr, dpr);
     ctx.translate(-vc.canvasRect.left, -vc.canvasRect.top);
 
-    this.handleAreaSelection();
-
-    const totalRenderedPanels = this.renderPanels(ctx, vc, attrs);
-
-    this.drawTopLayerOnCanvas(ctx, vc);
+    const totalRenderedPanels = this.renderPanels(ctx, vc);
 
     // Collect performance as the last thing we do.
     const redrawDur = debugNow() - redrawStart;
@@ -394,21 +264,16 @@ export class PanelContainer
   private renderPanels(
     ctx: CanvasRenderingContext2D,
     vc: VirtualCanvas,
-    attrs: PanelContainerAttrs,
   ): number {
-    attrs.renderUnderlay?.(ctx, vc.size);
+    this.attrs.renderUnderlay?.(ctx, vc.size);
 
     let panelTop = 0;
     let totalOnCanvas = 0;
 
     const renderedPanels = Array<RenderedPanelInfo>();
 
-    for (let i = 0; i < this.panelInfos.length; i++) {
-      const {
-        panel,
-        width: panelWidth,
-        height: panelHeight,
-      } = this.panelInfos[i];
+    this.panelInfos.forEach((panelInfo, index) => {
+      const {panel, width: panelWidth, height: panelHeight} = panelInfo;
 
       const panelRect = {
         left: 0,
@@ -427,7 +292,7 @@ export class PanelContainer
         const beforeRender = debugNow();
         panel.renderCanvas(ctx, panelSize);
         this.updatePanelStats(
-          i,
+          index,
           panel,
           debugNow() - beforeRender,
           ctx,
@@ -447,84 +312,12 @@ export class PanelContainer
       });
 
       panelTop += panelHeight;
-    }
-
-    attrs.renderOverlay?.(ctx, vc.size, renderedPanels);
-
-    return totalOnCanvas;
-  }
-
-  // The panels each draw on the canvas but some details need to be drawn across
-  // the whole canvas rather than per panel.
-  private drawTopLayerOnCanvas(
-    ctx: CanvasRenderingContext2D,
-    vc: VirtualCanvas,
-  ): void {
-    const area = this.trace.timeline.selectedArea;
-    if (
-      area === undefined ||
-      this.trace.timeline.areaY.start === undefined ||
-      this.trace.timeline.areaY.end === undefined
-    ) {
-      return;
-    }
-    if (this.panelInfos.length === 0 || area.trackUris.length === 0) return;
-
-    // Find the minY and maxY of the selected tracks in this panel container.
-    let selectedTracksMinY = this.panelContainerHeight + this.panelContainerTop;
-    let selectedTracksMaxY = this.panelContainerTop;
-    let trackFromCurrentContainerSelected = false;
-    for (let i = 0; i < this.panelInfos.length; i++) {
-      const trackUri = this.panelInfos[i].trackNode?.uri;
-      if (trackUri && area.trackUris.includes(trackUri)) {
-        trackFromCurrentContainerSelected = true;
-        selectedTracksMinY = Math.min(
-          selectedTracksMinY,
-          this.panelInfos[i].clientY,
-        );
-        selectedTracksMaxY = Math.max(
-          selectedTracksMaxY,
-          this.panelInfos[i].clientY + this.panelInfos[i].height,
-        );
-      }
-    }
-
-    // No box should be drawn if there are no selected tracks in the current
-    // container.
-    if (!trackFromCurrentContainerSelected) {
-      return;
-    }
-
-    // TODO(stevegolton): We shouldn't know anything about visible time scale
-    // right now, that's a job for our parent, but we can put one together so we
-    // don't have to refactor this entire bit right now...
-
-    const visibleTimeScale = new TimeScale(this.trace.timeline.visibleWindow, {
-      left: 0,
-      right: vc.size.width - TRACK_SHELL_WIDTH,
     });
 
-    const startX = visibleTimeScale.timeToPx(area.start);
-    const endX = visibleTimeScale.timeToPx(area.end);
-    // To align with where to draw on the canvas subtract the first panel Y.
-    selectedTracksMinY -= this.panelContainerTop;
-    selectedTracksMaxY -= this.panelContainerTop;
-    ctx.save();
-    ctx.strokeStyle = SELECTION_STROKE_COLOR;
-    ctx.lineWidth = 1;
+    this.attrs.onPanelsUpdated?.(renderedPanels);
+    this.attrs.renderOverlay?.(ctx, vc.size, renderedPanels);
 
-    ctx.translate(TRACK_SHELL_WIDTH, 0);
-
-    // Clip off any drawing happening outside the bounds of the timeline area
-    canvasClip(ctx, 0, 0, vc.size.width - TRACK_SHELL_WIDTH, vc.size.height);
-
-    ctx.strokeRect(
-      startX,
-      selectedTracksMaxY,
-      endX - startX,
-      selectedTracksMinY - selectedTracksMaxY,
-    );
-    ctx.restore();
+    return totalOnCanvas;
   }
 
   private updatePanelStats(

@@ -12,40 +12,39 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {hex} from 'color-convert';
 import m from 'mithril';
 import {removeFalsyValues} from '../base/array_utils';
 import {canvasClip, canvasSave} from '../base/canvas_utils';
-import {findRef, toHTMLElement} from '../base/dom_utils';
+import {DisposableStack} from '../base/disposable_stack';
+import {findRef} from '../base/dom_utils';
 import {Size2D} from '../base/geom';
-import {assertExists} from '../base/logging';
-import {clamp} from '../base/math_utils';
-import {Time, TimeSpan} from '../base/time';
 import {TimeScale} from '../base/time_scale';
 import {featureFlags} from '../core/feature_flags';
 import {raf} from '../core/raf_scheduler';
+import {TraceImpl} from '../core/trace_impl';
 import {TrackNode} from '../public/workspace';
 import {TRACK_BORDER_COLOR, TRACK_SHELL_WIDTH} from './css_constants';
 import {renderFlows} from './flow_events_renderer';
 import {generateTicks, getMaxMajorTicks, TickType} from './gridline_helper';
 import {NotesPanel} from './notes_panel';
 import {OverviewTimelinePanel} from './overview_timeline_panel';
+import {PageWithTraceAttrs} from './pages';
 import {PanAndZoomHandler} from './pan_and_zoom_handler';
 import {
   PanelContainer,
   PanelOrGroup,
   RenderedPanelInfo,
 } from './panel_container';
-import {publishShowPanningHint} from './publish';
 import {TabPanel} from './tab_panel';
 import {TickmarkPanel} from './tickmark_panel';
-import {TimeAxisPanel} from './time_axis_panel';
 import {TimeSelectionPanel} from './time_selection_panel';
 import {DISMISSED_PANNING_HINT_KEY} from './topbar';
 import {TrackPanel} from './track_panel';
+import {TrackStack} from './track_stack';
 import {drawVerticalLineAtTime} from './vertical_line_helper';
-import {PageWithTraceAttrs} from './pages';
-import {TraceImpl} from '../core/trace_impl';
+import {hex} from 'color-convert';
+import {TimeSpan} from '../base/time';
+import {TimeAxisPanel} from './time_axis_panel';
 
 const OVERVIEW_PANEL_FLAG = featureFlags.register({
   id: 'overviewVisible',
@@ -54,200 +53,25 @@ const OVERVIEW_PANEL_FLAG = featureFlags.register({
   defaultValue: true,
 });
 
-// Checks if the mousePos is within 3px of the start or end of the
-// current selected time range.
-function onTimeRangeBoundary(
-  trace: TraceImpl,
-  timescale: TimeScale,
-  mousePos: number,
-): 'START' | 'END' | null {
-  const selection = trace.selection.selection;
-  if (selection.kind === 'area') {
-    // If frontend selectedArea exists then we are in the process of editing the
-    // time range and need to use that value instead.
-    const area = trace.timeline.selectedArea
-      ? trace.timeline.selectedArea
-      : selection;
-    const start = timescale.timeToPx(area.start);
-    const end = timescale.timeToPx(area.end);
-    const startDrag = mousePos - TRACK_SHELL_WIDTH;
-    const startDistance = Math.abs(start - startDrag);
-    const endDistance = Math.abs(end - startDrag);
-    const range = 3 * window.devicePixelRatio;
-    // We might be within 3px of both boundaries but we should choose
-    // the closest one.
-    if (startDistance < range && startDistance <= endDistance) return 'START';
-    if (endDistance < range && endDistance <= startDistance) return 'END';
-  }
-  return null;
-}
-
-/**
- * Top-most level component for the viewer page. Holds tracks, brush timeline,
- * panels, and everything else that's part of the main trace viewer page.
- */
 export class ViewerPage implements m.ClassComponent<PageWithTraceAttrs> {
-  private zoomContent?: PanAndZoomHandler;
-  // Used to prevent global deselection if a pan/drag select occurred.
-  private keepCurrentSelection = false;
-
   private overviewTimelinePanel: OverviewTimelinePanel;
-  private timeAxisPanel;
+  private timeAxisPanel: TimeAxisPanel;
   private timeSelectionPanel = new TimeSelectionPanel();
   private notesPanel: NotesPanel;
   private tickmarkPanel: TickmarkPanel;
-  private timelineWidthPx?: number;
+  private trash = new DisposableStack();
 
   private readonly PAN_ZOOM_CONTENT_REF = 'pan-and-zoom-content';
+  private readonly HEADER_PANEL_STACK_REF = 'header-panel-stack';
 
-  constructor(vnode: m.CVnode<PageWithTraceAttrs>) {
+  constructor(vnode: m.Vnode<PageWithTraceAttrs>) {
     this.notesPanel = new NotesPanel(vnode.attrs.trace);
     this.timeAxisPanel = new TimeAxisPanel(vnode.attrs.trace);
     this.tickmarkPanel = new TickmarkPanel(vnode.attrs.trace);
     this.overviewTimelinePanel = new OverviewTimelinePanel(vnode.attrs.trace);
   }
 
-  oncreate({dom, attrs}: m.CVnodeDOM<PageWithTraceAttrs>) {
-    const panZoomElRaw = findRef(dom, this.PAN_ZOOM_CONTENT_REF);
-    const panZoomEl = toHTMLElement(assertExists(panZoomElRaw));
-
-    this.zoomContent = new PanAndZoomHandler({
-      element: panZoomEl,
-      onPanned: (pannedPx: number) => {
-        const timeline = attrs.trace.timeline;
-
-        if (this.timelineWidthPx === undefined) return;
-
-        this.keepCurrentSelection = true;
-        const timescale = new TimeScale(timeline.visibleWindow, {
-          left: 0,
-          right: this.timelineWidthPx,
-        });
-        const tDelta = timescale.pxToDuration(pannedPx);
-        timeline.panVisibleWindow(tDelta);
-
-        // If the user has panned they no longer need the hint.
-        localStorage.setItem(DISMISSED_PANNING_HINT_KEY, 'true');
-        raf.scheduleRedraw();
-      },
-      onZoomed: (zoomedPositionPx: number, zoomRatio: number) => {
-        const timeline = attrs.trace.timeline;
-        // TODO(hjd): Avoid hardcoding TRACK_SHELL_WIDTH.
-        // TODO(hjd): Improve support for zooming in overview timeline.
-        const zoomPx = zoomedPositionPx - TRACK_SHELL_WIDTH;
-        const rect = dom.getBoundingClientRect();
-        const centerPoint = zoomPx / (rect.width - TRACK_SHELL_WIDTH);
-        timeline.zoomVisibleWindow(1 - zoomRatio, centerPoint);
-        raf.scheduleRedraw();
-      },
-      editSelection: (currentPx: number) => {
-        if (this.timelineWidthPx === undefined) return false;
-        const timescale = new TimeScale(attrs.trace.timeline.visibleWindow, {
-          left: 0,
-          right: this.timelineWidthPx,
-        });
-        return onTimeRangeBoundary(attrs.trace, timescale, currentPx) !== null;
-      },
-      onSelection: (
-        dragStartX: number,
-        dragStartY: number,
-        prevX: number,
-        currentX: number,
-        currentY: number,
-        editing: boolean,
-      ) => {
-        const traceTime = attrs.trace.traceInfo;
-        const timeline = attrs.trace.timeline;
-
-        if (this.timelineWidthPx === undefined) return;
-
-        // TODO(stevegolton): Don't get the windowSpan from globals, get it from
-        // here!
-        const {visibleWindow} = timeline;
-        const timespan = visibleWindow.toTimeSpan();
-        this.keepCurrentSelection = true;
-
-        const timescale = new TimeScale(timeline.visibleWindow, {
-          left: 0,
-          right: this.timelineWidthPx,
-        });
-
-        if (editing) {
-          const selection = attrs.trace.selection.selection;
-          if (selection.kind === 'area') {
-            const area = attrs.trace.timeline.selectedArea
-              ? attrs.trace.timeline.selectedArea
-              : selection;
-            let newTime = timescale
-              .pxToHpTime(currentX - TRACK_SHELL_WIDTH)
-              .toTime();
-            // Have to check again for when one boundary crosses over the other.
-            const curBoundary = onTimeRangeBoundary(
-              attrs.trace,
-              timescale,
-              prevX,
-            );
-            if (curBoundary == null) return;
-            const keepTime = curBoundary === 'START' ? area.end : area.start;
-            // Don't drag selection outside of current screen.
-            if (newTime < keepTime) {
-              newTime = Time.max(newTime, timespan.start);
-            } else {
-              newTime = Time.min(newTime, timespan.end);
-            }
-            // When editing the time range we always use the saved tracks,
-            // since these will not change.
-            timeline.selectArea(
-              Time.max(Time.min(keepTime, newTime), traceTime.start),
-              Time.min(Time.max(keepTime, newTime), traceTime.end),
-              selection.trackUris,
-            );
-          }
-        } else {
-          let startPx = Math.min(dragStartX, currentX) - TRACK_SHELL_WIDTH;
-          let endPx = Math.max(dragStartX, currentX) - TRACK_SHELL_WIDTH;
-          if (startPx < 0 && endPx < 0) return;
-          startPx = clamp(startPx, 0, this.timelineWidthPx);
-          endPx = clamp(endPx, 0, this.timelineWidthPx);
-          timeline.selectArea(
-            timescale.pxToHpTime(startPx).toTime('floor'),
-            timescale.pxToHpTime(endPx).toTime('ceil'),
-          );
-          timeline.areaY.start = dragStartY;
-          timeline.areaY.end = currentY;
-          publishShowPanningHint();
-        }
-        raf.scheduleRedraw();
-      },
-      endSelection: (edit: boolean) => {
-        attrs.trace.timeline.areaY.start = undefined;
-        attrs.trace.timeline.areaY.end = undefined;
-        const area = attrs.trace.timeline.selectedArea;
-        // If we are editing we need to pass the current id through to ensure
-        // the marked area with that id is also updated.
-        if (edit) {
-          const selection = attrs.trace.selection.selection;
-          if (selection.kind === 'area' && area) {
-            attrs.trace.selection.selectArea({...area});
-          }
-        } else if (area) {
-          attrs.trace.selection.selectArea({...area});
-        }
-        // Now the selection has ended we stored the final selected area in the
-        // global state and can remove the in progress selection from the
-        // timeline.
-        attrs.trace.timeline.deselectArea();
-        // Full redraw to color track shell.
-        raf.scheduleFullRedraw();
-      },
-    });
-  }
-
-  onremove() {
-    if (this.zoomContent) this.zoomContent[Symbol.dispose]();
-  }
-
-  view({attrs}: m.CVnode<PageWithTraceAttrs>) {
+  view({attrs}: m.Vnode<PageWithTraceAttrs>) {
     const scrollingPanels = renderToplevelPanels(attrs.trace);
 
     const result = m(
@@ -256,20 +80,13 @@ export class ViewerPage implements m.ClassComponent<PageWithTraceAttrs> {
         '.pan-and-zoom-content',
         {
           ref: this.PAN_ZOOM_CONTENT_REF,
-          onclick: () => {
-            // We don't want to deselect when panning/drag selecting.
-            if (this.keepCurrentSelection) {
-              this.keepCurrentSelection = false;
-              return;
-            }
-            attrs.trace.selection.clear();
-          },
         },
         m(
           '.pf-timeline-header',
           m(PanelContainer, {
             trace: attrs.trace,
             className: 'header-panel-container',
+            panelStackRef: this.HEADER_PANEL_STACK_REF,
             panels: removeFalsyValues([
               OVERVIEW_PANEL_FLAG.get() && this.overviewTimelinePanel,
               this.timeAxisPanel,
@@ -280,7 +97,7 @@ export class ViewerPage implements m.ClassComponent<PageWithTraceAttrs> {
           }),
           m('.scrollbar-spacer-vertical'),
         ),
-        m(PanelContainer, {
+        m(TrackStack, {
           trace: attrs.trace,
           className: 'pinned-panel-container',
           panels: attrs.trace.workspace.pinnedTracks.map((trackNode) => {
@@ -309,14 +126,10 @@ export class ViewerPage implements m.ClassComponent<PageWithTraceAttrs> {
           renderOverlay: (ctx, size, panels) =>
             renderOverlay(attrs.trace, ctx, size, panels),
         }),
-        m(PanelContainer, {
+        m(TrackStack, {
           trace: attrs.trace,
           className: 'scrolling-panel-container',
           panels: scrollingPanels,
-          onPanelStackResize: (width) => {
-            const timelineWidth = width - TRACK_SHELL_WIDTH;
-            this.timelineWidthPx = timelineWidth;
-          },
           renderUnderlay: (ctx, size) => renderUnderlay(attrs.trace, ctx, size),
           renderOverlay: (ctx, size, panels) =>
             renderOverlay(attrs.trace, ctx, size, panels),
@@ -329,6 +142,52 @@ export class ViewerPage implements m.ClassComponent<PageWithTraceAttrs> {
 
     attrs.trace.tracks.flushOldTracks();
     return result;
+  }
+
+  oncreate(vnode: m.CVnodeDOM<PageWithTraceAttrs>) {
+    const trace = vnode.attrs.trace;
+
+    const panZoomContentEl = findRef(
+      vnode.dom,
+      this.PAN_ZOOM_CONTENT_REF,
+    ) as HTMLElement;
+
+    // This timeline element gives us the width of the active area of the
+    // timeline
+    const timelineEl = findRef(
+      vnode.dom,
+      this.HEADER_PANEL_STACK_REF,
+    ) as HTMLElement;
+
+    // Register the pan and zoom handler to the containing element - this makes
+    // panning and zooming using mouse wheel and WASD work anywhere within the
+    // timeline.
+    this.trash.use(
+      new PanAndZoomHandler({
+        element: panZoomContentEl,
+        onPanned: (pannedPx: number) => {
+          const span = {left: TRACK_SHELL_WIDTH, right: timelineEl.clientWidth};
+          const timescale = new TimeScale(trace.timeline.visibleWindow, span);
+          const tDelta = timescale.pxToDuration(pannedPx);
+          trace.timeline.panVisibleWindow(tDelta);
+          raf.scheduleRedraw();
+
+          // If the user has panned they no longer need the hint.
+          localStorage.setItem(DISMISSED_PANNING_HINT_KEY, 'true');
+        },
+        onZoomed: (zoomedPositionPx: number, zoomRatio: number) => {
+          const span = {left: TRACK_SHELL_WIDTH, right: timelineEl.clientWidth};
+          const center =
+            (zoomedPositionPx - span.left) / (span.right - span.left);
+          trace.timeline.zoomVisibleWindow(1 - zoomRatio, center);
+          raf.scheduleRedraw();
+        },
+      }),
+    );
+  }
+
+  onremove() {
+    this.trash.dispose();
   }
 }
 

@@ -129,6 +129,15 @@ export class Rect2D implements Bounds2D, Size2D {
   readonly width: number;
   readonly height: number;
 
+  static fromCorners(a: Point2D, b: Point2D): Rect2D {
+    return new Rect2D({
+      left: Math.min(a.x, b.x),
+      right: Math.max(a.x, b.x),
+      top: Math.min(a.y, b.y),
+      bottom: Math.max(a.y, b.y),
+    });
+  }
+
   constructor({left, top, right, bottom}: Bounds2D) {
     this.left = left;
     this.top = top;

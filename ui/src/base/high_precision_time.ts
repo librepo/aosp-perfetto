@@ -47,6 +47,20 @@ export class HighPrecisionTime {
     this.fractional = fractional - fractionalFloor;
   }
 
+  static max(a: HighPrecisionTime, b: HighPrecisionTime): HighPrecisionTime {
+    if (a.integral === b.integral) {
+      return a.fractional > b.fractional ? a : b;
+    }
+    return a.integral > b.integral ? a : b;
+  }
+
+  static min(a: HighPrecisionTime, b: HighPrecisionTime): HighPrecisionTime {
+    if (a.integral === b.integral) {
+      return a.fractional < b.fractional ? a : b;
+    }
+    return a.integral < b.integral ? a : b;
+  }
+
   /**
    * Converts to an integer time value.
    *
