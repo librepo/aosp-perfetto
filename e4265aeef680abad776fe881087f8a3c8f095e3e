@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26bba4ae_a1774a08",
+        "filename": "src/trace_processor/importers/proto/winscope/winscope_module.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-11-01T16:31:34Z",
+      "side": 1,
+      "message": "Thanks for unifying this :)",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 62
+      },
+      "revId": "e4265aeef680abad776fe881087f8a3c8f095e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
