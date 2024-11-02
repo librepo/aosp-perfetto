@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import m from 'mithril';
+import {z} from 'zod';
 import {duration, time} from '../base/time';
 import {UntypedEventSet} from '../core/event_set';
 import {Size2D, VerticalBounds} from '../base/geom';
@@ -21,6 +22,7 @@ import {HighPrecisionTimeSpan} from '../base/high_precision_time_span';
 import {ColorScheme} from './color_scheme';
 import {TrackEventDetailsPanel} from './details_panel';
 import {TrackEventDetails, TrackEventSelection} from './selection';
+import {Store} from '../base/store';
 
 export interface TrackManager {
   /**
@@ -188,7 +190,14 @@ export interface Track {
   // Optional: A factory that returns a details panel object for a given track
   // event selection. This is called each time the selection is changed (and the
   // selection is relevant to this track).
-  detailsPanel?(sel: TrackEventSelection): TrackEventDetailsPanel;
+  //
+  // `storeProvider` can be optionally called to return a Store<T> object. This
+  // can be used by the details panel to store any serializable state that it wants
+  // to persist across UI instances (i.e. in a permalink).
+  detailsPanel?(
+    sel: TrackEventSelection,
+    storeProvider: <T>(initial: T, ser: z.ZodType<T>) => Store<T>,
+  ): TrackEventDetailsPanel;
 }
 
 // An set of key/value pairs describing a given track. These are used for
