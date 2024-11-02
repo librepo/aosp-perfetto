@@ -46,6 +46,8 @@ const IRQ_GROUP = 'IRQs';
 const IRQ_REGEX = new RegExp('^(Irq|SoftIrq) Cpu.*');
 const CHROME_TRACK_REGEX = new RegExp('^Chrome.*|^InputLatency::.*');
 const CHROME_TRACK_GROUP = 'Chrome Global Tracks';
+const CPM_TRACK_REGEX = new RegExp('^CPM_');
+const CPM_TRACK_GROUP = 'CPM';
 const MISC_GROUP = 'Misc Global Tracks';
 
 // This plugin is responsible for organizing all the global tracks.
@@ -72,6 +74,7 @@ export default class implements PerfettoPlugin {
       groupTracksByRegex(trace, TEMPERATURE_REGEX, TEMPERATURE_GROUP);
       groupTracksByRegex(trace, IRQ_REGEX, IRQ_GROUP);
       groupTracksByRegex(trace, CHROME_TRACK_REGEX, CHROME_TRACK_GROUP);
+      groupTracksByRegex(trace, CPM_TRACK_REGEX, CPM_TRACK_GROUP);
       groupMiscNonAllowlistedTracks(trace, MISC_GROUP);
 
       // Move groups underneath tracks

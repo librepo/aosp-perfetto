@@ -71,6 +71,7 @@
 #include "protos/perfetto/trace/ftrace/bcl_exynos.pbzero.h"
 #include "protos/perfetto/trace/ftrace/binder.pbzero.h"
 #include "protos/perfetto/trace/ftrace/cma.pbzero.h"
+#include "protos/perfetto/trace/ftrace/cpm_trace.pbzero.h"
 #include "protos/perfetto/trace/ftrace/cpuhp.pbzero.h"
 #include "protos/perfetto/trace/ftrace/cros_ec.pbzero.h"
 #include "protos/perfetto/trace/ftrace/dcvsh.pbzero.h"
@@ -1348,6 +1349,10 @@ base::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
       }
       case FtraceEvent::kKprobeEventFieldNumber: {
         ParseKprobe(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kParamSetValueCpmFieldNumber: {
+        ParseParamSetValueCpm(fld_bytes);
         break;
       }
       default:
@@ -3812,6 +3817,22 @@ void FtraceParser::ParseDeviceFrequency(int64_t ts,
       Variadic::String(device_name));
   context_->event_tracker->PushCounter(ts, static_cast<double>(event.freq()),
                                        track_id);
+}
+
+void FtraceParser::ParseParamSetValueCpm(protozero::ConstBytes blob) {
+  constexpr char kCpmPrefix[] = "CPM_";
+
+  protos::pbzero::ParamSetValueCpmFtraceEvent::Decoder event(blob);
+  base::StringView event_type = event.body();
+  base::StackString<255> counter_name("%s%.*s", kCpmPrefix,
+                                      static_cast<int>(event_type.size()),
+                                      event_type.data());
+  StringId counter_id =
+      context_->storage->InternString(counter_name.string_view());
+  TrackId track_id = context_->track_tracker->LegacyInternGlobalCounterTrack(
+      TrackTracker::Group::kCpm, counter_id);
+  context_->event_tracker->PushCounter(static_cast<int64_t>(event.timestamp()),
+                                       event.value(), track_id);
 }
 
 }  // namespace perfetto::trace_processor

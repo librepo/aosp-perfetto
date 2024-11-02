@@ -130,6 +130,7 @@ class TrackTracker {
     kThermals,
     kClockFrequency,
     kBatteryMitigation,
+    kCpm,
 
     // Keep this last.
     kSizeSentinel,
