@@ -25,6 +25,7 @@ import {
   AreaSelection,
   NoteSelection,
   EmptySelection,
+  TrackEventDetails,
 } from '../public/selection';
 import {TimeSpan} from '../base/time';
 import {raf} from './raf_scheduler';
@@ -37,13 +38,15 @@ import {SearchResult} from '../public/search';
 import {SelectionAggregationManager} from './selection_aggregation_manager';
 import {TrackEventDetailsPanel} from '../public/details_panel';
 import {AsyncLimiter} from '../base/async_limiter';
+import {Store, createStore} from '../base/store';
 
 const INSTANT_FOCUS_DURATION = 1n;
 const INCOMPLETE_SLICE_DURATION = 30_000n;
 
 interface TrackEventSelectionImpl extends TrackEventSelection {
-  readonly panel: TrackEventDetailsPanel | undefined;
+  panel?: TrackEventDetailsPanel;
   isPanelLoading: boolean;
+  store?: Store<unknown>;
 }
 
 type SelectionImpl =
@@ -88,6 +91,28 @@ export class SelectionManagerImpl implements SelectionManager {
     this.setSelection({kind: 'empty'});
   }
 
+  async selectTrackEventFromSerialized(
+    trackUri: string,
+    eventId: number,
+    detailsPanelSerialized: unknown | undefined,
+  ) {
+    const details = await this.trackManager
+      .getTrack(trackUri)
+      ?.track.getSelectionDetails?.(eventId);
+    if (!exists(details)) {
+      // TODO(lalitm): show a toast or modal indicating that the track could
+      // not be found to select.
+      return;
+    }
+    this.selectTrackEventInternal(
+      details,
+      trackUri,
+      eventId,
+      detailsPanelSerialized,
+      undefined,
+    );
+  }
+
   async selectTrackEvent(
     trackUri: string,
     eventId: number,
@@ -99,15 +124,7 @@ export class SelectionManagerImpl implements SelectionManager {
     if (!exists(details)) {
       throw new Error('Unable to resolve selection details');
     }
-    this.setSelection(
-      this.createTrackEventSelectionImpl({
-        ...details,
-        kind: 'track_event',
-        trackUri,
-        eventId,
-      }),
-      opts,
-    );
+    this.selectTrackEventInternal(details, trackUri, eventId, undefined, opts);
   }
 
   selectTrack(trackUri: string, opts?: SelectionOpts) {
@@ -316,36 +333,56 @@ export class SelectionManagerImpl implements SelectionManager {
     }
   }
 
-  private createTrackEventSelectionImpl(
-    selection: TrackEventSelection,
-  ): TrackEventSelectionImpl {
-    const td = this.trackManager.getTrack(selection.trackUri);
-    if (!td) {
-      return {
-        ...selection,
-        panel: undefined,
-        isPanelLoading: false,
-      };
-    }
-    const panel = td.track.detailsPanel?.(selection);
-    if (!panel) {
-      return {
-        ...selection,
-        panel: undefined,
-        isPanelLoading: false,
-      };
-    }
-    const selectionImpl = {
-      ...selection,
-      panel,
+  private selectTrackEventInternal(
+    details: TrackEventDetails,
+    trackUri: string,
+    eventId: number,
+    serializedDetailsPanel: unknown | undefined,
+    opts: SelectionOpts | undefined,
+  ) {
+    const selection: TrackEventSelectionImpl = {
+      ...details,
+      kind: 'track_event',
+      trackUri,
+      eventId,
       isPanelLoading: true,
     };
+    this.createTrackEventPanel(selection, serializedDetailsPanel);
+    this.setSelection(selection, opts);
+  }
+
+  private createTrackEventPanel(
+    selection: TrackEventSelectionImpl,
+    serializedDetailsPanel: unknown | undefined,
+  ) {
+    const td = this.trackManager.getTrack(selection.trackUri);
+    if (!td) {
+      return;
+    }
+    selection.panel = td.track.detailsPanel?.(selection, (i, z) => {
+      if (serializedDetailsPanel !== undefined) {
+        const res = z.safeParse(serializedDetailsPanel);
+        if (res.success) {
+          const s = createStore(res.data);
+          selection.store = s;
+          return s;
+        } else {
+          // TODO(lalitm): show a toast or modal indicating the error
+          // in restoring serialized state.
+        }
+      }
+      const s = createStore(i);
+      selection.store = s;
+      return s;
+    });
+    if (!selection.panel) {
+      return;
+    }
     this.limiter.schedule(async () => {
-      await panel?.load?.(selectionImpl);
-      selectionImpl.isPanelLoading = false;
+      await selection.panel?.load?.(selection);
+      selection.isPanelLoading = false;
       raf.scheduleFullRedraw();
     });
-    return selectionImpl;
   }
 
   findTimeRangeOfSelection(): TimeSpan | undefined {
