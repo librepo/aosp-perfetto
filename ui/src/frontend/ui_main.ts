@@ -398,16 +398,21 @@ export class UiMainPerTrace implements m.ClassComponent {
   }
 
   private renderOmnibox(): m.Children {
-    const omniboxMode = AppImpl.instance.omnibox.mode;
-    if (omniboxMode === OmniboxMode.StatusMessage) {
+    const msgTTL = globals.state.status.timestamp + 1 - Date.now() / 1e3;
+    if (msgTTL > 0 || AppImpl.instance.isLoadingTrace) {
+      setTimeout(() => raf.scheduleFullRedraw(), msgTTL * 1000);
       return m(
         `.omnibox.message-mode`,
         m(`input[readonly][disabled][ref=omnibox]`, {
           value: '',
-          placeholder: AppImpl.instance.omnibox.statusMessage,
+          placeholder: globals.state.status.msg,
         }),
       );
-    } else if (omniboxMode === OmniboxMode.Command) {
+    }
+
+    const omniboxMode = AppImpl.instance.omnibox.mode;
+
+    if (omniboxMode === OmniboxMode.Command) {
       return this.renderCommandOmnibox();
     } else if (omniboxMode === OmniboxMode.Prompt) {
       return this.renderPromptOmnibox();

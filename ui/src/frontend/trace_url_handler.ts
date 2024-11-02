@@ -244,10 +244,15 @@ function loadTraceFromUrl(url: string) {
 }
 
 function openTraceFromAndroidBugTool() {
-  const msg = 'Loading trace from ABT extension';
-  AppImpl.instance.omnibox.showStatusMessage(msg);
+  // TODO(hjd): Unify updateStatus and TaskTracker
+  globals.dispatch(
+    Actions.updateStatus({
+      msg: 'Loading trace from ABT extension',
+      timestamp: Date.now() / 1000,
+    }),
+  );
   const loadInfo = loadAndroidBugToolInfo();
-  taskTracker.trackPromise(loadInfo, msg);
+  taskTracker.trackPromise(loadInfo, 'Loading trace from ABT extension');
   loadInfo
     .then((info) => {
       globals.dispatch(

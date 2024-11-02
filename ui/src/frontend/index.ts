@@ -341,7 +341,18 @@ function onCssLoaded() {
   maybeChangeRpcPortFromFragment();
   CheckHttpRpcConnection().then(() => {
     const route = Router.parseUrl(window.location.href);
-    AppImpl.instance.setInitialRouteArgs(route.args);
+    globals.dispatch(
+      Actions.maybeSetPendingDeeplink({
+        ts: route.args.ts,
+        tid: route.args.tid,
+        dur: route.args.dur,
+        pid: route.args.pid,
+        query: route.args.query,
+        visStart: route.args.visStart,
+        visEnd: route.args.visEnd,
+      }),
+    );
+
     if (!globals.embeddedMode) {
       installFileDropHandler();
     }
