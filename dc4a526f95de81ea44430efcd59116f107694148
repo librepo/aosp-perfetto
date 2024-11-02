@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90ff5923_ba4e1acb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-02T08:19:43Z",
+      "side": 1,
+      "message": "The main reason why this is in python it\u0027s because it\u0027s wired up to PRESUBMIT.py. When running presubmit we can\u0027t assume that one has node, because technically one could have made changes to a ui file without running install-build-deps --ui.\n\nNote that if we go that route, we\u0027d have to write this in JS, not TS. because if it\u0027s TS, then we need to run tsc, compile this, invoke via node... which becomes a bit of a pain for presubmit integration.\n\nThe biggest reason why I kept it this way tbh is that this existed already and I didn\u0027t feel much rewriting it in JS.\n\nI\u0027d say: if nothing explodes in the near future, let\u0027s keep it as-is. otherwise if we start having too many problems let\u0027s rewirte in JS",
+      "parentUuid": "505e4b19_c57bbe5f",
+      "revId": "dc4a526f95de81ea44430efcd59116f107694148",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33988a3f_b9637405",
@@ -73,6 +91,30 @@
           ]
         }
       ],
+      "revId": "dc4a526f95de81ea44430efcd59116f107694148",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c66105b0_e1b327ed",
+        "filename": "ui/src/plugins/dev.perfetto.PinAndroidPerfMetrics/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-02T08:19:43Z",
+      "side": 1,
+      "message": "It actually does, it\u0027s very sutble.\nA file in this plugin \n\n`plugins/dev.perfetto.PinAndroidPerfMetrics/handlers/pinCujMetricHandler.ts`\n\ndoes\n\n`import {addJankCUJDebugTrack} from \u0027../../dev.perfetto.AndroidCujs\u0027;`",
+      "parentUuid": "33988a3f_b9637405",
+      "range": {
+        "startLine": 57,
+        "startChar": 34,
+        "endLine": 57,
+        "endChar": 51
+      },
       "revId": "dc4a526f95de81ea44430efcd59116f107694148",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -118,6 +160,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dd8ae0e_b37cdbca",
+        "filename": "ui/src/plugins/org.kernel.LinuxKernelSubsystems/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-02T08:19:43Z",
+      "side": 1,
+      "message": "In the same index.ts file:\n\n`import {AsyncSliceTrack} from \u0027../dev.perfetto.AsyncSlices/async_slice_track\u0027;`",
+      "parentUuid": "33dd7ee3_cfaa1b3a",
+      "range": {
+        "startLine": 26,
+        "startChar": 34,
+        "endLine": 26,
+        "endChar": 51
+      },
+      "revId": "dc4a526f95de81ea44430efcd59116f107694148",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66c8d2c5_fa16fd78",
@@ -131,6 +197,30 @@
       "writtenOn": "2024-11-01T09:27:29Z",
       "side": 1,
       "message": "Ditto",
+      "range": {
+        "startLine": 53,
+        "startChar": 48,
+        "endLine": 53,
+        "endChar": 65
+      },
+      "revId": "dc4a526f95de81ea44430efcd59116f107694148",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1065a70_2703e9ad",
+        "filename": "ui/src/plugins/org.kernel.SuspendResumeLatency/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-02T08:19:43Z",
+      "side": 1,
+      "message": "Same:\n\n`import {AsyncSliceTrack} from \u0027../dev.perfetto.AsyncSlices/async_slice_track\u0027;`",
+      "parentUuid": "66c8d2c5_fa16fd78",
       "range": {
         "startLine": 53,
         "startChar": 48,
