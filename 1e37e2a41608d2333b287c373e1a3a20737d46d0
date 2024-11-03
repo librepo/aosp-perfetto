@@ -90,6 +90,30 @@
       ],
       "revId": "1e37e2a41608d2333b287c373e1a3a20737d46d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8506d30f_561c7292",
+        "filename": "ui/src/frontend/help_modal.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-03T23:10:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3f8d9eac_972800b5",
+      "range": {
+        "startLine": 28,
+        "startChar": 27,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "1e37e2a41608d2333b287c373e1a3a20737d46d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
