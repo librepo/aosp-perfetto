@@ -16,6 +16,24 @@
       "message": "Hmm let\u0027s discuss this in person. my first reaction is: why this bubbles up all the way to core and doesn\u0027t use the pre-existing plugin store?\nWhat\u0027s the concrete use-case here? what are you trying to achieve?",
       "revId": "be7798bba15f12b92396f2b7f639879493f7d018",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8c8e5ee_a1fd054e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-03T23:56:47Z",
+      "side": 1,
+      "message": "Concrete problem: I want to restore flamegraph state on permalink. Plugin state will not work unless you want to plumb the state through the tracks and then through details panels. It\u0027s so much boilerplate for something which should be very simple (just some state I want to put on a selection).",
+      "parentUuid": "3816dec0_6535f40b",
+      "revId": "be7798bba15f12b92396f2b7f639879493f7d018",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
