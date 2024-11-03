@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3816dec0_6535f40b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-03T23:26:37Z",
+      "side": 1,
+      "message": "Hmm let\u0027s discuss this in person. my first reaction is: why this bubbles up all the way to core and doesn\u0027t use the pre-existing plugin store?\nWhat\u0027s the concrete use-case here? what are you trying to achieve?",
+      "revId": "be7798bba15f12b92396f2b7f639879493f7d018",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
