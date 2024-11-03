@@ -15,13 +15,13 @@
 import m from 'mithril';
 import {assertExists, assertTrue} from '../base/logging';
 import {RouteArgs, ROUTE_SCHEMA} from '../public/route_schema';
+import {PageAttrs} from '../public/page';
+import {PageManagerImpl} from './page_manager';
+import {TraceImpl} from './trace_impl';
+import {PageWithTraceImplAttrs} from './page_manager';
 
 export const ROUTE_PREFIX = '#!';
 const DEFAULT_ROUTE = '/';
-
-export interface PageAttrs {
-  subpage?: string;
-}
 
 // The set of args that can be set on the route via #!/page?a=1&b2.
 // Route args are orthogonal to pages (i.e. should NOT make sense only in a
@@ -80,15 +80,15 @@ export interface RoutesMap {
 // triggered by Router.onRouteChanged().
 export class Router {
   private readonly recentChanges: number[] = [];
-  private routes: RoutesMap;
+  private pageMgr: PageManagerImpl;
 
   // frontend/index.ts calls maybeOpenTraceFromRoute() + redraw here.
   // This event is decoupled for testing and to avoid circular deps.
   onRouteChanged: (route: Route) => void = () => {};
 
-  constructor(routes: RoutesMap) {
-    assertExists(routes[DEFAULT_ROUTE]);
-    this.routes = routes;
+  constructor(pageMgr: PageManagerImpl) {
+    this.pageMgr = pageMgr;
+    assertExists(pageMgr.getPageForRoute(DEFAULT_ROUTE));
     window.onhashchange = (e: HashChangeEvent) => this.onHashChange(e);
     const route = Router.parseUrl(window.location.href);
     this.onRouteChanged(route);
@@ -139,13 +139,23 @@ export class Router {
   // Returns the component for the current route in the URL.
   // If no route matches the URL, returns a component corresponding to
   // |this.defaultRoute|.
-  resolve(): m.Vnode<PageAttrs> {
+  resolve(maybeTrace?: TraceImpl) {
     const route = Router.parseFragment(location.hash);
-    let component = this.routes[route.page];
-    if (component === undefined) {
-      component = assertExists(this.routes[DEFAULT_ROUTE]);
+    const subpage = route.subpage;
+    let handler = this.pageMgr.getPageForRoute(route.page);
+    if (
+      handler === undefined ||
+      (handler.pageWithTrace !== undefined && maybeTrace === undefined)
+    ) {
+      handler = assertExists(this.pageMgr.getPageForRoute(DEFAULT_ROUTE));
     }
-    return m(component, {subpage: route.subpage});
+    if (handler.pageWithTrace !== undefined) {
+      return m(
+        handler.pageWithTrace as m.ComponentTypes<PageWithTraceImplAttrs>,
+        {subpage, trace: assertExists(maybeTrace)},
+      );
+    }
+    return m(handler.page, {subpage});
   }
 
   static navigate(newHash: string) {
