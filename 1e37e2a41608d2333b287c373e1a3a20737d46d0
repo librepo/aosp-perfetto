@@ -1,5 +1,97 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f8d9eac_972800b5",
+        "filename": "ui/src/frontend/help_modal.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-03T07:27:33Z",
+      "side": 1,
+      "message": "i stumbled upon this CL because I ended up doing similar cleanups on my flight 😄\n\nNote for the future: there is no need to pass the App object, we can rely on that to be AppImpl.instance",
+      "range": {
+        "startLine": 28,
+        "startChar": 27,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5d565e19_8e62f96d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/help_modal.ts",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "export function toggleHelp() {\n  AppImpl.instance.analytics.logEvent(\u0027User Actions\u0027, \u0027Show help\u0027);\n"
+            },
+            {
+              "path": "ui/src/frontend/help_modal.ts",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "    content: () \u003d\u003e m(KeyMappingsHelp),\n"
+            },
+            {
+              "path": "ui/src/frontend/help_modal.ts",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "interface KeyMappingsHelpAtrs {}\n"
+            },
+            {
+              "path": "ui/src/frontend/help_modal.ts",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "        AppImpl.instance.scheduleFullRedraw();\n"
+            },
+            {
+              "path": "ui/src/frontend/help_modal.ts",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "          AppImpl.instance.scheduleFullRedraw();\n"
+            },
+            {
+              "path": "ui/src/frontend/help_modal.ts",
+              "range": {
+                "startLine": 165,
+                "startChar": 0,
+                "endLine": 166,
+                "endChar": 0
+              },
+              "replacement": "        AppImpl.instance.commands.commands\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1e37e2a41608d2333b287c373e1a3a20737d46d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
