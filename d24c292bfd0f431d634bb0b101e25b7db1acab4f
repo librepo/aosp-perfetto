@@ -1,5 +1,47 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f52a6384_656d5e50",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-03T07:30:38Z",
+      "side": 1,
+      "message": "ditto here, there is no need to plumb AppImpl",
+      "range": {
+        "startLine": 150,
+        "startChar": 21,
+        "endLine": 150,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d9044fdd_71a33617",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/sidebar.ts",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "function getSections(app: AppImpl, trace?: Trace): Section[] {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d24c292bfd0f431d634bb0b101e25b7db1acab4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
