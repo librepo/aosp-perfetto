@@ -36,6 +36,11 @@ export function assertExists<A>(value: A | null | undefined): A {
   return value;
 }
 
+export function assertIs<T>(value: unknown, exp: Function): T {
+  assertTrue(value instanceof exp);
+  return value as T;
+}
+
 export function assertTrue(value: boolean, optMsg?: string) {
   if (!value) {
     throw new Error(optMsg ?? 'Failed assertion');

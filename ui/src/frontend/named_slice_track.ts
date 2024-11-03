@@ -28,6 +28,8 @@ import {
 import {ThreadSliceDetailsPanel} from './thread_slice_details_tab';
 import {NewTrackArgs} from './track';
 import {renderDuration} from './widgets/duration';
+import {TraceImpl} from '../core/trace_impl';
+import {assertIs} from '../base/logging';
 
 export const NAMED_ROW = {
   // Base columns (tsq, ts, dur, id, depth).
@@ -73,6 +75,6 @@ export abstract class NamedSliceTrack<
   }
 
   detailsPanel(_sel: TrackEventSelection): TrackEventDetailsPanel {
-    return new ThreadSliceDetailsPanel(this.trace);
+    return new ThreadSliceDetailsPanel(assertIs(this.trace, TraceImpl));
   }
 }
