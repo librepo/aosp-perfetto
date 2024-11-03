@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca3dcc35_053c8f88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-03T23:23:43Z",
+      "side": 1,
+      "message": "I\u0027m honestly 50:50 on this, let me discuss it with steve.\nI can agree that figuring out which panel based on selection might fit more into selection mnager. but the second part where there is the asynclimiter and we construct and devbounce the tab panel... that 100% belongs to TabManager, rather than SelectionManager\n\nI don\u0027t think there is a perfect place for this, but imho I like slightly more the current state (before this cl) \n\nWhat did trigger this?",
+      "revId": "740ccb11d21cd47c9650020793585225db6e441c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
