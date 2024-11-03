@@ -59,7 +59,6 @@ import {HttpRpcEngine} from '../trace_processor/http_rpc_engine';
 import {showModal} from '../widgets/modal';
 import {IdleDetector} from './idle_detector';
 import {IdleDetectorWindow} from './idle_detector_interface';
-import {pageWithTrace} from './pages';
 import {AppImpl} from '../core/app_impl';
 import {addSqlTableTab} from './sql_table_tab';
 import {getServingRoot} from '../base/http_utils';
@@ -303,24 +302,27 @@ function onCssLoaded() {
   // And replace it with the root <main> element which will be used by mithril.
   document.body.innerHTML = '';
 
-  const router = new Router({
-    '/': HomePage,
-    '/explore': pageWithTrace(ExplorePage),
-    '/flags': FlagsPage,
-    '/info': pageWithTrace(TraceInfoPage),
-    '/insights': pageWithTrace(InsightsPage),
-    '/metrics': pageWithTrace(MetricsPage),
-    '/plugins': PluginsPage,
-    '/query': pageWithTrace(QueryPage),
-    '/record': RECORDING_V2_FLAG.get() ? RecordPageV2 : RecordPage,
-    '/viewer': pageWithTrace(ViewerPage),
-    '/viz': pageWithTrace(VizPage),
-    '/widgets': WidgetsPage,
+  const pages = AppImpl.instance.pages;
+  pages.addPage({route: '/', page: HomePage});
+  pages.addPage({route: '/flags', page: FlagsPage});
+  pages.addPage({route: '/plugins', page: PluginsPage});
+  pages.addPage({route: '/widgets', page: WidgetsPage});
+  pages.addPage({
+    route: '/record',
+    page: RECORDING_V2_FLAG.get() ? RecordPageV2 : RecordPage,
   });
+  pages.addPage({route: '/explore', pageWithTrace: ExplorePage});
+  pages.addPage({route: '/info', pageWithTrace: TraceInfoPage});
+  pages.addPage({route: '/insights', pageWithTrace: InsightsPage});
+  pages.addPage({route: '/metrics', pageWithTrace: MetricsPage});
+  pages.addPage({route: '/query', pageWithTrace: QueryPage});
+  pages.addPage({route: '/viewer', pageWithTrace: ViewerPage});
+  pages.addPage({route: '/viz', pageWithTrace: VizPage});
+  const router = new Router(pages);
   router.onRouteChanged = routeChange;
 
   raf.domRedraw = () => {
-    m.render(document.body, m(UiMain, router.resolve()));
+    m.render(document.body, m(UiMain, router.resolve(AppImpl.instance.trace)));
   };
 
   if (
