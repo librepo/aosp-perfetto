@@ -28,7 +28,6 @@
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/utils.h"
-#include "src/traced/probes/ftrace/ftrace_config_muxer.h"
 
 namespace perfetto {
 
@@ -178,6 +177,11 @@ bool FtraceProcfs::RemoveKprobeEvent(const std::string& group,
   PERFETTO_DLOG("RemoveKprobeEvent %s::%s", group.c_str(), name.c_str());
   std::string path = root_ + "kprobe_events";
   return AppendToFile(path, "-:" + group + "/" + name);
+}
+
+std::string FtraceProcfs::ReadKprobeStats() const {
+  std::string path = root_ + "/kprobe_profile";
+  return ReadFileIntoString(path);
 }
 
 bool FtraceProcfs::DisableEvent(const std::string& group,
