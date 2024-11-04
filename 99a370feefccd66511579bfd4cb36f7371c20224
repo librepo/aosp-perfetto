@@ -1,0 +1,128 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd24bbae_7f12b845",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-04T11:54:08Z",
+      "side": 1,
+      "message": "I\u0027m afraid I don\u0027t buy this argument. It\u0027s very easy to tell where the trace attr comes from by looking at pages.ts - it\u0027s right there in the code...",
+      "range": {
+        "startLine": 16,
+        "startChar": 45,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "99a370feefccd66511579bfd4cb36f7371c20224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27473938_679475a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-04T11:54:08Z",
+      "side": 1,
+      "message": "I\u0027m not convinced by the overall direction of this one, PTAL at the comments.",
+      "revId": "99a370feefccd66511579bfd4cb36f7371c20224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e21f4b48_34c82ccf",
+        "filename": "ui/src/core/router.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-04T11:54:08Z",
+      "side": 1,
+      "message": "readonly?",
+      "range": {
+        "startLine": 83,
+        "startChar": 10,
+        "endLine": 83,
+        "endChar": 17
+      },
+      "revId": "99a370feefccd66511579bfd4cb36f7371c20224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da7620f3_885b77b8",
+        "filename": "ui/src/core/router.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-04T11:54:08Z",
+      "side": 1,
+      "message": "This means that pages added by plugins won\u0027t get their plugin flavoured `trace` instance, right? They\u0027ll get the core\u0027s one.\n\nI\u0027m also not a huge fan of adding a dependency on Router -\u003e trace.\n\nI think it would be a lot cleaner, and consistent with the other APIs like tracks and tabs, if plugins injected their own trace instance when registering trace related pages like so:\n\n```\nonTraceLoad(trace) {\n  trace.registerPage(\u0027/foo\u0027, {view: () \u003d\u003e m(FooComponent, {trace})});\n  \n  // Or maybe we could do something clever by forwarding attrs:\n  trace.registerPage(\u0027/foo\u0027, FooComponent, {trace}),\n}\n```\n\nThis would avoid adding a dependency on Trace to Router.",
+      "range": {
+        "startLine": 155,
+        "startChar": 38,
+        "endLine": 155,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9b8b7efc_26f62481",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/router.ts",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "import {Trace} from \u0027../public/trace\u0027;\n"
+            },
+            {
+              "path": "ui/src/core/router.ts",
+              "range": {
+                "startLine": 142,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "  resolve(maybeTrace?: Trace) {\n"
+            },
+            {
+              "path": "ui/src/core/router.ts",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 156,
+                "endChar": 0
+              },
+              "replacement": "        {subpage, trace: maybeTrace},\n"
+            }
+          ]
+        }
+      ],
+      "revId": "99a370feefccd66511579bfd4cb36f7371c20224",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
