@@ -257,9 +257,7 @@ async function loadTraceIntoEngine(
     }
   }
 
-  for (const callback of trace.getEventListeners('traceready')) {
-    await callback();
-  }
+  await trace.plugins.onTraceReady();
 
   if (serializedAppState !== undefined) {
     // Wait that plugins have completed their actions and then proceed with

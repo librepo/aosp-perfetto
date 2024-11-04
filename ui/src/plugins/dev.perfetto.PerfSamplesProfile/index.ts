@@ -114,10 +114,10 @@ class PerfSamplesProfilePlugin implements PerfettoPlugin {
       const track = new TrackNode({uri, title, sortOrder: -50});
       group.addChildInOrder(track);
     }
+  }
 
-    ctx.addEventListener('traceready', async () => {
-      await selectPerfSample(ctx);
-    });
+  async onTraceReady(ctx: Trace): Promise<void> {
+    await selectPerfSample(ctx);
   }
 }
 
