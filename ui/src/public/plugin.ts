@@ -14,6 +14,7 @@
 
 import {Trace} from './trace';
 import {App} from './app';
+import {StoreProvider} from './serialization';
 
 /**
  * This interface defines the shape of the plugins's class constructor (i.e. the
@@ -33,11 +34,24 @@ export interface PerfettoPluginStatic<T extends PerfettoPlugin> {
 }
 
 /**
+ * This interface defines a context object for helpers scoped to a plugin's
+ * trace-scoped instance. Generally most of the API available to plugins
+ * is exposed on the `Trace` class. However, this might not be appropriate in all
+ * cases as `Trace` is very widely used in the UI and some things might only
+ * be relevant for just the plugin: just class is for storring those methods.
+ */
+export interface PerfettoPluginContext {
+  // Helper class to help plugins persist their state across user sessions (e.g.
+  // across permalinks). See the class documentation for more information.
+  storeProvider: StoreProvider;
+}
+
+/**
  * This interface defines the shape of a plugin's trace-scoped instance, which
  * is created from the class constructor above at trace load time.
  */
 export interface PerfettoPlugin {
-  onTraceLoad?(ctx: Trace): Promise<void>;
+  onTraceLoad?(ctx: Trace, pluginCtx: PerfettoPluginContext): Promise<void>;
 }
 
 export interface MetricVisualisation {

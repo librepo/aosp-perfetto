@@ -15,7 +15,7 @@
 import {createStore, Store} from '../../base/store';
 import {exists} from '../../base/utils';
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
+import {PerfettoPlugin, PerfettoPluginContext} from '../../public/plugin';
 import {addQueryResultsTab} from '../../public/lib/query_table/query_result_tab';
 
 interface State {
@@ -41,8 +41,13 @@ export default class implements PerfettoPlugin {
     }
   }
 
-  async onTraceLoad(ctx: Trace): Promise<void> {
-    this.store = ctx.mountStore((init: unknown) => this.migrate(init));
+  async onTraceLoad(
+    ctx: Trace,
+    {storeProvider}: PerfettoPluginContext,
+  ): Promise<void> {
+    this.store = storeProvider.makeStoreWithMigrate((init: unknown) =>
+      this.migrate(init),
+    );
     ctx.trash.use(this.store);
 
     ctx.commands.registerCommand({

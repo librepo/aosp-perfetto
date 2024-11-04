@@ -14,7 +14,7 @@
 
 import {DisposableStack} from '../base/disposable_stack';
 import {assertTrue} from '../base/logging';
-import {createStore, Migrate, Store} from '../base/store';
+import {createStore} from '../base/store';
 import {TimelineImpl} from './timeline';
 import {Command} from '../public/command';
 import {EventListeners, Trace} from '../public/trace';
@@ -242,13 +242,6 @@ export class TraceImpl implements Trace {
   forkForPlugin(pluginId: string) {
     assertTrue(pluginId != CORE_PLUGIN_ID);
     return new TraceImpl(this.appImpl.forkForPlugin(pluginId), this.traceCtx);
-  }
-
-  mountStore<T>(migrate: Migrate<T>): Store<T> {
-    return this.traceCtx.pluginSerializableState.createSubStore(
-      [this.pluginId],
-      migrate,
-    );
   }
 
   getPluginStoreForSerialization() {
