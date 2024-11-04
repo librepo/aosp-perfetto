@@ -93,6 +93,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d329154_f2e7be7c",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-04T19:18:37Z",
+      "side": 1,
+      "message": "As discussed offline I just copied what was there before.",
+      "parentUuid": "58b89b41_5a45d4c5",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 16
+      },
+      "revId": "740ccb11d21cd47c9650020793585225db6e441c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71e5ef0f_d8decad4",
@@ -130,6 +154,30 @@
           ]
         }
       ],
+      "revId": "740ccb11d21cd47c9650020793585225db6e441c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8512f8a_666e7785",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-04T19:18:37Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "71e5ef0f_d8decad4",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 19
+      },
       "revId": "740ccb11d21cd47c9650020793585225db6e441c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -185,6 +233,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13bdd612_b279d6d7",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-04T19:18:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63a846be_cdc75adf",
+      "range": {
+        "startLine": 65,
+        "startChar": 19,
+        "endLine": 65,
+        "endChar": 26
+      },
+      "revId": "740ccb11d21cd47c9650020793585225db6e441c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "438bfc09_0c4f1ad2",
@@ -222,6 +294,30 @@
           ]
         }
       ],
+      "revId": "740ccb11d21cd47c9650020793585225db6e441c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "836c5e04_db41844b",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-04T19:18:37Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "438bfc09_0c4f1ad2",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 7
+      },
       "revId": "740ccb11d21cd47c9650020793585225db6e441c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
