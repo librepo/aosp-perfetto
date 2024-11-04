@@ -20,6 +20,7 @@ import {HighPrecisionTimeSpan} from '../base/high_precision_time_span';
 import {ColorScheme} from './color_scheme';
 import {TrackEventDetailsPanel} from './details_panel';
 import {TrackEventDetails, TrackEventSelection} from './selection';
+import {StoreProvider} from './serialization';
 
 export interface TrackManager {
   /**
@@ -122,6 +123,17 @@ export interface TrackMouseEvent {
   readonly timescale: TimeScale;
 }
 
+/**
+ * This interface defines a context object for helpers scoped to a track's
+ * details panel. This object will only be valid for a single selection
+ * lifetime.
+ */
+export interface TrackEventDetailsPanelContext {
+  // Helper class to help details panels persist their state across user sessions
+  // (e.g. across permalinks). See the class documentation for more information.
+  storeProvider: StoreProvider;
+}
+
 export interface Track {
   /**
    * Optional lifecycle hook called on the first render cycle. Should be used to
@@ -182,7 +194,14 @@ export interface Track {
   // Optional: A factory that returns a details panel object for a given track
   // event selection. This is called each time the selection is changed (and the
   // selection is relevant to this track).
-  detailsPanel?(sel: TrackEventSelection): TrackEventDetailsPanel;
+  //
+  // `storeProvider` can be optionally called to return a Store<T> object. This
+  // can be used by the details panel to store any serializable state that it wants
+  // to persist across UI instances (i.e. in a permalink).
+  detailsPanel?(
+    sel: TrackEventSelection,
+    ctx: TrackEventDetailsPanelContext,
+  ): TrackEventDetailsPanel;
 }
 
 // An set of key/value pairs describing a given track. These are used for
