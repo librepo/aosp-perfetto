@@ -275,6 +275,14 @@ class TraceStorage {
     return std::nullopt;
   }
 
+  // Example usage: opt_kprobe_misses =
+  // GetIndexedStats(stats::ftrace_kprobe_misses_begin);
+  int64_t GetStats(size_t key) {
+    PERFETTO_DCHECK(key < stats::kNumKeys);
+    PERFETTO_DCHECK(stats::kTypes[key] == stats::kSingle);
+    return stats_[key].value;
+  }
+
   class ScopedStatsTracer {
    public:
     ScopedStatsTracer(TraceStorage* storage, size_t key)

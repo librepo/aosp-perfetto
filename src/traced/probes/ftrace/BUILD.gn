@@ -153,6 +153,7 @@ source_set("ftrace") {
     "ftrace_print_filter.h",
     "ftrace_stats.cc",
     "ftrace_stats.h",
+    "kprobe_stats_parser.cc",
     "printk_formats_parser.cc",
     "printk_formats_parser.h",
     "proto_translation_table.cc",
