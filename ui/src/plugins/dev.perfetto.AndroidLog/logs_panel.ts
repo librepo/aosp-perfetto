@@ -29,6 +29,7 @@ import {classNames} from '../../base/classnames';
 import {TagInput} from '../../widgets/tag_input';
 import {Store} from '../../base/store';
 import {Trace} from '../../public/trace';
+import {scheduleFullRedraw} from '../../widgets/raf';
 
 const ROW_H = 20;
 
@@ -220,6 +221,7 @@ class LogPriorityWidget implements m.ClassComponent<LogPriorityWidgetAttrs> {
         onchange: (e: Event) => {
           const selectionValue = (e.target as HTMLSelectElement).value;
           attrs.onSelect(Number(selectionValue));
+          scheduleFullRedraw();
         },
       },
       optionComponents,
@@ -240,6 +242,7 @@ class LogTextWidget implements m.ClassComponent<LogTextWidgetAttrs> {
         // updated with the latest key (onkeyup).
         const htmlElement = e.target as HTMLInputElement;
         attrs.onChange(htmlElement.value);
+        scheduleFullRedraw();
       },
     });
   }
