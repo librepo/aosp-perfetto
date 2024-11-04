@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "951bee4f_4719a8f9",
+        "filename": "ui/src/base/logging.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-04T11:24:28Z",
+      "side": 1,
+      "message": "`assertInstanceOf`? `assertIs` seems too vague.",
+      "range": {
+        "startLine": 39,
+        "startChar": 16,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "175df953c007d4419caa47b0250de5d9df7b029b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caf072aa_4bc15101",
+        "filename": "ui/src/frontend/thread_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-04T11:24:28Z",
+      "side": 1,
+      "message": "Maybe a comment here explaining why we need the cast?",
+      "range": {
+        "startLine": 99,
+        "startChar": 39,
+        "endLine": 99,
+        "endChar": 47
+      },
+      "revId": "175df953c007d4419caa47b0250de5d9df7b029b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
