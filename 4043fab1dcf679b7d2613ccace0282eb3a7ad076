@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3a7b13a_52ec2735",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-04T20:03:52Z",
+      "side": 1,
+      "message": "I actually did this back then deliberately because I wanted to move permalink to a plugin (but that needs to know about shareability and URL source). My mental model was: \n- The core should know how to serialize/deserialize traces\n- The plugin can decide where the serialized data comes from and how to upload/download\n\nI agree that exposing the state_serialization_schema was not ideal, I did tat just for simplicity and avoiding too much extra plumbing, was not expecting to use that.\n\nbut this cl just undid that :/\n\nI\u0027ll figure out again a way when we get here later on as I have other things to do.\nJust maybe next time before undoing things ask me, we can avoid this churn.",
+      "revId": "4043fab1dcf679b7d2613ccace0282eb3a7ad076",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
