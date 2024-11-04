@@ -34,6 +34,196 @@
       "parentUuid": "ca3dcc35_053c8f88",
       "revId": "740ccb11d21cd47c9650020793585225db6e441c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b90038c_18a651ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-04T12:01:14Z",
+      "side": 1,
+      "message": "LGTM in general % a small nit.",
+      "revId": "740ccb11d21cd47c9650020793585225db6e441c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbaebae2_65c6feb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-04T12:01:14Z",
+      "side": 1,
+      "message": "LGTM in general % a small nit",
+      "revId": "740ccb11d21cd47c9650020793585225db6e441c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58b89b41_5a45d4c5",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-04T12:01:14Z",
+      "side": 1,
+      "message": "The whole point for track.detailsPanel() returning a concrete details panel is that the details panel can render what it likes while it\u0027s loading.\n\nWe could change this if needed, but please can we do it in another CL.\n\nThus I\u0027d take out the isPanelLoading param here and just always render the details panel regardless of whether it\u0027s loading or not.",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 16
+      },
+      "revId": "740ccb11d21cd47c9650020793585225db6e441c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71e5ef0f_d8decad4",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-04T12:01:14Z",
+      "side": 1,
+      "message": "I feel like the following would work better here (I haven\u0027t tried it, but it would be nice if it worked as it would avoid the duplication).\n\n```\ntype SelectionImpl \u003d Selection | TrackEventSelectionImpl;\n```",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1a405eb7_d82deb23",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/selection_manager.ts",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "type SelectionImpl \u003d Selection | TrackEventSelectionImpl;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "740ccb11d21cd47c9650020793585225db6e441c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63a846be_cdc75adf",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-04T12:01:14Z",
+      "side": 1,
+      "message": "Maybe call this detailsPanelLimiter or something. It shouldn\u0027t really be used for anything else.",
+      "range": {
+        "startLine": 65,
+        "startChar": 19,
+        "endLine": 65,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "da39d1b5_fa41bcde",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/selection_manager.ts",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "  private readonly detailsPanelLimiter \u003d new AsyncLimiter();\n"
+            },
+            {
+              "path": "ui/src/core/selection_manager.ts",
+              "range": {
+                "startLine": 343,
+                "startChar": 0,
+                "endLine": 344,
+                "endChar": 0
+              },
+              "replacement": "    this.detailsPanelLimiter.schedule(async () \u003d\u003e {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "740ccb11d21cd47c9650020793585225db6e441c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "438bfc09_0c4f1ad2",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-04T12:01:14Z",
+      "side": 1,
+      "message": "Side note: I see you removing while space quite often in your CLs, do you have a different formatter configured or are you concioiusly removing these lines?",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fa872cbe_9acdaebf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/selection_manager.ts",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "    const details \u003d\n      await this.trackManager.getTrack(trackUri)?.track.getSelectionDetails?.(\n        eventId,\n      );\n"
+            }
+          ]
+        }
+      ],
+      "revId": "740ccb11d21cd47c9650020793585225db6e441c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
