@@ -32,6 +32,9 @@ void FtraceStats::Write(protos::pbzero::FtraceStats* writer) const {
     writer->add_unknown_ftrace_events(err);
   for (const std::string& err : setup_errors.failed_ftrace_events)
     writer->add_failed_ftrace_events(err);
+  auto kprobe_stats_pb = writer->set_kprobe_stats();
+  kprobe_stats_pb->set_hits(kprobe_stats.hits);
+  kprobe_stats_pb->set_misses(kprobe_stats.misses);
 }
 
 void FtraceCpuStats::Write(protos::pbzero::FtraceCpuStats* writer) const {
@@ -44,6 +47,11 @@ void FtraceCpuStats::Write(protos::pbzero::FtraceCpuStats* writer) const {
   writer->set_now_ts(now_ts);
   writer->set_dropped_events(dropped_events);
   writer->set_read_events(read_events);
+}
+
+void FtraceKprobeStats::Write(protos::pbzero::FtraceKprobeStats* writer) const {
+  writer->set_hits(hits);
+  writer->set_misses(misses);
 }
 
 }  // namespace perfetto

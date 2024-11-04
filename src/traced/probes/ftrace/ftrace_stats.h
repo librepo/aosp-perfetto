@@ -21,12 +21,15 @@
 #include <string>
 #include <vector>
 
+#include "src/traced/probes/ftrace/kprobe_stats_parser.h"
+
 namespace perfetto {
 
 namespace protos {
 namespace pbzero {
 class FtraceStats;
 class FtraceCpuStats;
+class FtraceKprobeStats;
 }  // namespace pbzero
 }  // namespace protos
 
@@ -44,6 +47,13 @@ struct FtraceCpuStats {
   void Write(protos::pbzero::FtraceCpuStats*) const;
 };
 
+struct FtraceKprobeStats {
+  int64_t hits;
+  int64_t misses;
+
+  void Write(protos::pbzero::FtraceKprobeStats*) const;
+};
+
 struct FtraceSetupErrors {
   std::string atrace_errors;
   std::vector<std::string> unknown_ftrace_events;
@@ -55,6 +65,7 @@ struct FtraceStats {
   FtraceSetupErrors setup_errors;
   uint32_t kernel_symbols_parsed = 0;
   uint32_t kernel_symbols_mem_kb = 0;
+  FtraceKprobeStats kprobe_stats = {};
 
   void Write(protos::pbzero::FtraceStats*) const;
 };

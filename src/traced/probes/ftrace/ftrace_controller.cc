@@ -54,6 +54,7 @@
 #include "src/traced/probes/ftrace/ftrace_metadata.h"
 #include "src/traced/probes/ftrace/ftrace_procfs.h"
 #include "src/traced/probes/ftrace/ftrace_stats.h"
+#include "src/traced/probes/ftrace/kprobe_stats_parser.h"
 #include "src/traced/probes/ftrace/proto_translation_table.h"
 #include "src/traced/probes/ftrace/vendor_tracepoints.h"
 
@@ -646,6 +647,8 @@ void FtraceController::DumpFtraceStats(FtraceDataSource* data_source,
     stats_out->kernel_symbols_mem_kb =
         static_cast<uint32_t>(symbol_map->size_bytes() / 1024);
   }
+
+  DumpKprobeStats(instance->ftrace_procfs.get(), stats_out);
 }
 
 void FtraceController::MaybeSnapshotFtraceClock() {
