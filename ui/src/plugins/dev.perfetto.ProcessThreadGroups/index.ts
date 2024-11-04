@@ -40,9 +40,16 @@ function getThreadDisplayName(threadName: string | undefined, tid: number) {
 // This plugin is responsible for organizing all process and thread groups
 // including the kernel groups, sorting, and adding summary tracks.
 class ProcessThreadGroupsPlugin implements PerfettoPlugin {
+  private readonly processGroups = new Map<number, TrackNode>();
+  private readonly threadGroups = new Map<number, TrackNode>();
+
   async onTraceLoad(ctx: Trace): Promise<void> {
-    const processGroups = new Map<number, TrackNode>();
-    const threadGroups = new Map<number, TrackNode>();
+    await this.addProcessAndThreadGroups(ctx);
+  }
+
+  private async addProcessAndThreadGroups(ctx: Trace): Promise<void> {
+    this.processGroups.clear();
+    this.threadGroups.clear();
 
     // Pre-group all kernel "threads" (actually processes) if this is a linux
     // system trace. Below, addProcessTrackGroups will skip them due to an
@@ -50,14 +57,14 @@ class ProcessThreadGroupsPlugin implements PerfettoPlugin {
     // per-thread tracks. Quirk: since all threads will appear to be
     // TrackKindPriority.MAIN_THREAD, any process-level tracks will end up
     // pushed to the bottom of the group in the UI.
-    await this.addKernelThreadGrouping(ctx, threadGroups);
+    await this.addKernelThreadGrouping(ctx);
 
     // Create the per-process track groups. Note that this won't necessarily
     // create a track per process. If a process has been completely idle and has
     // no sched events, no track group will be emitted.
     // Will populate this.addTrackGroupActions
-    await this.addProcessGroups(ctx, processGroups, threadGroups);
-    await this.addThreadGroups(ctx, processGroups, threadGroups);
+    await this.addProcessGroups(ctx);
+    await this.addThreadGroups(ctx);
 
     ctx.addEventListener('traceready', () => {
       // If, by the time the trace has finished loading, some of the process or
@@ -67,15 +74,12 @@ class ProcessThreadGroupsPlugin implements PerfettoPlugin {
           g.remove();
         }
       };
-      processGroups.forEach(removeIfEmpty);
-      threadGroups.forEach(removeIfEmpty);
+      this.processGroups.forEach(removeIfEmpty);
+      this.threadGroups.forEach(removeIfEmpty);
     });
   }
 
-  private async addKernelThreadGrouping(
-    ctx: Trace,
-    threadGroups: Map<number, TrackNode>,
-  ): Promise<void> {
+  private async addKernelThreadGrouping(ctx: Trace): Promise<void> {
     // Identify kernel threads if this is a linux system trace, and sufficient
     // process information is available. Kernel threads are identified by being
     // children of kthreadd (always pid 2).
@@ -132,17 +136,13 @@ class ProcessThreadGroupsPlugin implements PerfettoPlugin {
       threadGroup.headless = true;
       kernelThreadsGroup.addChildInOrder(threadGroup);
 
-      threadGroups.set(utid, threadGroup);
+      this.threadGroups.set(utid, threadGroup);
     }
   }
 
   // Adds top level groups for processes and thread that don't belong to a
   // process.
-  private async addProcessGroups(
-    ctx: Trace,
-    processGroups: Map<number, TrackNode>,
-    threadGroups: Map<number, TrackNode>,
-  ): Promise<void> {
+  private async addProcessGroups(ctx: Trace): Promise<void> {
     const result = await ctx.engine.query(`
       with processGroups as (
         select
@@ -230,7 +230,7 @@ class ProcessThreadGroupsPlugin implements PerfettoPlugin {
 
       if (kind === 'process') {
         // Ignore kernel process groups
-        if (processGroups.has(uid)) {
+        if (this.processGroups.has(uid)) {
           continue;
         }
 
@@ -253,10 +253,10 @@ class ProcessThreadGroupsPlugin implements PerfettoPlugin {
 
         // Re-insert the child node to sort it
         ctx.workspace.addChildInOrder(group);
-        processGroups.set(uid, group);
+        this.processGroups.set(uid, group);
       } else {
         // Ignore kernel process groups
-        if (threadGroups.has(uid)) {
+        if (this.threadGroups.has(uid)) {
           continue;
         }
 
@@ -268,18 +268,14 @@ class ProcessThreadGroupsPlugin implements PerfettoPlugin {
 
         // Re-insert the child node to sort it
         ctx.workspace.addChildInOrder(group);
-        threadGroups.set(uid, group);
+        this.threadGroups.set(uid, group);
       }
     }
   }
 
   // Create all the nested & headless thread groups that live inside existing
   // process groups.
-  private async addThreadGroups(
-    ctx: Trace,
-    processGroups: Map<number, TrackNode>,
-    threadGroups: Map<number, TrackNode>,
-  ): Promise<void> {
+  private async addThreadGroups(ctx: Trace): Promise<void> {
     const result = await ctx.engine.query(`
       with threadGroups as (
         select
@@ -328,15 +324,15 @@ class ProcessThreadGroupsPlugin implements PerfettoPlugin {
       const {utid, tid, upid, threadName} = it;
 
       // Ignore kernel thread groups
-      if (threadGroups.has(utid)) {
+      if (this.threadGroups.has(utid)) {
         continue;
       }
 
       const group = getOrCreateGroupForThread(ctx.workspace, utid);
       group.title = getThreadDisplayName(threadName ?? undefined, tid);
-      threadGroups.set(utid, group);
+      this.threadGroups.set(utid, group);
       group.headless = true;
-      processGroups.get(upid)?.addChildInOrder(group);
+      this.processGroups.get(upid)?.addChildInOrder(group);
     }
   }
 }
