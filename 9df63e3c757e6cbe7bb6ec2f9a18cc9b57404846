@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "700da924_2d3c0440",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/default_args.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-11-04T10:34:32Z",
+      "side": 1,
+      "message": "If needed we can avoid recomputing this for each field. We can do it once per field group",
+      "range": {
+        "startLine": 172,
+        "startChar": 45,
+        "endLine": 172,
+        "endChar": 63
+      },
+      "revId": "9df63e3c757e6cbe7bb6ec2f9a18cc9b57404846",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dc73d44_9925bd1e",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/default_args.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-11-04T10:34:32Z",
+      "side": 1,
+      "message": "we could avoid string creations if needed. Something like this:\n```\nIterateDefault(..., std::string\u0026 full_key_buffer) {\n   ...\n   full_key_buffer.push(\".\");\n   full_key_buffer.push(field_name);\n   string_pool.InternString(base::StringView(full_key_buffer));\n   full_key_buffer.pop();\n   full_key_buffer.pop();\n   ...\n}\n```\n\nand `string_pool` will make a string copy internally, but this way will be only one copy",
+      "range": {
+        "startLine": 346,
+        "startChar": 30,
+        "endLine": 346,
+        "endChar": 41
+      },
+      "revId": "9df63e3c757e6cbe7bb6ec2f9a18cc9b57404846",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82d9dd12_e8ee3cdf",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/default_args.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-11-04T10:34:32Z",
+      "side": 1,
+      "message": "Annoying if the current API requires a string construction. I\u0027d consider extending the API.",
+      "range": {
+        "startLine": 375,
+        "startChar": 41,
+        "endLine": 375,
+        "endChar": 52
+      },
+      "revId": "9df63e3c757e6cbe7bb6ec2f9a18cc9b57404846",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06f9437a_4cfcdf2c",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/default_args.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-11-04T10:34:32Z",
+      "side": 1,
+      "message": "const ...\u0026",
+      "range": {
+        "startLine": 395,
+        "startChar": 4,
+        "endLine": 395,
+        "endChar": 32
+      },
+      "revId": "9df63e3c757e6cbe7bb6ec2f9a18cc9b57404846",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
