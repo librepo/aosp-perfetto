@@ -14,7 +14,7 @@
 
 import {Trace} from '../../public/trace';
 import {App} from '../../public/app';
-import {MetricVisualisation} from '../../public/plugin';
+import {MetricVisualisation, PerfettoPluginContext} from '../../public/plugin';
 import {PerfettoPlugin} from '../../public/plugin';
 import {createStore, Store} from '../../base/store';
 
@@ -50,8 +50,11 @@ export default class implements PerfettoPlugin {
    * It should not be used for finding tracks from other plugins as there is no
    * guarantee those tracks will have been added yet.
    */
-  async onTraceLoad(ctx: Trace): Promise<void> {
-    this.store = ctx.mountStore((_: unknown): State => {
+  async onTraceLoad(
+    ctx: Trace,
+    {storeProvider}: PerfettoPluginContext,
+  ): Promise<void> {
+    this.store = storeProvider.makeStoreWithMigrate((_: unknown): State => {
       return {foo: 'bar'};
     });
 

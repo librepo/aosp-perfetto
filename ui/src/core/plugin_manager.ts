@@ -23,6 +23,7 @@ import {
 import {Trace} from '../public/trace';
 import {defaultPlugins} from './default_plugins';
 import {featureFlags, Flag} from './feature_flags';
+import {StoreProviderImpl} from './store_provider_impl';
 import {TraceImpl} from './trace_impl';
 
 // The pseudo plugin id used for the core instance of AppImpl.
@@ -123,7 +124,9 @@ export class PluginManagerImpl {
         const trace = traceCore.forkForPlugin(p.desc.id);
         const before = performance.now();
         const instance = makePlugin(p.desc, trace);
-        await instance.onTraceLoad?.(trace);
+        await instance.onTraceLoad?.(trace, {
+          storeProvider: new StoreProviderImpl(trace, trace.pluginId),
+        });
         const loadTimeMs = performance.now() - before;
         p.traceContext = {
           instance,
