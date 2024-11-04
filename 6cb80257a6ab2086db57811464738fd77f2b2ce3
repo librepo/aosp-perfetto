@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9de09783_e5082855",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-04T22:19:08Z",
+      "side": 1,
+      "message": "in weird ways fixing this is required for aosp/3326021\n\nfull story: in aosp/3326021 I made it so that when you clear the selection (tests do that by pressing esc) we don\u0027t auto-switch anymore to the \"current selection tab\".\nBut this test started failing, because, due to some other issue in the past, we were not selecting anymore a debug slice, but were selecting an empty selection. so by pure accident aosp/3326021 ended up unveliing a bit-rotting of this test",
+      "revId": "6cb80257a6ab2086db57811464738fd77f2b2ce3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
