@@ -16,7 +16,7 @@ import m from 'mithril';
 import {FtraceExplorer, FtraceExplorerCache} from './ftrace_explorer';
 import {Engine} from '../../trace_processor/engine';
 import {Trace} from '../../public/trace';
-import {PerfettoPlugin} from '../../public/plugin';
+import {PerfettoPlugin, PerfettoPluginContext} from '../../public/plugin';
 import {NUM} from '../../trace_processor/query_result';
 import {FtraceFilter, FtracePluginState} from './common';
 import {FtraceRawTrack} from './ftrace_track';
@@ -33,19 +33,24 @@ const DEFAULT_STATE: FtracePluginState = {
 
 export default class implements PerfettoPlugin {
   static readonly id = 'dev.perfetto.Ftrace';
-  async onTraceLoad(ctx: Trace): Promise<void> {
-    const store = ctx.mountStore<FtracePluginState>((init: unknown) => {
-      if (
-        typeof init === 'object' &&
-        init !== null &&
-        'version' in init &&
-        init.version === VERSION
-      ) {
-        return init as {} as FtracePluginState;
-      } else {
-        return DEFAULT_STATE;
-      }
-    });
+  async onTraceLoad(
+    ctx: Trace,
+    {storeProvider}: PerfettoPluginContext,
+  ): Promise<void> {
+    const store = storeProvider.makeStoreWithMigrate<FtracePluginState>(
+      (init: unknown) => {
+        if (
+          typeof init === 'object' &&
+          init !== null &&
+          'version' in init &&
+          init.version === VERSION
+        ) {
+          return init as {} as FtracePluginState;
+        } else {
+          return DEFAULT_STATE;
+        }
+      },
+    );
     ctx.trash.use(store);
 
     const filterStore = store.createSubStore(
