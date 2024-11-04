@@ -39,6 +39,7 @@
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/metatrace.h"
 #include "perfetto/ext/base/scoped_file.h"
+#include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/tracing/core/trace_writer.h"
 #include "src/kallsyms/kernel_symbol_map.h"
@@ -630,6 +631,36 @@ void FtraceController::RemoveDataSource(FtraceDataSource* data_source) {
   StopIfNeeded(instance);
 }
 
+static bool DumpKprobeStats(FtraceProcfs* ftrace, FtraceStats* ftrace_stats) {
+  std::string text = ftrace->ReadKprobeStats();
+  if (text.empty()) {
+    return false;
+  }
+
+  base::StringSplitter line(std::move(text), '\n');
+  while (line.Next()) {
+    base::StringSplitter tok(line.cur_token(), line.cur_token_size() + 1, ' ');
+
+    if (!tok.Next())
+      continue;
+    std::string event(tok.cur_token(), tok.cur_token_size());
+
+    if (!tok.Next())
+      continue;
+    int64_t hits =
+        static_cast<int64_t>(std::strtol(tok.cur_token(), nullptr, 10));
+
+    if (!tok.Next())
+      continue;
+    int64_t misses =
+        static_cast<int64_t>(std::strtol(tok.cur_token(), nullptr, 10));
+
+    ftrace_stats->kprobe_stats.hits += hits;
+    ftrace_stats->kprobe_stats.misses += misses;
+  }
+  return true;
+}
+
 void FtraceController::DumpFtraceStats(FtraceDataSource* data_source,
                                        FtraceStats* stats_out) {
   FtraceInstanceState* instance =
@@ -646,6 +677,8 @@ void FtraceController::DumpFtraceStats(FtraceDataSource* data_source,
     stats_out->kernel_symbols_mem_kb =
         static_cast<uint32_t>(symbol_map->size_bytes() / 1024);
   }
+
+  DumpKprobeStats(instance->ftrace_procfs.get(), stats_out);
 }
 
 void FtraceController::MaybeSnapshotFtraceClock() {
