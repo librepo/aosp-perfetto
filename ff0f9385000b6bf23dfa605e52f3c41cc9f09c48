@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a76a93a5_d0bdbe9f",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidLog/logs_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-04T17:02:15Z",
+      "side": 1,
+      "message": "Please use trace.scheduleFullRedraw()\n\nThe one made available for widgets is a hack and should be removed.",
+      "range": {
+        "startLine": 224,
+        "startChar": 10,
+        "endLine": 224,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5af9d0f7_9bf36967",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidLog/logs_panel.ts",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidLog/logs_panel.ts",
+              "range": {
+                "startLine": 224,
+                "startChar": 0,
+                "endLine": 225,
+                "endChar": 0
+              },
+              "replacement": "          attrs.trace.scheduleFullRedraw();\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidLog/logs_panel.ts",
+              "range": {
+                "startLine": 245,
+                "startChar": 0,
+                "endLine": 246,
+                "endChar": 0
+              },
+              "replacement": "        attrs.trace.scheduleFullRedraw();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff0f9385000b6bf23dfa605e52f3c41cc9f09c48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
