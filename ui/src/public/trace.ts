@@ -12,7 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Migrate, Store} from '../base/store';
 import {TraceInfo} from './trace_info';
 import {Engine} from '../trace_processor/engine';
 import {App} from './app';
@@ -53,9 +52,6 @@ export interface Trace extends App {
   // Scrolls to the given track and/or time. Does NOT change the current
   // selection.
   scrollTo(args: ScrollToArgs): void;
-
-  // Create a store mounted over the top of this plugin's persistent state.
-  mountStore<T>(migrate: Migrate<T>): Store<T>;
 
   // Returns the blob of the current trace file.
   // If the trace is opened from a file or postmessage, the blob is returned
