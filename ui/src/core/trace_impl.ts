@@ -43,6 +43,8 @@ import {Analytics} from '../public/analytics';
 import {getOrCreate} from '../base/utils';
 import {fetchWithProgress} from '../base/http_utils';
 import {TraceInfoImpl} from './trace_info_impl';
+import {PageManagerImpl} from './page_manager';
+import {PageHandler} from '../public/page';
 
 /**
  * Handles the per-trace state of the UI
@@ -181,6 +183,7 @@ export class TraceImpl implements Trace {
   private trackMgrProxy: TrackManagerImpl;
   private commandMgrProxy: CommandManagerImpl;
   private sidebarProxy: SidebarManagerImpl;
+  private pageMgrProxy: PageManagerImpl;
 
   // This is called by TraceController when loading a new trace, soon after the
   // engine has been set up. It obtains a new TraceImpl for the core. From that
@@ -233,6 +236,14 @@ export class TraceImpl implements Trace {
     this.sidebarProxy = createProxy(ctx.appCtx.sidebarMgr, {
       addMenuItem(menuItem: SidebarMenuItem): Disposable {
         const disposable = appImpl.sidebar.addMenuItem(menuItem);
+        traceUnloadTrash.use(disposable);
+        return disposable;
+      },
+    });
+
+    this.pageMgrProxy = createProxy(ctx.appCtx.pageMgr, {
+      registerPage(pageHandler: PageHandler): Disposable {
+        const disposable = appImpl.pages.registerPage(pageHandler);
         traceUnloadTrash.use(disposable);
         return disposable;
       },
@@ -372,6 +383,10 @@ export class TraceImpl implements Trace {
     return this.sidebarProxy;
   }
 
+  get pages(): PageManagerImpl {
+    return this.pageMgrProxy;
+  }
+
   get omnibox(): OmniboxManagerImpl {
     return this.appImpl.omnibox;
   }
@@ -446,7 +461,10 @@ export interface OptionalTraceImplAttrs {
 // methods via `overrides`. We use this for cases where we want to expose a
 // "manager" (e.g. TrackManager, SidebarManager) to the plugins, but we want to
 // override few of its methods (e.g. to inject the pluginId in the args).
-function createProxy<T extends object>(target: T, overrides: Partial<T>): T {
+export function createProxy<T extends object>(
+  target: T,
+  overrides: Partial<T>,
+): T {
   return new Proxy(target, {
     get: (target: T, prop: string | symbol, receiver) => {
       // If the property is overriden, use that; otherwise, use target

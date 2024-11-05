@@ -59,7 +59,6 @@ import {HttpRpcEngine} from '../trace_processor/http_rpc_engine';
 import {showModal} from '../widgets/modal';
 import {IdleDetector} from './idle_detector';
 import {IdleDetectorWindow} from './idle_detector_interface';
-import {pageWithTrace} from './pages';
 import {AppImpl} from '../core/app_impl';
 import {addSqlTableTab} from './sql_table_tab';
 import {getServingRoot} from '../base/http_utils';
@@ -70,6 +69,8 @@ import {
 } from '../public/lib/debug_tracks/debug_tracks';
 import {addVisualizedArgTracks} from './visualized_args_tracks';
 import {addQueryResultsTab} from '../public/lib/query_table/query_result_tab';
+import {pageWithTrace} from '../public/page';
+import {TraceImpl} from '../core/trace_impl';
 
 const EXTENSION_ID = 'lfmkphfpdbjijhpomgecfikhfohaoine';
 
@@ -303,20 +304,49 @@ function onCssLoaded() {
   // And replace it with the root <main> element which will be used by mithril.
   document.body.innerHTML = '';
 
-  const router = new Router({
-    '/': HomePage,
-    '/explore': pageWithTrace(ExplorePage),
-    '/flags': FlagsPage,
-    '/info': pageWithTrace(TraceInfoPage),
-    '/insights': pageWithTrace(InsightsPage),
-    '/metrics': pageWithTrace(MetricsPage),
-    '/plugins': PluginsPage,
-    '/query': pageWithTrace(QueryPage),
-    '/record': RECORDING_V2_FLAG.get() ? RecordPageV2 : RecordPage,
-    '/viewer': pageWithTrace(ViewerPage),
-    '/viz': pageWithTrace(VizPage),
-    '/widgets': WidgetsPage,
+  // TODO(primiano): many of the pages below (e.g. Explore, Insights, Viz,
+  // Query, Metrics, Widgets, Record) should be moved to plugins. It requires
+  // improving the sidebar API first.
+  const pages = AppImpl.instance.pages;
+  pages.registerPage({route: '/', page: HomePage});
+  pages.registerPage({route: '/flags', page: FlagsPage});
+  pages.registerPage({route: '/plugins', page: PluginsPage});
+  pages.registerPage({route: '/widgets', page: WidgetsPage});
+  pages.registerPage({
+    route: '/record',
+    page: RECORDING_V2_FLAG.get() ? RecordPageV2 : RecordPage,
   });
+  AppImpl.instance.addEventListener('newtrace', (trace: TraceImpl) => {
+    trace.pages.registerPage({
+      route: '/explore',
+      page: pageWithTrace(trace, ExplorePage),
+    });
+    trace.pages.registerPage({
+      route: '/info',
+      page: pageWithTrace(trace, TraceInfoPage),
+    });
+    trace.pages.registerPage({
+      route: '/insights',
+      page: pageWithTrace(trace, InsightsPage),
+    });
+    trace.pages.registerPage({
+      route: '/metrics',
+      page: pageWithTrace(trace, MetricsPage),
+    });
+    trace.pages.registerPage({
+      route: '/query',
+      page: pageWithTrace(trace, QueryPage),
+    });
+    trace.pages.registerPage({
+      route: '/viewer',
+      page: pageWithTrace(trace, ViewerPage),
+    });
+    trace.pages.registerPage({
+      route: '/viz',
+      page: pageWithTrace(trace, VizPage),
+    });
+  });
+  const router = new Router(pages);
   router.onRouteChanged = routeChange;
 
   raf.domRedraw = () => {
