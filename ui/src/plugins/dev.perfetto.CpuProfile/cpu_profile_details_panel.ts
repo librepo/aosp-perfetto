@@ -19,21 +19,30 @@ import {
   QueryFlamegraph,
 } from '../../public/lib/query_flamegraph';
 import {Timestamp} from '../../frontend/widgets/timestamp';
-import {TrackEventDetailsPanel} from '../../public/details_panel';
+import {
+  TrackEventDetailsPanel,
+  TrackEventDetailsPanelSerializeArgs,
+} from '../../public/details_panel';
 import {DetailsShell} from '../../widgets/details_shell';
 import {Trace} from '../../public/trace';
+import {
+  Flamegraph,
+  FLAMEGRAPH_STATE_SCHEMA,
+  FlamegraphState,
+} from '../../widgets/flamegraph';
 
 export class CpuProfileSampleFlamegraphDetailsPanel
   implements TrackEventDetailsPanel
 {
   private readonly flamegraph: QueryFlamegraph;
+  readonly serialization: TrackEventDetailsPanelSerializeArgs<FlamegraphState>;
 
   constructor(
     trace: Trace,
     private ts: time,
     utid: number,
   ) {
-    this.flamegraph = new QueryFlamegraph(trace, [
+    const metrics = [
       ...metricsFromTableOrSubquery(
         `
             (
@@ -74,7 +83,12 @@ export class CpuProfileSampleFlamegraphDetailsPanel
           },
         ],
       ),
-    ]);
+    ];
+    this.serialization = {
+      schema: FLAMEGRAPH_STATE_SCHEMA,
+      state: Flamegraph.createDefaultState(metrics),
+    };
+    this.flamegraph = new QueryFlamegraph(trace, metrics, this.serialization);
   }
 
   render() {
