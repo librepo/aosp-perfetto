@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4ff5dcb_093d720d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1029226
+      },
+      "writtenOn": "2024-11-05T12:33:21Z",
+      "side": 1,
+      "message": "thank you Lalit!",
+      "revId": "a8addc595804fba40ed5ee10d0fa8a61f29d605f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46a1df6c_2e7e5261",
@@ -42,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d086ad51_83f6c431",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/desktop_mode.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1029226
+      },
+      "writtenOn": "2024-11-05T12:33:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46a1df6c_2e7e5261",
+      "range": {
+        "startLine": 53,
+        "startChar": 56,
+        "endLine": 53,
+        "endChar": 59
+      },
+      "revId": "a8addc595804fba40ed5ee10d0fa8a61f29d605f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3764c2e_9d2d7ae0",
@@ -79,6 +120,30 @@
           ]
         }
       ],
+      "revId": "a8addc595804fba40ed5ee10d0fa8a61f29d605f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8eb6acf_9bf0bd93",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/desktop_mode.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1029226
+      },
+      "writtenOn": "2024-11-05T12:33:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3764c2e_9d2d7ae0",
+      "range": {
+        "startLine": 63,
+        "startChar": 41,
+        "endLine": 63,
+        "endChar": 100
+      },
       "revId": "a8addc595804fba40ed5ee10d0fa8a61f29d605f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
