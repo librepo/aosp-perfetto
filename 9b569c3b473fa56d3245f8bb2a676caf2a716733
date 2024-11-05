@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86649bf9_06c879a9",
+        "filename": "protos/perfetto/protovm/instructions.proto",
+        "patchSetId": 36
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-11-05T16:59:07Z",
+      "side": 1,
+      "message": "@primiano@google.com atm the only way we set a leaf scalar field is through an operation like \"use this read-only field to set this read-write field\". We read the actual wire type from the read-only proto and preserve it in the read-write proto. See `scalar.h`.\n\nDid you have another scenario in mind? Otherwise we might just remove these comments",
+      "range": {
+        "startLine": 77,
+        "startChar": 7,
+        "endLine": 77,
+        "endChar": 41
+      },
+      "revId": "9b569c3b473fa56d3245f8bb2a676caf2a716733",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

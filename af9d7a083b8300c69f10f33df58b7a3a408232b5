@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "952cfa9e_9ebc2901",
+        "filename": "src/protovm/intrusive_map.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-11-05T16:59:07Z",
+      "side": 1,
+      "message": "@primiano@google.com don\u0027t bother reviewing this. I am going to replace with IntrusiveTree as soon as ag/3314006 is merged",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 18
+      },
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c371f0d_c0d712b6",
+        "filename": "src/protovm/status.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-11-05T16:59:07Z",
+      "side": 1,
+      "message": "@primiano@google.com I\u0027d love to replace all the `std::tuple\u003cReturnType, Status\u003e` with something cleaner, but before implementing something VM-specific I wanted to discuss whether it should rather be a common abstraction like `base::StatusOr`. Note that `base::StatusOr` would almost work for the VM... the only problem is that base::Status can only represent ok/error, whereas here we need ok/error/abort.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 55
+      },
+      "revId": "af9d7a083b8300c69f10f33df58b7a3a408232b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
