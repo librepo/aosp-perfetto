@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42c29e80_d74c7865",
+        "filename": "src/trace_processor/storage/stats.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-11-05T17:49:50Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "a9371c10_68803db8",
+      "range": {
+        "startLine": 70,
+        "startChar": 74,
+        "endLine": 70,
+        "endChar": 76
+      },
+      "revId": "ba63226cb4017a05639fd3c9520511f3f73e23d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a96b796d_e4c30e77",
@@ -103,6 +127,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e5b4e1_e0f66e63",
+        "filename": "src/traced/probes/ftrace/ftrace_stats.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-11-05T17:49:50Z",
+      "side": 1,
+      "message": "Rebase leftover.",
+      "parentUuid": "a96b796d_e4c30e77",
+      "range": {
+        "startLine": 34,
+        "startChar": 42,
+        "endLine": 37,
+        "endChar": 51
+      },
+      "revId": "ba63226cb4017a05639fd3c9520511f3f73e23d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63c2a04a_07a13895",
@@ -156,6 +204,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "620a57ff_dcfbfb9e",
+        "filename": "src/traced/probes/ftrace/kprobe_stats_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-11-05T17:49:50Z",
+      "side": 1,
+      "message": "Wrote an attempt conversion to StringSplitter.\nNot sure if it works. I definitely need to write some unittests for this...",
+      "parentUuid": "63c2a04a_07a13895",
+      "range": {
+        "startLine": 32,
+        "startChar": 27,
+        "endLine": 33,
+        "endChar": 47
+      },
+      "revId": "ba63226cb4017a05639fd3c9520511f3f73e23d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb87f9a5_767ea532",
         "filename": "src/traced/probes/ftrace/kprobe_stats_parser.h",
         "patchSetId": 1
@@ -201,6 +273,30 @@
           ]
         }
       ],
+      "revId": "ba63226cb4017a05639fd3c9520511f3f73e23d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a79a367e_5694c08b",
+        "filename": "src/traced/probes/ftrace/kprobe_stats_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-11-05T17:49:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb87f9a5_767ea532",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 50
+      },
       "revId": "ba63226cb4017a05639fd3c9520511f3f73e23d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
