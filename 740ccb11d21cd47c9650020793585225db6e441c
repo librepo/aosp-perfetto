@@ -299,6 +299,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f7503d_99047d7d",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-05T11:33:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "096f86b5_1e719b91",
+      "range": {
+        "startLine": 65,
+        "startChar": 19,
+        "endLine": 65,
+        "endChar": 26
+      },
+      "revId": "740ccb11d21cd47c9650020793585225db6e441c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "438bfc09_0c4f1ad2",
@@ -378,6 +402,30 @@
       "side": 1,
       "message": "On second thoughts these whitespace changes are subjective so please revert to avoid churn.",
       "parentUuid": "836c5e04_db41844b",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 7
+      },
+      "revId": "740ccb11d21cd47c9650020793585225db6e441c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a65917d2_2fe115a9",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-05T11:33:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84775ef8_1c314ac5",
       "range": {
         "startLine": 98,
         "startChar": 0,
