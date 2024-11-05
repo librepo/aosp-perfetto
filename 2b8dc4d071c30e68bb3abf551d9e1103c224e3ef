@@ -1,5 +1,57 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb475ead_68e463a5",
+        "filename": "ui/src/core/search_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-05T22:42:34Z",
+      "side": 1,
+      "message": "this is a bit of an unfortunate name in JS (window is a global, e.g. window.onload...). if you comment out that const assignment, that code below changes semantic.",
+      "range": {
+        "startLine": 197,
+        "startChar": 10,
+        "endLine": 197,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5d1af5fd_4cb24abf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/search_manager.ts",
+              "range": {
+                "startLine": 197,
+                "startChar": 0,
+                "endLine": 198,
+                "endChar": 0
+              },
+              "replacement": "    const searchWindow \u003d this._searchWindow;\n"
+            },
+            {
+              "path": "ui/src/core/search_manager.ts",
+              "range": {
+                "startLine": 204,
+                "startChar": 0,
+                "endLine": 205,
+                "endChar": 0
+              },
+              "replacement": "    if (!engine || !trackManager || !workspace || !searchWindow) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2b8dc4d071c30e68bb3abf551d9e1103c224e3ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
