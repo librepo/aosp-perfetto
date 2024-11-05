@@ -15,7 +15,7 @@
 import {Migrate, Store} from '../base/store';
 import {TraceInfo} from './trace_info';
 import {Engine} from '../trace_processor/engine';
-import {App} from './app';
+import {App, AppEvents} from './app';
 import {TabManager} from './tab';
 import {TrackManager} from './track';
 import {Timeline} from './timeline';
@@ -27,9 +27,11 @@ import {DisposableStack} from '../base/disposable_stack';
 
 // Lists all the possible event listeners using the key as the event name and
 // the type as the type of the callback.
-export interface EventListeners {
-  traceready: () => Promise<void> | void;
-}
+export const TraceEvents = {
+  traceready: (): void | Promise<void> => {},
+};
+
+export const AppAndTraceEvents = {...TraceEvents, ...AppEvents};
 
 /**
  * The main API endpoint to interact programmaticaly with the UI and alter its
@@ -63,6 +65,11 @@ export interface Trace extends App {
   // the trace. It will throw if traceInfo.downloadable === false.
   getTraceFile(): Promise<Blob>;
 
+  addEventListener<K extends keyof typeof AppAndTraceEvents>(
+    eventName: K,
+    handler: (typeof AppAndTraceEvents)[K],
+  ): Disposable;
+
   // When the trace is opened via postMessage deep-linking, returns the sub-set
   // of postMessageData.pluginArgs[pluginId] for the current plugin. If not
   // present returns undefined.
@@ -70,12 +77,6 @@ export interface Trace extends App {
 
   // Trace scoped disposables. Will be destroyed when the trace is unloaded.
   readonly trash: DisposableStack;
-
-  // Register event listeners for trace-level events, e.g. trace ready
-  addEventListener<T extends keyof EventListeners>(
-    event: T,
-    callback: EventListeners[T],
-  ): void;
 }
 
 /**

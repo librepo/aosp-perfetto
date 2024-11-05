@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {assertExists, assertTrue} from '../base/logging';
-import {App} from '../public/app';
+import {App, AppEvents} from '../public/app';
 import {TraceImpl} from './trace_impl';
 import {CommandManagerImpl} from './command_manager';
 import {OmniboxManagerImpl} from './omnibox_manager';
@@ -29,6 +29,7 @@ import {loadTrace} from './load_trace';
 import {CORE_PLUGIN_ID} from './plugin_manager';
 import {Router} from './router';
 import {AnalyticsInternal, initAnalytics} from './analytics_impl';
+import {Events} from '../base/events';
 
 // The args that frontend/index.ts passes when calling AppImpl.initialize().
 // This is to deal with injections that would otherwise cause circular deps.
@@ -61,6 +62,7 @@ export class AppContext {
   readonly initArgs: AppInitArgs;
   readonly embeddedMode: boolean;
   readonly testingMode: boolean;
+  readonly events = new Events(AppEvents);
 
   // This is normally empty and is injected with extra google-internal packages
   // via is_internal_user.js
@@ -244,13 +246,14 @@ export class AppImpl implements App {
   }
 
   // Called by trace_loader.ts soon after it has created a new TraceImpl.
-  setActiveTrace(traceImpl: TraceImpl) {
+  async setActiveTrace(traceImpl: TraceImpl) {
     // In 99% this closeCurrentTrace() call is not needed because the real one
     // is performed by openTrace() in this file. However in some rare cases we
     // might end up loading a trace while another one is still loading, and this
     // covers races in that case.
     this.closeCurrentTrace();
     this.currentTrace = traceImpl;
+    await this.events.emitEvent('newtrace');
   }
 
   get isLoadingTrace() {
@@ -263,6 +266,14 @@ export class AppImpl implements App {
 
   get extraSqlPackages(): SqlPackage[] {
     return this.appCtx.extraSqlPackages;
+  }
+
+  get addEventListener() {
+    return this.appCtx.events.addEventListener;
+  }
+
+  get events() {
+    return this.appCtx.events;
   }
 
   // Nothing other than TraceImpl's constructor should ever refer to this.
