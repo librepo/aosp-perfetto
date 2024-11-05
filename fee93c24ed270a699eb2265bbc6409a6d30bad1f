@@ -1,0 +1,127 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8edbe3c5_f739ac2c",
+        "filename": "src/trace_processor/storage/trace_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-05T18:37:47Z",
+      "side": 1,
+      "message": "The comment is not accurate, I guess we can remove it",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9c3b6793_218cedd1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/storage/trace_storage.h",
+              "range": {
+                "startLine": 278,
+                "startChar": 0,
+                "endLine": 280,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "fee93c24ed270a699eb2265bbc6409a6d30bad1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c21aa01_f60ca536",
+        "filename": "src/traced/probes/ftrace/ftrace_stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-05T18:37:47Z",
+      "side": 1,
+      "message": "auto*",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4c405023_3b2dec3f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/ftrace/ftrace_stats.cc",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "  auto* kprobe_stats_pb \u003d writer-\u003eset_kprobe_stats();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fee93c24ed270a699eb2265bbc6409a6d30bad1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a41901f_4457a210",
+        "filename": "src/traced/probes/ftrace/ftrace_stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-05T18:37:47Z",
+      "side": 1,
+      "message": "if (kprobe_stats.hits || kprobe_stats.misses)",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5cd80e1c_c5ca87fc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/ftrace/ftrace_stats.cc",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "  if (kprobe_stats.hits || kprobe_stats.misses) {\n    auto kprobe_stats_pb \u003d writer-\u003eset_kprobe_stats();\n    kprobe_stats_pb-\u003eset_hits(kprobe_stats.hits);\n    kprobe_stats_pb-\u003eset_misses(kprobe_stats.misses);\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fee93c24ed270a699eb2265bbc6409a6d30bad1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3824aad_c9d7194c",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-05T18:37:47Z",
+      "side": 1,
+      "message": "A unittest that covers this would be greatly appreciated, as you mention in the comment below :-)",
+      "range": {
+        "startLine": 634,
+        "startChar": 0,
+        "endLine": 634,
+        "endChar": 78
+      },
+      "revId": "440be1a7949e7ad87c3d9601f6ca7f1b69ef9b57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ac99791_38896cb9",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-05T18:37:47Z",
+      "side": 1,
+      "message": "unused?",
+      "range": {
+        "startLine": 646,
+        "startChar": 0,
+        "endLine": 646,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0de9b9c5_2b3081ff",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/ftrace/ftrace_controller.cc",
+              "range": {
+                "startLine": 646,
+                "startChar": 0,
+                "endLine": 647,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "440be1a7949e7ad87c3d9601f6ca7f1b69ef9b57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3879e921_45862780",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-05T18:37:47Z",
+      "side": 1,
+      "message": "Maybe we can do this only if data_source-\u003eparsing_config().kprobes is not empty? (I haven\u0027t tested this)",
+      "range": {
+        "startLine": 681,
+        "startChar": 2,
+        "endLine": 681,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4c894e14_7324ab91",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/ftrace/ftrace_controller.cc",
+              "range": {
+                "startLine": 681,
+                "startChar": 0,
+                "endLine": 682,
+                "endChar": 0
+              },
+              "replacement": "  if (!data_source-\u003econfig().parsing_config().kprobes().empty()) {\n    DumpKprobeStats(instance-\u003eftrace_procfs.get(), stats_out);\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "440be1a7949e7ad87c3d9601f6ca7f1b69ef9b57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
