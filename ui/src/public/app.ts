@@ -18,6 +18,7 @@ import {OmniboxManager} from './omnibox';
 import {SidebarManager} from './sidebar';
 import {Analytics} from './analytics';
 import {PluginManager} from './plugin';
+import {PageManager} from './page';
 
 // Lists all the possible event listeners using the key as the event name and
 // the type as the type of the callback.
@@ -42,6 +43,7 @@ export interface App {
   readonly omnibox: OmniboxManager;
   readonly analytics: Analytics;
   readonly plugins: PluginManager;
+  readonly pages: PageManager;
 
   /**
    * The parsed querystring passed when starting the app, before any navigation
