@@ -82,6 +82,7 @@ export function serializeAppState(trace: TraceImpl): SerializedAppState {
       kind: 'TRACK_EVENT',
       trackKey: stateSel.trackUri,
       eventId: stateSel.eventId.toString(),
+      detailsPanel: stateSel.panel?.serialization?.state,
     });
   } else if (stateSel.kind === 'area') {
     selection.push({
@@ -207,7 +208,11 @@ export function deserializeAppStatePhase2(
     const selMgr = trace.selection;
     switch (sel.kind) {
       case 'TRACK_EVENT':
-        selMgr.selectTrackEvent(sel.trackKey, parseInt(sel.eventId));
+        selMgr.selectTrackEventFromSerialized(
+          sel.trackKey,
+          parseInt(sel.eventId),
+          sel.detailsPanel,
+        );
         break;
       case 'AREA':
         selMgr.selectArea({

@@ -14,10 +14,34 @@
 
 import m from 'mithril';
 import {Selection, TrackEventSelection} from './selection';
+import {z} from 'zod';
 
 export interface DetailsPanel {
   render(selection: Selection): m.Children;
   isLoading?(): boolean;
+}
+
+export interface TrackEventDetailsPanelSerializeArgs<T> {
+  // The Zod schema which will be used the parse the state in a serialized
+  // permalink JSON object.
+  readonly schema: z.ZodType<T>;
+
+  // The serializable state of the details panel. The usafe of this field is
+  // as follows
+  //  1) default initialize this field in the constructor.
+  //  2) if the trace is being restored from a permalink, the UI will use
+  //     `schema` to parse the serialized state and will write the result into
+  //     `state`. If parsing failed or the trace is not being restored,
+  //     `state` will not be touched.
+  //  3) if a permalink is requested, the UI will read the value of `state`
+  //     and call JSON.serialize to serialize it.
+  // This flow has the following consequences:
+  //  1) Details panels implementations *must* treat this `state` object as
+  //     the source of truth and must react to changes of it, including from
+  //     outside the implementation.
+  //  2) The `state` object *must* be serializable: that is, it should be a
+  //     pure Javascript object.
+  state: T;
 }
 
 export interface TrackEventDetailsPanel {
@@ -32,4 +56,8 @@ export interface TrackEventDetailsPanel {
   // Called every render cycle to render the details panel. Note: This function
   // is called regardless of whether |load| has completed yet.
   render(): m.Children;
+
+  // Optional interface to implement by details panels which want to support
+  // restoring state from a permalink.
+  readonly serialization?: TrackEventDetailsPanelSerializeArgs<unknown>;
 }
