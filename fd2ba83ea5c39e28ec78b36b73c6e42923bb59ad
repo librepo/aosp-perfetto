@@ -1,0 +1,88 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d44822_c8c7ccb8",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-05T09:14:39Z",
+      "side": 1,
+      "message": "`unknown` already includes `undefined` - the union in pointless",
+      "range": {
+        "startLine": 338,
+        "startChar": 28,
+        "endLine": 338,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fbb4e379_eb5b3828",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/selection_manager.ts",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "    detailsPanelSerialized: unknown,\n"
+            },
+            {
+              "path": "ui/src/core/selection_manager.ts",
+              "range": {
+                "startLine": 338,
+                "startChar": 0,
+                "endLine": 339,
+                "endChar": 0
+              },
+              "replacement": "    serializedDetailsPanel: unknown,\n"
+            },
+            {
+              "path": "ui/src/core/selection_manager.ts",
+              "range": {
+                "startLine": 354,
+                "startChar": 0,
+                "endLine": 355,
+                "endChar": 0
+              },
+              "replacement": "    serializedDetailsPanel: unknown,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fd2ba83ea5c39e28ec78b36b73c6e42923bb59ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb7421ec_5642f6b1",
+        "filename": "ui/src/public/details_panel.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-05T09:14:39Z",
+      "side": 1,
+      "message": "usage",
+      "range": {
+        "startLine": 29,
+        "startChar": 54,
+        "endLine": 29,
+        "endChar": 59
+      },
+      "revId": "fd2ba83ea5c39e28ec78b36b73c6e42923bb59ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
