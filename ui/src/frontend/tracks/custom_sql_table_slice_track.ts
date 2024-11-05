@@ -17,7 +17,6 @@ import {NAMED_ROW, NamedRow, NamedSliceTrack} from '../named_slice_track';
 import {NewTrackArgs} from '../track';
 import {createView} from '../../trace_processor/sql_utils';
 import {Slice} from '../../public/track';
-import {uuidv4} from '../../base/uuid';
 import {AsyncDisposableStack} from '../../base/disposable_stack';
 
 export interface CustomSqlImportConfig {
@@ -32,6 +31,8 @@ export interface CustomSqlTableDefConfig {
   whereClause?: string;
   disposable?: AsyncDisposable;
 }
+
+let trackId = 0;
 
 export abstract class CustomSqlTableSliceTrack extends NamedSliceTrack<
   Slice,
@@ -49,9 +50,7 @@ export abstract class CustomSqlTableSliceTrack extends NamedSliceTrack<
 
   constructor(args: NewTrackArgs) {
     super(args);
-    this.tableName = `customsqltableslicetrack_${uuidv4()
-      .split('-')
-      .join('_')}`;
+    this.tableName = `customsqltableslicetrack_${++trackId}`;
   }
 
   abstract getSqlDataSource():
