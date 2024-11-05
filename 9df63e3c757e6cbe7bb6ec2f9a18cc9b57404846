@@ -118,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ef50a7b_bc4a93eb",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/default_args.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1895271
+      },
+      "writtenOn": "2024-11-05T20:30:31Z",
+      "side": 1,
+      "message": "Acknowledged - obsolete in new design",
+      "parentUuid": "82d9dd12_e8ee3cdf",
+      "range": {
+        "startLine": 375,
+        "startChar": 41,
+        "endLine": 375,
+        "endChar": 52
+      },
+      "revId": "9df63e3c757e6cbe7bb6ec2f9a18cc9b57404846",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06f9437a_4cfcdf2c",
