@@ -71,3 +71,15 @@ WITH
     instance_id NOT IN (SELECT instance_id FROM dw_windows))
 SELECT * FROM dw_windows_with_update_events;
 
+-- Result of merging the desktop_mode_visible_tasks system property data source and
+-- atrace counters.
+CREATE PERFETTO TABLE android_desktop_mode_visible_tasks_counter (
+-- timestamp that the number of visible tasks changed.
+ts INT,
+-- the number of visible tasks.
+value INT
+) AS
+SELECT ts, CAST(value AS INT) as value
+FROM counters
+WHERE name = 'desktop_mode_visible_tasks';
+

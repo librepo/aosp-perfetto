@@ -108,3 +108,17 @@ class DesktopMode(TestSuite):
         8966481546961,"[NULL]",8966481546961,3595287192,1000028,1110329
         """))
 
+  def test_android_desktop_mode_windows_atrace_sysprop_counters_merged(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_desktop_mode/create_single_counter_track.pb'),
+        query="""
+          INCLUDE PERFETTO MODULE android.desktop_mode;
+          SELECT *
+          FROM android_desktop_mode_visible_tasks_counter;
+          """,
+        out=Csv("""
+        "ts","value"
+        1,1
+        100,2
+        200,3
+        """))
