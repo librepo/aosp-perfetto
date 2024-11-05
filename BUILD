@@ -4467,6 +4467,9 @@ perfetto_proto_library(
     deps = [
         ":protos_perfetto_common_protos",
     ],
+    exports = [
+        ":protos_perfetto_common_protos",
+    ],
 )
 
 # GN target: //protos/perfetto/config/android:zero
@@ -4613,6 +4616,9 @@ perfetto_proto_library(
     deps = [
         ":protos_perfetto_common_protos",
     ],
+    exports = [
+        ":protos_perfetto_common_protos",
+    ],
 )
 
 # GN target: //protos/perfetto/config/interceptors:zero
@@ -4701,6 +4707,9 @@ perfetto_proto_library(
     deps = [
         ":protos_perfetto_common_protos",
     ],
+    exports = [
+        ":protos_perfetto_common_protos",
+    ],
 )
 
 # GN target: //protos/perfetto/config/profiling:zero
@@ -4731,6 +4740,21 @@ perfetto_proto_library(
         PERFETTO_CONFIG.proto_library_visibility,
     ],
     deps = [
+        ":protos_perfetto_common_protos",
+        ":protos_perfetto_config_android_protos",
+        ":protos_perfetto_config_ftrace_protos",
+        ":protos_perfetto_config_gpu_protos",
+        ":protos_perfetto_config_inode_file_protos",
+        ":protos_perfetto_config_interceptors_protos",
+        ":protos_perfetto_config_power_protos",
+        ":protos_perfetto_config_process_stats_protos",
+        ":protos_perfetto_config_profiling_protos",
+        ":protos_perfetto_config_statsd_protos",
+        ":protos_perfetto_config_sys_stats_protos",
+        ":protos_perfetto_config_system_info_protos",
+        ":protos_perfetto_config_track_event_protos",
+    ],
+    exports = [
         ":protos_perfetto_common_protos",
         ":protos_perfetto_config_android_protos",
         ":protos_perfetto_config_ftrace_protos",
@@ -4796,6 +4820,9 @@ perfetto_proto_library(
     deps = [
         ":protos_perfetto_common_protos",
     ],
+    exports = [
+        ":protos_perfetto_common_protos",
+    ],
 )
 
 # GN target: //protos/perfetto/config/sys_stats:zero
@@ -4826,6 +4853,9 @@ perfetto_proto_library(
         PERFETTO_CONFIG.proto_library_visibility,
     ],
     deps = [
+        ":protos_perfetto_common_protos",
+    ],
+    exports = [
         ":protos_perfetto_common_protos",
     ],
 )
@@ -4958,6 +4988,10 @@ perfetto_proto_library(
         ":protos_perfetto_config_sys_stats_protos",
         ":protos_perfetto_config_system_info_protos",
         ":protos_perfetto_config_track_event_protos",
+    ],
+    exports = [
+        ":protos_perfetto_common_protos",
+        ":protos_perfetto_config_protos",
     ],
 )
 
@@ -5092,6 +5126,10 @@ perfetto_proto_library(
         ":protos_perfetto_metrics_custom_options_protos",
         ":protos_perfetto_metrics_protos",
     ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto,
+    exports = [
+        ":protos_perfetto_metrics_custom_options_protos",
+        ":protos_perfetto_metrics_protos",
+    ],
 )
 
 # GN target: //protos/perfetto/metrics:custom_options_source_set
@@ -5130,6 +5168,9 @@ perfetto_proto_library(
     deps = [
         ":protos_perfetto_metrics_android_protos",
     ],
+    exports = [
+        ":protos_perfetto_metrics_android_protos",
+    ],
 )
 
 # GN target: //protos/perfetto/metrics/webview:descriptor
@@ -5157,6 +5198,9 @@ perfetto_proto_library(
         ":protos_perfetto_metrics_android_protos",
         ":protos_perfetto_metrics_protos",
     ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto,
+    exports = [
+        ":protos_perfetto_metrics_protos",
+    ],
 )
 
 # GN target: //protos/perfetto/trace/android:android_track_event_descriptor
@@ -5209,6 +5253,10 @@ perfetto_proto_library(
     deps = [
         ":protos_perfetto_common_protos",
         ":protos_perfetto_trace_android_winscope_common_protos",
+        ":protos_perfetto_trace_android_winscope_regular_protos",
+    ],
+    exports = [
+        ":protos_perfetto_common_protos",
         ":protos_perfetto_trace_android_winscope_regular_protos",
     ],
 )
@@ -5325,6 +5373,10 @@ perfetto_proto_library(
         ":protos_perfetto_trace_android_winscope_extensions_protos",
         ":protos_perfetto_trace_android_winscope_regular_protos",
     ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto,
+    exports = [
+        ":protos_perfetto_trace_android_winscope_extensions_protos",
+        ":protos_perfetto_trace_android_winscope_regular_protos",
+    ],
 )
 
 # GN target: //protos/perfetto/trace/android:winscope_regular_source_set
@@ -5341,6 +5393,10 @@ perfetto_proto_library(
         PERFETTO_CONFIG.proto_library_visibility,
     ],
     deps = [
+        ":protos_perfetto_common_protos",
+        ":protos_perfetto_trace_android_winscope_common_protos",
+    ],
+    exports = [
         ":protos_perfetto_common_protos",
         ":protos_perfetto_trace_android_winscope_common_protos",
     ],
@@ -5551,6 +5607,9 @@ perfetto_proto_library(
     deps = [
         ":protos_perfetto_common_protos",
     ],
+    exports = [
+        ":protos_perfetto_common_protos",
+    ],
 )
 
 # GN target: //protos/perfetto/trace/gpu:zero
@@ -5576,6 +5635,13 @@ perfetto_proto_library(
         ":protos_perfetto_trace_android_protos",
         ":protos_perfetto_trace_android_winscope_common_protos",
         ":protos_perfetto_trace_android_winscope_regular_protos",
+        ":protos_perfetto_trace_chrome_protos",
+        ":protos_perfetto_trace_gpu_protos",
+        ":protos_perfetto_trace_profiling_protos",
+        ":protos_perfetto_trace_track_event_protos",
+    ],
+    exports = [
+        ":protos_perfetto_trace_android_protos",
         ":protos_perfetto_trace_chrome_protos",
         ":protos_perfetto_trace_gpu_protos",
         ":protos_perfetto_trace_profiling_protos",
@@ -5626,6 +5692,9 @@ perfetto_proto_library(
         ":protos_perfetto_config_sys_stats_protos",
         ":protos_perfetto_config_system_info_protos",
         ":protos_perfetto_config_track_event_protos",
+    ],
+    exports = [
+        ":protos_perfetto_config_protos",
     ],
 )
 
@@ -5704,7 +5773,24 @@ perfetto_proto_library(
         ":protos_perfetto_trace_translation_protos",
     ],
     exports = [
+        ":protos_perfetto_config_protos",
+        ":protos_perfetto_trace_android_protos",
+        ":protos_perfetto_trace_chrome_protos",
+        ":protos_perfetto_trace_etw_protos",
+        ":protos_perfetto_trace_filesystem_protos",
+        ":protos_perfetto_trace_ftrace_protos",
+        ":protos_perfetto_trace_gpu_protos",
+        ":protos_perfetto_trace_interned_data_protos",
+        ":protos_perfetto_trace_minimal_protos",
+        ":protos_perfetto_trace_perfetto_protos",
+        ":protos_perfetto_trace_power_protos",
+        ":protos_perfetto_trace_profiling_protos",
+        ":protos_perfetto_trace_ps_protos",
+        ":protos_perfetto_trace_statsd_protos",
+        ":protos_perfetto_trace_sys_stats_protos",
+        ":protos_perfetto_trace_system_info_protos",
         ":protos_perfetto_trace_track_event_protos",
+        ":protos_perfetto_trace_translation_protos",
     ],
 )
 
@@ -5784,6 +5870,9 @@ perfetto_proto_library(
     deps = [
         ":protos_perfetto_common_protos",
     ],
+    exports = [
+        ":protos_perfetto_common_protos",
+    ],
 )
 
 # GN target: //protos/perfetto/trace/power:zero
@@ -5829,6 +5918,9 @@ perfetto_proto_library(
     deps = [
         ":protos_perfetto_common_protos",
     ],
+    exports = [
+        ":protos_perfetto_common_protos",
+    ],
 )
 
 # GN target: //protos/perfetto/trace_processor:zero
@@ -5854,6 +5946,9 @@ perfetto_proto_library(
         PERFETTO_CONFIG.proto_library_visibility,
     ],
     deps = [
+        ":protos_perfetto_common_protos",
+    ],
+    exports = [
         ":protos_perfetto_common_protos",
     ],
 )
@@ -5909,6 +6004,9 @@ perfetto_proto_library(
         ":protos_perfetto_trace_track_event_protos",
         ":protos_perfetto_trace_translation_protos",
     ],
+    exports = [
+        ":protos_perfetto_trace_non_minimal_protos",
+    ],
 )
 
 # GN target: //protos/perfetto/trace/ps:source_set
@@ -5952,6 +6050,9 @@ perfetto_proto_library(
     deps = [
         ":protos_perfetto_common_protos",
     ],
+    exports = [
+        ":protos_perfetto_common_protos",
+    ],
 )
 
 # GN target: //protos/perfetto/trace/statsd:zero
@@ -5973,6 +6074,9 @@ perfetto_proto_library(
         PERFETTO_CONFIG.proto_library_visibility,
     ],
     deps = [
+        ":protos_perfetto_common_protos",
+    ],
+    exports = [
         ":protos_perfetto_common_protos",
     ],
 )
