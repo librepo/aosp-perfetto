@@ -36,6 +36,7 @@ import {DisposableStack} from '../base/disposable_stack';
 import {assertExists} from '../base/logging';
 import {TraceImpl} from '../core/trace_impl';
 import {Trace} from '../public/trace';
+import {Flamegraph} from '../widgets/flamegraph';
 
 interface View {
   key: string;
@@ -224,7 +225,7 @@ class AreaDetailsPanel implements m.ClassComponent<AreaDetailsPanelAttrs> {
     if (utids.length === 0) {
       return undefined;
     }
-    return new QueryFlamegraph(trace, [
+    const metrics = [
       ...metricsFromTableOrSubquery(
         `
             (
@@ -267,7 +268,10 @@ class AreaDetailsPanel implements m.ClassComponent<AreaDetailsPanelAttrs> {
           },
         ],
       ),
-    ]);
+    ];
+    return new QueryFlamegraph(trace, metrics, {
+      state: Flamegraph.createDefaultState(metrics),
+    });
   }
 
   private computePerfSampleFlamegraph(trace: Trace, isChanged: boolean) {
@@ -285,7 +289,7 @@ class AreaDetailsPanel implements m.ClassComponent<AreaDetailsPanelAttrs> {
     if (utids.length === 0 && upids.length === 0) {
       return undefined;
     }
-    return new QueryFlamegraph(trace, [
+    const metrics = [
       ...metricsFromTableOrSubquery(
         `
             (
@@ -312,7 +316,10 @@ class AreaDetailsPanel implements m.ClassComponent<AreaDetailsPanelAttrs> {
         ],
         'include perfetto module linux.perf.samples',
       ),
-    ]);
+    ];
+    return new QueryFlamegraph(trace, metrics, {
+      state: Flamegraph.createDefaultState(metrics),
+    });
   }
 
   private computeSliceFlamegraph(trace: Trace, isChanged: boolean) {
@@ -338,7 +345,7 @@ class AreaDetailsPanel implements m.ClassComponent<AreaDetailsPanelAttrs> {
     if (trackIds.length === 0) {
       return undefined;
     }
-    return new QueryFlamegraph(trace, [
+    const metrics = [
       ...metricsFromTableOrSubquery(
         `(
             select *
@@ -366,7 +373,10 @@ class AreaDetailsPanel implements m.ClassComponent<AreaDetailsPanelAttrs> {
         ],
         'include perfetto module viz.slices;',
       ),
-    ]);
+    ];
+    return new QueryFlamegraph(trace, metrics, {
+      state: Flamegraph.createDefaultState(metrics),
+    });
   }
 }
 

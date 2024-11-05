@@ -17,11 +17,15 @@ import {assertExists, assertFalse} from '../../base/logging';
 import {time} from '../../base/time';
 import {
   QueryFlamegraph,
+  QueryFlamegraphMetric,
   metricsFromTableOrSubquery,
 } from '../../public/lib/query_flamegraph';
 import {convertTraceToPprofAndDownload} from '../../frontend/trace_converter';
 import {Timestamp} from '../../frontend/widgets/timestamp';
-import {TrackEventDetailsPanel} from '../../public/details_panel';
+import {
+  TrackEventDetailsPanel,
+  TrackEventDetailsPanelSerializeArgs,
+} from '../../public/details_panel';
 import {ProfileType, TrackEventSelection} from '../../public/selection';
 import {Trace} from '../../public/trace';
 import {NUM} from '../../trace_processor/query_result';
@@ -31,6 +35,11 @@ import {DetailsShell} from '../../widgets/details_shell';
 import {Icon} from '../../widgets/icon';
 import {Modal, showModal} from '../../widgets/modal';
 import {Popup} from '../../widgets/popup';
+import {
+  Flamegraph,
+  FLAMEGRAPH_STATE_SCHEMA,
+  FlamegraphState,
+} from '../../widgets/flamegraph';
 
 interface Props {
   ts: time;
@@ -40,34 +49,30 @@ interface Props {
 export class HeapProfileFlamegraphDetailsPanel
   implements TrackEventDetailsPanel
 {
-  private flamegraph?: QueryFlamegraph;
-  private props?: Props;
+  private readonly flamegraph: QueryFlamegraph;
+  private readonly props: Props;
   private flamegraphModalDismissed = false;
+
+  readonly serialization: TrackEventDetailsPanelSerializeArgs<FlamegraphState>;
 
   constructor(
     private trace: Trace,
     private heapGraphIncomplete: boolean,
     private upid: number,
-  ) {}
-
-  async load(sel: TrackEventSelection) {
+    sel: TrackEventSelection,
+  ) {
     const {profileType, ts} = sel;
-    this.flamegraph = makeFlamegraph(
-      this.trace,
-      ts,
-      this.upid,
-      assertExists(profileType),
-    );
+    const metrics = flamegraphMetrics(assertExists(profileType), ts, upid);
+    this.serialization = {
+      schema: FLAMEGRAPH_STATE_SCHEMA,
+      state: Flamegraph.createDefaultState(metrics),
+    };
+    this.flamegraph = new QueryFlamegraph(trace, metrics, this.serialization);
     this.props = {ts, type: assertExists(profileType)};
   }
 
   render() {
-    if (!this.props) {
-      return undefined;
-    }
-
     const {type, ts} = this.props;
-
     return m(
       '.flamegraph-profile',
       this.maybeShowModal(this.trace, type, this.heapGraphIncomplete),
@@ -147,15 +152,14 @@ export class HeapProfileFlamegraphDetailsPanel
   }
 }
 
-function makeFlamegraph(
-  trace: Trace,
+function flamegraphMetrics(
+  type: ProfileType,
   ts: time,
   upid: number,
-  type: ProfileType,
-): QueryFlamegraph {
+): ReadonlyArray<QueryFlamegraphMetric> {
   switch (type) {
     case ProfileType.NATIVE_HEAP_PROFILE:
-      return flamegraphForHeapProfile(trace, ts, upid, [
+      return flamegraphMetricsForHeapProfile(ts, upid, [
         {
           name: 'Unreleased Malloc Size',
           unit: 'B',
@@ -178,7 +182,7 @@ function makeFlamegraph(
         },
       ]);
     case ProfileType.HEAP_PROFILE:
-      return flamegraphForHeapProfile(trace, ts, upid, [
+      return flamegraphMetricsForHeapProfile(ts, upid, [
         {
           name: 'Unreleased Size',
           unit: 'B',
@@ -201,7 +205,7 @@ function makeFlamegraph(
         },
       ]);
     case ProfileType.JAVA_HEAP_SAMPLES:
-      return flamegraphForHeapProfile(trace, ts, upid, [
+      return flamegraphMetricsForHeapProfile(ts, upid, [
         {
           name: 'Unreleased Allocation Size',
           unit: 'B',
@@ -214,7 +218,7 @@ function makeFlamegraph(
         },
       ]);
     case ProfileType.MIXED_HEAP_PROFILE:
-      return flamegraphForHeapProfile(trace, ts, upid, [
+      return flamegraphMetricsForHeapProfile(ts, upid, [
         {
           name: 'Unreleased Allocation Size (malloc + java)',
           unit: 'B',
@@ -227,19 +231,113 @@ function makeFlamegraph(
         },
       ]);
     case ProfileType.JAVA_HEAP_GRAPH:
-      return flamegraphForHeapGraph(trace, ts, upid);
+      return [
+        {
+          name: 'Object Size',
+          unit: 'B',
+          dependencySql:
+            'include perfetto module android.memory.heap_graph.class_tree;',
+          statement: `
+              select
+                id,
+                parent_id as parentId,
+                ifnull(name, '[Unknown]') as name,
+                root_type,
+                self_size as value,
+                self_count
+              from _heap_graph_class_tree
+              where graph_sample_ts = ${ts} and upid = ${upid}
+            `,
+          unaggregatableProperties: [
+            {name: 'root_type', displayName: 'Root Type'},
+          ],
+          aggregatableProperties: [
+            {
+              name: 'self_count',
+              displayName: 'Self Count',
+              mergeAggregation: 'SUM',
+            },
+          ],
+        },
+        {
+          name: 'Object Count',
+          unit: '',
+          dependencySql:
+            'include perfetto module android.memory.heap_graph.class_tree;',
+          statement: `
+              select
+                id,
+                parent_id as parentId,
+                ifnull(name, '[Unknown]') as name,
+                root_type,
+                self_size,
+                self_count as value
+              from _heap_graph_class_tree
+              where graph_sample_ts = ${ts} and upid = ${upid}
+            `,
+          unaggregatableProperties: [
+            {name: 'root_type', displayName: 'Root Type'},
+          ],
+        },
+        {
+          name: 'Dominated Object Size',
+          unit: 'B',
+          dependencySql:
+            'include perfetto module android.memory.heap_graph.dominator_class_tree;',
+          statement: `
+              select
+                id,
+                parent_id as parentId,
+                ifnull(name, '[Unknown]') as name,
+                root_type,
+                self_size as value,
+                self_count
+              from _heap_graph_dominator_class_tree
+              where graph_sample_ts = ${ts} and upid = ${upid}
+            `,
+          unaggregatableProperties: [
+            {name: 'root_type', displayName: 'Root Type'},
+          ],
+          aggregatableProperties: [
+            {
+              name: 'self_count',
+              displayName: 'Self Count',
+              mergeAggregation: 'SUM',
+            },
+          ],
+        },
+        {
+          name: 'Dominated Object Count',
+          unit: '',
+          dependencySql:
+            'include perfetto module android.memory.heap_graph.dominator_class_tree;',
+          statement: `
+              select
+                id,
+                parent_id as parentId,
+                ifnull(name, '[Unknown]') as name,
+                root_type,
+                self_size,
+                self_count as value
+              from _heap_graph_class_tree
+              where graph_sample_ts = ${ts} and upid = ${upid}
+            `,
+          unaggregatableProperties: [
+            {name: 'root_type', displayName: 'Root Type'},
+          ],
+        },
+      ];
     case ProfileType.PERF_SAMPLE:
       throw new Error('Perf sample not supported');
   }
 }
 
-function flamegraphForHeapProfile(
-  trace: Trace,
+function flamegraphMetricsForHeapProfile(
   ts: time,
   upid: number,
   metrics: {name: string; unit: string; columnName: string}[],
 ) {
-  return new QueryFlamegraph(trace, [
+  return [
     ...metricsFromTableOrSubquery(
       `
           (
@@ -282,102 +380,7 @@ function flamegraphForHeapProfile(
         },
       ],
     ),
-  ]);
-}
-
-function flamegraphForHeapGraph(
-  trace: Trace,
-  ts: time,
-  upid: number,
-): QueryFlamegraph {
-  return new QueryFlamegraph(trace, [
-    {
-      name: 'Object Size',
-      unit: 'B',
-      dependencySql:
-        'include perfetto module android.memory.heap_graph.class_tree;',
-      statement: `
-          select
-            id,
-            parent_id as parentId,
-            ifnull(name, '[Unknown]') as name,
-            root_type,
-            self_size as value,
-            self_count
-          from _heap_graph_class_tree
-          where graph_sample_ts = ${ts} and upid = ${upid}
-        `,
-      unaggregatableProperties: [{name: 'root_type', displayName: 'Root Type'}],
-      aggregatableProperties: [
-        {
-          name: 'self_count',
-          displayName: 'Self Count',
-          mergeAggregation: 'SUM',
-        },
-      ],
-    },
-    {
-      name: 'Object Count',
-      unit: '',
-      dependencySql:
-        'include perfetto module android.memory.heap_graph.class_tree;',
-      statement: `
-          select
-            id,
-            parent_id as parentId,
-            ifnull(name, '[Unknown]') as name,
-            root_type,
-            self_size,
-            self_count as value
-          from _heap_graph_class_tree
-          where graph_sample_ts = ${ts} and upid = ${upid}
-        `,
-      unaggregatableProperties: [{name: 'root_type', displayName: 'Root Type'}],
-    },
-    {
-      name: 'Dominated Object Size',
-      unit: 'B',
-      dependencySql:
-        'include perfetto module android.memory.heap_graph.dominator_class_tree;',
-      statement: `
-          select
-            id,
-            parent_id as parentId,
-            ifnull(name, '[Unknown]') as name,
-            root_type,
-            self_size as value,
-            self_count
-          from _heap_graph_dominator_class_tree
-          where graph_sample_ts = ${ts} and upid = ${upid}
-        `,
-      unaggregatableProperties: [{name: 'root_type', displayName: 'Root Type'}],
-      aggregatableProperties: [
-        {
-          name: 'self_count',
-          displayName: 'Self Count',
-          mergeAggregation: 'SUM',
-        },
-      ],
-    },
-    {
-      name: 'Dominated Object Count',
-      unit: '',
-      dependencySql:
-        'include perfetto module android.memory.heap_graph.dominator_class_tree;',
-      statement: `
-          select
-            id,
-            parent_id as parentId,
-            ifnull(name, '[Unknown]') as name,
-            root_type,
-            self_size,
-            self_count as value
-          from _heap_graph_class_tree
-          where graph_sample_ts = ${ts} and upid = ${upid}
-        `,
-      unaggregatableProperties: [{name: 'root_type', displayName: 'Root Type'}],
-    },
-  ]);
+  ];
 }
 
 function getFlamegraphTitle(type: ProfileType) {
