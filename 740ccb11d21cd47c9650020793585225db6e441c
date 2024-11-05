@@ -277,6 +277,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "096f86b5_1e719b91",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-05T08:48:57Z",
+      "side": 1,
+      "message": "I don\u0027t think this change stuck",
+      "parentUuid": "13bdd612_b279d6d7",
+      "range": {
+        "startLine": 65,
+        "startChar": 19,
+        "endLine": 65,
+        "endChar": 26
+      },
+      "revId": "740ccb11d21cd47c9650020793585225db6e441c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "438bfc09_0c4f1ad2",
         "filename": "ui/src/core/selection_manager.ts",
         "patchSetId": 2
@@ -330,6 +354,30 @@
       "side": 1,
       "message": "Discussed offline.",
       "parentUuid": "438bfc09_0c4f1ad2",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 7
+      },
+      "revId": "740ccb11d21cd47c9650020793585225db6e441c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84775ef8_1c314ac5",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-05T08:48:57Z",
+      "side": 1,
+      "message": "On second thoughts these whitespace changes are subjective so please revert to avoid churn.",
+      "parentUuid": "836c5e04_db41844b",
       "range": {
         "startLine": 98,
         "startChar": 0,
