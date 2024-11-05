@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a273fcef_14dd6c0a",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-05T08:55:58Z",
+      "side": 1,
+      "message": "I feel uneasy about having this very specific function, it seems that `state_serialization.ts` is too interested in the internals of `SelectionManagerImpl`.\n\nInstead, could we have a `deserialize(raw_object: ZodSchemaForSelection)` function on `SelectionManagerImpl`, which is called from from the deserializer which lets the selection manager deal with deserialization how it pleases?\n\n@primiano@google.com does that fit with your mental model for deserialization? I believe you mentioned a while back that core objects should have de/serialize() functions that perform specific de/serialization functionality for that entity.",
+      "range": {
+        "startLine": 92,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 38
+      },
+      "revId": "b68eefd07cdae75aeb7ebc888157e7be7964f480",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
