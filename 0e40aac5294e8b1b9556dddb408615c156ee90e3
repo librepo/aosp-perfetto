@@ -107,6 +107,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "525a9fb6_52d538d3",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-05T15:22:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "61f61faf_c106d2d3",
+      "range": {
+        "startLine": 133,
+        "startChar": 24,
+        "endLine": 133,
+        "endChar": 57
+      },
+      "revId": "0e40aac5294e8b1b9556dddb408615c156ee90e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5ddbd8b_47a59219",
