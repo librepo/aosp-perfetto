@@ -25,6 +25,17 @@ export type Result<T, E = {}> =
   | {success: true; result: T}
   | {success: false; error: E};
 
+// Type util to make sure that exactly one of the passed keys is defined.
+// Example usage:
+// type FooOrBar = ExactlyOne<{foo: number; bar: number}>;
+// const x : FooOrBar = {foo: 42};      // OK
+// const x : FooOrBar = {bar: 42};      // OK
+// const x : FooOrBar = {};             // Compiler error
+// const x : FooOrBar = {foo:1, bar:2}; // Compiler error
+export type ExactlyOne<T, K extends keyof T = keyof T> = K extends keyof T
+  ? {[P in K]: T[P]} & {[P in Exclude<keyof T, K>]?: undefined}
+  : never;
+
 // Escape characters that are not allowed inside a css selector
 export function escapeCSSSelector(selector: string): string {
   return selector.replace(/([!"#$%&'()*+,.\/:;<=>?@[\\\]^`{|}~])/g, '\\$1');

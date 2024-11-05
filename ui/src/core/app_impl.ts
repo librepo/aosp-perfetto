@@ -30,6 +30,7 @@ import {CORE_PLUGIN_ID} from './plugin_manager';
 import {Router} from './router';
 import {AnalyticsInternal, initAnalytics} from './analytics_impl';
 import {getOrCreate} from '../base/utils';
+import {PageManagerImpl} from './page_manager';
 
 // The args that frontend/index.ts passes when calling AppImpl.initialize().
 // This is to deal with injections that would otherwise cause circular deps.
@@ -55,6 +56,7 @@ export class AppContext {
   private readonly pluginInstances = new Map<string, AppImpl>();
   readonly commandMgr = new CommandManagerImpl();
   readonly omniboxMgr = new OmniboxManagerImpl();
+  readonly pageMgr = new PageManagerImpl();
   readonly sidebarMgr: SidebarManagerImpl;
   readonly pluginMgr: PluginManagerImpl;
   readonly analytics: AnalyticsInternal;
@@ -178,6 +180,10 @@ export class AppImpl implements App {
 
   get analytics(): AnalyticsInternal {
     return this.appCtx.analytics;
+  }
+
+  get pages(): PageManagerImpl {
+    return this.appCtx.pageMgr;
   }
 
   get trace(): TraceImpl | undefined {

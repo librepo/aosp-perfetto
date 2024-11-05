@@ -43,6 +43,8 @@ import {Analytics} from '../public/analytics';
 import {getOrCreate} from '../base/utils';
 import {fetchWithProgress} from '../base/http_utils';
 import {TraceInfoImpl} from './trace_info_impl';
+import {PageManagerImpl} from './page_manager';
+import {PageHandler} from '../public/page';
 
 /**
  * Handles the per-trace state of the UI
@@ -181,6 +183,7 @@ export class TraceImpl implements Trace {
   private trackMgrProxy: TrackManagerImpl;
   private commandMgrProxy: CommandManagerImpl;
   private sidebarProxy: SidebarManagerImpl;
+  private pageMgrProxy: PageManagerImpl;
 
   // This is called by TraceController when loading a new trace, soon after the
   // engine has been set up. It obtains a new TraceImpl for the core. From that
@@ -233,6 +236,14 @@ export class TraceImpl implements Trace {
     this.sidebarProxy = createProxy(ctx.appCtx.sidebarMgr, {
       addMenuItem(menuItem: SidebarMenuItem): Disposable {
         const disposable = appImpl.sidebar.addMenuItem(menuItem);
+        traceUnloadTrash.use(disposable);
+        return disposable;
+      },
+    });
+
+    this.pageMgrProxy = createProxy(ctx.appCtx.pageMgr, {
+      registerPage(pageHandler: PageHandler): Disposable {
+        const disposable = appImpl.pages.registerPage(pageHandler);
         traceUnloadTrash.use(disposable);
         return disposable;
       },
@@ -370,6 +381,10 @@ export class TraceImpl implements Trace {
 
   get sidebar(): SidebarManagerImpl {
     return this.sidebarProxy;
+  }
+
+  get pages(): PageManagerImpl {
+    return this.pageMgrProxy;
   }
 
   get omnibox(): OmniboxManagerImpl {
