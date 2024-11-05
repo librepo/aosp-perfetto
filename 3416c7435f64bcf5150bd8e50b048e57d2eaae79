@@ -50,6 +50,30 @@
       ],
       "revId": "3416c7435f64bcf5150bd8e50b048e57d2eaae79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23a6cfa0_9cccdb1d",
+        "filename": "ui/src/frontend/tracks/custom_sql_table_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-05T10:41:33Z",
+      "side": 1,
+      "message": "I\u0027ve done it, although frankl I don\u0027t like the change, but I don\u0027t want to spend more time discussing this CL because I have too many things piled up:\n\n- A monotonic counter: very simple to understand; can\u0027t possibly be wrong; will always be unique.\n\n- A funciton of the URI: will lead to longer table names; make me question \"is the uri truly unique\"; requires escaping",
+      "parentUuid": "c59954c1_caf0b26f",
+      "range": {
+        "startLine": 53,
+        "startChar": 51,
+        "endLine": 53,
+        "endChar": 58
+      },
+      "revId": "3416c7435f64bcf5150bd8e50b048e57d2eaae79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
