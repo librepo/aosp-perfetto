@@ -1,0 +1,79 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee0a0b0_8eec79c6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1960915
+      },
+      "writtenOn": "2024-11-05T17:56:45Z",
+      "side": 1,
+      "message": "This need to be updated as well with UID paritioned. Otherwise, the job duration calculation could be wrong due to different UIDs.",
+      "fixSuggestions": [
+        {
+          "fixId": "9c28f719_476e48c1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": "      OVER (PARTITION BY job_name, job_id, uid ORDER BY job_name, job_id, uid, ts) AS lead_state,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "      OVER (PARTITION BY job_name, job_id, uid ORDER BY job_name, job_id, uid, ts) AS ts_lead,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "      OVER (PARTITION BY job_name, job_id, uid ORDER BY job_name, job_id, uid, ts) IS NULL AS is_end_slice,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 140,
+                "endChar": 0
+              },
+              "replacement": "        PARTITION BY job_name, job_id, uid\n        ORDER BY job_name, job_id, uid, ts\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/job_scheduler_states.sql",
+              "range": {
+                "startLine": 143,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "        PARTITION BY job_name, job_id, uid\n        ORDER BY job_name, job_id, uid, ts\n"
+            }
+          ]
+        }
+      ],
+      "revId": "adc0391823d7872c9f2411fe44da599f618b34e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
