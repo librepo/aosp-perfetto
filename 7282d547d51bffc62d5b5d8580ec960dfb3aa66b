@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be210e4a_7cd8cb5d",
+        "filename": "ui/src/core/trace_impl.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-05T13:33:35Z",
+      "side": 0,
+      "message": "This can be removed because now App.CloseCurrentTrace destroys directly the TraceContext, so nobody needs this anymore.",
+      "range": {
+        "startLine": 386,
+        "startChar": 0,
+        "endLine": 391,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8020ed4d_d4827fd6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/trace_impl.ts",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/core/trace_impl.ts",
+              "range": {
+                "startLine": 386,
+                "startChar": 0,
+                "endLine": 390,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "7282d547d51bffc62d5b5d8580ec960dfb3aa66b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
