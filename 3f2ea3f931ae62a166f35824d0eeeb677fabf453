@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b0da896_d5fdd7e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-05T22:39:08Z",
+      "side": 1,
+      "message": "Why do you want to remove this? I think that bug is an actual bug.\nthe problem with asyncdisposablestack is that if one of the many promises doesn\u0027t resolve, the whole stack is left hanging.\nWhere do you propose to add this timeout? You can\u0027t expect that every single caller of dispose should think about this, nobody will ever think to this.\nIn my mind was fair to assume that if an async disposable doesn\u0027t rsolve in 10seconds it\u0027s practically just stuck and that\u0027s a bug.\nHow do you propose to figure out these bugs?\nOr are you just proposing to ignore these bugs and hide them under the carpet?\nBut than it\u0027s just easier to comment out the whole crash_dialog.ts ;)",
+      "revId": "3f2ea3f931ae62a166f35824d0eeeb677fabf453",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
