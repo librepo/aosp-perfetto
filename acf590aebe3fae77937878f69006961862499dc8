@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "900fa601_602bc070",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3690549
+      },
+      "writtenOn": "2024-11-05T05:05:25Z",
+      "side": 1,
+      "message": "3326020: ui: remove some gratuitous usage of globals | https://android-review.googlesource.com/c/platform/external/perfetto/+/3326020",
+      "revId": "acf590aebe3fae77937878f69006961862499dc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
