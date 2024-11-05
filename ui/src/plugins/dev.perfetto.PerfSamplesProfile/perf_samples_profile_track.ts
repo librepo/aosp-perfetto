@@ -35,6 +35,8 @@ import {
 import {DetailsShell} from '../../widgets/details_shell';
 import {Timestamp} from '../../frontend/widgets/timestamp';
 import {time} from '../../base/time';
+import {TrackEventDetailsPanel} from '../../public/details_panel';
+import {Flamegraph, FLAMEGRAPH_STATE_SCHEMA} from '../../widgets/flamegraph';
 
 interface PerfSampleRow extends NamedRow {
   callsiteId: number;
@@ -111,7 +113,7 @@ export class ProcessPerfSamplesProfileTrack extends BasePerfSamplesProfileTrack 
     const upid = assertExists(sel.upid);
     const ts = sel.ts;
 
-    const flamegraph = new QueryFlamegraph(this.trace, [
+    const metrics = [
       ...metricsFromTableOrSubquery(
         `
                 (
@@ -155,9 +157,15 @@ export class ProcessPerfSamplesProfileTrack extends BasePerfSamplesProfileTrack 
           },
         ],
       ),
-    ]);
+    ];
+    const serialization = {
+      schema: FLAMEGRAPH_STATE_SCHEMA,
+      state: Flamegraph.createDefaultState(metrics),
+    };
+    const flamegraph = new QueryFlamegraph(this.trace, metrics, serialization);
     return {
       render: () => renderDetailsPanel(flamegraph, ts),
+      serialization,
     };
   }
 }
@@ -197,11 +205,11 @@ export class ThreadPerfSamplesProfileTrack extends BasePerfSamplesProfileTrack {
     };
   }
 
-  detailsPanel(sel: TrackEventSelection) {
+  detailsPanel(sel: TrackEventSelection): TrackEventDetailsPanel {
     const utid = assertExists(sel.utid);
     const ts = sel.ts;
 
-    const flamegraph = new QueryFlamegraph(this.trace, [
+    const metrics = [
       ...metricsFromTableOrSubquery(
         `
             (
@@ -244,9 +252,15 @@ export class ThreadPerfSamplesProfileTrack extends BasePerfSamplesProfileTrack {
           },
         ],
       ),
-    ]);
+    ];
+    const serialization = {
+      schema: FLAMEGRAPH_STATE_SCHEMA,
+      state: Flamegraph.createDefaultState(metrics),
+    };
+    const flamegraph = new QueryFlamegraph(this.trace, metrics, serialization);
     return {
       render: () => renderDetailsPanel(flamegraph, ts),
+      serialization,
     };
   }
 }
