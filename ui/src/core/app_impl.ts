@@ -22,7 +22,6 @@ import {SidebarManagerImpl} from './sidebar_manager';
 import {PluginManagerImpl} from './plugin_manager';
 import {NewEngineMode} from '../trace_processor/engine';
 import {RouteArgs} from '../public/route_schema';
-import {SqlPackage} from '../public/extra_sql_packages';
 import {SerializedAppState} from './state_serialization_schema';
 import {PostedTrace, TraceSource} from './trace_source';
 import {loadTrace} from './load_trace';
@@ -61,10 +60,6 @@ export class AppContext {
   readonly initArgs: AppInitArgs;
   readonly embeddedMode: boolean;
   readonly testingMode: boolean;
-
-  // This is normally empty and is injected with extra google-internal packages
-  // via is_internal_user.js
-  extraSqlPackages: SqlPackage[] = [];
 
   // This constructor is invoked only once, when frontend/index.ts invokes
   // AppMainImpl.initialize().
@@ -259,10 +254,6 @@ export class AppImpl implements App {
 
   get rootUrl() {
     return this.appCtx.initArgs.rootUrl;
-  }
-
-  get extraSqlPackages(): SqlPackage[] {
-    return this.appCtx.extraSqlPackages;
   }
 
   // Nothing other than TraceImpl's constructor should ever refer to this.

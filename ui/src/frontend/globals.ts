@@ -23,6 +23,7 @@ import {ServiceWorkerController} from './service_worker_controller';
 import {HttpRpcState} from '../trace_processor/http_rpc_engine';
 import {getServingRoot} from '../base/http_utils';
 import {AppImpl} from '../core/app_impl';
+import {SqlPackage} from '../public/extra_sql_packages';
 
 type DispatchMultiple = (actions: DeferredAction[]) => void;
 type TrackDataStore = Map<string, {}>;
@@ -34,7 +35,6 @@ class Globals {
   private _dispatchMultiple?: DispatchMultiple = undefined;
   private _store = createStore<State>(createEmptyState());
   private _serviceWorkerController?: ServiceWorkerController = undefined;
-  private _isInternalUser: boolean | undefined = undefined;
 
   // TODO(hjd): Unify trackDataStore, queryResults, overviewStore, threads.
   private _trackDataStore?: TrackDataStore = undefined;
@@ -42,6 +42,17 @@ class Globals {
   private _recordingLog?: string = undefined;
   httpRpcState: HttpRpcState = {connected: false};
   showPanningHint = false;
+
+  // This is normally undefined is injected in via is_internal_user.js.
+  // WARNING: do not change/rename/move without considering impact on the
+  // internal_user script.
+  private _isInternalUser: boolean | undefined = undefined;
+
+  // This is normally empty and is injected with extra google-internal packages
+  // via is_internal_user.js.
+  // WARNING: do not change/rename/move without considering impact on the
+  // internal_user script.
+  extraSqlPackages: SqlPackage[] = [];
 
   // TODO(hjd): Remove once we no longer need to update UUID on redraw.
   private _publishRedraw?: () => void = undefined;
