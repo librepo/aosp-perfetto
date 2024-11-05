@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "151d98fa_c8fd0e83",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/default_args.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1895271
+      },
+      "writtenOn": "2024-11-05T20:25:21Z",
+      "side": 1,
+      "message": "Acknowledged - obsolete in new design",
+      "parentUuid": "700da924_2d3c0440",
+      "range": {
+        "startLine": 172,
+        "startChar": 45,
+        "endLine": 172,
+        "endChar": 63
+      },
+      "revId": "9df63e3c757e6cbe7bb6ec2f9a18cc9b57404846",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dc73d44_9925bd1e",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-04T10:34:32Z",
       "side": 1,
       "message": "we could avoid string creations if needed. Something like this:\n```\nIterateDefault(..., std::string\u0026 full_key_buffer) {\n   ...\n   full_key_buffer.push(\".\");\n   full_key_buffer.push(field_name);\n   string_pool.InternString(base::StringView(full_key_buffer));\n   full_key_buffer.pop();\n   full_key_buffer.pop();\n   ...\n}\n```\n\nand `string_pool` will make a string copy internally, but this way will be only one copy",
+      "range": {
+        "startLine": 346,
+        "startChar": 30,
+        "endLine": 346,
+        "endChar": 41
+      },
+      "revId": "9df63e3c757e6cbe7bb6ec2f9a18cc9b57404846",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a97096fd_9f294417",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/default_args.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1895271
+      },
+      "writtenOn": "2024-11-05T20:25:21Z",
+      "side": 1,
+      "message": "Acknowledged - obsolete in new design",
+      "parentUuid": "2dc73d44_9925bd1e",
       "range": {
         "startLine": 346,
         "startChar": 30,
@@ -83,6 +131,30 @@
       "writtenOn": "2024-11-04T10:34:32Z",
       "side": 1,
       "message": "const ...\u0026",
+      "range": {
+        "startLine": 395,
+        "startChar": 4,
+        "endLine": 395,
+        "endChar": 32
+      },
+      "revId": "9df63e3c757e6cbe7bb6ec2f9a18cc9b57404846",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59b32938_816a576c",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/default_args.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1895271
+      },
+      "writtenOn": "2024-11-05T20:25:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06f9437a_4cfcdf2c",
       "range": {
         "startLine": 395,
         "startChar": 4,
