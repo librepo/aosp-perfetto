@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c59954c1_caf0b26f",
+        "filename": "ui/src/frontend/tracks/custom_sql_table_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-05T10:24:11Z",
+      "side": 1,
+      "message": "This could just be track URI now, but make it sql safe first",
+      "range": {
+        "startLine": 53,
+        "startChar": 51,
+        "endLine": 53,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "14faf8f1_eb4d526c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/tracks/custom_sql_table_slice_track.ts",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/frontend/tracks/custom_sql_table_slice_track.ts",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "    this.tableName \u003d this.uri;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3416c7435f64bcf5150bd8e50b048e57d2eaae79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
