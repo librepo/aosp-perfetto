@@ -62,6 +62,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d856db7_17584374",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-05T12:33:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87d44822_c8c7ccb8",
+      "range": {
+        "startLine": 338,
+        "startChar": 28,
+        "endLine": 338,
+        "endChar": 47
+      },
+      "revId": "fd2ba83ea5c39e28ec78b36b73c6e42923bb59ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84dbe72a_3a9dbaf8",
@@ -103,6 +127,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c83d401_59cccaa9",
+        "filename": "ui/src/core/state_serialization_schema.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-05T12:33:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84dbe72a_3a9dbaf8",
+      "range": {
+        "startLine": 37,
+        "startChar": 18,
+        "endLine": 37,
+        "endChar": 41
+      },
+      "revId": "fd2ba83ea5c39e28ec78b36b73c6e42923bb59ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb7421ec_5642f6b1",
@@ -116,6 +164,30 @@
       "writtenOn": "2024-11-05T09:14:39Z",
       "side": 1,
       "message": "usage",
+      "range": {
+        "startLine": 29,
+        "startChar": 54,
+        "endLine": 29,
+        "endChar": 59
+      },
+      "revId": "fd2ba83ea5c39e28ec78b36b73c6e42923bb59ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fc211ec_3d6542f3",
+        "filename": "ui/src/public/details_panel.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-05T12:33:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb7421ec_5642f6b1",
       "range": {
         "startLine": 29,
         "startChar": 54,
