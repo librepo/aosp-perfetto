@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98516414_ed6ae52b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-05T10:40:32Z",
+      "side": 1,
+      "message": "Sorry but I just don\u0027t understand the motivation for this CL anymore. Before, I got the fact that for descriptor deps, we were missing dependency edges which meant RBE would fail but now there is no missing edges anymore.\n\nThe BUILD file should not change no matter what you do. Please find some way to do this where there is zero diff in the BUILD file.",
+      "revId": "f9cb11e36f7e046570ae8e6580dfca72b034dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "638b0b78_25984dcb",
+        "filename": "BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 4621,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-05T10:40:32Z",
+      "side": 1,
+      "message": "Whatever change you make, if there is a diff in this file then things are not working correctly.",
+      "range": {
+        "startLine": 4618,
+        "startChar": 6,
+        "endLine": 4621,
+        "endChar": 6
+      },
+      "revId": "f9cb11e36f7e046570ae8e6580dfca72b034dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
