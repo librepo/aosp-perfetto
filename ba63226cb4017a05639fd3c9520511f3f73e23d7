@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9371c10_68803db8",
+        "filename": "src/trace_processor/storage/stats.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-05T16:55:55Z",
+      "side": 1,
+      "message": "Please documented the meaning of the stat in this last parameter. We haven\u0027t been consistent about this in the past but these days, every new stat added should explain:\n1) What the stat means\n2) What sorts of problems it causes\n3) Some resources or hints to the user on how they can fix it.",
+      "range": {
+        "startLine": 70,
+        "startChar": 74,
+        "endLine": 70,
+        "endChar": 76
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "00fee9bd_024897c4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/storage/stats.h",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "  F(ftrace_kprobe_hits_begin,             kSingle,  kInfo,     kTrace,         \\\n       \"The number of kprobe hits in the ftrace buffer at the beginning of \"   \\\n       \"the trace.\"),                                                          \\\n  F(ftrace_kprobe_hits_end,               kSingle,  kInfo,     kTrace,         \\\n       \"The number of kprobe hits in the ftrace buffer at the end of the \"     \\\n       \"trace.\"),                                                              \\\n  F(ftrace_kprobe_hits_delta,             kSingle,  kInfo,     kTrace,         \\\n       \"The number of kprobe hits in the ftrace buffer at the end of the \"     \\\n       \"trace minus the number of kprobe hits in the ftrace buffer at the \"    \\\n       \"beginning of the trace.\"),                                             \\\n  F(ftrace_kprobe_misses_begin,           kSingle,  kInfo,     kTrace,         \\\n       \"The number of kprobe misses in the ftrace buffer at the beginning of \" \\\n       \"the trace.\"),                                                          \\\n  F(ftrace_kprobe_misses_end,             kSingle,  kInfo,     kTrace,         \\\n       \"The number of kprobe misses in the ftrace buffer at the end of the \"   \\\n       \"trace.\"),                                                              \\\n  F(ftrace_kprobe_misses_delta,           kSingle,  kDataLoss, kTrace,         \\\n       \"The number of kprobe misses in the ftrace buffer at the end of the \"   \\\n       \"trace minus the number of kprobe misses in the ftrace buffer at the \"  \\\n       \"beginning of the trace.\"),                                             \\\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba63226cb4017a05639fd3c9520511f3f73e23d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a96b796d_e4c30e77",
+        "filename": "src/traced/probes/ftrace/ftrace_stats.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-05T16:55:55Z",
+      "side": 1,
+      "message": "Why do we need both this and the below?",
+      "range": {
+        "startLine": 34,
+        "startChar": 42,
+        "endLine": 37,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "70197350_05848e97",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/ftrace/ftrace_stats.cc",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "  writer-\u003eset_atrace_errors(setup_errors.atrace_errors);\n  for (const std::string\u0026 err : setup_errors.unknown_ftrace_events) {\n"
+            },
+            {
+              "path": "src/traced/probes/ftrace/ftrace_stats.cc",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "    writer-\u003eadd_failed_ftrace_events(err);\n  }\n  for (const std::string\u0026 err : setup_errors.failed_ftrace_events) {\n"
+            },
+            {
+              "path": "src/traced/probes/ftrace/ftrace_stats.cc",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba63226cb4017a05639fd3c9520511f3f73e23d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63c2a04a_07a13895",
+        "filename": "src/traced/probes/ftrace/kprobe_stats_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-05T16:55:55Z",
+      "side": 1,
+      "message": "stringstream is banned in Perfetto due to enormous binary size impact. Please use some combination of base::StackString/base::StringSplit/base::StringToUint64 to do what you need here.",
+      "range": {
+        "startLine": 32,
+        "startChar": 27,
+        "endLine": 33,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "390e8d71_3b9ddf6f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/ftrace/kprobe_stats_parser.cc",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "#include \"perfetto/base/logging.h\"\n#include \"perfetto/base/string_splitter.h\"\n#include \"perfetto/base/string_utils.h\"\n"
+            },
+            {
+              "path": "src/traced/probes/ftrace/kprobe_stats_parser.cc",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "  base::StringSplitter lines(std::move(text), \u0027\\n\u0027);\n  while (lines.Next()) {\n    base::StringSplitter tokens(lines.cur_token(), \u0027 \u0027);\n    if (!tokens.Next()) {\n      PERFETTO_ELOG(\"Failed to parse kprobe stats line: %s\",\n                    lines.cur_token().c_str());\n      return false;\n    }\n    uint64_t hits;\n    uint64_t misses;\n    if (!base::StringToUint64(tokens.cur_token(), \u0026hits) ||\n        !tokens.Next() || !base::StringToUint64(tokens.cur_token(), \u0026misses)) {\n      PERFETTO_ELOG(\"Failed to parse kprobe stats line: %s\",\n                    lines.cur_token().c_str());\n      return false;\n    }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba63226cb4017a05639fd3c9520511f3f73e23d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb87f9a5_767ea532",
+        "filename": "src/traced/probes/ftrace/kprobe_stats_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-05T16:55:55Z",
+      "side": 1,
+      "message": "This seems total overkill for such simple code. I\u0027d strongly consider inlining this in the calling file, if not the calling function.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "efb3b625_f02cdcd1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/ftrace/kprobe_stats_parser.h",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "#include \u003cstring\u003e\n#include \u003cvector\u003e\n\n"
+            },
+            {
+              "path": "src/traced/probes/ftrace/kprobe_stats_parser.h",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "bool DumpKprobeStats(FtraceProcfs*, FtraceStats*);  // Exposed for testing.\n\nstd::vector\u003cstd::string\u003e ParseKprobeStats(const std::string\u0026);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ba63226cb4017a05639fd3c9520511f3f73e23d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
