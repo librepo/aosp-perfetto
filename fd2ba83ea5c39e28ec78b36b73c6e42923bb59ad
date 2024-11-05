@@ -64,6 +64,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84dbe72a_3a9dbaf8",
+        "filename": "ui/src/core/state_serialization_schema.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-05T09:18:14Z",
+      "side": 1,
+      "message": "Note: `unknown` already includes `undefined` and AFAICT the `.optional()` is pointless - that is, even if the field is not present in the serialized data, it seems that zod doesn\u0027t treat it as an error case with only `z.unknown()`. Happy for you to keep it in for clarity though.",
+      "range": {
+        "startLine": 37,
+        "startChar": 18,
+        "endLine": 37,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "16842df0_dd8ab145",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/state_serialization_schema.ts",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "    detailsPanel: z.unknown(),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fd2ba83ea5c39e28ec78b36b73c6e42923bb59ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb7421ec_5642f6b1",
         "filename": "ui/src/public/details_panel.ts",
         "patchSetId": 9
