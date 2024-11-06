@@ -102,13 +102,6 @@ class AbstractDocParser(ABC):
       self._error('Description of the table/view/function/macro is missing')
     return desc.strip()
 
-  def _validate_only_contains_annotations(self,
-                                          ans: List[DocsExtractor.Annotation],
-                                          ans_types: Set[str]):
-    used_ans_types = set(a.key for a in ans)
-    for type in used_ans_types.difference(ans_types):
-      self._error(f'Unknown documentation annotation {type}')
-
   def _parse_columns(self, ans: List[DocsExtractor.Annotation],
                      schema: Optional[str]) -> Dict[str, Arg]:
     column_annotations = {}
@@ -243,17 +236,49 @@ class TableViewDocParser(AbstractDocParser):
           f'{type} "{self.name}": CREATE OR REPLACE is not allowed in stdlib '
           f'as standard library modules can only included once. Please just '
           f'use CREATE instead.')
+      return
+
     if _is_internal(self.name):
       return None
 
-    is_perfetto_table_or_view = (
-        perfetto_or_virtual and perfetto_or_virtual.lower() == 'perfetto')
-    if not schema and is_perfetto_table_or_view:
+    if not schema and self.name.lower() != "window":
       self._error(
           f'{type} "{self.name}": schema is missing for a non-internal stdlib'
           f' perfetto table or view')
+      return
 
-    self._validate_only_contains_annotations(doc.annotations, {'@column'})
+    if doc.annotations:
+      self._error(f'{type} "{self.name}": annotations are banned in stdlib')
+      return
+
+    if type.lower() == "table":
+      is_table = True
+    elif type.lower() == "view":
+      is_table = False
+    else:
+      self._error(f'{type} "{self.name}": type has to be TABLE or VIEW')
+      return
+
+    perfetto_table = False
+    if is_table:
+      if not perfetto_or_virtual:
+        self._error(
+            f'{type} "{self.name}": Only support PERFETTO or VIRTUAL tables')
+        return
+      elif perfetto_or_virtual.lower() == "perfetto":
+        perfetto_table = True
+      elif perfetto_or_virtual.lower() == "virtual":
+        perfetto_table = False
+      else:
+        self._error(
+            f'{type} "{self.name}": Only support PERFETTO or VIRTUAL tables')
+        return
+
+    if is_table and not perfetto_table and self.name.lower() != "window":
+      self._error(
+          f'{type} "{self.name}": Can only expose CREATE PERFETTOtables.')
+      return
+
     return TableOrView(
         name=self._parse_name(),
         type=type,
@@ -342,13 +367,16 @@ class TableFunctionDocParser(AbstractDocParser):
           f'Function "{self.name}": CREATE OR REPLACE is not allowed in stdlib '
           f'as standard library modules can only included once. Please just '
           f'use CREATE instead.')
+      return
 
     # Ignore internal functions.
     if _is_internal(self.name):
       return None
 
-    self._validate_only_contains_annotations(doc.annotations,
-                                             {'@arg', '@column'})
+    if doc.annotations:
+      self._error(f'{type} "{self.name}": annotations are banned in stdlib')
+      return
+
     name = self._parse_name()
 
     if not _is_snake_case(name):
@@ -398,7 +426,9 @@ class MacroDocParser(AbstractDocParser):
     if _is_internal(self.name):
       return None
 
-    self._validate_only_contains_annotations(doc.annotations, set())
+    if doc.annotations:
+      self._error(f'{type} "{self.name}": annotations are banned in stdlib')
+
     name = self._parse_name()
 
     if not _is_snake_case(name):
