@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfdb7912_e49cde97",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T17:32:02Z",
+      "side": 1,
+      "message": "Can we also have an error message in the trace processor properly (i.e. in PerfettoSqlEngine)?",
+      "range": {
+        "startLine": 107,
+        "startChar": 39,
+        "endLine": 112,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2d792093_76a5ad1a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/check_sql_modules.py",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "      if include_package \u003d\u003d \"common\":\n"
+            },
+            {
+              "path": "tools/check_sql_modules.py",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "      if package !\u003d \"viz\" and include_package \u003d\u003d \"viz\":\n"
+            },
+            {
+              "path": "tools/check_sql_modules.py",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "      if package \u003d\u003d \"chrome\" and include_package \u003d\u003d \"android\":\n"
+            },
+            {
+              "path": "tools/check_sql_modules.py",
+              "range": {
+                "startLine": 122,
+                "startChar": 0,
+                "endLine": 123,
+                "endChar": 0
+              },
+              "replacement": "      if package \u003d\u003d \"android\" and include_package \u003d\u003d \"chrome\":\n"
+            }
+          ]
+        }
+      ],
+      "revId": "13f7e940f3736a27a4f6dcc9e9d1d281ae1a3339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
