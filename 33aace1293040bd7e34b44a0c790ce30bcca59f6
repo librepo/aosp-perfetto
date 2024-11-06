@@ -40,6 +40,30 @@
       ],
       "revId": "33aace1293040bd7e34b44a0c790ce30bcca59f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5a65d1f_8a92f496",
+        "filename": "src/trace_processor/importers/proto/winscope/android_input_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1895271
+      },
+      "writtenOn": "2024-11-06T13:35:41Z",
+      "side": 1,
+      "message": "done - the surfaceflinger parsers have `{}` so was a copy/paste change",
+      "parentUuid": "139b2791_90d67746",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 69
+      },
+      "revId": "33aace1293040bd7e34b44a0c790ce30bcca59f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
