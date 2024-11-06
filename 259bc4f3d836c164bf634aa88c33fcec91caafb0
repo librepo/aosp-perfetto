@@ -113,6 +113,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9beb305_797750ca",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T13:38:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "45d43b3e_07aa9ebd",
+      "range": {
+        "startLine": 478,
+        "startChar": 0,
+        "endLine": 478,
+        "endChar": 60
+      },
+      "revId": "259bc4f3d836c164bf634aa88c33fcec91caafb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89d2ac87_0e357e98",
@@ -168,6 +192,30 @@
       "side": 1,
       "message": "No, I wanted \\r to remove the `Ran X tests` line to make it cleaner.",
       "parentUuid": "89d2ac87_0e357e98",
+      "range": {
+        "startLine": 479,
+        "startChar": 31,
+        "endLine": 480,
+        "endChar": 35
+      },
+      "revId": "259bc4f3d836c164bf634aa88c33fcec91caafb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6346f0c_efbbe561",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T13:38:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7f5085f7_78f297ea",
       "range": {
         "startLine": 479,
         "startChar": 31,
