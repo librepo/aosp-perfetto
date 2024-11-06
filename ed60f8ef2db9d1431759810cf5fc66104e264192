@@ -118,6 +118,30 @@
       },
       "revId": "ed60f8ef2db9d1431759810cf5fc66104e264192",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4b2b008_d09ac7a3",
+        "filename": "src/trace_processor/util/winscope_proto_mapping.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1895271
+      },
+      "writtenOn": "2024-11-06T21:53:49Z",
+      "side": 1,
+      "message": "done as `winscope_proto_mapping`",
+      "parentUuid": "e8999d29_0b5e7221",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "ed60f8ef2db9d1431759810cf5fc66104e264192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
