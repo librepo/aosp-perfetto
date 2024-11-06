@@ -167,6 +167,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f47986ea_34e3cc77",
+        "filename": "src/profiling/perf/frame_pointer_unwinder_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-06T13:35:19Z",
+      "side": 1,
+      "message": "~MemoryFake() override \u003d default;",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "474d2390_9a0c1fb9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/frame_pointer_unwinder_unittest.cc",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "  ~MemoryFake() override \u003d default;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "80308d0b26ae63005a676562430c935d3174ba15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca39a3c9_dc841bd1",
         "filename": "src/profiling/perf/frame_pointer_unwinder_unittest.cc",
         "patchSetId": 13
