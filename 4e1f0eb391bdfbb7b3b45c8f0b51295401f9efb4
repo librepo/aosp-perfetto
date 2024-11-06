@@ -110,6 +110,30 @@
       },
       "revId": "4e1f0eb391bdfbb7b3b45c8f0b51295401f9efb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07444de1_5c8c502f",
+        "filename": "ui/src/core_plugins/global_groups/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1946010
+      },
+      "writtenOn": "2024-11-06T16:05:57Z",
+      "side": 1,
+      "message": "CPM stands for Central Power Manager. The only thing I can think of to make it more clear is to call it Power Manager.",
+      "parentUuid": "c6708dcd_fb6555a3",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 66
+      },
+      "revId": "4e1f0eb391bdfbb7b3b45c8f0b51295401f9efb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
