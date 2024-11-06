@@ -226,6 +226,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c2f956_b12fe9d1",
+        "filename": "src/traced/probes/ftrace/kprobe_stats_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2024-11-06T15:35:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "620a57ff_dcfbfb9e",
+      "range": {
+        "startLine": 32,
+        "startChar": 27,
+        "endLine": 33,
+        "endChar": 47
+      },
+      "revId": "ba63226cb4017a05639fd3c9520511f3f73e23d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb87f9a5_767ea532",
