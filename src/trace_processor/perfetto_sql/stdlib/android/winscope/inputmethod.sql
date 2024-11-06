@@ -20,12 +20,15 @@ CREATE PERFETTO VIEW android_inputmethod_clients(
   -- Timestamp when the dump was triggered
   ts INT,
   -- Extra args parsed from the proto message
-  arg_set_id INT
+  arg_set_id INT,
+  -- Raw proto message encoded in base64
+  base64_proto STRING
 ) AS
 SELECT
   id,
   ts,
-  arg_set_id
+  arg_set_id,
+  base64_proto
 FROM __intrinsic_inputmethod_clients;
 
 -- Android inputmethod manager service state dumps (from android.inputmethod data source).
@@ -35,12 +38,15 @@ CREATE PERFETTO VIEW android_inputmethod_manager_service(
   -- Timestamp when the dump was triggered
   ts INT,
   -- Extra args parsed from the proto message
-  arg_set_id INT
+  arg_set_id INT,
+  -- Raw proto message encoded in base64
+  base64_proto STRING
 ) AS
 SELECT
   id,
   ts,
-  arg_set_id
+  arg_set_id,
+  base64_proto
 FROM __intrinsic_inputmethod_manager_service;
 
 -- Android inputmethod service state dumps (from android.inputmethod data source).
@@ -50,10 +56,13 @@ CREATE PERFETTO VIEW android_inputmethod_service(
   -- Timestamp when the dump was triggered
   ts INT,
   -- Extra args parsed from the proto message
-  arg_set_id INT
+  arg_set_id INT,
+  -- Raw proto message encoded in base64
+  base64_proto STRING
 ) AS
 SELECT
   id,
   ts,
-  arg_set_id
+  arg_set_id,
+  base64_proto
 FROM __intrinsic_inputmethod_service;
