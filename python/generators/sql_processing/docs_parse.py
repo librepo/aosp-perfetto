@@ -102,55 +102,14 @@ class AbstractDocParser(ABC):
       self._error('Description of the table/view/function/macro is missing')
     return desc.strip()
 
-  def _validate_only_contains_annotations(self,
-                                          ans: List[DocsExtractor.Annotation],
-                                          ans_types: Set[str]):
-    used_ans_types = set(a.key for a in ans)
-    for type in used_ans_types.difference(ans_types):
-      self._error(f'Unknown documentation annotation {type}')
-
-  def _parse_columns(self, ans: List[DocsExtractor.Annotation],
-                     schema: Optional[str]) -> Dict[str, Arg]:
-    column_annotations = {}
-    for t in ans:
-      if t.key != '@column':
-        continue
-      m = re.match(COLUMN_ANNOTATION_PATTERN, t.value)
-      if not m:
-        self._error(f'@column annotation value {t.value} does not match '
-                    f'pattern {COLUMN_ANNOTATION_PATTERN}')
-        continue
-      column_annotations[m.group(1)] = Arg(None, m.group(2).strip())
-
-    if not schema:
-      # If we don't have schema, we have to accept annotations as the source of
-      # truth.
-      return column_annotations
-
-    columns = self._parse_args_definition(schema)
-
+  def _parse_columns(self, schema: str) -> Dict[str, Arg]:
+    columns = self._parse_args_definition(schema) if schema else {}
     for column in columns:
-      inline_comment = columns[column].description
-      if not inline_comment and column not in column_annotations:
+      if not columns[column].description:
         self._error(f'Column "{column}" is missing a description. Please add a '
                     'comment in front of the column definition')
         continue
 
-      if column not in column_annotations:
-        continue
-      annotation = column_annotations[column].description
-      if inline_comment and annotation:
-        self._error(f'Column "{column}" is documented twice. Please remove the '
-                    '@column annotation')
-      if not inline_comment and annotation:
-        # Absorb old-style annotations.
-        columns[column] = Arg(columns[column].type, annotation)
-
-    # Check that the annotations match existing columns.
-    for annotation in column_annotations:
-      if annotation not in columns:
-        self._error(f'Column "{annotation}" is documented but does not exist '
-                    'in table definition')
     return columns
 
   def _parse_args(self, ans: List[DocsExtractor.Annotation],
@@ -243,22 +202,37 @@ class TableViewDocParser(AbstractDocParser):
           f'{type} "{self.name}": CREATE OR REPLACE is not allowed in stdlib '
           f'as standard library modules can only included once. Please just '
           f'use CREATE instead.')
+      return
+
     if _is_internal(self.name):
       return None
 
-    is_perfetto_table_or_view = (
-        perfetto_or_virtual and perfetto_or_virtual.lower() == 'perfetto')
-    if not schema and is_perfetto_table_or_view:
+    if not schema and self.name.lower() != "window":
       self._error(
           f'{type} "{self.name}": schema is missing for a non-internal stdlib'
           f' perfetto table or view')
+      return
 
-    self._validate_only_contains_annotations(doc.annotations, {'@column'})
+    if doc.annotations:
+      self._error(f'{type} "{self.name}": annotations are banned in stdlib')
+      return
+
+    if type.lower() == "table" and not perfetto_or_virtual:
+      self._error(
+            f'{type} "{self.name}": Can only expose CREATE PERFETTO tables')
+      return
+
+    is_virtual_table = type.lower() == "table" and perfetto_or_virtual.lower() == "virtual"
+    if is_virtual_table and self.name.lower() != "window":
+        self._error(
+            f'{type} "{self.name}": Virtual tables cannot be exposed.')
+        return
+
     return TableOrView(
         name=self._parse_name(),
         type=type,
         desc=self._parse_desc_not_empty(doc.description),
-        cols=self._parse_columns(doc.annotations, schema),
+        cols=self._parse_columns(schema),
     )
 
 
@@ -342,13 +316,16 @@ class TableFunctionDocParser(AbstractDocParser):
           f'Function "{self.name}": CREATE OR REPLACE is not allowed in stdlib '
           f'as standard library modules can only included once. Please just '
           f'use CREATE instead.')
+      return
 
     # Ignore internal functions.
     if _is_internal(self.name):
       return None
 
-    self._validate_only_contains_annotations(doc.annotations,
-                                             {'@arg', '@column'})
+    if doc.annotations:
+      self._error(f'{type} "{self.name}": annotations are banned in stdlib')
+      return
+
     name = self._parse_name()
 
     if not _is_snake_case(name):
@@ -358,7 +335,7 @@ class TableFunctionDocParser(AbstractDocParser):
     return TableFunction(
         name=name,
         desc=self._parse_desc_not_empty(doc.description),
-        cols=self._parse_columns(doc.annotations, columns),
+        cols=self._parse_columns(columns),
         args=self._parse_args(doc.annotations, args),
     )
 
@@ -398,7 +375,9 @@ class MacroDocParser(AbstractDocParser):
     if _is_internal(self.name):
       return None
 
-    self._validate_only_contains_annotations(doc.annotations, set())
+    if doc.annotations:
+      self._error(f'{type} "{self.name}": annotations are banned in stdlib')
+
     name = self._parse_name()
 
     if not _is_snake_case(name):
