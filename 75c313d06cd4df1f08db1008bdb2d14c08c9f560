@@ -351,6 +351,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e35c3df0_0484035a",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+        "patchSetId": 71
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T17:36:36Z",
+      "side": 1,
+      "message": "This code cannot depend on importers. It probably needs to live in utils in that case.",
+      "parentUuid": "2901e067_5c3a6cbd",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 1
+      },
+      "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "811d0dfb_76a5aee0",
         "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
         "patchSetId": 71
@@ -681,6 +705,30 @@
       "side": 1,
       "message": "i think the most problematic would be surface flinger layers traces e.g. for a 30s SF trace, there are 662 arg set ids with a count greater than 2, and 63 of them have a count of 500\n\nthat seems like an awful lot of repeats... how many were you anticipating would be reasonable?",
       "parentUuid": "90656aa1_7efdfafd",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 37
+      },
+      "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c394e61_4ecde4df",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/tables.py",
+        "patchSetId": 71
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T17:36:36Z",
+      "side": 1,
+      "message": "Yeah ok that\u0027s enough that it\u0027s worth improving.\n\nWe can take advantage of the string interning of trace processor here: can I ask that you add another integer column to the winscope tables called `base64_proto_id` which is populated with the raw string id of the table and use that as the join key here? Would remove the dependency on args.",
+      "parentUuid": "2b9191f1_e6755625",
       "range": {
         "startLine": 89,
         "startChar": 0,
