@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4d00c31_2f2c59e5",
+        "filename": "src/trace_processor/util/winscope_proto_mapping.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T21:20:07Z",
+      "side": 1,
+      "message": "The C++ is to use namespaces rather than classes when having only static methods. Please switch a namespace instead.",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ddfb304e_01a3b30a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/util/winscope_proto_mapping.h",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "base::StatusOr\u003cconst char* const\u003e GetProtoName(const std::string\u0026 table_name) {\n  if (table_name \u003d\u003d tables::SurfaceFlingerLayerTable::Name()) {\n    return \".perfetto.protos.LayerProto\";\n"
+            },
+            {
+              "path": "src/trace_processor/util/winscope_proto_mapping.h",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "  if (table_name \u003d\u003d tables::SurfaceFlingerLayersSnapshotTable::Name()) {\n    return \".perfetto.protos.LayersSnapshotProto\";\n  }\n  if (table_name \u003d\u003d tables::SurfaceFlingerTransactionsTable::Name()) {\n    return \".perfetto.protos.TransactionTraceEntry\";\n  }\n  if (table_name \u003d\u003d tables::WindowManagerShellTransitionsTable::Name()) {\n    return \".perfetto.protos.ShellTransition\";\n  }\n  if (table_name \u003d\u003d tables::InputMethodClientsTable::Name()) {\n    return \".perfetto.protos.InputMethodClientsTraceProto\";\n  }\n  if (table_name \u003d\u003d tables::InputMethodManagerServiceTable::Name()) {\n    return \".perfetto.protos.InputMethodManagerServiceTraceProto\";\n  }\n  if (table_name \u003d\u003d tables::InputMethodServiceTable::Name()) {\n    return \".perfetto.protos.InputMethodServiceTraceProto\";\n  }\n  if (table_name \u003d\u003d tables::ViewCaptureTable::Name()) {\n    return \".perfetto.protos.ViewCapture\";\n  }\n  if (table_name \u003d\u003d tables::WindowManagerTable::Name()) {\n    return \".perfetto.protos.WindowManagerTraceEntry\";\n  }\n  if (table_name \u003d\u003d tables::AndroidKeyEventsTable::Name()) {\n    return \".perfetto.protos.AndroidKeyEvent\";\n  }\n  if (table_name \u003d\u003d tables::AndroidMotionEventsTable::Name()) {\n    return \".perfetto.protos.AndroidMotionEvent\";\n  }\n  if (table_name \u003d\u003d tables::AndroidInputEventDispatchTable::Name()) {\n    return \".perfetto.protos.AndroidWindowInputDispatchEvent\";\n  }\n  return base::ErrStatus(\"%s table does not have proto descriptor.\",\n                         table_name.c_str());\n}\n"
+            },
+            {
+              "path": "src/trace_processor/util/winscope_proto_mapping.h",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "std::optional\u003cconst std::vector\u003cuint32_t\u003e\u003e GetAllowedFields(\n    const std::string\u0026 table_name) {\n  if (table_name \u003d\u003d tables::SurfaceFlingerLayersSnapshotTable::Name()) {\n    return std::vector\u003cuint32_t\u003e({1, 2, 4, 5, 6, 7, 8});\n"
+            },
+            {
+              "path": "src/trace_processor/util/winscope_proto_mapping.h",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "  return std::nullopt;\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ed60f8ef2db9d1431759810cf5fc66104e264192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
