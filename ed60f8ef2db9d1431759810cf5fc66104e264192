@@ -70,6 +70,30 @@
       ],
       "revId": "ed60f8ef2db9d1431759810cf5fc66104e264192",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "085382de_bb2b87e0",
+        "filename": "src/trace_processor/util/winscope_proto_mapping.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1895271
+      },
+      "writtenOn": "2024-11-06T21:42:41Z",
+      "side": 1,
+      "message": "done within `util` namespace - lmk if you want me to create an inner namespace for these",
+      "parentUuid": "d4d00c31_2f2c59e5",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "ed60f8ef2db9d1431759810cf5fc66104e264192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
