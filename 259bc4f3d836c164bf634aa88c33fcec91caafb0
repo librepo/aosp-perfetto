@@ -1,0 +1,109 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47ab4995_9d5041ac",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T13:31:16Z",
+      "side": 1,
+      "message": "Why are we printing this? This is going to spam the stderr",
+      "range": {
+        "startLine": 478,
+        "startChar": 0,
+        "endLine": 478,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ffa50ff3_1a435bf5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "python/generators/diff_tests/runner.py",
+              "range": {
+                "startLine": 478,
+                "startChar": 0,
+                "endLine": 479,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "259bc4f3d836c164bf634aa88c33fcec91caafb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80974204_9df7cf04",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T13:31:16Z",
+      "side": 1,
+      "message": "Ran",
+      "range": {
+        "startLine": 478,
+        "startChar": 30,
+        "endLine": 478,
+        "endChar": 34
+      },
+      "revId": "259bc4f3d836c164bf634aa88c33fcec91caafb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89d2ac87_0e357e98",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T13:31:16Z",
+      "side": 1,
+      "message": "It\u0027s \\n you want not \\r",
+      "range": {
+        "startLine": 479,
+        "startChar": 31,
+        "endLine": 480,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7c8531df_cab6b2d3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "python/generators/diff_tests/runner.py",
+              "range": {
+                "startLine": 480,
+                "startChar": 0,
+                "endLine": 481,
+                "endChar": 0
+              },
+              "replacement": "            sys.stderr.write(f\"\\n\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "259bc4f3d836c164bf634aa88c33fcec91caafb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
