@@ -184,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36e3f638_0a8965f2",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+        "patchSetId": 71
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1895271
+      },
+      "writtenOn": "2024-11-06T15:46:48Z",
+      "side": 1,
+      "message": "the delegate is going to need to add more than one row per message - i can change we pass the table itself into the constructor and insert within the delegate? though that seems to make things slower",
+      "parentUuid": "edaebf2d_6b00195d",
+      "range": {
+        "startLine": 105,
+        "startChar": 29,
+        "endLine": 106,
+        "endChar": 26
+      },
+      "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fbcf4fc5_e7f266b6",
         "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
         "patchSetId": 71
@@ -300,6 +324,30 @@
           ]
         }
       ],
+      "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "845a0f22_b75ea293",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+        "patchSetId": 71
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1895271
+      },
+      "writtenOn": "2024-11-06T15:46:48Z",
+      "side": 1,
+      "message": "this check is there because we have repeated arg_set_ids in the table which I assume means the corresponding encoded protos will be the same... am i misunderstanding something about why this occurs?",
+      "parentUuid": "811d0dfb_76a5aee0",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 49
+      },
       "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -423,6 +471,30 @@
           ]
         }
       ],
+      "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8cfcf87_9bf9f14b",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/tables.py",
+        "patchSetId": 71
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1895271
+      },
+      "writtenOn": "2024-11-06T15:46:48Z",
+      "side": 1,
+      "message": "the arg_set_id will be the same as the one in the original args table, so we can join in the same way we currently do except instead of using the args table we use the inflated table... wdym there\u0027s no key to join on",
+      "parentUuid": "c17e9c7d_7ead7dbf",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 37
+      },
       "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
