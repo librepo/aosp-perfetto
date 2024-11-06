@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30a1b6eb_f7d95742",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-06T13:34:20Z",
+      "side": 1,
+      "message": "+2 for exposing an optional Trace on App.\n\nBut the way this CL is implemented gives me the uneasy feeling that something is wrong with the structure of AppImpl, TraceImpl, AppCtx, TraceCtx, but I guess fixing it is out of scope of this CL.",
+      "revId": "3bf2fc2f885930ea5a4b912212cf8ed632939ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f5a8bf_3f94bd1a",
+        "filename": "ui/src/core/trace_impl.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-06T13:34:20Z",
+      "side": 1,
+      "message": "I see what you\u0027re trying to do, but I\u0027m not a huge fan of this.\n\n* This comment could go out of date.\n* __ doesn\u0027t mean anything in JS.\n\n\nSomething is wrong with the structure of AppImpl, TraceImpl, AppCtx, TraceCtx, but I guess fixing it is out of scope of this CL.",
+      "range": {
+        "startLine": 430,
+        "startChar": 0,
+        "endLine": 431,
+        "endChar": 26
+      },
+      "revId": "3bf2fc2f885930ea5a4b912212cf8ed632939ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
