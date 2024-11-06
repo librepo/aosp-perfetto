@@ -208,6 +208,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28b96ce6_12b33dfa",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+        "patchSetId": 71
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T15:51:11Z",
+      "side": 1,
+      "message": "\u003e though that seems to make things slower\n\nVery unclear to me how that would make things slower? In the end it\u0027s the same amount of code being run just in a different order.",
+      "parentUuid": "36e3f638_0a8965f2",
+      "range": {
+        "startLine": 105,
+        "startChar": 29,
+        "endLine": 106,
+        "endChar": 26
+      },
+      "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fbcf4fc5_e7f266b6",
         "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
         "patchSetId": 71
@@ -489,6 +513,30 @@
       "side": 1,
       "message": "the arg_set_id will be the same as the one in the original args table, so we can join in the same way we currently do except instead of using the args table we use the inflated table... wdym there\u0027s no key to join on",
       "parentUuid": "c17e9c7d_7ead7dbf",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 37
+      },
+      "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ead32d9c_85c53d1c",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/tables.py",
+        "patchSetId": 71
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T15:51:11Z",
+      "side": 1,
+      "message": "But implementing this way means that you cannot remove arg_set_id in the future as we wanted. This works for now but will be a big blocker for doing that.",
+      "parentUuid": "f8cfcf87_9bf9f14b",
       "range": {
         "startLine": 89,
         "startChar": 0,
