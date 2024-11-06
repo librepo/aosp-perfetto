@@ -545,6 +545,30 @@
       },
       "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6ecd321_59fec40f",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/tables.py",
+        "patchSetId": 71
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1895271
+      },
+      "writtenOn": "2024-11-06T16:58:31Z",
+      "side": 1,
+      "message": "In the interim we still need a way to associate each unique proto with each collection of args in the args_with_defaults table.... short of also adding a `base64_proto` column in the args_with_defaults table i\u0027m not sure how to proceed here. We could alternative do `row_id` from the static table but that would lead to repeats i think.",
+      "parentUuid": "ead32d9c_85c53d1c",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 37
+      },
+      "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
