@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6baf2973_a071511f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T13:48:51Z",
+      "side": 1,
+      "message": "Can we split this CL into two parts: the proto and the parsing/UI",
+      "revId": "4e1f0eb391bdfbb7b3b45c8f0b51295401f9efb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ee88b0_60ed88c9",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3833,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T13:48:51Z",
+      "side": 1,
+      "message": "As the name suggests, this is a legacy method which I am slowly working on removing. Can we add just use InternTrack instead and use the event_type as a dimension?",
+      "range": {
+        "startLine": 3831,
+        "startChar": 66,
+        "endLine": 3833,
+        "endChar": 45
+      },
+      "revId": "4e1f0eb391bdfbb7b3b45c8f0b51295401f9efb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e19fed53_0499b434",
         "filename": "ui/src/core_plugins/global_groups/index.ts",
         "patchSetId": 1
@@ -14,6 +54,30 @@
       "writtenOn": "2024-11-06T13:27:23Z",
       "side": 1,
       "message": "@lalitm@google.com for this grouping in order to remove the prefix of \"CPM_\" i was add a separate function like \"groupGlobalIostatTracks\". \n\nWould that be the right approach or any other way to remove the prefix we added for better ui.",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 66
+      },
+      "revId": "4e1f0eb391bdfbb7b3b45c8f0b51295401f9efb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42260a33_9e281aec",
+        "filename": "ui/src/core_plugins/global_groups/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T13:48:51Z",
+      "side": 1,
+      "message": "In the modern day, the correct thing would be to add a plugin for this (see aosp/3239234 for how someone added a plugin externally). That would allow you to control exactly how you want this to be visualized (including track names etc).\n\nOne thing I would please ask: CPM is such a mysterious name, no one outside your team understand what it means. Please add make the track name more clear on what it means.",
+      "parentUuid": "e19fed53_0499b434",
       "range": {
         "startLine": 77,
         "startChar": 6,
