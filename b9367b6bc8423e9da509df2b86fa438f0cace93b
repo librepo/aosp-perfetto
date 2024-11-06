@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd1d1d2_72329790",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-06T21:34:47Z",
+      "side": 1,
+      "message": "long time no see :)",
+      "revId": "b9367b6bc8423e9da509df2b86fa438f0cace93b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3809206_99f06425",
+        "filename": "src/profiling/perf/traced_perf.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-06T21:34:47Z",
+      "side": 1,
+      "message": "can you use \"perfetto/ext/base/getopt.h\"  so we are consistent with perfetto_cmd?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b2b96f43_78b6e0e5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/traced_perf.cc",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/profiling/perf/traced_perf.cc",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "#include \"perfetto/ext/base/getopt.h\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b9367b6bc8423e9da509df2b86fa438f0cace93b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
