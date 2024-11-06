@@ -397,6 +397,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d827a7_dc0b40d9",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+        "patchSetId": 71
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1895271
+      },
+      "writtenOn": "2024-11-06T21:01:56Z",
+      "side": 1,
+      "message": "done in aosp/3339755",
+      "parentUuid": "2c584e4a_9e425696",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 1
+      },
+      "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "811d0dfb_76a5aee0",
@@ -462,6 +486,30 @@
       "side": 1,
       "message": "this check is there because we have repeated arg_set_ids in the table which I assume means the corresponding encoded protos will be the same... am i misunderstanding something about why this occurs?",
       "parentUuid": "811d0dfb_76a5aee0",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 49
+      },
+      "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3596d56b_e1ae7d7f",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+        "patchSetId": 71
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1895271
+      },
+      "writtenOn": "2024-11-06T21:01:56Z",
+      "side": 1,
+      "message": "changed to use base64_proto_id",
+      "parentUuid": "845a0f22_b75ea293",
       "range": {
         "startLine": 174,
         "startChar": 0,
@@ -801,6 +849,30 @@
       "side": 1,
       "message": "Yeah ok that\u0027s enough that it\u0027s worth improving.\n\nWe can take advantage of the string interning of trace processor here: can I ask that you add another integer column to the winscope tables called `base64_proto_id` which is populated with the raw string id of the table and use that as the join key here? Would remove the dependency on args.",
       "parentUuid": "2b9191f1_e6755625",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 37
+      },
+      "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adfe4943_5867f879",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/tables.py",
+        "patchSetId": 71
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1895271
+      },
+      "writtenOn": "2024-11-06T21:01:56Z",
+      "side": 1,
+      "message": "Done - added extra columns in aosp/3337935 and then changed arg_set_id tracking set to track the string id",
+      "parentUuid": "9c394e61_4ecde4df",
       "range": {
         "startLine": 89,
         "startChar": 0,
