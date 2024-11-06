@@ -65,6 +65,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f510d4f7_f2988c11",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-11-06T13:36:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80974204_9df7cf04",
+      "range": {
+        "startLine": 478,
+        "startChar": 30,
+        "endLine": 478,
+        "endChar": 34
+      },
+      "revId": "259bc4f3d836c164bf634aa88c33fcec91caafb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45d43b3e_07aa9ebd",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-11-06T13:36:58Z",
+      "side": 1,
+      "message": "No, because of \\r. It\u0027s removing the previous line, so it\u0027s just one changing line. Without it it was too quiet and I didn\u0027t know if anything is happening.",
+      "parentUuid": "47ab4995_9d5041ac",
+      "range": {
+        "startLine": 478,
+        "startChar": 0,
+        "endLine": 478,
+        "endChar": 60
+      },
+      "revId": "259bc4f3d836c164bf634aa88c33fcec91caafb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89d2ac87_0e357e98",
@@ -102,6 +150,30 @@
           ]
         }
       ],
+      "revId": "259bc4f3d836c164bf634aa88c33fcec91caafb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f5085f7_78f297ea",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-11-06T13:36:58Z",
+      "side": 1,
+      "message": "No, I wanted \\r to remove the `Ran X tests` line to make it cleaner.",
+      "parentUuid": "89d2ac87_0e357e98",
+      "range": {
+        "startLine": 479,
+        "startChar": 31,
+        "endLine": 480,
+        "endChar": 35
+      },
       "revId": "259bc4f3d836c164bf634aa88c33fcec91caafb0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
