@@ -5183,7 +5183,7 @@ perfetto_proto_library(
         ":protos_perfetto_trace_track_event_protos",
     ],
     exports = [
-        ":protos_perfetto_trace_track_event_protos",
+        ":protos_perfetto_trace_track_event__TYPE__protos",
     ],
 )
 
@@ -5297,7 +5297,7 @@ perfetto_proto_library(
         ":protos_perfetto_trace_android_winscope_common_protos",
     ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto,
     exports = [
-        ":protos_perfetto_trace_android_winscope_common_protos",
+        ":protos_perfetto_trace_android_winscope_common__TYPE__protos",
     ],
 )
 
@@ -5704,7 +5704,7 @@ perfetto_proto_library(
         ":protos_perfetto_trace_translation_protos",
     ],
     exports = [
-        ":protos_perfetto_trace_track_event_protos",
+        ":protos_perfetto_trace_track_event__TYPE__protos",
     ],
 )
 
@@ -6112,7 +6112,7 @@ perfetto_proto_library(
         ":protos_perfetto_trace_track_event_protos",
     ],
     exports = [
-        ":protos_perfetto_trace_track_event_protos",
+        ":protos_perfetto_trace_track_event__TYPE__protos",
     ],
 )
 
