@@ -230,6 +230,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddfa8f78_010be177",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+        "patchSetId": 71
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1895271
+      },
+      "writtenOn": "2024-11-06T17:16:30Z",
+      "side": 1,
+      "message": "yeah ignore me, wasn\u0027t using the table properly",
+      "parentUuid": "28b96ce6_12b33dfa",
+      "range": {
+        "startLine": 105,
+        "startChar": 29,
+        "endLine": 106,
+        "endChar": 26
+      },
+      "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbcf4fc5_e7f266b6",
@@ -297,6 +321,30 @@
           ]
         }
       ],
+      "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2901e067_5c3a6cbd",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+        "patchSetId": 71
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1895271
+      },
+      "writtenOn": "2024-11-06T17:16:30Z",
+      "side": 1,
+      "message": "completely out of TP? was hoping to move it into `src/trace_processor/importers/proto/winscope` which is where the hardcoding is copied from anyway",
+      "parentUuid": "fbcf4fc5_e7f266b6",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 1
+      },
       "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -609,6 +657,30 @@
       "side": 1,
       "message": "Actually the most useful query would probs be `select arg_set_id, count() from \u003csome winscope table\u003e group by 1 order by 2 desc`",
       "parentUuid": "b0944b3b_f74463ce",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 37
+      },
+      "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b9191f1_e6755625",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/tables.py",
+        "patchSetId": 71
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1895271
+      },
+      "writtenOn": "2024-11-06T17:16:30Z",
+      "side": 1,
+      "message": "i think the most problematic would be surface flinger layers traces e.g. for a 30s SF trace, there are 662 arg set ids with a count greater than 2, and 63 of them have a count of 500\n\nthat seems like an awful lot of repeats... how many were you anticipating would be reasonable?",
+      "parentUuid": "90656aa1_7efdfafd",
       "range": {
         "startLine": 89,
         "startChar": 0,
