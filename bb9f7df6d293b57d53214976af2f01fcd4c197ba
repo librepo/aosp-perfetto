@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcd763f5_27217b19",
+        "filename": "src/trace_processor/importers/proto/winscope/winscope_module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T13:37:15Z",
+      "side": 1,
+      "message": "Why do we need a field for this. This is only called in the constructor.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "36be11d6_7e490a6d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/winscope/winscope_module.cc",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "      args_parser_{*context-\u003edescriptor_pool_.get()},\n"
+            },
+            {
+              "path": "src/trace_processor/importers/proto/winscope/winscope_module.cc",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "  context-\u003edescriptor_pool_-\u003eAddFromFileDescriptorSet(kWinscopeDescriptor.data(),\n                                                      kWinscopeDescriptor.size());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bb9f7df6d293b57d53214976af2f01fcd4c197ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
