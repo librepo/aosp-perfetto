@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cb32159_0c017291",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-06T11:49:34Z",
+      "side": 1,
+      "message": "A few comments but on the whole I think this is a pragmatic approach.",
+      "revId": "3e73eaa9901c9a9a4fcc56b87f083bf6ad22e977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf83a397_7e38f9cb",
+        "filename": "ui/src/core/app_impl.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-06T11:49:34Z",
+      "side": 1,
+      "message": "While you\u0027re here... readonly?",
+      "range": {
+        "startLine": 142,
+        "startChar": 10,
+        "endLine": 142,
+        "endChar": 16
+      },
+      "revId": "3e73eaa9901c9a9a4fcc56b87f083bf6ad22e977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e17e6a5_aefdc17c",
+        "filename": "ui/src/core/app_impl.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-06T11:49:34Z",
+      "side": 1,
+      "message": "readonly",
+      "range": {
+        "startLine": 144,
+        "startChar": 10,
+        "endLine": 144,
+        "endChar": 22
+      },
+      "revId": "3e73eaa9901c9a9a4fcc56b87f083bf6ad22e977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9b50bf7_44ea972a",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-06T11:49:34Z",
+      "side": 1,
+      "message": "I think two functions would be clearer here:\n\n```\npages.registerPage()\npages.registerPageWithTrace()\n```\n\n\nThe ExactlyOne\u003cT\u003e is clever but possibly a bit too clever. We could use it internally but as an external API I think it has the potential to confuse.",
+      "range": {
+        "startLine": 317,
+        "startChar": 8,
+        "endLine": 317,
+        "endChar": 20
+      },
+      "revId": "3e73eaa9901c9a9a4fcc56b87f083bf6ad22e977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df7d2794_c6b89649",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-06T11:49:34Z",
+      "side": 1,
+      "message": "Why do we have to import some interface from some random place, where it would be much more readable to just define an interface that describes exactly what this component needs and nothing more.\n\nI.e.\n```\ninterface ViewerPageAttrs {\n  trace: TraceImpl;\n}\n```",
+      "range": {
+        "startLine": 95,
+        "startChar": 52,
+        "endLine": 95,
+        "endChar": 74
+      },
+      "revId": "3e73eaa9901c9a9a4fcc56b87f083bf6ad22e977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
