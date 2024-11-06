@@ -21,17 +21,25 @@ import {
 } from '../public/sidebar';
 import {raf} from './raf_scheduler';
 
+
+export type SidebarMenuItemInternal = SidebarMenuItem & {
+  id: string;
+};
+
 export class SidebarManagerImpl implements SidebarManager {
   private _sidebarVisibility: SidebarVisibility;
-  readonly menuItems = new Registry<SidebarMenuItem>((m) => m.commandId);
+  private lastId = 0;
+
+  readonly menuItems = new Registry<SidebarMenuItemInternal>((m) => m.id);
 
   constructor(public readonly sidebarEnabled: SidebarEnabled) {
     this._sidebarVisibility =
       sidebarEnabled === 'ENABLED' ? 'VISIBLE' : 'HIDDEN';
   }
 
-  addMenuItem(menuItem: SidebarMenuItem): Disposable {
-    return this.menuItems.register(menuItem);
+  addMenuItem(item: SidebarMenuItem): Disposable {
+    const itemInt : SidebarMenuItemInternal = {...item, id: `${++this.lastId}`};
+    return this.menuItems.register(itemInt);
   }
 
   public get sidebarVisibility() {

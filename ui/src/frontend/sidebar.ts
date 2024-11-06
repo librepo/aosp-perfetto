@@ -37,11 +37,14 @@ import {
 } from './trace_converter';
 import {openInOldUIWithSizeCheck} from './legacy_trace_viewer';
 import {formatHotkey} from '../base/hotkeys';
-import {SidebarMenuItem} from '../public/sidebar';
+import {SIDEBAR_SECTIONS, SidebarMenuItem, SidebarSection} from '../public/sidebar';
 import {AppImpl} from '../core/app_impl';
 import {Trace} from '../public/trace';
 import {removeFalsyValues} from '../base/array_utils';
 import {OptionalTraceImplAttrs, TraceImpl} from '../core/trace_impl';
+import {Command} from '../public/command';
+import {SidebarMenuItemInternal} from '../core/sidebar_manager';
+import {getOrCreate} from '../base/utils';
 
 const GITILES_URL =
   'https://android.googlesource.com/platform/external/perfetto';
@@ -571,6 +574,13 @@ class HiringBanner implements m.ClassComponent {
 export class Sidebar implements m.ClassComponent<OptionalTraceImplAttrs> {
   private _redrawWhileAnimating = new Animation(() => raf.scheduleFullRedraw());
   private _asyncJobPending = new Set<string>();
+  private _sectionExpanded = new Map<string, boolean>();
+
+  constructor() {
+    for (const section of SIDEBAR_SECTIONS) {
+      this._sectionExpanded.set(section.id, true);
+    }
+  }
 
   view({attrs}: m.CVnode<OptionalTraceImplAttrs>) {
     if (AppImpl.instance.sidebar.sidebarEnabled === 'DISABLED') {
@@ -695,25 +705,96 @@ export class Sidebar implements m.ClassComponent<OptionalTraceImplAttrs> {
     );
   }
 
-  // creates the onClick handlers for the items which provided an
-  // (async)function in the `a`. If `a` is a url, instead, just return null.
-  // We repeate this in view() passes and not in the constructor because new
-  // sidebar items can be added by plugins at any time.
+  private renderSection(section: SidebarSection) {
+    // if (section.appendOpenedTraceTitle && attrs.trace?.traceInfo.traceTitle) {
+    //   const {traceTitle, traceUrl} = attrs.trace?.traceInfo;
+    //   vdomItems.unshift(m('li', createTraceLink(traceTitle, traceUrl)));
+    // }
+    const expanded = getOrCreate(this._sectionExpanded, section.id, () => true);
+    return m(
+      `section${expanded ? '.expanded' : ''}`,
+      m(
+        '.section-header',
+        {
+          onclick: () => {
+            this._sectionExpanded.set(section.id, !expanded);
+            raf.scheduleFullRedraw();
+          },
+        },
+        m('h1', {title: section.title}, section.title),
+        m('h2', section.summary),  // TODO here
+      ),
+      m('.section-content', m('ul', vdomItems)),
+    );
+  }
+
+  private renderItem(item: SidebarMenuItemInternal): m.Child {
+    let css = '';
+    let href = '#';
+    let disabled = false;
+    let target = null;
+    let command: Command | undefined = undefined;
+    let commandTitle = '';
+    let onclickAction: () => unknown | Promise<unknown> = () => {};
+
+    if (item.isDisabled !== undefined) {
+      const disabledReason = item.isDisabled();
+      if (disabledReason !== '') {
+        disabled = true;
+        onclickAction = () => alert(disabledReason);
+      }
+    } else if (item.commandId !== undefined) {
+      const cmdMgr = AppImpl.instance.commands;
+      command = cmdMgr.hasCommand(item.commandId ?? '')
+        ? cmdMgr.getCommand(item.commandId)
+        : undefined;
+      if (command === undefined) {
+        disabled = true;
+        commandTitle = 'Command Not found';
+      } else {
+        commandTitle = command.name;
+        onclickAction = cmdMgr.runCommand(item.commandId);
+      }
+    } else if (item.action !== undefined) {
+      onclickAction = item.action;
+    } else if (item.href !== undefined) {
+      href = item.href;
+      target = href.startsWith('#') ? null : '_blank';
+    }
+    const title = item.title.length > 0 ? item.title : commandTitle;
+
+    let attrs = {
+      onclick: this.wrapClickHandler(item.id, onclickAction),
+      href,
+      target,
+      disabled,
+      id: item.id,
+    };
+
+    if (this._asyncJobPending.has(item.id)) {
+      css = '.pending';
+    }
+    // if (item.internalUserOnly && !globals.isInternalUser) {
+    //   continue;
+    // }
+
+    return m(
+      'li',
+      m(`a${css}`, attrs, m('i.material-icons', item.icon), title),
+    );
+  }
+
+  // Creates the onClick handlers for the items which provided a function in the
+  // `action` member. The function can be either sync or async.
   // What we want to achieve here is the following:
-  // - We want to allow plugins that contribute to the sidebar to just specify
-  //   either string URLs or (async) functions as actions for a sidebar menu.
-  // - When they specify an async function, we want to render a spinner, next
-  //   to the menu item, until the promise is resolved.
+  // - If the action is async (returns a Promise), we want to render a spinner,
+  //   next to the menu item, until the promise is resolved.
   // - [Minor] we want to call e.preventDefault() to override the behaviour of
   //   the <a href='#'> which gets rendered for accessibility reasons.
-  private wrapClickHandler(item: SectionItem) {
-    // item.a can be either a function or a URL. In the latter case, we
-    // don't need to generate any onclick handler.
-    const itemAction = item.a;
-    if (typeof itemAction !== 'function') {
-      return null;
-    }
-    const itemId = item.t;
+  private wrapClickHandler(
+    itemId: string,
+    itemAction: () => unknown | Promise<unknown>,
+  ) {
     return (e: Event) => {
       e.preventDefault(); // Make the <a href="#"> a no-op.
       const res = itemAction();
