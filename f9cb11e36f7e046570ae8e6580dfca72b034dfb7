@@ -128,6 +128,53 @@
       },
       "revId": "f9cb11e36f7e046570ae8e6580dfca72b034dfb7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dad1dd6_3f26b697",
+        "filename": "gn/proto_library.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T05:20:47Z",
+      "side": 1,
+      "message": "Not having any comments explaining makes this is very confusing.",
+      "parentUuid": "f4a321b8_6ca9704c",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 37
+      },
+      "revId": "f9cb11e36f7e046570ae8e6580dfca72b034dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "289add64_0f6e7113",
+        "filename": "gn/proto_library.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T05:20:47Z",
+      "side": 1,
+      "message": "You need to change this to only look at the real public deps rather than the public deps you are adding for recursive configs.",
+      "range": {
+        "startLine": 327,
+        "startChar": 18,
+        "endLine": 331,
+        "endChar": 7
+      },
+      "revId": "f9cb11e36f7e046570ae8e6580dfca72b034dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
