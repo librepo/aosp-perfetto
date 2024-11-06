@@ -569,6 +569,30 @@
       },
       "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0944b3b_f74463ce",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/tables.py",
+        "patchSetId": 71
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T17:00:40Z",
+      "side": 1,
+      "message": "\u003e  We could alternative do row_id from the static table but that would lead to repeats i think.\n\nYes this is what I was suggesting above. How big a problem is this in practice? Can you do some empirical analysis on Winscope traces to check how much the interning of args is helping (i.e. some query like `select distinct arg_set_id from \u003csome winscope table\u003e`)? Because if the args are non unique, this is a irrelevant concern.",
+      "parentUuid": "b6ecd321_59fec40f",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 37
+      },
+      "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
