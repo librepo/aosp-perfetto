@@ -94,6 +94,30 @@
       },
       "revId": "ed60f8ef2db9d1431759810cf5fc66104e264192",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8999d29_0b5e7221",
+        "filename": "src/trace_processor/util/winscope_proto_mapping.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T21:45:15Z",
+      "side": 1,
+      "message": "Yes we need an inner namespace or the function names need to be made more specific.  `GetProtoName` is too generic to live in the util namespace.",
+      "parentUuid": "085382de_bb2b87e0",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "ed60f8ef2db9d1431759810cf5fc66104e264192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
