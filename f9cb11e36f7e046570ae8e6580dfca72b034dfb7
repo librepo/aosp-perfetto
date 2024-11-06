@@ -81,6 +81,29 @@
       },
       "revId": "f9cb11e36f7e046570ae8e6580dfca72b034dfb7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44995dd6_9ed9471e",
+        "filename": "gn/proto_library.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T04:47:33Z",
+      "side": 1,
+      "message": "If you have public_configs below, why do you need this? Honestly it smells really wrong to me if a RBE implementation requires the use of public_deps for everything proto related.\n\nThis is what is causing the diff: if you just added this to deps instead of public_deps, the diff in BUILD should disappear.",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 37
+      },
+      "revId": "f9cb11e36f7e046570ae8e6580dfca72b034dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
