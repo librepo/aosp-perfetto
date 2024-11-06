@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a40bc52_2b37a11e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-06T15:07:31Z",
+      "side": 1,
+      "message": "I have a somewhat shared feeling. \nThe current complexity comes from the fact that we have N instances per trace, plus one \"real thing\" that owns the state of everything.\nTBH i\u0027ve been questioning myself if we did over-did all that design by wanting to maintain one identity per plugin. so far we don\u0027t make a great use of it (really only injecting pluginId into track and similar).\nIf we decided that there is a single object around for everybody, we could collapse everything into App(Impl) and Trace(Impl).\nBut I feel it\u0027s still early days and so far is not much maintaineance, so it\u0027s a bit early to call it off.\nLet\u0027s see how it evolves in the next year. If we end up not making a strong use of it i\u0027d be in favour of switcthing to a model where:\n\nTraceCtx \u003d\u003d TraceImpl \u003d\u003d 1 total instance per trace passed to all plugins\nAppCtx \u003d\u003d AppImpl \u003d\u003d 1 total instance overall",
+      "parentUuid": "30a1b6eb_f7d95742",
+      "revId": "3bf2fc2f885930ea5a4b912212cf8ed632939ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9f5a8bf_3f94bd1a",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-11-06T13:34:20Z",
       "side": 1,
       "message": "I see what you\u0027re trying to do, but I\u0027m not a huge fan of this.\n\n* This comment could go out of date.\n* __ doesn\u0027t mean anything in JS.\n\n\nSomething is wrong with the structure of AppImpl, TraceImpl, AppCtx, TraceCtx, but I guess fixing it is out of scope of this CL.",
+      "range": {
+        "startLine": 430,
+        "startChar": 0,
+        "endLine": 431,
+        "endChar": 26
+      },
+      "revId": "3bf2fc2f885930ea5a4b912212cf8ed632939ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2873aa4d_ad25014e",
+        "filename": "ui/src/core/trace_impl.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-06T15:07:31Z",
+      "side": 1,
+      "message": "IMHO I don\u0027t think the issue here is the structure of things. This is mainly a way to workaround the fact that typescript doesn\u0027t have the concept \"friend class\".\nIn python this would be way to say \"if it starts with an underscore, it\u0027s a signal you shouln\u0027t use it\"\n\nThe only way I know in TS to address is is to use Symbol (like in dispose) and use a symbol that is only known by AppImpl and TraceImpl. but that seems overkill.",
+      "parentUuid": "a9f5a8bf_3f94bd1a",
       "range": {
         "startLine": 430,
         "startChar": 0,
