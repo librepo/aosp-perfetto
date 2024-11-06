@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06512406_2c9b2140",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-11-06T18:20:59Z",
+      "side": 1,
+      "message": "Does this improve things? My testing indicated that the Debuggable builds basically contended on the JIT threads - so this was nothing that we could control from the app side",
+      "revId": "a36fea4d858352b0bfe106d028faeec273b0b842",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
