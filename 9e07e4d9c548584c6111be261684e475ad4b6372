@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27bcefe7_b46855c0",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T14:31:14Z",
+      "side": 0,
+      "message": "Can we remove all the second-order stuff (e.g. COLUMN_ANNOTATION_PATTERN) which is no longer relevant now this is gone?",
+      "range": {
+        "startLine": 118,
+        "startChar": 19,
+        "endLine": 118,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ba6b7336_3ec44063",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "python/generators/sql_processing/docs_parse.py",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "9e07e4d9c548584c6111be261684e475ad4b6372",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

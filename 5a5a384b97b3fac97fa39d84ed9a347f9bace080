@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52983599_ba84786d",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T14:31:14Z",
+      "side": 1,
+      "message": "Honestly wouldn\u0027t even bother with this, I\u0027d rip out the parsing code entirely.",
+      "range": {
+        "startLine": 214,
+        "startChar": 12,
+        "endLine": 218,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "20774f68_04a11296",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "python/generators/sql_processing/docs_parse.py",
+              "range": {
+                "startLine": 210,
+                "startChar": 0,
+                "endLine": 216,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "5a5a384b97b3fac97fa39d84ed9a347f9bace080",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
