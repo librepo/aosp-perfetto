@@ -16,6 +16,64 @@
       "message": "PTAL, thanks!",
       "revId": "e5ae82c04abf88b09ba517c04bd9e76b57778c27",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "685c5ada_156ca260",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T17:13:06Z",
+      "side": 1,
+      "message": "Fantastic, huge +1 from me.",
+      "revId": "e5ae82c04abf88b09ba517c04bd9e76b57778c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dc08a33_842b2103",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidDesktopMode/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T17:13:06Z",
+      "side": 1,
+      "message": "Why is there an addEventListener here?",
+      "range": {
+        "startLine": 41,
+        "startChar": 38,
+        "endLine": 42,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "38f742aa_0f060d7b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidDesktopMode/index.ts",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "    await this.trace.engine.query(INCLUDE_DESKTOP_MODULE_QUERY);\n    await this.registerTrack(QUERY);\n    this.trace.commands.registerCommand({\n      id: \u0027dev.perfetto.DesktopMode#AddTrackDesktopWindowss\u0027,\n      name: \u0027Add Track: \u0027 + TRACK_NAME,\n      callback: () \u003d\u003e this.addSimpleTrack(),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e5ae82c04abf88b09ba517c04bd9e76b57778c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
