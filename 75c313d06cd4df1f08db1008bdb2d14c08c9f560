@@ -593,6 +593,30 @@
       },
       "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90656aa1_7efdfafd",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/tables.py",
+        "patchSetId": 71
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T17:01:26Z",
+      "side": 1,
+      "message": "Actually the most useful query would probs be `select arg_set_id, count() from \u003csome winscope table\u003e group by 1 order by 2 desc`",
+      "parentUuid": "b0944b3b_f74463ce",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 37
+      },
+      "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
