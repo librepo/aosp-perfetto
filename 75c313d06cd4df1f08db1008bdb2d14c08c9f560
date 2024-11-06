@@ -1,0 +1,430 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edaebf2d_6b00195d",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+        "patchSetId": 71
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T14:36:32Z",
+      "side": 1,
+      "message": "Creating a vector of rows only to later insert them into a table is really inefficient. Why not just insert as we go?",
+      "range": {
+        "startLine": 105,
+        "startChar": 29,
+        "endLine": 106,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "07a989f2_faac66fd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "  explicit Delegate(StringPool* pool, const uint32_t arg_set_id, Row\u0026 row)\n      : pool_(pool), arg_set_id_(arg_set_id), row_(row) {}\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "    row_.int_value \u003d res;\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "    row_.int_value \u003d res;\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "    row_.string_value \u003d pool_-\u003eInternString(base::StringView((res.ToStdString())));\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "    row_.string_value \u003d pool_-\u003eInternString(base::StringView(res));\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "    row_.real_value \u003d res;\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "    row_.int_value \u003d res;\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "    row_.string_value \u003d pool_-\u003eInternString(base::StringView((res.ToStdString())));\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "  void AddNull(const Key\u0026 key) override {}\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "  Row\u0026 row_;\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 168,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 176,
+                "startChar": 0,
+                "endLine": 176,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cRow\u003e rows;\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 187,
+                "startChar": 0,
+                "endLine": 188,
+                "endChar": 0
+              },
+              "replacement": "    Row row;\n    row.arg_set_id \u003d arg_set_id;\n    Delegate delegate(string_pool, arg_set_id, row);\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 193,
+                "startChar": 0,
+                "endLine": 193,
+                "endChar": 0
+              },
+              "replacement": "    rows.push_back(row);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbcf4fc5_e7f266b6",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+        "patchSetId": 71
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T14:36:32Z",
+      "side": 1,
+      "message": "As I said before, I would ask this live outside of TP.",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "71c87baf_de0587da",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 217,
+                "startChar": 0,
+                "endLine": 218,
+                "endChar": 0
+              },
+              "replacement": "  auto status_or_proto_name \u003d util::GetProtoName(table_name);\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 223,
+                "startChar": 0,
+                "endLine": 224,
+                "endChar": 0
+              },
+              "replacement": "  auto allowed_fields \u003d util::GetAllowedFields(table_name);\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 225,
+                "startChar": 0,
+                "endLine": 228,
+                "endChar": 0
+              },
+              "replacement": "      util::MakeRows(*static_table, *status_or_proto_name,\n                     allowed_fields ? \u0026allowed_fields.value() : nullptr,\n                     *context_-\u003edescriptor_pool_, string_pool_);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "811d0dfb_76a5aee0",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+        "patchSetId": 71
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T14:36:32Z",
+      "side": 1,
+      "message": "I don\u0027t think this can possibly work: you really want to inflate once per base64 row now. arg_set_id is now no longer relevant at all.",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4ed5fd2a_2ce01cee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 175,
+                "startChar": 0,
+                "endLine": 176,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 179,
+                "startChar": 0,
+                "endLine": 183,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bfe6cc1_c1dbe097",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+        "patchSetId": 71
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T14:36:32Z",
+      "side": 1,
+      "message": "You can use RETURN_IF_ERROR to make this easier to read. Here and below.",
+      "range": {
+        "startLine": 187,
+        "startChar": 53,
+        "endLine": 192,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6ab2b424_7ea6076d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 188,
+                "startChar": 0,
+                "endLine": 193,
+                "endChar": 0
+              },
+              "replacement": "    RETURN_IF_ERROR(args_parser.ParseMessage(cb, proto_name, allowed_fields,\n                                             delegate, nullptr, true));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4914b748_17333254",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/tables.py",
+        "patchSetId": 71
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T14:36:32Z",
+      "side": 1,
+      "message": "__intrinsic_winscope_proto_to_args_with_defaults: as we agreed at the start, this is something basically only winscope wants, no one else needs this. Please also name all the classes etc appropriately.",
+      "range": {
+        "startLine": 86,
+        "startChar": 14,
+        "endLine": 86,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a8bc5496_55a692e3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/tables.py",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "    sql_name\u003d\u0027__intrinsic_winscope_proto_to_args_with_defaults\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c17e9c7d_7ead7dbf",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/tables.py",
+        "patchSetId": 71
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T14:36:32Z",
+      "side": 1,
+      "message": "How are you planning on joining on this later? There is now no key that you can join on anymore. Shouldn\u0027t this be table_id or something instead?",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dd13db4e_9cfade34",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/tables.py",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "        C(\u0027table_id\u0027, CppUint32()),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "75c313d06cd4df1f08db1008bdb2d14c08c9f560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
