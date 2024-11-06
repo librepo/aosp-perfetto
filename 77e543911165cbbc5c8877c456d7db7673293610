@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "848dd0d9_da093672",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/winscope_proto_to_args_with_defaults.cc",
+        "patchSetId": 78
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T21:20:19Z",
+      "side": 1,
+      "message": "Can we not use the id column instead?",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4305ec04_86457a0d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/winscope_proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 131,
+                "startChar": 0,
+                "endLine": 132,
+                "endChar": 0
+              },
+              "replacement": "  std::unordered_set\u003cuint32_t\u003e inflated_protos;\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/winscope_proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "    if (inflated_protos.count(base64_proto_id) \u003e 0) {\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/intrinsics/table_functions/winscope_proto_to_args_with_defaults.cc",
+              "range": {
+                "startLine": 139,
+                "startChar": 0,
+                "endLine": 140,
+                "endChar": 0
+              },
+              "replacement": "    inflated_protos.insert(base64_proto_id);\n    const auto* raw_proto \u003d it.Get(base_64_proto_col_idx).AsString();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "77e543911165cbbc5c8877c456d7db7673293610",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
