@@ -50,6 +50,30 @@
       ],
       "revId": "bb9f7df6d293b57d53214976af2f01fcd4c197ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f51a55ef_52d0d00d",
+        "filename": "src/trace_processor/importers/proto/winscope/winscope_module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1895271
+      },
+      "writtenOn": "2024-11-06T14:20:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcd763f5_27217b19",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 45
+      },
+      "revId": "bb9f7df6d293b57d53214976af2f01fcd4c197ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
