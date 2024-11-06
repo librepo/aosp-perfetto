@@ -12,10 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {
-  SimpleSliceTrack,
-  SimpleSliceTrackConfig,
-} from '../../frontend/simple_slice_track';
+import {createQuerySliceTrack} from '../../public/lib/tracks/query_slice_track';
 import {PerfettoPlugin} from '../../public/plugin';
 import {Trace} from '../../public/trace';
 import {TrackNode} from '../../public/workspace';
@@ -39,38 +36,39 @@ const TRACK_URI = '/desktop_windows';
 export default class implements PerfettoPlugin {
   static readonly id = 'dev.perfetto.AndroidDesktopMode';
 
-  async onTraceLoad(ctx: Trace): Promise<void> {
-    ctx.addEventListener('traceready', async () => {
-      await ctx.engine.query(INCLUDE_DESKTOP_MODULE_QUERY);
-      this.registerTrack(ctx, QUERY);
-      ctx.commands.registerCommand({
+  constructor(private readonly trace: Trace) {}
+
+  async onTraceLoad(): Promise<void> {
+    this.trace.addEventListener('traceready', async () => {
+      await this.trace.engine.query(INCLUDE_DESKTOP_MODULE_QUERY);
+      await this.registerTrack(QUERY);
+      this.trace.commands.registerCommand({
         id: 'dev.perfetto.DesktopMode#AddTrackDesktopWindowss',
         name: 'Add Track: ' + TRACK_NAME,
-        callback: () => this.addSimpleTrack(ctx),
+        callback: () => this.addSimpleTrack(),
       });
     });
   }
 
-  private registerTrack(_ctx: Trace, sql: string) {
-    const config: SimpleSliceTrackConfig = {
+  private async registerTrack(sql: string) {
+    const track = await createQuerySliceTrack({
+      trace: this.trace,
+      uri: TRACK_URI,
       data: {
         sqlSource: sql,
         columns: COLUMNS,
       },
-      columns: {ts: 'ts', dur: 'dur', name: 'name'},
-      argColumns: [],
-    };
-    const track = new SimpleSliceTrack(_ctx, {trackUri: TRACK_URI}, config);
-    _ctx.tracks.registerTrack({
+    });
+    this.trace.tracks.registerTrack({
       uri: TRACK_URI,
       title: TRACK_NAME,
       track,
     });
   }
 
-  private addSimpleTrack(_ctx: Trace) {
+  private addSimpleTrack() {
     const trackNode = new TrackNode({uri: TRACK_URI, title: TRACK_NAME});
-    _ctx.workspace.addChildInOrder(trackNode);
+    this.trace.workspace.addChildInOrder(trackNode);
     trackNode.pin();
   }
 }
