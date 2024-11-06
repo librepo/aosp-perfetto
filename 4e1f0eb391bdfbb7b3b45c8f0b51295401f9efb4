@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e19fed53_0499b434",
+        "filename": "ui/src/core_plugins/global_groups/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1951165
+      },
+      "writtenOn": "2024-11-06T13:27:23Z",
+      "side": 1,
+      "message": "@lalitm@google.com for this grouping in order to remove the prefix of \"CPM_\" i was add a separate function like \"groupGlobalIostatTracks\". \n\nWould that be the right approach or any other way to remove the prefix we added for better ui.",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 66
+      },
+      "revId": "4e1f0eb391bdfbb7b3b45c8f0b51295401f9efb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
