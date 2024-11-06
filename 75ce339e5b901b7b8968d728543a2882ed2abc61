@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bb2104c_5c5dc8c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-06T15:40:37Z",
+      "side": 1,
+      "message": "Let\u0027s wait for Perfetto CI +1",
+      "revId": "75ce339e5b901b7b8968d728543a2882ed2abc61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c4bb3ae_1453665e",
+        "filename": "src/traced/probes/ftrace/ftrace_stats.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-06T15:40:37Z",
+      "side": 1,
+      "message": "Let\u0027s put kprobe_stats_pb inside the if branch.\n\nset_kprobe_stats() creates a nested proto message, let\u0027s do it only when required.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2493a40f_45e6b35a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/traced/probes/ftrace/ftrace_stats.cc",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "  if (kprobe_stats.hits || kprobe_stats.misses) {\n    auto* kprobe_stats_pb \u003d writer-\u003eset_kprobe_stats();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "75ce339e5b901b7b8968d728543a2882ed2abc61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
