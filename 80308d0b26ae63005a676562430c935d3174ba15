@@ -1,0 +1,209 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8421e172_f1eccca5",
+        "filename": "src/profiling/perf/frame_pointer_unwinder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-06T13:17:54Z",
+      "side": 1,
+      "message": "uint64_t",
+      "range": {
+        "startLine": 112,
+        "startChar": 68,
+        "endLine": 112,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "66a4f471_5a0da514",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/frame_pointer_unwinder.cc",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": "  if (!process_memory_-\u003eReadFully(static_cast\u003cuint64_t\u003e(fp + sizeof(uint64_t)),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "80308d0b26ae63005a676562430c935d3174ba15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d7a79a8_46c27c86",
+        "filename": "src/profiling/perf/frame_pointer_unwinder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-06T13:17:54Z",
+      "side": 1,
+      "message": "uint64_t",
+      "range": {
+        "startLine": 117,
+        "startChar": 40,
+        "endLine": 117,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a2378b4c_195e6f52",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/frame_pointer_unwinder.cc",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "  if (__builtin_add_overflow(fp, sizeof(uint64_t) * 2, next_sp))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "80308d0b26ae63005a676562430c935d3174ba15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d97c1450_9d59930b",
+        "filename": "src/profiling/perf/frame_pointer_unwinder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-06T13:17:54Z",
+      "side": 1,
+      "message": "uint64_t",
+      "range": {
+        "startLine": 149,
+        "startChar": 40,
+        "endLine": 149,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b4956d3a_841c12c9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/frame_pointer_unwinder.cc",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "  if (__builtin_add_overflow(fp, sizeof(uint64_t) * 2, \u0026result))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "80308d0b26ae63005a676562430c935d3174ba15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ea28f2d_42d59ef4",
+        "filename": "src/profiling/perf/frame_pointer_unwinder.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-06T13:17:54Z",
+      "side": 1,
+      "message": "uint64_t",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6ce8dd44_fec291ea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/frame_pointer_unwinder.h",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": "  uint64_t DecodeFrame(uint64_t fp, uint64_t* ret_addr, uint64_t* sp);\n  bool IsFrameValid(uint64_t fp, uint64_t sp);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "80308d0b26ae63005a676562430c935d3174ba15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca39a3c9_dc841bd1",
+        "filename": "src/profiling/perf/frame_pointer_unwinder_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-06T13:17:54Z",
+      "side": 1,
+      "message": "uint64_t",
+      "range": {
+        "startLine": 213,
+        "startChar": 42,
+        "endLine": 213,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aeffb944_39bbccc0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/frame_pointer_unwinder_unittest.cc",
+              "range": {
+                "startLine": 213,
+                "startChar": 0,
+                "endLine": 214,
+                "endChar": 0
+              },
+              "replacement": "  memory_fake_-\u003eSetData64(0x2000 + sizeof(uint64_t),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "80308d0b26ae63005a676562430c935d3174ba15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
