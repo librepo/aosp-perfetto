@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6bef146a_374a296d",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1006203
+      },
+      "writtenOn": "2024-11-06T18:13:04Z",
+      "side": 1,
+      "message": "Can I remove this TODO comment? since we directly use the enum from the config, it’s impossible to have the unexpected value, IIRC.",
+      "revId": "80308d0b26ae63005a676562430c935d3174ba15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8421e172_f1eccca5",
         "filename": "src/profiling/perf/frame_pointer_unwinder.cc",
         "patchSetId": 13
@@ -38,6 +55,30 @@
           ]
         }
       ],
+      "revId": "80308d0b26ae63005a676562430c935d3174ba15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a513f9b_e2e1317b",
+        "filename": "src/profiling/perf/frame_pointer_unwinder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1006203
+      },
+      "writtenOn": "2024-11-06T18:13:04Z",
+      "side": 1,
+      "message": "What we need here are two pointer sizes corresponding to the architecture. However, since the this FP unwinder doesn’t support 32-bit, it may be better to consistently use uint64 instead.",
+      "parentUuid": "8421e172_f1eccca5",
+      "range": {
+        "startLine": 112,
+        "startChar": 68,
+        "endLine": 112,
+        "endChar": 77
+      },
       "revId": "80308d0b26ae63005a676562430c935d3174ba15",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -83,6 +124,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ccef31_ccdebd5d",
+        "filename": "src/profiling/perf/frame_pointer_unwinder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1006203
+      },
+      "writtenOn": "2024-11-06T18:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d7a79a8_46c27c86",
+      "range": {
+        "startLine": 117,
+        "startChar": 40,
+        "endLine": 117,
+        "endChar": 49
+      },
+      "revId": "80308d0b26ae63005a676562430c935d3174ba15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d97c1450_9d59930b",
@@ -120,6 +185,30 @@
           ]
         }
       ],
+      "revId": "80308d0b26ae63005a676562430c935d3174ba15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beb0fbf0_258f7ced",
+        "filename": "src/profiling/perf/frame_pointer_unwinder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1006203
+      },
+      "writtenOn": "2024-11-06T18:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d97c1450_9d59930b",
+      "range": {
+        "startLine": 149,
+        "startChar": 40,
+        "endLine": 149,
+        "endChar": 49
+      },
       "revId": "80308d0b26ae63005a676562430c935d3174ba15",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -165,6 +254,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0135e486_cea52401",
+        "filename": "src/profiling/perf/frame_pointer_unwinder.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1006203
+      },
+      "writtenOn": "2024-11-06T18:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ea28f2d_42d59ef4",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 11
+      },
+      "revId": "80308d0b26ae63005a676562430c935d3174ba15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f47986ea_34e3cc77",
@@ -206,6 +319,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41ca17de_e2c7b1e7",
+        "filename": "src/profiling/perf/frame_pointer_unwinder_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1006203
+      },
+      "writtenOn": "2024-11-06T18:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f47986ea_34e3cc77",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 34
+      },
+      "revId": "80308d0b26ae63005a676562430c935d3174ba15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca39a3c9_dc841bd1",
@@ -243,6 +380,30 @@
           ]
         }
       ],
+      "revId": "80308d0b26ae63005a676562430c935d3174ba15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91e01423_abdad508",
+        "filename": "src/profiling/perf/frame_pointer_unwinder_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1006203
+      },
+      "writtenOn": "2024-11-06T18:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca39a3c9_dc841bd1",
+      "range": {
+        "startLine": 213,
+        "startChar": 42,
+        "endLine": 213,
+        "endChar": 51
+      },
       "revId": "80308d0b26ae63005a676562430c935d3174ba15",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
