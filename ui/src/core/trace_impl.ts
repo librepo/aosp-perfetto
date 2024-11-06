@@ -17,7 +17,7 @@ import {assertTrue} from '../base/logging';
 import {createStore, Migrate, Store} from '../base/store';
 import {TimelineImpl} from './timeline';
 import {Command} from '../public/command';
-import {EventListeners, Trace} from '../public/trace';
+import {TraceEvents, Trace, AppAndTraceEvents} from '../public/trace';
 import {ScrollToArgs, setScrollToFunction} from '../public/scroll_helper';
 import {TrackDescriptor} from '../public/track';
 import {EngineBase, EngineProxy} from '../trace_processor/engine';
@@ -41,9 +41,11 @@ import {PluginManagerImpl} from './plugin_manager';
 import {RouteArgs} from '../public/route_schema';
 import {CORE_PLUGIN_ID} from './plugin_manager';
 import {Analytics} from '../public/analytics';
-import {getOrCreate} from '../base/utils';
 import {fetchWithProgress} from '../base/http_utils';
 import {TraceInfoImpl} from './trace_info_impl';
+import {addEventListenerToMany, Events} from '../base/events';
+import {PageManagerImpl} from './page_manager';
+import {PageHandler} from '../public/page';
 
 /**
  * Handles the per-trace state of the UI
@@ -70,7 +72,7 @@ class TraceContext implements Disposable {
   readonly scrollHelper: ScrollHelper;
   readonly pivotTableMgr;
   readonly trash = new DisposableStack();
-  readonly eventListeners = new Map<keyof EventListeners, Array<unknown>>();
+  readonly events = new Events(TraceEvents);
 
   // List of errors that were encountered while loading the trace by the TS
   // code. These are on top of traceInfo.importErrors, which is a summary of
@@ -171,6 +173,7 @@ export class TraceImpl implements Trace {
   private trackMgrProxy: TrackManagerImpl;
   private commandMgrProxy: CommandManagerImpl;
   private sidebarProxy: SidebarManagerImpl;
+  private pageMgrProxy: PageManagerImpl;
 
   // This is called by TraceController when loading a new trace, soon after the
   // engine has been set up. It obtains a new TraceImpl for the core. From that
@@ -223,6 +226,14 @@ export class TraceImpl implements Trace {
     this.sidebarProxy = createProxy(ctx.appCtx.sidebarMgr, {
       addMenuItem(menuItem: SidebarMenuItem): Disposable {
         const disposable = appImpl.sidebar.addMenuItem(menuItem);
+        traceUnloadTrash.use(disposable);
+        return disposable;
+      },
+    });
+
+    this.pageMgrProxy = createProxy(ctx.appCtx.pageMgr, {
+      registerPage(pageHandler: PageHandler): Disposable {
+        const disposable = appImpl.pages.registerPage(pageHandler);
         traceUnloadTrash.use(disposable);
         return disposable;
       },
@@ -359,6 +370,10 @@ export class TraceImpl implements Trace {
     return this.sidebarProxy;
   }
 
+  get pages(): PageManagerImpl {
+    return this.pageMgrProxy;
+  }
+
   get omnibox(): OmniboxManagerImpl {
     return this.appImpl.omnibox;
   }
@@ -393,27 +408,19 @@ export class TraceImpl implements Trace {
     this.appImpl.navigate(newHash);
   }
 
-  addEventListener<T extends keyof EventListeners>(
-    event: T,
-    callback: EventListeners[T],
-  ): void {
-    const listeners = getOrCreate(
-      this.traceCtx.eventListeners,
-      event,
-      () => [],
+  addEventListener<T extends keyof typeof AppAndTraceEvents>(
+    eventName: T,
+    listener: (typeof AppAndTraceEvents)[T],
+  ): Disposable {
+    return addEventListenerToMany(
+      [this.appImpl.events, this.traceCtx.events],
+      eventName,
+      listener,
     );
-    listeners.push(callback);
   }
 
-  getEventListeners<T extends keyof EventListeners>(
-    event: T,
-  ): ReadonlyArray<EventListeners[T]> {
-    const listeners = this.traceCtx.eventListeners.get(event);
-    if (listeners) {
-      return listeners as ReadonlyArray<EventListeners[T]>;
-    } else {
-      return [];
-    }
+  get emitEvent() {
+    return this.traceCtx.events.emitEvent.bind(this.traceCtx.events);
   }
 
   get trash(): DisposableStack {

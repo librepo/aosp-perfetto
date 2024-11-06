@@ -18,6 +18,15 @@ import {OmniboxManager} from './omnibox';
 import {SidebarManager} from './sidebar';
 import {Analytics} from './analytics';
 import {PluginManager} from './plugin';
+import {PageManager} from './page';
+
+// Lists all the possible event listeners using the key as the event name and
+// the type as the type of the callback.
+export const AppEvents = {
+  // NOTE: we cannot pass the Trace object in here because don't know which
+  // plugin it's for. plugins need to call app.trace to obtain the right one.
+  newtrace: (): Promise<void> | void => {},
+};
 
 /**
  * The API endpoint to interact programmaticaly with the UI before a trace has
@@ -34,6 +43,7 @@ export interface App {
   readonly omnibox: OmniboxManager;
   readonly analytics: Analytics;
   readonly plugins: PluginManager;
+  readonly pages: PageManager;
 
   /**
    * The parsed querystring passed when starting the app, before any navigation
@@ -51,4 +61,9 @@ export interface App {
    * Navigate to a new page.
    */
   navigate(newHash: string): void;
+
+  addEventListener<K extends keyof typeof AppEvents>(
+    eventName: K,
+    handler: (typeof AppEvents)[K],
+  ): Disposable;
 }

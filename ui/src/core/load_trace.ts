@@ -208,7 +208,7 @@ async function loadTraceIntoEngine(
 
   const traceDetails = await getTraceInfo(engine, traceSource);
   const trace = TraceImpl.createInstanceForCore(app, engine, traceDetails);
-  app.setActiveTrace(trace);
+  await app.setActiveTrace(trace);
 
   const visibleTimeSpan = await computeVisibleTime(
     traceDetails.start,
@@ -253,9 +253,7 @@ async function loadTraceIntoEngine(
     }
   }
 
-  for (const callback of trace.getEventListeners('traceready')) {
-    await callback();
-  }
+  await trace.emitEvent('traceready');
 
   if (serializedAppState !== undefined) {
     // Wait that plugins have completed their actions and then proceed with

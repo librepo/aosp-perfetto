@@ -18,7 +18,7 @@ import '../base/static_initializers';
 import NON_CORE_PLUGINS from '../gen/all_plugins';
 import CORE_PLUGINS from '../gen/all_core_plugins';
 import {Draft} from 'immer';
-import m from 'mithril';
+import m, {ComponentTypes} from 'mithril';
 import {defer} from '../base/deferred';
 import {addErrorHandler, reportError} from '../base/logging';
 import {Store} from '../base/store';
@@ -59,7 +59,6 @@ import {HttpRpcEngine} from '../trace_processor/http_rpc_engine';
 import {showModal} from '../widgets/modal';
 import {IdleDetector} from './idle_detector';
 import {IdleDetectorWindow} from './idle_detector_interface';
-import {pageWithTrace} from './pages';
 import {AppImpl} from '../core/app_impl';
 import {addSqlTableTab} from './sql_table_tab';
 import {getServingRoot} from '../base/http_utils';
@@ -70,6 +69,9 @@ import {
 } from '../public/lib/debug_tracks/debug_tracks';
 import {addVisualizedArgTracks} from './visualized_args_tracks';
 import {addQueryResultsTab} from '../public/lib/query_table/query_result_tab';
+import {PageAttrs, PageWithTraceAttrs} from '../public/page';
+import {TraceImpl} from '../core/trace_impl';
+import {Trace} from '../public/trace';
 
 const EXTENSION_ID = 'lfmkphfpdbjijhpomgecfikhfohaoine';
 
@@ -303,24 +305,77 @@ function onCssLoaded() {
   // And replace it with the root <main> element which will be used by mithril.
   document.body.innerHTML = '';
 
-  const router = new Router({
-    '/': HomePage,
-    '/explore': pageWithTrace(ExplorePage),
-    '/flags': FlagsPage,
-    '/info': pageWithTrace(TraceInfoPage),
-    '/insights': pageWithTrace(InsightsPage),
-    '/metrics': pageWithTrace(MetricsPage),
-    '/plugins': PluginsPage,
-    '/query': pageWithTrace(QueryPage),
-    '/record': RECORDING_V2_FLAG.get() ? RecordPageV2 : RecordPage,
-    '/viewer': pageWithTrace(ViewerPage),
-    '/viz': pageWithTrace(VizPage),
-    '/widgets': WidgetsPage,
+  // Create a higher order component that wraps a page component and:
+  // - If a trace is loaded: renders that page, passing the TraceImpl in it as
+  //   one of its attributes
+  // - If no trace is loaded: renders the home page.
+  //
+  // Component attributes can look like either of the following:
+  // 1. {trace: TraceImpl, ...}
+  // 2. {trace: Trace, ...}
+  function bindTrace<T extends Trace | TraceImpl>(
+    Component: m.ComponentTypes<PageWithTraceAttrs<T>>,
+  ): ComponentTypes<PageAttrs> {
+    return {
+      view(vnode: m.Vnode<PageAttrs>) {
+        const trace = AppImpl.instance.trace;
+        if (trace) {
+          return m(Component, {
+            ...vnode.attrs,
+            trace: trace as T,
+          });
+        } else {
+          return m(HomePage, vnode.attrs);
+        }
+      },
+    };
+  }
+
+  // TODO(primiano): many of the pages below (e.g. Explore, Insights, Viz,
+  // Query, Metrics, Widgets, Record) should be moved to plugins. It requires
+  // improving the sidebar API first.
+  const pages = AppImpl.instance.pages;
+  pages.registerPage({route: '/', page: HomePage});
+  pages.registerPage({route: '/flags', page: FlagsPage});
+  pages.registerPage({route: '/plugins', page: PluginsPage});
+  pages.registerPage({route: '/widgets', page: WidgetsPage});
+  pages.registerPage({
+    route: '/record',
+    page: RECORDING_V2_FLAG.get() ? RecordPageV2 : RecordPage,
   });
+  pages.registerPage({
+    route: '/explore',
+    page: bindTrace(ExplorePage),
+  });
+  pages.registerPage({
+    route: '/info',
+    page: bindTrace(TraceInfoPage),
+  });
+  pages.registerPage({
+    route: '/insights',
+    page: bindTrace(InsightsPage),
+  });
+  pages.registerPage({
+    route: '/metrics',
+    page: bindTrace(MetricsPage),
+  });
+  pages.registerPage({
+    route: '/query',
+    page: bindTrace(QueryPage),
+  });
+  pages.registerPage({
+    route: '/viewer',
+    page: bindTrace(ViewerPage),
+  });
+  pages.registerPage({
+    route: '/viz',
+    page: bindTrace(VizPage),
+  });
+  const router = new Router();
   router.onRouteChanged = routeChange;
 
   raf.domRedraw = () => {
-    m.render(document.body, m(UiMain, router.resolve()));
+    m.render(document.body, m(UiMain, pages.renderPageForCurrentRoute()));
   };
 
   if (
@@ -375,7 +430,10 @@ function onCssLoaded() {
   });
 
   // Force one initial render to get everything in place
-  m.render(document.body, m(UiMain, router.resolve()));
+  m.render(
+    document.body,
+    m(UiMain, AppImpl.instance.pages.renderPageForCurrentRoute()),
+  );
 
   // Initialize plugins, now that we are ready to go.
   const pluginManager = AppImpl.instance.plugins;
