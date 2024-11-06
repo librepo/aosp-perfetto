@@ -51,7 +51,7 @@ export default class implements PerfettoPlugin {
     });
   }
 
-  private registerTrack(_ctx: Trace, sql: string) {
+  private registerTrack(ctx: Trace, sql: string) {
     const config: SimpleSliceTrackConfig = {
       data: {
         sqlSource: sql,
@@ -60,17 +60,17 @@ export default class implements PerfettoPlugin {
       columns: {ts: 'ts', dur: 'dur', name: 'name'},
       argColumns: [],
     };
-    const track = new SimpleSliceTrack(_ctx, {trackUri: TRACK_URI}, config);
-    _ctx.tracks.registerTrack({
+    const track = new SimpleSliceTrack(ctx, {trackUri: TRACK_URI}, config);
+    ctx.tracks.registerTrack({
       uri: TRACK_URI,
       title: TRACK_NAME,
       track,
     });
   }
 
-  private addSimpleTrack(_ctx: Trace) {
+  private addSimpleTrack(ctx: Trace) {
     const trackNode = new TrackNode({uri: TRACK_URI, title: TRACK_NAME});
-    _ctx.workspace.addChildInOrder(trackNode);
+    ctx.workspace.addChildInOrder(trackNode);
     trackNode.pin();
   }
 }
