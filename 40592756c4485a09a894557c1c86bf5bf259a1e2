@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2523684_3b36a744",
+        "filename": "src/trace_processor/metrics/metrics_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T13:39:38Z",
+      "side": 1,
+      "message": "std::nullopt here and below.",
+      "range": {
+        "startLine": 93,
+        "startChar": 46,
+        "endLine": 93,
+        "endChar": 50
+      },
+      "revId": "40592756c4485a09a894557c1c86bf5bf259a1e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc9e3638_13846f8c",
+        "filename": "src/trace_processor/util/descriptors.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T13:39:38Z",
+      "side": 1,
+      "message": "not necessary.",
+      "range": {
+        "startLine": 51,
+        "startChar": 42,
+        "endLine": 51,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "66f20515_65ba5073",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/util/descriptors.cc",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "  std::optional\u003cstd::string\u003e default_value;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "40592756c4485a09a894557c1c86bf5bf259a1e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
