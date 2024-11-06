@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "139b2791_90d67746",
+        "filename": "src/trace_processor/importers/proto/winscope/android_input_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-06T13:29:26Z",
+      "side": 1,
+      "message": "Here and below: can we please not change the codestyle here: I don\u0027t understand why you are changing () to {} when initializing fields.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "339b7b2f_a22856e5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/proto/winscope/android_input_event_parser.cc",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "    : context_(*context), args_parser_(*context-\u003edescriptor_pool_) {}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "33aace1293040bd7e34b44a0c790ce30bcca59f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
