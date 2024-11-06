@@ -74,6 +74,30 @@
       ],
       "revId": "e5ae82c04abf88b09ba517c04bd9e76b57778c27",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79eff834_0ed55c15",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidDesktopMode/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-06T17:16:23Z",
+      "side": 1,
+      "message": "This is how onTraceReady works since aosp/3320144",
+      "parentUuid": "0dc08a33_842b2103",
+      "range": {
+        "startLine": 41,
+        "startChar": 38,
+        "endLine": 42,
+        "endChar": 59
+      },
+      "revId": "e5ae82c04abf88b09ba517c04bd9e76b57778c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
