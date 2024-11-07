@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77355a78_6c5b873d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-07T13:16:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e1a5206_1de3c227",
+      "revId": "7b516dd915a0583c1356c59bb578928ffea1ba3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e61f753_af776c90",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-11-07T12:50:29Z",
       "side": 1,
       "message": "I quite like the fact that sidebar items were bound to commands (as far as plugins were concerned), so we didn\u0027t have to duplicate the title and the hotkey could appear in the tooltip.\n\nMaybe we could make the text optional and it\u0027ll use the command name if none is supplied.\n\nAlso I think we lost the hotkey-in-tooltip somewhere.",
+      "range": {
+        "startLine": 145,
+        "startChar": 12,
+        "endLine": 145,
+        "endChar": 37
+      },
+      "revId": "7b516dd915a0583c1356c59bb578928ffea1ba3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fbfc0d9_0f3e20b6",
+        "filename": "ui/src/core_plugins/commands/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-07T13:16:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e61f753_af776c90",
       "range": {
         "startLine": 145,
         "startChar": 12,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbd15dc2_3a571476",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-07T13:16:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fee630cb_a7196096",
+      "range": {
+        "startLine": 506,
+        "startChar": 56,
+        "endLine": 506,
+        "endChar": 65
+      },
+      "revId": "7b516dd915a0583c1356c59bb578928ffea1ba3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fa7ddab_36bcf8d3",
@@ -87,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90930782_1c19e6f8",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-07T13:16:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fa7ddab_36bcf8d3",
+      "range": {
+        "startLine": 513,
+        "startChar": 4,
+        "endLine": 514,
+        "endChar": 71
+      },
+      "revId": "7b516dd915a0583c1356c59bb578928ffea1ba3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "082ef706_3921a77b",
@@ -100,6 +190,30 @@
       "writtenOn": "2024-11-07T12:50:29Z",
       "side": 1,
       "message": "Why not interface?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 31
+      },
+      "revId": "7b516dd915a0583c1356c59bb578928ffea1ba3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a70a00d7_5db0afb2",
+        "filename": "ui/src/public/sidebar.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-07T13:16:14Z",
+      "side": 1,
+      "message": "Oh was a leftover from a previous attempt to do interface intersection.",
+      "parentUuid": "082ef706_3921a77b",
       "range": {
         "startLine": 63,
         "startChar": 0,
