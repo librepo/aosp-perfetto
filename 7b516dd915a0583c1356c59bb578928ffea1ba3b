@@ -85,6 +85,120 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7772169b_6ded3736",
+        "filename": "ui/src/core_plugins/commands/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-07T13:18:59Z",
+      "side": 1,
+      "message": "We don\u0027t need to pass the title in any more right?",
+      "range": {
+        "startLine": 145,
+        "startChar": 12,
+        "endLine": 145,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b2f78f42_e48fb870",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core_plugins/commands/index.ts",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/core_plugins/commands/index.ts",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "      id: \u0027perfetto.CoreCommands#openTrace\u0027,\n      name: \u0027Open trace file\u0027,\n"
+            },
+            {
+              "path": "ui/src/core_plugins/commands/index.ts",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 129,
+                "endChar": 0
+              },
+              "replacement": "      commandId: \u0027perfetto.CoreCommands#openTrace\u0027,\n      text: \u0027Open trace file\u0027,\n"
+            },
+            {
+              "path": "ui/src/core_plugins/commands/index.ts",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/core_plugins/commands/index.ts",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": "      id: \u0027perfetto.CoreCommands#openTraceInLegacyUi\u0027,\n      name: \u0027Open with legacy UI\u0027,\n"
+            },
+            {
+              "path": "ui/src/core_plugins/commands/index.ts",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 146,
+                "endChar": 0
+              },
+              "replacement": "      commandId: \u0027perfetto.CoreCommands#openTraceInLegacyUi\u0027,\n      text: \u0027Open with legacy UI\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7b516dd915a0583c1356c59bb578928ffea1ba3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "302a1ff0_c38e04d0",
+        "filename": "ui/src/core_plugins/example_traces/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-07T13:18:59Z",
+      "side": 1,
+      "message": "Ditto in this file",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 44
+      },
+      "revId": "7b516dd915a0583c1356c59bb578928ffea1ba3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fee630cb_a7196096",
         "filename": "ui/src/frontend/sidebar.ts",
         "patchSetId": 7
