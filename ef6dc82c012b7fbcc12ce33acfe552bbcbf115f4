@@ -64,6 +64,30 @@
       },
       "revId": "ef6dc82c012b7fbcc12ce33acfe552bbcbf115f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b66440ab_5a6ae19b",
+        "filename": "src/trace_processor/metrics/sql/android/android_batt.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-07T23:15:39Z",
+      "side": 1,
+      "message": "Can you leave a comment here explaining this? It\u0027s very confusing to the reader otherwise.",
+      "parentUuid": "c00527c9_a7ff6363",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 23
+      },
+      "revId": "ef6dc82c012b7fbcc12ce33acfe552bbcbf115f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
