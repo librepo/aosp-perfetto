@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a663aca_700d1109",
+        "filename": "src/profiling/perf/frame_pointer_unwinder_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-07T17:49:25Z",
+      "side": 1,
+      "message": "CI on 32-bit is failing.\n\nWe need this to be uint64_t.",
+      "range": {
+        "startLine": 38,
+        "startChar": 34,
+        "endLine": 38,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8ae32b68_0b1df45b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/frame_pointer_unwinder_unittest.cc",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "    fake_data_ \u003d std::make_unique\u003cuint64_t[]\u003e(total_regs);\n"
+            },
+            {
+              "path": "src/profiling/perf/frame_pointer_unwinder_unittest.cc",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "  std::unique_ptr\u003cuint64_t[]\u003e fake_data_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "37a20574a5c5066c734c7a4ea3c7c9ffa1f5fa5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a429499_5510db4a",
+        "filename": "src/profiling/perf/frame_pointer_unwinder_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-07T17:49:25Z",
+      "side": 1,
+      "message": "CI on 32-bit is failing.\n\nWe need this to be uint64_t.",
+      "range": {
+        "startLine": 86,
+        "startChar": 18,
+        "endLine": 86,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "62d7198d_3fb1cbc1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/frame_pointer_unwinder_unittest.cc",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "    fake_data_ \u003d std::make_unique\u003cuint64_t[]\u003e(total_regs);\n"
+            },
+            {
+              "path": "src/profiling/perf/frame_pointer_unwinder_unittest.cc",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "  std::unique_ptr\u003cuint64_t[]\u003e fake_data_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "37a20574a5c5066c734c7a4ea3c7c9ffa1f5fa5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
