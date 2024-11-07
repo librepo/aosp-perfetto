@@ -40,6 +40,30 @@
       ],
       "revId": "082cc384c491d4646d98949e62c9c1f191633252",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92eff0ad_a78f9196",
+        "filename": "ui/src/common/empty_state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-07T12:00:32Z",
+      "side": 0,
+      "message": "From https://android.googlesource.com/platform/external/perfetto/+/refs/heads/ui-stable/ui/src/frontend/permalink.ts seems like the code is already on stable so should be safe to remove.",
+      "parentUuid": "45160373_a363250c",
+      "range": {
+        "startLine": 47,
+        "startChar": 13,
+        "endLine": 47,
+        "endChar": 26
+      },
+      "revId": "082cc384c491d4646d98949e62c9c1f191633252",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
