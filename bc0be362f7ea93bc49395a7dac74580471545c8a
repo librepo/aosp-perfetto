@@ -40,6 +40,30 @@
       ],
       "revId": "bc0be362f7ea93bc49395a7dac74580471545c8a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd5ae93_81bec46c",
+        "filename": "ui/src/plugins/dev.perfetto.WidgetsPage/widgets_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-07T17:15:27Z",
+      "side": 1,
+      "message": "Honestly i\u0027m going to keep it for now. THe alternative is making the widgets page a plumbing mess to pass app just to do the refdraw.\nI think all this should go away with autoredraw (Which i\u0027m more and more convinced about :D)\nIf autoredraw is not possible, we should make that global redraw a thing, because it\u0027s needed in any mithril component, and one shouldn\u0027t plumb the whole app everywhere just for that. It makes widgets way more annoying to use.",
+      "parentUuid": "1edbcceb_bae5d5f7",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 26
+      },
+      "revId": "bc0be362f7ea93bc49395a7dac74580471545c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
