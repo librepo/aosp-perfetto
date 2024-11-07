@@ -135,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9415e3d1_bd7afc2f",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-07T00:12:20Z",
+      "side": 1,
+      "message": "Ok agreed with ExactlyOne being tricky, but I opted for a \"pageless: true|false\" discriminator. I made the default page-ful, because once again the case of \"I want to do something with the UI before a trace is loaded\" should be very rare, and the other one should be the mainstream one.",
+      "parentUuid": "b9b50bf7_44ea972a",
+      "range": {
+        "startLine": 317,
+        "startChar": 8,
+        "endLine": 317,
+        "endChar": 20
+      },
+      "revId": "3e73eaa9901c9a9a4fcc56b87f083bf6ad22e977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df7d2794_c6b89649",
@@ -148,6 +172,30 @@
       "writtenOn": "2024-11-06T11:49:34Z",
       "side": 1,
       "message": "Why do we have to import some interface from some random place, where it would be much more readable to just define an interface that describes exactly what this component needs and nothing more.\n\nI.e.\n```\ninterface ViewerPageAttrs {\n  trace: TraceImpl;\n}\n```",
+      "range": {
+        "startLine": 95,
+        "startChar": 52,
+        "endLine": 95,
+        "endChar": 74
+      },
+      "revId": "3e73eaa9901c9a9a4fcc56b87f083bf6ad22e977",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3236f862_96ca633f",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-07T00:12:20Z",
+      "side": 1,
+      "message": "3 Reasons:\n\n1. At code writing time, it\u0027s just easier to type PageWith... and let vscode autocomplete rather than having to define my own interface, and then jump back to use it. \n\n2. At code reading time if I see ViewerPageAttrs I ask myself \"okay what are your attrs? which fields you need?\" I. need to ctrl+Click , interrupt my code reading flow... to then realize that ViewerPageAttrs takes only a TraceImpl, like all the other pages. Instead if it\u0027s called Trace(Impl)Attrs I know already what to expect.\n\n3. Because all the pages we have take either a PageAttrs PageWithTraceAttrs or PageWithTraceImplAttrs. They can\u0027t possibly take any other attr, because the core wouldn\u0027t know how to pass that attr in. So there is not even the argument for \"what if this page wants to take another attr?... because it just can\u0027t.",
+      "parentUuid": "df7d2794_c6b89649",
       "range": {
         "startLine": 95,
         "startChar": 52,
