@@ -26,10 +26,11 @@ describe('Router#resolve', () => {
   });
 
   const pluginId = CORE_PLUGIN_ID;
+  const traceless = true;
 
   test('Resolves empty route to default component', () => {
     const pages = new PageManagerImpl();
-    pages.registerPage({route: '/', page: mockComponent, pluginId});
+    pages.registerPage({route: '/', page: mockComponent, traceless, pluginId});
     window.location.hash = '';
     expect(pages.renderPageForCurrentRoute(undefined).tag).toBe(mockComponent);
   });
@@ -37,8 +38,13 @@ describe('Router#resolve', () => {
   test('Resolves subpage route to component of main page', () => {
     const nonDefaultComponent = {view() {}};
     const pages = new PageManagerImpl();
-    pages.registerPage({route: '/', page: mockComponent, pluginId});
-    pages.registerPage({route: '/a', page: nonDefaultComponent, pluginId});
+    pages.registerPage({route: '/', page: mockComponent, traceless, pluginId});
+    pages.registerPage({
+      route: '/a',
+      page: nonDefaultComponent,
+      traceless,
+      pluginId,
+    });
     window.location.hash = '#!/a/subpage';
     expect(pages.renderPageForCurrentRoute(undefined).tag).toBe(
       nonDefaultComponent,
@@ -51,8 +57,13 @@ describe('Router#resolve', () => {
   test('Pass empty subpage if not found in URL', () => {
     const nonDefaultComponent = {view() {}};
     const pages = new PageManagerImpl();
-    pages.registerPage({route: '/', page: mockComponent, pluginId});
-    pages.registerPage({route: '/a', page: nonDefaultComponent, pluginId});
+    pages.registerPage({route: '/', page: mockComponent, traceless, pluginId});
+    pages.registerPage({
+      route: '/a',
+      page: nonDefaultComponent,
+      traceless,
+      pluginId,
+    });
     window.location.hash = '#!/a';
     expect(pages.renderPageForCurrentRoute(undefined).tag).toBe(
       nonDefaultComponent,

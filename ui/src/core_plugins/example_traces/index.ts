@@ -32,31 +32,35 @@ export default class implements PerfettoPlugin {
   static onActivate(ctx: App) {
     const OPEN_EXAMPLE_ANDROID_TRACE_COMMAND_ID =
       'perfetto.CoreCommands#openExampleAndroidTrace';
+    const OPEN_EXAMPLE_ANDROID_TRACE_TITLE = 'Open Android example';
     ctx.commands.registerCommand({
       id: OPEN_EXAMPLE_ANDROID_TRACE_COMMAND_ID,
-      name: 'Open Android example',
+      name: OPEN_EXAMPLE_ANDROID_TRACE_TITLE,
       callback: () => {
         openTraceUrl(ctx, EXAMPLE_ANDROID_TRACE_URL);
       },
     });
     ctx.sidebar.addMenuItem({
+      section: 'example_traces',
+      title: OPEN_EXAMPLE_ANDROID_TRACE_TITLE,
       commandId: OPEN_EXAMPLE_ANDROID_TRACE_COMMAND_ID,
-      group: 'example_traces',
       icon: 'description',
     });
 
     const OPEN_EXAMPLE_CHROME_TRACE_COMMAND_ID =
       'perfetto.CoreCommands#openExampleChromeTrace';
+    const OPEN_EXAMPLE_CHROME_TRACE_TITLE = 'Open Chrome example';
     ctx.commands.registerCommand({
       id: OPEN_EXAMPLE_CHROME_TRACE_COMMAND_ID,
-      name: 'Open Chrome example',
+      name: OPEN_EXAMPLE_CHROME_TRACE_TITLE,
       callback: () => {
         openTraceUrl(ctx, EXAMPLE_CHROME_TRACE_URL);
       },
     });
     ctx.sidebar.addMenuItem({
+      section: 'example_traces',
+      title: OPEN_EXAMPLE_CHROME_TRACE_TITLE,
       commandId: OPEN_EXAMPLE_CHROME_TRACE_COMMAND_ID,
-      group: 'example_traces',
       icon: 'description',
     });
   }
