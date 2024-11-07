@@ -14,10 +14,9 @@
 
 import {assertExists} from '../base/logging';
 import {createStore, Store} from '../base/store';
-import {Actions, DeferredAction} from '../common/actions';
+import {DeferredAction} from '../common/actions';
 import {createEmptyState} from '../common/empty_state';
 import {State} from '../common/state';
-import {setPerfHooks} from '../core/perf';
 import {raf} from '../core/raf_scheduler';
 import {ServiceWorkerController} from './service_worker_controller';
 import {HttpRpcState} from '../trace_processor/http_rpc_engine';
@@ -35,7 +34,6 @@ class Globals {
   private _store = createStore<State>(createEmptyState());
   private _serviceWorkerController?: ServiceWorkerController = undefined;
 
-  // TODO(hjd): Unify trackDataStore, queryResults, overviewStore, threads.
   private _trackDataStore?: TrackDataStore = undefined;
   private _bufferUsage?: number = undefined;
   private _recordingLog?: string = undefined;
@@ -47,16 +45,8 @@ class Globals {
   // internal_user script.
   private _isInternalUser: boolean | undefined = undefined;
 
-  // TODO(hjd): Remove once we no longer need to update UUID on redraw.
-  private _publishRedraw?: () => void = undefined;
-
   initialize(dispatchMultiple: DispatchMultiple) {
     this._dispatchMultiple = dispatchMultiple;
-
-    setPerfHooks(
-      () => this.state.perfDebug,
-      () => this.dispatch(Actions.togglePerfDebug({})),
-    );
 
     this._serviceWorkerController = new ServiceWorkerController(
       getServingRoot(),
@@ -74,14 +64,6 @@ class Globals {
     return AppImpl.instance.rootUrl;
   }
 
-  get publishRedraw(): () => void {
-    return this._publishRedraw || (() => {});
-  }
-
-  set publishRedraw(f: () => void) {
-    this._publishRedraw = f;
-  }
-
   get state(): State {
     return this._store.state;
   }
@@ -97,18 +79,12 @@ class Globals {
   }
 
   dispatch(action: DeferredAction) {
-    this.dispatchMultiple([action]);
-  }
-
-  dispatchMultiple(actions: DeferredAction[]) {
-    assertExists(this._dispatchMultiple)(actions);
+    assertExists(this._dispatchMultiple)([action]);
   }
 
   get serviceWorkerController() {
     return assertExists(this._serviceWorkerController);
   }
-
-  // TODO(hjd): Unify trackDataStore, queryResults, overviewStore, threads.
 
   get trackDataStore(): TrackDataStore {
     return assertExists(this._trackDataStore);

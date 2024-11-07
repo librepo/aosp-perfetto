@@ -28,15 +28,15 @@ export function publishHttpRpcState(httpRpcState: HttpRpcState) {
 
 export function publishBufferUsage(args: {percentage: number}) {
   globals.setBufferUsage(args.percentage);
-  globals.publishRedraw();
+  raf.scheduleFullRedraw();
 }
 
 export function publishRecordingLog(args: {logs: string}) {
   globals.setRecordingLog(args.logs);
-  globals.publishRedraw();
+  raf.scheduleFullRedraw();
 }
 
 export function publishShowPanningHint() {
   globals.showPanningHint = true;
-  globals.publishRedraw();
+  raf.scheduleFullRedraw();
 }

@@ -32,6 +32,7 @@ import {AnalyticsInternal, initAnalytics} from './analytics_impl';
 import {createProxy, getOrCreate} from '../base/utils';
 import {PageManagerImpl} from './page_manager';
 import {PageHandler} from '../public/page';
+import {setPerfHooks} from './perf';
 
 // The args that frontend/index.ts passes when calling AppImpl.initialize().
 // This is to deal with injections that would otherwise cause circular deps.
@@ -67,6 +68,7 @@ export class AppContext {
   readonly initArgs: AppInitArgs;
   readonly embeddedMode: boolean;
   readonly testingMode: boolean;
+  perfDebug = false;
 
   // This is normally empty and is injected with extra google-internal packages
   // via is_internal_user.js
@@ -88,6 +90,12 @@ export class AppContext {
       self.location !== undefined &&
       self.location.search.indexOf('testing=1') >= 0;
     this.analytics = initAnalytics(this.testingMode, this.embeddedMode);
+
+    setPerfHooks(
+      () => this.perfDebug,
+      () => this.togglePerfDebug(),
+    );
+
     // The rootUrl should point to 'https://ui.perfetto.dev/v1.2.3/'. It's
     // allowed to be empty only in unittests, because there there is no bundle
     // hence no concrete root.
@@ -128,6 +136,10 @@ export class AppContext {
     // covers races in that case.
     this.closeCurrentTrace();
     this.currentTrace = traceCtx;
+  }
+
+  togglePerfDebug() {
+    this.perfDebug = !this.perfDebug;
   }
 }
 
@@ -266,6 +278,10 @@ export class AppImpl implements App {
     this.appCtx.setActiveTrace(traceImpl.__traceCtxForApp);
   }
 
+  togglePerfDebug() {
+    this.appCtx.togglePerfDebug();
+  }
+
   get embeddedMode(): boolean {
     return this.appCtx.embeddedMode;
   }
@@ -284,6 +300,10 @@ export class AppImpl implements App {
 
   get extraSqlPackages(): SqlPackage[] {
     return this.appCtx.extraSqlPackages;
+  }
+
+  get perfDebug() {
+    return this.appCtx.perfDebug;
   }
 
   // Nothing other than TraceImpl's constructor should ever refer to this.

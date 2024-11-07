@@ -169,9 +169,6 @@ export interface State {
    */
   engine?: EngineConfig;
 
-  // Show track perf debugging overlay
-  perfDebug: boolean;
-
   /**
    * Trace recording
    */

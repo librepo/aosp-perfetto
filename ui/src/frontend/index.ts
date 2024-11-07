@@ -269,7 +269,6 @@ function main() {
   globals.serviceWorkerController.install();
 
   globals.store.subscribe(scheduleRafAndRunControllersOnStateChange);
-  globals.publishRedraw = () => raf.scheduleFullRedraw();
 
   setupExtentionPort(extensionLocalChannel);
 
