@@ -16,6 +16,23 @@
       "message": "PTAnL, thanks!",
       "revId": "e36a8595ebaf6db92440eb73ac4ce3357d410969",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17efcb17_2057111a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-07T10:25:52Z",
+      "side": 1,
+      "message": "I never understood why we have so many track types and still can\u0027t understand fully the diff between a debug(slice,counter)track and a query(slice,counter)track. I feel we have still too many concepts.\nBut still....  this CL seems to reduce entropy so it\u0027s good and i\u0027ll trust your judgement.. until we get there together and figure out a good story for the whole track building experience.",
+      "revId": "e36a8595ebaf6db92440eb73ac4ce3357d410969",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
