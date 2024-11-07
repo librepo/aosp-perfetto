@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e1a5206_1de3c227",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-07T12:50:29Z",
+      "side": 1,
+      "message": "LGTM in general % comments.\n\nAlso the widgets page is out of order now when enabled:\n\nhttps://screenshot.googleplex.com/A8L6L8SrgLKdN53.png",
+      "revId": "7b516dd915a0583c1356c59bb578928ffea1ba3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e61f753_af776c90",
+        "filename": "ui/src/core_plugins/commands/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-07T12:50:29Z",
+      "side": 1,
+      "message": "I quite like the fact that sidebar items were bound to commands (as far as plugins were concerned), so we didn\u0027t have to duplicate the title and the hotkey could appear in the tooltip.\n\nMaybe we could make the text optional and it\u0027ll use the command name if none is supplied.\n\nAlso I think we lost the hotkey-in-tooltip somewhere.",
+      "range": {
+        "startLine": 145,
+        "startChar": 12,
+        "endLine": 145,
+        "endChar": 37
+      },
+      "revId": "7b516dd915a0583c1356c59bb578928ffea1ba3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fee630cb_a7196096",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-07T12:50:29Z",
+      "side": 1,
+      "message": "Typo",
+      "range": {
+        "startLine": 506,
+        "startChar": 56,
+        "endLine": 506,
+        "endChar": 65
+      },
+      "revId": "7b516dd915a0583c1356c59bb578928ffea1ba3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa7ddab_36bcf8d3",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-07T12:50:29Z",
+      "side": 1,
+      "message": "`classNames` is a useful tool for this sort of problem.\n\n```\nm(\u0027a\u0027,\n  {\n    ...\n    className: classNames(\n      valueOrCallback(item.cssClass),\n      this._asyncJobPending.has(item.id) \u0026\u0026 \u0027pending\u0027,\n    ),\n    ...\n  }\n);\n```",
+      "range": {
+        "startLine": 513,
+        "startChar": 4,
+        "endLine": 514,
+        "endChar": 71
+      },
+      "revId": "7b516dd915a0583c1356c59bb578928ffea1ba3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "082ef706_3921a77b",
+        "filename": "ui/src/public/sidebar.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-07T12:50:29Z",
+      "side": 1,
+      "message": "Why not interface?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 31
+      },
+      "revId": "7b516dd915a0583c1356c59bb578928ffea1ba3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
