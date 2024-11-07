@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e8c43e_7028acc6",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-11-07T20:50:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78b0fa41_845bb82c",
+      "range": {
+        "startLine": 714,
+        "startChar": 37,
+        "endLine": 714,
+        "endChar": 49
+      },
+      "revId": "76d30b7cc2854b3b32fc381c15d11c87c030dd28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a025b594_d315063e",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "76d30b7cc2854b3b32fc381c15d11c87c030dd28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eb836db_6087ee8d",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-11-07T20:50:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a025b594_d315063e",
+      "range": {
+        "startLine": 715,
+        "startChar": 11,
+        "endLine": 715,
+        "endChar": 68
+      },
       "revId": "76d30b7cc2854b3b32fc381c15d11c87c030dd28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
