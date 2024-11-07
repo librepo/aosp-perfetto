@@ -67,6 +67,30 @@
       ],
       "revId": "b9367b6bc8423e9da509df2b86fa438f0cace93b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "723700ee_29d13fa8",
+        "filename": "src/profiling/perf/traced_perf.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-07T00:09:07Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "a3809206_99f06425",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "b9367b6bc8423e9da509df2b86fa438f0cace93b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
