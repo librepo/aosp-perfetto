@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1edbcceb_bae5d5f7",
+        "filename": "ui/src/plugins/dev.perfetto.WidgetsPage/widgets_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-07T14:04:10Z",
+      "side": 1,
+      "message": "I know this is the widgets page but I think we should use app.scheduleFullRedraw(). widgets/raf was a hack and it should only be used internally within the widgets folder.",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fdd73330_3cfb8e4b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.WidgetsPage/widgets_page.ts",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "import {scheduleFullRedraw} from \u0027../../public/raf\u0027;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bc0be362f7ea93bc49395a7dac74580471545c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
