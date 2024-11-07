@@ -58,6 +58,11 @@ export interface ChartConfig {
   aggregationType?: 'nominal' | 'quantitative'; // Aggregation type.
 }
 
+export interface Chart {
+  option: ChartOption;
+  config: ChartConfig;
+}
+
 export interface ChartData {
   readonly rows: Row[];
   readonly error?: string;
@@ -85,10 +90,10 @@ export function toTitleCase(s: string): string {
 
 // renderChartComponent will take a chart option and config and map
 // to the corresponding chart class component.
-export function renderChartComponent(option: ChartOption, config: ChartConfig) {
-  switch (option) {
+export function renderChartComponent(chart: Chart) {
+  switch (chart.option) {
     case ChartOption.HISTOGRAM:
-      return m(Histogram, config);
+      return m(Histogram, chart.config);
     default:
       return;
   }

@@ -44,10 +44,11 @@ import {addChartTab} from '../../charts/chart_tab';
 import {Form} from '../../../../widgets/form';
 import {TextInput} from '../../../../widgets/text_input';
 import {AddChartMenuItem} from '../../charts/add_chart_menu';
-import {ChartConfig, ChartOption} from '../../charts/chart';
+import {ChartConfig} from '../../charts/chart';
 
 export interface SqlTableConfig {
   readonly state: SqlTableState;
+  readonly addChartMenuItem: AddChartMenuItem;
 }
 
 function renderCell(
@@ -196,10 +197,12 @@ export class SqlTable implements m.ClassComponent<SqlTableConfig> {
   private readonly table: SqlTableDescription;
 
   private state: SqlTableState;
+  private readonly addChartMenuItem: AddChartMenuItem;
 
   constructor(vnode: m.Vnode<SqlTableConfig>) {
     this.state = vnode.attrs.state;
     this.table = this.state.config;
+    this.addChartMenuItem = vnode.attrs.addChartMenuItem;
   }
 
   renderFilters(): m.Children {
@@ -345,11 +348,7 @@ export class SqlTable implements m.ClassComponent<SqlTableConfig> {
         {label: 'Add filter', icon: Icons.Filter},
         this.renderColumnFilterOptions(column),
       ),
-      m(AddChartMenuItem, {
-        chartConfig,
-        chartOptions: [ChartOption.HISTOGRAM],
-        addChart: (option, config) => addChartTab(option, config),
-      }),
+      this.addChartMenuItem.renderWithChartConfig(chartConfig),
       // Menu items before divider apply to selected column
       m(MenuDivider),
       // Menu items after divider apply to entire table

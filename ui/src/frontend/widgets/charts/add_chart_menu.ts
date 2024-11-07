@@ -15,34 +15,21 @@
 import m from 'mithril';
 import {MenuItem, MenuItemAttrs} from '../../../widgets/menu';
 import {Icons} from '../../../base/semantic_icons';
-import {ChartConfig, ChartOption, toTitleCase} from './chart';
+import {Chart, ChartConfig, ChartOption, toTitleCase} from './chart';
 
-interface AddChartMenuItemAttrs {
-  chartConfig: ChartConfig;
-  chartOptions: ChartOption[];
-  addChart(option: ChartOption, config: ChartConfig): void;
-}
+export class AddChartMenuItem {
+  constructor(
+    private readonly chartOptions: ChartOption[],
+    private readonly addChart: (chart: Chart) => void,
+  ) {}
 
-export class AddChartMenuItem
-  implements m.ClassComponent<AddChartMenuItemAttrs>
-{
-  private readonly config: ChartConfig;
-  private readonly chartOptions: ChartOption[];
-  private readonly addChart: (option: ChartOption, config: ChartConfig) => void;
-
-  constructor({attrs}: m.Vnode<AddChartMenuItemAttrs>) {
-    this.config = attrs.chartConfig;
-    this.chartOptions = attrs.chartOptions;
-    this.addChart = attrs.addChart;
-  }
-
-  private renderAddChartOptions(): m.Children {
+  private renderAddChartOptions(config: ChartConfig): m.Children {
     const options: m.Children = [];
 
     this.chartOptions.map((option) => {
       const menuItemAttrs: MenuItemAttrs = {
         label: toTitleCase(option),
-        onclick: () => this.addChart(option, this.config),
+        onclick: () => this.addChart({option, config}),
       };
 
       options.push(m(MenuItem, menuItemAttrs));
@@ -51,11 +38,11 @@ export class AddChartMenuItem
     return options;
   }
 
-  view() {
+  renderWithChartConfig(config: ChartConfig) {
     return m(
       MenuItem,
       {label: 'Add chart', icon: Icons.Chart},
-      this.renderAddChartOptions(),
+      this.renderAddChartOptions(config),
     );
   }
 }
