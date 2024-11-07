@@ -98,6 +98,7 @@ export class TrackPanel implements Panel {
       !node.hasChildren && renderPinButton(node),
       this.renderAreaSelectionCheckbox(node),
       error && renderCrashButton(error, trackRenderer?.desc.pluginId),
+      node.removable && renderCloseButton(node),
     ];
 
     let scrollIntoView = false;
@@ -381,6 +382,18 @@ function renderCrashButton(error: Error, pluginId?: string) {
       // relies on the plugin page being fully functional.
     ),
   );
+}
+
+function renderCloseButton(node: TrackNode) {
+  return m(Button, {
+    onclick: (e) => {
+      node.remove();
+      e.stopPropagation();
+    },
+    icon: Icons.Close,
+    title: 'Close track',
+    compact: true,
+  });
 }
 
 function renderPinButton(node: TrackNode): m.Children {
