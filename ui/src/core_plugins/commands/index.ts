@@ -94,12 +94,12 @@ limit 100;`;
 export default class implements PerfettoPlugin {
   static readonly id = 'perfetto.CoreCommands';
   static onActivate(ctx: App) {
-    if (ctx.sidebar.sidebarEnabled) {
+    if (ctx.sidebar.enabled) {
       ctx.commands.registerCommand({
         id: 'perfetto.CoreCommands#ToggleLeftSidebar',
         name: 'Toggle left sidebar',
         callback: () => {
-          ctx.sidebar.toggleSidebarVisbility();
+          ctx.sidebar.toggleVisibility();
         },
         defaultHotkey: '!Mod+B',
       });
@@ -113,9 +113,10 @@ export default class implements PerfettoPlugin {
     document.body.appendChild(input);
 
     const OPEN_TRACE_COMMAND_ID = 'perfetto.CoreCommands#openTrace';
+    const OPEN_TRACE_COMMAND_TITLE = 'Open trace file';
     ctx.commands.registerCommand({
       id: OPEN_TRACE_COMMAND_ID,
-      name: 'Open trace file',
+      name: OPEN_TRACE_COMMAND_TITLE,
       callback: () => {
         delete input.dataset['useCatapultLegacyUi'];
         input.click();
@@ -124,23 +125,25 @@ export default class implements PerfettoPlugin {
     });
     ctx.sidebar.addMenuItem({
       commandId: OPEN_TRACE_COMMAND_ID,
-      group: 'navigation',
+      title: OPEN_TRACE_COMMAND_TITLE,
+      section: 'navigation',
       icon: 'folder_open',
     });
 
-    const OPEN_LEGACY_TRACE_COMMAND_ID =
-      'perfetto.CoreCommands#openTraceInLegacyUi';
+    const OPEN_LEGACY_COMMAND_ID = 'perfetto.CoreCommands#openTraceInLegacyUi';
+    const OPEN_LEGACY_COMMAND_TITLE = 'Open with legacy UI';
     ctx.commands.registerCommand({
-      id: OPEN_LEGACY_TRACE_COMMAND_ID,
-      name: 'Open with legacy UI',
+      id: OPEN_LEGACY_COMMAND_ID,
+      name: OPEN_LEGACY_COMMAND_TITLE,
       callback: () => {
         input.dataset['useCatapultLegacyUi'] = '1';
         input.click();
       },
     });
     ctx.sidebar.addMenuItem({
-      commandId: OPEN_LEGACY_TRACE_COMMAND_ID,
-      group: 'navigation',
+      commandId: OPEN_LEGACY_COMMAND_ID,
+      title: OPEN_LEGACY_COMMAND_TITLE,
+      section: 'navigation',
       icon: 'filter_none',
     });
   }
