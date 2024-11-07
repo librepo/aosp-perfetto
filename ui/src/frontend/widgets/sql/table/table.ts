@@ -40,14 +40,25 @@ import {FILTER_OPTION_TO_OP, FilterOption} from './render_cell_utils';
 import {SqlTableState} from './state';
 import {SqlTableDescription} from './table_description';
 import {Intent} from '../../../../widgets/common';
+<<<<<<< PATCH SET (add637 ui: Display histogram in explore page.)
+||||||| BASE
+import {addHistogramTab} from '../../charts/histogram/tab';
+=======
 import {addChartTab} from '../../charts/chart_tab';
+>>>>>>> BASE      (34eff9 ui: Created "Add chart" menu.)
 import {Form} from '../../../../widgets/form';
 import {TextInput} from '../../../../widgets/text_input';
 import {AddChartMenuItem} from '../../charts/add_chart_menu';
+<<<<<<< PATCH SET (add637 ui: Display histogram in explore page.)
+import {ChartConfig} from '../../charts/chart';
+||||||| BASE
+=======
 import {ChartConfig, ChartOption} from '../../charts/chart';
+>>>>>>> BASE      (34eff9 ui: Created "Add chart" menu.)
 
 export interface SqlTableConfig {
   readonly state: SqlTableState;
+  readonly addChartMenuItem: AddChartMenuItem;
 }
 
 function renderCell(
@@ -196,10 +207,12 @@ export class SqlTable implements m.ClassComponent<SqlTableConfig> {
   private readonly table: SqlTableDescription;
 
   private state: SqlTableState;
+  private readonly addChartMenuItem: AddChartMenuItem;
 
   constructor(vnode: m.Vnode<SqlTableConfig>) {
     this.state = vnode.attrs.state;
     this.table = this.state.config;
+    this.addChartMenuItem = vnode.attrs.addChartMenuItem;
   }
 
   renderFilters(): m.Children {
@@ -345,11 +358,37 @@ export class SqlTable implements m.ClassComponent<SqlTableConfig> {
         {label: 'Add filter', icon: Icons.Filter},
         this.renderColumnFilterOptions(column),
       ),
+<<<<<<< PATCH SET (add637 ui: Display histogram in explore page.)
+      this.addChartMenuItem.renderWithChartConfig(chartConfig),
+||||||| BASE
+      m(MenuItem, {
+        label: 'Create histogram',
+        icon: Icons.Chart,
+        onclick: () => {
+          const columnAlias =
+            this.state.getCurrentRequest().columns[
+              sqlColumnId(column.primaryColumn())
+            ];
+          addHistogramTab({
+            engine: this.state.trace.engine,
+            sqlColumn: [columnAlias],
+            columnTitle: columnTitle(column),
+            filters: this.state.getFilters(),
+            tableDisplay: this.table.displayName ?? this.table.name,
+            query: this.state.getSqlQuery(
+              Object.fromEntries([[columnAlias, column.primaryColumn()]]),
+            ),
+            aggregationType: column.aggregation?.().dataType,
+          });
+        },
+      }),
+=======
       m(AddChartMenuItem, {
         chartConfig,
         chartOptions: [ChartOption.HISTOGRAM],
         addChart: (option, config) => addChartTab(option, config),
       }),
+>>>>>>> BASE      (34eff9 ui: Created "Add chart" menu.)
       // Menu items before divider apply to selected column
       m(MenuDivider),
       // Menu items after divider apply to entire table

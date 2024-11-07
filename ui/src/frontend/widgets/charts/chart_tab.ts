@@ -17,6 +17,39 @@ import {DetailsShell} from '../../../widgets/details_shell';
 import {filterTitle} from '../sql/table/column';
 import {addEphemeralTab} from '../../../common/add_ephemeral_tab';
 import {Tab} from '../../../public/tab';
+<<<<<<< PATCH SET (add637 ui: Display histogram in explore page.)
+import {Chart, renderChartComponent, toTitleCase} from './chart';
+
+export function addChartTab(chart: Chart): void {
+  addEphemeralTab('histogramTab', new ChartTab(chart));
+}
+
+export class ChartTab implements Tab {
+  constructor(private readonly chart: Chart) {}
+
+  render() {
+    return m(
+      DetailsShell,
+      {
+        title: this.getTitle(),
+        description: this.getDescription(),
+      },
+      renderChartComponent(this.chart),
+    );
+  }
+
+  getTitle(): string {
+    return `${toTitleCase(this.chart.config.columnTitle)} Histogram`;
+  }
+
+  private getDescription(): string {
+    let desc = `Count distribution for ${this.chart.config.tableDisplay ?? ''} table`;
+
+    if (this.chart.config.filters && this.chart.config.filters.length > 0) {
+      desc += ' where ';
+      desc += this.chart.config.filters.map((f) => filterTitle(f)).join(', ');
+||||||| BASE
+=======
 import {
   ChartConfig,
   ChartOption,
@@ -58,6 +91,7 @@ export class ChartTab implements Tab {
     if (this.chartConfig.filters && this.chartConfig.filters.length > 0) {
       desc += ' where ';
       desc += this.chartConfig.filters.map((f) => filterTitle(f)).join(', ');
+>>>>>>> BASE      (34eff9 ui: Created "Add chart" menu.)
     }
 
     return desc;
