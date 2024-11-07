@@ -43,6 +43,7 @@ class AndroidProbesParser {
   void ParseInitialDisplayState(int64_t ts, ConstBytes);
   void ParseAndroidSystemProperty(int64_t ts, ConstBytes);
   void ParseAndroidGameIntervention(ConstBytes);
+  void ParseBtTraceEvent(int64_t ts, ConstBytes);
 
  private:
   TraceProcessorContext* const context_;
@@ -53,6 +54,7 @@ class AndroidProbesParser {
   const StringId energy_consumer_id_;
   const StringId consumer_type_id_;
   const StringId ordinal_id_;
+  const StringId bt_trace_event_id_;
 };
 }  // namespace perfetto::trace_processor
 
