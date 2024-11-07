@@ -35,7 +35,7 @@ class FlowTrackerTest : public ::testing::Test {
   FlowTrackerTest() {
     context_.storage = std::make_unique<TraceStorage>();
     context_.args_translation_table =
-        std::make_unique<ArgsTranslationTable>(context_.storage.get());
+        std::make_unique<ArgsTranslationTable>(&context_);
     context_.slice_translation_table =
         std::make_unique<SliceTranslationTable>(context_.storage.get());
     context_.slice_tracker = std::make_unique<SliceTracker>(&context_);

@@ -40,6 +40,7 @@
 #include "src/trace_processor/importers/common/slice_tracker.h"
 #include "src/trace_processor/importers/common/slice_translation_table.h"
 #include "src/trace_processor/importers/common/stack_profile_tracker.h"
+#include "src/trace_processor/importers/common/symbol_tracker.h"
 #include "src/trace_processor/importers/common/trace_file_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
 #include "src/trace_processor/importers/proto/android_track_event.descriptor.h"
@@ -64,7 +65,7 @@ TraceProcessorContext::TraceProcessorContext(const InitArgs& args)
   track_tracker.reset(new TrackTracker(this));
   async_track_set_tracker.reset(new AsyncTrackSetTracker(this));
   args_tracker.reset(new ArgsTracker(this));
-  args_translation_table.reset(new ArgsTranslationTable(storage.get()));
+  args_translation_table.reset(new ArgsTranslationTable(this));
   slice_tracker.reset(new SliceTracker(this));
   slice_translation_table.reset(new SliceTranslationTable(storage.get()));
   flow_tracker.reset(new FlowTracker(this));
@@ -81,6 +82,7 @@ TraceProcessorContext::TraceProcessorContext(const InitArgs& args)
   metadata_tracker.reset(new MetadataTracker(storage.get()));
   cpu_tracker.reset(new CpuTracker(this));
   global_args_tracker.reset(new GlobalArgsTracker(storage.get()));
+  symbol_tracker.reset(new SymbolTracker(this));
   {
     descriptor_pool_.reset(new DescriptorPool());
     auto status = descriptor_pool_->AddFromFileDescriptorSet(

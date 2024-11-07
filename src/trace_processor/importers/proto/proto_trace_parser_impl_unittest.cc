@@ -281,7 +281,7 @@ class ProtoTraceParserTest : public ::testing::Test {
     context_.stack_profile_tracker =
         std::make_unique<StackProfileTracker>(&context_);
     context_.args_tracker = std::make_unique<ArgsTracker>(&context_);
-    context_.args_translation_table.reset(new ArgsTranslationTable(storage_));
+    context_.args_translation_table.reset(new ArgsTranslationTable(&context_));
     context_.metadata_tracker.reset(
         new MetadataTracker(context_.storage.get()));
     context_.machine_tracker.reset(new MachineTracker(&context_, 0));

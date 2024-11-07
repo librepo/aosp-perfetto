@@ -68,6 +68,7 @@ class SliceTracker;
 class SliceTranslationTable;
 class SpeRecordParser;
 class StackProfileTracker;
+class SymbolTracker;
 class TraceFileTracker;
 class TraceReaderRegistry;
 class TraceSorter;
@@ -136,6 +137,7 @@ class TraceProcessorContext {
   std::unique_ptr<CpuTracker> cpu_tracker;
   std::unique_ptr<TraceFileTracker> trace_file_tracker;
   std::unique_ptr<LegacyV8CpuProfileTracker> legacy_v8_cpu_profile_tracker;
+  std::unique_ptr<SymbolTracker> symbol_tracker;
 
   // These fields are stored as pointers to Destructible objects rather than
   // their actual type (a subclass of Destructible), as the concrete subclass

@@ -65,7 +65,7 @@ class SliceTrackerTest : public ::testing::Test {
     context_.global_args_tracker =
         std::make_unique<GlobalArgsTracker>(context_.storage.get());
     context_.args_translation_table =
-        std::make_unique<ArgsTranslationTable>(context_.storage.get());
+        std::make_unique<ArgsTranslationTable>(&context_);
     context_.slice_translation_table =
         std::make_unique<SliceTranslationTable>(context_.storage.get());
   }

@@ -29,10 +29,12 @@
 #include "src/trace_processor/importers/common/mapping_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/stack_profile_tracker.h"
+#include "src/trace_processor/importers/common/symbol_tracker.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state_generation.h"
 #include "src/trace_processor/importers/proto/perf_sample_tracker.h"
 #include "src/trace_processor/importers/proto/profile_packet_sequence_state.h"
 #include "src/trace_processor/importers/proto/profile_packet_utils.h"
+#include "src/trace_processor/importers/proto/proto_importer_module.h"
 #include "src/trace_processor/importers/proto/stack_profile_sequence_state.h"
 #include "src/trace_processor/sorter/trace_sorter.h"
 #include "src/trace_processor/storage/stats.h"
@@ -78,6 +80,8 @@ ModuleResult ProfileModule::TokenizePacket(
     case TracePacket::kStreamingProfilePacketFieldNumber:
       return TokenizeStreamingProfilePacket(std::move(state), packet,
                                             decoder.streaming_profile_packet());
+    case TracePacket::kModuleSymbolsFieldNumber:
+      return TokenizeModuleSymbolsPacket(decoder.module_symbols());
   }
   return ModuleResult::Ignored();
 }
@@ -98,9 +102,6 @@ void ProfileModule::ParseTracePacketData(
     case TracePacket::kProfilePacketFieldNumber:
       ParseProfilePacket(ts, data.sequence_state.get(),
                          decoder.profile_packet());
-      return;
-    case TracePacket::kModuleSymbolsFieldNumber:
-      ParseModuleSymbols(decoder.module_symbols());
       return;
     case TracePacket::kDeobfuscationMappingFieldNumber:
       ParseDeobfuscationMapping(ts, data.sequence_state.get(),
@@ -144,6 +145,13 @@ ModuleResult ProfileModule::TokenizeStreamingProfilePacket(
 
   context_->sorter->PushTracePacket(packet_ts, std::move(sequence_state),
                                     std::move(*packet), context_->machine_id());
+  return ModuleResult::Handled();
+}
+
+ModuleResult ProfileModule::TokenizeModuleSymbolsPacket(
+    protozero::ConstBytes blob) {
+  protos::pbzero::ModuleSymbols::Decoder module_symbols(blob.data, blob.size);
+  context_->symbol_tracker->AddModuleSymbols(module_symbols);
   return ModuleResult::Handled();
 }
 
@@ -443,64 +451,6 @@ void ProfileModule::ParseProfilePacket(
   }
   if (!packet.continued()) {
     profile_packet_sequence_state.FinalizeProfile();
-  }
-}
-
-void ProfileModule::ParseModuleSymbols(ConstBytes blob) {
-  protos::pbzero::ModuleSymbols::Decoder module_symbols(blob.data, blob.size);
-  BuildId build_id = BuildId::FromRaw(module_symbols.build_id());
-
-  auto mappings =
-      context_->mapping_tracker->FindMappings(module_symbols.path(), build_id);
-  if (mappings.empty()) {
-    context_->storage->IncrementStats(stats::stackprofile_invalid_mapping_id);
-    return;
-  }
-  for (auto addr_it = module_symbols.address_symbols(); addr_it; ++addr_it) {
-    protos::pbzero::AddressSymbols::Decoder address_symbols(*addr_it);
-
-    uint32_t symbol_set_id = context_->storage->symbol_table().row_count();
-
-    bool has_lines = false;
-    // Taking the last (i.e. the least interned) location if there're several.
-    ArgsTranslationTable::SourceLocation last_location;
-    for (auto line_it = address_symbols.lines(); line_it; ++line_it) {
-      protos::pbzero::Line::Decoder line(*line_it);
-      auto file_name = line.source_file_name();
-      context_->storage->mutable_symbol_table()->Insert(
-          {symbol_set_id, context_->storage->InternString(line.function_name()),
-           file_name.size == 0 ? kNullStringId
-                               : context_->storage->InternString(file_name),
-           line.has_line_number() && file_name.size != 0
-               ? std::make_optional(line.line_number())
-               : std::nullopt});
-      last_location = ArgsTranslationTable::SourceLocation{
-          file_name.ToStdString(), line.function_name().ToStdString(),
-          line.line_number()};
-      has_lines = true;
-    }
-    if (!has_lines) {
-      continue;
-    }
-    bool frame_found = false;
-    for (VirtualMemoryMapping* mapping : mappings) {
-      context_->args_translation_table->AddNativeSymbolTranslationRule(
-          mapping->mapping_id(), address_symbols.address(), last_location);
-      std::vector<FrameId> frame_ids =
-          mapping->FindFrameIds(address_symbols.address());
-
-      for (const FrameId frame_id : frame_ids) {
-        auto* frames = context_->storage->mutable_stack_profile_frame_table();
-        auto rr = *frames->FindById(frame_id);
-        rr.set_symbol_set_id(symbol_set_id);
-        frame_found = true;
-      }
-    }
-
-    if (!frame_found) {
-      context_->storage->IncrementStats(stats::stackprofile_invalid_frame_id);
-      continue;
-    }
   }
 }
 
