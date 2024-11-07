@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fe62ade_1760ddf3",
+        "filename": "ui/src/public/lib/tracks/sql_table_slice_track_details_tab.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-11-07T13:33:42Z",
+      "side": 1,
+      "message": "My 2p (mostly about the longer-term stuff rather than this patch specifically): this bit is the biggest difference between \"debug tracks\" and \"simple tracks\" in my mind: \n\nIt dynamically tries to query various standard table in the assumption that one of the elements in one of these tables can match the object we are trying to display. This is quite useful when the user is manually writing queries (as often these queries are selects from standard tables), but are not really appropriate when the track is created by a plugin (as the plugin knows what data is displays and it should customise things like that if it needs).\n\nTaking a step back, I think that there is a difference between \"debug tracks\" as a UX feature (tracks which are created by the user manually) and the \"simple tracks\" created by the plugins. I think that the \"debug tracks\" should be a UI-only concept (probably in their own plugin) and API surface should allow creating only \"simple tracks\".",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 0
+      },
+      "revId": "e965be2b8ee129a704ac120956a7a092589a9e3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
