@@ -28,6 +28,9 @@ import {Trace} from '../public/trace';
 import {MenuItem, PopupMenu2} from '../widgets/menu';
 import {addEphemeralTab} from '../common/add_ephemeral_tab';
 import {Tab} from '../public/tab';
+import {addChartTab} from './widgets/charts/chart_tab';
+import {ChartOption} from './widgets/charts/chart';
+import {AddChartMenuItem} from './widgets/charts/add_chart_menu';
 
 export interface AddSqlTableTabParams {
   table: SqlTableDescription;
@@ -122,6 +125,10 @@ class SqlTableTab implements Tab {
       },
       m(SqlTable, {
         state: this.state,
+        addChartMenuItem: new AddChartMenuItem(
+          [ChartOption.HISTOGRAM],
+          (chart) => addChartTab(chart),
+        ),
       }),
     );
   }

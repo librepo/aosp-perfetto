@@ -15,6 +15,37 @@
 import m from 'mithril';
 import {MenuItem, MenuItemAttrs} from '../../../widgets/menu';
 import {Icons} from '../../../base/semantic_icons';
+<<<<<<< PATCH SET (690e82 ui: Display histogram in explore page.)
+import {Chart, ChartConfig, ChartOption, toTitleCase} from './chart';
+
+export class AddChartMenuItem {
+  constructor(
+    private readonly chartOptions: ChartOption[],
+    private readonly addChart: (chart: Chart) => void,
+  ) {}
+
+  private renderAddChartOptions(config: ChartConfig): m.Children {
+    const options: m.Children = [];
+
+    this.chartOptions.map((option) => {
+      const menuItemAttrs: MenuItemAttrs = {
+        label: toTitleCase(option),
+        onclick: () => this.addChart({option, config}),
+      };
+
+      options.push(m(MenuItem, menuItemAttrs));
+    });
+
+    return options;
+  }
+
+  renderWithChartConfig(config: ChartConfig) {
+    return m(
+      MenuItem,
+      {label: 'Add chart', icon: Icons.Chart},
+      this.renderAddChartOptions(config),
+||||||| BASE
+=======
 import {ChartConfig, ChartOption, toTitleCase} from './chart';
 
 interface AddChartMenuItemAttrs {
@@ -56,6 +87,7 @@ export class AddChartMenuItem
       MenuItem,
       {label: 'Add chart', icon: Icons.Chart},
       this.renderAddChartOptions(),
+>>>>>>> BASE      (34eff9 ui: Created "Add chart" menu.)
     );
   }
 }

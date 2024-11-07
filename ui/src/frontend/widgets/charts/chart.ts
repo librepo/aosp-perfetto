@@ -58,6 +58,15 @@ export interface ChartConfig {
   aggregationType?: 'nominal' | 'quantitative'; // Aggregation type.
 }
 
+<<<<<<< PATCH SET (690e82 ui: Display histogram in explore page.)
+export interface Chart {
+  option: ChartOption;
+  config: ChartConfig;
+}
+
+||||||| BASE
+=======
+>>>>>>> BASE      (34eff9 ui: Created "Add chart" menu.)
 export interface ChartData {
   readonly rows: Row[];
   readonly error?: string;
@@ -85,10 +94,18 @@ export function toTitleCase(s: string): string {
 
 // renderChartComponent will take a chart option and config and map
 // to the corresponding chart class component.
+<<<<<<< PATCH SET (690e82 ui: Display histogram in explore page.)
+export function renderChartComponent(chart: Chart) {
+  switch (chart.option) {
+    case ChartOption.HISTOGRAM:
+      return m(Histogram, chart.config);
+||||||| BASE
+=======
 export function renderChartComponent(option: ChartOption, config: ChartConfig) {
   switch (option) {
     case ChartOption.HISTOGRAM:
       return m(Histogram, config);
+>>>>>>> BASE      (34eff9 ui: Created "Add chart" menu.)
     default:
       return;
   }
