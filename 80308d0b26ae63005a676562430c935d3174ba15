@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6788c415_8d85c00f",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-07T14:26:39Z",
+      "side": 1,
+      "message": "You can remove the TODO comment, but please leave the code as it was before.\n\nThe enum in these protos behave as open enums (https://protobuf.dev/programming-guides/enum/#definitions), so we always need to check for unexpected values.",
+      "parentUuid": "6bef146a_374a296d",
+      "revId": "80308d0b26ae63005a676562430c935d3174ba15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8421e172_f1eccca5",
         "filename": "src/profiling/perf/frame_pointer_unwinder.cc",
         "patchSetId": 13
