@@ -1,4 +1,4 @@
-// Copyright (C) 2023 The Android Open Source Project
+// Copyright (C) 2024 The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,11 +12,20 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import m from 'mithril';
-import {PageWithTraceAttrs} from '../public/page';
+import {PerfettoPlugin} from '../../public/plugin';
+import {Trace} from '../../public/trace';
+import {VizPage} from './viz_page';
 
-export class InsightsPage implements m.ClassComponent<PageWithTraceAttrs> {
-  view() {
-    return m('.insights-page');
+export default class implements PerfettoPlugin {
+  static readonly id = 'dev.perfetto.VizPage';
+
+  async onTraceLoad(trace: Trace): Promise<void> {
+    trace.pages.registerPage({route: '/viz', page: VizPage});
+    trace.sidebar.addMenuItem({
+      section: 'current_trace',
+      text: 'Viz',
+      href: '#!/viz',
+      icon: 'area_chart',
+    });
   }
 }
