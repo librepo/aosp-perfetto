@@ -56,6 +56,7 @@
 #include "protos/perfetto/trace/power/android_entity_state_residency.pbzero.h"
 #include "protos/perfetto/trace/power/battery_counters.pbzero.h"
 #include "protos/perfetto/trace/power/power_rails.pbzero.h"
+#include "protos/perfetto/trace/android/bluetooth_trace.pbzero.h"
 
 namespace perfetto::trace_processor {
 
@@ -67,7 +68,8 @@ AndroidProbesParser::AndroidProbesParser(TraceProcessorContext* context)
       energy_consumer_id_(
           context_->storage->InternString("energy_consumer_id")),
       consumer_type_id_(context_->storage->InternString("consumer_type")),
-      ordinal_id_(context_->storage->InternString("ordinal")) {}
+      ordinal_id_(context_->storage->InternString("ordinal")),
+      bt_trace_event_id_(context_->storage->InternString("BluetoothTraceEvent")) {}
 
 void AndroidProbesParser::ParseBatteryCounters(int64_t ts, ConstBytes blob) {
   protos::pbzero::BatteryCounters::Decoder evt(blob);
@@ -489,6 +491,66 @@ void AndroidProbesParser::ParseAndroidSystemProperty(int64_t ts,
       context_->event_tracker->PushCounter(ts, *state, track);
     }
   }
+}
+
+void AndroidProbesParser::ParseBtTraceEvent(int64_t ts,
+                                            ConstBytes blob) {
+  protos::pbzero::BluetoothTraceEvent::Decoder evt(blob.data,
+                                                   blob.size);
+
+  static constexpr auto kBlueprint = TrackCompressor::SliceBlueprint(
+      "bluetooth_trace_event",
+      tracks::Dimensions(),
+      tracks::StaticNameBlueprint("BluetoothTraceEvent"));
+
+  TrackId track_id = context_->track_compressor->InternScoped(
+      kBlueprint, tracks::Dimensions(), ts, 0);
+
+  StringId name_id = context_->storage->InternString("BluetoothTraceEvent");
+
+  context_->slice_tracker->Scoped(ts, track_id, kNullStringId, name_id, 0,
+    [&evt, this](ArgsTracker::BoundInserter* args_table) {
+      StringId packet_type_str = context_->storage->InternString(
+        protos::pbzero::TracePacketType_Name(
+          static_cast<::perfetto::protos::pbzero::TracePacketType>(
+            evt.packet_type())));
+      StringId packet_type_id =
+        context_->storage->InternString("TracePacketType");
+      args_table->AddArg(packet_type_id, Variadic::String(packet_type_str));
+      StringId length_id =
+        context_->storage->InternString("Length");
+      args_table->AddArg(length_id, Variadic::UnsignedInteger(evt.length()));
+      if (evt.has_op_code()) {
+        StringId op_code_id = context_->storage->InternString("Op Code");
+        args_table->AddArg(
+          op_code_id,
+          Variadic::UnsignedInteger(evt.op_code()));
+      }
+      if (evt.has_event_code()) {
+        StringId event_code_id = context_->storage->InternString("Event Code");
+        args_table->AddArg(
+          event_code_id,
+          Variadic::UnsignedInteger(evt.event_code()));
+      }
+      if (evt.has_subevent_code()) {
+        StringId subevent_code_id = context_->storage->InternString("Op Code");
+        args_table->AddArg(
+          subevent_code_id,
+          Variadic::UnsignedInteger(evt.subevent_code()));
+      }
+      if (evt.has_handle()) {
+        StringId handle_id = context_->storage->InternString("Handle");
+        args_table->AddArg(
+          handle_id,
+          Variadic::UnsignedInteger(evt.handle()));
+      }
+      if (evt.has_count()) {
+        StringId count = context_->storage->InternString("Count");
+        args_table->AddArg(
+          count,
+          Variadic::UnsignedInteger(evt.count()));
+      }
+    });
 }
 
 }  // namespace perfetto::trace_processor

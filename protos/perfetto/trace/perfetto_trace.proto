@@ -4810,6 +4810,34 @@ message AndroidSystemProperty {
 
 // End of protos/perfetto/trace/android/android_system_property.proto
 
+// Begin of protos/perfetto/trace/android/bluetooth_trace.proto
+
+enum TracePacketType {
+  HCI_CMD = 1;
+  HCI_EVT = 2;
+  HCI_ACL_RX = 3;
+  HCI_ACL_TX = 4;
+  HCI_SCO_RX = 5;
+  HCI_SCO_TX = 6;
+  HCI_ISO_RX = 7;
+  HCI_ISO_TX = 8;
+}
+
+message BluetoothTraceEvent {
+  optional TracePacketType packet_type = 1;
+  optional uint32 count = 2;
+  optional uint32 length = 3;
+  optional uint32 duration = 4;
+  optional uint32 op_code = 5;
+  optional uint32 event_code = 6;
+  optional uint32 subevent_code = 7;
+  optional uint32 handle = 8;
+}
+
+
+
+// End of protos/perfetto/trace/android/bluetooth_trace.proto
+
 // Begin of protos/perfetto/trace/android/camera_event.proto
 
 // A profiling event corresponding to a single camera frame. This message
@@ -15688,7 +15716,7 @@ message UiState {
 // See the [Buffers and Dataflow](/docs/concepts/buffers.md) doc for details.
 //
 // Next reserved id: 14 (up to 15).
-// Next id: 114.
+// Next id: 115.
 message TracePacket {
   // The timestamp of the TracePacket.
   // By default this timestamps refers to the trace clock (CLOCK_BOOTTIME on
@@ -15829,6 +15857,8 @@ message TracePacket {
     PixelModemTokenDatabase pixel_modem_token_database = 111;
 
     Trigger clone_snapshot_trigger = 113;
+
+    BluetoothTraceEvent bt_trace_event = 114;
 
     // This field is only used for testing.
     // In previous versions of this proto this field had the id 268435455
