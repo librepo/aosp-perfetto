@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45160373_a363250c",
+        "filename": "ui/src/common/empty_state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-07T11:57:28Z",
+      "side": 0,
+      "message": "I think this needs to stay for bkw compatible with UI stable until the new zod-based serialization is there (unless i\u0027ts there already, in which case it\u0027s fine to remove)",
+      "range": {
+        "startLine": 47,
+        "startChar": 13,
+        "endLine": 47,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "48f91020_d74fa31f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/common/empty_state.ts",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "    fetchChromeCategories: true,\n    chromeCategories: [],\n"
+            }
+          ]
+        }
+      ],
+      "revId": "082cc384c491d4646d98949e62c9c1f191633252",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
