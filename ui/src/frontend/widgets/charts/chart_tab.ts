@@ -13,19 +13,18 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {DetailsShell} from '../../../../widgets/details_shell';
-import {filterTitle} from '../../../widgets/sql/table/column';
-import {addEphemeralTab} from '../../../../common/add_ephemeral_tab';
-import {Tab} from '../../../../public/tab';
-import {Histogram, HistogramConfig} from './histogram';
-import {toTitleCase} from '../chart';
+import {DetailsShell} from '../../../widgets/details_shell';
+import {filterTitle} from '../sql/table/column';
+import {addEphemeralTab} from '../../../common/add_ephemeral_tab';
+import {Tab} from '../../../public/tab';
+import {Chart, renderChartComponent, toTitleCase} from './chart';
 
-export function addHistogramTab(config: HistogramConfig): void {
-  addEphemeralTab('histogramTab', new HistogramTab(config));
+export function addChartTab(chart: Chart): void {
+  addEphemeralTab('histogramTab', new ChartTab(chart));
 }
 
-export class HistogramTab implements Tab {
-  constructor(private readonly config: HistogramConfig) {}
+export class ChartTab implements Tab {
+  constructor(private readonly chart: Chart) {}
 
   render() {
     return m(
@@ -34,20 +33,20 @@ export class HistogramTab implements Tab {
         title: this.getTitle(),
         description: this.getDescription(),
       },
-      m(Histogram, this.config),
+      renderChartComponent(this.chart),
     );
   }
 
   getTitle(): string {
-    return `${toTitleCase(this.config.columnTitle)} Histogram`;
+    return `${toTitleCase(this.chart.config.columnTitle)} Histogram`;
   }
 
   private getDescription(): string {
-    let desc = `Count distribution for ${this.config.tableDisplay ?? ''} table`;
+    let desc = `Count distribution for ${this.chart.config.tableDisplay ?? ''} table`;
 
-    if (this.config.filters && this.config.filters.length > 0) {
+    if (this.chart.config.filters && this.chart.config.filters.length > 0) {
       desc += ' where ';
-      desc += this.config.filters.map((f) => filterTitle(f)).join(', ');
+      desc += this.chart.config.filters.map((f) => filterTitle(f)).join(', ');
     }
 
     return desc;
