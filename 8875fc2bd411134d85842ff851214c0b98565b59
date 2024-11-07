@@ -16,6 +16,24 @@
       "message": "How hard would it be to add a unittest? Otherwise a difftest would be fine",
       "revId": "8875fc2bd411134d85842ff851214c0b98565b59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ea3ea1a_ffdc5d44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-07T17:47:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4894d8bb_50aa6ee4",
+      "revId": "8875fc2bd411134d85842ff851214c0b98565b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
