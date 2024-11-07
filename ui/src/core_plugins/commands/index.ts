@@ -124,7 +124,8 @@ export default class implements PerfettoPlugin {
     });
     ctx.sidebar.addMenuItem({
       commandId: OPEN_TRACE_COMMAND_ID,
-      group: 'navigation',
+      title: '',
+      section: 'navigation',
       icon: 'folder_open',
     });
 
@@ -140,7 +141,8 @@ export default class implements PerfettoPlugin {
     });
     ctx.sidebar.addMenuItem({
       commandId: OPEN_LEGACY_TRACE_COMMAND_ID,
-      group: 'navigation',
+      title: '',
+      section: 'navigation',
       icon: 'filter_none',
     });
   }

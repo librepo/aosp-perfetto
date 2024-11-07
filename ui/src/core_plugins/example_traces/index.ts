@@ -40,9 +40,10 @@ export default class implements PerfettoPlugin {
       },
     });
     ctx.sidebar.addMenuItem({
+      section: 'example_traces',
       commandId: OPEN_EXAMPLE_ANDROID_TRACE_COMMAND_ID,
-      group: 'example_traces',
       icon: 'description',
+      title: '', // Use the command's title.
     });
 
     const OPEN_EXAMPLE_CHROME_TRACE_COMMAND_ID =
@@ -55,9 +56,10 @@ export default class implements PerfettoPlugin {
       },
     });
     ctx.sidebar.addMenuItem({
+      section: 'example_traces',
       commandId: OPEN_EXAMPLE_CHROME_TRACE_COMMAND_ID,
-      group: 'example_traces',
       icon: 'description',
+      title: '', // Use the command's title.
     });
   }
 }
