@@ -40,6 +40,30 @@
       ],
       "revId": "ef6dc82c012b7fbcc12ce33acfe552bbcbf115f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c00527c9_a7ff6363",
+        "filename": "src/trace_processor/metrics/sql/android/android_batt.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-11-07T23:14:56Z",
+      "side": 1,
+      "message": "If battery is discharging the charge/energy at start \u003e end and will report positive number.",
+      "parentUuid": "8cb6bc42_23485e60",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 23
+      },
+      "revId": "ef6dc82c012b7fbcc12ce33acfe552bbcbf115f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
