@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "529d03ac93e450b212d8a0dc0a567ead06a8d253",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb7de9c4_30d70352",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-07T13:21:10Z",
+      "side": 1,
+      "message": "THe latest patchset has comments addressed",
+      "revId": "529d03ac93e450b212d8a0dc0a567ead06a8d253",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
