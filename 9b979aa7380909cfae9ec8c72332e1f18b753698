@@ -46,6 +46,30 @@
       },
       "revId": "9b979aa7380909cfae9ec8c72332e1f18b753698",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc74a264_6a4a156b",
+        "filename": "ui/src/plugins/dev.perfetto.ThreadState/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-11-08T15:46:01Z",
+      "side": 1,
+      "message": "I\u0027m not entirely sure why it can\u0027t be a part of `thread_state` plugin (adding a simple-ish view on thread_state I think qualifies).\n\nIn general, we probably should make expose the definitions of well-known tables to the plugins. Last time I tried to do this, it failed due to dependency issues, but let me take another look soon.",
+      "parentUuid": "d2c30abe_427b1645",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 7
+      },
+      "revId": "9b979aa7380909cfae9ec8c72332e1f18b753698",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
