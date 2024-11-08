@@ -52,7 +52,7 @@ interface RelatedThreadStates {
 }
 
 export class ThreadStateDetailsPanel implements TrackEventDetailsPanel {
-  private state?: ThreadState;
+  private thread_state?: ThreadState;
   private relatedStates?: RelatedThreadStates;
 
   constructor(
@@ -62,9 +62,9 @@ export class ThreadStateDetailsPanel implements TrackEventDetailsPanel {
 
   async load() {
     const id = this.id;
-    this.state = await getThreadState(this.trace.engine, id);
+    this.thread_state = await getThreadState(this.trace.engine, id);
 
-    if (!this.state) {
+    if (!this.thread_state) {
       return;
     }
 
@@ -72,8 +72,8 @@ export class ThreadStateDetailsPanel implements TrackEventDetailsPanel {
     relatedStates.prev = (
       await getThreadStateFromConstraints(this.trace.engine, {
         filters: [
-          `ts + dur = ${this.state.ts}`,
-          `utid = ${this.state.thread?.utid}`,
+          `ts + dur = ${this.thread_state.ts}`,
+          `utid = ${this.thread_state.thread?.utid}`,
         ],
         limit: 1,
       })
@@ -81,29 +81,37 @@ export class ThreadStateDetailsPanel implements TrackEventDetailsPanel {
     relatedStates.next = (
       await getThreadStateFromConstraints(this.trace.engine, {
         filters: [
-          `ts = ${this.state.ts + this.state.dur}`,
-          `utid = ${this.state.thread?.utid}`,
+          `ts = ${this.thread_state.ts + this.thread_state.dur}`,
+          `utid = ${this.thread_state.thread?.utid}`,
         ],
         limit: 1,
       })
     )[0];
-    if (this.state.wakerId !== undefined) {
+    if (this.thread_state.wakerId !== undefined) {
       relatedStates.waker = await getThreadState(
         this.trace.engine,
-        this.state.wakerId,
+        this.thread_state.wakerId,
+      );
+    } else if (
+      this.thread_state.state == 'Running' &&
+      relatedStates.prev.wakerId != undefined
+    ) {
+      relatedStates.waker = await getThreadState(
+        this.trace.engine,
+        relatedStates.prev.wakerId,
       );
     }
     // note: this might be valid even if there is no |waker| slice, in the case
     // of an interrupt wakeup while in the idle process (which is omitted from
     // the thread_state table).
-    relatedStates.wakerInterruptCtx = this.state.wakerInterruptCtx;
+    relatedStates.wakerInterruptCtx = this.thread_state.wakerInterruptCtx;
 
     relatedStates.wakee = await getThreadStateFromConstraints(
       this.trace.engine,
       {
         filters: [
-          `waker_id = ${id}`,
-          `(irq_context is null or irq_context = 0)`,
+          `wakerId = ${id}`,
+          `(wakerInterruptCtx is null or wakerInterruptCtx = 0)`,
         ],
       },
     );
@@ -121,7 +129,7 @@ export class ThreadStateDetailsPanel implements TrackEventDetailsPanel {
         m(
           Section,
           {title: 'Details'},
-          this.state && this.renderTree(this.state),
+          this.thread_state && this.renderTree(this.thread_state),
         ),
         m(
           Section,
@@ -133,7 +141,7 @@ export class ThreadStateDetailsPanel implements TrackEventDetailsPanel {
   }
 
   private renderLoadingText() {
-    if (!this.state) {
+    if (!this.thread_state) {
       return 'Loading';
     }
     return this.id;
@@ -167,6 +175,11 @@ export class ThreadStateDetailsPanel implements TrackEventDetailsPanel {
           right: getProcessName(process),
         }),
       thread && m(TreeNode, {left: 'Thread', right: getThreadName(thread)}),
+      state.priority !== undefined &&
+        m(TreeNode, {
+          left: 'Priority',
+          right: state.priority,
+        }),
       m(TreeNode, {
         left: 'SQL ID',
         right: m(SqlRef, {table: 'thread_state', id: state.threadStateSqlId}),
@@ -197,10 +210,10 @@ export class ThreadStateDetailsPanel implements TrackEventDetailsPanel {
   }
 
   private renderRelatedThreadStates(): m.Children {
-    if (this.state === undefined || this.relatedStates === undefined) {
+    if (this.thread_state === undefined || this.relatedStates === undefined) {
       return 'Loading';
     }
-    const startTs = this.state.ts;
+    const startTs = this.thread_state.ts;
     const renderRef = (state: ThreadState, name?: string) =>
       m(ThreadStateRef, {
         id: state.threadStateSqlId,
@@ -294,7 +307,7 @@ export class ThreadStateDetailsPanel implements TrackEventDetailsPanel {
           onclick: () => {
             this.trace.commands.runCommand(
               CRITICAL_PATH_LITE_CMD,
-              this.state?.thread?.utid,
+              this.thread_state?.thread?.utid,
             );
           },
         }),
@@ -305,7 +318,7 @@ export class ThreadStateDetailsPanel implements TrackEventDetailsPanel {
           onclick: () => {
             this.trace.commands.runCommand(
               CRITICAL_PATH_CMD,
-              this.state?.thread?.utid,
+              this.thread_state?.thread?.utid,
             );
           },
         }),
@@ -313,6 +326,6 @@ export class ThreadStateDetailsPanel implements TrackEventDetailsPanel {
   }
 
   isLoading() {
-    return this.state === undefined || this.relatedStates === undefined;
+    return this.thread_state === undefined || this.relatedStates === undefined;
   }
 }

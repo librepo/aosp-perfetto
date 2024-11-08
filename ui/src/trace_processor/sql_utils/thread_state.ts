@@ -108,6 +108,8 @@ export interface ThreadState {
   // unset even for runnable states, if the trace was recorded without
   // interrupt information.
   wakerInterruptCtx?: boolean;
+  // Kernel priority of this thread state.
+  priority?: number;
 }
 
 // Gets a list of thread state objects from Trace Processor with given
@@ -117,24 +119,10 @@ export async function getThreadStateFromConstraints(
   constraints: SQLConstraints,
 ): Promise<ThreadState[]> {
   const query = await engine.query(`
-    SELECT
-      thread_state.id as threadStateSqlId,
-      (select sched.id
-        from sched
-        where sched.ts=thread_state.ts and sched.utid=thread_state.utid
-        limit 1
-       ) as schedSqlId,
-      ts,
-      thread_state.dur as dur,
-      thread_state.cpu as cpu,
-      state,
-      thread_state.blocked_function as blockedFunction,
-      io_wait as ioWait,
-      thread_state.utid as utid,
-      waker_utid as wakerUtid,
-      waker_id as wakerId,
-      irq_context as wakerInterruptCtx
-    FROM thread_state
+    INCLUDE PERFETTO MODULE viz.summary.thread_state;
+
+    SELECT *
+    FROM _thread_state_with_context
     ${constraintsToQuerySuffix(constraints)}`);
   const it = query.iter({
     threadStateSqlId: NUM,
@@ -149,6 +137,7 @@ export async function getThreadStateFromConstraints(
     wakerUtid: NUM_NULL,
     wakerId: NUM_NULL,
     wakerInterruptCtx: NUM_NULL,
+    priority: NUM_NULL,
   });
 
   const result: ThreadState[] = [];
@@ -156,7 +145,7 @@ export async function getThreadStateFromConstraints(
   for (; it.valid(); it.next()) {
     const ioWait = it.ioWait === null ? undefined : it.ioWait > 0;
 
-    // TODO(altimin): Consider fetcing thread / process info using a single
+    // TODO(altimin): Consider fetching thread / process info using a single
     // query instead of one per row.
     result.push({
       threadStateSqlId: it.threadStateSqlId as ThreadStateSqlId,
@@ -172,6 +161,7 @@ export async function getThreadStateFromConstraints(
       wakerInterruptCtx: fromNumNull(it.wakerInterruptCtx) as
         | boolean
         | undefined,
+      priority: fromNumNull(it.priority),
     });
   }
   return result;
@@ -182,7 +172,7 @@ export async function getThreadState(
   id: number,
 ): Promise<ThreadState | undefined> {
   const result = await getThreadStateFromConstraints(engine, {
-    filters: [`id=${id}`],
+    filters: [`threadStateSqlId=${id}`],
   });
   if (result.length > 1) {
     throw new Error(`thread_state table has more than one row with id ${id}`);
