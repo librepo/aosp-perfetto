@@ -1,5 +1,47 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f592f94_bd918e1c",
+        "filename": "protos/perfetto/metrics/android/wattson_tasks_attribution.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2024-11-08T01:26:51Z",
+      "side": 1,
+      "message": "Sam, we should add ts and dur fields too.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "513d2d8c_5bd440e8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/metrics/android/wattson_tasks_attribution.proto",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "  optional int64 ts \u003d 2;\n  optional int64 dur \u003d 3;\n  repeated AndroidWattsonTaskInfo task_info \u003d 4;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dfe28821535ee72f3b94dd85b51669d46966d671",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
