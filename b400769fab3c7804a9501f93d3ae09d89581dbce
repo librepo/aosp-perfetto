@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efc7ce41_2b841284",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/viz/summary/thread_state.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-08T16:50:02Z",
+      "side": 1,
+      "message": "As we agreed, should, this not live in the sched module.",
+      "range": {
+        "startLine": 14,
+        "startChar": 33,
+        "endLine": 16,
+        "endChar": 51
+      },
+      "revId": "b400769fab3c7804a9501f93d3ae09d89581dbce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "013e9c32_56aa3107",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/viz/summary/thread_state.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-08T16:50:02Z",
+      "side": 1,
+      "message": "This is a big table you are materializing for just use when someone clicks on a thread state. Can we make this a view instead?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8a65b41c_77d1278e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/viz/summary/thread_state.sql",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "CREATE VIEW _thread_state_with_context AS\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b400769fab3c7804a9501f93d3ae09d89581dbce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bbba635_2e45d1f8",
+        "filename": "ui/src/plugins/dev.perfetto.ThreadState/thread_state_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-08T16:50:02Z",
+      "side": 1,
+      "message": "threadState",
+      "range": {
+        "startLine": 65,
+        "startChar": 9,
+        "endLine": 65,
+        "endChar": 21
+      },
+      "revId": "b400769fab3c7804a9501f93d3ae09d89581dbce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
