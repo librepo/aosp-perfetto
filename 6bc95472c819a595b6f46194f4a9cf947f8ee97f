@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78347b3c_784695f8",
+        "filename": "src/profiling/perf/frame_pointer_unwinder_unittest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-08T11:58:05Z",
+      "side": 1,
+      "message": "(Unless I\u0027m missing an obvious way in which this breaks) I\u0027d prefer if we just tested X86_64 everywhere and ignore the current build architecture.",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 0
+      },
+      "revId": "6bc95472c819a595b6f46194f4a9cf947f8ee97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11659e24_32e76b16",
+        "filename": "src/profiling/perf/frame_pointer_unwinder_unittest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-08T11:58:05Z",
+      "side": 1,
+      "message": "If we make the change above, we can remove this.\n\nOtherwise I\u0027d just use GTEST_SKIP()",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "524bdef1_eb7bd4a6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/perf/frame_pointer_unwinder_unittest.cc",
+              "range": {
+                "startLine": 216,
+                "startChar": 0,
+                "endLine": 221,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/profiling/perf/frame_pointer_unwinder_unittest.cc",
+              "range": {
+                "startLine": 242,
+                "startChar": 0,
+                "endLine": 247,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "6bc95472c819a595b6f46194f4a9cf947f8ee97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
