@@ -43,7 +43,6 @@ namespace perfetto::trace_processor {
 namespace tables {
 
 DescendantSliceTable::~DescendantSliceTable() = default;
-DescendantSliceByStackTable::~DescendantSliceByStackTable() = default;
 
 }  // namespace tables
 
@@ -101,8 +100,7 @@ base::Status GetDescendants(
 
 }  // namespace
 
-Descendant::Descendant(Type type, const TraceStorage* storage)
-    : type_(type), storage_(storage) {}
+Descendant::Descendant(const TraceStorage* storage) : storage_(storage) {}
 
 base::StatusOr<std::unique_ptr<Table>> Descendant::ComputeTable(
     const std::vector<SqlValue>& arguments) {
@@ -111,17 +109,10 @@ base::StatusOr<std::unique_ptr<Table>> Descendant::ComputeTable(
   const auto& slices = storage_->slice_table();
   if (arguments[0].type == SqlValue::Type::kNull) {
     // Nothing matches a null id so return an empty table.
-    switch (type_) {
-      case Type::kSlice:
-        return std::unique_ptr<Table>(
-            tables::DescendantSliceTable::SelectAndExtendParent(
-                storage_->slice_table(), {}, {}));
-      case Type::kSliceByStack:
-        return std::unique_ptr<Table>(
-            tables::DescendantSliceByStackTable::SelectAndExtendParent(
-                storage_->slice_table(), {}, {}));
-    }
-    PERFETTO_FATAL("For GCC");
+
+    return std::unique_ptr<Table>(
+        tables::DescendantSliceTable::SelectAndExtendParent(
+            storage_->slice_table(), {}, {}));
   }
   if (arguments[0].type != SqlValue::Type::kLong) {
     return base::ErrStatus("start id should be an integer.");
@@ -129,46 +120,21 @@ base::StatusOr<std::unique_ptr<Table>> Descendant::ComputeTable(
 
   int64_t start_id = arguments[0].AsLong();
   std::vector<tables::SliceTable::RowNumber> descendants;
-  switch (type_) {
-    case Type::kSlice: {
-      // Build up all the children row ids.
-      uint32_t start_id_uint = static_cast<uint32_t>(start_id);
-      RETURN_IF_ERROR(GetDescendants(
-          slices, tables::SliceTable::Id(start_id_uint), descendants));
-      return ExtendWithStartId<tables::DescendantSliceTable>(
-          start_id_uint, slices, std::move(descendants));
-    }
-    case Type::kSliceByStack: {
-      Query q;
-      q.constraints = {slices.stack_id().eq(start_id)};
-      for (auto it = slices.FilterToIterator(q); it; ++it) {
-        RETURN_IF_ERROR(GetDescendants(slices, it.id(), descendants));
-      }
-      return ExtendWithStartId<tables::DescendantSliceByStackTable>(
-          start_id, slices, std::move(descendants));
-    }
-  }
-  PERFETTO_FATAL("For GCC");
+
+  // Build up all the children row ids.
+  uint32_t start_id_uint = static_cast<uint32_t>(start_id);
+  RETURN_IF_ERROR(GetDescendants(slices, tables::SliceTable::Id(start_id_uint),
+                                 descendants));
+  return ExtendWithStartId<tables::DescendantSliceTable>(
+      start_id_uint, slices, std::move(descendants));
 }
 
 Table::Schema Descendant::CreateSchema() {
-  switch (type_) {
-    case Type::kSlice:
-      return tables::DescendantSliceTable::ComputeStaticSchema();
-    case Type::kSliceByStack:
-      return tables::DescendantSliceByStackTable::ComputeStaticSchema();
-  }
-  PERFETTO_FATAL("For GCC");
+  return tables::DescendantSliceTable::ComputeStaticSchema();
 }
 
 std::string Descendant::TableName() {
-  switch (type_) {
-    case Type::kSlice:
-      return tables::DescendantSliceTable::Name();
-    case Type::kSliceByStack:
-      return tables::DescendantSliceByStackTable::Name();
-  }
-  PERFETTO_FATAL("For GCC");
+  return tables::DescendantSliceTable::Name();
 }
 
 uint32_t Descendant::EstimateRowCount() {

@@ -43,7 +43,6 @@ namespace tables {
 AncestorSliceTable::~AncestorSliceTable() = default;
 AncestorStackProfileCallsiteTable::~AncestorStackProfileCallsiteTable() =
     default;
-AncestorSliceByStackTable::~AncestorSliceByStackTable() = default;
 
 }  // namespace tables
 
@@ -119,10 +118,6 @@ base::StatusOr<std::unique_ptr<Table>> Ancestor::ComputeTable(
         return std::unique_ptr<Table>(
             tables::AncestorStackProfileCallsiteTable::SelectAndExtendParent(
                 storage_->stack_profile_callsite_table(), {}, {}));
-      case Type::kSliceByStack:
-        return std::unique_ptr<Table>(
-            tables::AncestorSliceByStackTable::SelectAndExtendParent(
-                storage_->slice_table(), {}, {}));
     }
     return base::OkStatus();
   }
@@ -140,23 +135,6 @@ base::StatusOr<std::unique_ptr<Table>> Ancestor::ComputeTable(
     case Type::kStackProfileCallsite:
       return BuildAncestorsTable<tables::AncestorStackProfileCallsiteTable>(
           CallsiteId(start_id_uint), storage_->stack_profile_callsite_table());
-
-    case Type::kSliceByStack: {
-      // Find the all slice ids that have the stack id and find all the
-      // ancestors of the slice ids.
-      const auto& slice_table = storage_->slice_table();
-      Query q;
-      q.constraints = {slice_table.stack_id().eq(start_id)};
-      auto it = slice_table.FilterToIterator(q);
-      std::vector<tables::SliceTable::RowNumber> ancestors;
-      for (; it; ++it) {
-        RETURN_IF_ERROR(GetAncestors(slice_table, it.id(), ancestors));
-      }
-      // Sort to keep the slices in timestamp order.
-      std::sort(ancestors.begin(), ancestors.end());
-      return ExtendWithStartId<tables::AncestorSliceByStackTable>(
-          start_id, slice_table, std::move(ancestors));
-    }
   }
   PERFETTO_FATAL("For GCC");
 }
@@ -167,8 +145,6 @@ Table::Schema Ancestor::CreateSchema() {
       return tables::AncestorSliceTable::ComputeStaticSchema();
     case Type::kStackProfileCallsite:
       return tables::AncestorStackProfileCallsiteTable::ComputeStaticSchema();
-    case Type::kSliceByStack:
-      return tables::AncestorSliceByStackTable::ComputeStaticSchema();
   }
   PERFETTO_FATAL("For GCC");
 }
@@ -179,8 +155,6 @@ std::string Ancestor::TableName() {
       return tables::AncestorSliceTable::Name();
     case Type::kStackProfileCallsite:
       return tables::AncestorStackProfileCallsiteTable::Name();
-    case Type::kSliceByStack:
-      return tables::AncestorSliceByStackTable::Name();
   }
   PERFETTO_FATAL("For GCC");
 }

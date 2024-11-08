@@ -42,44 +42,6 @@ class DynamicTables(TestSuite):
         """,
         out=Path('descendant_slice.out'))
 
-  # Ancestor slice by stack table.
-  def test_ancestor_slice_by_stack(self):
-    return DiffTestBlueprint(
-        trace=Path('slice_stacks.textproto'),
-        query="""
-        SELECT ts, name FROM ancestor_slice_by_stack((
-          SELECT stack_id FROM slice
-          WHERE name = 'event_depth_2'
-          LIMIT 1
-          ));
-        """,
-        out=Csv("""
-        "ts","name"
-        1000,"event_depth_0"
-        2000,"event_depth_1"
-        8000,"event_depth_0"
-        9000,"event_depth_1"
-        """))
-
-  # Descendant slice by stack table.
-  def test_descendant_slice_by_stack(self):
-    return DiffTestBlueprint(
-        trace=Path('slice_stacks.textproto'),
-        query="""
-        SELECT ts, name FROM descendant_slice_by_stack((
-          SELECT stack_id FROM slice
-          WHERE name = 'event_depth_0'
-          LIMIT 1
-          ));
-        """,
-        out=Csv("""
-        "ts","name"
-        2000,"event_depth_1"
-        3000,"event_depth_2"
-        9000,"event_depth_1"
-        10000,"event_depth_2"
-        """))
-
   # Connected/Following/Perceeding flow table.
   def test_connected_flow(self):
     return DiffTestBlueprint(

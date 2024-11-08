@@ -40,8 +40,6 @@ SLICE_TABLE = Table(
         C('category', CppOptional(CppString())),
         C('name', CppOptional(CppString())),
         C('depth', CppUint32()),
-        C('stack_id', CppInt64()),
-        C('parent_stack_id', CppInt64()),
         C('parent_id', CppOptional(CppSelfTableId())),
         C('arg_set_id', CppUint32()),
         C('thread_ts', CppOptional(CppInt64())),
@@ -76,14 +74,6 @@ SLICE_TABLE = Table(
                 ''',
             'depth':
                 'The depth of the slice in the current stack of slices.',
-            'stack_id':
-                '''
-                  A unique identifier obtained from the names of all slices
-                  in this stack. This is rarely useful and kept around only
-                  for legacy reasons.
-                ''',
-            'parent_stack_id':
-                'The stack_id for the parent of this slice. Rarely useful.',
             'parent_id':
                 '''
                   The id of the parent (i.e. immediate ancestor) slice for this

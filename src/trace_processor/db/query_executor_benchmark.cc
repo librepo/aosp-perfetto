@@ -127,8 +127,6 @@ SliceTable::Row GetSliceTableRow(const std::string& string_row,
   row.category = StripAndIntern(pool, row_vec[5]);
   row.name = StripAndIntern(pool, row_vec[6]);
   row.depth = *base::StringToUInt32(row_vec[7]);
-  row.stack_id = *base::StringToInt32(row_vec[8]);
-  row.parent_stack_id = *base::StringToInt32(row_vec[9]);
   row.parent_id = base::StringToUInt32(row_vec[10]).has_value()
                       ? std::make_optional<SliceTable::Id>(
                             *base::StringToUInt32(row_vec[10]))
@@ -176,8 +174,6 @@ struct ExpectedFrameTimelineTableForBenchmark {
       row.dur = *base::StringToInt64(row_vec[3]);
       row.track_id = ThreadTrackTable::Id(*base::StringToUInt32(row_vec[4]));
       row.depth = *base::StringToUInt32(row_vec[7]);
-      row.stack_id = *base::StringToInt32(row_vec[8]);
-      row.parent_stack_id = *base::StringToInt32(row_vec[9]);
       row.parent_id = base::StringToUInt32(row_vec[11]).has_value()
                           ? std::make_optional<SliceTable::Id>(
                                 *base::StringToUInt32(row_vec[11]))

@@ -33,23 +33,7 @@ TEST(Descendant, SliceTableNullConstraint) {
   TraceStorage storage;
   storage.mutable_slice_table()->Insert({});
 
-  Descendant generator{Descendant::Type::kSlice, &storage};
-
-  // Check that if we pass start_id = NULL as a constraint, we correctly return
-  // an empty table.
-  base::StatusOr<std::unique_ptr<Table>> res =
-      generator.ComputeTable({SqlValue()});
-  ASSERT_TRUE(res.ok());
-  ASSERT_EQ(res->get()->row_count(), 0u);
-}
-
-TEST(Descendant, SliceByStackTableNullConstraint) {
-  // Insert a row to make sure that we are not returning an empty table just
-  // because the source is empty.
-  TraceStorage storage;
-  storage.mutable_slice_table()->Insert({});
-
-  Descendant generator{Descendant::Type::kSliceByStack, &storage};
+  Descendant generator{&storage};
 
   // Check that if we pass start_id = NULL as a constraint, we correctly return
   // an empty table.

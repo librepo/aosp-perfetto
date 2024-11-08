@@ -34,16 +34,12 @@ namespace perfetto::trace_processor {
 
 class TraceProcessorContext;
 
-// Implements the following dynamic tables:
-// * descendant_slice
-// * descendant_slice_by_stack
+// Implements descendant_slice dynamic table.
 //
 // See docs/analysis/trace-processor for usage.
 class Descendant : public StaticTableFunction {
  public:
-  enum class Type { kSlice = 1, kSliceByStack = 2 };
-
-  Descendant(Type type, const TraceStorage*);
+  explicit Descendant(const TraceStorage*);
 
   Table::Schema CreateSchema() override;
   std::string TableName() override;
@@ -58,7 +54,6 @@ class Descendant : public StaticTableFunction {
   GetDescendantSlices(const tables::SliceTable& slices, SliceId slice_id);
 
  private:
-  Type type_;
   const TraceStorage* storage_ = nullptr;
 };
 

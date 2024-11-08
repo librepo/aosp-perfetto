@@ -63,10 +63,9 @@ CREATE PERFETTO VIEW slice(
   name STRING,
   -- The depth of the slice in the current stack of slices.
   depth INT,
-  -- A unique identifier obtained from the names of all slices in this stack.
-  -- This is rarely useful and kept around only for legacy reasons.
+  -- Deprecated and set to NULL.
   stack_id LONG,
-  -- The stack_id for the parent of this slice. Rarely useful.
+  -- Deprecated and set to NULL.
   parent_stack_id LONG,
   -- The id of the parent (i.e. immediate ancestor) slice for this slice.
   parent_id INT,
@@ -91,7 +90,25 @@ CREATE PERFETTO VIEW slice(
   -- Alias of `id`.
   slice_id LONG
 ) AS
-SELECT *, category AS cat, id AS slice_id
+SELECT 
+  id,
+  type,
+  ts,
+  dur,
+  track_id,
+  category,
+  name,
+  depth,
+  NULL as stack_id,
+  NULL AS parent_stack_id,
+  parent_id,
+  arg_set_id,
+  thread_ts,
+  thread_dur,
+  thread_instruction_count,
+  thread_instruction_delta,
+  category AS cat,
+  id AS slice_id
 FROM __intrinsic_slice;
 
 -- Contains instant events from userspace which indicates what happened at a

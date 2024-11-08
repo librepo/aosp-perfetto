@@ -175,7 +175,6 @@ std::optional<SliceId> SliceTracker::StartSlice(
   std::optional<tables::SliceTable::RowReference> parent_ref =
       depth == 0 ? std::nullopt
                  : std::make_optional(stack.back().row.ToRowReference(slices));
-  int64_t parent_stack_id = parent_ref ? parent_ref->stack_id() : 0;
   std::optional<tables::SliceTable::Id> parent_id =
       parent_ref ? std::make_optional(parent_ref->id()) : std::nullopt;
 
@@ -196,8 +195,6 @@ std::optional<SliceId> SliceTracker::StartSlice(
   // Post fill all the relevant columns. All the other columns should have
   // been filled by the inserter.
   ref.set_depth(static_cast<uint32_t>(depth));
-  ref.set_parent_stack_id(parent_stack_id);
-  ref.set_stack_id(GetStackHash(stack));
   if (parent_id)
     ref.set_parent_id(*parent_id);
 

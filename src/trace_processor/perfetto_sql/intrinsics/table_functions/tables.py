@@ -51,15 +51,6 @@ ANCESTOR_SLICE_TABLE = Table(
     ],
     parent=SLICE_TABLE)
 
-ANCESTOR_SLICE_BY_STACK_TABLE = Table(
-    python_module=__file__,
-    class_name="AncestorSliceByStackTable",
-    sql_name="ancestor_slice_by_stack",
-    columns=[
-        C("start_stack_id", CppInt64(), flags=ColumnFlag.HIDDEN),
-    ],
-    parent=SLICE_TABLE)
-
 ANCESTOR_STACK_PROFILE_CALLSITE_TABLE = Table(
     python_module=__file__,
     class_name="AncestorStackProfileCallsiteTable",
@@ -101,15 +92,6 @@ DESCENDANT_SLICE_TABLE = Table(
     sql_name="descendant_slice",
     columns=[
         C("start_id", CppTableId(SLICE_TABLE), flags=ColumnFlag.HIDDEN),
-    ],
-    parent=SLICE_TABLE)
-
-DESCENDANT_SLICE_BY_STACK_TABLE = Table(
-    python_module=__file__,
-    class_name="DescendantSliceByStackTable",
-    sql_name="descendant_slice_by_stack",
-    columns=[
-        C("start_stack_id", CppInt64(), flags=ColumnFlag.HIDDEN),
     ],
     parent=SLICE_TABLE)
 
@@ -180,12 +162,10 @@ DFS_WEIGHT_BOUNDED_TABLE = Table(
 
 # Keep this list sorted.
 ALL_TABLES = [
-    ANCESTOR_SLICE_BY_STACK_TABLE,
     ANCESTOR_SLICE_TABLE,
     ANCESTOR_STACK_PROFILE_CALLSITE_TABLE,
     CONNECTED_FLOW_TABLE,
     ARGS_WITH_DEFAULTS_TABLE,
-    DESCENDANT_SLICE_BY_STACK_TABLE,
     DESCENDANT_SLICE_TABLE,
     DFS_WEIGHT_BOUNDED_TABLE,
     EXPERIMENTAL_ANNOTATED_CALLSTACK_TABLE,

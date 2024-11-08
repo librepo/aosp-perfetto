@@ -60,21 +60,5 @@ TEST(Ancestor, CallsiteTableNullConstraint) {
   ASSERT_EQ(res->get()->row_count(), 0u);
 }
 
-TEST(Ancestor, SliceByStackTableNullConstraint) {
-  // Insert a row to make sure that we are not returning an empty table just
-  // because the source is empty.
-  TraceStorage storage;
-  storage.mutable_slice_table()->Insert({});
-
-  Ancestor generator{Ancestor::Type::kSliceByStack, &storage};
-
-  // Check that if we pass start_id = NULL as a constraint, we correctly return
-  // an empty table.
-  base::StatusOr<std::unique_ptr<Table>> res =
-      generator.ComputeTable({SqlValue()});
-  ASSERT_OK(res);
-  ASSERT_EQ(res->get()->row_count(), 0u);
-}
-
 }  // namespace
 }  // namespace perfetto::trace_processor

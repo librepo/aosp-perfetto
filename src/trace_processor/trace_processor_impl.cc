@@ -1042,12 +1042,8 @@ void TraceProcessorImpl::InitPerfettoSqlEngine() {
       Ancestor::Type::kSlice, context_.storage.get()));
   engine_->RegisterStaticTableFunction(std::make_unique<Ancestor>(
       Ancestor::Type::kStackProfileCallsite, context_.storage.get()));
-  engine_->RegisterStaticTableFunction(std::make_unique<Ancestor>(
-      Ancestor::Type::kSliceByStack, context_.storage.get()));
-  engine_->RegisterStaticTableFunction(std::make_unique<Descendant>(
-      Descendant::Type::kSlice, context_.storage.get()));
-  engine_->RegisterStaticTableFunction(std::make_unique<Descendant>(
-      Descendant::Type::kSliceByStack, context_.storage.get()));
+  engine_->RegisterStaticTableFunction(
+      std::make_unique<Descendant>(context_.storage.get()));
   engine_->RegisterStaticTableFunction(std::make_unique<ConnectedFlow>(
       ConnectedFlow::Mode::kDirectlyConnectedFlow, context_.storage.get()));
   engine_->RegisterStaticTableFunction(std::make_unique<ConnectedFlow>(
