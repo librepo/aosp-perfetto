@@ -48,6 +48,7 @@
 #include "src/trace_processor/importers/common/slice_tracker.h"
 #include "src/trace_processor/importers/common/slice_translation_table.h"
 #include "src/trace_processor/importers/common/stack_profile_tracker.h"
+#include "src/trace_processor/importers/common/symbol_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
 #include "src/trace_processor/importers/ftrace/ftrace_sched_event_tracker.h"
 #include "src/trace_processor/importers/proto/additional_modules.h"
@@ -280,8 +281,9 @@ class ProtoTraceParserTest : public ::testing::Test {
     context_.mapping_tracker.reset(new MappingTracker(&context_));
     context_.stack_profile_tracker =
         std::make_unique<StackProfileTracker>(&context_);
+    context_.symbol_tracker.reset(new SymbolTracker(&context_));
     context_.args_tracker = std::make_unique<ArgsTracker>(&context_);
-    context_.args_translation_table.reset(new ArgsTranslationTable(storage_));
+    context_.args_translation_table.reset(new ArgsTranslationTable(&context_));
     context_.metadata_tracker.reset(
         new MetadataTracker(context_.storage.get()));
     context_.machine_tracker.reset(new MachineTracker(&context_, 0));

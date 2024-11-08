@@ -39,6 +39,8 @@ struct std::hash<std::pair<perfetto::trace_processor::MappingId, uint64_t>> {
 namespace perfetto {
 namespace trace_processor {
 
+class TraceProcessorContext;
+
 // Tracks and stores args translation rules. It allows Trace Processor
 // to map for example hashes to their names.
 class ArgsTranslationTable {
@@ -51,7 +53,7 @@ class ArgsTranslationTable {
     uint32_t line_number;
   };
 
-  explicit ArgsTranslationTable(TraceStorage* storage);
+  explicit ArgsTranslationTable(TraceProcessorContext* context);
 
   // Returns true if an arg with the given key and type requires translation.
   bool NeedsTranslation(StringId flat_key_id,
@@ -75,11 +77,6 @@ class ArgsTranslationTable {
   void AddChromePerformanceMarkMarkTranslationRule(uint64_t hash,
                                                    base::StringView name) {
     chrome_performance_mark_mark_hash_to_name_.Insert(hash, name.ToStdString());
-  }
-  void AddNativeSymbolTranslationRule(MappingId mapping_id,
-                                      uint64_t rel_pc,
-                                      const SourceLocation& loc) {
-    native_symbol_to_location_.Insert(std::make_pair(mapping_id, rel_pc), loc);
   }
   void AddDeobfuscationMappingTable(
       DeobfuscationMappingTable deobfuscation_mapping_table) {
@@ -150,7 +147,7 @@ class ArgsTranslationTable {
   static constexpr char kObfuscatedViewDumpClassNameFlatKey[] =
       "android_view_dump.activity.view.class_name";
 
-  TraceStorage* storage_;
+  TraceProcessorContext* context_;
   StringId interned_chrome_histogram_hash_key_;
   StringId interned_chrome_histogram_name_key_;
   StringId interned_chrome_user_event_hash_key_;
@@ -175,7 +172,6 @@ class ArgsTranslationTable {
       chrome_performance_mark_site_hash_to_name_;
   base::FlatHashMap<uint64_t, std::string>
       chrome_performance_mark_mark_hash_to_name_;
-  base::FlatHashMap<NativeSymbolKey, SourceLocation> native_symbol_to_location_;
   // A translation mapping for obfuscated Java class names and its members.
   DeobfuscationMappingTable deobfuscation_mapping_table_;
 

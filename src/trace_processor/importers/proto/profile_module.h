@@ -53,6 +53,10 @@ class ProfileModule : public ProtoImporterModule {
       RefPtr<PacketSequenceStateGeneration>,
       TraceBlobView* packet,
       protozero::ConstBytes streaming_profile_packet);
+
+  ModuleResult TokenizeModuleSymbolsPacket(
+      protozero::ConstBytes module_symbols);
+
   void ParseStreamingProfilePacket(
       int64_t timestamp,
       PacketSequenceStateGeneration*,
@@ -71,7 +75,6 @@ class ProfileModule : public ProtoImporterModule {
                                  PacketSequenceStateGeneration*,
                                  uint32_t seq_id,
                                  protozero::ConstBytes);
-  void ParseModuleSymbols(protozero::ConstBytes);
   void ParseSmapsPacket(int64_t ts, protozero::ConstBytes);
 
   TraceProcessorContext* context_;

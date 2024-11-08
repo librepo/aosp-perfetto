@@ -16,9 +16,12 @@
 
 #include "src/trace_processor/importers/common/args_translation_table.h"
 
+#include <memory>
 #include <optional>
 
 #include "src/trace_processor/importers/common/deobfuscation_mapping_table.h"
+#include "src/trace_processor/storage/trace_storage.h"
+#include "src/trace_processor/types/trace_processor_context.h"
 #include "test/gtest_and_gmock.h"
 
 namespace perfetto {
@@ -26,15 +29,17 @@ namespace trace_processor {
 namespace {
 
 TEST(ArgsTranslationTable, EmptyTableByDefault) {
-  TraceStorage storage;
-  ArgsTranslationTable table(&storage);
+  TraceProcessorContext context;
+  context.storage = std::make_shared<TraceStorage>();
+  ArgsTranslationTable table(&context);
   EXPECT_EQ(table.TranslateChromeHistogramHashForTesting(1), std::nullopt);
   EXPECT_EQ(table.TranslateChromeUserEventHashForTesting(1), std::nullopt);
 }
 
 TEST(ArgsTranslationTable, TranslatesHistogramHashes) {
-  TraceStorage storage;
-  ArgsTranslationTable table(&storage);
+  TraceProcessorContext context;
+  context.storage = std::make_shared<TraceStorage>();
+  ArgsTranslationTable table(&context);
   table.AddChromeHistogramTranslationRule(1, "hash1");
   table.AddChromeHistogramTranslationRule(10, "hash2");
   EXPECT_EQ(table.TranslateChromeHistogramHashForTesting(1),
@@ -45,8 +50,9 @@ TEST(ArgsTranslationTable, TranslatesHistogramHashes) {
 }
 
 TEST(ArgsTranslationTable, TranslatesUserEventHashes) {
-  TraceStorage storage;
-  ArgsTranslationTable table(&storage);
+  TraceProcessorContext context;
+  context.storage = std::make_shared<TraceStorage>();
+  ArgsTranslationTable table(&context);
   table.AddChromeUserEventTranslationRule(1, "action1");
   table.AddChromeUserEventTranslationRule(10, "action2");
   EXPECT_EQ(table.TranslateChromeUserEventHashForTesting(1),
@@ -57,8 +63,9 @@ TEST(ArgsTranslationTable, TranslatesUserEventHashes) {
 }
 
 TEST(ArgsTranslationTable, TranslatesPerformanceMarkSiteHashes) {
-  TraceStorage storage;
-  ArgsTranslationTable table(&storage);
+  TraceProcessorContext context;
+  context.storage = std::make_shared<TraceStorage>();
+  ArgsTranslationTable table(&context);
   table.AddChromePerformanceMarkSiteTranslationRule(1, "hash1");
   table.AddChromePerformanceMarkSiteTranslationRule(10, "hash2");
   EXPECT_EQ(table.TranslateChromePerformanceMarkSiteHashForTesting(1),
@@ -70,8 +77,9 @@ TEST(ArgsTranslationTable, TranslatesPerformanceMarkSiteHashes) {
 }
 
 TEST(ArgsTranslationTable, TranslatesPerformanceMarkMarkHashes) {
-  TraceStorage storage;
-  ArgsTranslationTable table(&storage);
+  TraceProcessorContext context;
+  context.storage = std::make_shared<TraceStorage>();
+  ArgsTranslationTable table(&context);
   table.AddChromePerformanceMarkMarkTranslationRule(1, "hash1");
   table.AddChromePerformanceMarkMarkTranslationRule(10, "hash2");
   EXPECT_EQ(table.TranslateChromePerformanceMarkMarkHashForTesting(1),
@@ -83,7 +91,9 @@ TEST(ArgsTranslationTable, TranslatesPerformanceMarkMarkHashes) {
 }
 
 TEST(ArgsTranslationTable, TranslateClassName) {
-  TraceStorage storage;
+  TraceProcessorContext context;
+  context.storage = std::make_shared<TraceStorage>();
+  TraceStorage& storage = *context.storage;
   StringId xyz_id = storage.InternString("xyz");
   StringId abc_id = storage.InternString("abc");
   StringId class_x_id = storage.InternString("class_X");
@@ -91,7 +101,7 @@ TEST(ArgsTranslationTable, TranslateClassName) {
   deobfuscation_mapping.AddClassTranslation(
       DeobfuscationMappingTable::PackageId{"app", 123}, xyz_id, class_x_id,
       base::FlatHashMap<StringId, StringId>{});
-  ArgsTranslationTable table(&storage);
+  ArgsTranslationTable table(&context);
   table.AddDeobfuscationMappingTable(std::move(deobfuscation_mapping));
 
   EXPECT_EQ(table.TranslateClassNameForTesting(xyz_id),
@@ -100,8 +110,10 @@ TEST(ArgsTranslationTable, TranslateClassName) {
 }
 
 TEST(ArgsTranslationTable, NeedsTranslation) {
-  TraceStorage storage;
-  ArgsTranslationTable table(&storage);
+  TraceProcessorContext context;
+  context.storage = std::make_shared<TraceStorage>();
+  TraceStorage& storage = *context.storage;
+  ArgsTranslationTable table(&context);
 
   EXPECT_TRUE(table.NeedsTranslation(
       storage.InternString("unused_flat_key"),
