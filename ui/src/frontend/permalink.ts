@@ -34,7 +34,6 @@ import {showModal} from '../widgets/modal';
 import {AppImpl} from '../core/app_impl';
 import {Router} from '../core/router';
 import {onClickCopy} from './clipboard';
-import {RecordingManager} from '../controller/recording_manager';
 
 // Permalink serialization has two layers:
 // 1. Serialization of the app state (state_serialization.ts):
@@ -82,7 +81,7 @@ async function createPermalinkInternal(
   const permalinkData: PermalinkState = {};
 
   if (opts.mode === 'RECORDING_OPTS') {
-    permalinkData.recordingOpts = RecordingManager.instance.state.recordConfig;
+    permalinkData.recordingOpts = {}; // RecordingManager.instance.state.recordConfig;
   } else if (opts.mode === 'APP_STATE') {
     // Check if we need to upload the trace file, before serializing the app
     // state.
@@ -169,7 +168,7 @@ export async function loadPermalink(gcsFileName: string): Promise<void> {
   if (permalink.recordingOpts !== undefined) {
     // This permalink state only contains a RecordConfig. Show the
     // recording page with the config, but keep other state as-is.
-    RecordingManager.instance.setRecordConfig(permalink.recordingOpts);
+    // RecordingManager.instance.setRecordConfig(permalink.recordingOpts);
     Router.navigate('#!/record');
     return;
   }
