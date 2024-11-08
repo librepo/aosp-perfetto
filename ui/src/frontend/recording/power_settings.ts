@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 import {globals} from '../globals';
-import {Probe, ProbeAttrs, Slider, SliderAttrs} from '../record_widgets';
+import {Probe, Slider} from '../record_widgets';
 import {POLL_INTERVAL_MS, RecordingSectionAttrs} from './recording_sections';
 
 export class PowerSettings implements m.ClassComponent<RecordingSectionAttrs> {
@@ -61,7 +61,8 @@ export class PowerSettings implements m.ClassComponent<RecordingSectionAttrs> {
           descr,
           setEnabled: (cfg, val) => (cfg.batteryDrain = val),
           isEnabled: (cfg) => cfg.batteryDrain,
-        } as ProbeAttrs,
+          recCfg: attrs.recCfg,
+        },
         m(Slider, {
           title: 'Poll interval',
           cssClass: '.thin',
@@ -69,7 +70,8 @@ export class PowerSettings implements m.ClassComponent<RecordingSectionAttrs> {
           unit: 'ms',
           set: (cfg, val) => (cfg.batteryDrainPollMs = val),
           get: (cfg) => cfg.batteryDrainPollMs,
-        } as SliderAttrs),
+          recCfg: attrs.recCfg,
+        }),
       ),
       m(Probe, {
         title: 'Board voltages & frequencies',
@@ -77,7 +79,8 @@ export class PowerSettings implements m.ClassComponent<RecordingSectionAttrs> {
         descr: 'Tracks voltage and frequency changes from board sensors',
         setEnabled: (cfg, val) => (cfg.boardSensors = val),
         isEnabled: (cfg) => cfg.boardSensors,
-      } as ProbeAttrs),
+        recCfg: attrs.recCfg,
+      }),
     );
   }
 }

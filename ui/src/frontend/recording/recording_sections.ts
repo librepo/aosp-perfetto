@@ -13,8 +13,10 @@
 // limitations under the License.
 
 import {DataSource} from '../../common/recordingV2/recording_interfaces_v2';
+import {RecordConfig} from '../../controller/record_config_types';
 
 export interface RecordingSectionAttrs {
+  recCfg: RecordConfig;
   dataSources: DataSource[];
   cssClass: string;
 }

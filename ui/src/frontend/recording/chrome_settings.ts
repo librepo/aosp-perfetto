@@ -12,9 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {produce} from 'immer';
 import m from 'mithril';
-import {Actions} from '../../common/actions';
 import {DataSource} from '../../common/recordingV2/recording_interfaces_v2';
 import {getBuiltinChromeCategoryList, isChromeTarget} from '../../common/state';
 import {
@@ -24,13 +22,9 @@ import {
 } from '../../widgets/multiselect';
 import {Section} from '../../widgets/section';
 import {globals} from '../globals';
-import {
-  CategoryGetter,
-  CompactProbe,
-  Toggle,
-  ToggleAttrs,
-} from '../record_widgets';
+import {CategoryGetter, CompactProbe, Toggle} from '../record_widgets';
 import {RecordingSectionAttrs} from './recording_sections';
+import {RecordConfig} from '../../controller/record_config_types';
 
 function extractChromeCategories(
   dataSources: DataSource[],
@@ -46,26 +40,28 @@ function extractChromeCategories(
 class ChromeCategoriesSelection
   implements m.ClassComponent<RecordingSectionAttrs>
 {
+  private recCfg: RecordConfig;
   private defaultCategoryOptions: MultiSelectOption[] | undefined = undefined;
   private disabledByDefaultCategoryOptions: MultiSelectOption[] | undefined =
     undefined;
 
-  static updateValue(attrs: CategoryGetter, diffs: MultiSelectDiff[]) {
-    const traceCfg = produce(globals.state.recordConfig, (draft) => {
-      const values = attrs.get(draft);
-      for (const diff of diffs) {
-        const value = diff.id;
-        const index = values.indexOf(value);
-        const enabled = diff.checked;
-        if (enabled && index === -1) {
-          values.push(value);
-        }
-        if (!enabled && index !== -1) {
-          values.splice(index, 1);
-        }
+  constructor({attrs}: m.CVnode<RecordingSectionAttrs>) {
+    this.recCfg = attrs.recCfg;
+  }
+
+  private updateValue(attrs: CategoryGetter, diffs: MultiSelectDiff[]) {
+    const values = attrs.get(this.recCfg);
+    for (const diff of diffs) {
+      const value = diff.id;
+      const index = values.indexOf(value);
+      const enabled = diff.checked;
+      if (enabled && index === -1) {
+        values.push(value);
       }
-    });
-    globals.dispatch(Actions.setRecordConfig({config: traceCfg}));
+      if (!enabled && index !== -1) {
+        values.splice(index, 1);
+      }
+    }
   }
 
   view({attrs}: m.CVnode<RecordingSectionAttrs>) {
@@ -139,7 +135,7 @@ class ChromeCategoriesSelection
                 }
               }
             });
-            ChromeCategoriesSelection.updateValue(categoryConfigGetter, diffs);
+            this.updateValue(categoryConfigGetter, diffs);
           },
         }),
       ),
@@ -161,7 +157,7 @@ class ChromeCategoriesSelection
                 }
               }
             });
-            ChromeCategoriesSelection.updateValue(categoryConfigGetter, diffs);
+            this.updateValue(categoryConfigGetter, diffs);
           },
         }),
       ),
@@ -177,51 +173,61 @@ export class ChromeSettings implements m.ClassComponent<RecordingSectionAttrs> {
         title: 'Task scheduling',
         setEnabled: (cfg, val) => (cfg.taskScheduling = val),
         isEnabled: (cfg) => cfg.taskScheduling,
+        recCfg: attrs.recCfg,
       }),
       CompactProbe({
         title: 'IPC flows',
         setEnabled: (cfg, val) => (cfg.ipcFlows = val),
         isEnabled: (cfg) => cfg.ipcFlows,
+        recCfg: attrs.recCfg,
       }),
       CompactProbe({
         title: 'Javascript execution',
         setEnabled: (cfg, val) => (cfg.jsExecution = val),
         isEnabled: (cfg) => cfg.jsExecution,
+        recCfg: attrs.recCfg,
       }),
       CompactProbe({
         title: 'Web content rendering, layout and compositing',
         setEnabled: (cfg, val) => (cfg.webContentRendering = val),
         isEnabled: (cfg) => cfg.webContentRendering,
+        recCfg: attrs.recCfg,
       }),
       CompactProbe({
         title: 'UI rendering & surface compositing',
         setEnabled: (cfg, val) => (cfg.uiRendering = val),
         isEnabled: (cfg) => cfg.uiRendering,
+        recCfg: attrs.recCfg,
       }),
       CompactProbe({
         title: 'Input events',
         setEnabled: (cfg, val) => (cfg.inputEvents = val),
         isEnabled: (cfg) => cfg.inputEvents,
+        recCfg: attrs.recCfg,
       }),
       CompactProbe({
         title: 'Navigation & Loading',
         setEnabled: (cfg, val) => (cfg.navigationAndLoading = val),
         isEnabled: (cfg) => cfg.navigationAndLoading,
+        recCfg: attrs.recCfg,
       }),
       CompactProbe({
         title: 'Chrome Logs',
         setEnabled: (cfg, val) => (cfg.chromeLogs = val),
         isEnabled: (cfg) => cfg.chromeLogs,
+        recCfg: attrs.recCfg,
       }),
       CompactProbe({
         title: 'Audio',
         setEnabled: (cfg, val) => (cfg.audio = val),
         isEnabled: (cfg) => cfg.audio,
+        recCfg: attrs.recCfg,
       }),
       CompactProbe({
         title: 'Video',
         setEnabled: (cfg, val) => (cfg.video = val),
         isEnabled: (cfg) => cfg.video,
+        recCfg: attrs.recCfg,
       }),
       m(Toggle, {
         title: 'Remove untyped and sensitive data like URLs from the trace',
@@ -230,7 +236,8 @@ export class ChromeSettings implements m.ClassComponent<RecordingSectionAttrs> {
           ' with third-parties.',
         setEnabled: (cfg, val) => (cfg.chromePrivacyFiltering = val),
         isEnabled: (cfg) => cfg.chromePrivacyFiltering,
-      } as ToggleAttrs),
+        recCfg: attrs.recCfg,
+      }),
       m(ChromeCategoriesSelection, attrs),
     );
   }
