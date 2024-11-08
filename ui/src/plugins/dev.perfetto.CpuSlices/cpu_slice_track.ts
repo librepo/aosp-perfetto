@@ -14,34 +14,28 @@
 
 import {BigintMath as BIMath} from '../../base/bigint_math';
 import {search, searchEq, searchSegment} from '../../base/binary_search';
+import {drawDoubleHeadedArrow, drawIncompleteSlice, drawTrackHoverTooltip,} from '../../base/canvas_utils';
+import {Point2D} from '../../base/geom';
 import {assertExists, assertTrue} from '../../base/logging';
-import {Duration, duration, Time, time} from '../../base/time';
-import {
-  drawDoubleHeadedArrow,
-  drawIncompleteSlice,
-  drawTrackHoverTooltip,
-} from '../../base/canvas_utils';
 import {cropText} from '../../base/string_utils';
-import {Color} from '../../public/color';
-import {colorForThread} from '../../public/lib/colorizer';
+import {Duration, duration, Time, time} from '../../base/time';
+import {exists} from '../../base/utils';
+import {uuidv4Sql} from '../../base/uuid';
+import {Cpu} from '../../base/multi_machine_trace';
 import {TrackData} from '../../common/track_data';
 import {TimelineFetcher} from '../../common/track_helper';
 import {checkerboardExcept} from '../../frontend/checkerboard';
-import {Point2D} from '../../base/geom';
-import {Track} from '../../public/track';
-import {LONG, NUM} from '../../trace_processor/query_result';
-import {uuidv4Sql} from '../../base/uuid';
-import {TrackMouseEvent, TrackRenderContext} from '../../public/track';
+import {Color} from '../../public/color';
+import {colorForThread} from '../../public/lib/colorizer';
 import {TrackEventDetails} from '../../public/selection';
-import {asSchedSqlId} from '../../trace_processor/sql_utils/core_types';
-import {
-  getSched,
-  getSchedWakeupInfo,
-} from '../../trace_processor/sql_utils/sched';
-import {SchedSliceDetailsPanel} from './sched_details_tab';
 import {Trace} from '../../public/trace';
-import {exists} from '../../base/utils';
+import {Track, TrackMouseEvent, TrackRenderContext} from '../../public/track';
+import {LONG, NUM} from '../../trace_processor/query_result';
+import {asSchedSqlId} from '../../trace_processor/sql_utils/core_types';
+import {getSched, getSchedWakeupInfo,} from '../../trace_processor/sql_utils/sched';
 import {ThreadMap} from '../dev.perfetto.Thread/threads';
+
+import {SchedSliceDetailsPanel} from './sched_details_tab';
 
 export interface Data extends TrackData {
   // Slices are stored in a columnar fashion. All fields have the same length.
@@ -69,10 +63,10 @@ export class CpuSliceTrack implements Track {
   private trackUuid = uuidv4Sql();
 
   constructor(
-    private readonly trace: Trace,
-    private readonly uri: string,
-    private readonly cpu: number,
-    private readonly threads: ThreadMap,
+      private readonly trace: Trace,
+      private readonly uri: string,
+      private readonly cpu: Cpu,
+      private readonly threads: ThreadMap,
   ) {}
 
   async onCreate() {
@@ -85,13 +79,13 @@ export class CpuSliceTrack implements Track {
           iif(dur = -1, lead(ts, 1, trace_end()) over (order by ts) - ts, dur),
           0 as depth
         from sched
-        where cpu = ${this.cpu} and utid != 0
+        where ucpu = ${this.cpu.ucpu} and utid != 0
       ));
     `);
     const it = await this.trace.engine.query(`
       select coalesce(max(id), -1) as lastRowId
       from sched
-      where cpu = ${this.cpu} and utid != 0
+      where ucpu = ${this.cpu.ucpu} and utid != 0
     `);
     this.lastRowId = it.firstRow({lastRowId: NUM}).lastRowId;
   }
@@ -372,7 +366,7 @@ export class CpuSliceTrack implements Track {
       }
 
       // Draw diamond if the track being drawn is the cpu of the waker.
-      if (this.cpu === selection.wakerCpu && selection.wakeupTs) {
+      if (this.cpu.cpu === selection.wakerCpu && selection.wakeupTs) {
         const wakeupPos = Math.floor(timescale.timeToPx(selection.wakeupTs));
         ctx.beginPath();
         ctx.moveTo(wakeupPos, MARGIN_TOP + RECT_HEIGHT / 2 + 8);

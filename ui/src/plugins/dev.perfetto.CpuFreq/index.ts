@@ -12,11 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {TrackNode} from '../../public/workspace';
-import {CPU_FREQ_TRACK_KIND} from '../../public/track_kinds';
-import {Trace} from '../../public/trace';
+import {Cpu} from '../../base/multi_machine_trace';
 import {PerfettoPlugin} from '../../public/plugin';
+import {Trace} from '../../public/trace';
+import {CPU_FREQ_TRACK_KIND} from '../../public/track_kinds';
+import {TrackNode} from '../../public/workspace';
 import {NUM, NUM_NULL} from '../../trace_processor/query_result';
+
 import {CpuFreqTrack} from './cpu_freq_track';
 
 export default class implements PerfettoPlugin {
@@ -24,12 +26,24 @@ export default class implements PerfettoPlugin {
   async onTraceLoad(ctx: Trace): Promise<void> {
     const {engine} = ctx;
 
-    const cpus = [];
-    const cpusResult = await engine.query(
-      'select distinct cpu from cpu_counter_track order by cpu;',
-    );
-    for (const it = cpusResult.iter({cpu: NUM}); it.valid(); it.next()) {
-      cpus.push(it.cpu);
+    const cpus: Cpu[] = [];
+    const cpusResult = await engine.query(`
+      select ucpu, cpu, machine_id
+        from cpu
+        where ucpu in
+          (
+            select distinct ucpu
+              from cpu_counter_track
+              order by ucpu
+          );
+    `);
+    for (const it = cpusResult.iter({
+           ucpu: NUM,
+           cpu: NUM,
+           machine_id: NUM_NULL,
+         });
+         it.valid(); it.next()) {
+      cpus.push(new Cpu(it.ucpu, it.cpu, it.machine_id));
     }
 
     const maxCpuFreqResult = await engine.query(`
@@ -50,12 +64,12 @@ export default class implements PerfettoPlugin {
             select id
             from cpu_counter_track
             where name = 'cpuidle'
-            and cpu = ${cpu}
+            and ucpu = ${cpu.ucpu}
             limit 1
           ) as cpuIdleId
         from cpu_counter_track
         join _counter_track_summary using (id)
-        where name = 'cpufreq' and cpu = ${cpu}
+        where name = 'cpufreq' and ucpu = ${cpu.ucpu}
         limit 1;
       `);
 
@@ -67,21 +81,22 @@ export default class implements PerfettoPlugin {
         const freqTrackId = row.cpuFreqId;
         const idleTrackId = row.cpuIdleId === null ? undefined : row.cpuIdleId;
 
+        // TODO(chinginyu): check if this needs to use `ucpu`.
         const config = {
-          cpu,
+          cpu: cpu.ucpu,
           maximumValue: maxCpuFreq,
           freqTrackId,
           idleTrackId,
         };
 
-        const uri = `/cpu_freq_cpu${cpu}`;
-        const title = `Cpu ${cpu} Frequency`;
+        const uri = `/cpu_freq_cpu${cpu.ucpu}`;
+        const title = `Cpu ${cpu.cpu}${cpu.machineLabel()} Frequency`;
         ctx.tracks.registerTrack({
           uri,
           title,
           tags: {
             kind: CPU_FREQ_TRACK_KIND,
-            cpu,
+            cpu: cpu.ucpu,
           },
           track: new CpuFreqTrack(config, ctx),
         });
