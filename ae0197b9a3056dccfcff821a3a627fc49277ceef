@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0b1de96_c6d83da4",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-08T20:29:39Z",
+      "side": 1,
+      "message": "Instead of doing this, can we instead inject this in externally? I don\u0027t see any reason why the table widget needs to be coupled to the char widget at the implementation level: I\u0027d much prefer if we have some loose coupling via some nice callbacks and interfaces (for inspiration, see what I do with flamegraphs).",
+      "range": {
+        "startLine": 349,
+        "startChar": 8,
+        "endLine": 350,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "384abf44_0cbfe948",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/widgets/sql/table/table.ts",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/frontend/widgets/sql/table/table.ts",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/frontend/widgets/sql/table/table.ts",
+              "range": {
+                "startLine": 199,
+                "startChar": 0,
+                "endLine": 200,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/frontend/widgets/sql/table/table.ts",
+              "range": {
+                "startLine": 204,
+                "startChar": 0,
+                "endLine": 205,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/frontend/widgets/sql/table/table.ts",
+              "range": {
+                "startLine": 294,
+                "startChar": 0,
+                "endLine": 305,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/frontend/widgets/sql/table/table.ts",
+              "range": {
+                "startLine": 350,
+                "startChar": 0,
+                "endLine": 351,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ae0197b9a3056dccfcff821a3a627fc49277ceef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
