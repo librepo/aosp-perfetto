@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d29f8de_83d7244c",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-08T20:37:17Z",
+      "side": 1,
+      "message": "IMO the fact that the chart and table widgets are coupled in this way is a problem: it makes the widget inflexible and brittle. What if I don\u0027t want to show the chart option in some use of the table viewer (for example in the query page)? In general, we should make widgets very self-contained and not cross depend on each other in this way: instead any external dependencies should be injected in by the caller.",
+      "range": {
+        "startLine": 347,
+        "startChar": 8,
+        "endLine": 352,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b007e9cb_4f1c16cd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/widgets/sql/table/table.ts",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/frontend/widgets/sql/table/table.ts",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/frontend/widgets/sql/table/table.ts",
+              "range": {
+                "startLine": 292,
+                "startChar": 0,
+                "endLine": 303,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/frontend/widgets/sql/table/table.ts",
+              "range": {
+                "startLine": 348,
+                "startChar": 0,
+                "endLine": 353,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "34eff9802c513e9113549cba21383b4757be4953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
