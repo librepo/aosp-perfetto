@@ -468,6 +468,7 @@ async function getTraceInfo(
     utcOffset,
     traceTzOffset,
     cpus: await getCpus(engine),
+    remoteUpids: await getRemoteUpids(engine),
     importErrors: await getTraceErrors(engine),
     source: traceSource,
     traceType,
@@ -512,6 +513,21 @@ async function getCpus(engine: Engine): Promise<Cpu[]> {
     cpus.push(new Cpu(it.ucpu, it.cpu, it.machine));
   }
   return cpus;
+}
+
+// Returns a map as a sparse array of upid -> machine_id for remote machines
+// (machine_id is not NULL and is > 0). Index: upid, value: machine_id.
+async function getRemoteUpids(engine: Engine): Promise<number[]> {
+  const remoteUpids: number[] = [];
+  const queryRes = await engine.query(
+    `select upid, machine_id from process where machine_id is not NULL`,
+  );
+  const it = queryRes.iter({upid: NUM, machine_id: NUM_NULL});
+  for (; it.valid(); it.next()) {
+    assertExists(it.machine_id);
+    remoteUpids[it.upid] = it.machine_id ?? 0;
+  }
+  return remoteUpids;
 }
 
 async function getTraceErrors(engine: Engine): Promise<number> {

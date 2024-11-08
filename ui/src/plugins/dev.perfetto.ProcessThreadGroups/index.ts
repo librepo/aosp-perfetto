@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import {Trace} from '../../public/trace';
+import {maybeMachineLabel} from '../../base/multi_machine_trace';
 import {PerfettoPlugin} from '../../public/plugin';
 import {TrackNode} from '../../public/workspace';
 import {NUM, STR, STR_NULL} from '../../trace_processor/query_result';
@@ -242,14 +243,20 @@ export default class implements PerfettoPlugin {
           continue;
         }
 
+        const machineLabel = maybeMachineLabel(
+          this.ctx.traceInfo.remoteUpids[uid],
+        );
+
         function getProcessDisplayName(
           processName: string | undefined,
           pid: number,
         ) {
           if (processName) {
-            return `${stripPathFromExecutable(processName)} ${pid}`;
+            return `${stripPathFromExecutable(processName)} ${pid}${
+              machineLabel
+            }`;
           } else {
-            return `Process ${pid}`;
+            return `Process ${pid}${machineLabel}`;
           }
         }
 
