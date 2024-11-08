@@ -16,6 +16,24 @@
       "message": "Thanks a lot of the contribution. Really appreciate the effort and the patience while we got it reviewed 😊",
       "revId": "ab3bf51c8300eb01b00c5d0029a87f1d34dfba40",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39e07259_aed4351d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1006203
+      },
+      "writtenOn": "2024-11-08T19:06:29Z",
+      "side": 1,
+      "message": "Thank you for the careful review and detailed answers, much appreciated!",
+      "parentUuid": "9f876351_4a289438",
+      "revId": "ab3bf51c8300eb01b00c5d0029a87f1d34dfba40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
