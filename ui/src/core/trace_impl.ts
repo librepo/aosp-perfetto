@@ -46,6 +46,8 @@ import {TraceInfoImpl} from './trace_info_impl';
 import {PageHandler, PageManager} from '../public/page';
 import {createProxy} from '../base/utils';
 import {PageManagerImpl} from './page_manager';
+import {SerializedAppState} from './state_serialization_schema';
+import {PostedTrace} from './trace_source';
 
 /**
  * Handles the per-trace state of the UI
@@ -413,6 +415,18 @@ export class TraceImpl implements Trace {
 
   navigate(newHash: string): void {
     this.appImpl.navigate(newHash);
+  }
+
+  openTraceFromFile(file: File): void {
+    this.appImpl.openTraceFromFile(file);
+  }
+
+  openTraceFromUrl(url: string, serializedAppState?: SerializedAppState) {
+    this.appImpl.openTraceFromUrl(url, serializedAppState);
+  }
+
+  openTraceFromBuffer(args: PostedTrace): void {
+    this.appImpl.openTraceFromBuffer(args);
   }
 
   addEventListener<T extends keyof EventListeners>(

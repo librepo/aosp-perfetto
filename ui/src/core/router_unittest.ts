@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {initializeAppImplForTesting} from './fake_trace_impl';
 import {PageManagerImpl} from './page_manager';
 import {CORE_PLUGIN_ID} from './plugin_manager';
 import {Router} from './router';
@@ -25,6 +26,7 @@ describe('Router#resolve', () => {
     window.location.hash = '';
   });
 
+  const app = initializeAppImplForTesting();
   const pluginId = CORE_PLUGIN_ID;
   const traceless = true;
 
@@ -32,7 +34,9 @@ describe('Router#resolve', () => {
     const pages = new PageManagerImpl();
     pages.registerPage({route: '/', page: mockComponent, traceless, pluginId});
     window.location.hash = '';
-    expect(pages.renderPageForCurrentRoute(undefined).tag).toBe(mockComponent);
+    expect(pages.renderPageForCurrentRoute(app, undefined).tag).toBe(
+      mockComponent,
+    );
   });
 
   test('Resolves subpage route to component of main page', () => {
@@ -46,10 +50,10 @@ describe('Router#resolve', () => {
       pluginId,
     });
     window.location.hash = '#!/a/subpage';
-    expect(pages.renderPageForCurrentRoute(undefined).tag).toBe(
+    expect(pages.renderPageForCurrentRoute(app, undefined).tag).toBe(
       nonDefaultComponent,
     );
-    expect(pages.renderPageForCurrentRoute(undefined).attrs.subpage).toBe(
+    expect(pages.renderPageForCurrentRoute(app, undefined).attrs.subpage).toBe(
       '/subpage',
     );
   });
@@ -65,10 +69,12 @@ describe('Router#resolve', () => {
       pluginId,
     });
     window.location.hash = '#!/a';
-    expect(pages.renderPageForCurrentRoute(undefined).tag).toBe(
+    expect(pages.renderPageForCurrentRoute(app, undefined).tag).toBe(
       nonDefaultComponent,
     );
-    expect(pages.renderPageForCurrentRoute(undefined).attrs.subpage).toBe('');
+    expect(pages.renderPageForCurrentRoute(app, undefined).attrs.subpage).toBe(
+      '',
+    );
   });
 });
 

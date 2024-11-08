@@ -14,6 +14,7 @@
 
 import m from 'mithril';
 import {Trace} from './trace';
+import {App} from './app';
 
 /**
  * Allows to register custom page endpoints that response to given routes, e.g.
@@ -39,6 +40,7 @@ export interface PageManager {
  * always accessible, even before a trace is loaded.
  */
 export interface PageAttrs {
+  app: App;
   subpage?: string;
   trace?: Trace;
 }

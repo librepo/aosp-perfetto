@@ -20,7 +20,7 @@ import CORE_PLUGINS from '../gen/all_core_plugins';
 import m from 'mithril';
 import {defer} from '../base/deferred';
 import {addErrorHandler, reportError} from '../base/logging';
-import {RECORDING_V2_FLAG, featureFlags} from '../core/feature_flags';
+import {featureFlags} from '../core/feature_flags';
 import {initLiveReload} from '../core/live_reload';
 import {raf} from '../core/raf_scheduler';
 import {initWasm} from '../trace_processor/wasm_engine_proxy';
@@ -33,8 +33,6 @@ import {installFileDropHandler} from './file_drop_handler';
 import {globals} from './globals';
 import {HomePage} from './home_page';
 import {postMessageHandler} from './post_message_handler';
-import {RecordPage} from './record_page';
-import {RecordPageV2} from './record_page_v2';
 import {Route, Router} from '../core/router';
 import {CheckHttpRpcConnection} from './rpc_http_dialog';
 import {maybeOpenTraceFromRoute} from './trace_url_handler';
@@ -224,8 +222,6 @@ function onCssLoaded() {
   const pages = AppImpl.instance.pages;
   const traceless = true;
   pages.registerPage({route: '/', traceless, page: HomePage});
-  const recordPage = RECORDING_V2_FLAG.get() ? RecordPageV2 : RecordPage;
-  pages.registerPage({route: '/record', traceless, page: recordPage});
   pages.registerPage({route: '/viewer', page: ViewerPage});
   const router = new Router();
   router.onRouteChanged = routeChange;
@@ -233,7 +229,13 @@ function onCssLoaded() {
   raf.domRedraw = () => {
     m.render(
       document.body,
-      m(UiMain, pages.renderPageForCurrentRoute(AppImpl.instance.trace)),
+      m(
+        UiMain,
+        pages.renderPageForCurrentRoute(
+          AppImpl.instance,
+          AppImpl.instance.trace,
+        ),
+      ),
     );
   };
 
@@ -277,7 +279,13 @@ function onCssLoaded() {
   // Force one initial render to get everything in place
   m.render(
     document.body,
-    m(UiMain, AppImpl.instance.pages.renderPageForCurrentRoute(undefined)),
+    m(
+      UiMain,
+      AppImpl.instance.pages.renderPageForCurrentRoute(
+        AppImpl.instance,
+        undefined,
+      ),
+    ),
   );
 
   // Initialize plugins, now that we are ready to go.

@@ -18,6 +18,7 @@ import {Registry} from '../base/registry';
 import {PageAttrs, PageHandler, PageWithTraceAttrs} from '../public/page';
 import {Router} from './router';
 import {TraceImpl} from './trace_impl';
+import {AppImpl} from './app_impl';
 
 export interface PageWithTraceImplAttrs extends PageAttrs {
   trace: TraceImpl;
@@ -43,21 +44,23 @@ export class PageManagerImpl {
 
   // Called by index.ts upon the main frame redraw callback.
   renderPageForCurrentRoute(
+    app: AppImpl,
     trace: TraceImpl | undefined,
   ): m.Vnode<PageAttrs> | m.Vnode<PageWithTraceImplAttrs> {
     const route = Router.parseFragment(location.hash);
-    const res = this.renderPageForRoute(trace, route.page, route.subpage);
+    const res = this.renderPageForRoute(app, trace, route.page, route.subpage);
     if (res !== undefined) {
       return res;
     }
     // If either the route doesn't exist or requires a trace but the trace is
     // not loaded, fall back on the default route /.
-    return assertExists(this.renderPageForRoute(trace, '/', ''));
+    return assertExists(this.renderPageForRoute(app, trace, '/', ''));
   }
 
   // Will return undefined if either: (1) the route does not exist; (2) the
   // route exists, it requires a trace, but there is no trace loaded.
   private renderPageForRoute(
+    coreApp: AppImpl,
     coreTrace: TraceImpl | undefined,
     page: string,
     subpage: string,
@@ -67,17 +70,20 @@ export class PageManagerImpl {
       return undefined;
     }
     const pluginId = assertExists(handler?.pluginId);
+    assertTrue(pluginId.length > 0);
     const trace = coreTrace?.forkForPlugin(pluginId);
     const traceRequired = !handler?.traceless;
     if (traceRequired && trace === undefined) {
       return undefined;
     }
+    const app = coreApp.forPlugin(pluginId);
     if (traceRequired) {
       return m(handler.page as m.ComponentTypes<PageWithTraceImplAttrs>, {
-        subpage,
+        app,
         trace: assertExists(trace),
+        subpage,
       });
     }
-    return m(handler.page, {subpage, trace});
+    return m(handler.page, {app, trace, subpage});
   }
 }
