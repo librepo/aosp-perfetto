@@ -880,6 +880,40 @@ h3 {
                 &:before { content: 'warning'; }
             }
         }
+
+        .tab-box {
+            border: 1px solid #eee;
+            border-radius: 2px;
+            padding: 8px;
+        }
+
+        .tab-buttons {
+            border-bottom: 1px solid #eee;
+        }
+
+        .tab-button {
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            font-family: Roboto, sans-serif;
+            font-size: 1rem;
+            padding: 8px;
+            &:hover {
+                background-color: hsl(0, 0%, 80%);
+            }
+            &.tab-button-selected {
+                border-bottom: 4px solid hsl(210, 29%, 30%);
+            }
+        }
+
+        .tab-content {
+            display: none;
+            padding: 8px;
+
+            &.tab-content-selected {
+                display: block;
+            }
+        }
     }
     .toc {
         grid-area: toc;
