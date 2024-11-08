@@ -28,6 +28,7 @@
 #include "src/trace_processor/importers/common/address_range.h"
 #include "src/trace_processor/importers/common/jit_cache.h"
 #include "src/trace_processor/importers/common/stack_profile_tracker.h"
+#include "src/trace_processor/importers/common/symbol_tracker.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/tables/profiler_tables_py.h"
 #include "src/trace_processor/types/trace_processor_context.h"
@@ -112,8 +113,9 @@ std::pair<FrameId, bool> VirtualMemoryMapping::InternFrameImpl(
 
   const FrameId frame_id =
       context_->storage->mutable_stack_profile_frame_table()
-          ->Insert(
-              {frame_key.name_id, mapping_id_, static_cast<int64_t>(rel_pc)})
+          ->Insert({frame_key.name_id, mapping_id_,
+                    static_cast<int64_t>(rel_pc),
+                    context_->symbol_tracker->Symbolize(mapping_id_, rel_pc)})
           .id;
   interned_frames_.Insert(frame_key, frame_id);
 

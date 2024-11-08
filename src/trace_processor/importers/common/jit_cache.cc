@@ -32,6 +32,7 @@
 #include "src/trace_processor/importers/common/address_range.h"
 #include "src/trace_processor/importers/common/mapping_tracker.h"
 #include "src/trace_processor/importers/common/stack_profile_tracker.h"
+#include "src/trace_processor/importers/common/symbol_tracker.h"
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/tables/jit_tables_py.h"
@@ -82,11 +83,9 @@ tables::JitCodeTable::Id JitCache::LoadCode(
 
   std::optional<uint32_t> symbol_set_id;
   if (source_location.has_value()) {
-    // TODO(carlscab): Remove duplication via new SymbolTracker class
-    symbol_set_id = context_->storage->symbol_table().row_count();
-    context_->storage->mutable_symbol_table()->Insert(
-        {*symbol_set_id, function_name, source_location->file_name,
-         source_location->line_number});
+    symbol_set_id = context_->symbol_tracker->InternSymbol(
+        function_name, source_location->file_name,
+        source_location->line_number);
   }
 
   auto* jit_code_table = context_->storage->mutable_jit_code_table();

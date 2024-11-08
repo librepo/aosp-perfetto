@@ -41,8 +41,7 @@ class BinderTrackerTest : public ::testing::Test {
     context.global_args_tracker.reset(
         new GlobalArgsTracker(context.storage.get()));
     context.args_tracker.reset(new ArgsTracker(&context));
-    context.args_translation_table.reset(
-        new ArgsTranslationTable(context.storage.get()));
+    context.args_translation_table.reset(new ArgsTranslationTable(&context));
     context.slice_tracker.reset(new SliceTracker(&context));
     context.slice_translation_table.reset(
         new SliceTranslationTable(context.storage.get()));

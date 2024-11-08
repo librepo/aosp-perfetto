@@ -66,7 +66,7 @@ class NetworkTraceModuleTest : public testing::Test {
     context_.process_track_translation_table =
         std::make_unique<ProcessTrackTranslationTable>(storage_);
     context_.args_translation_table =
-        std::make_unique<ArgsTranslationTable>(storage_);
+        std::make_unique<ArgsTranslationTable>(&context_);
     context_.async_track_set_tracker =
         std::make_unique<AsyncTrackSetTracker>(&context_);
     context_.proto_trace_parser =

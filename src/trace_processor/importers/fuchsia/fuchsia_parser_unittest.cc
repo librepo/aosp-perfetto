@@ -246,7 +246,7 @@ class FuchsiaTraceParserTest : public ::testing::Test {
         new GlobalArgsTracker(context_.storage.get()));
     context_.stack_profile_tracker.reset(new StackProfileTracker(&context_));
     context_.args_tracker.reset(new ArgsTracker(&context_));
-    context_.args_translation_table.reset(new ArgsTranslationTable(storage_));
+    context_.args_translation_table.reset(new ArgsTranslationTable(&context_));
     context_.metadata_tracker.reset(
         new MetadataTracker(context_.storage.get()));
     context_.machine_tracker.reset(new MachineTracker(&context_, 0));
