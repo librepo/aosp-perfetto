@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f876351_4a289438",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-08T18:05:30Z",
+      "side": 1,
+      "message": "Thanks a lot of the contribution. Really appreciate the effort and the patience while we got it reviewed 😊",
+      "revId": "ab3bf51c8300eb01b00c5d0029a87f1d34dfba40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
