@@ -50,6 +50,24 @@
       "message": "Please see aosp/3323137 which should properly fix this issue.",
       "revId": "309a49c4e0f8dee43dc0a3fad8c89da084886878",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc7dcde8_c289e502",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112789
+      },
+      "writtenOn": "2024-11-08T08:21:10Z",
+      "side": 1,
+      "message": "Sorry for the late response, but I wrote a short explanation in\nhttps://docs.google.com/document/d/1Sz3r0_PyKgHdCY0n-3DxLNXEed6ev5yoUb7t76cfpRE/edit?usp\u003dsharing\nabout the reasoning and a rough plan.",
+      "parentUuid": "36ad7875_d47b8084",
+      "revId": "309a49c4e0f8dee43dc0a3fad8c89da084886878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
