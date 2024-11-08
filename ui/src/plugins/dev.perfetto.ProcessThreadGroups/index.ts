@@ -13,9 +13,11 @@
 // limitations under the License.
 
 import {Trace} from '../../public/trace';
+import {processMachineLabels} from '../../base/multi_machine_trace';
 import {PerfettoPlugin} from '../../public/plugin';
 import {TrackNode} from '../../public/workspace';
 import {NUM, STR, STR_NULL} from '../../trace_processor/query_result';
+
 
 function stripPathFromExecutable(path: string) {
   if (path[0] === '/') {
@@ -227,6 +229,8 @@ export default class implements PerfettoPlugin {
       )
   `);
 
+    await processMachineLabels.load(this.ctx);
+
     const it = result.iter({
       kind: STR,
       uid: NUM,
@@ -242,14 +246,17 @@ export default class implements PerfettoPlugin {
           continue;
         }
 
+        const machineLabel = processMachineLabels.getMachineLabel(uid);
+
         function getProcessDisplayName(
           processName: string | undefined,
           pid: number,
         ) {
           if (processName) {
-            return `${stripPathFromExecutable(processName)} ${pid}`;
+            return `${stripPathFromExecutable(processName)} ${pid}${
+                machineLabel}`;
           } else {
-            return `Process ${pid}`;
+            return `Process ${pid}${machineLabel}`;
           }
         }
 

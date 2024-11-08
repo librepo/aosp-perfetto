@@ -12,23 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Trace} from '../../public/trace';
+import {processMachineLabels} from '../../base/multi_machine_trace';
 import {PerfettoPlugin} from '../../public/plugin';
+import {Trace} from '../../public/trace';
 import {getThreadOrProcUri} from '../../public/utils';
 import {NUM, NUM_NULL, STR} from '../../trace_processor/query_result';
-import {
-  Config as ProcessSchedulingTrackConfig,
-  PROCESS_SCHEDULING_TRACK_KIND,
-  ProcessSchedulingTrack,
-} from './process_scheduling_track';
-import {
-  Config as ProcessSummaryTrackConfig,
-  PROCESS_SUMMARY_TRACK,
-  ProcessSummaryTrack,
-} from './process_summary_track';
 import ThreadPlugin from '../dev.perfetto.Thread';
 import {createPerfettoIndex} from '../../trace_processor/sql_utils';
 import {uuidv4Sql} from '../../base/uuid';
+
+import {Config as ProcessSchedulingTrackConfig, PROCESS_SCHEDULING_TRACK_KIND, ProcessSchedulingTrack,} from './process_scheduling_track';
+import {Config as ProcessSummaryTrackConfig, PROCESS_SUMMARY_TRACK, ProcessSummaryTrack,} from './process_summary_track';
 
 // This plugin is responsible for adding summary tracks for process and thread
 // groups.
@@ -167,6 +161,9 @@ export default class implements PerfettoPlugin {
       const chips: string[] = [];
       isDebuggable && chips.push('debuggable');
 
+      await processMachineLabels.load(ctx);
+      const machineLabel = processMachineLabels.getMachineLabel(upid);
+
       if (hasSched) {
         const config: ProcessSchedulingTrackConfig = {
           pidForColor,
@@ -177,7 +174,7 @@ export default class implements PerfettoPlugin {
         const cpuCount = upid === null ? 0 : cpuCountByUpid.get(upid);
         ctx.tracks.registerTrack({
           uri,
-          title: `${upid === null ? tid : pid} schedule`,
+          title: `${upid === null ? tid : pid}${machineLabel} schedule`,
           tags: {
             kind: PROCESS_SCHEDULING_TRACK_KIND,
           },
@@ -199,7 +196,7 @@ export default class implements PerfettoPlugin {
 
         ctx.tracks.registerTrack({
           uri,
-          title: `${upid === null ? tid : pid} summary`,
+          title: `${upid === null ? tid : pid}${machineLabel} summary`,
           tags: {
             kind: PROCESS_SUMMARY_TRACK,
           },

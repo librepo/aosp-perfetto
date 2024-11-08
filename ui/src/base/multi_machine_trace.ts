@@ -12,6 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// TODO(chinglinyu): the following imports are not allowed. Find a way to make
+// this work.
+import {Trace} from '../public/trace';
+import {NUM, NUM_NULL} from '../trace_processor/query_result';
+
 export class Cpu {
   constructor(
     readonly ucpu: number,
@@ -27,3 +32,43 @@ export class Cpu {
     return `${this.cpu}${this.maybeMachineLabel()}`;
   }
 }
+
+// TODO(chinglinyu): this class requires query processing. Find a place to make
+// this work.
+export class ProcessMachineLabels {
+  // upid -> machine (number or null).
+  private map = new Map<number, number|null>();
+  private loaded = false;
+
+  public async load(ctx: Trace): Promise<void> {
+    if (this.loaded)
+      return;
+    const queryRes =
+        await ctx.engine.query(`select upid, machine_id from process`);
+    const it = queryRes.iter({upid: NUM, machine_id: NUM_NULL});
+    for (; it.valid(); it.next()) {
+      this.map.set(it.upid, it.machine_id)
+    }
+
+    this.loaded = true;
+  }
+
+  public getMachine(upid: number|null): number|null {
+    if (upid === null)
+      return null;
+    return this.map.get(upid) ?? null;
+  }
+
+  public getMachineLabel(upid: number|null): string {
+    if (upid === null)
+      return '';
+    const machine = this.map.get(upid) ?? null;
+    return getMachineLabel(machine);
+  }
+}
+
+export function getMachineLabel(machine: number|null): string {
+  return machine ? ` (machine ${machine})` : '';
+}
+
+export const processMachineLabels = new ProcessMachineLabels();
