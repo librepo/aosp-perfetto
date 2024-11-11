@@ -22,6 +22,30 @@
       },
       "revId": "aca46322ca53e0cc579a0184039782cfd174ba36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5361167_bae7d37a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1978706
+      },
+      "writtenOn": "2024-11-11T15:17:29Z",
+      "side": 1,
+      "message": "I don\u0027t think it is, the tests are based on a synthetic trace and it will complicate the trace a lot for the other usecases.",
+      "parentUuid": "babac7a5_b9cf8a25",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 4
+      },
+      "revId": "aca46322ca53e0cc579a0184039782cfd174ba36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
