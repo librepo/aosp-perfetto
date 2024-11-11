@@ -33,6 +33,7 @@ perfetto_sql_source_set("android") {
     "binder.sql",
     "binder_breakdown.sql",
     "broadcasts.sql",
+    "cpm_trace.sql",
     "critical_blocking_calls.sql",
     "desktop_mode.sql",
     "device.sql",

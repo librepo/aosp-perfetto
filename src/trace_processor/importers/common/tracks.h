@@ -35,6 +35,7 @@ namespace perfetto::trace_processor::tracks {
   F(android_gpu_work_period)                     \
   F(android_lmk)                                 \
   F(chrome_process_instant)                      \
+  F(android_cpm_trace)                           \
   F(cpu_capacity)                                \
   F(cpu_frequency_throttle)                      \
   F(cpu_frequency)                               \
