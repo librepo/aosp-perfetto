@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b4f8868_05242c1b",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3849,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-11T15:08:22Z",
+      "side": 1,
+      "message": "What does body represent here? I would if it should be a custom dimension instead of using \"name\" but I could be convinced either way.",
+      "range": {
+        "startLine": 3847,
+        "startChar": 57,
+        "endLine": 3849,
+        "endChar": 73
+      },
+      "revId": "e7504c17bb22d1ac3d1371fcb067aaec385e7177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
