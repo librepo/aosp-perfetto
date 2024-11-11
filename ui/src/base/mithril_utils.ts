@@ -52,3 +52,16 @@ export const Gate = {
     );
   },
 };
+
+export function bindMithrilAttrs<BaseAttrs, Attrs>(
+  ComponentClass: m.ComponentTypes<Attrs>,
+  boundArgs: Omit<Attrs, keyof BaseAttrs>,
+): m.Component<BaseAttrs> {
+  return {
+    view(vnode: m.Vnode<BaseAttrs>) {
+      const attrs = {...vnode.attrs, ...boundArgs} as Attrs;
+      const emptyOptArrs: m.CommonAttributes<Attrs, {}> = {};
+      return m<Attrs, {}>(ComponentClass, {...attrs, ...emptyOptArrs});
+    },
+  };
+}
