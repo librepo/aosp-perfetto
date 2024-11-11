@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5e9dea6_03b365b1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/with_context.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-11-11T12:53:58Z",
+      "side": 1,
+      "message": "I removed the file",
+      "parentUuid": "12c06158_b2dae042",
+      "range": {
+        "startLine": 16,
+        "startChar": 21,
+        "endLine": 16,
+        "endChar": 47
+      },
+      "revId": "749db6b28d2bee35d1e8bfa70d58ca3f005848bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cce0e497_040438c7",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-11T12:01:24Z",
       "side": 1,
       "message": "Should this live in viz?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 33
+      },
+      "revId": "749db6b28d2bee35d1e8bfa70d58ca3f005848bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62bab378_69fd64e1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/with_context.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-11-11T12:53:58Z",
+      "side": 1,
+      "message": "I removed the file",
+      "parentUuid": "cce0e497_040438c7",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7b2e3b2_01f79d76",
+        "filename": "ui/src/plugins/dev.perfetto.ThreadState/thread_state_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-11-11T12:53:58Z",
+      "side": 1,
+      "message": "It was confusing, as thread state has `state` as it\u0027s property, so it was not very clear if we were talking about thread_state.state or thread state. I feel it\u0027s cleaner this way, but happy to revert if you disagree.",
+      "parentUuid": "672efa2f_9b556421",
+      "range": {
+        "startLine": 55,
+        "startChar": 10,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "749db6b28d2bee35d1e8bfa70d58ca3f005848bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1084c0d2_b5797319",
         "filename": "ui/src/trace_processor/sql_utils/thread_state.ts",
         "patchSetId": 3
@@ -83,6 +155,30 @@
       "writtenOn": "2024-11-11T12:01:24Z",
       "side": 1,
       "message": "I find this whole pattern of separating queries out into the stdlib quite confusing.\n\nThe information required for this operation is now split between two different files.\n\nIt\u0027s only used in one place, so it\u0027s not a redundancy issue.\n\nI buy the argument that it\u0027s easier/possible to test stdlib compared to testing inline queries, but we don\u0027t test it anyway.\n\nWhatsmore, stdlib isn\u0027t rebuilt automatically when running ui/run-dev-server, which is annoying quality of life deprecation.",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 47
+      },
+      "revId": "749db6b28d2bee35d1e8bfa70d58ca3f005848bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70c7f4e0_0ce0698c",
+        "filename": "ui/src/trace_processor/sql_utils/thread_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-11-11T12:53:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1084c0d2_b5797319",
       "range": {
         "startLine": 122,
         "startChar": 4,
@@ -129,6 +225,30 @@
       "writtenOn": "2024-11-11T12:01:24Z",
       "side": 1,
       "message": "Possibly not for this CL, but I think `it.priority ?? undefined` is a lot clearer than using a magic function here. I think this harks back to when the nullish coalescing operator `??` was not in the general zeitgeist of the UI devs.",
+      "range": {
+        "startLine": 162,
+        "startChar": 16,
+        "endLine": 162,
+        "endChar": 27
+      },
+      "revId": "749db6b28d2bee35d1e8bfa70d58ca3f005848bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c371329b_927fb0d6",
+        "filename": "ui/src/trace_processor/sql_utils/thread_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-11-11T12:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b89388f_bcc89f84",
       "range": {
         "startLine": 162,
         "startChar": 16,
