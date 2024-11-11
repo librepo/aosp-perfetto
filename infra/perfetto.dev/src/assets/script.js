@@ -70,8 +70,7 @@ function setupSandwichMenu() {
 // (Re-)Generates the Table Of Contents for docs (the right-hand-side one).
 function updateTOC() {
   const tocContainer = document.querySelector('.docs .toc');
-  if (!tocContainer)
-    return;
+  if (!tocContainer) return;
   const toc = document.createElement('ul');
   const anchors = document.querySelectorAll('.doc a.anchor');
   tocAnchors = [];
@@ -81,15 +80,16 @@ function updateTOC() {
     link.innerText = anchor.parentElement.innerText;
     link.href = anchor.href;
     link.onclick = () => {
-      onScroll(link)
+      onScroll(link);
     };
     li.appendChild(link);
-    if (anchor.parentElement.tagName === 'H3')
-      li.style.paddingLeft = '10px';
+    if (anchor.parentElement.tagName === 'H3') li.style.paddingLeft = '10px';
     toc.appendChild(li);
     doAfterLoadEvent(() => {
-      tocAnchors.push(
-          {top: anchor.offsetTop + anchor.offsetHeight / 2, obj: link});
+      tocAnchors.push({
+        top: anchor.offsetTop + anchor.offsetHeight / 2,
+        obj: link,
+      });
     });
   }
   tocContainer.innerHTML = '';
@@ -97,23 +97,28 @@ function updateTOC() {
 
   // Add event handlers on the first call (can be called more than once to
   // recompute anchors on resize).
-  if (tocEventHandlersInstalled)
-    return;
+  if (tocEventHandlersInstalled) return;
   tocEventHandlersInstalled = true;
   const doc = document.querySelector('.doc');
   const passive = {passive: true};
   if (doc) {
     const offY = doc.offsetTop;
     doc.addEventListener('mousemove', (e) => onMouseMove(offY, e), passive);
-    doc.addEventListener('mouseleave', () => {
-      lastMouseOffY = 0;
-    }, passive);
+    doc.addEventListener(
+      'mouseleave',
+      () => {
+        lastMouseOffY = 0;
+      },
+      passive,
+    );
   }
   window.addEventListener('scroll', () => onScroll(), passive);
-  resizeObserver = new ResizeObserver(() => requestAnimationFrame(() => {
-                                        updateNav();
-                                        updateTOC();
-                                      }));
+  resizeObserver = new ResizeObserver(() =>
+    requestAnimationFrame(() => {
+      updateNav();
+      updateTOC();
+    }),
+  );
   resizeObserver.observe(doc);
 }
 
@@ -127,12 +132,11 @@ function onScroll(forceHighlight) {
   const y = document.documentElement.scrollTop + lastMouseOffY;
   let highEl = undefined;
   for (const x of tocAnchors) {
-    if (y < x.top)
-      continue;
+    if (y < x.top) continue;
     highEl = x.obj;
   }
   for (const link of document.querySelectorAll('.docs .toc a')) {
-    if ((!forceHighlight && link === highEl) || (forceHighlight === link)) {
+    if ((!forceHighlight && link === highEl) || forceHighlight === link) {
       link.classList.add('highlighted');
     } else {
       link.classList.remove('highlighted');
@@ -145,12 +149,11 @@ function onScroll(forceHighlight) {
 function updateNav() {
   const curDoc = document.querySelector('.doc');
   let curFileName = '';
-  if (curDoc)
-    curFileName = curDoc.dataset['mdFile'];
+  if (curDoc) curFileName = curDoc.dataset['mdFile'];
 
   // First identify all the top-level nav entries (Quickstart, Data Sources,
   // ...) and make them compressible.
-  const toplevelSections = document.querySelectorAll('.docs .nav > ul > li');
+  const toplevelSections = document.querySelectorAll('.docs .nav > ul > li > ul > li');
   const toplevelLinks = [];
   for (const sec of toplevelSections) {
     const childMenu = sec.querySelector('ul');
@@ -164,8 +167,7 @@ function updateNav() {
     // first 'Introduction' link), because otherwise it become ambiguous whether
     // the link should toggle or open the link.
     const link = sec.querySelector('a');
-    if (!link || !link.href.endsWith('#'))
-      continue;
+    if (!link || !link.href.endsWith('#')) continue;
 
     sec.classList.add('compressible');
 
@@ -197,8 +199,7 @@ function updateNav() {
   for (const x of exps) {
     // If the url of the entry matches the url of the page, mark the item as
     // highlighted and expand all its parents.
-    if (!x.href)
-      continue;
+    if (!x.href) continue;
     const url = new URL(x.href);
     if (x.href.endsWith('#')) {
       // This is a non-leaf link to a menu.
@@ -207,8 +208,12 @@ function updateNav() {
       }
     } else if (url.pathname === curFileName && !found) {
       x.classList.add('selected');
-      doAfterLoadEvent(() => x.scrollIntoViewIfNeeded());
-      found = true;  // Highlight only the first occurrence.
+      doAfterLoadEvent(() => x.scrollIntoViewIfNeeded({
+        behavior: 'smooth',
+        block: 'center',
+        inline: 'center'
+      }));
+      found = true; // Highlight only the first occurrence.
     }
   }
 }
@@ -219,8 +224,7 @@ function initMermaid() {
   const graphs = document.querySelectorAll('.mermaid');
 
   // Skip if there are no mermaid graphs to render.
-  if (!graphs.length)
-    return;
+  if (!graphs.length) return;
 
   const script = document.createElement('script');
   script.type = 'text/javascript';
@@ -241,7 +245,7 @@ function initMermaid() {
     mermaid.initialize({
       startOnLoad: false,
       themeCSS: themeCSS,
-      securityLevel: 'loose',  // To allow #in-page-links
+      securityLevel: 'loose', // To allow #in-page-links
     });
     for (const graph of graphs) {
       requestAnimationFrame(() => {
@@ -249,16 +253,16 @@ function initMermaid() {
         graph.classList.add('rendered');
       });
     }
-  })
+  });
   document.body.appendChild(script);
 }
 
 function setupSearch() {
   const URL =
-      'https://www.googleapis.com/customsearch/v1?key=AIzaSyBTD2XJkQkkuvDn76LSftsgWOkdBz9Gfwo&cx=007128963598137843411:8suis14kcmy&q='
+    'https://www.googleapis.com/customsearch/v1?key=AIzaSyBTD2XJkQkkuvDn76LSftsgWOkdBz9Gfwo&cx=007128963598137843411:8suis14kcmy&q=';
   const searchContainer = document.getElementById('search');
   const searchBox = document.getElementById('search-box');
-  const searchRes = document.getElementById('search-res')
+  const searchRes = document.getElementById('search-res');
   if (!searchBox || !searchRes) return;
 
   document.body.addEventListener('keydown', (e) => {
@@ -316,6 +320,33 @@ function setupSearch() {
   });
 }
 
+function setupTabs() {
+  const tabs = document.body.querySelectorAll('.tab-box');
+  for (const tab of tabs) {
+    const tabButtons = tab.querySelectorAll('.tab-button');
+    const tabContents = tab.querySelectorAll('.tab-content');
+    if (tabButtons.length !== tabContents.length || tabButtons.length === 0) {
+      continue;
+    }
+    let active = undefined;
+    const updateSelected = (newActive) => {
+      if (active !== undefined) {
+        tabButtons[active].classList.remove('tab-button-selected');
+        tabContents[active].classList.remove('tab-content-selected');
+      }
+      tabButtons[newActive].classList.add('tab-button-selected');
+      tabContents[newActive].classList.add('tab-content-selected');
+      active = newActive;
+    };
+    for (let i = 0; i < tabButtons.length; ++i) {
+      tabButtons[i].addEventListener('click', (e) => {
+        updateSelected(i);
+      });
+    }
+    updateSelected(0);
+  }
+}
+
 window.addEventListener('DOMContentLoaded', () => {
   updateNav();
   updateTOC();
@@ -339,10 +370,11 @@ window.addEventListener('load', () => {
 
   updateTOC();
   setupSearch();
+  setupTabs();
 
   // Enable animations only after the load event. This is to prevent glitches
   // when switching pages.
-  document.documentElement.style.setProperty('--anim-enabled', '1')
+  document.documentElement.style.setProperty('--anim-enabled', '1');
 });
 
 const fragment = location.hash.split('?')[0].replace('.md', '');
