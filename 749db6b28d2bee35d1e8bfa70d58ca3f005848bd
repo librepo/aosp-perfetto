@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c06158_b2dae042",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/with_context.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T12:01:24Z",
+      "side": 1,
+      "message": "Maybe a more descriptive name here? What context?",
+      "range": {
+        "startLine": 16,
+        "startChar": 21,
+        "endLine": 16,
+        "endChar": 47
+      },
+      "revId": "749db6b28d2bee35d1e8bfa70d58ca3f005848bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cce0e497_040438c7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/with_context.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T12:01:24Z",
+      "side": 1,
+      "message": "Should this live in viz?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 33
+      },
+      "revId": "749db6b28d2bee35d1e8bfa70d58ca3f005848bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "672efa2f_9b556421",
+        "filename": "ui/src/plugins/dev.perfetto.ThreadState/thread_state_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T12:01:24Z",
+      "side": 1,
+      "message": "Why the rename?",
+      "range": {
+        "startLine": 55,
+        "startChar": 10,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "749db6b28d2bee35d1e8bfa70d58ca3f005848bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1084c0d2_b5797319",
+        "filename": "ui/src/trace_processor/sql_utils/thread_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T12:01:24Z",
+      "side": 1,
+      "message": "I find this whole pattern of separating queries out into the stdlib quite confusing.\n\nThe information required for this operation is now split between two different files.\n\nIt\u0027s only used in one place, so it\u0027s not a redundancy issue.\n\nI buy the argument that it\u0027s easier/possible to test stdlib compared to testing inline queries, but we don\u0027t test it anyway.\n\nWhatsmore, stdlib isn\u0027t rebuilt automatically when running ui/run-dev-server, which is annoying quality of life deprecation.",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 47
+      },
+      "revId": "749db6b28d2bee35d1e8bfa70d58ca3f005848bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c79c841_47ab3012",
+        "filename": "ui/src/trace_processor/sql_utils/thread_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T12:01:24Z",
+      "side": 1,
+      "message": "BTW: I\u0027m a big fan of leaving these properties in snake_case rather than renaming all columns in every query to be camelCase. I guess we had an eslint rule where all object properties needed to be cameCase as well as variables at some point, but this is long gone. Now, eslint will only complain if variables are not camelCase",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 23
+      },
+      "revId": "749db6b28d2bee35d1e8bfa70d58ca3f005848bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b89388f_bcc89f84",
+        "filename": "ui/src/trace_processor/sql_utils/thread_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T12:01:24Z",
+      "side": 1,
+      "message": "Possibly not for this CL, but I think `it.priority ?? undefined` is a lot clearer than using a magic function here. I think this harks back to when the nullish coalescing operator `??` was not in the general zeitgeist of the UI devs.",
+      "range": {
+        "startLine": 162,
+        "startChar": 16,
+        "endLine": 162,
+        "endChar": 27
+      },
+      "revId": "749db6b28d2bee35d1e8bfa70d58ca3f005848bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
