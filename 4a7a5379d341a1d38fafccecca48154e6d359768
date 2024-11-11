@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24181cb3_b4103ebd",
+        "filename": "docs/contributing/ui-plugins.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T15:10:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "086c6772_aab3494f",
+      "range": {
+        "startLine": 6,
+        "startChar": 69,
+        "endLine": 9,
+        "endChar": 0
+      },
+      "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bf1331d_d02afe0b",
@@ -90,6 +114,24 @@
           ]
         }
       ],
+      "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8620483_6f23ec12",
+        "filename": "docs/contributing/ui-plugins.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T15:10:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bf1331d_d02afe0b",
       "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -131,6 +173,30 @@
           ]
         }
       ],
+      "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea0f06b7_96814e79",
+        "filename": "docs/contributing/ui-plugins.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T15:10:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "252afe09_7f8fac45",
+      "range": {
+        "startLine": 83,
+        "startChar": 35,
+        "endLine": 83,
+        "endChar": 41
+      },
       "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -276,6 +342,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e356ab0_7fc09fb1",
+        "filename": "docs/contributing/ui-plugins.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T15:10:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2eac9c7_3b89b1b7",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 19
+      },
+      "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d47decd2_53b89dd7",
@@ -289,6 +379,30 @@
       "writtenOn": "2024-11-11T12:47:22Z",
       "side": 1,
       "message": "before any trace is loaded.",
+      "range": {
+        "startLine": 98,
+        "startChar": 51,
+        "endLine": 98,
+        "endChar": 52
+      },
+      "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "826c170e_7f6dbcfd",
+        "filename": "docs/contributing/ui-plugins.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T15:10:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d47decd2_53b89dd7",
       "range": {
         "startLine": 98,
         "startChar": 51,
@@ -340,6 +454,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4290d8ec_1abbafbb",
+        "filename": "docs/contributing/ui-plugins.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T15:10:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d087fa1_47b41574",
+      "range": {
+        "startLine": 101,
+        "startChar": 21,
+        "endLine": 101,
+        "endChar": 22
+      },
+      "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "758154d9_c71c1b48",
@@ -377,6 +515,30 @@
           ]
         }
       ],
+      "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07c98d0f_f682a2cd",
+        "filename": "docs/contributing/ui-plugins.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T15:10:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "758154d9_c71c1b48",
+      "range": {
+        "startLine": 104,
+        "startChar": 59,
+        "endLine": 104,
+        "endChar": 60
+      },
       "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -422,6 +584,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41220805_e49139f6",
+        "filename": "docs/contributing/ui-plugins.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T15:10:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae032e3e_caf819ba",
+      "range": {
+        "startLine": 133,
+        "startChar": 34,
+        "endLine": 133,
+        "endChar": 35
+      },
+      "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61ad3b9b_d79dfb9b",
@@ -459,6 +645,30 @@
           ]
         }
       ],
+      "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "841731b3_296a4642",
+        "filename": "docs/contributing/ui-plugins.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T15:10:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61ad3b9b_d79dfb9b",
+      "range": {
+        "startLine": 174,
+        "startChar": 41,
+        "endLine": 175,
+        "endChar": 66
+      },
       "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -504,6 +714,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b34e001d_acb76b6b",
+        "filename": "docs/contributing/ui-plugins.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T15:10:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "615f44f5_ebce2531",
+      "range": {
+        "startLine": 196,
+        "startChar": 11,
+        "endLine": 196,
+        "endChar": 32
+      },
+      "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bcc9932_bfe09407",
@@ -541,6 +775,30 @@
           ]
         }
       ],
+      "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d53f3eef_9ba0974c",
+        "filename": "docs/contributing/ui-plugins.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T15:10:24Z",
+      "side": 1,
+      "message": "That\u0027s not correct. Commands return `any`, so this can be a Promise, but the core does nothing special with it. It\u0027s still fire-n-forget as far as the core is concerned.\n\nI see your point that folks should prefer `async` over `.then().catch()`. I\u0027ll add something to that effect.",
+      "parentUuid": "1bcc9932_bfe09407",
+      "range": {
+        "startLine": 214,
+        "startChar": 65,
+        "endLine": 214,
+        "endChar": 66
+      },
       "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -708,6 +966,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7bba696_af39a6c7",
+        "filename": "docs/contributing/ui-plugins.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T15:10:24Z",
+      "side": 1,
+      "message": "How does this work? IIUC the source is not bundled into the docs, so it\u0027s not hosted anywhere? Does the markdown generator inject links to cs?",
+      "parentUuid": "7be7f5de_6b531354",
+      "range": {
+        "startLine": 217,
+        "startChar": 37,
+        "endLine": 217,
+        "endChar": 120
+      },
+      "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d752194_d6af285a",
         "filename": "docs/contributing/ui-plugins.md",
         "patchSetId": 2
@@ -749,6 +1031,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a71d5af_d64d9442",
+        "filename": "docs/contributing/ui-plugins.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T15:10:24Z",
+      "side": 1,
+      "message": "I\u0027m slightly reluctant to introduce the idea of workspaces just yet while the API is still a little experimental.",
+      "parentUuid": "8d752194_d6af285a",
+      "range": {
+        "startLine": 248,
+        "startChar": 57,
+        "endLine": 248,
+        "endChar": 65
+      },
+      "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4099244_79f3a1dd",
         "filename": "docs/contributing/ui-plugins.md",
         "patchSetId": 2
@@ -784,6 +1090,30 @@
           ]
         }
       ],
+      "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc19693d_3958d008",
+        "filename": "docs/contributing/ui-plugins.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T15:10:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4099244_79f3a1dd",
+      "range": {
+        "startLine": 250,
+        "startChar": 16,
+        "endLine": 250,
+        "endChar": 32
+      },
       "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -835,6 +1165,30 @@
           ]
         }
       ],
+      "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88d309f2_0d1e6df7",
+        "filename": "docs/contributing/ui-plugins.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T15:10:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16177cb7_e65c585f",
+      "range": {
+        "startLine": 261,
+        "startChar": 17,
+        "endLine": 261,
+        "endChar": 37
+      },
       "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -920,6 +1274,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "488256b8_7bd819e4",
+        "filename": "docs/contributing/ui-plugins.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T15:10:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03d519e9_9a86ad05",
+      "range": {
+        "startLine": 590,
+        "startChar": 0,
+        "endLine": 590,
+        "endChar": 3
+      },
+      "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf1b4210_99e3e9ba",
@@ -961,6 +1339,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cca32fef_0f22167c",
+        "filename": "docs/contributing/ui-plugins.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T15:10:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf1b4210_99e3e9ba",
+      "range": {
+        "startLine": 701,
+        "startChar": 7,
+        "endLine": 701,
+        "endChar": 14
+      },
+      "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88f78a7d_d77d5eba",
@@ -974,6 +1376,30 @@
       "writtenOn": "2024-11-11T12:47:22Z",
       "side": 1,
       "message": "${trace.pluginId}",
+      "range": {
+        "startLine": 57,
+        "startChar": 11,
+        "endLine": 57,
+        "endChar": 31
+      },
+      "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d61a51_2555e576",
+        "filename": "ui/src/plugins/com.example.Skeleton/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T15:10:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88f78a7d_d77d5eba",
       "range": {
         "startLine": 57,
         "startChar": 11,
