@@ -187,3 +187,28 @@ class StdlibSched(TestSuite):
         538177,537492,537492
         538175,538174,524613
         """))
+
+  def test_sched_latency(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_boot.pftrace'),
+        query="""
+        INCLUDE PERFETTO MODULE sched.latency;
+
+        SELECT id, utid, prev_runnable_id, latency
+        FROM sched_latency
+        ORDER BY id DESC
+        LIMIT 10;
+        """,
+        out=Csv("""
+        "id","utid","prev_runnable_id","latency"
+        538199,2,538191,91919
+        538197,2,538191,91919
+        538195,2,538191,91919
+        538190,1330,538136,1437215
+        538188,2,538088,826823
+        538184,91,538176,131388
+        538181,319,538178,4883
+        538179,1022,524619,469849
+        538177,319,537492,670736
+        538175,91,538174,12532
+        """))
