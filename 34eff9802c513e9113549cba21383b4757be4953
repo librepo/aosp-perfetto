@@ -1,6 +1,260 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f81d796_f33ce75e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T15:53:24Z",
+      "side": 1,
+      "message": "Looks good % comments",
+      "revId": "34eff9802c513e9113549cba21383b4757be4953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f066017_5cc045a4",
+        "filename": "ui/src/frontend/widgets/charts/add_chart_menu.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T15:53:24Z",
+      "side": 1,
+      "message": "Nit: ReadonlyArray\u003cChartOption\u003e",
+      "range": {
+        "startLine": 22,
+        "startChar": 16,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b0043afc_717ccc33",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/widgets/charts/add_chart_menu.ts",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "  options: ChartOption[];\n"
+            },
+            {
+              "path": "ui/src/frontend/widgets/charts/add_chart_menu.ts",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "  private readonly options: ChartOption[];\n"
+            },
+            {
+              "path": "ui/src/frontend/widgets/charts/add_chart_menu.ts",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "    this.options \u003d attrs.options;\n"
+            },
+            {
+              "path": "ui/src/frontend/widgets/charts/add_chart_menu.ts",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "    this.options.map((option) \u003d\u003e {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "34eff9802c513e9113549cba21383b4757be4953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a31b211_26c8d750",
+        "filename": "ui/src/frontend/widgets/charts/add_chart_menu.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T15:53:24Z",
+      "side": 1,
+      "message": "Nit: Readonly",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 11
+      },
+      "revId": "34eff9802c513e9113549cba21383b4757be4953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cd3be39_84ad3483",
+        "filename": "ui/src/frontend/widgets/charts/add_chart_menu.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T15:53:24Z",
+      "side": 1,
+      "message": "Is there a specific reason you\u0027re storing the attrs in the constructor? Doing so will mean that if these attrs ever change the widget won\u0027t update.\n\nUsually you just use the attrs directly in the view function. There\u0027s no need to store them in the constructor.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1582d22f_3bcf0c16",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/widgets/charts/add_chart_menu.ts",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/frontend/widgets/charts/add_chart_menu.ts",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "    this.attrs.chartOptions.map((option) \u003d\u003e {\n"
+            },
+            {
+              "path": "ui/src/frontend/widgets/charts/add_chart_menu.ts",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "        onclick: () \u003d\u003e this.attrs.addChart(option, this.attrs.chartConfig),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "34eff9802c513e9113549cba21383b4757be4953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "871f4868_f06fa61d",
+        "filename": "ui/src/frontend/widgets/charts/add_chart_menu.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T15:53:24Z",
+      "side": 1,
+      "message": "I\u0027d use foreach here, or use map and directly return the result.\n\n```\nreturn this.chartOptions.map((option) \u003d\u003e {\n  // ...\n  return m(MenuItem, menuItemAttrs);\n});\n```",
+      "range": {
+        "startLine": 42,
+        "startChar": 22,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "43717c33_e247e586",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/widgets/charts/add_chart_menu.ts",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "    this.chartOptions.forEach((option) \u003d\u003e {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "34eff9802c513e9113549cba21383b4757be4953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8c5f37d_268cb19f",
+        "filename": "ui/src/frontend/widgets/charts/chart.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T15:53:24Z",
+      "side": 1,
+      "message": "Nit: readonly",
+      "range": {
+        "startLine": 51,
+        "startChar": 21,
+        "endLine": 59,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9e5f59d7_06208e68",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/widgets/charts/chart.ts",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "/**\n * ChartConfig is the configuration for a chart.\n */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "34eff9802c513e9113549cba21383b4757be4953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d29f8de_83d7244c",
@@ -68,6 +322,30 @@
           ]
         }
       ],
+      "revId": "34eff9802c513e9113549cba21383b4757be4953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beb90eef_12c35739",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-11T15:53:24Z",
+      "side": 1,
+      "message": "I\u0027m not convinced widgets depending on other widgets is necessarily a problem. A few widgets use other widgets as building blocks.\n\n`AddChartMenuItem` is a component of `SqlTable` as much as a `Checkbox` is a component of `MultiSelect`.\n\nI assume Lydia is extracting the `AddChartMenuItem` so it can be reused in the explore page, which makes sense.",
+      "parentUuid": "0d29f8de_83d7244c",
+      "range": {
+        "startLine": 347,
+        "startChar": 8,
+        "endLine": 352,
+        "endChar": 9
+      },
       "revId": "34eff9802c513e9113549cba21383b4757be4953",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
