@@ -54,6 +54,12 @@ export default class implements PerfettoPlugin {
     });
 
     this.addNestedTracks(ctx, uri);
+
+    const group = new TrackNode({title: 'Group', isSummary: true});
+    ctx.workspace.addChildInOrder(group);
+    group.addChildLast(new TrackNode({title: 'Child Track A'}));
+    group.addChildLast(new TrackNode({title: 'Child Track B'}));
+    group.addChildLast(new TrackNode({title: 'Child Track C'}));
   }
 
   private addNestedTracks(ctx: Trace, uri: string): void {
