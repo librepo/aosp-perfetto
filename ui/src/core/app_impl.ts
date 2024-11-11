@@ -17,7 +17,6 @@ import {App} from '../public/app';
 import {TraceContext, TraceImpl} from './trace_impl';
 import {CommandManagerImpl} from './command_manager';
 import {OmniboxManagerImpl} from './omnibox_manager';
-import {raf} from './raf_scheduler';
 import {SidebarManagerImpl} from './sidebar_manager';
 import {PluginManagerImpl} from './plugin_manager';
 import {NewEngineMode} from '../trace_processor/engine';
@@ -199,10 +198,6 @@ export class AppImpl implements App {
     return this.appCtx.currentTrace?.forPlugin(this.pluginId);
   }
 
-  scheduleFullRedraw(): void {
-    raf.scheduleFullRedraw();
-  }
-
   get httpRpc() {
     return this.appCtx.httpRpc;
   }
@@ -251,7 +246,6 @@ export class AppImpl implements App {
       throw err;
     } finally {
       this.appCtx.isLoadingTrace = false;
-      raf.scheduleFullRedraw();
     }
   }
 
@@ -286,7 +280,6 @@ export class AppImpl implements App {
       () => this.perfDebugging,
       () => this.setPerfDebuggingEnabled(!this.perfDebugging),
     );
-    raf.scheduleFullRedraw();
   }
 
   get serviceWorkerController(): ServiceWorkerController {

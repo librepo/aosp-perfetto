@@ -24,7 +24,6 @@ import {RECORDING_V2_FLAG, featureFlags} from '../core/feature_flags';
 import {initLiveReload} from '../core/live_reload';
 import {raf} from '../core/raf_scheduler';
 import {initWasm} from '../trace_processor/wasm_engine_proxy';
-import {setScheduleFullRedraw} from '../widgets/raf';
 import {UiMain} from './ui_main';
 import {initCssConstants} from './css_constants';
 import {registerDebugGlobals} from './debug';
@@ -65,7 +64,7 @@ const CSP_WS_PERMISSIVE_PORT = featureFlags.register({
 });
 
 function routeChange(route: Route) {
-  raf.scheduleFullRedraw();
+  m.redraw();
   maybeOpenTraceFromRoute(route);
   if (route.fragment) {
     // This needs to happen after the next redraw call. It's not enough
@@ -150,9 +149,6 @@ function main() {
     initialRouteArgs: Router.parseUrl(window.location.href).args,
   });
 
-  // Wire up raf for widgets.
-  setScheduleFullRedraw(() => raf.scheduleFullRedraw());
-
   // Load the css. The load is asynchronous and the CSS is not ready by the time
   // appendChild returns.
   const cssLoadPromise = defer<void>();
@@ -230,13 +226,6 @@ function onCssLoaded() {
   const router = new Router();
   router.onRouteChanged = routeChange;
 
-  raf.domRedraw = () => {
-    m.render(
-      document.body,
-      m(UiMain, pages.renderPageForCurrentRoute(AppImpl.instance.trace)),
-    );
-  };
-
   if (
     (location.origin.startsWith('http://localhost:') ||
       location.origin.startsWith('http://127.0.0.1:')) &&
@@ -274,11 +263,16 @@ function onCssLoaded() {
     routeChange(route);
   });
 
-  // Force one initial render to get everything in place
-  m.render(
-    document.body,
-    m(UiMain, AppImpl.instance.pages.renderPageForCurrentRoute(undefined)),
-  );
+  // Mount the damn thing
+  m.mount(document.body, {
+    view: () =>
+      m(
+        UiMain,
+        AppImpl.instance.pages.renderPageForCurrentRoute(
+          AppImpl.instance.trace,
+        ),
+      ),
+  });
 
   // Initialize plugins, now that we are ready to go.
   const pluginManager = AppImpl.instance.plugins;

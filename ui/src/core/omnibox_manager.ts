@@ -12,8 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import m from 'mithril';
 import {OmniboxManager, PromptOption} from '../public/omnibox';
-import {raf} from './raf_scheduler';
 
 export enum OmniboxMode {
   Search,
@@ -79,7 +79,6 @@ export class OmniboxManagerImpl implements OmniboxManager {
   focus(cursorPlacement?: number): void {
     this._focusOmniboxNextRender = true;
     this._pendingCursorPlacement = cursorPlacement;
-    raf.scheduleFullRedraw();
   }
 
   clearFocusFlag(): void {
@@ -92,7 +91,6 @@ export class OmniboxManagerImpl implements OmniboxManager {
     this._focusOmniboxNextRender = focus;
     this._omniboxSelectionIndex = 0;
     this.rejectPendingPrompt();
-    raf.scheduleFullRedraw();
   }
 
   showStatusMessage(msg: string, durationMs = 2000) {
@@ -100,11 +98,10 @@ export class OmniboxManagerImpl implements OmniboxManager {
     if (durationMs > 0) {
       setTimeout(() => {
         statusMessageContainer.msg = undefined;
-        raf.scheduleFullRedraw();
+        m.redraw();
       }, durationMs);
     }
     this._statusMessageContainer = statusMessageContainer;
-    raf.scheduleFullRedraw();
   }
 
   get statusMessage(): string | undefined {
@@ -127,7 +124,6 @@ export class OmniboxManagerImpl implements OmniboxManager {
     });
 
     this._focusOmniboxNextRender = true;
-    raf.scheduleFullRedraw();
 
     return promise;
   }
@@ -153,7 +149,6 @@ export class OmniboxManagerImpl implements OmniboxManager {
     this.setMode(defaultMode, focus);
     this._omniboxSelectionIndex = 0;
     this._statusMessageContainer = {};
-    raf.scheduleFullRedraw();
   }
 
   private rejectPendingPrompt() {

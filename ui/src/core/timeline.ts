@@ -46,7 +46,6 @@ export class TimelineImpl implements Timeline {
 
   set highlightedSliceId(x) {
     this._highlightedSliceId = x;
-    raf.scheduleFullRedraw();
   }
 
   get hoveredNoteTimestamp() {
@@ -55,7 +54,6 @@ export class TimelineImpl implements Timeline {
 
   set hoveredNoteTimestamp(x) {
     this._hoveredNoteTimestamp = x;
-    raf.scheduleFullRedraw();
   }
 
   get hoveredUtid() {
@@ -64,7 +62,6 @@ export class TimelineImpl implements Timeline {
 
   set hoveredUtid(x) {
     this._hoveredUtid = x;
-    raf.scheduleFullRedraw();
   }
 
   get hoveredPid() {
@@ -73,7 +70,6 @@ export class TimelineImpl implements Timeline {
 
   set hoveredPid(x) {
     this._hoveredPid = x;
-    raf.scheduleFullRedraw();
   }
 
   // This is used to calculate the tracks within a Y range for area selection.
@@ -131,7 +127,6 @@ export class TimelineImpl implements Timeline {
       `Impossible select area: start [${start}] >= end [${end}]`,
     );
     this._selectedArea = {start, end, trackUris: tracks};
-    raf.scheduleFullRedraw();
   }
 
   deselectArea() {

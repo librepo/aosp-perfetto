@@ -17,7 +17,6 @@ import {ErrorDetails} from '../base/logging';
 import {EXTENSION_URL} from '../common/recordingV2/recording_utils';
 import {GcsUploader} from '../common/gcs_uploader';
 import {RECORDING_V2_FLAG} from '../core/feature_flags';
-import {raf} from '../core/raf_scheduler';
 import {VERSION} from '../gen/perfetto_version';
 import {getCurrentModalKey, showModal} from '../widgets/modal';
 import {globals} from './globals';
@@ -234,7 +233,6 @@ class ErrorDialogComponent implements m.ClassComponent<ErrorDetails> {
   }
 
   private onUploadCheckboxChange(checked: boolean) {
-    raf.scheduleFullRedraw();
     this.attachTrace = checked;
 
     if (
@@ -246,7 +244,6 @@ class ErrorDialogComponent implements m.ClassComponent<ErrorDetails> {
       this.uploadStatus = '';
       const uploader = new GcsUploader(this.traceData, {
         onProgress: () => {
-          raf.scheduleFullRedraw();
           this.uploadStatus = uploader.getEtaString();
           if (uploader.state === 'UPLOADED') {
             this.traceState = 'UPLOADED';

@@ -407,10 +407,6 @@ export class TraceImpl implements Trace {
     return this.appImpl.initialRouteArgs;
   }
 
-  scheduleFullRedraw(): void {
-    this.appImpl.scheduleFullRedraw();
-  }
-
   navigate(newHash: string): void {
     this.appImpl.navigate(newHash);
   }

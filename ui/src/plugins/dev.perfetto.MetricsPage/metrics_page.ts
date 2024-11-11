@@ -144,12 +144,8 @@ class MetricsController {
             this._result = error(e);
             this._json = {};
           }
-        })
-        .finally(() => {
-          this.trace.scheduleFullRedraw();
         });
     }
-    this.trace.scheduleFullRedraw();
   }
 }
 

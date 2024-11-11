@@ -15,7 +15,6 @@
 import m from 'mithril';
 import {Gate} from '../base/mithril_utils';
 import {EmptyState} from '../widgets/empty_state';
-import {raf} from '../core/raf_scheduler';
 import {DetailsShell} from '../widgets/details_shell';
 import {GridLayout, GridLayoutColumn} from '../widgets/grid_layout';
 import {Section} from '../widgets/section';
@@ -163,7 +162,6 @@ export class TabPanel implements m.ClassComponent<TabPanelAttrs> {
         /* onDrag */ (_x, y) => {
           const deltaYSinceDragStart = dragStartY - y;
           this.resizableHeight = heightWhenDragStarted + deltaYSinceDragStart;
-          raf.scheduleFullRedraw();
         },
         /* onDragStarted */ (_x, y) => {
           this.resizableHeight = this.height;
@@ -179,7 +177,6 @@ export class TabPanel implements m.ClassComponent<TabPanelAttrs> {
     this.fullscreenHeight = page.clientHeight;
     const resizeObs = new ResizeObserver(() => {
       this.fullscreenHeight = page.clientHeight;
-      raf.scheduleFullRedraw();
     });
     resizeObs.observe(page);
     this.trash.defer(() => resizeObs.disconnect());
@@ -430,7 +427,6 @@ class FadeIn implements m.ClassComponent {
   oncreate(_: m.VnodeDOM) {
     setTimeout(() => {
       this.show = true;
-      raf.scheduleFullRedraw();
     }, FADE_TIME_MS);
   }
 

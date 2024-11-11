@@ -132,7 +132,7 @@ export abstract class EngineBase implements Engine, Disposable {
   private _numRequestsPending = 0;
   private _failed: string | undefined = undefined;
 
-  // TraceController sets this to raf.scheduleFullRedraw().
+  // TraceController sets this to m.redraw().
   onResponseReceived?: () => void;
 
   // Called to send data to the TraceProcessor instance. This turns into a

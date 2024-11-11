@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import m from 'mithril';
 import {assertExists, assertTrue} from '../base/logging';
 import {time, Time, TimeSpan} from '../base/time';
 import {cacheTrace} from './cache_manager';
@@ -41,7 +42,6 @@ import {
   deserializeAppStatePhase2,
 } from './state_serialization';
 import {AppImpl} from './app_impl';
-import {raf} from './raf_scheduler';
 import {TraceImpl} from './trace_impl';
 import {SerializedAppState} from './state_serialization_schema';
 import {TraceSource} from './trace_source';
@@ -147,7 +147,7 @@ async function createEngine(
       ftraceDropUntilAllCpusValid: FTRACE_DROP_UNTIL_FLAG.get(),
     });
   }
-  engine.onResponseReceived = () => raf.scheduleFullRedraw();
+  engine.onResponseReceived = () => m.redraw();
 
   if (isMetatracingEnabled()) {
     engine.enableMetatrace(assertExists(getEnabledMetatracingCategories()));
