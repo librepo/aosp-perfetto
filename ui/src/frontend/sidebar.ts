@@ -22,7 +22,6 @@ import {
 } from '../core/metatracing';
 import {Engine, EngineMode} from '../trace_processor/engine';
 import {featureFlags} from '../core/feature_flags';
-import {raf} from '../core/raf_scheduler';
 import {SCM_REVISION, VERSION} from '../gen/perfetto_version';
 import {showModal} from '../widgets/modal';
 import {Animation} from './animation';
@@ -352,7 +351,7 @@ class HiringBanner implements m.ClassComponent {
 }
 
 export class Sidebar implements m.ClassComponent<OptionalTraceImplAttrs> {
-  private _redrawWhileAnimating = new Animation(() => raf.scheduleFullRedraw());
+  private _redrawWhileAnimating = new Animation(() => m.redraw());
   private _asyncJobPending = new Set<string>();
   private _sectionExpanded = new Map<string, boolean>();
 
@@ -428,7 +427,6 @@ export class Sidebar implements m.ClassComponent<OptionalTraceImplAttrs> {
         {
           onclick: () => {
             this._sectionExpanded.set(sectionId, !expanded);
-            raf.scheduleFullRedraw();
           },
         },
         m('h1', {title: section.title}, section.title),
@@ -520,10 +518,8 @@ export class Sidebar implements m.ClassComponent<OptionalTraceImplAttrs> {
         return; // Don't queue up another action if not yet finished.
       }
       this._asyncJobPending.add(itemId);
-      raf.scheduleFullRedraw();
       res.finally(() => {
         this._asyncJobPending.delete(itemId);
-        raf.scheduleFullRedraw();
       });
     };
   }

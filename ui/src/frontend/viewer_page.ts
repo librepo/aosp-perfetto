@@ -277,9 +277,12 @@ export class ViewerPage implements m.ClassComponent<PageWithTraceImplAttrs> {
         // timeline.
         attrs.trace.timeline.deselectArea();
         // Full redraw to color track shell.
-        raf.scheduleFullRedraw();
       },
     });
+  }
+
+  onupdate() {
+    raf.scheduleRedraw();
   }
 
   onremove() {
@@ -632,7 +635,6 @@ class HelpPanningNotification implements m.ClassComponent {
           onclick: () => {
             this.dismissed = true;
             localStorage.setItem(this.PANNING_HINT_KEY, 'true');
-            raf.scheduleFullRedraw();
           },
         },
         'Dismiss',

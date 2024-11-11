@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import m from 'mithril';
 import {createEmptyState} from '../common/empty_state';
 import {
   AdbRecordingTarget,
@@ -22,7 +23,6 @@ import {
   isAdbTarget,
 } from '../common/state';
 import {RECORDING_V2_FLAG} from '../core/feature_flags';
-import {raf} from '../core/raf_scheduler';
 import {AdbOverWebUsb} from './adb';
 import {isGetCategoriesResponse} from './chrome_proxy_record_controller';
 import {RecordConfig, createEmptyRecordConfig} from './record_config_types';
@@ -156,7 +156,7 @@ export class RecordingManager {
         (message: object, _port: chrome.runtime.Port) => {
           if (isGetCategoriesResponse(message)) {
             this._state.chromeCategories = message.categories;
-            raf.scheduleFullRedraw();
+            m.redraw();
             return;
           }
           extensionLocalChannel.port2.postMessage(message);
@@ -191,7 +191,7 @@ export class RecordingManager {
 
     this.setAvailableAdbDevices(availableAdbDevices);
     this.selectAndroidDeviceIfAvailable(availableAdbDevices, recordingTarget);
-    raf.scheduleFullRedraw();
+    m.redraw();
     return availableAdbDevices;
   }
 

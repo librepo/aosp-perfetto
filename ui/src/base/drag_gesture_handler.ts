@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import m from 'mithril';
+
 export class DragGestureHandler implements Disposable {
   private readonly boundOnMouseDown = this.onMouseDown.bind(this);
   private readonly boundOnMouseMove = this.onMouseMove.bind(this);
@@ -30,6 +32,7 @@ export class DragGestureHandler implements Disposable {
   }
 
   private onMouseDown(e: MouseEvent) {
+    m.redraw();
     this._isDragging = true;
     document.body.addEventListener('mousemove', this.boundOnMouseMove);
     document.body.addEventListener('mouseup', this.boundOnMouseUp);
@@ -48,6 +51,7 @@ export class DragGestureHandler implements Disposable {
   }
 
   private onMouseMove(e: MouseEvent) {
+    m.redraw();
     if (e.buttons === 0) {
       return this.onMouseUp();
     }
@@ -68,6 +72,7 @@ export class DragGestureHandler implements Disposable {
   }
 
   private onMouseUp() {
+    m.redraw();
     this._isDragging = false;
     document.body.removeEventListener('mousemove', this.boundOnMouseMove);
     document.body.removeEventListener('mouseup', this.boundOnMouseUp);

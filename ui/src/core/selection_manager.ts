@@ -23,7 +23,6 @@ import {
   TrackEventSelection,
 } from '../public/selection';
 import {TimeSpan} from '../base/time';
-import {raf} from './raf_scheduler';
 import {exists} from '../base/utils';
 import {TrackManagerImpl} from './track_manager';
 import {Engine} from '../trace_processor/engine';
@@ -237,7 +236,6 @@ export class SelectionManagerImpl implements SelectionManager {
   private setSelection(selection: Selection, opts?: SelectionOpts) {
     this._selection = selection;
     this.onSelectionChange(selection, opts ?? {});
-    raf.scheduleFullRedraw();
 
     if (opts?.scrollToSelection) {
       this.scrollToCurrentSelection();
@@ -378,7 +376,6 @@ export class SelectionManagerImpl implements SelectionManager {
     this.detailsPanelLimiter.schedule(async () => {
       await panel?.load?.(selection);
       detailsPanel.isLoading = false;
-      raf.scheduleFullRedraw();
     });
   }
 

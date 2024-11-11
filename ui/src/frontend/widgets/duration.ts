@@ -23,7 +23,6 @@ import {
   TimestampFormat,
   timestampFormat,
 } from '../../core/timestamp_format';
-import {raf} from '../../core/raf_scheduler';
 import {Anchor} from '../../widgets/anchor';
 import {MenuDivider, MenuItem, PopupMenu2} from '../../widgets/menu';
 import {menuItemForFormat} from './timestamp';
@@ -92,7 +91,6 @@ function menuItemForPrecision(
     active: value === durationPrecision(),
     onclick: () => {
       setDurationPrecision(value);
-      raf.scheduleFullRedraw();
     },
   });
 }

@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import m from 'mithril';
 import {Time, time} from '../../base/time';
 import {exists} from '../../base/utils';
 import {openInOldUIWithSizeCheck} from '../../frontend/legacy_trace_viewer';
@@ -311,6 +312,7 @@ function promptForTimestamp(message: string): time | undefined {
 }
 
 function onInputElementFileSelectionChanged(e: Event) {
+  m.redraw();
   if (!(e.target instanceof HTMLInputElement)) {
     throw new Error('Not an input element');
   }

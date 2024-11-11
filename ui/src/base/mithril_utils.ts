@@ -52,3 +52,13 @@ export const Gate = {
     );
   },
 };
+
+/**
+ * Adds a `redraw` property to regular DOM events, allowing us to disable
+ * mithril's auto redraw system in a type safe manner.
+ *
+ * Example:
+ *
+ * m('', {onmousedown: (e: MithrilEvent<MouseEvent>) => e.redraw = false});
+ */
+export type MithrilEvent<T> = T & {redraw?: boolean};

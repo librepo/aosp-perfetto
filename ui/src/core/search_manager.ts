@@ -27,7 +27,6 @@ import {Workspace} from '../public/workspace';
 import {Engine} from '../trace_processor/engine';
 import {LONG, NUM, STR} from '../trace_processor/query_result';
 import {escapeSearchQuery} from '../trace_processor/query_utils';
-import {raf} from './raf_scheduler';
 import {SearchSource} from './search_data';
 import {TimelineImpl} from './timeline';
 import {TrackManagerImpl} from './track_manager';
@@ -87,10 +86,8 @@ export class SearchManagerImpl {
       this._limiter.schedule(async () => {
         await this.executeSearch();
         this._searchInProgress = false;
-        raf.scheduleFullRedraw();
       });
     }
-    raf.scheduleFullRedraw();
   }
 
   reset() {
@@ -158,7 +155,6 @@ export class SearchManagerImpl {
         source: this._results.sources[this._resultIndex],
       });
     }
-    raf.scheduleFullRedraw();
   }
 
   private setResultIndexWithSaturation(nextIndex: number) {
