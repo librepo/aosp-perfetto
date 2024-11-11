@@ -20,6 +20,7 @@ import {PerfettoPlugin, PluginDescriptor} from '../../public/plugin';
 import {NUM} from '../../trace_processor/query_result';
 import {FtraceFilter, FtracePluginState} from './common';
 import {FtraceRawTrack} from './ftrace_track';
+import {DisposableStack} from '../../base/disposable_stack';
 import {TrackNode} from '../../public/workspace';
 
 const VERSION = 1;
@@ -32,6 +33,8 @@ const DEFAULT_STATE: FtracePluginState = {
 };
 
 class FtraceRawPlugin implements PerfettoPlugin {
+  private trash = new DisposableStack();
+
   async onTraceLoad(ctx: Trace): Promise<void> {
     const store = ctx.mountStore<FtracePluginState>((init: unknown) => {
       if (
@@ -45,13 +48,13 @@ class FtraceRawPlugin implements PerfettoPlugin {
         return DEFAULT_STATE;
       }
     });
-    ctx.trash.use(store);
+    this.trash.use(store);
 
     const filterStore = store.createSubStore(
       ['filter'],
       (x) => x as FtraceFilter,
     );
-    ctx.trash.use(filterStore);
+    this.trash.use(filterStore);
 
     const cpus = await this.lookupCpuCores(ctx.engine);
     const group = new TrackNode({
@@ -110,6 +113,10 @@ class FtraceRawPlugin implements PerfettoPlugin {
         ctx.tabs.showTab(ftraceTabUri);
       },
     });
+  }
+
+  async onTraceUnload(): Promise<void> {
+    this.trash[Symbol.dispose]();
   }
 
   private async lookupCpuCores(engine: Engine): Promise<number[]> {
