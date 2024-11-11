@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4854327_a05ce35d",
+        "filename": "gn/proto_library.gni",
+        "patchSetId": 6
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-11T15:06:00Z",
+      "side": 1,
+      "message": "This needs to be mapped_dep",
+      "range": {
+        "startLine": 311,
+        "startChar": 64,
+        "endLine": 311,
+        "endChar": 67
+      },
+      "revId": "2161c7d89341f9436950cd1adf000947ce317a87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60aadd4d_b5247c97",
+        "filename": "gn/proto_library.gni",
+        "patchSetId": 6
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-11T15:06:00Z",
+      "side": 1,
+      "message": "This needs to be mapped_dep",
+      "range": {
+        "startLine": 311,
+        "startChar": 29,
+        "endLine": 311,
+        "endChar": 32
+      },
+      "revId": "2161c7d89341f9436950cd1adf000947ce317a87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
