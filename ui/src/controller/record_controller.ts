@@ -217,6 +217,7 @@ export class RecordController implements Consumer {
   }
 
   refreshOnStateChange() {
+    console.log('refresh'); // DNS
     // TODO(eseckler): Use ConsumerPort's QueryServiceState instead
     // of posting a custom extension message to retrieve the category list.
     raf.scheduleFullRedraw();
@@ -227,12 +228,7 @@ export class RecordController implements Consumer {
       }
       this.recMgr.setFetchChromeCategories(false);
     }
-    if (
-      this.state.recordConfig === this.config &&
-      this.state.recordingInProgress === this.recordingInProgress
-    ) {
-      return;
-    }
+
     this.config = this.state.recordConfig;
 
     const configProto = genConfigProto(this.config, this.state.recordingTarget);
