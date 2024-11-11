@@ -391,7 +391,7 @@ TrackId TrackTracker::InternGlobalTrack(TrackClassification type) {
   if (it)
     return *it;
 
-  StringId name = kNullStringId;
+  StringId name;
   if (type == TrackClassification::kTrigger)
     name = context_->storage->InternString("Trace Triggers");
   if (type == TrackClassification::kInterconnect)
@@ -705,7 +705,7 @@ TrackId TrackTracker::LegacyInternFuchsiaAsyncTrack(StringId name,
                                                     uint32_t upid,
                                                     int64_t correlation_id) {
   return LegacyInternLegacyChromeAsyncTrack(name, upid, correlation_id, false,
-                                            kNullStringId);
+                                            StringId());
 }
 
 TrackId TrackTracker::LegacyInternLegacyChromeAsyncTrack(
