@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "076a9f56_0dbeb937",
+        "filename": "BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 4621,
+      "author": {
+        "id": 1112789
+      },
+      "writtenOn": "2024-11-11T08:49:50Z",
+      "side": 1,
+      "message": "I cannot remove small diff, but is it acceptable now?",
+      "parentUuid": "fd38632b_a9025d9a",
+      "range": {
+        "startLine": 4618,
+        "startChar": 6,
+        "endLine": 4621,
+        "endChar": 6
+      },
+      "revId": "f9cb11e36f7e046570ae8e6580dfca72b034dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44995dd6_9ed9471e",
         "filename": "gn/proto_library.gni",
         "patchSetId": 5
@@ -154,6 +178,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e115880_93a995cd",
+        "filename": "gn/proto_library.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1112789
+      },
+      "writtenOn": "2024-11-11T08:49:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dad1dd6_3f26b697",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 37
+      },
+      "revId": "f9cb11e36f7e046570ae8e6580dfca72b034dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "289add64_0f6e7113",
@@ -167,6 +215,30 @@
       "writtenOn": "2024-11-06T05:20:47Z",
       "side": 1,
       "message": "You need to change this to only look at the real public deps rather than the public deps you are adding for recursive configs.",
+      "range": {
+        "startLine": 327,
+        "startChar": 18,
+        "endLine": 331,
+        "endChar": 7
+      },
+      "revId": "f9cb11e36f7e046570ae8e6580dfca72b034dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5b46b0f_6a6c7b3f",
+        "filename": "gn/proto_library.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1112789
+      },
+      "writtenOn": "2024-11-11T08:49:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "289add64_0f6e7113",
       "range": {
         "startLine": 327,
         "startChar": 18,
