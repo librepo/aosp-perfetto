@@ -30,6 +30,7 @@ namespace perfetto::trace_processor::tracks {
 // set of tracks with the same type of data within the whole universe of tracks
 // while dimensions allow distinguishing between different tracks in that set.
 #define PERFETTO_TP_TRACKS(F)                    \
+  F(android_cpm_trace)                           \
   F(android_energy_estimation_breakdown_per_uid) \
   F(android_energy_estimation_breakdown)         \
   F(android_gpu_work_period)                     \
