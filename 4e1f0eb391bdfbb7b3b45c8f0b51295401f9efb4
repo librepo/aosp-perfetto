@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e91b0e8_c4dc529a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1951165
+      },
+      "writtenOn": "2024-11-11T11:39:37Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "6baf2973_a071511f",
+      "revId": "4e1f0eb391bdfbb7b3b45c8f0b51295401f9efb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25ee88b0_60ed88c9",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-11-06T13:48:51Z",
       "side": 1,
       "message": "As the name suggests, this is a legacy method which I am slowly working on removing. Can we add just use InternTrack instead and use the event_type as a dimension?",
+      "range": {
+        "startLine": 3831,
+        "startChar": 66,
+        "endLine": 3833,
+        "endChar": 45
+      },
+      "revId": "4e1f0eb391bdfbb7b3b45c8f0b51295401f9efb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf7c7bcd_e0c158b1",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3833,
+      "author": {
+        "id": 1951165
+      },
+      "writtenOn": "2024-11-11T11:39:37Z",
+      "side": 1,
+      "message": "Tried using interntrack, please check if this is the right approach. Thanks",
+      "parentUuid": "25ee88b0_60ed88c9",
       "range": {
         "startLine": 3831,
         "startChar": 66,
@@ -126,6 +168,30 @@
       "side": 1,
       "message": "CPM stands for Central Power Manager. The only thing I can think of to make it more clear is to call it Power Manager.",
       "parentUuid": "c6708dcd_fb6555a3",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 66
+      },
+      "revId": "4e1f0eb391bdfbb7b3b45c8f0b51295401f9efb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e58d500_3fa646f6",
+        "filename": "ui/src/core_plugins/global_groups/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1951165
+      },
+      "writtenOn": "2024-11-11T11:39:37Z",
+      "side": 1,
+      "message": "There is already a grouping called \"Power\". So grouping under \u0027Central Power Manager\" to make it more clear.",
+      "parentUuid": "07444de1_5c8c502f",
       "range": {
         "startLine": 77,
         "startChar": 6,
