@@ -348,6 +348,30 @@
       },
       "revId": "34eff9802c513e9113549cba21383b4757be4953",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09a30965_b77d4fe3",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-11T15:57:07Z",
+      "side": 1,
+      "message": "\u003e I\u0027m not convinced widgets depending on other widgets is necessarily a problem. A few widgets use other widgets as building blocks.\n\nIt depends on whether there is a clear parent/child relationship between the two or is it a sibling relationship. Sure, for timestamp/duration widgets, it\u0027s clear that if they are used inside another widget that they are children.\n\nBut in this case, the table viewer and chart viewer are siblings: the chart viewer is not integral to the workings of the table viewer. In that case, I strongly feel the coupling should be loose and there should be no direct deps.",
+      "parentUuid": "beb90eef_12c35739",
+      "range": {
+        "startLine": 347,
+        "startChar": 8,
+        "endLine": 352,
+        "endChar": 9
+      },
+      "revId": "34eff9802c513e9113549cba21383b4757be4953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
