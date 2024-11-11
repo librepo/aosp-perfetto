@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8883d171_504a5c66",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpm_trace.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1951165
+      },
+      "writtenOn": "2024-11-11T11:53:57Z",
+      "side": 1,
+      "message": "Not completely sure if this table is needed as directly can query track in cpmTrace.ts . But tried to follow https://android-review.git.corp.google.com/c/platform/external/perfetto/+/3311421/comment/a7dcddcc_c721ffd5/",
+      "range": {
+        "startLine": 20,
+        "startChar": 22,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "484d8bced9437c0cc4237f51f9d2ab1e21b891ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
