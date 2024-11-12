@@ -161,6 +161,30 @@
       },
       "revId": "8387b2cfac5d0307e74a0788e5d85b0fc6612cb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0bdcf97_d752280f",
+        "filename": "test/cmdline_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-11-12T20:23:48Z",
+      "side": 1,
+      "message": "Mark unresolved.",
+      "parentUuid": "a8740af3_3c788594",
+      "range": {
+        "startLine": 116,
+        "startChar": 78,
+        "endLine": 137,
+        "endChar": 3
+      },
+      "revId": "8387b2cfac5d0307e74a0788e5d85b0fc6612cb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
