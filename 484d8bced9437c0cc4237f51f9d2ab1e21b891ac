@@ -46,6 +46,30 @@
       },
       "revId": "484d8bced9437c0cc4237f51f9d2ab1e21b891ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d11bb1f4_410dadc7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpm_trace.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1951165
+      },
+      "writtenOn": "2024-11-12T14:23:53Z",
+      "side": 1,
+      "message": "Thanks for suggestion will take this up in a follow up cl.",
+      "parentUuid": "3ab117dc_a87a8dbd",
+      "range": {
+        "startLine": 20,
+        "startChar": 22,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "484d8bced9437c0cc4237f51f9d2ab1e21b891ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
