@@ -274,11 +274,16 @@ function onCssLoaded() {
     routeChange(route);
   });
 
-  // Force one initial render to get everything in place
-  m.render(
-    document.body,
-    m(UiMain, AppImpl.instance.pages.renderPageForCurrentRoute(undefined)),
-  );
+  // Mounted mithril component refreshes with the auto-redraw system
+  m.mount(document.body, {
+    view: () =>
+      m(
+        UiMain,
+        AppImpl.instance.pages.renderPageForCurrentRoute(
+          AppImpl.instance.trace,
+        ),
+      ),
+  });
 
   // Initialize plugins, now that we are ready to go.
   const pluginManager = AppImpl.instance.plugins;
