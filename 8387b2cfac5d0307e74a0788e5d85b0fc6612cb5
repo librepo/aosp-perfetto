@@ -185,6 +185,30 @@
       },
       "revId": "8387b2cfac5d0307e74a0788e5d85b0fc6612cb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47671b1e_8c7f9da1",
+        "filename": "test/cmdline_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-12T20:59:01Z",
+      "side": 1,
+      "message": "So to be clear, I think my problem with this comes much more from the use of the config to figure out the expected count. This is exactly what I think https://goto.google.com/tott/643 is trying to say: don\u0027t use logic to avoid repeating constants.\n\nWhat I think I\u0027m suggesting is something more like this:\n```\nvoid ExpectTraceContainsTestMessages(Trace trace, uint32_t count);\nvoid ExpectTraceContainsTestMessagesWithSize(Trace trace, uint32_t size);\n```",
+      "parentUuid": "b0bdcf97_d752280f",
+      "range": {
+        "startLine": 116,
+        "startChar": 78,
+        "endLine": 137,
+        "endChar": 3
+      },
+      "revId": "8387b2cfac5d0307e74a0788e5d85b0fc6612cb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
