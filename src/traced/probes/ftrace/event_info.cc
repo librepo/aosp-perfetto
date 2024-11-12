@@ -5061,6 +5061,16 @@ std::vector<Event> GetStaticEventInfo() {
        kUnsetFtraceId,
        542,
        kUnsetSize},
+      {"open_exec",
+       "fs",
+       {
+           {kUnsetOffset, kUnsetSize, FtraceFieldType::kInvalidFtraceFieldType,
+            "filename", 1, ProtoSchemaType::kString,
+            TranslationStrategy::kInvalidTranslationStrategy},
+       },
+       kUnsetFtraceId,
+       543,
+       kUnsetSize},
       {"print",
        "ftrace",
        {
