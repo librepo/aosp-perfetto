@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4760c590_bff68d90",
+        "filename": "ui/src/frontend/widgets/charts/add_chart_menu.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-11-12T21:06:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f066017_5cc045a4",
+      "range": {
+        "startLine": 22,
+        "startChar": 16,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "revId": "34eff9802c513e9113549cba21383b4757be4953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a31b211_26c8d750",
@@ -102,6 +126,30 @@
       "writtenOn": "2024-11-11T15:53:24Z",
       "side": 1,
       "message": "Nit: Readonly",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 11
+      },
+      "revId": "34eff9802c513e9113549cba21383b4757be4953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3e98cb7_9f3fb26b",
+        "filename": "ui/src/frontend/widgets/charts/add_chart_menu.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-11-12T21:06:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a31b211_26c8d750",
       "range": {
         "startLine": 21,
         "startChar": 5,
@@ -173,6 +221,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6490c04e_a5545f50",
+        "filename": "ui/src/frontend/widgets/charts/add_chart_menu.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-11-12T21:06:36Z",
+      "side": 1,
+      "message": "Oh gotcha, good to know! I initially thought it would be better to hold the values as fields and refer to them with `this.\u003cfield_name\u003e` instead of having to pass the attr fields to the methods.",
+      "parentUuid": "0cd3be39_84ad3483",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 35
+      },
+      "revId": "34eff9802c513e9113549cba21383b4757be4953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "871f4868_f06fa61d",
@@ -214,6 +286,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae59af42_37f0597f",
+        "filename": "ui/src/frontend/widgets/charts/add_chart_menu.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-11-12T21:06:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "871f4868_f06fa61d",
+      "range": {
+        "startLine": 42,
+        "startChar": 22,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "34eff9802c513e9113549cba21383b4757be4953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8c5f37d_268cb19f",
@@ -251,6 +347,30 @@
           ]
         }
       ],
+      "revId": "34eff9802c513e9113549cba21383b4757be4953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cd686cf_0e129e4f",
+        "filename": "ui/src/frontend/widgets/charts/chart.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-11-12T21:06:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8c5f37d_268cb19f",
+      "range": {
+        "startLine": 51,
+        "startChar": 21,
+        "endLine": 59,
+        "endChar": 1
+      },
       "revId": "34eff9802c513e9113549cba21383b4757be4953",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -364,6 +484,30 @@
       "side": 1,
       "message": "\u003e I\u0027m not convinced widgets depending on other widgets is necessarily a problem. A few widgets use other widgets as building blocks.\n\nIt depends on whether there is a clear parent/child relationship between the two or is it a sibling relationship. Sure, for timestamp/duration widgets, it\u0027s clear that if they are used inside another widget that they are children.\n\nBut in this case, the table viewer and chart viewer are siblings: the chart viewer is not integral to the workings of the table viewer. In that case, I strongly feel the coupling should be loose and there should be no direct deps.",
       "parentUuid": "beb90eef_12c35739",
+      "range": {
+        "startLine": 347,
+        "startChar": 8,
+        "endLine": 352,
+        "endChar": 9
+      },
+      "revId": "34eff9802c513e9113549cba21383b4757be4953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31953efb_6cf28157",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-11-12T21:06:36Z",
+      "side": 1,
+      "message": "Ack -- I\u0027ll work on decoupling the widgets in a follow up CL.",
+      "parentUuid": "09a30965_b77d4fe3",
       "range": {
         "startLine": 347,
         "startChar": 8,
