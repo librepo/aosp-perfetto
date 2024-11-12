@@ -137,6 +137,30 @@
       ],
       "revId": "8387b2cfac5d0307e74a0788e5d85b0fc6612cb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8740af3_3c788594",
+        "filename": "test/cmdline_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-11-12T20:22:53Z",
+      "side": 1,
+      "message": "Both message size and count should be validated together for each test, that is why I combined these two checks into one method.\nI agree with your point about the \u0027story\u0027 though, I\u0027ve split the method into two different methods, and to be honest, I don\u0027t like the result. :(\nNow we have two almost identically named methods, that should be placed together: https://screenshot.googleplex.com/A6xca4h5deVbjH8.png.\nI\u0027ve created CL with the change on top of it for you to take a look: http://aosp/3344311\nIf you still like it I\u0027ll update this CL with the split version.",
+      "parentUuid": "708217d7_1eb0a0b4",
+      "range": {
+        "startLine": 116,
+        "startChar": 78,
+        "endLine": 137,
+        "endChar": 3
+      },
+      "revId": "8387b2cfac5d0307e74a0788e5d85b0fc6612cb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
