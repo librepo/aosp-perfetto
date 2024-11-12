@@ -46,6 +46,7 @@ export interface PortalAttrs {
 export class Portal implements m.ClassComponent<PortalAttrs> {
   private portalElement?: HTMLElement;
   private containerElement?: Element;
+  private content: m.Component = {view: () => {}};
 
   view() {
     // Dummy element renders nothing but permits DOM access in lifecycle hooks.
@@ -65,16 +66,20 @@ export class Portal implements m.ClassComponent<PortalAttrs> {
     container.appendChild(this.portalElement);
     this.applyPortalProps(attrs);
 
-    m.render(this.portalElement, children);
+    this.content = {view: () => children};
+    m.mount(this.portalElement, this.content);
 
     onContentMount(this.portalElement);
   }
 
-  onupdate({attrs, children}: m.VnodeDOM<PortalAttrs, this>) {
+  onbeforeupdate({children}: m.Vnode<PortalAttrs, this>): void {
+    this.content.view = () => children;
+  }
+
+  onupdate({attrs}: m.VnodeDOM<PortalAttrs, this>) {
     const {onContentUpdate = () => {}} = attrs;
     if (this.portalElement) {
       this.applyPortalProps(attrs);
-      m.render(this.portalElement, children);
       onContentUpdate(this.portalElement);
     }
   }
@@ -93,7 +98,7 @@ export class Portal implements m.ClassComponent<PortalAttrs> {
       if (container.contains(this.portalElement)) {
         onContentUnmount(this.portalElement);
         // Rendering null ensures previous vnodes are removed properly.
-        m.render(this.portalElement, null);
+        m.mount(this.portalElement, null);
         container.removeChild(this.portalElement);
       }
     }
