@@ -22,6 +22,30 @@
       },
       "revId": "e7504c17bb22d1ac3d1371fcb067aaec385e7177",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9264348_67c0fe4a",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3849,
+      "author": {
+        "id": 1951165
+      },
+      "writtenOn": "2024-11-12T13:02:32Z",
+      "side": 1,
+      "message": "Our ultimate goal is to provide one common interface for different events to log their tracepoints and visualize them separately. \n\nbody -\u003e event_name\nstate -\u003e value\ntimestamp -\u003e event timestamp\n\nSo as in a way body corresponds to the track name and hence used so. \n\nResolving the comment, if not makes sense, please feel free to reopen.\n\nFor more details: https://docs.google.com/document/d/1bYH3GddnHJQUpYQpzVKvF8ZtFy69K8lapTzOPLzqHuk/edit?tab\u003dt.0",
+      "parentUuid": "1b4f8868_05242c1b",
+      "range": {
+        "startLine": 3847,
+        "startChar": 57,
+        "endLine": 3849,
+        "endChar": 73
+      },
+      "revId": "e7504c17bb22d1ac3d1371fcb067aaec385e7177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
