@@ -17,7 +17,6 @@ import {classNames} from '../base/classnames';
 import {FuzzySegment} from '../base/fuzzy';
 import {isString} from '../base/object_utils';
 import {exists} from '../base/utils';
-import {raf} from '../core/raf_scheduler';
 import {EmptyState} from '../widgets/empty_state';
 import {KeycapGlyph} from '../widgets/hotkey_glyphs';
 import {Popup} from '../widgets/popup';
@@ -196,7 +195,7 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
                 onGoBack();
               } else if (e.key === 'Escape') {
                 e.preventDefault();
-                this.close(attrs);
+                attrs.onClose?.();
               }
 
               if (options) {
@@ -217,7 +216,7 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
                       @typescript-eslint/strict-boolean-expressions */
                   if (option) {
                     /* eslint-enable */
-                    closeOnSubmit && this.close(attrs);
+                    closeOnSubmit && attrs.onClose?.();
 
                     const mod = e.metaKey || e.ctrlKey;
                     const shift = e.shiftKey;
@@ -228,7 +227,7 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
                 if (e.key === 'Enter') {
                   e.preventDefault();
 
-                  closeOnSubmit && this.close(attrs);
+                  closeOnSubmit && attrs.onClose?.();
 
                   const mod = e.metaKey || e.ctrlKey;
                   const shift = e.shiftKey;
@@ -329,6 +328,10 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
   }
 
   private onMouseDown = (e: Event) => {
+    // We need to schedule a redraw manually as this event handler was added
+    // manually to the DOM and doesn't use Mithril's auto-redraw system.
+    m.redraw();
+
     // Don't close if the click was within ourselves or our popup.
     if (e.target instanceof Node) {
       if (this.popupElement && this.popupElement.contains(e.target)) {
@@ -337,15 +340,9 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
       if (this.dom && this.dom.contains(e.target)) return;
     }
     if (this.attrs) {
-      this.close(this.attrs);
+      this.attrs.onClose?.();
     }
   };
-
-  private close(attrs: OmniboxAttrs): void {
-    const {onClose = () => {}} = attrs;
-    raf.scheduleFullRedraw();
-    onClose();
-  }
 
   private highlightPreviousOption(attrs: OmniboxAttrs) {
     const {selectedOptionIndex = 0, onSelectedOptionChanged = () => {}} = attrs;

@@ -331,9 +331,6 @@ export class SqlTableState {
       this.rowCount = undefined;
     }
 
-    // Run a delayed UI update to avoid flickering if the query returns quickly.
-    raf.scheduleDelayedFullRedraw();
-
     if (!filtersMatch) {
       this.rowCount = await this.loadRowCount();
     }
@@ -343,8 +340,6 @@ export class SqlTableState {
     // If the request has changed since we started loading the data, do not update the state.
     if (this.request !== request) return;
     this.data = data;
-
-    raf.scheduleFullRedraw();
   }
 
   getTotalRowCount(): number | undefined {
