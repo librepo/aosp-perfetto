@@ -683,5 +683,6 @@ message FtraceEvent {
     DevfreqFrequencyFtraceEvent devfreq_frequency = 541;
     KprobeEvent kprobe_event = 542;
     DoSysOpenFtraceEvent do_sys_open = 543;
+    OpenExecFtraceEvent open_exec = 544;
   }
 }
