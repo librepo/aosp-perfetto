@@ -988,6 +988,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc2fa10b_455f3413",
+        "filename": "docs/contributing/ui-plugins.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-12T07:44:33Z",
+      "side": 1,
+      "message": "Will address in upcoming CL",
+      "parentUuid": "f7bba696_af39a6c7",
+      "range": {
+        "startLine": 217,
+        "startChar": 37,
+        "endLine": 217,
+        "endChar": 120
+      },
+      "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d752194_d6af285a",
