@@ -1077,6 +1077,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecdc88b0_7998a7d1",
+        "filename": "docs/contributing/ui-plugins.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-12T07:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a71d5af_d64d9442",
+      "range": {
+        "startLine": 248,
+        "startChar": 57,
+        "endLine": 248,
+        "endChar": 65
+      },
+      "revId": "4a7a5379d341a1d38fafccecca48154e6d359768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4099244_79f3a1dd",
