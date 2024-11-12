@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "925ae0c4_0be268c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2024-11-12T10:22:46Z",
+      "side": 1,
+      "message": "This will overwrite https://android-review.git.corp.google.com/c/platform/external/perfetto/+/3342448, please wait for my CL to make the changes on the Chrome side.",
+      "revId": "4c9d86432f08b65a6f624fdfbe4a62a6d3315f29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
