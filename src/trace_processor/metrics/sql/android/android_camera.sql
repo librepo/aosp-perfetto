@@ -28,12 +28,11 @@ CREATE PERFETTO VIEW rss_gca AS
 SELECT ts, dur, rss_val AS gca_rss_val
 FROM rss_and_swap_span
 JOIN (
-  SELECT max(start_ts), upid
+  SELECT upid
   FROM process
   WHERE name GLOB '*GoogleCamera'
     OR name GLOB '*googlecamera.fishfood'
     OR name GLOB '*GoogleCameraEng'
-  LIMIT 1
 ) AS gca USING (upid);
 
 -- RSS of camera HAL.
