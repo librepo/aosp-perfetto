@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "936da776_5e5572cf",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTrace/chrome_settings.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-12T00:05:50Z",
+      "side": 1,
+      "message": "This seems weird?",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 21,
+        "endChar": 54
+      },
+      "revId": "d84c50f72377893907b0fa7ad796c4e18638127b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
