@@ -37,16 +37,16 @@ export class IdleDetector {
     return this.promise;
   }
 
-  private onIdleCallback() {
+  private onIdleCallback(deadline: IdleDeadline) {
     const now = performance.now();
     if (now > this.deadline) {
       this.promise.reject(
         `Didn't reach idle within ${TIMEOUT_MS} ms, giving up` +
-          ` ${this.idleIndicators()}`,
+          ` ${this.idleIndicators(deadline)}`,
       );
       return;
     }
-    if (this.idleIndicators().every((x) => x)) {
+    if (this.idleIndicators(deadline).every((x) => x)) {
       this.idleSince = this.idleSince ?? now;
       const idleDur = now - this.idleSince;
       if (idleDur >= this.idleHysteresisMs) {
@@ -64,14 +64,17 @@ export class IdleDetector {
   }
 
   private scheduleNextTask() {
-    requestIdleCallback(() => this.onIdleCallback());
+    requestIdleCallback((deadline) => this.onIdleCallback(deadline));
   }
 
-  private idleIndicators() {
+  private idleIndicators(deadline: IdleDeadline) {
     const reqsPending = AppImpl.instance.trace?.engine.numRequestsPending ?? 0;
     return [
       reqsPending === 0,
       !raf.hasPendingRedraws,
+      // If deadline > frame time, we can be sure that no RAF is scheduled
+      // Deadline maxes out at ~50ms
+      deadline.timeRemaining() > 45,
       !document.getAnimations().some((a) => a.playState === 'running'),
       document.querySelector('.progress.progress-anim') == null,
       document.querySelector('.omnibox.message-mode') == null,

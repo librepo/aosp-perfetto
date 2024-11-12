@@ -116,10 +116,9 @@ export class RafScheduler implements PerfStatsSource {
     this._afterRedraw = cb;
   }
 
-  // Schedule re-rendering of virtual DOM and canvas.
+  // This is now simply an alias for m.redraw()
   scheduleFullRedraw() {
-    this.requestedFullRedraw = true;
-    this.maybeScheduleAnimationFrame(true);
+    m.redraw();
   }
 
   // Schedule a full redraw to happen after a short delay (50 ms).
