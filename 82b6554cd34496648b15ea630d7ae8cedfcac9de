@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "185c613d_16804aa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-12T20:56:27Z",
+      "side": 1,
+      "message": "Since this is a recording change, passing over to Daniele/Kirill for comments: feel free to ping me if you need context here.",
+      "revId": "82b6554cd34496648b15ea630d7ae8cedfcac9de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
