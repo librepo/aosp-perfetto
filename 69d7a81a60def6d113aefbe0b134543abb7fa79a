@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d59d2fcf_8ffad41a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1981075
+      },
+      "writtenOn": "2024-11-12T10:09:16Z",
+      "side": 1,
+      "message": "Although it\u0027s introduced in the document as a patch (https://source.android.com/docs/core/perf/boot-times), not all Android kernels have this tracepoint. I think only AL variants have.",
+      "range": {
+        "startLine": 10,
+        "startChar": 22,
+        "endLine": 10,
+        "endChar": 34
+      },
+      "revId": "69d7a81a60def6d113aefbe0b134543abb7fa79a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f3c744d_99f55eec",
+        "filename": "protos/perfetto/trace/ftrace/fs.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1981075
+      },
+      "writtenOn": "2024-11-12T10:09:16Z",
+      "side": 1,
+      "message": "can we comment that this is a non-standard tracepoint that exist only on ChromeOS, desktop, and Android with the [debug patch](https://source.android.com/docs/core/perf/boot-times)?",
+      "revId": "69d7a81a60def6d113aefbe0b134543abb7fa79a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec6740cb_f377c7b9",
+        "filename": "src/traced/probes/ftrace/test/data/synthetic/events/fs/do_sys_open/format",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1981075
+      },
+      "writtenOn": "2024-11-12T10:09:16Z",
+      "side": 1,
+      "message": "ditto for the comment about the non-standard patch.",
+      "revId": "69d7a81a60def6d113aefbe0b134543abb7fa79a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
