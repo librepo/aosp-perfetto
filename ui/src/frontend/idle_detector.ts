@@ -37,16 +37,16 @@ export class IdleDetector {
     return this.promise;
   }
 
-  private onIdleCallback() {
+  private onIdleCallback(deadline: IdleDeadline) {
     const now = performance.now();
     if (now > this.deadline) {
       this.promise.reject(
         `Didn't reach idle within ${TIMEOUT_MS} ms, giving up` +
-          ` ${this.idleIndicators()}`,
+          ` ${this.idleIndicators(deadline)}`,
       );
       return;
     }
-    if (this.idleIndicators().every((x) => x)) {
+    if (this.idleIndicators(deadline).every((x) => x)) {
       this.idleSince = this.idleSince ?? now;
       const idleDur = now - this.idleSince;
       if (idleDur >= this.idleHysteresisMs) {
@@ -64,14 +64,24 @@ export class IdleDetector {
   }
 
   private scheduleNextTask() {
-    requestIdleCallback(() => this.onIdleCallback());
+    requestIdleCallback((deadline) => this.onIdleCallback(deadline));
   }
 
-  private idleIndicators() {
+  private idleIndicators(deadline: IdleDeadline) {
     const reqsPending = AppImpl.instance.trace?.engine.numRequestsPending ?? 0;
     return [
       reqsPending === 0,
+
+      // Technically we don't need to check raf.hasPendingRedraws as the
+      // deadline check below should let us know if any RAFs are scheduled, but
+      // let's not change too many things at once.
       !raf.hasPendingRedraws,
+
+      // If Chrome thinks we have more than 1 frame idle time, we can be sure
+      // that no RAF is scheduled.
+      // Note: Deadline maxes out at ~50ms but we usually get around ~49, hence
+      // 45 gives us some wiggle room.
+      deadline.timeRemaining() > 45,
       !document.getAnimations().some((a) => a.playState === 'running'),
       document.querySelector('.progress.progress-anim') == null,
       document.querySelector('.omnibox.message-mode') == null,
