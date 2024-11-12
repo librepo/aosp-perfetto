@@ -1,0 +1,275 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fce85e45_4a45ba31",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/latency.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-12T21:02:03Z",
+      "side": 1,
+      "message": "sched_latency_for_running_interval (since see below).",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2621f312_0ef4207d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/sched/latency.sql",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO TABLE sched_latency_for_running_interval(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3ffa56934955a6e57c95af2ee7e80be482d91d11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e188efb2_6ae8fa03",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/latency.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-12T21:02:03Z",
+      "side": 1,
+      "message": "Can we change this to thread_state_id and also add sched_id?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 7
+      },
+      "revId": "3ffa56934955a6e57c95af2ee7e80be482d91d11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c2b5d2c_29f10692",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/latency.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-12T21:02:03Z",
+      "side": 1,
+      "message": "Please reference the fact that this is the id of the thread_state which is given by `latency` below.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4cd1f040_fdcb71ed",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/sched/latency.sql",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "-- Runnable state before thread is \"running\". One of `thread_state.id`\n-- corresponding to the `latency` below.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3ffa56934955a6e57c95af2ee7e80be482d91d11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4655903_bdeee31e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/latency.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-12T21:02:03Z",
+      "side": 1,
+      "message": "I\u0027d consider calling this runnable_latency_id or similar to make very clear that this is tied to latency number.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6f8eb854_cee432e6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/sched/latency.sql",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "runnable_latency_thread_state_id INT,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/sched/latency.sql",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "    runnable_latency_thread_state_id,\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/sched/latency.sql",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "JOIN thread_state ON runnable_latency_thread_state_id \u003d thread_state.id;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3ffa56934955a6e57c95af2ee7e80be482d91d11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffddae5a_247fe91a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/latency.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-12T21:02:03Z",
+      "side": 1,
+      "message": "nit: need indentation",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7f2f5b50_c7db1722",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/sched/latency.sql",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "    -- Running state of the thread. Alias of `thread_state.id`.\n    id INT,\n    -- Thread with running state. Alias of `thread.id`.\n    utid INT,\n    -- Runnable state before thread is \"running\". One of `thread_state.id`.\n    prev_runnable_id INT,\n    -- Scheduling latency of thread state. Taken as duration of runnable state\n    -- before the thread was \"running\".\n    latency INT\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3ffa56934955a6e57c95af2ee7e80be482d91d11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07e0c4bf_d1e383cb",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/latency.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-12T21:02:03Z",
+      "side": 1,
+      "message": "I\u0027d cross-reference that the id of this is given by `prev_runnable_id`.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5e6d2e20_ce5240ca",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/sched/latency.sql",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "-- before the thread was \"running\". The `id` of this is given by\n-- `prev_runnable_id`.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3ffa56934955a6e57c95af2ee7e80be482d91d11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7b10b93_9b9f8800",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/latency.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-12T21:02:03Z",
+      "side": 1,
+      "message": "`latency_dur` to indicate this is a duration.",
+      "range": {
+        "startLine": 30,
+        "startChar": 7,
+        "endLine": 30,
+        "endChar": 8
+      },
+      "revId": "3ffa56934955a6e57c95af2ee7e80be482d91d11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
