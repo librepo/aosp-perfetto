@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b25ce24_c334db0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-12T18:41:39Z",
+      "side": 1,
+      "message": "Overall looks great! Just have one slight nit around how much logic is in one of the helper methods but other than that LGTM 😊",
+      "revId": "8387b2cfac5d0307e74a0788e5d85b0fc6612cb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "708217d7_1eb0a0b4",
+        "filename": "test/cmdline_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-12T18:41:39Z",
+      "side": 1,
+      "message": "I would maybe suggest this is a bit too much logic to be putting in this method (i.e. we\u0027re hiding a bit too much of the \"story\" of each test case). I\u0027d consider instead splitting this into two methods: one for message count, one for message size and then calling the appropriate method based on which test you are in.",
+      "range": {
+        "startLine": 116,
+        "startChar": 78,
+        "endLine": 137,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6e6062b6_16cd61a5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/cmdline_integrationtest.cc",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "test/cmdline_integrationtest.cc",
+              "range": {
+                "startLine": 477,
+                "startChar": 0,
+                "endLine": 478,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(1u, trace_config.data_sources().size());\n  auto\u0026 ds_config \u003d trace_config.data_sources()[0].config();\n  ASSERT_TRUE(ds_config.has_for_testing());\n  ASSERT_TRUE(ds_config.for_testing().has_message_count());\n  uint32_t expected_message_count \u003d ds_config.for_testing().message_count();\n  ssize_t actual_test_packets \u003d\n      std::count_if(trace.packet().begin(), trace.packet().end(),\n                    [](const protos::gen::TracePacket\u0026 tp) {\n                      return tp.has_for_testing();\n                    });\n  EXPECT_EQ(expected_message_count, actual_test_packets);\n"
+            },
+            {
+              "path": "test/cmdline_integrationtest.cc",
+              "range": {
+                "startLine": 554,
+                "startChar": 0,
+                "endLine": 555,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(1u, trace_config.data_sources().size());\n  auto\u0026 ds_config \u003d trace_config.data_sources()[0].config();\n  ASSERT_TRUE(ds_config.has_for_testing());\n  ASSERT_TRUE(ds_config.for_testing().has_message_count());\n  uint32_t expected_message_count \u003d ds_config.for_testing().message_count();\n  ssize_t actual_test_packets \u003d\n      std::count_if(trace.packet().begin(), trace.packet().end(),\n                    [](const protos::gen::TracePacket\u0026 tp) {\n                      return tp.has_for_testing();\n                    });\n  EXPECT_EQ(expected_message_count, actual_test_packets);\n"
+            },
+            {
+              "path": "test/cmdline_integrationtest.cc",
+              "range": {
+                "startLine": 693,
+                "startChar": 0,
+                "endLine": 694,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(1u, trace_config.data_sources().size());\n  auto\u0026 ds_config \u003d trace_config.data_sources()[0].config();\n  ASSERT_TRUE(ds_config.has_for_testing());\n  ASSERT_TRUE(ds_config.for_testing().has_message_count());\n  uint32_t expected_message_count \u003d ds_config.for_testing().message_count();\n  ssize_t actual_test_packets \u003d\n      std::count_if(trace.packet().begin(), trace.packet().end(),\n                    [](const protos::gen::TracePacket\u0026 tp) {\n                      return tp.has_for_testing();\n                    });\n  EXPECT_EQ(expected_message_count, actual_test_packets);\n"
+            },
+            {
+              "path": "test/cmdline_integrationtest.cc",
+              "range": {
+                "startLine": 821,
+                "startChar": 0,
+                "endLine": 822,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(1u, trace_config.data_sources().size());\n  auto\u0026 ds_config \u003d trace_config.data_sources()[0].config();\n  ASSERT_TRUE(ds_config.has_for_testing());\n  ASSERT_TRUE(ds_config.for_testing().has_message_count());\n  uint32_t expected_message_count \u003d ds_config.for_testing().message_count();\n  ssize_t actual_test_packets \u003d\n      std::count_if(trace.packet().begin(), trace.packet().end(),\n                    [](const protos::gen::TracePacket\u0026 tp) {\n                      return tp.has_for_testing();\n                    });\n  EXPECT_EQ(expected_message_count, actual_test_packets);\n"
+            },
+            {
+              "path": "test/cmdline_integrationtest.cc",
+              "range": {
+                "startLine": 905,
+                "startChar": 0,
+                "endLine": 906,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(1u, trace_config.data_sources().size());\n  auto\u0026 ds_config \u003d trace_config.data_sources()[0].config();\n  ASSERT_TRUE(ds_config.has_for_testing());\n  ASSERT_TRUE(ds_config.for_testing().has_message_count());\n  uint32_t expected_message_count \u003d ds_config.for_testing().message_count();\n  ssize_t actual_test_packets \u003d\n      std::count_if(trace.packet().begin(), trace.packet().end(),\n                    [](const protos::gen::TracePacket\u0026 tp) {\n                      return tp.has_for_testing();\n                    });\n  EXPECT_EQ(expected_message_count, actual_test_packets);\n"
+            },
+            {
+              "path": "test/cmdline_integrationtest.cc",
+              "range": {
+                "startLine": 993,
+                "startChar": 0,
+                "endLine": 994,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(1u, trace_config.data_sources().size());\n  auto\u0026 ds_config \u003d trace_config.data_sources()[0].config();\n  ASSERT_TRUE(ds_config.has_for_testing());\n  ASSERT_TRUE(ds_config.for_testing().has_message_count());\n  uint32_t expected_message_count \u003d ds_config.for_testing().message_count();\n  ssize_t actual_test_packets \u003d\n      std::count_if(cloned_trace.packet().begin(), cloned_trace.packet().end(),\n                    [](const protos::gen::TracePacket\u0026 tp) {\n                      return tp.has_for_testing();\n                    });\n  EXPECT_EQ(expected_message_count, actual_test_packets);\n"
+            },
+            {
+              "path": "test/cmdline_integrationtest.cc",
+              "range": {
+                "startLine": 1000,
+                "startChar": 0,
+                "endLine": 1001,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(1u, trace_config.data_sources().size());\n  auto\u0026 ds_config \u003d trace_config.data_sources()[0].config();\n  ASSERT_TRUE(ds_config.has_for_testing());\n  ASSERT_TRUE(ds_config.for_testing().has_message_count());\n  uint32_t expected_message_count \u003d ds_config.for_testing().message_count();\n  ssize_t actual_test_packets \u003d\n      std::count_if(trace.packet().begin(), trace.packet().end(),\n                    [](const protos::gen::TracePacket\u0026 tp) {\n                      return tp.has_for_testing();\n                    });\n  EXPECT_EQ(expected_message_count, actual_test_packets);\n"
+            },
+            {
+              "path": "test/cmdline_integrationtest.cc",
+              "range": {
+                "startLine": 1218,
+                "startChar": 0,
+                "endLine": 1219,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(1u, cfg.data_sources().size());\n  auto\u0026 ds_config \u003d cfg.data_sources()[0].config();\n  ASSERT_TRUE(ds_config.has_for_testing());\n  ASSERT_TRUE(ds_config.for_testing().has_message_count());\n  uint32_t expected_message_count \u003d ds_config.for_testing().message_count();\n  ssize_t actual_test_packets \u003d\n      std::count_if(trace.packet().begin(), trace.packet().end(),\n                    [](const protos::gen::TracePacket\u0026 tp) {\n                      return tp.has_for_testing();\n                    });\n  EXPECT_EQ(expected_message_count, actual_test_packets);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8387b2cfac5d0307e74a0788e5d85b0fc6612cb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
