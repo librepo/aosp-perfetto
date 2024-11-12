@@ -288,6 +288,30 @@
       },
       "revId": "ae0197b9a3056dccfcff821a3a627fc49277ceef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd3f3a37_476092cb",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1499303
+      },
+      "writtenOn": "2024-11-12T23:37:00Z",
+      "side": 1,
+      "message": "Significantly better thanks but still some small comment.",
+      "parentUuid": "522be023_4733191e",
+      "range": {
+        "startLine": 349,
+        "startChar": 8,
+        "endLine": 350,
+        "endChar": 63
+      },
+      "revId": "ae0197b9a3056dccfcff821a3a627fc49277ceef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

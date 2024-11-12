@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7923bdd1_af7d3628",
+        "filename": "ui/src/plugins/dev.perfetto.ExplorePage/explore_page.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1499303
+      },
+      "writtenOn": "2024-11-12T23:37:00Z",
+      "side": 1,
+      "message": "Why not just pass the lambda in directly? The state is known to the table, it can call the lambda with the state as an implementation detail",
+      "range": {
+        "startLine": 172,
+        "startChar": 29,
+        "endLine": 185,
+        "endChar": 10
+      },
+      "revId": "fb2b283753c52ff65e2fa6140f7af601144a3e22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
