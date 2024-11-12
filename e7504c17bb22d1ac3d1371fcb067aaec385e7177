@@ -46,6 +46,30 @@
       },
       "revId": "e7504c17bb22d1ac3d1371fcb067aaec385e7177",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f77b0ad7_ce15f5b8",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3849,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-12T13:05:48Z",
+      "side": 1,
+      "message": "Don\u0027t have access to the doc but when you say:\n\u003e Our ultimate goal is to provide one common interface for different events to log their tracepoints and visualize them separately.\nThis is a little concerning\n\nIn the past when people have done stuff like this it burns us in the long term because we have no way of controlling individual tracepoints being turned on/off: we can only toggle everything.\n\nHow are we making sure this does not get abused for both high and low data rate counters?",
+      "parentUuid": "a9264348_67c0fe4a",
+      "range": {
+        "startLine": 3847,
+        "startChar": 57,
+        "endLine": 3849,
+        "endChar": 73
+      },
+      "revId": "e7504c17bb22d1ac3d1371fcb067aaec385e7177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
