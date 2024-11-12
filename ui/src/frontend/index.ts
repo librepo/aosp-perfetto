@@ -24,7 +24,6 @@ import {RECORDING_V2_FLAG, featureFlags} from '../core/feature_flags';
 import {initLiveReload} from '../core/live_reload';
 import {raf} from '../core/raf_scheduler';
 import {initWasm} from '../trace_processor/wasm_engine_proxy';
-import {setScheduleFullRedraw} from '../widgets/raf';
 import {UiMain} from './ui_main';
 import {initCssConstants} from './css_constants';
 import {registerDebugGlobals} from './debug';
@@ -149,9 +148,6 @@ function main() {
   AppImpl.initialize({
     initialRouteArgs: Router.parseUrl(window.location.href).args,
   });
-
-  // Wire up raf for widgets.
-  setScheduleFullRedraw(() => raf.scheduleFullRedraw());
 
   // Load the css. The load is asynchronous and the CSS is not ready by the time
   // appendChild returns.
