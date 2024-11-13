@@ -209,6 +209,30 @@
       },
       "revId": "8387b2cfac5d0307e74a0788e5d85b0fc6612cb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b02e1a0_a08a090d",
+        "filename": "test/cmdline_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-11-13T15:37:20Z",
+      "side": 1,
+      "message": "Got it. I agree with you, I\u0027ve updated the CL, it looks better now.",
+      "parentUuid": "47671b1e_8c7f9da1",
+      "range": {
+        "startLine": 116,
+        "startChar": 78,
+        "endLine": 137,
+        "endChar": 3
+      },
+      "revId": "8387b2cfac5d0307e74a0788e5d85b0fc6612cb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
