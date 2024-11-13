@@ -726,6 +726,18 @@ bool ProcessStatsDataSource::WriteMemCounters(int32_t pid,
           GetOrCreateStatsProcess(pid)->set_smr_swap_pss_kb(counter);
           cached.smr_swap_pss_kb = counter;
         }
+      } else if (strcmp(key.data(), "Private_Clean") == 0) {
+        auto counter = ToUInt32(value.data());
+        if (counter != cached.smr_private_clean_kb) {
+          GetOrCreateStatsProcess(pid)->set_smr_private_clean_kb(counter);
+          cached.smr_private_clean_kb = counter;
+        }
+      } else if (strcmp(key.data(), "Private_Dirty") == 0) {
+        auto counter = ToUInt32(value.data());
+        if (counter != cached.smr_private_dirty_kb) {
+          GetOrCreateStatsProcess(pid)->set_smr_private_dirty_kb(counter);
+          cached.smr_private_dirty_kb = counter;
+        }
       }
 
       key.clear();

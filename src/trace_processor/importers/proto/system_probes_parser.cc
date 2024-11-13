@@ -212,6 +212,12 @@ SystemProbesParser::SystemProbesParser(TraceProcessorContext* context)
   proc_stats_process_names_[ProcessStats::Process::kSmrSwapPssKbFieldNumber] =
       context->storage->InternString("mem.smaps.swap.pss");
   proc_stats_process_names_
+      [ProcessStats::Process::kSmrPrivateCleanKbFieldNumber] =
+          context->storage->InternString("mem.smaps.private.clean");
+  proc_stats_process_names_
+      [ProcessStats::Process::kSmrPrivateDirtyKbFieldNumber] =
+          context->storage->InternString("mem.smaps.private.dirty");
+  proc_stats_process_names_
       [ProcessStats::Process::kRuntimeUserModeFieldNumber] =
           context->storage->InternString("runtime.user_ns");
   proc_stats_process_names_
