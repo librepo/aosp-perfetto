@@ -64,7 +64,7 @@ const CSP_WS_PERMISSIVE_PORT = featureFlags.register({
 });
 
 function routeChange(route: Route) {
-  raf.scheduleFullRedraw();
+  m.redraw();
   maybeOpenTraceFromRoute(route);
   if (route.fragment) {
     // This needs to happen after the next redraw call. It's not enough
