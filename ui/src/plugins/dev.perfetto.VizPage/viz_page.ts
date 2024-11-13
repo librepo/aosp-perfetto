@@ -27,7 +27,7 @@ export class VizPage implements m.ClassComponent<PageWithTraceAttrs> {
     this.engine = attrs.trace.engine.getProxy('VizPage');
   }
 
-  view({attrs}: m.CVnode<PageWithTraceAttrs>) {
+  view(_vnode: m.CVnode<PageWithTraceAttrs>) {
     return m(
       '.viz-page',
       m(VegaView, {
@@ -38,7 +38,6 @@ export class VizPage implements m.ClassComponent<PageWithTraceAttrs> {
       m(Editor, {
         onUpdate: (text: string) => {
           SPEC = text;
-          attrs.trace.scheduleFullRedraw();
         },
       }),
     );
