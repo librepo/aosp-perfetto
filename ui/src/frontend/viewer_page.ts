@@ -632,7 +632,6 @@ class HelpPanningNotification implements m.ClassComponent {
           onclick: () => {
             this.dismissed = true;
             localStorage.setItem(this.PANNING_HINT_KEY, 'true');
-            raf.scheduleFullRedraw();
           },
         },
         'Dismiss',
