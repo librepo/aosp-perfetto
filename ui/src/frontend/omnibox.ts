@@ -154,6 +154,11 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
   private popupElement?: HTMLElement;
   private dom?: Element;
   private attrs?: OmniboxAttrs;
+  private boundOnMouseDown: (e: Event) => unknown;
+
+  constructor() {
+    this.boundOnMouseDown = this.onMouseDown.bind(this);
+  }
 
   view({attrs}: m.Vnode<OmniboxAttrs>): m.Children {
     const {
@@ -307,7 +312,7 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
     this.dom = dom;
     const {closeOnOutsideClick} = attrs;
     if (closeOnOutsideClick) {
-      document.addEventListener('mousedown', this.onMouseDown);
+      document.addEventListener('mousedown', this.boundOnMouseDown);
     }
   }
 
@@ -316,19 +321,23 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
     this.dom = dom;
     const {closeOnOutsideClick} = attrs;
     if (closeOnOutsideClick) {
-      document.addEventListener('mousedown', this.onMouseDown);
+      document.addEventListener('mousedown', this.boundOnMouseDown);
     } else {
-      document.removeEventListener('mousedown', this.onMouseDown);
+      document.removeEventListener('mousedown', this.boundOnMouseDown);
     }
   }
 
   onremove(_: m.VnodeDOM<OmniboxAttrs, this>) {
     this.attrs = undefined;
     this.dom = undefined;
-    document.removeEventListener('mousedown', this.onMouseDown);
+    document.removeEventListener('mousedown', this.boundOnMouseDown);
   }
 
   private onMouseDown = (e: Event) => {
+    // We need to schedule a redraw manually as this event handler was added
+    // manually to the DOM and doesn't use Mithril's auto-redraw system.
+    raf.scheduleFullRedraw('force');
+
     // Don't close if the click was within ourselves or our popup.
     if (e.target instanceof Node) {
       if (this.popupElement && this.popupElement.contains(e.target)) {
