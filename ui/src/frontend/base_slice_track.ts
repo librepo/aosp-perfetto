@@ -22,7 +22,6 @@ import {colorCompare} from '../public/color';
 import {UNEXPECTED_PINK} from '../public/lib/colorizer';
 import {TrackEventDetails} from '../public/selection';
 import {featureFlags} from '../core/feature_flags';
-import {raf} from '../core/raf_scheduler';
 import {Track} from '../public/track';
 import {Slice} from '../public/track';
 import {LONG, NUM} from '../trace_processor/query_result';
@@ -693,8 +692,6 @@ export abstract class BaseSliceTrack<
     this.maxDataDepth = maxDataDepth;
     this.onUpdatedSlices(slices);
     this.slices = slices;
-
-    raf.scheduleRedraw();
   }
 
   private rowToSliceInternal(row: RowT): CastInternal<SliceT> {
