@@ -75,6 +75,10 @@ export class CpuSliceTrack implements Track {
     private readonly threads: ThreadMap,
   ) {}
 
+  getSqlSource() {
+    return `select * from sched where cpu = ${this.cpu} and utid != 0`;
+  }
+
   async onCreate() {
     await this.trace.engine.query(`
       create virtual table cpu_slice_${this.trackUuid}

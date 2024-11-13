@@ -18,6 +18,8 @@ import {PerfettoPlugin} from '../../public/plugin';
 import {AppImpl} from '../../core/app_impl';
 import {getTimeSpanOfSelectionOrVisibleWindow} from '../../public/utils';
 import {exists} from '../../base/utils';
+import {LONG, NUM} from '../../trace_processor/query_result';
+import {impls, query} from '../../trace_processor/event_set_lite';
 
 export default class implements PerfettoPlugin {
   static readonly id = 'perfetto.TrackUtils';
@@ -81,6 +83,74 @@ export default class implements PerfettoPlugin {
           .filter((option) => option !== undefined);
         const id = await ctx.omnibox.prompt('Choose a track...', options);
         id && ctx.workspace.getTrackById(id)?.pin();
+      },
+    });
+
+    ctx.commands.registerCommand({
+      id: 'perfetto.SelectNextEvent',
+      name: 'Select next event',
+      defaultHotkey: '.',
+      callback: async () => {
+        const selection = ctx.selection.selection;
+        if (selection.kind === 'track_event') {
+          const td = ctx.tracks.getTrack(selection.trackUri);
+          const eventSet = td?.track.getEventSet?.();
+          if (eventSet && impls(eventSet, {id: NUM, ts: LONG})) {
+            const q = `
+              WITH
+                CTE AS (
+                  SELECT
+                    id,
+                    LEAD(id) OVER (ORDER BY ts) AS nextId
+                  FROM (${query(eventSet)})
+                )
+              SELECT * FROM CTE WHERE id = ${selection.eventId}
+            `;
+
+            const result = await ctx.engine.query(q);
+
+            if (result.numRows() > 0) {
+              const newId = result.firstRow({nextId: NUM}).nextId;
+              ctx.selection.selectTrackEvent(selection.trackUri, newId, {
+                scrollToSelection: true,
+              });
+            }
+          }
+        }
+      },
+    });
+
+    ctx.commands.registerCommand({
+      id: 'perfetto.SelectPreviousEvent',
+      name: 'Select previous event',
+      defaultHotkey: ',',
+      callback: async () => {
+        const selection = ctx.selection.selection;
+        if (selection.kind === 'track_event') {
+          const td = ctx.tracks.getTrack(selection.trackUri);
+          const eventSet = td?.track.getEventSet?.();
+          if (eventSet && impls(eventSet, {id: NUM, ts: LONG})) {
+            const q = `
+              WITH
+                CTE AS (
+                  SELECT
+                    id,
+                    LAG(id) OVER (ORDER BY ts) AS prevId
+                  FROM (${query(eventSet)})
+                )
+              SELECT * FROM CTE WHERE id = ${selection.eventId}
+            `;
+
+            const result = await ctx.engine.query(q);
+
+            if (result.numRows() > 0) {
+              const newId = result.firstRow({prevId: NUM}).prevId;
+              ctx.selection.selectTrackEvent(selection.trackUri, newId, {
+                scrollToSelection: true,
+              });
+            }
+          }
+        }
       },
     });
   }

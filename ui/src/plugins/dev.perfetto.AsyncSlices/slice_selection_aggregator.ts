@@ -16,16 +16,37 @@ import {ColumnDef, Sorting} from '../../public/aggregation';
 import {AreaSelection} from '../../public/selection';
 import {Engine} from '../../trace_processor/engine';
 import {AreaSelectionAggregator} from '../../public/selection';
-import {SLICE_TRACK_KIND} from '../../public/track_kinds';
+import {impls, optimize, query} from '../../trace_processor/event_set_lite';
+import {LONG, NUM, STR} from '../../trace_processor/query_result';
 
 export class SliceSelectionAggregator implements AreaSelectionAggregator {
   readonly id = 'slice_aggregation';
 
   async createAggregateView(engine: Engine, area: AreaSelection) {
-    const selectedTrackKeys = getSelectedTrackSqlIds(area);
+    // So here we wanna get a list of all track's event sets. Event sets
+    // describe the columns and types in the table and provide some sql select
+    // statement which can be used to produce said table.
 
-    if (selectedTrackKeys.length === 0) return false;
+    // Here, we wanna grab all the event sets from all tracks that support at
+    // least a minimum set of columns, and combine them into one query. We
+    // entrust EventSet to union them in the most optimal way possible.
 
+    // The resultant table will contain at the very least the minimum set of
+    // columns required by this aggregator, but it might also contain a bunch of
+    // extra columns if they are all common amongst all event sets in the union.
+    // This will eventually allow this guy to remove.
+
+    const desiredSchema = {
+      id: NUM,
+      name: STR,
+      ts: LONG,
+      dur: LONG,
+    };
+    const validEventSets = area.tracks
+      .map((t) => t.track.getEventSet?.())
+      .filter((e) => e !== undefined)
+      .filter((e) => impls(e, desiredSchema));
+    const composite = optimize({union: validEventSets});
     await engine.query(`
       create or replace perfetto table ${this.id} as
       select
@@ -33,12 +54,13 @@ export class SliceSelectionAggregator implements AreaSelectionAggregator {
         sum(dur) AS total_dur,
         sum(dur)/count() as avg_dur,
         count() as occurrences
-        from slices
-      where track_id in (${selectedTrackKeys})
-        and ts + dur > ${area.start}
+        from (${query(composite)})
+      where
+        ts + dur > ${area.start}
         and ts < ${area.end}
       group by name
     `);
+
     return true;
   }
 
@@ -84,13 +106,13 @@ export class SliceSelectionAggregator implements AreaSelectionAggregator {
   }
 }
 
-function getSelectedTrackSqlIds(area: AreaSelection): number[] {
-  const selectedTrackKeys: number[] = [];
-  for (const trackInfo of area.tracks) {
-    if (trackInfo?.tags?.kind === SLICE_TRACK_KIND) {
-      trackInfo.tags.trackIds &&
-        selectedTrackKeys.push(...trackInfo.tags.trackIds);
-    }
-  }
-  return selectedTrackKeys;
-}
+// function getSelectedTrackSqlIds(area: AreaSelection): number[] {
+//   const selectedTrackKeys: number[] = [];
+//   for (const trackInfo of area.tracks) {
+//     if (trackInfo?.tags?.kind === SLICE_TRACK_KIND) {
+//       trackInfo.tags.trackIds &&
+//         selectedTrackKeys.push(...trackInfo.tags.trackIds);
+//     }
+//   }
+//   return selectedTrackKeys;
+// }

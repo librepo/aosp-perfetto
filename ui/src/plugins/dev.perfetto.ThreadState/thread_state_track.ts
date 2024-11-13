@@ -23,11 +23,12 @@ import {
   SliceLayout,
 } from '../../frontend/slice_layout';
 import {NewTrackArgs} from '../../frontend/track';
-import {NUM_NULL, STR} from '../../trace_processor/query_result';
+import {LONG, NUM, NUM_NULL, STR} from '../../trace_processor/query_result';
 import {Slice} from '../../public/track';
 import {translateState} from '../../trace_processor/sql_utils/thread_state';
 import {TrackEventDetails, TrackEventSelection} from '../../public/selection';
 import {ThreadStateDetailsPanel} from './thread_state_details_panel';
+import {EventSet} from '../../trace_processor/event_set_lite';
 
 export const THREAD_STATE_ROW = {
   ...BASE_ROW,
@@ -68,6 +69,29 @@ export class ThreadStateTrack extends BaseSliceTrack<Slice, ThreadStateRow> {
         utid = ${this.utid} and
         state not in ('S', 'I')
     `;
+  }
+
+  override getEventSet(): EventSet {
+    return {
+      src: `
+        select
+          state as name,
+          *
+        from thread_state
+        where
+          state not in ('S', 'I')
+      `,
+      filter: {
+        col: 'utid',
+        eq: this.utid,
+      },
+      schema: {
+        id: NUM,
+        name: STR,
+        ts: LONG,
+        dur: LONG,
+      },
+    };
   }
 
   rowToSlice(row: ThreadStateRow): Slice {

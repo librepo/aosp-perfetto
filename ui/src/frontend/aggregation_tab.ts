@@ -26,7 +26,6 @@ import {Monitor} from '../base/monitor';
 import {
   CPU_PROFILE_TRACK_KIND,
   PERF_SAMPLES_PROFILE_TRACK_KIND,
-  SLICE_TRACK_KIND,
 } from '../public/track_kinds';
 import {
   QueryFlamegraph,
@@ -37,6 +36,8 @@ import {assertExists} from '../base/logging';
 import {TraceImpl} from '../core/trace_impl';
 import {Trace} from '../public/trace';
 import {Flamegraph} from '../widgets/flamegraph';
+import {LONG, NUM, NUM_NULL, STR} from '../trace_processor/query_result';
+import {impls, optimize, query} from '../trace_processor/event_set_lite';
 
 interface View {
   key: string;
@@ -328,30 +329,32 @@ class AreaDetailsPanel implements m.ClassComponent<AreaDetailsPanelAttrs> {
       // attrs.
       return this.sliceFlamegraph;
     }
-    const trackIds = [];
-    for (const trackInfo of currentSelection.tracks) {
-      if (trackInfo?.tags?.kind !== SLICE_TRACK_KIND) {
-        continue;
-      }
-      if (trackInfo.tags?.trackIds === undefined) {
-        continue;
-      }
-      trackIds.push(...trackInfo.tags.trackIds);
-    }
-    if (trackIds.length === 0) {
+
+    const desiredSchema = {
+      id: NUM,
+      name: STR,
+      ts: LONG,
+      dur: LONG,
+      parent_id: NUM_NULL,
+    };
+    const validEventSets = currentSelection.tracks
+      .map((t) => t.track.getEventSet?.())
+      .filter((e) => e !== undefined)
+      .filter((e) => impls(e, desiredSchema));
+    if (validEventSets.length === 0) {
       return undefined;
     }
+    const composite = optimize({union: validEventSets});
     const metrics = metricsFromTableOrSubquery(
       `
         (
           select *
           from _viz_slice_ancestor_agg!((
             select s.id, s.dur
-            from slice s
+            from (${query(composite)}) s
             left join slice t on t.parent_id = s.id
             where s.ts >= ${currentSelection.start}
               and s.ts <= ${currentSelection.end}
-              and s.track_id in (${trackIds.join(',')})
               and t.id is null
           ))
         )
