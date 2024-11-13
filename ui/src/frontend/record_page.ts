@@ -32,7 +32,6 @@ import {
   RECORD_CONFIG_SCHEMA,
   RecordConfig,
 } from '../controller/record_config_types';
-import {raf} from '../core/raf_scheduler';
 import {PageAttrs} from '../public/page';
 import {
   autosaveConfigStore,
@@ -155,7 +154,6 @@ function onTargetChange(recMgr: RecordingManager, target: string) {
 
   recMgr.setRecordingTarget(recordingTarget);
   recordTargetStore.save(target);
-  raf.scheduleFullRedraw();
 }
 
 function Instructions(recMgr: RecordingManager, cssClass: string) {
@@ -198,7 +196,6 @@ export function loadConfigButton(
       disabled: loadedConfigEqual(configType, recMgr.state.lastLoadedConfig),
       onclick: () => {
         recMgr.setRecordConfig(config, configType);
-        raf.scheduleFullRedraw();
       },
     },
     m('i.material-icons', 'file_upload'),
@@ -244,7 +241,6 @@ export function displayRecordConfigs(recMgr: RecordingManager) {
                   type: 'NAMED',
                   name: item.title,
                 });
-                raf.scheduleFullRedraw();
               }
             },
           },
@@ -257,7 +253,6 @@ export function displayRecordConfigs(recMgr: RecordingManager) {
             title: 'Remove configuration',
             onclick: () => {
               recordConfigStore.delete(item.key);
-              raf.scheduleFullRedraw();
             },
           },
           m('i.material-icons', 'delete'),
@@ -292,7 +287,6 @@ export function Configurations(recMgr: RecordingManager, cssClass: string) {
         placeholder: 'Title for config',
         oninput() {
           ConfigTitleState.setTitle(this.value);
-          raf.scheduleFullRedraw();
         },
       }),
       m(
@@ -308,7 +302,6 @@ export function Configurations(recMgr: RecordingManager, cssClass: string) {
               recMgr.state.recordConfig,
               ConfigTitleState.getTitle(),
             );
-            raf.scheduleFullRedraw();
             ConfigTitleState.clearTitle();
           },
         },
@@ -326,7 +319,6 @@ export function Configurations(recMgr: RecordingManager, cssClass: string) {
               )
             ) {
               recMgr.clearRecordConfig();
-              raf.scheduleFullRedraw();
             }
           },
         },
@@ -573,7 +565,6 @@ function StopCancelButtons(recMgr: RecordingManager) {
 
 function onStartRecordingPressed(recMgr: RecordingManager) {
   location.href = '#!/record/instructions';
-  raf.scheduleFullRedraw();
   autosaveConfigStore.save(recMgr.state.recordConfig);
 
   const target = recMgr.state.recordingTarget;
@@ -742,7 +733,6 @@ function recordMenu(recMgr: RecordingManager, routePage: string) {
     '.record-menu',
     {
       class: recInProgress ? 'disabled' : '',
-      onclick: () => raf.scheduleFullRedraw(),
     },
     m('header', 'Trace config'),
     m(
