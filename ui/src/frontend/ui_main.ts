@@ -424,12 +424,10 @@ export class UiMainPerTrace implements m.ClassComponent {
       selectedOptionIndex: omnibox.selectionIndex,
       onSelectedOptionChanged: (index) => {
         omnibox.setSelectionIndex(index);
-        raf.scheduleFullRedraw();
       },
       onInput: (value) => {
         omnibox.setText(value);
         omnibox.setSelectionIndex(0);
-        raf.scheduleFullRedraw();
       },
       onSubmit: (value, _alt) => {
         omnibox.resolvePrompt(value);
@@ -484,12 +482,10 @@ export class UiMainPerTrace implements m.ClassComponent {
       selectedOptionIndex: omnibox.selectionIndex,
       onSelectedOptionChanged: (index) => {
         omnibox.setSelectionIndex(index);
-        raf.scheduleFullRedraw();
       },
       onInput: (value) => {
         omnibox.setText(value);
         omnibox.setSelectionIndex(0);
-        raf.scheduleFullRedraw();
       },
       onClose: () => {
         if (this.omniboxInputEl) {
@@ -525,7 +521,6 @@ export class UiMainPerTrace implements m.ClassComponent {
 
       onInput: (value) => {
         AppImpl.instance.omnibox.setText(value);
-        raf.scheduleFullRedraw();
       },
       onSubmit: (query, alt) => {
         const config = {
@@ -543,7 +538,6 @@ export class UiMainPerTrace implements m.ClassComponent {
           this.omniboxInputEl.blur();
         }
         AppImpl.instance.omnibox.reset();
-        raf.scheduleFullRedraw();
       },
       onGoBack: () => {
         AppImpl.instance.omnibox.reset();
