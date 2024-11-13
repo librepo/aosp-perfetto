@@ -59,7 +59,6 @@ export class RafScheduler implements PerfStatsSource {
   private canvasRedrawCallbacks = new Set<RedrawCallback>();
   private _syncDomRedraw: RedrawCallback = (_) => {};
   private hasScheduledNextFrame = false;
-  private requestedFullRedraw = false;
   private isRedrawing = false;
   private _shutdown = false;
   private _beforeRedraw: () => void = () => {};
@@ -116,10 +115,9 @@ export class RafScheduler implements PerfStatsSource {
     this._afterRedraw = cb;
   }
 
-  // Schedule re-rendering of virtual DOM and canvas.
+  // This is now simply an alias for m.redraw()
   scheduleFullRedraw() {
-    this.requestedFullRedraw = true;
-    this.maybeScheduleAnimationFrame(true);
+    m.redraw();
   }
 
   // Schedule a full redraw to happen after a short delay (50 ms).
@@ -177,20 +175,14 @@ export class RafScheduler implements PerfStatsSource {
     const rafStart = debugNow();
     this.hasScheduledNextFrame = false;
 
-    const doFullRedraw = this.requestedFullRedraw;
-    this.requestedFullRedraw = false;
-
     const actionTime = measure(() => {
       for (const action of this.actionCallbacks) action(nowMs);
     });
 
-    const domTime = measure(() => {
-      if (doFullRedraw) this.syncDomRedraw(nowMs);
-    });
     const canvasTime = measure(() => this.syncCanvasRedraw(nowMs));
 
     const totalRafTime = debugNow() - rafStart;
-    this.updatePerfStats(actionTime, domTime, canvasTime, totalRafTime);
+    this.updatePerfStats(actionTime, canvasTime, totalRafTime);
     perfDisplay.renderPerfStats(this);
 
     this.maybeScheduleAnimationFrame();
@@ -198,13 +190,11 @@ export class RafScheduler implements PerfStatsSource {
 
   private updatePerfStats(
     actionsTime: number,
-    domTime: number,
     canvasTime: number,
     totalRafTime: number,
   ) {
     if (!perfDebug()) return;
     this.perfStats.rafActions.addValue(actionsTime);
-    this.perfStats.rafDom.addValue(domTime);
     this.perfStats.rafCanvas.addValue(canvasTime);
     this.perfStats.rafTotal.addValue(totalRafTime);
   }
@@ -226,7 +216,6 @@ export class RafScheduler implements PerfStatsSource {
         'table',
         statTableHeader(),
         statTableRow('Actions', this.perfStats.rafActions),
-        statTableRow('Dom', this.perfStats.rafDom),
         statTableRow('Canvas', this.perfStats.rafCanvas),
         statTableRow('Total', this.perfStats.rafTotal),
       ),

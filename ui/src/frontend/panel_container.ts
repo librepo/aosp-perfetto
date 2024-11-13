@@ -319,6 +319,9 @@ export class PanelContainer
 
   onupdate({dom}: m.CVnodeDOM<PanelContainerAttrs>) {
     this.readPanelRectsFromDom(dom);
+
+    // Ensure canvas is redrawn on every DOM redraw
+    this.renderCanvas();
   }
 
   private readPanelRectsFromDom(dom: Element): void {
