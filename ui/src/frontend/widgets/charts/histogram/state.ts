@@ -12,7 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 // import {stringifyJsonWithBigints} from '../../../../base/json_utils';
-import {raf} from '../../../../core/raf_scheduler';
 import {Engine} from '../../../../trace_processor/engine';
 import {Row} from '../../../../trace_processor/query_result';
 import {ChartData, ChartState, VegaLiteChartSpec} from '../chart';
@@ -113,7 +112,6 @@ export class HistogramState implements ChartState {
     };
 
     this.spec = this.createHistogramVegaSpec();
-    raf.scheduleFullRedraw();
   }
 
   isLoading(): boolean {

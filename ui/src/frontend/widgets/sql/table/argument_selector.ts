@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {raf} from '../../../../core/raf_scheduler';
 import {Spinner} from '../../../../widgets/spinner';
 import {
   TableColumn,
@@ -48,7 +47,6 @@ export class ArgumentSelector
 
   private async load(attrs: ArgumentSelectorAttrs) {
     this.columns = await attrs.columnSet.discover(attrs.tableManager);
-    raf.scheduleFullRedraw();
   }
 
   view({attrs}: m.Vnode<ArgumentSelectorAttrs>) {
@@ -81,7 +79,6 @@ export class ArgumentSelector
           oninput: (event: Event) => {
             const eventTarget = event.target as HTMLTextAreaElement;
             this.searchText = eventTarget.value;
-            raf.scheduleFullRedraw();
           },
           onkeydown: (event: KeyboardEvent) => {
             if (filtered.length === 0) return;
