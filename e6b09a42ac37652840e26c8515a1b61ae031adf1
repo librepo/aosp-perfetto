@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9974e18f_c4e9677e",
+        "filename": "ui/src/base/mithril_utils.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-13T11:10:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42509174_ec9ae655",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 16
+      },
+      "revId": "e6b09a42ac37652840e26c8515a1b61ae031adf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac709aab_e798c870",
@@ -65,6 +89,30 @@
       "writtenOn": "2024-11-12T20:35:27Z",
       "side": 1,
       "message": "Out of curiosity, why is this required? It seems we\u0027re just destructuring an empty array into the attrs list below, so this should be a no-op in javascript, so it sounds like its just to keep typescript happy?",
+      "range": {
+        "startLine": 83,
+        "startChar": 12,
+        "endLine": 83,
+        "endChar": 24
+      },
+      "revId": "e6b09a42ac37652840e26c8515a1b61ae031adf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec47f549_656bbe78",
+        "filename": "ui/src/base/mithril_utils.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-13T11:10:12Z",
+      "side": 1,
+      "message": "Yeah this was very weird. It\u0027s just to keep tsc happy. there is something that it cannot infer. This is the deal:\n- THe mithril hyperscript function (the m()) takes as attr types `Attrs \u0026 CommonAttributes\u003cAttrs...` where Attrs is the passed Attrs, and  CommonAttributes is an interface with lifecycle methods, where all the methods are optional.\n-Somehow TSC gets confused by the `\u0026 CommonAttributes` and concludes that `...attrs` itself it is not sufficient to cover both, even though COmmonAttributes is a partial interface effectively.\n- However if I do this trick, then the typescript compiler is happy.",
+      "parentUuid": "ac709aab_e798c870",
       "range": {
         "startLine": 83,
         "startChar": 12,
@@ -132,6 +180,30 @@
           ]
         }
       ],
+      "revId": "e6b09a42ac37652840e26c8515a1b61ae031adf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "950b9303_ec1df0b2",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTrace/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-13T11:10:12Z",
+      "side": 1,
+      "message": "Let\u0027s not go too much back and forth on this, I think both are fine.\nIMHO this version is a little bit more idiomatic and I like to have this in the codebase as it can be reused in similar places where you just want to *add* an attr, rather than rebinding everything",
+      "parentUuid": "dda02d64_7d6bf00b",
+      "range": {
+        "startLine": 50,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 29
+      },
       "revId": "e6b09a42ac37652840e26c8515a1b61ae031adf1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

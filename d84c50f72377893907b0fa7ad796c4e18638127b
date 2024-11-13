@@ -22,6 +22,30 @@
       },
       "revId": "d84c50f72377893907b0fa7ad796c4e18638127b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d562888_42cde960",
+        "filename": "ui/src/plugins/dev.perfetto.RecordTrace/chrome_settings.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-13T11:10:12Z",
+      "side": 1,
+      "message": "Ah well spotted. vscode refactorign tool got confused clearly ;) There were also other instances like this which I fixed.",
+      "parentUuid": "936da776_5e5572cf",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 21,
+        "endChar": 54
+      },
+      "revId": "d84c50f72377893907b0fa7ad796c4e18638127b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
