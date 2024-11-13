@@ -118,6 +118,10 @@ export class RafScheduler implements PerfStatsSource {
 
   // Schedule re-rendering of virtual DOM and canvas.
   scheduleFullRedraw() {
+    // No-op
+  }
+
+  scheduleFullRedrawForReal() {
     this.requestedFullRedraw = true;
     this.maybeScheduleAnimationFrame(true);
   }
@@ -132,7 +136,7 @@ export class RafScheduler implements PerfStatsSource {
     // 50ms is half of the responsiveness threshold (100ms):
     // https://web.dev/rail/#response-process-events-in-under-50ms
     const delayMs = 50;
-    setTimeout(() => this.scheduleFullRedraw(), delayMs);
+    setTimeout(() => this.scheduleFullRedrawForReal(), delayMs);
   }
 
   syncDomRedraw(nowMs: number) {
@@ -217,7 +221,7 @@ export class RafScheduler implements PerfStatsSource {
         '   |   ',
         m(
           'button',
-          {onclick: () => this.scheduleFullRedraw()},
+          {onclick: () => this.scheduleFullRedrawForReal()},
           'Do Full Redraw',
         ),
       ]),
