@@ -227,9 +227,14 @@ function onCssLoaded() {
   router.onRouteChanged = routeChange;
 
   raf.domRedraw = () => {
-    m.render(
+    const realRender = m.render as (el: Element, vnodes: m.Children, redrawNext: () => void) => void;
+    realRender(
       document.body,
       m(UiMain, pages.renderPageForCurrentRoute(AppImpl.instance.trace)),
+      () => {
+        console.log('another redraw requested by mithril');
+        raf.scheduleFullRedrawForReal();
+      }
     );
   };
 
