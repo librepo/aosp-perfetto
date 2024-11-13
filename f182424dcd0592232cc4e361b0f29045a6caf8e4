@@ -16,6 +16,23 @@
       "message": "Nice find!",
       "revId": "f182424dcd0592232cc4e361b0f29045a6caf8e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17b78db6_78ae236b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-13T11:50:02Z",
+      "side": 1,
+      "message": "Came here late to say: \"thank you very much for fixing this\"!",
+      "revId": "f182424dcd0592232cc4e361b0f29045a6caf8e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
