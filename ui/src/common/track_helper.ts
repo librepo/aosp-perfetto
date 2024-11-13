@@ -15,7 +15,6 @@
 import {BigintMath} from '../base/bigint_math';
 import {duration, Time, time, TimeSpan} from '../base/time';
 export {Store} from '../base/store';
-import {raf} from '../core/raf_scheduler';
 
 type FetchTimeline<Data> = (
   start: time,
@@ -95,6 +94,5 @@ export class TimelineFetcher<Data> implements Disposable {
     const {start, end} = this.latestTimespan;
     const resolution = this.latestResolution;
     this.data_ = await this.doFetch(start, end, resolution);
-    raf.scheduleRedraw();
   }
 }
