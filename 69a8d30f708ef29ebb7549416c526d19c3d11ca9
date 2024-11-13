@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff0ecee9_e261823f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-13T22:49:47Z",
+      "side": 1,
+      "message": "Fun thing: for reasons I couldn\u0027t figure out the Controlled Popup example in the widgets page doesn\u0027t work. I can\u0027t tell what\u0027s special about it. onclick should be wired there as well",
+      "revId": "69a8d30f708ef29ebb7549416c526d19c3d11ca9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
