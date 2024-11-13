@@ -116,6 +116,24 @@
       "parentUuid": "ec6740cb_f377c7b9",
       "revId": "69d7a81a60def6d113aefbe0b134543abb7fa79a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cfa54bc_585943b6",
+        "filename": "src/traced/probes/ftrace/test/data/synthetic/events/fs/do_sys_open/format",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1981075
+      },
+      "writtenOn": "2024-11-13T07:12:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b67d6e81_c6ccc06d",
+      "revId": "69d7a81a60def6d113aefbe0b134543abb7fa79a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
