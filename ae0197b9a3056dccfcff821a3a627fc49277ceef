@@ -312,6 +312,30 @@
       },
       "revId": "ae0197b9a3056dccfcff821a3a627fc49277ceef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bed3c380_82a2db4e",
+        "filename": "ui/src/frontend/widgets/sql/table/table.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-11-13T17:48:49Z",
+      "side": 1,
+      "message": "Acknowledged and np!",
+      "parentUuid": "cd3f3a37_476092cb",
+      "range": {
+        "startLine": 349,
+        "startChar": 8,
+        "endLine": 350,
+        "endChar": 63
+      },
+      "revId": "ae0197b9a3056dccfcff821a3a627fc49277ceef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
