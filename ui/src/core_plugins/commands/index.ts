@@ -94,12 +94,12 @@ limit 100;`;
 export default class implements PerfettoPlugin {
   static readonly id = 'perfetto.CoreCommands';
   static onActivate(ctx: App) {
-    if (ctx.sidebar.enabled) {
+    if (ctx.sidebar.sidebarEnabled) {
       ctx.commands.registerCommand({
         id: 'perfetto.CoreCommands#ToggleLeftSidebar',
         name: 'Toggle left sidebar',
         callback: () => {
-          ctx.sidebar.toggleVisibility();
+          ctx.sidebar.toggleSidebarVisbility();
         },
         defaultHotkey: '!Mod+B',
       });
@@ -124,13 +124,14 @@ export default class implements PerfettoPlugin {
     });
     ctx.sidebar.addMenuItem({
       commandId: OPEN_TRACE_COMMAND_ID,
-      section: 'navigation',
+      group: 'navigation',
       icon: 'folder_open',
     });
 
-    const OPEN_LEGACY_COMMAND_ID = 'perfetto.CoreCommands#openTraceInLegacyUi';
+    const OPEN_LEGACY_TRACE_COMMAND_ID =
+      'perfetto.CoreCommands#openTraceInLegacyUi';
     ctx.commands.registerCommand({
-      id: OPEN_LEGACY_COMMAND_ID,
+      id: OPEN_LEGACY_TRACE_COMMAND_ID,
       name: 'Open with legacy UI',
       callback: () => {
         input.dataset['useCatapultLegacyUi'] = '1';
@@ -138,8 +139,8 @@ export default class implements PerfettoPlugin {
       },
     });
     ctx.sidebar.addMenuItem({
-      commandId: OPEN_LEGACY_COMMAND_ID,
-      section: 'navigation',
+      commandId: OPEN_LEGACY_TRACE_COMMAND_ID,
+      group: 'navigation',
       icon: 'filter_none',
     });
   }
