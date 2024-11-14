@@ -24,14 +24,20 @@ import {LONG, STR} from '../../trace_processor/query_result';
 import {FtraceFilter} from './common';
 import {Monitor} from '../../base/monitor';
 import {TrackRenderContext} from '../../public/track';
+import {getOrCreate} from '../../base/utils';
+import {hash} from '../../base/hash';
 
-const MARGIN = 2;
+const MARGIN = 1;
 const RECT_HEIGHT = 18;
 const TRACK_HEIGHT = RECT_HEIGHT + 2 * MARGIN;
 
-export interface Data extends TrackData {
-  timestamps: BigInt64Array;
-  names: string[];
+interface EventGroupData {
+  color: string;
+  timestamps: time[];
+}
+
+interface Data extends TrackData {
+  eventsByName: Map<string, EventGroupData>;
 }
 
 export interface Config {
@@ -92,21 +98,24 @@ export class FtraceRawTrack implements Track {
       order by tsQuant limit ${LIMIT};`);
 
     const rowCount = queryRes.numRows();
-    const result: Data = {
+
+    const it = queryRes.iter({tsQuant: LONG, name: STR});
+    const eventsByName = new Map<string, EventGroupData>();
+
+    for (let row = 0; it.valid(); it.next(), row++) {
+      const grpData = getOrCreate(eventsByName, it.name, () => ({
+        color: colorForFtrace(it.name).base.cssString,
+        timestamps: [],
+      }));
+      grpData.timestamps.push(Time.fromRaw(it.tsQuant));
+    }
+    return {
       start,
       end,
       resolution,
       length: rowCount,
-      timestamps: new BigInt64Array(rowCount),
-      names: [],
+      eventsByName,
     };
-
-    const it = queryRes.iter({tsQuant: LONG, name: STR});
-    for (let row = 0; it.valid(); it.next(), row++) {
-      result.timestamps[row] = it.tsQuant;
-      result.names[row] = it.name;
-    }
-    return result;
   }
 
   render({ctx, size, timescale}: TrackRenderContext): void {
@@ -126,20 +135,18 @@ export class FtraceRawTrack implements Track {
       dataEndPx,
     );
 
-    const diamondSideLen = RECT_HEIGHT / Math.sqrt(2);
-
-    for (let i = 0; i < data.timestamps.length; i++) {
-      const name = data.names[i];
-      ctx.fillStyle = colorForFtrace(name).base.cssString;
-      const timestamp = Time.fromRaw(data.timestamps[i]);
-      const xPos = Math.floor(timescale.timeToPx(timestamp));
-
-      // Draw a diamond over the event
-      ctx.save();
-      ctx.translate(xPos, MARGIN);
-      ctx.rotate(Math.PI / 4);
-      ctx.fillRect(0, 0, diamondSideLen, diamondSideLen);
-      ctx.restore();
+    // Y_SPREADING spreads the rectangles vertically based on their Name, in a
+    // state space of N sub-rows.
+    const Y_SPREADING = 4;
+    const EVT_WIDTH = 4;
+    const H_EACH = Math.floor(RECT_HEIGHT / Y_SPREADING);
+    for (const [name, evtData] of data.eventsByName.entries()) {
+      ctx.fillStyle = evtData.color;
+      const y = Math.ceil(hash(name, Y_SPREADING) * H_EACH);
+      for (const ts of evtData.timestamps) {
+        const xPos = Math.floor(timescale.timeToPx(ts));
+        ctx.fillRect(xPos, MARGIN + y, EVT_WIDTH, H_EACH);
+      }
     }
   }
 }
