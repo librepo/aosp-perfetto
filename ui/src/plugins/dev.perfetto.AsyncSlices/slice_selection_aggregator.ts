@@ -16,15 +16,29 @@ import {ColumnDef, Sorting} from '../../public/aggregation';
 import {AreaSelection} from '../../public/selection';
 import {Engine} from '../../trace_processor/engine';
 import {AreaSelectionAggregator} from '../../public/selection';
-import {SLICE_TRACK_KIND} from '../../public/track_kinds';
+import {EventSet} from '../../trace_processor/event_set_lite';
+import {LONG, NUM, STR} from '../../trace_processor/query_result';
 
 export class SliceSelectionAggregator implements AreaSelectionAggregator {
   readonly id = 'slice_aggregation';
 
   async createAggregateView(engine: Engine, area: AreaSelection) {
-    const selectedTrackKeys = getSelectedTrackSqlIds(area);
-
-    if (selectedTrackKeys.length === 0) return false;
+    const desiredSchema = {
+      id: NUM,
+      name: STR,
+      ts: LONG,
+      dur: LONG,
+    };
+    const validEventSets = area.tracks
+      .map((t) => t.track.getEventSet?.())
+      .filter((e) => e !== undefined)
+      .filter((e) => EventSet.doesImplement(e, desiredSchema));
+    if (validEventSets.length === 0) {
+      return false;
+    }
+    const composite = EventSet.optimize({union: validEventSets});
+    console.log(composite);
+    console.log(EventSet.query(composite));
 
     await engine.query(`
       create or replace perfetto table ${this.id} as
@@ -33,12 +47,13 @@ export class SliceSelectionAggregator implements AreaSelectionAggregator {
         sum(dur) AS total_dur,
         sum(dur)/count() as avg_dur,
         count() as occurrences
-        from slices
-      where track_id in (${selectedTrackKeys})
-        and ts + dur > ${area.start}
+        from (${EventSet.query(composite)})
+      where
+        ts + dur > ${area.start}
         and ts < ${area.end}
       group by name
     `);
+
     return true;
   }
 
@@ -82,15 +97,4 @@ export class SliceSelectionAggregator implements AreaSelectionAggregator {
       },
     ];
   }
-}
-
-function getSelectedTrackSqlIds(area: AreaSelection): number[] {
-  const selectedTrackKeys: number[] = [];
-  for (const trackInfo of area.tracks) {
-    if (trackInfo?.tags?.kind === SLICE_TRACK_KIND) {
-      trackInfo.tags.trackIds &&
-        selectedTrackKeys.push(...trackInfo.tags.trackIds);
-    }
-  }
-  return selectedTrackKeys;
 }
