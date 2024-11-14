@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "db0632a1_687f5d78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-14T11:56:56Z",
+      "side": 1,
+      "message": "I just think that the UI bits of the perf thing don\u0027t belong to raf_scheduler.\nI find horrifying the fact that something that is designed to schedule frames end up building mithril components and invoking itself a draw function on some perf debugging UX.\nI\u0027m not marrier to the PerfManager in App. I just want it away from raf-scheduler as the dependency should be IMHO clearly inverted. The piece of perf debugging UX should depend on RafScheduler, not the opposite.\nI don\u0027t want to see that random useless noise  (the stuff that builds upt he perf panel) when I try to readon on RafScheduler, because when somebody has to reason on RafScheduler they are realistically dealing with some very annoying bug. and the last thing you want while dealing with an annoying/subtle bug is having to deal with useless code that nobody cares about. So in my world  code that is used once in a while should get confined in its own file. this was my rationale.",
+      "parentUuid": "044b1d62_fd4b0c30",
+      "revId": "ee044631e7f535766268d57066111fcadb9e5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "03d8aa57_fc3315f6",
         "filename": "ui/src/common/track_helper.ts",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2024-11-14T09:06:06Z",
       "side": 1,
       "message": "This is much clearer, thank you!",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 28
+      },
+      "revId": "ee044631e7f535766268d57066111fcadb9e5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e7a719f_2c589ce8",
+        "filename": "ui/src/common/track_helper.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-14T11:56:56Z",
+      "side": 1,
+      "message": "Yeah I was tripping on it over and over in the last years.",
+      "parentUuid": "03d8aa57_fc3315f6",
       "range": {
         "startLine": 98,
         "startChar": 8,
@@ -78,6 +120,30 @@
           ]
         }
       ],
+      "revId": "ee044631e7f535766268d57066111fcadb9e5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e2ec46c_a9fcfdbe",
+        "filename": "ui/src/core/perf.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-14T11:56:56Z",
+      "side": 1,
+      "message": "No it\u0027s not just RuningStatistics, we also need to know if perf debugging is enabled or not.There are two aspects of perf:\n\n1. The actual machinery of perf debugging, to tell whether its enabled and do statistics (let\u0027s call it PerfManager)\n\n2. The UX / the mitrhil component that draws the statisitcs on screen (let\u0027s call it PerfStatsUi)\n\nIn my mind the clear dependency is:\n - Raf should depend on PerfManager (to tell if perfdebug is enabled)\n - PerfStatsUi depends on Raf (to get the statistic)\n - Orthogonally, Raf depends on PerfStatistics\n \nI can move RunningStatistics to another file, but then how do you suggest I solve the \"is perf debugging enabled?\".\nI was thinking I could invert the dep and do something like:\n- Raf does NOT depend on PerfManager at all (only on RunningStatistics)\n- PerfManager depends on Raf\n- PerfManager.setEnabled() calls raf.setDebuggingEnabled(true/false)\n\nWDYT about the new approach?",
+      "parentUuid": "264edfc3_a842b3d8",
+      "range": {
+        "startLine": 82,
+        "startChar": 28,
+        "endLine": 82,
+        "endChar": 40
+      },
       "revId": "ee044631e7f535766268d57066111fcadb9e5acf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -143,6 +209,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b481f7cc_7ac97d9e",
+        "filename": "ui/src/core/perf.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-14T11:56:56Z",
+      "side": 1,
+      "message": "yeah sorry I changed my mind several times on the semantic of this (it was toggle() initially) but then landed on ths.",
+      "parentUuid": "349ec374_99dcb768",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 12
+      },
+      "revId": "ee044631e7f535766268d57066111fcadb9e5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4372b9b6_c4309d38",
@@ -156,6 +246,30 @@
       "writtenOn": "2024-11-14T09:06:06Z",
       "side": 1,
       "message": "Wouldn\u0027t using a `requestAnimationFrame` be cleaner here vs `setTimeout`?",
+      "range": {
+        "startLine": 114,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 10
+      },
+      "revId": "ee044631e7f535766268d57066111fcadb9e5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5467a6_1c3670fb",
+        "filename": "ui/src/core/perf.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-14T11:56:56Z",
+      "side": 1,
+      "message": "Yeah okay, was just being lazy.",
+      "parentUuid": "4372b9b6_c4309d38",
       "range": {
         "startLine": 114,
         "startChar": 8,
@@ -203,6 +317,30 @@
           ]
         }
       ],
+      "revId": "ee044631e7f535766268d57066111fcadb9e5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2990f1d5_54a5ca70",
+        "filename": "ui/src/core/raf_scheduler.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-14T11:56:56Z",
+      "side": 1,
+      "message": "Not super strong on this, but IMHO is pragmatic and helps a lot reading code / navigating in the project. Yes IDEs have xref, but this helps navigating the code more easily (especialy in cs/). This is not a generally utility class. This is something that is used only once in the UI.\nI\u0027m not sure it harms really. This is the sort of call that is unlikely to change at any point.\n\nUnfortunately this method exists only as a compromise. If I could go back in time I would:\n- Make this a constructor\n- Make RafScheduler part of App\n- Turn the existing raf into raf() { return AppImpl.instance.raf; }\n\nBut I wanted to avoid touching 10000 places that call raf. today as it seems too much churn.",
+      "parentUuid": "e3176a53_eebeb214",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 71
+      },
       "revId": "ee044631e7f535766268d57066111fcadb9e5acf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -266,6 +404,30 @@
       "writtenOn": "2024-11-14T09:06:06Z",
       "side": 1,
       "message": "The measure approach seemed a lot neater, what was wrong with that?",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 36
+      },
+      "revId": "ee044631e7f535766268d57066111fcadb9e5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a69f9621_8f07ebf3",
+        "filename": "ui/src/core/raf_scheduler.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-14T11:56:56Z",
+      "side": 1,
+      "message": "It\u0027s unnecessary boilerplate. I hate seeing extra magic function calls when the same function can be achieved easily in a way that is quicker to read.\nMy problem is that every single time I see a \"new invention\" like measure() then I go \"okay what does this go\" and I have to ctlr-click to see its definition, and that interrupts my code reading flow, which I find extremely annoying.\nI have a rule of thumb for these sort of things. \n- Every time you introduce a new function, you introduce an indirection layer in my code-reading flow, which is a distraction.\n- If the utility of the function is big, the distratction is warranted (otherwise why not writing the whole UI code as a single huge main() function?)\n- If the utility of the function is marginal (like in this case) an extra step is warranted only if there is a large number of cases in the codebase that benefit from that. Essentially you are asking me to make the mental effort of learning a new concept like measure(), but it pays back because it\u0027s used everywhere and it is convenient (e.g. like in the case of exists() / assertTrue() etc). But measure() was used literally only in this place, and I don\u0027t like to see new small concepts  used only in one place.",
+      "parentUuid": "04bb2d6f_7b5963b7",
       "range": {
         "startLine": 132,
         "startChar": 4,
