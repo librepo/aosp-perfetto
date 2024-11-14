@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7009bbe_1e9078fe",
+        "filename": "src/base/time.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-14T15:51:33Z",
+      "side": 1,
+      "message": "can we use this everywhere? it seems part of C lib since C11: https://en.cppreference.com/w/c/chrono/localtime",
+      "range": {
+        "startLine": 193,
+        "startChar": 17,
+        "endLine": 193,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c50a7411_12cd8dce",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/base/time.cc",
+              "range": {
+                "startLine": 192,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/base/time.cc",
+              "range": {
+                "startLine": 197,
+                "startChar": 0,
+                "endLine": 198,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ee6cc386ea7b6b1ad80398bf75e23c0e7a5a1b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab9f8fa2_b803abba",
+        "filename": "src/base/time.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-14T15:51:33Z",
+      "side": 1,
+      "message": "why do we need this? man tzset says\n\n\"This function is automatically called by\n       the other time conversion functions that depend on the timezone.\"\n       \nIf anything this should go in some common initialization path, not here",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "653b96ba_89455b37",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/base/time.cc",
+              "range": {
+                "startLine": 195,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ee6cc386ea7b6b1ad80398bf75e23c0e7a5a1b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
