@@ -1,0 +1,279 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "044b1d62_fd4b0c30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-14T09:06:06Z",
+      "side": 1,
+      "message": "I really like some parts of this CL (renaming of raf functions in particular), but I\u0027m not sure the \"decoupling\" of PerfManager and RafScheduler is really giving us that much? I feel like you\u0027ve gone to a lot of effort to move the Perf stuff into app/trace but to what end I\u0027m not quite sure.",
+      "revId": "ee044631e7f535766268d57066111fcadb9e5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03d8aa57_fc3315f6",
+        "filename": "ui/src/common/track_helper.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-14T09:06:06Z",
+      "side": 1,
+      "message": "This is much clearer, thank you!",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 28
+      },
+      "revId": "ee044631e7f535766268d57066111fcadb9e5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "264edfc3_a842b3d8",
+        "filename": "ui/src/core/perf.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-14T09:06:06Z",
+      "side": 1,
+      "message": "It\u0027s weird that we have to inject this in. I understand that it\u0027s to remove a circular import... but I think this is the wrong way to decouple this circular dependency.\n\n`PerfManager` is, after all, injected into `RafScheduler`. It only depends on the interface of `PerfManager`, so that\u0027s OK. The problem is it also depends on the concrete class `RunningStatistics`. Let\u0027s just move `RunningStatistics` into another file probably in base and we can avoid these gymnastics.",
+      "range": {
+        "startLine": 82,
+        "startChar": 28,
+        "endLine": 82,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5c235684_d0b930ce",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/perf.ts",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "  constructor(private readonly raf: RafScheduler) {}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ee044631e7f535766268d57066111fcadb9e5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "349ec374_99dcb768",
+        "filename": "ui/src/core/perf.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-14T09:06:06Z",
+      "side": 1,
+      "message": "`set enabled()` for symmetry?",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0ea30093_f9bcc259",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/perf.ts",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "  get enabled(): boolean {\n"
+            },
+            {
+              "path": "ui/src/core/perf.ts",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "  set enabled(enabled: boolean) {\n"
+            },
+            {
+              "path": "ui/src/core/perf.ts",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "          onclick: () \u003d\u003e (attrs.perfMgr.enabled \u003d false),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ee044631e7f535766268d57066111fcadb9e5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4372b9b6_c4309d38",
+        "filename": "ui/src/core/perf.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-14T09:06:06Z",
+      "side": 1,
+      "message": "Wouldn\u0027t using a `requestAnimationFrame` be cleaner here vs `setTimeout`?",
+      "range": {
+        "startLine": 114,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 10
+      },
+      "revId": "ee044631e7f535766268d57066111fcadb9e5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3176a53_eebeb214",
+        "filename": "ui/src/core/raf_scheduler.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-14T09:06:06Z",
+      "side": 1,
+      "message": "I really dislike these sorts of comments. Why should this function be documented where it\u0027s called from? When this changes, who\u0027s going to remember to update the comment? What happens if this is called from somewhere else?\n\nBesides, my IDE can show me where this function is called from so this is redundant information.",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "099ec3fe_928d257b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/raf_scheduler.ts",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ee044631e7f535766268d57066111fcadb9e5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b22a2300_899a3005",
+        "filename": "ui/src/core/raf_scheduler.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-14T09:06:06Z",
+      "side": 1,
+      "message": "These function names are much clearer now 😊",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 16
+      },
+      "revId": "ee044631e7f535766268d57066111fcadb9e5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edc4a772_86a9e8e2",
+        "filename": "ui/src/core/raf_scheduler.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-14T09:06:06Z",
+      "side": 1,
+      "message": "Nice usage of Disposable here!",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 3
+      },
+      "revId": "ee044631e7f535766268d57066111fcadb9e5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04bb2d6f_7b5963b7",
+        "filename": "ui/src/core/raf_scheduler.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-14T09:06:06Z",
+      "side": 1,
+      "message": "The measure approach seemed a lot neater, what was wrong with that?",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 36
+      },
+      "revId": "ee044631e7f535766268d57066111fcadb9e5acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
