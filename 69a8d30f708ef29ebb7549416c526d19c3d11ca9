@@ -57,6 +57,30 @@
       ],
       "revId": "69a8d30f708ef29ebb7549416c526d19c3d11ca9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e98d3cc0_00baec62",
+        "filename": "ui/src/core/command_manager.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-14T17:38:59Z",
+      "side": 1,
+      "message": "My theory was that if a command is sycnrhonous shouldn\u0027t take a full redraw because it\u0027s not different than invoking a method.\nBut also your version solves more problems and is more compact.",
+      "parentUuid": "c2955a21_ffb77a66",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 5
+      },
+      "revId": "69a8d30f708ef29ebb7549416c526d19c3d11ca9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
