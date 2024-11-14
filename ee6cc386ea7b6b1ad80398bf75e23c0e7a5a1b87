@@ -91,6 +91,30 @@
       ],
       "revId": "ee6cc386ea7b6b1ad80398bf75e23c0e7a5a1b87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68a8f581_300cf408",
+        "filename": "src/base/time.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-14T16:04:39Z",
+      "side": 1,
+      "message": "The commit description says: \n```\nlocaltime calls tzset() internally, but localtime_r does not, so insert\na call to tzset().\n```",
+      "parentUuid": "ab9f8fa2_b803abba",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 7
+      },
+      "revId": "ee6cc386ea7b6b1ad80398bf75e23c0e7a5a1b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
