@@ -163,6 +163,30 @@
       },
       "revId": "ee6cc386ea7b6b1ad80398bf75e23c0e7a5a1b87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "815be25c_8ec4d29a",
+        "filename": "src/base/time.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-14T23:49:42Z",
+      "side": 1,
+      "message": "can we at least call this only once,\n\n```\n  static bool tzset_once \u003d [] { tzset(); return true}();\n  PERFETTO_CHECK(tzset_once);\n```",
+      "parentUuid": "208b8a9a_12546de4",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 7
+      },
+      "revId": "ee6cc386ea7b6b1ad80398bf75e23c0e7a5a1b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
