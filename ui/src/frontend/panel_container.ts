@@ -15,11 +15,7 @@
 import m from 'mithril';
 import {findRef, toHTMLElement} from '../base/dom_utils';
 import {assertExists, assertFalse} from '../base/logging';
-import {
-  PerfStatsContainer,
-  RunningStatistics,
-  runningStatStr,
-} from '../core/perf';
+import {PerfStatsContainer, runningStatStr} from '../core/perf';
 import {raf} from '../core/raf_scheduler';
 import {SimpleResizeObserver} from '../base/resize_observer';
 import {canvasClip} from '../base/canvas_utils';
@@ -31,6 +27,7 @@ import {TimeScale} from '../base/time_scale';
 import {TrackNode} from '../public/workspace';
 import {HTMLAttrs} from '../widgets/common';
 import {TraceImpl, TraceImplAttrs} from '../core/trace_impl';
+import {RunningStatistics} from '../base/running_statistics';
 
 const CANVAS_OVERDRAW_PX = 100;
 

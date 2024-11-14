@@ -13,54 +13,8 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {RafScheduler} from './raf_scheduler';
-
-// Stores statistics about samples, and keeps a fixed size buffer of most recent
-// samples.
-export class RunningStatistics {
-  private _count = 0;
-  private _mean = 0;
-  private _lastValue = 0;
-  private _ptr = 0;
-
-  private buffer: number[] = [];
-
-  constructor(private _maxBufferSize = 10) {}
-
-  addValue(value: number) {
-    this._lastValue = value;
-    if (this.buffer.length >= this._maxBufferSize) {
-      this.buffer[this._ptr++] = value;
-      if (this._ptr >= this.buffer.length) {
-        this._ptr -= this.buffer.length;
-      }
-    } else {
-      this.buffer.push(value);
-    }
-
-    this._mean = (this._mean * this._count + value) / (this._count + 1);
-    this._count++;
-  }
-
-  get mean() {
-    return this._mean;
-  }
-  get count() {
-    return this._count;
-  }
-  get bufferMean() {
-    return this.buffer.reduce((sum, v) => sum + v, 0) / this.buffer.length;
-  }
-  get bufferSize() {
-    return this.buffer.length;
-  }
-  get maxBufferSize() {
-    return this._maxBufferSize;
-  }
-  get last() {
-    return this._lastValue;
-  }
-}
+import {raf} from './raf_scheduler';
+import {RunningStatistics} from '../base/running_statistics';
 
 // Returns a summary string representation of a RunningStatistics object.
 export function runningStatStr(stat: RunningStatistics) {
@@ -82,15 +36,13 @@ export class PerfManager {
   private _enabled = false;
   readonly containers: PerfStatsContainer[] = [];
 
-  constructor(readonly raf: RafScheduler) {}
-
   get enabled(): boolean {
     return this._enabled;
   }
 
   set enabled(enabled: boolean) {
     this._enabled = enabled;
-    this.raf.setPerfStatsEnabled(true);
+    raf.setPerfStatsEnabled(true);
     this.containers.forEach((c) => c.setPerfStatsEnabled(enabled));
   }
 
@@ -135,7 +87,7 @@ class PerfStatsUi implements m.ClassComponent<PerfStatsUiAttrs> {
     return m(
       '.perf-stats',
       {},
-      m('section', this.renderRafSchedulerStats(attrs.perfMgr.raf)),
+      m('section', this.renderRafSchedulerStats()),
       m(
         'button.close-button',
         {
@@ -149,7 +101,7 @@ class PerfStatsUi implements m.ClassComponent<PerfStatsUiAttrs> {
     );
   }
 
-  renderRafSchedulerStats(raf: RafScheduler) {
+  renderRafSchedulerStats() {
     return m(
       'div',
       m('div', [
