@@ -20,10 +20,11 @@ import {checkerboardExcept} from '../../frontend/checkerboard';
 import {TrackData} from '../../common/track_data';
 import {Engine} from '../../trace_processor/engine';
 import {Track} from '../../public/track';
-import {LONG, STR} from '../../trace_processor/query_result';
+import {LONG, NUM, STR} from '../../trace_processor/query_result';
 import {FtraceFilter} from './common';
 import {Monitor} from '../../base/monitor';
 import {TrackRenderContext} from '../../public/track';
+import {EventSet} from '../../trace_processor/event_set_lite';
 
 const MARGIN = 2;
 const RECT_HEIGHT = 18;
@@ -51,6 +52,22 @@ export class FtraceRawTrack implements Track {
     this.store = store;
 
     this.monitor = new Monitor([() => store.state]);
+  }
+
+  getEventSet(): EventSet.EventSet {
+    return {
+      src: 'select 0 as dur, * from ftrace_event',
+      schema: {
+        id: NUM,
+        name: STR,
+        ts: LONG,
+        dur: LONG,
+      },
+      filter: {
+        col: 'cpu',
+        eq: this.cpu,
+      },
+    };
   }
 
   async onUpdate({

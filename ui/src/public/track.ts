@@ -20,6 +20,7 @@ import {HighPrecisionTimeSpan} from '../base/high_precision_time_span';
 import {ColorScheme} from './color_scheme';
 import {TrackEventDetailsPanel} from './details_panel';
 import {TrackEventDetails, TrackEventSelection} from './selection';
+import {EventSet} from '../trace_processor/event_set_lite';
 
 export interface TrackManager {
   /**
@@ -173,6 +174,12 @@ export interface Track {
   onMouseMove?(event: TrackMouseEvent): void;
   onMouseClick?(event: TrackMouseEvent): boolean;
   onMouseOut?(): void;
+
+  /**
+   * Optional: Returns an event set that represents the events displayed in this
+   * track.
+   */
+  getEventSet?(): EventSet.EventSet;
 
   /**
    * Optional: Get details of a track event given by eventId on this track.

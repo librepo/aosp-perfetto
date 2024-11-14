@@ -35,6 +35,7 @@ import {AsyncDisposableStack} from '../base/disposable_stack';
 import {TrackMouseEvent, TrackRenderContext} from '../public/track';
 import {Point2D, VerticalBounds} from '../base/geom';
 import {Trace} from '../public/trace';
+import {EventSet} from '../trace_processor/event_set_lite';
 
 // The common class that underpins all tracks drawing slices.
 
@@ -216,6 +217,17 @@ export abstract class BaseSliceTrack<
   // For example you might return an SQL expression of the form:
   // `select id, ts, dur, 0 as depth from foo where bar = 'baz'`
   abstract getSqlSource(): string;
+
+  getEventSet(): EventSet.EventSet {
+    return {
+      src: this.getSqlSource(),
+      schema: {
+        id: NUM,
+        ts: LONG,
+        dur: LONG,
+      },
+    };
+  }
 
   protected abstract getRowSpec(): RowT;
   onSliceOver(_args: OnSliceOverArgs<SliceT>): void {}
