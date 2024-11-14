@@ -16,6 +16,24 @@
       "message": "Zooming in and out now gives us some pretty funky pop-in. We should quantize line by line if we want to render like this.",
       "revId": "19d7458c0b70550f880f2510426ab995151aedcc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d82e50b_00c81fa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-14T16:00:16Z",
+      "side": 1,
+      "message": "should be fixed now. I don\u0027t think quantization is the issue, is the fact i was relying on dict sorting order.",
+      "parentUuid": "7840af26_f48a4271",
+      "revId": "19d7458c0b70550f880f2510426ab995151aedcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
