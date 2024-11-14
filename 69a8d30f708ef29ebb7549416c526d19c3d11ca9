@@ -16,6 +16,47 @@
       "message": "Fun thing: for reasons I couldn\u0027t figure out the Controlled Popup example in the widgets page doesn\u0027t work. I can\u0027t tell what\u0027s special about it. onclick should be wired there as well",
       "revId": "69a8d30f708ef29ebb7549416c526d19c3d11ca9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2955a21_ffb77a66",
+        "filename": "ui/src/core/command_manager.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-14T15:50:38Z",
+      "side": 1,
+      "message": "We want to schedule a redraw on every command, not just on commands that return promises, right?\n\nAlso, not all promises are instances of `Promise`. https://stackoverflow.com/questions/27746304/how-to-check-if-an-object-is-a-promise\n\nThus, something like this:\n\n```\nPromise.resolve(res).finally(() \u003d\u003e raf.scheduleFullRedraw(\u0027force\u0027));\n```",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0be9be6e_0721186f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/command_manager.ts",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "    raf.scheduleFullRedraw(\u0027force\u0027);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "69a8d30f708ef29ebb7549416c526d19c3d11ca9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
