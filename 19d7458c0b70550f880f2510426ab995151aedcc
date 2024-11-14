@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7840af26_f48a4271",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-14T15:13:37Z",
+      "side": 1,
+      "message": "Zooming in and out now gives us some pretty funky pop-in. We should quantize line by line if we want to render like this.",
+      "revId": "19d7458c0b70550f880f2510426ab995151aedcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
