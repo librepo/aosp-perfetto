@@ -54,6 +54,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6cafd575_29d729c5",
+        "filename": "src/base/time.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 3715755
+      },
+      "writtenOn": "2024-11-14T17:29:43Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s in MSVC. Grepping my copy of the MSVC CRT for `localtime_r` comes up empty, anyways....",
+      "parentUuid": "d7009bbe_1e9078fe",
+      "range": {
+        "startLine": 193,
+        "startChar": 17,
+        "endLine": 193,
+        "endChar": 28
+      },
+      "revId": "ee6cc386ea7b6b1ad80398bf75e23c0e7a5a1b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab9f8fa2_b803abba",
         "filename": "src/base/time.cc",
         "patchSetId": 1
@@ -107,6 +131,30 @@
       "side": 1,
       "message": "The commit description says: \n```\nlocaltime calls tzset() internally, but localtime_r does not, so insert\na call to tzset().\n```",
       "parentUuid": "ab9f8fa2_b803abba",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 7
+      },
+      "revId": "ee6cc386ea7b6b1ad80398bf75e23c0e7a5a1b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "208b8a9a_12546de4",
+        "filename": "src/base/time.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 3715755
+      },
+      "writtenOn": "2024-11-14T17:29:43Z",
+      "side": 1,
+      "message": "I initially did not have it, but the `TimeTest.GetTimezoneOffsetMins` test was failing as it updates `TZ`. An alternative solution to fixing the test is calling `tzset` after updating `TZ` in the test. I went with `tzet` in `GetTimezoneOffsetMins` to not change functionality.",
+      "parentUuid": "68a8f581_300cf408",
       "range": {
         "startLine": 195,
         "startChar": 2,
