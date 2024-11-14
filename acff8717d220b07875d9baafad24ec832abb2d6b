@@ -1,0 +1,88 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6457c21f_ba09c04a",
+        "filename": "ui/src/core/perf.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-14T15:03:50Z",
+      "side": 1,
+      "message": "My point is it\u0027s odd that `raf` is injected in here, but everywhere else the global `raf` is used.\n\nI assume this is to resolve the circular import between `perf.ts` \u003c-\u003e `raf_scheduler.ts`.\n\nIIUC, the only JS thing `raf_scheduler.ts` actually uses in `perf.ts` is `RunningStatistics`, (it calls `new RunningStatistics()`), which is completely standalone and can be moved into its own file.\n\nLike this: aosp/3351318",
+      "range": {
+        "startLine": 85,
+        "startChar": 14,
+        "endLine": 85,
+        "endChar": 40
+      },
+      "revId": "acff8717d220b07875d9baafad24ec832abb2d6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98a815dc_ead906d3",
+        "filename": "ui/src/core/perf.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-14T15:03:50Z",
+      "side": 1,
+      "message": "Wait, we still need to cancel it in onremove() right?",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8c1bafd5_2c676f52",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/perf.ts",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "      oncreate(vnode: m.VnodeDOM, vdom: m.Vnode\u003cPerfStatsUiAttrs\u003e) {\n"
+            },
+            {
+              "path": "ui/src/core/perf.ts",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 119,
+                "endChar": 0
+              },
+              "replacement": "          m.render(dom, m(PerfStatsUi, vdom.attrs));\n"
+            },
+            {
+              "path": "ui/src/core/perf.ts",
+              "range": {
+                "startLine": 123,
+                "startChar": 0,
+                "endLine": 123,
+                "endChar": 0
+              },
+              "replacement": "      onremove(vnode: m.VnodeDOM) {\n        vnode.dom.removeEventListener(\u0027animationframe\u0027, () \u003d\u003e {});\n      },\n"
+            }
+          ]
+        }
+      ],
+      "revId": "acff8717d220b07875d9baafad24ec832abb2d6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
