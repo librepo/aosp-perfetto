@@ -910,6 +910,10 @@ message V8Config {
   // ATTENTION: This could considerably increase the size of the resuling trace
   //            file.
   optional bool log_instructions = 2;
+  // Whether to log the wasm source bytecode.
+  // ATTENTION: This could considerably increase the size of the resuling trace
+  //            file.
+  optional bool log_wasm_bytecode = 3;
 }
 
 // End of protos/perfetto/config/chrome/v8_config.proto
