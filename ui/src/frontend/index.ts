@@ -63,7 +63,7 @@ const CSP_WS_PERMISSIVE_PORT = featureFlags.register({
 });
 
 function routeChange(route: Route) {
-  raf.scheduleFullRedraw(() => {
+  raf.scheduleFullRedraw('force', () => {
     if (route.fragment) {
       // This needs to happen after the next redraw call. It's not enough
       // to use setTimeout(..., 0); since that may occur before the
@@ -148,7 +148,7 @@ function main() {
   });
 
   // Wire up raf for widgets.
-  setScheduleFullRedraw(() => raf.scheduleFullRedraw());
+  setScheduleFullRedraw((force?: 'force') => raf.scheduleFullRedraw(force));
 
   // Load the css. The load is asynchronous and the CSS is not ready by the time
   // appendChild returns.
@@ -226,10 +226,7 @@ function onCssLoaded() {
   router.onRouteChanged = routeChange;
 
   raf.initialize(() =>
-    m.render(
-      document.body,
-      m(UiMain, pages.renderPageForCurrentRoute(AppImpl.instance.trace)),
-    ),
+    m(UiMain, pages.renderPageForCurrentRoute(AppImpl.instance.trace)),
   );
 
   if (

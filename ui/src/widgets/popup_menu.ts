@@ -130,7 +130,7 @@ export class PopupMenuButton implements m.ClassComponent<PopupMenuButtonAttrs> {
     } else {
       popupHolder.clear();
     }
-    scheduleFullRedraw();
+    scheduleFullRedraw('force');
   }
 
   renderItem(item: PopupMenuItem): m.Child {
