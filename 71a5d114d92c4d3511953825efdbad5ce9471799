@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "465d499d_628e25ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-15T12:08:30Z",
+      "side": 1,
+      "message": "Perhaps add that you\u0027ve changed the rendering too?",
+      "revId": "71a5d114d92c4d3511953825efdbad5ce9471799",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
