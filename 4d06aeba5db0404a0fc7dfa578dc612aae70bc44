@@ -33,6 +33,24 @@
       "message": "Can you please add some diff tests for this?",
       "revId": "4d06aeba5db0404a0fc7dfa578dc612aae70bc44",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e23cb572_0d1210bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-11-15T18:58:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "717ab4f8_3ded35e5",
+      "revId": "4d06aeba5db0404a0fc7dfa578dc612aae70bc44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
