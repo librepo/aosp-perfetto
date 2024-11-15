@@ -492,6 +492,18 @@ void AndroidProbesParser::ParseAndroidSystemProperty(int64_t ts,
       mapped_name_id = battery_status_id_;
     } else if (name == "debug.tracing.plug_type") {
       mapped_name_id = plug_type_id_;
+    } else if (name.StartsWith("debug.tracing.profile") {
+      if (name == "debug.tracing.profile_boot_classpath")
+        context_->metadata_tracker->SetMetadata(
+            metadata::android_profile_boot_classpath,
+            Variadic::Integer(base::StringToInt32(kv.value().ToStdString());
+      } else if (name == "debug.tracing.profile_system_server") {
+        context_->metadata_tracker->SetMetadata(
+            metadata::android_profile_system_server,
+            Variadic::Integer(base::StringToInt32(kv.value().ToStdString());
+      }
+      mapped_name_id = context_->storage->InternString(
+          name.substr(strlen("debug.tracing.")));
     }
     if (mapped_name_id) {
       TrackId track = context_->track_tracker->InternTrack(

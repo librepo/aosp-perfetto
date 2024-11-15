@@ -93,6 +93,15 @@ export default class implements PerfettoPlugin {
               flat_key = 'chrome.process_label'
           ), '') as chromeProcessLabels,
           ifnull(machine_id, 0) as machine
+          CASE
+            WHEN process.name = 'system_server' AND
+              (SELECT int_value FROM metadata WHERE name = 'android_profile_system_server') > 0
+              THEN 1
+            WHEN process.name GLOB 'zygote*' AND
+              (SELECT int_value FROM metadata WHERE name = 'android_profile_boot_classpath') > 0
+              THEN 1
+            ELSE 0
+          END AS profiling
         from _process_available_info_summary
         join process using(upid)
         left join android_process_metadata using(upid)
@@ -109,6 +118,7 @@ export default class implements PerfettoPlugin {
           thread.name threadName,
           sum_running_dur > 0 as hasSched,
           0 as isDebuggable,
+          0 as isProfiling,
           '' as chromeProcessLabels,
           ifnull(machine_id, 0) as machine
         from _thread_available_info_summary
@@ -123,6 +133,7 @@ export default class implements PerfettoPlugin {
       tid: NUM_NULL,
       hasSched: NUM_NULL,
       isDebuggable: NUM_NULL,
+      isProfiling: NUM_NULL,
       chromeProcessLabels: STR,
       machine: NUM,
     });
@@ -133,6 +144,7 @@ export default class implements PerfettoPlugin {
       const tid = it.tid;
       const hasSched = Boolean(it.hasSched);
       const isDebuggable = Boolean(it.isDebuggable);
+      const isProfiling = Boolean(it.isProfiling);
       const subtitle = it.chromeProcessLabels;
       const machine = it.machine;
 
@@ -142,6 +154,7 @@ export default class implements PerfettoPlugin {
 
       const chips: string[] = [];
       isDebuggable && chips.push('debuggable');
+      isProfiling && chips.push('profiling');
       const machineLabel = maybeMachineLabel(machine);
 
       if (hasSched) {
