@@ -98,6 +98,30 @@
       },
       "revId": "9bc6949968531e8c99dc5526b8a0a64ecde0a079",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0898c24_b2e78f25",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-15T11:28:20Z",
+      "side": 1,
+      "message": "\u003e You mean that keep using __builtin_frame_address() for all other architectures except RISC-V?\n\nYes\n\n\u003e Of course, it\u0027s OK. I just don\u0027t prefer to use #ifdef macro for identifying the architecture. But, I think it is the only way. I\u0027ll fix it. Thanks!\n\nYes ifdefs are the only solution I can think of. I also agree ifdefing code in this way is non ideal but this change is a subtle one I would not make without a lot of investigation on our side for arm64 to make sure it makes sense and I don\u0027t want to block you on it.\n\nI think if you add some comments, it should be OK.\n\n\u003e Can I ask your plan?\n\nI think Primiano was suggesting that if this change could be made in libunwindstack only instead of in Perfetto. Not sure if that is possible but if so, that would make things simpler.\n\n\u003e But, I can\u0027t find an issue tracker for libunwindstack.\n\nlibunwindstack does not have a special issue tracker for it but you can just use the normal Android issue tracker https://issuetracker.google.com/Android/",
+      "parentUuid": "a8e7642a_23504c83",
+      "range": {
+        "startLine": 406,
+        "startChar": 50,
+        "endLine": 417,
+        "endChar": 3
+      },
+      "revId": "9bc6949968531e8c99dc5526b8a0a64ecde0a079",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
