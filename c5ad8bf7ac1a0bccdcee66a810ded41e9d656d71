@@ -34,6 +34,24 @@
       "parentUuid": "6c1f71c9_d5ca33f4",
       "revId": "c5ad8bf7ac1a0bccdcee66a810ded41e9d656d71",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cdc0016_52c20b18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-15T11:25:04Z",
+      "side": 1,
+      "message": "The Ftrace plugin is special, it\u0027s the only one which should depend on ftrace_event.",
+      "parentUuid": "2d987f8e_efbec3db",
+      "revId": "c5ad8bf7ac1a0bccdcee66a810ded41e9d656d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
