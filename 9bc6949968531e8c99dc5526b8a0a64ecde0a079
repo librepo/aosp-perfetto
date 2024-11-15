@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b38c5644_11127f5c",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-15T09:37:16Z",
+      "side": 1,
+      "message": "Can I ask that we scope these changes to RISCV only? This code is very very subtle and I\u0027d rather not have any changes on the other architectures given this is an issue on RISCV only.\n\nI\u0027d suggest having two separate codepaths: one for RISCV, one for everything else",
+      "range": {
+        "startLine": 406,
+        "startChar": 50,
+        "endLine": 417,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "30fc981f_d5e61534",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/memory/client.cc",
+              "range": {
+                "startLine": 406,
+                "startChar": 0,
+                "endLine": 407,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/profiling/memory/client.cc",
+              "range": {
+                "startLine": 410,
+                "startChar": 0,
+                "endLine": 410,
+                "endChar": 0
+              },
+              "replacement": "  unwindstack::AsmGetRegs(metadata.register_data);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9bc6949968531e8c99dc5526b8a0a64ecde0a079",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
