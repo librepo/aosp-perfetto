@@ -64,8 +64,11 @@ message ObservableEvents {
     // there is no other good way to plumb it.
     optional int64 tracing_session_id = 1;
 
-    // The trigger name of the CLONE_SNAPSHOT trigger which was hit.
+    // The flatten structure of the CLONE_SNAPSHOT trigger which was hit.
     optional string trigger_name = 2;
+    optional string producer_name = 3;
+    optional uint32 producer_uid = 4;
+    optional uint64 boot_time_ns = 5;
   }
 
   repeated DataSourceInstanceStateChange instance_state_changes = 1;
