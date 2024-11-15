@@ -25,6 +25,8 @@
 #include <mutex>
 #include <vector>
 
+#include <unwindstack/Arch.h>
+
 #include "perfetto/base/compiler.h"
 #include "perfetto/ext/base/unix_socket.h"
 #include "src/profiling/memory/sampler.h"
@@ -49,6 +51,14 @@ constexpr uint64_t kInfiniteTries = 0;
 constexpr uint32_t kClientSockTimeoutMs = 1000;
 
 uint64_t GetMaxTries(const ClientConfiguration& client_config);
+
+// Depending on the version of the compiler, __has_builtin can be provided or
+// not.
+#if defined(__has_builtin)
+#if __has_builtin(__builtin_stack_address)
+#define USE_BUILTIN_STACK_ADDRESS
+#endif
+#endif
 
 // Profiling client, used to sample and record the malloc/free family of calls,
 // and communicate the necessary state to a separate profiling daemon process.
@@ -115,6 +125,10 @@ class Client {
   bool IsConnected();
 
  private:
+#ifndef USE_BUILTIN_STACK_ADDRESS
+  ssize_t GetStackRegister(unwindstack::ArchEnum arch);
+  uintptr_t GetStackAddress(char* reg_data, unwindstack::ArchEnum arch);
+#endif
   const char* GetStackEnd(const char* stacktop);
   bool SendControlSocketByte() PERFETTO_WARN_UNUSED_RESULT;
   int64_t SendWireMessageWithRetriesIfBlocking(const WireMessage&)

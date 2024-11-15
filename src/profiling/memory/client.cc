@@ -344,6 +344,44 @@ bool Client::IsPostFork() {
   return false;
 }
 
+#ifndef USE_BUILTIN_STACK_ADDRESS
+ssize_t Client::GetStackRegister(unwindstack::ArchEnum arch) {
+  ssize_t reg_sp, reg_size;
+  switch (arch) {
+    case unwindstack::ARCH_X86:
+      reg_sp = unwindstack::X86_REG_SP;
+      reg_size = sizeof(uint32_t);
+      break;
+    case unwindstack::ARCH_X86_64:
+      reg_sp = unwindstack::X86_64_REG_SP;
+      reg_size = sizeof(uint64_t);
+      break;
+    case unwindstack::ARCH_ARM:
+      reg_sp = unwindstack::ARM_REG_SP;
+      reg_size = sizeof(uint32_t);
+      break;
+    case unwindstack::ARCH_ARM64:
+      reg_sp = unwindstack::ARM64_REG_SP;
+      reg_size = sizeof(uint64_t);
+      break;
+    case unwindstack::ARCH_RISCV64:
+      reg_sp = unwindstack::RISCV64_REG_SP;
+      reg_size = sizeof(uint64_t);
+      break;
+    case unwindstack::ARCH_UNKNOWN:
+      return -1;
+  }
+  return reg_sp * reg_size;
+}
+
+uintptr_t Client::GetStackAddress(char* reg_data, unwindstack::ArchEnum arch) {
+  ssize_t reg = GetStackRegister(arch);
+  if (reg < 0)
+    return reinterpret_cast<uintptr_t>(nullptr);
+  return *reinterpret_cast<uintptr_t*>(&reg_data[reg]);
+}
+#endif /* !USE_BUILTIN_STACK_ADDRESS */
+
 // The stack grows towards numerically smaller addresses, so the stack layout
 // of main calling malloc is as follows.
 //
@@ -365,8 +403,18 @@ bool Client::RecordMalloc(uint32_t heap_id,
   }
 
   AllocMetadata metadata;
-  const char* stackptr = reinterpret_cast<char*>(__builtin_frame_address(0));
   unwindstack::AsmGetRegs(metadata.register_data);
+#ifdef USE_BUILTIN_STACK_ADDRESS
+  const char* stackptr = reinterpret_cast<char*>(__builtin_stack_address());
+#else
+  const char* stackptr = reinterpret_cast<char*>(GetStackAddress(
+      metadata.register_data, unwindstack::Regs::CurrentArch()));
+#endif
+  if (!stackptr) {
+    PERFETTO_ELOG("Failed to get stack address.");
+    shmem_.SetErrorState(SharedRingBuffer::kInvalidStackBounds);
+    return false;
+  }
   const char* stackend = GetStackEnd(stackptr);
   if (!stackend) {
     PERFETTO_ELOG("Failed to find stackend.");
