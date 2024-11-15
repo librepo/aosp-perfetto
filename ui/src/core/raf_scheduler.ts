@@ -108,10 +108,29 @@ export class RafScheduler {
     const mounts = this.mounts;
     if (component === null) {
       mounts.delete(element);
+      this.doRender(element, null); // Clear any rendered elements from the DOM
     } else {
       mounts.set(element, component);
+      this.doRender(element, m(component));
     }
-    this.scheduleFullRedraw('force');
+  }
+
+  private doRender(element: Element, vnode: m.Child): void {
+    // Mithril's render() function takes a third argument which tells us if a
+    // further redraw is needed (e.g. due to managed event handler). This allows
+    // us to implement auto-redraw. The redraw argument is documented in the
+    // official Mithril docs but is just not part of the @types/mithril package.
+    const mithrilRender = m.render as (
+      el: Element,
+      vnodes: m.Children,
+      redraw?: () => void,
+    ) => void;
+
+    mithrilRender(
+      element,
+      vnode,
+      AUTOREDRAW_FLAG.get() ? () => raf.scheduleFullRedraw('force') : undefined,
+    );
   }
 
   shutdown() {
@@ -130,24 +149,8 @@ export class RafScheduler {
   private syncDomRedraw() {
     const redrawStart = performance.now();
 
-    // Mithril's render() function takes a third argument which tells us if a
-    // further redraw is needed (e.g. due to managed event handler). This allows
-    // us to implement auto-redraw. The redraw argument is documented in the
-    // official Mithril docs but is just not part of the @types/mithril package.
-    const mithrilRender = m.render as (
-      el: Element,
-      vnodes: m.Children,
-      redraw?: () => void,
-    ) => void;
-
     for (const [element, component] of this.mounts.entries()) {
-      mithrilRender(
-        element,
-        m(component),
-        AUTOREDRAW_FLAG.get()
-          ? () => raf.scheduleFullRedraw('force')
-          : undefined,
-      );
+      this.doRender(element, m(component));
     }
 
     if (this.recordPerfStats) {
