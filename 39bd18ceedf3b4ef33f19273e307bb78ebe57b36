@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8513c87d_9cd015af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-15T11:24:13Z",
+      "side": 1,
+      "message": "+Simon: I think you said we should not be using numbers for atoms: can you please suggest the process we should follow instead?",
+      "revId": "39bd18ceedf3b4ef33f19273e307bb78ebe57b36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
