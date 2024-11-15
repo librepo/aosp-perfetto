@@ -16,6 +16,23 @@
       "message": "gentry ping?",
       "revId": "5e8f9a73e46bbbedf375e5ca184f486c2e398f94",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "289663a5_15ae9281",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969731
+      },
+      "writtenOn": "2024-11-15T03:44:21Z",
+      "side": 1,
+      "message": "Hello, I updated SQL accoding to the comment, and lost +2. ssid@ can you give +2 again?",
+      "revId": "5e8f9a73e46bbbedf375e5ca184f486c2e398f94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
