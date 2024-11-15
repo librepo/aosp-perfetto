@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c1f71c9_d5ca33f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-15T09:35:39Z",
+      "side": 1,
+      "message": "There are a couple of problems with this patch which need to be fixed before we can land it:\n1) We should not be reading data from ftrace_event directly ever: we should parse these events properly into typed tables in trace processor\n2) We should put these queries in the go/perfetto-stdlib instead of hardcoding them here\n\nPlease see aosp/3343525 and aosp/3328102 for how to do this end to end.",
+      "revId": "c5ad8bf7ac1a0bccdcee66a810ded41e9d656d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
