@@ -126,3 +126,11 @@ export async function getTimeSpanOfSelectionOrVisibleWindow(
     return trace.timeline.visibleWindow.toTimeSpan();
   }
 }
+
+export function getMajorMinorFromDevice(dev: number): [number, number] {
+  // dev assumes to be a userland dev_t value.
+  // dev = ((minor upper 12bits) << 20) | (major << 8) | (minor lower 8bits)
+  const major = (dev >>> 8) & ((1 << 12) - 1);
+  const minor = (dev & ((1 << 8) - 1)) | ((dev >>> 20) << 8);
+  return [major, minor]
+}
