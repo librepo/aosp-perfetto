@@ -3889,12 +3889,14 @@ void FtraceParser::ParseBlockIoStart(int64_t ts, protozero::ConstBytes blob) {
                      Variadic::UnsignedInteger(event.sector()));
   };
 
-  TrackTracker::DimensionsBuilder dims = context_->track_tracker->CreateDimensionsBuilder();
-  dims.AppendDimension(block_io_device_id_, Variadic::UnsignedInteger(event.dev()));
-  TrackId track_id =
-      context_->track_tracker->InternTrack(tracks::block_io, std::move(dims).Build());
+  TrackTracker::DimensionsBuilder dims =
+      context_->track_tracker->CreateDimensionsBuilder();
+  dims.AppendDimension(block_io_device_id_,
+                       Variadic::UnsignedInteger(event.dev()));
+  TrackId track_id = context_->track_tracker->InternTrack(
+      tracks::block_io, std::move(dims).Build());
   context_->slice_tracker->Begin(ts, track_id, kNullStringId, block_io_id_,
-                                  args_inserter);
+                                 args_inserter);
 }
 
 void FtraceParser::ParseBlockIoDone(int64_t ts, protozero::ConstBytes blob) {
@@ -3905,12 +3907,14 @@ void FtraceParser::ParseBlockIoDone(int64_t ts, protozero::ConstBytes blob) {
                      Variadic::UnsignedInteger(event.sector()));
   };
 
-  TrackTracker::DimensionsBuilder dims = context_->track_tracker->CreateDimensionsBuilder();
-  dims.AppendDimension(block_io_device_id_, Variadic::UnsignedInteger(event.dev()));
-  TrackId track_id =
-      context_->track_tracker->InternTrack(tracks::block_io, std::move(dims).Build());
+  TrackTracker::DimensionsBuilder dims =
+      context_->track_tracker->CreateDimensionsBuilder();
+  dims.AppendDimension(block_io_device_id_,
+                       Variadic::UnsignedInteger(event.dev()));
+  TrackId track_id = context_->track_tracker->InternTrack(
+      tracks::block_io, std::move(dims).Build());
   context_->slice_tracker->End(ts, track_id, kNullStringId, block_io_id_,
-                                  args_inserter);
+                               args_inserter);
 }
 
 }  // namespace perfetto::trace_processor
