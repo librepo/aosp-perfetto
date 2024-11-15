@@ -122,6 +122,30 @@
       },
       "revId": "9bc6949968531e8c99dc5526b8a0a64ecde0a079",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "576162d0_6a596472",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-15T12:39:50Z",
+      "side": 1,
+      "message": "BTW there is an MSAN failure here: https://ci.perfetto.dev/#!/logs/20241115113001--cls-3351219-1--linux-clang-x86_64-msan\n\nCan you please take a look at that as well?",
+      "parentUuid": "d0898c24_b2e78f25",
+      "range": {
+        "startLine": 406,
+        "startChar": 50,
+        "endLine": 417,
+        "endChar": 3
+      },
+      "revId": "9bc6949968531e8c99dc5526b8a0a64ecde0a079",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
