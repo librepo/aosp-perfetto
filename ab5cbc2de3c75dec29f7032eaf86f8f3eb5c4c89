@@ -227,6 +227,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6d3915f_c78762fa",
+        "filename": "ui/src/widgets/hotkey_context.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-15T12:06:05Z",
+      "side": 1,
+      "message": "I just meant this (scheduleFullRedraw is still only called if a hotkey is triggered):\n\n```\n        if (checkHotkey(hotkey, e)) {\n          e.preventDefault();\n          callback();\n          scheduleFullRedraw(\u0027force\u0027);\n        }\n```",
+      "parentUuid": "2cf1e68e_9c7bd86e",
+      "range": {
+        "startLine": 62,
+        "startChar": 10,
+        "endLine": 63,
+        "endChar": 21
+      },
+      "revId": "ab5cbc2de3c75dec29f7032eaf86f8f3eb5c4c89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "97e18744_a29ace74",
         "filename": "ui/src/widgets/modal.ts",
         "patchSetId": 3
