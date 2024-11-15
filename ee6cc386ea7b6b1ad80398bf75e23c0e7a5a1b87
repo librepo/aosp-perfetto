@@ -187,6 +187,30 @@
       },
       "revId": "ee6cc386ea7b6b1ad80398bf75e23c0e7a5a1b87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5719b00c_71e52328",
+        "filename": "src/base/time.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 3715755
+      },
+      "writtenOn": "2024-11-15T02:37:27Z",
+      "side": 1,
+      "message": "So at least in glibc, localtime_r does this internally already. \n\nA really reasonable thing to do would be to call `tzset` after `setenv(\"TZ\"...)` in the test case. \n\nIf we did that `static bool` approach the test would not pass, as it sets `TZ` multiple times.",
+      "parentUuid": "815be25c_8ec4d29a",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 7
+      },
+      "revId": "ee6cc386ea7b6b1ad80398bf75e23c0e7a5a1b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
