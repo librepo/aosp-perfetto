@@ -50,6 +50,23 @@
       "message": "Sorry I\u0027ve been OOO since Oct 11th.\n\nI don\u0027t have any context on this, where are you attempting to use this metric? in the perfetto UI? Or inside chrome telemetry?\n\nIf this is just for the UI this is sufficient.\n\nIf you want this in telemetry you need to define units in proto annotations like so: https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/protos/perfetto/metrics/chrome/scroll_jank_v3.proto",
       "revId": "5e8f9a73e46bbbedf375e5ca184f486c2e398f94",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f42c7d54_81103d6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-11-15T05:23:02Z",
+      "side": 1,
+      "message": "Under the assumption you just want it in the Perfetto UI I\u0027m adding the +2 so as not to block you further.",
+      "revId": "5e8f9a73e46bbbedf375e5ca184f486c2e398f94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
