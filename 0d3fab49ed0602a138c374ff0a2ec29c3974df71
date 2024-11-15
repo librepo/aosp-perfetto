@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e915d2a1_9e2c8d61",
+        "filename": "ui/src/trace_processor/dataset.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-15T15:25:53Z",
+      "side": 1,
+      "message": "Having this lower case is quite confusing to me honestly. I keep reading the code above and expecting to see a local variable named \"ds\" and keep getting confused that it\u0027s a namespace. Can we do Dataset instead please? Or at least Ds instead (upper case helps a lot)",
+      "range": {
+        "startLine": 19,
+        "startChar": 17,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "acc0694e_1d69b09c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/trace_processor/dataset.ts",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "export namespace Dataset {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0d3fab49ed0602a138c374ff0a2ec29c3974df71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
