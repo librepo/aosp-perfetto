@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a686664_33a14846",
+        "filename": "src/base/time.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-15T11:58:21Z",
+      "side": 1,
+      "message": "no apparently it\u0027s a mess.\n\nhttps://en.cppreference.com/w/c/chrono/localtime\n```\nAs with all bounds-checked functions, localtime_s is only guaranteed to be available if __STDC_LIB_EXT1__ is defined by the implementation and if the user defines __STDC_WANT_LIB_EXT1__ to the integer constant 1 before including \u003ctime.h\u003e.\n```\n\nI think this is the best we can have sadly",
+      "parentUuid": "937a82a3_e790ec31",
+      "range": {
+        "startLine": 193,
+        "startChar": 17,
+        "endLine": 193,
+        "endChar": 28
+      },
+      "revId": "ee6cc386ea7b6b1ad80398bf75e23c0e7a5a1b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab9f8fa2_b803abba",
         "filename": "src/base/time.cc",
         "patchSetId": 1
