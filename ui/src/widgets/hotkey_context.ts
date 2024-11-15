@@ -14,6 +14,7 @@
 
 import m from 'mithril';
 import {checkHotkey, Hotkey} from '../base/hotkeys';
+import {scheduleFullRedraw} from './raf';
 
 export interface HotkeyConfig {
   hotkey: Hotkey;
@@ -53,13 +54,16 @@ export class HotkeyContext implements m.ClassComponent<HotkeyContextAttrs> {
     // Find out whether the event has already been handled further up the chain.
     if (e.defaultPrevented) return;
 
+    let redraw = false;
     if (e instanceof KeyboardEvent) {
       this.hotkeys?.forEach(({callback, hotkey}) => {
         if (checkHotkey(hotkey, e)) {
+          redraw = true;
           e.preventDefault();
           callback();
         }
       });
     }
+    redraw && scheduleFullRedraw('force');
   };
 }
