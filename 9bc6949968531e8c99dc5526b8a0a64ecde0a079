@@ -146,6 +146,30 @@
       },
       "revId": "9bc6949968531e8c99dc5526b8a0a64ecde0a079",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5652c161_87458d5b",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-15T16:05:12Z",
+      "side": 1,
+      "message": "\u003e  Primiano Tucci Can I ask your plan? Actually, I also investigated libunwindstack and found something to fix. But, I can\u0027t find an issue tracker for libunwindstack.\n\nWhich plan are you asking me for? You are the one sending a patch here ;)\n\nWhat I suggest is to send a patch directly to libunwindstack\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:system/unwinding/libunwindstack/?q\u003df:libunwindstack\n\nOnce you ahve fixed that I can help rolling it here in perfetto.",
+      "parentUuid": "576162d0_6a596472",
+      "range": {
+        "startLine": 406,
+        "startChar": 50,
+        "endLine": 417,
+        "endChar": 3
+      },
+      "revId": "9bc6949968531e8c99dc5526b8a0a64ecde0a079",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
