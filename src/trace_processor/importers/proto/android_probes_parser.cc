@@ -477,6 +477,7 @@ void AndroidProbesParser::ParseAndroidSystemProperty(int64_t ts,
         tracks::DynamicNameBlueprint());
 
     if (name.StartsWith("debug.tracing.battery_stats.") ||
+        name.StartsWith("debug.tracing.profile") ||
         name == "debug.tracing.mcc" || name == "debug.tracing.mnc" ||
         name == "debug.tracing.desktop_mode_visible_tasks") {
       StringId name_id = context_->storage->InternString(
@@ -484,6 +485,20 @@ void AndroidProbesParser::ParseAndroidSystemProperty(int64_t ts,
       TrackId track = context_->track_tracker->InternTrack(
           kBlueprint, tracks::Dimensions(name), tracks::DynamicName(name_id));
       context_->event_tracker->PushCounter(ts, *state, track);
+
+      // Also embed the boot image profiling sysprops in global metadata. This
+      // greatly simplifies identification of associated traces, which generally
+      // have much different performance characteristics.
+      if (name == "debug.tracing.profile_boot_classpath") {
+        context_->metadata_tracker->SetMetadata(
+            metadata::android_profile_boot_classpath,
+            Variadic::Integer(*state));
+      } else if (name == "debug.tracing.profile_system_server") {
+        context_->metadata_tracker->SetMetadata(
+            metadata::android_profile_system_server,
+            Variadic::Integer(*state));
+      }
+
       continue;
     }
 
