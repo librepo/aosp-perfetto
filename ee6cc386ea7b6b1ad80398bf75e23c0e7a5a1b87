@@ -124,6 +124,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "843a717c_6476f85d",
+        "filename": "src/base/time.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-15T11:59:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a686664_33a14846",
+      "range": {
+        "startLine": 193,
+        "startChar": 17,
+        "endLine": 193,
+        "endChar": 28
+      },
+      "revId": "ee6cc386ea7b6b1ad80398bf75e23c0e7a5a1b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab9f8fa2_b803abba",
@@ -275,6 +299,30 @@
       "side": 1,
       "message": "Okay bionic seem to call tzset internally anyways, and the static boolw ouldn\u0027t make a difference there. \nLet\u0027s keep it as it is then:\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:bionic/libc/tzcode/localtime.c;l\u003d1700?q\u003dlocaltime_r%20f:bionic",
       "parentUuid": "5719b00c_71e52328",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 7
+      },
+      "revId": "ee6cc386ea7b6b1ad80398bf75e23c0e7a5a1b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab37fd99_fc7c0861",
+        "filename": "src/base/time.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-15T11:59:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2438886f_fca1669c",
       "range": {
         "startLine": 195,
         "startChar": 2,
