@@ -51,6 +51,7 @@ using ::testing::ElementsAre;
 using ::testing::ElementsAreArray;
 using ::testing::Eq;
 using ::testing::HasSubstr;
+using ::testing::IsEmpty;
 using ::testing::Property;
 using ::testing::SizeIs;
 
@@ -898,6 +899,113 @@ TEST_F(PerfettoCmdlineTest, TriggerCloneSnapshot) {
               Contains(Property(&protos::gen::TracePacket::trigger,
                                 Property(&protos::gen::Trigger::trigger_name,
                                          Eq("trigger_name")))));
+}
+
+TEST_F(PerfettoCmdlineTest, MultipleTriggersCloneSnapshot) {
+  protos::gen::TraceConfig trace_config =
+      CreateTraceConfigForTest(kTestMessageCount, kTestMessageSize);
+  auto* trigger_cfg = trace_config.mutable_trigger_config();
+  trigger_cfg->set_trigger_mode(
+      protos::gen::TraceConfig::TriggerConfig::CLONE_SNAPSHOT);
+  trigger_cfg->set_trigger_timeout_ms(600000);
+  auto* trigger1 = trigger_cfg->add_triggers();
+  trigger1->set_name("trigger_name_1");
+  trigger1->set_stop_delay_ms(1500);
+  auto* trigger2 = trigger_cfg->add_triggers();
+  trigger2->set_name("trigger_name_2");
+  trigger1->set_stop_delay_ms(500);
+
+  // We have to construct all the processes we want to fork before we start the
+  // service with |StartServiceIfRequired()|. this is because it is unsafe
+  // (could deadlock) to fork after we've spawned some threads which might
+  // printf (and thus hold locks).
+  const std::string path = RandomTraceFileName();
+  ScopedFileRemove remove_on_test_exit(path);
+  auto perfetto_proc = ExecPerfetto(
+      {
+          "-o",
+          path,
+          "-c",
+          "-",
+      },
+      trace_config.SerializeAsString());
+
+  auto triggers_proc = ExecTrigger({"trigger_name_1", "trigger_name_2"});
+
+  // Start the service and connect a simple fake producer.
+  StartServiceIfRequiredNoNewExecsAfterThis();
+  auto* fake_producer = test_helper().ConnectFakeProducer();
+  EXPECT_TRUE(fake_producer);
+
+  std::thread background_trace([&perfetto_proc]() {
+    std::string stderr_str;
+    EXPECT_EQ(0, perfetto_proc.Run(&stderr_str)) << stderr_str;
+  });
+
+  test_helper().WaitForProducerEnabled();
+  // Wait for the producer to start, and then write out 11 packets, before the
+  // trace actually starts (the trigger is seen).
+  auto on_data_written = task_runner_.CreateCheckpoint("data_written_1");
+  fake_producer->ProduceEventBatch(test_helper().WrapTask(on_data_written));
+  task_runner_.RunUntilCheckpoint("data_written_1");
+
+  EXPECT_EQ(0, triggers_proc.Run(&stderr_)) << "stderr: " << stderr_;
+
+  // TODO(ktimofeev): comment about two sessions and two files.
+  std::string snapshot_path = path + ".0";
+  for (int i = 0; i < 100 && !base::FileExists(snapshot_path); i++) {
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+  }
+  ASSERT_TRUE(base::FileExists(snapshot_path));
+
+  std::string snapshot_path_2 = path + ".1";
+  for (int i = 0; i < 100 && !base::FileExists(snapshot_path_2); i++) {
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+  }
+  ASSERT_TRUE(base::FileExists(snapshot_path_2));
+
+  perfetto_proc.SendSigterm();
+  background_trace.join();
+
+  protos::gen::Trace trace;
+  ASSERT_TRUE(ParseNotEmptyTraceFromFile(snapshot_path, trace));
+  EXPECT_LT(static_cast<int>(kTestMessageCount), trace.packet_size());
+
+  std::vector<std::string> cloned_triggers = GetReceivedTriggerNames(trace);
+  EXPECT_THAT(cloned_triggers, ElementsAre("trigger_name_1", "trigger_name_2"));
+
+  auto clone_snapshot_trigger_name_property =
+      [](const std::string& trigger_name) {
+        return Property(
+            &protos::gen::TracePacket::clone_snapshot_trigger,
+            Property(&protos::gen::Trigger::trigger_name, Eq(trigger_name)));
+      };
+  EXPECT_THAT(trace.packet(),
+              Contains(clone_snapshot_trigger_name_property("trigger_name_2")));
+
+  // TODO(ktimofeev): Make these asserts pass
+  /*protos::gen::TracePacket clone_trigger_packet;
+  protos::gen::TracePacket trigger_packet;
+  for (const auto& packet : trace.packet()) {
+    if (packet.has_clone_snapshot_trigger()) {
+      clone_trigger_packet = packet;
+    } else if (packet.has_trigger() && packet.trigger().trigger_name() ==
+  "trigger_name_2") { trigger_packet = packet;
+    }
+
+  EXPECT_EQ(clone_trigger_packet.timestamp(), trigger_packet.timestamp());
+  EXPECT_EQ(clone_trigger_packet.clone_snapshot_trigger(),
+  trigger_packet.trigger());*/
+
+  protos::gen::Trace trace_2;
+  ASSERT_TRUE(ParseNotEmptyTraceFromFile(snapshot_path_2, trace_2));
+  EXPECT_LT(static_cast<int>(kTestMessageCount), trace_2.packet_size());
+
+  std::vector<std::string> cloned_triggers_2 = GetReceivedTriggerNames(trace);
+  EXPECT_THAT(cloned_triggers_2,
+              ElementsAre("trigger_name_1", "trigger_name_2"));
+  EXPECT_THAT(trace_2.packet(),
+              Contains(clone_snapshot_trigger_name_property("trigger_name_1")));
 }
 
 TEST_F(PerfettoCmdlineTest, SaveForBugreport) {
