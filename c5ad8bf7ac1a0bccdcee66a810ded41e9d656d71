@@ -16,6 +16,24 @@
       "message": "There are a couple of problems with this patch which need to be fixed before we can land it:\n1) We should not be reading data from ftrace_event directly ever: we should parse these events properly into typed tables in trace processor\n2) We should put these queries in the go/perfetto-stdlib instead of hardcoding them here\n\nPlease see aosp/3343525 and aosp/3328102 for how to do this end to end.",
       "revId": "c5ad8bf7ac1a0bccdcee66a810ded41e9d656d71",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d987f8e_efbec3db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3245829
+      },
+      "writtenOn": "2024-11-15T09:44:09Z",
+      "side": 1,
+      "message": "Thanks for the comment!\n\nAs for the 1), actually I was somewhat confused because [the doc](https://perfetto.dev/docs/analysis/sql-tables#ftrace_event) says we shouldn\u0027t rely on ftrace_event but dev.perfetto.Ftrace plugin [uses it](https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:external/perfetto/ui/src/plugins/dev.perfetto.Ftrace/ftrace_track.ts;l\u003d87). So your comment is very helpful.\n\nPlease let me try updating the CL to follow your recommendations.",
+      "parentUuid": "6c1f71c9_d5ca33f4",
+      "revId": "c5ad8bf7ac1a0bccdcee66a810ded41e9d656d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
