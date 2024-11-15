@@ -33,6 +33,23 @@
       "message": "Hello, I updated SQL accoding to the comment, and lost +2. ssid@ can you give +2 again?",
       "revId": "5e8f9a73e46bbbedf375e5ca184f486c2e398f94",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15a21581_7a2ce919",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-11-15T05:20:36Z",
+      "side": 1,
+      "message": "Sorry I\u0027ve been OOO since Oct 11th.\n\nI don\u0027t have any context on this, where are you attempting to use this metric? in the perfetto UI? Or inside chrome telemetry?\n\nIf this is just for the UI this is sufficient.\n\nIf you want this in telemetry you need to define units in proto annotations like so: https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/protos/perfetto/metrics/chrome/scroll_jank_v3.proto",
+      "revId": "5e8f9a73e46bbbedf375e5ca184f486c2e398f94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
