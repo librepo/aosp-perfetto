@@ -16,6 +16,24 @@
       "message": "Perhaps add that you\u0027ve changed the rendering too?",
       "revId": "71a5d114d92c4d3511953825efdbad5ce9471799",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aad59c6f_d25b15af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-15T14:31:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "465d499d_628e25ec",
+      "revId": "71a5d114d92c4d3511953825efdbad5ce9471799",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
