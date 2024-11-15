@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ef5c45ff_7bdf35d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-15T15:06:51Z",
+      "side": 1,
+      "message": "Thank you! Discussed offline, decided to go with Dataset/ds for short.",
+      "parentUuid": "14348393_d9e6ba42",
+      "revId": "854b12ca579943e663dcb7785d5eb61ece5e2f63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b550675e_d66ebb12",
         "filename": "ui/src/plugins/dev.perfetto.AsyncSlices/slice_selection_aggregator.ts",
         "patchSetId": 6
@@ -55,6 +73,30 @@
           ]
         }
       ],
+      "revId": "854b12ca579943e663dcb7785d5eb61ece5e2f63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45fdf0b7_fb50f27c",
+        "filename": "ui/src/plugins/dev.perfetto.AsyncSlices/slice_selection_aggregator.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-15T15:06:51Z",
+      "side": 1,
+      "message": "Thanks!\n\nRe combining the two filters, there\u0027s method to the madness.\n\nTS can follow the `.filter((e) !\u003d\u003d undefined)` and the return type is properly deduced as `EventSet[]` (rather than `(EventSet | undefined)[]`). It does this by interring a type predicate for the filter function, which appears to be a very new feature of TypeScript. Nice!\n\nhttps://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html#inferred-type-predicates\n\nHowever, if I make the filter any more complicated the predicate can no longer be inferred for some reason, meaning we have to punch one in manually which makes the whole stack less readable.\n\n```\nconst validEventSets \u003d area.tracks\n      .map((t) \u003d\u003e t.track.getEventSet?.())\n      .filter(\n        (e): e is EventSet.EventSet \u003d\u003e\n          e !\u003d\u003d undefined \u0026\u0026 EventSet.doesImplement(e, desiredSchema),\n      );\n```",
+      "parentUuid": "b550675e_d66ebb12",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 63
+      },
       "revId": "854b12ca579943e663dcb7785d5eb61ece5e2f63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -100,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e4712b3_cb6069c7",
+        "filename": "ui/src/plugins/dev.perfetto.AsyncSlices/slice_selection_aggregator.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-15T15:06:51Z",
+      "side": 1,
+      "message": "Good catch!",
+      "parentUuid": "2fec2550_70ec2099",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 43
+      },
+      "revId": "854b12ca579943e663dcb7785d5eb61ece5e2f63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da7d434a_65edc5f8",
@@ -137,6 +203,30 @@
           ]
         }
       ],
+      "revId": "854b12ca579943e663dcb7785d5eb61ece5e2f63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91e3afef_2208b6bc",
+        "filename": "ui/src/plugins/dev.perfetto.Ftrace/ftrace_track.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-15T15:06:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da7d434a_65edc5f8",
+      "range": {
+        "startLine": 59,
+        "startChar": 29,
+        "endLine": 59,
+        "endChar": 30
+      },
       "revId": "854b12ca579943e663dcb7785d5eb61ece5e2f63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -462,6 +552,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcd020bb_09aca6fc",
+        "filename": "ui/src/trace_processor/event_set_lite.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-15T15:06:51Z",
+      "side": 1,
+      "message": "Discussed offline - went with DataSet/ds rather than EventSet/es.",
+      "parentUuid": "f5d35107_b3ba10e5",
+      "range": {
+        "startLine": 19,
+        "startChar": 17,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "854b12ca579943e663dcb7785d5eb61ece5e2f63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55e9faed_972a8768",
@@ -533,6 +647,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "652df48f_57accfb7",
+        "filename": "ui/src/trace_processor/event_set_lite.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-15T15:06:51Z",
+      "side": 1,
+      "message": "It\u0027s used implicitly in the aggregation panel which creates a union event set on the fly like this:\n\n```\nconst composite \u003d optimize({union: trackEventSets})`\n```\n\nI could have defined the union event set separately like this, in which case we would directly reference the interface:\n\n```\nconst unionEventSet: UnionEventSet \u003d {union: trackEventSets};\nconst composite \u003d es.optimize(unionEventSet);\n```\n\nSince we never directly reference it in this CL it could technically be defined inline in the EventSet definition, but I think it\u0027s clearer this way, and I don\u0027t want to stop folks referencing the interface directly as above.",
+      "parentUuid": "55e9faed_972a8768",
+      "range": {
+        "startLine": 20,
+        "startChar": 25,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "854b12ca579943e663dcb7785d5eb61ece5e2f63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "283c37ef_4056f6f3",
@@ -570,6 +708,30 @@
           ]
         }
       ],
+      "revId": "854b12ca579943e663dcb7785d5eb61ece5e2f63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a3838b9_ac54023f",
+        "filename": "ui/src/trace_processor/event_set_lite.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-15T15:06:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "283c37ef_4056f6f3",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 61
+      },
       "revId": "854b12ca579943e663dcb7785d5eb61ece5e2f63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
