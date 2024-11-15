@@ -85,6 +85,24 @@
       "parentUuid": "15a21581_7a2ce919",
       "revId": "5e8f9a73e46bbbedf375e5ca184f486c2e398f94",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70a7d143_f6150179",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969731
+      },
+      "writtenOn": "2024-11-15T10:05:18Z",
+      "side": 1,
+      "message": "Ah, unit is not only the unit, but also the direction. Hmm, I think this can not set the direction because this is too generic. OK, I\u0027ll check I should add sql/proto for each histogram which we are interested in.\nThanks!",
+      "parentUuid": "053e7d16_025a50b4",
+      "revId": "5e8f9a73e46bbbedf375e5ca184f486c2e398f94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
