@@ -74,6 +74,30 @@
       },
       "revId": "9bc6949968531e8c99dc5526b8a0a64ecde0a079",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8e7642a_23504c83",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 3734494
+      },
+      "writtenOn": "2024-11-15T09:57:18Z",
+      "side": 1,
+      "message": "@lalitm@google.com You mean that keep using `__builtin_frame_address()` for all other architectures except RISC-V?\nOf course, it\u0027s OK. I just don\u0027t prefer to use #ifdef macro for identifying the architecture. But, I think it is the only way. I\u0027ll fix it. Thanks!\n\n@primiano@google.com Can I ask your plan? Actually, I also investigated libunwindstack and found something to fix. But, I can\u0027t find an issue tracker for libunwindstack.",
+      "parentUuid": "b38c5644_11127f5c",
+      "range": {
+        "startLine": 406,
+        "startChar": 50,
+        "endLine": 417,
+        "endChar": 3
+      },
+      "revId": "9bc6949968531e8c99dc5526b8a0a64ecde0a079",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
