@@ -1,0 +1,577 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14348393_d9e6ba42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-15T10:10:22Z",
+      "side": 1,
+      "message": "This look INCREDIBLY good. In a way simple but also super powerful. Like the best complexity vs impact CL i\u0027ve seen in a long while.\nI only have a comment... better if discussed offline. How sold are you on EventSet as a name? XD",
+      "revId": "854b12ca579943e663dcb7785d5eb61ece5e2f63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b550675e_d66ebb12",
+        "filename": "ui/src/plugins/dev.perfetto.AsyncSlices/slice_selection_aggregator.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-15T10:10:22Z",
+      "side": 1,
+      "message": "This reads so beautifully. Like does complicated things, and there is 0 need of any comment.\nP.S. maybe the last two filters can be combined? like\n.filter(e) \u003d\u003e (e \u0026\u0026 doesImplement(...)) ?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8b1eaa4d_586e5ff3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AsyncSlices/slice_selection_aggregator.ts",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "      .filter((e) \u003d\u003e e \u0026\u0026 EventSet.doesImplement(e, desiredSchema));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "854b12ca579943e663dcb7785d5eb61ece5e2f63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fec2550_70ec2099",
+        "filename": "ui/src/plugins/dev.perfetto.AsyncSlices/slice_selection_aggregator.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-15T10:10:22Z",
+      "side": 1,
+      "message": "stray logs (i suppose form debugging this)?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c489c42b_a85750af",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AsyncSlices/slice_selection_aggregator.ts",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "854b12ca579943e663dcb7785d5eb61ece5e2f63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da7d434a_65edc5f8",
+        "filename": "ui/src/plugins/dev.perfetto.Ftrace/ftrace_track.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-15T10:10:22Z",
+      "side": 1,
+      "message": "do we need *? can we do id, name, ts, dur?\nIt makes the code a bit more robust vs changes in TP (the error becomes clearer if somebody renames/remove any col).\nALso makes it a bit more efficient as it transfers less data from wasm",
+      "range": {
+        "startLine": 59,
+        "startChar": 29,
+        "endLine": 59,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "74f4efa5_203c82fd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.Ftrace/ftrace_track.ts",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "      src: \u0027select id, name, ts, dur from ftrace_event\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "854b12ca579943e663dcb7785d5eb61ece5e2f63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5d35107_b3ba10e5",
+        "filename": "ui/src/trace_processor/event_set_lite.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-15T10:10:22Z",
+      "side": 1,
+      "message": "shoudl this be default, so we can `import es from \u0027../eventset\u0027` like we do for mithril to keep compact?",
+      "range": {
+        "startLine": 19,
+        "startChar": 17,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "98e3c8a8_b5f1e058",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "export type EventSet \u003d UnionEventSet | SrcEventSet;\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "export interface UnionEventSet {\n  readonly union: ReadonlyArray\u003cEventSet\u003e;\n}\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "export type Schema \u003d Record\u003cstring, ColumnType\u003e;\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "export interface SrcEventSet {\n  readonly src: string;\n  readonly schema: Schema;\n  readonly filter?: EqFilter | InFilter;\n}\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "export interface EqFilter {\n  readonly col: string;\n  readonly eq: SqlValue;\n}\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "export interface InFilter {\n  readonly col: string;\n  readonly in: ReadonlyArray\u003cSqlValue\u003e;\n}\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "export type Filter \u003d EqFilter | InFilter;\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Returns true if the event set implements a given schema.\n *\n * Note: `implements` is a reserved keyword in TS so we can\u0027t call this function\n * `implements`.\n *\n * @param eventSet - The event set to test.\n * @param testSchema - The schema to test against.\n */\nexport function doesImplement(\n  eventSet: EventSet,\n  testSchema: Schema,\n): boolean {\n  const eventSetSchema \u003d schema(eventSet);\n  return Object.entries(testSchema).every(([name, kind]) \u003d\u003e {\n    return name in eventSetSchema \u0026\u0026 eventSetSchema[name] \u003d\u003d\u003d kind;\n  });\n}\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Returns the most optimized version of a given event set.\n *\n * @param eventSet - The event set to optimize.\n */\nexport function optimize(eventSet: EventSet): EventSet {\n  if (\u0027src\u0027 in eventSet) {\n    // No optimization possible for individual event sets\n    return eventSet;\n  } else if (\u0027union\u0027 in eventSet) {\n    // Recursively optimize each event set of this union\n    const optimizedUnion \u003d eventSet.union.map(optimize);\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "    // Find all simple event sets and combine then based on src\n    const combinedSrcSets \u003d new Map\u003cstring, SrcEventSet[]\u003e();\n    const otherEventSets: EventSet[] \u003d [];\n    for (const e of optimizedUnion) {\n      if (\u0027src\u0027 in e) {\n        const set \u003d getOrCreate(combinedSrcSets, e.src, () \u003d\u003e []);\n        set.push(e);\n      } else {\n        otherEventSets.push(e);\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "    }\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "    const mergedSrcSets \u003d Array.from(combinedSrcSets.values()).map(\n      (srcGroup) \u003d\u003e {\n        if (srcGroup.length \u003d\u003d\u003d 1) return srcGroup[0];\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "        // Combine schema across all members in the union\n        const combinedSchema \u003d srcGroup.reduce((acc, e) \u003d\u003e {\n          Object.assign(acc, e.schema);\n          return acc;\n        }, {} as Schema);\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": "        // Merge filters for the same src\n        const inFilters: InFilter[] \u003d [];\n        for (const {filter} of srcGroup) {\n          if (filter) {\n            if (\u0027eq\u0027 in filter) {\n              inFilters.push({col: filter.col, in: [filter.eq]});\n            } else {\n              inFilters.push(filter);\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 111,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "        }\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "        const mergedFilter \u003d mergeFilters(inFilters);\n        return {\n          src: srcGroup[0].src,\n          schema: combinedSchema,\n          filter: mergedFilter,\n        };\n      },\n    );\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 122,
+                "endChar": 0
+              },
+              "replacement": "    const finalUnion \u003d [...mergedSrcSets, ...otherEventSets];\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 123,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": "    if (finalUnion.length \u003d\u003d\u003d 1) {\n      return finalUnion[0];\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": "      return {union: finalUnion};\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 131,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": "  } else {\n    assertUnreachable(eventSet);\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 132,
+                "endChar": 0
+              },
+              "replacement": "}\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "function mergeFilters(filters: InFilter[]): InFilter | undefined {\n  if (filters.length \u003d\u003d\u003d 0) return undefined;\n  const col \u003d filters[0].col;\n  const values \u003d new Set(filters.flatMap((filter) \u003d\u003e filter.in));\n  return {col, in: Array.from(values)};\n}\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 163,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Get the schema of an event set.\n *\n * @param eventSet - The event set to get the schema of.\n */\nexport function schema(eventSet: EventSet): Schema {\n  if (\u0027src\u0027 in eventSet) {\n    return eventSet.schema;\n  } else if (\u0027union\u0027 in eventSet) {\n    // Find the minimal set of columns that are supported by all event sets of\n    // the union\n    let sch: Record\u003cstring, ColumnType\u003e | undefined \u003d undefined;\n    eventSet.union.forEach((e) \u003d\u003e {\n      const eSchema \u003d schema(e);\n      if (sch \u003d\u003d\u003d undefined) {\n        // First time just use this one\n        sch \u003d eSchema;\n      } else {\n        const newSch: Record\u003cstring, ColumnType\u003e \u003d {};\n        for (const [key, kind] of Object.entries(sch)) {\n          if (key in eSchema \u0026\u0026 eSchema[key] \u003d\u003d\u003d kind) {\n            newSch[key] \u003d kind;\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 164,
+                "startChar": 0,
+                "endLine": 165,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 166,
+                "startChar": 0,
+                "endLine": 171,
+                "endChar": 0
+              },
+              "replacement": "        sch \u003d newSch;\n      }\n    });\n    return sch ?? {};\n  } else {\n    assertUnreachable(eventSet);\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 172,
+                "startChar": 0,
+                "endLine": 172,
+                "endChar": 0
+              },
+              "replacement": "}\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 173,
+                "startChar": 0,
+                "endLine": 201,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Produce a query for this event set.\n *\n * @param eventSet - The event set to get the query for.\n * @param sch - The schema to use for extracting columns - if undefined, the\n * most specific possible schema is evaluated from the event set first and used\n * instead.\n */\nexport function query(eventSet: EventSet, sch?: Schema): string {\n  function filterToQuery(filter: Filter) {\n    if (\u0027eq\u0027 in filter) {\n      return `where ${filter.col} \u003d ${filter.eq}`;\n    } else if (\u0027in\u0027 in filter) {\n      return `where ${filter.col} in (${filter.in.join(\u0027,\u0027)})`;\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 202,
+                "startChar": 0,
+                "endLine": 203,
+                "endChar": 0
+              },
+              "replacement": "      assertUnreachable(filter);\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 205,
+                "startChar": 0,
+                "endLine": 205,
+                "endChar": 0
+              },
+              "replacement": "\n  sch \u003d sch ?? schema(eventSet);\n  if (\u0027src\u0027 in eventSet) {\n    const whereClause \u003d eventSet.filter ? filterToQuery(eventSet.filter) : \u0027\u0027;\n    const cols \u003d Object.keys(sch);\n    return `select ${cols.join(\u0027, \u0027)} from (${eventSet.src}) ${whereClause}`.trim();\n  } else if (\u0027union\u0027 in eventSet) {\n    return eventSet.union\n      .map((eventSet) \u003d\u003e query(eventSet, sch))\n      .join(\u0027 union all \u0027);\n  } else {\n    assertUnreachable(eventSet);\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "854b12ca579943e663dcb7785d5eb61ece5e2f63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55e9faed_972a8768",
+        "filename": "ui/src/trace_processor/event_set_lite.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-15T10:10:22Z",
+      "side": 1,
+      "message": "what\u0027s UnionEventSet for? doesn\u0027t seem used anywhere in this cl.\nCan it be just SrcEventSet[] ?",
+      "range": {
+        "startLine": 20,
+        "startChar": 25,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "40c56414_bc826b8a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "  export type EventSet \u003d SrcEventSet;\n"
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 168,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 197,
+                "startChar": 0,
+                "endLine": 201,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "854b12ca579943e663dcb7785d5eb61ece5e2f63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "283c37ef_4056f6f3",
+        "filename": "ui/src/trace_processor/event_set_lite.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-15T10:10:22Z",
+      "side": 1,
+      "message": "It woul be nice if this comment gave a bit of an example of what optimize does, as this is the most obscure part of ES. Also it would make the code below nicer to parse",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5d24b477_25aad617",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/trace_processor/event_set_lite.ts",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "   * Returns the most optimized version of a given event set. This function\n   * combines event sets that have the same src and similar filters into a\n   * single event set.\n   *\n   * For example, the following event sets:\n   *\n   * ```\n   * {\n   *   src: \u0027foo\u0027,\n   *   schema: {\n   *     \u0027a\u0027: \u0027int\u0027,\n   *     \u0027b\u0027: \u0027int\u0027,\n   *   },\n   *   filter: {col: \u0027a\u0027, eq: 1},\n   * },\n   * {\n   *   src: \u0027foo\u0027,\n   *   schema: {\n   *     \u0027a\u0027: \u0027int\u0027,\n   *     \u0027b\u0027: \u0027int\u0027,\n   *   },\n   *   filter: {col: \u0027a\u0027, eq: 2},\n   * },\n   * ```\n   *\n   * will be combined into a single event set:\n   *\n   * ```\n   * {\n   *   src: \u0027foo\u0027,\n   *   schema: {\n   *     \u0027a\u0027: \u0027int\u0027,\n   *     \u0027b\u0027: \u0027int\u0027,\n   *   },\n   *   filter: {col: \u0027a\u0027, in: [1, 2]},\n   * },\n   * ```\n"
+            }
+          ]
+        }
+      ],
+      "revId": "854b12ca579943e663dcb7785d5eb61ece5e2f63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
