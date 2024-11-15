@@ -78,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "937a82a3_e790ec31",
+        "filename": "src/base/time.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-15T11:29:16Z",
+      "side": 1,
+      "message": "I think Primiano was suggesting the reverse: using the localtime_s function: the question is: is that function available on Linux/Mac/Android?",
+      "parentUuid": "6cafd575_29d729c5",
+      "range": {
+        "startLine": 193,
+        "startChar": 17,
+        "endLine": 193,
+        "endChar": 28
+      },
+      "revId": "ee6cc386ea7b6b1ad80398bf75e23c0e7a5a1b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab9f8fa2_b803abba",
         "filename": "src/base/time.cc",
         "patchSetId": 1
