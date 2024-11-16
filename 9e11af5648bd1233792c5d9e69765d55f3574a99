@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31359960_c500eab2",
+        "filename": "protos/perfetto/metrics/chrome/study_hashes.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-16T11:02:42Z",
+      "side": 1,
+      "message": "I don\u0027t think we can make any changes to metrics in the Perfetto folder since the upstream Chromium is source of truth.",
+      "range": {
+        "startLine": 17,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ac6cfa41_c043807a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/metrics/chrome/study_hashes.proto",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "syntax \u003d \"proto3\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9e11af5648bd1233792c5d9e69765d55f3574a99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37a496ab_baf9a513",
+        "filename": "test/trace_processor/diff_tests/metrics/chrome/tests.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-16T11:02:42Z",
+      "side": 1,
+      "message": "Having a metric for this is total overkill. Can we not just write a SQL query on the table? Would be way way simpler.",
+      "range": {
+        "startLine": 165,
+        "startChar": 13,
+        "endLine": 171,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "de4b4349_72ae4dd5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/metrics/chrome/tests.py",
+              "range": {
+                "startLine": 166,
+                "startChar": 0,
+                "endLine": 167,
+                "endChar": 0
+              },
+              "replacement": "        query\u003dMetric(\u0027chrome_study_hashes\u0027, \u0027chrome_study_hashes\u0027),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9e11af5648bd1233792c5d9e69765d55f3574a99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
