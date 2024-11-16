@@ -37,64 +37,7 @@ UI tools:
 
 ### Recording a trace through the Perfetto UI
 
-Navigate to [ui.perfetto.dev](https://ui.perfetto.dev/#!/record) and select
-**Record new trace** from the left menu.
-From this page, select and turn on the data sources you want to include in the
-trace. More detail about the different data sources can be found in the
-_Data sources_ section of the docs.
-
-![Record page of the Perfetto UI](/docs/images/record-trace.png)
-
-If you are unsure, start by turning on **Scheduling details** under the **CPU** tab.
-
-Ensure your device is connected and select **Add ADB device**. Once your device
-has successfully paired (you may need to allow USB debugging on the device), select the **Start Recording** button.
-
-Allow time for the trace to be collected (10s by default) and then you should
-see the trace appear.
-
-![Perfetto UI with a trace loaded](/docs/images/trace-view.png)
-
-Your trace may look different depending on which data sources you enabled.
-
 ### Recording a trace through the cmdline
-
-**Prerequisites**
-
-For the cmdline based workflow you will need the `adb` (Android Debug Bridge)
-executable to be in your PATH. ADB binaries for Linux, Mac or Windows can be
-downloaded from https://developer.android.com/studio/releases/platform-tools .
-
-**Using the helper script**
-
-We suggest using the `tools/record_android_trace` script to record traces from
-the command line. It is the equivalent of running `adb shell perfetto` but it
-helps with getting the paths right, auto-pulling the trace once done and opening
-it on the browser.
-Furthermore, on older versions of Android it takes care of sideloading the
-`tracebox` binary to make up for the lack of tracing system services.
-
-If you are already familiar with `systrace` or `atrace`, both cmdline tools
-support a systrace-equivalent syntax:
-
-On Linux and Mac:
-
-```bash
-curl -O https://raw.githubusercontent.com/google/perfetto/main/tools/record_android_trace
-chmod u+x record_android_trace
-
-# See ./record_android_trace --help for more
-./record_android_trace -o trace_file.perfetto-trace -t 30s -b 64mb \
-sched freq idle am wm gfx view binder_driver hal dalvik camera input res memory
-```
-
-On Windows:
-
-```bash
-curl -O https://raw.githubusercontent.com/google/perfetto/main/tools/record_android_trace
-python3 record_android_trace -o trace_file.perfetto-trace -t 30s -b 64mb \
-sched freq idle am wm gfx view binder_driver hal dalvik camera input res memory
-```
 
 **Using the on-device /system/bin/perfetto command**
 
