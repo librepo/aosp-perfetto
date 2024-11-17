@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e26540b_24ff6b89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-17T09:49:05Z",
+      "side": 1,
+      "message": "Nope sorry definitely do *not* want this as part of the metric output, it bloats the metric output and it\u0027s up to the callers how they want to query us, we should not be telling them. It\u0027s just the totally wrong conceptual way to do this.\n\nPlease just keep this code in whoever is calling into trace processor.",
+      "revId": "e186bf15f4ac088be5d460695e2a6c009988b13e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
