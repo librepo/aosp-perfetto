@@ -156,6 +156,7 @@ android_startup {
           process_pid: 3
           thread_tid: 5
         }
+        query: "SELECT * FROM slice WHERE (ts=340 AND dur=50)"
         start_timestamp: 340
         end_timestamp: 390
       }
@@ -191,6 +192,7 @@ android_startup {
           process_pid: 3
           thread_tid: 3
         }
+        query: "SELECT * FROM slice WHERE (ts=170 AND dur=499999830) || (ts=150 AND dur=15)"
         start_timestamp: 150
         end_timestamp: 500000000
       }
@@ -216,6 +218,7 @@ android_startup {
           process_pid: 3
           thread_tid: 3
         }
+        query: "SELECT * FROM slice WHERE (ts=10000000 AND dur=40000000)"
         start_timestamp: 10000000
         end_timestamp: 50000000
       }

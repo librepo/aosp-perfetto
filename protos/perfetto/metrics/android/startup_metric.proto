@@ -360,6 +360,7 @@ message AndroidStartupMetric {
     repeated TraceSliceSection slice_section = 1;
     optional int64 start_timestamp = 2;
     optional int64 end_timestamp = 3;
+    optional string query = 4;
   }
 
   // Contains information for a section of a thread.
@@ -383,6 +384,7 @@ message AndroidStartupMetric {
     repeated TraceThreadSection thread_section = 1;
     optional int64 start_timestamp  = 2;
     optional int64 end_timestamp = 3;
+    optional string query = 4;
   }
 
   // Next id: 26

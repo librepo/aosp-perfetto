@@ -49,6 +49,8 @@ RETURNS PROTO AS
   SELECT AndroidStartupMetric_TraceThreadSectionInfo(
     'start_timestamp', MIN(ts),
     'end_timestamp', MAX(ts + dur),
+    'query', 'SELECT * FROM thread_state WHERE ' ||
+      group_concat('(ts=' || ts || ' AND dur=' || dur || ')', ' || '),
     'thread_section', RepeatedField(AndroidStartupMetric_TraceThreadSection(
       'start_timestamp', ts, 'end_timestamp', ts + dur,
       'thread_tid', tid, 'process_pid', pid,
@@ -68,6 +70,8 @@ RETURNS PROTO AS
   SELECT AndroidStartupMetric_TraceThreadSectionInfo(
     'start_timestamp', MIN(ts),
     'end_timestamp', MAX(ts + dur),
+    'query', 'SELECT * FROM thread_state WHERE ' ||
+      group_concat('(ts=' || ts || ' AND dur=' || dur || ')', ' || '),
     'thread_section', RepeatedField(AndroidStartupMetric_TraceThreadSection(
       'start_timestamp', ts, 'end_timestamp', ts + dur,
       'thread_tid', tid, 'process_pid', pid,
@@ -87,6 +91,8 @@ RETURNS PROTO AS
   SELECT AndroidStartupMetric_TraceThreadSectionInfo(
     'start_timestamp', MIN(ts),
     'end_timestamp', MAX(ts + dur),
+    'query', 'SELECT * FROM thread_state WHERE ' ||
+      group_concat('(ts=' || ts || ' AND dur=' || dur || ')', ' || '),
     'thread_section', RepeatedField(AndroidStartupMetric_TraceThreadSection(
       'start_timestamp', ts, 'end_timestamp', ts + dur,
       'thread_tid', tid, 'process_pid', pid,
@@ -107,6 +113,8 @@ RETURNS PROTO AS
   SELECT AndroidStartupMetric_TraceThreadSectionInfo(
     'start_timestamp', MIN(ts),
     'end_timestamp', MAX(ts + dur),
+    'query', 'SELECT * FROM thread_state WHERE ' ||
+      group_concat('(ts=' || ts || ' AND dur=' || dur || ')', ' || '),
     'thread_section', RepeatedField(AndroidStartupMetric_TraceThreadSection(
       'start_timestamp', ts, 'end_timestamp', ts + dur,
       'thread_tid', tid, 'process_pid', pid,
@@ -131,6 +139,8 @@ RETURNS PROTO AS
       'end_timestamp', slice_ts + slice_dur,
       'slice_id', slice_id,
       'slice_name', slice_name)),
+    'query', 'SELECT * FROM slice WHERE ' ||
+      group_concat('(ts=' || slice_ts || ' AND dur=' || slice_dur || ')', ' || '),
     'start_timestamp', MIN(slice_ts),
     'end_timestamp', MAX(slice_ts + slice_dur))
   FROM (
@@ -158,6 +168,8 @@ RETURNS PROTO AS
       'end_timestamp', slice_ts + slice_dur,
       'slice_id', slice_id,
       'slice_name', slice_name)),
+    'query', 'SELECT * FROM slice WHERE ' ||
+      group_concat('(ts=' || slice_ts || ' AND dur=' || slice_dur || ')', ' || '),
     'start_timestamp', MIN(slice_ts),
     'end_timestamp', MAX(slice_ts + slice_dur))
   FROM (
@@ -183,6 +195,8 @@ RETURNS PROTO AS
       'end_timestamp', slice_ts + slice_dur,
       'slice_id', slice_id,
       'slice_name', slice_name)),
+    'query', 'SELECT * FROM slice WHERE ' ||
+      group_concat('(ts=' || slice_ts || ' AND dur=' || slice_dur || ')', ' || '),
     'start_timestamp', MIN(slice_ts),
     'end_timestamp', MAX(slice_ts + slice_dur))
   FROM (
@@ -209,6 +223,8 @@ RETURNS PROTO  AS
       'end_timestamp', slice_ts + slice_dur,
       'slice_id', slice_id,
       'slice_name', slice_name)),
+    'query', 'SELECT * FROM slice WHERE ' ||
+      group_concat('(ts=' || slice_ts || ' AND dur=' || slice_dur || ')', ' || '),
     'start_timestamp', MIN(slice_ts),
     'end_timestamp', MAX(slice_ts + slice_dur))
   FROM (
@@ -236,6 +252,8 @@ RETURNS PROTO AS
       'end_timestamp', slice_ts + slice_dur,
       'slice_id', slice_id,
       'slice_name', slice_name)),
+    'query', 'SELECT * FROM slice WHERE ' ||
+      group_concat('(ts=' || slice_ts || ' AND dur=' || slice_dur || ')', ' || '),
     'start_timestamp', MIN(slice_ts),
     'end_timestamp', MAX(slice_ts + slice_dur))
   FROM (
@@ -256,6 +274,8 @@ RETURNS PROTO AS
       'process_pid', pid,
       'start_timestamp', slice_ts, 'end_timestamp', slice_ts + slice_dur,
       'slice_id', slice_id, 'slice_name', slice_name)),
+    'query', 'SELECT * FROM slice WHERE ' ||
+      group_concat('(ts=' || slice_ts || ' AND dur=' || slice_dur || ')', ' || '),
     'start_timestamp', MIN(slice_ts),
     'end_timestamp', MAX(slice_ts + slice_dur))
   FROM (
@@ -289,6 +309,8 @@ RETURNS PROTO AS
       'process_pid', $pid,
       'start_timestamp', ts, 'end_timestamp', ts + dur,
       'slice_id', id, 'slice_name', name)),
+    'query', 'SELECT * FROM slice WHERE ' ||
+      group_concat('(ts=' || ts || ' AND dur=' || dur || ')', ' || '),
     'start_timestamp', MIN(ts),
     'end_timestamp', MAX(ts + dur))
   FROM (
@@ -314,6 +336,8 @@ RETURNS PROTO AS
       'process_pid', $pid,
       'start_timestamp', slice_ts, 'end_timestamp', slice_ts + slice_dur,
       'slice_id', slice_id, 'slice_name', slice_name)),
+    'query', 'SELECT * FROM slice WHERE ' ||
+      group_concat('(ts=' || slice_ts || ' AND dur=' || slice_dur || ')', ' || '),
     'start_timestamp', MIN(slice_ts),
     'end_timestamp', MAX(slice_ts + slice_dur))
   FROM (
