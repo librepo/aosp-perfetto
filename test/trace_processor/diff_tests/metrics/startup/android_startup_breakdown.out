@@ -136,6 +136,7 @@ android_startup {
           process_pid: 3
           thread_tid: 3
         }
+        query: "SELECT * FROM slice WHERE (ts=204000000000 AND dur=1000000000)"
         start_timestamp: 204000000000
         end_timestamp: 205000000000
       }
@@ -161,6 +162,7 @@ android_startup {
           process_pid: 3
           thread_tid: 3
         }
+        query: "SELECT * FROM slice WHERE (ts=200000000000 AND dur=2000000000)"
         start_timestamp: 200000000000
         end_timestamp: 202000000000
       }
@@ -187,6 +189,7 @@ android_startup {
           process_pid: 3
           thread_tid: 3
         }
+        query: "SELECT * FROM slice WHERE (ts=185000000000 AND dur=2000000000)"
         start_timestamp: 185000000000
         end_timestamp: 187000000000
       }
@@ -221,6 +224,7 @@ android_startup {
           process_pid: 3
           thread_tid: 3
         }
+        query: "SELECT * FROM slice WHERE (ts=188000000000 AND dur=1000000000) || (ts=191000000000 AND dur=1000000000)"
         start_timestamp: 188000000000
         end_timestamp: 192000000000
       }
@@ -247,6 +251,7 @@ android_startup {
           process_pid: 3
           thread_tid: 3
         }
+        query: "SELECT * FROM slice WHERE (ts=188000000000 AND dur=1000000000)"
         start_timestamp: 188000000000
         end_timestamp: 189000000000
       }
@@ -274,6 +279,7 @@ android_startup {
         }
         start_timestamp: 205000000000
         end_timestamp: 210000000000
+        query: "SELECT * FROM thread_state WHERE (ts=205000000000 AND dur=5000000000)"
       }
     }
     startup_type: "cold"

@@ -86,6 +86,7 @@ android_startup {
         }
         start_timestamp: 103
         end_timestamp: 107
+        query: "SELECT * FROM thread_state WHERE (ts=103 AND dur=4)"
       }
     }
   }
@@ -177,6 +178,7 @@ android_startup {
         }
         start_timestamp: 203
         end_timestamp: 207
+        query: "SELECT * FROM thread_state WHERE (ts=203 AND dur=4)"
       }
     }
   }

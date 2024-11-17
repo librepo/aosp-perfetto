@@ -51,6 +51,7 @@ android_startup {
           slice_name: "KeyguardUpdateMonitor#onAuthenticationSucceeded"
           thread_tid: 2
         }
+        query: "SELECT * FROM slice WHERE (ts=130 AND dur=3)"
         start_timestamp: 130
         end_timestamp: 133
       }

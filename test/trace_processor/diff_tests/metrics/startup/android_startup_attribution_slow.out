@@ -115,6 +115,7 @@ android_startup {
           process_pid: 3
           thread_tid: 5
         }
+        query: "SELECT * FROM slice WHERE (ts=340000000000 AND dur=50000000000)"
         start_timestamp: 340000000000
         end_timestamp: 390000000000
       }
@@ -154,6 +155,7 @@ android_startup {
           process_pid: 3
           thread_tid: 4
         }
+        query: "SELECT * FROM thread_state WHERE (ts=155000000000 AND dur=10000000000) || (ts=170000000000 AND dur=5000000000) || (ts=185000000000 AND dur=5000000000)"
         start_timestamp: 155000000000
         end_timestamp: 190000000000
       }
@@ -172,6 +174,7 @@ android_startup {
       }
       launch_dur: 999999900000000000
       trace_slice_sections {
+        query: "SELECT * FROM slice WHERE (ts=103 AND dur=4)"
         slice_section {
           start_timestamp: 200000000000
           end_timestamp: 210000000000
@@ -196,6 +199,7 @@ android_startup {
           process_pid: 3
           thread_tid: 4
         }
+        query: "SELECT * FROM slice WHERE (ts=200000000000 AND dur=10000000000) || (ts=100000000000 AND dur=1000000000) || (ts=101000000000 AND dur=1000000000)"
         start_timestamp: 100000000000
         end_timestamp: 210000000000
       }
