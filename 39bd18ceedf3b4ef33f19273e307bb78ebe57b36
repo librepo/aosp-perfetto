@@ -70,6 +70,24 @@
       "parentUuid": "b3f5e843_2b06be33",
       "revId": "39bd18ceedf3b4ef33f19273e307bb78ebe57b36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf66cbcc_2bf25df6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2024-11-18T10:52:27Z",
+      "side": 1,
+      "message": "It definitely doesn\u0027t read vendor atoms so I assume it only reads from AOSP.\n\nI\u0027m not sure what is the path of least resistance in this case but the scenario I want to avoid is when someone else (who is probably me) comes along later and updates the statsd descriptor and then has to update any code referencing integer values. I *think* a cherry pick is the solution.",
+      "parentUuid": "81730ee4_1072d0d4",
+      "revId": "39bd18ceedf3b4ef33f19273e307bb78ebe57b36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
