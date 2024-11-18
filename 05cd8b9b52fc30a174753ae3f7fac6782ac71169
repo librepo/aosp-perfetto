@@ -18,6 +18,46 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d31c9f2_738bdf03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-11-18T18:03:52Z",
+      "side": 1,
+      "message": "\\o/",
+      "revId": "05cd8b9b52fc30a174753ae3f7fac6782ac71169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ea1862_c2d1e8be",
+        "filename": "ui/src/core_plugins/track_utils/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-11-18T18:03:52Z",
+      "side": 1,
+      "message": "It feels that there is a lot of shared stuff between these two commands — probably would be worth moving this logic into a shared function?",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 50
+      },
+      "revId": "05cd8b9b52fc30a174753ae3f7fac6782ac71169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94b14d0a_361372aa",
@@ -61,6 +101,47 @@
         "endLine": 106,
         "endChar": 61
       },
+      "revId": "05cd8b9b52fc30a174753ae3f7fac6782ac71169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "414fe31a_13a16d68",
+        "filename": "ui/src/core_plugins/track_utils/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-11-18T18:03:52Z",
+      "side": 1,
+      "message": "Why is it not just `SELECT id,ts from ${dataset.query()} WHERE id \u003e ${eventId} ORDER BY ts, id LIMIT 1`?",
+      "parentUuid": "9c03e6ae_ff2c8e68",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 61
+      },
+      "revId": "05cd8b9b52fc30a174753ae3f7fac6782ac71169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c132742_24df5809",
+        "filename": "ui/src/core_plugins/track_utils/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-11-18T18:03:52Z",
+      "side": 1,
+      "message": "nit: maybeFirstRow, which would allow to merge the `numRows` and `nextEventId` into a single check: `if (row \u003d\u003d\u003d undefined || row.nextEventId \u003d\u003d\u003d null) return`;",
       "revId": "05cd8b9b52fc30a174753ae3f7fac6782ac71169",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
