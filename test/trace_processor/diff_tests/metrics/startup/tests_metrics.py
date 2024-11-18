@@ -82,6 +82,7 @@ class StartupMetrics(TestSuite):
               capacity_percent: 0.2
               current_ua: 990000
               current_avg_ua: 12
+              voltage_uv: 11800000.0
            }
            battery_counters {
               timestamp_ns: 52
@@ -89,6 +90,7 @@ class StartupMetrics(TestSuite):
               capacity_percent: 0.8
               current_ua: 710000
               current_avg_ua: 93
+              voltage_uv: 11900000.0
            }
            battery_counters {
               timestamp_ns: 80
@@ -96,16 +98,18 @@ class StartupMetrics(TestSuite):
               capacity_percent: 0.5
               current_ua: 510000
               current_avg_ua: 5
+              voltage_uv: 12000000.0
            }
            battery_counters {
               timestamp_ns: 92
               charge_counter_uah: 21
               capacity_percent: 0.3
               current_avg_ua: 25
+              voltage_uv: 12000000.0
            }
            battery_aggregates {
               avg_power_mw: 9497.722222222223
-              energy_usage_estimate: 1.3017599999999998
+              energy_usage_estimate: 18080000.0
            }
         }
         """))

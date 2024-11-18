@@ -92,20 +92,22 @@ select
  from android_battery_charge
 ), start_energy as (
   select
-  min(ts),
+  min(ts) as ts,
   energy
   from energy_counters
 ), end_energy as (
   select
-  max(ts),
+  max(ts) as ts,
   energy
   from energy_counters
 )
 select
-  -- If the battery is discharging, the start value will be greater than the end
-  -- and the estimate will report a positive value.
+  -- If the battery is discharging, the start enregy value will be greater than
+  -- the end and the estimate will report a positive value.
   -- Battery energy is in watt hours, so multiply by 3600 to convert to joules.
-  (s.energy - e.energy) * 3600 as estimate
+  -- Convert perfetto timestamp from nanoseconds to seconds.
+  -- Divide energy by seconds to report watts (joules/seconds).
+  (s.energy - e.energy) * 3600 / ((e.ts - s.ts) / 1e9) as estimate
 from start_energy s, end_energy e;
 
 DROP VIEW IF EXISTS android_batt_output;
@@ -118,7 +120,8 @@ SELECT AndroidBatteryMetric(
         'charge_counter_uah', charge_uah,
         'capacity_percent', capacity_percent,
         'current_ua', current_ua,
-        'current_avg_ua', current_avg_ua
+        'current_avg_ua', current_avg_ua,
+        'voltage_uv', voltage_uv
       )
     )
     FROM android_battery_charge
