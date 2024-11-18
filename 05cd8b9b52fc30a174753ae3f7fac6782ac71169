@@ -225,6 +225,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a019880b_81376b6d",
+        "filename": "ui/src/core_plugins/track_utils/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-18T23:48:07Z",
+      "side": 1,
+      "message": "Because you have already dropped the data with `id \u003e ${eventId}`: there is an implicit assumption there that ids are sorted.",
+      "parentUuid": "73a7af28_9fca48be",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 61
+      },
+      "revId": "05cd8b9b52fc30a174753ae3f7fac6782ac71169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c132742_24df5809",
