@@ -16,6 +16,29 @@
       "message": "PLAL, thanks!",
       "revId": "05cd8b9b52fc30a174753ae3f7fac6782ac71169",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94b14d0a_361372aa",
+        "filename": "ui/src/core_plugins/track_utils/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-18T17:01:56Z",
+      "side": 1,
+      "message": "i mainly have a question for lalit here: sorry for the ignorance, but why this is not just:\n\nSELECT id,ts from ${dataset.query()} WHERE id \u003e ${eventId} LIMIT 1?",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 61
+      },
+      "revId": "05cd8b9b52fc30a174753ae3f7fac6782ac71169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
