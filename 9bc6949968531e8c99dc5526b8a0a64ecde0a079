@@ -170,6 +170,30 @@
       },
       "revId": "9bc6949968531e8c99dc5526b8a0a64ecde0a079",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfbf69c6_b57a3a39",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 3734494
+      },
+      "writtenOn": "2024-11-18T02:03:59Z",
+      "side": 1,
+      "message": "@lalitm@google.com Sure. I\u0027ll fix it, thanks!\n\n@primiano@google.com I just wonder about that you said \"I\u0027d also consider fixing libunwindstack\". That\u0027s why I mentioned the plan. I\u0027ll take a look on the official Android issue tracker. Thanks!",
+      "parentUuid": "5652c161_87458d5b",
+      "range": {
+        "startLine": 406,
+        "startChar": 50,
+        "endLine": 417,
+        "endChar": 3
+      },
+      "revId": "9bc6949968531e8c99dc5526b8a0a64ecde0a079",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
