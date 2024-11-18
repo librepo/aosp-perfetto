@@ -16,6 +16,47 @@
       "message": "PTAL, thanks!",
       "revId": "eb9444553de8caaa5ff137eb0bd466b7677eecae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99df7640_babecbbf",
+        "filename": "ui/src/plugins/dev.perfetto.CpuSlices/cpu_slice_track.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-18T16:02:41Z",
+      "side": 1,
+      "message": "Can we just expose the colmns needed? * is relatively expensive if you don\u0027t need it.",
+      "range": {
+        "startLine": 102,
+        "startChar": 18,
+        "endLine": 102,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3e2fe773_848ff4b7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.CpuSlices/cpu_slice_track.ts",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "      src: \u0027select id, ts, dur from sched where utid !\u003d 0\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "eb9444553de8caaa5ff137eb0bd466b7677eecae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
