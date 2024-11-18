@@ -34,6 +34,24 @@
       "parentUuid": "8513c87d_9cd015af",
       "revId": "39bd18ceedf3b4ef33f19273e307bb78ebe57b36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3f5e843_2b06be33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-18T10:38:00Z",
+      "side": 1,
+      "message": "\u003e If you can point me to where this sort of thing is normally covered in the docs I\u0027ll update them.\n\nhttps://perfetto.dev/docs/contributing/common-tasks\n\n\u003e NB: the CL contains the same CAST(... AS STRING) (not TEXT) mistake that you caught for me!\n\nThanks for pointing out. Ben: suggest use of `cast_string!(\u003cmy cast thing here\u003e)` instead: as weird as it sounds, SQLite considers `CAST(... AS STRING)` to be casting to an integer...",
+      "parentUuid": "e3a6f9d4_9fa729e1",
+      "revId": "39bd18ceedf3b4ef33f19273e307bb78ebe57b36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
