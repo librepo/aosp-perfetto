@@ -18,6 +18,7 @@ import {PerfettoPlugin} from '../../public/plugin';
 import {AppImpl} from '../../core/app_impl';
 import {getTimeSpanOfSelectionOrVisibleWindow} from '../../public/utils';
 import {exists} from '../../base/utils';
+import {LONG, NUM, NUM_NULL} from '../../trace_processor/query_result';
 
 export default class implements PerfettoPlugin {
   static readonly id = 'perfetto.TrackUtils';
@@ -81,6 +82,66 @@ export default class implements PerfettoPlugin {
           .filter((option) => option !== undefined);
         const id = await ctx.omnibox.prompt('Choose a track...', options);
         id && ctx.workspace.getTrackById(id)?.pin();
+      },
+    });
+
+    ctx.commands.registerCommand({
+      id: 'perfetto.SelectNextTrackEvent',
+      name: 'Select next track event',
+      defaultHotkey: '.',
+      callback: async () => {
+        const selection = ctx.selection.selection;
+        if (selection.kind !== 'track_event') return;
+        const td = ctx.tracks.getTrack(selection.trackUri);
+        const dataset = td?.track.getDataset?.();
+        if (dataset && dataset.implements({id: NUM, ts: LONG})) {
+          const result = await ctx.engine.query(`
+            WITH
+              CTE AS (
+                SELECT
+                  id,
+                  LEAD(id) OVER (ORDER BY ts) AS nextId
+                FROM (${dataset.query()})
+              )
+            SELECT * FROM CTE WHERE id = ${selection.eventId}
+          `);
+          if (result.numRows() === 0) return;
+          const nextEventId = result.firstRow({nextId: NUM_NULL}).nextId;
+          if (nextEventId === null) return;
+          ctx.selection.selectTrackEvent(selection.trackUri, nextEventId, {
+            scrollToSelection: true,
+          });
+        }
+      },
+    });
+
+    ctx.commands.registerCommand({
+      id: 'perfetto.SelectPreviousTrackEvent',
+      name: 'Select previous track event',
+      defaultHotkey: ',',
+      callback: async () => {
+        const selection = ctx.selection.selection;
+        if (selection.kind !== 'track_event') return;
+        const td = ctx.tracks.getTrack(selection.trackUri);
+        const dataset = td?.track.getDataset?.();
+        if (dataset && dataset.implements({id: NUM, ts: LONG})) {
+          const result = await ctx.engine.query(`
+            WITH
+              CTE AS (
+                SELECT
+                  id,
+                  LAG(id) OVER (ORDER BY ts) AS prevId
+                FROM (${dataset.query()})
+              )
+            SELECT * FROM CTE WHERE id = ${selection.eventId}
+          `);
+          if (result.numRows() === 0) return;
+          const previousEventId = result.firstRow({prevId: NUM_NULL}).prevId;
+          if (previousEventId === null) return;
+          ctx.selection.selectTrackEvent(selection.trackUri, previousEventId, {
+            scrollToSelection: true,
+          });
+        }
       },
     });
   }
