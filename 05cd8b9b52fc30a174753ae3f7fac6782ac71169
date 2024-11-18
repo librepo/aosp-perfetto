@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2185bff_68e5895b",
+        "filename": "ui/src/core_plugins/track_utils/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-18T21:11:06Z",
+      "side": 1,
+      "message": "Good point, refactored out the duplication.",
+      "parentUuid": "15ea1862_c2d1e8be",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 50
+      },
+      "revId": "05cd8b9b52fc30a174753ae3f7fac6782ac71169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94b14d0a_361372aa",
@@ -153,6 +177,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5792399_f23efb5b",
+        "filename": "ui/src/core_plugins/track_utils/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-18T21:11:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5e3f9c71_a64c99c9",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 61
+      },
+      "revId": "05cd8b9b52fc30a174753ae3f7fac6782ac71169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c132742_24df5809",
@@ -166,6 +214,24 @@
       "writtenOn": "2024-11-18T18:03:52Z",
       "side": 1,
       "message": "nit: maybeFirstRow, which would allow to merge the `numRows` and `nextEventId` into a single check: `if (row \u003d\u003d\u003d undefined || row.nextEventId \u003d\u003d\u003d null) return`;",
+      "revId": "05cd8b9b52fc30a174753ae3f7fac6782ac71169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "701529ca_fc71ccd6",
+        "filename": "ui/src/core_plugins/track_utils/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-18T21:11:06Z",
+      "side": 1,
+      "message": "Ah, I see you added this recently. Nice!",
+      "parentUuid": "4c132742_24df5809",
       "revId": "05cd8b9b52fc30a174753ae3f7fac6782ac71169",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
