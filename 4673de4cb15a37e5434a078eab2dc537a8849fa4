@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a609079e_fd11c0b8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/latency.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-18T14:44:47Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 16,
+        "startChar": 39,
+        "endLine": 23,
+        "endChar": 40
+      },
+      "revId": "4673de4cb15a37e5434a078eab2dc537a8849fa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "325ea294_60759abe",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/latency.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-18T14:44:47Z",
+      "side": 1,
+      "message": "nit: ws",
+      "revId": "4673de4cb15a37e5434a078eab2dc537a8849fa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
