@@ -16,6 +16,24 @@
       "message": "+Simon: I think you said we should not be using numbers for atoms: can you please suggest the process we should follow instead?",
       "revId": "39bd18ceedf3b4ef33f19273e307bb78ebe57b36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3a6f9d4_9fa729e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2024-11-18T10:31:26Z",
+      "side": 1,
+      "message": "We should update the atom descriptors in Perfetto.\n\nI think it\u0027s just `tools/update-statsd-descriptor` and commit.\n\nIf you can point me to where this sort of thing is normally covered in the docs I\u0027ll update them.\n\nNB: the CL contains the same `CAST(... AS STRING)` (not `TEXT`) mistake that you caught for me!",
+      "parentUuid": "8513c87d_9cd015af",
+      "revId": "39bd18ceedf3b4ef33f19273e307bb78ebe57b36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
