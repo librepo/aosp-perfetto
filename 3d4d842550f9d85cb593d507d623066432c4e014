@@ -1,0 +1,350 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7477ddf_a132ddb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-18T14:41:22Z",
+      "side": 1,
+      "message": "Thanks a lot for this, only minor comments, great work!",
+      "revId": "3d4d842550f9d85cb593d507d623066432c4e014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c91391c_abda5bf7",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-18T14:41:22Z",
+      "side": 1,
+      "message": "Nit: I would add one comment for each field, prefixed with:\n\n`If this clone is the result of a trigger, `",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 0
+      },
+      "revId": "3d4d842550f9d85cb593d507d623066432c4e014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "424cbda0_39904b76",
+        "filename": "protos/perfetto/common/observable_events.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-18T14:41:22Z",
+      "side": 1,
+      "message": "Nit: I would put a comment on each field.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 0
+      },
+      "revId": "3d4d842550f9d85cb593d507d623066432c4e014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "521f9f89_9e78b1d6",
+        "filename": "protos/perfetto/ipc/consumer_port.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-18T14:41:22Z",
+      "side": 1,
+      "message": "Nit: I would put a comment on each field",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9cffef5e_6cbcb3af",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/ipc/consumer_port.proto",
+              "range": {
+                "startLine": 308,
+                "startChar": 0,
+                "endLine": 309,
+                "endChar": 0
+              },
+              "replacement": "  // If set, all four fields represent a trigger that caused a clone operation,\n  // and will be used to populate the CloneTrigger message in the trace proto.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3d4d842550f9d85cb593d507d623066432c4e014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ef351f0_8c68bfa4",
+        "filename": "src/perfetto_cmd/perfetto_cmd.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-18T14:41:22Z",
+      "side": 1,
+      "message": "Nit: Why the forward declaration? I would just define the structure here",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "3d4d842550f9d85cb593d507d623066432c4e014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "086ebe44_454067bd",
+        "filename": "src/perfetto_cmd/perfetto_cmd.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-18T14:41:22Z",
+      "side": 1,
+      "message": "\u003d 0",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aa661ef4_641f7a2c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.h",
+              "range": {
+                "startLine": 204,
+                "startChar": 0,
+                "endLine": 205,
+                "endChar": 0
+              },
+              "replacement": "    uint64_t boot_time_ns \u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3d4d842550f9d85cb593d507d623066432c4e014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c487b8d1_969cd90b",
+        "filename": "src/perfetto_cmd/perfetto_cmd.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-18T14:41:22Z",
+      "side": 1,
+      "message": "\u003d 0",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "59754ef1_5f15eb69",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.h",
+              "range": {
+                "startLine": 207,
+                "startChar": 0,
+                "endLine": 208,
+                "endChar": 0
+              },
+              "replacement": "    uid_t producer_uid \u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3d4d842550f9d85cb593d507d623066432c4e014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1899c487_4d63837a",
+        "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-18T14:41:22Z",
+      "side": 1,
+      "message": "Nit: Even if the current implementation only sets other arguments if `clone_trigger_name` is not empty, I would not make this assumption here and check and set the argument one by one, like\n\n```\n  if (!args.clone_trigger_name.empty()) {\n￼    req.set_clone_trigger_name(args.clone_trigger_name);\n  }\n  if (!args.clone_trigger_producer_name.empty()) {\n    req.set_clone_trigger_producer_name(args.clone_trigger_producer_name);\n  }\n  if (args.clone_trigger_trusted_producer_uid) {\n    req.set_clone_trigger_trusted_producer_uid(\n\n        static_cast\u003cint32_t\u003e(args.clone_trigger_trusted_producer_uid));\n  }\n  if (args.clone_trigger_boot_time_ns) {\n    req.set_clone_trigger_boot_time_ns(args.clone_trigger_boot_time_ns);\n  }\n```",
+      "range": {
+        "startLine": 482,
+        "startChar": 0,
+        "endLine": 489,
+        "endChar": 0
+      },
+      "revId": "3d4d842550f9d85cb593d507d623066432c4e014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31074f50_27f1e820",
+        "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-18T14:41:22Z",
+      "side": 1,
+      "message": "Same here, I would check and set the fields one by one.",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 0
+      },
+      "revId": "3d4d842550f9d85cb593d507d623066432c4e014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd2f6645_32d24316",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-18T14:41:22Z",
+      "side": 1,
+      "message": "How about a couple of unittests in tracing_service_impl_unittest?\n\nOne that checks that the consumer receives an ObservableEvents with some info when a clone trigger happens (we don\u0027t actually have to clone in this test) and another one that checks that the new args passed to CloneSession end up in the cloned traces?",
+      "revId": "3d4d842550f9d85cb593d507d623066432c4e014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d3ac4f7_5279b377",
+        "filename": "test/cmdline_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-18T14:41:22Z",
+      "side": 1,
+      "message": "I would not assume that the first trace has two received triggers and the second has zero. I would put all the received triggers on a vector and check that we have those two.\n\nSimilarly, I would not assume that the first trace has clone_snapshot_trigger \u003d\u003d \"trigger_name_2\" and the second has clone_snapshot_trigger \u003d\u003d \"trigger_name_1\".\nI would check that the clone_snapshot_trigger from the first and second trace are \"trigger_name_1\" and \"trigger_name_2\" in any order.",
+      "range": {
+        "startLine": 978,
+        "startChar": 0,
+        "endLine": 981,
+        "endChar": 0
+      },
+      "revId": "3d4d842550f9d85cb593d507d623066432c4e014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f52a8be_ecc889dd",
+        "filename": "test/cmdline_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-18T14:41:22Z",
+      "side": 1,
+      "message": "ASSERT_EQ",
+      "range": {
+        "startLine": 991,
+        "startChar": 2,
+        "endLine": 991,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f9bb31fb_989eddc7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/cmdline_integrationtest.cc",
+              "range": {
+                "startLine": 991,
+                "startChar": 0,
+                "endLine": 992,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_EQ(clone_trigger_packets.size(), 1ul);\n"
+            },
+            {
+              "path": "test/cmdline_integrationtest.cc",
+              "range": {
+                "startLine": 1014,
+                "startChar": 0,
+                "endLine": 1015,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_EQ(clone_trigger_packets_2.size(), 1ul);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3d4d842550f9d85cb593d507d623066432c4e014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
