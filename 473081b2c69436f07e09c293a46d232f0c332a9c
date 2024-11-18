@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc9548c8_9820276e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-18T10:36:38Z",
+      "side": 1,
+      "message": "Unfortunately while the max value is corrected, the avg is now meaningless because it\u0027s an average across different processes.\n\nI\u0027d rather keep this as-is unless you want to change the whole metric to add the breakdown by process.",
+      "revId": "473081b2c69436f07e09c293a46d232f0c332a9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
