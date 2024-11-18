@@ -52,6 +52,24 @@
       "parentUuid": "e3a6f9d4_9fa729e1",
       "revId": "39bd18ceedf3b4ef33f19273e307bb78ebe57b36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81730ee4_1072d0d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1029226
+      },
+      "writtenOn": "2024-11-18T10:41:07Z",
+      "side": 1,
+      "message": "Thanks folks - the enum value for \u00274\u0027 is currently not in AOSP - will updating the atoms still work in that case (I thought I read it only oulled from AOSP, which makes sense). I guess I can cherry pick it, but not sure if that might cause conflicts later on?\n\nThanks for the pointer on STRING! vs TEXT!",
+      "parentUuid": "b3f5e843_2b06be33",
+      "revId": "39bd18ceedf3b4ef33f19273e307bb78ebe57b36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
