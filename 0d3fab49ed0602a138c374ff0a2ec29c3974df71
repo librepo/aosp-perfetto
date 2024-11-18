@@ -40,6 +40,30 @@
       ],
       "revId": "0d3fab49ed0602a138c374ff0a2ec29c3974df71",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e381895d_c690d010",
+        "filename": "ui/src/trace_processor/dataset.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-18T10:56:48Z",
+      "side": 1,
+      "message": "You\u0027re right, it seems the convention is to use PascalCase for namespaces (see https://www.typescriptlang.org/docs/handbook/namespaces.html#namespacing), so I\u0027ve switched to `Ds`. Primiano commented previously that `Dataset` was too verbose as `Dataset.Dataset` seems silly.",
+      "parentUuid": "e915d2a1_9e2c8d61",
+      "range": {
+        "startLine": 19,
+        "startChar": 17,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "0d3fab49ed0602a138c374ff0a2ec29c3974df71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
