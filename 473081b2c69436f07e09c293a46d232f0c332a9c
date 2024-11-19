@@ -16,6 +16,24 @@
       "message": "Unfortunately while the max value is corrected, the avg is now meaningless because it\u0027s an average across different processes.\n\nI\u0027d rather keep this as-is unless you want to change the whole metric to add the breakdown by process.",
       "revId": "473081b2c69436f07e09c293a46d232f0c332a9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70f0bac8_fb7cd3cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2017555
+      },
+      "writtenOn": "2024-11-19T08:30:54Z",
+      "side": 1,
+      "message": "I updated the query sql. The new query fetches the GCA process which has the maximum rss value. The process which has the maximum rss value should be the launched one. The average value still makes sense in this case.",
+      "parentUuid": "fc9548c8_9820276e",
+      "revId": "473081b2c69436f07e09c293a46d232f0c332a9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
