@@ -1,0 +1,177 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f67d1c4_3465a15c",
+        "filename": "ui/src/plugins/dev.perfetto.ProcessThreadGroups/open_path_explorer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-19T12:23:20Z",
+      "side": 1,
+      "message": "UI plugins should *not* be using the ftrace_event table. Any ftrace events which need to be used in the UI should be parsed into strongly typed tables in trace processor and then those tables should be used here.",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "00a29466_b3a22c83",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.ProcessThreadGroups/open_path_explorer.ts",
+              "range": {
+                "startLine": 285,
+                "startChar": 0,
+                "endLine": 287,
+                "endChar": 0
+              },
+              "replacement": "    select count(event.id) as numEvents\n    from event join thread using (utid)\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ProcessThreadGroups/open_path_explorer.ts",
+              "range": {
+                "startLine": 288,
+                "startChar": 0,
+                "endLine": 289,
+                "endChar": 0
+              },
+              "replacement": "      event.name \u003d\u003d \"do_sys_open\" and\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ProcessThreadGroups/open_path_explorer.ts",
+              "range": {
+                "startLine": 296,
+                "startChar": 0,
+                "endLine": 298,
+                "endChar": 0
+              },
+              "replacement": "        event.id as id,\n        event.ts as ts,\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ProcessThreadGroups/open_path_explorer.ts",
+              "range": {
+                "startLine": 301,
+                "startChar": 0,
+                "endLine": 303,
+                "endChar": 0
+              },
+              "replacement": "        to_ftrace(event.id) as args\n        from event\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ProcessThreadGroups/open_path_explorer.ts",
+              "range": {
+                "startLine": 307,
+                "startChar": 0,
+                "endLine": 308,
+                "endChar": 0
+              },
+              "replacement": "        event.name \u003d \"do_sys_open\" and\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c6fe395f5f93d821f428f6fdcffae823c47ecc7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9ef9356_3e86674c",
+        "filename": "ui/src/plugins/dev.perfetto.ProcessThreadGroups/open_path_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-19T12:23:20Z",
+      "side": 1,
+      "message": "IMO you really should *not* be implementing this from scratch. Please just use BaseSliceTrack: there are a bunch of bad patterns in your code below.",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "88ea8c63_005aff46",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.ProcessThreadGroups/open_path_track.ts",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "export class OpenPathRawTrack {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c6fe395f5f93d821f428f6fdcffae823c47ecc7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ee69e4f_8cc1bd7c",
+        "filename": "ui/src/plugins/dev.perfetto.ProcessThreadGroups/open_path_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-19T12:23:20Z",
+      "side": 1,
+      "message": "This is not the way to do this, this will cause flicker and a very very inefficient way to do this. Pleas euse BaseSliceTrack which does this for you, don\u0027t reinvent the wheel.",
+      "range": {
+        "startLine": 83,
+        "startChar": 29,
+        "endLine": 83,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5833196b_282a92bc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.ProcessThreadGroups/open_path_track.ts",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "    const utidFilter \u003d this.utid \u003d\u003d\u003d undefined ? \u0027\u0027 : `utid \u003d ${this.utid}`;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ProcessThreadGroups/open_path_track.ts",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "        name \u003d \"do_sys_open\" and ts \u003e\u003d ${start} and ts \u003c\u003d ${end} and ${utidFilter}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c6fe395f5f93d821f428f6fdcffae823c47ecc7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
