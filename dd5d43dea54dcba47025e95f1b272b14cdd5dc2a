@@ -44,6 +44,24 @@
       ],
       "revId": "dd5d43dea54dcba47025e95f1b272b14cdd5dc2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1355737_8ed2aa3d",
+        "filename": "test/trace_processor/diff_tests/metrics/startup/android_startup_battery.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1868885
+      },
+      "writtenOn": "2024-11-19T03:49:05Z",
+      "side": 1,
+      "message": "Seems reasonable to me. I\u0027m not sure what usual values for charge_counter are either, but it seems good enough as test data anyway.",
+      "parentUuid": "1ef4df5d_41da0523",
+      "revId": "dd5d43dea54dcba47025e95f1b272b14cdd5dc2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
