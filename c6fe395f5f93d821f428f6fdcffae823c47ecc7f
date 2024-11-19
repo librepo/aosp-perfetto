@@ -3,6 +3,182 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "299fb530_ff15d41f",
+        "filename": "ui/src/plugins/dev.perfetto.ProcessThreadGroups/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-19T20:20:07Z",
+      "side": 1,
+      "message": "This needs to live in its own plugin. The entire point of plugins is that people can have their own independent code without having to touch central code like this.",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f4f9ecb3_bf139eab",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.ProcessThreadGroups/index.ts",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ProcessThreadGroups/index.ts",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ProcessThreadGroups/index.ts",
+              "range": {
+                "startLine": 161,
+                "startChar": 0,
+                "endLine": 171,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "c6fe395f5f93d821f428f6fdcffae823c47ecc7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e29250cc_acdd59ef",
+        "filename": "ui/src/plugins/dev.perfetto.ProcessThreadGroups/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-19T20:20:07Z",
+      "side": 1,
+      "message": "You don\u0027t need this, this is totally redundant.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 69
+      },
+      "revId": "c6fe395f5f93d821f428f6fdcffae823c47ecc7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a753d69_d6d59e32",
+        "filename": "ui/src/plugins/dev.perfetto.ProcessThreadGroups/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-19T20:20:07Z",
+      "side": 1,
+      "message": "You don\u0027t need this. Just change your query above to:\n```\nselect distinct utid from ftrace_event where name \u003d \u0027do_sys_open\u0027\n```",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dac1adaf_df0247a2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.ProcessThreadGroups/index.ts",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "          from ftrace_event where name \u003d \"do_sys_open\" and ts \u003e\u003d ${start} and ts \u003c\u003d ${end};`);\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.ProcessThreadGroups/index.ts",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "  for (; it.valid(); it.next()) {\n    const utid \u003d it.utid;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c6fe395f5f93d821f428f6fdcffae823c47ecc7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4c9d279_075aeab6",
+        "filename": "ui/src/plugins/dev.perfetto.ProcessThreadGroups/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-19T20:20:07Z",
+      "side": 1,
+      "message": "You should consider creating a table of the `do_sys_open` slices to make your track queries more efficient.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4498cff6_da334c5d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.ProcessThreadGroups/index.ts",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "  for (; it.valid(); it.next()) {\n    const utid \u003d it.utid;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c6fe395f5f93d821f428f6fdcffae823c47ecc7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f67d1c4_3465a15c",
         "filename": "ui/src/plugins/dev.perfetto.ProcessThreadGroups/open_path_explorer.ts",
         "patchSetId": 2
@@ -78,6 +254,54 @@
           ]
         }
       ],
+      "revId": "c6fe395f5f93d821f428f6fdcffae823c47ecc7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "172aed09_b31a0808",
+        "filename": "ui/src/plugins/dev.perfetto.ProcessThreadGroups/open_path_explorer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-19T20:20:07Z",
+      "side": 1,
+      "message": "Let me rescind this comment actually. The more I think about the more I feel it\u0027s maybe fine.",
+      "parentUuid": "3f67d1c4_3465a15c",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 43
+      },
+      "revId": "c6fe395f5f93d821f428f6fdcffae823c47ecc7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f452179_4a1b2fe5",
+        "filename": "ui/src/plugins/dev.perfetto.ProcessThreadGroups/open_path_explorer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-19T20:20:07Z",
+      "side": 1,
+      "message": "I rescind this comment. The more I think about, the more I feel it\u0027s probably fine.",
+      "parentUuid": "3f67d1c4_3465a15c",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 43
+      },
       "revId": "c6fe395f5f93d821f428f6fdcffae823c47ecc7f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
