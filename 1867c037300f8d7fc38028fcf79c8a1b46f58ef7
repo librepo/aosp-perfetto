@@ -266,6 +266,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b7ee488_c05953cc",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-19T11:37:09Z",
+      "side": 1,
+      "message": "Not just this, all the below IMO should be moved as well.",
+      "parentUuid": "a6570c2c_90cfec9e",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "1867c037300f8d7fc38028fcf79c8a1b46f58ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b34bd249_8535a170",
         "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
         "patchSetId": 4
