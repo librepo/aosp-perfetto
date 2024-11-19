@@ -51,6 +51,7 @@ import {featureFlags} from './feature_flags';
 import {SerializedAppState} from './state_serialization_schema';
 import {PostedTrace} from './trace_source';
 import {PerfManager} from './perf_manager';
+import {DurationPrecision, TimestampFormat} from '../public/app';
 
 /**
  * Handles the per-trace state of the UI
@@ -472,6 +473,22 @@ export class TraceImpl implements Trace {
   // Nothing other than AppImpl should ever refer to this, hence the __ name.
   get __traceCtxForApp() {
     return this.traceCtx;
+  }
+
+  get timestampFormat() {
+    return this.appImpl.timestampFormat;
+  }
+
+  set timestampFormat(format: TimestampFormat) {
+    this.appImpl.timestampFormat = format;
+  }
+
+  get durationPrecision() {
+    return this.appImpl.durationPrecision;
+  }
+
+  set durationPrecision(precision: DurationPrecision) {
+    this.appImpl.durationPrecision = precision;
   }
 }
 

@@ -27,10 +27,10 @@ import {
 } from './base_slice_track';
 import {ThreadSliceDetailsPanel} from './thread_slice_details_tab';
 import {NewTrackArgs} from './track';
-import {renderDuration} from './widgets/duration';
 import {TraceImpl} from '../core/trace_impl';
 import {assertIsInstance} from '../base/logging';
 import {SourceDataset, Dataset} from '../trace_processor/dataset';
+import {formatDuration} from '../public/lib/time_utils';
 
 export const NAMED_ROW = {
   // Base columns (tsq, ts, dur, id, depth).
@@ -66,7 +66,7 @@ export abstract class NamedSliceTrack<
     } else if (flags & SLICE_FLAGS_INSTANT) {
       duration = 'Instant';
     } else {
-      duration = renderDuration(dur);
+      duration = formatDuration(this.trace, dur);
     }
     args.tooltip = [`${title} - [${duration}]`];
   }
