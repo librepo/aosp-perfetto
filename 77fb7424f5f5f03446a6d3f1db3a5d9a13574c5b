@@ -16,6 +16,165 @@
       "message": "PTAL, thanks!",
       "revId": "77fb7424f5f5f03446a6d3f1db3a5d9a13574c5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb73ea9_88c6ac05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-19T21:33:40Z",
+      "side": 1,
+      "message": "Most of the changes make sense to me (%1 comment).\n\nNot sure I wouldhave touched frontend/widgets now. Maybe we need to finish the discussion on where we want things to go (that \"take 3\" doc we started) as I feel we\u0027ll move them soon again.",
+      "revId": "77fb7424f5f5f03446a6d3f1db3a5d9a13574c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1b244e9_e3db0f2f",
+        "filename": "python/tools/check_imports.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-19T21:33:40Z",
+      "side": 1,
+      "message": "yeah we should figure out what to do here. I also noticed they are a mess. let\u0027s discuss offline? i was deliberately keeping those last for this reason :)",
+      "range": {
+        "startLine": 137,
+        "startChar": 6,
+        "endLine": 137,
+        "endChar": 72
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4680757b_f58a0ff7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "python/tools/check_imports.py",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "77fb7424f5f5f03446a6d3f1db3a5d9a13574c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64dea937_4ccccd9a",
+        "filename": "ui/src/core/app_impl.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-19T21:33:40Z",
+      "side": 1,
+      "message": "shouldn\u0027t these go under timeline?\nSeems more natural to me to expect these to be under trace.timeline.timestampxxx\nI also feel leaves the trace/app object more consistent, as it\u0027s mainly a root-level directory of domains (the various managers)",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e82ee764_758763af",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/core/app_impl.ts",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "  DurationPrecision,\n  DurationPrecisionManager,\n  TimestampFormat,\n  TimestampFormatManager,\n"
+            },
+            {
+              "path": "ui/src/core/app_impl.ts",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "  readonly timestampFormatManager: TimestampFormatManager;\n  readonly durationPrecisionManager: DurationPrecisionManager;\n"
+            },
+            {
+              "path": "ui/src/core/app_impl.ts",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "    this.timestampFormatManager \u003d new TimestampFormatManager();\n    this.durationPrecisionManager \u003d new DurationPrecisionManager();\n"
+            },
+            {
+              "path": "ui/src/core/app_impl.ts",
+              "range": {
+                "startLine": 325,
+                "startChar": 0,
+                "endLine": 326,
+                "endChar": 0
+              },
+              "replacement": "    return this.appCtx.timestampFormatManager.timestampFormat;\n"
+            },
+            {
+              "path": "ui/src/core/app_impl.ts",
+              "range": {
+                "startLine": 329,
+                "startChar": 0,
+                "endLine": 330,
+                "endChar": 0
+              },
+              "replacement": "    this.appCtx.timestampFormatManager.timestampFormat \u003d format;\n"
+            },
+            {
+              "path": "ui/src/core/app_impl.ts",
+              "range": {
+                "startLine": 333,
+                "startChar": 0,
+                "endLine": 334,
+                "endChar": 0
+              },
+              "replacement": "    return this.appCtx.durationPrecisionManager.durationPrecision;\n"
+            },
+            {
+              "path": "ui/src/core/app_impl.ts",
+              "range": {
+                "startLine": 337,
+                "startChar": 0,
+                "endLine": 338,
+                "endChar": 0
+              },
+              "replacement": "    this.appCtx.durationPrecisionManager.durationPrecision \u003d precision;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "77fb7424f5f5f03446a6d3f1db3a5d9a13574c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
