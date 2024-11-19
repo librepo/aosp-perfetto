@@ -16,6 +16,31 @@
 INCLUDE PERFETTO MODULE time.conversion;
 INCLUDE PERFETTO MODULE android.frames.timeline;
 
+-- `actual_frame_timeline_slice` returns the same slice name for different layer IDs or tracks.
+-- This happens because there can be multiple slices associated with a single frame_id.
+-- We are interested in unique names(frame_id) and the respective counts.
+CREATE PERFETTO TABLE _distinct_from_actual_timeline_slice AS
+SELECT
+    cast_int!(name) AS frame_id,
+    MIN(id) AS id,
+    MIN(ts) AS ts,
+    MAX(dur) AS dur,
+    MAX(ts + dur) AS ts_end,
+    count() AS count
+FROM actual_frame_timeline_slice
+GROUP BY 1;
+
+-- `expected_frame_timeline_slice` returns the same slice name for different tracks.
+-- This happens because there can be multiple slices associated with a single frame_id.
+-- We are interested in unique names(frame_id) and the respective counts.
+CREATE PERFETTO TABLE _distinct_from_expected_timeline_slice AS
+SELECT
+    cast_int!(name) AS frame_id,
+    id,
+    count() AS count
+FROM expected_frame_timeline_slice
+GROUP BY 1;
+
 -- The amount by which each frame missed of hit its deadline. Negative if the
 -- deadline was not missed. Frames are considered janky if `overrun` is
 -- positive.
