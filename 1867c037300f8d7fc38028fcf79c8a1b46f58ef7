@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08b7e4c1_45b4da7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-11-19T10:10:35Z",
+      "side": 1,
+      "message": "@lalitm@google.com I tried the span_join approach, but it will not work for this use-case. As a known limitation of span_join, if there are overlapping spans in the tables, the output may be incorrect.\n\nAnd indeed the output does not match the expected value based on the sample trace that was considered.\nI have modified the original query by incoroporting review suggestions by Nicolo.",
+      "revId": "1867c037300f8d7fc38028fcf79c8a1b46f58ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

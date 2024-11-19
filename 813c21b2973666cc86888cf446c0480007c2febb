@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d27114e_15320782",
+        "filename": "protos/perfetto/metrics/android/android_blocking_calls_cuj_per_frame_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-11-19T10:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "151c8537_c3e00c53",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 52
+      },
+      "revId": "813c21b2973666cc86888cf446c0480007c2febb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f09eda1b_31b09588",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-15T08:59:49Z",
       "side": 1,
       "message": "we were talking about aggregating per cuj name right? IF that\u0027s the case, we probably don\u0027t want to have begin/end vsync here",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 33
+      },
+      "revId": "813c21b2973666cc86888cf446c0480007c2febb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce8cf57c_c6901623",
+        "filename": "protos/perfetto/metrics/android/android_blocking_calls_cuj_per_frame_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-11-19T10:10:35Z",
+      "side": 1,
+      "message": "Removed, had added it just for testing.",
+      "parentUuid": "f09eda1b_31b09588",
       "range": {
         "startLine": 35,
         "startChar": 4,
@@ -88,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ab62244_66bbfea6",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-11-19T10:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab03f6e0_84be5622",
+      "range": {
+        "startLine": 345,
+        "startChar": 5,
+        "endLine": 345,
+        "endChar": 39
+      },
+      "revId": "813c21b2973666cc86888cf446c0480007c2febb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7577fd7d_e02a44cf",
@@ -125,6 +197,30 @@
           ]
         }
       ],
+      "revId": "813c21b2973666cc86888cf446c0480007c2febb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee1ef07f_f5b2113d",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-11-19T10:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7577fd7d_e02a44cf",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 4
+      },
       "revId": "813c21b2973666cc86888cf446c0480007c2febb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -180,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5062e716_9eb212b6",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-11-19T10:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "add35ff0_a36e8a3c",
+      "range": {
+        "startLine": 105,
+        "startChar": 25,
+        "endLine": 105,
+        "endChar": 27
+      },
+      "revId": "813c21b2973666cc86888cf446c0480007c2febb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f62c660_38a00124",
@@ -221,6 +341,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03b79ead_a904cfb0",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-11-19T10:10:35Z",
+      "side": 1,
+      "message": "No longer needed.",
+      "parentUuid": "1f62c660_38a00124",
+      "range": {
+        "startLine": 106,
+        "startChar": 64,
+        "endLine": 106,
+        "endChar": 70
+      },
+      "revId": "813c21b2973666cc86888cf446c0480007c2febb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59eaffa3_dbba57a4",
@@ -234,6 +378,30 @@
       "writtenOn": "2024-10-15T08:59:49Z",
       "side": 1,
       "message": "instead of this, I wonder if it\u0027s just easier to create an intermediate table of blocking calls capped by the frame boundaries (as we are doing with blocking calls and cuj boundaries in the other metric). The end result should be the same, but it\u0027s probably a bit easier to understand?\n\nSo.. I think the sql could be simplified a bit by using the following tables instead:\n\n- cuj: id, name, ts, dur (already available)\n- blocking_calls_per_frame: frame_id, blocking_call_name, ts, dur (where ts and dur needs to be capped by the frame boundaries)\n- frames_per_cuj: cuj_id, frame_id\n\nWe shouldn\u0027t need to cap the blocking calls further on CUJ boundaries, as we\u0027re already using frame boundaries to define when a CUJ ends",
+      "range": {
+        "startLine": 107,
+        "startChar": 7,
+        "endLine": 109,
+        "endChar": 11
+      },
+      "revId": "813c21b2973666cc86888cf446c0480007c2febb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29ba98bf_5ff8c4b9",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-11-19T10:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59eaffa3_dbba57a4",
       "range": {
         "startLine": 107,
         "startChar": 7,
@@ -291,6 +459,30 @@
           ]
         }
       ],
+      "revId": "813c21b2973666cc86888cf446c0480007c2febb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db904d2f_21d7c73e",
+        "filename": "src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_per_frame_metric.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-11-19T10:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd82bd11_aea1cbfd",
+      "range": {
+        "startLine": 141,
+        "startChar": 5,
+        "endLine": 152,
+        "endChar": 9
+      },
       "revId": "813c21b2973666cc86888cf446c0480007c2febb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
