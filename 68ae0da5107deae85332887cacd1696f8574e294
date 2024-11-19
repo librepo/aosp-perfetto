@@ -50,6 +50,30 @@
       ],
       "revId": "68ae0da5107deae85332887cacd1696f8574e294",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fef404a8_67ca09cb",
+        "filename": "ui/src/plugins/dev.perfetto.SqlModules/index.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-11-19T15:50:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "796c229d_f5611c0f",
+      "range": {
+        "startLine": 30,
+        "startChar": 47,
+        "endLine": 34,
+        "endChar": 8
+      },
+      "revId": "68ae0da5107deae85332887cacd1696f8574e294",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
