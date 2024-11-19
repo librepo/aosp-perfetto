@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b599ab49_0cd60ea4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3245829
+      },
+      "writtenOn": "2024-11-19T09:07:19Z",
+      "side": 1,
+      "message": "Somehow my 2 local commits are merged into 1 CL when uploading them. I\u0027m trying to fix it.",
+      "revId": "13ccb55bfed1ce4d0cb34ac57b6be708c1e8e1a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
