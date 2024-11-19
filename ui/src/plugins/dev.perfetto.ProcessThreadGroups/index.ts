@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import m from 'mithril';
 import {Trace} from '../../public/trace';
 import {PerfettoPlugin} from '../../public/plugin';
 import {
@@ -20,6 +21,9 @@ import {
 } from '../../public/standard_groups';
 import {TrackNode} from '../../public/workspace';
 import {NUM, STR, STR_NULL} from '../../trace_processor/query_result';
+import {OpenPathRawTrack} from './open_path_track';
+import {OpenPathExplorer, OpenPathExplorerCache} from './open_path_explorer';
+import {createStore} from '../../base/store';
 
 function stripPathFromExecutable(path: string) {
   if (path[0] === '/') {
@@ -35,6 +39,89 @@ function getThreadDisplayName(threadName: string | undefined, tid: number) {
   } else {
     return `Thread ${tid}`;
   }
+}
+
+async function addDoSysOpenTrack(
+  trace: Trace,
+  threadGroups: Map<number, TrackNode>,
+) {
+  const title = `Open Path Track`;
+  const start = trace.traceInfo.start;
+  const end = trace.traceInfo.end;
+  const queryRes = await trace.engine.query(`
+          select
+            utid
+          from ftrace_event
+          where
+            ftrace_event.name = "do_sys_open" and
+            ftrace_event.ts >= ${start} and ftrace_event.ts <= ${end}
+          group by utid;`);
+  const it = queryRes.iter({
+    utid: NUM,
+  });
+
+  // Each utid should have a track
+  const threadEventList: Set<number> = new Set();
+  for (let row = 0; it.valid(); it.next(), row++) {
+    threadEventList.add(it.utid);
+  }
+
+  for (const utid of threadEventList) {
+    // Try to get thread group track
+    const threadGroupTrack = threadGroups.get(utid);
+    if (threadGroupTrack) {
+      threadGroupTrack.headless = false;
+
+      const uri =
+        `dev.perfetto.ProcessThreadGroups#OpenPathTrack` +
+        utid.toLocaleString();
+
+      trace.tracks.registerTrack({
+        uri,
+        title,
+        tags: {
+          utid: utid,
+          groupName: 'Do sys open events',
+        },
+        track: new OpenPathRawTrack(trace.engine, utid),
+      });
+
+      const trackSysOpen = new TrackNode({uri, title: 'do_sys_open_track'});
+      threadGroupTrack.addChildLast(trackSysOpen);
+    }
+  }
+
+  const OpenPathUri = 'perfetto.ProcessThreadGroups#OpenPathTab';
+  const filterStore = createStore({
+    excludeList: [],
+  });
+  trace.trash.use(filterStore);
+  const cache: OpenPathExplorerCache = {
+    state: 'blank',
+    counters: [],
+  };
+
+  trace.tabs.registerTab({
+    uri: OpenPathUri,
+    isEphemeral: false,
+    content: {
+      render: () =>
+        m(OpenPathExplorer, {
+          filterStore,
+          cache,
+          trace,
+        }),
+      getTitle: () => 'Open Path',
+    },
+  });
+
+  trace.commands.registerCommand({
+    id: 'perfetto.ProcessThreadGroups#ShowOpenPathTab',
+    name: 'Show open path tab',
+    callback: () => {
+      trace.tabs.showTab(OpenPathUri);
+    },
+  });
 }
 
 // This plugin is responsible for organizing all process and thread groups
@@ -71,6 +158,16 @@ export default class implements PerfettoPlugin {
       processGroups.forEach(removeIfEmpty);
       threadGroups.forEach(removeIfEmpty);
     });
+
+    ctx.commands.registerCommand({
+      id: 'dev.perfetto.ThreadOpenPath#AttachOpenPathToThread',
+      name: 'Add track: OpenPathToThread',
+      callback: async () => {
+        console.log('start query!');
+        addDoSysOpenTrack(ctx, threadGroups);
+      },
+    });
+    console.log('command registered!');
   }
 
   private async addKernelThreadGrouping(
