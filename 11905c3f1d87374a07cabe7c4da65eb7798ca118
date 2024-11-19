@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b769c16_2d70cf88",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-19T11:36:13Z",
+      "side": 1,
+      "message": "Is there a way we can rebase the android_frames to be based on this? To me it seems like we are replicating a lot of logic there here.",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2eda5cb4_bfcc9d88",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 175,
+                "startChar": 0,
+                "endLine": 187,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 189,
+                "startChar": 0,
+                "endLine": 218,
+                "endChar": 0
+              },
+              "replacement": "    ts,\n    dur,\n    do_frame_id,\n    draw_frame_id,\n    actual_frame_timeline_id,\n    expected_frame_timeline_id,\n    render_thread_utid,\n    ui_thread_utid,\n    actual_frame_timeline_count,\n    expected_frame_timeline_count\nFROM _frames_maxsdk_28\nWHERE (SELECT COUNT(1) FROM actual_frame_timeline_slice) \u003d 0\nUNION\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 230,
+                "startChar": 0,
+                "endLine": 234,
+                "endChar": 0
+              },
+              "replacement": "FROM android_frames\nWHERE (SELECT COUNT(1) FROM actual_frame_timeline_slice) \u003e 0;\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 263,
+                "startChar": 0,
+                "endLine": 274,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 276,
+                "startChar": 0,
+                "endLine": 295,
+                "endChar": 0
+              },
+              "replacement": "    ts,\n    dur,\n    actual_frame_timeline_id,\n    expected_frame_timeline_id,\n    actual_frame_timeline_count,\n    expected_frame_timeline_count,\n    utid,\n    upid,\n    layer_id\nFROM _frames_maxsdk_28\nWHERE (SELECT COUNT(1) FROM actual_frame_timeline_slice) \u003d 0\nUNION\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+              "range": {
+                "startLine": 306,
+                "startChar": 0,
+                "endLine": 310,
+                "endChar": 0
+              },
+              "replacement": "FROM android_layer_frames\nWHERE (SELECT COUNT(1) FROM actual_frame_timeline_slice) \u003e 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "11905c3f1d87374a07cabe7c4da65eb7798ca118",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22d24ced_1fb46b8c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-19T11:36:13Z",
+      "side": 1,
+      "message": "These need to be documented.",
+      "range": {
+        "startLine": 258,
+        "startChar": 38,
+        "endLine": 261,
+        "endChar": 16
+      },
+      "revId": "11905c3f1d87374a07cabe7c4da65eb7798ca118",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
