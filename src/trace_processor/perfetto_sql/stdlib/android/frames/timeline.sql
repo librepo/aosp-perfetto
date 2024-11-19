@@ -95,6 +95,27 @@ SELECT
     upid
 FROM _get_frame_table_with_id('DrawFrame*');
 
+CREATE PERFETTO TABLE _distinct_layer_actual_timeline_slice AS
+ WITH distinct_slice_with_layer AS (SELECT
+     cast_int!(name) AS frame_id,
+     CAST(STR_SPLIT(layer_name, '#', 1) AS INTEGER) AS layer_id,
+     MIN(id) AS id,
+     MIN(ts) AS ts,
+     MAX(dur) AS dur,
+     MAX(ts + dur) AS ts_end,
+     upid
+ FROM actual_frame_timeline_slice
+ GROUP BY 1, 2),
+ actual_slice_count AS (SELECT cast_int!(name) as frame_id, count(*) as count FROM actual_frame_timeline_slice group by name)
+ SELECT d.frame_id,
+        layer_id,
+        id,
+        ts,
+        dur,
+        ts_end,
+        upid,
+        count FROM distinct_slice_with_layer d JOIN actual_slice_count a ON d.frame_id = a.frame_id;
+
 -- `actual_frame_timeline_slice` returns the same slice on different tracks.
 -- We are getting the first slice with one frame id.
 CREATE PERFETTO TABLE _distinct_from_actual_timeline_slice AS
@@ -206,6 +227,84 @@ SELECT
     actual_frame_timeline_count,
     expected_frame_timeline_count
 FROM all_frames
+WHERE sdk = IIF(
+    (SELECT COUNT(1) FROM actual_frame_timeline_slice) > 0,
+    "after_28", "maxsdk28");
+
+-- All slices related to one frame. Aggregates `Choreographer#doFrame`,
+-- `actual_frame_timeline_slice` and `expected_frame_timeline_slice` slices.
+-- This table differs slightly from the above android_frames table, as it
+-- captures the layer_id for each actual timeline slice too.
+CREATE PERFETTO TABLE android_layer_frames(
+    -- Frame id.
+    frame_id INT,
+    -- Timestamp of the frame. Start of the frame as defined by the start of
+    -- "Choreographer#doFrame" slice and the same as the start of the frame in
+    -- `actual_frame_timeline_slice if present.
+    ts INT,
+    -- Duration of the frame, as defined by the duration of the corresponding
+    -- `actual_frame_timeline_slice` or, if not present the time between the
+    -- `ts` and the end of the final `DrawFrame`.
+    dur INT,
+    -- `slice.id` from `actual_frame_timeline_slice`
+    actual_frame_timeline_id INT,
+    -- `slice.id` from `expected_frame_timeline_slice`
+    expected_frame_timeline_id INT,
+    -- Count of slices in `actual_frame_timeline_slice` related to this frame.
+    actual_frame_timeline_count INT,
+    -- Count of slices in `expected_frame_timeline_slice` related to this frame.
+    expected_frame_timeline_count INT,
+    -- thread id of the UI thread.
+    utid INT,
+    -- process id.
+    upid INT,
+    -- layer id associated with the actual frame.
+    layer_id INT
+) AS
+WITH fallback AS MATERIALIZED (
+    SELECT
+        frame_id,
+        do_frame_slice.ts AS ts,
+        do_frame_slice.dur AS dur,
+        upid
+    FROM android_frames_choreographer_do_frame do_frame
+    JOIN slice do_frame_slice ON (do_frame.id = do_frame_slice.id)
+GROUP BY 1
+),
+frames_sdk_after_28 AS (
+SELECT
+    frame_id,
+    COALESCE(act.ts, fallback.ts) AS ts,
+    COALESCE(act.dur, fallback.dur) AS dur,
+    do_frame.id AS do_frame_id,
+    NULL AS draw_frame_id,
+    NULL AS render_thread_utid,
+    "after_28" AS sdk,
+    act.id AS actual_frame_timeline_id,
+    exp.id AS expected_frame_timeline_id,
+    act.count AS actual_frame_timeline_count,
+    exp.count AS expected_frame_timeline_count,
+    do_frame.ui_thread_utid AS utid,
+    act.upid as upid,
+    act.layer_id
+FROM android_frames_choreographer_do_frame do_frame
+JOIN fallback USING (frame_id, upid)
+LEFT JOIN _distinct_layer_actual_timeline_slice act USING (frame_id, upid)
+LEFT JOIN _distinct_from_expected_timeline_slice exp USING (frame_id)
+ORDER BY frame_id
+)
+SELECT
+    frame_id,
+    ts,
+    dur,
+    actual_frame_timeline_id,
+    expected_frame_timeline_id,
+    actual_frame_timeline_count,
+    expected_frame_timeline_count,
+    utid,
+    upid,
+    layer_id
+FROM frames_sdk_after_28
 WHERE sdk = IIF(
     (SELECT COUNT(1) FROM actual_frame_timeline_slice) > 0,
     "after_28", "maxsdk28");
