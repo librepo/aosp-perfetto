@@ -57,6 +57,30 @@
       ],
       "revId": "eb9444553de8caaa5ff137eb0bd466b7677eecae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d29505cf_69c42a5d",
+        "filename": "ui/src/plugins/dev.perfetto.CpuSlices/cpu_slice_track.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-19T10:17:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99df7640_babecbbf",
+      "range": {
+        "startLine": 102,
+        "startChar": 18,
+        "endLine": 102,
+        "endChar": 20
+      },
+      "revId": "eb9444553de8caaa5ff137eb0bd466b7677eecae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
