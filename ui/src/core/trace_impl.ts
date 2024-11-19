@@ -51,6 +51,8 @@ import {featureFlags} from './feature_flags';
 import {SerializedAppState} from './state_serialization_schema';
 import {PostedTrace} from './trace_source';
 import {PerfManager} from './perf_manager';
+import {SqlModules} from '../public/sql_modules';
+import {SqlModulesDocsSchema, SqlModulesImpl} from './sql_modules_impl';
 
 /**
  * Handles the per-trace state of the UI
@@ -79,18 +81,25 @@ export class TraceContext implements Disposable {
   readonly pivotTableMgr;
   readonly trash = new DisposableStack();
   readonly eventListeners = new Map<keyof EventListeners, Array<unknown>>();
+  readonly sqlModules: SqlModules;
 
   // List of errors that were encountered while loading the trace by the TS
   // code. These are on top of traceInfo.importErrors, which is a summary of
   // what TraceProcessor reports on the stats table at import time.
   readonly loadingErrors: string[] = [];
 
-  constructor(gctx: AppContext, engine: EngineBase, traceInfo: TraceInfoImpl) {
+  constructor(
+    gctx: AppContext,
+    engine: EngineBase,
+    traceInfo: TraceInfoImpl,
+    docs: SqlModulesDocsSchema,
+  ) {
     this.appCtx = gctx;
     this.engine = engine;
     this.trash.use(engine);
     this.traceInfo = traceInfo;
     this.timeline = new TimelineImpl(traceInfo);
+    this.sqlModules = new SqlModulesImpl(docs);
 
     this.scrollHelper = new ScrollHelper(
       this.traceInfo,
@@ -199,11 +208,13 @@ export class TraceImpl implements Trace {
     appImpl: AppImpl,
     engine: EngineBase,
     traceInfo: TraceInfoImpl,
+    sqlModulesJsonDocs: SqlModulesDocsSchema,
   ): TraceImpl {
     const traceCtx = new TraceContext(
       appImpl.__appCtxForTrace,
       engine,
       traceInfo,
+      sqlModulesJsonDocs,
     );
     return traceCtx.forPlugin(CORE_PLUGIN_ID);
   }
@@ -320,6 +331,10 @@ export class TraceImpl implements Trace {
 
   get trace() {
     return this;
+  }
+
+  get sqlModules() {
+    return this.traceCtx.sqlModules;
   }
 
   get engine() {
