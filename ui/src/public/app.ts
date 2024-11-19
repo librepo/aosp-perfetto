@@ -22,6 +22,22 @@ import {Trace} from './trace';
 import {PageManager} from './page';
 import {FeatureFlagManager} from './feature_flag';
 
+export enum TimestampFormat {
+  Timecode = 'timecode',
+  TraceNs = 'traceNs',
+  TraceNsLocale = 'traceNsLocale',
+  Seconds = 'seconds',
+  Milliseconds = 'milliseconds',
+  Microseconds = 'microseconds',
+  UTC = 'utc',
+  TraceTz = 'traceTz',
+}
+
+export enum DurationPrecision {
+  Full = 'full',
+  HumanReadable = 'human_readable',
+}
+
 /**
  * The API endpoint to interact programmaticaly with the UI before a trace has
  * been loaded. This is passed to plugins' OnActivate().
@@ -39,6 +55,10 @@ export interface App {
   readonly plugins: PluginManager;
   readonly pages: PageManager;
   readonly featureFlags: FeatureFlagManager;
+
+  // Allows getting and setting the timestamp format.
+  timestampFormat: TimestampFormat;
+  durationPrecision: DurationPrecision;
 
   /**
    * The parsed querystring passed when starting the app, before any navigation
