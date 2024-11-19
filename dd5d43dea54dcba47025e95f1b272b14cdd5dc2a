@@ -62,6 +62,24 @@
       "parentUuid": "1ef4df5d_41da0523",
       "revId": "dd5d43dea54dcba47025e95f1b272b14cdd5dc2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2d5c7cb_ad00a89d",
+        "filename": "test/trace_processor/diff_tests/metrics/startup/android_startup_battery.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-11-19T23:20:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1355737_8ed2aa3d",
+      "revId": "dd5d43dea54dcba47025e95f1b272b14cdd5dc2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
