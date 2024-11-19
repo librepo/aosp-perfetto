@@ -121,6 +121,36 @@ class Frames(TestSuite):
         1000,1100000000,500000000,140,146,138,137,4,2,1,1
         """))
 
+  def test_android_layer_frames(self):
+      return DiffTestBlueprint(
+          trace=Path('../../metrics/graphics/android_layer_frames.py'),
+          query="""
+          INCLUDE PERFETTO MODULE android.frames.timeline;
+
+          SELECT * FROM android_layer_frames;
+          """,
+          out=Csv("""
+          "frame_id","ts","dur","actual_frame_timeline_id","expected_frame_timeline_id","actual_frame_timeline_count","expected_frame_timeline_count","utid","upid","layer_id"
+          10,0,16000000,1,0,1,1,1,1,0
+          20,8000000,28000000,4,3,1,1,1,1,0
+          30,30000000,25000000,7,6,1,1,1,1,0
+          40,40000000,40000000,10,9,1,1,1,1,0
+          60,70000000,10000000,13,12,2,1,1,1,0
+          60,70000000,20000000,14,12,2,1,1,1,1
+          90,100000000,23000000,17,16,1,1,1,1,0
+          100,200000000,22000000,20,19,1,1,1,1,0
+          110,300000000,61000000,23,22,2,1,1,1,0
+          110,300000000,80000000,24,22,2,1,1,1,1
+          120,400000000,61000000,27,26,1,1,1,1,0
+          130,500000000,2000000,30,29,2,1,1,1,0
+          130,550000000,6000000,31,29,2,1,1,1,1
+          140,608600000,17000000,35,33,1,1,1,1,0
+          145,650000000,20000000,37,36,1,1,1,1,0
+          150,700500000,14500000,41,40,1,1,1,1,0
+          160,800000000,2000000,"[NULL]",42,"[NULL]",1,1,"[NULL]","[NULL]"
+          1000,1100000000,500000000,45,44,1,1,1,1,0
+          """))
+
   def test_android_first_frame_after(self):
     return DiffTestBlueprint(
         trace=Path('../../metrics/graphics/android_jank_cuj.py'),
