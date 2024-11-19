@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adccfcd1_e11751cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-11-19T02:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cf40a34_b103455a",
+      "range": {
+        "startLine": 9,
+        "startChar": 14,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "7f93b62e18e3c447d9c514a1a027fea362bacbdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3726b8f6_0a96b299",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-11-19T00:24:10Z",
       "side": 1,
       "message": "Comment needs to be updated",
+      "revId": "7f93b62e18e3c447d9c514a1a027fea362bacbdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69292988_89fd8244",
+        "filename": "protos/perfetto/metrics/android/batt_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-11-19T02:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3726b8f6_0a96b299",
       "revId": "7f93b62e18e3c447d9c514a1a027fea362bacbdb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64b53bb3_d7ccdb87",
+        "filename": "protos/perfetto/metrics/android/batt_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-11-19T02:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01a9e898_de9f618a",
+      "range": {
+        "startLine": 49,
+        "startChar": 20,
+        "endLine": 49,
+        "endChar": 41
+      },
+      "revId": "7f93b62e18e3c447d9c514a1a027fea362bacbdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8df4e936_0c687adb",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-11-19T00:24:10Z",
       "side": 1,
       "message": "Can we use mW so it\u0027s easier to compare with `avg_power_mw`",
+      "range": {
+        "startLine": 109,
+        "startChar": 40,
+        "endLine": 109,
+        "endChar": 45
+      },
+      "revId": "7f93b62e18e3c447d9c514a1a027fea362bacbdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b97f3830_c0733c32",
+        "filename": "src/trace_processor/metrics/sql/android/android_batt.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-11-19T02:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8df4e936_0c687adb",
       "range": {
         "startLine": 109,
         "startChar": 40,

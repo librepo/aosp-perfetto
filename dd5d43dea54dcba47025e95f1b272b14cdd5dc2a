@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ef4df5d_41da0523",
+        "filename": "test/trace_processor/diff_tests/metrics/startup/android_startup_battery.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3427303
+      },
+      "writtenOn": "2024-11-19T02:42:40Z",
+      "side": 1,
+      "message": "I changed the test to reflect a longer trace difference so the estimate would be somewhat normal instead of a very ridiculous test number (previous nanosecond difference was very very small). In general it seems the estimate works better in longer traces.\n\nAlso, this charge_counter value is more like the Linux total value instead of the android relative charge number. Not sure if this is an accurate reflection though since we haven\u0027t been able to fix the charge counter on AL yet",
+      "fixSuggestions": [
+        {
+          "fixId": "38dae0fb_6a44812f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/metrics/startup/android_startup_battery.py",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "trace.add_battery_counters(100_000_000_000, 5500000, 0.2, 990000, 12, 84480000)\ntrace.add_battery_counters(200_000_000_000, 5490000, 0.8, 710000, 93, 84480000)\ntrace.add_battery_counters(300_000_000_000, 5480000, 0.5, 510000, 5, 84520000)\n"
+            },
+            {
+              "path": "test/trace_processor/diff_tests/metrics/startup/android_startup_battery.py",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "    400_000_000_000, 5470000, 0.3, 25, 84600000)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dd5d43dea54dcba47025e95f1b272b14cdd5dc2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
