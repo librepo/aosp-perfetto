@@ -68,6 +68,24 @@
       "message": "Hmmmm seems like the CI is complaining about test failures. @ruhler@google.com can you PTAL?",
       "revId": "b83aafdba8ae210ad9b95aecaaa810f196d3a00c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f6b8222_bad1d062",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-19T00:57:40Z",
+      "side": 1,
+      "message": "Unresolving for visibility.",
+      "parentUuid": "f61af1f6_79bc2194",
+      "revId": "b83aafdba8ae210ad9b95aecaaa810f196d3a00c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
