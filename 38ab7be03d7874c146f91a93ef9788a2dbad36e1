@@ -3,6 +3,70 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "158123d9_543c7c95",
+        "filename": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-20T01:54:14Z",
+      "side": 1,
+      "message": "Not necesary.",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 36
+      },
+      "revId": "38ab7be03d7874c146f91a93ef9788a2dbad36e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eedd62c1_27e02ba8",
+        "filename": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-20T01:54:14Z",
+      "side": 1,
+      "message": "Also this is not necesary. You can just",
+      "range": {
+        "startLine": 52,
+        "startChar": 50,
+        "endLine": 53,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7d383ddc_aeecc2ec",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "  onTraceLoad(trace: Trace): void {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "38ab7be03d7874c146f91a93ef9788a2dbad36e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05a08914_68003d01",
         "filename": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
         "patchSetId": 3
@@ -44,6 +108,157 @@
                 "endChar": 0
               },
               "replacement": "    // Load the android_startup metric, and find all the packages that started up.\n    const metric \u003d await trace.engine.computeMetric(\n      [\u0027android_startup\u0027],\n      \u0027json\u0027,\n    );\n    if (typeof metric \u003d\u003d\u003d \u0027string\u0027) {\n      const startupMetric \u003d JSON.parse(metric) as StartupMetric;\n      this.annotateStartup(startupMetric, trace);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "38ab7be03d7874c146f91a93ef9788a2dbad36e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "424635c4_d5e750f2",
+        "filename": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-20T01:54:14Z",
+      "side": 1,
+      "message": "Why are we using notes rather than just adding a tag to the startup plugin\u0027s track which marks it as problematic?",
+      "range": {
+        "startLine": 81,
+        "startChar": 36,
+        "endLine": 87,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f8d4f8f2_fa516592",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "  private readonly COLOR_WARNING \u003d \u0027#fd5c63\u0027;  // Red\n  private readonly COLOR_NORMAL \u003d \u0027#32de84\u0027;   // Android Green\n"
+            },
+            {
+              "path": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "      // Load the android_startup metric, and find all the packages that started\n      // up.\n"
+            },
+            {
+              "path": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "            const spanArgs \u003d this.buildSpan(\n"
+            },
+            {
+              "path": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "            trace.tracks.android_startup.addSpan(spanArgs);\n"
+            },
+            {
+              "path": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": "  private buildSpan(\n"
+            },
+            {
+              "path": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "  ): {\n    start: Time;\n    duration: Time;\n    color: string;\n    text: string;\n  } {\n"
+            },
+            {
+              "path": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "        duration: durationNs,\n"
+            },
+            {
+              "path": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 119,
+                "endChar": 0
+              },
+              "replacement": "        duration: durationNs,\n"
             }
           ]
         }
