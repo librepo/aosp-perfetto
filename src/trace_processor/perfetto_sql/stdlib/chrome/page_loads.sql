@@ -21,10 +21,10 @@ WHERE name = 'PageLoadMetrics.NavigationToFirstContentfulPaint';
 
 CREATE PERFETTO FUNCTION _page_load_metrics(event_name STRING)
 RETURNS TABLE(
-  ts TIMESTAMP,
-  dur DURATION,
-  navigation_id LONG,
-  browser_upid LONG
+  ts LONG,
+  dur LONG,
+  navigation_id INT,
+  browser_upid INT
 ) AS
 SELECT
   ts,
@@ -39,43 +39,43 @@ WHERE name = $event_name;
 CREATE PERFETTO TABLE chrome_page_loads(
   -- ID of the navigation and Chrome browser process; this combination is
   -- unique to every individual navigation.
-  id LONG,
+  id INT,
   -- ID of the navigation associated with the page load (i.e. the cross-document
   -- navigation in primary main frame which created this page's main document).
   -- Also note that navigation_id is specific to a given Chrome browser process,
   -- and not globally unique.
-  navigation_id LONG,
+  navigation_id INT,
   -- Timestamp of the start of navigation.
-  navigation_start_ts TIMESTAMP,
+  navigation_start_ts INT,
   -- Duration between the navigation start and the first contentful paint event
   -- (web.dev/fcp).
-  fcp LONG,
+  fcp INT,
   -- Timestamp of the first contentful paint.
-  fcp_ts TIMESTAMP,
+  fcp_ts INT,
   -- Duration between the navigation start and the largest contentful paint event
   -- (web.dev/lcp).
-  lcp LONG,
+  lcp INT,
   -- Timestamp of the largest contentful paint.
-  lcp_ts TIMESTAMP,
+  lcp_ts INT,
   -- Timestamp of the DomContentLoaded event:
   -- https://developer.mozilla.org/en-US/docs/Web/API/Document/DOMContentLoaded_event
-  dom_content_loaded_event_ts TIMESTAMP,
+  dom_content_loaded_event_ts INT,
   -- Timestamp of the window load event:
   -- https://developer.mozilla.org/en-US/docs/Web/API/Window/load_event
-  load_event_ts TIMESTAMP,
+  load_event_ts INT,
   -- Timestamp of the page self-reporting as fully loaded through the
   -- performance.mark('mark_fully_loaded') API.
-  mark_fully_loaded_ts TIMESTAMP,
+  mark_fully_loaded_ts INT,
   -- Timestamp of the page self-reporting as fully visible through the
   -- performance.mark('mark_fully_visible') API.
-  mark_fully_visible_ts TIMESTAMP,
+  mark_fully_visible_ts INT,
   -- Timestamp of the page self-reporting as fully interactive through the
   -- performance.mark('mark_interactive') API.
-  mark_interactive_ts TIMESTAMP,
+  mark_interactive_ts INT,
   -- URL at the page load event.
   url STRING,
   -- The unique process id (upid) of the browser process where the page load occurred.
-  browser_upid LONG
+  browser_upid INT
 ) AS
 SELECT
   ROW_NUMBER() OVER(ORDER BY fcp.ts) AS id,

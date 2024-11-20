@@ -16,18 +16,18 @@ INCLUDE PERFETTO MODULE chrome.scroll_jank.utils;
 -- definition of scrolls should resolve this.
 CREATE PERFETTO TABLE chrome_scrolls(
   -- The unique identifier of the scroll.
-  id LONG,
+  id INT,
   -- The start timestamp of the scroll.
-  ts TIMESTAMP,
+  ts INT,
   -- The duration of the scroll.
-  dur DURATION,
+  dur INT,
   -- The earliest timestamp of the EventLatency slice of the GESTURE_SCROLL_BEGIN type for the
   -- corresponding scroll id.
-  gesture_scroll_begin_ts TIMESTAMP,
+  gesture_scroll_begin_ts INT,
   -- The earliest timestamp of the EventLatency slice of the GESTURE_SCROLL_END type /
   -- the latest timestamp of the EventLatency slice of the GESTURE_SCROLL_UPDATE type for the
   -- corresponding scroll id.
-  gesture_scroll_end_ts TIMESTAMP
+  gesture_scroll_end_ts INT
 ) AS
 WITH all_scrolls AS (
   SELECT
@@ -61,7 +61,7 @@ scroll_ends AS (
 SELECT
   sa.scroll_id AS id,
   MIN(ts) AS ts,
-  cast_int!(MAX(ts + dur) - MIN(ts)) AS dur,
+  CAST(MAX(ts + dur) - MIN(ts) AS INT) AS dur,
   ss.gesture_scroll_begin_ts AS gesture_scroll_begin_ts,
   se.gesture_scroll_end_ts AS gesture_scroll_end_ts
 FROM all_scrolls sa

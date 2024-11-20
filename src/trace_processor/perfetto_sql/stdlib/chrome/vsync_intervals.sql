@@ -9,15 +9,15 @@
 --       TraceEvents and this table will be empty.
 CREATE PERFETTO TABLE chrome_vsync_intervals(
   -- Slice id of the vsync slice.
-  slice_id LONG,
+  slice_id INT,
   -- Timestamp of the vsync slice.
-  ts TIMESTAMP,
+  ts INT,
   -- Duration of the vsync slice.
-  dur DURATION,
+  dur INT,
   -- Track id of the vsync slice.
-  track_id LONG,
+  track_id INT,
   -- Duration until next vsync arrives.
-  time_to_next_vsync LONG
+  time_to_next_vsync INT
 ) AS
 SELECT
   slice_id,
@@ -37,17 +37,17 @@ ORDER BY track_id, ts;
 -- corresponds to 16 ms or 60 FPS).
 CREATE PERFETTO FUNCTION chrome_calculate_avg_vsync_interval(
   -- Interval start time.
-  begin_ts TIMESTAMP,
+  begin_ts LONG,
   -- Interval end time.
-  end_ts TIMESTAMP
+  end_ts LONG
 )
 -- The average vsync interval on this time segment
 -- or 1.6e+7, if trace doesn't contain the VSync TraceEvent.
-RETURNS DOUBLE AS
+RETURNS FLOAT AS
 SELECT
   COALESCE((
     SELECT
-      cast_double!(AVG(time_to_next_vsync))
+      CAST(AVG(time_to_next_vsync) AS FLOAT)
     FROM chrome_vsync_intervals in_query
     WHERE
       time_to_next_vsync IS NOT NULL AND

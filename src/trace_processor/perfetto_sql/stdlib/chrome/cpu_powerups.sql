@@ -26,17 +26,17 @@
 -- state that the CPU enters while idle.
 CREATE PERFETTO VIEW chrome_cpu_power_slice(
   -- The timestamp at the start of the slice.
-  ts TIMESTAMP,
+  ts INT,
   -- The duration of the slice.
-  dur DURATION,
+  dur INT,
   -- The CPU on which the transition occurred
-  cpu LONG,
+  cpu INT,
   -- The power state that the CPU was in at time 'ts' for duration 'dur'.
-  power_state LONG,
+  power_state INT,
   -- The power state that the CPU was previously in.
-  previous_power_state LONG,
+  previous_power_state INT,
   -- A unique ID for the CPU power-up.
-  powerup_id LONG
+  powerup_id INT
 ) AS
   WITH cpu_power_states AS (
     SELECT
@@ -44,7 +44,8 @@ CREATE PERFETTO VIEW chrome_cpu_power_slice(
       cct.cpu AS cpu,
       c.ts,
       -- Encode the 'value' field as a power state.
-      cast_int!((CASE c.value WHEN 4294967295 THEN 0 ELSE c.value + 1 END)) AS power_state
+      CAST((CASE c.value WHEN 4294967295 THEN 0 ELSE c.value + 1 END)
+        AS INT) AS power_state
     FROM counter AS c
     JOIN cpu_counter_track AS cct
       ON c.track_id = cct.id
@@ -98,19 +99,19 @@ USING
 -- CPU power up.
 CREATE PERFETTO TABLE chrome_cpu_power_first_sched_slice_after_powerup(
   -- The timestamp at the start of the slice.
-  ts TIMESTAMP,
+  ts INT,
   -- The duration of the slice.
-  dur DURATION,
+  dur INT,
   -- The cpu on which the slice executed.
-  cpu LONG,
+  cpu INT,
   -- Id for the sched_slice table.
-  sched_id LONG,
+  sched_id INT,
   -- Unique id for the thread that ran within the slice.
-  utid LONG,
+  utid INT,
   -- The CPU's power state before this slice.
-  previous_power_state LONG,
+  previous_power_state INT,
   -- A unique ID for the CPU power-up.
-  powerup_id LONG
+  powerup_id INT
 ) AS
 SELECT
   ts,
@@ -156,31 +157,31 @@ USING
 -- A table holding the slices that executed within the scheduler
 -- slice that ran on a CPU immediately after power-up.
 CREATE PERFETTO TABLE chrome_cpu_power_post_powerup_slice(
-  -- Timestamp of the resulting slice
-  ts TIMESTAMP,
-  -- Duration of the slice.
-  dur DURATION,
-  -- The CPU the sched slice ran on.
-  cpu LONG,
-  -- Unique thread id for the slice.
-  utid LONG,
-  -- 'id' field from the sched_slice table.
-  sched_id LONG,
-  -- Id of the top-level slice for this (sched) slice.
-  slice_id LONG,
-  -- Previous power state.
-  previous_power_state LONG,
-  -- Id of the powerup.
-  powerup_id LONG
+-- Timestamp of the resulting slice
+ts INT,
+-- Duration of the slice.
+dur INT,
+-- The CPU the sched slice ran on.
+cpu INT,
+-- Unique thread id for the slice.
+utid INT,
+-- 'id' field from the sched_slice table.
+sched_id INT,
+-- Id of the top-level slice for this (sched) slice.
+slice_id INT,
+-- Previous power state.
+previous_power_state LONG,
+-- Id of the powerup.
+powerup_id INT
 ) AS
 SELECT * FROM _chrome_cpu_power_post_powerup_slice_sj;
 
 -- The first top-level slice that ran after a CPU power-up.
 CREATE PERFETTO VIEW chrome_cpu_power_first_toplevel_slice_after_powerup(
   -- ID of the slice in the slice table.
-  slice_id LONG,
+  slice_id INT,
   -- The power state of the CPU prior to power-up.
-  previous_power_state LONG
+  previous_power_state INT
 ) AS
   SELECT slice_id, previous_power_state
   FROM chrome_cpu_power_post_powerup_slice

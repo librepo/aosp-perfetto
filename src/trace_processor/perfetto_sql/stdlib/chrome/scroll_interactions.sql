@@ -7,28 +7,28 @@ INCLUDE PERFETTO MODULE slices.with_context;
 -- Top level scroll events, with metrics.
 CREATE PERFETTO TABLE chrome_scroll_interactions(
   -- Unique id for an individual scroll.
-  id LONG,
+  id INT,
   -- Name of the scroll event.
   name STRING,
   -- Start timestamp of the scroll.
-  ts TIMESTAMP,
+  ts INT,
   -- Duration of the scroll.
-  dur DURATION,
+  dur INT,
   -- The total number of frames in the scroll.
-  frame_count LONG,
+  frame_count INT,
   -- The total number of vsyncs in the scroll.
-  vsync_count LONG,
+  vsync_count INT,
   -- The maximum number of vsyncs missed during any and all janks.
-  missed_vsync_max LONG,
+  missed_vsync_max INT,
   -- The total number of vsyncs missed during any and all janks.
-  missed_vsync_sum LONG,
+  missed_vsync_sum INT,
   -- The number of delayed frames.
-  delayed_frame_count LONG,
+  delayed_frame_count INT,
   -- The number of frames that are deemed janky to the human eye after Chrome
   -- has applied its scroll prediction algorithm.
-  predictor_janky_frame_count LONG,
+  predictor_janky_frame_count INT,
   -- The process id this event occurred on.
-  renderer_upid LONG
+  renderer_upid INT
 ) AS
 WITH scroll_metrics AS (
   SELECT

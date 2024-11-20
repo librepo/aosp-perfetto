@@ -71,19 +71,19 @@ WHERE name = 'Startup.LaunchCause';
 -- Chrome startups, including launch cause.
 CREATE PERFETTO TABLE chrome_startups(
   -- Unique ID
-  id LONG,
+  id INT,
   -- Chrome Activity event id of the launch.
-  activity_id LONG,
+  activity_id INT,
   -- Name of the launch start event.
   name STRING,
   -- Timestamp that the startup occurred.
-  startup_begin_ts TIMESTAMP,
+  startup_begin_ts INT,
   -- Timestamp to the first visible content.
-  first_visible_content_ts TIMESTAMP,
+  first_visible_content_ts INT,
   -- Launch cause. See Startup.LaunchCauseType in chrome_track_event.proto.
   launch_cause STRING,
   -- Process ID of the Browser where the startup occurred.
-  browser_upid LONG
+  browser_upid INT
 ) AS
 SELECT
   ROW_NUMBER() OVER (ORDER BY start_events.startup_begin_ts) AS id,

@@ -9,13 +9,13 @@ INCLUDE PERFETTO MODULE chrome.scroll_jank.scroll_jank_v3;
 -- based on the V3 version of scroll jank metrics.
 CREATE PERFETTO TABLE chrome_janky_event_latencies_v3(
   -- The slice id.
-  id LONG,
+  id INT,
   -- The start timestamp of the slice.
-  ts TIMESTAMP,
+  ts INT,
   -- The duration of the slice.
-  dur DURATION,
+  dur INT,
   -- The track_id for the slice.
-  track_id LONG,
+  track_id INT,
   -- The name of the slice (EventLatency).
   name STRING,
   -- The stage of EventLatency that the caused the jank.
@@ -23,11 +23,11 @@ CREATE PERFETTO TABLE chrome_janky_event_latencies_v3(
   -- The stage of cause_of_jank that caused the jank.
   sub_cause_of_jank STRING,
   -- How many vsyncs this frame missed its deadline by.
-  delayed_frame_count LONG,
+  delayed_frame_count INT,
   -- The start timestamp where frame presentation was delayed.
-  frame_jank_ts TIMESTAMP,
+  frame_jank_ts INT,
   -- The duration in ms of the delay in frame presentation.
-  frame_jank_dur LONG
+  frame_jank_dur INT
 ) AS
 SELECT
   s.id,
@@ -37,11 +37,11 @@ SELECT
   s.name,
   e.cause_of_jank,
   e.sub_cause_of_jank,
-  cast_int!((e.delay_since_last_frame/e.vsync_interval) - 1)
+  CAST((e.delay_since_last_frame/e.vsync_interval) - 1 AS INT)
     AS delayed_frame_count,
-  cast_int!(s.ts + s.dur - ((e.delay_since_last_frame - e.vsync_interval) * 1e6))
-    AS frame_jank_ts,
-  cast_int!((e.delay_since_last_frame - e.vsync_interval) * 1e6)
+  CAST(s.ts + s.dur - ((e.delay_since_last_frame - e.vsync_interval) * 1e6)
+    AS INT) AS frame_jank_ts,
+  CAST((e.delay_since_last_frame - e.vsync_interval) * 1e6 AS INT)
     AS frame_jank_dur
 FROM chrome_gesture_scroll_events s
 JOIN chrome_janky_frames e
@@ -51,19 +51,19 @@ JOIN chrome_janky_frames e
 -- to be presented and when it was actually presented.
 CREATE PERFETTO VIEW chrome_janky_frame_presentation_intervals(
   -- Unique id.
-  id LONG,
+  id INT,
   -- The start timestamp of the slice.
-  ts TIMESTAMP,
+  ts INT,
   -- The duration of the slice.
-  dur DURATION,
+  dur INT,
   -- How many vsyncs this frame missed its deadline by.
-  delayed_frame_count LONG,
+  delayed_frame_count INT,
   -- The stage of EventLatency that the caused the jank.
   cause_of_jank STRING,
   -- The stage of cause_of_jank that caused the jank.
   sub_cause_of_jank STRING,
   -- The id of the associated event latency in the slice table.
-  event_latency_id LONG
+  event_latency_id INT
 ) AS
 SELECT
   ROW_NUMBER() OVER(ORDER BY frame_jank_ts) AS id,
@@ -78,17 +78,17 @@ FROM chrome_janky_event_latencies_v3;
 -- Scroll jank frame presentation stats for individual scrolls.
 CREATE PERFETTO TABLE chrome_scroll_stats(
   -- Id of the individual scroll.
-  scroll_id LONG,
+  scroll_id INT,
   -- The number of frames in the scroll.
-  frame_count LONG,
+  frame_count INT,
   -- The number of missed vsyncs in the scroll.
-  missed_vsyncs LONG,
+  missed_vsyncs INT,
   -- The number presented frames in the scroll.
-  presented_frame_count LONG,
+  presented_frame_count INT,
   -- The number of janky frames in the scroll.
-  janky_frame_count LONG,
+  janky_frame_count INT,
   -- The % of frames that janked in the scroll.
-  janky_frame_percent DOUBLE
+  janky_frame_percent FLOAT
 ) AS
 WITH vsyncs AS (
   SELECT
@@ -101,7 +101,7 @@ WITH vsyncs AS (
   GROUP BY scroll_id),
 missed_vsyncs AS (
   SELECT
-    cast_int!(SUM((delay_since_last_frame / vsync_interval) - 1))
+    CAST(SUM((delay_since_last_frame / vsync_interval) - 1) AS INT)
       AS total_missed_vsyncs,
     scroll_id
   FROM chrome_janky_frames
@@ -130,11 +130,11 @@ LEFT JOIN frame_stats
 -- Defines slices for all of janky scrolling intervals in a trace.
 CREATE PERFETTO TABLE chrome_scroll_jank_intervals_v3(
   -- The unique identifier of the janky interval.
-  id LONG,
+  id INT,
   -- The start timestamp of the janky interval.
-  ts TIMESTAMP,
+  ts INT,
   -- The duration of the janky interval.
-  dur DURATION
+  dur INT
 ) AS
 -- Sub-table to retrieve all janky slice timestamps. Ordering calculations are
 -- based on timestamps rather than durations.
