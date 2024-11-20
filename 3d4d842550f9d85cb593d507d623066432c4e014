@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97712076_e408a158",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-11-20T19:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c91391c_abda5bf7",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 0
+      },
+      "revId": "3d4d842550f9d85cb593d507d623066432c4e014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "424cbda0_39904b76",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-11-18T14:41:22Z",
       "side": 1,
       "message": "Nit: I would put a comment on each field.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 0
+      },
+      "revId": "3d4d842550f9d85cb593d507d623066432c4e014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76555911_81a8ab10",
+        "filename": "protos/perfetto/common/observable_events.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-11-20T19:49:11Z",
+      "side": 1,
+      "message": "TBH, I am not sure if the comment on each filed adds much information, I\u0027ve add them anyway.",
+      "parentUuid": "424cbda0_39904b76",
       "range": {
         "startLine": 67,
         "startChar": 0,
@@ -105,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2091b63d_78d36a66",
+        "filename": "protos/perfetto/ipc/consumer_port.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-11-20T19:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "521f9f89_9e78b1d6",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 0
+      },
+      "revId": "3d4d842550f9d85cb593d507d623066432c4e014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ef351f0_8c68bfa4",
@@ -118,6 +190,30 @@
       "writtenOn": "2024-11-18T14:41:22Z",
       "side": 1,
       "message": "Nit: Why the forward declaration? I would just define the structure here",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "3d4d842550f9d85cb593d507d623066432c4e014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b858bd9_027548c1",
+        "filename": "src/perfetto_cmd/perfetto_cmd.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-11-20T19:49:11Z",
+      "side": 1,
+      "message": "I\u0027d rather keep the definition closer to all other fields related to the snapshot cloning.",
+      "parentUuid": "7ef351f0_8c68bfa4",
       "range": {
         "startLine": 87,
         "startChar": 0,
@@ -169,6 +265,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2b497a6_857049bc",
+        "filename": "src/perfetto_cmd/perfetto_cmd.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-11-20T19:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "086ebe44_454067bd",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 26
+      },
+      "revId": "3d4d842550f9d85cb593d507d623066432c4e014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c487b8d1_969cd90b",
@@ -210,6 +330,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90ce258a_652d8253",
+        "filename": "src/perfetto_cmd/perfetto_cmd.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-11-20T19:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c487b8d1_969cd90b",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 23
+      },
+      "revId": "3d4d842550f9d85cb593d507d623066432c4e014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1899c487_4d63837a",
@@ -233,6 +377,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4886076_01351a66",
+        "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-11-20T19:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1899c487_4d63837a",
+      "range": {
+        "startLine": 482,
+        "startChar": 0,
+        "endLine": 489,
+        "endChar": 0
+      },
+      "revId": "3d4d842550f9d85cb593d507d623066432c4e014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31074f50_27f1e820",
@@ -246,6 +414,30 @@
       "writtenOn": "2024-11-18T14:41:22Z",
       "side": 1,
       "message": "Same here, I would check and set the fields one by one.",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 0
+      },
+      "revId": "3d4d842550f9d85cb593d507d623066432c4e014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4725c19b_bf2bf50d",
+        "filename": "src/tracing/ipc/service/consumer_ipc_service.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-11-20T19:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31074f50_27f1e820",
       "range": {
         "startLine": 342,
         "startChar": 0,
@@ -367,6 +559,30 @@
           ]
         }
       ],
+      "revId": "3d4d842550f9d85cb593d507d623066432c4e014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5230d3e1_32506019",
+        "filename": "test/cmdline_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-11-20T19:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f52a8be_ecc889dd",
+      "range": {
+        "startLine": 991,
+        "startChar": 2,
+        "endLine": 991,
+        "endChar": 11
+      },
       "revId": "3d4d842550f9d85cb593d507d623066432c4e014",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
