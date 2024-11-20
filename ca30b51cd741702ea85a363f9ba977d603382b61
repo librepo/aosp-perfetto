@@ -70,6 +70,30 @@
       },
       "revId": "ca30b51cd741702ea85a363f9ba977d603382b61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efc86568_24565188",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/slices/block_io.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-20T11:28:56Z",
+      "side": 1,
+      "message": "Ahhh that\u0027s frustrating. Fine let\u0027s keep this as is but leave a TODO to migrate to a partitioned `intervals_overlap_count` when it exists.",
+      "parentUuid": "270be311_3048d085",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 32
+      },
+      "revId": "ca30b51cd741702ea85a363f9ba977d603382b61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
