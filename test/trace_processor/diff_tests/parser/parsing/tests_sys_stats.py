@@ -57,8 +57,8 @@ class ParsingSysStats(TestSuite):
         """,
         out=Csv("""
         "ts","name","value","cpu"
-        71625871363623,"cpuidle.C8",486626084.000000,0
-        71626000387166,"cpuidle.C8",486636254.000000,0
+        71625871363623,"C8",486626084.000000,0
+        71626000387166,"C8",486636254.000000,0
         """))
 
   def test_thermal_zones(self):
