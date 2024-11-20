@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90717129_1b31de06",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-20T10:37:32Z",
+      "side": 0,
+      "message": "You are removing parsing of an existing event?",
+      "range": {
+        "startLine": 1375,
+        "startChar": 7,
+        "endLine": 1378,
+        "endChar": 0
+      },
+      "revId": "d3656d3a0a527f059407a5d8e9185164b2fd38fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
