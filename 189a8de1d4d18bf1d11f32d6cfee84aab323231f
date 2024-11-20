@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81d6c919_a18a78c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-20T17:47:24Z",
+      "side": 1,
+      "message": "PTAL, thanks!",
+      "revId": "189a8de1d4d18bf1d11f32d6cfee84aab323231f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b42440fd_ae60adfd",
@@ -38,6 +55,30 @@
           ]
         }
       ],
+      "revId": "189a8de1d4d18bf1d11f32d6cfee84aab323231f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83bf5031_9595488c",
+        "filename": "ui/src/public/standard_groups.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-20T17:47:24Z",
+      "side": 1,
+      "message": "We definitely should.\n\nThe reason I didn\u0027t do it in this CL is because I\u0027m not sure which plugin this would go into.",
+      "parentUuid": "b42440fd_ae60adfd",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 3
+      },
       "revId": "189a8de1d4d18bf1d11f32d6cfee84aab323231f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
