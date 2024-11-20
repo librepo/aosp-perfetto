@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05a08914_68003d01",
+        "filename": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-20T01:52:11Z",
+      "side": 1,
+      "message": "Please don\u0027t do this, the statup metric is extraordinarily expensive to run and really is not necesary. Just include the relevant modules from go/perfetto-stdlib. If the modules are not in the stdlib, we should add them.",
+      "range": {
+        "startLine": 53,
+        "startChar": 54,
+        "endLine": 62,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d2100b1e_a1b42de4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "import {OptimizationStatus} from \u0027./startup\u0027;\n"
+            },
+            {
+              "path": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "    // Load the android_startup metric, and find all the packages that started up.\n    const metric \u003d await trace.engine.computeMetric(\n      [\u0027android_startup\u0027],\n      \u0027json\u0027,\n    );\n    if (typeof metric \u003d\u003d\u003d \u0027string\u0027) {\n      const startupMetric \u003d JSON.parse(metric) as StartupMetric;\n      this.annotateStartup(startupMetric, trace);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "38ab7be03d7874c146f91a93ef9788a2dbad36e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
