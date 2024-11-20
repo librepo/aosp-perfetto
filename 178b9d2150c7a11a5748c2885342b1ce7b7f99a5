@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a2c160d_041b4771",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-11-20T14:58:41Z",
+      "side": 1,
+      "message": "Some refactoring before I send the ETM importer",
+      "revId": "178b9d2150c7a11a5748c2885342b1ce7b7f99a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
