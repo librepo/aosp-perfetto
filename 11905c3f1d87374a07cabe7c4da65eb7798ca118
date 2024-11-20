@@ -118,6 +118,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04d94954_ca8fbe5c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-20T10:43:13Z",
+      "side": 1,
+      "message": "Sure but you can just need too have different logic to compute the duration: the idea of the frames table being based on its layer table just makes intuititve sense to me. And honestly anyone reading this code will just be confused why it is not based on top of each other.\n\n\u003e I am not touching the android_frames table as of now, because there are other tables that use it.\n\nI\u0027m not asking to change the behaviour of the table but I do think it makes sense to touch the table if it means simplifying this code.",
+      "parentUuid": "522b6178_8832f721",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 42
+      },
+      "revId": "11905c3f1d87374a07cabe7c4da65eb7798ca118",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22d24ced_1fb46b8c",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
         "patchSetId": 2
