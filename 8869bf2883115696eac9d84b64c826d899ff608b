@@ -16,6 +16,118 @@
       "message": "@lalitm@google.com Hello, I uploaded a second patch set. What can I do for further progress in review?",
       "revId": "8869bf2883115696eac9d84b64c826d899ff608b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cc2d39c_0083bf19",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-20T10:56:25Z",
+      "side": 1,
+      "message": "This should be placed in compiler.h [1] (without being guarded by __riscv) and should be called something like PERFETTO_HAS_BUILTIN_STACK_ADDRESS.\n\n[1] https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/include/perfetto/base/compiler.h;l\u003d18?q\u003dcompiler.h%20f:perfetto\u0026ss\u003dandroid%2Fplatform%2Fsuperproject%2Fmain",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f09ad59a_8f76c475",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/memory/client.h",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/profiling/memory/client.h",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "#if defined(__riscv) \u0026\u0026 !defined(PERFETTO_HAS_BUILTIN_STACK_ADDRESS)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8869bf2883115696eac9d84b64c826d899ff608b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "426eef84_026d76f6",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-20T10:56:25Z",
+      "side": 1,
+      "message": "Instead of using __risv directly, please modify [1] to add a ARCH_CPU_RISCV which you should then use here as `#if PERFETTO_BUILDFLAG(PERFETTO_ARCH_CPU_RISCV)`\n\n[1] https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/include/perfetto/base/build_config.h",
+      "range": {
+        "startLine": 131,
+        "startChar": 9,
+        "endLine": 132,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "eb93bc59_fc02b52a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/memory/client.h",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "#include \"perfetto/base/build_config.h\"\n"
+            },
+            {
+              "path": "src/profiling/memory/client.h",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "#if PERFETTO_BUILDFLAG(PERFETTO_ARCH_CPU_RISCV) \u0026\u0026 \\\n    __has_builtin(__builtin_stack_address)\n"
+            },
+            {
+              "path": "src/profiling/memory/client.h",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "#if PERFETTO_BUILDFLAG(PERFETTO_ARCH_CPU_RISCV) \u0026\u0026 \\\n    !defined(USE_BUILTIN_STACK_ADDRESS)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8869bf2883115696eac9d84b64c826d899ff608b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
