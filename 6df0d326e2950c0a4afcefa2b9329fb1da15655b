@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "533560f8_216703ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-20T17:30:14Z",
+      "side": 1,
+      "message": "Let\u0027s not do that. The concern is binary size yes (and also the inconsistency between different versions of trace processor).",
+      "parentUuid": "e73a04bd_4218e5a8",
+      "revId": "6df0d326e2950c0a4afcefa2b9329fb1da15655b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b4db5d0_0ecb7640",
         "filename": "buildtools/BUILD.gn",
         "patchSetId": 2
@@ -215,6 +233,30 @@
       "side": 1,
       "message": "Actually would it be fine if I change the signature of the insert method to \n\nuint32_t Insert(base::FlatHashMap\u003cuint32_t, std::unique_ptr\u003cEtmV4Config\u003e\u003e cpu_configs)\n\nBasically insert all the configs in the same set in one go?\n\nThe reason I do not want to expose the mutable EtmV4ConfigurateionTable here is that I need to keep it in sync with the configs vector (think of it as an extra column of the table)",
       "parentUuid": "0532f12f_730be154",
+      "range": {
+        "startLine": 31,
+        "startChar": 66,
+        "endLine": 65,
+        "endChar": 70
+      },
+      "revId": "6df0d326e2950c0a4afcefa2b9329fb1da15655b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0166e3da_9db5ea4e",
+        "filename": "src/trace_processor/etm/storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-20T17:30:14Z",
+      "side": 1,
+      "message": "That doesn\u0027t matter. We need tables to be centralised to make sure we are doing consistent stuff across the whole table surface area and to allow us to make changes easily. The more decentralised they are, the more difficult it is to deal with this.",
+      "parentUuid": "b7b1da18_98442e25",
       "range": {
         "startLine": 31,
         "startChar": 66,
