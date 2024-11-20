@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3934ce66_a63fe3eb",
+        "filename": "ui/src/plugins/dev.perfetto.SqlModules/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-20T16:26:24Z",
+      "side": 1,
+      "message": "assertExists",
+      "range": {
+        "startLine": 51,
+        "startChar": 46,
+        "endLine": 51,
+        "endChar": 77
+      },
+      "revId": "bd609772b277feefa88fd7cf4d058e4c46377acb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
