@@ -23,6 +23,7 @@ import {
   SqlPackage,
   SqlTable,
   SqlTableFunction,
+  SqlTableWithModule,
 } from './sql_modules';
 
 export class SqlModulesImpl implements SqlModules {
@@ -33,14 +34,10 @@ export class SqlModulesImpl implements SqlModules {
   }
 
   listTables(): string[] {
-    const tables: string[] = [];
-    for (const stdlibPackage of this.packages) {
-      tables.concat(stdlibPackage.listTables());
-    }
-    return tables;
+    return this.packages.flatMap((p) => p.listTables());
   }
 
-  getTable(tableName: string): SqlTable | undefined {
+  getTable(tableName: string): SqlTableWithModule | undefined {
     for (const stdlibPackage of this.packages) {
       const maybeTable = stdlibPackage.getTable(tableName);
       if (maybeTable) {
@@ -63,11 +60,11 @@ export class StdlibPackageImpl implements SqlPackage {
     }
   }
 
-  getTable(tableName: string): SqlTable | undefined {
+  getTable(tableName: string): SqlTableWithModule | undefined {
     for (const module of this.modules) {
       for (const dataObj of module.dataObjects) {
         if (dataObj.name == tableName) {
-          return dataObj;
+          return {module: module, table: dataObj};
         }
       }
     }
