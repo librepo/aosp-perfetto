@@ -26,9 +26,9 @@
 #include <iterator>
 #include <limits>
 #include <map>
+#include <memory>
 #include <optional>
 #include <string>
-#include <utility>
 #include <vector>
 
 #include "perfetto/base/logging.h"
@@ -55,9 +55,13 @@
 #include "src/trace_processor/tables/track_tables_py.h"
 #include "src/trace_processor/tables/v8_tables_py.h"
 #include "src/trace_processor/tables/winscope_tables_py.h"
+#include "src/trace_processor/types/destructible.h"
 #include "src/trace_processor/types/variadic.h"
 
 namespace perfetto::trace_processor {
+namespace etm {
+class Storage;
+}
 
 // UniquePid is an offset into |unique_processes_|. This is necessary because
 // Unix pids are reused and thus not guaranteed to be unique over a long
@@ -1195,6 +1199,9 @@ class TraceStorage {
   // The below array allow us to map between enums and their string
   // representations.
   std::array<StringId, Variadic::kMaxType + 1> variadic_type_ids_;
+
+  friend class etm::Storage;
+  std::unique_ptr<Destructible> etm_storage_;
 };
 
 }  // namespace perfetto::trace_processor

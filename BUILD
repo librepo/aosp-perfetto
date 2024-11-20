@@ -327,6 +327,7 @@ perfetto_cc_library(
         ":src_trace_processor_db_compare",
         ":src_trace_processor_db_db",
         ":src_trace_processor_db_minimal",
+        ":src_trace_processor_etm_etm",
         ":src_trace_processor_export_json",
         ":src_trace_processor_importers_android_bugreport_android_bugreport",
         ":src_trace_processor_importers_android_bugreport_android_log_event",
@@ -1682,6 +1683,14 @@ perfetto_filegroup(
         "src/trace_processor/db/table.h",
         "src/trace_processor/db/typed_column.h",
         "src/trace_processor/db/typed_column_internal.h",
+    ],
+)
+
+# GN target: //src/trace_processor/etm:etm
+perfetto_filegroup(
+    name = "src_trace_processor_etm_etm",
+    srcs = [
+        "src/trace_processor/etm/etm.h",
     ],
 )
 
@@ -6556,6 +6565,7 @@ perfetto_cc_library(
         ":src_trace_processor_db_compare",
         ":src_trace_processor_db_db",
         ":src_trace_processor_db_minimal",
+        ":src_trace_processor_etm_etm",
         ":src_trace_processor_export_json",
         ":src_trace_processor_importers_android_bugreport_android_bugreport",
         ":src_trace_processor_importers_android_bugreport_android_log_event",
@@ -6760,6 +6770,7 @@ perfetto_cc_binary(
         ":src_trace_processor_db_compare",
         ":src_trace_processor_db_db",
         ":src_trace_processor_db_minimal",
+        ":src_trace_processor_etm_etm",
         ":src_trace_processor_export_json",
         ":src_trace_processor_importers_android_bugreport_android_bugreport",
         ":src_trace_processor_importers_android_bugreport_android_log_event",
@@ -6953,6 +6964,7 @@ perfetto_cc_binary(
         ":src_trace_processor_db_compare",
         ":src_trace_processor_db_db",
         ":src_trace_processor_db_minimal",
+        ":src_trace_processor_etm_etm",
         ":src_trace_processor_export_json",
         ":src_trace_processor_importers_android_bugreport_android_bugreport",
         ":src_trace_processor_importers_android_bugreport_android_log_event",

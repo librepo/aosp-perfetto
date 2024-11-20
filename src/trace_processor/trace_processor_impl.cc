@@ -46,6 +46,7 @@
 #include "perfetto/trace_processor/iterator.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "perfetto/trace_processor/trace_processor.h"
+#include "src/trace_processor/etm/etm.h"
 #include "src/trace_processor/importers/android_bugreport/android_log_event_parser_impl.h"
 #include "src/trace_processor/importers/android_bugreport/android_log_reader.h"
 #include "src/trace_processor/importers/archive/gzip_trace_parser.h"
@@ -466,6 +467,8 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
     context_.content_analyzer =
         std::make_unique<ProtoContentAnalyzer>(&context_);
   }
+
+  etm::SetupContext(&context_);
 
   // Add metrics to descriptor pool
   const std::vector<std::string> sanitized_extension_paths =
@@ -1105,6 +1108,8 @@ void TraceProcessorImpl::InitPerfettoSqlEngine() {
   for (const auto& package : manually_registered_sql_packages_) {
     RegisterSqlPackage(package);
   }
+
+  etm::RegisterWithEngine(*engine_, storage);
 }
 
 void TraceProcessorImpl::IncludeBeforeEofPrelude() {

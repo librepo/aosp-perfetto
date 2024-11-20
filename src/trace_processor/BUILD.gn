@@ -167,6 +167,7 @@ if (enable_perfetto_trace_processor_sqlite) {
       "../base:clock_snapshots",
       "../protozero",
       "db",
+      "etm",
       "importers/android_bugreport",
       "importers/archive",
       "importers/art_method",

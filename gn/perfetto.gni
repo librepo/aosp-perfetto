@@ -340,6 +340,11 @@ declare_args() {
   # BigTrace and even then only to build the final ready-to-ship binary, don't
   # enable this by default.
   enable_perfetto_grpc = false
+
+  # Enables the ETM importer in trace_processor. This feature is experimental at
+  # this point and it requires extra libraries so we do not enable it by
+  # default.
+  enable_etm_importer = false
 }
 
 declare_args() {
