@@ -645,7 +645,7 @@ class {self.table_name} : public macros_internal::MacroTable {{
     schema.columns.emplace_back(Table::Schema::Column{{
         "id", SqlValue::Type::kLong, true, true, false, false}});
     schema.columns.emplace_back(Table::Schema::Column{{
-        "type", SqlValue::Type::kString, false, false, false, false}});
+        "type", SqlValue::Type::kString, false, false, true, false}});
     {self.foreach_col(ColumnSerializer.static_schema)}
     return schema;
   }}
