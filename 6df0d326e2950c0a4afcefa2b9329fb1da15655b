@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e73a04bd_4218e5a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-11-20T17:27:39Z",
+      "side": 1,
+      "message": "Lalit can you comment on this please?\n\nI wonder if I should gate all this behind the tp --dev flag instead, to make sure it is built. Is the main concern increased binary size?",
+      "parentUuid": "8e5f81af_7a19acbf",
+      "revId": "6df0d326e2950c0a4afcefa2b9329fb1da15655b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b4db5d0_0ecb7640",
         "filename": "buildtools/BUILD.gn",
         "patchSetId": 2
@@ -179,6 +197,30 @@
           ]
         }
       ],
+      "revId": "6df0d326e2950c0a4afcefa2b9329fb1da15655b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7b1da18_98442e25",
+        "filename": "src/trace_processor/etm/storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-11-20T17:27:39Z",
+      "side": 1,
+      "message": "Actually would it be fine if I change the signature of the insert method to \n\nuint32_t Insert(base::FlatHashMap\u003cuint32_t, std::unique_ptr\u003cEtmV4Config\u003e\u003e cpu_configs)\n\nBasically insert all the configs in the same set in one go?\n\nThe reason I do not want to expose the mutable EtmV4ConfigurateionTable here is that I need to keep it in sync with the configs vector (think of it as an extra column of the table)",
+      "parentUuid": "0532f12f_730be154",
+      "range": {
+        "startLine": 31,
+        "startChar": 66,
+        "endLine": 65,
+        "endChar": 70
+      },
       "revId": "6df0d326e2950c0a4afcefa2b9329fb1da15655b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
