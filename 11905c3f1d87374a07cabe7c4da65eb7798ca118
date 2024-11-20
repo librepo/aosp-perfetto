@@ -94,6 +94,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "522b6178_8832f721",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-11-20T09:28:22Z",
+      "side": 1,
+      "message": "The ```android_frames``` table uses a different logic to capture the duration of frame. It takes into account the final draw frame time to calculate the frame duration. This gives the same duration for multiple actual frames. Whereas for the ```android_layer_frames``` table, I am providing the actual frame duration.\n\nI am not touching the android_frames table as of now, because there are other tables that use it.",
+      "parentUuid": "1b769c16_2d70cf88",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 42
+      },
+      "revId": "11905c3f1d87374a07cabe7c4da65eb7798ca118",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22d24ced_1fb46b8c",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
         "patchSetId": 2
@@ -105,6 +129,30 @@
       "writtenOn": "2024-11-19T11:36:13Z",
       "side": 1,
       "message": "These need to be documented.",
+      "range": {
+        "startLine": 258,
+        "startChar": 38,
+        "endLine": 261,
+        "endChar": 16
+      },
+      "revId": "11905c3f1d87374a07cabe7c4da65eb7798ca118",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59a90ac3_aef9dec0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1888378
+      },
+      "writtenOn": "2024-11-20T09:28:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22d24ced_1fb46b8c",
       "range": {
         "startLine": 258,
         "startChar": 38,
