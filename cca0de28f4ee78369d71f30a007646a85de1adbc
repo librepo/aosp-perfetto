@@ -62,6 +62,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e02a6a1_8821a7f8",
+        "filename": "ui/src/plugins/dev.perfetto.RestorePinnedTracks/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-20T20:16:59Z",
+      "side": 1,
+      "message": "Fixed in followup cl, was leftover from another approach I took initially.",
+      "parentUuid": "765c9d3f_7c66e75c",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "cca0de28f4ee78369d71f30a007646a85de1adbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ea58bf1_ed64da9c",
@@ -149,6 +173,30 @@
           ]
         }
       ],
+      "revId": "cca0de28f4ee78369d71f30a007646a85de1adbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaf04fd1_412aef52",
+        "filename": "ui/src/plugins/dev.perfetto.RestorePinnedTracks/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-20T20:16:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ea58bf1_ed64da9c",
+      "range": {
+        "startLine": 244,
+        "startChar": 37,
+        "endLine": 244,
+        "endChar": 45
+      },
       "revId": "cca0de28f4ee78369d71f30a007646a85de1adbc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
