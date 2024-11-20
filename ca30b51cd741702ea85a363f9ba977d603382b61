@@ -22,6 +22,30 @@
       },
       "revId": "ca30b51cd741702ea85a363f9ba977d603382b61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afb18e29_b4bf21b1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/slices/block_io.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-20T10:49:26Z",
+      "side": 1,
+      "message": "Specifically, if these are slices in trace processor, you can use intervals_overlap_count in the standard library [1] to turn this into a counter.\n\n[1] https://perfetto.dev/docs/analysis/stdlib-docs#package-intervals",
+      "parentUuid": "53734064_c512eee7",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 32
+      },
+      "revId": "ca30b51cd741702ea85a363f9ba977d603382b61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
