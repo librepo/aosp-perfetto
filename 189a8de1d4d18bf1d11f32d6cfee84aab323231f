@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b42440fd_ae60adfd",
+        "filename": "ui/src/public/standard_groups.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-20T17:20:05Z",
+      "side": 1,
+      "message": "Should we move these to plugins deps as well?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "73d69f63_ef326c4f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/standard_groups.ts",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": " * Gets or creates a group for user interaction.\n *\n * This is a temporary solution until we have a more robust way of managing\n * groups.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "189a8de1d4d18bf1d11f32d6cfee84aab323231f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
