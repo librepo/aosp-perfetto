@@ -304,6 +304,15 @@ message CloneSessionRequest {
   // If set, affects the generation of the FlushFlags::CloneTarget to be set
   // to kBugreport when requesting the flush to the producers.
   optional bool for_bugreport = 3;
+
+  // If the clone is the result of a trigger, stores the name of the trigger.
+  optional string clone_trigger_name = 5;
+  // If the clone is the result of a trigger, stores the trigger producer name.
+  optional string clone_trigger_producer_name = 6;
+  // If the clone is the result of a trigger, stores the trigger producer uid.
+  optional int32 clone_trigger_trusted_producer_uid = 7;
+  // If the clone is the result of a trigger, stores the trigger timestamp.
+  optional uint64 clone_trigger_boot_time_ns = 8;
 }
 
 message CloneSessionResponse {

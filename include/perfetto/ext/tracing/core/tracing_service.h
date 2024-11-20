@@ -211,6 +211,16 @@ class PERFETTO_EXPORT_COMPONENT ConsumerEndpoint {
     // If set, affects the generation of the FlushFlags::CloneTarget to be set
     // to kBugreport when requesting the flush to the producers.
     bool for_bugreport = false;
+
+    // If the clone is the result of a trigger, stores the name of the trigger.
+    std::string clone_trigger_name;
+    // If the clone is the result of a trigger, stores the trigger producer
+    // name.
+    std::string clone_trigger_producer_name;
+    // If the clone is the result of a trigger, stores the trigger producer uid.
+    uid_t clone_trigger_trusted_producer_uid = 0;
+    // If the clone is the result of a trigger, stores the trigger timestamp.
+    uint64_t clone_trigger_boot_time_ns = 0;
   };
   virtual void CloneSession(CloneSessionArgs) = 0;
 
