@@ -46,6 +46,30 @@
       },
       "revId": "ca30b51cd741702ea85a363f9ba977d603382b61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "270be311_3048d085",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/slices/block_io.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 3245829
+      },
+      "writtenOn": "2024-11-20T11:20:10Z",
+      "side": 1,
+      "message": "Thanks, I\u0027m trying to change to use it but I have a problem.\n\nEvery slice has `dev` value and I would like to calculate `intervals_overlap_count!` only from the slices which has the same `dev`. Although we can do it for a specific `dev` using a subquery but is it possible to do it for each `dev`?",
+      "parentUuid": "afb18e29_b4bf21b1",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 32
+      },
+      "revId": "ca30b51cd741702ea85a363f9ba977d603382b61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
