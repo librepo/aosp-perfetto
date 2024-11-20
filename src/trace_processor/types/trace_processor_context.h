@@ -163,6 +163,7 @@ class TraceProcessorContext {
   std::unique_ptr<Destructible> perf_dso_tracker;             // DsoTracker
   std::unique_ptr<Destructible> protolog_message_decoder;     // ProtoLogMessageDecoder
   std::unique_ptr<Destructible> instruments_row_data_tracker; // RowDataTracker
+  std::unique_ptr<Destructible> perf_tracker;                 // PerfTracker
   // clang-format on
 
   std::unique_ptr<ProtoTraceParser> proto_trace_parser;
