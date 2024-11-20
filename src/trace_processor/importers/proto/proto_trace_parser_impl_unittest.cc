@@ -32,6 +32,7 @@
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/trace_blob.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
+#include "src/base/test/status_matchers.h"
 #include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/args_translation_table.h"
@@ -63,7 +64,6 @@
 #include "test/gtest_and_gmock.h"
 
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
-#include "protos/perfetto/common/perf_events.gen.h"
 #include "protos/perfetto/common/perf_events.pbzero.h"
 #include "protos/perfetto/common/sys_stats_counters.pbzero.h"
 #include "protos/perfetto/config/trace_config.pbzero.h"
@@ -649,7 +649,11 @@ TEST_F(ProtoTraceParserTest, LoadCpuFreq) {
   Tokenize();
   context_.sorter->ExtractEventsForced();
 
-  EXPECT_EQ(context_.storage->cpu_counter_track_table()[0].ucpu().value, 10u);
+  auto dim_set_id = context_.storage->track_table()[0].dimension_arg_set_id();
+  ASSERT_TRUE(dim_set_id.has_value());
+  std::optional<Variadic> ucpu;
+  ASSERT_OK(context_.storage->ExtractArg(*dim_set_id, "ucpu", &ucpu));
+  EXPECT_EQ(ucpu->int_value, 10u);
 }
 
 TEST_F(ProtoTraceParserTest, LoadCpuFreqKHz) {
@@ -668,14 +672,19 @@ TEST_F(ProtoTraceParserTest, LoadCpuFreqKHz) {
   context_.sorter->ExtractEventsForced();
 
   EXPECT_EQ(context_.storage->track_table().row_count(), 2u);
-  EXPECT_EQ(context_.storage->cpu_counter_track_table().row_count(), 2u);
+  EXPECT_EQ(context_.storage->counter_track_table().row_count(), 2u);
 
-  auto row = context_.storage->cpu_counter_track_table().FindById(TrackId(0));
+  auto row = context_.storage->track_table().FindById(TrackId(0));
   EXPECT_EQ(context_.storage->GetString(row->name()), "cpufreq");
-  EXPECT_EQ(row->ucpu().value, 0u);
+  std::optional<Variadic> ucpu;
+  ASSERT_OK(context_.storage->ExtractArg(row->dimension_arg_set_id().value(),
+                                         "ucpu", &ucpu));
+  EXPECT_EQ(ucpu->int_value, 0u);
 
-  row = context_.storage->cpu_counter_track_table().FindById(TrackId(1));
-  EXPECT_EQ(row->ucpu().value, 1u);
+  row = context_.storage->track_table().FindById(TrackId(1));
+  ASSERT_OK(context_.storage->ExtractArg(row->dimension_arg_set_id().value(),
+                                         "ucpu", &ucpu));
+  EXPECT_EQ(ucpu->int_value, 1u);
 }
 
 TEST_F(ProtoTraceParserTest, LoadCpuIdleStats) {
