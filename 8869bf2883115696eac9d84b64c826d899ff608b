@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff9b47f8_9da83309",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3734494
+      },
+      "writtenOn": "2024-11-20T06:23:10Z",
+      "side": 1,
+      "message": "@lalitm@google.com Hello, I uploaded a second patch set. What can I do for further progress in review?",
+      "revId": "8869bf2883115696eac9d84b64c826d899ff608b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
