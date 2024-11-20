@@ -79,6 +79,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0cb53ad_869a5abd",
+        "filename": "src/trace_processor/importers/perf/aux_stream_manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-11-20T19:27:11Z",
+      "side": 1,
+      "message": "Nice catch!",
+      "parentUuid": "d4a60dac_728d576a",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 47
+      },
+      "revId": "178b9d2150c7a11a5748c2885342b1ce7b7f99a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7473ca4e_ea7fbda1",
@@ -92,6 +116,30 @@
       "writtenOn": "2024-11-20T15:12:59Z",
       "side": 1,
       "message": "std::get_if is cleaner.",
+      "range": {
+        "startLine": 166,
+        "startChar": 48,
+        "endLine": 171,
+        "endChar": 5
+      },
+      "revId": "178b9d2150c7a11a5748c2885342b1ce7b7f99a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe7da71b_258e7441",
+        "filename": "src/trace_processor/importers/perf/aux_stream_manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-11-20T19:27:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7473ca4e_ea7fbda1",
       "range": {
         "startLine": 166,
         "startChar": 48,
@@ -139,6 +187,30 @@
           ]
         }
       ],
+      "revId": "178b9d2150c7a11a5748c2885342b1ce7b7f99a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d9575ca_c25699dc",
+        "filename": "src/trace_processor/importers/perf/aux_stream_manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-11-20T19:27:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2eb1d11e_1a21efd5",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 62
+      },
       "revId": "178b9d2150c7a11a5748c2885342b1ce7b7f99a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
