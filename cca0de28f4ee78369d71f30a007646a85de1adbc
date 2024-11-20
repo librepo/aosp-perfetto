@@ -1,0 +1,156 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "765c9d3f_7c66e75c",
+        "filename": "ui/src/plugins/dev.perfetto.RestorePinnedTracks/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-20T17:04:51Z",
+      "side": 1,
+      "message": "Micronit: Why did you turn this id into a constant and not the save command\u0027s id?",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d1aea026_ceb52563",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.RestorePinnedTracks/index.ts",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "const SAVE_COMMAND_ID \u003d `${PLUGIN_ID}#save`;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.RestorePinnedTracks/index.ts",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "      id: SAVE_COMMAND_ID,\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.RestorePinnedTracks/index.ts",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "      id: `${PLUGIN_ID}#restore`,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cca0de28f4ee78369d71f30a007646a85de1adbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ea58bf1_ed64da9c",
+        "filename": "ui/src/plugins/dev.perfetto.RestorePinnedTracks/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-20T17:04:51Z",
+      "side": 1,
+      "message": "I\u0027m not convinced these readonlys have any effect",
+      "range": {
+        "startLine": 244,
+        "startChar": 37,
+        "endLine": 244,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fe2f444b_8e584d24",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.RestorePinnedTracks/index.ts",
+              "range": {
+                "startLine": 244,
+                "startChar": 0,
+                "endLine": 245,
+                "endChar": 0
+              },
+              "replacement": "    groupName: z.string().optional(),\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.RestorePinnedTracks/index.ts",
+              "range": {
+                "startLine": 246,
+                "startChar": 0,
+                "endLine": 247,
+                "endChar": 0
+              },
+              "replacement": "    trackName: z.string(),\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.RestorePinnedTracks/index.ts",
+              "range": {
+                "startLine": 248,
+                "startChar": 0,
+                "endLine": 249,
+                "endChar": 0
+              },
+              "replacement": "    pluginId: z.string().optional(),\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.RestorePinnedTracks/index.ts",
+              "range": {
+                "startLine": 250,
+                "startChar": 0,
+                "endLine": 251,
+                "endChar": 0
+              },
+              "replacement": "    kind: z.string().optional(),\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.RestorePinnedTracks/index.ts",
+              "range": {
+                "startLine": 254,
+                "startChar": 0,
+                "endLine": 255,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.RestorePinnedTracks/index.ts",
+              "range": {
+                "startLine": 259,
+                "startChar": 0,
+                "endLine": 261,
+                "endChar": 0
+              },
+              "replacement": "  .object({tracks: z.array(SAVED_PINNED_TRACK_SCHEMA)});\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cca0de28f4ee78369d71f30a007646a85de1adbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
