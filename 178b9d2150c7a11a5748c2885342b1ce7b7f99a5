@@ -16,6 +16,131 @@
       "message": "Some refactoring before I send the ETM importer",
       "revId": "178b9d2150c7a11a5748c2885342b1ce7b7f99a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4a60dac_728d576a",
+        "filename": "src/trace_processor/importers/perf/aux_stream_manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-20T15:12:59Z",
+      "side": 1,
+      "message": "Seems like we are hiding errors here?",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "89858a1e_19cc3e33",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/perf/aux_stream_manager.cc",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "  return stream.OnItraceStartRecord(std::move(start));\n"
+            },
+            {
+              "path": "src/trace_processor/importers/perf/aux_stream_manager.cc",
+              "range": {
+                "startLine": 216,
+                "startChar": 0,
+                "endLine": 217,
+                "endChar": 0
+              },
+              "replacement": "base::Status AuxStream::OnItraceStartRecord(ItraceStartRecord start) {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/perf/aux_stream_manager.cc",
+              "range": {
+                "startLine": 222,
+                "startChar": 0,
+                "endLine": 222,
+                "endChar": 0
+              },
+              "replacement": "  return base::OkStatus();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "178b9d2150c7a11a5748c2885342b1ce7b7f99a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7473ca4e_ea7fbda1",
+        "filename": "src/trace_processor/importers/perf/aux_stream_manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-20T15:12:59Z",
+      "side": 1,
+      "message": "std::get_if is cleaner.",
+      "range": {
+        "startLine": 166,
+        "startChar": 48,
+        "endLine": 171,
+        "endChar": 5
+      },
+      "revId": "178b9d2150c7a11a5748c2885342b1ce7b7f99a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eb1d11e_1a21efd5",
+        "filename": "src/trace_processor/importers/perf/aux_stream_manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-20T15:12:59Z",
+      "side": 1,
+      "message": "std::get_if + CHECK pointer is not null",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "275961a4_c9d17dba",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/perf/aux_stream_manager.cc",
+              "range": {
+                "startLine": 172,
+                "startChar": 0,
+                "endLine": 174,
+                "endChar": 0
+              },
+              "replacement": "    const AuxRecord* aux_record \u003d std::get_if\u003cAuxRecord\u003e(\u0026record);\n    PERFETTO_CHECK(aux_record);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "178b9d2150c7a11a5748c2885342b1ce7b7f99a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
