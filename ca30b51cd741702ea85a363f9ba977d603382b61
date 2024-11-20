@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53734064_c512eee7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/slices/block_io.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-20T10:38:41Z",
+      "side": 1,
+      "message": "This is totally unnecessry, you can do all of this in trace processor if you just parse these as slices in the first place...",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 32
+      },
+      "revId": "ca30b51cd741702ea85a363f9ba977d603382b61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
