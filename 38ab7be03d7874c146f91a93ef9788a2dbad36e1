@@ -159,6 +159,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9bdf3652_d1b77282",
+        "filename": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-20T17:19:09Z",
+      "side": 1,
+      "message": "Looking at the implementation, it\u0027s very tied to the metric [1]. If we think this is important enough to show in the UI, we should make it available in the standard library so that it can both be queried at scale and used in the UI.\n\n[1] https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/metrics/sql/android/android_startup.sql;l\u003d321?q\u003dsrc%2Ftrace_processor%2Fmetrics%2Fsql%2Fandroid%2Fandroid_startup.sql",
+      "parentUuid": "3b5f916c_4a51803f",
+      "range": {
+        "startLine": 53,
+        "startChar": 54,
+        "endLine": 62,
+        "endChar": 7
+      },
+      "revId": "38ab7be03d7874c146f91a93ef9788a2dbad36e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "424635c4_d5e750f2",
         "filename": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
         "patchSetId": 3
