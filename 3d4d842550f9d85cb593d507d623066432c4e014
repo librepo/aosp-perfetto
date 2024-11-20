@@ -298,6 +298,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d19b42fa_b9728395",
+        "filename": "test/cmdline_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-20T19:36:33Z",
+      "side": 1,
+      "message": "\u003e Similarly, I would not assume that the first trace has clone_snapshot_trigger \u003d\u003d \"trigger_name_2\" and the second has clone_snapshot_trigger \u003d\u003d \"trigger_name_1\".\nI would check that the clone_snapshot_trigger from the first and second trace are \"trigger_name_1\" and \"trigger_name_2\" in any order.\n\nActually I was wrong about this. We can test exact clone_snapshot_trigger for each trace.",
+      "parentUuid": "3d3ac4f7_5279b377",
+      "range": {
+        "startLine": 978,
+        "startChar": 0,
+        "endLine": 981,
+        "endChar": 0
+      },
+      "revId": "3d4d842550f9d85cb593d507d623066432c4e014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f52a8be_ecc889dd",
         "filename": "test/cmdline_integrationtest.cc",
         "patchSetId": 6
