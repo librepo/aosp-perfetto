@@ -33,6 +33,154 @@
       "message": "Also please treat this cl as WIP, I want to figure out the best approach wrt build flag new library first.",
       "revId": "6df0d326e2950c0a4afcefa2b9329fb1da15655b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b4db5d0_0ecb7640",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-20T16:08:07Z",
+      "side": 1,
+      "message": "If the usage of this is behind a GN flag, should we also gate all of this behind the same flag?",
+      "range": {
+        "startLine": 1626,
+        "startChar": 1,
+        "endLine": 1687,
+        "endChar": 47
+      },
+      "revId": "6df0d326e2950c0a4afcefa2b9329fb1da15655b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caa9ddf2_a88cb040",
+        "filename": "src/trace_processor/etm/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-20T16:08:07Z",
+      "side": 1,
+      "message": "Please don\u0027t do custom cflags for this. There should be a way to generate a build flag directly from GN instead.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 49
+      },
+      "revId": "6df0d326e2950c0a4afcefa2b9329fb1da15655b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4082c636_4134b00e",
+        "filename": "src/trace_processor/etm/etm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-20T16:08:07Z",
+      "side": 1,
+      "message": "Please don\u0027t do this, this should be centralized in trace_processor_impl",
+      "range": {
+        "startLine": 34,
+        "startChar": 75,
+        "endLine": 35,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bbccbccb_ff41e097",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/etm/etm.cc",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/etm/etm.cc",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "6df0d326e2950c0a4afcefa2b9329fb1da15655b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0532f12f_730be154",
+        "filename": "src/trace_processor/etm/storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-20T16:08:07Z",
+      "side": 1,
+      "message": "This is a very weird pattern. Please do what we normally do here (tracker + trace_processor_impl registration).",
+      "range": {
+        "startLine": 31,
+        "startChar": 66,
+        "endLine": 65,
+        "endChar": 70
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d32aa3ef_535f5968",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/etm/storage.cc",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/etm/storage.cc",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "  engine.RegisterStaticTable(\u0026etm_v4_stream_table_,\n                             etm_v4_stream_table_.Name(),\n                             etm_v4_stream_table_.ComputeStaticSchema());\n  engine.RegisterStaticTable(\u0026etm_v4_trace_table_, etm_v4_trace_table_.Name(),\n                             etm_v4_trace_table_.ComputeStaticSchema());\n  engine.RegisterStaticTable(\u0026etm_v4_sync_point_table_,\n                             etm_v4_sync_point_table_.Name(),\n                             etm_v4_sync_point_table_.ComputeStaticSchema());\n  engine.RegisterStaticTable(\u0026etm_v4_configuration_table_,\n                             etm_v4_configuration_table_.Name(),\n                             etm_v4_configuration_table_.ComputeStaticSchema());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6df0d326e2950c0a4afcefa2b9329fb1da15655b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
