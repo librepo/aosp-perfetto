@@ -233,42 +233,11 @@ PROCESS_COUNTER_TRACK_TABLE = Table(
                     joinable='process.upid')
         }))
 
-CPU_COUNTER_TRACK_TABLE = Table(
-    python_module=__file__,
-    class_name='CpuCounterTrackTable',
-    sql_name='__intrinsic_cpu_counter_track',
-    columns=[
-        C('ucpu', CppTableId(CPU_TABLE)),
-    ],
-    wrapping_sql_view=WrappingSqlView('cpu_counter_track'),
-    parent=COUNTER_TRACK_TABLE,
-    tabledoc=TableDoc(
-        doc='Tracks containing counter-like events associated to a CPU.',
-        group='Counter Tracks',
-        columns={
-            'ucpu': 'The unique CPU identifier associated with this track.'
-        }))
-
-GPU_COUNTER_TRACK_TABLE = Table(
-    python_module=__file__,
-    class_name='GpuCounterTrackTable',
-    sql_name='gpu_counter_track',
-    columns=[
-        C('gpu_id', CppUint32()),
-    ],
-    parent=COUNTER_TRACK_TABLE,
-    tabledoc=TableDoc(
-        doc='Tracks containing counter-like events associated to a GPU',
-        group='Counter Tracks',
-        columns={'gpu_id': 'The identifier for the GPU.'}))
-
 
 # Keep this list sorted.
 ALL_TABLES = [
     COUNTER_TRACK_TABLE,
-    CPU_COUNTER_TRACK_TABLE,
     CPU_TRACK_TABLE,
-    GPU_COUNTER_TRACK_TABLE,
     GPU_TRACK_TABLE,
     PROCESS_COUNTER_TRACK_TABLE,
     PROCESS_TRACK_TABLE,
