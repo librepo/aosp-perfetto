@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "615e1c0e_4ede1156",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344433
+      },
+      "writtenOn": "2024-11-20T17:13:06Z",
+      "side": 1,
+      "message": "I was just experimenting with the API, which I should point out a joy to use.\nThis CL was no intended for a review, I was just trying to run all the linters to make sure that I have not missed anything. Thanks for taking a look though.",
+      "revId": "38ab7be03d7874c146f91a93ef9788a2dbad36e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "158123d9_543c7c95",
@@ -112,6 +129,30 @@
           ]
         }
       ],
+      "revId": "38ab7be03d7874c146f91a93ef9788a2dbad36e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b5f916c_4a51803f",
+        "filename": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1344433
+      },
+      "writtenOn": "2024-11-20T17:13:06Z",
+      "side": 1,
+      "message": "Is there a better query one can write to get the optimization status for the packages that started in a trace? I don\u0027t know which tables (if any) have this information.",
+      "parentUuid": "05a08914_68003d01",
+      "range": {
+        "startLine": 53,
+        "startChar": 54,
+        "endLine": 62,
+        "endChar": 7
+      },
       "revId": "38ab7be03d7874c146f91a93ef9788a2dbad36e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -263,6 +304,30 @@
           ]
         }
       ],
+      "revId": "38ab7be03d7874c146f91a93ef9788a2dbad36e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd5e880f_1248e461",
+        "filename": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1344433
+      },
+      "writtenOn": "2024-11-20T17:13:06Z",
+      "side": 1,
+      "message": "I was not sure what the best way to surface this information was. I am just discovering all the ways one can surface this information. I can look into the tagging mechanism.",
+      "parentUuid": "424635c4_d5e750f2",
+      "range": {
+        "startLine": 81,
+        "startChar": 36,
+        "endLine": 87,
+        "endChar": 14
+      },
       "revId": "38ab7be03d7874c146f91a93ef9788a2dbad36e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
