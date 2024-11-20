@@ -20,7 +20,7 @@ export interface SqlModules {
 
   // Returns Perfetto SQL table/view if it was loaded in one of the Perfetto
   // SQL module.
-  getTable(tableName: string): SqlTable | undefined;
+  getTable(tableName: string): SqlTableWithModule | undefined;
 }
 
 // Handles the access to a specific Perfetto SQL Package. Package consists of
@@ -29,7 +29,7 @@ export interface SqlPackage {
   readonly name: string;
   readonly modules: SqlModule[];
   listTables(): string[];
-  getTable(tableName: string): SqlTable | undefined;
+  getTable(tableName: string): SqlTableWithModule | undefined;
 }
 
 // Handles the access to a specific Perfetto SQL module.
@@ -47,6 +47,12 @@ export interface SqlTable {
   readonly description: string;
   readonly type: string;
   readonly columns: SqlColumn[];
+}
+
+// Provides all data responsible for including the table.
+export interface SqlTableWithModule {
+  readonly module: SqlModule;
+  readonly table: SqlTable;
 }
 
 // The definition of Perfetto SQL function.
