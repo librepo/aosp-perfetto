@@ -117,6 +117,30 @@
       },
       "revId": "3ff9a15d1ef7710b15c74e7d9571b3de0ef840e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b29d193_b04b3227",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3910,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-21T02:19:15Z",
+      "side": 1,
+      "message": "I will write the SQL for this, please just make this into slices.",
+      "parentUuid": "a76a4ee7_9a38443e",
+      "range": {
+        "startLine": 3881,
+        "startChar": 75,
+        "endLine": 3910,
+        "endChar": 71
+      },
+      "revId": "3ff9a15d1ef7710b15c74e7d9571b3de0ef840e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
