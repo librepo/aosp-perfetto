@@ -16,6 +16,105 @@
       "message": "@lalitm@google.com Thank you for your suggestions! I fixed them.",
       "revId": "166ca9edca3281a1d12974cf27214baf721da86d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c286eb2_40b81eff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-21T11:53:39Z",
+      "side": 1,
+      "message": "Looks good! Just a couple more nits.",
+      "revId": "166ca9edca3281a1d12974cf27214baf721da86d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04d4229a_bc9fd883",
+        "filename": "include/perfetto/base/build_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-21T11:53:39Z",
+      "side": 1,
+      "message": "Can you please change this `TODO(primiano)`: todos should always have someone associated with them.",
+      "range": {
+        "startLine": 148,
+        "startChar": 3,
+        "endLine": 148,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "03da5ecb_e1ef4a78",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/base/build_config.h",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 149,
+                "endChar": 0
+              },
+              "replacement": "// TODO(primiano): add a preprocessor macro to detect RISC-V on MSVC.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "166ca9edca3281a1d12974cf27214baf721da86d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2077ce86_2040b810",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-21T11:53:39Z",
+      "side": 1,
+      "message": "nit: please remove. This should no longer be necessary.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bdd2f903_c0843084",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/profiling/memory/client.h",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "166ca9edca3281a1d12974cf27214baf721da86d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
