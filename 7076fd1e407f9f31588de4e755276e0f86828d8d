@@ -1,0 +1,166 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cb23ccc_127b1e2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-21T14:06:49Z",
+      "side": 1,
+      "message": "Very nice, thanks!",
+      "revId": "7076fd1e407f9f31588de4e755276e0f86828d8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5158419_7cef6fed",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-21T14:06:49Z",
+      "side": 1,
+      "message": "Maybe something like:\n\n\"If not empty, this is stored in the trace as name of the trigger that caused the clone\"",
+      "range": {
+        "startLine": 215,
+        "startChar": 7,
+        "endLine": 215,
+        "endChar": 79
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a837ef58_1dcc1ce7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/ext/tracing/core/tracing_service.h",
+              "range": {
+                "startLine": 215,
+                "startChar": 0,
+                "endLine": 216,
+                "endChar": 0
+              },
+              "replacement": "    // If not empty, this is stored in the trace as name of the trigger that\n    // caused the clone.\n"
+            },
+            {
+              "path": "include/perfetto/ext/tracing/core/tracing_service.h",
+              "range": {
+                "startLine": 217,
+                "startChar": 0,
+                "endLine": 219,
+                "endChar": 0
+              },
+              "replacement": "    // If not empty, this is stored in the trace as the producer name of the\n    // trigger that caused the clone.\n"
+            },
+            {
+              "path": "include/perfetto/ext/tracing/core/tracing_service.h",
+              "range": {
+                "startLine": 220,
+                "startChar": 0,
+                "endLine": 221,
+                "endChar": 0
+              },
+              "replacement": "    // If not empty, this is stored in the trace as the producer uid of the\n    // trigger that caused the clone.\n"
+            },
+            {
+              "path": "include/perfetto/ext/tracing/core/tracing_service.h",
+              "range": {
+                "startLine": 222,
+                "startChar": 0,
+                "endLine": 223,
+                "endChar": 0
+              },
+              "replacement": "    // If not empty, this is stored in the trace as the timestamp of the trigger\n    // that caused the clone.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7076fd1e407f9f31588de4e755276e0f86828d8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eb1e9fc_2f91f241",
+        "filename": "protos/perfetto/common/observable_events.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-21T14:06:49Z",
+      "side": 1,
+      "message": "The name of the producer that sent the CLONE_SNAPSHOT trigger",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 69,
+        "endChar": 68
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c3367cf7_a8ac8966",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/common/observable_events.proto",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "    // The name of the producer that sent the CLONE_SNAPSHOT trigger.\n"
+            },
+            {
+              "path": "protos/perfetto/common/observable_events.proto",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "    // The uid of the producer that sent the CLONE_SNAPSHOT trigger.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7076fd1e407f9f31588de4e755276e0f86828d8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c9fb685_a30835ff",
+        "filename": "protos/perfetto/ipc/consumer_port.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-11-21T14:06:49Z",
+      "side": 1,
+      "message": "Maybe something like:\n\n\"If set, this is stored in the trace as name of the trigger that caused the clone\"\n\nand so on",
+      "range": {
+        "startLine": 308,
+        "startChar": 5,
+        "endLine": 308,
+        "endChar": 77
+      },
+      "revId": "7076fd1e407f9f31588de4e755276e0f86828d8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
