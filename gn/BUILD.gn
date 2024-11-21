@@ -470,3 +470,9 @@ perfetto_py_library("tp_resolvers_py") {
 }
 perfetto_py_library("protobuf_py") {
 }
+
+if (enable_etm_importer) {
+  group("open_csd") {
+    public_deps = [ "//buildtools:open_csd" ]
+  }
+}
