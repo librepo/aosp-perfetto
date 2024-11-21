@@ -1,0 +1,109 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba983109_04059955",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-21T22:13:22Z",
+      "side": 1,
+      "message": "nit: missing copyright header.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 41
+      },
+      "revId": "31d2c4c97426ba02309ba8e86545868ee9f312ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5b7fa59_402bab33",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-21T22:13:22Z",
+      "side": 1,
+      "message": "I don\u0027t understand what this is doing. Honestly this feels a bit like an unnecessary optimization here.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f5101b09_6cd15db2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "    // Create the optimizations track and also avoid re-querying for the data\n    // we already have.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "31d2c4c97426ba02309ba8e86545868ee9f312ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4924dcf6_fc9b8280",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-21T22:13:22Z",
+      "side": 1,
+      "message": "@stevegolton@google.com: instead of abusing args for this, do we have a lightweight way of adding to the current selection details panel instead? Seems like a gap if we don\u0027t have it.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "20c0bbf5_9a5e3dda",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+              "range": {
+                "startLine": 111,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "31d2c4c97426ba02309ba8e86545868ee9f312ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
