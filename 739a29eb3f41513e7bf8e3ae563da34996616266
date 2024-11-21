@@ -1,0 +1,167 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c738ce_b55203af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-21T11:50:26Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "739a29eb3f41513e7bf8e3ae563da34996616266",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfa145cd_da780620",
+        "filename": "ui/src/plugins/dev.perfetto.SqlModules/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-21T11:50:26Z",
+      "side": 1,
+      "message": "Not sure about this command name, perhaps `Open table...`? The ellipsis indicates that there is a submenu. WDYT?",
+      "range": {
+        "startLine": 36,
+        "startChar": 13,
+        "endLine": 36,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "579b6354_d958bf61",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.SqlModules/index.ts",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "      name: \u0027Open table...\u0027,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "739a29eb3f41513e7bf8e3ae563da34996616266",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaf49041_f6102dc0",
+        "filename": "ui/src/plugins/dev.perfetto.SqlModules/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-21T11:50:26Z",
+      "side": 1,
+      "message": "I think this is redundant?",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "da087705_932a3505",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.SqlModules/index.ts",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "739a29eb3f41513e7bf8e3ae563da34996616266",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91856afe_a2bed1bd",
+        "filename": "ui/src/plugins/dev.perfetto.SqlModules/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-21T11:50:26Z",
+      "side": 1,
+      "message": "You could capture this in the closure instead of using this.\n\nI.e.\n\n```suggestion\n  async onTraceLoad(ctx: Trace) {\n    const resp \u003d await fetch(assetSrc(\u0027stdlib_docs.json\u0027));\n    const json \u003d await resp.json();\n    const docs \u003d SQL_MODULES_DOCS_SCHEMA.parse(json);\n    const sqlModules \u003d new SqlModulesImpl(docs);\n    this.sqlModules \u003d sqlModules;\n\n    ctx.commands.registerCommand({\n      id: \u0027perfetto.OpenSqlModulesTable\u0027,\n      name: \u0027Open table: \u0027,\n      callback: async () \u003d\u003e {\n        // We can just use sqlModules - it\u0027ll always be defined\n        const tables \u003d sqlModules.listTables();\n```",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 47
+      },
+      "revId": "739a29eb3f41513e7bf8e3ae563da34996616266",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "997d7cd3_9a7d863c",
+        "filename": "ui/src/plugins/dev.perfetto.SqlModules/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-21T11:50:26Z",
+      "side": 1,
+      "message": "Though it doesn\u0027t make a difference here, we typically use strict equality checks `\u003d\u003d\u003d` unless we have a good reason not to.",
+      "range": {
+        "startLine": 49,
+        "startChar": 23,
+        "endLine": 49,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "581e7f8c_8e507cff",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.SqlModules/index.ts",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "        if (tableName \u003d\u003d\u003d undefined) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "739a29eb3f41513e7bf8e3ae563da34996616266",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
