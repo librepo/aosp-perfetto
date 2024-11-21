@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0898c06_2af8b930",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-11-21T15:11:30Z",
+      "side": 1,
+      "message": "I\u0027d rather keep the comment as it is, see https://android-review.git.corp.google.com/c/platform/external/perfetto/+/3356728/comment/3c9fb685_a30835ff/.",
+      "parentUuid": "c5158419_7cef6fed",
+      "range": {
+        "startLine": 215,
+        "startChar": 7,
+        "endLine": 215,
+        "endChar": 79
+      },
+      "revId": "7076fd1e407f9f31588de4e755276e0f86828d8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1eb1e9fc_2f91f241",
         "filename": "protos/perfetto/common/observable_events.proto",
         "patchSetId": 11
@@ -140,6 +164,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f99df02_5652b29f",
+        "filename": "protos/perfetto/common/observable_events.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-11-21T15:11:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eb1e9fc_2f91f241",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 69,
+        "endChar": 68
+      },
+      "revId": "7076fd1e407f9f31588de4e755276e0f86828d8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c9fb685_a30835ff",
@@ -153,6 +201,30 @@
       "writtenOn": "2024-11-21T14:06:49Z",
       "side": 1,
       "message": "Maybe something like:\n\n\"If set, this is stored in the trace as name of the trigger that caused the clone\"\n\nand so on",
+      "range": {
+        "startLine": 308,
+        "startChar": 5,
+        "endLine": 308,
+        "endChar": 77
+      },
+      "revId": "7076fd1e407f9f31588de4e755276e0f86828d8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f1ef0b5_3a2d5c90",
+        "filename": "protos/perfetto/ipc/consumer_port.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-11-21T15:11:30Z",
+      "side": 1,
+      "message": "I am not sure we need to mention here that we store this information in trace, I\u0027d rather keep it as it is.\nWDYT?",
+      "parentUuid": "3c9fb685_a30835ff",
       "range": {
         "startLine": 308,
         "startChar": 5,
