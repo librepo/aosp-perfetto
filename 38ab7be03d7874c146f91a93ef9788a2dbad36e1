@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10fd9ac2_cedfee55",
+        "filename": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1344433
+      },
+      "writtenOn": "2024-11-21T00:01:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "158123d9_543c7c95",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 36
+      },
+      "revId": "38ab7be03d7874c146f91a93ef9788a2dbad36e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eedd62c1_27e02ba8",
@@ -78,6 +102,30 @@
           ]
         }
       ],
+      "revId": "38ab7be03d7874c146f91a93ef9788a2dbad36e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2a8acc0_62bcfde3",
+        "filename": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1344433
+      },
+      "writtenOn": "2024-11-21T00:01:33Z",
+      "side": 1,
+      "message": "The interface expects me to return a `Promise` here.",
+      "parentUuid": "eedd62c1_27e02ba8",
+      "range": {
+        "startLine": 52,
+        "startChar": 50,
+        "endLine": 53,
+        "endChar": 54
+      },
       "revId": "38ab7be03d7874c146f91a93ef9788a2dbad36e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -195,6 +243,30 @@
       "side": 1,
       "message": "Thanks for the pointer. Will take a look and try and understand how best to add this information.",
       "parentUuid": "9bdf3652_d1b77282",
+      "range": {
+        "startLine": 53,
+        "startChar": 54,
+        "endLine": 62,
+        "endChar": 7
+      },
+      "revId": "38ab7be03d7874c146f91a93ef9788a2dbad36e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd14ee54_63e80d21",
+        "filename": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1344433
+      },
+      "writtenOn": "2024-11-21T00:01:33Z",
+      "side": 1,
+      "message": "Using the standard library instead.",
+      "parentUuid": "b8f0d7ba_95764e20",
       "range": {
         "startLine": 53,
         "startChar": 54,
