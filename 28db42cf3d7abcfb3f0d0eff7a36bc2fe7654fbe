@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c046c0bc_b529206c",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3889,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-21T02:22:21Z",
+      "side": 1,
+      "message": "This should be removed. It\u0027s a property of the track, not of the slice.",
+      "range": {
+        "startLine": 3887,
+        "startChar": 77,
+        "endLine": 3889,
+        "endChar": 61
+      },
+      "revId": "28db42cf3d7abcfb3f0d0eff7a36bc2fe7654fbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad310453_57ceb8da",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3895,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-21T02:22:21Z",
+      "side": 1,
+      "message": "This should be:\n```\n  TrackTracker::DimensionsBuilder dims \u003d\n      context_-\u003etrack_tracker-\u003eCreateDimensionsBuilder();\n  dims.AppendDimension(device_id_, event.device());\n\n  TrackId track_id \u003d\n      context_-\u003etrack_tracker-\u003eInternTrack(tracks::block_io, std::move(dims).Build());\n```\n\nWhere `device_id_` is initialized in the constructor to be the string `block_device`. And `block_io_slice` is a new track type added to `tracks.h`",
+      "range": {
+        "startLine": 3892,
+        "startChar": 4,
+        "endLine": 3895,
+        "endChar": 70
+      },
+      "revId": "28db42cf3d7abcfb3f0d0eff7a36bc2fe7654fbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76c4c9fa_f15f33b1",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
         "patchSetId": 2
