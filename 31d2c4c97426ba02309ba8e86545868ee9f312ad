@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1bdb9163_0f08e6f8",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-21T22:22:35Z",
+      "side": 1,
+      "message": "To be honest, this API under the hood will create a table for you anyway 😊\n\nTables are cheap, we create thousands of them in the UI when loading a trace. I would err on the side of code clarity here (esp given the number of startups will be small anyway).",
+      "parentUuid": "f045235a_c87adc75",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 25
+      },
+      "revId": "31d2c4c97426ba02309ba8e86545868ee9f312ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4924dcf6_fc9b8280",
         "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
         "patchSetId": 9
