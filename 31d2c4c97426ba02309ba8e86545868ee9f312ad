@@ -163,6 +163,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7b82b8c_2c5bd30e",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-21T22:55:14Z",
+      "side": 1,
+      "message": "To be clear, a very common question people ask when they see something in the UI is \"how do I write an SQL query for this\": this is why we\u0027ve been pushing hard on putting things in the standard library - it makes the answer really easy, it\u0027s just \"go and query this table in the standard library\". Especially with the advent of the Explore Page [1] in the Perfetto UI, this will only become even more of a thing.\n\nUp to you what you want to do, I will not push too much on this since at the end of the day it\u0027s a style issue.\n\n[1] http://docs/document/d/1Xn8nEsaYMxTpPvoKo4JOGLJoPUEgbCCIFkC3096q-sw?tab\u003dt.0#heading\u003dh.jkzl3mb2kwbo",
+      "parentUuid": "d5a38fc0_e0927e2a",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 25
+      },
+      "revId": "31d2c4c97426ba02309ba8e86545868ee9f312ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4924dcf6_fc9b8280",
         "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
         "patchSetId": 9
