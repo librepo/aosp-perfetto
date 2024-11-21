@@ -94,7 +94,7 @@ CREATE PERFETTO TABLE android_freezer_events (
   -- Pid of frozen process
   pid LONG,
   -- Timestamp process was frozen.
-  ts LONG,
+  ts TIMESTAMP,
   -- Duration process was frozen for.
   dur LONG,
   -- Unfreeze reason Integer.

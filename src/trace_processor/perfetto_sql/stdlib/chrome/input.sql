@@ -11,7 +11,7 @@ CREATE PERFETTO TABLE _chrome_input_pipeline_steps_no_input_type(
   -- Slice id
   slice_id LONG,
   -- The step timestamp.
-  ts LONG,
+  ts TIMESTAMP,
   -- Step duration.
   dur LONG,
   -- Utid of the thread.
@@ -64,7 +64,7 @@ CREATE PERFETTO TABLE chrome_input_pipeline_steps(
   -- Slice id
   slice_id LONG,
   -- The step timestamp.
-  ts LONG,
+  ts TIMESTAMP,
   -- Step duration.
   dur LONG,
   -- Utid of the thread.

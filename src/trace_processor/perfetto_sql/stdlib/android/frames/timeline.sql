@@ -128,7 +128,7 @@ CREATE PERFETTO TABLE android_frames(
     -- Timestamp of the frame. Start of the frame as defined by the start of
     -- "Choreographer#doFrame" slice and the same as the start of the frame in
     -- `actual_frame_timeline_slice if present.
-    ts LONG,
+    ts TIMESTAMP,
     -- Duration of the frame, as defined by the duration of the corresponding
     -- `actual_frame_timeline_slice` or, if not present the time between the
     -- `ts` and the end of the final `DrawFrame`.
@@ -219,7 +219,7 @@ RETURNS TABLE (
     -- Frame id.
     frame_id LONG,
     -- Start of the frame, the timestamp of the "Choreographer#doFrame" slice.
-    ts LONG,
+    ts TIMESTAMP,
     -- Duration of the frame.
     dur LONG,
     -- `slice.id` of "Choreographer#doFrame" slice.
