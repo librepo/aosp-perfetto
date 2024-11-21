@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35daeafa_ea5d0f3c",
+        "filename": "python/generators/sql_processing/utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-21T16:12:15Z",
+      "side": 1,
+      "message": "Can you also please change the C++ code to only have support for these as well?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "db67ad4c_d756d6ad",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "python/generators/sql_processing/utils.py",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "COLUMN_TYPES \u003d [\u0027LONG\u0027, \u0027DOUBLE\u0027, \u0027STRING\u0027, \u0027BOOL\u0027, \u0027BYTES\u0027, \u0027INT\u0027]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a44e116457a2d8277f4967cd928d7d40c3b06b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
