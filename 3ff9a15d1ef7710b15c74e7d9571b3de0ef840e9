@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92d25517_c8b8024d",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3892,
+      "author": {
+        "id": 3245829
+      },
+      "writtenOn": "2024-11-21T02:14:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8318a9a5_1d7d774d",
+      "range": {
+        "startLine": 3892,
+        "startChar": 28,
+        "endLine": 3892,
+        "endChar": 73
+      },
+      "revId": "3ff9a15d1ef7710b15c74e7d9571b3de0ef840e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cd60d29_3af0fbd5",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-20T10:37:32Z",
       "side": 1,
       "message": "Surely these should be slices not instants? It seems very weird to me that start/done event pairs are being parsed as instants, they are basically always parsed as slices....",
+      "range": {
+        "startLine": 3881,
+        "startChar": 75,
+        "endLine": 3910,
+        "endChar": 71
+      },
+      "revId": "3ff9a15d1ef7710b15c74e7d9571b3de0ef840e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7b00d3a_e10fdd5a",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3910,
+      "author": {
+        "id": 3245829
+      },
+      "writtenOn": "2024-11-21T02:14:12Z",
+      "side": 1,
+      "message": "As discussed in r.android.com/c/3351221, please let me keep with instants for now. I\u0027ll change them when the plugin can use intervals_overlap_count. added TODO comments.",
+      "parentUuid": "8cd60d29_3af0fbd5",
       "range": {
         "startLine": 3881,
         "startChar": 75,
