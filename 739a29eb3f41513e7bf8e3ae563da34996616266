@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "569cdd7d_1cae5283",
+        "filename": "ui/src/plugins/dev.perfetto.SqlModules/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-11-21T12:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfa145cd_da780620",
+      "range": {
+        "startLine": 36,
+        "startChar": 13,
+        "endLine": 36,
+        "endChar": 25
+      },
+      "revId": "739a29eb3f41513e7bf8e3ae563da34996616266",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eaf49041_f6102dc0",
@@ -100,6 +124,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b70b48c_32211512",
+        "filename": "ui/src/plugins/dev.perfetto.SqlModules/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-11-21T12:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eaf49041_f6102dc0",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 29
+      },
+      "revId": "739a29eb3f41513e7bf8e3ae563da34996616266",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91856afe_a2bed1bd",
@@ -113,6 +161,30 @@
       "writtenOn": "2024-11-21T11:50:26Z",
       "side": 1,
       "message": "You could capture this in the closure instead of using this.\n\nI.e.\n\n```suggestion\n  async onTraceLoad(ctx: Trace) {\n    const resp \u003d await fetch(assetSrc(\u0027stdlib_docs.json\u0027));\n    const json \u003d await resp.json();\n    const docs \u003d SQL_MODULES_DOCS_SCHEMA.parse(json);\n    const sqlModules \u003d new SqlModulesImpl(docs);\n    this.sqlModules \u003d sqlModules;\n\n    ctx.commands.registerCommand({\n      id: \u0027perfetto.OpenSqlModulesTable\u0027,\n      name: \u0027Open table: \u0027,\n      callback: async () \u003d\u003e {\n        // We can just use sqlModules - it\u0027ll always be defined\n        const tables \u003d sqlModules.listTables();\n```",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 47
+      },
+      "revId": "739a29eb3f41513e7bf8e3ae563da34996616266",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "202200ef_2f610942",
+        "filename": "ui/src/plugins/dev.perfetto.SqlModules/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-11-21T12:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91856afe_a2bed1bd",
       "range": {
         "startLine": 28,
         "startChar": 2,
@@ -160,6 +232,30 @@
           ]
         }
       ],
+      "revId": "739a29eb3f41513e7bf8e3ae563da34996616266",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd8ca94d_127af66b",
+        "filename": "ui/src/plugins/dev.perfetto.SqlModules/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-11-21T12:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "997d7cd3_9a7d863c",
+      "range": {
+        "startLine": 49,
+        "startChar": 23,
+        "endLine": 49,
+        "endChar": 24
+      },
       "revId": "739a29eb3f41513e7bf8e3ae563da34996616266",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
