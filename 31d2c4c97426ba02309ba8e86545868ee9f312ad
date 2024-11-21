@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6079d03_c31c97b8",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1344433
+      },
+      "writtenOn": "2024-11-21T22:48:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba983109_04059955",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 41
+      },
+      "revId": "31d2c4c97426ba02309ba8e86545868ee9f312ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5b7fa59_402bab33",
@@ -103,6 +127,30 @@
       "side": 1,
       "message": "To be honest, this API under the hood will create a table for you anyway 😊\n\nTables are cheap, we create thousands of them in the UI when loading a trace. I would err on the side of code clarity here (esp given the number of startups will be small anyway).",
       "parentUuid": "f045235a_c87adc75",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 25
+      },
+      "revId": "31d2c4c97426ba02309ba8e86545868ee9f312ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a38fc0_e0927e2a",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1344433
+      },
+      "writtenOn": "2024-11-21T22:48:23Z",
+      "side": 1,
+      "message": "I will still be using almost the same underlying query string though, except it will be wrapped with a `CREATE VIRTUAL TABLE \u003c\u003e AS ( ... )`. \n\nThe alternative approach would be to just use SQL for all the analysis I am doing (like find the compilation filter, and then build the name and details in SQL) which I think is less readable. 😊",
+      "parentUuid": "1bdb9163_0f08e6f8",
       "range": {
         "startLine": 89,
         "startChar": 0,
