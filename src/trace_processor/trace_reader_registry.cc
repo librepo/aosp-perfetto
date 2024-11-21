@@ -49,6 +49,7 @@ bool RequiresZlibSupport(TraceType type) {
     case kFuchsiaTraceType:
     case kProtoTraceType:
     case kSymbolsTraceType:
+    case kAndroidBatteryStatsTraceType:
     case kAndroidLogcatTraceType:
     case kAndroidDumpstateTraceType:
     case kGeckoTraceType:

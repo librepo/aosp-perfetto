@@ -25,6 +25,7 @@ namespace perfetto::trace_processor {
 enum TraceType {
   kAndroidBugreportTraceType,
   kAndroidDumpstateTraceType,
+  kAndroidBatteryStatsTraceType,
   kAndroidLogcatTraceType,
   kCtraceTraceType,
   kFuchsiaTraceType,

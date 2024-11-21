@@ -27,8 +27,24 @@ source_set("android_log_event") {
   ]
 }
 
+source_set("android_battery_stats_event") {
+  sources = [
+    "android_battery_stats_event.cc",
+    "android_battery_stats_event.h",
+  ]
+  deps = [
+    "../../../../gn:default_deps",
+    "../../../../include/perfetto/ext/base:base",
+    "../../containers",
+  ]
+}
+
 source_set("android_bugreport") {
   sources = [
+    "android_battery_stats_event_parser_impl.cc",
+    "android_battery_stats_event_parser_impl.h",
+    "android_battery_stats_reader.cc",
+    "android_battery_stats_reader.h",
     "android_bugreport_reader.cc",
     "android_bugreport_reader.h",
     "android_dumpstate_reader.cc",
@@ -41,6 +57,7 @@ source_set("android_bugreport") {
     "chunked_line_reader.h",
   ]
   deps = [
+    ":android_battery_stats_event",
     ":android_log_event",
     "../../../../gn:default_deps",
     "../../../../include/perfetto/trace_processor",
@@ -62,6 +79,7 @@ perfetto_unittest_source_set("unittests") {
   sources = [ "android_log_unittest.cc" ]
   testonly = true
   deps = [
+    ":android_battery_stats_event",
     ":android_bugreport",
     ":android_log_event",
     "../../../../gn:default_deps",

@@ -37,6 +37,7 @@ namespace perf_text_importer {
 struct PerfTextEvent;
 }
 
+struct AndroidBatteryStatsEvent;
 struct AndroidLogEvent;
 class PacketSequenceStateGeneration;
 class TraceBlobView;
@@ -95,6 +96,13 @@ class AndroidLogEventParser {
  public:
   virtual ~AndroidLogEventParser();
   virtual void ParseAndroidLogEvent(int64_t, AndroidLogEvent) = 0;
+};
+
+class AndroidBatteryStatsEventParser {
+ public:
+  virtual ~AndroidBatteryStatsEventParser();
+  virtual void ParseAndroidBatteryStatsEvent(int64_t,
+                                             AndroidBatteryStatsEvent) = 0;
 };
 
 class GeckoTraceParser {

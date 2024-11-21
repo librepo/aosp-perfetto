@@ -28,6 +28,7 @@
 
 namespace perfetto::trace_processor {
 
+class AndroidBatteryStatsEventParser;
 class AndroidLogEventParser;
 class ArgsTracker;
 class ArgsTranslationTable;
@@ -175,6 +176,8 @@ class TraceProcessorContext {
   std::unique_ptr<PerfRecordParser> perf_record_parser;
   std::unique_ptr<SpeRecordParser> spe_record_parser;
   std::unique_ptr<InstrumentsRowParser> instruments_row_parser;
+  std::unique_ptr<AndroidBatteryStatsEventParser>
+      android_battery_stats_event_parser;
   std::unique_ptr<AndroidLogEventParser> android_log_event_parser;
   std::unique_ptr<GeckoTraceParser> gecko_trace_parser;
   std::unique_ptr<ArtMethodParser> art_method_parser;
