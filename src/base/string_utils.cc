@@ -307,5 +307,18 @@ std::optional<LineWithOffset> FindLineWithOffset(base::StringView str,
   return std::nullopt;
 }
 
+base::StringView NextCsvItem(base::StringView& csv_line, char separator) {
+  size_t comma_index = csv_line.find(separator);
+  base::StringView next_item;
+  if (comma_index == base::StringView::npos) {
+    next_item = csv_line;
+    csv_line = "";
+  } else {
+    next_item = csv_line.substr(0, comma_index);
+    csv_line = csv_line.substr(comma_index + 1);
+  }
+  return next_item;
+}
+
 }  // namespace base
 }  // namespace perfetto
