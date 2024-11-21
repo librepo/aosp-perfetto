@@ -40,6 +40,30 @@
       ],
       "revId": "a44e116457a2d8277f4967cd928d7d40c3b06b42",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0e542d_91e6c631",
+        "filename": "python/generators/sql_processing/utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-11-21T16:18:10Z",
+      "side": 1,
+      "message": "I will break backwards compatibility, won\u0027t I?",
+      "parentUuid": "35daeafa_ea5d0f3c",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 60
+      },
+      "revId": "a44e116457a2d8277f4967cd928d7d40c3b06b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
