@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6095852e_432e8a36",
+        "filename": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-21T01:23:09Z",
+      "side": 1,
+      "message": "Why not make this live in the startup plugin as a child of the main startup track? surely that would be a lot nicer?",
+      "range": {
+        "startLine": 74,
+        "startChar": 23,
+        "endLine": 111,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e040fc2a_a7cd8de8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "import {MetricVisualisation, PerfettoPlugin, TrackNode} from \u0027../../public/plugin\u0027;\n"
+            },
+            {
+              "path": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "      trace.workspace.addChildInOrder(\n        new TrackNode({\n          title: \u0027DexOpt Insights\u0027,\n          uri: \u0027/dexopt_insights\u0027,\n          sortOrder: -6,\n        }),\n"
+            },
+            {
+              "path": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "b86fd6c3926f631161e8823a92b935bbe628f0be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
