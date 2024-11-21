@@ -465,6 +465,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74f20043_5f94e210",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-11-21T13:02:01Z",
+      "side": 1,
+      "message": "\u003e How about a couple of unittests in tracing_service_impl_unittest?\n\nSure, I\u0027ve add `CloneSnapshotTriggerProducesEvent` and `CloneSessionEmitsTrigger` unit tests.",
+      "parentUuid": "cd2f6645_32d24316",
+      "revId": "3d4d842550f9d85cb593d507d623066432c4e014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d3ac4f7_5279b377",
@@ -502,6 +520,30 @@
       "side": 1,
       "message": "\u003e Similarly, I would not assume that the first trace has clone_snapshot_trigger \u003d\u003d \"trigger_name_2\" and the second has clone_snapshot_trigger \u003d\u003d \"trigger_name_1\".\nI would check that the clone_snapshot_trigger from the first and second trace are \"trigger_name_1\" and \"trigger_name_2\" in any order.\n\nActually I was wrong about this. We can test exact clone_snapshot_trigger for each trace.",
       "parentUuid": "3d3ac4f7_5279b377",
+      "range": {
+        "startLine": 978,
+        "startChar": 0,
+        "endLine": 981,
+        "endChar": 0
+      },
+      "revId": "3d4d842550f9d85cb593d507d623066432c4e014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31f893ae_ab80653d",
+        "filename": "test/cmdline_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-11-21T13:02:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d19b42fa_b9728395",
       "range": {
         "startLine": 978,
         "startChar": 0,
