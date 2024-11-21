@@ -143,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b732525_b921088f",
+        "filename": "protos/perfetto/metrics/android/android_blocking_calls_cuj_per_frame_metric.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 2026903
+      },
+      "writtenOn": "2024-11-21T05:47:45Z",
+      "side": 1,
+      "message": "`AndroidBlockingCallsCujPerFrameMetric` seems more consistent with the existing nomenclature ex: `android_blocking_calls_cuj_metric/AndroidBlockingCallsCujMetric`",
+      "parentUuid": "1088dd17_9f7fca89",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 45
+      },
+      "revId": "1867c037300f8d7fc38028fcf79c8a1b46f58ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "533d6ae4_5b094780",
         "filename": "protos/perfetto/metrics/android/android_blocking_calls_cuj_per_frame_metric.proto",
         "patchSetId": 4
