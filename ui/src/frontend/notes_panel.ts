@@ -65,10 +65,6 @@ export class NotesPanel implements Panel {
   }
 
   render(): m.Children {
-    const allCollapsed = this.trace.workspace.flatTracks.every(
-      (n) => n.collapsed,
-    );
-
     return m(
       '.notes-panel',
       {
@@ -106,18 +102,23 @@ export class NotesPanel implements Panel {
         m(Button, {
           onclick: (e: Event) => {
             e.preventDefault();
-            if (allCollapsed) {
-              this.trace.commands.runCommand(
-                'perfetto.CoreCommands#ExpandAllGroups',
-              );
-            } else {
-              this.trace.commands.runCommand(
-                'perfetto.CoreCommands#CollapseAllGroups',
-              );
-            }
+            this.trace.commands.runCommand(
+              'perfetto.CoreCommands#ExpandAllGroups',
+            );
           },
-          title: allCollapsed ? 'Expand all' : 'Collapse all',
-          icon: allCollapsed ? 'unfold_more' : 'unfold_less',
+          title: 'Expand all',
+          icon: 'unfold_more',
+          compact: true,
+        }),
+        m(Button, {
+          onclick: (e: Event) => {
+            e.preventDefault();
+            this.trace.commands.runCommand(
+              'perfetto.CoreCommands#CollapseAllGroups',
+            );
+          },
+          title: 'Collapse all',
+          icon: 'unfold_less',
           compact: true,
         }),
         m(Button, {
