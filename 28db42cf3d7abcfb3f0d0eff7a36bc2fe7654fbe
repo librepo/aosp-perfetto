@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f15f076_8e9efad7",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3889,
+      "author": {
+        "id": 3245829
+      },
+      "writtenOn": "2024-11-21T09:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c046c0bc_b529206c",
+      "range": {
+        "startLine": 3887,
+        "startChar": 77,
+        "endLine": 3889,
+        "endChar": 61
+      },
+      "revId": "28db42cf3d7abcfb3f0d0eff7a36bc2fe7654fbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad310453_57ceb8da",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d10e25d4_4532a094",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3895,
+      "author": {
+        "id": 3245829
+      },
+      "writtenOn": "2024-11-21T09:35:57Z",
+      "side": 1,
+      "message": "Thanks, fixed.",
+      "parentUuid": "ad310453_57ceb8da",
+      "range": {
+        "startLine": 3892,
+        "startChar": 4,
+        "endLine": 3895,
+        "endChar": 70
+      },
+      "revId": "28db42cf3d7abcfb3f0d0eff7a36bc2fe7654fbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76c4c9fa_f15f33b1",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-11-21T02:13:11Z",
       "side": 1,
       "message": "This should be handleable even now: you\u0027ll just need to change your SQL. It\u0027s very clear that start/done events should become slices, this is how they have always been placed in trace processor tables.",
+      "range": {
+        "startLine": 3895,
+        "startChar": 70,
+        "endLine": 3899,
+        "endChar": 49
+      },
+      "revId": "28db42cf3d7abcfb3f0d0eff7a36bc2fe7654fbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cabcfe5_af270123",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3899,
+      "author": {
+        "id": 3245829
+      },
+      "writtenOn": "2024-11-21T09:35:57Z",
+      "side": 1,
+      "message": "OK, fixed to emit slices.",
+      "parentUuid": "76c4c9fa_f15f33b1",
       "range": {
         "startLine": 3895,
         "startChar": 70,
