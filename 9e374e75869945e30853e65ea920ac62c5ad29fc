@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0215a2b_006e8db3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-21T15:43:46Z",
+      "side": 1,
+      "message": "LG % nit.",
+      "revId": "9e374e75869945e30853e65ea920ac62c5ad29fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03963cf9_3c4700dc",
+        "filename": "src/perfetto_cmd/perfetto_cmd.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-21T15:43:46Z",
+      "side": 1,
+      "message": "nit: forward decls should go at the top of the appropriate private/public section.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ab995cd0_6fe9e7ed",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.h",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "  // Forward declaration.\n  struct SnapshotTriggerInfo;\n\n"
+            },
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.h",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "9e374e75869945e30853e65ea920ac62c5ad29fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
