@@ -1,0 +1,146 @@
+import {Trace} from '../../public/trace';
+import {STR, LONG, NUM} from '../../trace_processor/query_result';
+import {createQuerySliceTrack} from '../../public/lib/tracks/query_slice_track';
+import {TrackNode} from '../../public/workspace';
+
+// The metadata container that keeps track of optimizations for packages that have startup events.
+interface Startup {
+  // The startup id.
+  id: number;
+  // The package name.
+  package: string;
+  // Time start
+  ts: bigint;
+  // Time end
+  ts_end: bigint;
+  // compilation filter
+  filter?: string;
+  // optimization status
+  optimized?: boolean;
+}
+
+/**
+ * Creates an Optimizations track that can be useful to determine if the package was correcly optimized.
+ */
+export default class DexOptInsights {
+  // The log tag
+  private static readonly tag = 'DexOptInsights';
+  // The pattern for the optimization filter.
+  private static readonly FILTER_PATTERN = /filter=([^\s]+)/;
+
+  private constructor() {
+    // does noting.
+  }
+
+  /**
+   * Returns a track node that contains optimization status for the packages that started up in a trace.
+   * @param trace The loaded trace.
+   * @returns a track node with the optimizations status. `null` if there are no app startups detected.
+   */
+  static async optimizationsTrack(trace: Trace): Promise<TrackNode | null> {
+    const startups: Array<Startup> = [];
+
+    // Find app startups
+    let result = await trace.engine.query(
+      `
+        INCLUDE PERFETTO MODULE android.startup.startups;
+        SELECT startup_id AS id, package, ts, ts_end FROM android_startups;`,
+      DexOptInsights.tag,
+    );
+
+    const it = result.iter({id: NUM, package: STR, ts: LONG, ts_end: LONG});
+    for (; it.valid(); it.next()) {
+      startups.push({
+        id: it.id,
+        package: it.package,
+        ts: it.ts,
+        ts_end: it.ts_end,
+      });
+    }
+
+    if (startups.length === 0) {
+      // Nothing interesting to report.
+      return null;
+    }
+
+    for (const startup of startups) {
+      // For each startup id get the optimization status
+      result = await trace.engine.query(
+        `
+        INCLUDE PERFETTO MODULE android.startup.startups;
+        SELECT slice_name AS name FROM
+          android_slices_for_startup_and_slice_name(${startup.id}, 'location=* status=* filter=* reason=*');`,
+        DexOptInsights.tag,
+      );
+      const it = result.iter({name: STR});
+      for (; it.valid(); it.next()) {
+        const name = it.name;
+        const relevant = name.indexOf(startup.package) >= 0;
+        if (relevant) {
+          const matches = name.match(DexOptInsights.FILTER_PATTERN);
+          if (matches) {
+            const filter = matches[1];
+            startup.filter = filter;
+            startup.optimized = filter === 'speed-profile';
+          }
+        }
+      }
+    }
+
+    // Create the optimizations track and also avoid re-querying for the data we already have.
+    const sqlSource = startups
+      .map((startup) => {
+        return `SELECT
+        ${startup.ts} AS ts,
+        ${startup.ts_end - startup.ts} AS dur,
+        '${DexOptInsights.buildName(startup)}' AS name,
+        '${DexOptInsights.buildDetails(startup)}' AS details
+      `;
+      })
+      .join('UNION ALL');
+
+    const uri = '/android_startups_optimization_status';
+    const title = 'Optimization Status';
+    const track = await createQuerySliceTrack({
+      trace: trace,
+      uri: uri,
+      data: {
+        sqlSource: sqlSource,
+        columns: ['ts', 'dur', 'name', 'details'],
+      },
+      argColumns: ['details'],
+    });
+    trace.tracks.registerTrack({
+      uri,
+      title,
+      track,
+    });
+    return new TrackNode({title, uri});
+  }
+
+  private static buildName(startup: Startup): string {
+    if (
+      !!startup.filter === false ||
+      startup.filter === 'verify' ||
+      startup.filter === 'speed'
+    ) {
+      return `Sub-optimal compilation state (${startup.filter})`;
+    } else if (startup.filter === 'speed-profile') {
+      return 'Ideal compilation state (speed-profile)';
+    } else {
+      return `Unknown compilation state (${startup.filter})`;
+    }
+  }
+
+  private static buildDetails(startup: Startup): string {
+    if (startup.filter === 'verify' || !!startup.filter === false) {
+      return `No methods are precompiled, and class loading is unoptimized`;
+    } else if (startup.filter === 'speed') {
+      return 'Methods are all precompiled, and class loading is unoptimized';
+    } else if (startup.filter === 'speed-profile') {
+      return 'Methods and classes in the profile are optimized';
+    } else {
+      return `Unknown compilation state (${startup.filter})`;
+    }
+  }
+}
