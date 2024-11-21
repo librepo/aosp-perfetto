@@ -67,6 +67,30 @@
       ],
       "revId": "9e374e75869945e30853e65ea920ac62c5ad29fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c14c1a4_844df5ae",
+        "filename": "src/perfetto_cmd/perfetto_cmd.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-11-21T15:45:40Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "03963cf9_3c4700dc",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "9e374e75869945e30853e65ea920ac62c5ad29fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
