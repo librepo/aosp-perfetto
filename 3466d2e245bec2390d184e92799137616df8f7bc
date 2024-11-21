@@ -1,0 +1,241 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "625d5332_97cc0ea8",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3917,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-21T11:50:13Z",
+      "side": 1,
+      "message": "Please revert changes to this file.",
+      "range": {
+        "startLine": 3891,
+        "startChar": 0,
+        "endLine": 3917,
+        "endChar": 46
+      },
+      "revId": "3466d2e245bec2390d184e92799137616df8f7bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bcfb170_5a5ed226",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/slices/block_io.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-21T11:50:13Z",
+      "side": 1,
+      "message": "`linux_active_block_io_operations_by_device` once you move.",
+      "range": {
+        "startLine": 19,
+        "startChar": 21,
+        "endLine": 19,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3ad9bad6_b6eb7b8d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/slices/block_io.sql",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "CREATE PERFETTO VIEW linux_active_block_io_operations_by_device (\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3466d2e245bec2390d184e92799137616df8f7bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1108755_fa0bfa10",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/slices/block_io.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-21T11:50:13Z",
+      "side": 1,
+      "message": "This should live in the linux folder not in slices. slices only contains helper functions for dealing with all slices *not* OS specific information like this.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f02a7fa9_d8cf25e4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/slices/block_io.sql",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "INCLUDE PERFETTO MODULE linux.block_io;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3466d2e245bec2390d184e92799137616df8f7bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f694635_fcf7fc23",
+        "filename": "ui/src/plugins/dev.perfetto.Io/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-21T11:50:13Z",
+      "side": 1,
+      "message": "This should live in the standard library not here.",
+      "range": {
+        "startLine": 68,
+        "startChar": 46,
+        "endLine": 73,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dd2962f9_4f2b17df",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.Io/index.ts",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "import {deviceToString} from \u0027../../public/utils\u0027;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.Io/index.ts",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "3466d2e245bec2390d184e92799137616df8f7bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0c2de8d_5d886a2c",
+        "filename": "ui/src/plugins/dev.perfetto.Io/queued_io_request_counter_track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-21T11:50:13Z",
+      "side": 1,
+      "message": "You don\u0027t need a custom implementation like this. Please use createQueryCounterTrack similar to [1]\n\n[1] https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/ui/src/plugins/dev.perfetto.AndroidLongBatteryTracing/index.ts;l\u003d1151?q\u003dui%2Fsrc%2Fplugins%2Fdev.perfetto.AndroidLongBatteryTracing%2Findex.ts",
+      "range": {
+        "startLine": 25,
+        "startChar": 13,
+        "endLine": 25,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ae67fd75_a34fd647",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.Io/queued_io_request_counter_track.ts",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.Io/queued_io_request_counter_track.ts",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "import {BaseCounterTrack, CounterOptions} from \u0027../../frontend/base_counter_track\u0027;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.Io/queued_io_request_counter_track.ts",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "import {Trace} from \u0027../../public/trace\u0027;\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.Io/queued_io_request_counter_track.ts",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.Io/queued_io_request_counter_track.ts",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "3466d2e245bec2390d184e92799137616df8f7bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
