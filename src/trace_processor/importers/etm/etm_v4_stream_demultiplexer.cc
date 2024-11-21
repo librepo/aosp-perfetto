@@ -17,9 +17,6 @@
 #include "src/trace_processor/importers/etm/etm_v4_stream_demultiplexer.h"
 
 #include <opencsd.h>
-#include <opencsd/ete/trc_cmp_cfg_ete.h>
-#include <opencsd/etmv4/trc_cmp_cfg_etmv4.h>
-#include <opencsd/ocsd_if_types.h>
 
 #include <cstddef>
 #include <cstdint>

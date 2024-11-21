@@ -19,5 +19,6 @@
 namespace perfetto::trace_processor::etm {
 
 void SetupContext(TraceProcessorContext*) {}
+void RegisterWithEngine(PerfettoSqlEngine&, TraceStorage*) {}
 
 }  // namespace perfetto::trace_processor::etm

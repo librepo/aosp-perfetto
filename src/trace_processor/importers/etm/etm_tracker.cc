@@ -17,7 +17,6 @@
 #include "src/trace_processor/importers/etm/etm_tracker.h"
 
 #include <opencsd.h>
-#include <opencsd/etmv4/trc_cmp_cfg_etmv4.h>
 #include <cstdint>
 #include <memory>
 
