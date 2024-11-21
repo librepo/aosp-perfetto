@@ -68,6 +68,7 @@ std::optional<TraceSorter::SortingMode> GetMinimumSortingMode(
     case kFuchsiaTraceType:
     case kZipFile:
     case kTarTraceType:
+    case kAndroidBatteryStatsTraceType:
     case kAndroidLogcatTraceType:
     case kGeckoTraceType:
     case kArtMethodTraceType:
