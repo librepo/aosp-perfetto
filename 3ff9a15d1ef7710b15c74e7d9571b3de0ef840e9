@@ -93,6 +93,30 @@
       },
       "revId": "3ff9a15d1ef7710b15c74e7d9571b3de0ef840e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a76a4ee7_9a38443e",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3910,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-21T02:15:29Z",
+      "side": 1,
+      "message": "Sorry but we cannot keep instants here: as soon as this lands this becomes a stable API which we will have to keep backcompat for. There is no near term solution for this which means we will haev to solve this now one way or another.",
+      "parentUuid": "a7b00d3a_e10fdd5a",
+      "range": {
+        "startLine": 3881,
+        "startChar": 75,
+        "endLine": 3910,
+        "endChar": 71
+      },
+      "revId": "3ff9a15d1ef7710b15c74e7d9571b3de0ef840e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
