@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76c4c9fa_f15f33b1",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3899,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-21T02:13:11Z",
+      "side": 1,
+      "message": "This should be handleable even now: you\u0027ll just need to change your SQL. It\u0027s very clear that start/done events should become slices, this is how they have always been placed in trace processor tables.",
+      "range": {
+        "startLine": 3895,
+        "startChar": 70,
+        "endLine": 3899,
+        "endChar": 49
+      },
+      "revId": "28db42cf3d7abcfb3f0d0eff7a36bc2fe7654fbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
