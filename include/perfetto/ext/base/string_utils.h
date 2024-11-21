@@ -191,6 +191,12 @@ struct LineWithOffset {
 std::optional<LineWithOffset> FindLineWithOffset(base::StringView str,
                                                  uint32_t offset);
 
+// Takes the given string, returns the contents before the first separator
+// character, and then modifies and advances the input string view past the
+// first separator character. If there is no separator chatacter, the full
+// string is returned and the input is set to the empty string.
+base::StringView NextCsvItem(base::StringView& csv_line, char separator = ',');
+
 // A helper class to facilitate construction and usage of write-once stack
 // strings.
 // Example usage:
