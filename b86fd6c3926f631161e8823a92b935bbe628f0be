@@ -104,6 +104,30 @@
       },
       "revId": "b86fd6c3926f631161e8823a92b935bbe628f0be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4751af2_2d93a2f3",
+        "filename": "ui/src/plugins/androidx.benchmarks.DexOptInsights/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-21T01:27:55Z",
+      "side": 1,
+      "message": "Well my (optional) suggestion would be to create a table in the stdlib itself extracting the optimization status for each startup but otherwise seems fine.",
+      "parentUuid": "bc14b0ac_67579257",
+      "range": {
+        "startLine": 74,
+        "startChar": 23,
+        "endLine": 111,
+        "endChar": 7
+      },
+      "revId": "b86fd6c3926f631161e8823a92b935bbe628f0be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
