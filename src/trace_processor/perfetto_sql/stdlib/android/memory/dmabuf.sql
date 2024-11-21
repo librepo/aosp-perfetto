@@ -72,7 +72,7 @@ LIMIT 1;
 -- (if binder transactions to gralloc are recorded).
 CREATE PERFETTO TABLE android_dmabuf_allocs (
   -- timestamp of the allocation
-  ts LONG,
+  ts TIMESTAMP,
   -- allocation size (will be negative for release)
   buf_size LONG,
   -- dmabuf inode
