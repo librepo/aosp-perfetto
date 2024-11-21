@@ -1,0 +1,71 @@
+# Copyright (C) 2023 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import("../../../../gn/perfetto.gni")
+
+source_set("etm") {
+  sources = [ "etm.h" ]
+  deps = [ "../../../../gn:default_deps" ]
+  if (enable_etm_importer) {
+    deps += [ ":etm_lib" ]
+  } else {
+    sources += [ "etm_dummy.cc" ]
+  }
+}
+
+if (enable_etm_importer) {
+  source_set("etm_lib") {
+    sources = [
+      "decode_trace_vtable.cc",
+      "decode_trace_vtable.h",
+      "element_cursor.cc",
+      "element_cursor.h",
+      "error_logger.cc",
+      "error_logger.h",
+      "etm.cc",
+      "etm_tracker.cc",
+      "etm_tracker.h",
+      "etm_v4_decoder.cc",
+      "etm_v4_decoder.h",
+      "etm_v4_stream.cc",
+      "etm_v4_stream.h",
+      "etm_v4_stream_demultiplexer.cc",
+      "etm_v4_stream_demultiplexer.h",
+      "storage_handle.cc",
+      "storage_handle.h",
+      "target_memory_reader.cc",
+      "target_memory_reader.h",
+      "types.cc",
+      "types.h",
+      "util.cc",
+      "util.h",
+    ]
+    deps = [
+      "../../../../gn:default_deps",
+      "../../../../gn:open_csd",
+      "../../../../include/perfetto/base:base",
+      "../../../../include/perfetto/ext/base:base",
+      "../../../profiling/symbolizer",
+      "../../../trace_processor:storage_minimal",
+      "../../containers:containers",
+      "../../importers/common:common",
+      "../../importers/perf",
+      "../../storage:storage",
+      "../../tables:tables_python",
+      "../../types:types",
+      "../../util:trace_blob_view_reader",
+      "../../util:trace_blob_view_reader",
+    ]
+  }
+}
