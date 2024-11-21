@@ -16,6 +16,47 @@
       "message": "PTAL, thanks!",
       "revId": "d3c9f36ed22c1cde60cb4fd027d8bf58b6d6e61f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba8e2869_67763b7a",
+        "filename": "ui/src/base/classnames.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-21T15:12:56Z",
+      "side": 1,
+      "message": "I\u0027d put this on the function and add a note saying to be very careful when changing it (i.e. make sure to run benchmarks).",
+      "range": {
+        "startLine": 23,
+        "startChar": 47,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fb253620_3af0e73f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/base/classnames.ts",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "/**\n * Join class names together into valid HTML class attributes\n * Falsy elements are ignored\n * Nested arrays are flattened\n * If all elements are falsy, returns undefined\n * Note: This function is written this way to be efficient, as opposed to using\n * filter() or even for..of.\n */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d3c9f36ed22c1cde60cb4fd027d8bf58b6d6e61f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
