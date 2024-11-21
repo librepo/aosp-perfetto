@@ -56,10 +56,10 @@ CREATE PERFETTO FUNCTION _active_cpu_count_for_cluster_type(
   cluster_type STRING
 ) RETURNS TABLE(
   -- Timestamp when the number of active CPU changed.
-  ts LONG,
+  ts INT,
   -- Number of active CPUs, covering the range from this timestamp to the next
   -- row's timestamp.
-  active_cpu_count LONG
+  active_cpu_count INT
 ) AS
 WITH
 -- Materialise the relevant clusters to avoid calling a function for each row of the sched table.

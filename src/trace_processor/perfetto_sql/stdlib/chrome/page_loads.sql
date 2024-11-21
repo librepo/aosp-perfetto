@@ -21,8 +21,8 @@ WHERE name = 'PageLoadMetrics.NavigationToFirstContentfulPaint';
 
 CREATE PERFETTO FUNCTION _page_load_metrics(event_name STRING)
 RETURNS TABLE(
-  ts LONG,
-  dur LONG,
+  ts INT,
+  dur INT,
   navigation_id INT,
   browser_upid INT
 ) AS

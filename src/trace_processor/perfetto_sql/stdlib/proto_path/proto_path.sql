@@ -17,7 +17,7 @@
 -- EXPERIMENTAL_PROTO_PATH table.
 CREATE PERFETTO FUNCTION _proto_path_to_frame(
 -- Id of the path in EXPERIMENTAL_PROTO_PATH.
-  path_id LONG)
+  path_id INT)
 -- Stack with one frame
 RETURNS BYTES AS
 SELECT
@@ -33,7 +33,7 @@ WHERE id = $path_id;
 -- table starting at the given path_id.
 CREATE PERFETTO FUNCTION _proto_path_to_stack(
 -- Id of the path in EXPERIMENTAL_PROTO_PATH that will be the leaf in the returned stack.
-  path_id LONG)
+  path_id INT)
 -- Stack
 RETURNS BYTES AS
 WITH

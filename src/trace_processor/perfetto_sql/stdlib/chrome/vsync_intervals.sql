@@ -37,17 +37,17 @@ ORDER BY track_id, ts;
 -- corresponds to 16 ms or 60 FPS).
 CREATE PERFETTO FUNCTION chrome_calculate_avg_vsync_interval(
   -- Interval start time.
-  begin_ts LONG,
+  begin_ts INT,
   -- Interval end time.
-  end_ts LONG
+  end_ts INT
 )
 -- The average vsync interval on this time segment
 -- or 1.6e+7, if trace doesn't contain the VSync TraceEvent.
-RETURNS FLOAT AS
+RETURNS DOUBLE AS
 SELECT
   COALESCE((
     SELECT
-      CAST(AVG(time_to_next_vsync) AS FLOAT)
+      CAST(AVG(time_to_next_vsync) AS DOUBLE)
     FROM chrome_vsync_intervals in_query
     WHERE
       time_to_next_vsync IS NOT NULL AND

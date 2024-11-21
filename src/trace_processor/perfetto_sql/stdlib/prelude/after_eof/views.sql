@@ -22,7 +22,7 @@ CREATE PERFETTO VIEW counters(
   -- Alias of `counter.type`.
   type STRING,
   -- Alias of `counter.ts`.
-  ts LONG,
+  ts INT,
   -- Alias of `counter.track_id`.
   track_id INT,
   -- Alias of `counter.value`.
@@ -49,9 +49,9 @@ CREATE PERFETTO VIEW slice(
   -- The name of the "most-specific" child table containing this row.
   type STRING,
   -- The timestamp at the start of the slice (in nanoseconds).
-  ts LONG,
+  ts INT,
   -- The duration of the slice (in nanoseconds).
-  dur LONG,
+  dur INT,
   -- The id of the track this slice is located on.
   track_id INT,
   -- The "category" of the slice. If this slice originated with track_event,
@@ -65,31 +65,31 @@ CREATE PERFETTO VIEW slice(
   depth INT,
   -- A unique identifier obtained from the names of all slices in this stack.
   -- This is rarely useful and kept around only for legacy reasons.
-  stack_id LONG,
+  stack_id INT,
   -- The stack_id for the parent of this slice. Rarely useful.
-  parent_stack_id LONG,
+  parent_stack_id INT,
   -- The id of the parent (i.e. immediate ancestor) slice for this slice.
   parent_id INT,
   -- The id of the argument set associated with this slice.
   arg_set_id INT,
   -- The thread timestamp at the start of the slice. This column will only be
   -- populated if thread timestamp collection is enabled with track_event.
-  thread_ts LONG,
+  thread_ts INT,
   -- The thread time used by this slice. This column will only be populated if
   -- thread timestamp collection is enabled with track_event.
-  thread_dur LONG,
+  thread_dur INT,
   -- The value of the CPU instruction counter at the start of the slice. This
   -- column will only be populated if thread instruction collection is enabled
   -- with track_event.
-  thread_instruction_count LONG,
+  thread_instruction_count INT,
   -- The change in value of the CPU instruction counter between the start and
   -- end of the slice. This column will only be populated if thread instruction
   -- collection is enabled with track_event.
-  thread_instruction_delta LONG,
+  thread_instruction_delta INT,
   -- Alias of `category`.
   cat STRING,
   -- Alias of `id`.
-  slice_id LONG
+  slice_id INT
 ) AS
 SELECT *, category AS cat, id AS slice_id
 FROM __intrinsic_slice;
@@ -98,7 +98,7 @@ FROM __intrinsic_slice;
 -- single moment in time.
 CREATE PERFETTO VIEW instant(
   -- The timestamp of the instant (in nanoseconds).
-  ts LONG,
+  ts INT,
   -- The id of the track this instant is located on.
   track_id INT,
   -- The name of the instant. The name describes what happened during the
@@ -118,9 +118,9 @@ CREATE PERFETTO VIEW slices(
   -- Alias of `slice.type`.
   type STRING,
   -- Alias of `slice.ts`.
-  ts LONG,
+  ts INT,
   -- Alias of `slice.dur`.
-  dur LONG,
+  dur INT,
   -- Alias of `slice.track_id`.
   track_id INT,
   -- Alias of `slice.category`.
@@ -130,25 +130,25 @@ CREATE PERFETTO VIEW slices(
   -- Alias of `slice.depth`.
   depth INT,
   -- Alias of `slice.stack_id`.
-  stack_id LONG,
+  stack_id INT,
   -- Alias of `slice.parent_stack_id`.
-  parent_stack_id LONG,
+  parent_stack_id INT,
   -- Alias of `slice.parent_id`.
   parent_id INT,
   -- Alias of `slice.arg_set_id`.
   arg_set_id INT,
   -- Alias of `slice.thread_ts`.
-  thread_ts LONG,
+  thread_ts INT,
   -- Alias of `slice.thread_dur`.
-  thread_dur LONG,
+  thread_dur INT,
   -- Alias of `slice.thread_instruction_count`.
-  thread_instruction_count LONG,
+  thread_instruction_count INT,
   -- Alias of `slice.thread_instruction_delta`.
-  thread_instruction_delta LONG,
+  thread_instruction_delta INT,
   -- Alias of `slice.cat`.
   cat STRING,
   -- Alias of `slice.slice_id`.
-  slice_id LONG
+  slice_id INT
 ) AS
 SELECT * FROM slice;
 
@@ -171,13 +171,13 @@ CREATE PERFETTO VIEW thread(
   -- The start timestamp of this thread (if known). Is null in most cases unless
   -- a thread creation event is enabled (e.g. task_newtask ftrace event on
   -- Linux/Android).
-  start_ts LONG,
+  start_ts INT,
   -- The end timestamp of this thread (if known). Is null in most cases unless
   -- a thread destruction event is enabled (e.g. sched_process_free ftrace event
   -- on Linux/Android).
-  end_ts LONG,
+  end_ts INT,
   -- The process hosting this thread.
-  upid LONG,
+  upid INT,
   -- Boolean indicating if this thread is the main thread in the process.
   is_main_thread BOOL,
   -- Machine identifier, non-null for threads on a remote machine.
@@ -195,21 +195,21 @@ CREATE PERFETTO VIEW process(
   -- Unique process id. This is != the OS pid. This is a monotonic number
   -- associated to each process. The OS process id (pid) cannot be used as
   -- primary key because tids and pids are recycled by most kernels.
-  upid LONG,
+  upid INT,
   -- The OS id for this process. Note: this is *not* unique over the lifetime of
   -- the trace so cannot be used as a primary key. Use |upid| instead.
-  pid LONG,
+  pid INT,
   -- The name of the process. Can be populated from many sources (e.g. ftrace,
   -- /proc scraping, track event etc).
   name STRING,
   -- The start timestamp of this process (if known). Is null in most cases
   -- unless a process creation event is enabled (e.g. task_newtask ftrace event
   -- on Linux/Android).
-  start_ts LONG,
+  start_ts INT,
   -- The end timestamp of this process (if known). Is null in most cases unless
   -- a process destruction event is enabled (e.g. sched_process_free ftrace
   -- event on Linux/Android).
-  end_ts LONG,
+  end_ts INT,
   -- The upid of the process which caused this process to be spawned.
   parent_upid INT,
   -- The Unix user id of the process.
@@ -242,7 +242,7 @@ CREATE PERFETTO VIEW args(
   -- The key for the arg.
   key STRING,
   -- The integer value of the arg.
-  int_value LONG,
+  int_value INT,
   -- The string value of the arg.
   string_value STRING,
   -- The double value of the arg.

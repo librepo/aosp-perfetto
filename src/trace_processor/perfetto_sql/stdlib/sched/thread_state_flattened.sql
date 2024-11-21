@@ -26,25 +26,25 @@ CREATE VIRTUAL TABLE __span_joined_thread USING
 -- of _slice_flattened.
 CREATE PERFETTO FUNCTION _get_flattened_thread_state(
   -- Id of the slice of interest.
-  slice_id LONG,
+  slice_id INT,
   -- Utid.
-  utid LONG)
+  utid INT)
 RETURNS
   TABLE(
     -- Timestamp.
-    ts LONG,
+    ts INT,
     -- Duration.
-    dur LONG,
+    dur INT,
     -- Utid.
-    utid LONG,
+    utid INT,
     -- Depth.
-    depth LONG,
+    depth INT,
     -- Name.
     name STRING,
     -- Slice id.
-    slice_id LONG,
+    slice_id INT,
     -- Track id.
-    track_id LONG,
+    track_id INT,
     -- CPU.
     cpu INT,
     -- State.
@@ -54,9 +54,9 @@ RETURNS
     -- Thread state's blocked_function.
     blocked_function STRING,
     -- Thread state's waker utid.
-    waker_utid LONG,
+    waker_utid INT,
     -- Thread state's IRQ context.
-    irq_context LONG
+    irq_context INT
 ) AS
 WITH
 interesting_slice AS (
@@ -97,50 +97,50 @@ WHERE
 -- of _slice_flattened.
 CREATE PERFETTO FUNCTION _get_flattened_thread_state_aggregated(
   -- Slice id.
-  slice_id LONG,
+  slice_id INT,
   -- Utid.
-  utid LONG)
+  utid INT)
 RETURNS TABLE(
   -- Id of a slice.
-  slice_id LONG,
+  slice_id INT,
   -- Name of the slice.
   slice_name STRING,
   -- Time (ns) spent in Uninterruptible Sleep (non-IO)
-  Uninterruptible_Sleep_nonIO LONG,
+  Uninterruptible_Sleep_nonIO INT,
   -- Time (ns) spent in Uninterruptible Sleep (IO)
-  Uninterruptible_Sleep_IO LONG,
+  Uninterruptible_Sleep_IO INT,
   -- Time (ns) spent in Runnable
-  Runnable LONG,
+  Runnable INT,
   -- Time (ns) spent in Sleeping
-  Sleeping LONG,
+  Sleeping INT,
   -- Time (ns) spent in Stopped
-  Stopped LONG,
+  Stopped INT,
   -- Time (ns) spent in Traced
-  Traced LONG,
+  Traced INT,
   -- Time (ns) spent in Exit (Dead)
-  Exit_Dead LONG,
+  Exit_Dead INT,
   -- Time (ns) spent in Exit (Zombie)
-  Exit_Zombie LONG,
+  Exit_Zombie INT,
   -- Time (ns) spent in Task Dead
-  Task_Dead LONG,
+  Task_Dead INT,
   -- Time (ns) spent in Wake Kill
-  Wake_Kill LONG,
+  Wake_Kill INT,
   -- Time (ns) spent in Waking
-  Waking LONG,
+  Waking INT,
   -- Time (ns) spent in Parked
-  Parked LONG,
+  Parked INT,
   -- Time (ns) spent in No Load
-  No_Load LONG,
+  No_Load INT,
   -- Time (ns) spent in Runnable (Preempted)
-  Runnable_Preempted LONG,
+  Runnable_Preempted INT,
   -- Time (ns) spent in Running
-  Running LONG,
+  Running INT,
   -- Time (ns) spent in Idle
-  Idle LONG,
+  Idle INT,
   -- Total duration of the slice
-  dur LONG,
+  dur INT,
   -- Depth of the slice in Perfetto
-  depth LONG)
+  depth INT)
 AS
 WITH
 final_table AS (

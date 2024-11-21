@@ -317,7 +317,7 @@ FROM posted_from;
 -- @column name          The name of the slice.
 CREATE PERFETTO FUNCTION _select_begin_main_frame_java_slices(
   name STRING)
-RETURNS TABLE(id INT, kind STRING, ts LONG, dur LONG, name STRING) AS
+RETURNS TABLE(id INT, kind STRING, ts INT, dur INT, name STRING) AS
 SELECT
   id,
   "SingleThreadProxy::BeginMainFrame" AS kind,

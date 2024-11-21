@@ -16,7 +16,7 @@
 -- Contains ARM Statistical Profiling Extension records
 CREATE PERFETTO VIEW linux_perf_spe_record(
   -- Timestap when the operation was sampled
-  ts LONG,
+  ts INT,
   -- Thread the operation executed in
   utid INT,
   -- Exception level the instruction was executed in
@@ -27,10 +27,10 @@ CREATE PERFETTO VIEW linux_perf_spe_record(
   operation STRING,
   -- The virtual address accessed by the operation (0 if no memory access was
   -- performed)
-  data_virtual_address LONG,
+  data_virtual_address INT,
   -- The physical address accessed by the operation (0 if no memory access was
   -- performed)
-  data_physical_address LONG,
+  data_physical_address INT,
   -- Cycle count from the operation being dispatched for issue to the operation
   -- being complete.
   total_latency INT,

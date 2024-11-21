@@ -161,9 +161,9 @@ CREATE PERFETTO VIEW sched_slice (
   -- The name of the "most-specific" child table containing this row.
   type STRING,
   -- The timestamp at the start of the slice (in nanoseconds).
-  ts LONG,
+  ts INT,
   -- The duration of the slice (in nanoseconds).
-  dur LONG,
+  dur INT,
   -- The CPU that the slice executed on (meaningful only in single machine
   -- traces). For multi-machine, join with the `cpu` table on `ucpu` to get the
   -- CPU identifier of each machine.
@@ -204,9 +204,9 @@ CREATE PERFETTO VIEW sched(
   -- Alias for `sched_slice.type`.
   type STRING,
   -- Alias for `sched_slice.ts`.
-  ts LONG,
+  ts INT,
   -- Alias for `sched_slice.dur`.
-  dur LONG,
+  dur INT,
   -- Alias for `sched_slice.cpu`.
   cpu UINT,
   -- Alias for `sched_slice.utid`.
@@ -234,9 +234,9 @@ CREATE PERFETTO VIEW thread_state (
   -- The name of the "most-specific" child table containing this row.
   type STRING,
   -- The timestamp at the start of the slice (in nanoseconds).
-  ts LONG,
+  ts INT,
   -- The duration of the slice (in nanoseconds).
-  dur LONG,
+  dur INT,
   -- The CPU that the thread executed on (meaningful only in single machine
   -- traces). For multi-machine, join with the `cpu` table on `ucpu` to get the
   -- CPU identifier of each machine.
@@ -285,7 +285,7 @@ CREATE PERFETTO VIEW raw (
   -- The name of the "most-specific" child table containing this row.
   type STRING,
   -- The timestamp of this event.
-  ts LONG,
+  ts INT,
   -- The name of the event. For ftrace events, this will be the ftrace event
   -- name.
   name STRING,
@@ -326,7 +326,7 @@ CREATE PERFETTO VIEW ftrace_event (
   -- The name of the "most-specific" child table containing this row.
   type STRING,
   -- The timestamp of this event.
-  ts LONG,
+  ts INT,
   -- The ftrace event name.
   name STRING,
   -- The CPU this event was emitted on (meaningful only in single machine
@@ -363,9 +363,9 @@ CREATE PERFETTO VIEW experimental_sched_upid (
   -- The name of the "most-specific" child table containing this row.
   type STRING,
   -- The timestamp at the start of the slice (in nanoseconds).
-  ts LONG,
+  ts INT,
   -- The duration of the slice (in nanoseconds).
-  dur LONG,
+  dur INT,
   -- The CPU that the slice executed on (meaningful only in single machine
   -- traces). For multi-machine, join with the `cpu` table on `ucpu` to get the
   -- CPU identifier of each machine.

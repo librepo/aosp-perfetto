@@ -20,9 +20,9 @@ INCLUDE PERFETTO MODULE time.conversion;
 -- any state.
 CREATE PERFETTO TABLE cpu_idle_time_in_state_counters(
   -- Timestamp.
-  ts LONG,
+  ts INT,
   -- The machine this residency is calculated for.
-  machine_id LONG,
+  machine_id INT,
   -- State name.
   state_name STRING,
   -- Percentage of time all CPUS spent in this state.

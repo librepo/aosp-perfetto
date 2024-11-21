@@ -18,9 +18,9 @@ INCLUDE PERFETTO MODULE prelude.after_eof.views;
 -- Given two slice ids, returns whether the first is an ancestor of the second.
 CREATE PERFETTO FUNCTION slice_is_ancestor(
   -- Id of the potential ancestor slice.
-  ancestor_id LONG,
+  ancestor_id INT,
   -- Id of the potential descendant slice.
-  descendant_id LONG
+  descendant_id INT
 )
 -- Whether `ancestor_id` slice is an ancestor of `descendant_id`.
 RETURNS BOOL AS

@@ -23,7 +23,7 @@ CREATE PERFETTO TABLE cpu_frequency_counters(
   -- Joinable with 'counter_track.id'.
   track_id INT,
   -- Starting timestamp of the counter
-  ts LONG,
+  ts INT,
   -- Duration in which counter is constant and frequency doesn't change.
   dur INT,
   -- Frequency in kHz of the CPU that corresponds to this counter. NULL if not

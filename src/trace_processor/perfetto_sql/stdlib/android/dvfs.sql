@@ -74,7 +74,7 @@ CREATE PERFETTO TABLE android_dvfs_counter_stats(
   -- Duration between the first and last counter value for the counter name.
   dur INT,
   -- Weighted avergate of all the counter values for the counter name.
-  wgt_avg FLOAT
+  wgt_avg DOUBLE
 ) AS
 SELECT
   name,

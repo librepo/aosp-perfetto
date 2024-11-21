@@ -20,17 +20,17 @@ CREATE PERFETTO VIEW _jit_code (
   -- Unique jit code id.
   jit_code_id UINT,
   -- Time this code was created / allocated.
-  create_ts LONG,
+  create_ts INT,
   -- Time this code was destroyed / deallocated. This is a upper bound, as we
   -- can only detect deletions indirectly when new code is allocated overlapping
   -- existing one.
-  estimated_delete_ts LONG,
+  estimated_delete_ts INT,
   -- Thread that generated the code.
   utid UINT,
   -- Start address for the generated code.
-  start_address LONG,
+  start_address INT,
   -- Size in bytes of the generated code.
-  size LONG,
+  size INT,
   -- Function name.
   function_name STRING,
   -- Jitted code (binary data).

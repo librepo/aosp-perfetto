@@ -170,7 +170,7 @@ sched_id INT,
 -- Id of the top-level slice for this (sched) slice.
 slice_id INT,
 -- Previous power state.
-previous_power_state LONG,
+previous_power_state INT,
 -- Id of the powerup.
 powerup_id INT
 ) AS

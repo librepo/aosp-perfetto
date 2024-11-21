@@ -213,12 +213,12 @@ USING
 -- critical_path slice_stack (enabled with |enable_critical_path_slice|).
 -- running cpu (if one exists).
 -- A 'stack' is the group of resulting unpivoted rows sharing the same timestamp.
-CREATE PERFETTO FUNCTION _critical_path_stack(root_utid INT, ts LONG, dur LONG, enable_process_name INT, enable_thread_name INT, enable_self_slice INT, enable_critical_path_slice INT)
+CREATE PERFETTO FUNCTION _critical_path_stack(root_utid INT, ts INT, dur INT, enable_process_name INT, enable_thread_name INT, enable_self_slice INT, enable_critical_path_slice INT)
 RETURNS
   TABLE(
     id INT,
-    ts LONG,
-    dur LONG,
+    ts INT,
+    dur INT,
     utid INT,
     stack_depth INT,
     name STRING,
@@ -555,17 +555,17 @@ CREATE PERFETTO FUNCTION _thread_executing_span_critical_path_stack(
   -- Thread utid to filter critical paths to.
   root_utid INT,
   -- Timestamp of start of time range to filter critical paths to.
-  ts LONG,
+  ts INT,
   -- Duration of time range to filter critical paths to.
-  dur LONG)
+  dur INT)
 RETURNS
   TABLE(
     -- Id of the thread_state or slice in the thread_executing_span.
     id INT,
     -- Timestamp of slice in the critical path.
-    ts LONG,
+    ts INT,
     -- Duration of slice in the critical path.
-    dur LONG,
+    dur INT,
     -- Utid of thread that emitted the slice.
     utid INT,
     -- Stack depth of the entitity in the debug track.
@@ -580,7 +580,7 @@ RETURNS
 SELECT * FROM _critical_path_stack($root_utid, $ts, $dur, 1, 1, 1, 1);
 
 -- Returns a pprof aggregation of the stacks in |_critical_path_stack|.
-CREATE PERFETTO FUNCTION _critical_path_graph(graph_title STRING, root_utid INT, ts LONG, dur LONG, enable_process_name INT, enable_thread_name INT, enable_self_slice INT, enable_critical_path_slice INT)
+CREATE PERFETTO FUNCTION _critical_path_graph(graph_title STRING, root_utid INT, ts INT, dur INT, enable_process_name INT, enable_thread_name INT, enable_self_slice INT, enable_critical_path_slice INT)
 RETURNS TABLE(pprof BYTES)
 AS
 WITH

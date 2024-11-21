@@ -64,7 +64,7 @@ SELECT EXISTS(
 -- or the end of LatchToSwapEnd (workaround in older Chrome versions).
 CREATE PERFETTO FUNCTION _get_presentation_timestamp(
   -- The slice id which we need the presentation timestamp for.
-  id LONG
+  id INT
 )
 RETURNS INT AS
 SELECT

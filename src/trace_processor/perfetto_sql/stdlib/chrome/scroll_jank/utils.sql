@@ -19,13 +19,13 @@ INCLUDE PERFETTO MODULE chrome.event_latency;
 -- Function : function takes scroll ids of frames to verify it's from
 -- the same scroll, and makes sure the frame ts occurred within the scroll
 -- timestamp of the neighbour and computes whether the frame was janky or not.
-CREATE PERFETTO FUNCTION _is_janky_frame(cur_gesture_id LONG,
-                                      neighbour_gesture_id LONG,
-                                      neighbour_ts LONG,
-                                      cur_gesture_begin_ts LONG,
-                                      cur_gesture_end_ts LONG,
-                                      cur_frame_exact FLOAT,
-                                      neighbour_frame_exact FLOAT)
+CREATE PERFETTO FUNCTION _is_janky_frame(cur_gesture_id INT,
+                                      neighbour_gesture_id INT,
+                                      neighbour_ts INT,
+                                      cur_gesture_begin_ts INT,
+                                      cur_gesture_end_ts INT,
+                                      cur_frame_exact DOUBLE,
+                                      neighbour_frame_exact DOUBLE)
 -- Returns true if the frame was janky, false otherwise
 RETURNS BOOL AS
 SELECT
@@ -48,11 +48,11 @@ SELECT
 -- Returns the jank budget in percentage (i.e. 0.75) of vsync interval
 -- percentage.
 CREATE PERFETTO FUNCTION _jank_budget(
-  cur_frame_exact FLOAT,
-  prev_frame_exact FLOAT,
-  next_frame_exact FLOAT
+  cur_frame_exact DOUBLE,
+  prev_frame_exact DOUBLE,
+  next_frame_exact DOUBLE
 )
-RETURNS FLOAT AS
+RETURNS DOUBLE AS
 -- We determine the difference between the frame count of the current frame
 -- and its consecutive frames by subtracting with the frame_exact values. We
 -- null check for cases when the neighbor frame count can be null for the

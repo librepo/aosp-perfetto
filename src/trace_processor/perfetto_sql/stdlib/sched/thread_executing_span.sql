@@ -516,9 +516,9 @@ CREATE PERFETTO FUNCTION _thread_executing_span_critical_path(
   -- Utid of the thread to compute the critical path for.
   root_utid INT,
   -- Timestamp.
-  ts LONG,
+  ts INT,
   -- Duration.
-  dur LONG)
+  dur INT)
 RETURNS TABLE(
   -- Thread Utid the critical path was filtered to.
   root_utid INT,
@@ -528,9 +528,9 @@ RETURNS TABLE(
   -- Id of the first (runnable) thread state in thread_executing_span.
   id INT,
   -- Timestamp of first thread_state in thread_executing_span.
-  ts LONG,
+  ts INT,
   -- Duration of thread_executing_span.
-  dur LONG,
+  dur INT,
   -- Utid of thread with thread_state.
   utid INT
 ) AS

@@ -32,7 +32,7 @@ CREATE PERFETTO TABLE android_auto_multiuser_timing(
     event_start_name STRING,
     -- User switch duration from start event
     -- to end event
-    duration LONG
+    duration INT
 ) AS
 -- The last ts for user switch event.
 WITH auto_multiuser_user_start AS (
@@ -148,13 +148,13 @@ CREATE PERFETTO VIEW android_auto_multiuser_timing_with_previous_user_resource_u
     event_start_name STRING,
     -- User switch duration from start event
     -- to end event
-    duration LONG,
+    duration INT,
     -- User id
     user_id INT,
     -- Total CPU time for a user
-    total_cpu_time LONG,
+    total_cpu_time INT,
     -- Total memory user for a user
-    total_memory_usage_kb LONG
+    total_memory_usage_kb INT
 ) AS
 SELECT
     a.event_start_user_id,

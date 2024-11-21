@@ -28,7 +28,7 @@ CREATE PERFETTO TABLE cpu_idle_stats(
   -- Average CPU core idle state duration in nanoseconds.
   avg_dur INT,
   -- Idle state percentage of non suspend time (C-states + P-states).
-  idle_percent FLOAT
+  idle_percent DOUBLE
 )
 AS
 WITH grouped AS (

@@ -88,7 +88,7 @@ CREATE PERFETTO TABLE chrome_scroll_stats(
   -- The number of janky frames in the scroll.
   janky_frame_count INT,
   -- The % of frames that janked in the scroll.
-  janky_frame_percent FLOAT
+  janky_frame_percent DOUBLE
 ) AS
 WITH vsyncs AS (
   SELECT

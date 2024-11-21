@@ -42,19 +42,19 @@ CREATE PERFETTO VIEW v8_isolate(
   -- Internal id used by the v8 engine. Unique in a process.
   internal_isolate_id UINT,
   -- Absolute start address of the embedded code blob.
-  embedded_blob_code_start_address LONG,
+  embedded_blob_code_start_address INT,
   -- Size in bytes of the embedded code blob.
-  embedded_blob_code_size LONG,
+  embedded_blob_code_size INT,
   -- Base address of the code range if the isolate defines one.
-  code_range_base_address LONG,
+  code_range_base_address INT,
   -- Size of a code range if the isolate defines one.
-  code_range_size LONG,
+  code_range_size INT,
   -- Whether the code range for this Isolate is shared with others in the same
   -- process. There is at max one such shared code range per process.
-  shared_code_range LONG,
+  shared_code_range INT,
   -- Used when short builtin calls are enabled, where embedded builtins are
   -- copied into the CodeRange so calls can be nearer.
-  embedded_blob_code_copy_start_address LONG
+  embedded_blob_code_copy_start_address INT
 ) AS
 SELECT
   id AS v8_isolate_id,

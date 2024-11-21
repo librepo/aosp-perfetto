@@ -21,10 +21,10 @@ SELECT STR_SPLIT(STR_SPLIT(STR_SPLIT(STR_SPLIT($thread_name, "-", 0), "[", 0), "
 CREATE PERFETTO FUNCTION _android_thread_creation_spam(
   -- Minimum duration between creating and destroying a thread before their the
   -- thread creation event is considered. If NULL, considers all thread creations.
-  min_thread_dur FLOAT,
+  min_thread_dur DOUBLE,
   -- Sliding window duration for counting the thread creations. Each window
   -- starts at the first thread creation per <process, thread_name_prefix>.
-  sliding_window_dur FLOAT)
+  sliding_window_dur DOUBLE)
 RETURNS TABLE(
   -- Process name creating threads.
   process_name STRING,

@@ -73,8 +73,8 @@ SELECT ts, name, track_id
 FROM slice
 WHERE name IN ('bindApplication', 'activityStart', 'activityResume');
 
-CREATE PERFETTO FUNCTION _startup_indicator_slice_count(start_ts LONG,
-                                                                end_ts LONG,
+CREATE PERFETTO FUNCTION _startup_indicator_slice_count(start_ts INT,
+                                                                end_ts INT,
                                                                 utid INT,
                                                                 name STRING)
 RETURNS INT AS
@@ -300,7 +300,7 @@ WHERE startup_id = $startup_id
 -- Sums duration of all slices of startup with provided name.
 CREATE PERFETTO FUNCTION android_sum_dur_for_startup_and_slice(
   -- Startup id.
-  startup_id LONG,
+  startup_id INT,
   -- Slice name.
   slice_name STRING)
 -- Sum of duration.
@@ -315,7 +315,7 @@ WHERE startup_id = $startup_id
 -- Sums duration of all slices of startup with provided name only on main thread.
 CREATE PERFETTO FUNCTION android_sum_dur_on_main_thread_for_startup_and_slice(
   -- Startup id.
-  startup_id LONG,
+  startup_id INT,
   -- Slice name.
   slice_name STRING)
 -- Sum of duration.

@@ -11,7 +11,7 @@ INCLUDE PERFETTO MODULE chrome.scroll_jank.utils;
 -- Given a slice id, returns the name of the slice.
 CREATE PERFETTO FUNCTION _slice_name_from_id(
   -- The slice id which we need the name for.
-  id LONG
+  id INT
 )
 -- The name of slice with the given id.
 RETURNS STRING AS
@@ -425,7 +425,7 @@ FROM chrome_presented_gesture_scrolls;
 -- Reflects Event.Jank.DelayedFramesPercentage UMA metric.
 CREATE PERFETTO TABLE chrome_janky_frames_percentage(
   -- The percent of missed frames relative to total frames - aka the percent of janky frames.
-  delayed_frame_percentage FLOAT
+  delayed_frame_percentage DOUBLE
 ) AS
 SELECT
 (SELECT
