@@ -129,6 +129,8 @@ const char* TraceTypeToString(TraceType trace_type) {
       return "perf";
     case kInstrumentsXmlTraceType:
       return "instruments_xml";
+    case kAndroidBatteryStatsTraceType:
+      return "android_battery_stats";
     case kAndroidLogcatTraceType:
       return "android_logcat";
     case kAndroidDumpstateTraceType:
@@ -248,6 +250,9 @@ TraceType GuessTraceType(const uint8_t* data, size_t size) {
   if (base::StartsWith(start, "\x0a"))
     return kProtoTraceType;
 
+  if (base::StartsWith(start, "9,0,i,vers,")) {
+    return kAndroidBatteryStatsTraceType;
+  }
   return kUnknownTraceType;
 }
 

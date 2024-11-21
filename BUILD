@@ -328,6 +328,7 @@ perfetto_cc_library(
         ":src_trace_processor_db_db",
         ":src_trace_processor_db_minimal",
         ":src_trace_processor_export_json",
+        ":src_trace_processor_importers_android_bugreport_android_battery_stats_event",
         ":src_trace_processor_importers_android_bugreport_android_bugreport",
         ":src_trace_processor_importers_android_bugreport_android_log_event",
         ":src_trace_processor_importers_archive_archive",
@@ -1685,10 +1686,23 @@ perfetto_filegroup(
     ],
 )
 
+# GN target: //src/trace_processor/importers/android_bugreport:android_battery_stats_event
+perfetto_filegroup(
+    name = "src_trace_processor_importers_android_bugreport_android_battery_stats_event",
+    srcs = [
+        "src/trace_processor/importers/android_bugreport/android_battery_stats_event.cc",
+        "src/trace_processor/importers/android_bugreport/android_battery_stats_event.h",
+    ],
+)
+
 # GN target: //src/trace_processor/importers/android_bugreport:android_bugreport
 perfetto_filegroup(
     name = "src_trace_processor_importers_android_bugreport_android_bugreport",
     srcs = [
+        "src/trace_processor/importers/android_bugreport/android_battery_stats_event_parser_impl.cc",
+        "src/trace_processor/importers/android_bugreport/android_battery_stats_event_parser_impl.h",
+        "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+        "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.h",
         "src/trace_processor/importers/android_bugreport/android_bugreport_reader.cc",
         "src/trace_processor/importers/android_bugreport/android_bugreport_reader.h",
         "src/trace_processor/importers/android_bugreport/android_dumpstate_reader.cc",
@@ -6557,6 +6571,7 @@ perfetto_cc_library(
         ":src_trace_processor_db_db",
         ":src_trace_processor_db_minimal",
         ":src_trace_processor_export_json",
+        ":src_trace_processor_importers_android_bugreport_android_battery_stats_event",
         ":src_trace_processor_importers_android_bugreport_android_bugreport",
         ":src_trace_processor_importers_android_bugreport_android_log_event",
         ":src_trace_processor_importers_archive_archive",
@@ -6761,6 +6776,7 @@ perfetto_cc_binary(
         ":src_trace_processor_db_db",
         ":src_trace_processor_db_minimal",
         ":src_trace_processor_export_json",
+        ":src_trace_processor_importers_android_bugreport_android_battery_stats_event",
         ":src_trace_processor_importers_android_bugreport_android_bugreport",
         ":src_trace_processor_importers_android_bugreport_android_log_event",
         ":src_trace_processor_importers_archive_archive",
@@ -6954,6 +6970,7 @@ perfetto_cc_binary(
         ":src_trace_processor_db_db",
         ":src_trace_processor_db_minimal",
         ":src_trace_processor_export_json",
+        ":src_trace_processor_importers_android_bugreport_android_battery_stats_event",
         ":src_trace_processor_importers_android_bugreport_android_bugreport",
         ":src_trace_processor_importers_android_bugreport_android_log_event",
         ":src_trace_processor_importers_archive_archive",
