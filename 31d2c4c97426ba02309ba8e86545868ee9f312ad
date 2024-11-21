@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f045235a_c87adc75",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1344433
+      },
+      "writtenOn": "2024-11-21T22:20:59Z",
+      "side": 1,
+      "message": "We are essentially creating a datasource on the fly by combining rows for every startup event. I was trying to avoid creating a table, view just for this given we have all the information we need already.",
+      "parentUuid": "d5b7fa59_402bab33",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 25
+      },
+      "revId": "31d2c4c97426ba02309ba8e86545868ee9f312ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4924dcf6_fc9b8280",
         "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
         "patchSetId": 9
