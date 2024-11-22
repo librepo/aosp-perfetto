@@ -194,85 +194,13 @@ COUNTER_TRACK_TABLE = Table(
                 'The description for this track. For debugging purposes only.'
         }))
 
-THREAD_COUNTER_TRACK_TABLE = Table(
-    python_module=__file__,
-    class_name='ThreadCounterTrackTable',
-    sql_name='thread_counter_track',
-    columns=[
-        C('utid', CppUint32()),
-    ],
-    parent=COUNTER_TRACK_TABLE,
-    tabledoc=TableDoc(
-        doc='Tracks containing counter-like events associated to a thread.',
-        group='Counter Tracks',
-        columns={
-            'utid':
-                ColumnDoc(
-                    doc='The thread associated with this track',
-                    joinable='thread.utid',
-                )
-        }))
-
-PROCESS_COUNTER_TRACK_TABLE = Table(
-    python_module=__file__,
-    class_name='ProcessCounterTrackTable',
-    sql_name='process_counter_track',
-    columns=[
-        C('upid', CppUint32()),
-    ],
-    parent=COUNTER_TRACK_TABLE,
-    tabledoc=TableDoc(
-        doc='''
-          Tracks containing counter-like events associated to a process.
-        ''',
-        group='Counter Tracks',
-        columns={
-            'upid':
-                ColumnDoc(
-                    doc='The process associated with this track',
-                    joinable='process.upid')
-        }))
-
-CPU_COUNTER_TRACK_TABLE = Table(
-    python_module=__file__,
-    class_name='CpuCounterTrackTable',
-    sql_name='__intrinsic_cpu_counter_track',
-    columns=[
-        C('ucpu', CppTableId(CPU_TABLE)),
-    ],
-    wrapping_sql_view=WrappingSqlView('cpu_counter_track'),
-    parent=COUNTER_TRACK_TABLE,
-    tabledoc=TableDoc(
-        doc='Tracks containing counter-like events associated to a CPU.',
-        group='Counter Tracks',
-        columns={
-            'ucpu': 'The unique CPU identifier associated with this track.'
-        }))
-
-GPU_COUNTER_TRACK_TABLE = Table(
-    python_module=__file__,
-    class_name='GpuCounterTrackTable',
-    sql_name='gpu_counter_track',
-    columns=[
-        C('gpu_id', CppUint32()),
-    ],
-    parent=COUNTER_TRACK_TABLE,
-    tabledoc=TableDoc(
-        doc='Tracks containing counter-like events associated to a GPU',
-        group='Counter Tracks',
-        columns={'gpu_id': 'The identifier for the GPU.'}))
-
 
 # Keep this list sorted.
 ALL_TABLES = [
     COUNTER_TRACK_TABLE,
-    CPU_COUNTER_TRACK_TABLE,
     CPU_TRACK_TABLE,
-    GPU_COUNTER_TRACK_TABLE,
     GPU_TRACK_TABLE,
-    PROCESS_COUNTER_TRACK_TABLE,
     PROCESS_TRACK_TABLE,
-    THREAD_COUNTER_TRACK_TABLE,
     THREAD_TRACK_TABLE,
     TRACK_TABLE,
 ]

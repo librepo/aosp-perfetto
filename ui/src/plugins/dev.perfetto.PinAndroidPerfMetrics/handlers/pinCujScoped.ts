@@ -126,13 +126,11 @@ class PinCujScopedJank implements MetricHandler {
 
   private async focusOnFirstJank(ctx: Trace, tableWithJankyFramesName: string) {
     const queryForFirstJankyFrame = `
-        SELECT slice_id, track_id
-        FROM slice
-        WHERE type = "actual_frame_timeline_slice"
-          AND name =
-              CAST(
-                      (SELECT id FROM ${tableWithJankyFramesName} LIMIT 1)
-                  AS VARCHAR(20));
+      SELECT slice_id, track_id
+      FROM actual_frame_timeline_slice
+      WHERE name = cast_string!(
+        (SELECT id FROM ${tableWithJankyFramesName} LIMIT 1)
+      );
     `;
     const queryResult = await ctx.engine.query(queryForFirstJankyFrame);
     if (queryResult.numRows() === 0) {

@@ -19,7 +19,6 @@
 #include <cstddef>
 #include <cstdint>
 #include <optional>
-#include <string>
 #include <utility>
 
 #include "perfetto/base/compiler.h"
@@ -29,7 +28,6 @@
 #include "src/trace_processor/importers/common/process_track_translation_table.h"
 #include "src/trace_processor/importers/common/tracks.h"
 #include "src/trace_processor/storage/trace_storage.h"
-#include "src/trace_processor/tables/profiler_tables_py.h"
 #include "src/trace_processor/tables/track_tables_py.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 #include "src/trace_processor/types/variadic.h"
@@ -37,37 +35,12 @@
 namespace perfetto::trace_processor {
 namespace {
 
-const char* GetNameForGroup(TrackTracker::Group group) {
-  switch (group) {
-    case TrackTracker::Group::kMemory:
-      return "Memory";
-    case TrackTracker::Group::kIo:
-      return "IO";
-    case TrackTracker::Group::kVirtio:
-      return "Virtio";
-    case TrackTracker::Group::kNetwork:
-      return "Network";
-    case TrackTracker::Group::kPower:
-      return "Power";
-    case TrackTracker::Group::kDeviceState:
-      return "Device State";
-    case TrackTracker::Group::kThermals:
-      return "Thermals";
-    case TrackTracker::Group::kClockFrequency:
-      return "Clock Freqeuncy";
-    case TrackTracker::Group::kBatteryMitigation:
-      return "Battery Mitigation";
-    case TrackTracker::Group::kSizeSentinel:
-      PERFETTO_FATAL("Unexpected size passed as group");
-  }
-  PERFETTO_FATAL("For GCC");
-}
-
 bool IsLegacyStringIdNameAllowed(tracks::TrackClassification classification) {
   // **DO NOT** add new values here. Use TrackTracker::AutoName instead.
   return classification == tracks::android_energy_estimation_breakdown ||
          classification ==
              tracks::android_energy_estimation_breakdown_per_uid ||
+         classification == tracks::chrome_process_stats ||
          classification == tracks::unknown;
 }
 
@@ -143,7 +116,6 @@ TrackId TrackTracker::CreateCounterTrack(
     row.dimension_arg_set_id = dimensions->arg_set_id;
   }
   row.machine_id = context_->machine_id();
-
   return context_->storage->mutable_counter_track_table()->Insert(row).id;
 }
 
@@ -173,18 +145,7 @@ TrackId TrackTracker::CreateProcessCounterTrack(
     const TrackName& name) {
   Dimensions dims_id =
       dims ? *dims : SingleDimension(upid_id_, Variadic::Integer(upid));
-
-  tables::ProcessCounterTrackTable::Row row(
-      StringIdFromTrackName(classification, name));
-  row.upid = upid;
-  row.machine_id = context_->machine_id();
-  row.dimension_arg_set_id = dims_id.arg_set_id;
-  row.classification =
-      context_->storage->InternString(tracks::ToString(classification));
-
-  return context_->storage->mutable_process_counter_track_table()
-      ->Insert(row)
-      .id;
+  return CreateCounterTrack(classification, dims_id, name);
 }
 
 TrackId TrackTracker::CreateThreadTrack(
@@ -209,18 +170,7 @@ TrackId TrackTracker::CreateThreadCounterTrack(
     UniqueTid utid,
     const TrackName& name) {
   Dimensions dims_id = SingleDimension(utid_id_, Variadic::Integer(utid));
-
-  tables::ThreadCounterTrackTable::Row row(
-      StringIdFromTrackName(classification, name));
-  row.utid = utid;
-  row.machine_id = context_->machine_id();
-  row.dimension_arg_set_id = dims_id.arg_set_id;
-  row.classification =
-      context_->storage->InternString(tracks::ToString(classification));
-
-  return context_->storage->mutable_thread_counter_track_table()
-      ->Insert(row)
-      .id;
+  return CreateCounterTrack(classification, dims_id, name);
 }
 
 TrackId TrackTracker::InternTrack(tracks::TrackClassification classification,
@@ -242,7 +192,7 @@ TrackId TrackTracker::InternTrack(tracks::TrackClassification classification,
 
 TrackId TrackTracker::InternCounterTrack(
     tracks::TrackClassification classification,
-    std::optional<Dimensions> dimensions,
+    Dimensions dimensions,
     const TrackName& name) {
   auto* it = tracks_.Find({classification, dimensions});
   if (it)
@@ -269,41 +219,6 @@ TrackId TrackTracker::InternProcessTrack(
   return track_id;
 }
 
-TrackId TrackTracker::LegacyInternProcessCounterTrack(StringId raw_name,
-                                                      UniquePid upid,
-                                                      StringId unit,
-                                                      StringId description) {
-  const StringId name =
-      context_->process_track_translation_table->TranslateName(raw_name);
-
-  TrackMapKey key;
-  key.classification = tracks::unknown;
-
-  DimensionsBuilder dims_builder = CreateDimensionsBuilder();
-  dims_builder.AppendUpid(upid);
-  dims_builder.AppendName(name);
-  key.dimensions = std::move(dims_builder).Build();
-
-  auto* it = tracks_.Find(key);
-  if (it) {
-    return *it;
-  }
-
-  tables::ProcessCounterTrackTable::Row row(name);
-  row.upid = upid;
-  row.unit = unit;
-  row.description = description;
-  row.machine_id = context_->machine_id();
-  row.classification =
-      context_->storage->InternString(tracks::ToString(key.classification));
-  row.dimension_arg_set_id = key.dimensions->arg_set_id;
-  TrackId track_id =
-      context_->storage->mutable_process_counter_track_table()->Insert(row).id;
-
-  tracks_[key] = track_id;
-  return track_id;
-}
-
 TrackId TrackTracker::InternThreadTrack(UniqueTid utid, const TrackName& name) {
   Dimensions dims = SingleDimension(utid_id_, Variadic::Integer(utid));
 
@@ -312,27 +227,6 @@ TrackId TrackTracker::InternThreadTrack(UniqueTid utid, const TrackName& name) {
     return *it;
   TrackId track_id = CreateThreadTrack(tracks::thread, utid, name);
   tracks_[{tracks::thread, dims}] = track_id;
-  return track_id;
-}
-
-TrackId TrackTracker::LegacyInternThreadCounterTrack(StringId name,
-                                                     UniqueTid utid) {
-  TrackMapKey key;
-  key.classification = tracks::unknown;
-
-  DimensionsBuilder dims_builder = CreateDimensionsBuilder();
-  dims_builder.AppendUtid(utid);
-  dims_builder.AppendName(name);
-  key.dimensions = std::move(dims_builder).Build();
-
-  auto* it = tracks_.Find(key);
-  if (it) {
-    return *it;
-  }
-
-  TrackId track_id =
-      CreateThreadCounterTrack(tracks::unknown, utid, LegacyStringIdName{name});
-  tracks_[key] = track_id;
   return track_id;
 }
 
@@ -397,71 +291,16 @@ TrackId TrackTracker::LegacyInternGpuTrack(
   return track_id;
 }
 
-TrackId TrackTracker::LegacyInternGlobalCounterTrack(TrackTracker::Group group,
-                                                     StringId name,
-                                                     SetArgsCallback callback,
-                                                     StringId unit,
-                                                     StringId description) {
-  TrackMapKey key;
-  key.classification = tracks::unknown;
-  key.dimensions = SingleDimension(name_id_, Variadic::String(name));
-
-  auto* it = tracks_.Find(key);
-  if (it) {
-    return *it;
-  }
-
-  tables::CounterTrackTable::Row row(name);
-  row.parent_id = InternTrackForGroup(group);
-  row.unit = unit;
-  row.description = description;
-  row.machine_id = context_->machine_id();
-  row.classification =
-      context_->storage->InternString(tracks::ToString(tracks::unknown));
-
-  TrackId track =
-      context_->storage->mutable_counter_track_table()->Insert(row).id;
-  tracks_[key] = track;
-
-  if (callback) {
-    auto inserter = context_->args_tracker->AddArgsTo(track);
-    callback(inserter);
-  }
-
-  return track;
-}
-
 TrackId TrackTracker::InternCpuCounterTrack(
     tracks::TrackClassification classification,
     uint32_t cpu,
     const TrackName& name) {
   auto ucpu = context_->cpu_tracker->GetOrCreateCpu(cpu);
-  StringId name_id = StringIdFromTrackName(classification, name);
-
-  TrackMapKey key;
-  key.classification = classification;
-
   DimensionsBuilder dims_builder = CreateDimensionsBuilder();
   dims_builder.AppendUcpu(ucpu);
-  dims_builder.AppendName(name_id);
-  key.dimensions = std::move(dims_builder).Build();
-
-  auto* it = tracks_.Find(key);
-  if (it) {
-    return *it;
-  }
-
-  tables::CpuCounterTrackTable::Row row(name_id);
-  row.ucpu = ucpu;
-  row.machine_id = context_->machine_id();
-  row.classification =
-      context_->storage->InternString(tracks::ToString(classification));
-  row.dimension_arg_set_id = key.dimensions->arg_set_id;
-
-  TrackId track_id =
-      context_->storage->mutable_cpu_counter_track_table()->Insert(row).id;
-  tracks_[key] = track_id;
-  return track_id;
+  dims_builder.AppendName(StringIdFromTrackName(classification, name));
+  return InternCounterTrack(classification, std::move(dims_builder).Build(),
+                            name);
 }
 
 TrackId TrackTracker::InternGpuCounterTrack(
@@ -469,80 +308,7 @@ TrackId TrackTracker::InternGpuCounterTrack(
     uint32_t gpu_id,
     const TrackName& name) {
   Dimensions dims_id = SingleDimension(gpu_id_, Variadic::Integer(gpu_id));
-
-  auto* it = tracks_.Find({classification, dims_id});
-  if (it) {
-    return *it;
-  }
-
-  tables::GpuCounterTrackTable::Row row(
-      StringIdFromTrackName(classification, name));
-  row.gpu_id = gpu_id;
-  row.machine_id = context_->machine_id();
-  row.dimension_arg_set_id = dims_id.arg_set_id;
-  row.classification =
-      context_->storage->InternString(tracks::ToString(classification));
-
-  TrackId track_id =
-      context_->storage->mutable_gpu_counter_track_table()->Insert(row).id;
-
-  tracks_[{classification, dims_id}] = track_id;
-  return track_id;
-}
-
-TrackId TrackTracker::LegacyCreateGpuCounterTrack(StringId name,
-                                                  uint32_t gpu_id,
-                                                  StringId description,
-                                                  StringId unit) {
-  tables::GpuCounterTrackTable::Row row(name);
-  row.gpu_id = gpu_id;
-  row.description = description;
-  row.unit = unit;
-  row.machine_id = context_->machine_id();
-  row.classification =
-      context_->storage->InternString(tracks::ToString(tracks::unknown));
-  row.dimension_arg_set_id =
-      SingleDimension(gpu_id_, Variadic::Integer(gpu_id)).arg_set_id;
-
-  return context_->storage->mutable_gpu_counter_track_table()->Insert(row).id;
-}
-
-TrackId TrackTracker::LegacyCreatePerfCounterTrack(
-    StringId name,
-    tables::PerfSessionTable::Id perf_session_id,
-    uint32_t cpu,
-    bool is_timebase) {
-  auto ucpu = context_->cpu_tracker->GetOrCreateCpu(cpu);
-  DimensionsBuilder dims_builder = CreateDimensionsBuilder();
-  dims_builder.AppendUcpu(ucpu);
-  dims_builder.AppendDimension(
-      context_->storage->InternString("perf_session_id"),
-      Variadic::Integer(perf_session_id.value));
-  Dimensions dims_id = std::move(dims_builder).Build();
-
-  tables::PerfCounterTrackTable::Row row(name);
-  row.perf_session_id = perf_session_id;
-  row.cpu = cpu;
-  row.is_timebase = is_timebase;
-  row.dimension_arg_set_id = dims_id.arg_set_id;
-  row.classification =
-      context_->storage->InternString(tracks::ToString(tracks::unknown));
-  row.machine_id = context_->machine_id();
-  return context_->storage->mutable_perf_counter_track_table()->Insert(row).id;
-}
-
-TrackId TrackTracker::InternTrackForGroup(TrackTracker::Group group) {
-  uint32_t group_idx = static_cast<uint32_t>(group);
-  const std::optional<TrackId>& group_id = group_track_ids_[group_idx];
-  if (group_id) {
-    return *group_id;
-  }
-
-  StringId name_id = context_->storage->InternString(GetNameForGroup(group));
-  TrackId track_id =
-      InternTrack(tracks::unknown, std::nullopt, LegacyStringIdName{name_id});
-  group_track_ids_[group_idx] = track_id;
-  return track_id;
+  return InternCounterTrack(classification, dims_id, name);
 }
 
 TrackId TrackTracker::LegacyInternLegacyChromeAsyncTrack(

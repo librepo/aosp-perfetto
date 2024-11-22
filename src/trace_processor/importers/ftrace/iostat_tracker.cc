@@ -15,12 +15,17 @@
  */
 
 #include "src/trace_processor/importers/ftrace/iostat_tracker.h"
+
+#include <cstdint>
+#include <string>
+
+#include "perfetto/protozero/field.h"
 #include "protos/perfetto/trace/ftrace/f2fs.pbzero.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
+#include "src/trace_processor/storage/trace_storage.h"
 
-namespace perfetto {
-namespace trace_processor {
+namespace perfetto::trace_processor {
 
 static constexpr char kF2fsIostatTag[] = "f2fs_iostat";
 static constexpr char kF2fsIostatLatencyTag[] = "f2fs_iostat_latency";
@@ -37,11 +42,10 @@ std::string IostatTracker::GetDeviceName(uint64_t dev_num) {
 void IostatTracker::ParseF2fsIostat(int64_t timestamp,
                                     protozero::ConstBytes blob) {
   protos::pbzero::F2fsIostatFtraceEvent::Decoder evt(blob.data, blob.size);
-  std::string tagPrefix =
+  std::string tag_prefix =
       std::string(kF2fsIostatTag) + "." + GetDeviceName(evt.dev());
-  auto push_counter = [this, timestamp, tagPrefix](const char* counter_name,
-                                                   uint64_t value) {
-    std::string track_name = tagPrefix + "." + std::string(counter_name);
+  auto push_counter = [&, this](const char* counter_name, uint64_t value) {
+    std::string track_name = tag_prefix + "." + std::string(counter_name);
     StringId string_id = context_->storage->InternString(track_name.c_str());
     TrackId track = context_->track_tracker->LegacyInternGlobalCounterTrack(
         TrackTracker::Group::kIo, string_id);
@@ -118,5 +122,4 @@ void IostatTracker::ParseF2fsIostatLatency(int64_t timestamp,
   push_counter("write_async_meta_cnt", evt.m_wr_as_cnt());
 }
 
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor

@@ -16,21 +16,20 @@
 
 #include "src/trace_processor/importers/proto/chrome_system_probes_parser.h"
 
-#include "perfetto/base/logging.h"
-#include "perfetto/ext/base/string_utils.h"
+#include <cstdint>
+
 #include "perfetto/protozero/proto_decoder.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
-#include "src/trace_processor/storage/metadata.h"
+#include "src/trace_processor/importers/common/tracks.h"
+#include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 
 #include "protos/perfetto/trace/ps/process_stats.pbzero.h"
-#include "protos/perfetto/trace/ps/process_tree.pbzero.h"
-#include "protos/perfetto/trace/sys_stats/sys_stats.pbzero.h"
+#include "src/trace_processor/types/variadic.h"
 
-namespace perfetto {
-namespace trace_processor {
+namespace perfetto::trace_processor {
 
 ChromeSystemProbesParser::ChromeSystemProbesParser(
     TraceProcessorContext* context)
@@ -50,13 +49,9 @@ void ChromeSystemProbesParser::ParseProcessStats(int64_t ts, ConstBytes blob) {
   protos::pbzero::ProcessStats::Decoder stats(blob.data, blob.size);
   for (auto it = stats.processes(); it; ++it) {
     protozero::ProtoDecoder proc(*it);
-    uint32_t pid = 0;
-    for (auto fld = proc.ReadField(); fld.valid(); fld = proc.ReadField()) {
-      if (fld.id() == protos::pbzero::ProcessStats::Process::kPidFieldNumber) {
-        pid = fld.as_uint32();
-        break;
-      }
-    }
+    auto pid_field =
+        proc.FindField(protos::pbzero::ProcessStats::Process::kPidFieldNumber);
+    uint32_t pid = pid_field.as_uint32();
 
     for (auto fld = proc.ReadField(); fld.valid(); fld = proc.ReadField()) {
       if (fld.id() == protos::pbzero::ProcessStats::Process::
@@ -73,8 +68,14 @@ void ChromeSystemProbesParser::ParseProcessStats(int64_t ts, ConstBytes blob) {
       if (name == StringId::Null())
         continue;
       UniquePid upid = context_->process_tracker->GetOrCreateProcess(pid);
-      TrackId track =
-          context_->track_tracker->LegacyInternProcessCounterTrack(name, upid);
+
+      auto dims = context_->track_tracker->CreateDimensionsBuilder();
+      dims.AppendUpid(upid);
+      dims.AppendName(name);
+
+      TrackId track = context_->track_tracker->InternCounterTrack(
+          tracks::chrome_process_stats, std::move(dims).Build(),
+          TrackTracker::LegacyStringIdName{name});
       int64_t value = fld.as_int64() * 1024;
       context_->event_tracker->PushCounter(ts, static_cast<double>(value),
                                            track);
@@ -82,5 +83,4 @@ void ChromeSystemProbesParser::ParseProcessStats(int64_t ts, ConstBytes blob) {
   }
 }
 
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor
