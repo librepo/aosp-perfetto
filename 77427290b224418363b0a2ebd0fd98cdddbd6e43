@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c664f095_6e5ac618",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/block_io.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-22T11:21:50Z",
+      "side": 1,
+      "message": "This still needs a diff test.",
+      "range": {
+        "startLine": 20,
+        "startChar": 21,
+        "endLine": 20,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "21a06282_501296c8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/block_io.sql",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "  dev STRING\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/block_io.sql",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "  SELECT track.id, args.string_value as dev\n"
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/block_io.sql",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "  dev\n"
+            }
+          ]
+        }
+      ],
+      "revId": "77427290b224418363b0a2ebd0fd98cdddbd6e43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ae09bad_2f162423",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/block_io.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-22T11:21:50Z",
+      "side": 1,
+      "message": "Can be simplified similar to comment on previous patch.",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "47eaf498_2666cda5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/block_io.sql",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/trace_processor/perfetto_sql/stdlib/linux/block_io.sql",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "FROM intervals_overlap_count_by_group!(\n  (\n    SELECT ts, dur, args.int_value as dev\n    FROM slice\n    JOIN track ON slice.track_id \u003d track.id\n    JOIN args ON track.dimension_arg_set_id \u003d args.arg_set_id\n      AND args.key \u003d \u0027block_device\u0027\n    WHERE track.classification \u003d \u0027block_io\u0027\n  ),\n  ts, dur, dev\n);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "77427290b224418363b0a2ebd0fd98cdddbd6e43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6067edc_2baad812",
+        "filename": "ui/src/public/utils.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-22T11:21:50Z",
+      "side": 1,
+      "message": "I did not mean put this here, I was more talking about making this available in SQL.\n\nIt definiely should *not* live in this folder, please move it either back to the plugin or into SQL.",
+      "range": {
+        "startLine": 131,
+        "startChar": 25,
+        "endLine": 131,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "014c717b_d265cbd9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/public/utils.ts",
+              "range": {
+                "startLine": 131,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "77427290b224418363b0a2ebd0fd98cdddbd6e43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
