@@ -57,6 +57,30 @@
       ],
       "revId": "89decae7c3093c42d8b109086d18def286955fbb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f02049b_de74ee91",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/index.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1344433
+      },
+      "writtenOn": "2024-11-22T19:21:30Z",
+      "side": 1,
+      "message": "ESLint was being pedantic. I originally had a simpler truthy check.",
+      "parentUuid": "9b1cd8d1_c22bb805",
+      "range": {
+        "startLine": 64,
+        "startChar": 8,
+        "endLine": 64,
+        "endChar": 23
+      },
+      "revId": "89decae7c3093c42d8b109086d18def286955fbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
