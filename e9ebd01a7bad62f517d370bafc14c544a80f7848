@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a504738_19f8803c",
+        "filename": "test/trace_processor/diff_tests/parser/ftrace/block_io_tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-22T11:09:32Z",
+      "side": 1,
+      "message": "Can be simplified a lot:\n```\nselect name, ts, dur, extract_arg(slice.arg_set_id, \u0027dev) as dev, extract_arg(slice.arg_set_id, \u0027sector\u0027) as sector\nfrom slice\njoin track using slice.track_id \u003d track.id\nwhere track.classification \u003d \u0027block_io\u0027\n```",
+      "range": {
+        "startLine": 58,
+        "startChar": 17,
+        "endLine": 80,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c6ce1c5b_89dccc12",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/trace_processor/diff_tests/parser/ftrace/block_io_tests.py",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "test/trace_processor/diff_tests/parser/ftrace/block_io_tests.py",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "          extract_arg(slice.arg_set_id, \u0027sector\u0027) as sector\n        FROM slice\n        JOIN track using slice.track_id \u003d track.id\n        WHERE track.classification \u003d \u0027block_io\u0027\n"
+            },
+            {
+              "path": "test/trace_processor/diff_tests/parser/ftrace/block_io_tests.py",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "        \"name\",\"ts\",\"dur\",\"sector\"\n        \"block_io\",1000,1400,44920176\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e9ebd01a7bad62f517d370bafc14c544a80f7848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
