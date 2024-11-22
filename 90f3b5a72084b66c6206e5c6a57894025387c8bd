@@ -16,6 +16,29 @@
       "message": "PTAL. Thanks!",
       "revId": "90f3b5a72084b66c6206e5c6a57894025387c8bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ede743e8_90ce983f",
+        "filename": "ui/src/public/workspace.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-22T14:54:36Z",
+      "side": 1,
+      "message": "This comment is a bit confusing.",
+      "range": {
+        "startLine": 84,
+        "startChar": 53,
+        "endLine": 85,
+        "endChar": 10
+      },
+      "revId": "90f3b5a72084b66c6206e5c6a57894025387c8bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
