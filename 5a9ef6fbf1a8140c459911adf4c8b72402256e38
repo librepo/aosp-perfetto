@@ -1,0 +1,149 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b23ab83_18fc1d3c",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-22T16:05:22Z",
+      "side": 1,
+      "message": "Using static classes as containers for functions isn\u0027t particularly idiomatic. It doesn\u0027t make much difference either way, but it doesn\u0027t really match our existing style, and you end up doing things like creating an empty private constructor to stop folks from instantiating the class.\n\nI\u0027d recommend just using module scoping to keep the private functions private and only export `optimizationsTrack()` (maybe call it createOptimizationsTrack()).\n\nIf you wanted to name the module (i.e. still use `DexOptInsights.optimizationsTrack()` from the outside), you could either use a typescript namespace instead of a static class, or you could rename the module when importing like so:\n\n```ts\nimport * as DexOptInsights from \u0027./optimizations\u0027;\n```",
+      "range": {
+        "startLine": 39,
+        "startChar": 21,
+        "endLine": 39,
+        "endChar": 35
+      },
+      "revId": "5a9ef6fbf1a8140c459911adf4c8b72402256e38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38b0740d_4adb52e8",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-22T16:05:22Z",
+      "side": 1,
+      "message": "Could you wrap these comment lines to 80chars please?",
+      "range": {
+        "startLine": 50,
+        "startChar": 64,
+        "endLine": 50,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f8210027_17cb64af",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": " * Creates an Optimizations track that can be useful to determine if the\n * package was correcly optimized.\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "   * Returns a track node that contains optimization status for the packages\n   * that started up in a trace.\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "   * @returns a track node with the optimizations status. `null` if there are no\n   *     app startups detected.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5a9ef6fbf1a8140c459911adf4c8b72402256e38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29b6111f_18d23905",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-22T16:05:22Z",
+      "side": 1,
+      "message": "We usually prefer undefined over null for cases like this.",
+      "range": {
+        "startLine": 54,
+        "startChar": 69,
+        "endLine": 54,
+        "endChar": 73
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "669eb3b8_738d504e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "   * @returns a track node with the optimizations status. `undefined` if there are no app startups detected.\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "  static async optimizationsTrack(trace: Trace): Promise\u003cTrackNode | undefined\u003e {\n"
+            },
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "      return undefined;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5a9ef6fbf1a8140c459911adf4c8b72402256e38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
