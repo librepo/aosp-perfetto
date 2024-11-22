@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d00cf3a_e43388be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-11-22T03:17:54Z",
+      "side": 1,
+      "message": "\u003e Thanks for this, this looks really good from a high level but I have a big high level change before we look into the details.\n\nThanks for the quick feedback. \n\nJust to clarify is the \"I have a big high level change \" Your request for single dumpsys trace type, or was the some major refractor planned for the codebase?\n\n\u003e See my comments below for more info, let me know if it doesn\u0027t make sense.\n\nI was mainly following the conventions set forth by the logcat reader which already exists.\n\nAre you proposing i consolidate the logcat \u0026 battery reader classes, or just the event \u0026 parser?\n\nIf the later I think this would be fine. If the former, i do have concerns about pushing too much logic into a single class given that every service dump will have a different format.",
+      "parentUuid": "680f9130_39b5ce6b",
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "590c2940_34201a74",
         "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_event.h",
         "patchSetId": 3
@@ -133,6 +151,30 @@
       "writtenOn": "2024-11-22T01:22:39Z",
       "side": 1,
       "message": "It\u0027s not clear to me why we need a new trace type. Why is this not just part of the dumpstate trace type?",
+      "range": {
+        "startLine": 131,
+        "startChar": 31,
+        "endLine": 133,
+        "endChar": 37
+      },
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6971adf_170c62ec",
+        "filename": "src/trace_processor/util/trace_type.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-11-22T03:17:54Z",
+      "side": 1,
+      "message": "While not required, the benefit is that we could parse the checkin as a standalone file. Like how Perfetto can parse the output of \"adb logcat -d\", this would allow us to directly parse the output of \"adb shell dumpsys batterystats -c\" without having to generate a bugreport.\n\nThis is include as a type to mimic the standalone logcat type below.\n\nif that isn\u0027t something we want to support i can potentially remove this.",
+      "parentUuid": "d8f0aa26_fc31adf7",
       "range": {
         "startLine": 131,
         "startChar": 31,
