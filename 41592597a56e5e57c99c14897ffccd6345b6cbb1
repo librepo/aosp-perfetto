@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcab9918_2c0fe32a",
+        "filename": "include/perfetto/ext/base/string_view.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-22T12:31:17Z",
+      "side": 1,
+      "message": "Any change to base needs unittests.",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 131,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d62f2a47_dd52216b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/perfetto/ext/base/string_view.h",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": "  bool CaseInsensitiveEq(StringView other) const {\n"
+            },
+            {
+              "path": "include/perfetto/ext/base/string_view.h",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "  bool CaseInsensitiveOneOf(std::vector\u003cStringView\u003e others) const {\n    for (StringView other : others) {\n"
+            },
+            {
+              "path": "include/perfetto/ext/base/string_view.h",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 134,
+                "endChar": 0
+              },
+              "replacement": "  bool StartsWith(StringView other) const {\n"
+            },
+            {
+              "path": "include/perfetto/ext/base/string_view.h",
+              "range": {
+                "startLine": 143,
+                "startChar": 0,
+                "endLine": 144,
+                "endChar": 0
+              },
+              "replacement": "  bool EndsWith(StringView other) const {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "41592597a56e5e57c99c14897ffccd6345b6cbb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
