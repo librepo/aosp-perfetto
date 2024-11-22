@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61481a4b_baabf86b",
+        "filename": "src/perfetto_cmd/perfetto_cmd.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-11-22T16:32:03Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "ff4cf892_7852c05b",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "revId": "2c7015088c472dc72e81934f0cf22099840e4aa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "523a421a_7c03e13e",
@@ -100,6 +124,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d120478_fd32122c",
+        "filename": "src/tracing/service/tracing_service_impl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-11-22T16:32:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "523a421a_7c03e13e",
+      "range": {
+        "startLine": 480,
+        "startChar": 25,
+        "endLine": 480,
+        "endChar": 26
+      },
+      "revId": "2c7015088c472dc72e81934f0cf22099840e4aa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3df13379_20a3dbb8",
@@ -113,6 +161,30 @@
       "writtenOn": "2024-11-22T09:44:15Z",
       "side": 1,
       "message": "this as well",
+      "range": {
+        "startLine": 483,
+        "startChar": 10,
+        "endLine": 483,
+        "endChar": 22
+      },
+      "revId": "2c7015088c472dc72e81934f0cf22099840e4aa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e95d50a6_815c85ed",
+        "filename": "src/tracing/service/tracing_service_impl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 3684950
+      },
+      "writtenOn": "2024-11-22T16:32:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3df13379_20a3dbb8",
       "range": {
         "startLine": 483,
         "startChar": 10,
