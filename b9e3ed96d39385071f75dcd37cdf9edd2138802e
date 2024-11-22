@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be999f85_7f9ea8ec",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_event.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-11-22T18:00:22Z",
+      "side": 1,
+      "message": "Are you suggesting a union of structs like this?\n```\nstuct AndroidDumpstateEvent {\n  enum class DumpStateEventType : int_32_t {\n    kNull,\n    kBatteryStatsHistoryEvent,\n    ....\n  }\n  \n  DumpStateEventType type;\n  union {\n    AndroidBatteryStatsHistoryEvent battery_stats_history_event;\n    ...\n  } event_data;\n};\n```",
+      "parentUuid": "590c2940_34201a74",
+      "range": {
+        "startLine": 29,
+        "startChar": 18,
+        "endLine": 29,
+        "endChar": 42
+      },
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a10a8249_f6fe0a3f",
         "filename": "src/trace_processor/importers/common/trace_parser.h",
         "patchSetId": 3
@@ -217,6 +241,30 @@
       "side": 1,
       "message": "Ahhhhhhh I see why you did this now. This is the context I think I was missing.\n\nI\u0027m in two minds of whether we should fold all of the dumpsys code into a single trace type and then dispatch to multiple classes (similar to what we do for proto) or we make them all different types.\n\nThe reason btw I\u0027m against the explosion in trace type is that every new type requires a lot of plumbing throughout the codebase and that plumbing really adds up if we say we want to have 20+ formats being parsed.\n\nIs there any consistency between the formats produced by dumpstate at all? If so, I could justify just having a single trace type. But if you tell me that they\u0027re all completely different then maybe we just have to live with it.",
       "parentUuid": "f6971adf_170c62ec",
+      "range": {
+        "startLine": 131,
+        "startChar": 31,
+        "endLine": 133,
+        "endChar": 37
+      },
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20034314_65914e14",
+        "filename": "src/trace_processor/util/trace_type.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-11-22T18:00:22Z",
+      "side": 1,
+      "message": "I\u0027m not seeing much constancy other than that all services dump text instead of binary. Other than that they all look very different to me.\n\nbattery stats checkins for instance are CSV format where there are diffent types of rows for different events, and can include things id maps for rudimentary string interning, system metadata, timestampped history events, and others.\n\nmost other services don\u0027t dump CSV format AFIK (looks like just a couple services), and even for the ones that do, how each element is interpreted would need to be very different for other services. If you look at the AOSP code that emits this data for instance it appears specific to batterystats.\n\n\nBattery stats is different from logcat. For instance, logcat is columnar, where every line has the same format. Logcat unfortunately don\u0027t include the YEAR in the text-based representing of the log timestamp, so Perfetto has a bunch of logcat specific workarounds to guess the year.\n\nIMO, The most likely candidates for shared code between these are likely to fall under generic string manipulation functions.\n\nBased on this would like me to leave the code as is or do you still suggest i change it?\n\nIn theory though we can get still detect standalone battery stats files as a dumpstate trace type and forward them to the AndroidDumpstateReader which then delegates to the AndroidBatteryStatsReader or other reader to process the lines.",
+      "parentUuid": "95f8230f_9bf40795",
       "range": {
         "startLine": 131,
         "startChar": 31,
