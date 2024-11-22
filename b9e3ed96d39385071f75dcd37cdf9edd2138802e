@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea012f33_d92d13e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-22T11:17:18Z",
+      "side": 1,
+      "message": "\u003e Just to clarify is the \"I have a big high level change \" Your request for single dumpsys trace type, or was the some major refractor planned for the codebase?\n\nThe former.\n\n\u003e Are you proposing i consolidate the logcat \u0026 battery reader classes, or just the event \u0026 parser?\n\nIt was more about the trace type but see other point.",
+      "parentUuid": "2d00cf3a_e43388be",
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "590c2940_34201a74",
         "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_event.h",
         "patchSetId": 3
@@ -175,6 +193,30 @@
       "side": 1,
       "message": "While not required, the benefit is that we could parse the checkin as a standalone file. Like how Perfetto can parse the output of \"adb logcat -d\", this would allow us to directly parse the output of \"adb shell dumpsys batterystats -c\" without having to generate a bugreport.\n\nThis is include as a type to mimic the standalone logcat type below.\n\nif that isn\u0027t something we want to support i can potentially remove this.",
       "parentUuid": "d8f0aa26_fc31adf7",
+      "range": {
+        "startLine": 131,
+        "startChar": 31,
+        "endLine": 133,
+        "endChar": 37
+      },
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95f8230f_9bf40795",
+        "filename": "src/trace_processor/util/trace_type.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-22T11:17:18Z",
+      "side": 1,
+      "message": "Ahhhhhhh I see why you did this now. This is the context I think I was missing.\n\nI\u0027m in two minds of whether we should fold all of the dumpsys code into a single trace type and then dispatch to multiple classes (similar to what we do for proto) or we make them all different types.\n\nThe reason btw I\u0027m against the explosion in trace type is that every new type requires a lot of plumbing throughout the codebase and that plumbing really adds up if we say we want to have 20+ formats being parsed.\n\nIs there any consistency between the formats produced by dumpstate at all? If so, I could justify just having a single trace type. But if you tell me that they\u0027re all completely different then maybe we just have to live with it.",
+      "parentUuid": "f6971adf_170c62ec",
       "range": {
         "startLine": 131,
         "startChar": 31,
