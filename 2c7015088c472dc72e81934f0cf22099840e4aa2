@@ -1,0 +1,126 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8706569c_b4382100",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-22T09:44:15Z",
+      "side": 1,
+      "message": "LG with a small comment",
+      "revId": "2c7015088c472dc72e81934f0cf22099840e4aa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff4cf892_7852c05b",
+        "filename": "src/perfetto_cmd/perfetto_cmd.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-22T09:44:15Z",
+      "side": 1,
+      "message": "this comment seems redundant tbh. anybody that has dealt with C++ can tell that this is a fwd declaration. there is no ambiguity",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e3a7847f_59e9188a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/perfetto_cmd/perfetto_cmd.h",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "2c7015088c472dc72e81934f0cf22099840e4aa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "523a421a_7c03e13e",
+        "filename": "src/tracing/service/tracing_service_impl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-22T09:44:15Z",
+      "side": 1,
+      "message": "these need to be default initialized. otherwise they will be left uninitialized by producer_ipc_service if the client is older and does not fill the proto.",
+      "range": {
+        "startLine": 480,
+        "startChar": 25,
+        "endLine": 480,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a665c7eb_5acaf114",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tracing/service/tracing_service_impl.h",
+              "range": {
+                "startLine": 480,
+                "startChar": 0,
+                "endLine": 484,
+                "endChar": 0
+              },
+              "replacement": "    uint64_t boot_time_ns \u003d 0;\n    std::string trigger_name \u003d \"\";\n    std::string producer_name \u003d \"\";\n    uid_t producer_uid \u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2c7015088c472dc72e81934f0cf22099840e4aa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df13379_20a3dbb8",
+        "filename": "src/tracing/service/tracing_service_impl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-11-22T09:44:15Z",
+      "side": 1,
+      "message": "this as well",
+      "range": {
+        "startLine": 483,
+        "startChar": 10,
+        "endLine": 483,
+        "endChar": 22
+      },
+      "revId": "2c7015088c472dc72e81934f0cf22099840e4aa2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
