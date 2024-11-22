@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1ca4bc1_d7a9752c",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1344433
+      },
+      "writtenOn": "2024-11-22T18:03:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b23ab83_18fc1d3c",
+      "range": {
+        "startLine": 39,
+        "startChar": 21,
+        "endLine": 39,
+        "endChar": 35
+      },
+      "revId": "5a9ef6fbf1a8140c459911adf4c8b72402256e38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38b0740d_4adb52e8",
@@ -85,6 +109,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebb05f24_d1faf7ef",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1344433
+      },
+      "writtenOn": "2024-11-22T18:03:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38b0740d_4adb52e8",
+      "range": {
+        "startLine": 50,
+        "startChar": 64,
+        "endLine": 50,
+        "endChar": 67
+      },
+      "revId": "5a9ef6fbf1a8140c459911adf4c8b72402256e38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29b6111f_18d23905",
@@ -142,6 +190,30 @@
           ]
         }
       ],
+      "revId": "5a9ef6fbf1a8140c459911adf4c8b72402256e38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69d5d285_0fc69cc0",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/optimizations.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1344433
+      },
+      "writtenOn": "2024-11-22T18:03:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29b6111f_18d23905",
+      "range": {
+        "startLine": 54,
+        "startChar": 69,
+        "endLine": 54,
+        "endChar": 73
+      },
       "revId": "5a9ef6fbf1a8140c459911adf4c8b72402256e38",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
