@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ae75e91e_19daca6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-22T11:49:51Z",
+      "side": 1,
+      "message": "Technically no, the user will have to redo or modify the selection for it to update and the flow to show up on the new track. But no one adds tracks that can actually participate in flows after trace load anyway, so it\u0027s practically a non-issue.\n\nWhen we refactor flows to make them more accessible from non slice table based tracks, we would have to rewrite the flow_manager code anyway, so I think we can safely kick this can down the road until then.",
+      "parentUuid": "6d37b6a1_ac3c4241",
+      "range": {
+        "startLine": 16,
+        "startChar": 57,
+        "endLine": 21,
+        "endChar": 50
+      },
+      "revId": "e3eeb29513a76a2f5257668c08e44a6c8b83e70a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cf074816_26f60378",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
