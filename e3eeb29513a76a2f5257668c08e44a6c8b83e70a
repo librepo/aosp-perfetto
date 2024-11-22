@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d37b6a1_ac3c4241",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-22T11:34:51Z",
+      "side": 1,
+      "message": "Is this a safe assumption in the presence of commands which add tracks?",
+      "range": {
+        "startLine": 16,
+        "startChar": 57,
+        "endLine": 21,
+        "endChar": 50
+      },
+      "revId": "e3eeb29513a76a2f5257668c08e44a6c8b83e70a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cf074816_26f60378",
@@ -14,6 +37,23 @@
       "writtenOn": "2024-11-22T11:32:49Z",
       "side": 1,
       "message": "PTAL, thanks!",
+      "revId": "e3eeb29513a76a2f5257668c08e44a6c8b83e70a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a52836e8_b014dad7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-22T11:34:51Z",
+      "side": 1,
+      "message": "LGTM % question",
       "revId": "e3eeb29513a76a2f5257668c08e44a6c8b83e70a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
