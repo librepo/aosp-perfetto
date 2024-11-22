@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0859ff8_bf80bbe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-22T19:16:40Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "89decae7c3093c42d8b109086d18def286955fbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b1cd8d1_c22bb805",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/index.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-11-22T19:16:40Z",
+      "side": 1,
+      "message": "Nit: You don\u0027t need the !!",
+      "range": {
+        "startLine": 64,
+        "startChar": 8,
+        "endLine": 64,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c6a7e6c4_cb83fc4e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/plugins/dev.perfetto.AndroidStartup/index.ts",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "    if (optimizations) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "89decae7c3093c42d8b109086d18def286955fbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
