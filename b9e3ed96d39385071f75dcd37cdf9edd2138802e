@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "680f9130_39b5ce6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-22T01:22:39Z",
+      "side": 1,
+      "message": "Thanks for this, this looks really good from a high level but I have a big high level change before we look into the details.\n\nThe big thing is that I think we don\u0027t need a new trace type here at all, we just need a DumpstateParser type and then plumb the batterystats data packaged inside of dumpstate. See my comments below for more info, let me know if it doesn\u0027t make sense.",
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "590c2940_34201a74",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_event.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-22T01:22:39Z",
+      "side": 1,
+      "message": "I would suggest instead of making this a root, we create a new \"Dumpstate\" struct and make that the root (with this as a child). That way you can avoid having another trace type and you also make this more flexible for the future.",
+      "range": {
+        "startLine": 29,
+        "startChar": 18,
+        "endLine": 29,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "12e05a18_3a2c9fc5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/android_bugreport/android_battery_stats_event.h",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "struct alignas(8) AndroidBatteryStatsHistoryEvent {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a10a8249_f6fe0a3f",
+        "filename": "src/trace_processor/importers/common/trace_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-22T01:22:39Z",
+      "side": 1,
+      "message": "Instead of this, can we have a DumpstateParser instead? That would prevent us from needing to add a new parser for every sub-category of dumpstate into the future.",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "15758e2c_86d99ee0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_processor/importers/common/trace_parser.h",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "struct DumpstateEvent;\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/trace_parser.h",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "class DumpstateParser {\n"
+            },
+            {
+              "path": "src/trace_processor/importers/common/trace_parser.h",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": "  virtual ~DumpstateParser();\n  virtual void ParseDumpstateEvent(int64_t, DumpstateEvent) \u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8f0aa26_fc31adf7",
+        "filename": "src/trace_processor/util/trace_type.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-22T01:22:39Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me why we need a new trace type. Why is this not just part of the dumpstate trace type?",
+      "range": {
+        "startLine": 131,
+        "startChar": 31,
+        "endLine": 133,
+        "endChar": 37
+      },
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
