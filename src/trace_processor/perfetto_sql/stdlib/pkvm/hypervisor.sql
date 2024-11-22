@@ -23,7 +23,7 @@ CREATE PERFETTO VIEW pkvm_hypervisor_events(
   -- Timestamp when CPU entered hypervisor (in nanoseconds).
   ts TIMESTAMP,
   -- How much time CPU spent in hypervisor (in nanoseconds).
-  dur LONG,
+  dur DURATION,
   -- Reason for entering hypervisor (e.g. host_hcall, host_mem_abort), or NULL if unknown.
   reason STRING
 ) AS

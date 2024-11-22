@@ -163,7 +163,7 @@ CREATE PERFETTO VIEW sched_slice (
   -- The timestamp at the start of the slice (in nanoseconds).
   ts TIMESTAMP,
   -- The duration of the slice (in nanoseconds).
-  dur LONG,
+  dur DURATION,
   -- The CPU that the slice executed on (meaningful only in single machine
   -- traces). For multi-machine, join with the `cpu` table on `ucpu` to get the
   -- CPU identifier of each machine.
@@ -206,7 +206,7 @@ CREATE PERFETTO VIEW sched(
   -- Alias for `sched_slice.ts`.
   ts TIMESTAMP,
   -- Alias for `sched_slice.dur`.
-  dur LONG,
+  dur DURATION,
   -- Alias for `sched_slice.cpu`.
   cpu LONG,
   -- Alias for `sched_slice.utid`.
@@ -236,7 +236,7 @@ CREATE PERFETTO VIEW thread_state (
   -- The timestamp at the start of the slice (in nanoseconds).
   ts TIMESTAMP,
   -- The duration of the slice (in nanoseconds).
-  dur LONG,
+  dur DURATION,
   -- The CPU that the thread executed on (meaningful only in single machine
   -- traces). For multi-machine, join with the `cpu` table on `ucpu` to get the
   -- CPU identifier of each machine.
@@ -365,7 +365,7 @@ CREATE PERFETTO VIEW experimental_sched_upid (
   -- The timestamp at the start of the slice (in nanoseconds).
   ts TIMESTAMP,
   -- The duration of the slice (in nanoseconds).
-  dur LONG,
+  dur DURATION,
   -- The CPU that the slice executed on (meaningful only in single machine
   -- traces). For multi-machine, join with the `cpu` table on `ucpu` to get the
   -- CPU identifier of each machine.

@@ -120,9 +120,9 @@ CREATE PERFETTO VIEW android_battery_stats_state(
   -- Timestamp in nanoseconds.
   ts TIMESTAMP,
   -- The duration the state was active, may be negative for incomplete slices.
-  dur LONG,
+  dur DURATION,
   -- The same as `dur`, but extends to trace end for incomplete slices.
-  safe_dur LONG,
+  safe_dur DURATION,
   -- The name of the counter track.
   track_name STRING,
   -- The counter value as a number.
@@ -164,9 +164,9 @@ CREATE PERFETTO VIEW android_battery_stats_event_slices(
   -- Timestamp in nanoseconds.
   ts TIMESTAMP,
   -- The duration the state was active, may be negative for incomplete slices.
-  dur LONG,
+  dur DURATION,
   -- The same as `dur`, but extends to trace end for incomplete slices.
-  safe_dur LONG,
+  safe_dur DURATION,
   -- The name of the counter track.
   track_name STRING,
   -- String value.

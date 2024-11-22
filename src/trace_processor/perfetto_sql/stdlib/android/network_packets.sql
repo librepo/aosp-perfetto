@@ -18,7 +18,7 @@ CREATE PERFETTO VIEW android_network_packets(
   -- Timestamp in nanoseconds.
   ts TIMESTAMP,
   -- Duration (non-zero only in aggregate events)
-  dur LONG,
+  dur DURATION,
   -- The track name (interface and direction)
   track_name STRING,
   -- Traffic package source (or uid=$X if not found)

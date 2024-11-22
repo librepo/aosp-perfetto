@@ -51,7 +51,7 @@ CREATE PERFETTO VIEW slice(
   -- The timestamp at the start of the slice (in nanoseconds).
   ts TIMESTAMP,
   -- The duration of the slice (in nanoseconds).
-  dur LONG,
+  dur DURATION,
   -- The id of the track this slice is located on.
   track_id LONG,
   -- The "category" of the slice. If this slice originated with track_event,
@@ -77,7 +77,7 @@ CREATE PERFETTO VIEW slice(
   thread_ts TIMESTAMP,
   -- The thread time used by this slice. This column will only be populated if
   -- thread timestamp collection is enabled with track_event.
-  thread_dur LONG,
+  thread_dur DURATION,
   -- The value of the CPU instruction counter at the start of the slice. This
   -- column will only be populated if thread instruction collection is enabled
   -- with track_event.
@@ -120,7 +120,7 @@ CREATE PERFETTO VIEW slices(
   -- Alias of `slice.ts`.
   ts TIMESTAMP,
   -- Alias of `slice.dur`.
-  dur LONG,
+  dur DURATION,
   -- Alias of `slice.track_id`.
   track_id LONG,
   -- Alias of `slice.category`.
@@ -140,7 +140,7 @@ CREATE PERFETTO VIEW slices(
   -- Alias of `slice.thread_ts`.
   thread_ts TIMESTAMP,
   -- Alias of `slice.thread_dur`.
-  thread_dur LONG,
+  thread_dur DURATION,
   -- Alias of `slice.thread_instruction_count`.
   thread_instruction_count LONG,
   -- Alias of `slice.thread_instruction_delta`.

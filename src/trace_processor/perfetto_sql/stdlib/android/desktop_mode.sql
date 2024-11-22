@@ -25,7 +25,7 @@ raw_remove_ts TIMESTAMP,
 -- timestamp that the window was added; or trace_start() if no add event in the trace.
 ts TIMESTAMP,
 -- duration the window was open; or until trace_end() if no remove event in the trace.
-dur LONG,
+dur DURATION,
 -- Desktop Window instance ID - unique per window.
 instance_id LONG,
 -- UID of the app running in the window.

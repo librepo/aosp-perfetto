@@ -25,7 +25,7 @@ CREATE PERFETTO VIEW android_statsd_atoms(
   -- The timestamp at the start of the slice (in nanoseconds).
   ts TIMESTAMP,
   -- The duration of the slice (in nanoseconds).
-  dur LONG,
+  dur DURATION,
   -- The id of the argument set associated with this slice.
   arg_set_id LONG,
   -- The value of the CPU instruction counter at the start of the slice. This column will only be populated if thread instruction collection is enabled with track_event.
