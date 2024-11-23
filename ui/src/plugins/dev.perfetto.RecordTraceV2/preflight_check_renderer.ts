@@ -1,0 +1,92 @@
+// Copyright (C) 2024 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import m from 'mithril';
+import {PreflightCheckResult, WithPreflightChecks} from './connection_check';
+import {Spinner} from '../../widgets/spinner';
+import {Icon} from '../../widgets/icon';
+
+export class PreflightCheckRenderer {
+  private results = new Array<{name: string; result?: PreflightCheckResult}>();
+  private allChecksCompleted = false;
+  private numChecksFailed = 0;
+  private successActions = new Array<[boolean, Function]>();
+
+  constructor(testTarget: WithPreflightChecks) {
+    this.runPreflightChecks(testTarget);
+  }
+
+  thenRun(fn: Function): void {
+    this.successActions.push([false, fn]);
+  }
+
+  thenRunIfSuccess(fn: Function): void {
+    this.successActions.push([true, fn]);
+  }
+
+  private async runPreflightChecks(testTarget: WithPreflightChecks) {
+    this.allChecksCompleted = false;
+    this.numChecksFailed = 0;
+    for (const check of testTarget.runPreflightChecks()) {
+      const entry: (typeof this.results)[0] = {
+        name: check.name,
+        result: undefined,
+      };
+      this.results.push(entry);
+      m.redraw();
+      entry.result = await check.status;
+      this.numChecksFailed += entry.result.ok ? 0 : 1;
+      m.redraw();
+    }
+    this.allChecksCompleted = true;
+    for (const [successOnly, action] of this.successActions.splice(0)) {
+      if (successOnly && this.numChecksFailed > 0) continue;
+      action();
+    }
+    m.redraw();
+  }
+
+  renderIcon(): m.Children {
+    const attrs = {filled: true, className: 'preflight-checks-icon'};
+    if (!this.allChecksCompleted) {
+      return m(Spinner);
+    }
+    if (this.numChecksFailed > 0) {
+      attrs.className += ' ok';
+      return m(Icon, {icon: 'report', ...attrs});
+    }
+    attrs.className += ' error';
+    return m(Icon, {icon: 'check_circle', ...attrs});
+  }
+
+  renderTable(): m.Children {
+    return m(
+      'table.preflight-checks-table',
+      this.results.map((res) =>
+        m(
+          'tr',
+          m('td', res.name),
+          m(
+            'td',
+            res.result === undefined
+              ? m(Spinner)
+              : res.result.ok
+                ? m('span.ok', res.result.value)
+                : m('span.error', res.result.error),
+          ),
+        ),
+      ),
+    );
+  }
+}
