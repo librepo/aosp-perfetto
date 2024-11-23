@@ -155,6 +155,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80303265_a14d32c9",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-23T22:30:41Z",
+      "side": 1,
+      "message": "These should live either in utility functions or in trackers (depending or whether it\u0027s stateless or stateful).",
+      "parentUuid": "d0fa8932_4e6b56b6",
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f6a920f_500704d3",
         "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
         "patchSetId": 3
@@ -172,6 +190,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "796b43a2_15d44b2b",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-23T22:30:41Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "5f6a920f_500704d3",
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f048e275_2a855804",
         "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
         "patchSetId": 3
@@ -183,6 +219,24 @@
       "writtenOn": "2024-11-23T21:56:07Z",
       "side": 1,
       "message": "This function could probably be moved to post-sorting if needed.",
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eb50cf0_116f0f43",
+        "filename": "src/trace_processor/importers/android_bugreport/android_battery_stats_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-23T22:30:41Z",
+      "side": 1,
+      "message": "Yup makes sense.",
+      "parentUuid": "f048e275_2a855804",
       "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -381,6 +435,30 @@
       "side": 1,
       "message": "\u003e Is there a world in which we can defer the parsing of the actual events (i.e. most of the code in BatteryStatsReader class as it exists today) until post sorting?\n\nIt should be possible to defer some of the parsing to the android_battery_stats_event_parser_impl.cc from android_battery_stats_event_reader.cc. However some parsing will still be needed to determine what kind of event it is and parse and compute the timestamp so that it can be sent to the sorter, which AFIK requires already parsed timestamps.\n\nexample line: `9,h,15616,+w\u003d1,+S,Sb\u003d4,Est\u003d2`  (column 3 contains a timestamp delta vs the previous event) \n\nsome lines also do not have timestamps associated with them, and just contain metadata, and id-\u003estring mappings, although we could potentially just emit a timestamp of zero for these too.\n\nexample line: `9,hsp,0,0,\"wakelock-change\"`\n\n\nOther lines contain summary stats for the entire checkin, which this CL does not parse but users may want in the future to get closer to the feature set of Battery Historian. These events also don\u0027t have timestamps.\n\n\n\u003e It depends somewhat as the above question on whether we can defer more of the logic to post-sorting.\n\nFor some history items, we can in theory defer to post-sorting, i\u0027ve left a few other comments in android_battery_stats_reader.cc to help you understand what can and cannot be moved to post sorting.\n\nfor example on `9,h,15616,+w\u003d1,+S,Sb\u003d4,Est\u003d2` the `+w\u003d1,+S,Sb\u003d4,Est\u003d2` could be defered, but the `9,h,15616,` would need to be parsed prior to sorting to get the timestamp.\n\nfor HSP events that map ids to strings, we\u0027d at least need to parse the `9,hsp` prefix in `9,hsp,0,0,\"wakelock-change\"` to determine the line type and if it has a timestamp or not.\n\nI will add that all lines technically occur in the proper order in the input file and are only being passed through the sorter per convention.\n\nWhat would you recommend?",
       "parentUuid": "0431d240_6ed8b0bd",
+      "range": {
+        "startLine": 131,
+        "startChar": 31,
+        "endLine": 133,
+        "endChar": 37
+      },
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9232f85_647cc6ac",
+        "filename": "src/trace_processor/util/trace_type.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-23T22:30:41Z",
+      "side": 1,
+      "message": "\u003e It should be possible to defer some of the parsing to the android_battery_stats_event_parser_impl.cc from android_battery_stats_event_reader.cc. However some parsing will still be needed to determine what kind of event it is and parse and compute the timestamp so that it can be sent to the sorter, which AFIK requires already parsed timestamps.\n\nYes we will need to do some parsing of the lines to get timestamps for sure but this pattern is common (see for example what the JSON parser does: we do some minimal amount pre-parsing and then the rest post-parsing).\n\n\u003e some lines also do not have timestamps associated with them, and just contain metadata, and id-\u003estring mappings, although we could potentially just emit a timestamp of zero for these too.\n\nWell except those sort of things should be handled pre-parsing actually and stored in trackers so they can be picked up on the other side. We really avoid parsing zero timestamps through the sorter, it really messes up the performance.\n\n\u003e Other lines contain summary stats for the entire checkin, which this CL does not parse but users may want in the future to get closer to the feature set of Battery Historian. These events also don\u0027t have timestamps.\n\nThis should also happen pre-sorting (i.e. at tokenization time)\n\n\u003e What would you recommend?\n\nIf it would not be too much effort, I\u0027d like to do the following:\n1) Minimize the amount of work done pre-sorting to either a) finding timestamps for events b) parsing data which is not timestamped so does not need to be passed through the sorter\n2) Change AndroidBatteryStatsEvent to have an std::string of each event + maybe an enum indciating what type of event it is if necessary. I\u0027d also call it AndroidDumpstateEvent instead as I think that\u0027s the right level of abstraction\n3) Switch to using the kAndroidDumpstateTraceType for the parser and remove the kAndroidBatteryStatsTraceType type.\n\nI appreciate this is a bunch of work and if this feels too much, totally understand if you want to just stick to the existing approach. The above feels like most in the spirit of how stuff works today and makes it easy for the changes I mentioned that we want to make in the future.",
+      "parentUuid": "d889e72c_7ef4c3ea",
       "range": {
         "startLine": 131,
         "startChar": 31,
