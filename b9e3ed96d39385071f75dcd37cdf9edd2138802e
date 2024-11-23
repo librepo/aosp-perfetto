@@ -273,6 +273,30 @@
       },
       "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0431d240_6ed8b0bd",
+        "filename": "src/trace_processor/util/trace_type.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-11-23T13:45:55Z",
+      "side": 1,
+      "message": "Is there a world in which we can defer the parsing of the actual events (i.e. most of the code in BatteryStatsReader class as it exists today) until *post* sorting? \n\nThat is, through the sorter, is there a way we can just pass std::string for the event in question and let the post-sorter code handle the rest?\n\nBasically there are two competing requirements here:\n1) Make the parsing code of the dumpstate itself easy to read\n2) Reduce how much this affects the rest of trace processor.\n\nThere will be a project next year to break trace processor into multiple, opt-in modules to reduce the binary size impact of it depending on what context it\u0027s used (i.e. on the server side, we will include everything but on the client side, we may only include the most essential parts) and I\u0027m just cautious that the more CLs like this touch central code like the sorter, the more difficult it will be to execute on that.\n\n\u003e Based on this would like me to leave the code as is or do you still suggest i change it?\n\nI\u0027m torn on this. It depends somewhat as the above question on whether we can defer more of the logic to post-sorting.",
+      "parentUuid": "20034314_65914e14",
+      "range": {
+        "startLine": 131,
+        "startChar": 31,
+        "endLine": 133,
+        "endChar": 37
+      },
+      "revId": "b9e3ed96d39385071f75dcd37cdf9edd2138802e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
