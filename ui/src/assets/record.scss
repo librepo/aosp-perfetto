@@ -1325,3 +1325,90 @@ a.inline-chip:visited {
     transform: scale(0.9);
   }
 } // code-snippet
+
+// New stuff
+
+.record-page, .record-page.v2 {
+  header {
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: left;
+    // margin: 0;
+    padding-top: 20px;
+    padding-bottom: 5px;
+  }
+  .platform-selector button {
+    min-height: 60px;
+    // min-width: 120px;
+    box-shadow: 2px 2px 4px #eee;
+    border: 1px solid #eee;
+    font-size: 1.2rem;
+    margin: 0 5px;
+
+    &:hover {
+      background-color: #c0def7;
+    }
+    &.pf-active {
+      background-color: #64b5f6;
+    }
+  }
+
+  .record-transports {
+    border: 0;
+    // margin: 0;
+    input[type="radio"] + label {
+      cursor: pointer;
+      border: 1px solid #eee;
+      display: block;
+      &:hover .pf-icon {
+        background-color: #c0def7;
+      }
+
+      display: grid;
+      grid-template-columns: 50px auto;
+      grid-template-rows: auto auto;
+
+      grid-template-areas:
+        "icon title"
+        "icon description";
+      .pf-icon {
+        grid-area: icon;
+        font-size: 32px;
+        text-align: center;
+        padding: 10px 0;
+        margin-right: 10px;
+      }
+      .title {
+        grid-area: title;
+        font-weight: 600;
+        margin-top: 10px;
+      }
+      .description {
+        grid-area: description;
+        font-size: 0.75rem;
+        margin-bottom: 10px;
+      }
+    }
+    input[type="radio"]:checked + label {
+      .pf-icon {
+        background-color: #64b5f6;
+      }
+    }
+
+    input[type="radio"] {
+      -moz-appearance: none;
+      -webkit-appearance: none;
+      margin: 0;
+      padding: 0;
+      display: none;
+    }
+  } // .record-transports
+
+  .record-targets {
+    >* {
+      display: block;
+      margin: 10px 0;
+    }
+
+  }
+}
