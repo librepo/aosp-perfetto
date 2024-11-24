@@ -56,15 +56,16 @@ import ISlice = protos.perfetto.protos.ReadBuffersResponse.ISlice;
 import ISysStatsConfig = protos.perfetto.protos.ISysStatsConfig;
 import ITraceConfig = protos.perfetto.protos.ITraceConfig;
 import ITraceStats = protos.perfetto.protos.ITraceStats;
+import ITracingServiceState = protos.perfetto.protos.ITracingServiceState;
 import JavaContinuousDumpConfig = protos.perfetto.protos.JavaHprofConfig.ContinuousDumpConfig;
 import JavaHprofConfig = protos.perfetto.protos.JavaHprofConfig;
 import MeminfoCounters = protos.perfetto.protos.MeminfoCounters;
 import MetatraceCategories = protos.perfetto.protos.MetatraceCategories;
 import NativeContinuousDumpConfig = protos.perfetto.protos.HeapprofdConfig.ContinuousDumpConfig;
 import NetworkPacketTraceConfig = protos.perfetto.protos.NetworkPacketTraceConfig;
+import PerfettoMetatrace = protos.perfetto.protos.PerfettoMetatrace;
 import PerfEventConfig = protos.perfetto.protos.PerfEventConfig;
 import PerfEvents = protos.perfetto.protos.PerfEvents;
-import PerfettoMetatrace = protos.perfetto.protos.PerfettoMetatrace;
 import ProcessStatsConfig = protos.perfetto.protos.ProcessStatsConfig;
 import QueryArgs = protos.perfetto.protos.QueryArgs;
 import QueryResult = protos.perfetto.protos.QueryResult;
@@ -76,7 +77,7 @@ import RegisterSqlPackageArgs = protos.perfetto.protos.RegisterSqlPackageArgs;
 import RegisterSqlPackageResult = protos.perfetto.protos.RegisterSqlPackageResult;
 import ResetTraceProcessorArgs = protos.perfetto.protos.ResetTraceProcessorArgs;
 import StatCounters = protos.perfetto.protos.SysStatsConfig.StatCounters;
-import StatsdPullAtomConfig = protos.perfetto.protos.StatsdPullAtomConfig;;
+import StatsdPullAtomConfig = protos.perfetto.protos.StatsdPullAtomConfig;
 import StatsdTracingConfig = protos.perfetto.protos.StatsdTracingConfig;
 import StatusResult = protos.perfetto.protos.StatusResult;
 import SysStatsConfig = protos.perfetto.protos.SysStatsConfig;
@@ -84,6 +85,7 @@ import TraceConfig = protos.perfetto.protos.TraceConfig;
 import TraceProcessorApiVersion = protos.perfetto.protos.TraceProcessorApiVersion;
 import TraceProcessorRpc = protos.perfetto.protos.TraceProcessorRpc;
 import TraceProcessorRpcStream = protos.perfetto.protos.TraceProcessorRpcStream;
+import TracingServiceState = protos.perfetto.protos.TracingServiceState;
 import TrackEventConfig = protos.perfetto.protos.TrackEventConfig;
 import VmstatCounters = protos.perfetto.protos.VmstatCounters;
 
@@ -128,15 +130,16 @@ export {
   ISysStatsConfig,
   ITraceConfig,
   ITraceStats,
+  ITracingServiceState,
   JavaContinuousDumpConfig,
   JavaHprofConfig,
   MeminfoCounters,
   MetatraceCategories,
   NativeContinuousDumpConfig,
   NetworkPacketTraceConfig,
-  PerfettoMetatrace,
   PerfEventConfig,
   PerfEvents,
+  PerfettoMetatrace,
   ProcessStatsConfig,
   QueryArgs,
   QueryResult,
@@ -156,6 +159,7 @@ export {
   TraceProcessorApiVersion,
   TraceProcessorRpc,
   TraceProcessorRpcStream,
+  TracingServiceState,
   TrackEventConfig,
   VmstatCounters,
 };
