@@ -55,7 +55,6 @@ class SystemProbesParser {
   const StringId ns_unit_id_;
   const StringId bytes_unit_id_;
   const StringId available_chunks_unit_id_;
-  const StringId irq_id_;
 
   const StringId num_forks_name_id_;
   const StringId num_irq_total_name_id_;
@@ -66,8 +65,6 @@ class SystemProbesParser {
   const StringId gpufreq_unit_id;
 
   const StringId cpu_stat_counter_name_id_;
-
-  const StringId cpu_idle_state_id_;
 
   // Arm CPU identifier string IDs
   const StringId arm_cpu_implementer;

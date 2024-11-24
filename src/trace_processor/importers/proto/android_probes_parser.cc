@@ -191,9 +191,7 @@ void AndroidProbesParser::ParsePowerRails(int64_t ts,
 }
 
 void AndroidProbesParser::ParseEnergyBreakdown(int64_t ts, ConstBytes blob) {
-  protos::pbzero::AndroidEnergyEstimationBreakdown::Decoder event(blob.data,
-                                                                  blob.size);
-
+  protos::pbzero::AndroidEnergyEstimationBreakdown::Decoder event(blob);
   if (!event.has_energy_consumer_id() || !event.has_energy_uws()) {
     context_->storage->IncrementStats(stats::energy_breakdown_missing_values);
     return;
@@ -201,26 +199,25 @@ void AndroidProbesParser::ParseEnergyBreakdown(int64_t ts, ConstBytes blob) {
 
   auto consumer_id = event.energy_consumer_id();
   auto* tracker = AndroidProbesTracker::GetOrCreate(context_);
-  auto energy_consumer_specs =
-      tracker->GetEnergyBreakdownDescriptor(consumer_id);
-
-  if (!energy_consumer_specs) {
+  auto descriptor = tracker->GetEnergyBreakdownDescriptor(consumer_id);
+  if (!descriptor) {
     context_->storage->IncrementStats(stats::energy_breakdown_missing_values);
     return;
   }
 
   auto total_energy = static_cast<double>(event.energy_uws());
-  auto consumer_name = energy_consumer_specs->name;
-  auto consumer_type = energy_consumer_specs->type;
-  auto ordinal = energy_consumer_specs->ordinal;
-
-  TrackId energy_track = context_->track_tracker->InternSingleDimensionTrack(
-      tracks::android_energy_estimation_breakdown, energy_consumer_id_,
-      Variadic::Integer(consumer_id),
-      TrackTracker::LegacyStringIdName{consumer_name},
+  static constexpr auto kEnergyConsumerDimension =
+      tracks::UintDimensionBlueprint("energy_consumer_id");
+  static constexpr auto kTrackBlueprint =
+      tracks::Blueprint("android_energy_estimation_breakdown",
+                        tracks::DimensionBlueprints(kEnergyConsumerDimension),
+                        tracks::DynamicNameBlueprint());
+  TrackId energy_track = context_->track_tracker->InternTrack(
+      kTrackBlueprint, tracks::Dimensions(consumer_id),
+      tracks::DynamicName(descriptor->name),
       [&](ArgsTracker::BoundInserter& inserter) {
-        inserter.AddArg(consumer_type_id_, Variadic::String(consumer_type));
-        inserter.AddArg(ordinal_id_, Variadic::Integer(ordinal));
+        inserter.AddArg(consumer_type_id_, Variadic::String(descriptor->type));
+        inserter.AddArg(ordinal_id_, Variadic::Integer(descriptor->ordinal));
       });
   context_->event_tracker->PushCounter(ts, total_energy, energy_track);
 
@@ -235,14 +232,15 @@ void AndroidProbesParser::ParseEnergyBreakdown(int64_t ts, ConstBytes blob) {
       continue;
     }
 
-    auto builder = context_->track_tracker->CreateDimensionsBuilder();
-    builder.AppendUid(breakdown.uid());
-    builder.AppendDimension(energy_consumer_id_,
-                            Variadic::Integer(consumer_id));
+    static constexpr auto kUidTrackBlueprint = tracks::Blueprint(
+        "android_energy_estimation_breakdown_per_uid",
+        tracks::DimensionBlueprints(kEnergyConsumerDimension,
+                                    tracks::kUidDimensionBlueprint),
+        tracks::DynamicNameBlueprint());
     TrackId energy_uid_track = context_->track_tracker->InternTrack(
-        tracks::android_energy_estimation_breakdown_per_uid,
-        std::move(builder).Build(),
-        TrackTracker::LegacyStringIdName{consumer_name});
+        kUidTrackBlueprint,
+        tracks::Dimensions(consumer_id, static_cast<uint32_t>(breakdown.uid())),
+        tracks::DynamicName(descriptor->name));
     context_->event_tracker->PushCounter(
         ts, static_cast<double>(breakdown.energy_uws()), energy_uid_track);
   }
