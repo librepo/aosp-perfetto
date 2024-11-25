@@ -769,9 +769,9 @@ TEST_F(ExportJsonTest, InstantEvent) {
   const char* kName = "name";
 
   // Global legacy track.
-  TrackId track = context_.track_tracker->InternGlobalTrack(
-      tracks::legacy_chrome_global_instants, TrackTracker::AutoName(),
-      [this](ArgsTracker::BoundInserter& inserter) {
+  TrackId track = context_.track_tracker->InternTrack(
+      tracks::kLegacyGlobalInstantsBlueprint, tracks::Dimensions(),
+      tracks::BlueprintName(), [this](ArgsTracker::BoundInserter& inserter) {
         inserter.AddArg(
             context_.storage->InternString("source"),
             Variadic::String(context_.storage->InternString("chrome")));
